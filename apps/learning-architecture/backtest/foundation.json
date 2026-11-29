@@ -1,6 +1,6 @@
 {
- "round": 48,
- "at": "2026-11-27",
+ "round": 49,
+ "at": "2026-11-28",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,18 +1136,18 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 375,
+    "ok": 377,
     "health_alarm": 0,
-    "missed": 46,
+    "missed": 53,
     "mislocated": 11
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 344,
+    "ok": 346,
     "health_alarm": 0,
-    "missed": 64,
+    "missed": 71,
     "mislocated": 24
    },
    "changed": [
@@ -1341,18 +1341,18 @@
   },
   "derived": {
    "kinds": {
-    "ok": 375,
+    "ok": 377,
     "health_alarm": 0,
-    "missed": 46,
+    "missed": 53,
     "mislocated": 11
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 344,
+    "ok": 346,
     "health_alarm": 0,
-    "missed": 64,
+    "missed": 71,
     "mislocated": 24
    },
    "changed": [
