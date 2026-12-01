@@ -1,5 +1,5 @@
 {
- "round": 50,
+ "round": 51,
  "at": "2026-11-30",
  "classes": {
   "B": 25,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 382,
+    "ok": 387,
     "health_alarm": 0,
-    "missed": 57,
-    "mislocated": 11
+    "missed": 59,
+    "mislocated": 12
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 351,
+    "ok": 354,
     "health_alarm": 0,
-    "missed": 75,
-    "mislocated": 24
+    "missed": 78,
+    "mislocated": 26
    },
    "changed": [
     {
@@ -1336,24 +1336,36 @@
      "t": "دانیل والاس و اعلامِ پاره‌ای از انجیلِ مرقس از سدهٔ یکم (۲۰۱۲)",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_bolt_fragment_microscope_supplier",
+     "t": "سناریوی انتزاعی: تکهٔ پیچِ شکسته و «یک در ده میلیون»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_trader_six_tips_one_channel",
+     "t": "سناریوی انتزاعی: شش خبر از شش منبع دربارهٔ خریدِ یک شرکت",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 382,
+    "ok": 387,
     "health_alarm": 0,
-    "missed": 57,
-    "mislocated": 11
+    "missed": 59,
+    "mislocated": 12
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 351,
+    "ok": 354,
     "health_alarm": 0,
-    "missed": 75,
-    "mislocated": 24
+    "missed": 78,
+    "mislocated": 26
    },
    "changed": [
     {
@@ -1541,6 +1553,18 @@
      "t": "دانیل والاس و اعلامِ پاره‌ای از انجیلِ مرقس از سدهٔ یکم (۲۰۱۲)",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_bolt_fragment_microscope_supplier",
+     "t": "سناریوی انتزاعی: تکهٔ پیچِ شکسته و «یک در ده میلیون»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_trader_six_tips_one_channel",
+     "t": "سناریوی انتزاعی: شش خبر از شش منبع دربارهٔ خریدِ یک شرکت",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   }
@@ -1703,8 +1727,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 216,
-   "fullAfter": 216
+   "fullBefore": 217,
+   "fullAfter": 217
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1713,8 +1737,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 216,
-   "fullAfter": 216
+   "fullBefore": 217,
+   "fullAfter": 217
   },
   "p_found_scope": null
  },
