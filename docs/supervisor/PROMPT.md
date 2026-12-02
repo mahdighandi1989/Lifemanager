@@ -44,7 +44,8 @@ routine: «ناظرِ خودکارِ سامانه — Lifemanager» (شناسه 
    mkdir -p $PW/chromium_headless_shell-1194/chrome-linux && ln -s /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/* $PW/chromium_headless_shell-1194/chrome-linux/ \
      && ln -s chrome-headless-shell $PW/chromium_headless_shell-1194/chrome-linux/headless_shell && touch $PW/chromium_headless_shell-1194/INSTALLATION_COMPLETE
    export PLAYWRIGHT_BROWSERS_PATH=$PW   # اگر شماره‌ها عوض شد، `ls /opt/pw-browsers` و پیامِ خطای playwright نامِ درست را می‌گویند
-   # هشدار (۱۲-۰۲): اگر پوشه فقط ۱۱۹۴ را داشته باشد، آزمون‌های مرورگریِ صفحه در گیت بی‌صدا skip می‌شوند (۱۹۸ skip، گیتِ ۵ دقیقه‌ای) — skip بیش از ~۱ یعنی گیتِ ناقص
+   # هشدار (۱۲-۰۲): محیط خودش PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers دارد — هرگز unset نکن، و پوشهٔ جایگزین باید همهٔ نسخه‌های واقعی را هم داشته باشد؛
+   # وگرنه ۱۹۸ آزمونِ مرورگریِ صفحه در گیت بی‌صدا skip می‌شوند (گیتِ ۵ دقیقه‌ای «سبز»). شمارِ skip بیش از ~۱ یعنی گیتِ ناقص — پوش نکن.
    # آزمون‌های Node ِ صفحه (`r11/r12_coach`، `prompt_tap.js`) playwright را از پوشهٔ خودِ صفحه می‌خواهند (gitignored):
    mkdir -p apps/learning-architecture/node_modules && ln -sfn /opt/node-tools/node_modules/playwright apps/learning-architecture/node_modules/playwright
    ```
