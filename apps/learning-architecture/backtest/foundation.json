@@ -1,6 +1,6 @@
 {
- "round": 51,
- "at": "2026-11-30",
+ "round": 52,
+ "at": "2026-12-01",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 387,
+    "ok": 394,
     "health_alarm": 0,
     "missed": 59,
-    "mislocated": 12
+    "mislocated": 13
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 354,
+    "ok": 358,
     "health_alarm": 0,
-    "missed": 78,
-    "mislocated": 26
+    "missed": 79,
+    "mislocated": 29
    },
    "changed": [
     {
@@ -1348,24 +1348,42 @@
      "t": "سناریوی انتزاعی: شش خبر از شش منبع دربارهٔ خریدِ یک شرکت",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r52_bicep2_bmode_dust_2014",
+     "t": "اعلامِ BICEP2 دربارهٔ امواجِ گرانشیِ آغازین (۲۰۱۴)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r52_lame_fermat_unique_factorization_1847",
+     "t": "اثباتِ لامه برای قضیهٔ آخرِ فرما (پاریس، ۱۸۴۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r52_abs_parent_unnamed_staff_report",
+     "t": "سناریوی انتزاعی: «کارکنانِ مدرسه گفته‌اند…»",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 387,
+    "ok": 394,
     "health_alarm": 0,
     "missed": 59,
-    "mislocated": 12
+    "mislocated": 13
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 354,
+    "ok": 358,
     "health_alarm": 0,
-    "missed": 78,
-    "mislocated": 26
+    "missed": 79,
+    "mislocated": 29
    },
    "changed": [
     {
@@ -1565,6 +1583,24 @@
      "t": "سناریوی انتزاعی: شش خبر از شش منبع دربارهٔ خریدِ یک شرکت",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r52_bicep2_bmode_dust_2014",
+     "t": "اعلامِ BICEP2 دربارهٔ امواجِ گرانشیِ آغازین (۲۰۱۴)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r52_lame_fermat_unique_factorization_1847",
+     "t": "اثباتِ لامه برای قضیهٔ آخرِ فرما (پاریس، ۱۸۴۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r52_abs_parent_unnamed_staff_report",
+     "t": "سناریوی انتزاعی: «کارکنانِ مدرسه گفته‌اند…»",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   }
@@ -1727,8 +1763,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 217,
-   "fullAfter": 217
+   "fullBefore": 220,
+   "fullAfter": 220
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1737,8 +1773,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 217,
-   "fullAfter": 217
+   "fullBefore": 220,
+   "fullAfter": 220
   },
   "p_found_scope": null
  },

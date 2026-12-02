@@ -152,3 +152,8 @@ if (fresh.length >= 3 && fresh.every(ok)) finding.status = "verified";
 - **A re-encode can undo a hit as easily as a miss.** A case that the first blind encoder got fully right became «missed» after the second encoder (on almost the same text) did not convert «very probably» into a number. Report verdicts of both encodings when a re-encode follows a review; never present the later one as the «true» measurement of the rules.
 - **Drop a candidate whose actor did the reasonable thing.** A famous error story (a pope writing to a legendary king) turned out, on fact-checking, to be an actor sending an envoy to *check* — reasonable inquiry, not a failure. A candidate is worth a case only if the documented actor's step was the error.
 
+
+## Update 2026-12-01
+
+- **A quote spliced from two sentences of the same testimony is still a fabrication.** "I could not fight… it was not true" joined a line about waking in hospital to a line about the media myth; each half was real, the joined claim was not. *Apply elsewhere:* quote one contiguous sentence per source and say what it is about; never join ellipsis-separated fragments into one statement.
+- **Fit the station to how the *actor* received the claim.** Followers of a self-declared prophet hold her revelation as testimony, not as their own inner experience — the label needs the testimony station too, not only the "inner experience" one. Ask: did this actor find it in themselves, see it, infer it, or hear it?
