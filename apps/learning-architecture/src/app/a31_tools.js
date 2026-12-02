@@ -154,6 +154,86 @@
     return root;
   };
 
+  /* ---------- 🤝 کاربرگِ مذاکره (کمبودِ sc_negotiation، ناظرِ عمومی ۲۰۲۶-۱۲-۰۲) ----------
+     «اگر توافق نشود بهترین گزینه‌ام چیست؟ محدوده‌ای هست که هر دو بپذیرند؟ چند موضوع برای معامله هست؟» — سه پرسشِ کلیدیِ حوزه.
+     قضیه (A0 + تعریفِ «عقلانی»): توافقی که برای هر دو طرف عقلانی است فقط درونِ هم‌پوشانیِ دو محدودهٔ پذیرش است ⇒ ZOPA = [حدِ فروشنده، حدِ خریدار]
+     اگر حدِ فروشنده ≤ حدِ خریدار، وگرنه تهی. حدِ طرفِ مقابل همیشه «برآوردِ تو» است و همین‌طور برچسب می‌خورد. پذیرفتنِ چیزی بدتر از جایگزینِ خودت
+     (حدی بدتر از ارزشِ BATNA) همان تناقض است و هشدار می‌گیرد. موضوع‌ها: اگر تو موضوعِ «الف» را از «ب» مهم‌تر می‌دانی و طرفِ مقابل برعکس، دادنِ «ب»
+     در برابرِ گرفتنِ «الف» هر دو را بهتر می‌کند (تعریفِ ترجیح؛ همان «کیکِ ثابت» نیست — Thompson 2010). بی آستانهٔ قراردادی: فقط ترتیبِ اولویت‌ها.
+     پیشنهادِ اولِ طرفِ مقابل لنگر است (Galinsky & Mussweiler 2001) و اثرش با تمرکز بر جایگزینِ او، حدِ او یا هدفِ خودت از بین رفت ⇒ همین سه کنارِ پیشنهاد. */
+  function n0(v) { v = parseFloat(String(v == null ? "" : v).replace(/[۰-۹]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); }).replace(/[٬,\s]/g, "").replace("٫", ".")); return isNaN(v) ? null : v; }
+  A.negCalc = function (c) {
+    var sell = c.role === "sell", mine = n0(c.res), theirs = n0(c.theirRes), batna = n0(c.batnaVal), out = { warn: [] };
+    /* بهتر برای من: فروشنده ⇒ بیشتر، خریدار ⇒ کمتر */
+    var better = function (a, b) { return sell ? a > b : a < b; };
+    if (mine != null && batna != null && better(batna, mine)) out.warn.push("حدِ تو (" + fa(mine) + ") از ارزشِ جایگزینت (" + fa(batna) + ") بدتر است — پذیرفتنِ آن یعنی انتخابِ چیزی بدتر از گزینه‌ای که بی توافق هم داری (A0). حد را دست‌کم به اندازهٔ جایگزین بگذار.");
+    var tgt = n0(c.target); if (tgt != null && mine != null && better(mine, tgt)) out.warn.push("هدفت از حدِ خودت هم بدتر است — هدف باید جایی میانِ حدِ تو و بهترین نتیجهٔ ممکن باشد.");
+    if (mine != null && theirs != null) {
+      var lo = sell ? mine : theirs, hi = sell ? theirs : mine;   // lo = حدِ فروشنده، hi = حدِ خریدار
+      out.zopa = lo <= hi ? { lo: lo, hi: hi } : null; out.gap = lo > hi ? lo - hi : 0;
+    }
+    var fo = n0(c.firstOffer); if (fo != null && mine != null) out.offerOk = !better(mine, fo);   // پیشنهاد دست‌کم به خوبیِ حدِ تو
+    var fin = n0(c.final); if (c.outcome === "توافق شد" && fin != null && mine != null) out.finalOk = !better(mine, fin);
+    /* معاملهٔ موضوع‌ها: جفتِ (الف، ب) که ترتیبِ اولویتِ دو طرف در آن برعکس است */
+    var is = (c.issues || []).filter(function (x) { return (x.t || "").trim() && n0(x.me) != null && n0(x.them) != null; }), trades = [];
+    for (var i = 0; i < is.length; i++) for (var j = 0; j < is.length; j++) if (i !== j && n0(is[i].me) > n0(is[j].me) && n0(is[i].them) < n0(is[j].them)) trades.push({ get: is[i].t, give: is[j].t });
+    out.trades = trades; out.nIssues = is.length; return out;
+  };
+  A.V.negot = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("ارتباط و گفت‌وگو", "🤝 کاربرگِ مذاکره", "پیش از مذاکره: اگر توافق نشود بهترین گزینه‌ات چیست، تا کجا کوتاه می‌آیی، طرفِ مقابل احتمالاً تا کجا، و چه موضوع‌های دیگری برای معامله هست. توافقی که برای هر دو عقلانی باشد فقط در هم‌پوشانیِ دو حد ممکن است — قضیه، نه فن."));
+    var c = arg && S.get(arg);
+    if (!c) {
+      var list = S.all("negot").sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "ngT", placeholder: "مثلاً «حقوقِ کارِ تازه»، «فروشِ ماشین»، «اجارهٔ خانه»" });
+      var r = h("select", { id: "ngR", "aria-label": "نقشِ تو" }, [h("option", { value: "sell" }, "من می‌گیرم (فروشنده/کارجو) — عددِ بیشتر بهتر"), h("option", { value: "buy" }, "من می‌پردازم (خریدار/کارفرما) — عددِ کمتر بهتر")]);
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "مذاکرهٔ تازه"), h("label", { for: "ngT" }, "دربارهٔ چه؟"), t, h("label", { for: "ngR" }, "نقشِ تو"), r,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس مذاکره دربارهٔ چیست.", "bad"); return; }
+          var x = S.put({ id: A.uid("ng"), type: "negot", title: t.value.trim(), role: r.value, issues: [{ t: "", me: "", them: "" }] });
+          A.go("negot", x.id);
+        } }, "ساختنِ کاربرگ")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "کاربرگ‌های تو (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.negCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("negot", x.id); } }, x.title), h("span", { class: "small muted" }, (k.zopa ? " — محدودهٔ توافق: " + fa(k.zopa.lo) + " تا " + fa(k.zopa.hi) : k.zopa === null ? " — محدودهٔ توافقی دیده نمی‌شود" : "") + (x.outcome ? " · " + x.outcome : ""))); })) : h("p", { class: "small muted" }, "هنوز کاربرگی نساخته‌ای.")));
+      return root;
+    }
+    function save() { S.put(c); A.render(); }
+    function fld(key, label, ph, type) { var id = "ng_" + key; return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: type || "text", id: id, placeholder: ph || "", value: c[key] == null ? "" : c[key], onchange: function (e) { c[key] = e.target.value; save(); } })); }
+    var sell = c.role === "sell", k = A.negCalc(c);
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — " + (sell ? "تو می‌گیری (بیشتر بهتر)" : "تو می‌پردازی (کمتر بهتر)")),
+      h("h3", {}, "۱) اگر توافق نشود"), fld("batna", "بهترین گزینهٔ جایگزینِ تو (BATNA)", "مثلاً «پیشنهادِ شرکتِ دیگر»، «ماشین را نگه می‌دارم»"), fld("batnaVal", "ارزشِ همان جایگزین به عدد (اگر می‌شود)", "مثلاً ۴۰ (میلیون)", "text"),
+      h("h3", {}, "۲) حدها و هدف"), fld("res", "حدِ تو (نقطهٔ مقاومت): بدتر از این را نمی‌پذیری", "عدد", "text"), fld("target", "هدفِ تو (بلندپروازانه ولی موجه)", "عدد", "text"),
+      h("h3", {}, "۳) طرفِ مقابل — برآوردِ تو"), fld("theirBatna", "جایگزینِ احتمالیِ او اگر با تو توافق نکند", "مثلاً «کارجوی دیگر»، «خریدارِ دیگر»"), fld("theirRes", "حدِ احتمالیِ او (برآورد)", "عدد", "text"),
+      h("h3", {}, "۴) پیشنهادِ اول"), h("div", { class: "row gap wrap" }, fld("firstOffer", "پیشنهادِ اول (عدد)", "عدد", "text"),
+        h("div", { class: "col" }, h("label", { for: "ng_firstBy" }, "از طرفِ"), h("select", { id: "ng_firstBy", onchange: function (e) { c.firstBy = e.target.value; save(); } }, [["", "— هنوز —"], ["me", "من"], ["them", "او"]].map(function (o) { return h("option", { value: o[0], selected: (c.firstBy || "") === o[0] ? true : null }, o[1]); }))))));
+    var rows = (c.issues || []).map(function (x, i) {
+      return h("div", { class: "row gap wrap card soft ng-issue", "data-i": i }, h("b", {}, fa(i + 1) + ")"),
+        h("input", { type: "text", "aria-label": "موضوعِ " + fa(i + 1), placeholder: "مثلاً «روزِ شروع»، «دورکاری»، «زمانِ تحویل»", value: x.t || "", onchange: function (e) { x.t = e.target.value; save(); } }),
+        h("span", { class: "small" }, "اهمیت برای تو:"), h("input", { type: "number", min: 1, max: 5, "aria-label": "اهمیتِ موضوعِ " + fa(i + 1) + " برای تو (۱ تا ۵)", placeholder: "برای تو ۱–۵", value: x.me == null ? "" : x.me, style: { width: "8em" }, onchange: function (e) { x.me = e.target.value; save(); } }),
+        h("span", { class: "small" }, "برای او (برآورد):"), h("input", { type: "number", min: 1, max: 5, "aria-label": "اهمیتِ موضوعِ " + fa(i + 1) + " برای او (۱ تا ۵، برآورد)", placeholder: "برای او ۱–۵", value: x.them == null ? "" : x.them, style: { width: "8em" }, onchange: function (e) { x.them = e.target.value; save(); } }));
+    });
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۵) موضوع‌های دیگر برای معامله"), h("p", { class: "small muted" }, "مذاکره اغلب فقط «یک عدد» دیده می‌شود (کیکِ ثابت). هر موضوعِ دیگری که برای یکی مهم‌تر از دیگری است جای ارزش‌آفرینی است."),
+      h("div", { class: "col gap" }, rows),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { (c.issues = c.issues || []).push({ t: "", me: "", them: "" }); save(); } }, "+ موضوعِ دیگر"),
+        (c.issues || []).length > 1 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.issues.pop(); save(); } }, "برداشتنِ موضوعِ آخر") : null)));
+    var lines = [];
+    if (k.zopa) lines.push(h("p", { class: "ng-zopa" }, "محدودهٔ توافقِ ممکن (با برآوردِ تو از حدِ او): ", h("b", {}, fa(k.zopa.lo) + " تا " + fa(k.zopa.hi)), h("span", { class: "small muted" }, " — هر توافقی بیرون از این بازه برای یکی از دو طرف بدتر از جایگزینش است.")));
+    else if (k.zopa === null) lines.push(h("p", { class: "warnline ng-nozopa" }, "با این برآورد، دو حد هم‌پوشانی ندارند (فاصله " + fa(k.gap) + ") — روی همین یک عدد توافقی که برای هر دو عقلانی باشد ممکن نیست (قضیه). سه راه: برآوردِ حدِ او را با شاهد بازبینی کن، موضوعِ دیگری بیفزا که برای او ارزان و برای تو باارزش باشد، یا آمادهٔ رفتن به سراغِ جایگزینت باش."));
+    else lines.push(h("p", { class: "small muted" }, "حدِ خودت و برآوردِ حدِ او را بنویس تا محدودهٔ توافق حساب شود."));
+    k.warn.forEach(function (w) { lines.push(h("p", { class: "warnline" }, w)); });
+    if (c.firstBy === "them" && n0(c.firstOffer) != null) lines.push(h("p", { class: "ng-anchor" }, h("b", {}, "پیشنهادِ اولِ او لنگر است. "), "پیش از پاسخ به این سه نگاه کن (در آزمایش‌ها همین سه اثرِ لنگر را از بین برد): جایگزینِ او «" + (c.theirBatna || "؟") + "»، حدِ احتمالیِ او " + (n0(c.theirRes) == null ? "«؟»" : fa(n0(c.theirRes))) + "، و هدفِ خودت " + (n0(c.target) == null ? "«؟»" : fa(n0(c.target))) + "." + (k.offerOk === false ? " این پیشنهاد از حدِ خودت هم بدتر است." : "")));
+    if (c.firstBy === "me" && k.offerOk === false) lines.push(h("p", { class: "warnline" }, "پیشنهادِ اولِ خودت از حدِ خودت بدتر است."));
+    if (k.trades.length) lines.push(h("div", { class: "ng-trades" }, h("b", {}, "معامله‌های بُرد‌بُرد (ترتیبِ اولویتِ دو طرف برعکس است):"), h("ul", {}, k.trades.map(function (tr) { return h("li", {}, "«" + tr.give + "» را بده، «" + tr.get + "» را بگیر"); }))));
+    else if (k.nIssues >= 2) lines.push(h("p", { class: "small muted" }, "در موضوع‌هایی که نوشتی ترتیبِ اولویتِ دو طرف یکی است — معاملهٔ بُرد‌بُردی از این‌ها درنمی‌آید؛ موضوعِ دیگری پیدا کن."));
+    root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "حسابِ کاربرگ"), lines));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "نتیجهٔ واقعی"), h("div", { class: "row gap wrap" },
+      h("select", { "aria-label": "نتیجهٔ مذاکره", onchange: function (e) { c.outcome = e.target.value; c.outcomeAt = A.nowISO(); save(); } }, ["", "توافق شد", "توافق نشد — سراغِ جایگزین رفتم"].map(function (o) { return h("option", { value: o, selected: (c.outcome || "") === o ? true : null }, o || "— هنوز —"); })),
+      fld("final", "عددِ نهایی (اگر توافق شد)", "عدد", "text")),
+      k.finalOk === false ? h("p", { class: "warnline" }, "توافقِ نهایی از حدِ خودت بدتر شد — بازبینی کن چه چیزی حد را شکست (لنگر؟ فشارِ زمان؟).") : k.finalOk ? h("p", { class: "small" }, "توافق در محدودهٔ خودت ماند.") : null,
+      fld("lesson", "درسِ این مذاکره برای دفعهٔ بعد", "یک جمله")));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("negot"); } }, "← همهٔ کاربرگ‌های مذاکره"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -173,6 +253,7 @@
   A.VIEW_META = A.VIEW_META || {};
   A.VIEW_META.chain = { j: "untie", what: "زنجیرهٔ نگرانی: ترس را به حلقه‌ها بشکن، احتمالِ هر حلقه، سقف و حاصل‌ضربِ زنجیره بر پایهٔ اصول، حلقه‌های در دستِ تو، و نتیجهٔ واقعی در موعد.", why: "تا حسِ قطعیِ یک ترس را با منطقِ احتمال بسنجی و بدانی کجا کاری از دستت برمی‌آید." };
   A.VIEW_META.vals = { j: "judge", what: "ارزش‌ها و معنا: ارزش با اهمیت و ساعتِ واقعیِ هفته، کشمکش‌ها با قاعدهٔ ترجیح، و وارسیِ ماهانهٔ حضور/جست‌وجوی معنا.", why: "تا ببینی آنچه مهم می‌دانی با وقتت می‌خواند و کشمکش‌ها قاعده دارند — بی داوری دربارهٔ درستیِ ارزش‌ها." };
+  A.VIEW_META.negot = { j: "judge", what: "کاربرگِ مذاکره: بهترین جایگزینِ تو (BATNA)، حدِ تو و هدف، برآوردِ جایگزین و حدِ طرفِ مقابل، محدودهٔ توافقِ ممکن (هم‌پوشانیِ دو حد — قضیه)، پیشنهادِ اول و لنگر، موضوع‌های دیگر و معاملهٔ بُرد‌بُرد، و نتیجهٔ واقعی.", why: "تا پیش از مذاکره بدانی بدتر از چه چیزی را نپذیری، توافق اصلاً ممکن است یا نه، و کجا می‌شود ارزش ساخت نه فقط تقسیم کرد." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -187,6 +268,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);

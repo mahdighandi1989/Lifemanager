@@ -1,14 +1,14 @@
 ---
 name: ناظرِ خودکارِ Lifemanager (Automated Supervisor)
-version: 11
+version: 12
 created: 2026-10-08
-updated: 2026-10-15
-supersedes: docs/supervisor/archive/PROMPT-v10-2026-10-15.md
+updated: 2026-12-02
+supersedes: docs/supervisor/archive/PROMPT-v11-2026-12-02.md
 archive: docs/supervisor/archive/
 routine: «ناظرِ خودکارِ سامانه — Lifemanager» (شناسه در docs/supervisor/README.md)
 ---
 
-# دستورِ کاملِ ناظرِ خودکار — نسخهٔ ۱۱
+# دستورِ کاملِ ناظرِ خودکار — نسخهٔ ۱۲
 
 > **این فایل تنها مرجعِ رفتارِ ناظر است.** پرامپتِ خودِ Routine فقط یک اشاره به
 > این آدرس است. هر تغییری در وظایفِ ناظر **این‌جا** نوشته می‌شود؛ نسخهٔ قبلی
@@ -36,7 +36,17 @@ routine: «ناظرِ خودکارِ سامانه — Lifemanager» (شناسه 
      { python3 -m pip install -q --ignore-installed cryptography && python3 -m pip install -q -r requirements.txt; }
    [ -d frontend/node_modules ] || (cd frontend && npm ci --no-audit --no-fund)
    python3 -m pip install -q -r scripts/supervisor/requirements.txt   # Pillow/HEIC، ffmpeg، playwright
-   # هرگز `playwright install` نزن — کرومیومِ محیط در /opt/pw-browsers است
+   python3 -m pip install -q mypy        # v12: بی آن گیتِ نوع (tests/test_types.py) بی‌صدا skip می‌شود (OPEN_ITEMS ‏۱۶)
+   # هرگز `playwright install` نزن — کرومیومِ محیط در /opt/pw-browsers است. v12: playwright ِ pip (1.56) نسخهٔ ۱۱۹۴ را می‌خواهد و
+   # محیط ۱۲۴۳ دارد ⇒ پیوندِ بیرون از ریپو (همان که دورهای ۱۱-۱۸ تا ۱۲-۰۲ دستی ساختند) و PLAYWRIGHT_BROWSERS_PATH برای page_map/screenshot:
+   PW=$(mktemp -d); for d in /opt/pw-browsers/*-*; do ln -s $d $PW/; done   # نسخه‌های واقعی هم بمانند: آزمون‌های Node ِ صفحه (playwright 1.63) ۱۲۴۳ را از همین مسیر می‌خواهند
+   ln -s /opt/pw-browsers/chromium-1243 $PW/chromium-1194
+   mkdir -p $PW/chromium_headless_shell-1194/chrome-linux && ln -s /opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/* $PW/chromium_headless_shell-1194/chrome-linux/ \
+     && ln -s chrome-headless-shell $PW/chromium_headless_shell-1194/chrome-linux/headless_shell && touch $PW/chromium_headless_shell-1194/INSTALLATION_COMPLETE
+   export PLAYWRIGHT_BROWSERS_PATH=$PW   # اگر شماره‌ها عوض شد، `ls /opt/pw-browsers` و پیامِ خطای playwright نامِ درست را می‌گویند
+   # هشدار (۱۲-۰۲): اگر پوشه فقط ۱۱۹۴ را داشته باشد، آزمون‌های مرورگریِ صفحه در گیت بی‌صدا skip می‌شوند (۱۹۸ skip، گیتِ ۵ دقیقه‌ای) — skip بیش از ~۱ یعنی گیتِ ناقص
+   # آزمون‌های Node ِ صفحه (`r11/r12_coach`، `prompt_tap.js`) playwright را از پوشهٔ خودِ صفحه می‌خواهند (gitignored):
+   mkdir -p apps/learning-architecture/node_modules && ln -sfn /opt/node-tools/node_modules/playwright apps/learning-architecture/node_modules/playwright
    ```
    `--ignore-installed cryptography` لازم است: pip نسخهٔ debianِ آن را نمی‌تواند حذف کند و بقیهٔ
    نصب بی‌صدا نیمه‌کاره می‌ماند. اگر نصب شکست خورد، **همان را گزارش کن** و هیچ عددی را
