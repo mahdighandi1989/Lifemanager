@@ -1,6 +1,6 @@
 {
- "round": 52,
- "at": "2026-12-01",
+ "round": 53,
+ "at": "2026-12-03",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 394,
+    "ok": 402,
     "health_alarm": 0,
     "missed": 59,
     "mislocated": 13
@@ -1145,9 +1145,9 @@
   },
   "deg": {
    "kinds": {
-    "ok": 358,
+    "ok": 364,
     "health_alarm": 0,
-    "missed": 79,
+    "missed": 81,
     "mislocated": 29
    },
    "changed": [
@@ -1366,12 +1366,24 @@
      "t": "سناریوی انتزاعی: «کارکنانِ مدرسه گفته‌اند…»",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r53_newsweek_quran_periscope_2005",
+     "t": "خبرِ کوتاهِ نیوزویک دربارهٔ قرآن در گوانتانامو (۲۰۰۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r53_harward_bitemark_dentists_1982",
+     "t": "گواهیِ جای دندان در پروندهٔ کیث هاروارد (نیوپورت‌نیوز، ۱۹۸۲)",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 394,
+    "ok": 402,
     "health_alarm": 0,
     "missed": 59,
     "mislocated": 13
@@ -1380,9 +1392,9 @@
   },
   "both": {
    "kinds": {
-    "ok": 358,
+    "ok": 364,
     "health_alarm": 0,
-    "missed": 79,
+    "missed": 81,
     "mislocated": 29
    },
    "changed": [
@@ -1601,6 +1613,18 @@
      "t": "سناریوی انتزاعی: «کارکنانِ مدرسه گفته‌اند…»",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r53_newsweek_quran_periscope_2005",
+     "t": "خبرِ کوتاهِ نیوزویک دربارهٔ قرآن در گوانتانامو (۲۰۰۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r53_harward_bitemark_dentists_1982",
+     "t": "گواهیِ جای دندان در پروندهٔ کیث هاروارد (نیوپورت‌نیوز، ۱۹۸۲)",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   }
@@ -1763,8 +1787,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 220,
-   "fullAfter": 220
+   "fullBefore": 224,
+   "fullAfter": 224
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1773,8 +1797,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 220,
-   "fullAfter": 220
+   "fullBefore": 224,
+   "fullAfter": 224
   },
   "p_found_scope": null
  },
