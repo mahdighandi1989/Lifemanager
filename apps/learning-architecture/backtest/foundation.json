@@ -1,6 +1,6 @@
 {
- "round": 53,
- "at": "2026-12-03",
+ "round": 54,
+ "at": "2026-12-05",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 402,
+    "ok": 410,
     "health_alarm": 0,
     "missed": 59,
     "mislocated": 13
@@ -1145,9 +1145,9 @@
   },
   "deg": {
    "kinds": {
-    "ok": 364,
+    "ok": 371,
     "health_alarm": 0,
-    "missed": 81,
+    "missed": 82,
     "mislocated": 29
    },
    "changed": [
@@ -1378,12 +1378,18 @@
      "t": "گواهیِ جای دندان در پروندهٔ کیث هاروارد (نیوپورت‌نیوز، ۱۹۸۲)",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r54_kilbourne_flu_eleven_year_cycle_1976",
+     "t": "پیش‌بینیِ چرخهٔ یازده‌سالهٔ همه‌گیریِ آنفلوانزا (۱۹۷۶)",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 402,
+    "ok": 410,
     "health_alarm": 0,
     "missed": 59,
     "mislocated": 13
@@ -1392,9 +1398,9 @@
   },
   "both": {
    "kinds": {
-    "ok": 364,
+    "ok": 371,
     "health_alarm": 0,
-    "missed": 81,
+    "missed": 82,
     "mislocated": 29
    },
    "changed": [
@@ -1623,6 +1629,12 @@
     {
      "id": "r53_harward_bitemark_dentists_1982",
      "t": "گواهیِ جای دندان در پروندهٔ کیث هاروارد (نیوپورت‌نیوز، ۱۹۸۲)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r54_kilbourne_flu_eleven_year_cycle_1976",
+     "t": "پیش‌بینیِ چرخهٔ یازده‌سالهٔ همه‌گیریِ آنفلوانزا (۱۹۷۶)",
      "from": "ok",
      "to": "missed"
     }
@@ -1787,8 +1799,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 224,
-   "fullAfter": 224
+   "fullBefore": 229,
+   "fullAfter": 229
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1797,8 +1809,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 224,
-   "fullAfter": 224
+   "fullBefore": 229,
+   "fullAfter": 229
   },
   "p_found_scope": null
  },
