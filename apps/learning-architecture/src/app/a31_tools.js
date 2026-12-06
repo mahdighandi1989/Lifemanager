@@ -234,6 +234,85 @@
     return root;
   };
 
+  /* ---------- ✂️ از صفر (کمبودِ dc_sunk_cost، ناظرِ عمومی ۲۰۲۶-۱۲-۰۶) ----------
+     سه پرسشِ کلیدیِ حوزه همان سه بخشِ فرم‌اند: «اگر امروز از صفر شروع می‌کردم باز همین را برمی‌گزیدم؟»، «کدام بخش از هزینه‌ها واقعاً برمی‌گردد؟»،
+     «ادامه‌دادن چه چیزِ آینده‌ای برایم دارد؟». قضیهٔ حوزه (تعریف + جمع‌پذیریِ A3): هزینهٔ برنگشتنیِ c از همهٔ شاخه‌ها یکسان کم می‌شود ⇒
+     (سودِ آیندهٔ الف − c) − (سودِ آیندهٔ ب − c) = تفاوتِ سودِ آینده ⇒ رتبه‌بندی بی c همان است. پس حساب فقط «سودِ آینده − هزینهٔ آینده» ِ هر گزینه را
+     می‌سنجد و گذشته را جدا نشان می‌دهد. بخشِ برگشت‌پذیرِ گذشته (فروشِ دوباره، بازپرداخت) هزینهٔ ازدست‌رفته نیست ⇒ در سودِ آیندهٔ گزینه‌ای می‌آید که آن را
+     برمی‌گرداند. گزارهٔ outside ِ حوزه («پایبندی همیشه خطاست») ادعا نمی‌شود: پیامدِ آیندهٔ پنهان (اعتبار، تعهد، اطلاع) اگر واقعی است عددش در سودِ آینده
+     می‌آید و دیگر هزینهٔ ازدست‌رفته نیست. هشدار فقط وقتی که گرایشِ تو یا انتخابِ «از صفر» ِ تو از بهترینِ حساب پایین‌تر است — بی آستانهٔ قراردادی. */
+  A.freshCalc = function (c) {
+    var out = { sunk: 0, back: 0, opts: [], best: [], warn: [] };
+    (c.sunk || []).forEach(function (x) { var a = n0(x.amt), b = n0(x.back); if (a == null) return; b = b == null ? 0 : Math.min(Math.max(b, 0), a); out.sunk += a - b; out.back += b; });
+    (c.opts || []).forEach(function (o, i) { var g = n0(o.gain), k = n0(o.cost); if (!(o.t || "").trim() || g == null) return; out.opts.push({ i: i, t: o.t.trim(), net: g - (k == null ? 0 : k) }); });
+    if (out.opts.length) { var mx = Math.max.apply(null, out.opts.map(function (o) { return o.net; })); out.best = out.opts.filter(function (o) { return o.net === mx; }).map(function (o) { return o.i; }); out.max = mx; }
+    var byI = function (i) { return out.opts.filter(function (o) { return String(o.i) === String(i); })[0]; };
+    var ln = c.lean === "" || c.lean == null ? null : byI(c.lean), fr = c.fresh === "" || c.fresh == null ? null : byI(c.fresh);
+    if (out.opts.length >= 2 && ln && ln.net < out.max) { out.leanBelow = ln.net - out.max; out.warn.push("گرایشِ فعلی‌ات «" + ln.t + "» در حسابِ آینده " + fa(out.max - ln.net) + " واحد از بهترین گزینه پایین‌تر است. هزینهٔ گذشته (" + fa(out.sunk) + ") در همهٔ گزینه‌ها یکسان است و فرقی نمی‌سازد (قضیه) — اگر چیزِ دیگری تو را به این سو می‌کشد، پیامدِ آینده‌اش را در بخشِ ۳ بنویس."); }
+    if (ln && fr && ln.i !== fr.i) { out.freshDiff = true; out.warn.push("اگر امروز از صفر شروع می‌کردی «" + fr.t + "» را برمی‌گزیدی ولی گرایشت «" + ln.t + "» است. فرقِ این دو موقعیت فقط گذشته است — یا پیامدی در آینده که هنوز ننوشته‌ای."); }
+    return out;
+  };
+  A.V.fresh = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "✂️ از صفر: هزینه‌ای که برنمی‌گردد", "ادامه بدهم چون این‌همه خرج کرده‌ام؟ پول، وقت یا زحمتی که در هیچ گزینه برنمی‌گردد از همهٔ گزینه‌ها یکسان کم می‌شود؛ پس فقط آینده گزینه‌ها را از هم جدا می‌کند — قضیه، نه پند."));
+    var c = arg && S.get(arg);
+    if (!c) {
+      var list = S.all("fresh").sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "frT", placeholder: "مثلاً «ادامهٔ این رشته»، «تعمیرِ دوبارهٔ ماشین»، «پروژه‌ای که نیمه‌کاره است»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "تصمیمِ تازه"), h("label", { for: "frT" }, "دربارهٔ چه؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس تصمیم دربارهٔ چیست.", "bad"); return; }
+          var x = S.put({ id: A.uid("fr"), type: "fresh", title: t.value.trim(), sunk: [{ t: "", amt: "", back: "" }], opts: [{ t: "ادامه", gain: "", cost: "" }, { t: "رهاکردن", gain: "", cost: "" }] });
+          A.go("fresh", x.id);
+        } }, "ساختنِ کاربرگ")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "کاربرگ‌های تو (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.freshCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("fresh", x.id); } }, x.title), h("span", { class: "small muted" }, (k.best.length ? " — بهترین در حسابِ آینده: " + k.best.map(function (i) { return "«" + x.opts[i].t + "»"; }).join("، ") : "") + (x.chose ? " · برگزیدی: " + x.chose : ""))); })) : h("p", { class: "small muted" }, "هنوز کاربرگی نساخته‌ای.")));
+      return root;
+    }
+    function save() { S.put(c); A.render(); }
+    function inp(o, key, label, ph, w) { return h("input", { type: "text", "aria-label": label, placeholder: ph, value: o[key] == null ? "" : o[key], style: w ? { width: w } : null, onchange: function (e) { o[key] = e.target.value; save(); } }); }
+    var k = A.freshCalc(c);
+    c.sunk = c.sunk || []; c.opts = c.opts || [];
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) آنچه تا امروز خرج شده"),
+      h("p", { class: "small muted" }, "پول، وقت یا زحمت — هر کدام با یک واحد (مثلاً میلیون تومان یا ساعت؛ در یک کاربرگ یک واحد). ستونِ دوم: اگر رها کنی چقدرش برمی‌گردد (فروشِ دوباره، بازپرداخت)؛ همان بخش هزینهٔ ازدست‌رفته نیست."),
+      h("div", { class: "col gap" }, c.sunk.map(function (x, i) {
+        return h("div", { class: "row gap wrap card soft fr-sunk", "data-i": i }, h("b", {}, fa(i + 1) + ")"), inp(x, "t", "هزینهٔ گذشتهٔ " + fa(i + 1), "مثلاً «شهریهٔ دو ترم»"),
+          h("span", { class: "small" }, "مقدار:"), inp(x, "amt", "مقدارِ هزینهٔ گذشتهٔ " + fa(i + 1), "عدد", "7em"),
+          h("span", { class: "small" }, "برمی‌گردد:"), inp(x, "back", "بخشِ برگشت‌پذیرِ هزینهٔ گذشتهٔ " + fa(i + 1), "عدد یا خالی", "7em"));
+      })),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { c.sunk.push({ t: "", amt: "", back: "" }); save(); } }, "+ هزینهٔ دیگر"),
+        c.sunk.length > 1 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.sunk.pop(); save(); } }, "برداشتنِ آخری") : null),
+      h("p", { class: "fr-sunktotal" }, "برنگشتنی: ", h("b", {}, fa(k.sunk)), k.back ? h("span", { class: "small muted" }, " · برگشت‌پذیر: " + fa(k.back) + " — این را در سودِ آیندهٔ گزینه‌ای بنویس که آن را برمی‌گرداند.") : null)));
+    var optSel = function (key, label) { return h("div", { class: "col" }, h("label", { for: "fr_" + key }, label), h("select", { id: "fr_" + key, onchange: function (e) { c[key] = e.target.value; save(); } },
+      [h("option", { value: "" }, "— هنوز —")].concat(c.opts.map(function (o, i) { return (o.t || "").trim() ? h("option", { value: String(i), selected: String(c[key]) === String(i) ? true : null }, o.t) : null; })))); };
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) گزینه‌ها — فقط از امروز به بعد"),
+      h("p", { class: "small muted" }, "برای هر گزینه: سودِ آینده (با همان واحد) و هزینهٔ آینده‌ای که هنوز نپرداخته‌ای. هزینهٔ گذشته این‌جا نمی‌آید."),
+      h("div", { class: "col gap" }, c.opts.map(function (o, i) {
+        var mine = k.opts.filter(function (z) { return z.i === i; })[0];
+        return h("div", { class: "row gap wrap card soft fr-opt" + (k.best.indexOf(i) >= 0 && k.opts.length >= 2 ? " fr-best" : ""), "data-i": i, style: k.best.indexOf(i) >= 0 && k.opts.length >= 2 ? { outline: "2px solid var(--ok, #2e7d32)" } : null }, h("b", {}, fa(i + 1) + ")"), inp(o, "t", "گزینهٔ " + fa(i + 1), "نامِ گزینه"),
+          h("span", { class: "small" }, "سودِ آینده:"), inp(o, "gain", "سودِ آیندهٔ گزینهٔ " + fa(i + 1), "عدد", "7em"),
+          h("span", { class: "small" }, "هزینهٔ آینده:"), inp(o, "cost", "هزینهٔ آیندهٔ گزینهٔ " + fa(i + 1), "عدد", "7em"),
+          mine ? h("span", { class: "small" }, "خالصِ آینده: ", h("b", {}, fa(mine.net))) : null,
+          inp(o, "hidden", "پیامدِ آیندهٔ دیگرِ گزینهٔ " + fa(i + 1), "پیامدِ دیگر؟ (اعتبار، قول، اطلاع)", "16em"));
+      })),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { c.opts.push({ t: "", gain: "", cost: "" }); save(); } }, "+ گزینهٔ دیگر"),
+        c.opts.length > 2 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.opts.pop(); save(); } }, "برداشتنِ آخری") : null)));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۳) آزمونِ «از صفر»"),
+      h("div", { class: "row gap wrap" }, optSel("fresh", "اگر امروز از صفر شروع می‌کردی (بی هیچ خرجِ گذشته)، کدام را برمی‌گزیدی؟"), optSel("lean", "گرایشِ فعلی‌ات کدام است؟"))));
+    var lines = [];
+    if (k.opts.length >= 2) lines.push(h("p", { class: "fr-bestline" }, "بهترین در حسابِ آینده: ", h("b", {}, k.best.map(function (i) { return "«" + c.opts[i].t + "»"; }).join(" و ")), " (خالص " + fa(k.max) + ")", h("span", { class: "small muted" }, " — اگر هزینهٔ برنگشتنی (" + fa(k.sunk) + ") را از همه کم کنی، ترتیب همین می‌ماند.")));
+    else lines.push(h("p", { class: "small muted" }, "دست‌کم دو گزینه را با نام و سودِ آینده بنویس تا حساب شود."));
+    k.warn.forEach(function (w) { lines.push(h("p", { class: "warnline fr-warn" }, w)); });
+    var hid = c.opts.filter(function (o) { return (o.hidden || "").trim(); });
+    if (hid.length) lines.push(h("p", { class: "small fr-hidden" }, "پیامدهای دیگری که نوشتی (" + hid.map(function (o) { return "«" + o.hidden.trim() + "»"; }).join("، ") + ") آینده‌اند نه گذشته: اگر واقعی‌اند، ارزششان را در «سودِ آینده» ِ همان گزینه بیاور — آن‌وقت ادامه‌دادن خطای هزینهٔ ازدست‌رفته نیست."));
+    root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "حسابِ کاربرگ"), lines));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "تصمیم و بازبینی"), h("div", { class: "row gap wrap" },
+      h("div", { class: "col" }, h("label", { for: "fr_chose" }, "چه کردی؟"), h("select", { id: "fr_chose", onchange: function (e) { c.chose = e.target.value; c.choseAt = A.nowISO(); save(); } },
+        [h("option", { value: "" }, "— هنوز —")].concat(c.opts.map(function (o) { return (o.t || "").trim() ? h("option", { value: o.t, selected: c.chose === o.t ? true : null }, o.t) : null; })))),
+      h("div", { class: "col" }, h("label", { for: "fr_lesson" }, "بعداً: آینده همان‌طور شد که حساب کرده بودی؟"), h("input", { type: "text", id: "fr_lesson", placeholder: "یک جمله", value: c.lesson || "", onchange: function (e) { c.lesson = e.target.value; save(); } })))));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("fresh"); } }, "← همهٔ کاربرگ‌های «از صفر»"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -254,6 +333,7 @@
   A.VIEW_META.chain = { j: "untie", what: "زنجیرهٔ نگرانی: ترس را به حلقه‌ها بشکن، احتمالِ هر حلقه، سقف و حاصل‌ضربِ زنجیره بر پایهٔ اصول، حلقه‌های در دستِ تو، و نتیجهٔ واقعی در موعد.", why: "تا حسِ قطعیِ یک ترس را با منطقِ احتمال بسنجی و بدانی کجا کاری از دستت برمی‌آید." };
   A.VIEW_META.vals = { j: "judge", what: "ارزش‌ها و معنا: ارزش با اهمیت و ساعتِ واقعیِ هفته، کشمکش‌ها با قاعدهٔ ترجیح، و وارسیِ ماهانهٔ حضور/جست‌وجوی معنا.", why: "تا ببینی آنچه مهم می‌دانی با وقتت می‌خواند و کشمکش‌ها قاعده دارند — بی داوری دربارهٔ درستیِ ارزش‌ها." };
   A.VIEW_META.negot = { j: "judge", what: "کاربرگِ مذاکره: بهترین جایگزینِ تو (BATNA)، حدِ تو و هدف، برآوردِ جایگزین و حدِ طرفِ مقابل، محدودهٔ توافقِ ممکن (هم‌پوشانیِ دو حد — قضیه)، پیشنهادِ اول و لنگر، موضوع‌های دیگر و معاملهٔ بُرد‌بُرد، و نتیجهٔ واقعی.", why: "تا پیش از مذاکره بدانی بدتر از چه چیزی را نپذیری، توافق اصلاً ممکن است یا نه، و کجا می‌شود ارزش ساخت نه فقط تقسیم کرد." };
+  A.VIEW_META.fresh = { j: "judge", what: "از صفر: هزینه‌های گذشته (برنگشتنی و برگشت‌پذیر) جدا از گزینه‌ها، سود و هزینهٔ آیندهٔ هر گزینه، بهترین در حسابِ آینده، آزمونِ «اگر امروز از صفر بودی» در برابرِ گرایشِ فعلی، پیامدهای آیندهٔ دیگر، و تصمیم و بازبینی.", why: "تا خرجی که در هیچ گزینه برنمی‌گردد تصمیمِ امروزت را نکشد — بی آن‌که پیامدهای واقعیِ ادامه‌دادن نادیده بماند." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -268,6 +348,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);

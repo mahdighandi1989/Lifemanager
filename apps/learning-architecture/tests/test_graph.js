@@ -27,7 +27,7 @@ const NON_GRAPH_GLOBALS = {
 };
 /* نوعِ رکوردِ کاربر (S) ⇒ نوعِ گراف */
 const REC_MAP = { topic: 'topic', tree: 'tree', fnode: 'fnode', knot: 'knot', kcase: 'kcase', kitem: 'kitem', seedling: 'seedling', struct: 'struct',
-  case: 'ecase', eprob: 'prob', achat: 'tour', prereq: 'prereq', wchain: 'wchain', fcast: 'fcast', value: 'value', meaning: 'meaning', negot: 'negot', kexp: 'kexp',
+  case: 'ecase', eprob: 'prob', achat: 'tour', prereq: 'prereq', wchain: 'wchain', fcast: 'fcast', value: 'value', meaning: 'meaning', negot: 'negot', fresh: 'fresh', kexp: 'kexp',
   ex: 'ex', pr: 'prun', card: 'card', pbitem: 'pbitem', deadline: 'deadline', psyans: 'psyans', idea: 'idea', practice: 'practice' };
 /* نوع‌های رکوردِ بیرون از گراف — هر کدام با دلیل */
 const NON_GRAPH_RECS = {
@@ -107,6 +107,7 @@ function sourceRecordTypes() {
     put({ id: 'fc_gu', type: 'fcast', q: 'پیش‌بینیِ آزمون', p: 70, dim: 's_decision' });
     put({ id: 'vl_gu1', type: 'value', title: 'خانوادهٔ آزمون', vs: [{ with: 'درآمدِ آزمون', rule: '' }] }); put({ id: 'vl_gu2', type: 'value', title: 'درآمدِ آزمون', vs: [] });
     put({ id: 'ng_gu', type: 'negot', title: 'مذاکرهٔ آزمون', role: 'sell', res: '40', theirRes: '50', issues: [] });
+    put({ id: 'fr_gu', type: 'fresh', title: 'از صفرِ آزمون', sunk: [], opts: [] });
     put({ id: 'mn_gu', type: 'meaning', date: APP.today(), presence: 5, search: 4 });
     put({ id: 'kx_gu', type: 'kexp', knot: 'knot_gu', plan: 'آزمایشِ آزمون', status: 'planned' });
     put({ id: 'ex_gu', type: 'ex', tid: 5, topic: 'tp_gu', status: 'draft', data: {}, rubric: [] });
@@ -125,7 +126,7 @@ function sourceRecordTypes() {
     put({ id: 'prc_gu', type: 'practice', kind: 'case', tid: 5, subj: { k: 'knot', id: 'knot_gu', t: 'گرهِ آزمون' }, key: '5|knot:knot_gu', sessions: [], hist: [], state: 'open' });
     const M = APP.GRAPH.build(), nb = k => (M.adj[k] || []).map(i => M.edges[i]).map(e => e.a === k ? e.b : e.a);
     const want = { topic: 'tp_gu', tree: 'tr_gu', fnode: 'fn_gu', knot: 'knot_gu', kcase: 'kc_gu', kitem: 'ki_gu', seedling: 'sd_gu', struct: 'st_gu', ecase: 'cs_gu', prob: 'pb_gu',
-      prereq: 'pq_gu', tour: 'ach_gu', tfacet: 'ach_gu/f1', wchain: 'wc_gu', fcast: 'fc_gu', value: 'vl_gu1', meaning: 'mn_gu', negot: 'ng_gu', kexp: 'kx_gu', ex: 'ex_gu', prun: 'pr_gu', card: 'cd_gu', pbitem: 'pbi_gu', deadline: 'dl_gu', psyans: 'pa_gu', idea: 'id_gu', lprob: 'pb_lgu', practice: 'prc_gu' };
+      prereq: 'pq_gu', tour: 'ach_gu', tfacet: 'ach_gu/f1', wchain: 'wc_gu', fcast: 'fc_gu', value: 'vl_gu1', meaning: 'mn_gu', negot: 'ng_gu', fresh: 'fr_gu', kexp: 'kx_gu', ex: 'ex_gu', prun: 'pr_gu', card: 'cd_gu', pbitem: 'pbi_gu', deadline: 'dl_gu', psyans: 'pa_gu', idea: 'id_gu', lprob: 'pb_lgu', practice: 'prc_gu' };
     const absent = Object.keys(want).filter(t => !M.nodes[t + ':' + want[t]]);
     const links = { prereqCase: nb('prereq:pq_gu').includes('kcase:kc_gu'), prereqTopic: nb('prereq:pq_gu').includes('topic:tp_gu'),
       facet: ['kcase:kc_gu', 'prereq:pq_gu', 'ecase:cs_gu', 'prob:pb_gu', 'tour:ach_gu'].every(k => nb('tfacet:ach_gu/f1').includes(k)),
@@ -134,7 +135,7 @@ function sourceRecordTypes() {
       pbitem: nb('pbitem:pbi_gu').includes('prob:pb_gu'), deadline: nb('deadline:dl_gu').includes('tour:ach_gu'), psyans: nb('psyans:pa_gu').includes('psyc:Gf'), idea: nb('idea:id_gu').includes('ecase:cs_gu') && nb('idea:id_gu').includes('tour:ach_gu'), value: nb('value:vl_gu1').includes('value:vl_gu2'), fcast: nb('fcast:fc_gu').includes('ssys:s_decision'),
       lprob: ['move:mv_special', 'ecase:cs_gu', 'kcase:kc_gu', 'ssys:s_problem'].every(k => nb('lprob:pb_lgu').includes(k)) && nb('fcast:fc_lgu').includes('lprob:pb_lgu') && nb('card:cd_lgu').includes('lprob:pb_lgu'),
       practice: nb('practice:prc_gu').includes('tech:5') && nb('practice:prc_gu').includes('knot:knot_gu'),
-      views: ['wchain:wc_gu', 'meaning:mn_gu', 'negot:ng_gu'].every(k => nb(k).some(x => /^view:/.test(x))) };
+      views: ['wchain:wc_gu', 'meaning:mn_gu', 'negot:ng_gu', 'fresh:fr_gu'].every(k => nb(k).some(x => /^view:/.test(x))) };
     const broken = APP.GRAPH.gaps(M).broken.map(b => b.a + '→' + b.missing);
     /* ارجاعِ شکستهٔ دادهٔ کاربر گزارش می‌شود: پیش‌نیاز به موقعیتِ پاک‌شده، وجهِ تور به گرهِ ناموجود */
     S.put({ id: 'pq_gu_bad', type: 'prereq', title: 'شکسته', items: [], kcase: 'kc_gone' });
