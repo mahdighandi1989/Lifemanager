@@ -1,6 +1,6 @@
 {
- "round": 54,
- "at": "2026-12-05",
+ "round": 55,
+ "at": "2026-12-07",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 410,
+    "ok": 415,
     "health_alarm": 0,
-    "missed": 59,
-    "mislocated": 13
+    "missed": 60,
+    "mislocated": 14
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 371,
+    "ok": 373,
     "health_alarm": 0,
-    "missed": 82,
-    "mislocated": 29
+    "missed": 84,
+    "mislocated": 32
    },
    "changed": [
     {
@@ -1384,24 +1384,42 @@
      "t": "پیش‌بینیِ چرخهٔ یازده‌سالهٔ همه‌گیریِ آنفلوانزا (۱۹۷۶)",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r55_joliot_curie_beryllium_gamma_1932",
+     "t": "ژولیو-کوری‌ها و «پرتوِ گامای ۵۰ میلیون الکترون‌ولتی» ِ بریلیم (ژانویهٔ ۱۹۳۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r55_abs_circle_chords_regions_doubling",
+     "t": "سناریوی انتزاعی: ناحیه‌های دایره و «بعدی حتماً ۳۲ است»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r55_abs_benchmark_warm_cache",
+     "t": "سناریوی انتزاعی: کتابخانهٔ فشرده‌سازیِ «سه برابر سریع‌تر»",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 410,
+    "ok": 415,
     "health_alarm": 0,
-    "missed": 59,
-    "mislocated": 13
+    "missed": 60,
+    "mislocated": 14
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 371,
+    "ok": 373,
     "health_alarm": 0,
-    "missed": 82,
-    "mislocated": 29
+    "missed": 84,
+    "mislocated": 32
    },
    "changed": [
     {
@@ -1637,6 +1655,24 @@
      "t": "پیش‌بینیِ چرخهٔ یازده‌سالهٔ همه‌گیریِ آنفلوانزا (۱۹۷۶)",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r55_joliot_curie_beryllium_gamma_1932",
+     "t": "ژولیو-کوری‌ها و «پرتوِ گامای ۵۰ میلیون الکترون‌ولتی» ِ بریلیم (ژانویهٔ ۱۹۳۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r55_abs_circle_chords_regions_doubling",
+     "t": "سناریوی انتزاعی: ناحیه‌های دایره و «بعدی حتماً ۳۲ است»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r55_abs_benchmark_warm_cache",
+     "t": "سناریوی انتزاعی: کتابخانهٔ فشرده‌سازیِ «سه برابر سریع‌تر»",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   }
@@ -1799,8 +1835,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 229,
-   "fullAfter": 229
+   "fullBefore": 232,
+   "fullAfter": 232
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1809,8 +1845,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 229,
-   "fullAfter": 229
+   "fullBefore": 232,
+   "fullAfter": 232
   },
   "p_found_scope": null
  },

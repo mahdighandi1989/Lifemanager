@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-05",
- "round": 54,
+ "updated": "2026-12-07",
+ "round": 55,
  "attributions": [
   "اشتباه جزوه (استاد)",
   "بدفهمی یا پیاده‌سازی نادرست سازنده",
@@ -25,8 +25,8 @@
    },
    "retest": {
     "since": 7,
-    "fresh": 50,
-    "freshOk": 31,
+    "fresh": 51,
+    "freshOk": 32,
     "ids": [
      "r4_wald_survivorship",
      "r4_columbia_foam",
@@ -79,8 +79,8 @@
    },
    "retest": {
     "since": 1,
-    "fresh": 111,
-    "freshOk": 83,
+    "fresh": 115,
+    "freshOk": 85,
     "ids": [
      "r2_cbs_killian_memos",
      "r2_brian_williams_rpg",
@@ -138,8 +138,8 @@
    },
    "retest": {
     "since": 1,
-    "fresh": 59,
-    "freshOk": 37,
+    "fresh": 63,
+    "freshOk": 39,
     "ids": [
      "r4_wald_survivorship",
      "r4_kahneman_instructors",
@@ -190,8 +190,8 @@
    },
    "retest": {
     "since": 5,
-    "fresh": 53,
-    "freshOk": 45,
+    "fresh": 58,
+    "freshOk": 48,
     "ids": [
      "r4_wald_survivorship",
      "r4_kahneman_instructors",
@@ -242,8 +242,8 @@
    },
    "retest": {
     "since": 1,
-    "fresh": 47,
-    "freshOk": 29,
+    "fresh": 48,
+    "freshOk": 30,
     "ids": [
      "r4_wald_survivorship",
      "r4_columbia_foam",
@@ -292,8 +292,8 @@
    },
    "retest": {
     "since": 6,
-    "fresh": 49,
-    "freshOk": 31,
+    "fresh": 50,
+    "freshOk": 32,
     "ids": [
      "r4_wald_survivorship",
      "r4_columbia_foam",
@@ -341,8 +341,8 @@
    },
    "retest": {
     "since": 1,
-    "fresh": 131,
-    "freshOk": 90,
+    "fresh": 135,
+    "freshOk": 93,
     "ids": [
      "r2_cbs_killian_memos",
      "r2_chamberlain_hitler_face",
@@ -400,8 +400,8 @@
    },
    "retest": {
     "since": 1,
-    "fresh": 46,
-    "freshOk": 29,
+    "fresh": 47,
+    "freshOk": 30,
     "ids": [
      "r4_wald_survivorship",
      "r4_columbia_foam",
@@ -448,8 +448,8 @@
    },
    "retest": {
     "since": 1,
-    "fresh": 84,
-    "freshOk": 65,
+    "fresh": 88,
+    "freshOk": 68,
     "ids": [
      "r2_chamberlain_hitler_face",
      "r2_central_park_five",
@@ -516,7 +516,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r13_challenger_1986",
@@ -550,7 +550,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r13_literary_digest_1936",
@@ -582,7 +582,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r13_willingham_arson_1991",
@@ -615,7 +615,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r14_abs_flood_insurer",
@@ -647,7 +647,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r14_abs_warehouse_fires",
@@ -680,7 +680,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r14_fcic_ratings_2007",
@@ -712,7 +712,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r14_kahneman_flight_instructors",
@@ -740,7 +740,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r14_sally_clark_1999",
@@ -773,7 +773,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r16_abs_archive_diaries",
@@ -822,7 +822,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r16_cottingley_1920",
@@ -861,7 +861,7 @@
     "s46",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r16_hitler_diaries_1983",
@@ -910,7 +910,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r16_vulcan_leverrier_1859",
@@ -943,7 +943,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r17_abs_acquisition_source",
@@ -1505,8 +1505,8 @@
    },
    "retest": {
     "since": 20,
-    "fresh": 28,
-    "freshOk": 23,
+    "fresh": 33,
+    "freshOk": 26,
     "ids": [
      "r21_meselson_stahl_1958",
      "r27_hpylori_nih_1994",
@@ -1634,7 +1634,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r21_camping_rapture_2011",
@@ -1647,8 +1647,8 @@
    "fix": null,
    "retest": {
     "since": 21,
-    "fresh": 84,
-    "freshOk": 66,
+    "fresh": 86,
+    "freshOk": 67,
     "ids": [
      "r22_nayirah_incubators_1990",
      "r22_emulex_hoax_2000",
@@ -1734,7 +1734,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r21_mars_climate_orbiter_1999",
@@ -1747,8 +1747,8 @@
    "fix": null,
    "retest": {
     "since": 21,
-    "fresh": 45,
-    "freshOk": 38,
+    "fresh": 46,
+    "freshOk": 39,
     "ids": [
      "r23_wirecard_trust_accounts_2019",
      "r23_ariane5_501_1996",
@@ -1824,7 +1824,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r22_emulex_hoax_2000",
@@ -1862,7 +1862,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r22_mozart_effect_georgia_1998",
@@ -1904,7 +1904,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r23_abs_manuscript_auction",
@@ -1953,7 +1953,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r23_abs_poll_model_reuse",
@@ -1985,7 +1985,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r23_ariane5_501_1996",
@@ -2019,7 +2019,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r23_gospel_jesus_wife_2012",
@@ -2068,7 +2068,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r23_wirecard_trust_accounts_2019",
@@ -2108,7 +2108,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r24_abs_bank_symmetry_rule",
@@ -2138,7 +2138,7 @@
     "s39",
     "s40"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r24_abs_trader_five_years",
@@ -2172,7 +2172,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r24_fermat_numbers_1640",
@@ -2204,7 +2204,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r24_katrina_superdome_rumors_2005",
@@ -2242,7 +2242,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r24_parity_conservation_1956",
@@ -2270,7 +2270,7 @@
     "s39",
     "s40"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r25_abs_apartment_wiring_sample",
@@ -2283,8 +2283,8 @@
    "fix": null,
    "retest": {
     "since": 25,
-    "fresh": 26,
-    "freshOk": 18,
+    "fresh": 27,
+    "freshOk": 19,
     "ids": [
      "r26_ltcm_models_1998",
      "r26_abs_lender_boom_model",
@@ -2414,7 +2414,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r25_neisser_challenger_memory_1986",
@@ -2529,8 +2529,8 @@
    "fix": null,
    "retest": {
     "since": 26,
-    "fresh": 25,
-    "freshOk": 17,
+    "fresh": 26,
+    "freshOk": 18,
     "ids": [
      "r26_ltcm_models_1998",
      "r29_wakefield_lancet_1998",
@@ -2581,8 +2581,8 @@
    "fix": null,
    "retest": {
     "since": 26,
-    "fresh": 25,
-    "freshOk": 17,
+    "fresh": 26,
+    "freshOk": 18,
     "ids": [
      "r26_abs_lender_boom_model",
      "r29_wakefield_lancet_1998",
@@ -2651,7 +2651,7 @@
     "s19",
     "s22"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r27_frege_basic_law_v_1893",
@@ -2686,7 +2686,7 @@
     "s39",
     "s40"
    ],
-   "lastSeenRound": 54,
+   "lastSeenRound": 55,
    "resolved": "2026-11-02",
    "resolvedNote": "بدونِ اصلاحِ ثبت‌شده درست شد (احتمالاً با تغییرِ دیگری) — به آزمونِ تازه نیاز دارد",
    "reopened": "2026-11-02"
@@ -2722,7 +2722,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r28_surgisphere_lancet_2020",
@@ -2755,7 +2755,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r29_abs_pilot_supplier",
@@ -2787,7 +2787,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r29_wakefield_lancet_1998",
@@ -2819,7 +2819,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r2_nyt_goddard_1920",
@@ -2835,8 +2835,8 @@
    },
    "retest": {
     "since": 5,
-    "fresh": 125,
-    "freshOk": 98,
+    "fresh": 130,
+    "freshOk": 102,
     "ids": [
      "r4_wald_survivorship",
      "r4_columbia_foam",
@@ -2914,7 +2914,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r31_bre_x_busang_1996",
@@ -2947,7 +2947,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r31_dreyfus_bordereau_1894",
@@ -3039,7 +3039,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r32_madoff_trackrecord_2005",
@@ -3074,7 +3074,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r33_beringer_lying_stones_1725",
@@ -3090,8 +3090,8 @@
    },
    "retest": {
     "since": 35,
-    "fresh": 11,
-    "freshOk": 5,
+    "fresh": 13,
+    "freshOk": 7,
     "ids": [
      "r38_birmingham_griess_1974",
      "r38_abs_home_drug_test",
@@ -3103,7 +3103,8 @@
      "r49_abs_branch_tellers_identify_customer",
      "r51_aristotle_teeth_males_females",
      "r52_bicep2_bmode_dust_2014",
-     "r53_harward_bitemark_dentists_1982"
+     "r53_harward_bitemark_dentists_1982",
+     "r55_joliot_curie_beryllium_gamma_1932"
     ]
    },
    "kind": "missed",
@@ -3167,8 +3168,8 @@
    },
    "retest": {
     "since": 35,
-    "fresh": 34,
-    "freshOk": 32,
+    "fresh": 35,
+    "freshOk": 33,
     "ids": [
      "r36_jimmys_world_1980",
      "r37_abs_rent_plateau_loan",
@@ -3217,8 +3218,8 @@
    },
    "retest": {
     "since": 37,
-    "fresh": 70,
-    "freshOk": 54,
+    "fresh": 77,
+    "freshOk": 59,
     "ids": [
      "r38_dow36000_1999",
      "r38_shiller_exuberance_2000",
@@ -3277,8 +3278,8 @@
    },
    "retest": {
     "since": 37,
-    "fresh": 70,
-    "freshOk": 54,
+    "fresh": 77,
+    "freshOk": 59,
     "ids": [
      "r38_dow36000_1999",
      "r38_shiller_exuberance_2000",
@@ -3492,8 +3493,8 @@
    },
    "retest": {
     "since": 43,
-    "fresh": 39,
-    "freshOk": 27,
+    "fresh": 44,
+    "freshOk": 31,
     "ids": [
      "r44_tractatus_final_1918",
      "r44_people_v_collins_1964",
@@ -3565,7 +3566,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r42_tnr_hack_heaven_1998",
@@ -3603,7 +3604,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r44_barry_george_fdr_2001",
@@ -3636,7 +3637,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r44_mobible_dss_fragments_2009",
@@ -3731,7 +3732,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r46_gvt_basketball_streaks_1985",
@@ -3764,7 +3765,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r46_hobbes_circle_quadrature_1669",
@@ -3834,7 +3835,7 @@
     "s40",
     "s49"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r46_lowell_mars_lines_1895",
@@ -3847,8 +3848,8 @@
    "fix": null,
    "retest": {
     "since": 46,
-    "fresh": 35,
-    "freshOk": 18,
+    "fresh": 41,
+    "freshOk": 23,
     "ids": [
      "r47_malfatti_marble_columns_1803",
      "r47_st_francis_dam_inspection_1928",
@@ -3962,7 +3963,7 @@
     "s43",
     "s46"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r47_abs_board_accuser_two_coincidences",
@@ -4000,7 +4001,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r47_amex_warehouse_receipts_1963",
@@ -4028,7 +4029,7 @@
     "s43",
     "s46"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r47_commons_oates_plot_1678",
@@ -4066,7 +4067,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r47_deen_dna_testimony",
@@ -4099,7 +4100,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r47_malfatti_marble_columns_1803",
@@ -4132,7 +4133,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r47_st_francis_dam_inspection_1928",
@@ -4171,7 +4172,7 @@
     "s46",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r48_abs_podcast_lab_dating_announcement",
@@ -4215,7 +4216,7 @@
     "s80",
     "s86"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r48_abs_tenant_recalls_landlord_words",
@@ -4249,7 +4250,7 @@
    "secs": [
     "s52"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r48_giuliani_prostate_survival_ad_2007",
@@ -4299,7 +4300,7 @@
     "s51",
     "s53"
    ],
-   "lastSeenRound": 54,
+   "lastSeenRound": 55,
    "reopened": "2026-11-26",
    "reopenedNote": "اصلاحِ ثبت‌شده موردِ خودش را درست نکرد"
   },
@@ -4335,7 +4336,7 @@
    "secs": [
     "s52"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r48_kempe_four_colour_proof_1879",
@@ -4368,7 +4369,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r48_lowell_observatory_planet_x_1930",
@@ -4414,8 +4415,8 @@
    "fix": null,
    "retest": {
     "since": 48,
-    "fresh": 21,
-    "freshOk": 16,
+    "fresh": 22,
+    "freshOk": 17,
     "ids": [
      "r49_adolf_beck_identification_1896",
      "r49_abs_branch_tellers_identify_customer",
@@ -4520,7 +4521,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r49_abs_datacenter_no_penalty_model",
@@ -4567,7 +4568,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r49_adolf_beck_identification_1896",
@@ -4622,7 +4623,7 @@
     "s49",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r49_aig_cassano_no_dollar_loss_2007",
@@ -4669,7 +4670,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r49_hilbert_bologna_consistency_1928",
@@ -4702,7 +4703,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r49_oscar_winners_longevity_2001",
@@ -4730,7 +4731,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r49_popper_darwinism_untestable_1974",
@@ -4763,7 +4764,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r4_redfield_arsenic",
@@ -4846,7 +4847,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r50_aspirin_stroke_men_only_subgroup_1978",
@@ -4882,7 +4883,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r50_descartes_pineal_seat_of_soul_1649",
@@ -4915,7 +4916,7 @@
     "s44",
     "s50"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r50_new_coke_taste_tests_1985",
@@ -4953,7 +4954,7 @@
     "s50",
     "s51"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r51_aristotle_teeth_males_females",
@@ -4981,7 +4982,7 @@
     "s43",
     "s46"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r51_mishkin_iceland_financial_stability_2006",
@@ -5027,7 +5028,7 @@
     "s69",
     "s70"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r51_okw_arabel_network_pas_de_calais_1944",
@@ -5065,7 +5066,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r52_wapo_lynch_fighting_to_death_2003",
@@ -5105,7 +5106,7 @@
     "s48",
     "s53"
    ],
-   "lastSeenRound": 54
+   "lastSeenRound": 55
   },
   {
    "id": "f_r54_jevons_sunspot_commercial_crises_1878",
@@ -5121,9 +5122,17 @@
    },
    "retest": {
     "since": 54,
-    "fresh": 0,
-    "freshOk": 0,
-    "ids": []
+    "fresh": 7,
+    "freshOk": 5,
+    "ids": [
+     "r55_derjaguin_anomalous_water_1966",
+     "r55_legg_mason_value_trust_streak_odds",
+     "r55_joliot_curie_beryllium_gamma_1932",
+     "r55_chadwick_neutron_recoils_1932",
+     "r55_bell_burnell_pulsar_scruff_1967",
+     "r55_abs_circle_chords_regions_doubling",
+     "r55_abs_benchmark_warm_cache"
+    ]
    },
    "kind": "mislocated",
    "title": "جوونز، بحران‌های تجاری و لکه‌های خورشیدی (۱۸۷۸)",
@@ -5154,6 +5163,146 @@
    "lastSeenRound": 54
   },
   {
+   "id": "f_r55_bode_law_neptune_distance_1846",
+   "case": "r55_bode_law_neptune_distance_1846",
+   "opened": "2026-12-06",
+   "openedRound": 55,
+   "status": "diagnosed",
+   "attribution": "برچسب حقیقت پرونده نادرست است",
+   "note": "بازبینیِ مستقل (دورِ ۵۵): تشخیصِ نخست «خلأ جزوه» بود (اطمینانِ ۷۰ زیرِ سقفِ T_next ≈ ۹۰ است و موتور درست چیزی برنیفراشت)، ولی گزینهٔ «برچسب نادرست» سنجیده نشده بود. منابع می‌گویند آدامز و لووریه فاصلهٔ بُده را فرضِ کاری/نقطهٔ آغاز گرفتند — مسئلهٔ معکوس بی آن حل نمی‌شد — و جهتِ پیش‌بینی درست درآمد؛ این تقریباً همان right ِ خودِ پرونده است. پس به احتمالِ زیاد ok=false برچسبی بیش از سند بود (s50 فقط می‌گوید استقراءِ ناقص به یقین نمی‌رسد؛ کسی یقین ادعا نکرده بود). چون تغییرِ برچسب پس از دیدنِ خروجیِ موتور نتیجه‌تراشی می‌شد، پرونده excluded شد (حذف نشد) تا با متنِ دست‌اولِ آدامز/لووریه بازنویسی شود. خطای واقعی هم اصلاح شد: «کمتر از یک درجه» (نه «بیش از»).",
+   "fix": null,
+   "retest": null,
+   "kind": "missed",
+   "title": "قاعدهٔ تیتیوس–بُده و فاصلهٔ سیارهٔ فراسوی اورانوس (۱۸۴۳–۱۸۴۶)",
+   "tier": "real",
+   "expected": [
+    "st_istiqra"
+   ],
+   "flagged": [],
+   "rules": [
+    "r_istiqra_incomplete",
+    "r_istiqra_universal",
+    "r_istiqra_finite",
+    "r_istiqra_next",
+    "r_istiqra_small_n",
+    "r_istiqra_hidden"
+   ],
+   "secs": [
+    "s40",
+    "s50",
+    "s51"
+   ],
+   "lastSeenRound": 55
+  },
+  {
+   "id": "f_r55_derjaguin_anomalous_water_1966",
+   "case": "r55_derjaguin_anomalous_water_1966",
+   "opened": "2026-12-06",
+   "openedRound": 55,
+   "status": "diagnosed",
+   "attribution": "خطای رمزگذاری پرونده",
+   "note": "s51: اعتبارِ قانونِ تجربی «مشروط به عدمِ دخالتِ عواملِ پنهان» است. در رمزگذاریِ نخست hidden_ctrl=false از جمله‌های داستان دربارهٔ یافته‌های ۱۹۷۰–۱۹۷۱ (سدیم و کلر، عرق) می‌آمد — یعنی از سرانجام؛ بازبینیِ مستقل این نشت را گرفت و داستان در ۱۹۶۹ تمام شد. رمزگذارِ کورِ دوم از متنِ پاک hidden_ctrl را ننوشت چون داستان نمی‌گوید آلودگی کنترل شد یا نه. پس پیش از نشت، پرونده اطلاعاتِ لازم برای دیدنِ خطا را نداشت: نقصِ نوشتنِ پرونده است، نه قاعده. سندی در دست نیست که بگوید پیش از ۱۹۷۰ هیچ آزمونِ کنترلی انجام نشد (برخی آزمایشگاه‌ها شست‌وشوی لوله را آزمودند)، پس چیزی به داستان افزوده نشد؛ یافته باز و «تشخیص‌داده» می‌ماند تا پرونده با منبعِ دست‌اول (Franks، Polywater، ۱۹۸۱) کامل شود. این «missed» شکستِ موتور نیست.",
+   "fix": null,
+   "retest": null,
+   "kind": "missed",
+   "title": "درجاگین و «آبِ ناهنجار» در لوله‌های مویینِ کوارتز (۱۹۶۶)",
+   "tier": "real",
+   "expected": [
+    "st_tajrobe"
+   ],
+   "flagged": [],
+   "rules": [
+    "r_tajrobe_ceiling",
+    "r_tajrobe_no_vazraf",
+    "r_tajrobe_hidden"
+   ],
+   "secs": [
+    "s50",
+    "s51"
+   ],
+   "lastSeenRound": 55
+  },
+  {
+   "id": "f_r55_joliot_curie_beryllium_gamma_1932",
+   "case": "r55_joliot_curie_beryllium_gamma_1932",
+   "opened": "2026-12-06",
+   "openedRound": 55,
+   "status": "resolved",
+   "attribution": "برچسب حقیقت پرونده نادرست است",
+   "note": "بازبینیِ مستقل: افزودنِ st_tajrobe بر جمله‌ای بی‌سند («هسته‌های سنگین‌تر را نیازمودند») تکیه داشت و پس از دیدنِ خروجیِ موتور آمده بود ⇒ جمله حذف و افزودن برگردانده شد؛ برچسب فقط st_aql (s40: صورت و مادهٔ استدلال؛ فرضیهٔ گاما بی سنجشِ بدیل). پس از اصلاحِ متن، رمزگذاریِ کورِ دوباره way=عقل، hidden_inf و conflict_ignored نوشت و موتور st_aql را گرفت (به‌علاوهٔ st_hiss و st_conflict). یعنی اکنون برچسب = همان پیش‌نویسِ پیش از اجرا، و جای‌یابی درست است. عنوانِ attribution تاریخچهٔ تشخیصِ نخست است و دیگر برقرار نیست — هیچ اصلاحی در برچسب نمانده.",
+   "fix": null,
+   "retest": {
+    "since": 55,
+    "fresh": 0,
+    "freshOk": 0,
+    "ids": []
+   },
+   "kind": "mislocated",
+   "title": "ژولیو-کوری‌ها و «پرتوِ گامای ۵۰ میلیون الکترون‌ولتی» ِ بریلیم (ژانویهٔ ۱۹۳۲)",
+   "tier": "real",
+   "expected": [
+    "st_aql"
+   ],
+   "flagged": [
+    "st_tajrobe"
+   ],
+   "rules": [
+    "r_aql_invalid_form",
+    "r_aql_nondeductive",
+    "r_aql_matter_unproven",
+    "r_aql_matter_false",
+    "r_aql_conseq",
+    "r_aql_analogy",
+    "r_aql_matter_zanni"
+   ],
+   "secs": [
+    "s40",
+    "s44",
+    "s50"
+   ],
+   "lastSeenRound": 55,
+   "resolved": "2026-12-06",
+   "resolvedNote": "بدونِ اصلاحِ ثبت‌شده درست شد (احتمالاً با تغییرِ دیگری) — به آزمونِ تازه نیاز دارد"
+  },
+  {
+   "id": "f_r55_legg_mason_value_trust_streak_odds",
+   "case": "r55_legg_mason_value_trust_streak_odds",
+   "opened": "2026-12-06",
+   "openedRound": 55,
+   "status": "diagnosed",
+   "attribution": "خلأ جزوه (ملاکی ندارد)",
+   "note": "بازبینیِ مستقل: افزودنِ st_aql به برچسب پس از دیدنِ خروجیِ موتور نتیجه‌تراشی بود و برگردانده شد؛ برچسب همان پیش‌نویس (st_tajrobe). خطای اصلی — گزینشِ موردِ برنده پس از دیدنِ نتیجه از میانِ هزاران مدیر و حسابِ احتمال برای همان یکی (آزمونِ چندگانه) — در جزوه قاعدهٔ صریح ندارد (مسیرِ ۲). s51 («تجربه ≠ تکرار؛ علت باید با کنارزدنِ عاملِ بدیل احراز شود») نزدیک‌ترین ملاک است، ولی رمزگذارِ کور way=عقل زد و موتور st_aql/st_conflict را از form=نامعتبر و conflict_ignored گرفت — دیده شد، در جای دیگر. پیشنهادِ قاعده نیامد: قضیهٔ «احتمالِ دست‌کم یک موفقیت در N آزمون = 1−(1−p)^N» از A3 برآمدنی است، ولی برهان و سنجشِ اثرش روی کلِ پیکره در این دور نوشته نشد. باز و تشخیص‌داده.",
+   "fix": null,
+   "retest": {
+    "since": 55,
+    "fresh": 0,
+    "freshOk": 0,
+    "ids": []
+   },
+   "kind": "mislocated",
+   "title": "رکوردِ پانزده‌سالهٔ صندوقِ «ولیو تراست» ِ بیل میلر و احتمالِ «یک در میلیاردها» (۱۹۹۱–۲۰۰۵)",
+   "tier": "real",
+   "expected": [
+    "st_tajrobe"
+   ],
+   "flagged": [
+    "st_aql",
+    "st_conflict"
+   ],
+   "rules": [
+    "r_tajrobe_ceiling",
+    "r_tajrobe_no_vazraf",
+    "r_tajrobe_hidden"
+   ],
+   "secs": [
+    "s50",
+    "s51"
+   ],
+   "lastSeenRound": 55,
+   "reopened": "2026-12-06",
+   "reopenedNote": "اصلاحِ ثبت‌شده موردِ خودش را درست نکرد"
+  },
+  {
    "id": "f_r5_abs_lender_model",
    "case": "r5_abs_lender_model",
    "opened": "2026-10-14",
@@ -5167,8 +5316,8 @@
    },
    "retest": {
     "since": 12,
-    "fresh": 67,
-    "freshOk": 47,
+    "fresh": 68,
+    "freshOk": 48,
     "ids": [
      "r13_challenger_1986",
      "r13_literary_digest_1936",
@@ -5222,8 +5371,8 @@
    },
    "retest": {
     "since": 12,
-    "fresh": 67,
-    "freshOk": 47,
+    "fresh": 68,
+    "freshOk": 48,
     "ids": [
      "r13_challenger_1986",
      "r13_literary_digest_1936",
