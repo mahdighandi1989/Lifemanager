@@ -1,5 +1,5 @@
 {
- "round": 55,
+ "round": 56,
  "at": "2026-12-07",
  "classes": {
   "B": 25,
@@ -1136,18 +1136,18 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 415,
+    "ok": 422,
     "health_alarm": 0,
-    "missed": 60,
+    "missed": 62,
     "mislocated": 14
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 373,
+    "ok": 379,
     "health_alarm": 0,
-    "missed": 84,
+    "missed": 87,
     "mislocated": 32
    },
    "changed": [
@@ -1402,23 +1402,29 @@
      "t": "سناریوی انتزاعی: کتابخانهٔ فشرده‌سازیِ «سه برابر سریع‌تر»",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r56_ganesha_milk_statues_1995",
+     "t": "تندیس‌های گنشا و قاشق‌های شیر (سپتامبرِ ۱۹۹۵)",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 415,
+    "ok": 422,
     "health_alarm": 0,
-    "missed": 60,
+    "missed": 62,
     "mislocated": 14
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 373,
+    "ok": 379,
     "health_alarm": 0,
-    "missed": 84,
+    "missed": 87,
     "mislocated": 32
    },
    "changed": [
@@ -1673,6 +1679,12 @@
      "t": "سناریوی انتزاعی: کتابخانهٔ فشرده‌سازیِ «سه برابر سریع‌تر»",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r56_ganesha_milk_statues_1995",
+     "t": "تندیس‌های گنشا و قاشق‌های شیر (سپتامبرِ ۱۹۹۵)",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   }
@@ -1835,8 +1847,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 232,
-   "fullAfter": 232
+   "fullBefore": 237,
+   "fullAfter": 237
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1845,8 +1857,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 232,
-   "fullAfter": 232
+   "fullBefore": 237,
+   "fullAfter": 237
   },
   "p_found_scope": null
  },
