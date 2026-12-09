@@ -42,3 +42,6 @@ python3 -c "from playwright.sync_api import sync_playwright as s; p=s().start();
 
 ## 🔗 References
 - `docs/supervisor/PROMPT.md` بندِ ۰ (نسخهٔ ۱۲)، `docs/supervisor/RUNLOG.md` ۱۱-۱۸ تا ۱۲-۰۲، `scripts/supervisor/page_map.py`.
+
+## Update 2026-12-09
+- **«ساخته‌شده» را با خودِ فایل‌های ارجاع‌شده بسنج، نه با یک نشانه.** `frontend/dist/index.html` در گیت است ولی بسته‌های هش‌دارش (`dist/assets/`) gitignored‌اند؛ روی کانتینرِ تازه نشانه («index.html هست») برقرار بود و `page_map.py` ساخت را رد کرد ⇒ هر ۵۵ صفحه خالی رندر شد، «به جای دیگری رفت» ثبت شد و اسکریپت با کدِ ۰ تمام شد. حالا `_dist_ready()` همهٔ `/assets/…` ِ ارجاع‌شده را می‌سنجد. درسِ عام: پیش‌شرطِ اندازه‌گیری را با همان چیزی بسنج که اندازه‌گیری مصرف می‌کند؛ و «۰ اندازه‌گیری» را هرگز در فایلِ مبنا ننویس (فایل کامیت نشد).

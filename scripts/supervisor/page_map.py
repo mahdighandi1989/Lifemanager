@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
@@ -92,8 +93,21 @@ def _free_port() -> int:
     return port
 
 
+def _dist_ready(dist: Path | None = None) -> bool:
+    """dist/index.html is tracked in git but its hashed bundles are not (frontend/dist/ is
+    gitignored), so on a fresh clone index.html exists while every page renders blank and
+    the crawl reports all pages «went elsewhere» with exit 0 (run 2026-12-09). Ready means
+    index.html AND every /assets/ file it references exist."""
+    dist = dist or ROOT / "frontend" / "dist"
+    idx = dist / "index.html"
+    if not idx.exists():
+        return False
+    refs = re.findall(r'(?:src|href)="/(assets/[^"]+)"', idx.read_text(encoding="utf-8", errors="replace"))
+    return all((dist / r).exists() for r in refs)
+
+
 def _start_local() -> tuple[subprocess.Popen, str, str]:
-    if not (ROOT / "frontend" / "dist" / "index.html").exists():
+    if not _dist_ready():
         subprocess.run(["npm", "run", "build"], cwd=ROOT / "frontend", check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     port = _free_port()

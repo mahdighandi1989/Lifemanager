@@ -313,6 +313,110 @@
     return root;
   };
 
+  /* ---------- 🌳 درختِ تصمیم (کمبودِ dc_expected_utility، ناظرِ عمومی ۲۰۲۶-۱۲-۰۹) ----------
+     سه پرسشِ کلیدیِ حوزه سه خروجیِ حساب‌اند: «جمعِ احتمال‌ها یک می‌شود؟»، «گزینه‌ای هست که در هر حالت از دیگری بدتر نباشد؟»، «ارزش دارد پیش از تصمیم
+     اطلاعات جمع کنم؟». جدولِ گزینه × حالت: حالت‌ها ناسازگار و فراگیرند و احتمالشان برای همهٔ گزینه‌ها یکی است (احتمالِ حالتِ جهان به انتخابِ تو بسته
+     نیست؛ اگر هست، حالت‌ها را جدا تعریف کن). سه قضیهٔ حوزه (A1–A3 + تعریف): (۱) Σp = ۱۰۰٪ وگرنه درخت ناسازگار است و EU گزارش نمی‌شود؛
+     (۲) چیرگی (در هر حالت ≥ و دست‌کم در یکی >) با هر توزیعی EU کمتر نمی‌دهد ⇒ بی احتمال هم گفته می‌شود؛ (۳) ارزشِ اطلاعاتِ کامل
+     EVPI = Σ pᵢ·maxₒ uₒᵢ − maxₒ EU ≥ ۰ — سقفِ آنچه دانستنِ حالت پیش از انتخاب می‌ارزد. گزارهٔ outside («EU تنها معیارِ عقلانی است») ادعا نمی‌شود:
+     کنارِ EU بدترین پیامدِ هر گزینه هم نشان داده می‌شود و گرایشِ دور از بیشینهٔ EU فقط با عدد گفته می‌شود، نه «خطا». بی آستانهٔ قراردادی. */
+  A.dtreeCalc = function (c) {
+    var st = (c.states || []).map(function (s, i) { return { i: i, t: (s.t || "").trim(), p: n0(s.p) }; }).filter(function (s) { return s.t; });
+    var out = { states: st, opts: [], sum: null, probOk: false, dom: [], warn: [], best: [] };
+    var ps = st.map(function (s) { return s.p; });
+    if (st.length && ps.every(function (p) { return p != null; })) { out.sum = ps.reduce(function (a, b) { return a + b; }, 0); out.probOk = ps.every(function (p) { return p >= 0; }) && Math.abs(out.sum - 100) < 1e-9; }
+    (c.opts || []).forEach(function (o, i) {
+      if (!(o.t || "").trim()) return;
+      var u = st.map(function (s) { return n0((o.u || {})[s.i]); });
+      var full = u.length > 0 && u.every(function (x) { return x != null; });
+      var r = { i: i, t: o.t.trim(), u: u, full: full, min: full ? Math.min.apply(null, u) : null };
+      if (full && out.probOk) r.eu = Math.round(u.reduce(function (a, x, k) { return a + x * st[k].p / 100; }, 0) * 1e9) / 1e9;
+      out.opts.push(r);
+    });
+    var full = out.opts.filter(function (o) { return o.full; });
+    full.forEach(function (a) { full.forEach(function (b) {
+      if (a === b) return;
+      var ge = a.u.every(function (x, k) { return x >= b.u[k]; }), gt = a.u.some(function (x, k) { return x > b.u[k]; });
+      if (ge && gt) out.dom.push({ by: a.i, of: b.i, byT: a.t, ofT: b.t });
+    }); });
+    if (out.sum != null && !out.probOk) out.warn.push(ps.some(function (p) { return p < 0; }) ? "احتمالِ منفی معنا ندارد (A2)." : "جمعِ احتمالِ حالت‌ها " + fa(out.sum) + "٪ است نه ۱۰۰٪ — حالتی جا افتاده یا دوبار شمرده شده (قضیه). تا درست نشود ارزشِ مورد انتظار حساب نمی‌شود.");
+    var withEU = full.filter(function (o) { return o.eu != null; });
+    if (withEU.length) {
+      out.max = Math.max.apply(null, withEU.map(function (o) { return o.eu; }));
+      out.best = withEU.filter(function (o) { return o.eu === out.max; }).map(function (o) { return o.i; });
+      if (withEU.length === full.length && full.length >= 2) out.evpi = Math.round((st.reduce(function (a, s, k) { return a + s.p / 100 * Math.max.apply(null, full.map(function (o) { return o.u[k]; })); }, 0) - out.max) * 1e9) / 1e9;
+    }
+    var ln = c.lean === "" || c.lean == null ? null : out.opts.filter(function (o) { return String(o.i) === String(c.lean); })[0];
+    if (ln) {
+      var d = out.dom.filter(function (x) { return x.of === ln.i; })[0];
+      if (d) out.warn.push("گرایشِ فعلی‌ات «" + ln.t + "» زیرِ چیرگیِ «" + d.byT + "» است: در هیچ حالتی بهتر نیست و دست‌کم در یکی بدتر است — با هر احتمالی (قضیه). اگر چیزی در جدول نیامده، حالت یا پیامدش را بیفزا.");
+      else if (ln.eu != null && out.best.length && ln.eu < out.max) { out.leanGap = out.max - ln.eu; out.warn.push("گرایشِ فعلی‌ات «" + ln.t + "» در مطلوبیتِ مورد انتظار " + fa(Math.round(out.leanGap * 1e6) / 1e6) + " واحد زیرِ بیشینه است. این به‌تنهایی خطا نیست (EU تنها معیار نیست — بدترین پیامد را هم ببین)، ولی اگر دلیلش اطمینان از پیامدِ قطعی است، همان را در مطلوبیت‌ها بیاور."); }
+    }
+    return out;
+  };
+  A.V.dtree = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "🌳 درختِ تصمیم: گزینه × حالت", "هر گزینه در هر حالتِ جهان چه پیامدی دارد؟ با احتمالِ حالت‌ها ارزشِ مورد انتظار، با مقایسهٔ حالت‌به‌حالت چیرگی، و با «اگر از پیش می‌دانستم» ارزشِ اطلاعات — هر سه قضیه، نه پند."));
+    var c = arg && S.get(arg);
+    if (!c) {
+      var list = S.all("dtree").sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "dtT", placeholder: "مثلاً «پذیرفتنِ پیشنهادِ کارِ تازه»، «خریدِ خانه امسال یا سالِ بعد»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "تصمیمِ تازه"), h("label", { for: "dtT" }, "دربارهٔ چه؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس تصمیم دربارهٔ چیست.", "bad"); return; }
+          var x = S.put({ id: A.uid("dt"), type: "dtree", title: t.value.trim(), states: [{ t: "", p: "" }, { t: "", p: "" }], opts: [{ t: "", u: {} }, { t: "", u: {} }] });
+          A.go("dtree", x.id);
+        } }, "ساختنِ جدول")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "جدول‌های تو (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.dtreeCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("dtree", x.id); } }, x.title), h("span", { class: "small muted" }, (k.best.length ? " — بیشینهٔ مطلوبیتِ مورد انتظار: " + k.best.map(function (i) { return "«" + x.opts[i].t + "»"; }).join("، ") : "") + (x.chose ? " · برگزیدی: " + x.chose : ""))); })) : h("p", { class: "small muted" }, "هنوز جدولی نساخته‌ای.")));
+      return root;
+    }
+    c.states = c.states || []; c.opts = c.opts || [];
+    function save() { S.put(c); A.render(); }
+    function inp(o, key, label, ph, w) { return h("input", { type: "text", "aria-label": label, placeholder: ph, value: o[key] == null ? "" : o[key], style: w ? { width: w } : null, onchange: function (e) { o[key] = e.target.value; save(); } }); }
+    var k = A.dtreeCalc(c);
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) حالت‌های جهان"),
+      h("p", { class: "small muted" }, "چیزهایی که دستِ تو نیست و یکی‌شان رخ می‌دهد (ناسازگار و فراگیر)، هر کدام با احتمالِ درصدی. جمع باید ۱۰۰ شود."),
+      h("div", { class: "col gap" }, c.states.map(function (s, i) {
+        return h("div", { class: "row gap wrap card soft dt-state", "data-i": i }, h("b", {}, fa(i + 1) + ")"), inp(s, "t", "حالتِ " + fa(i + 1), "مثلاً «شرکت رشد می‌کند»"),
+          h("span", { class: "small" }, "احتمال (٪):"), inp(s, "p", "احتمالِ حالتِ " + fa(i + 1), "۰ تا ۱۰۰", "6em"));
+      })),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { c.states.push({ t: "", p: "" }); save(); } }, "+ حالتِ دیگر"),
+        c.states.length > 1 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.states.pop(); save(); } }, "برداشتنِ آخری") : null),
+      h("p", { class: "dt-sum" + (k.sum != null && !k.probOk ? " warnline" : "") }, "جمعِ احتمال‌ها: ", h("b", {}, k.sum == null ? "—" : fa(k.sum) + "٪"), k.probOk ? " ✓" : "")));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) گزینه‌ها و پیامد در هر حالت"),
+      h("p", { class: "small muted" }, "برای هر گزینه، پیامدِ آن در هر حالت را با یک عدد (یک واحدِ مشترک: میلیون تومان، یا نمرهٔ مطلوبیت از دیدِ خودت) بنویس."),
+      h("div", { class: "col gap" }, c.opts.map(function (o, i) {
+        o.u = o.u || {};
+        var mine = k.opts.filter(function (z) { return z.i === i; })[0], isBest = k.best.indexOf(i) >= 0 && k.opts.length >= 2, isDom = k.dom.some(function (d) { return d.of === i; });
+        return h("div", { class: "row gap wrap card soft dt-opt" + (isBest ? " dt-best" : "") + (isDom ? " dt-dominated" : ""), "data-i": i, style: isBest ? { outline: "2px solid var(--ok, #2e7d32)" } : null },
+          h("b", {}, fa(i + 1) + ")"), inp(o, "t", "گزینهٔ " + fa(i + 1), "نامِ گزینه"),
+          c.states.map(function (s, j) { return (s.t || "").trim() ? h("span", { class: "row gap" }, h("span", { class: "small" }, "اگر «" + s.t.trim() + "»:"), inp(o.u, j, "پیامدِ گزینهٔ " + fa(i + 1) + " در حالتِ " + fa(j + 1), "عدد", "6em")) : null; }),
+          mine && mine.eu != null ? h("span", { class: "small" }, "مطلوبیتِ مورد انتظار: ", h("b", {}, fa(mine.eu))) : null,
+          mine && mine.min != null ? h("span", { class: "small muted" }, " · بدترین: " + fa(mine.min)) : null,
+          isDom ? h("span", { class: "small warnline" }, " · زیرِ چیرگی") : null);
+      })),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { c.opts.push({ t: "", u: {} }); save(); } }, "+ گزینهٔ دیگر"),
+        c.opts.length > 2 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.opts.pop(); save(); } }, "برداشتنِ آخری") : null)));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۳) گرایشِ فعلی"), h("div", { class: "col" }, h("label", { for: "dt_lean" }, "پیش از دیدنِ حساب، به کدام گرایش داری؟"),
+      h("select", { id: "dt_lean", onchange: function (e) { c.lean = e.target.value; save(); } }, [h("option", { value: "" }, "— هنوز —")].concat(c.opts.map(function (o, i) { return (o.t || "").trim() ? h("option", { value: String(i), selected: String(c.lean) === String(i) ? true : null }, o.t) : null; }))))));
+    var lines = [];
+    k.dom.forEach(function (d) { lines.push(h("p", { class: "dt-domline" }, "«" + d.byT + "» بر «" + d.ofT + "» چیره است: در هیچ حالتی بدتر نیست و دست‌کم در یکی بهتر است — با هر احتمالی کنار گذاشتنِ «" + d.ofT + "» چیزی کم نمی‌کند.")); });
+    if (k.best.length && k.opts.length >= 2) lines.push(h("p", { class: "dt-bestline" }, "بیشینهٔ مطلوبیتِ مورد انتظار: ", h("b", {}, k.best.map(function (i) { return "«" + c.opts[i].t + "»"; }).join(" و ")), " (" + fa(k.max) + ")"));
+    else if (!k.dom.length) lines.push(h("p", { class: "small muted" }, "حالت‌ها با احتمالِ جمعاً ۱۰۰ و دست‌کم دو گزینه با همهٔ پیامدها را بنویس تا حساب شود."));
+    if (k.evpi != null) lines.push(h("p", { class: "dt-evpi" }, "ارزشِ اطلاعاتِ کامل: ", h("b", {}, fa(k.evpi)), h("span", { class: "small muted" }, k.evpi > 0 ? " — اگر پیش از انتخاب می‌دانستی کدام حالت رخ می‌دهد، تا این اندازه بهتر می‌شدی؛ پرس‌وجو، آزمایش یا صبری که بیش از این بیرزد، نمی‌ارزد (و اطلاعاتِ ناقص کمتر از این می‌ارزد)." : " — دانستنِ حالت پیش از انتخاب چیزی را عوض نمی‌کند: یک گزینه در همهٔ حالت‌ها بهترین است؛ جمع‌کردنِ اطلاعات برای این تصمیم لازم نیست.")));
+    k.warn.forEach(function (w) { lines.push(h("p", { class: "warnline dt-warn" }, w)); });
+    root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "حسابِ جدول"), lines));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "تصمیم و بازبینی"), h("div", { class: "row gap wrap" },
+      h("div", { class: "col" }, h("label", { for: "dt_chose" }, "چه کردی؟"), h("select", { id: "dt_chose", onchange: function (e) { c.chose = e.target.value; c.choseAt = A.nowISO(); save(); } },
+        [h("option", { value: "" }, "— هنوز —")].concat(c.opts.map(function (o) { return (o.t || "").trim() ? h("option", { value: o.t, selected: c.chose === o.t ? true : null }, o.t) : null; })))),
+      h("div", { class: "col" }, h("label", { for: "dt_happened" }, "بعداً: کدام حالت رخ داد؟"), h("select", { id: "dt_happened", onchange: function (e) { c.happened = e.target.value; save(); } },
+        [h("option", { value: "" }, "— هنوز —")].concat(c.states.map(function (s) { return (s.t || "").trim() ? h("option", { value: s.t, selected: c.happened === s.t ? true : null }, s.t) : null; })))),
+      h("div", { class: "col" }, h("label", { for: "dt_lesson" }, "درس: پیامد همان بود که نوشته بودی؟"), h("input", { type: "text", id: "dt_lesson", placeholder: "یک جمله", value: c.lesson || "", onchange: function (e) { c.lesson = e.target.value; save(); } }))),
+      h("p", { class: "small muted" }, "نتیجهٔ خوب یا بد به‌تنهایی کیفیتِ این تصمیم را نشان نمی‌دهد؛ جدولِ زمانِ تصمیم همین‌جا می‌ماند تا بعداً با آن بسنجی.")));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("dtree"); } }, "← همهٔ جدول‌های تصمیم"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -334,6 +438,7 @@
   A.VIEW_META.vals = { j: "judge", what: "ارزش‌ها و معنا: ارزش با اهمیت و ساعتِ واقعیِ هفته، کشمکش‌ها با قاعدهٔ ترجیح، و وارسیِ ماهانهٔ حضور/جست‌وجوی معنا.", why: "تا ببینی آنچه مهم می‌دانی با وقتت می‌خواند و کشمکش‌ها قاعده دارند — بی داوری دربارهٔ درستیِ ارزش‌ها." };
   A.VIEW_META.negot = { j: "judge", what: "کاربرگِ مذاکره: بهترین جایگزینِ تو (BATNA)، حدِ تو و هدف، برآوردِ جایگزین و حدِ طرفِ مقابل، محدودهٔ توافقِ ممکن (هم‌پوشانیِ دو حد — قضیه)، پیشنهادِ اول و لنگر، موضوع‌های دیگر و معاملهٔ بُرد‌بُرد، و نتیجهٔ واقعی.", why: "تا پیش از مذاکره بدانی بدتر از چه چیزی را نپذیری، توافق اصلاً ممکن است یا نه، و کجا می‌شود ارزش ساخت نه فقط تقسیم کرد." };
   A.VIEW_META.fresh = { j: "judge", what: "از صفر: هزینه‌های گذشته (برنگشتنی و برگشت‌پذیر) جدا از گزینه‌ها، سود و هزینهٔ آیندهٔ هر گزینه، بهترین در حسابِ آینده، آزمونِ «اگر امروز از صفر بودی» در برابرِ گرایشِ فعلی، پیامدهای آیندهٔ دیگر، و تصمیم و بازبینی.", why: "تا خرجی که در هیچ گزینه برنمی‌گردد تصمیمِ امروزت را نکشد — بی آن‌که پیامدهای واقعیِ ادامه‌دادن نادیده بماند." };
+  A.VIEW_META.dtree = { j: "judge", what: "درختِ تصمیم: حالت‌های جهان با احتمال (جمعِ ۱۰۰٪ وارسی می‌شود)، پیامدِ هر گزینه در هر حالت، مطلوبیتِ مورد انتظار و بدترین پیامدِ هر گزینه، چیرگی (بی نیاز به احتمال)، ارزشِ اطلاعاتِ کامل، گرایشِ فعلی، و تصمیم و حالتی که رخ داد.", why: "تا گزینه‌ها را با همهٔ حالت‌هایشان یک‌جا ببینی، گزینهٔ زیرِ چیرگی را کنار بگذاری، و بدانی جمع‌کردنِ اطلاعاتِ بیشتر پیش از تصمیم تا چه اندازه می‌ارزد." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -348,6 +453,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);
