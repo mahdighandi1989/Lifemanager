@@ -9197,6 +9197,176 @@
     "staleFindings": [],
     "alarms": []
    }
+  },
+  {
+   "round": 57,
+   "at": "2026-12-09",
+   "note": "دورِ ۵۷: ۹ موردِ تازه (۵ شکست، ۲ سالم، ۲ انتزاعی)، ۸ درست، یک جای‌یابیِ ناقص (می‌سی‌سی‌پی ⇒ خلأ پیاده‌سازی، p_thiqa)؛ قلمرو a_moral_epistemology گامِ ۱؛ پس از اصلاح‌های بازبینی و نگهبانِ دروازه",
+   "corpus": {
+    "n": 507,
+    "tiers": {
+     "real": 352,
+     "booklet": 51,
+     "problem": 26,
+     "abstract": 78
+    },
+    "new": 9,
+    "files": 47
+   },
+   "books": {
+    "mesbah": {
+     "n": 507,
+     "sound": 143,
+     "healthAlarms": 0,
+     "failures": 364,
+     "detected": 302,
+     "located": 287,
+     "fullyLocated": 243,
+     "controls": {
+      "agree": 0.821,
+      "negAgree": 0.267,
+      "negOk": true,
+      "posDetect": 1,
+      "posOk": true
+     }
+    }
+   },
+   "findings": {
+    "open": 83,
+    "fixed": 22,
+    "resolved": 19,
+    "verified": 5
+   },
+   "coverage": {
+    "rulesTested": 61,
+    "rules": 80,
+    "sectionsTested": 56,
+    "sections": 72,
+    "domains": 12,
+    "untested": [
+     "r_badihi_wijdani_other",
+     "r_shohud_misrouted",
+     "r_naql_mubham_q",
+     "r_istiqra_small_n",
+     "r_yad_orig_t1",
+     "r_yad_orig_t2",
+     "r_yad_orig_t3",
+     "r_yad_orig_t4",
+     "r_yad_orig_t5",
+     "r_yad_undoc_t4",
+     "r_yad_undoc_t3",
+     "r_yad_undoc_t2",
+     "r_yad_undoc_t1",
+     "r_grade_false_zero",
+     "r_expert_pop_econ",
+     "r_expert_pop_psych",
+     "r_expert_pop_socsci",
+     "r_expert_pop_unknown",
+     "r_aql_conseq"
+    ],
+    "byDomain": {
+     "پزشکی": 45,
+     "علم": 44,
+     "ریاضی": 42,
+     "فناوری و مهندسی": 43,
+     "زندگی روزمره": 42,
+     "دین": 42,
+     "فلسفه": 38,
+     "تاریخ و سیاست": 42,
+     "مالی و بانکی": 43,
+     "بازار و معامله": 43,
+     "حقوق و قضا": 42,
+     "رسانه و خبر": 41
+    }
+   },
+   "brier": {
+    "claims": 233,
+    "ceil": 0.29731
+   },
+   "foundation": {
+    "classes": {
+     "B": 25,
+     "S": 20,
+     "O": 8,
+     "X": 0,
+     "?": 0
+    },
+    "modes": {
+     "num": {
+      "ok": 430,
+      "health_alarm": 0,
+      "missed": 62,
+      "mislocated": 15,
+      "changed": 0
+     },
+     "deg": {
+      "ok": 386,
+      "health_alarm": 0,
+      "missed": 89,
+      "mislocated": 32,
+      "changed": 45
+     },
+     "derived": {
+      "ok": 430,
+      "health_alarm": 0,
+      "missed": 62,
+      "mislocated": 15,
+      "changed": 0
+     },
+     "both": {
+      "ok": 386,
+      "health_alarm": 0,
+      "missed": 89,
+      "mislocated": 32,
+      "changed": 45
+     }
+    },
+    "baseMeasured": 3,
+    "baseTotal": 11,
+    "baseval": {
+     "p_thiqa": 99.9,
+     "p_zahir": 99.9,
+     "p_mubham_q": 99.9,
+     "p_sense_unctrl": 74.95,
+     "p_hidden_inf": 74.95,
+     "p_expert_bias": 50,
+     "p_hidden_factor": 74.95,
+     "p_expert_econ_lab": 60,
+     "p_expert_psych08": 36.4,
+     "p_expert_socsci_ns": 60.9,
+     "p_mem": 50
+    },
+    "samples": 3,
+    "conventional": 0,
+    "audit": 0,
+    "baseChanges": []
+   },
+   "territory": {
+    "areas": 108,
+    "groups": 14,
+    "byStage": [
+     44,
+     25,
+     1,
+     2,
+     35,
+     1
+    ],
+    "bookOnly": 33,
+    "score": 178,
+    "scoreBookOnly": 132,
+    "scoreEvidenced": 46,
+    "max": 540,
+    "moved": [
+     "a_moral_epistemology"
+    ]
+   },
+   "routine": {
+    "newEvents": 9,
+    "newSamples": 0,
+    "staleFindings": [],
+    "alarms": []
+   }
   }
  ]
 }

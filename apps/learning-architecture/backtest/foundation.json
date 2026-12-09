@@ -1,6 +1,6 @@
 {
- "round": 56,
- "at": "2026-12-07",
+ "round": 57,
+ "at": "2026-12-09",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,18 +1136,18 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 422,
+    "ok": 430,
     "health_alarm": 0,
     "missed": 62,
-    "mislocated": 14
+    "mislocated": 15
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 379,
+    "ok": 386,
     "health_alarm": 0,
-    "missed": 87,
+    "missed": 89,
     "mislocated": 32
    },
    "changed": [
@@ -1406,6 +1406,18 @@
     {
      "id": "r56_ganesha_milk_statues_1995",
      "t": "تندیس‌های گنشا و قاشق‌های شیر (سپتامبرِ ۱۹۹۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r57_mississippi_company_shares_1719",
+     "t": "سهامِ کمپانیِ می‌سی‌سی‌پیِ جان لا و «ثروتِ لوئیزیانا» (پاریس، ۱۷۱۹)",
+     "from": "mislocated",
+     "to": "missed"
+    },
+    {
+     "id": "r57_talpiot_tomb_jesus_family_2007",
+     "t": "آرامگاهِ تالپیوت و «آرامگاهِ گمشدهٔ عیسی» — نسبتِ ۶۰۰ به ۱ (۲۰۰۷)",
      "from": "ok",
      "to": "missed"
     }
@@ -1413,18 +1425,18 @@
   },
   "derived": {
    "kinds": {
-    "ok": 422,
+    "ok": 430,
     "health_alarm": 0,
     "missed": 62,
-    "mislocated": 14
+    "mislocated": 15
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 379,
+    "ok": 386,
     "health_alarm": 0,
-    "missed": 87,
+    "missed": 89,
     "mislocated": 32
    },
    "changed": [
@@ -1683,6 +1695,18 @@
     {
      "id": "r56_ganesha_milk_statues_1995",
      "t": "تندیس‌های گنشا و قاشق‌های شیر (سپتامبرِ ۱۹۹۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r57_mississippi_company_shares_1719",
+     "t": "سهامِ کمپانیِ می‌سی‌سی‌پیِ جان لا و «ثروتِ لوئیزیانا» (پاریس، ۱۷۱۹)",
+     "from": "mislocated",
+     "to": "missed"
+    },
+    {
+     "id": "r57_talpiot_tomb_jesus_family_2007",
+     "t": "آرامگاهِ تالپیوت و «آرامگاهِ گمشدهٔ عیسی» — نسبتِ ۶۰۰ به ۱ (۲۰۰۷)",
      "from": "ok",
      "to": "missed"
     }
@@ -1847,8 +1871,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 237,
-   "fullAfter": 237
+   "fullBefore": 243,
+   "fullAfter": 243
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1857,8 +1881,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 237,
-   "fullAfter": 237
+   "fullBefore": 243,
+   "fullAfter": 243
   },
   "p_found_scope": null
  },

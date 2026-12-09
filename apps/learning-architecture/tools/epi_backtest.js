@@ -348,7 +348,7 @@ function territoryMd(S0, areas, round, today) {
       L.push("### " + "▰".repeat(c.stage || 0) + "▱".repeat(5 - (c.stage || 0)) + " " + a.fa + (a.en ? " (" + a.en + ")" : "") + " — " + s.fa + (c.bookOnly ? " (فقط بخشِ جزوه — گسترش از ادبیات مانده)" : ""), "");
       if (a.desc_fa) L.push(a.desc_fa, "");
       if ((a.book || []).length) L.push("- جزوه: " + a.book.join("، "));
-      if ((c.sources || []).length && !c.seeded) L.push("- منابع: " + c.sources.join("؛ "));
+      if ((c.sources || []).length && !c.seeded) L.push("- منابع: " + c.sources.map((x) => typeof x === "string" ? x : (x.title || "") + (x.url ? " — " + x.url : "")).join("؛ "));
       (c.claims || []).forEach((x) => L.push("- " + ({ theorem: "قضیه", base: "قضیه × پایه", outside: "بیرون از قلمروِ قطعی" }[x.kind] || "گزاره") + ": " + x.txt + (x.th ? " — `" + x.th + "`" : "") + (x.base ? " — پایهٔ `" + x.base + "`" : "") + (x.why ? " — " + x.why : "")));
       if (c.boundary) L.push("- **مرز:** " + c.boundary);
       if (c.verify) L.push("- تثبیت: " + c.verify.ok + " از " + c.verify.fresh + " واقعهٔ تازه درست (لازم: ≥۳، همه درست)");
