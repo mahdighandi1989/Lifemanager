@@ -1,5 +1,5 @@
 {
- "round": 57,
+ "round": 58,
  "at": "2026-12-09",
  "classes": {
   "B": 25,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 430,
+    "ok": 439,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1145,9 +1145,9 @@
   },
   "deg": {
    "kinds": {
-    "ok": 386,
+    "ok": 393,
     "health_alarm": 0,
-    "missed": 89,
+    "missed": 91,
     "mislocated": 32
    },
    "changed": [
@@ -1420,12 +1420,24 @@
      "t": "آرامگاهِ تالپیوت و «آرامگاهِ گمشدهٔ عیسی» — نسبتِ ۶۰۰ به ۱ (۲۰۰۷)",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r58_hale_bopp_companion_1996",
+     "t": "«جرمِ زحل‌مانند» در پیِ دنباله‌دارِ هیل-باپ و برنامهٔ رادیوییِ شبانه (نوامبرِ ۱۹۹۶)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_abs_shrine_photo_light",
+     "t": "سناریوی انتزاعی: نورِ ناشناخته در عکسِ گنبد و پیامِ گروهی",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 430,
+    "ok": 439,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1434,9 +1446,9 @@
   },
   "both": {
    "kinds": {
-    "ok": 386,
+    "ok": 393,
     "health_alarm": 0,
-    "missed": 89,
+    "missed": 91,
     "mislocated": 32
    },
    "changed": [
@@ -1707,6 +1719,18 @@
     {
      "id": "r57_talpiot_tomb_jesus_family_2007",
      "t": "آرامگاهِ تالپیوت و «آرامگاهِ گمشدهٔ عیسی» — نسبتِ ۶۰۰ به ۱ (۲۰۰۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_hale_bopp_companion_1996",
+     "t": "«جرمِ زحل‌مانند» در پیِ دنباله‌دارِ هیل-باپ و برنامهٔ رادیوییِ شبانه (نوامبرِ ۱۹۹۶)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_abs_shrine_photo_light",
+     "t": "سناریوی انتزاعی: نورِ ناشناخته در عکسِ گنبد و پیامِ گروهی",
      "from": "ok",
      "to": "missed"
     }
@@ -1871,8 +1895,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 243,
-   "fullAfter": 243
+   "fullBefore": 246,
+   "fullAfter": 246
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1881,8 +1905,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 243,
-   "fullAfter": 243
+   "fullBefore": 246,
+   "fullAfter": 246
   },
   "p_found_scope": null
  },

@@ -1935,8 +1935,8 @@
    ],
    "verify": {
     "since": 13,
-    "fresh": 25,
-    "ok": 19,
+    "fresh": 26,
+    "ok": 20,
     "ids": [
      "r14_kahneman_flight_instructors",
      "r17_dewey_1948",
@@ -2414,8 +2414,26 @@
    "history": []
   },
   "a_moorean_hinge": {
-   "stage": 0,
-   "history": []
+   "stage": 1,
+   "history": [
+    {
+     "round": 58,
+     "at": "2026-12-09",
+     "stage": 1,
+     "what": "منابعِ خوانده‌شده برای «پاسخ‌های عقلِ سلیم و لولا» (متنِ هر دو باز و خوانده شد): (۱) مدخلِ «George Edward Moore» ِ SEP، نوشتهٔ Tom Baldwin (نخست ۲۶ مارسِ ۲۰۰۴) — «دفاع از عقلِ سلیم» (۱۹۲۵): فهرستِ حقیقت‌های روزمره که مور می‌گوید به یقین می‌داند و انکارشان نزدِ فیلسوفان ناسازگار یا بی‌پشتوانه است، با این قید که تحلیلِ آن گزاره‌ها باز می‌ماند؛ «برهانِ جهانِ بیرون» (۱۹۳۹): «این یک دست است، این هم دستی دیگر» به‌عنوانِ برهانی که مقدماتش دانسته و مستلزمِ نتیجه است، و این‌که برهان مسئلهٔ استقلال از ذهن را حل نمی‌کند؛ و در «یقین» پذیرفتنِ (با قیدهایی) این‌که نمی‌تواند به یقین بداند در خواب نیست. (۲) Annalisa Coliva، «In Quest of a Wittgensteinian Hinge Epistemology» (در «Wittgensteinian (adj.)»، Springer, The Frontiers Collection، ۲۰۲۰، ص. ۱۰۷–۱۲۱) — خوانشِ «چارچوب» از «دربارهٔ یقین»: لولاها نه موجه‌اند نه ناموجه، شرطِ امکانِ توجیه و شک‌اند، یقینشان «دستوری» است نه روانی، و شکِ شکاکانه بی‌دلیل و بی‌معناست؛ سپس سنجشِ نسخه‌های رایت (استحقاق: ضمانتِ غیرِشاهدی)، ویلیامز و پریچارد (تعهدِ لولایی غیرِباور، با فصل‌گرایی برای شکِ تعین‌ناپذیری) و طرحِ «عقلانیتِ گسترده»ٔ خودش.",
+     "by": "ناظرِ بک‌تست"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Tom Baldwin, «George Edward Moore», Stanford Encyclopedia of Philosophy (2004)",
+     "url": "https://plato.stanford.edu/entries/moore/"
+    },
+    {
+     "title": "Annalisa Coliva, «In Quest of a Wittgensteinian Hinge Epistemology», in Da Costa & Wuppuluri (eds.), Wittgensteinian (adj.), Springer 2020, pp. 107–121 (preprint)",
+     "url": "https://iris.unimore.it/bitstream/11380/1169679/1/In%20quest%20of%20a%20Wittgensteinian%20hinge%20epistemology.pdf"
+    }
+   ]
   },
   "a_externalist_transcendental_responses": {
    "stage": 0,
@@ -3475,6 +3493,6 @@
    "bookOnly": true
   }
  },
- "round": 57,
+ "round": 58,
  "updated": "2026-12-09"
 }
