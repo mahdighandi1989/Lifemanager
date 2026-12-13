@@ -1,6 +1,6 @@
 {
- "round": 58,
- "at": "2026-12-09",
+ "round": 59,
+ "at": "2026-12-13",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 439,
+    "ok": 448,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1145,9 +1145,9 @@
   },
   "deg": {
    "kinds": {
-    "ok": 393,
+    "ok": 401,
     "health_alarm": 0,
-    "missed": 91,
+    "missed": 92,
     "mislocated": 32
    },
    "changed": [
@@ -1432,12 +1432,18 @@
      "t": "سناریوی انتزاعی: نورِ ناشناخته در عکسِ گنبد و پیامِ گروهی",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r59_aristotle_weight_fall_speed",
+     "t": "ارسطو: «جسمِ دو برابر سنگین‌تر در همان محیط در نیمی از زمان فرو می‌افتد»",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 439,
+    "ok": 448,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1446,9 +1452,9 @@
   },
   "both": {
    "kinds": {
-    "ok": 393,
+    "ok": 401,
     "health_alarm": 0,
-    "missed": 91,
+    "missed": 92,
     "mislocated": 32
    },
    "changed": [
@@ -1731,6 +1737,12 @@
     {
      "id": "r58_abs_shrine_photo_light",
      "t": "سناریوی انتزاعی: نورِ ناشناخته در عکسِ گنبد و پیامِ گروهی",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r59_aristotle_weight_fall_speed",
+     "t": "ارسطو: «جسمِ دو برابر سنگین‌تر در همان محیط در نیمی از زمان فرو می‌افتد»",
      "from": "ok",
      "to": "missed"
     }
@@ -1895,8 +1907,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 246,
-   "fullAfter": 246
+   "fullBefore": 251,
+   "fullAfter": 251
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1905,8 +1917,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 246,
-   "fullAfter": 246
+   "fullBefore": 251,
+   "fullAfter": 251
   },
   "p_found_scope": null
  },

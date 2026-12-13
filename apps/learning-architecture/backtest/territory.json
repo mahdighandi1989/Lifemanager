@@ -852,8 +852,26 @@
    "bookOnly": true
   },
   "a_entitlement_transmission": {
-   "stage": 0,
-   "history": []
+   "stage": 1,
+   "history": [
+    {
+     "round": 59,
+     "at": "2026-12-12",
+     "stage": 1,
+     "what": "منابعِ خوانده‌شده برای «استحقاقِ معرفتی و انتقالِ توجیه»: (۱) مدخلِ «Transmission of Justification and Warrant» ِ SEP، نوشتهٔ Luca Moretti و Tommaso Piazza (نخست ۱۹ نوامبرِ ۲۰۱۳، بازنگریِ اساسی ۶ مهٔ ۲۰۲۳) — تعریفِ انتقال با سه شرط (توجیهِ p بر پایهٔ e؛ دانستنِ این‌که q از p برمی‌آید؛ توجیهِ q به‌واسطهٔ این دو)، «ناانتقال‌پذیری» وقتی شرطِ سوم در هیچ وضعی برآورده نشود؛ برهانِ مور (تجربهٔ دست ⇒ این یک دست است ⇒ جهانِ مادی هست) و تشخیصِ رایت: گزارهٔ «سنگِ‌بنا» باید پیشاپیش موجه باشد (الگوی وابستگی به اطلاع) و توجیهِ آن «استحقاق» است — ضمانتی غیرشاهدی؛ لیبرالیسمِ پرایر (تجربه توجیهِ بی‌واسطه و در‌نگاهِ‌نخست می‌دهد؛ برهانِ مور انتقال می‌دهد ولی در برابرِ شکاک از نظرِ جدلی بی‌اثر است)؛ پیوندِ انتقال با «رفعِ شک» نزدِ دیویس و ردِ رایجِ آن؛ برهانِ بیزیِ وایت (۲۰۰۶). (۲) Chris Tucker، «Transmission and Transmission Failure in Epistemology»، Internet Encyclopedia of Philosophy — انتقال به معنای داشتنِ ویژگی به‌واسطهٔ داشتنِ آن در منبع؛ اصل‌های انتقال قوی‌تر از بستار‌اند (شکستِ بستار همیشه شکستِ انتقال است، نه برعکس)؛ دلیل‌های بی‌مناقشهٔ شکست (مقدمهٔ ناموجه، دورِ مقدمه، پشتیبانیِ ضعیف، ناقض)؛ نقدِ دو فرضِ رایت و دیویس و نظریهٔ خطا (خلطِ ناانتقال با ناتوانی در رفعِ شک).",
+     "by": "ناظرِ بک‌تست"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Luca Moretti & Tommaso Piazza, «Transmission of Justification and Warrant», Stanford Encyclopedia of Philosophy (2013; rev. 2023)",
+     "url": "https://plato.stanford.edu/entries/transmission-justification-warrant/"
+    },
+    {
+     "title": "Chris Tucker, «Transmission and Transmission Failure in Epistemology», Internet Encyclopedia of Philosophy",
+     "url": "https://iep.utm.edu/transmis/"
+    }
+   ]
   },
   "a_regress_problem": {
    "stage": 4,
@@ -3493,6 +3511,6 @@
    "bookOnly": true
   }
  },
- "round": 58,
- "updated": "2026-12-09"
+ "round": 59,
+ "updated": "2026-12-13"
 }
