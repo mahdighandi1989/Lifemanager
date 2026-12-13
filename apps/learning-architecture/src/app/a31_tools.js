@@ -417,6 +417,104 @@
     return root;
   };
 
+  /* ---------- 🧯 پیش‌مرگ (کمبودِ dc_premortem_redteam، ناظرِ عمومی ۲۰۲۶-۱۲-۱۳) ----------
+     روشِ Klein (2007): «فرض کن یک سال بعد است و این طرح شکست خورده — چرا؟» (آیندهٔ گذشته‌نگر؛ گزارهٔ empirical ِ حوزه با منبع، نه وعدهٔ نتیجه).
+     سه پرسشِ کلیدیِ حوزه سه بخشِ کاربرگ‌اند: دلیل‌های شکست (هر کدام با احتمال و اقدامِ پیشگیرانه)، صدای مخالف (تیمِ قرمز)، و «خطرهای کوچک روی‌هم».
+     قضیهٔ حوزه (A1–A3): برای خطرهای مستقل P(دست‌کم یکی) = ۱ − Π(۱ − pᵢ)؛ و **بی فرضِ استقلال** همیشه maxᵢ pᵢ ≤ P(دست‌کم یکی) ≤ min(۱, Σpᵢ)
+     (هر جزء زیرمجموعهٔ اجتماع است — A1؛ کرانِ بالا جمع‌پذیری/بول). پس «حسِ کلیِ» شکست که از بزرگ‌ترین دلیل کمتر باشد ناسازگار است و هشدار می‌گیرد؛
+     بالاتر از جمع هم. اقدامِ پیشگیرانه احتمالِ «پس از اقدام» دارد و همان سه عدد برای «پس از اقدام» هم حساب می‌شود — تفاوت = سهمِ اقدام‌ها از دیدِ خودت.
+     گزارهٔ outside («پیش‌مرگ تصمیم را بهتر می‌کند») ادعا نمی‌شود؛ بی آستانهٔ قراردادی. پیگیری: تاریخِ بازبینی در «امروز»، و این‌که کدام دلیل رخ داد. */
+  A.pmCalc = function (c) {
+    var out = { rs: [], warn: [] };
+    (c.reasons || []).forEach(function (r, i) {
+      if (!(r.t || "").trim()) return;
+      var p = n0(r.p), q = n0(r.pa);
+      out.rs.push({ i: i, t: r.t.trim(), p: p, pa: q == null ? p : q, act: (r.act || "").trim() });
+    });
+    var bad = out.rs.filter(function (r) { return (r.p != null && (r.p < 0 || r.p > 100)) || (r.pa != null && (r.pa < 0 || r.pa > 100)); });
+    if (bad.length) out.warn.push("احتمال باید میانِ ۰ و ۱۰۰ باشد (A2) — «" + bad[0].t + "».");
+    function agg(key) {
+      var ps = out.rs.map(function (r) { return r[key]; });
+      if (!ps.length || ps.some(function (p) { return p == null || p < 0 || p > 100; })) return null;
+      var none = ps.reduce(function (a, p) { return a * (1 - p / 100); }, 1), sum = ps.reduce(function (a, p) { return a + p; }, 0);
+      var r6 = function (x) { return Math.round(x * 1e6) / 1e6; };
+      return { indep: r6(100 * (1 - none)), lo: Math.max.apply(null, ps), hi: Math.min(100, r6(sum)) };
+    }
+    out.before = agg("p"); out.after = agg("pa");
+    out.noAct = out.rs.filter(function (r) { return !r.act; }).map(function (r) { return r.i; });
+    out.worse = out.rs.filter(function (r) { return r.p != null && r.pa != null && r.pa > r.p; }).map(function (r) { return r.t; });
+    if (out.worse.length) out.warn.push("پس از اقدام، احتمالِ «" + out.worse[0] + "» بیشتر از پیش از اقدام نوشته شده — اگر اقدام خطر را بیشتر می‌کند، خودش یک دلیلِ شکستِ تازه است؛ جدا بنویسش.");
+    var g = n0(c.gut);
+    if (g != null && out.before) {
+      if (g < out.before.lo) out.warn.push("پیش از فهرست‌کردن، احتمالِ شکست را " + fa(g) + "٪ دانستی، ولی یک دلیلِ تنها را " + fa(out.before.lo) + "٪ می‌دانی — شکست دست‌کم به اندازهٔ هر یک از دلیل‌هایش محتمل است (قضیه). یکی از این دو برآورد را بازبینی کن.");
+      else if (g > out.before.hi) out.warn.push("حسِ کلیِ شکست (" + fa(g) + "٪) از جمعِ همهٔ دلیل‌ها (" + fa(out.before.hi) + "٪) بیشتر است — یعنی دلیلی هست که هنوز ننوشته‌ای. بنویسش.");
+    }
+    return out;
+  };
+  A.V.pmort = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "🧯 پیش‌مرگ: اگر شکست خورده باشد، چرا؟", "پیش از اجرای یک طرح، فرض کن زمانش گذشته و شکست خورده؛ دلیل‌ها را با احتمال و اقدامِ پیشگیرانه بنویس، صدای مخالف را بشنو، و ببین خطرهای کوچک روی‌هم چقدر می‌شوند."));
+    var c = arg && S.get(arg);
+    if (!c) {
+      var list = S.all("pmort").sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "pmT", placeholder: "مثلاً «مهاجرت تا پایانِ سال»، «راه‌اندازیِ کسب‌وکارِ کوچک»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "طرحِ تازه"), h("label", { for: "pmT" }, "کدام طرح یا تصمیم؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس طرح چیست.", "bad"); return; }
+          var x = S.put({ id: A.uid("pm"), type: "pmort", title: t.value.trim(), reasons: [{ t: "", p: "", act: "", pa: "" }, { t: "", p: "", act: "", pa: "" }, { t: "", p: "", act: "", pa: "" }] });
+          A.go("pmort", x.id);
+        } }, "شروعِ پیش‌مرگ")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "پیش‌مرگ‌های تو (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.pmCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("pmort", x.id); } }, x.title), h("span", { class: "small muted" }, (k.before ? " — دست‌کم یک دلیل (مستقل): " + fa(k.before.indep) + "٪" : "") + (x.happened ? " · نتیجه: " + x.happened : ""))); })) : h("p", { class: "small muted" }, "هنوز پیش‌مرگی ننوشته‌ای.")));
+      return root;
+    }
+    c.reasons = c.reasons || [];
+    function save() { S.put(c); A.render(); }
+    function inp(o, key, label, ph, w, type) { return h("input", { type: type || "text", "aria-label": label, placeholder: ph, value: o[key] == null ? "" : o[key], style: w ? { width: w } : null, onchange: function (e) { o[key] = e.target.value; save(); } }); }
+    var k = A.pmCalc(c);
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۰) پیش از فهرست"),
+      h("div", { class: "row gap wrap" },
+        h("div", { class: "col" }, h("label", { for: "pm_hz" }, "شکست را در چه زمانی تصور می‌کنی؟"), h("input", { type: "text", id: "pm_hz", placeholder: "مثلاً «یک سال بعد»", value: c.horizon || "", onchange: function (e) { c.horizon = e.target.value; save(); } })),
+        h("div", { class: "col" }, h("label", { for: "pm_gut" }, "همین حالا، به حس، احتمالِ شکستِ این طرح چند درصد است؟"), h("input", { type: "text", id: "pm_gut", placeholder: "۰ تا ۱۰۰", style: { width: "6em" }, value: c.gut == null ? "" : c.gut, onchange: function (e) { c.gut = e.target.value; save(); } })))));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۱) " + (c.horizon ? c.horizon.trim() + " است" : "زمانش گذشته است") + " و طرح شکست خورده — چرا؟"),
+      h("p", { class: "small muted" }, "هر دلیل را به زمانِ گذشته بنویس («پول تمام شد»)، با احتمالِ رخ‌دادنش از دیدِ خودت، کاری که از حالا جلویش را می‌گیرد، و احتمالش پس از آن کار."),
+      h("div", { class: "col gap" }, c.reasons.map(function (r, i) {
+        var noAct = k.noAct.indexOf(i) >= 0 && (r.t || "").trim();
+        return h("div", { class: "row gap wrap card soft pm-reason" + (noAct ? " pm-noact" : ""), "data-i": i }, h("b", {}, fa(i + 1) + ")"),
+          inp(r, "t", "دلیلِ شکستِ " + fa(i + 1), "چه شد که شکست خورد؟"),
+          h("span", { class: "small" }, "احتمال (٪):"), inp(r, "p", "احتمالِ دلیلِ " + fa(i + 1), "۰ تا ۱۰۰", "6em"),
+          inp(r, "act", "اقدامِ پیشگیرانهٔ " + fa(i + 1), "از حالا چه می‌کنم؟"),
+          h("span", { class: "small" }, "پس از اقدام (٪):"), inp(r, "pa", "احتمالِ دلیلِ " + fa(i + 1) + " پس از اقدام", "اگر خالی: همان", "8em"),
+          noAct ? h("span", { class: "small warnline" }, "· هنوز اقدامی ندارد") : null);
+      })),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { c.reasons.push({ t: "", p: "", act: "", pa: "" }); save(); } }, "+ دلیلِ دیگر"),
+        c.reasons.length > 1 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.reasons.pop(); save(); } }, "برداشتنِ آخری") : null)));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) صدای مخالف"),
+      h("div", { class: "col" }, h("label", { for: "pm_red_who" }, "چه کسی بیشترین دلیل را برای ردِ این طرح دارد؟"), h("input", { type: "text", id: "pm_red_who", placeholder: "یک نفر یا یک نقش", value: c.redWho || "", onchange: function (e) { c.redWho = e.target.value; save(); } }),
+        h("label", { for: "pm_red" }, "قوی‌ترین حرفش چیست؟ (به زبانِ خودِ او)"), h("textarea", { id: "pm_red", rows: 3, onchange: function (e) { c.red = e.target.value; save(); } }, c.red || ""),
+        h("label", { for: "pm_red_ans" }, "پاسخِ تو — یا اگر حق با اوست، کدام دلیل را به فهرست افزودی؟"), h("input", { type: "text", id: "pm_red_ans", placeholder: "یک جمله", value: c.redAns || "", onchange: function (e) { c.redAns = e.target.value; save(); } }))));
+    var lines = [];
+    function aggLine(lbl, a, cls) { return h("p", { class: cls }, lbl, h("b", {}, fa(a.indep) + "٪"), h("span", { class: "small muted" }, " اگر دلیل‌ها مستقل باشند؛ بی فرضِ استقلال میانِ " + fa(a.lo) + "٪ و " + fa(a.hi) + "٪ (هرگز کمتر از بزرگ‌ترین دلیل، هرگز بیشتر از جمعشان).")); }
+    if (k.before) {
+      lines.push(aggLine("احتمالِ این‌که دست‌کم یکی از این دلیل‌ها رخ دهد: ", k.before, "pm-before"));
+      if (k.after && (k.after.indep !== k.before.indep || k.after.hi !== k.before.hi)) lines.push(aggLine("پس از اقدام‌ها: ", k.after, "pm-after"));
+    } else lines.push(h("p", { class: "small muted" }, "برای هر دلیلِ نوشته‌شده احتمالی بنویس تا جمعِ خطرها حساب شود."));
+    k.warn.forEach(function (w) { lines.push(h("p", { class: "warnline pm-warn" }, w)); });
+    lines.push(h("p", { class: "small muted" }, "این حساب فقط از برآوردهای خودت است؛ پیش‌مرگ دلیل‌های پنهان را پیدا می‌کند، ولی تضمینی برای بهترشدنِ تصمیم نیست."));
+    root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۳) خطرهای کوچک روی‌هم"), lines));
+    var dts = S.all("dtree").concat(S.all("fresh"));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "پیگیری"), h("div", { class: "row gap wrap" },
+      h("div", { class: "col" }, h("label", { for: "pm_link" }, "به کدام جدولِ تصمیم مربوط است؟ (اختیاری)"), h("select", { id: "pm_link", onchange: function (e) { c.link = e.target.value; save(); } },
+        [h("option", { value: "" }, "— هیچ —")].concat(dts.map(function (d) { return h("option", { value: d.id, selected: c.link === d.id ? true : null }, (d.type === "dtree" ? "🌳 " : "✂️ ") + d.title); })))),
+      h("div", { class: "col" }, h("label", { for: "pm_rev" }, "تاریخِ بازبینی"), h("input", { type: "date", id: "pm_rev", value: c.rev || "", onchange: function (e) { c.rev = e.target.value; save(); } })),
+      h("div", { class: "col" }, h("label", { for: "pm_hap" }, "در بازبینی: چه شد؟"), h("select", { id: "pm_hap", onchange: function (e) { c.happened = e.target.value; c.happenedAt = A.nowISO(); save(); } },
+        [h("option", { value: "" }, "— هنوز —"), h("option", { value: "موفق شد", selected: c.happened === "موفق شد" ? true : null }, "موفق شد")]
+          .concat(k.rs.map(function (r) { return h("option", { value: r.t, selected: c.happened === r.t ? true : null }, "شکست: " + r.t); }))
+          .concat([h("option", { value: "شکست به دلیلی که ننوشته بودم", selected: c.happened === "شکست به دلیلی که ننوشته بودم" ? true : null }, "شکست به دلیلی که ننوشته بودم")]))),
+      h("div", { class: "col" }, h("label", { for: "pm_lesson" }, "درس"), h("input", { type: "text", id: "pm_lesson", placeholder: "یک جمله", value: c.lesson || "", onchange: function (e) { c.lesson = e.target.value; save(); } })))));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("pmort"); } }, "← همهٔ پیش‌مرگ‌ها"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -429,6 +527,7 @@
       if (fc.length) items.push({ k: "p", txt: "🎯 " + fa(fc.length) + " پیش‌بینی به موعد رسیده — شد یا نشد؟", sub: fc.slice(0, 2).map(function (x) { return x.q; }).join(" · "), go: function () { A.go("fcast"); } });
       var lm = S.all("meaning").map(function (m) { return m.date; }).sort().pop();
       if ((S.all("value").length || lm) && (!lm || A.daysBetween(lm, t) >= 30)) items.push({ k: "p", txt: "🧭 وارسیِ ماهانهٔ معنا", sub: lm ? "آخرین بار " + A.fdate(lm) : "نخستین وارسی", go: function () { A.go("vals"); } });
+      S.all("pmort", function (x) { return x.rev && x.rev <= t && !x.happened; }).forEach(function (x) { items.push({ k: "p", txt: "🧯 بازبینیِ پیش‌مرگِ «" + x.title + "» — چه شد؟", sub: "کدام دلیلِ نوشته‌شده رخ داد، یا موفق شد؟", go: function () { A.go("pmort", x.id); } }); });
       return items;
     };
     A.dueList._tools = true;
@@ -439,6 +538,7 @@
   A.VIEW_META.negot = { j: "judge", what: "کاربرگِ مذاکره: بهترین جایگزینِ تو (BATNA)، حدِ تو و هدف، برآوردِ جایگزین و حدِ طرفِ مقابل، محدودهٔ توافقِ ممکن (هم‌پوشانیِ دو حد — قضیه)، پیشنهادِ اول و لنگر، موضوع‌های دیگر و معاملهٔ بُرد‌بُرد، و نتیجهٔ واقعی.", why: "تا پیش از مذاکره بدانی بدتر از چه چیزی را نپذیری، توافق اصلاً ممکن است یا نه، و کجا می‌شود ارزش ساخت نه فقط تقسیم کرد." };
   A.VIEW_META.fresh = { j: "judge", what: "از صفر: هزینه‌های گذشته (برنگشتنی و برگشت‌پذیر) جدا از گزینه‌ها، سود و هزینهٔ آیندهٔ هر گزینه، بهترین در حسابِ آینده، آزمونِ «اگر امروز از صفر بودی» در برابرِ گرایشِ فعلی، پیامدهای آیندهٔ دیگر، و تصمیم و بازبینی.", why: "تا خرجی که در هیچ گزینه برنمی‌گردد تصمیمِ امروزت را نکشد — بی آن‌که پیامدهای واقعیِ ادامه‌دادن نادیده بماند." };
   A.VIEW_META.dtree = { j: "judge", what: "درختِ تصمیم: حالت‌های جهان با احتمال (جمعِ ۱۰۰٪ وارسی می‌شود)، پیامدِ هر گزینه در هر حالت، مطلوبیتِ مورد انتظار و بدترین پیامدِ هر گزینه، چیرگی (بی نیاز به احتمال)، ارزشِ اطلاعاتِ کامل، گرایشِ فعلی، و تصمیم و حالتی که رخ داد.", why: "تا گزینه‌ها را با همهٔ حالت‌هایشان یک‌جا ببینی، گزینهٔ زیرِ چیرگی را کنار بگذاری، و بدانی جمع‌کردنِ اطلاعاتِ بیشتر پیش از تصمیم تا چه اندازه می‌ارزد." };
+  A.VIEW_META.pmort = { j: "judge", what: "پیش‌مرگ: فرض کن طرح شکست خورده؛ دلیل‌های شکست با احتمال، اقدامِ پیشگیرانه و احتمالِ پس از اقدام؛ صدای مخالف (تیمِ قرمز)؛ احتمالِ «دست‌کم یک دلیل» با فرضِ استقلال و کران‌هایش بی آن فرض؛ ناسازگاریِ حسِ کلی با دلیل‌ها؛ پیوند به جدولِ تصمیم، تاریخِ بازبینی و این‌که کدام دلیل رخ داد.", why: "تا خطرهایی که خوش‌بینی پنهان می‌کند پیش از اجرا دیده شوند و ببینی خطرهای کوچک روی‌هم چقدر می‌شوند — و بعداً بسنجی کدام را درست دیده بودی." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -453,6 +553,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);
