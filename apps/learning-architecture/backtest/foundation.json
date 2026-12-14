@@ -1,5 +1,5 @@
 {
- "round": 59,
+ "round": 60,
  "at": "2026-12-13",
  "classes": {
   "B": 25,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 448,
+    "ok": 457,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1145,9 +1145,9 @@
   },
   "deg": {
    "kinds": {
-    "ok": 401,
+    "ok": 408,
     "health_alarm": 0,
-    "missed": 92,
+    "missed": 94,
     "mislocated": 32
    },
    "changed": [
@@ -1438,12 +1438,24 @@
      "t": "ارسطو: «جسمِ دو برابر سنگین‌تر در همان محیط در نیمی از زمان فرو می‌افتد»",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r60_mersenne_prime_list_1644",
+     "t": "فهرستِ مرسن از نماهای اولِ ۲ᵖ−۱ تا ۲۵۷ (۱۶۴۴)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_abs_seminar_analysis_counterexamples",
+     "t": "استادی که فهرستِ «همهٔ حالت‌ها» را بی راهِ وارسی اعلام کرد",
+     "from": "ok",
+     "to": "missed"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 448,
+    "ok": 457,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1452,9 +1464,9 @@
   },
   "both": {
    "kinds": {
-    "ok": 401,
+    "ok": 408,
     "health_alarm": 0,
-    "missed": 92,
+    "missed": 94,
     "mislocated": 32
    },
    "changed": [
@@ -1743,6 +1755,18 @@
     {
      "id": "r59_aristotle_weight_fall_speed",
      "t": "ارسطو: «جسمِ دو برابر سنگین‌تر در همان محیط در نیمی از زمان فرو می‌افتد»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_mersenne_prime_list_1644",
+     "t": "فهرستِ مرسن از نماهای اولِ ۲ᵖ−۱ تا ۲۵۷ (۱۶۴۴)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_abs_seminar_analysis_counterexamples",
+     "t": "استادی که فهرستِ «همهٔ حالت‌ها» را بی راهِ وارسی اعلام کرد",
      "from": "ok",
      "to": "missed"
     }
@@ -1907,8 +1931,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 251,
-   "fullAfter": 251
+   "fullBefore": 255,
+   "fullAfter": 255
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1917,8 +1941,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 251,
-   "fullAfter": 251
+   "fullBefore": 255,
+   "fullAfter": 255
   },
   "p_found_scope": null
  },

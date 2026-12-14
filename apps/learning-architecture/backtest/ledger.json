@@ -9707,6 +9707,176 @@
     "staleFindings": [],
     "alarms": []
    }
+  },
+  {
+   "round": 60,
+   "at": "2026-12-13",
+   "note": "دورِ ۶۰ پس از اصلاح‌های بازبینیِ مستقل",
+   "corpus": {
+    "n": 534,
+    "tiers": {
+     "real": 373,
+     "booklet": 51,
+     "problem": 26,
+     "abstract": 84
+    },
+    "new": 9,
+    "files": 50
+   },
+   "books": {
+    "mesbah": {
+     "n": 534,
+     "sound": 149,
+     "healthAlarms": 0,
+     "failures": 385,
+     "detected": 323,
+     "located": 308,
+     "fullyLocated": 255,
+     "controls": {
+      "agree": 0.832,
+      "negAgree": 0.212,
+      "negOk": true,
+      "posDetect": 1,
+      "posOk": true
+     }
+    }
+   },
+   "findings": {
+    "open": 83,
+    "fixed": 22,
+    "resolved": 19,
+    "verified": 5
+   },
+   "coverage": {
+    "rulesTested": 61,
+    "rules": 80,
+    "sectionsTested": 56,
+    "sections": 72,
+    "domains": 12,
+    "untested": [
+     "r_badihi_wijdani_other",
+     "r_shohud_misrouted",
+     "r_naql_mubham_q",
+     "r_istiqra_small_n",
+     "r_yad_orig_t1",
+     "r_yad_orig_t2",
+     "r_yad_orig_t3",
+     "r_yad_orig_t4",
+     "r_yad_orig_t5",
+     "r_yad_undoc_t4",
+     "r_yad_undoc_t3",
+     "r_yad_undoc_t2",
+     "r_yad_undoc_t1",
+     "r_grade_false_zero",
+     "r_expert_pop_econ",
+     "r_expert_pop_psych",
+     "r_expert_pop_socsci",
+     "r_expert_pop_unknown",
+     "r_aql_conseq"
+    ],
+    "byDomain": {
+     "پزشکی": 46,
+     "علم": 46,
+     "ریاضی": 46,
+     "فناوری و مهندسی": 45,
+     "زندگی روزمره": 44,
+     "دین": 45,
+     "فلسفه": 40,
+     "تاریخ و سیاست": 44,
+     "مالی و بانکی": 45,
+     "بازار و معامله": 44,
+     "حقوق و قضا": 45,
+     "رسانه و خبر": 44
+    }
+   },
+   "brier": {
+    "claims": 233,
+    "ceil": 0.29731
+   },
+   "foundation": {
+    "classes": {
+     "B": 25,
+     "S": 20,
+     "O": 8,
+     "X": 0,
+     "?": 0
+    },
+    "modes": {
+     "num": {
+      "ok": 457,
+      "health_alarm": 0,
+      "missed": 62,
+      "mislocated": 15,
+      "changed": 0
+     },
+     "deg": {
+      "ok": 408,
+      "health_alarm": 0,
+      "missed": 94,
+      "mislocated": 32,
+      "changed": 50
+     },
+     "derived": {
+      "ok": 457,
+      "health_alarm": 0,
+      "missed": 62,
+      "mislocated": 15,
+      "changed": 0
+     },
+     "both": {
+      "ok": 408,
+      "health_alarm": 0,
+      "missed": 94,
+      "mislocated": 32,
+      "changed": 50
+     }
+    },
+    "baseMeasured": 3,
+    "baseTotal": 11,
+    "baseval": {
+     "p_thiqa": 99.9,
+     "p_zahir": 99.9,
+     "p_mubham_q": 99.9,
+     "p_sense_unctrl": 74.95,
+     "p_hidden_inf": 74.95,
+     "p_expert_bias": 50,
+     "p_hidden_factor": 74.95,
+     "p_expert_econ_lab": 60,
+     "p_expert_psych08": 36.4,
+     "p_expert_socsci_ns": 60.9,
+     "p_mem": 50
+    },
+    "samples": 3,
+    "conventional": 0,
+    "audit": 0,
+    "baseChanges": []
+   },
+   "territory": {
+    "areas": 108,
+    "groups": 14,
+    "byStage": [
+     41,
+     28,
+     1,
+     2,
+     35,
+     1
+    ],
+    "bookOnly": 33,
+    "score": 181,
+    "scoreBookOnly": 132,
+    "scoreEvidenced": 49,
+    "max": 540,
+    "moved": [
+     "a_common_knowledge_self_location"
+    ]
+   },
+   "routine": {
+    "newEvents": 9,
+    "newSamples": 0,
+    "staleFindings": [],
+    "alarms": []
+   }
   }
  ]
 }

@@ -2579,8 +2579,26 @@
    "history": []
   },
   "a_common_knowledge_self_location": {
-   "stage": 0,
-   "history": []
+   "stage": 1,
+   "history": [
+    {
+     "round": 60,
+     "at": "2026-12-13",
+     "stage": 1,
+     "what": "منابعِ خوانده‌شده برای «معرفتِ مشترک و باورهای خودموقعیت‌یاب»: (۱) مدخلِ «Common Knowledge» ِ SEP، نوشتهٔ Peter Vanderschraaf و Giacomo Sillari (نخست ۲۸ اوت ۲۰۰۱، بازنگریِ اساسی ۵ اوت ۲۰۲۲) — تمایزِ «معرفتِ دوجانبه» (همه می‌دانند) از «معرفتِ مشترک» (همه می‌دانند که همه می‌دانند … بی‌پایان)؛ سه تعریف (سلسله‌مراتبی، افرازِ آومان با «meet»، شرط‌های متناهیِ لوئیس با رویدادِ عمومی و استدلال‌گرانِ متقارن) و هم‌ارزیِ تعریفِ نقطهٔ ثابتِ بارواز با سلسله‌مراتب زیرِ اصول K1–K5؛ قضیهٔ «نااختلافِ» آومان (پیشینِ مشترک + معرفتِ مشترک به پسینه‌ها ⇒ پسینه‌های برابر) و وابستگی‌اش به فرضِ پیشینِ مشترک؛ حملهٔ هماهنگ (هالپرن و موزس ۱۹۹۰: در دستگاه‌های ناهمگام پیامِ فرستاده هرگز معرفتِ مشترک نمی‌شود) و بازیِ ایمیلِ روبینشتاین؛ «باورِ مشترکِ p» ِ موندرر و سامت. (۲) مدخلِ «Self-Locating Beliefs» ِ SEP، نوشتهٔ Andy Egan و Michael G. Titelbaum (نخست ۳۰ سپتامبر ۲۰۲۲) — باورِ «دربارهٔ خود» (de se) نزدِ لوئیس؛ خریدارِ شلخته‌ٔ پری؛ جهان‌های مرکزدار (جهان، زمان، فرد) در برابرِ «حالت‌های باور» ِ پری؛ «زیبای خفته» ِ الگا (۲۰۰۰) و طرح‌های تازهٔ به‌روزرسانی؛ ناتوانیِ شرطی‌سازی در پایین‌آوردنِ باورِ یقینی («اکنون ظهر نیست») و بحثِ کاپلِن (Cappelen) و دِوِر (Dever) دربارهٔ ضرورتِ بازنماییِ خودموقعیت‌یاب در کنش.",
+     "by": "ناظرِ بک‌تست"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Peter Vanderschraaf & Giacomo Sillari, «Common Knowledge», Stanford Encyclopedia of Philosophy (2001; rev. 2022)",
+     "url": "https://plato.stanford.edu/entries/common-knowledge/"
+    },
+    {
+     "title": "Andy Egan & Michael G. Titelbaum, «Self-Locating Beliefs», Stanford Encyclopedia of Philosophy (2022)",
+     "url": "https://plato.stanford.edu/entries/self-locating-beliefs/"
+    }
+   ]
   },
   "a_disagreement": {
    "stage": 0,
@@ -3511,6 +3529,6 @@
    "bookOnly": true
   }
  },
- "round": 59,
+ "round": 60,
  "updated": "2026-12-13"
 }
