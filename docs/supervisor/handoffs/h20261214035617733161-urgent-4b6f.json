@@ -11,5 +11,11 @@
  "what": "محتوای روتینِ backtest (دورِ ۶۰، کامیتِ ef1c9d41) دست‌نخورده از supervisor-pending/backtest-2026-12-13 با fast-forward روی main برده شد (URGENT_PROMPT §۱٫۲)؛ روتینِ فوری هیچ فایلِ این قلمرو را ویرایش نکرد — فقط انتظارِ #184 در test_tour1_r29_forecast_bank.js برای لبهٔ «آخرِ ماه = امروز» اصلاح شد (WORKLOG 171). برای سنجشِ روتینِ backtest",
  "procedure": "docs/supervisor/BACKTEST_PROMPT.md#مسیرِ ۳",
  "commit": "ef1c9d41",
- "status": "open"
+ "status": "verified",
+ "closed": {
+  "by": "backtest",
+  "at": "2026-12-15T23:33:20Z",
+  "note": "دورِ ۶۱: git diff ef1c9d41..a3734875 روی backtest/، epi_found.js و epi_territory.js خالی است — محتوای دورِ ۶۰ دست‌نخورده به main رسید؛ اصلاحِ #184 بیرون از این قلمرو.",
+  "commit": ""
+ }
 }

@@ -1,6 +1,6 @@
 {
- "round": 60,
- "at": "2026-12-13",
+ "round": 61,
+ "at": "2026-12-15",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 457,
+    "ok": 466,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1145,10 +1145,10 @@
   },
   "deg": {
    "kinds": {
-    "ok": 408,
+    "ok": 414,
     "health_alarm": 0,
     "missed": 94,
-    "mislocated": 32
+    "mislocated": 35
    },
    "changed": [
     {
@@ -1450,12 +1450,30 @@
      "t": "استادی که فهرستِ «همهٔ حالت‌ها» را بی راهِ وارسی اعلام کرد",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r61_clinton_tuzla_sniper_memory_2008",
+     "t": "یادِ کلینتون از «فرود زیرِ آتشِ تک‌تیرانداز» در توزلا (۲۰۰۸)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_momo_challenge_parent_warnings_2019",
+     "t": "هشدارهای «چالشِ مومو» میانِ پدر و مادرها و مدرسه‌ها (۲۰۱۹)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_abs_anonymous_treatise_attribution",
+     "t": "نسبت‌دادنِ رسالهٔ بی‌نامِ قرنِ هجدهم به یک فیلسوف",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 457,
+    "ok": 466,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1464,10 +1482,10 @@
   },
   "both": {
    "kinds": {
-    "ok": 408,
+    "ok": 414,
     "health_alarm": 0,
     "missed": 94,
-    "mislocated": 32
+    "mislocated": 35
    },
    "changed": [
     {
@@ -1769,6 +1787,24 @@
      "t": "استادی که فهرستِ «همهٔ حالت‌ها» را بی راهِ وارسی اعلام کرد",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r61_clinton_tuzla_sniper_memory_2008",
+     "t": "یادِ کلینتون از «فرود زیرِ آتشِ تک‌تیرانداز» در توزلا (۲۰۰۸)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_momo_challenge_parent_warnings_2019",
+     "t": "هشدارهای «چالشِ مومو» میانِ پدر و مادرها و مدرسه‌ها (۲۰۱۹)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_abs_anonymous_treatise_attribution",
+     "t": "نسبت‌دادنِ رسالهٔ بی‌نامِ قرنِ هجدهم به یک فیلسوف",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   }
@@ -1931,8 +1967,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 255,
-   "fullAfter": 255
+   "fullBefore": 258,
+   "fullAfter": 258
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1941,8 +1977,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 255,
-   "fullAfter": 255
+   "fullBefore": 258,
+   "fullAfter": 258
   },
   "p_found_scope": null
  },
