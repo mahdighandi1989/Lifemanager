@@ -515,6 +515,96 @@
     return root;
   };
 
+  /* ---------- 🔁 اگر–آنگاه (کمبودِ dc_implementation_intentions، ناظرِ عمومی ۲۰۲۶-۱۲-۱۶) ----------
+     نیتِ اجرایی (Gollwitzer & Sheeran 2006؛ Sheeran, Listrom & Gollwitzer 2024): هدف به یک نشانهٔ موقعیتی بسته می‌شود — «اگر [کی + کجا]، آنگاه [کار]» —
+     و برای هر مانعِ محتمل یک پاسخِ از پیش آماده («اگر مانعِ M، آنگاه R»). سه پرسشِ کلیدیِ حوزه سه بخشِ کاربرگ‌اند: کی و کجا، مانع و پاسخ، و دیدنی‌بودنِ نشانه.
+     گزارهٔ empirical ِ حوزه (اثرِ متوسط؛ بزرگ‌تر با قالبِ شرطی، انگیزهٔ بالا و تمرینِ برنامه) فقط با منبع گفته می‌شود — وعدهٔ نتیجه نیست، و هیچ آستانه‌ای برای «انگیزهٔ کافی» گذاشته نمی‌شود.
+     ثبتِ واقعی: هر بار که نشانه رخ داد، «انجام دادم / ندادم». برآوردِ نرخِ اجرای هر برنامه (k+1)/(n+2) است (A4، همان قاعدهٔ a34_psy) — بی داده ½، نه صفر و نه یک.
+     بازبینی: تاریخی که اگر رسید و از آن به بعد هیچ ثبتی نیست، در «امروز» می‌آید. */
+  A.itCalc = function (c) {
+    var out = { plans: [], miss: [], warn: [] };
+    var m = c.main || {}, tw = function (s) { return String(s || "").trim(); };
+    if (!tw(m.when)) out.miss.push("کی");
+    if (!tw(m.where)) out.miss.push("کجا");
+    if (!tw(m.act)) out.miss.push("چه کاری");
+    out.sentence = out.miss.length ? "" : "اگر " + tw(m.when) + "، در " + tw(m.where) + "، آنگاه " + tw(m.act) + ".";
+    out.plans.push({ i: 0, label: "برنامهٔ اصلی", ok: !out.miss.length });
+    (c.obst || []).forEach(function (o, j) {
+      if (!tw(o.ob)) return;
+      if (!tw(o.act)) out.warn.push("برای مانعِ «" + tw(o.ob) + "» هنوز پاسخی آماده نیست — مانعِ بی‌پاسخ همان جایی است که برنامه می‌شکند.");
+      out.plans.push({ i: j + 1, label: "اگر " + tw(o.ob) + (tw(o.act) ? "، آنگاه " + tw(o.act) : ""), ok: !!tw(o.act) });
+    });
+    var log = c.log || [];
+    out.plans.forEach(function (p) {
+      var L = log.filter(function (e) { return e.i === p.i; }), k = L.filter(function (e) { return e.done; }).length;
+      p.n = L.length; p.k = k; p.est = Math.round(1000 * (k + 1) / (L.length + 2)) / 10;
+    });
+    var K = log.filter(function (e) { return e.done; }).length;
+    out.all = { n: log.length, k: K, est: Math.round(1000 * (K + 1) / (log.length + 2)) / 10 };
+    out.reh = (c.reh || []).length; out.lastReh = (c.reh || []).slice().sort().pop() || "";
+    return out;
+  };
+  A.itDue = function (c, t) {
+    if (!c.rev || c.rev > t || c.closed) return false;
+    return !(c.log || []).some(function (e) { return e.d && e.d >= c.rev; });
+  };
+  A.V.ifthen = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "🔁 اگر–آنگاه: هدف را به یک لحظهٔ مشخص ببند", "به‌جای «باید ورزش کنم» بنویس «اگر ساعتِ ۷ صبح در آشپزخانه چای ریختم، آنگاه کفشِ ورزشی را می‌پوشم»؛ برای مانع‌های محتمل پاسخِ آماده بگذار، و هر بار که لحظه رسید ثبت کن انجام دادی یا نه."));
+    var c = arg && S.get(arg);
+    if (!c) {
+      var list = S.all("ifthen").sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "itT", placeholder: "مثلاً «هر روز ۲۰ دقیقه انگلیسی»، «سه بار در هفته ورزش»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "هدفِ تازه"), h("label", { for: "itT" }, "کدام هدف؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس هدف چیست.", "bad"); return; }
+          var x = S.put({ id: A.uid("it"), type: "ifthen", title: t.value.trim(), main: { when: "", where: "", act: "" }, obst: [{ ob: "", act: "" }, { ob: "", act: "" }], reh: [], log: [] });
+          A.go("ifthen", x.id);
+        } }, "ساختنِ برنامهٔ اگر–آنگاه")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "برنامه‌های اگر–آنگاهِ تو (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.itCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("ifthen", x.id); } }, x.title), h("span", { class: "small muted" }, k.all.n ? " — اجرا: " + fa(k.all.k) + " از " + fa(k.all.n) + " بار" : (k.sentence ? " — هنوز ثبتی نیست" : " — برنامه کامل نیست"))); })) : h("p", { class: "small muted" }, "هنوز برنامه‌ای نساخته‌ای.")));
+      return root;
+    }
+    c.main = c.main || { when: "", where: "", act: "" }; c.obst = c.obst || []; c.reh = c.reh || []; c.log = c.log || [];
+    function save() { S.put(c); A.render(); }
+    function inp(o, key, id, label, ph) { return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "text", id: id, placeholder: ph, value: o[key] || "", onchange: function (e) { o[key] = e.target.value; save(); } })); }
+    var k = A.itCalc(c);
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) کی و کجا؟"),
+      h("p", { class: "small muted" }, "نشانه باید لحظه‌ای باشد که خودت بی‌فکر می‌بینی‌اش (پس از یک کارِ همیشگی، یک ساعت و یک جا) — نه «وقتی وقت داشتم»."),
+      h("div", { class: "row gap wrap" }, inp(c.main, "when", "it_when", "اگر… (کی؟ پس از چه کارِ همیشگی؟)", "مثلاً «ساعتِ ۷ صبح که چای ریختم»"),
+        inp(c.main, "where", "it_where", "در… (کجا؟)", "مثلاً «آشپزخانه»"),
+        inp(c.main, "act", "it_act", "آنگاه… (دقیقاً چه کاری؟)", "مثلاً «کفشِ ورزشی را می‌پوشم»")),
+      k.sentence ? h("p", { class: "it-sentence" }, h("b", {}, k.sentence)) : h("p", { class: "warnline it-miss" }, "هنوز کامل نیست — مانده: " + k.miss.join("، ") + ".")));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) مانعِ محتمل و پاسخِ آماده"),
+      h("p", { class: "small muted" }, "چه چیزی محتمل است جلویت را بگیرد؟ برای هر کدام از حالا تصمیم بگیر چه می‌کنی — تا در آن لحظه لازم نباشد فکر کنی."),
+      h("div", { class: "col gap" }, c.obst.map(function (o, j) {
+        return h("div", { class: "row gap wrap card soft it-obst", "data-i": j }, h("b", {}, fa(j + 1) + ")"),
+          h("input", { type: "text", "aria-label": "مانعِ " + fa(j + 1), placeholder: "اگر… (مانع؛ مثلاً «باران بارید»)", value: o.ob || "", onchange: function (e) { o.ob = e.target.value; save(); } }),
+          h("input", { type: "text", "aria-label": "پاسخ به مانعِ " + fa(j + 1), placeholder: "آنگاه… (پاسخِ آماده)", value: o.act || "", onchange: function (e) { o.act = e.target.value; save(); } }));
+      })),
+      k.warn.map(function (w) { return h("p", { class: "warnline it-warn" }, w); }),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", onclick: function () { c.obst.push({ ob: "", act: "" }); save(); } }, "+ مانعِ دیگر"),
+        c.obst.length > 1 ? h("button", { class: "btn sm ghost", type: "button", onclick: function () { c.obst.pop(); save(); } }, "برداشتنِ آخری") : null)));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۳) مرورِ برنامه"),
+      h("p", { class: "small muted" }, "جمله را چند بار در ذهن (یا بلند) تکرار کن و لحظه را تصور کن. فراتحلیل‌ها اثرِ نیتِ اجرایی را متوسط یافته‌اند و بزرگ‌تر وقتی برنامه قالبِ «اگر–آنگاه» داشت، هدف برایت مهم بود و برنامه تمرین شد (Gollwitzer و Sheeran ۲۰۰۶؛ Sheeran و همکاران ۲۰۲۴) — این وعدهٔ نتیجه برای تو نیست؛ نتیجهٔ خودت را پایین ثبت کن."),
+      h("div", { class: "col" }, h("label", { for: "it_why" }, "چرا این هدف برایت مهم است؟ (به زبانِ خودت)"), h("input", { type: "text", id: "it_why", placeholder: "یک جمله", value: c.why || "", onchange: function (e) { c.why = e.target.value; save(); } })),
+      h("div", { class: "row gap wrap" }, h("button", { class: "btn sm", type: "button", id: "it_reh", disabled: k.sentence ? null : true, onclick: function () { c.reh.push(A.today()); save(); } }, "مرور کردم"),
+        h("span", { class: "small it-reh" }, "مرور: " + fa(k.reh) + " بار" + (k.lastReh ? " · آخرین: " + A.fdate(k.lastReh) : "")))));
+    var rows = k.plans.map(function (p) {
+      return h("div", { class: "row gap wrap it-plan", "data-i": p.i }, h("span", {}, p.label),
+        h("button", { class: "btn sm", type: "button", "aria-label": "انجام دادم — " + p.label, onclick: function () { c.log.push({ d: A.today(), i: p.i, done: true }); save(); } }, "✓ انجام دادم"),
+        h("button", { class: "btn sm ghost", type: "button", "aria-label": "انجام ندادم — " + p.label, onclick: function () { c.log.push({ d: A.today(), i: p.i, done: false }); save(); } }, "✗ انجام ندادم"),
+        h("span", { class: "small muted it-rate" }, p.n ? fa(p.k) + " از " + fa(p.n) + " بار · برآوردِ نرخِ اجرا " + fa(p.est) + "٪" : "هنوز ثبتی نیست (برآورد بی داده: ۵۰٪)"));
+    });
+    root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۴) لحظه رسید — چه کردی؟"),
+      h("p", { class: "small muted" }, "هر بار که نشانه (یا مانع) پیش آمد یک ثبت بزن. برآوردِ نرخ (k+1)/(n+2) است: با دادهٔ کم به ۵۰٪ نزدیک می‌ماند و با ثبت‌های بیشتر به نرخِ واقعیِ تو می‌رسد."),
+      rows, k.all.n ? h("p", { class: "it-all" }, "روی‌هم: " + fa(k.all.k) + " از " + fa(k.all.n) + " بار · برآورد " + fa(k.all.est) + "٪") : null));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "پیگیری"), h("div", { class: "row gap wrap" },
+      h("div", { class: "col" }, h("label", { for: "it_rev" }, "تاریخِ بازبینی"), h("input", { type: "date", id: "it_rev", value: c.rev || "", onchange: function (e) { c.rev = e.target.value; save(); } })),
+      h("div", { class: "col" }, h("label", { for: "it_lesson" }, "درس / تغییرِ برنامه"), h("input", { type: "text", id: "it_lesson", placeholder: "مثلاً «نشانه را به بعد از ناهار بردم»", value: c.lesson || "", onchange: function (e) { c.lesson = e.target.value; save(); } })))));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("ifthen"); } }, "← همهٔ برنامه‌های اگر–آنگاه"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -527,6 +617,7 @@
       if (fc.length) items.push({ k: "p", txt: "🎯 " + fa(fc.length) + " پیش‌بینی به موعد رسیده — شد یا نشد؟", sub: fc.slice(0, 2).map(function (x) { return x.q; }).join(" · "), go: function () { A.go("fcast"); } });
       var lm = S.all("meaning").map(function (m) { return m.date; }).sort().pop();
       if ((S.all("value").length || lm) && (!lm || A.daysBetween(lm, t) >= 30)) items.push({ k: "p", txt: "🧭 وارسیِ ماهانهٔ معنا", sub: lm ? "آخرین بار " + A.fdate(lm) : "نخستین وارسی", go: function () { A.go("vals"); } });
+      S.all("ifthen", function (x) { return A.itDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "🔁 بازبینیِ اگر–آنگاهِ «" + x.title + "» — لحظه‌اش رسید؟ انجام دادی؟", sub: "از تاریخِ بازبینی هنوز ثبتی نیست", go: function () { A.go("ifthen", x.id); } }); });
       S.all("pmort", function (x) { return x.rev && x.rev <= t && !x.happened; }).forEach(function (x) { items.push({ k: "p", txt: "🧯 بازبینیِ پیش‌مرگِ «" + x.title + "» — چه شد؟", sub: "کدام دلیلِ نوشته‌شده رخ داد، یا موفق شد؟", go: function () { A.go("pmort", x.id); } }); });
       return items;
     };
@@ -539,6 +630,7 @@
   A.VIEW_META.fresh = { j: "judge", what: "از صفر: هزینه‌های گذشته (برنگشتنی و برگشت‌پذیر) جدا از گزینه‌ها، سود و هزینهٔ آیندهٔ هر گزینه، بهترین در حسابِ آینده، آزمونِ «اگر امروز از صفر بودی» در برابرِ گرایشِ فعلی، پیامدهای آیندهٔ دیگر، و تصمیم و بازبینی.", why: "تا خرجی که در هیچ گزینه برنمی‌گردد تصمیمِ امروزت را نکشد — بی آن‌که پیامدهای واقعیِ ادامه‌دادن نادیده بماند." };
   A.VIEW_META.dtree = { j: "judge", what: "درختِ تصمیم: حالت‌های جهان با احتمال (جمعِ ۱۰۰٪ وارسی می‌شود)، پیامدِ هر گزینه در هر حالت، مطلوبیتِ مورد انتظار و بدترین پیامدِ هر گزینه، چیرگی (بی نیاز به احتمال)، ارزشِ اطلاعاتِ کامل، گرایشِ فعلی، و تصمیم و حالتی که رخ داد.", why: "تا گزینه‌ها را با همهٔ حالت‌هایشان یک‌جا ببینی، گزینهٔ زیرِ چیرگی را کنار بگذاری، و بدانی جمع‌کردنِ اطلاعاتِ بیشتر پیش از تصمیم تا چه اندازه می‌ارزد." };
   A.VIEW_META.pmort = { j: "judge", what: "پیش‌مرگ: فرض کن طرح شکست خورده؛ دلیل‌های شکست با احتمال، اقدامِ پیشگیرانه و احتمالِ پس از اقدام؛ صدای مخالف (تیمِ قرمز)؛ احتمالِ «دست‌کم یک دلیل» با فرضِ استقلال و کران‌هایش بی آن فرض؛ ناسازگاریِ حسِ کلی با دلیل‌ها؛ پیوند به جدولِ تصمیم، تاریخِ بازبینی و این‌که کدام دلیل رخ داد.", why: "تا خطرهایی که خوش‌بینی پنهان می‌کند پیش از اجرا دیده شوند و ببینی خطرهای کوچک روی‌هم چقدر می‌شوند — و بعداً بسنجی کدام را درست دیده بودی." };
+  A.VIEW_META.ifthen = { j: "judge", what: "اگر–آنگاه (نیتِ اجرایی): هدف، نشانهٔ «کی + کجا» و کارِ دقیق در یک جمله؛ مانع‌های محتمل با پاسخِ آماده؛ مرورِ برنامه؛ ثبتِ هر بار که لحظه رسید (انجام دادم/ندادم) با برآوردِ نرخِ اجرای (k+1)/(n+2) برای هر برنامه؛ تاریخِ بازبینی در «امروز».", why: "تا هدف به جای «باید» به یک لحظهٔ دیدنی بسته شود، مانع‌ها از پیش جواب داشته باشند، و از ثبتِ خودت ببینی برنامه واقعاً اجرا می‌شود یا نشانه‌اش باید عوض شود." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -553,6 +645,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);
