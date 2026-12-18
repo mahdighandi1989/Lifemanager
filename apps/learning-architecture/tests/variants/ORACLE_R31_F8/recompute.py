@@ -81,6 +81,8 @@ class State:
         self.accepted = {}                   # rid -> value accepted
         self.shown = {}                      # rid -> proposal value last shown (for C87)
         self.superseded = []
+        self.declined = {}                   # rid -> data snapshot at which she declined the proposal (C225)
+        self.answered = {}                   # rid -> her own re-check line in the correcting message (C222/C227)
         self.responses = []
         for rid in ctx.results:
             self.basis[rid] = {k: self.cur[k] for k in self.data_deps(rid)}
@@ -136,6 +138,12 @@ class State:
     def fix(self, rid, line):
         self.lines[rid].append(line)
         self.basis[rid] = {k: self.cur[k] for k in self.data_deps(rid)}
+    def decline(self, rid):
+        st = self.stale_info()
+        self.declined[rid] = dict(snapshot={k: self.cur[k] for k in self.data_deps(rid)}, proposal=st.get(rid, {}).get('proposal'))
+    def answer(self, rid, line):
+        self.lines[rid].append(line)
+        self.answered[rid] = {k: self.cur[k] for k in self.data_deps(rid)}
     def accept(self, rid):
         """C68/C87: accept the CURRENT proposal for rid.  Returns 'accepted' or the stale-base answer."""
         st = self.stale_info()
@@ -147,7 +155,8 @@ class State:
     # ---- queries
     def is_stale(self, rid):
         r = self.ctx.results[rid]
-        if r['kind'] == 'refuted': return False
+        if r['kind'] in ('refuted', 'premise', 'not_dep'): return False
+        if rid in self.answered and self.answered[rid] == {k: self.cur[k] for k in self.data_deps(rid)}: return False
         b = self.basis[rid]
         return any(self.cur[k] != b[k] for k in b)
 
@@ -161,8 +170,18 @@ class State:
     def proposal(self, rid):
         r = self.ctx.results[rid]
         deps = self.data_deps(rid)
+        if r['kind'] == 'waits_on_choice':
+            return dict(kind='waits_on_choice', proposal=None)
         if r['kind'] == 'choice' or r['expr'] is None:
-            return dict(kind='ask_no_number', proposal=None)
+            req = None
+            if r['deps']:
+                d0 = r['deps'][0]
+                if d0 in self.ctx.results:
+                    try: req = self.eval(d0, self.env_with())
+                    except Exception: req = None
+            return dict(kind='ask_no_number', proposal=None, requirement=req, requirement_of=(r['deps'][0] if r['deps'] else None))
+        if rid in self.declined and self.declined[rid]['snapshot'] == {k: self.cur[k] for k in deps}:
+            return dict(kind='declined', proposal=None, declined_proposal=self.declined[rid]['proposal'])
         disp = [k for k in deps if is_disp(self.cur[k])]
         if disp:
             return dict(kind='ask_disputed', proposal=None, disputed=sorted(disp))

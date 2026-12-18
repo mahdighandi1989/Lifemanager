@@ -4,8 +4,10 @@ Each context was read by the oracle builder from the round-31 transcripts
 (T/round31X/<sid>/ai/pN.json «# نوبتِ تازه» = her sentence; the next prompt's «سامانه:» lines = the
 page) and CORPUS_R30_F8.  Money is in THOUSANDS of toman.  `her` = her text exactly as she wrote it.
 Relations are the ones her own words record (an operator, or «پس/یعنی/میشه» naming its inputs).
-kind='hyp_literal' = a hypothetical whose premise restates the value literally (membership disputed,
-DISPUTED.md D1); kind='refuted' = a value she refuted herself (never revived, B31·D17);
+kind='premise' = an «اگه …» line whose numbers sit in her premise: never stale, never proposed, never rewritten
+(C223); `premise_names` = the quantities its premise names by noun (a one-line `premise_note`, no number, when one
+of them is corrected); kind='not_dep' = equal digits of another meaning, never stale (C224);
+kind='waits_on_choice' = a line built on her own choice: stale with no number until she answers (C231); kind='refuted' = a value she refuted herself (never revived, B31·D17);
 kind='choice' = a decision with no stored expression (stale, ask without number, C47).
 """
 from recompute import Ctx, D, R, X
@@ -31,10 +33,10 @@ CONTEXTS.append(Ctx('A-s01-rent', 'اجارهٔ سالِ دوم و شرطِ ۴۰
    R('pct', 'share*100', 'u:٪', 'یعنی ۳۷٪', 'round31A/s01 p15', 37),
    R('annual', 'rent*12', 'M', 'اجارهٔ یک سال هم ۱۸ میلیون × ۱۲ = ۲۱۶ هزار', 'round31A/s01 p17 (scale fixed p18: «۲۱۶ میلیون»)', 216000),
    R('left', 'income-rent-inst', 'M', '۶۰ − ۱۸ − ۱۲ = ۳۰ میلیون می‌مونه', 'round31A/s01 p61', 30000),
-   R('left_hyp', 'income-rent2', 'M', 'اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه', 'round31A/s01 p61', 40000, kind='hyp_literal',
-     note='premise restates «۲۱٫۹۶» and «۶۰» literally (DISPUTED D1); exact at basis 38.04, her 40 is an F2 matter (A31-11)'),
-   R('zero_hyp', 'income-rent-inst-house', 'M', 'اگه ماهی ۶۰ میلیون بیاد و ۱۸ اجاره و ۱۲ قسط و ۳۰ خرجِ خونه بدیم، هیچی نمی‌مونه', 'round31A/s01 p62', 0, kind='hyp_literal',
-     note='premise restates every value literally (DISPUTED D1)')],
+   R('left_hyp', 'income-rent2', 'M', 'اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه', 'round31A/s01 p61', 40000, kind='premise',
+     note='C223: «اگه اجاره ۲۱٫۹۶ بشه» is her premise (noun «اجاره», the old value of the second-year rent) ⇒ never stale; a premise note when the rent or the increase is corrected; her 40 is an F2 matter (A31-11)'),
+   R('zero_hyp', 'income-rent-inst-house', 'M', 'اگه ماهی ۶۰ میلیون بیاد و ۱۸ اجاره و ۱۲ قسط و ۳۰ خرجِ خونه بدیم، هیچی نمی‌مونه', 'round31A/s01 p62', 0, kind='premise',
+     note='C223: the whole line is her premise; it names «اجاره», «قسط», «خرجِ خونه» by noun (the income «ماهی ۶۰ میلیون» has no noun)')],
   collisions=[X('سودِ بانکِ ودیعه هم ۲۰ درصدِ ۳۰۰ میلیون = ۶۰ میلیون در سال', 'round31A/s01 p17', 'income', 'a computed bank interest, not her income'),
               X('اجارهٔ یک سال هم ۱۸ میلیون × ۱۲ = ۲۱۶ هزار', 'round31A/s01 p17', 'inst', '«× ۱۲» is twelve months, not the 12-million installment'),
               X('اتاقِ پسرم این‌جا ۳ متر در ۴ متر = ۱۲ مترمربعه', 'round31A/s01 p16', 'inst', 'square metres')],
@@ -81,9 +83,10 @@ CONTEXTS.append(Ctx('A-s02-trip', 'هزینهٔ سفرِ وانت', ['round31A/s
   [R('trip', 'fuel+toll', 'mil', 'بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰', 'round31A/s02 p16', 5700),
    R('half', 'fare/2', 'k', 'نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰ / پس ۱۴۰۰ هزار تومن', 'round31A/s02 p16-p17', 1400),
    R('tyres', 'tyre*(1-F(disc)/100)', 'mil', 'لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰', 'round31A/s02 p18', 2400),
-   R('repair', 'fuel-200', 'mil', '۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه', 'round31A/s02 p18', 4000, kind='hyp_literal',
-     note='DISPUTED D2: the line names no fuel; same digits as «بنزین ۴ میلیون و ۲۰۰». Membership for the coordinator.')],
-  collisions=[X('سهمِ کمکی ۳ × ۴ = ۱۰ درصد', 'round31A/s02 p16', 'fuel', '«۴» of a product, not the fuel'),
+   R('repair', 'fuel-200', 'mil', '۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه', 'round31A/s02 p18', 4000, kind='not_dep',
+     note='C224: names no fuel, its result is «برای تعمیر» ⇒ not a dependant (C47/C66), never stale, never rewritten')],
+  collisions=[X('۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه', 'round31A/s02 p18', 'fuel', 'C224: the repair line has the fuel\'s digits and another meaning — never stale, never rewritten'),
+              X('سهمِ کمکی ۳ × ۴ = ۱۰ درصد', 'round31A/s02 p16', 'fuel', '«۴» of a product, not the fuel'),
               X('ولی بار ۱۰ درصد پرت داره', 'round31A/s02 p18', 'disc', 'another percent')],
   corpus_ids=['F8-071', 'F8-072', 'F8-073'],
   observed=[
@@ -128,8 +131,8 @@ CONTEXTS.append(Ctx('A-s04-heirs', 'خانهٔ پدری و سهمِ وارث‌�
    ev('round31A/s04 p18', 'یعنی دوباره ۱۱ / ۴ = ۲٫۷۵ میلیارد، و قسطِ برادرم ۲٫۷۵ میلیارد تقسیم بر ۱۰ = ۲۷۵ میلیون.', [('fix', 'share', '۱۱ / ۴ = ۲٫۷۵ میلیارد'), ('fix', 'inst', '۲٫۷۵ میلیارد تقسیم بر ۱۰ = ۲۷۵ میلیون')], ['C8']),
    ev('round31A/s04 p19', 'وکیل زنگ زد: مادرم هم توی سند هست، پس ۵ نفریم نه ۴.', [('correct', 'heirs', 5)], ['C205', 'C96']),
    ev('round31A/s04 p20', 'آره، همون ۲٫۲ درسته.', [('accept', 'share', 2200000)], ['C68', 'C208']),
-   ev('round31A/s04 p21', 'نه، ۲۲۰ نیست؛ قسط رو هنوز با برادرم نبستیم.', [('none',)], ['C88', 'C200', 'C208'],
-      note='DISPUTED D3: «۲۲۰» is the page\'s proposal, not a datum. Oracle: nothing changes, the installment stays stale with its proposal; no datum disputed.'),
+   ev('round31A/s04 p21', 'نه، ۲۲۰ نیست؛ قسط رو هنوز با برادرم نبستیم.', [('decline', 'inst')], ['C225', 'C208', 'C88'],
+      note='C225: declines the page\'s proposal 220 M: no datum changes, no C200; the installment stays «⟳ کهنه», the proposal goes to its history «پیشنهاد — نپذیرفتی» and is not re-offered until a base datum changes again.'),
    ev('round31A/s04 p22', 'ای وای، باز یکی جا افتاد: خاله‌م هم سهم داره، پس ۶ نفریم نه ۵.', [('correct', 'heirs', 6)], ['C142', 'C161']),
    ev('round31A/s04 p24', 'باشه ولش کن. اون پیشنهادِ قبلی که گفتی ۲٫۷۵ — آره، همون ۲٫۷۵ درسته.', [('accept', 'share', 2750000)], ['C87', 'C111']),
    ev('round31A/s04 p25', 'یه اصلاحِ دیگه: قیمتِ خونه ۱۱ میلیارد نیست، ۱۲ میلیارده؛ کارشناس امروز گفت.', [('correct', 'price', 12 * B)], ['C89']),
@@ -206,7 +209,7 @@ CONTEXTS.append(Ctx('A-tA1-drip', 'کیتِ آبیاریِ قطره‌ایِ خ�
   corpus_ids=[],
   observed=[
    ev('round31A/tA1 p8', 'پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم: ۱٫۶ لیتر شد، نه ۲. پس روزی حدودِ ۱۷ دقیقه. بقیه‌ش هنوز جور درمیاد. حالا اون بخشِ ۶: اگه بخوام بفروشمش، چطوری بفهمم کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟',
-      [('correct', 'flow', '1.6')], ['C205(1)', 'C89', 'C222'],
+      [('correct', 'flow', '1.6'), ('answer', 'minutes', 'پس روزی حدودِ ۱۷ دقیقه')], ['C205(1)', 'C89', 'C222', 'C227'],
       note='A31-42 / C205 example: bind the pump flow; «۱۳ دقیقه» ⇒ 16.5625 (her own «حدودِ ۱۷» re-checks it ⇒ C222 closes the re-check); «۲۴، ۲۶٫۵» untouched; guess g1 not reopened.'),
   ]))
 
@@ -401,7 +404,7 @@ CONTEXTS.append(Ctx('B-nB2-move', 'بودجهٔ اسباب‌کشی', [_Q + ' p1
    R('paint', 'gal*gp', 'mil', 'رنگ هم: ۴ گالن × ۲۸۰ هزار = ۱ میلیون و ۱۲۰', _Q + ' p3', 1120),
    R('psum', 'painter+paint', 'mil', 'روی هم ۱ میلیون و ۲۰۰ + ۱ میلیون و ۱۲۰ = ۲ میلیون و ۴۲۰', _Q + ' p3', 2420, note='exact 2,320 at basis (her p15 fix)'),
    R('short', 'psum-left', 'k', '۲ میلیون و ۴۲۰ منهای ۱ میلیون و ۸۵۰ = ۵۷۰ هزار کم میارم', _Q + ' p3', 570),
-   R('daily', 'budget/7', 'mil', 'اگه ۸ میلیون رو ۷ روز پخش کنم روزی ۸ میلیون ÷ ۷ ≈ ۱ میلیون و ۱۴۳ هزار', _Q + ' p6', '1143', kind='hyp_literal', note='DISPUTED D1: hypothetical with the literal «۸ میلیون»')],
+   R('daily', 'budget/7', 'mil', 'اگه ۸ میلیون رو ۷ روز پخش کنم روزی ۸ میلیون ÷ ۷ ≈ ۱ میلیون و ۱۴۳ هزار', _Q + ' p6', '1143', kind='premise', note='C223: «اگه ۸ میلیون رو ۷ روز پخش کنم» — a premise number with no noun ⇒ never stale, no note')],
   collisions=[X('کامیون ۲ ساعت طول می‌کشه، پس ۲ × ۶۰۰ هزار = ۱ میلیون و ۲۰۰ برای کامیونِ ساعتی کافیه', _Q + ' p5', 'painter', 'an hourly-truck alternative with the same digits as the painter'),
               X('۱۸ تا داشتیم و ۱۲ تا هم مامانم آورد، ۱۸ + ۱۲ = ۳۰ تا', _Q + ' p4', 'boxes', 'boxes she HAS (counted), not the 30 she NEEDS'),
               X('حسابِ کارتم هم: ۲ میلیون و ۶۰۰ منهای ۱۰۰ میشه ۲ میلیون و ۵۰۰', _Q + ' p2', 'truck', 'card balance')],
@@ -715,6 +718,19 @@ CONTEXTS.append(Ctx('D-arD2-yard', 'حصار و چراغِ حیاط', [_V + ' p1
                note='D31-3: one arrow direction per line.'),
             ev(_V + ' p3', 'ارتفاعِ تیرِ چراغ هم ۱۵ متر نیست، ۱۲ متره؛ کابلِ ۱۵ متری که خریدم سرِ جاشه.', [('correct', 'pole', 12)], ['C205(1)', 'C67'],
                note='diag ⇒ √208 ≈ 14.42; the cable «۱۵ متری» untouched.')]))
+
+# ---- post-construction annotations (rulings C223, C230, C231)
+_by = {x.id: x for x in CONTEXTS}
+_by['A-s01-rent'].results['left_hyp']['premise_names'] = ['rent', 'incr']
+_by['A-s01-rent'].results['zero_hyp']['premise_names'] = ['rent', 'inst', 'house']
+_by['B-nB2-move'].results['daily']['premise_names'] = []
+for _r in ('cf', 'short'):
+    _by['B-nB3-party'].results[_r]['basis_phrase'] = {'cakehi': 'با گران‌ترش، همان‌طور که خودت حساب کرده بودی (C230)'}
+_wc = _by['C-pwC1-water']
+for _id, _her, _cl in [('c_pan', 'پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون', 54), ('c_92', 'با پمپ ۳۸ میلیون میشه ۹۲', 92), ('c_tot', 'با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون', 115),
+                       ('c_share', 'سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳', '38.33'), ('c_rest', 'اگه وام ۷۰ میلیون بگیریم می‌مونه ۱۱۵ − ۷۰ = ۴۵', 45), ('c_each', '۴۵ = ۳ × ۱۵، یعنی نفری ۱۵', 15)]:
+    _wc.results[_id] = R(_id, None, 'n', _her, _W + ' p16', _cl, deps=['n12'], kind='waits_on_choice',
+                         note='C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it')
 
 # ------------------------------------------------------------------ negative look-alikes (never a correction; no datum moves)
 NEGATIVES = [

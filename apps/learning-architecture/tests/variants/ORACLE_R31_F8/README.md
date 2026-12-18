@@ -14,11 +14,11 @@ match the code (C205 (3)); a value a fixer believes wrong goes to the coordinato
 | `fa.py` | Persian display in her scale (C45; C161 «a و b cم ≈ x.yy»; C67 «√r ≈ x»; money in «N میلیون و M» / «N هزار» / «x میلیارد» as she wrote it) |
 | `generate.py` | writes `contexts.json` and `properties.json` |
 | `contexts.json` | the contexts as data |
-| `properties.json` | **1074 properties** (the proof set) |
+| `properties.json` | **1075 properties** (the proof set; updated for C223–C235) |
 | `verify.py` | regeneration is byte-stable + 35 numbers that a ruling or a finding states explicitly, recomputed independently and compared |
 | `DISPUTED.md` | expectations the rulings do not decide — for the coordinator, not guessed |
 
-Run: `python generate.py && python verify.py` (plain Python 3, no dependencies).
+Run: `python generate.py && python verify.py` (C234 reads her round-31 sentences of each context's run from `her_sentences.json`, extracted from the transcripts) (plain Python 3, no dependencies).
 
 ## The property set
 For every datum of every context (155 data):
@@ -46,7 +46,10 @@ real run, all earlier turns of the same run applied.
   `recorded` (exact value at her basis), `proposal` (exact, `"p/q"`), `proposal_display` (her scale),
   `proposal_kind` (`value` | `range` | `ask_disputed` | `ask_no_number` | `ask_not_monotone`). `same_value: true`
   marks a member whose exact recomputation equals its recorded value (DISPUTED D4).
-- `stale_disputed` — members the coordinator must rule (DISPUTED D1/D2); never judged either way meanwhile.
+- `stale_disputed` — now always empty (C223/C224 ruled). `rechecked_same` (C226 a), `premise_note` (C223), `answered_by_her` (C227);
+  per stale item: `quotes_changed_operands` + «— نتیجه همان» (C226 b), `her_approx_still_holds` (C227/C9), `base_note` (C232),
+  `ask_shows_new_basis` (C231/C235), `declined_proposal` (C225), `basis_phrase` (C230), `proposal_kind: waits_on_choice` (C231).
+- Every generated property carries `phrase_test` (C234): `builder_only` ⇒ the expectation is the page's «کدام …؟» and no change.
 - `not_stale` — every other line of the context; `refuted_never_revived` — values she refuted herself (B31·D17).
 - `must_not_change` — the context's digit-collision texts; `her_text_unchanged` — every line of hers (C88, C205 (2)).
 - `ask` — the page's question when one is due; `accepted` / `accept_stale_base` (C68 / C87–C111: name the stale
