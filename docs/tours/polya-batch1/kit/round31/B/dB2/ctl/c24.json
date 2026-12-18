@@ -1,0 +1,1 @@
+{"eval": "(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));APP.ASSIST.toggle(false);APP.go('today');await w(1500);const t=document.getElementById('main').innerText;return t.split('\\n').filter(l=>/کلاس|آیلتس|صاحب|بانک|استاد|🎯|پیش‌بینی|بارون|آزمایشی|ریدینگ/.test(l)).slice(0,25).join(' | ')})()"}

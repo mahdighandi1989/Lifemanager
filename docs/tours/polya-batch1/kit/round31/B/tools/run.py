@@ -61,6 +61,24 @@ def main():
     seq = jl(f'{D}/seq.json'); t0 = time.time(); lastsay = None
     while True:
         p = pending()
+        if p and os.path.exists(f'{D}/replay_keys.json') and not os.environ.get('NOKEY'):
+            rk = jl(f'{D}/replay_keys.json'); u = jl(f'{D}/ai/p{p}.json').get('user', '')
+            def nb(t): return re.sub(r'[\U00010000-\U0010FFFF]', '', re.sub(r'pb_l_[a-z0-9]{6,}', 'PID', str(t).strip()))
+            key = nb(u.split('# نوبتِ تازه')[-1])[:240] if '# نوبتِ تازه' in u else 'RAW:' + nb(u)[:120]
+            hit = None
+            if '[سامانه — وارسیِ صفحه' not in u:
+                for j, e in enumerate(rk):
+                    if not e.get('used') and e['key'] == key: hit = j; break
+            if hit is not None:
+                rep = rk[hit]['reply']; rk[hit]['used'] = p
+                cur = re.findall(r'pb_l_[a-z0-9]{6,}', u); mp = jl(f'{D}/pidmap.json') if os.path.exists(f'{D}/pidmap.json') else {}
+                for o in re.findall(r'pb_l_[a-z0-9]{6,}', rep):
+                    if o not in mp:
+                        cand = [c for c in dict.fromkeys(cur) if c not in mp.values()]
+                        if cand: mp[o] = cand[0]
+                    if o in mp: rep = rep.replace(o, mp[o])
+                json.dump(mp, open(f'{D}/pidmap.json', 'w')); json.dump(rk, open(f'{D}/replay_keys.json', 'w'), ensure_ascii=False)
+                open(f'{D}/ai/r{p}.txt', 'w').write(rep); print('keyed p', p, '←', hit, key[:60].replace(chr(10), ' ')); time.sleep(1); continue
         if p and os.path.exists(f'{D}/replay/r{p}.txt'):
             open(f'{D}/ai/r{p}.txt','w').write(open(f'{D}/replay/r{p}.txt').read()); print('replayed p',p); time.sleep(1); continue
         if p:
