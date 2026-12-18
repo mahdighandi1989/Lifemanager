@@ -1,0 +1,1 @@
+{"eval":"\"AGE:\"+APP.AGE.birth()+\" FC:\"+JSON.stringify(APP.S.all(\"fcast\",x=>1).map(x=>[x.q,x.p,x.outcome]))"}

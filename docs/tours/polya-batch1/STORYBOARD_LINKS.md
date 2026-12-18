@@ -6,3 +6,5 @@
 - دورِ ۲۱ C: e-mails link C above; findings in round21C/<sid>/findings.md
 - From round 21: publish `<dir>/packed.html` (made by `python3 pack_sb.py <dir>` after storyboard.py) to the SAME urls above with files pack0..N.js — images packed into ≤14.5MB JS data files, so a version needs only a handful of files (no 255/511 limits, no stale-file nulling).
 - دورِ ۳۱ D — https://claude.ai/artifact/89Rq3mP3Vs2CYfJqZPZ75L
+- دورِ ۳۱ B — https://claude.ai/artifact/5vnriuMia1ma8oLZMZfVja (یافته‌ها: round31B/<sid>/findings.md؛ ۳۴ سناریو؛ round31B/PARTS.md، round31B/defects.md)
+- دورِ ۳۱ C — https://claude.ai/artifact/5YqS7HGgerCJwWmjomWJ4f (یافته‌ها: round31C/<sid>/findings.md؛ ۲۱ سناریو؛ round31C/PARTS.md، round31C/defects.md؛ ایمیلِ هر سناریو همین پیوند را دارد)
