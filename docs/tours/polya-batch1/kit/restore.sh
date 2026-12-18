@@ -10,6 +10,7 @@ mkdir -p "$T"/reports
 cp "$D"/plan/* "$T"/; cp "$D"/decisions/*.md "$T"/; cp "$D"/decisions/*.json "$T"/ 2>/dev/null || true
 cp "$D"/runners/*.md "$T"/; cp "$D"/reports/*.md "$T"/reports/; cp -r "$D"/reports/fix* "$T"/reports/ 2>/dev/null || true
 cp "$D"/STORYBOARD_LINKS.md "$T"/
+for cd in "$D"/corpus*/; do [ -d "$cd" ] && cp -r "$cd" "$T"/; done
 for rd in "$D"/findings/*/; do rn=$(basename "$rd"); for f in "$rd"*.md; do b=$(basename "$f" .md)
   case "$b" in _defects) mkdir -p "$T/$rn"; cp "$f" "$T/$rn/defects.md";; _PARTS) mkdir -p "$T/$rn"; cp "$f" "$T/$rn/PARTS.md";;
     *) mkdir -p "$T/$rn/$b"; cp "$f" "$T/$rn/$b/findings.md";; esac; done; done

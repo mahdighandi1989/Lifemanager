@@ -3,7 +3,12 @@
 > این کارت بعد از هر گزارشِ اجراکننده، هر DECISIONS و هر ادغام به‌روز و پوش می‌شود (نقشهٔ راهِ منبع‌ها §۵).
 > نشستِ ازسرگیرنده: اول همین را بخوان، با `git log` تطبیق بده، بعد از «گامِ بعدی» ادامه بده.
 
-**به‌روزشده:** 2026-12-18 — ⏸ متوقف به خواستِ مالک؛ دورِ ۳۰ بسته و روی main (8bcbcf9c)؛ کارتِ «⏸ 2026-12-18» را بخوان
+**به‌روزشده:** 2026-12-18 — ▶ مالک گفت ادامه بده (دورِ ۳۱)؛ بخشِ «▶ 2026-12-18 — round 31» را بخوان
+
+## ▶ 2026-12-18 — round 31 (owner: «ادامه بده … تا نگفتم متوقف نشو»)
+- **Owner directive (binding, never forget):** never stop until the owner says so; any stop must leave git complete enough to resume with ZERO steps back. After every hand-back/decision/merge: `kit/checkpoint.sh <repo> <scratchpad>` + this card + push, immediately. (Also in CLAUDE.md.)
+- Same container as the pause: scratchpad, venv and `S/gatewt` intact. `kit/restore.sh` run ⇒ T rebuilt (round-27 kit); corpus30 was missing ⇒ copied and `restore.sh` now copies `corpus*/`. Page built at main a0403d24 (= code of 8bcbcf9c + docs).
+- **Now:** round-31 runners A–D launched on Opus from `runners/LAUNCH31.md` (see the next line for their state). If interrupted: re-launch each group with the same LAUNCH31 line; it resumes from the scenarios without DONE (T/round31X/<sid>/DONE). If T is lost: restore.sh, then the checkpointed round31 findings in `findings/round31X/`.
 
 ## ⏸ 2026-12-18 — PAUSED at the owner's request (RESUME CARD — read this first)
 - **Where:** round 30 is CLOSED. All 7 fixers + gate fixes + the shared replay-harness guard (`apps/learning-architecture/tests/tour1_replay_guard.js`, tests-only) are on **main = 8bcbcf9c** (full gate green: pytest 2229 passed incl. the 4-job browser pool, frontend build, host e2e). `runners/RUNNER31.md` + `LAUNCH31.md` carry main 8bcbcf9c. Round-31 runners were NOT launched (owner asked to pause after round 30 closes, to save weekly tokens).
