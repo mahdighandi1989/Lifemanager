@@ -1,0 +1,926 @@
+{
+ "round": 31,
+ "packed_from": "T/round31{A,B,C,D} (read-only)",
+ "runs": 112,
+ "list": [
+  {
+   "name": "A_aA1",
+   "flavour": "A",
+   "steps": 127,
+   "turns": 127,
+   "replies": 11,
+   "terr": []
+  },
+  {
+   "name": "A_aA2",
+   "flavour": "A",
+   "steps": 139,
+   "turns": 139,
+   "replies": 14,
+   "terr": []
+  },
+  {
+   "name": "A_aA3",
+   "flavour": "A",
+   "steps": 112,
+   "turns": 112,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "A_aA4",
+   "flavour": "A",
+   "steps": 94,
+   "turns": 94,
+   "replies": 10,
+   "terr": []
+  },
+  {
+   "name": "A_oA1",
+   "flavour": "A",
+   "steps": 128,
+   "turns": 128,
+   "replies": 31,
+   "terr": []
+  },
+  {
+   "name": "A_pA1",
+   "flavour": "A",
+   "steps": 155,
+   "turns": 155,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "A_pA2",
+   "flavour": "A",
+   "steps": 101,
+   "turns": 101,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "A_pA3",
+   "flavour": "A",
+   "steps": 119,
+   "turns": 119,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "A_pwA1",
+   "flavour": "A",
+   "steps": 137,
+   "turns": 137,
+   "replies": 18,
+   "terr": []
+  },
+  {
+   "name": "A_pwA2",
+   "flavour": "A",
+   "steps": 77,
+   "turns": 77,
+   "replies": 8,
+   "terr": []
+  },
+  {
+   "name": "A_s01",
+   "flavour": "A",
+   "steps": 379,
+   "turns": 379,
+   "replies": 78,
+   "terr": []
+  },
+  {
+   "name": "A_s02",
+   "flavour": "A",
+   "steps": 230,
+   "turns": 230,
+   "replies": 20,
+   "terr": []
+  },
+  {
+   "name": "A_s03",
+   "flavour": "A",
+   "steps": 340,
+   "turns": 340,
+   "replies": 21,
+   "terr": []
+  },
+  {
+   "name": "A_s04",
+   "flavour": "A",
+   "steps": 194,
+   "turns": 194,
+   "replies": 28,
+   "terr": []
+  },
+  {
+   "name": "A_s05",
+   "flavour": "A",
+   "steps": 255,
+   "turns": 255,
+   "replies": 26,
+   "terr": []
+  },
+  {
+   "name": "A_s06",
+   "flavour": "A",
+   "steps": 192,
+   "turns": 192,
+   "replies": 11,
+   "terr": []
+  },
+  {
+   "name": "A_s07",
+   "flavour": "A",
+   "steps": 217,
+   "turns": 217,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "A_s08",
+   "flavour": "A",
+   "steps": 181,
+   "turns": 181,
+   "replies": 14,
+   "terr": []
+  },
+  {
+   "name": "A_s09",
+   "flavour": "A",
+   "steps": 217,
+   "turns": 217,
+   "replies": 16,
+   "terr": []
+  },
+  {
+   "name": "A_s10",
+   "flavour": "A",
+   "steps": 226,
+   "turns": 226,
+   "replies": 17,
+   "terr": []
+  },
+  {
+   "name": "A_tA1",
+   "flavour": "A",
+   "steps": 158,
+   "turns": 150,
+   "replies": 19,
+   "terr": [
+    "A_tA1_build",
+    "A_tA1_build3"
+   ]
+  },
+  {
+   "name": "B_aB1",
+   "flavour": "B",
+   "steps": 18,
+   "turns": 18,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "B_aB2",
+   "flavour": "B",
+   "steps": 24,
+   "turns": 24,
+   "replies": 14,
+   "terr": []
+  },
+  {
+   "name": "B_aB2f",
+   "flavour": "B",
+   "steps": 5,
+   "turns": 5,
+   "replies": 1,
+   "terr": []
+  },
+  {
+   "name": "B_aB3",
+   "flavour": "B",
+   "steps": 25,
+   "turns": 25,
+   "replies": 15,
+   "terr": []
+  },
+  {
+   "name": "B_aB3x",
+   "flavour": "B",
+   "steps": 6,
+   "turns": 6,
+   "replies": 2,
+   "terr": []
+  },
+  {
+   "name": "B_aB3y",
+   "flavour": "B",
+   "steps": 6,
+   "turns": 6,
+   "replies": 3,
+   "terr": []
+  },
+  {
+   "name": "B_aB4",
+   "flavour": "B",
+   "steps": 24,
+   "turns": 24,
+   "replies": 10,
+   "terr": []
+  },
+  {
+   "name": "B_bp1",
+   "flavour": "B",
+   "steps": 26,
+   "turns": 26,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "B_bp2",
+   "flavour": "B",
+   "steps": 35,
+   "turns": 35,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "B_bp3",
+   "flavour": "B",
+   "steps": 29,
+   "turns": 29,
+   "replies": 17,
+   "terr": []
+  },
+  {
+   "name": "B_dB1",
+   "flavour": "B",
+   "steps": 52,
+   "turns": 52,
+   "replies": 18,
+   "terr": []
+  },
+  {
+   "name": "B_dB2",
+   "flavour": "B",
+   "steps": 31,
+   "turns": 31,
+   "replies": 21,
+   "terr": []
+  },
+  {
+   "name": "B_dB3",
+   "flavour": "B",
+   "steps": 32,
+   "turns": 32,
+   "replies": 26,
+   "terr": []
+  },
+  {
+   "name": "B_nB1",
+   "flavour": "B",
+   "steps": 36,
+   "turns": 36,
+   "replies": 21,
+   "terr": []
+  },
+  {
+   "name": "B_nB2",
+   "flavour": "B",
+   "steps": 29,
+   "turns": 29,
+   "replies": 16,
+   "terr": []
+  },
+  {
+   "name": "B_nB3",
+   "flavour": "B",
+   "steps": 29,
+   "turns": 29,
+   "replies": 19,
+   "terr": []
+  },
+  {
+   "name": "B_oB1",
+   "flavour": "B",
+   "steps": 54,
+   "turns": 54,
+   "replies": 43,
+   "terr": []
+  },
+  {
+   "name": "B_pwB1",
+   "flavour": "B",
+   "steps": 31,
+   "turns": 31,
+   "replies": 13,
+   "terr": []
+  },
+  {
+   "name": "B_pwB2",
+   "flavour": "B",
+   "steps": 34,
+   "turns": 34,
+   "replies": 15,
+   "terr": []
+  },
+  {
+   "name": "B_pwB3",
+   "flavour": "B",
+   "steps": 4,
+   "turns": 4,
+   "replies": 3,
+   "terr": []
+  },
+  {
+   "name": "B_s11",
+   "flavour": "B",
+   "steps": 63,
+   "turns": 63,
+   "replies": 7,
+   "terr": []
+  },
+  {
+   "name": "B_s12",
+   "flavour": "B",
+   "steps": 18,
+   "turns": 18,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "B_s13",
+   "flavour": "B",
+   "steps": 43,
+   "turns": 43,
+   "replies": 7,
+   "terr": []
+  },
+  {
+   "name": "B_s14",
+   "flavour": "B",
+   "steps": 47,
+   "turns": 47,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "B_s15",
+   "flavour": "B",
+   "steps": 9,
+   "turns": 9,
+   "replies": 6,
+   "terr": []
+  },
+  {
+   "name": "B_s16",
+   "flavour": "B",
+   "steps": 12,
+   "turns": 12,
+   "replies": 6,
+   "terr": []
+  },
+  {
+   "name": "B_s17",
+   "flavour": "B",
+   "steps": 48,
+   "turns": 48,
+   "replies": 10,
+   "terr": []
+  },
+  {
+   "name": "B_s18",
+   "flavour": "B",
+   "steps": 55,
+   "turns": 55,
+   "replies": 14,
+   "terr": []
+  },
+  {
+   "name": "B_s19",
+   "flavour": "B",
+   "steps": 109,
+   "turns": 109,
+   "replies": 16,
+   "terr": []
+  },
+  {
+   "name": "B_s20",
+   "flavour": "B",
+   "steps": 9,
+   "turns": 9,
+   "replies": 5,
+   "terr": []
+  },
+  {
+   "name": "B_tB1",
+   "flavour": "B",
+   "steps": 42,
+   "turns": 37,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "B_tB1x",
+   "flavour": "B",
+   "steps": 23,
+   "turns": 22,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "B_tB1y",
+   "flavour": "B",
+   "steps": 31,
+   "turns": 29,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "B_tB1z",
+   "flavour": "B",
+   "steps": 42,
+   "turns": 41,
+   "replies": 17,
+   "terr": []
+  },
+  {
+   "name": "C_aC1",
+   "flavour": "C",
+   "steps": 81,
+   "turns": 81,
+   "replies": 38,
+   "terr": []
+  },
+  {
+   "name": "C_aC2",
+   "flavour": "C",
+   "steps": 57,
+   "turns": 57,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "C_aC3",
+   "flavour": "C",
+   "steps": 115,
+   "turns": 115,
+   "replies": 57,
+   "terr": []
+  },
+  {
+   "name": "C_aC4",
+   "flavour": "C",
+   "steps": 47,
+   "turns": 47,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "C_oC1",
+   "flavour": "C",
+   "steps": 64,
+   "turns": 64,
+   "replies": 28,
+   "terr": []
+  },
+  {
+   "name": "C_pC1",
+   "flavour": "C",
+   "steps": 44,
+   "turns": 44,
+   "replies": 13,
+   "terr": []
+  },
+  {
+   "name": "C_pC2",
+   "flavour": "C",
+   "steps": 53,
+   "turns": 53,
+   "replies": 15,
+   "terr": []
+  },
+  {
+   "name": "C_pC3",
+   "flavour": "C",
+   "steps": 65,
+   "turns": 65,
+   "replies": 17,
+   "terr": []
+  },
+  {
+   "name": "C_pwC1",
+   "flavour": "C",
+   "steps": 112,
+   "turns": 112,
+   "replies": 45,
+   "terr": []
+  },
+  {
+   "name": "C_pwC2",
+   "flavour": "C",
+   "steps": 94,
+   "turns": 94,
+   "replies": 45,
+   "terr": []
+  },
+  {
+   "name": "C_s21",
+   "flavour": "C",
+   "steps": 80,
+   "turns": 80,
+   "replies": 4,
+   "terr": []
+  },
+  {
+   "name": "C_s22",
+   "flavour": "C",
+   "steps": 175,
+   "turns": 175,
+   "replies": 28,
+   "terr": []
+  },
+  {
+   "name": "C_s23",
+   "flavour": "C",
+   "steps": 191,
+   "turns": 191,
+   "replies": 28,
+   "terr": []
+  },
+  {
+   "name": "C_s24",
+   "flavour": "C",
+   "steps": 72,
+   "turns": 72,
+   "replies": 2,
+   "terr": []
+  },
+  {
+   "name": "C_s25",
+   "flavour": "C",
+   "steps": 143,
+   "turns": 143,
+   "replies": 24,
+   "terr": []
+  },
+  {
+   "name": "C_s26",
+   "flavour": "C",
+   "steps": 58,
+   "turns": 58,
+   "replies": 4,
+   "terr": []
+  },
+  {
+   "name": "C_s27",
+   "flavour": "C",
+   "steps": 48,
+   "turns": 48,
+   "replies": 4,
+   "terr": []
+  },
+  {
+   "name": "C_s28",
+   "flavour": "C",
+   "steps": 64,
+   "turns": 64,
+   "replies": 6,
+   "terr": []
+  },
+  {
+   "name": "C_s29",
+   "flavour": "C",
+   "steps": 140,
+   "turns": 140,
+   "replies": 16,
+   "terr": []
+  },
+  {
+   "name": "C_tC1",
+   "flavour": "C",
+   "steps": 127,
+   "turns": 127,
+   "replies": 20,
+   "terr": [
+    "C_tC1_build"
+   ]
+  },
+  {
+   "name": "C_tC1t",
+   "flavour": "C",
+   "steps": 97,
+   "turns": 97,
+   "replies": 17,
+   "terr": [
+    "C_tC1_build3"
+   ]
+  },
+  {
+   "name": "D_aD1",
+   "flavour": "D",
+   "steps": 29,
+   "turns": 29,
+   "replies": 8,
+   "terr": []
+  },
+  {
+   "name": "D_aD2",
+   "flavour": "D",
+   "steps": 26,
+   "turns": 26,
+   "replies": 7,
+   "terr": []
+  },
+  {
+   "name": "D_aD3",
+   "flavour": "D",
+   "steps": 32,
+   "turns": 32,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "D_aD4",
+   "flavour": "D",
+   "steps": 29,
+   "turns": 29,
+   "replies": 8,
+   "terr": []
+  },
+  {
+   "name": "D_arD1",
+   "flavour": "D",
+   "steps": 27,
+   "turns": 27,
+   "replies": 14,
+   "terr": []
+  },
+  {
+   "name": "D_arD2",
+   "flavour": "D",
+   "steps": 17,
+   "turns": 17,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "D_dp1",
+   "flavour": "D",
+   "steps": 35,
+   "turns": 35,
+   "replies": 10,
+   "terr": []
+  },
+  {
+   "name": "D_dp2",
+   "flavour": "D",
+   "steps": 31,
+   "turns": 31,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "D_dp3",
+   "flavour": "D",
+   "steps": 40,
+   "turns": 40,
+   "replies": 13,
+   "terr": []
+  },
+  {
+   "name": "D_oD1",
+   "flavour": "D",
+   "steps": 65,
+   "turns": 65,
+   "replies": 24,
+   "terr": [
+    "D_v2"
+   ]
+  },
+  {
+   "name": "D_oD1b",
+   "flavour": "D",
+   "steps": 19,
+   "turns": 19,
+   "replies": 7,
+   "terr": []
+  },
+  {
+   "name": "D_oD1e",
+   "flavour": "D",
+   "steps": 23,
+   "turns": 23,
+   "replies": 5,
+   "terr": [
+    "D_v6"
+   ]
+  },
+  {
+   "name": "D_oD1e2",
+   "flavour": "D",
+   "steps": 24,
+   "turns": 24,
+   "replies": 6,
+   "terr": [
+    "D_v6"
+   ]
+  },
+  {
+   "name": "D_oD1f",
+   "flavour": "D",
+   "steps": 23,
+   "turns": 23,
+   "replies": 5,
+   "terr": [
+    "D_v5"
+   ]
+  },
+  {
+   "name": "D_oD1g",
+   "flavour": "D",
+   "steps": 23,
+   "turns": 23,
+   "replies": 5,
+   "terr": []
+  },
+  {
+   "name": "D_oD1n",
+   "flavour": "D",
+   "steps": 26,
+   "turns": 26,
+   "replies": 6,
+   "terr": []
+  },
+  {
+   "name": "D_oD1r",
+   "flavour": "D",
+   "steps": 23,
+   "turns": 23,
+   "replies": 5,
+   "terr": []
+  },
+  {
+   "name": "D_oD1t",
+   "flavour": "D",
+   "steps": 24,
+   "turns": 24,
+   "replies": 5,
+   "terr": [
+    "D_v3"
+   ]
+  },
+  {
+   "name": "D_oD1t2",
+   "flavour": "D",
+   "steps": 24,
+   "turns": 24,
+   "replies": 5,
+   "terr": [
+    "D_v3"
+   ]
+  },
+  {
+   "name": "D_oD1u",
+   "flavour": "D",
+   "steps": 29,
+   "turns": 29,
+   "replies": 6,
+   "terr": [
+    "D_v4"
+   ]
+  },
+  {
+   "name": "D_oD1x",
+   "flavour": "D",
+   "steps": 35,
+   "turns": 35,
+   "replies": 10,
+   "terr": [
+    "D_v2"
+   ]
+  },
+  {
+   "name": "D_pwD1",
+   "flavour": "D",
+   "steps": 45,
+   "turns": 45,
+   "replies": 12,
+   "terr": []
+  },
+  {
+   "name": "D_pwD2",
+   "flavour": "D",
+   "steps": 35,
+   "turns": 35,
+   "replies": 8,
+   "terr": []
+  },
+  {
+   "name": "D_s30",
+   "flavour": "D",
+   "steps": 86,
+   "turns": 86,
+   "replies": 10,
+   "terr": []
+  },
+  {
+   "name": "D_s31",
+   "flavour": "D",
+   "steps": 64,
+   "turns": 64,
+   "replies": 15,
+   "terr": []
+  },
+  {
+   "name": "D_s32",
+   "flavour": "D",
+   "steps": 47,
+   "turns": 47,
+   "replies": 9,
+   "terr": []
+  },
+  {
+   "name": "D_s33",
+   "flavour": "D",
+   "steps": 33,
+   "turns": 33,
+   "replies": 6,
+   "terr": []
+  },
+  {
+   "name": "D_s34",
+   "flavour": "D",
+   "steps": 72,
+   "turns": 72,
+   "replies": 17,
+   "terr": []
+  },
+  {
+   "name": "D_s35",
+   "flavour": "D",
+   "steps": 64,
+   "turns": 64,
+   "replies": 17,
+   "terr": []
+  },
+  {
+   "name": "D_s36",
+   "flavour": "D",
+   "steps": 76,
+   "turns": 76,
+   "replies": 13,
+   "terr": []
+  },
+  {
+   "name": "D_s37",
+   "flavour": "D",
+   "steps": 62,
+   "turns": 62,
+   "replies": 13,
+   "terr": []
+  },
+  {
+   "name": "D_s38",
+   "flavour": "D",
+   "steps": 58,
+   "turns": 58,
+   "replies": 19,
+   "terr": []
+  },
+  {
+   "name": "D_tD1",
+   "flavour": "D",
+   "steps": 80,
+   "turns": 80,
+   "replies": 35,
+   "terr": []
+  },
+  {
+   "name": "D_tD2",
+   "flavour": "D",
+   "steps": 55,
+   "turns": 55,
+   "replies": 40,
+   "terr": []
+  },
+  {
+   "name": "D_tD3",
+   "flavour": "D",
+   "steps": 70,
+   "turns": 70,
+   "replies": 52,
+   "terr": []
+  },
+  {
+   "name": "D_tD4",
+   "flavour": "D",
+   "steps": 61,
+   "turns": 61,
+   "replies": 47,
+   "terr": []
+  }
+ ]
+}

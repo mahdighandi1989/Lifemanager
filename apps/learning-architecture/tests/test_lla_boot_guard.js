@@ -11,6 +11,10 @@ const fs = require('fs'), path = require('path'), os = require('os');
   const errors = [], info = {};
   const chk = (c, m) => { if (!c) errors.push(m); };
   const log = path.join(os.tmpdir(), 'lla_guard_selftest_' + process.pid + '.log'); process.env.LLA_GUARD_LOG = log;
+  /* مهاجرت (C218): هر آزمونِ صفحه که صفحه را باز می‌کند chromium را از همین پیمانه می‌گیرد؛ هیچ‌کدام playwright را مستقیم نمی‌خواند */
+  const T = fs.readdirSync(__dirname).filter(f => /^(test.*|scan_epi)\.js$/.test(f));
+  info.migrated = T.length; info.notMigrated = T.filter(f => { const s = fs.readFileSync(path.join(__dirname, f), 'utf8'); return /require\(['"]playwright['"]\)/.test(s) || (/\.goto\(/.test(s) && !/require\(['"]\.\/lla_boot\.js['"]\)/.test(s)); });
+  chk(!info.notMigrated.length, 'every page test opens the page through tests/lla_boot.js: ' + info.notMigrated.join(', '));
   const b = await chromium.launch();
   try {
     const ctx = await b.newContext(); const p = await ctx.newPage(); const p2 = await b.newPage();
