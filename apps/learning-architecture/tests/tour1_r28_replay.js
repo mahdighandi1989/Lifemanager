@@ -6,16 +6,17 @@
 //   • opt.uptoC: تا شمارهٔ کنترلِ خودِ دونده (c)، نه شمارهٔ گام.
 const path = require('path');
 const fs = require('fs');
+const G = require('./tour1_replay_guard.js');   // merge30 gate: اعتبارِ هر بارگذاریِ دوباره + اجرای دوباره (علت در همان پرونده)
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const FXDIR = path.join(__dirname, 'fixtures', 'r28_surface');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PID = /pb_l_[a-z0-9]{6,}/g;
 const ACT = /__fx\.set|__fx\.btn|\.click\(|dispatchEvent|__adv|liveCopyAnswer|retractEdit|clock\.set|APP\.go\(|APP\.S\.put|APP\.render\(|localStorage\.(?:set|remove)/;
 
-async function replay(browser, name, opt) {
+async function replayOnce(browser, name, opt) {
   opt = opt || {};
   const fx = JSON.parse(fs.readFileSync(path.join(opt.dir || FXDIR, name + '.json'), 'utf8'));   // opt.dir: دورِ ۲۷ (tests/fixtures/r27_correction)
-  const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } }); await ctx.addInitScript(G.INIT); const lost = []; let at = 0, slow = 0;
   const p = await ctx.newPage(); const errors = [], calls = [], extra = []; let ri = 0;
   p.on('pageerror', e => errors.push('pageerror: ' + e.message)); const warns = [];
   p.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error') && !/fonts|ERR_|net::/.test(m.text())) warns.push(m.type() + ': ' + m.text().slice(0, 300)); });
@@ -36,7 +37,7 @@ async function replay(browser, name, opt) {
     if (t == null || t === '') t = NEUTRAL; note(t); await sync(); return sub(t); });
   await p.clock.install({ time: new Date(fx.t0) });
   if (fx.inject) await ctx.addInitScript(fx.inject + ';window.__off=window.__off||(' + (fx.base || 0) + '*864e5);');
-  const boot = async () => { await p.evaluate(() => { try { window.__save28 && window.__save28(); } catch (e) { } }).catch(() => { }); await p.goto(FILE); await p.waitForSelector('.nav'); if (fx.inject) await p.evaluate(fx.inject);
+  const boot = async () => { await p.evaluate(() => { try { window.__save28 && window.__save28(); } catch (e) { } }).catch(() => { }); const pre = await G.before(p); await p.goto(FILE); await p.waitForSelector('.nav'); if (fx.inject) await p.evaluate(fx.inject);
     await p.evaluate(() => { APP.S.loaded = true; try { window.__sheets = JSON.parse(localStorage.getItem('__sheets28') || 'null') || window.__sheets || {}; } catch (e) { window.__sheets = window.__sheets || {}; }
       let num = Math.max(100, ...Object.values(window.__sheets).map(x => +x.number || 0));
       window.__save28 = () => { try { localStorage.setItem('__sheets28', JSON.stringify(window.__sheets || {})); } catch (e) { } };   // merge28 gate: write at once, not only every 200 ms (a reload under load lost the last write)
@@ -50,12 +51,12 @@ async function replay(browser, name, opt) {
         remind: async () => ({ ok: true }), unremind: async () => ({ ok: true }), mail: async () => ({ status: 'sent' }) };
       /* دورِ ۳۰ (surface): شمارشِ فراخوان‌های در جریانِ میزبانِ برگه‌ها — opt.quiesce پس از هر گام صبر می‌کند تا گذرِ برگه‌ها تمام شود (بازپخش دیگر به سرعتِ ماشین بسته نیست) */
       window.__pend28 = 0; ['sheet', 'sheets', 'note', 'status', 'report'].forEach(k => { const f = APP.HOST[k]; APP.HOST[k] = async function () { window.__pend28++; try { return await f.apply(this, arguments); } finally { window.__pend28--; } }; });
-      APP.callAI = ask; APP.render(); }); };
+      APP.callAI = ask; APP.render(); }); await G.after(p, pre, lost, at); };
   const quiet = async () => { if (!opt.quiesce) return; let ok = 0; for (let i = 0; i < 80 && ok < 3; i++) { const n = await p.evaluate(() => window.__pend28 || 0).catch(() => 0); ok = n ? 0 : ok + 1; await wait(100); } };
-  const settle = async () => { try { await p.waitForFunction(() => !(window.APP && APP.ASSIST && APP.ASSIST.busy && APP.ASSIST.busy()), null, { timeout: 15000 }); } catch (e) { } await wait(120); };
+  const settle = async () => { try { await p.waitForFunction(() => !(window.APP && APP.ASSIST && APP.ASSIST.busy && APP.ASSIST.busy()), null, { timeout: 15000 }); } catch (e) { slow++; } await wait(120); };
   await boot();
   const N = opt.uptoC ? fx.steps.filter(x => (x.c || 0) <= opt.uptoC).length : Math.min(opt.upto || fx.steps.length, fx.steps.length), log = [];
-  for (let c = 0; c < N; c++) { const cmd = fx.steps[c] || {}; let r = '';
+  for (let c = 0; c < N; c++) { const cmd = fx.steps[c] || {}; let r = ''; at = c + 1;
     try {
       Object.keys(cmd).forEach(k => note(typeof cmd[k] === 'string' ? cmd[k] : JSON.stringify(cmd[k]))); await sync();
       if (cmd.clock) { const cur = await p.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
@@ -76,6 +77,10 @@ async function replay(browser, name, opt) {
     await p.evaluate(async (t) => { await APP.ASSIST.send(t); }, text); await settle(); return calls.slice(n0).map(x => x.user); };
   const sys = (n) => p.evaluate((n) => { const s = APP.ASSIST.cur(); return s ? s.msgs.filter(m => m.role === 'sys').map(m => m.text).slice(-(n || 3)) : []; }, n || 3);
   const lastPrompt = () => (calls[calls.length - 1] || {}).user || '';
-  return { p, ctx, fx, calls, errors, warns, log, map, turn, sys, lastPrompt, settle, close: () => ctx.close() };
+  /* merge30 gate: پیش از سپردن به وارسی‌ها گذرِ آخرین گام تمام شود (پاسخِ دستیار و، با opt.quiesce، فراخوان‌های میزبانِ برگه‌ها) — سقف‌دار */
+  try { await p.waitForFunction(() => !(window.APP && APP.ASSIST && APP.ASSIST.busy && APP.ASSIST.busy()), null, { timeout: 45000 }); } catch (e) { slow++; }
+  await quiet();
+  return { p, ctx, fx, calls, errors, warns, log, map, turn, sys, lastPrompt, settle, harness: { lost, slow }, close: () => ctx.close() };
 }
-module.exports = { replay, FXDIR };
+const replay = G.guarded(replayOnce);
+module.exports = { replay, replayOnce, FXDIR };
