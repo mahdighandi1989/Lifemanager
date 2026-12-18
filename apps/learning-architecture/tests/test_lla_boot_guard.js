@@ -39,13 +39,22 @@ const fs = require('fs'), path = require('path'), os = require('os');
     await guardedNav(p, async () => { n++; if (n === 1) await p.evaluate(() => { localStorage.clear(); window.name = ''; }); return rawReload(); }, 'reload (selftest 3: lost once, valid on the retry)');
     await p.waitForSelector('.nav'); info.t3 = await has();
     chk(n === 2 && info.t3.k === 'v3', '3: lost on try 1 ⇒ the navigation is redone and valid on try 2 ' + JSON.stringify({ n, t3: info.t3 }));
+    /* ۴ (test_idea_v2 در استخرِ دورِ ۳۱): صفحهٔ تازه در همان زمینه پس از بستنِ صفحهٔ پیشین فروشگاهِ خالی می‌بیند ⇒ رونوشتِ گرفته‌شده پیش از بستن برمی‌گردد */
+    const q1 = await ctx.newPage(); await q1.goto(FILE); await q1.waitForSelector('.nav');
+    await q1.evaluate(() => { localStorage.setItem('__guard_q', 'q1'); localStorage.setItem('__guard_q2', 'x'); });
+    await p.close(); await q1.close();
+    const q2 = await ctx.newPage(); await q2.addInitScript('(function(){try{if(!sessionStorage.getItem("__sim")){sessionStorage.setItem("__sim","1");localStorage.clear()}}catch(e){}})();');
+    await q2.goto(FILE); await q2.waitForSelector('.nav');
+    info.t4 = await q2.evaluate(() => ({ q: localStorage.getItem('__guard_q'), rs: window.__llaRestored || 0 }));
+    chk(info.t4.q === 'q1' && info.t4.rs > 0, '4: a new page of the context that starts with an empty store gets the store the closed page had ' + JSON.stringify(info.t4));
+    const pL = q2;
     /* بدل: پاک‌کردنِ عمدیِ خودِ آزمون پیش از p.reload ِ نگهبانی‌شده */
-    await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForSelector('.nav');
-    info.look = await p.evaluate(() => ({ k: localStorage.getItem('__guard_k'), rs: window.__llaRestored || 0 }));
-    chk(info.look.k === null && !info.look.rs, 'look-alike: a store the test itself cleared stays cleared ' + JSON.stringify(info.look));
+    await pL.evaluate(() => localStorage.clear()); await pL.reload(); await pL.waitForSelector('.nav');
+    info.look = await pL.evaluate(() => ({ k: localStorage.getItem('__guard_k'), q: localStorage.getItem('__guard_q'), rs: window.__llaRestored || 0 }));
+    chk(info.look.k === null && info.look.q === null && !info.look.rs, 'look-alike: a store the test itself cleared stays cleared ' + JSON.stringify(info.look));
     const L = fs.existsSync(log) ? fs.readFileSync(log, 'utf8') : '';
     info.log = { restored: (L.match(/ restored on /g) || []).length, retry: (L.match(/ retry /g) || []).length, invalid: (L.match(/ INVALID /g) || []).length };
-    chk(info.log.restored >= 1 && info.log.retry >= 2 && info.log.invalid === 1, 'LLA_GUARD_LOG counts restores, retries and the invalid navigation ' + JSON.stringify(info.log));
+    chk(info.log.restored >= 2 && info.log.retry >= 2 && info.log.invalid === 1, 'LLA_GUARD_LOG counts restores, retries and the invalid navigation ' + JSON.stringify(info.log));
   } catch (e) { errors.push('exception: ' + (e.stack || e)); }
   await b.close(); try { fs.unlinkSync(log); } catch (e) { }
   console.log(JSON.stringify(info, null, 1));

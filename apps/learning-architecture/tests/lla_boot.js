@@ -34,6 +34,22 @@ async function before(p) {
       const recs = (window.APP && APP.S && APP.S.mode === 'local' && APP.S.recs) ? JSON.stringify(APP.S.recs) : null; snap = '__llaSnap:' + JSON.stringify({ raw: o, recs }); window.name = snap; } } catch (e) { }
     return { n, s, snap }; }).catch(() => ({ n: null, s: null, snap: null }));
 }
+/* رونوشت بی نوشتن در window.name (از صفحهٔ هم‌زمینهٔ دیگر یا پیش از بستنِ صفحه) */
+async function peek(p) {
+  return p.evaluate(() => { let n = null, s = null, snap = null; try { n = localStorage.length; } catch (e) { }
+    try { s = (window.APP && APP.S && APP.S.all) ? APP.S.all('achat').filter(x => (x.msgs || []).length).length : null; } catch (e) { }
+    try { if (n > 0) { const o = {}; Object.keys(localStorage).forEach(k => { o[k] = localStorage.getItem(k); });
+      const recs = (window.APP && APP.S && APP.S.mode === 'local' && APP.S.recs) ? JSON.stringify(APP.S.recs) : null; snap = '__llaSnap:' + JSON.stringify({ raw: o, recs }); } } catch (e) { }
+    return { n, s, snap }; }).catch(() => ({ n: null, s: null, snap: null }));
+}
+/* صفحهٔ تازه در زمینه‌ای که فروشگاه دارد (زبانهٔ دوم، یا صفحه‌ای که پس از بستنِ صفحهٔ پیشین باز شد — test_idea_v2 در استخر): رونوشتِ زمینه
+   با یک init script ِ یک‌بارهٔ همین صفحه (پس از INIT) همان سنجش/برگرداندن را می‌کند */
+const ONESHOT = (snap, id) => '(function(){try{if(sessionStorage.getItem("__llaOS' + id + '"))return;sessionStorage.setItem("__llaOS' + id + '","1")}catch(e){return}' +
+  'var w=' + JSON.stringify(snap) + ';var fix=0;try{var S=JSON.parse(w.slice(10)),R=S.raw||{},K="mla.records.v1",cur={},i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);cur[k]=localStorage.getItem(k)}' +
+  'Object.keys(cur).forEach(function(k){if(!(k in R)&&!(k===K&&S.recs!=null)){localStorage.removeItem(k);fix++}});' +
+  'Object.keys(R).forEach(function(k){if(k!==K&&cur[k]!==R[k]){localStorage.setItem(k,R[k]);fix++}});' +
+  'var want=S.recs!=null?S.recs:R[K];if(want!=null&&cur[K]!==want){localStorage.setItem(K,want);fix++}}catch(e){fix=-1}window.__llaRestored=fix})();';
+let osN = 0;
 /* پس از ناوبری: سندِ تازه در آغاز چه دید و چه برگرداند */
 async function probe(p) {
   return p.evaluate(() => { let s = null, n = null; try { n = localStorage.length; } catch (e) { } try { s = APP.S.all('achat').filter(x => (x.msgs || []).length).length; } catch (e) { }
@@ -58,9 +74,15 @@ async function after(p, pre, lost, at) {
 }
 /* ناوبریِ نگهبانی‌شده: realNav() همان goto/reload ِ playwright است */
 async function guardedNav(p, realNav, what) {
-  const pre = await before(p), max = MAXR(), why = [];
+  let pre = await before(p); const max = MAXR(), why = [];
+  if (pre.n == null) { /* صفحهٔ تازه (about:blank): رونوشتِ زمینه از صفحهٔ بازِ دیگر، یا آنچه پیش از بستنِ صفحهٔ پیشین گرفته شد */
+    let ctx = null; try { ctx = p.context(); } catch (e) { }
+    let src = null; if (ctx) { for (const q of ctx.pages()) { if (q === p || q.isClosed()) continue; const r = await peek(q); if (r.n != null) { src = r; break; } } }
+    if (!src && ctx && ctx.__llaLast) src = ctx.__llaLast;
+    if (src && src.n > 0 && src.snap) { pre = src; await p.addInitScript(ONESHOT(src.snap, ++osN + '_' + process.pid)); pre.oneshot = true; } }
   for (let t = 0; t <= max; t++) {
-    if (t && pre.snap) { await p.evaluate((s) => { try { window.name = s; } catch (e) { } }, pre.snap).catch(() => { }); }
+    if (t && pre.snap && !pre.oneshot) { await p.evaluate((s) => { try { window.name = s; } catch (e) { } }, pre.snap).catch(() => { }); }
+    if (t && pre.oneshot) { await p.addInitScript(ONESHOT(pre.snap, ++osN + '_' + process.pid)); }
     const res = await realNav();
     const post = await probe(p);
     if (post) await p.evaluate(() => { window.__llaGuarded = 1; }).catch(() => { });
@@ -74,7 +96,9 @@ async function guardedNav(p, realNav, what) {
 }
 function guardPage(p) {
   if (!p || p.__llaGuard) return p; p.__llaGuard = true;
-  const g = p.goto.bind(p), r = p.reload.bind(p);
+  const g = p.goto.bind(p), r = p.reload.bind(p), cl = p.close.bind(p);
+  /* پیش از بستن: رونوشتِ زمینه برای صفحه‌ای که بعداً در همین زمینه باز می‌شود */
+  p.close = async (o) => { try { if (!p.isClosed()) { const r0 = await peek(p); if (r0.n != null) p.context().__llaLast = r0; } } catch (e) { } return cl(o); };
   p.goto = (url, o) => guardedNav(p, () => g(url, o), 'goto ' + String(url).replace(/^.*\//, '').slice(0, 80));
   p.reload = (o) => guardedNav(p, () => r(o), 'reload');
   return p;
@@ -112,4 +136,4 @@ function guarded(replayOnce) {
   };
 }
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
-module.exports = Object.assign({}, PW, { chromium, INIT, before, after, probe, lostWhy, guardedNav, guardPage, guardContext, guardBrowser, guarded, note, FILE });
+module.exports = Object.assign({}, PW, { chromium, INIT, before, peek, after, probe, lostWhy, guardedNav, guardPage, guardContext, guardBrowser, guarded, note, FILE });
