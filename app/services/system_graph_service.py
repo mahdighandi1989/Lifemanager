@@ -76,6 +76,10 @@ _ENGINE_LABELS = {
 }
 
 
+# ``name = Table("name", Base.metadata, …)`` — a table declared without a mapped class.
+_BARE_TABLE_RE = re.compile(r"""\bTable\(\s*["']([A-Za-z0-9_]+)["']""")
+
+
 def _fa(stem: str) -> str:
     return _FA_LABELS.get(stem, stem)
 
@@ -416,6 +420,23 @@ def build_graph(app) -> dict:
             if table:
                 tables_by_file.setdefault(file_key, []).append(table)
                 table_to_file[table] = file_key
+        # Bare ``Table(...)`` association tables have no mapper, so the loop
+        # above never sees them (``person_tasks``, ``todo_list_items``). They
+        # are still real tables — attribute each to the model file whose
+        # source declares it, so nothing in the DB is absent from the map.
+        unmapped = set(Base.metadata.tables) - set(table_to_file)
+        if unmapped:
+            for path in _py_files(_MODELS_DIR):
+                try:
+                    declared = set(_BARE_TABLE_RE.findall(path.read_text(encoding="utf-8")))
+                except OSError:
+                    continue
+                file_key = _rel(path)
+                for table in sorted(declared & unmapped):
+                    classes_by_file.setdefault(file_key, [])
+                    tables_by_file.setdefault(file_key, []).append(table)
+                    table_to_file[table] = file_key
+                    unmapped.discard(table)
         for file_key in sorted(classes_by_file):
             stem = Path(file_key).stem
             add_node(

@@ -76,7 +76,10 @@ const endJ = (() => { const d = new Date(D0); while (true) { const n = new Date(
     const V = await p.evaluate(() => __fview()), T = await p.evaluate(() => __today());
     return [S.fc.length === 1 && S.fc[0].due === wd(4) && V.open.some(t => /کلاسِ جبرانی/.test(t)) && !T.some(t => /📌|📅/.test(t) && /کلاسِ جبرانی/.test(t)) && !S.sys.slice(n1).some(x => /بی‌جواب ماند/.test(x)) && !S.plans.some(q => q.when), J([S.fc, fasys(S), V.open, T])]; };
   E[184] = async () => { await live(); await turn('۸۰ درصد مطمئنم کابینت تا آخرِ ماه نصب میشه'); const S0 = await st(); await turn('آره'); const S = await st();
-    return [S.fc.length === 1 && S.fc[0].p === 80 && fcAsk(S0).length === 1 && S.fc[0].due === endJ && !S.sys.some(x => /موعدی نگفتی/.test(x)), J([S.fc, fasys(S), endJ])]; };
+    /* لبهٔ تقویم (۲۰۲۶-۱۲-۱۴): اگر D0 خودش آخرین روزِ ماهِ شمسی است، «آخرِ ماه» = امروز و صفحه عمداً بی پرسش ثبتش می‌کند
+       (a41_practice: «روزِ برنامه‌ای که خودش تأیید کرده، یا خودِ امروز، نه») — پس آن روز پرسشِ «موعدِ این پیش‌بینی» نباید بیاید */
+    const ask184 = endJ === iso(D0) ? 0 : 1;
+    return [S.fc.length === 1 && S.fc[0].p === 80 && fcAsk(S0).length === ask184 && S.fc[0].due === endJ && !S.sys.some(x => /موعدی نگفتی/.test(x)), J([S.fc, fasys(S), endJ, ask184])]; };
   E[185] = async () => { await live(); await turn('فکر کنم ۷۰ درصد کارتن‌ها تا جمعه بسته میشن'); const S0 = await st(); await turn('آره'); const S = await st();
     return [S.fc.length === 1 && S.fc[0].p === 70 && fcAsk(S0).length === 1 && !planAsk(S0) && S.fc[0].due === wd(5) && !S.plans.some(q => q.when) && !S.sys.some(x => /📌/.test(x)), J([S.fc, fasys(S)])]; };
   /* دو «N درصد» در یک بند (B29·D17، C90) */

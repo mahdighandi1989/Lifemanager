@@ -1,0 +1,35 @@
+{
+ "round": 57,
+ "reviewer": "زیرعاملِ جدا",
+ "checked": {
+  "events_real": true,
+  "encoding_blind": true,
+  "frames_unselected": true,
+  "verified_by_real": true,
+  "proofs_from_axioms": true,
+  "no_conventional": true,
+  "territory_evidence": true,
+  "findings_diagnosed": true
+ },
+ "problems": [
+  {
+   "what": "TERRITORY.md برای منابعِ شیء‌گونه ({title,url}) «[object Object]» می‌نوشت (۴ حوزه: a_internalism_externalism، a_thought_experiments_models، a_bayesian، a_moral_epistemology) چون سازندهٔ سند فقط رشته را join می‌کرد.",
+   "severity": "low",
+   "fix": "سازندهٔ سند در epi_backtest.js منبعِ شیء را «title — url» می‌نویسد؛ سند از نو ساخته شد و هیچ «[object Object]» نمانده. (پیشنهادِ بازبین برای سخت‌گیریِ نگهبانِ گامِ ۱ دربارهٔ منبعِ غیرِرشته: لازم نشد، چون شکلِ شیء اکنون درست نمایش داده می‌شود.)",
+   "fixed": true
+  },
+  {
+   "what": "واسا: کلاس فلمینگ «دریاسالار» خوانده شده بود؛ منبع (Wikipedia «Vasa (ship)») او را نایب‌دریاسالار (Vice Admiral) می‌نامد.",
+   "severity": "low",
+   "fix": "در story و actor «دریاسالار» ⇒ «نایب‌دریاسالار».",
+   "fixed": true
+  },
+  {
+   "what": "سیتی‌کورپ: «هر شانزده سال یک بار» بی‌قید بود؛ این برآورد برای حالتِ خاموش‌بودنِ میراگرِ جرمیِ تنظیم‌شده است (با میراگر حدودِ ۱ در ۵۵).",
+   "severity": "low",
+   "fix": "قیدِ «اگر میراگرِ جرمیِ برج (که به برق وابسته بود) از کار بیفتد … (با میراگرِ روشن حدودِ هر ۵۵ سال)» افزوده شد.",
+   "fixed": true
+  }
+ ],
+ "note": "هر ۷ واقعهٔ واقعی با منبع وارسی و تأیید شد؛ هیچ f ای از truth نشت نکرده؛ audit تمیز؛ قاب و برهانِ تازه در این دور نبود (frames/proofs چیزی برای سنجش نداشتند). سه مشکلِ کم‌اهمیت، همه اصلاح؛ هیچ‌کدام برچسبِ truth یا رمزگذاری را عوض نکرد و پس از اصلاح، نتیجهٔ موتور برای همهٔ ۹ پرونده همان ماند."
+}

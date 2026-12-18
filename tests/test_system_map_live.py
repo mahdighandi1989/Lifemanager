@@ -54,6 +54,28 @@ def test_graph_is_introspected_from_the_app(api_client):
     assert isinstance(data["engines"], list)
 
 
+def test_every_database_table_is_on_the_map(api_client):
+    """«هیچ تغییری نباید از نقشه جا بماند» — the model cards together must
+    list EVERY table in the metadata, including bare ``Table(...)``
+    association tables that have no mapped class (``person_tasks``,
+    ``todo_list_items`` were invisible until 2026-11-29)."""
+    import app.models  # noqa: F401  (registers every model)
+    from app.database import Base
+
+    data = api_client.get("/api/system-map/graph").json()
+    on_map = set()
+    for node in data["nodes"]:
+        if node["kind"] == "model":
+            on_map |= set((node.get("detail") or {}).get("tables", []))
+    assert set(Base.metadata.tables) - on_map == set()
+
+    ids = {n["id"] for n in data["nodes"]}
+    assert "model:app/models/person_task.py" in ids
+    # the association table's FKs are wires like any other
+    edges = {(e["source"], e["target"], e["kind"]) for e in data["edges"]}
+    assert ("model:app/models/person_task.py", "model:app/models/task.py", "fk") in edges
+
+
 def test_graph_edges_cover_lazy_imports_and_fk(api_client):
     data = api_client.get("/api/system-map/graph").json()
     edges = {(e["source"], e["target"], e["kind"]) for e in data["edges"]}

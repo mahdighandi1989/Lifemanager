@@ -1,6 +1,6 @@
 {
- "round": 41,
- "at": "2026-11-18",
+ "round": 62,
+ "at": "2026-12-18",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 329,
+    "ok": 472,
     "health_alarm": 0,
-    "missed": 29,
-    "mislocated": 10
+    "missed": 62,
+    "mislocated": 15
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 306,
+    "ok": 420,
     "health_alarm": 0,
-    "missed": 43,
-    "mislocated": 19
+    "missed": 94,
+    "mislocated": 35
    },
    "changed": [
     {
@@ -1288,24 +1288,204 @@
      "t": "«نامهٔ سمندر» و «نشانی از جعل نیست» (۱۹۸۴–۱۹۸۵)",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r42_dehn_lemma_1910",
+     "t": "ماکس دن و اثباتِ «لمِ دن» (۱۹۱۰)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r42_abs_contractor_references",
+     "t": "سناریوی انتزاعی: پیمانکارِ بازسازی و «معرف‌هایش»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r43_amaranth_natgas_2006",
+     "t": "آمارانت و موقعیت‌های بزرگِ گازِ طبیعی (۲۰۰۶)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r43_mincemeat_huelva_1943",
+     "t": "جسدِ «سرگرد ویلیام مارتین» و اسنادِ هوئلوا (۱۹۴۳)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r43_abs_fan_shop_one_summer",
+     "t": "سناریوی انتزاعی: انبارِ پنکهٔ یک مغازه پس از یک تابستانِ گرم",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r45_sun_hillsborough_truth_1989",
+     "t": "روزنامهٔ «سان» و تیترِ «حقیقت» دربارهٔ فاجعهٔ هیلزبورو (۱۹۸۹)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r46_lowell_mars_lines_1895",
+     "t": "پرسیوال لوول و خط‌های سطحِ مریخ (۱۸۹۴–۱۹۱۶)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r48_wallace_first_century_mark_2012",
+     "t": "دانیل والاس و اعلامِ پاره‌ای از انجیلِ مرقس از سدهٔ یکم (۲۰۱۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_bolt_fragment_microscope_supplier",
+     "t": "سناریوی انتزاعی: تکهٔ پیچِ شکسته و «یک در ده میلیون»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_trader_six_tips_one_channel",
+     "t": "سناریوی انتزاعی: شش خبر از شش منبع دربارهٔ خریدِ یک شرکت",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r52_bicep2_bmode_dust_2014",
+     "t": "اعلامِ BICEP2 دربارهٔ امواجِ گرانشیِ آغازین (۲۰۱۴)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r52_lame_fermat_unique_factorization_1847",
+     "t": "اثباتِ لامه برای قضیهٔ آخرِ فرما (پاریس، ۱۸۴۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r52_abs_parent_unnamed_staff_report",
+     "t": "سناریوی انتزاعی: «کارکنانِ مدرسه گفته‌اند…»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r53_newsweek_quran_periscope_2005",
+     "t": "خبرِ کوتاهِ نیوزویک دربارهٔ قرآن در گوانتانامو (۲۰۰۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r53_harward_bitemark_dentists_1982",
+     "t": "گواهیِ جای دندان در پروندهٔ کیث هاروارد (نیوپورت‌نیوز، ۱۹۸۲)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r54_kilbourne_flu_eleven_year_cycle_1976",
+     "t": "پیش‌بینیِ چرخهٔ یازده‌سالهٔ همه‌گیریِ آنفلوانزا (۱۹۷۶)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r55_joliot_curie_beryllium_gamma_1932",
+     "t": "ژولیو-کوری‌ها و «پرتوِ گامای ۵۰ میلیون الکترون‌ولتی» ِ بریلیم (ژانویهٔ ۱۹۳۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r55_abs_circle_chords_regions_doubling",
+     "t": "سناریوی انتزاعی: ناحیه‌های دایره و «بعدی حتماً ۳۲ است»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r55_abs_benchmark_warm_cache",
+     "t": "سناریوی انتزاعی: کتابخانهٔ فشرده‌سازیِ «سه برابر سریع‌تر»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r56_ganesha_milk_statues_1995",
+     "t": "تندیس‌های گنشا و قاشق‌های شیر (سپتامبرِ ۱۹۹۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r57_mississippi_company_shares_1719",
+     "t": "سهامِ کمپانیِ می‌سی‌سی‌پیِ جان لا و «ثروتِ لوئیزیانا» (پاریس، ۱۷۱۹)",
+     "from": "mislocated",
+     "to": "missed"
+    },
+    {
+     "id": "r57_talpiot_tomb_jesus_family_2007",
+     "t": "آرامگاهِ تالپیوت و «آرامگاهِ گمشدهٔ عیسی» — نسبتِ ۶۰۰ به ۱ (۲۰۰۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_hale_bopp_companion_1996",
+     "t": "«جرمِ زحل‌مانند» در پیِ دنباله‌دارِ هیل-باپ و برنامهٔ رادیوییِ شبانه (نوامبرِ ۱۹۹۶)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_abs_shrine_photo_light",
+     "t": "سناریوی انتزاعی: نورِ ناشناخته در عکسِ گنبد و پیامِ گروهی",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r59_aristotle_weight_fall_speed",
+     "t": "ارسطو: «جسمِ دو برابر سنگین‌تر در همان محیط در نیمی از زمان فرو می‌افتد»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_mersenne_prime_list_1644",
+     "t": "فهرستِ مرسن از نماهای اولِ ۲ᵖ−۱ تا ۲۵۷ (۱۶۴۴)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_abs_seminar_analysis_counterexamples",
+     "t": "استادی که فهرستِ «همهٔ حالت‌ها» را بی راهِ وارسی اعلام کرد",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r61_clinton_tuzla_sniper_memory_2008",
+     "t": "یادِ کلینتون از «فرود زیرِ آتشِ تک‌تیرانداز» در توزلا (۲۰۰۸)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_momo_challenge_parent_warnings_2019",
+     "t": "هشدارهای «چالشِ مومو» میانِ پدر و مادرها و مدرسه‌ها (۲۰۱۹)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_abs_anonymous_treatise_attribution",
+     "t": "نسبت‌دادنِ رسالهٔ بی‌نامِ قرنِ هجدهم به یک فیلسوف",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 329,
+    "ok": 472,
     "health_alarm": 0,
-    "missed": 29,
-    "mislocated": 10
+    "missed": 62,
+    "mislocated": 15
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 306,
+    "ok": 420,
     "health_alarm": 0,
-    "missed": 43,
-    "mislocated": 19
+    "missed": 94,
+    "mislocated": 35
    },
    "changed": [
     {
@@ -1445,6 +1625,186 @@
      "t": "«نامهٔ سمندر» و «نشانی از جعل نیست» (۱۹۸۴–۱۹۸۵)",
      "from": "ok",
      "to": "missed"
+    },
+    {
+     "id": "r42_dehn_lemma_1910",
+     "t": "ماکس دن و اثباتِ «لمِ دن» (۱۹۱۰)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r42_abs_contractor_references",
+     "t": "سناریوی انتزاعی: پیمانکارِ بازسازی و «معرف‌هایش»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r43_amaranth_natgas_2006",
+     "t": "آمارانت و موقعیت‌های بزرگِ گازِ طبیعی (۲۰۰۶)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r43_mincemeat_huelva_1943",
+     "t": "جسدِ «سرگرد ویلیام مارتین» و اسنادِ هوئلوا (۱۹۴۳)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r43_abs_fan_shop_one_summer",
+     "t": "سناریوی انتزاعی: انبارِ پنکهٔ یک مغازه پس از یک تابستانِ گرم",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r45_sun_hillsborough_truth_1989",
+     "t": "روزنامهٔ «سان» و تیترِ «حقیقت» دربارهٔ فاجعهٔ هیلزبورو (۱۹۸۹)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r46_lowell_mars_lines_1895",
+     "t": "پرسیوال لوول و خط‌های سطحِ مریخ (۱۸۹۴–۱۹۱۶)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r48_wallace_first_century_mark_2012",
+     "t": "دانیل والاس و اعلامِ پاره‌ای از انجیلِ مرقس از سدهٔ یکم (۲۰۱۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_bolt_fragment_microscope_supplier",
+     "t": "سناریوی انتزاعی: تکهٔ پیچِ شکسته و «یک در ده میلیون»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r51_abs_trader_six_tips_one_channel",
+     "t": "سناریوی انتزاعی: شش خبر از شش منبع دربارهٔ خریدِ یک شرکت",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r52_bicep2_bmode_dust_2014",
+     "t": "اعلامِ BICEP2 دربارهٔ امواجِ گرانشیِ آغازین (۲۰۱۴)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r52_lame_fermat_unique_factorization_1847",
+     "t": "اثباتِ لامه برای قضیهٔ آخرِ فرما (پاریس، ۱۸۴۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r52_abs_parent_unnamed_staff_report",
+     "t": "سناریوی انتزاعی: «کارکنانِ مدرسه گفته‌اند…»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r53_newsweek_quran_periscope_2005",
+     "t": "خبرِ کوتاهِ نیوزویک دربارهٔ قرآن در گوانتانامو (۲۰۰۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r53_harward_bitemark_dentists_1982",
+     "t": "گواهیِ جای دندان در پروندهٔ کیث هاروارد (نیوپورت‌نیوز، ۱۹۸۲)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r54_kilbourne_flu_eleven_year_cycle_1976",
+     "t": "پیش‌بینیِ چرخهٔ یازده‌سالهٔ همه‌گیریِ آنفلوانزا (۱۹۷۶)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r55_joliot_curie_beryllium_gamma_1932",
+     "t": "ژولیو-کوری‌ها و «پرتوِ گامای ۵۰ میلیون الکترون‌ولتی» ِ بریلیم (ژانویهٔ ۱۹۳۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r55_abs_circle_chords_regions_doubling",
+     "t": "سناریوی انتزاعی: ناحیه‌های دایره و «بعدی حتماً ۳۲ است»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r55_abs_benchmark_warm_cache",
+     "t": "سناریوی انتزاعی: کتابخانهٔ فشرده‌سازیِ «سه برابر سریع‌تر»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r56_ganesha_milk_statues_1995",
+     "t": "تندیس‌های گنشا و قاشق‌های شیر (سپتامبرِ ۱۹۹۵)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r57_mississippi_company_shares_1719",
+     "t": "سهامِ کمپانیِ می‌سی‌سی‌پیِ جان لا و «ثروتِ لوئیزیانا» (پاریس، ۱۷۱۹)",
+     "from": "mislocated",
+     "to": "missed"
+    },
+    {
+     "id": "r57_talpiot_tomb_jesus_family_2007",
+     "t": "آرامگاهِ تالپیوت و «آرامگاهِ گمشدهٔ عیسی» — نسبتِ ۶۰۰ به ۱ (۲۰۰۷)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_hale_bopp_companion_1996",
+     "t": "«جرمِ زحل‌مانند» در پیِ دنباله‌دارِ هیل-باپ و برنامهٔ رادیوییِ شبانه (نوامبرِ ۱۹۹۶)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r58_abs_shrine_photo_light",
+     "t": "سناریوی انتزاعی: نورِ ناشناخته در عکسِ گنبد و پیامِ گروهی",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r59_aristotle_weight_fall_speed",
+     "t": "ارسطو: «جسمِ دو برابر سنگین‌تر در همان محیط در نیمی از زمان فرو می‌افتد»",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_mersenne_prime_list_1644",
+     "t": "فهرستِ مرسن از نماهای اولِ ۲ᵖ−۱ تا ۲۵۷ (۱۶۴۴)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r60_abs_seminar_analysis_counterexamples",
+     "t": "استادی که فهرستِ «همهٔ حالت‌ها» را بی راهِ وارسی اعلام کرد",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r61_clinton_tuzla_sniper_memory_2008",
+     "t": "یادِ کلینتون از «فرود زیرِ آتشِ تک‌تیرانداز» در توزلا (۲۰۰۸)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_momo_challenge_parent_warnings_2019",
+     "t": "هشدارهای «چالشِ مومو» میانِ پدر و مادرها و مدرسه‌ها (۲۰۱۹)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r61_abs_anonymous_treatise_attribution",
+     "t": "نسبت‌دادنِ رسالهٔ بی‌نامِ قرنِ هجدهم به یک فیلسوف",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   }
@@ -1607,8 +1967,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 189,
-   "fullAfter": 189
+   "fullBefore": 261,
+   "fullAfter": 261
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1617,8 +1977,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 189,
-   "fullAfter": 189
+   "fullBefore": 261,
+   "fullAfter": 261
   },
   "p_found_scope": null
  },

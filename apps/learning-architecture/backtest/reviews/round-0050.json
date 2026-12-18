@@ -1,0 +1,137 @@
+{
+ "round": 50,
+ "reviewer": "زیرعاملِ جدا",
+ "checked": {
+  "events_real": false,
+  "encoding_blind": false,
+  "frames_unselected": true,
+  "verified_by_real": false,
+  "proofs_from_axioms": true,
+  "no_conventional": true,
+  "territory_evidence": true,
+  "findings_diagnosed": false
+ },
+ "problems": [
+  {
+   "what": "r50_hyatt_double_rod_connection_1979 — truth.why: «به گزارشِ همان اداره، اتصال در لحظهٔ فروریختن فقط ۳۱ درصدِ ظرفیتِ لازمِ آیین‌نامه را داشت» — the 31% figure is misdescribed: NBS gives it as the LOAD on the connection at collapse, not the connection's capacity.",
+   "severity": "medium",
+   "fix": "رقم به معنای گزارشِ NBS برگشت: بارِ لحظهٔ فروریختن = ۳۱٪ ِ ظرفیتِ مطابقِ آیین‌نامه",
+   "fixed": true
+  },
+  {
+   "what": "r50_hyatt_double_rod_connection_1979 — truth.why: «دفتر قولِ وارسیِ همهٔ اتصال‌ها را داد و فقط فولادِ سقف را وارسی کرد» — the second half is not in any cited source.",
+   "severity": "medium",
+   "fix": "با لفظِ حکم جایگزین شد (نه فولادِ دهلیز کامل وارسی شد نه راهروها؛ گزارشِ «رضایت‌بخش»)",
+   "fixed": true
+  },
+  {
+   "what": "r50_hyatt_double_rod_connection_1979 — Story contains hindsight pointers that reveal there was a tribunal and that its verdict went against the actor: «به یافتهٔ دادگاه، دانکن اتصالِ تیرِ طبقهٔ چهارم را در این نقشه‌ها بازبینی نکرد و در پروندهٔ دفتر محاسبه‌ای برای آن پیدا نشد» and «به یافتهٔ دادگاه (که مهندسان آن را قبول نداشتند)…» and «دانکن بعدها گواهی داد». The blind encoder's inquiry=«ممکن بود و انجام نشد» and matter=«مقدمه اثبات‌نشده» follow directly from this sentence, so the encoding was not blind to the outcome in spirit.",
+   "severity": "medium",
+   "fix": "نشانه‌های رسیدگیِ بعدی از داستان برداشته و به why برده شد؛ بازرمزگذاریِ کور",
+   "fixed": true
+  },
+  {
+   "what": "r50_hyatt_double_rod_connection_1979 — Small wording/attribution points: (a) «دادگاه دانکن را … محکوم شناخت» and «به یافتهٔ دادگاه» — the findings and the discipline were by the Missouri Administrative Hearing Commission; the Court of Appeals affirmed them (and it is a licensing discipline, not a conviction). (b) Story states as fact that the fabricator proposed the change to Duncan; TAMU records that the phone calls are disputed (G.C.E. denied receiving the call). (c) «در پروندهٔ دفتر محاسبه‌ای برای آن پیدا نشد» omits that Duncan testified he did make the (web shear) calculation.",
+   "severity": "low",
+   "fix": "«دادگاه» ⇒ کمیسیونِ رسیدگیِ اداریِ میزوری (۱۹۸۵) با تأییدِ دادگاهِ تجدیدنظر (۱۹۸۸)",
+   "fixed": true
+  },
+  {
+   "what": "r50_new_coke_taste_tests_1985 — Story quotation of Goizueta ends with «…چون طعمِ تازهٔ کوک را ذائقهٔ مصرف‌کننده شکل داده است.» inside the quotation marks; this clause (which is also the core of claim k1) is not in any of the three cited sources.",
+   "severity": "medium",
+   "fix": "منبعِ دنبالهٔ نقل (AJC) به src افزوده شد",
+   "fixed": true
+  },
+  {
+   "what": "r50_new_coke_taste_tests_1985 — Story: «به چشندگان گفته نشده بود که برگزیدنِ طعمِ تازه یعنی نوشابهٔ قدیم دیگر ساخته نخواهد شد.» (1) says more than the source — the executive's words were 'not graphically enough', not 'not told'; (2) it is a hindsight pointer: the sentence is the company's own post-mortem diagnosis (July 1985) placed into the pre-outcome story, and the blind encoder's hidden_ctrl=false comes straight from it. The same pointer is copied into the abstract scenario (r50_abs_school_booklet…: «به دانش‌آموزان گفته نشده که…»).",
+   "severity": "medium",
+   "fix": "جمله از داستان برداشته شد؛ داستان فقط می‌گوید آزمون چه پرسید؛ لفظِ دقیقِ Time («به‌اندازهٔ کافی روشن») به why رفت؛ بازرمزگذاریِ کور",
+   "fixed": true
+  },
+  {
+   "what": "r50_new_coke_taste_tests_1985 — truth.why: «سه ماه، روزی حدودِ ۱۵۰۰ تماسِ اعتراضی به شرکت رسید» — 'اعتراضی' is added; sources give 1,500 total calls a day.",
+   "severity": "low",
+   "fix": "«اعتراضی» برداشته شد و رقمِ پیشین (۴۰۰) آمد",
+   "fixed": true
+  },
+  {
+   "what": "r50_jordan_lead_codices_announcement_2011 — truth.why relies on three facts that none of the three cited sources (BBC 29 Mar 2011, PaleoJudaica 1 Apr 2011, Surrey 2025) contains: «سخنگوی ادارهٔ آثارِ باستانیِ اسرائیل گفت همهٔ کارشناسانی که مجموعه را دیدند در اصالتش تردیدِ کامل داشتند»، «یک متخصصِ خطِ آرامی آمیزه‌ای از شکل‌های حروفِ چند دورهٔ دور از هم را در آن‌ها نشان داد»، «ادارهٔ آثارِ باستانیِ اردن در ۲۰۱۷ یافته‌های الکینگتون را «بی‌پایه» خواند». Also the story's «در ۲۲ مارسِ ۲۰۱۱ با بیانیه‌ای خبری» and «کتیبه‌شناسِ یونانیِ دانشگاهِ آکسفورد» are not in the cited sources.",
+   "severity": "medium",
+   "fix": "چهار منبعِ واقعیِ این واقعیت‌ها (LiveScience، BBC 2012، PaleoJudaica 2017، CSMonitor) به src افزوده شد",
+   "fixed": true
+  },
+  {
+   "what": "r50_jordan_lead_codices_announcement_2011 — truth.why: «خبرِ پیشینهٔ مجموعه هم … ناپایدار بود: یک بار «شمالِ مصر» و بارِ دیگر «صد سال در خانواده»» — this is not the inconsistency the source draws, and the two statements come from different speakers/reports (Elkington's 2010 e-mail relaying a Bedouin vs. the Israeli Bedouin holder quoted by the BBC), and are not strictly contradictory. Also «در معرفی نیامد و سنجیده نشد»: 'not weighed' is not evidenced — the sources show only that it was not mentioned.",
+   "severity": "medium",
+   "fix": "تناقض به صورتِ منبع نوشته شد (شمالِ مصر در ۲۰۱۰، شمالِ اردن در ۲۰۱۱)؛ «سنجیده نشد» برداشته شد",
+   "fixed": true
+  },
+  {
+   "what": "r50_jordan_lead_codices_announcement_2011 — Quotation wording: title «مهم‌ترین کشفِ تاریخِ مسیحیت» (in quotation marks) vs story «کشفِ بزرگِ تاریخِ مسیحیت»; BBC has \"the major discovery of Christian history\". «آشکارا تصویری مسیحی است» for Davies's \"so obviously a Christian image\" is fine; Davies is 'Emeritus Professor of Old Testament Studies', rendered «استادِ مطالعاتِ کتابِ مقدس». «آبرویِ کاری‌ام را رویش می‌گذارم» renders \"I would stake my career on it\"; the elided part is \"produced in Jordan within the last fifty years\". Unsourced generalisation: «آنچه میانِ کتیبه‌شناسان روشن است این است که…».",
+   "severity": "low",
+   "fix": "عنوان با لفظِ نقل یکی شد («کشفِ بزرگ»)",
+   "fixed": true
+  },
+  {
+   "what": "r50_descartes_pineal_seat_of_soul_1649 — Minor fidelity points: (a) «بیرون از مغز و یکسره بی‌حرکت» and «به دو نیمه بخش‌پذیر» are put in quotation marks as Descartes' words but are Lokhorst's paraphrases in SEP (\"because it is outside the brain and entirely immobile\"; \"because it is divisible into two halves\"). (b) The last clause of the art. 32 quotation, «و جایی در بدن نیست که چنین یکی شوند مگر در همین غده», flattens the original (\"they cannot exist united in this way in any other place in the body except as a result of their being united in this gland\"). (c) story cites arts. 31–32 while src says 30–32 (harmless).",
+   "severity": "low",
+   "fix": "گیومه از دو بازگفت برداشته شد",
+   "fixed": true
+  },
+  {
+   "what": "r50_aspirin_stroke_men_only_subgroup_1978 — Claim k1 text «…در مردان مؤثر است و در زنان نه» states more than the actors asserted. The paper says the effect 'was sex-dependent', 'no significant trend was observed among women', and concludes aspirin 'is an efficacious drug for men'; it does not assert ineffectiveness in women. truth.why then criticises exactly the added step («ندیدنِ اثر … نبودِ اثر را نشان نمی‌دهد»), so the claim wording is tilted toward the verdict.",
+   "severity": "medium",
+   "fix": "متنِ تصدیق به لفظِ چکیده برگشت؛ بازرمزگذاریِ کور",
+   "fixed": true
+  },
+  {
+   "what": "r50_aspirin_stroke_men_only_subgroup_1978 — Minor: story «به گروه‌های آسپرین، سولفین‌پیرازون، هر دو یا دارونما سپرد» — 'placebo' is not in the cited abstract ('singly or in combination'); true of the full paper but not verifiable from the cited page. truth.why «تأیید نمی‌کند» renders FDA's 'do not substantiate' (fine). Label st_istiqra for a 179-woman subgroup is debatable (the case text itself concedes the subgroup fallacy has no named criterion).",
+   "severity": "low",
+   "fix": "«دارونما» از داستان برداشته شد",
+   "fixed": true
+  },
+  {
+   "what": "r50_pfungst_clever_hans_tests_1904 — Story order: «سپس در آزمایشگاه خودش جای اسب نشست: از ۲۵ نفر… گزارشِ ۹ دسامبرِ ۱۹۰۴ بر پایهٔ این آزمون‌ها نوشته شد.» — the 9 December report does not rest on (or mention) the 25-person laboratory series; that series only 'began in November 1904' and is reported in ch. IV of the 1907/1911 book.",
+   "severity": "low",
+   "fix": "ترتیبِ زمانی درست شد؛ بازرمزگذاریِ کور",
+   "fixed": true
+  },
+  {
+   "what": "r50_pfungst_clever_hans_tests_1904 — truth.why: «گزارشِ سپتامبر نشانهٔ ناخواسته را هم منتفی دانسته بود و همین آزمون‌ها آن را تصحیح کرد» overstates the September report.",
+   "severity": "low",
+   "fix": "قیدِ «از گونهٔ شناخته‌شده» افزوده شد",
+   "fixed": true
+  },
+  {
+   "what": "r50_halley_comet_return_prediction_1705 — truth.why puts «پایانِ ۱۷۵۸ یا آغازِ ۱۷۵۹» in quotation marks as Halley's later words; in the cited archive.org volume this is the 1757 compiler's third-person paraphrase. The src line describes the item only as the 1705 Senex Synopsis, but the 'some degree of probability' and 1758/59 passages come from the 1757 'Compendious View of the Astronomy of Comets' (J. Millan) bound with it.",
+   "severity": "low",
+   "fix": "به جزوهٔ ۱۷۵۷ نسبت داده شد، گیومه برداشته و همان جزوه به src افزوده شد",
+   "fixed": true
+  },
+  {
+   "what": "f_r50_aspirin_stroke_men_only_subgroup_1978 — Finding attribution/note are internally inconsistent: attribution «خلأ پیاده‌سازی (ملاک هست، قاعده نیست)» and «همان شکافِ p_encode_flat_assertion_conf», while the same note says the subgroup error «در جزوه به نام نیست و هیچ ویژگیِ رمزگذاری آن را نمی‌گیرد» and that with conf=100 it is caught «نه به‌خاطرِ خودِ خطا». That describes a booklet/feature gap («خلأ جزوه (ملاکی ندارد)» is in the allowed list) at least as much as a missing conf. The shared boilerplate «…«مطمئن‌ترین» و «ناگزیر» عدد نیستند» is pasted into this finding although neither word occurs in the aspirin case.",
+   "severity": "medium",
+   "fix": "علت ⇒ «خلأ جزوه (ملاکی ندارد)» و یادداشت از نو نوشته شد",
+   "fixed": true
+  },
+  {
+   "what": "p_encode_flat_assertion_conf — Appended sentence: «در حافظه با conf=۱۰۰ هر چهار در ایستگاهِ برچسب دیده می‌شوند» is loose: only Descartes becomes fully located; Coke, the school scenario and aspirin are flagged at one of their two labelled stations (st_tajrobe) and stay full=false, and aspirin only through the generic experiment ceiling. The rest of the sentence (no conf written for any of 9 cases; 3 failures seen without conf via inquiry/conflict_ignored; both sound cases turn into health alarms with conf=100, so the '0 broken sound verdicts' condition is not met) is accurate and fair — it reports evidence against its own proposal.",
+   "severity": "low",
+   "fix": "جمله دقیق شد (دکارت در ایستگاهِ برچسب؛ سه تای دیگر در یکی از دو ایستگاهِ برچسب)",
+   "fixed": true
+  },
+  {
+   "what": "a_conservatism (territory) — Only a translation nit: the quoted conclusion «نه یک اصل، که گونه‌ای از اصل‌ها» should be plural ('a variety of such theses' → «گونه‌هایی/شماری از اصل‌ها»). The remark «نویسنده خودش واضعِ اصل است» is the summariser's (correct) inference, not a statement of the entry. More than 20 statements of the summary were checked against both entries and found supported.",
+   "severity": "low",
+   "fix": "به «گونه‌هایی از اصل‌ها» اصلاح شد (اصلاحِ لفظیِ همان مدخلِ همین دور در territory.json)",
+   "fixed": true
+  },
+  {
+   "what": "all cases (typography) — Kasra followed by ZWNJ in compounds: «سنگِ‌قبری», «دستِ‌کم», «حسنِ‌ظن» (also in territory text) — should be either ezafe with a space or ZWNJ without kasra. No bidi problems or duplicates of older corpus cases found (r45_sacromonte_lead_books_1595 and r45_descartes_collision_rules_1644 are different events). dom and year values are correct for all 9.",
+   "severity": "low",
+   "fix": "در پروندهٔ کدکس‌ها و متنِ قلمرو اصلاح شد",
+   "fixed": true
+  }
+ ],
+ "note": "بازبینِ جدا فقط diff ِ دور و backtest/ را دید و منبع‌ها را خودش باز کرد. خودِ هر ۷ رویدادِ واقعی واقعی است، دو برچسبِ «سالم» صادقانه است، دو سناریوی انتزاعی هم‌ساختارِ اصلشان‌اند، تکراری در پیکره نبود، و بیش از ۲۰ گزارهٔ خلاصهٔ قلمرو با متنِ دو مدخلِ IEP خواند. چهار «false» ِ checked (events_real و verified_by_real: جمله‌های بی‌منبع یا نادقیق در هایت، نیوکوک و کدکس‌ها؛ encoding_blind: جمله‌های اشاره‌گر در دو داستان و لفظِ افزودهٔ یک تصدیق — خودِ ویژگی‌ها نشتی از برچسب نداشت؛ findings_diagnosed: فقط یافتهٔ آسپرین) همه اصلاح شد: ۲۰ مشکل (هیچ‌کدام «مهم»؛ ۹ متوسط، ۱۱ کم)، سپس هر ۹ متن با رمزگذارِ کورِ دوم بازرمز شد (recode) و موتور دوباره اجرا شد — نوعِ هیچ حکمی عوض نشد. بازبین باز نکرد: صفحه‌های ۵ تا ۷ ِ Time، متنِ کاملِ NEJM 1978 و BMJ 1994 (فقط چکیده)، ویکی‌پدیای هالی (تاریخِ ۲۵ دسامبرِ ۱۷۵۸ مستقل وارسی نشد؛ در پرونده «پایانِ دسامبر» و با برچسبِ «دستِ‌سوم» آمده)، و نقلِ سخنگوی اسرائیلی را فقط از راهِ ویکی‌پدیا دید (پژوهشگرِ گردآوری آن را در BBC 2012 خوانده بود). اصلاح‌ها پس از بازبینی دوباره بازبینی نشدند. audit تمیز؛ قابِ تازه‌ای افزوده نشد؛ هیچ قضیه/قاعده/سقفی عوض نشد."
+}
