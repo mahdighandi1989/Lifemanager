@@ -17,6 +17,7 @@
 //    node tests/tour1_r31_fullreplay.js dump  --out DIR [--jobs N] [--only A_s01,B_s11] [--no-rich]
 //    node tests/tour1_r31_fullreplay.js ref   --dump DIR [--report FILE.md] [--json FILE.json]   ⇒ هر نوبتی که مرجع را بازتولید نکرد، با علت
 //    node tests/tour1_r31_fullreplay.js diff  DIR_BASE DIR_NEW [--exclude NONREPRO.json] [--report FILE.md]   ⇒ هر نوبتِ عوض‌شده (C206 (۲)، (۳))
+//    node tests/tour1_r31_fullreplay.js nonrepro --ref REF.json --det DIFF_OF_TWO_BASE_DUMPS.json --out tests/fixtures/r31_tour/NONREPRO.json
 //  LLA_FILE: صفحهٔ دیگری به جای dist (همان قراردادِ بازپخش‌های پیشین).
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const BOOT = require('./lla_boot.js');
@@ -24,14 +25,15 @@ const FX = path.join(__dirname, 'fixtures', 'r31_tour');
 const FILE = BOOT.FILE;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PID = /pb_l_[a-z0-9]{6,}/g;
-const nb = (t) => String(t).trim().replace(PID, 'PID').replace(/[\u{10000}-\u{10FFFF}]/gu, '');
+/* دورِ ۳۱: شناسه‌های زمان‌دارِ رکوردهای دیگر (pq_…، fc_…، achat_…) هم در کلید یکی می‌شوند — پرامپتِ «[سامانه: … باز شد]» شناسهٔ همین اجرا را دارد */
+const nb = (t) => String(t).trim().replace(PID, 'PID').replace(/\b[a-z]{1,6}_m[a-z0-9]{9,}\b/g, 'RID').replace(/[\u{10000}-\u{10FFFF}]/gu, '');
 const keyOf = (u) => { u = String(u || ''); return (u.indexOf('# نوبتِ تازه') >= 0 ? nb(u.split('# نوبتِ تازه').pop()).slice(0, 240) : 'RAW:' + nb(u).slice(0, 120)); };
 const loadFx = (name) => JSON.parse(fs.readFileSync(path.join(FX, name + '.json'), 'utf8'));
 const loadRef = (name) => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(FX, name + '.ref.json.gz'))).toString('utf8'));
 const allRuns = () => JSON.parse(fs.readFileSync(path.join(FX, 'INDEX.json'), 'utf8')).list.map(x => x.name);
 
 /* نسخهٔ خراشِ قلمرو: هنگامِ تعریفِ window.SYS_TERR / SYS_TERR_LEDGER حوزه‌های افزوده را می‌گذارد (کلیدِ __terr31 در فروشگاه = نامِ نسخه؛ تعریف‌ها از fixture) */
-const TERR_INIT = (defs) => '(function(){var D=' + JSON.stringify(defs || {}) + ';var nm=null;try{nm=localStorage.getItem("__terr31")}catch(e){}var B=nm&&D[nm];if(!B)return;' +
+const TERR_INIT = (defs, terr0) => '(function(){var D=' + JSON.stringify(defs || {}) + ';var nm=null;try{nm=localStorage.getItem("__terr31")}catch(e){}if(!nm)nm=' + JSON.stringify(terr0 || null) + ';var B=nm&&D[nm];if(!B)return;' +
   'var tv,lv;function ap(v){try{(B.ops||[]).forEach(function(o){var S=(v.systems||[]).filter(function(s){return s.id===o.sys})[0];if(!S)return;var G=(S.groups||[]).filter(function(g){return g.id===o.grp})[0];if(!G)return;' +
   'G.areas=G.areas||[];if(G.areas.some(function(a){return a.id===o.area.id}))return;var a=JSON.parse(JSON.stringify(o.area));if(o.at<0||o.at>=G.areas.length)G.areas.push(a);else G.areas.splice(o.at,0,a);})}catch(e){}return v}' +
   'function al(v){try{v.areas=v.areas||{};Object.keys(B.ledger||{}).forEach(function(k){v.areas[k]=B.ledger[k]})}catch(e){}return v}' +
@@ -52,9 +54,13 @@ const RICH = () => {
     o.sys = sess ? (sess.msgs || []).filter(m => m.role === 'sys').length : 0;
     const live = APP.liveAll ? APP.liveAll() : [];
     o.log = {}; o.route = {};
-    live.forEach(r => { const id = r.p.id; try { const D = APP.dossier(id); o.log[id] = (D.events || []).map(e => [e.k, cut(e.title, 200), (e.lines || []).map(l => cut(l, 300)).join(' ¦ ')].join(' | ')); } catch (e) { o.log[id] = ['ERR ' + e]; }
+    /* رویدادهای هم‌ثانیه به ترتیبِ متن (ترتیبِ زیرِ ثانیه‌ای میانِ دو کارِ ناهم‌زمانِ یک گام به زمانِ ماشین بسته است، نه به صفحه) */
+    const evs = (E) => { const L = (E || []).map(e => ({ s: String(e.at || '').slice(0, 19), t: [e.k, cut(e.title, 200), (e.lines || []).map(l => cut(l, 300)).join(' ¦ ')].join(' | ') }));
+      const out = []; let g = []; const flush = () => { g.sort((a, b) => a.t < b.t ? -1 : a.t > b.t ? 1 : 0).forEach(x => out.push(x.t)); g = []; };
+      L.forEach(x => { if (g.length && !(x.s && x.s === g[0].s)) flush(); g.push(x); }); flush(); return out; };
+    live.forEach(r => { const id = r.p.id; try { const D = APP.dossier(id); o.log[id] = evs(D.events); } catch (e) { o.log[id] = ['ERR ' + e]; }
       try { const M = APP.ROUTE && APP.ROUTE.model ? APP.ROUTE.model(id) : null; o.route[id] = M ? ['«' + cut(M.title, 60) + '»', 'اکنون: ' + (M.nowFa || '—'), 'مانده: ' + (M.remain || '—'), 'مقصد: ' + cut(M.dest, 80)].join(' · ') : null; } catch (e) { o.route[id] = 'ERR ' + e; } });
-    if (sess) try { const D = APP.dossier(sess.id); o.log.sess = (D.events || []).map(e => [e.k, cut(e.title, 200), (e.lines || []).map(l => cut(l, 300)).join(' ¦ ')].join(' | ')); } catch (e) { }
+    if (sess) try { const D = APP.dossier(sess.id); o.log.sess = evs(D.events); } catch (e) { }
     try { o.today = (APP.dueList() || []).map(x => cut(x.txt, 200) + (x.sub ? ' / ' + cut(x.sub, 200) : '')); } catch (e) { o.today = ['ERR ' + e]; }
     try { o.dates = S.all('deadline', x => 1).map(x => [x.what, x.date, x.done ? 'done' : '', x.src && x.src.quote ? cut(x.src.quote, 120) : ''].join(' | ')); } catch (e) { }
     if (sess) { const C = sess.coach || {};
@@ -71,7 +77,7 @@ async function replayRunOnce(browser, name, opt) {
   const fx = loadFx(name), F = fx.flavour, rich = opt.rich !== false;
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
   await ctx.addInitScript(BOOT.INIT);
-  if (fx.terr) await ctx.addInitScript(TERR_INIT(fx.terr));
+  if (fx.terr) await ctx.addInitScript(TERR_INIT(fx.terr, fx.terr0));   /* D: صفحهٔ خراش از نخستین سند (spec.html) */
   const p = await ctx.newPage(); BOOT.guardPage(p);
   const lost = []; let at = 0; const errors = [], log = [];
   p.on('pageerror', e => { log.push('pageerror: ' + e.message); errors.push(e.message); });
@@ -95,15 +101,22 @@ async function replayRunOnce(browser, name, opt) {
     if (t == null) { unmatched.push({ at, key: k.slice(0, 120), task: payload.task }); t = NEUTRAL; }
     else { await flowTo(fx.rt && fx.rt[j0]);
       /* جوابی که در اجرای دونده پس از برداشتِ وضعِ همین گام رسید (کلیک/✏️/eval که فراخوانی می‌سازد و منتظرش نمی‌ماند) تا پس از برداشت نگه داشته می‌شود */
-      const o = fx.ot && fx.ot[at - 1]; const cs = fx.steps[at - 1] || {};
-      if (F !== 'D' && o != null && fx.rt[j0] > o - 1500 && !holdOff && cs.say == null && !cs.files) { held++; await Promise.race([new Promise(res => holds.push(res)), wait(15000)]); } }
+      /* برداشتِ وضع در سازِ A/B/C ۵۰۰ ms پس از کارهای گام است و کارِ گامِ بی‌پیام (کلیک، ✏️، eval) زیرِ یک ثانیه؛ جوابی که دیرتر از ۲ ثانیه پس از آغازِ گام
+         رسید (دونده آن را زنده نوشت) پس از برداشت رسیده بود */
+      const s0 = fx.st && fx.st[at - 1]; const cs = fx.steps[at - 1] || {};
+      if (F !== 'D' && s0 != null && fx.rt[j0] - s0 > 2000 && !holdOff && cs.say == null && !cs.files && !/\.send\(|callAI|HOST\.ai/.test(String(cs.eval || '') + String(cs.eval0 || ''))) { held++; await Promise.race([new Promise(res => holds.push(res)), wait(15000)]); } }
     /* شناسه‌های فهرست/تمرین (itN_xxxx، prc_…) ⇒ همانی که پرامپتِ همین اجرا نشان می‌دهد (همان قاعدهٔ run31 ِ گروه D) */
     const U = String(payload.user || '');
     t = t.replace(/\b(it\d+_[a-z0-9]{4}|prc_[a-z0-9]+)\b/g, (id) => { if (U.indexOf(id) >= 0) return id; const pre = id.replace(/_.*$/, '_'); let lst = null;
       try { const m = t.match(new RegExp('"list"\\s*:\\s*"(\\w+)"[^}]*' + id)) || t.match(new RegExp(id + '[^}]*"list"\\s*:\\s*"(\\w+)"')); lst = m && m[1]; } catch (e) { }
       const cands = [...new Set((U.match(new RegExp('\\b' + pre + '[a-z0-9]+\\b', 'g')) || []))]; let pick = cands.length === 1 ? cands[0] : null;
       if (!pick && lst) { const c2 = cands.filter(c => new RegExp(c + '\\s*\\(' + lst + '\\)').test(U)); if (c2.length === 1) pick = c2[0]; } return pick || id; });
-    await sync(); return sub(t); };
+    await sync(); t = sub(t);
+    /* شناسه‌های رکوردهای دیگر (pq_/fc_/prc_ … زمان‌دار): اگر در صفحهٔ این اجرا نیست، i-امینِ ضبط‌شده ⇐ i-امینِ ساخته‌شده با همان پیشوند */
+    if (fx.rids) { const need = {}; t.replace(/\b([a-z]{1,6})_(m[a-z0-9]{9,})\b/g, (id, pf) => { if (fx.rids[pf]) need[pf] = 1; return id; });
+      if (Object.keys(need).length) { const cur = await p.evaluate((pfs) => { const o = {}; pfs.forEach(pf => { o[pf] = Object.keys(APP.S.recs || {}).filter(k => k.indexOf(pf + '_m') === 0).sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0)); }); return o; }, Object.keys(need)).catch(() => ({}));
+        t = t.replace(/\b([a-z]{1,6})_(m[a-z0-9]{9,})\b/g, (id, pf) => { const C = cur[pf] || [], O = fx.rids[pf] || []; if (C.indexOf(id) >= 0) return id; const i = O.indexOf(id); return i >= 0 && C[i] ? C[i] : id; }); } }
+    return t; };
   await p.exposeFunction('__ask31', ask);
   /* میزبان: برگه‌ها/درایو/نامه درون‌حافظه، ماندگار در بارگذاریِ دوباره (همان رفتارِ دیسکِ سازِ دونده) */
   const store = { sheets: {}, uploads: [], fid: 900, mails: 0 };
@@ -201,7 +214,7 @@ async function replayRunOnce(browser, name, opt) {
         if (cmd.eval) { r = await p.evaluate(sub(cmd.eval)); await settleD(); }
         if (cmd.click) { await p.click(cmd.click, { timeout: 8000 }); await wait(300); await settleD(); }
         if (cmd.fill) { await p.fill(cmd.fill[0], cmd.fill[1], { timeout: 8000 }); await wait(300); await settleD(); }
-        if (cmd.reload && k < fx.steps.length - 1) { if (cmd.terr) { curTerr = cmd.terr; await p.evaluate((n) => localStorage.setItem('__terr31', n), cmd.terr); } await boot(); await settleD(); }
+        if (cmd.reload && (k < fx.steps.length - 1 || cmd.reloadFinal)) { if (cmd.terr) { curTerr = cmd.terr; await p.evaluate((n) => localStorage.setItem('__terr31', n), cmd.terr); } await boot(); await settleD(); }
         if (cmd.snap) await snapViews(String(cmd.snap));
       } catch (e) { err = String(e.message || e).slice(0, 400); if (/harness invalid/.test(err)) throw e; }
       await pullSheets(); await sync();
@@ -228,7 +241,7 @@ async function replayRunOnce(browser, name, opt) {
       if (cmd.eval) res.eval = await p.evaluate(sub(cmd.eval));
       if (cmd.click) { await p.click(cmd.click, { timeout: 8000 }); await wait(500); }
       if (cmd.fill) { await p.fill(cmd.fill[0], cmd.fill[1], { timeout: 8000 }); await wait(600); }
-      if (cmd.ins && cmd.restart) { await boot(); await settleABC(); }   /* B: note.py + بازشروعِ ساز */
+      if (cmd.ins && cmd.restart) { if (cmd.terr) { curTerr = cmd.terr; await p.evaluate((n) => localStorage.setItem('__terr31', n), cmd.terr); } await boot(); await settleABC(); }   /* B: hook + بازشروعِ ساز (PAGE = نسخهٔ خراش) */
       if (cmd.reload && F === 'A' || (cmd.reload && cmd.ins)) { if (cmd.terr) { curTerr = cmd.terr; await p.evaluate((n) => localStorage.setItem('__terr31', n), cmd.terr); } await boot(); await settleABC(); }
       if (cmd.shot && F === 'A') { const o = typeof cmd.shot === 'string' ? { name: cmd.shot } : cmd.shot; const was = await panelOpen();
         if (o.fold !== false && was) await p.evaluate(() => APP.ASSIST.toggle(false));
@@ -282,13 +295,34 @@ function normalizer() { const ids = {}; let n = 0; const lab = (id) => ids[id] |
     return s; }; }
 const FIELDS_ABC = ['e', 'err', 'v', 'a', 's', 'm', 't', 'rem', 'o', 'k', 'x', 'pe', 'shotjs'], FIELDS_D = ['e', 'err', 'n', 'v', 'a', 'x', 'pe'];
 
-/* علتِ ناهمانیِ یک نوبت با مرجع (بهترین داوری از شواهدِ خودِ نوبت) */
-function cause(fx, k, rr, dr, unm) {
+/* علتِ ناهمانیِ یک نوبت با مرجع (از شواهدِ خودِ نوبت؛ هر علت یک برچسبِ ثابت) */
+const CAUSE = {
+  order: 'ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)',
+  window: 'TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other',
+  unmatched: 'REPLY — the page sent a prompt whose recorded reply is not in the fixture (the original page sent a different prompt at this point)',
+  restart: 'RESTART — the runner restarted the harness at a point it did not record (group B pids.txt lists more starts than the run has hooks)',
+  rawprobe: 'PROBE — the runner\'s own probe prints a raw slice of the store that starts inside a timestamp or a random id',
+  domattr: 'DOM — an empty attribute left by a highlight in the original run (style="")',
+  carry: 'CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible)',
+};
+const lines = (v) => String(v == null ? '' : v).split(/(?:⏎|\n|\\n| \/ |[\[\]{}",|¦·])+/).map(x => x.trim()).filter(Boolean);
+/* علت‌های دیده‌شده با بررسیِ دستی (هر یک با شاهدش؛ فقط برای نوبتی که آشکارساز علتی نیافت) */
+const MANUAL = {
+  'A_s01#315': 'CARRY — the turn-284 TIMING divergence of this run put one more user line before this point, so her message ids are shifted by one (u23 ⇒ u24); text and records are the same',
+  'A_s01#325': 'CARRY — same shift of message ids as turn 315 (u27 ⇒ u28)', 'A_s01#330': 'CARRY — same shift of message ids as turn 315 (u27 ⇒ u28)',
+  'C_s22#29': CAUSE.rawprobe + ' (millisecond tail of a timestamp)', 'C_s22#39': CAUSE.rawprobe + ' (tail of a random record id)',
+  'D_s35#50': CAUSE.rawprobe + ' (milliseconds of a timestamp)', 'D_s37#47': CAUSE.rawprobe, 'D_s37#49': CAUSE.rawprobe, 'D_s37#52': CAUSE.rawprobe, 'D_s37#55': CAUSE.rawprobe,
+};
+function cause(fx, k, rr, dr, unm, fl, nR, nD) {
   const cmd = fx.steps[k] || {}, why = [];
-  if (unm && unm.length) why.push('model reply not in the fixture for ' + unm.length + ' call(s) in this turn (prompt key differs from the recorded one: the page sent a different prompt)');
+  if (unm && unm.length) why.push(CAUSE.unmatched + ' [' + unm.length + ' call(s)]');
   if (rr && rr.err && /bad ctl json/.test(rr.err)) why.push('runner control file was not valid JSON (no action in both)');
-  if (cmd.clock || /clock|setSystemTime|__off|Date/.test(cmd.eval0 || '') ) why.push('clock/date step');
-  if (cmd.shot) why.push('screenshot step (runner capture timing)');
+  const ord = fl && fl.length && fl.every(f => { const a = lines(nR(rr[f])).sort().join('\n'), b = lines(nD(dr[f])).sort().join('\n'); return a === b; });
+  if (ord) why.push(CAUSE.order);
+  if (!ord && fl && fl.indexOf('m') >= 0) { const a = (rr.m || []).map(x => nR(x)), b = (dr.m || []).map(x => nD(x)); const A = a.join('\u0001'), B = b.join('\u0001');
+    const shifted = [1, 2, 3, 4].some(d => a.slice(d).join('\u0001') === b.slice(0, b.length - d).join('\u0001') || b.slice(d).join('\u0001') === a.slice(0, a.length - d).join('\u0001'));
+    if (shifted || (A && B && (A.indexOf(b.slice(0, 3).join('\u0001')) >= 0 || B.indexOf(a.slice(0, 3).join('\u0001')) >= 0))) why.push(CAUSE.window); }
+  if (fl && fl.length === 1 && fl[0] === 'e' && /style=""/.test(String(rr.e || '')) && String(rr.e).replace(/ style=""/g, '') === String(dr.e || '').replace(/ style=""/g, '')) why.push(CAUSE.domattr);
   return why.join('; ');
 }
 
@@ -320,7 +354,10 @@ function cmdRef(args) {
       const unm = (D.unmatched || []).filter(u => u.at === rt.k + 1);
       if (!bad.length) { sum.same++; return; } sum.diff++;
       const ex = bad.slice(0, 3).map(fl => { const a = String(nR(rt.x[fl]) || ''), b = String(nD(t.r[fl]) || ''); let i = 0; while (i < a.length && a[i] === b[i]) i++; return fl + ': ref «' + a.slice(Math.max(0, i - 40), i + 80) + '» ≠ replay «' + b.slice(Math.max(0, i - 40), i + 80) + '»'; });
-      rows.push({ name, c, k: rt.k, fields: bad, ex, why: cause(fx, rt.k, rt.x, t.r, unm) }); }); }
+      rows.push({ name, c, k: rt.k, fields: bad, ex, why: cause(fx, rt.k, rt.x, t.r, unm, bad, nR, nD) }); }); }
+  /* بی علتِ خودش و پشتِ سرِ نوبتِ ناهمانِ همان اجرا با همان فیلدها ⇒ دنبالهٔ همان واگرایی */
+  rows.forEach(r => { if (r.c && !r.why && MANUAL[r.name + '#' + r.c]) r.why = MANUAL[r.name + '#' + r.c]; });
+  rows.forEach((r, i) => { const p = rows[i - 1]; if (r.c && !r.why && p && p.name === r.name && p.c === r.c - 1 && p.fields.some(f => r.fields.indexOf(f) >= 0)) r.why = CAUSE.carry + ' (from turn ' + (p.from || p.c) + ')', r.from = p.from || p.c; });
   const md = ['# C206 — reproduction of the round-31 page output on ' + (args.label || 'this dist'), '', '| | |', '|---|---|', ...Object.keys(sum).map(k => '| ' + k + ' | ' + sum[k] + ' |'), '',
     '## Every turn that did not reproduce', '', '| run | turn (ctl) | fields | cause | first difference |', '|---|---|---|---|---|',
     ...rows.filter(r => r.c).map(r => '| ' + r.name + ' | ' + r.c + ' | ' + r.fields.join(',') + ' | ' + (r.why || '?') + ' | ' + (r.ex || []).join(' ‖ ').replace(/\|/g, '¦').replace(/\n/g, '⏎').slice(0, 600) + ' |'),
@@ -331,6 +368,12 @@ function cmdRef(args) {
   return { sum, rows };
 }
 
+/* سطرهای 📜، 🎯 ِ fcast، «امروز» و موعدها به‌صورتِ مجموعه سنجیده می‌شوند: ترتیبِ رکوردها و رویدادهایی که کارهای ناهم‌زمانِ یک گام می‌سازند به زمانِ ماشین
+   بسته است (دو بازپخشِ همان ساخت در ۷۲۲ نوبتِ 📜 فقط در ترتیب جدا بودند)؛ هر سطرِ افزوده، کاسته یا عوض‌شده دیده می‌شود، جابه‌جاییِ ترتیب نه — ترتیبِ متنِ
+   صفحه در r.x / r.e ِ همان نوبت‌ها هنوز سنجیده می‌شود */
+const SETS = { log: 1, fcast: 1, today: 1, dates: 1 };
+const canon = (k, v) => { if (!SETS[k] || v == null) return v; const srt = (a) => Array.isArray(a) ? a.slice().sort() : a;
+  if (k === 'log' && typeof v === 'object' && !Array.isArray(v)) { const o = {}; Object.keys(v).sort().forEach(x => { o[x] = srt(v[x]); }); return o; } return srt(v); };
 /* دیفِ دو دامپ، نوبت به نوبت (همهٔ فیلدهای r و d)؛ --exclude: نوبت‌هایی که بازتولید نمی‌شوند (به نام) */
 function cmdDiff(args) {
   const [A, Bd] = args._; const ex = args.exclude ? JSON.parse(fs.readFileSync(args.exclude, 'utf8')) : null;
@@ -345,7 +388,7 @@ function cmdDiff(args) {
       if (!x || !y) { out.push({ name, c, fields: ['(turn missing on one side)'] }); sum.changed++; continue; }
       const fields = [];
       Object.keys(Object.assign({}, x.r, y.r)).forEach(k => { if (nA(x.r[k]) !== nB(y.r[k])) fields.push({ f: 'r.' + k, a: nA(x.r[k]), b: nB(y.r[k]) }); });
-      Object.keys(Object.assign({}, x.d, y.d)).forEach(k => { if (k === 'blocked') return; if (nA(x.d[k]) !== nB(y.d[k])) fields.push({ f: 'd.' + k, a: nA(x.d[k]), b: nB(y.d[k]) }); });
+      Object.keys(Object.assign({}, x.d, y.d)).forEach(k => { if (k === 'blocked') return; const a = nA(canon(k, x.d[k])), b = nB(canon(k, y.d[k])); if (a !== b) fields.push({ f: 'd.' + k, a, b }); });
       if (fields.length) { sum.changed++; out.push({ name, c, fields }); } } }
   const short = (s) => String(s == null ? '' : s).replace(/\n/g, '⏎').replace(/\|/g, '¦');
   const dpart = (f) => { const a = short(f.a), b = short(f.b); let i = 0; while (i < a.length && a[i] === b[i]) i++; return f.f + ': «' + a.slice(Math.max(0, i - 50), i + 120) + '» ⇒ «' + b.slice(Math.max(0, i - 50), i + 120) + '»'; };
@@ -357,10 +400,22 @@ function cmdDiff(args) {
   console.log(JSON.stringify(sum)); return { sum, out };
 }
 
+/* NONREPRO.json: نوبت‌هایی که بازتولید نمی‌شوند (ref) + نوبت‌هایی که دو بازپخشِ همان ساخت یکسان نمی‌دهند (diff ِ دو دامپِ BASE) — به نام، با علت */
+function cmdNonrepro(args) {
+  const R = JSON.parse(fs.readFileSync(args.ref, 'utf8')), Dd = args.det ? JSON.parse(fs.readFileSync(args.det, 'utf8')) : { out: [], sum: {} };
+  const rows = [], seen = {};
+  R.rows.filter(r => r.c).forEach(r => { const k = r.name + '#' + r.c; seen[k] = 1; rows.push({ name: r.name, c: r.c, fields: r.fields, kind: 'not reproduced', cause: r.why || 'UNEXPLAINED — first divergence of this run; root not identified (see the first-difference column of the report)' }); });
+  (Dd.out || []).filter(r => r.c).forEach(r => { const k = r.name + '#' + r.c; const f = r.fields.map(x => x.f || x); if (seen[k]) { const x = rows.find(y => y.name + '#' + y.c === k); x.nondet = f; return; }
+    rows.push({ name: r.name, c: r.c, fields: f, kind: 'nondeterministic', cause: 'NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)' }); });
+  rows.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : a.c - b.c);
+  const o = { round: 31, base: args.label || '', rule: 'C206: these turns, and only these, are excluded BY NAME (run + turn) from every fixer\'s whole-tour diff (tour1_r31_fullreplay.js diff --exclude this file)',
+    reproduction: R.sum, determinism: Dd.sum, count: rows.length, rows };
+  fs.writeFileSync(args.out, JSON.stringify(o, null, 1)); console.log(JSON.stringify({ count: rows.length, notReproduced: rows.filter(r => r.kind !== 'nondeterministic').length, nondet: rows.filter(r => r.kind === 'nondeterministic').length }));
+}
 function parseArgs(a) { const o = { _: [] }; for (let i = 0; i < a.length; i++) { if (a[i].startsWith('--')) { const k = a[i].slice(2); if (i + 1 < a.length && !a[i + 1].startsWith('--')) o[k] = a[++i]; else o[k] = true; } else o._.push(a[i]); } return o; }
 if (require.main === module) {
   const [cmd, ...rest] = process.argv.slice(2); const args = parseArgs(rest);
-  (cmd === 'dump' ? cmdDump(args) : cmd === 'ref' ? Promise.resolve(cmdRef(args)) : cmd === 'diff' ? Promise.resolve(cmdDiff(args)) : Promise.reject(new Error('usage: dump|ref|diff')))
+  (cmd === 'dump' ? cmdDump(args) : cmd === 'ref' ? Promise.resolve(cmdRef(args)) : cmd === 'diff' ? Promise.resolve(cmdDiff(args)) : cmd === 'nonrepro' ? Promise.resolve(cmdNonrepro(args)) : Promise.reject(new Error('usage: dump|ref|diff|nonrepro')))
     .catch(e => { console.error(e.stack || e); process.exit(2); });
 }
 module.exports = { replayRun, replayRunOnce, loadFx, loadRef, allRuns, cmdRef, cmdDiff, normalizer, FX };

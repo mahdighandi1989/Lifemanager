@@ -14,7 +14,8 @@ const FXROOT = path.join(__dirname, 'fixtures');
 fs.mkdirSync(OUT, { recursive: true });
 const PID = /pb_l_[a-z0-9]{6,}/g;
 /* همان کلیدِ tour1_r26/r28_replay و run31 ِ گروه D (یک تعریف) */
-const nb = (t) => String(t).trim().replace(PID, 'PID').replace(/[\u{10000}-\u{10FFFF}]/gu, '');
+/* دورِ ۳۱: شناسه‌های زمان‌دارِ رکوردهای دیگر (pq_…، fc_…، achat_…) هم در کلید یکی می‌شوند — پرامپتِ «[سامانه: … باز شد]» شناسهٔ همین اجرا را دارد */
+const nb = (t) => String(t).trim().replace(PID, 'PID').replace(/\b[a-z]{1,6}_m[a-z0-9]{9,}\b/g, 'RID').replace(/[\u{10000}-\u{10FFFF}]/gu, '');
 const keyOf = (u) => { u = String(u || ''); return (u.indexOf('# نوبتِ تازه') >= 0 ? nb(u.split('# نوبتِ تازه').pop()).slice(0, 240) : 'RAW:' + nb(u).slice(0, 120)); };
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
 const num = (f) => +(path.basename(f).match(/\d+/) || [0])[0];
@@ -57,6 +58,16 @@ function terrBuilds() {
   return B;
 }
 const TB = terrBuilds();
+/* SYS_TERR ِ یک صفحه */
+function terrOfHtml(file) { const t = fs.readFileSync(file, 'utf8'), k = 'window.SYS_TERR = ', i = t.indexOf(k) + k.length; let depth = 0, e = i;
+  for (; e < t.length; e++) { const ch = t[e]; if (ch === '"') { e++; while (t[e] !== '"') { if (t[e] === '\\') e++; e++; } continue; } if (ch === '{') depth++; else if (ch === '}') { depth--; if (!depth) break; } }
+  return JSON.parse(t.slice(i, e + 1)); }
+const DISTTERR = terrOfHtml(path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
+/* نسخهٔ خراشِ موجود (B: <sid>/page_*.html) ⇒ همان ops: حوزه‌هایی که در dist نیستند، با جایشان در گروه */
+function terrFromPage(file) { const T2 = terrOfHtml(file), ops = [];
+  T2.systems.forEach(S2 => { const S1 = DISTTERR.systems.filter(x => x.id === S2.id)[0]; (S2.groups || []).forEach(G2 => { const G1 = S1 && (S1.groups || []).filter(g => g.id === G2.id)[0];
+    const have = new Set(((G1 && G1.areas) || []).map(a => a.id)); (G2.areas || []).forEach((a, ix) => { if (!have.has(a.id)) ops.push({ sys: S2.id, grp: G2.id, at: ix, area: a }); }); }); });
+  return { ops, ledger: {} }; }
 const terrOfUrl = (u) => { u = String(u || ''); let m;
   if ((m = /round31A\/(tA1_build3?)\//.exec(u))) return 'A_' + m[1];
   if ((m = /round31C\/(tC1_build3?)\//.exec(u))) return 'C_' + m[1];
@@ -72,20 +83,27 @@ function startOf(R, outs) { /* آغازِ اجرا = نخستین عکسِ «pre
   const pre = ['view_pre_mind.png', 'view_pre_maps.png', 'view_pre_today.png'].map(f => mt(path.join(R, 'out', f))).filter(x => x);
   const s1 = outs.length ? mt(outs[0]) : Date.now(); return pre.length ? Math.min(...pre) - 1500 : s1 - 5000; }
 
-function replies(R, D) { const ps = ls(path.join(R, 'ai'), /^p\d+\.json$/), keys = [], reps = [], rt = [], task = [];
+function replies(R, D) { const ps = ls(path.join(R, 'ai'), /^p\d+\.json$/), keys = [], reps = [], rt = [], task = [], users = [];
   ps.forEach(f => { const i = num(f), p = J(path.join(R, 'ai', f)), rf = path.join(R, 'ai', 'r' + i + '.txt');
-    keys.push(D ? p.key : keyOf(p.user)); task.push(p.task || '');
+    keys.push(keyOf(p.user)); task.push(p.task || ''); users.push(String(p.user || ''));
     reps.push(fs.existsSync(rf) ? fs.readFileSync(rf, 'utf8') : '{"reply":"(stopped)","status":"related","actions":[]}');
     rt.push(mt(rf) || mt(path.join(R, 'ai', f))); });
-  return { keys, reps, rt, task }; }
+  return { keys, reps, rt, task, users }; }
 
 function packABC(G, sid) {
   const R = path.join(T, 'round31' + G, sid), cs = ls(path.join(R, 'ctl'), /^c\d+\.json$/), outs = ls(path.join(R, 'out'), /^s\d+\.json$/).map(f => path.join(R, 'out', f));
   const S = startOf(R, outs), steps = [], st = [], ref = [], ot = [];   /* ot: زمانِ نوشتنِ out/sN.json (پس از برداشتِ وضعِ همان گام) */
   const notesInCtl = cs.map(f => fs.readFileSync(path.join(R, 'ctl', f), 'utf8')).join('\n');
-  /* یادداشت‌های روتینِ بیرون از گام‌ها (A/B tools/note.py روی sheets/<id>.json) ⇒ گامِ درج‌شده (ins) پیش از نخستین گامی که پس از آن اجرا شد */
+  /* B: seq.json ِ tools/run.py — هر آیتمِ hook پیش از ctl ِ همان شماره اجرا شد (note.py، page.txt) و اگر restart داشت ساز کشته و دوباره راه افتاد */
+  const seqF = path.join(R, 'seq.json'), SEQ = (G === 'B' && fs.existsSync(seqF)) ? J(seqF) : null, hookAt = {};
+  if (SEQ) SEQ.forEach((it, i) => { if (!it.hook) return; const h = String(it.hook), o = { restart: !!it.restart, notes: [], terr: null };
+    const pg = /echo (\S+\.html) > /.exec(h); if (pg) { const nm = 'B_' + sid + '_' + path.basename(pg[1], '.html'); if (!TB[nm]) TB[nm] = terrFromPage(pg[1]); o.terr = nm; }
+    const re = /note\.py (\S+) (\d+) ([-\d.]+) '((?:[^']|'\\'')*)'/g; let m; const done = mt(path.join(R, 'hook_' + i + '.done'));
+    while ((m = re.exec(h))) o.notes.push({ sh: 'sh' + m[2], d: +m[3], text: m[4].replace(/'\\''/g, "'"), at: done ? new Date(done + (+m[3]) * 864e5).toISOString().replace(/\.\d+Z$/, '.000Z') : null });
+    hookAt[i + 1] = o; });
+  /* یادداشت‌های روتینِ بیرون از گام‌ها (A tools/note.py روی sheets/<id>.json) ⇒ گامِ درج‌شده (ins) پیش از نخستین گامی که پس از آن اجرا شد */
   const ext = []; ls(path.join(R, 'sheets'), /^sh\d+\.json$/).forEach(f => { const sh = J(path.join(R, 'sheets', f)); const rn = sh.notes.filter(n => n.by !== 'owner');
-    rn.forEach((n, j) => { const probe = JSON.stringify(n.text).slice(1, 40); if (notesInCtl.indexOf(probe) >= 0) return;
+    rn.forEach((n, j) => { const probe = JSON.stringify(n.text).slice(1, 40); if (notesInCtl.indexOf(probe) >= 0 || SEQ) return;
       ext.push({ at: Date.parse(n.at), id: sh.id, note: n, status: j === rn.length - 1 && sh.status !== 'open' ? sh.status : 'answered' }); }); });
   ext.sort((a, b) => a.at - b.at);
   const outT = (k) => mt(path.join(R, 'out', 's' + k + '.json'));
@@ -98,10 +116,15 @@ function packABC(G, sid) {
     const tStart = (cm && cm >= o0 && (!o1 || cm <= o1)) ? cm : o0;
     while (ext.length && ext[0].at <= tStart) { const x = ext.shift();
       /* B: tools/note.py + بازشروعِ ساز (pids.txt ِ گروه B چند آغاز برای همین اجراها دارد؛ نمای «start» پس از یادداشت = سندِ تازه) ⇒ restart */
-      steps.push({ ins: 'routine note (tools/note.py, out of the ctl sequence; ' + x.note.at + ')', restart: G === 'B' ? true : undefined, eval: '(()=>{const S=window.__sheets||{};const s=S[' + JSON.stringify(x.id) + '];if(!s)return "NO SHEET";s.notes.push(' + JSON.stringify(x.note) + ');s.status=' + JSON.stringify(x.status) + ';window.__save28&&window.__save28();return "routine note on #"+s.number})()' });
+      steps.push({ ins: 'routine note (tools/note.py, out of the ctl sequence; ' + x.note.at + ')', eval: '(()=>{const S=window.__sheets||{};const s=S[' + JSON.stringify(x.id) + '];if(!s)return "NO SHEET";s.notes.push(' + JSON.stringify(x.note) + ');s.status=' + JSON.stringify(x.status) + ';window.__save28&&window.__save28();return "routine note on #"+s.number})()' });
       st.push(Math.max(0, x.at - S)); ot.push(null); ref.push(null); }
     if (cmd.files) cmd.files = cmd.files.map(x => ({ name: x.name || path.basename(x.path), type: x.type || 'application/octet-stream', b64: fs.readFileSync(x.path).toString('base64') }));
     if (typeof cmd.reload === 'string' && cmd.reload) { const tn = terrOfUrl(cmd.reload); if (!tn) throw new Error(sid + ' c' + k + ': unknown reload url ' + cmd.reload); cmd.reload = true; cmd.terr = tn; }
+    if (hookAt[k]) { const h = hookAt[k];
+      h.notes.forEach(x => { const note = { id: 'r', by: 'routine', at: x.at, text: x.text };
+        steps.push({ ins: 'routine note (seq.json hook before c' + k + ', tools/note.py)', eval: '(()=>{const S=window.__sheets||{};const s=S[' + JSON.stringify(x.sh) + '];if(!s)return "NO SHEET";const n=' + JSON.stringify(note) + ';n.id="r"+s.notes.length;s.notes.push(n);s.status="answered";window.__save28&&window.__save28();return "routine note on #"+s.number})()' });
+        st.push(Math.max(0, tStart - S - 2)); ot.push(null); ref.push(null); });
+      if (h.restart) { steps.push({ ins: 'harness killed and restarted (seq.json hook before c' + k + (h.terr ? ', PAGE = scratch build' : '') + ')', restart: true, terr: h.terr || undefined }); st.push(Math.max(0, tStart - S - 1)); ot.push(null); ref.push(null); } }
     if (terrNext && cmd.exit) { /* C: __setPage می‌نویسد page.path؛ سازِ h27c آن را در آغازِ بعدی (پس از همین exit) می‌خواند */ cmd.terr = terrNext; terrNext = null; }
     const sp = /__setPage\('([^']+)'\)/.exec(cmd.eval || cmd.eval0 || ''); if (sp) terrNext = terrOfUrl(sp[1]);
     steps.push(cmd); st.push(Math.max(0, tStart - S)); ot.push(o1 ? Math.max(0, o1 - S) : null);
@@ -116,7 +139,7 @@ function packABC(G, sid) {
   else t0 = new Date(S).toISOString();
   if (fs.existsSync(path.join(R, 'inject.js'))) inject = fs.readFileSync(path.join(R, 'inject.js'), 'utf8');
   if (G === 'B' && fs.existsSync(path.join(R, 'base.txt'))) base = +fs.readFileSync(path.join(R, 'base.txt'), 'utf8');
-  return { fx: { from: 'round31' + G + '/' + sid + ' (ctl ' + cs.length + ', ai ' + rp.reps.length + ')', flavour: G, t0, t0restart, t0real: new Date(S).toISOString(), base, inject, steps, replies: rp.reps, keys: rp.keys, st, ot, rt: rp.rt.map(x => Math.max(0, x - S)), terr: pickTerr(steps) }, ref };
+  return { fx: { from: 'round31' + G + '/' + sid + ' (ctl ' + cs.length + ', ai ' + rp.reps.length + ')', flavour: G, t0, t0restart, t0real: new Date(S).toISOString(), base, inject, steps, replies: rp.reps, keys: rp.keys, st, ot, rt: rp.rt.map(x => Math.max(0, x - S)), terr: pickTerr(steps) }, ref, prompts: rp.users };
 }
 function pickTerr(steps, extra) { const o = {}; steps.forEach(s => { if (s.terr) o[s.terr] = TB[s.terr]; }); if (extra) o[extra] = TB[extra]; return Object.keys(o).length ? o : undefined; }
 
@@ -125,15 +148,17 @@ function packD(sid) {
   const outs = ls(path.join(R, 'out'), /^s\d+\.json$/).map(f => path.join(R, 'out', f));
   const fxp = spec.fx ? path.join(FXROOT, spec.fx.split('/tests/fixtures/')[1]) : null, fx = fxp ? J(fxp) : { steps: [] };
   const S = startOf(R, outs), steps = [], st = [], ref = [];
-  outs.forEach((of, idx) => { const o = J(of), pl = o.plan || {}; const cmd = pl.fx != null ? fx.steps[pl.fx] : pl.step;
+  outs.forEach((of, idx) => { const o = J(of), pl = o.plan || {}; let cmd = pl.fx != null ? fx.steps[pl.fx] : pl.step;
     if (!cmd) throw new Error(sid + ' ' + of + ': no step for plan ' + JSON.stringify(pl));
+    /* run31 ِ نسخه‌های پیشین بارگذاریِ پایانی را هم انجام می‌داد: خروجیِ همان گام نمای تازهٔ «start» است ⇒ انجام شد */
+    if (cmd.reload && idx === outs.length - 1 && o.state && o.state.view === 'start') { cmd = Object.assign({}, cmd, { reloadFinal: true }); }
     steps.push(cmd); st.push(Math.max(0, (idx ? mt(outs[idx - 1]) : S) - S)); ref.push(refD(o)); });
   const fin = path.join(R, 'out', 'final.json');
   const rp = replies(R, true), tn = spec.html ? terrOfUrl(spec.html) : null;
   const rl = path.join(R, 'run.log'), snapRestore = fs.existsSync(rl) && /snap restored view/.test(fs.readFileSync(rl, 'utf8'));   /* run31.js پس از run31.js.bak_snap: بازگشت به نما پس از عکسِ نماها */
   return { fx: { snapRestore, from: 'round31D/' + sid + ' (run31 plan of ' + steps.length + ' steps from ' + (spec.fx ? 'tests/fixtures/' + spec.fx.split('/tests/fixtures/')[1] : 'its own spec') + '; ai ' + rp.reps.length + ')', flavour: 'D', t0: spec.t0 || fx.t0,
     t0real: new Date(S).toISOString(), base: spec.base != null ? spec.base : (fx.base || 0), inject: spec.inject !== undefined ? (spec.inject || '') : (fx.inject || ''), terr0: tn || undefined, steps, replies: rp.reps, keys: rp.keys, st, rt: rp.rt.map(x => Math.max(0, x - S)), terr: pickTerr(steps, tn) },
-    ref, fin: fs.existsSync(fin) ? J(fin) : null };
+    ref, prompts: rp.users, fin: fs.existsSync(fin) ? J(fin) : null };
 }
 
 const RUNS = { A: [], B: [], C: [], D: [] };
@@ -152,7 +177,14 @@ for (const G of ['A', 'B', 'C', 'D']) for (const sid of RUNS[G].sort()) {
   { const seen = []; const add = (t) => (String(t || '').match(PID) || []).forEach(id => { if (seen.indexOf(id) < 0) seen.push(id); });
     if (r.fin && r.fin.probs) r.fin.probs.forEach(x => add(x.id)); r.ref.forEach(x => add(JSON.stringify(x))); add(JSON.stringify(r.fx.steps)); r.fx.replies.forEach(add);
     /* شناسه = 'pb_l_' + زمانِ ساخت به مبنای ۳۶ (+ تصادفی) ⇒ ترتیبِ الفباییِ هم‌طول = ترتیبِ ساخت (nB1: دو مسئله در یک پیام) */
-    r.fx.pids = seen.slice().sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0)); }
+    r.fx.pids = seen.slice().sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0));
+    /* شناسه‌های دیگرِ رکوردها که مدل در جوابش نام برد (pq_…، fc_…، prc_… — همه زمان‌دار): هر پیشوند جدا، به ترتیبِ ساخت */
+    const RID = /\b([a-z]{1,6})_(m[a-z0-9]{9,})\b/g, rids = {}; const addR = (t) => { let m; RID.lastIndex = 0; while ((m = RID.exec(String(t || '')))) { (rids[m[1]] = rids[m[1]] || new Set()).add(m[0]); } };
+    /* فقط شناسه‌هایی که صفحهٔ اجرای دونده واقعاً داشت (در پرامپت‌ها یا خروجیِ صفحه) — شناسهٔ ساختگیِ مدل (B oB1: achat ِ ناموجود) دست نمی‌خورد */
+    const inReply = {}; r.fx.replies.forEach(t => { let m; RID.lastIndex = 0; while ((m = RID.exec(String(t || '')))) inReply[m[1]] = 1; });
+    if (Object.keys(inReply).length) { (r.prompts || []).forEach(addR); r.ref.forEach(x => addR(JSON.stringify(x)));
+      Object.keys(rids).forEach(k => { if (!inReply[k]) delete rids[k]; });
+      r.fx.rids = Object.fromEntries(Object.entries(rids).map(([k, v]) => [k, [...v].sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0))])); } }
   const fxs = JSON.stringify(r.fx), refs = JSON.stringify({ name, ref: r.ref });
   const em = EMAIL.exec(fxs) || EMAIL.exec(refs); if (em) throw new Error(name + ': e-mail-like text in the fixture: ' + em[0].replace(/@.*/, '@…'));
   fs.writeFileSync(path.join(OUT, name + '.json'), fxs);

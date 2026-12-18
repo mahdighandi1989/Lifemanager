@@ -417,34 +417,44 @@
   {
    "name": "B_tB1",
    "flavour": "B",
-   "steps": 42,
+   "steps": 44,
    "turns": 37,
    "replies": 12,
-   "terr": []
+   "terr": [
+    "B_tB1_page_market",
+    "B_tB1_page_three"
+   ]
   },
   {
    "name": "B_tB1x",
    "flavour": "B",
-   "steps": 23,
+   "steps": 24,
    "turns": 22,
    "replies": 9,
-   "terr": []
+   "terr": [
+    "B_tB1x_page_prior"
+   ]
   },
   {
    "name": "B_tB1y",
    "flavour": "B",
-   "steps": 31,
+   "steps": 33,
    "turns": 29,
    "replies": 12,
-   "terr": []
+   "terr": [
+    "B_tB1y_page_hist",
+    "B_tB1y_page_tie"
+   ]
   },
   {
    "name": "B_tB1z",
    "flavour": "B",
-   "steps": 42,
+   "steps": 43,
    "turns": 41,
    "replies": 17,
-   "terr": []
+   "terr": [
+    "B_tB1z_page_three"
+   ]
   },
   {
    "name": "C_aC1",
