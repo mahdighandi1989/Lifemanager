@@ -25,6 +25,6 @@ for r in "$T"/round*/; do rn=$(basename "$r"); for sd in "$r"s[0-9][0-9]*/; do [
 echo "$last" > "$D"/kit/latest/ROUND
 cp "$SP"/harness5.js "$SP"/storyboard.py "$SP"/storyboard.css "$SP"/savehb.py "$SP"/gate_wt.sh "$SP"/resolve_bundle.sh "$SP"/checkpoint.sh "$SP"/pack_sb.py "$D"/kit/
 # never commit the owner's address
-grep -rlI "<owner-email>" "$D" | xargs -r sed -i 's/mohamad\.mahdi1988@gmail\.com/<owner-email>/g'
+grep -rlIE '[A-Za-z0-9._%+-]+@gmail\.com' "$D" | xargs -r sed -i -E 's/[A-Za-z0-9._%+-]+@gmail\.com/<owner-email>/g'   # any gmail address (the owner's) ⇒ placeholder; the address itself is never written here
 python3 "${1:-/home/user/Lifemanager}"/scripts/tours/collect_dataset.py --src "$T" --out "${1:-/home/user/Lifemanager}"/docs/tours/dataset --quiet || echo "WARN: tour dataset collector failed"   # tour dataset for a local model (docs/decisions/2026-10-18-tour-dataset-for-local-model.md)
 du -sh "$D"
