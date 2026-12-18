@@ -5,6 +5,12 @@
 
 **به‌روزشده:** 2026-11-11 — ▶ مالک گفت ادامه بده؛ اصلاحِ دورِ ۲۵ در جریان (بخشِ «▶ ۲۰۲۶-۱۱-۱۱» را بخوان)
 
+## ▶ 2026-12-18 — RESUME CARD (read this first)
+- **Where:** round 30 is fully fixed and merged (7 fixers + gate fixes) on the work branch, and `origin/main` (backtest rounds 42–62, supervisor runs) is merged in: work branch d7a15a23+. **NOT on main yet** — the last gate had 2 failures of one class (replay tests lose the scenario store under the 4-job pytest pool).
+- **Lost with the old container (2026-11-19 → new container 2026-12-18):** the scratchpad (T = tour1_polya, venv, gate scripts, merge helpers), the fixer worktrees, the round-28–30 runner kits/findings/hand-backs (checkpoint.sh had not been run since round 27 — coordinator lapse), and the surface fixer's uncommitted harness fix. Nothing of the merged fixes was lost. Round-30 results survive in `decisions/DECISIONS_R30.md` + `reports/fix30/*.md` (condensed hand-backs written 2026-12-18 from the chat record).
+- **Rule from now on:** after every runner hand-back and every fixer hand-back, run `kit/checkpoint.sh <repo> <scratchpad>` and push; nothing durable lives only in the scratchpad.
+- **Next step:** (1) harness fix in the shared replay library (agent running 2026-12-18; brief = this card's predecessor line «METHOD change»); (2) merge it, full gate (pytest incl. browser pool, frontend build, host e2e) on the work branch; read the result; (3) `git fetch origin main`, merge if moved, push main, re-sync; fill MAINHASH in `runners/RUNNER31.md`/`LAUNCH31.md`; (4) PAUSE (owner asked to stop after round 30 closes). On «ادامه بده»: `kit/restore.sh`, rebuild T, launch round-31 runners A–D from LAUNCH31 (kits rebuilt per LAUNCH31 «Replay kit»).
+
 ## ▶ ۲۰۲۶-۱۱-۱۵ — ازسرگیری روی Opus («ادامه بده» ِ مالک)
 
 - **گیتِ ۴۱ سبز (74b6e63d): ۱۵۰/۱۵۰ آزمونِ صفحه، pytest 2162 passed، build، host e2e ⇒ `GATE_DONE fail=0` ⇒ main.** (اجرای نخستِ گیت بی venv بود؛ pytest و e2e روی همان commit با venv دوباره رفت؛ `gate_wt.sh` حالا خودش PATH را می‌گذارد.)

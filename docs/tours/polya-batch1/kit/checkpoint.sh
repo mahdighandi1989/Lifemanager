@@ -2,7 +2,7 @@
 # Copy the tour's durable state (text only, no model transcripts, no e-mail bodies) from the scratchpad into the repo,
 # so a session that dies mid-round can resume from GitHub. Usage: checkpoint.sh <repo-root>
 set -e
-SP=/tmp/claude-0/-home-user-Lifemanager/4dcd6f42-cccf-526a-8c49-83a147c47cb5/scratchpad
+SP=${2:?scratchpad dir}   # usage: checkpoint.sh <repo-root> <scratchpad>
 T=$SP/tour1_polya
 D=${1:-/home/user/Lifemanager}/docs/tours/polya-batch1
 mkdir -p "$D"/plan "$D"/decisions "$D"/runners "$D"/reports "$D"/findings "$D"/kit

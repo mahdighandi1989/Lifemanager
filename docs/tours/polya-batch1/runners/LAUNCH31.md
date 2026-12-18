@@ -6,10 +6,12 @@ Read in order: T/RUNNER.md, RUNNER2.md … RUNNER30.md (all ADDENDA), then RUNNE
 experiences/two-sided-needs-judging-for-scenario-tours.md (all updates), T/DECISIONS_R30.md (incl. C177–C200; C1–C176 still bind), T/corpus30/,
 T/COMPARE26_result.md (why the three compensations), docs/decisions/2026-10-15-sources-roadmap.md §6–§21,
 docs/decisions/2026-10-18-age-and-user-scope.md, docs/tours/owner-question-bank.md (117 questions), T/reports/fix30/*.md, the R30
-handoff notes, your group's round-30 report (T/reports/round30X_handback.md, T/round30X/defects.md) and, for group B, the blind
+handoff notes, your group's round-29 report (T/reports/round29X_handback.md) and the round-30 rows of T/DECISIONS_R30.md and, for group B, the blind
 U-table in T/COMPARE26_judge.md.
-Replay from round 30 (your group's round30X/ tools, ctl, answers) with your round-30 harness; add new replies only where round-31 rules
-require. Output: T/round31X/<sid>/ + round31X/PARTS.md + round31X/defects.md. Every scenario ends with {"exit":true}; findings.md (UTF-8,
+Replay kit: the round-28–30 scratch kits were lost with the container (only round 27's kit is in git: kit/latest, restored into
+T/round27X by kit/restore.sh). Rebuild each scenario's control script from kit/latest + T/scenarios.json + the round-30 defects named in
+T/DECISIONS_R30.md and T/reports/fix30/*.md (the round-30 runner hand-backs did not survive; DECISIONS_R30 holds their results). Every
+reply that a round-28–31 rule needs is written fresh; mark rebuilt steps «rebuilt» in findings.md. Output: T/round31X/<sid>/ + round31X/PARTS.md + round31X/defects.md. Every scenario ends with {"exit":true}; findings.md (UTF-8,
 checked), DONE; e-mails per RUNNER31, link from T/STORYBOARD_LINKS.md.
 Save progress as you go: a scenario is finished only when its DONE file exists; if you are interrupted, the round is resumed from the
 scenarios without DONE.
