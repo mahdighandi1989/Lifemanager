@@ -1,5 +1,5 @@
 # Round 31 runner brief (common to A, B, C, D)
-Page: /home/user/Lifemanager, main = MAINHASH (round-30 fixes), dist rebuilt after the merge. Do NOT edit the repo.
+Page: /home/user/Lifemanager, main = 8bcbcf9c (round-30 fixes), dist rebuilt after the merge. Do NOT edit the repo.
 Environment: T = <scratchpad>/tour1_polya. Python: `export PATH=<scratchpad>/venv/bin:$PATH`.
 Playwright for node is global (`require('playwright')` works anywhere; Chromium preinstalled — never run "playwright install").
 Read in order: T/RUNNER.md, RUNNER2.md … RUNNER30.md (all ADDENDA), then RUNNER31.md (overrides). Also T/scenarios.md/json,

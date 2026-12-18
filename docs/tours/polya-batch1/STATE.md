@@ -3,13 +3,14 @@
 > این کارت بعد از هر گزارشِ اجراکننده، هر DECISIONS و هر ادغام به‌روز و پوش می‌شود (نقشهٔ راهِ منبع‌ها §۵).
 > نشستِ ازسرگیرنده: اول همین را بخوان، با `git log` تطبیق بده، بعد از «گامِ بعدی» ادامه بده.
 
-**به‌روزشده:** 2026-11-11 — ▶ مالک گفت ادامه بده؛ اصلاحِ دورِ ۲۵ در جریان (بخشِ «▶ ۲۰۲۶-۱۱-۱۱» را بخوان)
+**به‌روزشده:** 2026-12-18 — ⏸ متوقف به خواستِ مالک؛ دورِ ۳۰ بسته و روی main (8bcbcf9c)؛ کارتِ «⏸ 2026-12-18» را بخوان
 
-## ▶ 2026-12-18 — RESUME CARD (read this first)
-- **Where:** round 30 is fully fixed and merged (7 fixers + gate fixes) on the work branch, and `origin/main` (backtest rounds 42–62, supervisor runs) is merged in: work branch d7a15a23+. **NOT on main yet** — the last gate had 2 failures of one class (replay tests lose the scenario store under the 4-job pytest pool).
-- **Lost with the old container (2026-11-19 → new container 2026-12-18):** the scratchpad (T = tour1_polya, venv, gate scripts, merge helpers), the fixer worktrees, the round-28–30 runner kits/findings/hand-backs (checkpoint.sh had not been run since round 27 — coordinator lapse), and the surface fixer's uncommitted harness fix. Nothing of the merged fixes was lost. Round-30 results survive in `decisions/DECISIONS_R30.md` + `reports/fix30/*.md` (condensed hand-backs written 2026-12-18 from the chat record).
+## ⏸ 2026-12-18 — PAUSED at the owner's request (RESUME CARD — read this first)
+- **Where:** round 30 is CLOSED. All 7 fixers + gate fixes + the shared replay-harness guard (`apps/learning-architecture/tests/tour1_replay_guard.js`, tests-only) are on **main = 8bcbcf9c** (full gate green: pytest 2229 passed incl. the 4-job browser pool, frontend build, host e2e). `runners/RUNNER31.md` + `LAUNCH31.md` carry main 8bcbcf9c. Round-31 runners were NOT launched (owner asked to pause after round 30 closes, to save weekly tokens).
+- **Lost with the old container (2026-11-19 → new container 2026-12-18):** the scratchpad, the fixer worktrees, the round-28–30 runner kits/findings/hand-backs (checkpoint.sh not run since round 27 — coordinator lapse). Nothing merged was lost. Round-30 results survive in `decisions/DECISIONS_R30.md` + `reports/fix30/*.md`. Runners rebuild their kits per LAUNCH31 «Replay kit» (from `kit/latest` = round 27).
 - **Rule from now on:** after every runner hand-back and every fixer hand-back, run `kit/checkpoint.sh <repo> <scratchpad>` and push; nothing durable lives only in the scratchpad.
-- **Next step:** (1) harness fix in the shared replay library (agent running 2026-12-18; brief = this card's predecessor line «METHOD change»); (2) merge it, full gate (pytest incl. browser pool, frontend build, host e2e) on the work branch; read the result; (3) `git fetch origin main`, merge if moved, push main, re-sync; fill MAINHASH in `runners/RUNNER31.md`/`LAUNCH31.md`; (4) PAUSE (owner asked to stop after round 30 closes). On «ادامه بده»: `kit/restore.sh`, rebuild T, launch round-31 runners A–D from LAUNCH31 (kits rebuilt per LAUNCH31 «Replay kit»).
+- **Open for round 31 (decide in DECISIONS_R31):** F6-031, F6-050, F6-063 (+F6-042), F6-119, F2-034 (C27-22 guard); and the harness item: `test_live_problem.js` once lost its store under the pool (gate on 0b7d9196; passed 3/3 serially; re-gate green) ⇒ move the store guard into the boot path shared by every browser page test, not only the tour replays.
+- **Next step on «ادامه بده»:** (1) new container ⇒ venv (requirements + dev), `cd frontend && npm ci`, gate worktree + `gate_rest.sh` (see the 2026-12-18 lines below for the exact script); (2) `bash docs/tours/polya-batch1/kit/restore.sh <repo> <scratchpad>` ⇒ T; build the page at main 8bcbcf9c; (3) launch round-31 runners A–D on Opus from `runners/LAUNCH31.md` (owner e-mail only in the launch prompt); (4) after each hand-back: `kit/checkpoint.sh` + push.
 
 ## ▶ ۲۰۲۶-۱۱-۱۵ — ازسرگیری روی Opus («ادامه بده» ِ مالک)
 

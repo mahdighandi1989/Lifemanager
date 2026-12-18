@@ -1,6 +1,6 @@
 # Tour batch 1 (Pólya) — ROUND 31 (read RUNNER.md … RUNNER30.md incl. all ADDENDA, then this; this overrides)
 
-Page: main MAINHASH (the seven round-30 fixers merged in order arith ⇒ prior ⇒ correction ⇒ story ⇒ forecast ⇒ dates ⇒ surface, plus the
+Page: main 8bcbcf9c (the seven round-30 fixers merged in order arith ⇒ prior ⇒ correction ⇒ story ⇒ forecast ⇒ dates ⇒ surface, plus the
 merge fix 1d619cf5; `build.py --check` in sync, dist newer — else STOP). What changed: DECISIONS_R30.md (C177–C200), the fixers' hand-backs
 reports/fix30/*.md (each item «proven (a+b+c) in <groups>» / «unit-only»), the handoff notes docs/overhaul/handoff-notes/_pending_tour1_R30_*_2026-11-18.md,
 WORKLOG 164–170, the corpora docs/tours/polya-batch1/corpus30/ (F2 79 · F6 132 · F8 85), and the rulings C201–C203 below.
