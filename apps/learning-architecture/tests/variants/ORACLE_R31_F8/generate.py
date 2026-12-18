@@ -12,7 +12,7 @@ import json, sys, os, copy
 from fractions import Fraction as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from recompute import State, show, jval, is_range, is_disp, Irr, R
-from fa import display, dec_exact, fa, fstr
+from fa import display, dec_exact, fa, fstr, terminating, round2
 import contexts
 
 def her_texts(ctx, st):
@@ -69,34 +69,148 @@ def dshow(d, v):
     if is_disp(v): return 'disputed («پس چند است؟»)'
     return display(v, d['fmt'])
 
+def _lat(s):
+    from fa import to_latin
+    return to_latin(s or '').replace('\u200c', '')
+def _forms(v, claimed=None):
+    """the written forms of a value: exact decimal / her claimed figure, Latin digits"""
+    out = set()
+    for x in (v, claimed):
+        if x is None or isinstance(x, (Irr, tuple)): continue
+        x = F(x)
+        if terminating(x): out.add(dec_exact(x))
+        out.add(round2(x))
+    return {o for o in out if o not in ('0',)}
+def _c9(claim, exact):
+    """C9: her written value is the exact value rounded or truncated at the digits she wrote"""
+    if claim is None or exact is None or isinstance(exact, (Irr, tuple)): return None
+    claim = F(claim); exact = F(exact)
+    if claim == exact: return True
+    k = 0
+    while (claim * 10 ** k).denominator != 1 and k < 12: k += 1
+    q = F(10) ** k
+    return claim in (F(round(exact * q)) / q, F(int(exact * q)) / q)
+def _num_in(line, form):
+    import re
+    return re.search(r'(?<![\d.])' + re.escape(form) + r'(?![\d])', line) is not None
+
 def snapshot(ctx, st, bound, ask=None, extra=None):
-    stale, stale_disp, unchanged_value = [], [], []
+    stale, rechecked, waits = [], [], []
     info = st.stale_info()
+    cur_env = st.env_with()
     for rid, p in info.items():
         r = ctx.results[rid]
         base_env = st.env_with(st.basis[rid])
         base_v = st.eval(rid, base_env) if r['expr'] else None
+        disp = show(p['proposal'], r['fmt']) if p['proposal'] is not None else None
         item = dict(rid=rid, her_line=st.lines[rid][-1], her_claimed=jval(r['claimed']) if len(st.lines[rid]) == 1 else None, recorded=jval(base_v), recorded_display=show(base_v, r['fmt']) if base_v is not None else None,
-                    proposal_kind=p['kind'], proposal=jval(p['proposal']), proposal_display=show(p['proposal'], r['fmt']) if p['proposal'] is not None else None)
+                    proposal_kind=p['kind'], proposal=jval(p['proposal']), proposal_display=disp)
+        if p['kind'] == 'ask_no_number' and p.get('requirement') is not None:
+            rq = ctx.results.get(p['requirement_of'])
+            item['ask_shows_new_basis'] = dict(of=p['requirement_of'], exact=jval(p['requirement']), display=show(p['requirement'], rq['fmt'] if rq else None),
+                                               rule='C231/C235: the ask names her choice, its old basis and the new exact basis; the page proposes no number')
+        if p['kind'] == 'declined':
+            item['declined_proposal'] = jval(p.get('declined_proposal')); item['rule'] = 'C225: stays «⟳ کهنه»; proposal in history «پیشنهاد — نپذیرفتی», not re-offered'
+        # C226: same value
         if p['kind'] == 'value' and base_v is not None and not isinstance(base_v, Irr) and not isinstance(p['proposal'], Irr) and p['proposal'] == base_v:
-            item['same_value'] = True; unchanged_value.append(rid)
-        if r['kind'] == 'hyp_literal': stale_disp.append(item)
-        else: stale.append(item)
-    stale.sort(key=lambda x: x['rid']); stale_disp.sort(key=lambda x: x['rid'])
-    stale_ids = {x['rid'] for x in stale} | {x['rid'] for x in stale_disp}
+            line = _lat(st.lines[rid][-1]); quoted = []
+            for dname in st.result_deps(rid):
+                if dname in ctx.data:
+                    bv = st.basis[rid].get(dname); cv = st.cur[dname]; cl = None
+                else:
+                    bv = st.eval(dname, base_env); cv = st.eval(dname, cur_env); cl = ctx.results[dname]['claimed']
+                if bv is None or isinstance(bv, tuple) or bv == cv: continue
+                if any(_num_in(line, f) for f in _forms(bv, cl)): quoted.append(dname)
+            if quoted:
+                item['quotes_changed_operands'] = sorted(quoted)
+                item['proposal_display'] = (disp or '') + ' — نتیجه همان'
+                item['rule'] = 'C226 (b): her line quotes an operand whose value changed ⇒ stays «⟳ کهنه», showing the new operands and «نتیجه همان»'
+            else:
+                rechecked.append(dict(rid=rid, her_line=st.lines[rid][-1], exact=jval(base_v), display=show(base_v, r['fmt']),
+                                      rule='C226 (a): re-checked with the new value, unchanged ✓ — never «⟳ کهنه», no accept action'))
+                continue
+        # C227/C9: her approximate figure still holds
+        hl = st.lines[rid][-1]
+        if p['kind'] == 'value' and r['claimed'] is not None and len(st.lines[rid]) == 1 and any(w in hl for w in ('حدود', '≈', 'تقریباً')) and _c9(r['claimed'], p['proposal']):
+            item['her_approx_still_holds'] = f"her «{show(r['claimed'], r['fmt'])}» still holds under C9 (C227)"
+        # C232: a ✗ intermediate of hers on the path
+        bad = []
+        def walk(x, seen):
+            for dn in st.result_deps(x):
+                if dn in ctx.results and dn not in seen:
+                    seen.add(dn)
+                    rr = ctx.results[dn]
+                    if rr['claimed'] is not None and rr['expr'] and len(st.lines[dn]) == 1:
+                        ev = st.eval(dn, base_env)
+                        if _c9(rr['claimed'], ev) is False and not any(w in rr['her'] for w in ('حدود', '≈', 'تقریباً')): bad.append(dn)
+                    walk(dn, seen)
+        walk(rid, set())
+        if bad:
+            item['base_note'] = dict(through_her_x_lines=sorted(set(bad)), rule='C232: the proposal is built on the page\'s own computation of these steps; their exact values are never printed')
+        # C230: the basis her words recorded
+        for k in bound:
+            if r.get('basis_phrase', {}).get(k): item['basis_phrase'] = r['basis_phrase'][k]
+        if p['kind'] == 'waits_on_choice':
+            item['rule'] = 'C231: waits on her count; no number, no separate ask; exact proposals after her answer'
+        stale.append(item)
+    stale.sort(key=lambda x: x['rid']); rechecked.sort(key=lambda x: x['rid'])
+    stale_ids = {x['rid'] for x in stale} | {x['rid'] for x in rechecked}
     data_after = {}
     for k in bound:
         d = ctx.data[k]
         data_after[k] = dict(phrase=d['phrase'], value=jval(st.cur[k]), display=dshow(d, st.cur[k]),
                              history=[jval(v) if not (isinstance(v, tuple) and v and v[0] == 'disputed' and len(v) == 1) else 'disputed' for v in st.hist[k]])
-    e = dict(bound=bound, datum_after=data_after, stale=stale, stale_disputed=stale_disp,
+    premise_notes = []
+    for rid, r in ctx.results.items():
+        if r['kind'] == 'premise' and any(k in r.get('premise_names', []) for k in bound):
+            premise_notes.append(dict(rid=rid, her_line=r['her'], note='فرضِ «اگه …» ِ تو با مقدارِ قبلی نوشته شده بود — دست نخورد', rule='C223: listed once, no ⟳, no number, no question'))
+    e = dict(bound=bound, datum_after=data_after, stale=stale, stale_disputed=[],
              not_stale=sorted(r for r in ctx.results if r not in stale_ids and ctx.results[r]['kind'] != 'refuted'),
              refuted_never_revived=sorted(r for r in ctx.results if ctx.results[r]['kind'] == 'refuted'),
-             must_not_change=[x['text'] for x in ctx.collisions],
+             must_not_change=[x['text'] for x in ctx.collisions] + [r['her'] for r in ctx.results.values() if r['kind'] in ('premise', 'not_dep')],
              her_text_unchanged=her_texts(ctx, st), ask=ask)
-    if unchanged_value: e['same_value_in_closure'] = sorted(unchanged_value)
+    if rechecked: e['rechecked_same'] = rechecked
+    if premise_notes: e['premise_note'] = premise_notes
+    ans = [dict(rid=r, her_line=st.lines[r][-1], rule='C222/C227: her own re-check in the correcting message answers it (C9) — not waiting for acceptance') for r in st.answered if r in ctx.results and r not in {x['rid'] for x in stale}]
+    if ans: e['answered_by_her'] = ans
     if extra: e.update(extra)
     return e
+
+_TURNS = None
+def her_corpus(ctx):
+    """all her sentences of the context's run (round-31 transcript dump made by R31_corpus_tools/extract.py)"""
+    global _TURNS
+    if _TURNS is None:
+        _TURNS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'her_sentences.json')))
+    run = ctx.src[0].split(' ')[0]
+    txt = ' '.join(_TURNS.get(run, []))
+    return txt + ' ' + ' '.join(o['say'] for o in ctx.observed)
+def _norm(s):
+    import re
+    s = s.replace('\u200c', '').replace('ِ', '').replace('ٔ', '').replace('ـ', '')
+    s = s.replace('گلدون', 'گلدان').replace('مهمونا', 'مهمان').replace('مهمون', 'مهمان')
+    return re.sub(r'\s+', ' ', s)
+QUAL = {'تعداد', 'قد', 'قیمت', 'ارتفاع', 'عرض', 'طول', 'مساحت', 'قطر', 'آب', 'هر', 'زمان', 'نسبت', 'پول', 'دستمزد'}
+def phrase_test(ctx, phrase):
+    """C234: her | normalised | builder_only"""
+    corpus = _norm(her_corpus(ctx))
+    ph = _norm(phrase)
+    if ph in corpus: return 'her'
+    words = [w for w in ph.split(' ') if w]
+    heads = [w for w in words if w not in QUAL] or words
+    head = heads[0]
+    for stem in {head, head[:-2] if head.endswith('ها') else head, head[:-1] if head.endswith('ی') else head}:
+        if len(stem) >= 2 and stem in corpus: return 'normalised'
+    return 'builder_only'
+def apply_phrase_test(ctx, prop, phrase):
+    t = phrase_test(ctx, phrase)
+    prop['phrase_test'] = t
+    if t == 'builder_only':
+        prop['expect'] = dict(bound=[], datum_after={}, stale=[], stale_disputed=[], not_stale=sorted(ctx.results), must_not_change=[x['text'] for x in ctx.collisions],
+                              her_text_unchanged=her_texts(ctx, State(ctx)), ask=f'کدام «{phrase}»؟',
+                              note='C234: the builder\'s phrase names no quantity of hers ⇒ the page asks «کدام …؟» and changes nothing until she answers')
+        prop['ruling'] = sorted(set(prop['ruling'] + ['C234']))
+    return prop
 
 def phr(d): return d['phrase']
 def unit(d): return (' ' + d['unit']) if d['unit'] else ''
@@ -149,6 +263,11 @@ def gen_ctx(ctx):
         st = State(ctx); st.negate(k)
         props.append(dict(kind='negation', context=ctx.id, datum=k, src=srcref, ruling=['C200'],
                           setup=[], sentence=f"نه، {phr(d)} {X} نیست.", expect=snapshot(ctx, st, [k], ask='پس چند است؟')))
+    for p in props:
+        if p['kind'] in ('correction', 'lookalike_natural', 'second_correction', 'takeback', 'range', 'negation'):
+            apply_phrase_test(ctx, p, ctx.data[p['datum']]['phrase'])
+        elif p['kind'] == 'lookalike_synthetic':
+            apply_phrase_test(ctx, p, ctx.data[p['expect']['bound'][0]]['phrase'] if p['expect']['bound'] else '')
     # observed sequences (the runners' own sentences)
     st = State(ctx)
     for step in ctx.observed:
@@ -172,6 +291,8 @@ def gen_ctx(ctx):
                 else:
                     st.accept(rid); extra.setdefault('accepted', []).append(dict(rid=rid, value=jval(cur), display=show(cur, ctx.results[rid]['fmt'])))
             elif op == 'fix': st.fix(ev[1], ev[2])
+            elif op == 'decline': st.decline(ev[1])
+            elif op == 'answer': st.answer(ev[1], ev[2])
             elif op == 'add':
                 r = ev[1]; ctx.results[r['id']] = r
                 st.basis[r['id']] = {kk: st.cur[kk] for kk in st.data_deps(r['id'])}; st.lines[r['id']] = [r['her']]

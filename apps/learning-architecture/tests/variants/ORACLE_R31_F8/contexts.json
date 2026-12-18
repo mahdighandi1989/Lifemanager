@@ -110,17 +110,17 @@
      "expr": "income-rent2",
      "her": "اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه",
      "src": "round31A/s01 p61",
-     "kind": "hyp_literal",
+     "kind": "premise",
      "claimed": "40000",
-     "note": "premise restates «۲۱٫۹۶» and «۶۰» literally (DISPUTED D1); exact at basis 38.04, her 40 is an F2 matter (A31-11)"
+     "note": "C223: «اگه اجاره ۲۱٫۹۶ بشه» is her premise (noun «اجاره», the old value of the second-year rent) ⇒ never stale; a premise note when the rent or the increase is corrected; her 40 is an F2 matter (A31-11)"
     },
     "zero_hyp": {
      "expr": "income-rent-inst-house",
      "her": "اگه ماهی ۶۰ میلیون بیاد و ۱۸ اجاره و ۱۲ قسط و ۳۰ خرجِ خونه بدیم، هیچی نمی‌مونه",
      "src": "round31A/s01 p62",
-     "kind": "hyp_literal",
+     "kind": "premise",
      "claimed": "0",
-     "note": "premise restates every value literally (DISPUTED D1)"
+     "note": "C223: the whole line is her premise; it names «اجاره», «قسط», «خرجِ خونه» by noun (the income «ماهی ۶۰ میلیون» has no noun)"
     }
    },
    "collisions": [
@@ -299,12 +299,18 @@
      "expr": "fuel-200",
      "her": "۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه",
      "src": "round31A/s02 p18",
-     "kind": "hyp_literal",
+     "kind": "not_dep",
      "claimed": "4000",
-     "note": "DISPUTED D2: the line names no fuel; same digits as «بنزین ۴ میلیون و ۲۰۰». Membership for the coordinator."
+     "note": "C224: names no fuel, its result is «برای تعمیر» ⇒ not a dependant (C47/C66), never stale, never rewritten"
     }
    },
    "collisions": [
+    {
+     "text": "۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه",
+     "src": "round31A/s02 p18",
+     "of": "fuel",
+     "note": "C224: the repair line has the fuel's digits and another meaning — never stale, never rewritten"
+    },
     {
      "text": "سهمِ کمکی ۳ × ۴ = ۱۰ درصد",
      "src": "round31A/s02 p16",
@@ -1943,9 +1949,9 @@
      "expr": "budget/7",
      "her": "اگه ۸ میلیون رو ۷ روز پخش کنم روزی ۸ میلیون ÷ ۷ ≈ ۱ میلیون و ۱۴۳ هزار",
      "src": "round31B/nB2 p6",
-     "kind": "hyp_literal",
+     "kind": "premise",
      "claimed": "1143",
-     "note": "DISPUTED D1: hypothetical with the literal «۸ میلیون»"
+     "note": "C223: «اگه ۸ میلیون رو ۷ روز پخش کنم» — a premise number with no noun ⇒ never stale, no note"
     }
    },
    "collisions": [
@@ -2536,6 +2542,54 @@
      "kind": "line",
      "claimed": "16",
      "note": ""
+    },
+    "c_pan": {
+     "expr": null,
+     "her": "پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون",
+     "src": "round31C/pwC1 p16",
+     "kind": "waits_on_choice",
+     "claimed": "54",
+     "note": "C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it"
+    },
+    "c_92": {
+     "expr": null,
+     "her": "با پمپ ۳۸ میلیون میشه ۹۲",
+     "src": "round31C/pwC1 p16",
+     "kind": "waits_on_choice",
+     "claimed": "92",
+     "note": "C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it"
+    },
+    "c_tot": {
+     "expr": null,
+     "her": "با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون",
+     "src": "round31C/pwC1 p16",
+     "kind": "waits_on_choice",
+     "claimed": "115",
+     "note": "C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it"
+    },
+    "c_share": {
+     "expr": null,
+     "her": "سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳",
+     "src": "round31C/pwC1 p16",
+     "kind": "waits_on_choice",
+     "claimed": "3833/100",
+     "note": "C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it"
+    },
+    "c_rest": {
+     "expr": null,
+     "her": "اگه وام ۷۰ میلیون بگیریم می‌مونه ۱۱۵ − ۷۰ = ۴۵",
+     "src": "round31C/pwC1 p16",
+     "kind": "waits_on_choice",
+     "claimed": "45",
+     "note": "C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it"
+    },
+    "c_each": {
+     "expr": null,
+     "her": "۴۵ = ۳ × ۱۵، یعنی نفری ۱۵",
+     "src": "round31C/pwC1 p16",
+     "kind": "waits_on_choice",
+     "claimed": "15",
+     "note": "C231: built on her count «۱۲ پنل»; waits on her answer to the count ask (no number); exact after it"
     }
    },
    "collisions": [

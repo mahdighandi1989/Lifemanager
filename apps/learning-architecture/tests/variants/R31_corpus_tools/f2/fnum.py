@@ -144,6 +144,41 @@ def _scale_fix(e, cscale):
                 nn[ii]=nn[ii]*(SC[big[0]]//1000 if big else 1000)
         e=dict(e); e['nums']=nn
     return e
+import itertools
+def _bare_additive(e):
+    scs=e['scl']; idx=[]
+    for ii in range(len(e['nums'])):
+        o_prev=e['ops'][ii-1] if ii>0 else (e['ops'][0] if e['ops'] else '')
+        o_next=e['ops'][ii] if ii<len(e['ops']) else ''
+        if scs[ii] is None and (o_prev in '+-') and (o_next in ('','+','-')) and (o_prev or o_next) and not e['pcts'][ii]:
+            idx.append(ii)
+    return idx
+def _neighbour(scales):
+    for z in ('میلیارد','میلیون','هزار'):
+        if z in scales: return z
+    return None
+def scale_readings(vals, bare_idx, S):
+    """C244: each bare amount beside amounts in scale S is read in S and in the next lower named scale.
+    Yields (label, values): all-lower first (C102: no question), then all-S, then the mixed ones (C155)."""
+    lo = F(SC[S])/1000 if S!='هزار' else F(1); hi = F(SC[S])
+    if not bare_idx: yield ('single', list(vals)); return
+    combos = list(itertools.product((lo, hi), repeat=len(bare_idx)))
+    order = [tuple([lo]*len(bare_idx)), tuple([hi]*len(bare_idx))] + [c for c in combos if len(set(c))>1]
+    for c in order:
+        v=list(vals)
+        for ii,m in zip(bare_idx,c): v[ii]=v[ii]*m
+        lab = 'lower' if all(m==lo for m in c) else ('neighbour' if all(m==hi for m in c) else 'mixed')
+        yield (lab, v)
+def pick_reading(results):
+    """results: list of (label, verdict, why, exact). C244 (a)–(d)."""
+    if len(results)==1: return results[0][1], results[0][2], results[0][3], ''
+    low=[r for r in results if r[0]=='lower'][0]; hi=[r for r in results if r[0]=='neighbour'][0]
+    if low[1]=='✓': return '✓', low[2], low[3], ' (C244 (a): right under the lower-scale reading — no question)'
+    if hi[1]=='✓': return '✓', hi[2], hi[3], ' (C244 (b): right only under the neighbouring-scale reading — the page names it)'
+    mixed=[r for r in results if r[0]=='mixed' and r[1]=='✓']
+    if mixed: return '؟', 'C244 (d)/C155: right only under a mixed reading of several bare amounts ⇒ «؟» naming the readings and an ask', mixed[0][3], ''
+    vals=', '.join(f"{r[0]} {r[3]}" for r in results if r[0] in ('lower','neighbour'))
+    return ('✗' if low[1]=='✗' and hi[1]=='✗' else low[1]), low[2], low[3], f' (C244 (c): wrong under every reading — {vals})'
 def read_equations(clause, ctx=None):
     ctx = ctx if ctx is not None else []
     it=read_numbers(tokens(clause))
@@ -180,7 +215,10 @@ def read_equations(clause, ctx=None):
         if approx and kk<len(it) and it[kk][0]=='eq' and kk+1<len(it) and it[kk+1][0]=='num':
             ci=it[kk+1]; claim=ci[1]; dec=ci[2]; cscale=ci[3]; prec=ci[4]; cfrac=ci[5]; kk+=2
         pct = rhs['pcts'][0] and not rhs['ops']
-        L=_scale_fix(lhs, cscale)
+        L=dict(lhs)
+        S=_neighbour([z for z in lhs['scl']]+[cscale])
+        bidx=_bare_additive(lhs) if S else []
+        claim_bare = S is not None and cscale is None and not rhs['ops'] and bool(bidx or any(z for z in lhs['scl'])) and any(o in '+-' for o in lhs['ops'])
         ex=_value(L)
         if ex is None: i=kk; continue
         if half: ex=ex/2
@@ -199,7 +237,7 @@ def read_equations(clause, ctx=None):
         why_scale=''
         if all(z is None for z in L['scl']) and cscale:
             for m in (F(1),F(1000),F(10**6),F(10**9)):
-                if verdict(exv*m,claim,dec,approx,prec)[0]=='✓': exv=exv*m; why_scale=' (operands read in her implicit scale)'; break
+                if verdict(exv*m,claim,dec,approx,prec)[0]=='✓': exv=exv*m; why_scale=' (C15/C244: all operands bare, the scale word only on the result — one consistent reading)'; break
             else:
                 exv=exv*SC[cscale]//SC[cscale] if False else exv
                 if exv<claim/1000: exv=exv*(SC[cscale] if cscale!='هزار' else 1000)
@@ -217,6 +255,18 @@ def read_equations(clause, ctx=None):
                     a1,a2=min(v1,v2),max(v1,v2)
                     if a1-prec/2<=claim<=a2+prec/2 and verdict(exv,claim,dec,approx,prec)[0]!='✓': c13=True
         v,why=verdict(exv,claim,dec,approx,prec,frac_any)
+        if S and (bidx or claim_bare) and not pct and not half and not (all(z is None for z in lhs['scl']) and cscale):
+            rr=[]
+            allv=list(lhs['nums'])+[claim]; idx2=list(bidx)+([len(allv)-1] if claim_bare else [])
+            for lab,vv in scale_readings(allv, idx2, S):
+                L2=dict(lhs); L2['nums']=vv[:-1]; e2=_value(L2); c2=vv[-1]
+                if e2 is None: continue
+                p2 = prec*(vv[-1]/claim) if (claim_bare and claim) else prec
+                vv2,why2=verdict(e2,c2,dec,approx,p2,frac_any)
+                rr.append((lab,vv2,why2,str(e2) if not claim_bare else f"{e2} vs {c2}"))
+            v,why,exs,why_scale=pick_reading(rr)
+            exv=exs
+            L['nums']=lhs['nums']
         if c13: v,why='؟','C13/B31·D23: an operand is her own rounded value from earlier in the message; the result fits its interval but not the exact value ⇒ the page asks (never ✓, never ✗)'
         res.append(dict(nums=[str(n) for n in L['nums']],ops=L['ops'],claim=str(claim),pct=pct,approx=approx,exact=str(exv),verdict=v,why=why+why_scale,clause=clause[:120]))
         ctx.append((claim,dec,prec,approx))
@@ -266,30 +316,57 @@ def read_remainders(sentence, eqs_flat=None):
                 M,N,k=F(sh.group(1)),F(sh.group(2)),F(sh.group(3)); ex=M-N*k
                 rec.update(reading='C215 (a distribution with a share)', operands=[str(M),str(N),str(k)], exact=str(ex), verdict='✓' if ex==claim else '✗')
                 out.append(rec); pool=[]; last_eq=None; continue
-            def sc(v,z,ref):
-                if z is None and ref in ('میلیون','میلیارد') and v<1000:
-                    return v*SC[ref] if (v.denominator!=1 or v<100) else v*SC[ref]/1000
-                return v
-            refsc = next((z for (_,z,_) in pool if z), None) or next((z for (_,z) in others if z), None)
-            claimv = sc(claim, nsc[-1][1] if nsc and claim==nsc[-1][0] else None, refsc) if nsc else claim
-            ex=None; ops=None
-            if len(others)==1 and last_eq is not None and re.search(r'(^|\s)از\s', pre):
-                ex = sc(others[0][0],others[0][1],refsc) - last_eq; ops=[others[0][0], last_eq]
-            elif len(others)==2 and re.search(r'(^|\s)از\s', pre):
-                a,b=[sc(v,z,refsc) for v,z in others]; ex=a-b; ops=[a,b]
-            elif not others and len(pool)>=2:
-                vals=[sc(v,z,refsc) for v,z,_ in pool]; segs_t=[t for _,_,t in pool]
-                if short and re.search(r'لازم', segs_t[0]) and re.search(r'دار|داشت', segs_t[1]) and len(pool)==2: ex=vals[0]-vals[1]
-                elif short and re.search(r'دار|داشت', segs_t[0]) and re.search(r'لازم', segs_t[1]) and len(pool)==2: ex=vals[1]-vals[0]
-                elif not short and re.search(r'داشت|دارم|داریم|خرید|گرفت|(^|\s)از\s|تاش', segs_t[0]+(' '+segs_t[1] if len(segs_t)>1 and segs_t[1]==segs_t[0] else '')): ex=vals[0]-sum(vals[1:])
-                ops=vals
-            elif len(others)==1 and len(pool)==1 and re.search(r'(^|\s)از\s', pre) and pool[0][0] is not None:
-                a=sc(others[0][0],others[0][1],refsc); b=sc(pool[0][0],pool[0][1],refsc); ex=a-b; ops=[a,b]
-            elif len(others)==1 and len(pool)==1 and re.search(r'داشت|دارم|داریم|(^|\s)از\s', pool[0][2]):
-                a=sc(pool[0][0],pool[0][1],refsc); b=sc(others[0][0],others[0][1],refsc); ex=a-b; ops=[a,b]
+            refsc = _neighbour([z for (_,z,_) in pool]+[z for (_,z) in others]+([nsc[-1][1]] if nsc else []))
+            claim_z = nsc[-1][1] if (nsc and claim==nsc[-1][0] and 'یکی' not in tail) else None
+            def compute(sc):
+                ex=None; ops=None
+                if len(others)==1 and last_eq is not None and re.search(r'(^|\s)از\s', pre):
+                    ex = sc(others[0][0],others[0][1]) - last_eq; ops=[sc(others[0][0],others[0][1]), last_eq]
+                elif len(others)==2 and re.search(r'(^|\s)از\s', pre):
+                    a_,b_=[sc(v,z) for v,z in others]; ex=a_-b_; ops=[a_,b_]
+                elif not others and len(pool)>=2 and all(p[0] is not None for p in pool):
+                    vals=[sc(v,z) for v,z,_ in pool]; segs_t=[t for _,_,t in pool]
+                    if short and re.search(r'لازم', segs_t[0]) and re.search(r'دار|داشت', segs_t[1]) and len(pool)==2: ex=vals[0]-vals[1]
+                    elif short and re.search(r'دار|داشت', segs_t[0]) and re.search(r'لازم', segs_t[1]) and len(pool)==2: ex=vals[1]-vals[0]
+                    elif not short and re.search(r'داشت|دارم|داریم|خرید|گرفت|(^|\s)از\s|تاش', segs_t[0]+(' '+segs_t[1] if len(segs_t)>1 and segs_t[1]==segs_t[0] else '')): ex=vals[0]-sum(vals[1:])
+                    ops=vals
+                elif len(others)==1 and len(pool)==1 and re.search(r'(^|\s)از\s', pre) and pool[0][0] is not None:
+                    a_=sc(others[0][0],others[0][1]); b_=sc(pool[0][0],pool[0][1]); ex=a_-b_; ops=[a_,b_]
+                elif len(others)==1 and len(pool)==1 and re.search(r'داشت|دارم|داریم|(^|\s)از\s', pool[0][2]):
+                    a_=sc(pool[0][0],pool[0][1]); b_=sc(others[0][0],others[0][1]); ex=a_-b_; ops=[a_,b_]
+                return ex, ops, sc(claim, claim_z)
+            bare=set()
+            if refsc:
+                for v,z in list(others)+[(p[0],p[1]) for p in pool if p[0] is not None]+[(claim,claim_z)]:
+                    if z is None and v is not None: bare.add(v)
+            # a count («N تا …») is never re-scaled
+            def _is_count(v):
+                for t in [seg]+[p[2] for p in pool]:
+                    for m_ in re.finditer(r'(\d+(?:\.\d+)?)\s*تا', t):
+                        if F(m_.group(1))==v: return True
+                return False
+            bare={v for v in bare if not _is_count(v)}
+            readings=[]
+            if bare and refsc:
+                lo = F(SC[refsc])/1000 if refsc!='هزار' else F(1); hi=F(SC[refsc]); bl=sorted(bare)
+                combos=[tuple([lo]*len(bl)), tuple([hi]*len(bl))]+[c for c in itertools.product((lo,hi),repeat=len(bl)) if len(set(c))>1]
+                for c in combos:
+                    mp=dict(zip(bl,c))
+                    lab='lower' if all(m==lo for m in c) else ('neighbour' if all(m==hi for m in c) else 'mixed')
+                    readings.append((lab, compute(lambda v,z,mp=mp: v*mp[v] if (z is None and v in mp) else v)))
+            else:
+                readings.append(('single', compute(lambda v,z: v)))
+            ex,ops,claimv=readings[0][1]
             if ex is not None:
-                if claimv<1000 and ex>=100000: claimv=claimv*1000
-                rec.update(reading='C108/C141/C180 (total and parts in the same sentence)', operands=[str(x) for x in ops], exact=str(ex), claim=str(claimv), verdict='✓' if ex==claimv else '✗')
+                rs=[(lab, '✓' if e_==c_ else '✗', '', f"{e_} vs {c_}") for lab,(e_,o_,c_) in readings if e_ is not None]
+                v_,_,exs,why_s=pick_reading(rs)
+                chosen=[r for r in readings if r[0]==('neighbour' if 'C244 (b)' in why_s else ('mixed' if v_=='؟' else readings[0][0]))][0][1]
+                ex,ops,claimv=chosen
+                rec.update(reading='C108/C141/C180 (total and parts in the same sentence)', operands=[str(x) for x in ops], exact=str(ex), claim=str(claimv), verdict=v_)
+                if why_s: rec['why']=why_s.strip(' ()')
+                if len(readings)>1 and 'C244 (c)' in why_s:
+                    rec['exact']=' | '.join(f"{lab}: {e_}" for lab,(e_,o_,c_) in readings if lab in ('lower','neighbour'))
+                if len(readings)>1: rec['readings']=[dict(reading=lab, exact=str(e_), claim=str(c_)) for lab,(e_,o_,c_) in readings if lab in ('lower','neighbour')]
             elif len(others)+len(pool)+(1 if last_eq is not None else 0) < 2:
                 rec.update(reading='C180', verdict='؟ نسنجیده', why='no total in the same sentence; if the live statement holds the total the clause is judged against it, else «؟ نسنجیده»')
             else:

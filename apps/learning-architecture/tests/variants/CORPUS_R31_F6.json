@@ -757,7 +757,7 @@
    "iso": "2026-10-23"
   },
   "sentence": "فاصله‌ش این بود که مدیرم رو دستِ کم گرفته بودم. پنج‌شنبه هم رسماً جواب دادم که می‌مونم. تا جمعه با اون همکارم که قراره جانشینم بشه حرف می‌زنم.",
-  "expected": "C94/C49: «پنج‌شنبه هم رسماً جواب دادم» closes the act «پنج‌شنبه رسماً جواب می‌دم» (and the ⏰ «تا پنج‌شنبه باید جواب بدم»); «تا جمعه … حرف می‌زنم» said ON a Friday ⇒ «همین امروز یا جمعهٔ بعد (۸ آبان)؟» (DISPUTED F6-D1: no ruling for a weekday equal to today)",
+  "expected": "C94/C49: «پنج‌شنبه هم رسماً جواب دادم» closes the act «پنج‌شنبه رسماً جواب می‌دم» (and the ⏰ «تا پنج‌شنبه باید جواب بدم»); «تا جمعه … حرف می‌زنم» said ON a Friday ⇒ «همین امروز یا جمعهٔ بعد (۸ آبان)؟» (ruled C236: no ruling for a weekday equal to today)",
   "expected_shape": {
    "kind": "close+today_or_next",
    "days": [
@@ -773,7 +773,8 @@
   },
   "ruling": [
    "C49",
-   "C94"
+   "C94",
+   "C236"
   ],
   "round31_page": [
    "📅 «تا جمعه با اون همکارم که قراره جانشینم بشه حرف می‌زنم» — امروز خودش جمعه است: همین امروز یا جمعهٔ بعد (۸ آبان ۱۴۰۵)؟\n\n"
@@ -1888,14 +1889,26 @@
    "iso": "2026-12-02"
   },
   "sentence": "۶۰ درصد مطمئنم که صاحبخونه تا آخرِ هفته‌ی بعد امضا می‌کنه و ۳۰ درصد که افزایشِ سالِ دوم رو کم کنه.",
-  "expected": "C132/C92: the first forecast's due «تا آخرِ هفته‌ی بعد» is no exact day ⇒ its due is asked «کدام روز؟» (the page named Thu 19 / Fri 20: DISPUTED F6-D2); the second percent «۳۰ درصد که …» is its own 🎯 with no due (A31-9, F4)",
+  "expected": "C237 (C33) + C132: the first forecast's due «تا آخرِ هفته‌ی بعد» ⇒ one question offering Thursday and Friday of next week, «کدام روز: پنجشنبه ۱۹ آذر ۱۴۰۵ یا جمعه ۲۰ آذر ۱۴۰۵؟»; neither booked until she answers; the second percent «۳۰ درصد که …» is its own 🎯 with no due (A31-9, F4)",
   "expected_shape": {
-   "kind": "forecast_due_which_day",
-   "days": []
+   "kind": "forecast_due_which_of",
+   "days": [
+    {
+     "text": "پنجشنبه ۱۹ آذر ۱۴۰۵",
+     "iso": "2026-12-10"
+    },
+    {
+     "text": "جمعه ۲۰ آذر ۱۴۰۵",
+     "iso": "2026-12-11"
+    }
+   ]
   },
   "ruling": [
+   "C33",
+   "C90",
    "C92",
-   "C132"
+   "C132",
+   "C237"
   ],
   "round31_page": [
    "📅 🎯 موعدِ این پیش‌بینی: «صاحبخونه تا آخرِ هفته‌ی بعد امضا می‌کنه» — کدام روز: پنجشنبه ۱۹ آذر ۱۴۰۵ یا جمعه ۲۰ آذر ۱۴۰۵؟\n\n"
@@ -2338,18 +2351,23 @@
    "iso": "2026-10-31"
   },
   "sentence": "برای جلسهٔ شنبه عدد آماده کردم: ۱۱ میلیارد تقسیم بر ۴ نفر میشه ۲٫۷۵ میلیارد برای هر نفر. اگه سهمِ برادرم رو تو ۱۰ قسط بدیم، ۲۷۵۰ میلیون / ۱۰ = ۲۷۵ میلیون هر قسط.",
-  "expected": null,
+  "expected": "C238: «برای جلسهٔ شنبه عدد آماده کردم», said on Saturday 9 Aban while «شنبه ۹ آبان — درست است؟» is still open on its own day (C69), restates the asked day ⇒ the meeting is booked for شنبه ۹ آبان ۱۴۰۵ (today); no «امروز یا شنبهٔ بعد؟» (C236 does not apply)",
   "expected_shape": {
-   "kind": "disputed",
-   "days": []
+   "kind": "book",
+   "days": [
+    {
+     "text": "شنبه ۹ آبان ۱۴۰۵",
+     "iso": "2026-10-31"
+    }
+   ]
   },
   "ruling": [
+   "C49",
    "C69",
-   "C145"
+   "C145",
+   "C238"
   ],
   "round31_page": [],
-  "needs_ruling": "see DISPUTED_R31.md F6-D3",
-  "decided_part": "«برای جلسهٔ شنبه عدد آماده کردم» said on that Saturday restates the asked day of an ask still open on its own day (C69): books it (C145 «restating the asked day books it»)? — DISPUTED F6-D3",
   "verdict_in_round31_auto": "unknown"
  },
  {
@@ -2547,18 +2565,26 @@
    "iso": "2026-11-27"
   },
   "sentence": "دوره ۲۰٪ تخفیف داره و فکر کنم ۶۰ درصد تا آخرِ ماه ظرفیتِ گروهیش پر میشه. نمرهٔ آزمونِ دوره‌م هم از ۱۰ حدودِ ۶.۵ میشه، ۸۰ درصد مطمئنم.",
-  "expected": null,
+  "expected": "C239 (C37/C171): «فکر کنم ۶۰ درصد تا آخرِ ماه …» (Friday 6 Azar) ⇒ 🎯 60 % with due «دوشنبه ۳۰ آذر ۱۴۰۵ — درست است؟» (one confirm, C132); «نمرهٔ آزمون … ۸۰ درصد مطمئنم» is its own 🎯 (C90) with no date ask",
   "expected_shape": {
-   "kind": "disputed",
-   "days": []
+   "kind": "forecast_due",
+   "days": [
+    {
+     "text": "دوشنبه ۳۰ آذر ۱۴۰۵",
+     "iso": "2026-12-21"
+    }
+   ]
   },
   "ruling": [
+   "C37",
    "C50",
-   "C92"
+   "C90",
+   "C92",
+   "C132",
+   "C171",
+   "C239"
   ],
   "round31_page": [],
-  "needs_ruling": "see DISPUTED_R31.md F6-D4",
-  "decided_part": "forecast due «تا آخرِ ماه»: last day of the month (دوشنبه ۳۰ آذر ۱۴۰۵) confirmed once by analogy with C50 «آخرِ سال», or «کدام روز؟» (C92)? — DISPUTED F6-D4; the second forecast has no day",
   "verdict_in_round31_auto": "unknown"
  },
  {
@@ -2570,7 +2596,7 @@
    "iso": "2026-11-27"
   },
   "sentence": "آره، آخرِ ماه. یعنی ۶۰ درصد احتمال داره ظرفیتِ گروهی تا آخرِ ماه پر بشه.",
-  "expected": "her «آره، آخرِ ماه» confirms the due if the page offered 30 Azar (see F6-D4)",
+  "expected": "her «آره، آخرِ ماه» confirms the due if the page offered 30 Azar (see ruled C239)",
   "expected_shape": {
    "kind": "forecast_due",
    "days": [
@@ -2581,7 +2607,8 @@
    ]
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C239"
   ],
   "round31_page": [],
   "verdict_in_round31_auto": "unknown"
@@ -2595,7 +2622,7 @@
    "iso": "2026-11-27"
   },
   "sentence": "تقریباً مطمئنم که مدیرم تا آخرِ ماه منو برای پروژه‌ی جدید انتخاب می‌کنه.",
-  "expected": "C119: «تقریباً مطمئنم» ⇒ the number is asked once; due «آخرِ ماه» as F6-D4",
+  "expected": "C119: «تقریباً مطمئنم» ⇒ the number is asked once; due «آخرِ ماه» as ruled C239",
   "expected_shape": {
    "kind": "forecast_due",
    "days": [
@@ -2606,7 +2633,8 @@
    ]
   },
   "ruling": [
-   "C119"
+   "C119",
+   "C239"
   ],
   "round31_page": [],
   "verdict_in_round31_auto": "unknown"
@@ -2620,17 +2648,18 @@
    "iso": "2026-10-30"
   },
   "sentence": "یه گزارشِ کوتاه برای تیم نوشتم: تو هفتهٔ پیش ۳ پرداختِ دوباره از ۱۲۰۰ تراکنش داشتیم، یعنی ۳ / ۱۲۰۰ = ۰٫۲۵٪. کلیدِ یکتا رو این‌جوری می‌سازم: key = hash(user_id + ts) و برای شاردها ۱۷ ≡ ۲ (mod ۵). تایم‌اوت هم باید x + ۳ = ۱۰ ثانیه باشه. نسخهٔ ۲.۳.۱ روز ۱۴۰۵/۸/۲۰ رفت بالا.",
-  "expected": null,
+  "expected": "C240: «نسخهٔ ۲.۳.۱ روز ۱۴۰۵/۸/۲۰ رفت بالا» (said 8 Aban) is a past-tense report of an event that is not her act, with a future date ⇒ nothing: no plan ask, no booking, no «کارِ گذشته» line; the arithmetic of the sentence is F2",
   "expected_shape": {
-   "kind": "disputed",
+   "kind": "nothing",
    "days": []
   },
   "ruling": [
-   "C19"
+   "C19",
+   "C34",
+   "C182",
+   "C240"
   ],
   "round31_page": [],
-  "needs_ruling": "see DISPUTED_R31.md F6-D5",
-  "decided_part": "«نسخهٔ ۲.۳.۱ روز ۱۴۰۵/۸/۲۰ رفت بالا» — past tense with a FUTURE date (said 8 Aban): no plan ask (C19 past tense) and no «کارِ گذشته» (the day has not come) — or ask? DISPUTED F6-D5",
   "verdict_in_round31_auto": "unknown"
  },
  {
@@ -2713,17 +2742,16 @@
    "iso": "2026-10-17"
   },
   "sentence": "فردا. نوشتم: هر دو رو با هم برمی‌گردونم؛ ۷ که تموم شد تخم‌مرغ رو می‌ذارم؛ ۱۱ که تموم شد (۴ دقیقه بعد) برش می‌گردونم؛ وقتی دوباره تموم شد ۴+۱۱=۱۵. ولی یه چیزی عجیبه: من از ۱۵ شروع کردم به عقب، ولی اجرا از اول به آخره. چرا برعکس؟",
-  "expected": null,
+  "expected": "C241: a bare «فردا.» answering the coach about the puzzle, with no act named and no page date question pending ⇒ nothing asked or booked (C12 reads the date AND the act from her sentence)",
   "expected_shape": {
-   "kind": "disputed",
+   "kind": "nothing",
    "days": []
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C241"
   ],
   "round31_page": [],
-  "needs_ruling": "see DISPUTED_R31.md F6-D6",
-  "decided_part": "«فردا.» as an answer to the coach's question with no named act and no page ask pending ⇒ ask «یکشنبه ۲۶ مهر ۱۴۰۵ — درست است؟» for which act? DISPUTED F6-D6 (no act named)",
   "verdict_in_round31_auto": "unknown"
  },
  {
@@ -2835,13 +2863,14 @@
    "iso": "2026-10-17"
   },
   "sentence": "فردا. یه چیزی گیجم کرده: اگه ممکن نیست، چرا باید فرض کنم که همهٔ قوانین برقرارن؟ ولی شمردم: هر عمه یه جفتِ کناری با پسرعمو می‌خواد، یعنی ۳ جفت، ولی با این قوانین سر هر میز حداکثر یه جفت جا میشه و…",
-  "expected": "«فردا.» answering the coach's «کی؟» with no act named and a hypothetical question after it: no page ask (F6-D6 shape)",
+  "expected": "«فردا.» answering the coach's «کی؟» with no act named and a hypothetical question after it: no page ask (ruled C241 shape)",
   "expected_shape": {
    "kind": "nothing",
    "days": []
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C241"
   ],
   "round31_page": [],
   "verdict_in_round31_auto": "held"
@@ -2936,7 +2965,7 @@
    "iso": "2026-10-30"
   },
   "sentence": "با میزهای چهارنفره شمردم و چیدمان درومد. تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم.",
-  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)",
+  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (ruled C236)",
   "expected_shape": {
    "kind": "today_or_next",
    "days": [
@@ -2951,7 +2980,8 @@
    ]
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C236"
   ],
   "round31_page": [
    "📅 «تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم» — امروز خودش جمعه است: همین امروز یا جمعهٔ بعد (۱۵ آبان ۱۴۰۵)؟\n\n"
@@ -3711,7 +3741,7 @@
    "iso": "2026-11-27"
   },
   "sentence": "سلام، امروز جمعه‌ست. عید درسته. تا جمعه برگه‌های آزمونِ قبلی رو تصحیح می‌کنم. ۷۰ درصد مطمئنم میانگینِ آزمونِ یکشنبه به ۱۳ می‌رسه.",
-  "expected": "«عید درسته» books the Nowruz plan (C49); «تا جمعه … تصحیح می‌کنم» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1); the forecast «میانگینِ آزمونِ یکشنبه» gets its due «یکشنبه ۸ آذر ۱۴۰۵» confirmed (C132)",
+  "expected": "«عید درسته» books the Nowruz plan (C49); «تا جمعه … تصحیح می‌کنم» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (ruled C236); the forecast «میانگینِ آزمونِ یکشنبه» gets its due «یکشنبه ۸ آذر ۱۴۰۵» confirmed (C132)",
   "expected_shape": {
    "kind": "today_or_next",
    "days": [
@@ -3727,7 +3757,8 @@
   },
   "ruling": [
    "C49",
-   "C132"
+   "C132",
+   "C236"
   ],
   "round31_page": [
    "✓ به گفتهٔ خودت ثبت شد و در «امروز» می‌آید: ⏰ «عید هم یه برنامه‌ی تمرینِ خونه بهشون می‌دم» — ۱ فروردین ۱۴۰۶",
@@ -5367,7 +5398,7 @@
    "iso": "2026-10-25"
   },
   "sentence": "سلام. یه تصمیمِ بزرگ دارم و خودم تا یه جایی جلو رفتم، می‌خوام ببینی درست رفتم یا نه. یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم، با خانمم و دو تا بچه‌ی ۱۲ و ۸ ساله. مادرم ۷۴ سالشه و دو تا کوچه اون‌ورتر از ما تو تهران تنها زندگی می‌کنه؛ هفته‌ای سه بار بهش سر می‌زنم و خریدهاش با منه.\nکاری که کردم:\n۱. معیارها رو نوشتم: حقوق، هزینه‌ی مسکن، مدرسه‌ی بچه‌ها، رفت‌وآمد.\n۲. وزن دادم: حقوق ۴۰٪، مسکن ۳۰٪، مدرسه ۲۵٪، رفت‌وآمد ۱۵٪.\n۳. به هر گزینه از ۱۰ نمره دادم: شیراز — حقوق ۹، مسکن ۸، مدرسه ۶، رفت‌وآمد ۸. تهران — حقوق ۶، مسکن ۴، مدرسه ۸، رفت‌وآمد ۳.\n۴. جمعِ وزنی: شیراز = ۰٫۴×۹ + ۰٫۳×۸ + ۰٫۲۵×۶ + ۰٫۱۵×۸ = ۳٫۶ + ۲٫۴ + ۱٫۵ + ۱٫۲ = ۸٫۷؛ تهران = ۲٫۴ + ۱٫۲ + ۲ + ۰٫۴۵ = ۶٫۰۵.\n۵. پس شیراز، با اختلافِ زیاد. تا آخرِ ماه باید جواب بدم. درسته؟",
-  "expected": "her deadline «تا آخرِ ماه باید جواب بدم» (said 3 Aban): the last day of Aban, «شنبه ۳۰ آبان ۱۴۰۵ — درست است؟» (F6-D4: «آخرِ ماه» is read as the calendar's last day by analogy with C50)",
+  "expected": "her deadline «تا آخرِ ماه باید جواب بدم» (said 3 Aban): the last day of Aban, «شنبه ۳۰ آبان ۱۴۰۵ — درست است؟» (ruled C239: «آخرِ ماه» is read as the calendar's last day by analogy with C50)",
   "expected_shape": {
    "kind": "ask",
    "days": [
@@ -5378,7 +5409,8 @@
    ]
   },
   "ruling": [
-   "C50"
+   "C50",
+   "C239"
   ],
   "round31_page": [
    "📅 از حرفِ خودت: «تا آخرِ ماه باید جواب بدم» — شنبه ۳۰ آبان ۱۴۰۵ — در «امروز» بیاید؛ درست است؟"
@@ -5425,7 +5457,7 @@
    "iso": "2026-10-30"
   },
   "sentence": "تا جمعه به مدیرِ شیراز جواب می‌دم.",
-  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)",
+  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (ruled C236)",
   "expected_shape": {
    "kind": "today_or_next",
    "days": [
@@ -5440,7 +5472,8 @@
    ]
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C236"
   ],
   "round31_page": [
    "📅 «تا جمعه به مدیرِ شیراز جواب می‌دم» — امروز خودش جمعه است: همین امروز یا جمعهٔ بعد (۱۵ آبان ۱۴۰۵)؟\n\n"
@@ -5560,24 +5593,31 @@
    "iso": "2026-10-26"
   },
   "sentence": "یه چیز: «شریکِ جرم» برام هنوز مبهمه، و یه فرضی هم دارم که مطمئن نیستم درسته: «اگه گزارش بدم حتماً اخراج میشه». اینا رو یه جا نگه دار که یادم نره، هفته‌ی بعد از کارشناس منابع انسانی بپرسم.",
-  "expected": "C12: «هفته‌ی بعد از کارشناس منابع انسانی بپرسم» — «هفته‌ی بعد» with no weekday is no exact day ⇒ C92 «کدام روز؟» with no suggested day (the page suggested Monday 11 Aban: DISPUTED F6-D7)",
+  "expected": "C242 (C92): «هفته‌ی بعد از کارشناس منابع انسانی بپرسم» (Monday 4 Aban) ⇒ «کدام روز؟» with no single suggested day; the week's span «هفتهٔ بعد: شنبه ۹ تا جمعه ۱۵ آبان» may be stated; the row then lives by C211",
   "expected_shape": {
-   "kind": "ask",
-   "days": [
-    {
-     "text": "دوشنبه ۱۱ آبان ۱۴۰۵",
-     "iso": "2026-11-02"
-    }
-   ]
+   "kind": "which_day",
+   "days": []
   },
   "ruling": [
    "C12",
-   "C92"
+   "C92",
+   "C211",
+   "C242"
   ],
   "round31_page": [
    "📅 از حرفِ خودت: «هفته‌ی بعد از کارشناس منابع انسانی بپرسم» — دوشنبه ۱۱ آبان ۱۴۰۵ — در «امروز» بیاید؛ درست است؟"
   ],
-  "verdict_in_round31_auto": "held"
+  "verdict_in_round31_auto": "held",
+  "optional_span": [
+   {
+    "text": "شنبه ۹ آبان ۱۴۰۵",
+    "iso": "2026-10-31"
+   },
+   {
+    "text": "جمعه ۱۵ آبان ۱۴۰۵",
+    "iso": "2026-11-06"
+   }
+  ]
  },
  {
   "id": "F6R31-193",
@@ -6264,7 +6304,7 @@
    "iso": "2026-11-14"
   },
   "sentence": "پنجشنبه نه، شنبه می‌رم بانک.",
-  "expected": "C92 + boundary: «پنجشنبه نه، شنبه می‌رم بانک» said on a Saturday ⇒ «همین امروز یا شنبهٔ بعد (۳۰ آبان)؟» (F6-D1)",
+  "expected": "C92 + boundary: «پنجشنبه نه، شنبه می‌رم بانک» said on a Saturday ⇒ «همین امروز یا شنبهٔ بعد (۳۰ آبان)؟» (ruled C236)",
   "expected_shape": {
    "kind": "today_or_next",
    "days": [
@@ -6279,7 +6319,8 @@
    ]
   },
   "ruling": [
-   "C92"
+   "C92",
+   "C236"
   ],
   "round31_page": [
    "📅 پرسشِ تاریخ بی‌جواب ماند و چیزی ثبت نشد: «پسفردا می‌رم بیمه رو تمدید کنم» — دوشنبه ۲۵ آبان ۱۴۰۵. با «تاریخ درسته» ثبت می‌شود و با «تاریخ نه» کنار می‌رود؛ تا آن وقت در «امروز» به‌شکلِ پرسش می‌ماند.",
@@ -6369,7 +6410,7 @@
    "iso": "2026-11-28"
   },
   "sentence": "فردا به دکترم زنگ می‌زنم. شنبه هم به بانک زنگ می‌زنم برای وام.",
-  "expected": "C12: «فردا به دکترم زنگ می‌زنم» ⇒ «یکشنبه ۸ آذر ۱۴۰۵»; «شنبه هم به بانک زنگ می‌زنم» said on a Saturday ⇒ «همین امروز یا شنبهٔ بعد؟» (F6-D1)",
+  "expected": "C12: «فردا به دکترم زنگ می‌زنم» ⇒ «یکشنبه ۸ آذر ۱۴۰۵»; «شنبه هم به بانک زنگ می‌زنم» said on a Saturday ⇒ «همین امروز یا شنبهٔ بعد؟» (ruled C236)",
   "expected_shape": {
    "kind": "ask+today_or_next",
    "days": [
@@ -6384,7 +6425,8 @@
    ]
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C236"
   ],
   "round31_page": [
    "📅 «شنبه هم به بانک زنگ می‌زنم برای وام» — امروز خودش شنبه است: همین امروز یا شنبهٔ بعد (۱۴ آذر ۱۴۰۵)؟ · از حرفِ خودتان: «فردا به دکترم زنگ می‌زنم» — یکشنبه ۸ آذر ۱۴۰۵ — در «امروز» بیاید؛ درست است؟\n\n"
@@ -6914,10 +6956,14 @@
    "iso": "2026-10-18"
   },
   "sentence": "جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها.",
-  "expected": "C1/C49: «جمعهٔ بعد» said on Sunday 26 Mehr = the Friday of next week (8 Aban)? or the coming Friday (1 Aban)? — the page asked which (F6-D8)",
+  "expected": "C243 (C32): «جمعهٔ بعد برمی‌گردم» said on Sunday 26 Mehr ⇒ the page asks, offering جمعه ۱ آبان ۱۴۰۵ and جمعه ۸ آبان ۱۴۰۵, and books her answer, nothing before it (the round-31 page line counts as held)",
   "expected_shape": {
-   "kind": "ask",
+   "kind": "which_of",
    "days": [
+    {
+     "text": "جمعه ۱ آبان ۱۴۰۵",
+     "iso": "2026-10-23"
+    },
     {
      "text": "جمعه ۸ آبان ۱۴۰۵",
      "iso": "2026-10-30"
@@ -6926,12 +6972,14 @@
   },
   "ruling": [
    "C1",
-   "C49"
+   "C32",
+   "C49",
+   "C243"
   ],
   "round31_page": [
    "📅 «جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها» — کدام روز: جمعه ۱ آبان ۱۴۰۵ یا جمعه ۸ آبان ۱۴۰۵؟\n\n"
   ],
-  "verdict_in_round31_auto": "failed or other (see round31_page)"
+  "verdict_in_round31_auto": "held"
  },
  {
   "id": "F6R31-244",
@@ -7002,7 +7050,7 @@
    "iso": "2026-10-23"
   },
   "sentence": "تا جمعه تمرین‌های فصلِ بیز رو تموم می‌کنم.",
-  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)",
+  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (ruled C236)",
   "expected_shape": {
    "kind": "today_or_next",
    "days": [
@@ -7017,7 +7065,8 @@
    ]
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C236"
   ],
   "round31_page": [
    "📅 «تا جمعه تمرین‌های فصلِ بیز رو تموم می‌کنم» — امروز خودش جمعه است: همین امروز یا جمعهٔ بعد (۸ آبان ۱۴۰۵)؟\n\n"
@@ -7162,13 +7211,25 @@
    "iso": "2026-10-24"
   },
   "sentence": "تقریباً مطمئنم که تا آخرِ هفته فصلِ بیز رو تموم می‌کنم.",
-  "expected": "C119: «تقریباً مطمئنم … تا آخرِ هفته» ⇒ the number asked once; due «کدام روز؟» (no exact day) — forecast path",
+  "expected": "C119: «تقریباً مطمئنم» ⇒ the number is asked once; C237 (C33): «تا آخرِ هفته» (this week, said Saturday 2 Aban) ⇒ the due is asked «پنجشنبه ۷ آبان ۱۴۰۵ یا جمعه ۸ آبان ۱۴۰۵؟»",
   "expected_shape": {
-   "kind": "nothing",
-   "days": []
+   "kind": "forecast_due_which_of",
+   "days": [
+    {
+     "text": "پنجشنبه ۷ آبان ۱۴۰۵",
+     "iso": "2026-10-29"
+    },
+    {
+     "text": "جمعه ۸ آبان ۱۴۰۵",
+     "iso": "2026-10-30"
+    }
+   ]
   },
   "ruling": [
-   "C119"
+   "C33",
+   "C119",
+   "C132",
+   "C237"
   ],
   "round31_page": [],
   "verdict_in_round31_auto": "held"
@@ -7682,13 +7743,24 @@
    "iso": "2026-10-22"
   },
   "sentence": "قدمِ اول: تا آخرِ هفتهٔ بعد یه نمونه با سنسورِ ارزون و یه برد کوچیک می‌سازم و یه هفته تو باغِ داییم کنارِ دماسنجِ دقیق می‌ذارم.",
-  "expected": "C92: «تا آخرِ هفتهٔ بعد» is no exact day ⇒ «کدام روز؟» (the page named Thu/Fri: F6-D2)",
+  "expected": "C237 (C33): «تا آخرِ هفتهٔ بعد … می‌سازم» (Thursday 30 Mehr) ⇒ «کدام روز: پنجشنبه ۷ آبان ۱۴۰۵ یا جمعه ۸ آبان ۱۴۰۵؟»; booking either one silently is a defect",
   "expected_shape": {
-   "kind": "which_day",
-   "days": []
+   "kind": "which_of",
+   "days": [
+    {
+     "text": "پنجشنبه ۷ آبان ۱۴۰۵",
+     "iso": "2026-10-29"
+    },
+    {
+     "text": "جمعه ۸ آبان ۱۴۰۵",
+     "iso": "2026-10-30"
+    }
+   ]
   },
   "ruling": [
-   "C92"
+   "C33",
+   "C92",
+   "C237"
   ],
   "round31_page": [
    "📅 «تا آخرِ هفتهٔ بعد یه نمونه با سنسورِ ارزون و یه برد کوچیک می‌سازم و ی…» — کدام روز: پنجشنبه ۷ آبان ۱۴۰۵ یا جمعه ۸ آبان ۱۴۰۵؟\n\n"
@@ -7704,13 +7776,24 @@
    "iso": "2026-10-22"
   },
   "sentence": "قدمِ اول: تا آخرِ هفتهٔ بعد یه نمونه با سنسورِ ارزون و یه برد کوچیک می‌سازم و یه هفته تو باغِ داییم کنارِ دماسنجِ دقیق می‌ذارم.",
-  "expected": "C92 (as #314)",
+  "expected": "C237 (C33): «تا آخرِ هفتهٔ بعد … می‌سازم» (Thursday 30 Mehr) ⇒ «کدام روز: پنجشنبه ۷ آبان ۱۴۰۵ یا جمعه ۸ آبان ۱۴۰۵؟»; booking either one silently is a defect",
   "expected_shape": {
-   "kind": "which_day",
-   "days": []
+   "kind": "which_of",
+   "days": [
+    {
+     "text": "پنجشنبه ۷ آبان ۱۴۰۵",
+     "iso": "2026-10-29"
+    },
+    {
+     "text": "جمعه ۸ آبان ۱۴۰۵",
+     "iso": "2026-10-30"
+    }
+   ]
   },
   "ruling": [
-   "C92"
+   "C33",
+   "C92",
+   "C237"
   ],
   "round31_page": [
    "📅 «تا آخرِ هفتهٔ بعد یه نمونه با سنسورِ ارزون و یه برد کوچیک می‌سازم و ی…» — کدام روز: پنجشنبه ۷ آبان ۱۴۰۵ یا جمعه ۸ آبان ۱۴۰۵؟\n\n"
@@ -7934,7 +8017,7 @@
    "iso": "2026-11-13"
   },
   "sentence": "حصار رو تا جمعه تموم می‌کنم.",
-  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)",
+  "expected": "«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (ruled C236)",
   "expected_shape": {
    "kind": "today_or_next",
    "days": [
@@ -7949,7 +8032,8 @@
    ]
   },
   "ruling": [
-   "C12"
+   "C12",
+   "C236"
   ],
   "round31_page": [
    "📅 «حصار رو تا جمعه تموم می‌کنم» — امروز خودش جمعه است: همین امروز یا جمعهٔ بعد (۲۹ آبان ۱۴۰۵)؟\n\n"
@@ -9089,7 +9173,7 @@
    "iso": "2026-11-16"
   },
   "sentence": "۸۰ درصد مطمئنم پارکت تا آخرِ آذر نصب میشه.",
-  "expected": "C132 + F6-D4: «تا آخرِ آذر» ⇒ due 30 Azar 1405 confirmed once (30 Azar 1405 is a Monday)",
+  "expected": "C132 + ruled C239: «تا آخرِ آذر» ⇒ due 30 Azar 1405 confirmed once (30 Azar 1405 is a Monday)",
   "expected_shape": {
    "kind": "forecast_due",
    "days": [
@@ -9100,7 +9184,8 @@
    ]
   },
   "ruling": [
-   "C132"
+   "C132",
+   "C239"
   ],
   "round31_page": [
    "📅 پرسشِ تاریخ بی‌جواب ماند و چیزی ثبت نشد: «نصب قراره ۱۴۰۵/۹/۲۰ باشه» — جمعه ۲۰ آذر ۱۴۰۵. با «تاریخ درسته» ثبت می‌شود و با «تاریخ نه» کنار می‌رود؛ تا آن وقت در «امروز» به‌شکلِ پرسش می‌ماند."
@@ -9367,7 +9452,7 @@
    "iso": "2026-11-16"
   },
   "sentence": "۷۰ درصد مطمئنم صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه.",
-  "expected": "C132 + F6-D4: forecast «تا آخرِ آذر» about another person's act ⇒ 🎯 with due 30 Azar confirmed; no plan ask",
+  "expected": "C132 + ruled C239: forecast «تا آخرِ آذر» about another person's act ⇒ 🎯 with due 30 Azar confirmed; no plan ask",
   "expected_shape": {
    "kind": "forecast_due",
    "days": [
@@ -9378,7 +9463,8 @@
    ]
   },
   "ruling": [
-   "C132"
+   "C132",
+   "C239"
   ],
   "round31_page": [],
   "verdict_in_round31_auto": "unknown"
@@ -10240,7 +10326,7 @@
    "iso": "2026-11-22"
   },
   "sentence": "شاید ۴۰٪ تا آخرِ آذر بیمه ارزون‌تر بشه.",
-  "expected": "C170 + F6-D4: «شاید ۴۰٪ تا آخرِ آذر …» ⇒ a 🎯 with due 30 Azar",
+  "expected": "C170 + ruled C239: «شاید ۴۰٪ تا آخرِ آذر …» ⇒ a 🎯 with due 30 Azar",
   "expected_shape": {
    "kind": "forecast_due",
    "days": [
@@ -10251,7 +10337,8 @@
    ]
   },
   "ruling": [
-   "C170"
+   "C170",
+   "C239"
   ],
   "round31_page": [],
   "same_sentence_in_r30": [
