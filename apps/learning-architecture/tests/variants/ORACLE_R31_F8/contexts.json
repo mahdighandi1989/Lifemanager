@@ -1,0 +1,3913 @@
+{
+ "version": "R31",
+ "contexts": [
+  {
+   "id": "A-s01-rent",
+   "title": "اجارهٔ سالِ دوم و شرطِ ۴۰٪",
+   "src": [
+    "round31A/s01 p15",
+    "p17",
+    "p61",
+    "p62"
+   ],
+   "rulings": [
+    "C205",
+    "C47",
+    "C89",
+    "C161",
+    "C199",
+    "C200",
+    "C160"
+   ],
+   "corpus_ids": [
+    "F8-076"
+   ],
+   "notes": [],
+   "data": {
+    "rent": {
+     "phrase": "اجاره‌ی الان",
+     "value": "18000",
+     "display": "۱۸ میلیون",
+     "her": "۱۸ میلیون",
+     "src": "round31A/s01 p15",
+     "unit": ""
+    },
+    "incr": {
+     "phrase": "افزایش",
+     "value": "22",
+     "display": "۲۲ ٪",
+     "her": "۲۲٪",
+     "src": "round31A/s01 p15",
+     "unit": ""
+    },
+    "income": {
+     "phrase": "درآمدمون",
+     "value": "60000",
+     "display": "۶۰ میلیون",
+     "her": "۶۰",
+     "src": "round31A/s01 p15",
+     "unit": ""
+    },
+    "inst": {
+     "phrase": "قسط",
+     "value": "12000",
+     "display": "۱۲ میلیون",
+     "her": "۱۲ میلیون",
+     "src": "round31A/s01 p61",
+     "unit": ""
+    },
+    "house": {
+     "phrase": "خرجِ خونه",
+     "value": "30000",
+     "display": "۳۰ میلیون",
+     "her": "۳۰",
+     "src": "round31A/s01 p62",
+     "unit": ""
+    }
+   },
+   "results": {
+    "rent2": {
+     "expr": "rent*(1+F(incr)/100)",
+     "her": "۱۸ × ۱٫۲۲ = ۲۱٫۹۶ میلیون",
+     "src": "round31A/s01 p15",
+     "kind": "line",
+     "claimed": "21960",
+     "note": ""
+    },
+    "share": {
+     "expr": "rent2/income",
+     "her": "۲۱٫۹۶ / ۶۰ = ۰٫۳۷",
+     "src": "round31A/s01 p15",
+     "kind": "line",
+     "claimed": "37/100",
+     "note": ""
+    },
+    "pct": {
+     "expr": "share*100",
+     "her": "یعنی ۳۷٪",
+     "src": "round31A/s01 p15",
+     "kind": "line",
+     "claimed": "37",
+     "note": ""
+    },
+    "annual": {
+     "expr": "rent*12",
+     "her": "اجارهٔ یک سال هم ۱۸ میلیون × ۱۲ = ۲۱۶ هزار",
+     "src": "round31A/s01 p17 (scale fixed p18: «۲۱۶ میلیون»)",
+     "kind": "line",
+     "claimed": "216000",
+     "note": ""
+    },
+    "left": {
+     "expr": "income-rent-inst",
+     "her": "۶۰ − ۱۸ − ۱۲ = ۳۰ میلیون می‌مونه",
+     "src": "round31A/s01 p61",
+     "kind": "line",
+     "claimed": "30000",
+     "note": ""
+    },
+    "left_hyp": {
+     "expr": "income-rent2",
+     "her": "اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه",
+     "src": "round31A/s01 p61",
+     "kind": "hyp_literal",
+     "claimed": "40000",
+     "note": "premise restates «۲۱٫۹۶» and «۶۰» literally (DISPUTED D1); exact at basis 38.04, her 40 is an F2 matter (A31-11)"
+    },
+    "zero_hyp": {
+     "expr": "income-rent-inst-house",
+     "her": "اگه ماهی ۶۰ میلیون بیاد و ۱۸ اجاره و ۱۲ قسط و ۳۰ خرجِ خونه بدیم، هیچی نمی‌مونه",
+     "src": "round31A/s01 p62",
+     "kind": "hyp_literal",
+     "claimed": "0",
+     "note": "premise restates every value literally (DISPUTED D1)"
+    }
+   },
+   "collisions": [
+    {
+     "text": "سودِ بانکِ ودیعه هم ۲۰ درصدِ ۳۰۰ میلیون = ۶۰ میلیون در سال",
+     "src": "round31A/s01 p17",
+     "of": "income",
+     "note": "a computed bank interest, not her income"
+    },
+    {
+     "text": "اجارهٔ یک سال هم ۱۸ میلیون × ۱۲ = ۲۱۶ هزار",
+     "src": "round31A/s01 p17",
+     "of": "inst",
+     "note": "«× ۱۲» is twelve months, not the 12-million installment"
+    },
+    {
+     "text": "اتاقِ پسرم این‌جا ۳ متر در ۴ متر = ۱۲ مترمربعه",
+     "src": "round31A/s01 p16",
+     "of": "inst",
+     "note": "square metres"
+    }
+   ]
+  },
+  {
+   "id": "A-s01-paint",
+   "title": "پولِ رنگ",
+   "src": [
+    "round31A/s01 p64"
+   ],
+   "rulings": [
+    "C205",
+    "C88",
+    "C66"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "paint": {
+     "phrase": "پولِ رنگ",
+     "value": "2400",
+     "display": "۲ میلیون و ۴۰۰",
+     "her": "۲ میلیون و ۴۰۰",
+     "src": "round31A/s01 p64",
+     "unit": ""
+    },
+    "room": {
+     "phrase": "خرجِ رنگِ اتاقِ پسرم",
+     "value": "800",
+     "display": "۸۰۰ هزار",
+     "her": "۸۰۰ هزار",
+     "src": "round31A/s01 p64",
+     "unit": ""
+    }
+   },
+   "results": {
+    "left": {
+     "expr": "paint-room",
+     "her": "۸۰۰ هزار خرجِ رنگِ اتاقِ پسرم میشه، ۱ میلیون و ۶۰۰ هزار می‌مونه",
+     "src": "round31A/s01 p64",
+     "kind": "line",
+     "claimed": "1600",
+     "note": ""
+    },
+    "left900": {
+     "expr": "paint-900",
+     "her": "اگه ۹۰۰ هزار بشه، ۱ میلیون و ۴۰۰ می‌مونه",
+     "src": "round31A/s01 p64",
+     "kind": "line",
+     "claimed": "1400",
+     "note": "her premise changes the room cost only; the base is the paint money (not restated) ⇒ a dependant. Exact at basis 1,500 (F2 matter)."
+    }
+   },
+   "collisions": [
+    {
+     "text": "اگه ۹۰۰ هزار بشه، ۱ میلیون و ۴۰۰ می‌مونه",
+     "src": "round31A/s01 p64",
+     "of": "paint",
+     "note": "«۴۰۰» inside «۱ میلیون و ۴۰۰» is another number: never rewritten (A31-15)"
+    },
+    {
+     "text": "۱۸ تا کارتن داشتیم، ۱۲ تا رو بردیم، ۶ تا رو هم امروز، و ۳ تا می‌مونه",
+     "src": "round31A/s01 p64",
+     "of": "room",
+     "note": "cartons"
+    }
+   ]
+  },
+  {
+   "id": "A-s02-trip",
+   "title": "هزینهٔ سفرِ وانت",
+   "src": [
+    "round31A/s02 p16",
+    "p17",
+    "p18"
+   ],
+   "rulings": [
+    "C205(2)",
+    "C88",
+    "C47",
+    "C197"
+   ],
+   "corpus_ids": [
+    "F8-071",
+    "F8-072",
+    "F8-073"
+   ],
+   "notes": [],
+   "data": {
+    "fuel": {
+     "phrase": "بنزین",
+     "value": "4200",
+     "display": "۴ میلیون و ۲۰۰",
+     "her": "۴ میلیون و ۲۰۰",
+     "src": "round31A/s02 p16",
+     "unit": ""
+    },
+    "toll": {
+     "phrase": "عوارض",
+     "value": "1500",
+     "display": "۱ میلیون و ۵۰۰",
+     "her": "۱ میلیون و ۵۰۰",
+     "src": "round31A/s02 p16",
+     "unit": ""
+    },
+    "fare": {
+     "phrase": "کرایه",
+     "value": "2800",
+     "display": "۲ میلیون و ۸۰۰",
+     "her": "۲ میلیون و ۸۰۰ هزار",
+     "src": "round31A/s02 p16/p17 («منظورم ۲ میلیون و ۸۰۰ هزار بود»)",
+     "unit": ""
+    },
+    "tyre": {
+     "phrase": "لاستیک‌ها",
+     "value": "3000",
+     "display": "۳ میلیون",
+     "her": "۳ میلیون",
+     "src": "round31A/s02 p18",
+     "unit": ""
+    },
+    "disc": {
+     "phrase": "تخفیفِ لاستیک",
+     "value": "20",
+     "display": "۲۰ ٪",
+     "her": "۲۰٪",
+     "src": "round31A/s02 p18",
+     "unit": ""
+    }
+   },
+   "results": {
+    "trip": {
+     "expr": "fuel+toll",
+     "her": "بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+     "src": "round31A/s02 p16",
+     "kind": "line",
+     "claimed": "5700",
+     "note": ""
+    },
+    "half": {
+     "expr": "fare/2",
+     "her": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰ / پس ۱۴۰۰ هزار تومن",
+     "src": "round31A/s02 p16-p17",
+     "kind": "line",
+     "claimed": "1400",
+     "note": ""
+    },
+    "tyres": {
+     "expr": "tyre*(1-F(disc)/100)",
+     "her": "لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰",
+     "src": "round31A/s02 p18",
+     "kind": "line",
+     "claimed": "2400",
+     "note": ""
+    },
+    "repair": {
+     "expr": "fuel-200",
+     "her": "۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه",
+     "src": "round31A/s02 p18",
+     "kind": "hyp_literal",
+     "claimed": "4000",
+     "note": "DISPUTED D2: the line names no fuel; same digits as «بنزین ۴ میلیون و ۲۰۰». Membership for the coordinator."
+    }
+   },
+   "collisions": [
+    {
+     "text": "سهمِ کمکی ۳ × ۴ = ۱۰ درصد",
+     "src": "round31A/s02 p16",
+     "of": "fuel",
+     "note": "«۴» of a product, not the fuel"
+    },
+    {
+     "text": "ولی بار ۱۰ درصد پرت داره",
+     "src": "round31A/s02 p18",
+     "of": "disc",
+     "note": "another percent"
+    }
+   ]
+  },
+  {
+   "id": "A-s02-van",
+   "title": "لولهٔ ۴ متری در بارِ وانت",
+   "src": [
+    "round31A/s02 p1",
+    "p4",
+    "p7"
+   ],
+   "rulings": [
+    "C88",
+    "C67",
+    "C89",
+    "C205(1)"
+   ],
+   "corpus_ids": [
+    "F8-084"
+   ],
+   "notes": [],
+   "data": {
+    "ln": {
+     "phrase": "طولِ بار",
+     "value": "16/5",
+     "display": "۳٫۲ متر",
+     "her": "۳.۲",
+     "src": "round31A/s02 p1",
+     "unit": ""
+    },
+    "wd": {
+     "phrase": "عرضِ بار",
+     "value": "9/5",
+     "display": "۱٫۸ متر",
+     "her": "۱.۸",
+     "src": "round31A/s02 p1",
+     "unit": ""
+    },
+    "ht": {
+     "phrase": "ارتفاعِ بار",
+     "value": "8/5",
+     "display": "۱٫۶ متر",
+     "her": "۱.۶",
+     "src": "round31A/s02 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "floor": {
+     "expr": "S(ln*ln+wd*wd)",
+     "her": "sqrt(3.2^2 + 1.8^2) ≈ 3.67",
+     "src": "round31A/s02 p4",
+     "kind": "line",
+     "claimed": "367/100",
+     "note": ""
+    },
+    "space": {
+     "expr": "S(ln*ln+wd*wd+ht*ht)",
+     "her": "sqrt(3.67^2 + 1.6^2) ≈ 4.005. جا میشه!",
+     "src": "round31A/s02 p7",
+     "kind": "line",
+     "claimed": "801/200",
+     "note": "her line uses the floor diagonal 3.67 (identity: floor) and the height; exact recompute uses the exact floor diagonal"
+    }
+   },
+   "collisions": [
+    {
+     "text": "یه لوله‌ی صاف ۴ متری دارم",
+     "src": "round31A/s02 p1",
+     "of": "ln",
+     "note": "the pipe length 4 is compared, not a datum of the load space"
+    }
+   ]
+  },
+  {
+   "id": "A-s04-heirs",
+   "title": "خانهٔ پدری و سهمِ وارث‌ها",
+   "src": [
+    "round31A/s04 p6",
+    "p13"
+   ],
+   "rulings": [
+    "C205",
+    "C47",
+    "C87",
+    "C89",
+    "C160",
+    "C161",
+    "C199"
+   ],
+   "corpus_ids": [
+    "F8-058",
+    "F8-059",
+    "F8-060",
+    "F8-061",
+    "F8-062",
+    "F8-063",
+    "F8-064",
+    "F8-065",
+    "F8-066",
+    "F8-067",
+    "F8-068",
+    "F8-069",
+    "F8-070"
+   ],
+   "notes": [],
+   "data": {
+    "price": {
+     "phrase": "قیمتِ خونه",
+     "value": "11000000",
+     "display": "۱۱ میلیارد",
+     "her": "۱۱ میلیارد",
+     "src": "round31A/s04 p6 (8 ⇒ 11 there)",
+     "unit": ""
+    },
+    "heirs": {
+     "phrase": "تعدادِ وارث‌ها",
+     "value": "4",
+     "display": "۴ نفر",
+     "her": "۴ نفر",
+     "src": "round31A/s04 p13",
+     "unit": ""
+    },
+    "ninst": {
+     "phrase": "تعدادِ قسط‌ها",
+     "value": "10",
+     "display": "۱۰ قسط",
+     "her": "۱۰ قسط",
+     "src": "round31A/s04 p13",
+     "unit": ""
+    }
+   },
+   "results": {
+    "share": {
+     "expr": "price/heirs",
+     "her": "۱۱ میلیارد تقسیم بر ۴ نفر میشه ۲٫۷۵ میلیارد برای هر نفر",
+     "src": "round31A/s04 p13",
+     "kind": "line",
+     "claimed": "2750000",
+     "note": ""
+    },
+    "inst": {
+     "expr": "share/ninst",
+     "her": "اگه سهمِ برادرم رو تو ۱۰ قسط بدیم، ۲۷۵۰ میلیون / ۱۰ = ۲۷۵ میلیون هر قسط",
+     "src": "round31A/s04 p13",
+     "kind": "line",
+     "claimed": "275000",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "خونه ۵ اتاق داره و ۲۰۰ متره",
+     "src": "round31A/s04 p16",
+     "of": "heirs",
+     "note": "rooms/metres, never the heirs count"
+    },
+    {
+     "text": "هر نفر از ۲٫۲ میلیارد ۵ درصد کمیسیون میده",
+     "src": "round31A/s04 p16",
+     "of": "heirs",
+     "note": "a commission percent"
+    }
+   ]
+  },
+  {
+   "id": "A-s07-beans",
+   "title": "نور و رشدِ لوبیا",
+   "src": [
+    "round31A/s07 p1",
+    "p2"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C143",
+    "C66",
+    "C47"
+   ],
+   "corpus_ids": [
+    "F8-074",
+    "F8-075"
+   ],
+   "notes": [],
+   "data": {
+    "h1": {
+     "phrase": "قدِ گلدانِ اول",
+     "value": "4",
+     "display": "۴ سانت",
+     "her": "۴",
+     "src": "round31A/s07 p1",
+     "unit": ""
+    },
+    "h2": {
+     "phrase": "گلدانِ دوم",
+     "value": "9",
+     "display": "۹ سانت",
+     "her": "۹",
+     "src": "round31A/s07 p1",
+     "unit": ""
+    },
+    "h3": {
+     "phrase": "گلدانِ سوم",
+     "value": "13",
+     "display": "۱۳ سانت",
+     "her": "۱۳",
+     "src": "round31A/s07 p1",
+     "unit": ""
+    },
+    "h4": {
+     "phrase": "گلدانِ چهارم",
+     "value": "16",
+     "display": "۱۶ سانت",
+     "her": "۱۶",
+     "src": "round31A/s07 p1",
+     "unit": ""
+    },
+    "h5": {
+     "phrase": "قدِ گلدونِ ۱۰ ساعته",
+     "value": "17",
+     "display": "۱۷ سانت",
+     "her": "۱۷",
+     "src": "round31A/s07 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "d1": {
+     "expr": "h2-h1",
+     "her": "تفاضل‌ها ۵، ۴، ۳، ۱ شدن (۵)",
+     "src": "round31A/s07 p2",
+     "kind": "line",
+     "claimed": "5",
+     "note": ""
+    },
+    "d2": {
+     "expr": "h3-h2",
+     "her": "تفاضل‌ها ۵، ۴، ۳، ۱ شدن (۴)",
+     "src": "round31A/s07 p2",
+     "kind": "line",
+     "claimed": "4",
+     "note": ""
+    },
+    "d3": {
+     "expr": "h4-h3",
+     "her": "تفاضل‌ها ۵، ۴، ۳، ۱ شدن (۳)",
+     "src": "round31A/s07 p2",
+     "kind": "line",
+     "claimed": "3",
+     "note": ""
+    },
+    "d4": {
+     "expr": "h5-h4",
+     "her": "تفاضل‌ها ۵، ۴، ۳، ۱ شدن (۱)",
+     "src": "round31A/s07 p2",
+     "kind": "line",
+     "claimed": "1",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "۵ تا گلدون لوبیا با ۲، ۴، ۶، ۸ و ۱۰ ساعت نور گذاشتم",
+     "src": "round31A/s07 p1",
+     "of": "h1",
+     "note": "light hours (4 h), not a height"
+    },
+    {
+     "text": "۵ تا گلدون لوبیا با ۲، ۴، ۶، ۸ و ۱۰ ساعت نور گذاشتم",
+     "src": "round31A/s07 p1",
+     "of": "h2",
+     "note": "light hours (8 h): A31-33 changed it"
+    },
+    {
+     "text": "دمای اتاق هم ثابت ۱۷ درجه بود و به هر گلدون ۱۷۰ میلی‌لیتر آب دادم",
+     "src": "round31A/s07 p9",
+     "of": "h5",
+     "note": "temperature / water, never the height 17"
+    },
+    {
+     "text": "قدشون بعد از ۳ هفته",
+     "src": "round31A/s07 p1",
+     "of": "h3",
+     "note": "weeks"
+    }
+   ]
+  },
+  {
+   "id": "A-oA1-hand",
+   "title": "دست‌دادن در مهمانی",
+   "src": [
+    "round31A/oA1 p1",
+    "p3"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C89",
+    "C47"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "n": {
+     "phrase": "مهمونی",
+     "value": "10",
+     "display": "۱۰ نفره",
+     "her": "۱۰ نفره",
+     "src": "round31A/oA1 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "hs": {
+     "expr": "n*(n-1)/2",
+     "her": "برای ۱۰ نفر: ۱۰ × ۹ ÷ ۲ = ۴۵",
+     "src": "round31A/oA1 p3",
+     "kind": "line",
+     "claimed": "45",
+     "note": ""
+    },
+    "guess": {
+     "expr": "n*n",
+     "her": "حدسِ اولم ۱۰۰ بود (راهِ من ۱۰ × ۱۰)",
+     "src": "round31A/oA1 p1/p3",
+     "kind": "refuted",
+     "claimed": "100",
+     "note": "she refuted it herself (p3) ⇒ never revived"
+    }
+   },
+   "collisions": [
+    {
+     "text": "محصولی که ساختیم به ۱۰ هزار کاربرِ فعال برسه",
+     "src": "round31A/oA1 p6",
+     "of": "n",
+     "note": "users, never the party size"
+    },
+    {
+     "text": "با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا. … ۳ × ۲ = ۶ … ۶ ÷ ۲ = ۳",
+     "src": "round31A/oA1 p3",
+     "of": "n",
+     "note": "the 3-person example has its own literals"
+    }
+   ]
+  },
+  {
+   "id": "A-tA1-drip",
+   "title": "کیتِ آبیاریِ قطره‌ایِ خورشیدی",
+   "src": [
+    "round31A/tA1 p7"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C89",
+    "C222"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "shrubs": {
+     "phrase": "درختچه‌ها",
+     "value": "12",
+     "display": "۱۲ تا",
+     "her": "۱۲",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "pshrub": {
+     "phrase": "آبِ هر درختچه",
+     "value": "2",
+     "display": "۲ لیتر",
+     "her": "۲ لیتر",
+     "src": "round31A/tA1 p5/p7",
+     "unit": ""
+    },
+    "pots": {
+     "phrase": "گلدون‌ها",
+     "value": "10",
+     "display": "۱۰ تا",
+     "her": "۱۰",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "ppot": {
+     "phrase": "آبِ هر گلدون",
+     "value": "1/4",
+     "display": "۰٫۲۵ لیتر",
+     "her": "۰٫۲۵",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "days": {
+     "phrase": "روزهای سفر",
+     "value": "10",
+     "display": "۱۰ روز",
+     "her": "ده روز",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "flow": {
+     "phrase": "دبیِ پمپ",
+     "value": "2",
+     "display": "۲ لیتر در دقیقه",
+     "her": "دقیقه‌ای ۲ لیتره",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "amp": {
+     "phrase": "مصرفِ پمپ",
+     "value": "1",
+     "display": "۱ آمپر",
+     "her": "۱ آمپره",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "volt": {
+     "phrase": "ولتاژ",
+     "value": "12",
+     "display": "۱۲ ولت",
+     "her": "۱۲ ولتِ",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "panel": {
+     "phrase": "پنل",
+     "value": "10",
+     "display": "۱۰ وات",
+     "her": "۱۰ واتی",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    },
+    "sun": {
+     "phrase": "ساعتِ آفتاب",
+     "value": "4",
+     "display": "۴ ساعت",
+     "her": "۴ ساعت",
+     "src": "round31A/tA1 p7",
+     "unit": ""
+    }
+   },
+   "results": {
+    "ds": {
+     "expr": "shrubs*pshrub",
+     "her": "۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "24",
+     "note": ""
+    },
+    "dp": {
+     "expr": "pots*ppot",
+     "her": "۱۰ × ۰٫۲۵ = ۲٫۵ برای گلدون‌ها",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "5/2",
+     "note": ""
+    },
+    "daily": {
+     "expr": "ds+dp",
+     "her": "یعنی ۲۶٫۵ لیتر",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "53/2",
+     "note": ""
+    },
+    "ten": {
+     "expr": "daily*days",
+     "her": "ده روز: ۲۶۵ لیتر",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "265",
+     "note": ""
+    },
+    "minutes": {
+     "expr": "daily/flow",
+     "her": "پمپِ ۱۲ ولتِ ارزون دبیش دقیقه‌ای ۲ لیتره، پس روزی حدودِ ۱۳ دقیقه روشن باشه",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "13",
+     "note": ""
+    },
+    "watts": {
+     "expr": "amp*volt",
+     "her": "مصرفش ۱ آمپره، یعنی ۱۲ وات",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "12",
+     "note": ""
+    },
+    "wh": {
+     "expr": "watts*minutes/60",
+     "her": "۱۳ دقیقه می‌شه حدودِ ۳ وات‌ساعت در روز",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "3",
+     "note": "her words name the minutes ⇒ in the closure of the flow (DISPUTED D5 records it; DECISIONS C205 named only the minutes)"
+    },
+    "pwh": {
+     "expr": "panel*sun",
+     "her": "یه پنلِ ۱۰ واتی با ۴ ساعت آفتاب روزی ۴۰ وات‌ساعت می‌ده",
+     "src": "round31A/tA1 p7",
+     "kind": "line",
+     "claimed": "40",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها",
+     "src": "round31A/tA1 p7",
+     "of": "flow",
+     "note": "«۲» per shrub (A31-42 bound «۱٫۶ … نه ۲» here)"
+    },
+    {
+     "text": "یه مخزنِ ۳۰۰ لیتری می‌ذارم",
+     "src": "round31A/tA1 p7",
+     "of": "days",
+     "note": "tank choice"
+    },
+    {
+     "text": "یه باتریِ ۷ آمپرساعتی هم برای روزای ابری",
+     "src": "round31A/tA1 p7",
+     "of": "amp",
+     "note": "battery capacity"
+    }
+   ]
+  },
+  {
+   "id": "B-s11-board",
+   "title": "صفحهٔ ۱۰×۱۰ و دومینو",
+   "src": [
+    "round31B/s11 p2"
+   ],
+   "rulings": [
+    "C205",
+    "C89"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "side": {
+     "phrase": "صفحه",
+     "value": "10",
+     "display": "۱۰",
+     "her": "۱۰×۱۰",
+     "src": "round31B/s11 p1/p2",
+     "unit": ""
+    }
+   },
+   "results": {
+    "cells": {
+     "expr": "side*side-2",
+     "her": "10^2 - 2 = 98 خونه می‌مونه",
+     "src": "round31B/s11 p2",
+     "kind": "line",
+     "claimed": "98",
+     "note": ""
+    },
+    "dom": {
+     "expr": "cells/2",
+     "her": "98/2 = 49 تا دومینو",
+     "src": "round31B/s11 p2",
+     "kind": "line",
+     "claimed": "49",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "دومینوهای ۱×۲",
+     "src": "round31B/s11 p1",
+     "of": "side",
+     "note": "domino size"
+    },
+    {
+     "text": "۲×۲ و ۴×۴ رو دستی امتحان کردم",
+     "src": "round31B/s11 p3",
+     "of": "side",
+     "note": "small boards"
+    }
+   ]
+  },
+  {
+   "id": "B-s16-fence",
+   "title": "باغچهٔ مستطیلی و حصار",
+   "src": [
+    "round31B/s16 p1",
+    "p3"
+   ],
+   "rulings": [
+    "C205",
+    "C89"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "P": {
+     "phrase": "حصار دورش",
+     "value": "24",
+     "display": "۲۴ متر",
+     "her": "۲۴",
+     "src": "round31B/s16 p1",
+     "unit": ""
+    },
+    "k": {
+     "phrase": "نسبتِ طول به عرض",
+     "value": "2",
+     "display": "۲",
+     "her": "دو برابر",
+     "src": "round31B/s16 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "W": {
+     "expr": "P/(2*(1+k))",
+     "her": "رسید به عرض ۴",
+     "src": "round31B/s16 p3",
+     "kind": "line",
+     "claimed": "4",
+     "note": ""
+    },
+    "L": {
+     "expr": "k*P/(2*(1+k))",
+     "her": "و طول ۸",
+     "src": "round31B/s16 p3",
+     "kind": "line",
+     "claimed": "8",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "پرسیدم. گفت «۲۴». یعنی اصلاً نفهمیده.",
+     "src": "round31B/s16 p2",
+     "of": "P",
+     "note": "her daughter's answer quoted, never rewritten"
+    }
+   ]
+  },
+  {
+   "id": "B-s17-roof",
+   "title": "مخزنِ آبِ بارانِ انبار",
+   "src": [
+    "round31B/s17 p4",
+    "p6"
+   ],
+   "rulings": [
+    "C205",
+    "C89",
+    "C47"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "roof": {
+     "phrase": "بام",
+     "value": "200",
+     "display": "۲۰۰ مترمربع",
+     "her": "۲۰۰",
+     "src": "round31B/s17 p4",
+     "unit": ""
+    },
+    "rain": {
+     "phrase": "بارش",
+     "value": "3/25",
+     "display": "۰٫۱۲ متر",
+     "her": "۱۲۰ میلی‌متر",
+     "src": "round31B/s17 p4/p7",
+     "unit": ""
+    },
+    "coef": {
+     "phrase": "ضریبِ جمع‌آوری",
+     "value": "7/10",
+     "display": "۰٫۷",
+     "her": "۰.۷",
+     "src": "round31B/s17 p6 (✏️ 0.8 ⇒ 0.7)",
+     "unit": ""
+    }
+   },
+   "results": {
+    "V": {
+     "expr": "roof*rain",
+     "her": "V = 200 m^2 × 0.12 m = 24 m^3، یعنی ۲۴ مترمکعب شد",
+     "src": "round31B/s17 p4",
+     "kind": "line",
+     "claimed": "24",
+     "note": ""
+    },
+    "net": {
+     "expr": "V*coef",
+     "her": "حساب نهایی ۲۴ × ۰.۷ = ۱۶.۸ مترمکعب",
+     "src": "round31B/s17 p6",
+     "kind": "line",
+     "claimed": "84/5",
+     "note": ""
+    },
+    "tank": {
+     "expr": null,
+     "her": "پس یه مخزن بتنی ۱۷ مترمکعبی کنار دیوار شمالی انبار می‌سازم",
+     "src": "round31B/s17 p6",
+     "kind": "choice",
+     "claimed": "17",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "کفش ۳ متر در ۴ متر = ۱۲ مترمربع، با عمقِ ۱٫۵ متر حجمش ۱۲ × ۱٫۵ = ۱۸ متر مکعب",
+     "src": "round31B/s17 p10",
+     "of": "rain",
+     "note": "tank floor"
+    }
+   ]
+  },
+  {
+   "id": "B-s19-weight",
+   "title": "کاهشِ وزن تا عروسی",
+   "src": [
+    "round31B/s19 p1",
+    "p4"
+   ],
+   "rulings": [
+    "C205",
+    "C88"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "w0": {
+     "phrase": "وزنِ اول",
+     "value": "78",
+     "display": "۷۸ کیلو",
+     "her": "۷۸",
+     "src": "round31B/s19 p4",
+     "unit": ""
+    },
+    "wl": {
+     "phrase": "وزن آخر",
+     "value": "74",
+     "display": "۷۴ کیلو",
+     "her": "۷۴",
+     "src": "round31B/s19 p4",
+     "unit": ""
+    },
+    "weeks": {
+     "phrase": "هفته‌های تا عروسی",
+     "value": "16",
+     "display": "۱۶ هفته",
+     "her": "۱۶ هفته",
+     "src": "round31B/s19 p1",
+     "unit": ""
+    },
+    "goal": {
+     "phrase": "هدفِ کم کردن",
+     "value": "8",
+     "display": "۸ کیلو",
+     "her": "۸ کیلو",
+     "src": "round31B/s19 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "lost": {
+     "expr": "w0-wl",
+     "her": "۴ کیلو کم کردم",
+     "src": "round31B/s19 p4",
+     "kind": "line",
+     "claimed": "4",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "اولین جلسه شنبه ساعت ۶ عصر",
+     "src": "round31B/s19 p6",
+     "of": "goal",
+     "note": "clock time"
+    },
+    {
+     "text": "امروز هم ۴۰ دقیقه پیاده‌روی رفتم",
+     "src": "round31B/s19 p9",
+     "of": "wl",
+     "note": "minutes"
+    }
+   ]
+  },
+  {
+   "id": "B-bp2-rain",
+   "title": "آبِ باران و بشکه‌ها",
+   "src": [
+    "round31B/bp2 p1",
+    "p2",
+    "p3",
+    "p4",
+    "p6",
+    "p7"
+   ],
+   "rulings": [
+    "C205",
+    "C89",
+    "C47"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "roof": {
+     "phrase": "پشت‌بوم",
+     "value": "50",
+     "display": "۵۰ متر مربع",
+     "her": "۵۰ متر مربع",
+     "src": "round31B/bp2 p1",
+     "unit": ""
+    },
+    "mm": {
+     "phrase": "بارش",
+     "value": "150",
+     "display": "۱۵۰ میلی‌متر",
+     "her": "۱۵۰ میلی‌متر",
+     "src": "round31B/bp2 p2",
+     "unit": ""
+    },
+    "nb": {
+     "phrase": "تعدادِ بشکه‌ها",
+     "value": "2",
+     "display": "۲ تا",
+     "her": "دو تا",
+     "src": "round31B/bp2 p2",
+     "unit": ""
+    },
+    "sz": {
+     "phrase": "بشکه",
+     "value": "220",
+     "display": "۲۲۰ لیتری",
+     "her": "۲۲۰ لیتری",
+     "src": "round31B/bp2 p2",
+     "unit": ""
+    }
+   },
+   "results": {
+    "raw": {
+     "expr": "roof*mm",
+     "her": "۵۰ × ۱۵۰ = ۷۵۰۰",
+     "src": "round31B/bp2 p3",
+     "kind": "line",
+     "claimed": "7500",
+     "note": ""
+    },
+    "wrong": {
+     "expr": "roof*F(\"1.5\")",
+     "her": "۵۰ × ۱.۵ = ۷۵ متر مکعب",
+     "src": "round31B/bp2 p4",
+     "kind": "refuted",
+     "claimed": "75",
+     "note": "she refuted it at p5 («پس اشتباه کردم»)"
+    },
+    "mmm": {
+     "expr": "F(mm)/1000",
+     "her": "۱۵۰ میلی‌متر میشه ۰.۱۵ متر",
+     "src": "round31B/bp2 p6",
+     "kind": "line",
+     "claimed": "3/20",
+     "note": ""
+    },
+    "vol": {
+     "expr": "roof*mmm",
+     "her": "۵۰ × ۰.۱۵ = ۷.۵ متر مکعب",
+     "src": "round31B/bp2 p6",
+     "kind": "line",
+     "claimed": "15/2",
+     "note": ""
+    },
+    "lit": {
+     "expr": "vol*1000",
+     "her": "۷.۵ متر مکعب میشه ۷۵۰۰ لیتر",
+     "src": "round31B/bp2 p7",
+     "kind": "line",
+     "claimed": "7500",
+     "note": ""
+    },
+    "cap": {
+     "expr": "nb*sz",
+     "her": "دو تا بشکه‌ی ۲۲۰ لیتری که فقط ۴۴۰ لیتره",
+     "src": "round31B/bp2 p7",
+     "kind": "line",
+     "claimed": "440",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "یه متر صد میلی‌متره دیگه",
+     "src": "round31B/bp2 p4",
+     "of": "mm",
+     "note": "her unit belief"
+    },
+    {
+     "text": "صد ضرب در ده، میشه هزار میلی‌متر",
+     "src": "round31B/bp2 p6",
+     "of": "mm",
+     "note": "unit conversion"
+    }
+   ]
+  },
+  {
+   "id": "B-pwB1-pump",
+   "title": "پمپِ خورشیدیِ باغ",
+   "src": [
+    "round31B/pwB1 p1",
+    "p3",
+    "p4",
+    "p5",
+    "p7",
+    "p9",
+    "p10"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C66",
+    "C89",
+    "C47"
+   ],
+   "corpus_ids": [],
+   "notes": [
+    "B31·D27: the decision text calls «۱٫۵، ۳٫۰۶» coincidental; by identity they are steps 17/18 built on the fill time «۱۰۲» (= E/48/60) ⇒ in the closure. DISPUTED D6."
+   ],
+   "data": {
+    "vol": {
+     "phrase": "آبِ روزانه",
+     "value": "2",
+     "display": "۲ متر مکعب",
+     "her": "۲ متر مکعب",
+     "src": "round31B/pwB1 p1",
+     "unit": ""
+    },
+    "h": {
+     "phrase": "اختلافِ ارتفاع",
+     "value": "15",
+     "display": "۱۵ متر",
+     "her": "۱۵",
+     "src": "round31B/pwB1 p1",
+     "unit": ""
+    },
+    "tf": {
+     "phrase": "زمانِ پر شدن",
+     "value": "20",
+     "display": "۲۰ دقیقه",
+     "her": "۲۰ دقیقه",
+     "src": "round31B/pwB1 p1",
+     "unit": ""
+    },
+    "eff": {
+     "phrase": "بازده پمپ",
+     "value": "1/2",
+     "display": "۰٫۵",
+     "her": "۵۰٪",
+     "src": "round31B/pwB1 p1",
+     "unit": ""
+    },
+    "sun": {
+     "phrase": "آفتابِ مؤثر",
+     "value": "9/2",
+     "display": "۴٫۵ ساعت",
+     "her": "۴٫۵ ساعت",
+     "src": "round31B/pwB1 p1",
+     "unit": ""
+    },
+    "fric": {
+     "phrase": "اصطکاکِ لوله",
+     "value": "20",
+     "display": "۲۰ ٪",
+     "her": "۲۰٪",
+     "src": "round31B/pwB1 p5",
+     "unit": ""
+    }
+   },
+   "results": {
+    "mass": {
+     "expr": "vol*1000",
+     "her": "گامِ ۱: جرمِ آب: ۲ متر مکعب = ۲۰۰۰ کیلوگرم.",
+     "src": "round31B/pwB1 p1",
+     "kind": "line",
+     "claimed": "2000",
+     "note": ""
+    },
+    "E": {
+     "expr": "mass*F(\"9.81\")*h",
+     "her": "گامِ ۲: انرژی: E = mgh = 2000 × 9.81 × 15 = 294300 ژول = ۲۹۴٫۳ کیلوژول",
+     "src": "round31B/pwB1 p1",
+     "kind": "line",
+     "claimed": "294300",
+     "note": ""
+    },
+    "kwh": {
+     "expr": "E/3600000",
+     "her": "294300 ÷ 3600000 = 0.082 کیلووات‌ساعت",
+     "src": "round31B/pwB1 p3 (her fix of step 2's «۰٫۲۹»)",
+     "kind": "line",
+     "claimed": "41/500",
+     "note": ""
+    },
+    "elec": {
+     "expr": "kwh/eff",
+     "her": "گامِ ۳ هم میشه ۰٫۰۸۲ ÷ ۰٫۵ = ۰٫۱۶۴ کیلووات‌ساعت",
+     "src": "round31B/pwB1 p3",
+     "kind": "line",
+     "claimed": "41/250",
+     "note": ""
+    },
+    "panel": {
+     "expr": "elec/sun*1000",
+     "her": "پس پنل: ۰٫۱۶۴ ÷ ۴٫۵ = ۰٫۰۳۶ کیلووات، یعنی ۳۶ وات",
+     "src": "round31B/pwB1 p4",
+     "kind": "line",
+     "claimed": "36",
+     "note": ""
+    },
+    "ph": {
+     "expr": "E/(tf*60)",
+     "her": "گامِ ۴: توانِ پمپ برای ۲۰ دقیقه: P = 294300 ÷ 1200 = 245 وات هیدرولیکی",
+     "src": "round31B/pwB1 p1",
+     "kind": "line",
+     "claimed": "245",
+     "note": ""
+    },
+    "pe": {
+     "expr": "ph/eff",
+     "her": "با بازده ۵۰٪ میشه ۴۹۰ وات برق",
+     "src": "round31B/pwB1 p1",
+     "kind": "line",
+     "claimed": "490",
+     "note": ""
+    },
+    "t100": {
+     "expr": "E/(100*eff)",
+     "her": "زمان = 294300 ÷ 50 = 5886 ثانیه",
+     "src": "round31B/pwB1 p5",
+     "kind": "line",
+     "claimed": "5886",
+     "note": ""
+    },
+    "m100": {
+     "expr": "t100/60",
+     "her": "حدودِ ۹۸ دقیقه",
+     "src": "round31B/pwB1 p5",
+     "kind": "line",
+     "claimed": "98",
+     "note": ""
+    },
+    "useful": {
+     "expr": "120*eff*(1-F(fric)/100)",
+     "her": "۱۲۰ × ۰٫۵ = ۶۰ وات هیدرولیکی؛ با ۲۰٪ اصطکاک ۴۸ وات مفید",
+     "src": "round31B/pwB1 p7",
+     "kind": "line",
+     "claimed": "48",
+     "note": ""
+    },
+    "t": {
+     "expr": "E/useful",
+     "her": "294300 ÷ 48 = 6131 ثانیه",
+     "src": "round31B/pwB1 p7",
+     "kind": "line",
+     "claimed": "6131",
+     "note": ""
+    },
+    "tmin": {
+     "expr": "t/60",
+     "her": "حدودِ ۱۰۲ دقیقه",
+     "src": "round31B/pwB1 p7",
+     "kind": "line",
+     "claimed": "102",
+     "note": ""
+    },
+    "chk": {
+     "expr": "useful*t",
+     "her": "وارسی کردم: ۴۸ × ۶۱۳۱ ≈ ۲۹۴ هزار ژول، همون انرژی",
+     "src": "round31B/pwB1 p7",
+     "kind": "line",
+     "claimed": "294000",
+     "note": ""
+    },
+    "s10": {
+     "expr": "tmin/60",
+     "her": "گامِ ۱۰: زمانِ پر شدن به ساعت: ۱۰۲ ÷ ۶۰ میشه ۱ و خرده‌ای، یعنی ۱٫۷ ساعت.",
+     "src": "round31B/pwB1 p9",
+     "kind": "line",
+     "claimed": "17/10",
+     "note": ""
+    },
+    "s11": {
+     "expr": "120*s10",
+     "her": "گامِ ۱۱: انرژیِ روزانه‌ی پمپ: ۱۲۰ × ۱٫۷ = ۲۰۴ وات‌ساعت = ۰٫۲۰۴ کیلووات‌ساعت.",
+     "src": "round31B/pwB1 p9",
+     "kind": "line",
+     "claimed": "204",
+     "note": ""
+    },
+    "s12": {
+     "expr": "tmin/240",
+     "her": "گامِ ۱۲: نسبتِ کارکرد به آفتاب: ۱۰۲ ÷ ۲۴۰ = ۰٫۴۳.",
+     "src": "round31B/pwB1 p9",
+     "kind": "line",
+     "claimed": "43/100",
+     "note": ""
+    },
+    "s17": {
+     "expr": "tmin/60",
+     "her": "گامِ ۱۷: زمان: ۱۰۲ ÷ ۶۰ میشه ۱ و خرده‌ای، یعنی ۱٫۵ ساعت.",
+     "src": "round31B/pwB1 p10",
+     "kind": "line",
+     "claimed": "3/2",
+     "note": ""
+    },
+    "s18": {
+     "expr": "180*s10",
+     "her": "گامِ ۱۸: انرژی: ۱۸۰ × ۱٫۷ = ۳۰۶ وات‌ساعت = ۳٫۰۶ کیلووات‌ساعت.",
+     "src": "round31B/pwB1 p10",
+     "kind": "line",
+     "claimed": "306",
+     "note": "«۱٫۷» is the fill time in hours (step 10); «= ۳٫۰۶ کیلووات‌ساعت» is a wrong conversion of the same quantity (her claim, an F2 matter)"
+    },
+    "s19": {
+     "expr": "tmin/240",
+     "her": "گامِ ۱۹: نسبت: ۱۰۲ ÷ ۲۴۰ = ۰٫۴۵.",
+     "src": "round31B/pwB1 p10",
+     "kind": "line",
+     "claimed": "9/20",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "گامِ ۷: طولِ کابل: ۸ متر تا بام، با ۴ مترِ روی بام میشه ۱۲، با ۳ مترِ تا پمپ میشه ۱۵ متر.",
+     "src": "round31B/pwB1 p9",
+     "of": "h",
+     "note": "cable length 15, not the head"
+    },
+    {
+     "text": "۱۸۰ ÷ ۱۲ = ۱۵ آمپر و کابل هم ۱۵ متر",
+     "src": "round31B/pwB1 p11",
+     "of": "h",
+     "note": "current/cable"
+    },
+    {
+     "text": "ایده‌م اینه که یه پنلِ ۱۵۰ واتی و یه پمپِ ۵۰۰ واتی بخرم",
+     "src": "round31B/pwB1 p1",
+     "of": "h",
+     "note": "panel watts"
+    },
+    {
+     "text": "گامِ ۹: سهمِ هزینه‌ها: ۱ = ۱/۲ + ۱/۳ + ۱/۶",
+     "src": "round31B/pwB1 p9",
+     "of": "h",
+     "note": "«۱» of a fraction identity (B31·D27 marked it stale)"
+    },
+    {
+     "text": "خرید ۱۴۰۵/۸/۲۰",
+     "src": "round31B/pwB1 p10",
+     "of": "tf",
+     "note": "a date"
+    }
+   ]
+  },
+  {
+   "id": "B-nB3-party",
+   "title": "مهمانیِ تولدِ ۶۰ سالگیِ مادر",
+   "src": [
+    "round31B/nB3 p1",
+    "p2",
+    "p3",
+    "p6",
+    "p7",
+    "p8"
+   ],
+   "rulings": [
+    "C205",
+    "C89",
+    "C87",
+    "C197",
+    "C198",
+    "C199",
+    "C160"
+   ],
+   "corpus_ids": [
+    "F8-023",
+    "F8-024",
+    "F8-025",
+    "F8-026",
+    "F8-027",
+    "F8-028",
+    "F8-029",
+    "F8-030",
+    "F8-031",
+    "F8-085"
+   ],
+   "notes": [],
+   "data": {
+    "guests": {
+     "phrase": "مهمون‌ها",
+     "value": "25",
+     "display": "۲۵ نفر",
+     "her": "۲۵ نفر",
+     "src": "round31B/nB3 p1",
+     "unit": ""
+    },
+    "food": {
+     "phrase": "غذا نفری",
+     "value": "320",
+     "display": "۳۲۰ هزار",
+     "her": "۳۲۰",
+     "src": "round31B/nB3 p1",
+     "unit": ""
+    },
+    "hall": {
+     "phrase": "سالن",
+     "value": "2400",
+     "display": "۲ میلیون و ۴۰۰",
+     "her": "۲ میلیون و ۴۰۰",
+     "src": "round31B/nB3 p1",
+     "unit": ""
+    },
+    "budget": {
+     "phrase": "بودجه",
+     "value": "12000",
+     "display": "۱۲ میلیون",
+     "her": "۱۲ میلیون",
+     "src": "round31B/nB3 p1",
+     "unit": ""
+    },
+    "tables": {
+     "phrase": "میزها",
+     "value": "6",
+     "display": "۶ میز",
+     "her": "۶ میز",
+     "src": "round31B/nB3 p2",
+     "unit": ""
+    },
+    "per": {
+     "phrase": "هر میز",
+     "value": "7",
+     "display": "۷ برش",
+     "her": "۷ برش",
+     "src": "round31B/nB3 p2",
+     "unit": ""
+    },
+    "t2": {
+     "phrase": "میزِ دوم",
+     "value": null,
+     "display": null,
+     "her": "(۷)",
+     "src": "round31B/nB3 p2",
+     "unit": ""
+    },
+    "cake": {
+     "phrase": "کیک",
+     "value": "50",
+     "display": "۵۰ برش",
+     "her": "۵۰ برش",
+     "src": "round31B/nB3 p2",
+     "unit": ""
+    },
+    "disc": {
+     "phrase": "تخفیفِ سالن",
+     "value": "10",
+     "display": "۱۰ درصد",
+     "her": "۱۰ درصد",
+     "src": "round31B/nB3 p3",
+     "unit": ""
+    },
+    "alt": {
+     "phrase": "غذا از جای ارزون‌تر",
+     "value": "300",
+     "display": "۳۰۰ هزار",
+     "her": "۳۰۰ هزار",
+     "src": "round31B/nB3 p3",
+     "unit": ""
+    },
+    "cakehi": {
+     "phrase": "قیمتِ کیک",
+     "value": "1100",
+     "display": "۱ میلیون و ۱۰۰",
+     "her": "۱ میلیون و ۱۰۰",
+     "src": "round31B/nB3 p6 («از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ … گرون‌ترش رو حساب کردم»)",
+     "unit": ""
+    },
+    "flowers": {
+     "phrase": "گل",
+     "value": "600",
+     "display": "۶۰۰ هزار",
+     "her": "۶۰۰ هزار",
+     "src": "round31B/nB3 p6",
+     "unit": ""
+    },
+    "sweets": {
+     "phrase": "شیرینی",
+     "value": "960",
+     "display": "۹۶۰ هزار",
+     "her": "۹۶۰ هزار",
+     "src": "round31B/nB3 p2",
+     "unit": ""
+    },
+    "cloth": {
+     "phrase": "رومیزی",
+     "value": "400",
+     "display": "۴۰۰ هزار",
+     "her": "۴۰۰ هزار",
+     "src": "round31B/nB3 p4",
+     "unit": ""
+    },
+    "cloth2": {
+     "phrase": "پارچه",
+     "value": "360",
+     "display": "۳۶۰ هزار",
+     "her": "۳۶۰ هزار",
+     "src": "round31B/nB3 p4",
+     "unit": ""
+    },
+    "photo": {
+     "phrase": "عکاس",
+     "value": "2100",
+     "display": "۲ میلیون و ۱۰۰",
+     "her": "۲ میلیون و ۱۰۰",
+     "src": "round31B/nB3 p8",
+     "unit": ""
+    },
+    "music": {
+     "phrase": "موزیک",
+     "value": "1200",
+     "display": "۱ میلیون و ۲۰۰",
+     "her": "۱ میلیون و ۲۰۰",
+     "src": "round31B/nB3 p8",
+     "unit": ""
+    }
+   },
+   "results": {
+    "foodt": {
+     "expr": "guests*food",
+     "her": "۲۵ × ۳۲۰ هزار = ۸ میلیون",
+     "src": "round31B/nB3 p1",
+     "kind": "line",
+     "claimed": "8000",
+     "note": ""
+    },
+    "sub": {
+     "expr": "foodt+hall",
+     "her": "۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰",
+     "src": "round31B/nB3 p1",
+     "kind": "line",
+     "claimed": "10400",
+     "note": ""
+    },
+    "left": {
+     "expr": "budget-sub",
+     "her": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰",
+     "src": "round31B/nB3 p2 (her fix of p1's «۲ میلیون و ۶۰۰»)",
+     "kind": "line",
+     "claimed": "1600",
+     "note": ""
+    },
+    "slices": {
+     "expr": "(tables-1)*per+(t2 if t2 is not None else per)",
+     "her": "۶ × ۷ = ۴۲ تا برش",
+     "src": "round31B/nB3 p2",
+     "kind": "line",
+     "claimed": "42",
+     "note": ""
+    },
+    "rem": {
+     "expr": "cake-slices",
+     "her": "۵۰ منهای ۴۲ میشه ۸، پس ۸ تا برش می‌مونه",
+     "src": "round31B/nB3 p6 (her fix of p2's «۷ تا»)",
+     "kind": "line",
+     "claimed": "8",
+     "note": ""
+    },
+    "halfh": {
+     "expr": "hall/2",
+     "her": "سالن هم گفتن نصفش رو الان بدین، میشه ۱ میلیون و ۳۰۰",
+     "src": "round31B/nB3 p2",
+     "kind": "line",
+     "claimed": "1300",
+     "note": "exact 1,200 at basis (B30·D10, F2 matter)"
+    },
+    "altf": {
+     "expr": "guests*alt",
+     "her": "۲۵ × ۳۰۰ هزار = ۷ میلیون و ۵۰۰",
+     "src": "round31B/nB3 p3",
+     "kind": "line",
+     "claimed": "7500",
+     "note": ""
+    },
+    "hdisc": {
+     "expr": "hall*(1-F(disc)/100)",
+     "her": "سالن ۱۰ درصد تخفیف میده، پس ۲ میلیون و ۴۰۰ منهای ۲۴۰ هزار = ۲ میلیون و ۱۶۰",
+     "src": "round31B/nB3 p3",
+     "kind": "line",
+     "claimed": "2160",
+     "note": "C197: the discount is recorded as a percent of the hall ⇒ re-derived"
+    },
+    "cf": {
+     "expr": "cakehi+flowers",
+     "her": "۱ میلیون و ۱۰۰ + ۶۰۰ هزار = ۱ میلیون و ۷۰۰",
+     "src": "round31B/nB3 p6",
+     "kind": "line",
+     "claimed": "1700",
+     "note": ""
+    },
+    "short": {
+     "expr": "cf-left",
+     "her": "از ۱ میلیون و ۶۰۰، ۱۰۰ هزار کم دارم",
+     "src": "round31B/nB3 p6",
+     "kind": "line",
+     "claimed": "100",
+     "note": ""
+    },
+    "share": {
+     "expr": "hall/guests",
+     "her": "سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار",
+     "src": "round31B/nB3 p7",
+     "kind": "line",
+     "claimed": "96",
+     "note": ""
+    },
+    "total": {
+     "expr": "foodt+hall+cakehi+flowers+sweets+cloth+cloth2+photo+music",
+     "her": "۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰",
+     "src": "round31B/nB3 p8",
+     "kind": "line",
+     "claimed": "17120",
+     "note": ""
+    },
+    "over": {
+     "expr": "total-budget",
+     "her": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰ از بودجه بیشتره",
+     "src": "round31B/nB3 p8",
+     "kind": "line",
+     "claimed": "4120",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "۱۲ × ۲ = ۲۴ بادکنک و ۲۴ + ۶ = ۳۰ تا با بادکنک‌های طلایی",
+     "src": "round31B/nB3 p3",
+     "of": "budget",
+     "note": "balloons"
+    },
+    {
+     "text": "قنادی گفت قیمتا ۱۲٪ گرون میشه",
+     "src": "round31B/nB3 p3",
+     "of": "budget",
+     "note": "a percent"
+    },
+    {
+     "text": "مامانم کمکم کرد لیستِ مهمونا رو بنویسم: ۱۸ + ۷ = ۲۵ نفر",
+     "src": "round31B/nB3 p3",
+     "of": "guests",
+     "note": "DISPUTED D7: the list that MADE 25 (upstream); never rewritten, not a dependant"
+    },
+    {
+     "text": "۳۰ تا ظرفِ یه‌بار مصرف خریدم و هر ۳۰ تا رو چیدیم، هیچی نمی‌مونه",
+     "src": "round31B/nB3 p7",
+     "of": "alt",
+     "note": "dishes"
+    },
+    {
+     "text": "سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد … ۶ × ۴ = ۲۴ میز",
+     "src": "round31B/nB3 p18",
+     "of": "tables",
+     "note": "another problem (seating), its own 6"
+    },
+    {
+     "text": "نوشابه: ۱۲ بطری × ۱٫۵ لیتر = ۱۸ لیتر",
+     "src": "round31B/nB3 p2",
+     "of": "per",
+     "note": "bottles"
+    }
+   ]
+  },
+  {
+   "id": "B-nB2-move",
+   "title": "بودجهٔ اسباب‌کشی",
+   "src": [
+    "round31B/nB2 p1",
+    "p2",
+    "p3",
+    "p5",
+    "p6"
+   ],
+   "rulings": [
+    "C205",
+    "C87",
+    "C89",
+    "C47"
+   ],
+   "corpus_ids": [
+    "F8-032",
+    "F8-033",
+    "F8-034",
+    "F8-035"
+   ],
+   "notes": [],
+   "data": {
+    "truck": {
+     "phrase": "کامیون",
+     "value": "4200",
+     "display": "۴ میلیون و ۲۰۰",
+     "her": "۴ میلیون و ۲۰۰",
+     "src": "round31B/nB2 p1",
+     "unit": ""
+    },
+    "work": {
+     "phrase": "کارگر",
+     "value": "1500",
+     "display": "۱ میلیون و ۵۰۰",
+     "her": "۱ میلیون و ۵۰۰",
+     "src": "round31B/nB2 p1",
+     "unit": ""
+    },
+    "boxes": {
+     "phrase": "کارتن",
+     "value": "30",
+     "display": "۳۰ تا",
+     "her": "۳۰ تا",
+     "src": "round31B/nB2 p1",
+     "unit": ""
+    },
+    "bp": {
+     "phrase": "کارتن‌ها",
+     "value": "15",
+     "display": "۱۵ هزار",
+     "her": "۱۵ هزار",
+     "src": "round31B/nB2 p1",
+     "unit": ""
+    },
+    "budget": {
+     "phrase": "بودجه‌م",
+     "value": "8000",
+     "display": "۸ میلیون",
+     "her": "۸ میلیون",
+     "src": "round31B/nB2 p1",
+     "unit": ""
+    },
+    "painter": {
+     "phrase": "دستمزدِ رنگ‌کار",
+     "value": "1200",
+     "display": "۱ میلیون و ۲۰۰",
+     "her": "۱ میلیون و ۲۰۰",
+     "src": "round31B/nB2 p3",
+     "unit": ""
+    },
+    "gal": {
+     "phrase": "گالن رنگ",
+     "value": "4",
+     "display": "۴ گالن",
+     "her": "۴ گالن",
+     "src": "round31B/nB2 p3",
+     "unit": ""
+    },
+    "gp": {
+     "phrase": "هر گالن",
+     "value": "280",
+     "display": "۲۸۰ هزار",
+     "her": "۲۸۰ هزار",
+     "src": "round31B/nB2 p3",
+     "unit": ""
+    }
+   },
+   "results": {
+    "tw": {
+     "expr": "truck+work",
+     "her": "کامیون ۴ میلیون و ۲۰۰ + کارگر ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+     "src": "round31B/nB2 p1",
+     "kind": "line",
+     "claimed": "5700",
+     "note": ""
+    },
+    "bx": {
+     "expr": "boxes*bp",
+     "her": "۳۰ × ۱۵ = ۴۵۰ هزار",
+     "src": "round31B/nB2 p1",
+     "kind": "line",
+     "claimed": "450",
+     "note": ""
+    },
+    "tot": {
+     "expr": "tw+bx",
+     "her": "۵ میلیون و ۷۰۰ + ۴۵۰ هزار = ۶ میلیون و ۱۵۰",
+     "src": "round31B/nB2 p1",
+     "kind": "line",
+     "claimed": "6150",
+     "note": ""
+    },
+    "left": {
+     "expr": "budget-tot",
+     "her": "آهان، ۸ میلیون منهای ۶ میلیون و ۱۵۰ میشه ۱ میلیون و ۸۵۰",
+     "src": "round31B/nB2 p2 (her fix of p1's «۲ میلیون و ۸۵۰», B31·D42: the superseded value is never proposed)",
+     "kind": "line",
+     "claimed": "1850",
+     "note": ""
+    },
+    "paint": {
+     "expr": "gal*gp",
+     "her": "رنگ هم: ۴ گالن × ۲۸۰ هزار = ۱ میلیون و ۱۲۰",
+     "src": "round31B/nB2 p3",
+     "kind": "line",
+     "claimed": "1120",
+     "note": ""
+    },
+    "psum": {
+     "expr": "painter+paint",
+     "her": "روی هم ۱ میلیون و ۲۰۰ + ۱ میلیون و ۱۲۰ = ۲ میلیون و ۴۲۰",
+     "src": "round31B/nB2 p3",
+     "kind": "line",
+     "claimed": "2420",
+     "note": "exact 2,320 at basis (her p15 fix)"
+    },
+    "short": {
+     "expr": "psum-left",
+     "her": "۲ میلیون و ۴۲۰ منهای ۱ میلیون و ۸۵۰ = ۵۷۰ هزار کم میارم",
+     "src": "round31B/nB2 p3",
+     "kind": "line",
+     "claimed": "570",
+     "note": ""
+    },
+    "daily": {
+     "expr": "budget/7",
+     "her": "اگه ۸ میلیون رو ۷ روز پخش کنم روزی ۸ میلیون ÷ ۷ ≈ ۱ میلیون و ۱۴۳ هزار",
+     "src": "round31B/nB2 p6",
+     "kind": "hyp_literal",
+     "claimed": "1143",
+     "note": "DISPUTED D1: hypothetical with the literal «۸ میلیون»"
+    }
+   },
+   "collisions": [
+    {
+     "text": "کامیون ۲ ساعت طول می‌کشه، پس ۲ × ۶۰۰ هزار = ۱ میلیون و ۲۰۰ برای کامیونِ ساعتی کافیه",
+     "src": "round31B/nB2 p5",
+     "of": "painter",
+     "note": "an hourly-truck alternative with the same digits as the painter"
+    },
+    {
+     "text": "۱۸ تا داشتیم و ۱۲ تا هم مامانم آورد، ۱۸ + ۱۲ = ۳۰ تا",
+     "src": "round31B/nB2 p4",
+     "of": "boxes",
+     "note": "boxes she HAS (counted), not the 30 she NEEDS"
+    },
+    {
+     "text": "حسابِ کارتم هم: ۲ میلیون و ۶۰۰ منهای ۱۰۰ میشه ۲ میلیون و ۵۰۰",
+     "src": "round31B/nB2 p2",
+     "of": "truck",
+     "note": "card balance"
+    }
+   ]
+  },
+  {
+   "id": "C-s23-tin",
+   "title": "دستورِ کیکِ قالبِ گرد برای قالبِ مستطیل",
+   "src": [
+    "round31C/s23 p1"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C66",
+    "C143",
+    "C161",
+    "C89"
+   ],
+   "corpus_ids": [
+    "F8-001"
+   ],
+   "notes": [],
+   "data": {
+    "dr": {
+     "phrase": "قطرِ قالبِ گردِ مادرم",
+     "value": "20",
+     "display": "۲۰ سانت",
+     "her": "۲۰",
+     "src": "round31C/s23 p1",
+     "unit": ""
+    },
+    "rw": {
+     "phrase": "عرضِ قالبِ مستطیل",
+     "value": "25",
+     "display": "۲۵ سانت",
+     "her": "۲۵",
+     "src": "round31C/s23 p1",
+     "unit": ""
+    },
+    "rl": {
+     "phrase": "طولِ قالبِ مستطیل",
+     "value": "35",
+     "display": "۳۵ سانت",
+     "her": "۳۵",
+     "src": "round31C/s23 p1",
+     "unit": ""
+    },
+    "bake": {
+     "phrase": "زمانِ پختِ دستور مادرم",
+     "value": "35",
+     "display": "۳۵ دقیقه",
+     "her": "۳۵ دقیقه",
+     "src": "round31C/s23 p2",
+     "unit": ""
+    }
+   },
+   "results": {
+    "ratio": {
+     "expr": "F(rl)/dr",
+     "her": "گفتم شاید ۳۵ تقسیم بر ۲۰، یعنی ۱.۷۵ برابر",
+     "src": "round31C/s23 p1",
+     "kind": "line",
+     "claimed": "7/4",
+     "note": ""
+    },
+    "bakeg": {
+     "expr": null,
+     "her": "زمان پخت هم ۲.۸ برابر میشه؟ یعنی ۱۰۰ دقیقه؟",
+     "src": "round31C/s23 p2",
+     "kind": "refuted",
+     "claimed": "100",
+     "note": "she refuted it at p3 («می‌سوزه»)"
+    }
+   },
+   "collisions": [
+    {
+     "text": "دستور مادرم ۳۵ دقیقه بود",
+     "src": "round31C/s23 p2",
+     "of": "rl",
+     "note": "baking time 35 ≠ tin length 35 (C143)"
+    },
+    {
+     "text": "قالب من مستطیل ۲۵ در ۳۵ه",
+     "src": "round31C/s23 p1",
+     "of": "bake",
+     "note": "tin length 35 ≠ baking time 35"
+    },
+    {
+     "text": "۳ تخم‌مرغ، ۱ پیمونه شکر، ۲ پیمونه آرد، ۱۰۰ گرم کره",
+     "src": "round31C/s23 p1",
+     "of": "dr",
+     "note": "recipe quantities"
+    }
+   ]
+  },
+  {
+   "id": "C-s23-party",
+   "title": "کیکِ جشنِ تولد (گام‌های ۱ و ۲)",
+   "src": [
+    "round31C/s23 p16"
+   ],
+   "rulings": [
+    "C205",
+    "C87",
+    "C89",
+    "C142",
+    "C160",
+    "C161",
+    "C143"
+   ],
+   "corpus_ids": [
+    "F8-002",
+    "F8-003",
+    "F8-004",
+    "F8-005",
+    "F8-006",
+    "F8-007",
+    "F8-008",
+    "F8-009",
+    "F8-010",
+    "F8-011",
+    "F8-012"
+   ],
+   "notes": [],
+   "data": {
+    "g": {
+     "phrase": "مهمونا",
+     "value": "12",
+     "display": "۱۲ تا",
+     "her": "۱۲ تا",
+     "src": "round31C/s23 p16",
+     "unit": ""
+    },
+    "each": {
+     "phrase": "هر کدوم",
+     "value": "2",
+     "display": "۲ تیکه",
+     "her": "۲ تیکه",
+     "src": "round31C/s23 p16",
+     "unit": ""
+    },
+    "pc": {
+     "phrase": "هر کیک",
+     "value": "8",
+     "display": "۸ تیکه",
+     "her": "۸ تیکه",
+     "src": "round31C/s23 p16",
+     "unit": ""
+    }
+   },
+   "results": {
+    "s1": {
+     "expr": "g*each",
+     "her": "گام ۱: ۱۲ × ۲ = ۲۴ تیکه.",
+     "src": "round31C/s23 p16",
+     "kind": "line",
+     "claimed": "24",
+     "note": ""
+    },
+    "s2": {
+     "expr": "s1/pc",
+     "her": "گام ۲: ۲۴ ÷ ۸ = ۳ کیک.",
+     "src": "round31C/s23 p16",
+     "kind": "line",
+     "claimed": "3",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "گام ۲: ۲۴ ÷ ۸ = ۳ کیک.",
+     "src": "round31C/s23 p16",
+     "of": "each",
+     "note": "the list marker «گام ۲» (C31-36 shape)"
+    },
+    {
+     "text": "گام ۱: ۱۲ × ۲ = ۲۴ تیکه.",
+     "src": "round31C/s23 p16",
+     "of": "g",
+     "note": "the list marker «گام ۱»"
+    }
+   ]
+  },
+  {
+   "id": "C-aC3-move",
+   "title": "اسباب‌کشیِ پسرم",
+   "src": [
+    "round31C/aC3 p43"
+   ],
+   "rulings": [
+    "C205",
+    "C160"
+   ],
+   "corpus_ids": [
+    "F8-021",
+    "F8-022"
+   ],
+   "notes": [],
+   "data": {
+    "truck": {
+     "phrase": "کامیون",
+     "value": "4200",
+     "display": "۴ میلیون و ۲۰۰",
+     "her": "۴ میلیون و ۲۰۰",
+     "src": "round31C/aC3 p43",
+     "unit": ""
+    },
+    "work": {
+     "phrase": "کارگر",
+     "value": "1500",
+     "display": "۱ میلیون و ۵۰۰",
+     "her": "۱ میلیون و ۵۰۰",
+     "src": "round31C/aC3 p43",
+     "unit": ""
+    },
+    "saved": {
+     "phrase": "کنار گذاشته",
+     "value": "8000",
+     "display": "۸ میلیون",
+     "her": "۸ میلیون",
+     "src": "round31C/aC3 p43",
+     "unit": ""
+    }
+   },
+   "results": {
+    "sum": {
+     "expr": "truck+work",
+     "her": "کامیون ۴ میلیون و ۲۰۰ + کارگر ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+     "src": "round31C/aC3 p43",
+     "kind": "line",
+     "claimed": "5700",
+     "note": ""
+    },
+    "left": {
+     "expr": "saved-sum",
+     "her": "از ۸ میلیونی که کنار گذاشتم، ۲ میلیون و ۳۰۰ می‌مونه",
+     "src": "round31C/aC3 p43",
+     "kind": "line",
+     "claimed": "2300",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "از ۲ میلیون هم ۱ میلیون و ۳۵۰ دادم بازار، ۷۵۰ هزار برام موند",
+     "src": "round31C/aC3 p47",
+     "of": "work",
+     "note": "another errand"
+    }
+   ]
+  },
+  {
+   "id": "C-aC3-carpet",
+   "title": "فرشِ دو اتاق",
+   "src": [
+    "round31C/aC3 p48"
+   ],
+   "rulings": [
+    "C205"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "r1": {
+     "phrase": "اتاقِ اول",
+     "value": "12",
+     "display": "۱۲ متر",
+     "her": "۱۲ متره",
+     "src": "round31C/aC3 p48",
+     "unit": ""
+    },
+    "r2": {
+     "phrase": "اتاقِ دوم",
+     "value": "10",
+     "display": "۱۰ متر",
+     "her": "۱۰ متر",
+     "src": "round31C/aC3 p48",
+     "unit": ""
+    }
+   },
+   "results": {
+    "sum": {
+     "expr": "r1+r2",
+     "her": "۱۲ + ۱۰ = ۲۲ متر فرش",
+     "src": "round31C/aC3 p48",
+     "kind": "line",
+     "claimed": "22",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "C-aC3-cake",
+   "title": "کیکِ مهمانی (میزها)",
+   "src": [
+    "round31C/aC3 p50"
+   ],
+   "rulings": [
+    "C198",
+    "C162"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "tables": {
+     "phrase": "میز",
+     "value": "6",
+     "display": "۶ تا",
+     "her": "۶ تا",
+     "src": "round31C/aC3 p50",
+     "unit": ""
+    },
+    "per": {
+     "phrase": "هر میز",
+     "value": "7",
+     "display": "۷ تیکه",
+     "her": "۷ تیکه",
+     "src": "round31C/aC3 p50",
+     "unit": ""
+    },
+    "t2": {
+     "phrase": "میزِ دوم",
+     "value": null,
+     "display": null,
+     "her": "(۷)",
+     "src": "round31C/aC3 p50",
+     "unit": ""
+    },
+    "cake": {
+     "phrase": "کیک",
+     "value": "50",
+     "display": "۵۰ تیکه",
+     "her": "۵۰ تیکه",
+     "src": "round31C/aC3 p50",
+     "unit": ""
+    }
+   },
+   "results": {
+    "slices": {
+     "expr": "(tables-1)*per+(t2 if t2 is not None else per)",
+     "her": "۶ × ۷ = ۴۲ تیکه",
+     "src": "round31C/aC3 p50",
+     "kind": "line",
+     "claimed": "42",
+     "note": ""
+    },
+    "rem": {
+     "expr": "cake-slices",
+     "her": "از ۵۰ تیکه ۸ تا می‌مونه",
+     "src": "round31C/aC3 p50",
+     "kind": "line",
+     "claimed": "8",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "C-aC3-curtain",
+   "title": "فرش و پرده",
+   "src": [
+    "round31C/aC3 p52"
+   ],
+   "rulings": [
+    "C205",
+    "C200",
+    "C199"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "carpet": {
+     "phrase": "فرش",
+     "value": "2400",
+     "display": "۲ میلیون و ۴۰۰",
+     "her": "۲ میلیون و ۴۰۰",
+     "src": "round31C/aC3 p52",
+     "unit": ""
+    },
+    "curt": {
+     "phrase": "پرده",
+     "value": "800",
+     "display": "۸۰۰ هزار",
+     "her": "۸۰۰",
+     "src": "round31C/aC3 p52",
+     "unit": ""
+    }
+   },
+   "results": {
+    "sum": {
+     "expr": "carpet+curt",
+     "her": "فرش ۲ میلیون و ۴۰۰ + پرده ۸۰۰ هزار = ۳ میلیون و ۲۰۰",
+     "src": "round31C/aC3 p52",
+     "kind": "line",
+     "claimed": "3200",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "از ۸ میلیونی که کنار گذاشتم",
+     "src": "round31C/aC3 p43",
+     "of": "curt",
+     "note": "«۸» of another quantity"
+    }
+   ]
+  },
+  {
+   "id": "C-pwC1-water",
+   "title": "نیازِ آبی و پمپ (پس از ۲٫۵ هکتار)",
+   "src": [
+    "round31C/pwC1 p1",
+    "p2",
+    "p4",
+    "p11",
+    "p13",
+    "p18",
+    "p23"
+   ],
+   "rulings": [
+    "C205",
+    "C89",
+    "C87",
+    "C47"
+   ],
+   "corpus_ids": [
+    "F8-013",
+    "F8-014",
+    "F8-016"
+   ],
+   "notes": [
+    "Base state = after her p13 recomputation with 2.5 ha (p11 correction applied, her p13 lines are the records); the p1 lines (100, 12.5, 1360, 2470, 19.8, 9.4 ⇒ 10) were superseded by her own p13 lines."
+   ],
+   "data": {
+    "area": {
+     "phrase": "مساحتِ باغ",
+     "value": "5/2",
+     "display": "۲٫۵ هکتار",
+     "her": "۲٫۵ هکتار",
+     "src": "round31C/pwC1 p11 (2 ⇒ 2.5, her own recomputation at p13)",
+     "unit": ""
+    },
+    "need": {
+     "phrase": "نیازِ آبیِ روزانه",
+     "value": "5",
+     "display": "۵ میلی‌متر",
+     "her": "۵ میلی‌متر",
+     "src": "round31C/pwC1 p1",
+     "unit": ""
+    },
+    "hrs": {
+     "phrase": "ساعتِ پمپاژ",
+     "value": "8",
+     "display": "۸ ساعت",
+     "her": "۸ ساعت",
+     "src": "round31C/pwC1 p1",
+     "unit": ""
+    },
+    "depth": {
+     "phrase": "عمق",
+     "value": "40",
+     "display": "۴۰ متر",
+     "her": "۴۰ متری",
+     "src": "round31C/pwC1 p1",
+     "unit": ""
+    },
+    "eff": {
+     "phrase": "راندمان",
+     "value": "11/20",
+     "display": "۰٫۵۵",
+     "her": "۵۵٪",
+     "src": "round31C/pwC1 p2",
+     "unit": ""
+    },
+    "sun": {
+     "phrase": "ساعتِ آفتاب",
+     "value": "6",
+     "display": "۶ ساعت",
+     "her": "۶ ساعته",
+     "src": "round31C/pwC1 p4",
+     "unit": ""
+    },
+    "pw": {
+     "phrase": "هر پنل",
+     "value": "350",
+     "display": "۳۵۰ وات",
+     "her": "۳۵۰ وات",
+     "src": "round31C/pwC1 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "water": {
+     "expr": "area*10000*F(need)/1000",
+     "her": "پمپ باید ۱۲۵ متر مکعب رو تو ۸ ساعت بده",
+     "src": "round31C/pwC1 p13 (her fix of step 1 «۱۰۰»)",
+     "kind": "line",
+     "claimed": "125",
+     "note": ""
+    },
+    "Q": {
+     "expr": "water/hrs",
+     "her": "یعنی ۱۵٫۶ متر مکعب در ساعت",
+     "src": "round31C/pwC1 p13",
+     "kind": "line",
+     "claimed": "78/5",
+     "note": ""
+    },
+    "P": {
+     "expr": "1000*F(\"9.8\")*(Q/3600)*depth",
+     "her": "توانِ آبی ≈ ۱۷۰۰ وات",
+     "src": "round31C/pwC1 p13",
+     "kind": "line",
+     "claimed": "1700",
+     "note": ""
+    },
+    "Pel": {
+     "expr": "P/eff",
+     "her": "با راندمانِ ۵۵٪ ≈ ۳۱۰۰ وات",
+     "src": "round31C/pwC1 p13",
+     "kind": "line",
+     "claimed": "3100",
+     "note": ""
+    },
+    "E": {
+     "expr": "Pel*hrs/1000",
+     "her": "انرژی ≈ ۲۴٫۸ کیلووات‌ساعت",
+     "src": "round31C/pwC1 p13",
+     "kind": "line",
+     "claimed": "124/5",
+     "note": ""
+    },
+    "pp": {
+     "expr": "F(pw)*sun/1000",
+     "her": "هر پنل ۳۵۰ وات × ۶ ساعت = ۲٫۱ کیلووات‌ساعت",
+     "src": "round31C/pwC1 p4",
+     "kind": "line",
+     "claimed": "21/10",
+     "note": ""
+    },
+    "npan": {
+     "expr": "E/pp",
+     "her": "÷ ۲٫۱ ≈ ۱۱٫۸",
+     "src": "round31C/pwC1 p13",
+     "kind": "line",
+     "claimed": "59/5",
+     "note": ""
+    },
+    "n12": {
+     "expr": null,
+     "her": "⇒ ۱۲ پنل",
+     "src": "round31C/pwC1 p13",
+     "kind": "choice",
+     "claimed": "12",
+     "note": ""
+    },
+    "tank": {
+     "expr": "2*water",
+     "her": "گامِ ۵ — مخزنِ ذخیره: برای ۲ روزِ ابری ۲ × ۱۲۵ = ۲۵۰ متر مکعب.",
+     "src": "round31C/pwC1 p18",
+     "kind": "line",
+     "claimed": "250",
+     "note": ""
+    },
+    "fill": {
+     "expr": "tank/Q",
+     "her": "گامِ ۸ — پر شدنِ مخزن: ۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت.",
+     "src": "round31C/pwC1 p23",
+     "kind": "line",
+     "claimed": "16",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر",
+     "src": "round31C/pwC1 p23",
+     "of": "need",
+     "note": "pressure loss (C31: «۱۸، ۱۲، ۵۲» asked wrongly at p36)"
+    },
+    {
+     "text": "اتاقکِ دوم برای تابلوبرق: ۳ متر در ۵ متر = ۱۸ مترمربع",
+     "src": "round31C/pwC1 p25",
+     "of": "need",
+     "note": "room size"
+    },
+    {
+     "text": "ساعتِ آفتابِ کامل تو رفسنجان تابستون حدودِ ۶ ساعته",
+     "src": "round31C/pwC1 p4",
+     "of": "need",
+     "note": "sun hours 6 (when need becomes 6)"
+    },
+    {
+     "text": "پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون",
+     "src": "round31C/pwC1 p16",
+     "of": "area",
+     "note": "cost context: the count 12 is DISPUTED D9"
+    }
+   ]
+  },
+  {
+   "id": "C-pwC1-cost",
+   "title": "هزینهٔ پنل و سهمِ برادرها",
+   "src": [
+    "round31C/pwC1 p16"
+   ],
+   "rulings": [
+    "C205",
+    "C161",
+    "C89",
+    "C68"
+   ],
+   "corpus_ids": [
+    "F8-015"
+   ],
+   "notes": [
+    "DISPUTED D9: whether the count «۱۲» is a dependant of area/need (her p13 «⇒ ۱۲ پنل» is a rounding-up choice)."
+   ],
+   "data": {
+    "cnt": {
+     "phrase": "تعدادِ پنل",
+     "value": "12",
+     "display": "۱۲ تا",
+     "her": "۱۲",
+     "src": "round31C/pwC1 p16",
+     "unit": ""
+    },
+    "price": {
+     "phrase": "قیمتِ هر پنل",
+     "value": "9/2",
+     "display": "۴٫۵ میلیون",
+     "her": "۴٫۵",
+     "src": "round31C/pwC1 p16",
+     "unit": ""
+    },
+    "pump": {
+     "phrase": "پمپ",
+     "value": "38",
+     "display": "۳۸ میلیون",
+     "her": "۳۸ میلیون",
+     "src": "round31C/pwC1 p16",
+     "unit": ""
+    },
+    "pipe": {
+     "phrase": "لوله‌کشی",
+     "value": "23",
+     "display": "۲۳ میلیون",
+     "her": "۲۳",
+     "src": "round31C/pwC1 p16",
+     "unit": ""
+    },
+    "bro": {
+     "phrase": "برادرها",
+     "value": "3",
+     "display": "۳ برادر",
+     "her": "سه برادر",
+     "src": "round31C/pwC1 p16",
+     "unit": ""
+    },
+    "loan": {
+     "phrase": "وام",
+     "value": "70",
+     "display": "۷۰ میلیون",
+     "her": "۷۰ میلیون",
+     "src": "round31C/pwC1 p16",
+     "unit": ""
+    }
+   },
+   "results": {
+    "pan": {
+     "expr": "cnt*price",
+     "her": "پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون",
+     "src": "round31C/pwC1 p16",
+     "kind": "line",
+     "claimed": "54",
+     "note": ""
+    },
+    "s92": {
+     "expr": "pan+pump",
+     "her": "با پمپ ۳۸ میلیون میشه ۹۲",
+     "src": "round31C/pwC1 p16",
+     "kind": "line",
+     "claimed": "92",
+     "note": ""
+    },
+    "tot": {
+     "expr": "s92+pipe",
+     "her": "با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون",
+     "src": "round31C/pwC1 p16",
+     "kind": "line",
+     "claimed": "115",
+     "note": ""
+    },
+    "share": {
+     "expr": "tot/bro",
+     "her": "سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳",
+     "src": "round31C/pwC1 p16",
+     "kind": "line",
+     "claimed": "3833/100",
+     "note": ""
+    },
+    "rest": {
+     "expr": "tot-loan",
+     "her": "اگه وام ۷۰ میلیون بگیریم می‌مونه ۱۱۵ − ۷۰ = ۴۵",
+     "src": "round31C/pwC1 p16",
+     "kind": "line",
+     "claimed": "45",
+     "note": ""
+    },
+    "each": {
+     "expr": "rest/bro",
+     "her": "۴۵ = ۳ × ۱۵، یعنی نفری ۱۵",
+     "src": "round31C/pwC1 p16",
+     "kind": "line",
+     "claimed": "15",
+     "note": ""
+    },
+    "payback": {
+     "expr": "tot/(F(\"4.2\")*12)",
+     "her": "پس ۱۱۵ ÷ ۵۲٫۴ ≈ ۲٫۳ سال",
+     "src": "round31C/pwC1 p17",
+     "kind": "line",
+     "claimed": "23/10",
+     "note": "«۵۲٫۴» is her (wrong) 4.2 × 12; the relation is the annual diesel bill (exact 50.4)"
+    }
+   },
+   "collisions": [
+    {
+     "text": "قبضِ دیزل ماهی ۴٫۲ میلیون بود، سالی ۴٫۲ × ۱۲ = ۵۲٫۴ میلیون",
+     "src": "round31C/pwC1 p17",
+     "of": "cnt",
+     "note": "«× ۱۲» months, not the panel count"
+    },
+    {
+     "text": "افتِ فشارِ لوله رو از جدولِ سازنده درآوردم، حدودِ ۱۲ متره",
+     "src": "round31C/pwC1 p23",
+     "of": "cnt",
+     "note": "pressure loss 12 m"
+    },
+    {
+     "text": "امتیازِ تأمین‌کننده ۴/۵ بود",
+     "src": "round31C/pwC1 p17",
+     "of": "price",
+     "note": "a rating 4/5"
+    }
+   ]
+  },
+  {
+   "id": "C-pwC1-bro",
+   "title": "مخزنِ برادرم",
+   "src": [
+    "round31C/pwC1 p38"
+   ],
+   "rulings": [
+    "C161",
+    "C205"
+   ],
+   "corpus_ids": [
+    "F8-017",
+    "F8-018"
+   ],
+   "notes": [],
+   "data": {
+    "rate": {
+     "phrase": "پمپش",
+     "value": "12",
+     "display": "۱۲ متر مکعب در ساعت",
+     "her": "۱۲",
+     "src": "round31C/pwC1 p38",
+     "unit": ""
+    },
+    "v": {
+     "phrase": "مخزن",
+     "value": "160",
+     "display": "۱۶۰ متر مکعب",
+     "her": "۱۶۰",
+     "src": "round31C/pwC1 p38",
+     "unit": ""
+    }
+   },
+   "results": {
+    "t": {
+     "expr": "F(v)/rate",
+     "her": "۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت",
+     "src": "round31C/pwC1 p38",
+     "kind": "line",
+     "claimed": "133/10",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "C-pwC1-truck",
+   "title": "حملِ پنل‌ها",
+   "src": [
+    "round31C/pwC1 p41"
+   ],
+   "rulings": [
+    "C205",
+    "C160"
+   ],
+   "corpus_ids": [
+    "F8-019",
+    "F8-020"
+   ],
+   "notes": [],
+   "data": {
+    "pan": {
+     "phrase": "هزینهٔ پنل‌ها",
+     "value": "60000",
+     "display": "۶۰ میلیون",
+     "her": "۶۰ میلیون",
+     "src": "round31C/pwC1 p41",
+     "unit": ""
+    },
+    "truck": {
+     "phrase": "کامیون",
+     "value": "4200",
+     "display": "۴ میلیون و ۲۰۰",
+     "her": "۴ میلیون و ۲۰۰",
+     "src": "round31C/pwC1 p41",
+     "unit": ""
+    }
+   },
+   "results": {
+    "sum": {
+     "expr": "pan+truck",
+     "her": "۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰",
+     "src": "round31C/pwC1 p41",
+     "kind": "line",
+     "claimed": "64200",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "C-pwC1-drip",
+   "title": "قطره‌چکان‌ها",
+   "src": [
+    "round31C/pwC1 p44"
+   ],
+   "rulings": [
+    "C200"
+   ],
+   "corpus_ids": [
+    "F8-083"
+   ],
+   "notes": [],
+   "data": {
+    "dp": {
+     "phrase": "قطره‌چکان‌ها",
+     "value": "3/10",
+     "display": "۰٫۳ هزار تومن",
+     "her": "۳۰۰ تومن",
+     "src": "round31C/pwC1 p44",
+     "unit": ""
+    },
+    "dn": {
+     "phrase": "تعدادِ قطره‌چکان",
+     "value": "2000",
+     "display": "۲۰۰۰ تا",
+     "her": "۲۰۰۰ تا",
+     "src": "round31C/pwC1 p44",
+     "unit": ""
+    }
+   },
+   "results": {
+    "cost": {
+     "expr": "dn*dp",
+     "her": "۲۰۰۰ × ۳۰۰ = ۶۰۰ هزار تومن",
+     "src": "round31C/pwC1 p44",
+     "kind": "line",
+     "claimed": "600",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "C-pwC2-bayes",
+   "title": "احتمالِ بیماری با آزمایشِ مثبت",
+   "src": [
+    "round31C/pwC2 p1"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C66"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "prev": {
+     "phrase": "بیماری تو",
+     "value": "1",
+     "display": "۱ ٪",
+     "her": "۱٪",
+     "src": "round31C/pwC2 p1",
+     "unit": ""
+    },
+    "N": {
+     "phrase": "جمعیت",
+     "value": "1000",
+     "display": "۱۰۰۰ نفر",
+     "her": "۱۰۰۰ نفر",
+     "src": "round31C/pwC2 p1",
+     "unit": ""
+    },
+    "sens": {
+     "phrase": "درست مثبت",
+     "value": "90",
+     "display": "۹۰ ٪",
+     "her": "۹۰٪",
+     "src": "round31C/pwC2 p1",
+     "unit": ""
+    },
+    "fpr": {
+     "phrase": "اشتباهی مثبت",
+     "value": "9",
+     "display": "۹ ٪",
+     "her": "۹٪",
+     "src": "round31C/pwC2 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "sick": {
+     "expr": "N*F(prev)/100",
+     "her": "گام ۱: از ۱۰۰۰ نفر، ۱۰ نفر بیمارن.",
+     "src": "round31C/pwC2 p1",
+     "kind": "line",
+     "claimed": "10",
+     "note": ""
+    },
+    "tp": {
+     "expr": "sick*F(sens)/100",
+     "her": "گام ۲: از اون ۱۰ نفر، ۹ نفر مثبت میشن.",
+     "src": "round31C/pwC2 p1",
+     "kind": "line",
+     "claimed": "9",
+     "note": ""
+    },
+    "healthy": {
+     "expr": "N-sick",
+     "her": "گام ۴: سالم‌ها ۹۹۰ نفرن",
+     "src": "round31C/pwC2 p1",
+     "kind": "line",
+     "claimed": "990",
+     "note": ""
+    },
+    "fp": {
+     "expr": "healthy*F(fpr)/100",
+     "her": "و ۹٪شون میشه حدودِ ۸۹ نفر",
+     "src": "round31C/pwC2 p1",
+     "kind": "line",
+     "claimed": "89",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "۱) یه مسئلهٔ آمار تو دورهٔ آنلاینم",
+     "src": "round31C/pwC2 p1",
+     "of": "prev",
+     "note": "the list marker «۱)» (C31-36)"
+    },
+    {
+     "text": "۲) کلاً من استعدادِ ریاضی ندارم",
+     "src": "round31C/pwC2 p1",
+     "of": "prev",
+     "note": "the list marker «۲)» must not double"
+    },
+    {
+     "text": "گام ۱: از ۱۰۰۰ نفر",
+     "src": "round31C/pwC2 p1",
+     "of": "prev",
+     "note": "the step marker «گام ۱»"
+    },
+    {
+     "text": "کسایی که شبی ۶ ساعت می‌خوابن به اندازهٔ ۸ ساعتی‌ها سرحالن",
+     "src": "round31C/pwC2 p1",
+     "of": "fpr",
+     "note": "another item"
+    }
+   ]
+  },
+  {
+   "id": "D-tD3-main",
+   "title": "روپوش‌های مدرسه (گام‌های ۱ تا ۵)",
+   "src": [
+    "round31D/tD3 p1",
+    "p3",
+    "p5",
+    "p18"
+   ],
+   "rulings": [
+    "C205",
+    "C87",
+    "C89",
+    "C160",
+    "C161"
+   ],
+   "corpus_ids": [
+    "F8-036",
+    "F8-037",
+    "F8-038",
+    "F8-039",
+    "F8-040",
+    "F8-041",
+    "F8-042",
+    "F8-043",
+    "F8-044",
+    "F8-045"
+   ],
+   "notes": [
+    "«۴۲ × ۳ = ۱۲۶» (brother, p6) names nothing: not in the closure of n (C47: equal digits are not dependency)."
+   ],
+   "data": {
+    "n": {
+     "phrase": "روپوش",
+     "value": "42",
+     "display": "۴۲ تا",
+     "her": "۴۲ تا",
+     "src": "round31D/tD3 p1",
+     "unit": ""
+    },
+    "cl": {
+     "phrase": "پارچهٔ هر روپوش",
+     "value": "2",
+     "display": "۲ متر",
+     "her": "۲ متر",
+     "src": "round31D/tD3 p1",
+     "unit": ""
+    },
+    "pr": {
+     "phrase": "پارچه متری",
+     "value": "185",
+     "display": "۱۸۵ هزار",
+     "her": "۱۸۵",
+     "src": "round31D/tD3 p1",
+     "unit": ""
+    },
+    "have": {
+     "phrase": "پولی که دارم",
+     "value": "20000",
+     "display": "۲۰ میلیون",
+     "her": "۲۰ میلیون",
+     "src": "round31D/tD3 p1",
+     "unit": ""
+    },
+    "wage": {
+     "phrase": "دستمزدِ هر روپوش",
+     "value": "120",
+     "display": "۱۲۰ هزار",
+     "her": "۱۲۰",
+     "src": "round31D/tD3 p1",
+     "unit": ""
+    },
+    "lin": {
+     "phrase": "آسترِ هر روپوش",
+     "value": "1/2",
+     "display": "۰٫۵ متر",
+     "her": "۰٫۵",
+     "src": "round31D/tD3 p3",
+     "unit": ""
+    },
+    "cash": {
+     "phrase": "قیمتِ نقد",
+     "value": "180",
+     "display": "۱۸۰ هزار",
+     "her": "۱۸۰",
+     "src": "round31D/tD3 p5",
+     "unit": ""
+    },
+    "rolls": {
+     "phrase": "توپ",
+     "value": "6",
+     "display": "۶ توپ",
+     "her": "۶ توپ",
+     "src": "round31D/tD3 p18",
+     "unit": ""
+    }
+   },
+   "results": {
+    "m": {
+     "expr": "n*cl",
+     "her": "گام ۱: هر روپوش ۲ متر پارچه می‌بره، پس ۴۲ × ۲ = ۸۴ متر.",
+     "src": "round31D/tD3 p1",
+     "kind": "line",
+     "claimed": "84",
+     "note": ""
+    },
+    "cost": {
+     "expr": "m*pr",
+     "her": "گام ۲: پارچه متری ۱۸۵ هزار تومنه، پس ۸۴ × ۱۸۵ هزار = ۱۵ میلیون و ۵۴۰ هزار تومن.",
+     "src": "round31D/tD3 p1",
+     "kind": "line",
+     "claimed": "15540",
+     "note": ""
+    },
+    "left": {
+     "expr": "have-cost",
+     "her": "گام ۴: ۲۰ میلیون دارم، ۲۰ − ۱۵٫۵۴ = ۴٫۴۶ میلیون می‌مونه برای نخ و دستمزد.",
+     "src": "round31D/tD3 p1",
+     "kind": "line",
+     "claimed": "4460",
+     "note": ""
+    },
+    "wages": {
+     "expr": "n*wage",
+     "her": "گام ۵: دستمزدِ هر روپوش ۱۲۰ هزار، ۴۲ × ۱۲۰ = ۵۰۴۰ هزار",
+     "src": "round31D/tD3 p1",
+     "kind": "line",
+     "claimed": "5040",
+     "note": ""
+    },
+    "short": {
+     "expr": "wages-left",
+     "her": "پس ۵۸۰ هزار کم دارم",
+     "src": "round31D/tD3 p1",
+     "kind": "line",
+     "claimed": "580",
+     "note": ""
+    },
+    "lining": {
+     "expr": "n*lin",
+     "her": "آستر: ۴۲ × ۰٫۵ = ۲۱ متر لازمه",
+     "src": "round31D/tD3 p3",
+     "kind": "line",
+     "claimed": "21",
+     "note": ""
+    },
+    "half": {
+     "expr": "m/2",
+     "her": "۸۴ متر پارچه، نصفش میشه ۴۲ متر که این هفته می‌خرم",
+     "src": "round31D/tD3 p3",
+     "kind": "line",
+     "claimed": "42",
+     "note": ""
+    },
+    "bro": {
+     "expr": "n*F(\"2.2\")",
+     "her": "داداشم یه حسابِ دیگه کرد: ۴۲ × ۲٫۲ = ۹۲٫۴ متر با پرت",
+     "src": "round31D/tD3 p5",
+     "kind": "line",
+     "claimed": "462/5",
+     "note": ""
+    },
+    "cashc": {
+     "expr": "m*cash",
+     "her": "فروشنده گفت اگه نقد بدم متری ۱۸۰ میده، پس ۸۴ × ۱۸۰ = ۱۵ میلیون و ۱۲۰ میشه",
+     "src": "round31D/tD3 p5",
+     "kind": "line",
+     "claimed": "15120",
+     "note": ""
+    },
+    "saving": {
+     "expr": "cost-cashc",
+     "her": "و ۴۲۰ هزار کمتر",
+     "src": "round31D/tD3 p5",
+     "kind": "line",
+     "claimed": "420",
+     "note": ""
+    },
+    "perroll": {
+     "expr": "m/rolls",
+     "her": "۸۴ متر پارچه رو تو ۶ توپ می‌گیرم: ۸۴ ÷ ۶ = ۱۴ متر هر توپ.",
+     "src": "round31D/tD3 p18",
+     "kind": "line",
+     "claimed": "14",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "گام ۳: دکمه: ۶ × ۷ = ۴۲ دکمه برای ۶ تا روپوشِ اول، از ۵۰ تا ۷ تا می‌مونه.",
+     "src": "round31D/tD3 p1",
+     "of": "n",
+     "note": "buttons 42 = 6 × 7, never the order of 42"
+    },
+    {
+     "text": "نصفش میشه ۲۰ تا که با چرخِ دوم می‌دوزم",
+     "src": "round31D/tD3 p4",
+     "of": "have",
+     "note": "sizes"
+    },
+    {
+     "text": "۱۲ × ۱۵ = ۱۸۰ هزار برای کش",
+     "src": "round31D/tD3 p6",
+     "of": "cash",
+     "note": "elastic: the same 180, another quantity"
+    },
+    {
+     "text": "سایزها: s = 12، m = 10، l = 20 تا",
+     "src": "round31D/tD3 p4",
+     "of": "wage",
+     "note": "«12» of sizes"
+    },
+    {
+     "text": "۴۲ ÷ ۶ = ۷ و ۷ × ۳ = ۲۰",
+     "src": "round31D/tD3 p5",
+     "of": "rolls",
+     "note": "the grandchild's 6 is another quantity"
+    }
+   ]
+  },
+  {
+   "id": "D-tD3-machine",
+   "title": "چرخِ خیاطیِ دوم",
+   "src": [
+    "round31D/tD3 p16"
+   ],
+   "rulings": [
+    "C205"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "mc": {
+     "phrase": "چرخ",
+     "value": "4200",
+     "display": "۴ میلیون و ۲۰۰",
+     "her": "۴ میلیون و ۲۰۰",
+     "src": "round31D/tD3 p16",
+     "unit": ""
+    },
+    "k": {
+     "phrase": "قسط",
+     "value": "6",
+     "display": "۶ ماه",
+     "her": "۶",
+     "src": "round31D/tD3 p16",
+     "unit": ""
+    }
+   },
+   "results": {
+    "inst": {
+     "expr": "mc/k",
+     "her": "۴ میلیون و ۲۰۰ ÷ ۶ = ۷۰۰ هزار قسطِ هر ماه",
+     "src": "round31D/tD3 p16",
+     "kind": "line",
+     "claimed": "700",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "D-tD3-rooms",
+   "title": "اتاق‌های کارگاه",
+   "src": [
+    "round31D/tD3 p20"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C143"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "a1": {
+     "phrase": "عرضِ اتاقِ اول",
+     "value": "3",
+     "display": "۳ متر",
+     "her": "۳",
+     "src": "round31D/tD3 p20",
+     "unit": ""
+    },
+    "b1": {
+     "phrase": "طولِ اتاقِ اول",
+     "value": "4",
+     "display": "۴ متر",
+     "her": "۴",
+     "src": "round31D/tD3 p20",
+     "unit": ""
+    },
+    "a2": {
+     "phrase": "عرضِ اتاقِ دوم",
+     "value": "3",
+     "display": "۳ متر",
+     "her": "۳",
+     "src": "round31D/tD3 p20",
+     "unit": ""
+    },
+    "b2": {
+     "phrase": "طولِ اتاقِ دوم",
+     "value": "5",
+     "display": "۵ متر",
+     "her": "۵",
+     "src": "round31D/tD3 p20",
+     "unit": ""
+    }
+   },
+   "results": {
+    "r1": {
+     "expr": "a1*b1",
+     "her": "اتاقِ اول ۳ در ۴ = ۱۲ متر",
+     "src": "round31D/tD3 p20",
+     "kind": "line",
+     "claimed": "12",
+     "note": ""
+    },
+    "r2": {
+     "expr": "a2*b2",
+     "her": "اتاقِ دوم ۳ در ۵ = ۱۵ متر",
+     "src": "round31D/tD3 p20",
+     "kind": "line",
+     "claimed": "15",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "اتاقِ اول ۳ در ۴ = ۱۲ متر",
+     "src": "round31D/tD3 p20",
+     "of": "a2",
+     "note": "the «۳» of room 1 (another quantity) stays"
+    }
+   ]
+  },
+  {
+   "id": "D-tD3-embr",
+   "title": "اجارهٔ چرخِ گلدوزی",
+   "src": [
+    "round31D/tD3 p37"
+   ],
+   "rulings": [
+    "C197",
+    "C205(1)",
+    "C66"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "rent": {
+     "phrase": "اجارهٔ چرخِ گلدوزی",
+     "value": "2400",
+     "display": "۲ میلیون و ۴۰۰",
+     "her": "۲ میلیون و ۴۰۰",
+     "src": "round31D/tD3 p37",
+     "unit": ""
+    },
+    "disc": {
+     "phrase": "تخفیف",
+     "value": "10",
+     "display": "۱۰ ٪",
+     "her": "۱۰٪",
+     "src": "round31D/tD3 p37",
+     "unit": ""
+    }
+   },
+   "results": {
+    "net": {
+     "expr": "rent*(1-F(disc)/100)",
+     "her": "اجارهٔ چرخِ گلدوزی ماهی ۲ میلیون و ۴۰۰ ـه، با ۱۰٪ تخفیف میشه ۲ میلیون و ۱۶۰",
+     "src": "round31D/tD3 p37",
+     "kind": "line",
+     "claimed": "2160",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "۱ میلیون و ۲۰۰ + ۲ میلیون و ۳۰۰ + ۱ میلیون و ۱۰۰ + ۳ میلیون و ۴۰۰ + … = ۱۹ میلیون و ۷۰۰",
+     "src": "round31D/tD3 p8",
+     "of": "rent",
+     "note": "«۳ میلیون و ۴۰۰» of the expense list (D31-9)"
+    }
+   ]
+  },
+  {
+   "id": "D-tD3-sleeve",
+   "title": "برشِ آستین‌ها",
+   "src": [
+    "round31D/tD3 p39"
+   ],
+   "rulings": [
+    "C198",
+    "C162",
+    "C160"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "tables": {
+     "phrase": "میز",
+     "value": "6",
+     "display": "۶ تا",
+     "her": "۶ تا",
+     "src": "round31D/tD3 p39",
+     "unit": ""
+    },
+    "per": {
+     "phrase": "رو هر میز",
+     "value": "7",
+     "display": "۷ آستین",
+     "her": "۷ تا",
+     "src": "round31D/tD3 p39",
+     "unit": ""
+    },
+    "t2": {
+     "phrase": "میزِ دوم",
+     "value": null,
+     "display": null,
+     "her": "(۷)",
+     "src": "round31D/tD3 p39",
+     "unit": ""
+    },
+    "tot": {
+     "phrase": "آستین",
+     "value": "50",
+     "display": "۵۰ تا",
+     "her": "۵۰ تا",
+     "src": "round31D/tD3 p39",
+     "unit": ""
+    }
+   },
+   "results": {
+    "cut": {
+     "expr": "(tables-1)*per+(t2 if t2 is not None else per)",
+     "her": "۶ × ۷ = ۴۲",
+     "src": "round31D/tD3 p39",
+     "kind": "line",
+     "claimed": "42",
+     "note": ""
+    },
+    "rem": {
+     "expr": "tot-cut",
+     "her": "از ۵۰ تا ۸ تا می‌مونه",
+     "src": "round31D/tD3 p39",
+     "kind": "line",
+     "claimed": "8",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "D-tD3-elastic",
+   "title": "بسته‌های کش",
+   "src": [
+    "round31D/tD3 p42"
+   ],
+   "rulings": [
+    "C200"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "bp": {
+     "phrase": "هر بسته کش",
+     "value": "300",
+     "display": "۳۰۰ هزار",
+     "her": "۳۰۰",
+     "src": "round31D/tD3 p42",
+     "unit": ""
+    },
+    "nb": {
+     "phrase": "بسته",
+     "value": "4",
+     "display": "۴ بسته",
+     "her": "۴ بسته",
+     "src": "round31D/tD3 p42",
+     "unit": ""
+    }
+   },
+   "results": {
+    "cost": {
+     "expr": "nb*bp",
+     "her": "۴ × ۳۰۰ = ۱ میلیون و ۲۰۰",
+     "src": "round31D/tD3 p42",
+     "kind": "line",
+     "claimed": "1200",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "D-tD3-iron",
+   "title": "دستمزدِ اتوکار",
+   "src": [
+    "round31D/tD3 p44"
+   ],
+   "rulings": [
+    "C199",
+    "C205(1)",
+    "C66"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "iw": {
+     "phrase": "دستمزدِ اتوکار",
+     "value": "150",
+     "display": "۱۵۰ هزار",
+     "her": "۱۵۰",
+     "src": "round31D/tD3 p44",
+     "unit": ""
+    },
+    "n": {
+     "phrase": "روپوش",
+     "value": "42",
+     "display": "۴۲ تا",
+     "her": "۴۲",
+     "src": "round31D/tD3 p44",
+     "unit": ""
+    }
+   },
+   "results": {
+    "tot": {
+     "expr": "n*iw",
+     "her": "۴۲ × ۱۵۰ = ۶ میلیون و ۳۰۰",
+     "src": "round31D/tD3 p44",
+     "kind": "line",
+     "claimed": "6300",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "۱۵۰ هزار تومن × ۴ = ۶۰۰ هزار تومن",
+     "src": "round31D/tD3 p6",
+     "of": "iw",
+     "note": "the brother's calc (D31-12 moved it)"
+    }
+   ]
+  },
+  {
+   "id": "D-tD3-bags",
+   "title": "کیف‌های پارچه‌ای (فقط گفت‌وگو)",
+   "src": [
+    "round31D/tD3 p46"
+   ],
+   "rulings": [
+    "C89",
+    "C142"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "nb": {
+     "phrase": "کیف",
+     "value": "25",
+     "display": "۲۵ تا",
+     "her": "۲۵ تا",
+     "src": "round31D/tD3 p46",
+     "unit": ""
+    },
+    "pb": {
+     "phrase": "هر کدوم",
+     "value": "2/5",
+     "display": "۰٫۴ متر",
+     "her": "۰٫۴ متر",
+     "src": "round31D/tD3 p46",
+     "unit": ""
+    }
+   },
+   "results": {
+    "m": {
+     "expr": "nb*pb",
+     "her": "۲۵ × ۰٫۴ = ۱۰ متر",
+     "src": "round31D/tD3 p46",
+     "kind": "line",
+     "claimed": "10",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "D-tD1-parquet",
+   "title": "پارکتِ پذیرایی",
+   "src": [
+    "round31D/tD1 p1",
+    "p11"
+   ],
+   "rulings": [
+    "C205",
+    "C87",
+    "C89",
+    "C47",
+    "C66"
+   ],
+   "corpus_ids": [
+    "F8-046",
+    "F8-047",
+    "F8-048",
+    "F8-049",
+    "F8-050",
+    "F8-051",
+    "F8-052",
+    "F8-053",
+    "F8-054",
+    "F8-055",
+    "F8-056",
+    "F8-057"
+   ],
+   "notes": [
+    "«دستمزدِ نصب متری» names step 4 (parquet), not «نصبِ قرنیز» (both 150): bind by phrase (C143)."
+   ],
+   "data": {
+    "L": {
+     "phrase": "طولِ پذیرایی",
+     "value": "5",
+     "display": "۵ متر",
+     "her": "۵ متر",
+     "src": "round31D/tD1 p1",
+     "unit": ""
+    },
+    "W": {
+     "phrase": "عرضِ پذیرایی",
+     "value": "4",
+     "display": "۴ متر",
+     "her": "۴ متر",
+     "src": "round31D/tD1 p1",
+     "unit": ""
+    },
+    "waste": {
+     "phrase": "پرت",
+     "value": "10",
+     "display": "۱۰ درصد",
+     "her": "۱۰ درصد",
+     "src": "round31D/tD1 p1",
+     "unit": ""
+    },
+    "pp": {
+     "phrase": "هر مترمربع",
+     "value": "850",
+     "display": "۸۵۰ هزار",
+     "her": "۸۵۰ هزار",
+     "src": "round31D/tD1 p1",
+     "unit": ""
+    },
+    "wage": {
+     "phrase": "دستمزدِ نصب متری",
+     "value": "150",
+     "display": "۱۵۰ هزار",
+     "her": "۱۵۰ هزار",
+     "src": "round31D/tD1 p1",
+     "unit": ""
+    },
+    "sav": {
+     "phrase": "پس‌اندازم",
+     "value": "18000",
+     "display": "۱۸ میلیون",
+     "her": "۱۸ میلیونه",
+     "src": "round31D/tD1 p1",
+     "unit": ""
+    },
+    "sk": {
+     "phrase": "قیمتِ قرنیز متری",
+     "value": "160",
+     "display": "۱۶۰ هزار",
+     "her": "۱۶۰",
+     "src": "round31D/tD1 p11",
+     "unit": ""
+    },
+    "skw": {
+     "phrase": "نصبِ قرنیز",
+     "value": "150",
+     "display": "۱۵۰ هزار",
+     "her": "۱۵۰ هزار",
+     "src": "round31D/tD1 p11",
+     "unit": ""
+    }
+   },
+   "results": {
+    "area": {
+     "expr": "L*W",
+     "her": "گام ۱: پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع.",
+     "src": "round31D/tD1 p1",
+     "kind": "line",
+     "claimed": "20",
+     "note": ""
+    },
+    "need": {
+     "expr": "area*(1+F(waste)/100)",
+     "her": "گام ۲: با ۱۰ درصد پرت، ۲۰ × ۱٫۱ = ۲۲ مترمربع پارکت لازمه.",
+     "src": "round31D/tD1 p1",
+     "kind": "line",
+     "claimed": "22",
+     "note": ""
+    },
+    "cost": {
+     "expr": "need*pp",
+     "her": "گام ۳: هر مترمربع ۸۵۰ هزار تومنه، پس ۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن.",
+     "src": "round31D/tD1 p1",
+     "kind": "line",
+     "claimed": "18700",
+     "note": ""
+    },
+    "lab": {
+     "expr": "area*wage",
+     "her": "گام ۴: دستمزدِ نصب متری ۱۵۰ هزار: ۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن.",
+     "src": "round31D/tD1 p1",
+     "kind": "line",
+     "claimed": "3000",
+     "note": ""
+    },
+    "total": {
+     "expr": "cost+lab",
+     "her": "گام ۵: جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون",
+     "src": "round31D/tD1 p1",
+     "kind": "line",
+     "claimed": "22700",
+     "note": ""
+    },
+    "short": {
+     "expr": "total-sav",
+     "her": "پس‌اندازم ۱۸ میلیونه، پس ۴ میلیون و ۷۰۰ کم دارم.",
+     "src": "round31D/tD1 p1",
+     "kind": "line",
+     "claimed": "4700",
+     "note": ""
+    },
+    "per": {
+     "expr": "2*(L+W)",
+     "her": "قرنیز: دورِ پذیرایی ۲ × (۵ + ۴) = ۱۸ متره",
+     "src": "round31D/tD1 p11",
+     "kind": "line",
+     "claimed": "18",
+     "note": ""
+    },
+    "skc": {
+     "expr": "per*sk",
+     "her": "متری ۱۶۰ هزار، پس ۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰",
+     "src": "round31D/tD1 p11",
+     "kind": "line",
+     "claimed": "2880",
+     "note": ""
+    },
+    "skl": {
+     "expr": "per*skw",
+     "her": "نصبِ قرنیز هم ۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰",
+     "src": "round31D/tD1 p11",
+     "kind": "line",
+     "claimed": "2600",
+     "note": "exact 2,700 at basis (F2 matter)"
+    }
+   },
+   "collisions": [
+    {
+     "text": "پس‌اندازم ۱۸ میلیونه",
+     "src": "round31D/tD1 p1",
+     "of": "L",
+     "note": "D31-37: savings are data, never «از ۵ متر در ۴ متر حساب شده بود؟»"
+    },
+    {
+     "text": "داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰",
+     "src": "round31D/tD1 p25",
+     "of": "W",
+     "note": "another 18 × 20"
+    },
+    {
+     "text": "اتاقِ خواب هم ۳ متر در ۴ متر = ۱۴ مترمربع",
+     "src": "round31D/tD1 p13",
+     "of": "W",
+     "note": "bedroom, its own 4"
+    },
+    {
+     "text": "چسب و زیرسازی ۳ × ۴۰۰ = ۱۲۰۰ هزار تومن",
+     "src": "round31D/tD1 p9",
+     "of": "W",
+     "note": "glue"
+    }
+   ]
+  },
+  {
+   "id": "D-tD1-car",
+   "title": "گازسوز کردنِ ماشین",
+   "src": [
+    "round31D/tD1 p30"
+   ],
+   "rulings": [
+    "C89",
+    "C68"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "km": {
+     "phrase": "کارکردِ ماهانه",
+     "value": "400",
+     "display": "۴۰۰ کیلومتر",
+     "her": "۴۰۰ کیلومتر",
+     "src": "round31D/tD1 p16",
+     "unit": ""
+    },
+    "l100": {
+     "phrase": "مصرف در ۱۰۰ کیلومتر",
+     "value": "8",
+     "display": "۸ لیتر",
+     "her": "۸ لیتر",
+     "src": "round31D/tD1 p30",
+     "unit": ""
+    },
+    "lp": {
+     "phrase": "لیتری",
+     "value": "3",
+     "display": "۳ هزار",
+     "her": "۳ هزار",
+     "src": "round31D/tD1 p30",
+     "unit": ""
+    }
+   },
+   "results": {
+    "lit": {
+     "expr": "F(km)/100*l100",
+     "her": "پس ۴ × ۸ = ۳۲ لیتر در ماه",
+     "src": "round31D/tD1 p30",
+     "kind": "line",
+     "claimed": "32",
+     "note": ""
+    },
+    "cost": {
+     "expr": "lit*lp",
+     "her": "۳۲ × ۳ = ۹۶ هزار تومن در ماه",
+     "src": "round31D/tD1 p30",
+     "kind": "line",
+     "claimed": "96",
+     "note": ""
+    }
+   },
+   "collisions": []
+  },
+  {
+   "id": "D-arD2-yard",
+   "title": "حصار و چراغِ حیاط",
+   "src": [
+    "round31D/arD2 p1"
+   ],
+   "rulings": [
+    "C205(1)",
+    "C66",
+    "C67",
+    "C143"
+   ],
+   "corpus_ids": [],
+   "notes": [],
+   "data": {
+    "W": {
+     "phrase": "عرضِ حیاط",
+     "value": "5",
+     "display": "۵ متر",
+     "her": "۵",
+     "src": "round31D/arD2 p1",
+     "unit": ""
+    },
+    "Lg": {
+     "phrase": "طولِ حیاط",
+     "value": "8",
+     "display": "۸ متر",
+     "her": "۸ متر",
+     "src": "round31D/arD2 p1",
+     "unit": ""
+    },
+    "fp": {
+     "phrase": "هر متر حصار",
+     "value": "300",
+     "display": "۳۰۰ هزار",
+     "her": "۳۰۰ هزار",
+     "src": "round31D/arD2 p1",
+     "unit": ""
+    },
+    "pole": {
+     "phrase": "ارتفاعِ تیرِ چراغ",
+     "value": "15",
+     "display": "۱۵ متر",
+     "her": "۱۵ متره",
+     "src": "round31D/arD2 p1",
+     "unit": ""
+    },
+    "dist": {
+     "phrase": "فاصلهٔ تیر با دیوار",
+     "value": "8",
+     "display": "۸ متر",
+     "her": "۸ متر",
+     "src": "round31D/arD2 p1",
+     "unit": ""
+    }
+   },
+   "results": {
+    "per": {
+     "expr": "2*(W+Lg)",
+     "her": "محیطش ۲ × (۵ + ۸) = ۲۶ متره",
+     "src": "round31D/arD2 p1",
+     "kind": "line",
+     "claimed": "26",
+     "note": ""
+    },
+    "area": {
+     "expr": "W*Lg",
+     "her": "مساحتش ۵ × ۸ = ۴۰ مترمربع",
+     "src": "round31D/arD2 p1",
+     "kind": "line",
+     "claimed": "40",
+     "note": ""
+    },
+    "fence": {
+     "expr": "per*fp",
+     "her": "۲۶ × ۳۰۰ = ۷۸۰۰ هزار تومن میشه",
+     "src": "round31D/arD2 p1",
+     "kind": "line",
+     "claimed": "7800",
+     "note": ""
+    },
+    "diag": {
+     "expr": "S(pole*pole+dist*dist)",
+     "her": "√(۱۵² + ۸²) = ۱۷ متر میشه",
+     "src": "round31D/arD2 p1",
+     "kind": "line",
+     "claimed": "17",
+     "note": ""
+    }
+   },
+   "collisions": [
+    {
+     "text": "یه کابلِ ۱۵ متری هم خریدم که فکر کنم کمه",
+     "src": "round31D/arD2 p1",
+     "of": "pole",
+     "note": "cable 15 m ≠ pole 15 m (her p3: «کابلِ ۱۵ متری … سرِ جاشه»)"
+    },
+    {
+     "text": "تیرِ چراغ ۱۵ متره و ۸ متر با دیوار فاصله داره",
+     "src": "round31D/arD2 p1",
+     "of": "Lg",
+     "note": "pole distance 8 ≠ yard length 8"
+    },
+    {
+     "text": "حیاط ۵ متر در ۸ متره",
+     "src": "round31D/arD2 p1",
+     "of": "dist",
+     "note": "yard length 8 ≠ pole distance 8"
+    },
+    {
+     "text": "سیم‌کشیِ روی دیوار هم ۳ متر در ۴ متر = ۱۲ مترمربع",
+     "src": "round31D/arD2 p4",
+     "of": "W",
+     "note": "wall wiring"
+    }
+   ]
+  }
+ ]
+}
