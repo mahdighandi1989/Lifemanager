@@ -7,7 +7,7 @@
 //  اصلاح برای همهٔ رده (نه هر وارسی جدا):
 //   ۱. پیش از هر goto، رونوشتِ فروشگاه همان‌طور که سندِ کنونی می‌بیند (همهٔ کلیدها؛ رکوردها همان که نوشتنِ pagehide ِ خودِ صفحه می‌نویسد) در window.name
 //      می‌رود (پس از goto می‌ماند). init script ِ سندِ تازه فقط اگر فروشگاه را **خالی یا جز آن** یافت (کلیدی کم/زیاد/دیگر؛ رکوردها نه همان
-//      که سندِ پیشین دید و نه همان که نوشتنِ pagehide ِ آن می‌نوشت) آن را برمی‌گرداند — یعنی همان فروشگاهِ ماندگاری که مرورگرِ واقعیِ
+//      که نوشتنِ pagehide ِ سندِ پیشین می‌نوشت — JSON ِ APP.S.recs ِ آن؛ دیده شد نوشتنِ pagehide گاهی به سندِ تازه نمی‌رسد) آن را برمی‌گرداند — یعنی همان فروشگاهِ ماندگاری که مرورگرِ واقعیِ
 //      کاربر دارد؛ اجرایی که فروشگاهش سالم رسید دقیقاً همان رفتارِ پیشین است. هر برگرداندن شمرده می‌شود (r.harness.lost.restored).
 //   ۲. هر بارگذاری سنجیده می‌شود (فروشگاهِ خالی بی برگرداندن، یا نشست‌های گفت‌وگو ← ۰)؛ بازپخشی که باز فروشگاهش را از دست داد (یا opt.expect ِ فراخوان را
 //      برآورده نکرد) کامل دوباره اجرا می‌شود — تا opt.harnessRetries بار (پیش‌فرض ۲). اگر هیچ اجرایی معتبر نشد، replay خطای «harness invalid (no page verdict)»
@@ -17,7 +17,7 @@ const INIT = '(function(){var n=null;try{n=localStorage.length}catch(e){}window.
   'for(i=0;i<localStorage.length;i++){k=localStorage.key(i);cur[k]=localStorage.getItem(k)}' +
   'Object.keys(cur).forEach(function(k){if(!(k in R)&&!(k===K&&S.recs!=null)){localStorage.removeItem(k);fix++}});' +
   'Object.keys(R).forEach(function(k){if(k!==K&&cur[k]!==R[k]){localStorage.setItem(k,R[k]);fix++}});' +
-  'var want=S.recs!=null?S.recs:R[K];if(want!=null&&cur[K]!==want&&cur[K]!==R[K]){localStorage.setItem(K,want);fix++}}catch(e){fix=-1}window.__llaRestored=fix})();';
+  'var want=S.recs!=null?S.recs:R[K];if(want!=null&&cur[K]!==want){localStorage.setItem(K,want);fix++}}catch(e){fix=-1}window.__llaRestored=fix})();';
 const note = (t) => { console.error('[replay guard] ' + t); if (process.env.LLA_GUARD_LOG) { try { require('fs').appendFileSync(process.env.LLA_GUARD_LOG, new Date().toISOString() + ' ' + t + '\n'); } catch (e) { } } };   // LLA_GUARD_LOG: شمارشِ اجراهای دوباره در یک دور
 const wait = ms => new Promise(r => setTimeout(r, ms));
 /* پیش از goto: چند کلید در فروشگاه و چند نشستِ گفت‌وگوی دارای پیام (صفحهٔ about:blank ⇒ null) */
