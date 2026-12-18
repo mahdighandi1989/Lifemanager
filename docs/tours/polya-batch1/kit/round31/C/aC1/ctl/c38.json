@@ -1,0 +1,1 @@
+{"eval": "(()=>APP.liveAll().map(r=>r.p.title).join(' | ')+' || '+document.querySelector('#main').innerText.slice(0,600))()"}

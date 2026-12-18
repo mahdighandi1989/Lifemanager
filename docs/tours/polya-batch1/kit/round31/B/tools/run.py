@@ -20,7 +20,9 @@ def start():
     if not os.path.exists(f'{D}/base.txt'):
         import datetime; open(f'{D}/base.txt', 'w').write(str((datetime.date(2026, 10, 25) - datetime.datetime.utcnow().date()).days))
     lg = open(f'{D}/harness.log', 'a')
-    p = subprocess.Popen(['node', f'{R}/tools/harness.js', D], stdout=lg, stderr=lg, start_new_session=True)
+    env = dict(os.environ)
+    if os.path.exists(f'{D}/page.txt'): env['PAGE'] = 'file://' + open(f'{D}/page.txt').read().strip()
+    p = subprocess.Popen(['node', f'{R}/tools/harness.js', D], stdout=lg, stderr=lg, start_new_session=True, env=env)
     open(f'{D}/pid.txt', 'w').write(str(p.pid)); open(f'{R}/pids.txt', 'a').write(f'{p.pid} harness {sid}\n')
     for i in range(60):
         time.sleep(1)
@@ -37,6 +39,7 @@ def short(o):
     return ' | '.join(s), m
 def ctltext(e):
     if 'ctl' in e: return json.dumps(e['ctl'], ensure_ascii=False)
+    if 'k' not in e: return '{"eval":"1"}'
     src, n = e['k'].split(':'); c = open(f'{K}/{src}/ctl/c{n}.json', encoding='utf-8').read()
     old = set(re.findall(r'pb_l_[a-z0-9]{8,}', c))
     if old:
@@ -75,6 +78,14 @@ def main():
                 if '"say"' in c:
                     for x in m[-int(os.environ.get('NM', '1')):]: print('   ', x[:W].replace('\n', ' ⏎ '))
         if k >= len(seq): print('SEQ END at', k); return
-        c = ctltext(seq[k]); json.loads(c)
+        if 'hook' in seq[k] and not os.path.exists(f'{D}/hook_{k}.done'):
+            r = subprocess.run(seq[k]['hook'], shell=True, capture_output=True, text=True, cwd=R)
+            print('HOOK', k, seq[k]['hook'][:120], '=>', (r.stdout + r.stderr)[-200:].replace(chr(10), ' '))
+            open(f'{D}/hook_{k}.done', 'w').write('1')
+            if seq[k].get('restart'):
+                try: os.kill(int(open(f'{D}/pid.txt').read()), 9)
+                except Exception: pass
+                time.sleep(2); start()
+        c = ctltext(seq[k]) if ('k' in seq[k] or 'ctl' in seq[k]) else '{"eval":"1"}'; json.loads(c)
         open(f'{D}/ctl/c{k+1}.json', 'w', encoding='utf-8').write(c); t0 = time.time()
 main()

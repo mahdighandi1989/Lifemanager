@@ -23,6 +23,9 @@ for it in items:
         w({"eval":"(async()=>{const s=APP.ASSIST.cur();APP.go('dossier',s.id);await new Promise(r=>setTimeout(r,900));return document.querySelector('#main').innerText.slice(0,%d)})()"%it.get('n',5000)})
     elif 'today' in it:
         w({"eval":"(async()=>{APP.go('today');await new Promise(r=>setTimeout(r,900));return document.querySelector('#main').innerText.slice(0,%d)})()"%it.get('n',3000)})
+    elif 'edit' in it:
+        m,o,nw=it['edit']
+        w({"eval":"(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const pn=document.querySelector('.as-panel');if(!pn||pn.hidden)APP.ASSIST.toggle(true);await W(800);const T=[...document.querySelectorAll('.as-mtools')].filter(x=>(x.parentElement.innerText||'').indexOf(%s)>=0);const w=T.pop();if(!w)return 'NO TOOLS';w.querySelector('.as-editb').click();await W(700);const ta=w.parentElement.querySelector('textarea')||document.querySelector('.as-edtx');if(!ta)return 'NO TA';const o=ta.value;ta.value=o.replace(%s,%s);ta.dispatchEvent(new Event('input',{bubbles:true}));if(ta.value===o)return 'NOT REPLACED '+o.slice(0,120);await W(300);const b=document.querySelector('.as-edsave');if(!b)return 'NO SAVE';b.click();await W(1500);return 'saved: '+ta.value.slice(0,200)})()"%(json.dumps(m,ensure_ascii=False),json.dumps(o,ensure_ascii=False),json.dumps(nw,ensure_ascii=False))})
     elif 'js' in it: w({"eval":it['js']})
     elif 'shot' in it: w({"shot":{"name":it['shot'],"full":True}})
 print('ctls now',n)

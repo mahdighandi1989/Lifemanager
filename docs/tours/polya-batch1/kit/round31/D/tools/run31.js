@@ -76,7 +76,7 @@ Object.entries(spec.extraReplies || {}).forEach(([k, v]) => { keys.push(k); repl
       APP.callAI = ask; APP.render(); }); await G.after(p, pre, lost, at); };
   const settle = async () => { try { await p.waitForFunction(() => !(window.APP && APP.ASSIST && APP.ASSIST.busy && APP.ASSIST.busy()), null, { timeout: 600000 }); } catch (e) { } await wait(150); };
   const VIEWS = ['mind', 'maps', 'today'];
-  const snapViews = async (tag) => { for (const v of VIEWS) { try { await p.evaluate((v) => { try { APP.ASSIST.toggle(false); } catch (e) { } APP.go(v); }, v); await wait(900); await p.screenshot({ path: path.join(D, 'out', 'view_' + tag + '_' + v + '.png'), fullPage: true }); } catch (e) { } } };
+  const snapViews = async (tag) => { let __sv=null; try { __sv = await p.evaluate(() => [APP.state.view, APP.state.arg]); } catch (e) { } for (const v of VIEWS) { try { await p.evaluate((v) => { try { APP.ASSIST.toggle(false); } catch (e) { } APP.go(v); }, v); await wait(900); await p.screenshot({ path: path.join(D, 'out', 'view_' + tag + '_' + v + '.png'), fullPage: true }); } catch (e) { } } if (__sv && __sv[0]) { try { await p.evaluate((sv) => { APP.go(sv[0], sv[1]); }, __sv); await wait(700); LOG('snap restored view ' + __sv[0]); } catch (e) { } } };
   const msgs = () => p.evaluate(() => { const s = APP.ASSIST.cur(); return s ? s.msgs.map(m => m.role + ': ' + m.text) : []; }).catch(() => []);
   await boot(); await snapViews('pre');
   let prevN = 0;
@@ -87,7 +87,7 @@ Object.entries(spec.extraReplies || {}).forEach(([k, v]) => { keys.push(k); repl
       Object.keys(cmd).forEach(k => note(typeof cmd[k] === 'string' ? cmd[k] : JSON.stringify(cmd[k]))); await sync();
       if (cmd.clock) { const cur = await p.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); });
         LOG('clock step ' + cmd.clock + ' page=' + cur);
-        if (cmd.clock > cur) { const off = await p.evaluate(() => Date.now() - (window.__R0 ? window.__R0.now() : Date.now())).catch(() => 0); await p.clock.setSystemTime(new Date(new Date(cmd.clock + 'T09:00:00Z').getTime() - off)); LOG('CLOCK -> ' + cmd.clock + ' (inject offset ' + off + ' ms)'); if (cmd.reloadAfterClock !== false) { const st = await p.evaluate(() => ({ v: APP.state.view, a: APP.state.arg, s: APP.state.sub })).catch(() => null); await boot(); await settle(); if (st) await p.evaluate((st) => { APP.go(st.v, st.a, st.s); }, st).catch(() => { }); } } }
+        if (cmd.clock > cur) { const off = await p.evaluate(() => Date.now() - (window.__R0 ? window.__R0.now() : Date.now())).catch(() => 0); await p.clock.setSystemTime(new Date(new Date(cmd.clock + 'T09:00:00Z').getTime() - off)); LOG('CLOCK -> ' + cmd.clock + ' (inject offset ' + off + ' ms)'); if (cmd.reloadAfterClock === true) { const st = await p.evaluate(() => ({ v: APP.state.view, a: APP.state.arg, s: APP.state.sub })).catch(() => null); await boot(); await settle(); if (st) await p.evaluate((st) => { APP.go(st.v, st.a, st.s); }, st).catch(() => { }); } } }
       if (cmd.eval0) await p.evaluate(sub(cmd.eval0));
       if (cmd.say != null) { LOG('SAY s' + at + ' ' + String(cmd.say).slice(0, 80).replace(/\n/g, ' ')); await p.evaluate(async (t) => { const pn = document.querySelector('.as-panel'); if (!pn || pn.hidden) APP.ASSIST.toggle(true); await APP.ASSIST.send(t || ''); }, cmd.say); await settle(); }
       if (cmd.eval) { r = await p.evaluate(sub(cmd.eval)); await settle(); }
