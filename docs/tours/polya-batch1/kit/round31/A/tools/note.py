@@ -1,6 +1,9 @@
-# note.py SID SHEETNUM AT TEXT : append a routine reply note to the sheet file (answered)
-import json,sys
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round31A'
-s,num,at,text=sys.argv[1:5]; f=f'{R}/{s}/sheets/sh{num}.json'; d=json.load(open(f))
-d['notes'].append({'id':'r'+str(len(d['notes'])),'by':'routine','at':at,'text':text}); d['status']='answered'
-json.dump(d,open(f,'w'),ensure_ascii=False,indent=1); print('noted',num,len(d['notes']))
+#!/usr/bin/env python3
+"""note.py <sid> <sheet#> <daysOffset> <text> : append a routine reply note to sheets/sh<n>.json and mark it answered"""
+import json,sys,datetime
+B='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round31A'
+sid,n,d,text=sys.argv[1],sys.argv[2],float(sys.argv[3]),sys.argv[4]
+f=f'{B}/{sid}/sheets/sh{n}.json'; s=json.load(open(f))
+at=(datetime.datetime.utcnow()+datetime.timedelta(days=d)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
+s['notes'].append({'id':'r'+str(len(s['notes'])),'by':'routine','at':at,'text':text}); s['status']='answered'
+json.dump(s,open(f,'w'),ensure_ascii=False,indent=1); print('note added',at,s['status'],len(s['notes']))

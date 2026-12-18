@@ -1,0 +1,1 @@
+{"eval": "(()=>{APP.go('lprob',__ID(0));const t=document.getElementById('main').innerText;const i=t.indexOf('منتظر');return i<0?'NO منتظر':t.slice(Math.max(0,i-200),i+500)})()"}

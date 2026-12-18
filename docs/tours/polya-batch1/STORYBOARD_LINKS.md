@@ -8,3 +8,4 @@
 - دورِ ۳۱ D — https://claude.ai/artifact/89Rq3mP3Vs2CYfJqZPZ75L
 - دورِ ۳۱ B — https://claude.ai/artifact/5vnriuMia1ma8oLZMZfVja (یافته‌ها: round31B/<sid>/findings.md؛ ۳۴ سناریو؛ round31B/PARTS.md، round31B/defects.md)
 - دورِ ۳۱ C — https://claude.ai/artifact/5YqS7HGgerCJwWmjomWJ4f (یافته‌ها: round31C/<sid>/findings.md؛ ۲۱ سناریو؛ round31C/PARTS.md، round31C/defects.md؛ ایمیلِ هر سناریو همین پیوند را دارد)
+- دورِ ۳۱ A — https://claude.ai/artifact/91WEMispzw9gyGiD4L1n4c (یافته‌ها: round31A/<sid>/findings.md؛ ۲۱ سناریو؛ round31A/PARTS.md، round31A/defects.md؛ ایمیلِ هر سناریو همین پیوند را دارد)

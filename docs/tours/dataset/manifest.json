@@ -423,8 +423,8 @@
    "source": "reports/round27D_handback.md"
   },
   "round31A": {
-   "commit": null,
-   "source": null
+   "commit": "8bcbcf9c",
+   "source": "reports/round31A_handback.md"
   },
   "round31B": {
    "commit": null,
@@ -830,10 +830,10 @@
  },
  "generator": "scripts/tours/collect_dataset.py",
  "scenarios": {
-  "bytes": 1229877,
+  "bytes": 1229991,
   "path": "scenarios.jsonl.gz",
   "records": 50,
-  "sha256": "c694963d607d6df4cba43a1d82b90c16198470e1c672d4fb2990deaa4d1e09ec"
+  "sha256": "5b61f6616b7b871c4991568b607b402cc6cae65cc939dbde78f0d76f654923a4"
  },
  "schema_version": 1,
  "shards": [
@@ -1185,11 +1185,11 @@
    ]
   },
   {
-   "bytes": 512757,
+   "bytes": 512776,
    "path": "exchanges/round31.jsonl.gz",
    "preserved": false,
    "records": 759,
-   "sha256": "1a152a21cf93b514f4c21adb5f651d31e269191ca2940ea593d3fa6547bd07f8",
+   "sha256": "957c6bc21fe4ab7263db7a5339df9db47e70a9353e82f8f39e84855f81cc955a",
    "sources": [
     "round31A",
     "round31B",
@@ -1632,7 +1632,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 17008832,
+ "total_bytes": 17008965,
  "verdict_linking": {
   "by_kind": {
    "criterion": {
