@@ -85,3 +85,42 @@ The ask is given where one is due (C200 «پس چند است؟», C88 «کدام
 - The F8 oracle covers 79 of the 85 CORPUS_R30_F8 ids by context; the other 6 are pointers only.
 - I did not run the independent C204 judge pool. DECISIONS lists it under the oracle builder, but FIX31 gives it to each fixer.
 - The F8 contexts were built from the round-31 transcripts, not from the r31 fixtures: the harness fixer's branch was not named to me.
+
+---
+## Update 2026-12-18 — coordinator rulings C223–C246 applied
+New head is **9ccfbc2a** on the same branch. Two new commits, not pushed:
+- ac96df58 — F8 rulings C223–C235
+- 9ccfbc2a — F6/F2 rulings C236–C246
+
+Copies in T are refreshed.
+
+**`ORACLE_R31_F8`.** It now holds 1075 properties; one more natural look-alike came from the C224 repair line. `verify.py` gives **ALL OK**: the 35 values plus 15 new ruling checks.
+
+What each ruling changed:
+- **C223.** Premise lines (s01 p61/p62, nB2 p6) are `kind: premise`. They are never stale and sit in `must_not_change`. 37 `premise_note`s appear, on corrections of a quantity the premise names. The nB2 line gets no note.
+- **C224.** The repair line is `not_dep`.
+- **C225.** A new event `decline`: s04 p21 shows `declined`, and a new proposal appears after p22.
+- **C226.** The test is applied automatically to every same-value member. 10 move to `rechecked_same` (for example s07 d4). 22 stay stale with `quotes_changed_operands` and «— نتیجه همان» (for example pwC1 fill).
+- **C227.** tA1 p8: wh is 3.3125 with `her_approx_still_holds`, and minutes is in `answered_by_her`. There are 32 C9 still-holds notes in total.
+- **C230.** Added `basis_phrase`.
+- **C231.** The pwC1 water context gains c_pan…c_each as `waits_on_choice` (252 instances). The count ask shows the new exact requirement.
+- **C232.** `base_note` appears 87 times.
+- **C235.** The tank ask shows the new basis, 16.2.
+- **C234.** Each generated property carries `phrase_test`: her 712, normalised 200, builder_only 35. Builder_only properties expect the page to ask «کدام …؟» and change nothing. Her sentences used for this test are now stored inside the oracle folder (`her_sentences.json`, no e-mail addresses).
+- **C228, C229, C233.** No change.
+- `DISPUTED.md`: all 13 items are marked «ruled Cxxx».
+
+**`CORPUS_R31_F6.json`.** 25 entries changed; 0 `needs_ruling` remain.
+- Reshaped: F6R31-052, -253, -275, -276 (C237), -069 (C238), -077 (C239), -080 (C240), -084 (C241), -192 (C242), -243 (C243).
+- The other 15 now cite C236, C239 or C241 instead of a dispute note.
+
+**`CORPUS_R31_F2.json`.** 430 entries; no verdict changed.
+- **C244.** The threshold is replaced by the two-scale reading. 34 entries changed their reading text: F2R31-060, 062, 074, 086, 087, 093, 104, 152, 161, 163, 164, 168, 169, 188, 245, 265, 275, 283, 324, 325, 374, 375, 376, 380, 385, 386, 389, 390, 393, 394, 400, 401, 408, 409.
+  - Two of them also changed their exact-value field: 062 now names both readings, and 374 had a reader bug fixed.
+  - Separately, 26 equations carry the C15 label (all operands bare, scale word only on the result).
+- **C245.** Exact hand readings for the 15 clauses, in 13 entries: 058, 059, 063, 093, 166, 183, 200, 227, 234, 319, 374, 391, 402.
+  - They give ✓ 11, ✗ 3 (059b, 234, 391), and 1 «no mark», because 319 is not a remainder clause.
+- **C246.** 198 entries carry `second_reading_required_if_page_judges`.
+- `DISPUTED_R31.md`: all 11 F6 and F2 items are marked «ruled».
+
+**Not done.** C246 calls for a second reading of each unread clause where the page gives ✓ or ✗. That needs the page's per-clause marks, which I do not have. The flag is set, and the second reading has to happen when a fixer or runner reports such a mark.
