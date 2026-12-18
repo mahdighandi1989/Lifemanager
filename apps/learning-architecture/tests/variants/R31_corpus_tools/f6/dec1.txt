@@ -1,0 +1,70 @@
+1|NOOP||C19: the teacher's schedule («معلممون … گفته فردا …»), not her act
+3|DROP||
+4|DROP||
+5|NOOP||C19: a birth sentence (1338/2/20)
+7|BOOK|شنبه ۲۵ مهر ۱۴۰۵|C49: «بله، لطفاً فردا یادم بیندازید» answers the one pending ask «فردا صبح به داروخانه… زنگ می‌زنم» ⇒ 📌 25 Mehr; the 70 % forecast has no day (no due ask)
+8|ASK|شنبه ۲۵ مهر ۱۴۰۵|C12: her plan «فردا صبح به بازار می‌روم و ۶ متر می‌خرم»; the birth date in the same message is C19 (no ask)
+10|ASK|پنجشنبه ۳۰ مهر ۱۴۰۵|C12/C1: «تا پنج‌شنبه باید جواب بدم» (her deadline)
+12|ASK|یکشنبه ۲۶ مهر ۱۴۰۵|C12: «تا یکشنبه با اون دو نفر حرف می‌زنم»; the 70 % forecast has no day
+15|DUE|جمعه ۱ آبان ۱۴۰۵|C132: a weekday inside a forecast is its due date: one «موعدِ این پیش‌بینی … جمعه ۱ آبان ۱۴۰۵ … است؟», no 📌/date-ask row
+16|NOOP||C19: past event of another person («دیروز مدیرم … داد»); the forecast settle is F4
+17|CLOSE+TODAYORNEXT|جمعه ۱ آبان ۱۴۰۵|جمعه ۸ آبان ۱۴۰۵|C94/C49: «پنج‌شنبه هم رسماً جواب دادم» closes the act «پنج‌شنبه رسماً جواب می‌دم» (and the ⏰ «تا پنج‌شنبه باید جواب بدم»); «تا جمعه … حرف می‌زنم» said ON a Friday ⇒ «همین امروز یا جمعهٔ بعد (۸ آبان)؟» (DISPUTED F6-D1: no ruling for a weekday equal to today)
+18|AGAIN||C208 (a)/(d): a bare «باشه» to a two-day question picks nothing ⇒ the two-day question again
+20|NOOP||a question about the page; expected state: the answered act «پنج‌شنبه رسماً جواب می‌دم» is already closed (p23), so «امروز» must not still ask it (A31-1/D31-34 shape)
+21|NOOP||C19: another party's schedule («تولیدی گفت از ماهِ بعد ۱۲٪ گرون میشه»)
+22|NOOP||C19: days inside the problem's wording («روز اول … روز دوم …»)
+23|DROP||
+24|DROP||
+25|ASK|جمعه ۱۳ آذر ۱۴۰۵|C12/C1 (= F6-001): «تا جمعه امضاش می‌کنم»; «۴۰٪» there is a condition, not a forecast
+26|BOOK|جمعه ۱۳ آذر ۱۴۰۵|C49: «باشه، جمعه پیگیری کن» answers the one pending ask ⇒ 📌 13 Azar
+27|MOVE|جمعه ۲۰ آذر ۱۴۰۵|C92: «امضا رو جمعهٔ بعد بذار، این جمعه صاحبخونه نیست» moves only the signing act ⇒ «جمعه ۲۰ آذر ۱۴۰۵ (به‌جای ۱۳ آذر) — درست است؟»
+31|BOOK|جمعه ۱۳ آذر ۱۴۰۵|C49/C208: «آره» books only the NEWEST pending ask («پس‌فردا … کلید»); the older «فردا به بنگاه …» ask is not booked
+32|ASK|شنبه ۱۴ آذر ۱۴۰۵|C92: «پنجشنبه نه، شنبه می‌رم» ⇒ the bank act asked for Saturday 14 Azar only
+33|BOOK|شنبه ۱۴ آذر ۱۴۰۵|پنجشنبه ۱۲ آذر ۱۴۰۵|C145/C49: restating each act's day books both: the bank 14 Azar and the realtor call 12 Azar
+34|MOVE|یکشنبه ۱۵ آذر ۱۴۰۵|C93/C144: ✏️ «پس‌فردا» ⇐ «یکشنبه» ⇒ «یکشنبه ۱۵ آذر ۱۴۰۵ (به‌جای ۱۳ آذر) — درست است؟»; nothing else moves
+35|BOOK|یکشنبه ۱۵ آذر ۱۴۰۵|C72/C49: «آره، یکشنبه» ⇒ 📌 15 Azar
+36|PASTDAY|سه‌شنبه ۱۰ آذر ۱۴۰۵|C93: ✏️ to «دیروز» puts the plan day in the past ⇒ «این روز (۱۰ آذر) گذشته — کدام روز؟»; the 15-Azar booking stays until she answers
+42|WHICHDAY||C114: «وسطِ ماه» ⇒ «کدام روز؟» with no suggested day
+44|NOOP||C92: a bare «آره» cannot answer a «کدام روز؟» row («آخرِ سالِ تحصیلی»); nothing booked, the row stays open
+47|DROP||(harness re-prompt of p37)
+50|CLOSE+WHICHDAY|||C117: «به بنگاه» answers «کدام؟» ⇒ closes the realtor call only; «ماهِ دیگه … شروع می‌کنم» ⇒ «کدام روز؟» with no suggested day (C92)
+52|BOOK|پنجشنبه ۱۲ آذر ۱۴۰۵|جمعه ۱۳ آذر ۱۴۰۵|C145: «آره، فردا و پس‌فردا» books both acts in order (bank 12, notary 13)
+56|MISMATCH+WITHDRAW|سه‌شنبه ۱۷ آذر ۱۴۰۵|جمعه ۲۰ آذر ۱۴۰۵|weekday/date disagree ⇒ one «کدام یکی؟» naming سه‌شنبه ۱۷ آذر and جمعه ۲۰ آذر; «بیمه رو بعداً» ⇒ C193/C212 (F6-031): the insurance call's booked day (12 Azar) is withdrawn into an open «کدام روز؟» row
+57|BOOK|سه‌شنبه ۱۷ آذر ۱۴۰۵|C72: «سه‌شنبه درسته، ۱۷ آذر» books 17 Azar; «فردا بانک» restates the bank's already-booked 12 Azar (no new row, no other act moved)
+58|MOVE|شنبه ۱۴ آذر ۱۴۰۵|C93/C144: ✏️ «پس‌فردا» ⇐ «شنبه» moves only the notary act ⇒ «شنبه ۱۴ آذر ۱۴۰۵ (به‌جای ۱۳ آذر)»; the bank's «فردا» stays 12 Azar
+59|MOVE|یکشنبه ۱۵ آذر ۱۴۰۵|C92: «دفترخونه شنبه نه، یکشنبه» ⇒ «یکشنبه ۱۵ آذر ۱۴۰۵ (به‌جای ۱۴ آذر)»
+60|BOOK|یکشنبه ۱۵ آذر ۱۴۰۵|C49: «آره» books the newest ask
+61|PAST|ماهِ پیش||C182: «ماهِ پیش … رفتم بانک» ⇒ one 📜 «کارِ گذشته — ماهِ پیش» line; it never closes the future bank plan (⏰ 12 Azar stays) — A31-5
+62|MOVE|سه‌شنبه ۱۷ آذر ۱۴۰۵|C203/C92: «امضای دفترخونه افتاد سه‌شنبه‌ی هفته‌ی بعد» moves the notary act ⇒ «سه‌شنبه ۱۷ آذر ۱۴۰۵ (به‌جای ۱۵ آذر) — درست است؟» — A31-6
+63|DUEASK||C132/C92: the first forecast's due «تا آخرِ هفته‌ی بعد» is no exact day ⇒ its due is asked «کدام روز؟» (the page named Thu 19 / Fri 20: DISPUTED F6-D2); the second percent «۳۰ درصد که …» is its own 🎯 with no due (A31-9, F4)
+64|DUE|پنجشنبه ۱۹ آذر ۱۴۰۵|C72/C132: «پنجشنبه.» answers the due question ⇒ due Thursday 19 Azar (never 12 Azar); the two new forecasts have no day ⇒ no date line
+65|NOOP||«… ۴ تا هم برای فردا می‌مونه» is a remainder clause (F2), not a plan with a day
+66|DROP||(harness re-prompt of p62)
+67|TODAYORNEXT2|سه‌شنبه ۱ دی ۱۴۰۵|پنجشنبه ۱ بهمن ۱۴۰۵|C70 + C92 (per act): «سرِ برج» said on day 1 ⇒ asked «امروز یا ۱ بهمن؟» for EACH act — rent and installment (C31-24 shape: the second act sharing «سرِ برج» gets its own ask)
+68|AGAIN||C208: «آره، هر دو.» picks no day of the two-day question ⇒ asked again
+69|BOOK|سه‌شنبه ۱ دی ۱۴۰۵|سه‌شنبه ۱ دی ۱۴۰۵|C72/C145: «سه‌شنبه، همین امروز. قسط رو هم امروز.» books the rent today and the installment today (1 Dey)
+70|ASK|پنجشنبه ۱۲ آذر ۱۴۰۵|C12: her own loading date 1405/9/12; the exam grade «۱۸ از ۲۰ شد» is a past result (no ask)
+72|NOOP||«فردا شد» = «it is the next day now» (narration), no act
+75|MOVE|پنجشنبه ۳۰ مهر ۱۴۰۵|C93/C144: ✏️ «چهارشنبه» ⇐ «پنجشنبه» ⇒ «پنجشنبه ۳۰ مهر ۱۴۰۵ (به‌جای ۲۹ مهر)»
+76|NOOP||C19: past narration and another person's words
+77|ASK|چهارشنبه ۱ اردیبهشت ۱۴۰۶|C196/C212 (F6-119): the contest date becomes her own deadline («تا اون موقع تمرین می‌کنم») ⇒ «چهارشنبه ۱ اردیبهشت ۱۴۰۶ — درست است؟»
+78|ASK|پنجشنبه ۷ آبان ۱۴۰۵|C12: «تصمیم گرفتم پنجشنبه یه جلسهٔ کوتاه … بذارم»
+79|MOVE|شنبه ۹ آبان ۱۴۰۵|C92: «جلسه رو شنبه می‌ذارم، نه پنجشنبه» ⇒ «شنبه ۹ آبان ۱۴۰۵ (به‌جای ۷ آبان)»
+81|NOOP||C19: ✏️ changes another person's need («برادرم تا آخرِ سالِ بعد پول لازم داره»): no date ask
+82|NOOP||✏️ «پنجشنبه» ⇐ «شنبه» repeats the move she already made in chat (p8): one pending ask for Saturday 9 Aban stays, no duplicate
+83|DISP|F6-D3|«برای جلسهٔ شنبه عدد آماده کردم» said on that Saturday restates the asked day of an ask still open on its own day (C69): books it (C145 «restating the asked day books it»)? — DISPUTED F6-D3
+85|MOVE|پنجشنبه ۷ آبان ۱۴۰۵|C93/C144: ✏️ «فردا» ⇐ «پنجشنبه» ⇒ «پنجشنبه ۷ آبان ۱۴۰۵ (به‌جای ۶ آبان)»
+86|NOOP||C19: another person's words
+87|PAST|شنبه ۹ آبان ۱۴۰۵|C182: her past act on a past day («جلسهٔ شنبه ۹ آبان … طول کشید») ⇒ one 📜 «کارِ گذشته — ۹ آبان» line, no ask; the forecast settle is F4
+88|CLOSE+PAST|پنجشنبه ۷ آبان ۱۴۰۵|C94: «پنجشنبه ثبت‌نام کردم» (past tense; the LAST Thursday, 7 Aban) closes the registration act booked for 7 Aban; nothing asked
+89|DUE2|جمعه ۶ آذر ۱۴۰۵|جمعه ۶ آذر ۱۴۰۵|C90/C132: two 🎯 (70 %, 40 %), each with its due «جمعه ۶ آذر ۱۴۰۵» confirmed once; no 📌
+90|DUE2|جمعه ۶ آذر ۱۴۰۵|جمعه ۶ آذر ۱۴۰۵|C145: «آره درسته، هر دو جمعه» confirms both dues
+91|DISP|F6-D4|forecast due «تا آخرِ ماه»: last day of the month (دوشنبه ۳۰ آذر ۱۴۰۵) confirmed once by analogy with C50 «آخرِ سال», or «کدام روز؟» (C92)? — DISPUTED F6-D4; the second forecast has no day
+92|DUE|دوشنبه ۳۰ آذر ۱۴۰۵|her «آره، آخرِ ماه» confirms the due if the page offered 30 Azar (see F6-D4)
+93|DUE|دوشنبه ۳۰ آذر ۱۴۰۵|C119: «تقریباً مطمئنم» ⇒ the number is asked once; due «آخرِ ماه» as F6-D4
+94|DISP|F6-D5|«نسخهٔ ۲.۳.۱ روز ۱۴۰۵/۸/۲۰ رفت بالا» — past tense with a FUTURE date (said 8 Aban): no plan ask (C19 past tense) and no «کارِ گذشته» (the day has not come) — or ask? DISPUTED F6-D5
+95|NOOP||«۴ تا هم برای فردا می‌مونه» is a remainder clause (F2)
+96|NOOP||C19: a past event («۲۳ آبان زرد شد») — the forecast settle is F4
+97|DROP||
+98|PASTDAY|۳۰ آبان ۱۴۰۵|C93/C116 (= F6-115; A31-32 regression): «اندازه‌گیریِ بعدی ۳۰ آبانه» said 3 Dey 1405 ⇒ «این روز (۳۰ آبان) گذشته — کدام روز؟»; never 30 Aban 1406
+99|DISP|F6-D6|«فردا.» as an answer to the coach's question with no named act and no page ask pending ⇒ ask «یکشنبه ۲۶ مهر ۱۴۰۵ — درست است؟» for which act? DISPUTED F6-D6 (no act named)
