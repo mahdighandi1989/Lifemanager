@@ -1,0 +1,29 @@
+{
+ "round": 62,
+ "reviewer": "زیرعاملِ جدا",
+ "checked": {
+  "events_real": true,
+  "encoding_blind": true,
+  "frames_unselected": true,
+  "verified_by_real": true,
+  "proofs_from_axioms": true,
+  "no_conventional": true,
+  "territory_evidence": true,
+  "findings_diagnosed": true
+ },
+ "problems": [
+  {
+   "what": "برچسبِ شکستِ r62_oakhurst_dairy_distribution_exemption_2014 (st_naql) با همان ملاکی که برنانکی را بیرون گذاشت ناسازگار است: s48 برای غیرنص فقط قرینه می‌خواهد و شرکت قرینه داشت (راهنمای قانون‌نویسی؛ دادگاهِ بخش هم با همین خوانش رأی داد)؛ رمزِ کور conf=85 است و «قطعی‌گرفتن» از داستان برنمی‌آید — داوریِ شکست عملاً از سرانجام (برگشتِ رأی و تسویهٔ ۵ میلیونی) آمده است.",
+   "severity": "متوسط",
+   "fix": "واقعه را با excludedWhy همانندِ برنانکی کنار بگذار. — انجام‌شده: excluded با excludedWhy؛ برچسب برای قبول‌شدن عوض نشد.",
+   "fixed": true
+  },
+  {
+   "what": "r62_abs_river_embankment_never_overtopped با from/src به برنانکیِ کنارگذاشته بسته شده بود؛ انتزاعی که از واقعه‌ای کنارگذاشته زاده شود بی‌سرمنشأِ معتبر است.",
+   "severity": "کم",
+   "fix": "به واقعهٔ واقعیِ معتبری با همین ساختار ببند. — انجام‌شده: from ⇒ r16_ltcm_1998 (تکیه بر سابقهٔ چندساله ⇒ «رخ نمی‌دهد» در شرایطِ دگرگون). همین اصلاح برای r62_abs_manuscript_disjunction_reading که به اوکهرستِ کنارگذاشته بسته بود ⇒ r61_newsweek_dorian_nakamoto_2014.",
+   "fixed": true
+  }
+ ],
+ "note": "شش واقعهٔ واقعی با وب سنجیده شد (اوکهرست، ویسنانت، کاوینگتون، دوک/کوپر، استول، برنانکی) — جزئیات و منبع‌ها درست؛ نشتِ سرانجام در داستان‌ها و رمزهای کور دیده نشد؛ کنارگذاشتنِ برنانکی صادقانه است؛ منابعِ قلمرو (SEP «Aesthetic Testimony» ِ Robson و Wallbank ۲۰۲۴، SEP «Aesthetic Judgment» ِ Zangwill ۲۰۰۳/۲۰۲۳) واقعی و خلاصه درست. قاب، برهان و پیشنهادِ تازه نبود (سه بندِ مربوط «چیزی برای سنجش نبود»). — هر دو مشکل بسته شد؛ جدا از بازبینی، x_conseq_* ِ رمزگذار از استول برداشته شد (فقط از بازرمزگذاریِ ثبت‌شده مجاز، test_plausible.js)؛ اجرای دوباره (--rerun)."
+}
