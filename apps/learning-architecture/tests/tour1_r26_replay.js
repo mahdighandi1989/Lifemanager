@@ -70,7 +70,7 @@ async function replayOnce(browser, name, opt) {
   const lastPrompt = () => (calls[calls.length - 1] || {}).user || '';
   /* merge30 gate: پیش از سپردن به وارسی‌ها گذرِ آخرین گام تمام شود (پاسخِ دستیار و، با opt.quiesce، فراخوان‌های میزبانِ برگه‌ها) — سقف‌دار */
   try { await p.waitForFunction(() => !(window.APP && APP.ASSIST && APP.ASSIST.busy && APP.ASSIST.busy()), null, { timeout: 45000 }); } catch (e) { slow++; }
-  return { p, ctx, fx, calls, errors, warns, log, map, turn, sys, lastPrompt, settle, harness: { lost, slow }, close: () => ctx.close() };
+  return { p, ctx, fx, calls, errors, warns, log, map, turn, sys, lastPrompt, settle, harness: { lost, slow, restored: lost.restored || [] }, close: () => ctx.close() };
 }
 const replay = G.guarded(replayOnce);
 module.exports = { replay, replayOnce, FXDIR };
