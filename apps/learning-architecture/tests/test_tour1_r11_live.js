@@ -11,7 +11,7 @@
 //  soft    K6: ثبتِ طرح با موردِ سخت («طرحِ دوم») و هشدارِ حدسی (دادهٔ به‌کارنرفته): «هنوز نه» فقط سخت‌ها؛ متنِ «حدس زده شده … دلیل بنویس» با فهرستِ هشدارها و
 //          فیلدِ دلیل در یک کارت؛ دلیل از هشدار می‌گذرد و سخت همچنان سد می‌کند (s22، s26، پروبِ p26)؛ کارتِ فهم هم همین (فهرست کنارِ فیلدِ دلیل)
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدل، فرم‌های «🔭»)؛ خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 9aa88c9)؛ ONLY=only,soft.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

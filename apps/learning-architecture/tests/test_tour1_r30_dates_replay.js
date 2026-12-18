@@ -2,7 +2,7 @@
 //  هر fixture (tests/fixtures/r30_dates/<گروه>_<سناریو>.json) همان گام‌های کنترلِ دونده و همان جواب‌های مدلی است که او گرفت؛ صفحه واقعاً اجرا می‌شود، فقط مدل ضبط‌شده است.
 //  ساعت از خودِ اجرا (هیچ تاریخِ تقویمیِ ثابت در انتظارها جز آنچه همان اجرا روی صفحه نوشت). LLA_FILE = ساختِ دیگر (قرمزِ اول). ONLY=<نامِ fixtureها، با ویرگول>
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r30_dates');
 

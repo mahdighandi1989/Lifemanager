@@ -1,6 +1,6 @@
 // «💡 جایگاهِ ایده» (مالک ۲۰۲۶-۱۰-۱۵؛ کارزارِ v07): ایده خودش رکورد دارد — قوت با شاهد، فرض ⇐ پرونده، مسئلهٔ طراحی ⇐ مسئله؛
 // جایگاه عدد نیست: سقفِ اعتبار = ضعیف‌ترین فرض (A1)، فرضِ سنجیده‌نشده = شک (½، A4).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

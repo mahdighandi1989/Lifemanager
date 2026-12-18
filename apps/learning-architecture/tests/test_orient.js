@@ -3,7 +3,7 @@
 // ۲) هر نما «این‌جا» دارد (کدام کار، چیست، به چه کار می‌آید)؛ هیچ نمایی بی‌توضیح نیست؛ جمع‌کردنی و برگشت‌پذیر.
 // ۳) سه مسیرِ کاری قدم‌به‌قدم از صفحه‌های واقعی؛ قبل/بعد/خروج؛ پس از بازخوانی می‌ماند.
 // ۴) هیچ چیز حذف نشد: همهٔ منوهای قبلی سرِ جایشان؛ دو دوره نام‌های جدا؛ «از اینجا شروع کن» فقط یک‌جا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

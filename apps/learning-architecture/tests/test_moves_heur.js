@@ -3,7 +3,7 @@
 // ت۳ فاصله‌گذاریِ حرکت‌ها و گام‌های شبیه‌ساز در «امروز»؛ ت۶ نردبانِ گره‌گشا (پلهٔ ۲، پرسش‌های طرح‌ریزیِ چرخان، بازنگری پس از «باز شد»،
 // راهِ مستقیم از شبیه‌ساز، KLADDER)؛ ت۱۳ جدولِ ترجمه و سازنده‌های کد روی صفحهٔ حرکت؛ ت۱۲ مسئله‌های کوتاه در شبیه‌ساز؛ ت۱۶ قالبِ مسئلهٔ عملی.
 // خطا ⇒ کدِ خروجِ غیرصفر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

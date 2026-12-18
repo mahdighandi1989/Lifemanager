@@ -2,7 +2,7 @@
 //  نقص‌های گروه‌های A، B، C، D با **نوبتِ خودِ دونده** — بازپخشِ همان گام‌های کنترل و همان جواب‌های مدل روی صفحهٔ ساخته‌شده (tests/tour1_r26_replay.js با opt.dir؛
 //  fixtureها: tests/fixtures/r29_correction/<گروه>_<سناریو>.json از T/round29X/<sid>/ctl و ai). «Reproduce first»: هر مثبت روی BASE29 (40b34a51) قرمز بود — «base» ِ هر مورد
 //  (LLA_FILE=<صفحهٔ ساخته از BASE29> همین آزمون را قرمز می‌کند). LLA_R29_ONLY=نام،نام فقط همان موردها. هیچ تاریخِ تقویمی در انتظارها نیست (ساعتِ صفحه روی روزِ همان اجرا ثابت است).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r29_correction');

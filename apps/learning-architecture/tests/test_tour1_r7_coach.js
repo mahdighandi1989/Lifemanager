@@ -12,7 +12,7 @@
 //  goal     🎯 آخرین بازگوییِ مجهول به حرفِ خودش (s18)؛ نوبتِ varEq همان‌دم اجراست؛  nat  قالبِ live_new با "nat" (s19)
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلیِ «میانگینِ لفظی»، کنش‌های مدل، فرم‌های «🔭»). خطا ⇒ کدِ خروجِ غیرصفر.
 // LLA_FILE = ساختِ دیگر (خطِ قرمزِ پیش از اصلاح)؛ ONLY=guess,abandon (نامِ بخش‌ها، با ویرگول) برای اجرای بخشی.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

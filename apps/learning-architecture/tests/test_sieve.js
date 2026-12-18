@@ -3,7 +3,7 @@
 // کشوی تور و ایمیل غربال را نشان می‌دهند؛ قاعدهٔ «هر جنبه یک وجه» جایش را به «ریشه» داده.
 // پیش‌نیاز: نقشه ⇒ پیشنهادِ هوش (فقط پس از «بفرست») ⇒ سنجشِ خودِ کاربر ⇒ موضوعِ یادگیری ⇒ نشانه‌های وجهِ prereq از خودِ داده.
 // ایمیل: هیچ کلیدِ وجه (f7)، کدِ خانواده (F8)، شناسهٔ حوزه/رکورد یا واژهٔ فنیِ برگه.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

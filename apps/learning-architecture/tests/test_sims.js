@@ -1,5 +1,5 @@
 // شبیه‌سازهای منزل‌های ۲ و ۳ ِ دوره (a14_sims.js) — روی نسخهٔ مستقلِ ساخته‌شده (dist/learning-architecture.html)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const IDS = [36, 28, 45, 2, 4, 1, 3, 5];

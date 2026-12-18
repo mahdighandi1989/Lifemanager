@@ -11,7 +11,7 @@
 //  proof   M4: «امتحان کردم درسته، … چطور ثابت کنم» ⇒ پرسشِ «کدام ویژگی کار را درست کرد — همان را برای حالتِ کلی» (s38 p6)؛ «امتحان کردم، نشد… نمیشه» ⇒
 //          همان پرسشِ ناممکن بودن (s11 p3، کنترل)
 // LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 9898aa1)؛ ONLY=form,echo …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

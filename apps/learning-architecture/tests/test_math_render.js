@@ -5,7 +5,7 @@
 //  chat    حبابِ «💬 دستیار»: فرمولِ پاسخ ⇒ <math> درونِ <bdi dir="ltr">؛ ترتیبِ جملهٔ فارسیِ دورش می‌ماند (و نماگرفت برای وارسیِ چشمی)؛ SYS خطِ $…$ را دارد و زیرِ ۲۰ هزار است.
 //  preview پیش‌نمایشِ زیرِ صورتِ مسئله (#lpNewS) و گامِ بعد (#lpStep) در «🔭 مسئلهٔ حل‌نشدهٔ خودم»: با فرمول پیدا، بی فرمول پنهان.
 //  LLA_FILE = ساختِ دیگر؛ ONLY=render,xss … ؛ SHOT_DIR = پوشهٔ نماگرفت‌ها (پیش‌فرض: پوشهٔ موقتِ سیستم).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const os = require('os');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

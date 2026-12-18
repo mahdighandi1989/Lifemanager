@@ -6,7 +6,7 @@
 //           📜 «سرانجام: منتظر» پس از رسیدن (D24-8) و نامِ گامِ نادرست (A24-15)، ترتیبِ زمانِ 📜/🧭 (B24·D18).
 //  bank     همهٔ ورودی‌های R1 در بانکِ مستقلِ tests/variants/VARIANTS_R24.json (رفتارِ محضِ مدل با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=runners,self,steps,ask,done,time,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

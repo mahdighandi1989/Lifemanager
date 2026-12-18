@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۳۰، سهمِ «story») — C101 (a)+(b): بخش‌های U* از جمله‌های خودِ دونده‌ها (round30X/<sid>)، قرمز روی BASE30 5c7ce364.
 //  F15 (A30-8، C30-1، A30-9 نیمهٔ s03)، D25-8 (مقصدِ 🧭)، و دم‌های story ِ FIX30. هر بخش هم‌شکلِ منفیِ خودش را دارد (C136). ONLY=<پیشوند>.
 //  ساعتِ صفحه دست نمی‌خورد و هیچ تاریخِ تقویمی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 

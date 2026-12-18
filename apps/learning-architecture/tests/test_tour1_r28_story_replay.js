@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۸، سهمِ «story») — C101 (c): بازپخشِ صفحه‌ایِ سناریوهای خودِ دونده‌ها (همان گام‌های ctl و همان جواب‌های ضبط‌شدهٔ مدل،
 //  tests/fixtures/r28_story/*.json ساخته از T/round28X/<sid>) و وارسیِ همان DOM یا نمایی که دونده دید. صفحه واقعاً اجرا می‌شود؛ فقط مدل ضبط‌شده است.
 //  ساعتِ صفحه همان ساعتِ اجرای دونده است (Playwright clock)؛ هیچ تاریخِ تقویمی در انتظارها نیست. ONLY=<پیشوندِ بخش‌ها>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r28_story');

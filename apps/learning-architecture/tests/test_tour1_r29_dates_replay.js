@@ -4,7 +4,7 @@
 //  و DOM ِ «امروز». گروه‌ها و قلم‌ها: A (s01: A29-5، A29-6 + C117؛ s03: A29-12؛ s07: A29-17)، B (dB2: B29·D18، D19، D20، D21، D22)، C (aC3: C117 در شکلِ C، C29-6، C146، C133)،
 //  D (tD2: D29-18، D28-21؛ s34: D29-25). LLA_FILE = ساختِ دیگر (قرمزِ اول). ONLY=<نامِ fixtureها، با ویرگول>
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r29_dates');
 

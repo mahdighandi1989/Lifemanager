@@ -11,7 +11,7 @@
 //  kind   L3 — گزینه‌های 📄 ِ فهم همان برچسب‌های کارتی که واقعاً دید: اثباتی (حکم/فرض/«آیا همهٔ فرض لازم است؟») و «اثبات یا رد کن» ِ زندگی (A·F1 s03، s05، s10)؛
 //         پرسشِ صفحه که در صفحه پاسخ گرفت 💬 نیست (کنترل).
 // کنترل‌های دورِ ۱۵ در test_tour1_r15_live.js می‌مانند. LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 96322acd)؛ ONLY=colon,runs …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

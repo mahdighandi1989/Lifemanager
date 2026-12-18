@@ -4,7 +4,7 @@
 //  F19  «خودِ سامانه» از ثبت‌گاهِ قاعده‌ها (C150) — A.PAGE_RULES / A.pageRule / A.ruleBy (a1_base)، AS.ruleLines + AS.manifest (a26)
 //  loop B27·D16 — PRE.sysSweep (a44): گذرِ بی میزبانِ برگه نوبتِ دو دقیقه را نمی‌گیرد
 //  C175 — AS.seeOnly29 (a27) + پیگیریِ پس از بازشدنِ نما (a26)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

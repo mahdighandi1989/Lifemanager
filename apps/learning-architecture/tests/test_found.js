@@ -57,7 +57,7 @@ global.EPI_BT_LEDGER = savedLed;
 chk(T.validate(Object.assign({}, cs.find(c => c.tier === 'real' && c.src), { sample: 'random' })).some(e => /sample/.test(e)), 'sample value validated');
 
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = require('./lla_boot.js');
   const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
   const b = await chromium.launch(); const info = {};
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });

@@ -11,7 +11,7 @@
 //  bank     همهٔ ۳۱ ورودیِ P3 در بانکِ مستقلِ tests/variants/VARIANTS_R25.json
 // هیچ تاریخِ تقویمی‌ای در این آزمون ثابت نیست: ساعتِ صفحه با APP.clock.off (روز) جابه‌جا می‌شود.
 // LLA_FILE = ساختِ دیگر؛ ONLY=runners,arms,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

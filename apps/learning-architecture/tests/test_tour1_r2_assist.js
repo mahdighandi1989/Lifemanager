@@ -10,7 +10,7 @@
 //  R8  غربال پیرو قابِ صفحه؛ نشانه‌های تور برای مسئلهٔ عینی؛ ایمیل پس از برپاییِ وجه؛ یادآورِ ایستاده نه پس از موعدِ کاربر؛ chat_solved به‌روز
 //      می‌کند و هر دو کار در گفت‌وگو تأیید می‌شوند؛ idea_counter ِ دوم با nt و بی «انجام نشد»؛ bidi ِ پیکان و واحد؛ رنگِ نمودار؛ پیوست ⇒ مسئلهٔ زنده
 // همه با رابطِ واقعی (پنجرهٔ دستیار) و مدلِ بدلی؛ هر بند با نمونهٔ منفی. خروج با کدِ غیرصفر در خطا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

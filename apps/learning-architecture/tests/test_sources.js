@@ -1,5 +1,5 @@
 // «📚 منبع‌ها و پوشش» (مالک ۲۰۲۶-۱۰-۱۵): هر کتابِ بیرونی مورد‌به‌مورد با سامانه — در صفحه، در گرافِ مشترک و برای دستیار.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

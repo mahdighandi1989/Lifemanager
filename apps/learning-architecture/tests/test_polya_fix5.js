@@ -6,7 +6,7 @@
 //  M7 دستیار سطحی‌ها و جای هر مورد را می‌بیند؛ L2 قلاب‌ها؛ M1 هیچ موردِ «عمیق» جزیره نیست؛ L3 پیوندها به جای واقعی؛ L5 نردبان؛ L6؛ L7
 //  و A.measurableCheck (عدد به واژه، سالِ تنها کمیت نیست).
 // خطا ⇒ کدِ خروجِ غیرصفر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

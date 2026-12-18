@@ -1,6 +1,6 @@
 // دو ایرادِ کوچکِ بازبینیِ دورِ ۵ (۲۰۲۶-۱۰-۱۵): (۱) کارتِ «از تجربهٔ خودت» پیش از نمونه و ورزشِ حرکت؛
 // (۲) «❔ پرسشِ همین لحظه» در مسئلهٔ اثباتی / «اثبات یا رد کن» پرسش‌های همان نوع (حکم/فرض) را می‌دهد، نه «به مجهول نگاه کن».
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

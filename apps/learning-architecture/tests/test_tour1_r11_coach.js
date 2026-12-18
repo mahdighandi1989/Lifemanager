@@ -16,7 +16,7 @@
 //  related K10: «(n−۲)×۱۸۰ رو بلدم ولی نمی‌دونم ربطش چیه» ⇒ پرسشِ مسئلهٔ مرتبط (s38 p7)
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلی، فرم‌های «🔭»)؛ خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE = ساختِ دیگر (خطِ قرمز: 9aa88c9)؛ ONLY=… ؛ DUMP=1.
 // LLA_STRUCT_FIX=0 فیکسچرهای دورهای ۷–۱۱ را اجرا نمی‌کند (فقط پرامپت‌های همین آزمون).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');

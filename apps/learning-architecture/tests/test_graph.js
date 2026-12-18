@@ -6,7 +6,7 @@
 // ۲) زنده: گره/موقعیت/قاعدهٔ تازه بی هیچ کارِ دیگری در گراف ظاهر می‌شود (همان لحظه)، با پیوندهایش.
 // ۳) نما: «🗺 نقشه‌ها» در هر دو منو؛ همهٔ نقشه‌های پیشین هنوز هستند و ذیلِ گروهِ «🗺 نقشه‌ها»؛ نمای کلان، اعضا، کانون، جستجو، شکاف‌ها؛
 //    نقشهٔ ذهن به معرفت‌شناسی وصل است؛ ۳۹۰px.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');

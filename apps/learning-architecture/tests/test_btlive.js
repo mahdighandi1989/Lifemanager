@@ -1,7 +1,7 @@
 // «♾ بک‌تستِ پیوسته» در صفحه (۲۰۲۶-۱۰-۱۳): پیش‌فرضِ «اعتبارسنجی»؛ همان دفترِ backtest/ را نشان می‌دهد؛ تصمیمِ مالک دربارهٔ
 // پیشنهادِ تغییرِ قاعده در رکوردِ ebtp_<id> ذخیره می‌شود؛ وقایعِ افزوده تحلیلِ خودشان را درجا نشان می‌دهند؛ دیدنِ «سه آزمون» دیگر
 // ردیفِ «دستی» در تاریخچه نمی‌نویسد.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

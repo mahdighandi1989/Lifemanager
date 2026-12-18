@@ -8,7 +8,7 @@
 //  bank17  همهٔ موردهای INF17.trace ِ بانکِ مستقل
 //  strict  کنترل: یک پرسشِ نوبت در هر بلوک
 // LLA_FILE = ساختِ دیگر؛ ONLY=inf15,bank15 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 /* بانک: کنارِ همین آزمون، یا (اجرای دروازهٔ pytest از کپیِ موقت) کنارِ منبعِ واقعی از راهِ پیوندِ src */

@@ -109,7 +109,7 @@ chk(W([{ frame: 'fx', x_relay: DIRECT, amend: true, why: why2, amendWhy: 'متن
 chk(S.filter(s => s.x_field).every(s => s.x_relay_set.amended && /پیش‌ثبت‌شده/.test(s.x_relay_set.why) && (s.x_relay_set_hist || []).length === 1), 'the three real frames carry the corrected wording with history');
 
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = require('./lla_boot.js');
   const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
