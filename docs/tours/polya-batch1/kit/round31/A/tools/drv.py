@@ -30,10 +30,10 @@ def waitfor(n,timeout=900):
 def idsub(data):
     old=sorted(set(re.findall(r'pb_l_[a-z0-9]{8,}', ''.join(open(f'{D}/src/'+x).read() for x in os.listdir(D+'/src') if x.endswith('.json')))))
     rk={o:i for i,o in enumerate(old)}
-    data=re.sub(r'\\"eprog_(pb_l_[a-z0-9]{8,})\\"', lambda m: '\\\\"eprog_\\\\"+__ID(%d)'%rk[m.group(1)], data)
-    data=re.sub(r'\\"(pb_l_[a-z0-9]{8,})\\"', lambda m: '__ID(%d)'%rk[m.group(1)], data)
-    data=re.sub(r"'(pb_l_[a-z0-9]{8,})'", lambda m: '__ID(%d)'%rk[m.group(1)], data)
-    data=re.sub(r"'eprog_(pb_l_[a-z0-9]{8,})'", lambda m: "'eprog_'+__ID(%d)"%rk[m.group(1)], data)
+    data=re.sub(r'\\"eprog_(pb_l_[a-z0-9]{8,})\\"', lambda m: ('\\\\"eprog_\\\\"+__ID(%d)'%rk[m.group(1)] if m.group(1) in rk else m.group(0)), data)
+    data=re.sub(r'\\"(pb_l_[a-z0-9]{8,})\\"', lambda m: ('__ID(%d)'%rk[m.group(1)] if m.group(1) in rk else m.group(0)), data)
+    data=re.sub(r"'(pb_l_[a-z0-9]{8,})'", lambda m: ('__ID(%d)'%rk[m.group(1)] if m.group(1) in rk else m.group(0)), data)
+    data=re.sub(r"'eprog_(pb_l_[a-z0-9]{8,})'", lambda m: ("'eprog_'+__ID(%d)"%rk[m.group(1)] if m.group(1) in rk else m.group(0)), data)
     return data
 def put(data):
     if 'pb_l_' in data: data=idsub(data)
