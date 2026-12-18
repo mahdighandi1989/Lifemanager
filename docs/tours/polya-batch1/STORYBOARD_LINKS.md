@@ -5,3 +5,4 @@
 - D (s30–s38): https://claude.ai/artifact/89Rq3mP3Vs2CYfJqZPZ75L  ← sbD/index.html
 - دورِ ۲۱ C: e-mails link C above; findings in round21C/<sid>/findings.md
 - From round 21: publish `<dir>/packed.html` (made by `python3 pack_sb.py <dir>` after storyboard.py) to the SAME urls above with files pack0..N.js — images packed into ≤14.5MB JS data files, so a version needs only a handful of files (no 255/511 limits, no stale-file nulling).
+- دورِ ۳۱ D — https://claude.ai/artifact/89Rq3mP3Vs2CYfJqZPZ75L

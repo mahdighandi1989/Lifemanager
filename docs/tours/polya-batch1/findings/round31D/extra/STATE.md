@@ -1,0 +1,50 @@
+# round31D resume card (runner D, round 31) — read first after any interruption
+- Page: main 8bcbcf9c; src unchanged to HEAD c3a21977; dist 14:10 (build --check in sync).
+- Kit rebuilt: round-30 whole-scenario fixtures in repo apps/learning-architecture/tests/fixtures/r30_*/D_<sid>.json
+  (steps + recorded model replies keyed by «# نوبتِ تازه») — these ARE the round-30 D runs. Missing r30 fixture:
+  s30, dp1, dp3, aD1 (use round27D/<sid>/ctl, all replies written fresh), s31/s34 (r29 fixture), s38 (r26 fixture), pwD1 (r27), oD1 (r28 forecast).
+- Harness: round31D/tools/run31.js (fixture replay; unmatched AI call => ai/pN.json waits for ai/rN.txt written by me).
+- Per scenario: round31D/<sid>/ (ai/, out/, findings.md, DONE). Scenario finished only when DONE exists.
+- Order: see round31D/ORDER.txt; progress log round31D/progress.log (append one line per event).
+- 14:58 oD1 family: oD1e e2 f g n r t t2 u x b DONE (all FAIL S3 D31-1 «نامعلوم‌ها»⇒داده; oD1f also D27-27). Routine notes rebuilt via tools/mkoD1.py, scratch builds build/lla_v2..v6.html (tools/mkbuild.py). Judges: tools/oD1facts.json + mkjoD1.py; findings/mail: mkfind.py; mails sent (ids in <sid>/mail.sent).
+- New arm turns for tD3/tD4: tools/mkext.py (specs already written). s30 spec has rebuilt day moves.
+- oD1 must be re-run (killed at s38 to fix the #102 book-sheet note); pre/oD1 holds my r10,r16. Run after queue3.
+- s32 and oD1 must be re-run after queue3 (killed). queue4 planned.
+- 15:08 day moves: fixtures/kit carry them as eval0 Date offsets (off=N*864e5); my rebuilt clock steps removed (they never fired: page date already ≥ target). tD4 CLK steps kept (new turns).
+- arD1 rerun queued (queue5) — first run lost 7 of 14 msgs at the final packer reload (harness), kept in arD1.run1; run31 now skips the last reload.
+- 15:15 DONE: oD1e e2 f g n r t t2 u x b, aD2 aD3 aD4 arD2 pwD2 dp2. New ids so far: D31-1 (labelled-list/forecast clause filed «داده»), D31-2 (aD2 «آره …» yes spawns new date ask), D31-3 (arD2 📜 mixed arrows), D31-4 (dp2 new-session problem filed under closed problem).
+- s35 rerun queued (queue6): run1 had my stale rebuilt clock step at s45 which, with the reload, dropped the fixture's eval0 day offset (page date went back to 22 Mehr). Clock steps no longer reload.
+- DONE also s36 s37 (D31-5 s36 practice recall => empty new problem; D31-6 s37 dest «ریال» — قیمت هر من؟»)
+- DONE s31 (D31-7 fragment «۴ میشه ۳۶»)
+- DONE s34
+- tD3 ext: p31 S1 D31-8 («۱۳ … بین ۶ … هر کدوم ۲ تا، یکی می‌مونه» ✗ ۷); p38 S2 D31-9 (correction ۲م و۴۰۰⇒۷۰۰ also rewrote «۳ میلیون و ۴۰۰» in the expense list data #11)
+- tD3 ext: p40 D31-10 S2 (میز دوم: 42⇒43 ✓ but remainder 8⇒7 missing); p43 C200 nothing (D31-11 S3); p45 D31-12 S2 (range ⇒ stored «۱۴۰»; brother's «۱۵۰ × ۴ = ۶۰۰» proposed ⇒ ۵۶۰; her ۴۲×۱۵۰ not stale)
+- tD3 p47: D31-13 S2 wrong proposal «۱۰ ⇒ ۹» for ۳۰ × ۰٫۴ (=12) (chat-only record)
+- tD4 p29 (replay): «کلاسِ خیاطیِ نوه‌م … اولیش ۱ اردیبهشت» ⇒ «۱ اردیبهشت ۱۴۰۵ گذشته — کدام روز؟» (C194: another person's schedule not asked; and next 1 Ordibehesht is 1406) — D31-14 S3
+- tD4 p30-31: D31-15 S2 «شنبه نه، یکشنبه می‌رم کلاسِ ورزشِ صبحگاهی» on 5 Azar ⇒ asked & booked «یکشنبه ۱۲ مهر ۱۴۰۵» (past, wrong; should be 9 Azar)
+- tD4 p33: «سه‌شنبه‌ی هفته‌ی بعد» asked as «۱۴ مهر ۱۴۰۵» (past). Hypothesis: model plan.when path uses a wrong base date (~9 Mehr) in this replay — PROBE after queue (isolated, one browser).
+- tD4 p37: page's own parse of «فردا» ⇒ «جمعه ۱۰ مهر ۱۴۰۵» while «امروز · ۵ آذر» — wrong date base in date resolver after the fixture's eval0 day offset? PROBE.
+- tD4 CLK1 log: inject offset -4500000022 ms (≈ −52 d): Date.now() − __R0.now(); page date parser resolves to ~Mehr. Treat tD4 extension date results as suspect; plan probe + clean rerun (tD4x) at the end.
+- DONE s38 (D31-16 «امشب خودم گرفتمش» asked). pwD1 running.
+- s30 rerun queued (queue8): rebuilt step «آره، تو 🔭 ثبتش کن.» after her opening problem; pre/s30 r1–r3.
+- DONE pwD1. dp1 ran (needs judging), dp3 running.
+- 15:55 queue3 done. Ran (to judge): tD1 tD2 tD3 tD4 dp1 dp3 aD1. Pending runs: queue4 s32 s33 oD1 → queue5 arD1 → queue6 s35 → queue7 probeA/B → queue8 s30. New ids: D31-8..13 (tD3), D31-14/15 (tD4 dates), D31-16 (s38), D31-17 (dp1 repeat «وارسی» suggestion — tentative), D31-18 (dp3 «جمعهٔ بعد» ignored — timeline artifact note).
+- 15:57 killed runs wrote FINISHED ⇒ queue4 skipped them; moved s32/s33/oD1 to *.killed, re-queued as queue9 (after queue8).
+- 15:58:49 aD1 DONE (D31-19 S2). Next: probes judge, then tD1..tD4, arD1, s35; s30/s32/s33/oD1 queue running
+- 16:05 probes: probeA = probeB (both «فردا» ⇒ ۶ آذر); tD4 date shift comes from FIXTURE step 35 eval0 off=-52d (page 2026-10-01 = 9 مهر, by design for «۱ اردیبهشت»). Extension dates (۱۲/۱۴/۱۰ مهر) are self-consistent ⇒ D31-15 VOID (harness/fixture date, not page). D31-14 stands (C194 look-alike: grandchild's class asked). No tD4x rerun needed.
+- 16:02:08 tD4 DONE (D31-14, D31-20 silent 2nd 🎯 + coach can't see 🎯 ledger, D31-22 unanswered ask vanishes after its day, D30-17 CHANGED; D31-15 VOID; D30-3/12/13/14/15/16 FIXED). Next: tD3 judge.
+- 16:04:39 s30 run2 voided: harness snapViews left page on «today» so kit form steps failed; fixed run31.js (restore view after snap; backup run31.js.bak_snap). Done runs with snaps (aD1, dp1, dp3, s38) checked: following steps chat or explicit navigation ⇒ unaffected. s30 requeued as batch10 after queue9; pre/s30 now r1–r5.
+- 16:06:47 tD3 DONE. New D31-23 (S2 F11: 48 روپوش rows labelled «↪ این سطر مالِ مسئلهٔ پرده‌ها»). D30-5/7/9 STILL, D30-6 CHANGED, D30-8/11 FIXED. Next: tD1, tD2, arD1, s35; s32/s33/oD1 running (queue9), s30 batch10.
+- 16:08:54 tD1 DONE (D31-23 again; D31-24 🎯 settle-ask on unrelated sentence; D31-25 chat-record correction not re-derived). TODO: sweep all scenarios for D31-23 markers (compensation b).
+- 16:15 D31-23 VOID: «↪ این سطر/گامِ n مالِ مسئلهٔ «…» است» are move BUTTONS (a40_dossier.js mvApply28 btn, class lp-dmv; details «…مسئلهٔ دیگری است…»), not page claims. Removed from tD1/tD3 judges (v1 mails kept as mail_sent_v1.html); correction mails sent for tD1/tD3. Real related defect: s34 move button target titled «c:0» (raw key; titleOf28 can't resolve a chat-only problem) ⇒ D31-26 S3, added to s34 as addendum (compensation b) — check others for «c:N».
+- 16:11:10 tD2 DONE (D31-20 b; D31-27 «حدودِ ۴۰»/۴۲ no ask; D31-28 take-back of named settled forecast not read). Next: arD1, s35, s32, s33, oD1(running), s30(batch10).
+- 16:12:36 arD1 DONE. Next: s35 (rerun done), s32, s33, oD1 (running, R30 replies), s30 (batch10).
+- 16:13:28 s35 DONE.
+- 16:18:26 s32 DONE.
+- 16:19:09 s33 DONE PASS. Remaining: oD1, s30 judge; then summary files + handback.
+- 16:20:23 oD1 DONE. Remaining: s30 judge; then defects.md, PARTS.md, handback.
+- 16:21:33 s30 DONE. ALL 36 DONE + mailed. Next: defects.md, PARTS.md, tables, STORYBOARD line (doc only in scratch), handback; cleanup own browsers/profiles (keep ai/).
+- 16:23:49 tD3 correction: D30-5 FIXED (✗ row present). corpus_live.md written (85 entries).
+- 16:24:50 addenda: tD4 D31-35/D31-36, tD1 D31-37, s31 D31-38 (from T37/N3/N5 tables). Mails not resent (one per scenario); listed in handback.
+- 16:29:30 handback written: T/reports/round31D_handback.md (all sections + corpus appendix). Next: SubagentHandback.
+- 16:29:34 handback written: T/reports/round31D_handback.md (all sections + corpus appendix). Next: SubagentHandback.
