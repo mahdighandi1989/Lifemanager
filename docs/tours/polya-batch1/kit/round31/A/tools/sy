@@ -1,0 +1,5 @@
+#!/bin/bash
+# sy SID "text" : rebuilt say; show pending prompt essentials
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round31A
+python3 $R/tools/drv.py $1 say "$2" 2>&1 | grep -E "^live|^===|TURN|TQ|LASTSYS|ERROR|^out" | cut -c1-${W:-500}
+N=$(ls $R/$1/ai | grep -c '^p'); python3 $R/tools/pk.py $1 $N 700 2>/dev/null | grep -E "^# (حسابِ|تاریخ|اصلاح|پیش‌بینی|🎯|دو مسئله|مسئلهٔ دوم|کارِ دیگری|بستن|پیگیری|کارِ پیشینِ تو)|^· (✓|✗|—|؟|صفحه|در همین|در پیامش|«)" | cut -c1-${W2:-400}

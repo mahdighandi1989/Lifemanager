@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"today\");const t=document.getElementById(\"main\").innerText;return (t.match(/.{0,80}صاحبخونه سرِ امضا.{0,200}/g)||[]).join(\" ## \")})()"}

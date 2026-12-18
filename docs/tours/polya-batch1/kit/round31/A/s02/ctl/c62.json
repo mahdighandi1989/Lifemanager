@@ -1,0 +1,1 @@
+{"eval": "(()=>{APP.go(\"dossier\",__ID(0));return document.getElementById(\"main\").innerText.slice(900,7000)})()"}

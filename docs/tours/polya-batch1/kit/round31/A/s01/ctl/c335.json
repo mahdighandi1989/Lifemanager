@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify((APP.ASSIST.cur().plans||[]).filter(p=>/بانک/.test(p.text)).map(p=>[p.id,p.when,p.done,p.state]))+DUE().split(\"\\n\")[0]"}

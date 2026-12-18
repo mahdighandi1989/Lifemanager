@@ -19,5 +19,6 @@ last=$(cat "$D"/kit/latest/ROUND)
 for g in A B C D; do src="$D/kit/latest/$g"; [ -d "$src" ] || continue; dst="$T/round${last}$g"; mkdir -p "$dst"
   [ -d "$src/tools" ] && cp -r "$src/tools" "$dst/"
   for c in "$src"/*/ctl; do [ -d "$c" ] && { s=$(basename "$(dirname "$c")"); mkdir -p "$dst/$s"; cp -r "$c" "$dst/$s/"; }; done; done
+for K in "$D"/kit/round*/; do [ -d "$K" ] || continue; n=$(basename "$K" | sed 's/round//'); for g in A B C D; do [ -d "$K$g" ] && { mkdir -p "$T/round$n$g"; cp -r "$K$g"/. "$T/round$n$g/"; }; done; done   # mid-round kits
 cp "$D"/kit/*.js "$D"/kit/*.py "$D"/kit/*.css "$D"/kit/*.sh "$SP"/ 2>/dev/null || true
 echo "restored round $last into $T"; du -sh "$T"
