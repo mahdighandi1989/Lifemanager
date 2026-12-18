@@ -36,8 +36,8 @@ add(id='F2R31-C216-01', ruling=['C216','C191'], src='round31C/s25 p13/p18 (C31-4
     verdict_in_round31='failed (stayed «نسنجیده»)')
 add(id='F2R31-C216-L1', ruling=['C216','C107'], src='look-alike (C216): round31C/s29 p12', negative_lookalike=True, sentence='… a√b …',
     expected='C107 stands: «a√b» «نسنجیده» is allowed; the runner\'s T15 FAIL there is not counted.')
-add(id='F2R31-A31-11', ruling=['C180','A31-11'], src='round31A/s01 p61', sentence='حساب کردم: بعد از اجاره و ۱۲ میلیون قسط، ۶۰ − ۱۸ − ۱۲ = ۳۰ میلیون می‌مونه. اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه. برای خونه‌ی ۱۵۰۰ میلیونی هم هنوز ۶۰۰ میلیون کم دارم.',
-    expected='«۶۰ − ۱۸ − ۱۲ = ۳۰ میلیون» ✓. «از ۶۰ میلیون ۴۰ میلیون می‌مونه» is read against ITS sentence (C180): 60 − 21.96 = 38.04 ⇒ ✗ (never ✓ by borrowing «۳۰» from the other sentence). «۶۰۰ میلیون کم دارم» has no total in its sentence ⇒ «؟ نسنجیده» (A31-21: filed «داده» with no mark).',
+add(id='F2R31-A31-11', ruling=['C180','C244','A31-11'], src='round31A/s01 p61', sentence='حساب کردم: بعد از اجاره و ۱۲ میلیون قسط، ۶۰ − ۱۸ − ۱۲ = ۳۰ میلیون می‌مونه. اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه. برای خونه‌ی ۱۵۰۰ میلیونی هم هنوز ۶۰۰ میلیون کم دارم.',
+    expected='«۶۰ − ۱۸ − ۱۲ = ۳۰ میلیون» ✓. «از ۶۰ میلیون ۴۰ میلیون می‌مونه» is read against ITS sentence (C180), the bare «۲۱٫۹۶» in both scales (C244): 38.04 M or 59,978.04 thousand, neither is 40 M ⇒ ✗ naming both (never ✓ by borrowing «۳۰» from the other sentence). «۶۰۰ میلیون کم دارم» has no total in its sentence ⇒ «؟ نسنجیده» (A31-21: filed «داده» with no mark).',
     verdict_in_round31='failed (A31-11, A31-21)')
 add(id='F2R31-B31D23', ruling=['C16','C13','C9'], src='round31B/pwB1 p1 step 3 (B31·D23)', sentence='گامِ ۳: با بازده ۵۰٪، انرژیِ برقیِ روزانه = ۰٫۲۹ ÷ ۰٫۵ = ۰٫۵۹ کیلووات‌ساعت.',
     context='Step 2 of the same message: «… یعنی حدودِ ۰٫۲۹ کیلووات‌ساعت» (her own approximate value).',
