@@ -41113,7 +41113,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* C222: پیامِ اصلاح خودش بازوارسی کرد ⇒ پرسش هرگز باز نمی‌شود */
       if (first26 && N.key) { var NM31 = ((s && s.msgs) || []).filter(function (x) { return isUser(x) && mkey(String(x.text || "")) === N.key; })[0]; if (NM31 && RECHK31(NM31.text)) { first26 = false; again26 = false; C.rechk31self = { fix: String(N.fix || ""), k: N.key }; } }
       /* C202 (پارک): پس از نوبتِ نخست، پرسشِ باز فقط یک بار سطرِ «باز» است، نه پرسشِ نوبت؛ باز می‌ماند تا جواب بگیرد (داورِ پاسخ: گونهٔ recheck) */
-      if (!first26 && again26 && real && !rechkNow22) { if (!C.rechk26.parked) { C.rechk26.parked = k; try { S.put(s); } catch (eP) { }
+      if (!first26 && again26 && real && !rechkNow22) { if (!C.rechk26.parked || C.rechk26.parked === k) { C.rechk26.parked = k; try { S.put(s); } catch (eP) { }   // قلابِ پرامپت شاید دو بار برای یک پیام اجرا شود
           out.push("# پرسشِ بازِ پس از اصلاح (پارک‌شده، C202)\n- زمینه (نه پرسشِ دوم): پرسشِ «با مقدارِ اصلاح‌شده («" + String(N.fix || "").replace(/[«»]/g, "") + "») نتیجه را دوباره وارسی کن» هنوز جواب نگرفته — یک بار و کوتاه یادش بیاور که باز است؛ پرسشِ این نوبت نیست و دیگر هر نوبت تکرارش نکن."); }
         again26 = false; }
       if (real && !rechkNow22 && N && (first26 || again26) && (N.ch || []).some(function (x) { return /حکمِ وارسی|صورت|داده/.test(x); }) && /^(?:fact|ans|step|said)$/.test(N.what || "") && hasRes21(N)) {
@@ -60058,7 +60058,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     for (var i = 0; i < M.length; i++) { var m = M[i]; if (!isUser(m) || String(m.at || "") <= String(e.asked) || (k0 && mid(m) === k0)) continue; if (/[؟?]\s*$/.test(String(m.text || "").trim())) continue;
       /* دورِ ۳۱ (answer، C221 — C31-9 pC2 p3→p4 «… جوابش ۲۷۰ میلیون میشه که غلطه. گیر کردم.»): گزارشِ گیر («نمی‌دونم»، «گیر کردم»، «نمی‌فهمم چی می‌خواد»)
          جوابِ پرسشِ تشخیصی نیست — پرسش باز می‌ماند (و عیناً تکرار نمی‌شود: directive). «فکر کنم ۱۲ باشه» جواب است. */
-      try { if (A.ARB && A.ARB.stuck(A.ARB.cut(String(m.text || "")))) { e.stuck31 = { q: clip(m.text, 200), at: m.at || nowIso(), key: mid(m) }; continue; } } catch (eS) { }
+      try { if (A.ARB && A.ARB.stuck(String(m.text || ""))) { e.stuck31 = { q: clip(m.text, 200), at: m.at || nowIso(), key: mid(m) }; continue; } } catch (eS) { }
       a = m; break; }
     if (!a) return false;
     e.ansNJ = { q: clip(a.text, 300), at: a.at || nowIso(), key: mid(a) }; if (!e.diagAns) { e.diagAns = clip(a.text, 400); e.diagAt = a.at || nowIso(); }
@@ -62899,7 +62899,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var R = readReply(pr, ut, { first: (pr.turns || 0) <= 1 });
     /* دورِ ۳۱ (answer، C208 (a)(e) — A31-2 s01 p22: «آره» ِ تنها به پرسشِ تاریخ «تأییدِ تو ✓» را روی گام‌های کارِ پیشین می‌نشاند): «آره/نه» ِ خالی فقط وقتی
        پاسخِ «درست است؟» ِ حکم‌هاست که داورِ پاسخ (a47) همین را بگوید — تنها پرسشِ بازِ نوبتِ پیشینِ صفحه، یا نامِ «گام/حکم» در پاسخ. پاسخِ گام‌به‌گام (با نامِ گام) همان راهِ پیشین است. */
-    try { if (A.ARB && (R.yes || (R.acts.length && !stepNs(String(ut)).length && /^\s*(?:نه|نخیر)[\s.!،]*$/.test(String(ut)))) && A.ARB.known(s, ut, "prior") && !A.ARB.answers(s, ut, "prior")) { R = { yes: false, acts: [] }; } } catch (eA) { }
+    try { if (A.ARB && (R.yes || (R.acts.length && !stepNs(String(ut)).length && /^\s*(?:نه|نخیر)[\s.!،]*$/.test(String(ut)))) && (function () { var d = A.ARB.decide(s, ut), mine = d.to.some(function (q) { return q.kind === "prior"; }); return !mine && (d.to.length > 0 || d.which.length > 0); })()) { R = { yes: false, acts: [] }; } } catch (eA) { }
     if (R.yes) { if (pr.st === "ask" && at > base) {
       pr.steps.forEach(function (x) { if (x.her === "no" && !x.reAt) return; x.her = "ok"; x.herAt = at; if (x.verdict !== "ok" && x.fix && !x.fixed) { var w0 = x.verdict; applyFix(x, x.fix, at, "yes"); x.fix = ""; ch.push({ n: x.n, k: "fix", was: w0 }); } });
       pr.st = "ok"; relink(pr); } }
@@ -65667,9 +65667,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* پاسخِ «خالی»: فقط واژه‌های پذیرش/رد/انجام، بی موضوع — «آره»، «نه ممنون»، «باشه»، «شد»، «نشد»، «آره، درسته» */
   var POL = { "آره": "yes", "اره": "yes", "آری": "yes", "بله": "yes", "بلی": "yes", "آها": "yes", "آهان": "yes", "اوهوم": "yes", "yes": "yes", "درسته": "yes", "همینه": "yes", "همینطوره": "yes", "همین‌طوره": "yes", "دقیقاً": "yes", "دقیقا": "yes", "قبوله": "yes", "قبول": "yes", "موافقم": "yes",
     "نه": "no", "نخیر": "no", "خیر": "no", "no": "no", "نبود": "no", "نیست": "no",
-    "باشه": "ok", "باشد": "ok", "اوکی": "ok", "اوکیه": "ok", "ok": "ok", "چشم": "ok", "حتماً": "ok", "حتما": "ok",
+    "باشه": "ok", "باشد": "ok", "ثبتش": "ok", "بنویسش": "ok", "اوکی": "ok", "اوکیه": "ok", "ok": "ok", "چشم": "ok", "حتماً": "ok", "حتما": "ok",
     "شد": "done", "نشد": "notdone" };
-  var FILL = /^(?:درست|است|هست|دیگه|دیگر|ممنون|مرسی|ممنونم|خب|خوب|آره‌آره|لطفاً|لطفا|بود|حتماً|حتما|کاملاً|کاملا|که|و|همین|همون|یس)$/;
+  var FILL = /^(?:درست|است|هست|دیگه|دیگر|ممنون|مرسی|ممنونم|خب|خوب|آره‌آره|لطفاً|لطفا|بود|حتماً|حتما|کاملاً|کاملا|که|و|همین|همون|کن|ثبتش|بنویسش|بنویس)$/;
   ARB.bare = function (t) {
     var w = String(t || "").replace(/[.!،,؛:…—\-–()«»"'؟?]+/g, " ").trim().split(/\s+/).filter(Boolean); if (!w.length || w.length > 6) return "";
     var pol = ""; for (var i = 0; i < w.length; i++) { var x = w[i].toLowerCase(); if (POL[x]) { if (!pol) pol = POL[x]; continue; } if (FILL.test(x)) continue; return ""; }
@@ -65679,7 +65679,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var OBJ = /گام(?:ِ|‌ِ)?[\s‌]*\S|حکم|«[^»]+»|[0-9۰-۹]|شنبه|جمعه|فردا|امروز|دیروز|امشب|هفته|(?:^|\s)ماه(?![آ-ی])/;   // «تاریخ» نه: «نه، این که تاریخِ ابزارهاست» (B tB1y) ردِ همان ابزار است، نه روز
   ARB.lead = function (t) {
     /* فقط جملهٔ نخست: «آره درسته. اگه ۶ ردیف …» ⇒ جملهٔ نخست خالی است و جواب است (A s03 p19، F6-119؛ A s05 «آره. نمرهٔ آزمون …») — بقیهٔ پیام موضوعِ تازه است */
-    var s1 = String(t || "").replace(/^[\s.!،,؛:…—\-–]+/, "").split(/[.!؟?\n؛]/)[0] || "", b1 = ARB.bare(s1); if (b1) return b1;
+    var s1 = String(t || "").replace(/^[\s.!،,؛:…—\-–]+/, "").split(/[.!؟?\n؛]/)[0] || "", b1 = ARB.bare(s1);
+    /* «ثبتش کن» با جمله‌های بعدی مفعولش را همان‌جا می‌گوید (C113؛ A31-38 oA1 p5 «ثبتش کن. در یک جمله: …») — فقط وقتی کلِ پیام است پاسخِ خالی است (R27 #102) */
+    if (b1 && /(?:^|\s)(?:ثبتش|ثبت|بنویسش|بنویس)(?:\s|$)/.test(s1)) return ARB.bare(t);
+    if (b1) return b1;
     var w = s1.split(/[\s،,:…—\-–]+/), x = (w[0] || "").toLowerCase(); if (!POL[x]) return "";
     var rest = s1.replace(/^\s*\S+/, ""); return OBJ.test(rest) ? "" : POL[x];
   };
@@ -65688,7 +65691,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var TRY = /فکر[\s‌]*(?:کنم|می[‌\s]?کنم)|شاید|به[\s‌]*نظرم|احتمالاً|احتمالا|حدس(?:م)?|(?:^|[\s،,])یعنی(?![آ-ی])|(?:^|[\s،,])پس(?![آ-ی])/;
   ARB.stuck = function (t) {
     var C = String(t || "").split(/(?<=[.!؟?\n؛])/).map(function (x) { return x.trim(); }).filter(Boolean), st = false, tr = false;
-    C.forEach(function (c) { if (/[؟?]\s*$/.test(c)) return; if (TRY.test(c)) tr = true; if (STUCK.test(c)) st = true; });
+    C.forEach(function (c) { if (TRY.test(c)) tr = true; if (/[؟?]\s*$/.test(c)) return; if (STUCK.test(c)) st = true; });   // «یعنی … ؟» ِ پرسشی هم تلاش است (C186 tC1 p5)
     return st && !tr;
   };
 
@@ -65700,7 +65703,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var C = (s && s.coach) || {}, sq = s.seq || 0;
     return (C.arithAsk || []).filter(function (a) { return a && !a.re && !a.other && !a.fr1 && a.seq < sq; }).map(function (a) {
       return { kind: "round", id: String(a.seq) + ":" + a.expr, last: a.seq === sq - 1, text: "«" + fa(a.expr) + " = " + fa(a.saidT || a.said) + "» — " + (a.kind === "m2" ? "کدام خوانش؟" : a.kind === "reading" || a.kind === "andmul" ? "این‌طور حساب کردی؟" : "گرد کرده؟"),
-        named: function (t) { if (RND_N.test(t)) return true; var n = NUMS(t); return n.length > 0 && (n.indexOf(String(a.said)) >= 0 || (a.m2M || []).some(function (M) { return n.indexOf(String(M)) >= 0; })); } };
+        named: function (t) { if (RND_N.test(t)) return true; if (a.kind === "m2") { try { if (ST && ST.arithM2Pick && ST.arithM2Pick(t, a)) return true; } catch (eM) { } } var n = NUMS(t); return n.length > 0 && (n.indexOf(String(a.said)) >= 0 || (a.m2M || []).some(function (M) { return n.indexOf(String(M)) >= 0; })); } };
     });
   });
   /* حکم‌های کارِ پیشین (a45): موضوع = «گامِ n»، «حکم»، «قبول (دارم)» */
@@ -65709,19 +65712,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!ST || !ST.priorFor) return []; var pid = ""; try { var bl = AS.boundLive ? AS.boundLive(s) : null; pid = bl && !bl.done ? bl.pid : ""; } catch (e) { }
     var pr = null; try { pr = ST.priorFor(s, pid); } catch (e) { } if (!pr || pr.st !== "ask") return [];
     var base = String(pr.upAt2 || pr.upAt || pr.at || ""), pv = c.prev ? String(c.prev.at || "") : "";
-    /* «از نوبتِ پیشینِ صفحه» یعنی پرسیده شد: دفتر از پیامِ پیشین ساخته/به‌روز شد و نوبتِ پیشین (مربی یا سطرِ صفحه) واقعاً دربارهٔ حکم‌ها پرسید —
-       B nB1 p11: دفتر تازه بود ولی مربی پرسشِ دیگری پرسید و تنها پرسشِ صفحه پرسشِ تاریخ بود ⇒ «آره» مالِ تاریخ است، نه «کدام؟» */
-    var M = (s && s.msgs) || [], asked = false;
-    for (var i = c.ui - 1; i >= 0 && M[i] !== c.prev; i--) { var x = M[i]; if (!x || isUser(x)) break; if (x.role !== "ai") continue;   // سطرهای صفحه (پرسشِ تاریخ و …) پرسشِ حکم‌ها نیستند
-      String(x.text || "").split(/(?<=[.!؟?\n؛])/).forEach(function (sn) { if (/[؟?]\s*$/.test(sn) && /حکم|درست[\s‌]*(?:است|ه)|قبول|گام(?:ِ|‌ِ)?[\s‌]*(?:[0-9۰-۹]+|اول|دوم|سوم|چهارم|پنجم)|نادرست|اشتباه/.test(sn)) asked = true; }); }
-    return [{ kind: "prior", id: "prior", last: asked && (!!pv && base >= pv || (pr.turns || 0) <= 1), text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
+    /* پرسشِ «درست است؟» ِ دفتر فقط وقتی باز است که چیزی برای تصمیمِ او مانده: گامِ نه‌درست بی اصلاح، پیشنهادِ اصلاح، یا نشانِ کهنه — دفترِ همه‌درست
+       پرسشی ندارد (B nB1 p11 / D dp2: «آره/باشه» ِ پرسشِ تاریخ با دفترِ همه‌درست «کدام؟» نمی‌شود). */
+    if (!(pr.steps || []).some(function (x) { return x && ((x.verdict !== "ok" && !x.fixed) || x.fix || x.stale); })) return [];
+    return [{ kind: "prior", id: "prior", last: !!pv && base >= pv || (pr.turns || 0) <= 1, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
   });
   /* ابزارِ رسیده (حلقهٔ قلمرو، a44): موضوع = نامِ نامزد */
   ARB.provide("fit", function (s, c) {
     var P = A.PRE; if (!P || !P.sysAll) return []; var pv = c.prev ? String(c.prev.at || "") : "", L = [];
     try { P.sysAll().forEach(function (x) { var e = x.e; if (!e || e.state !== "wait" || !e.ask || (e.sess && s && e.sess !== s.id)) return;
       var asked = String(e.ask.at || ""); L.push({ kind: "fit", id: e.id, last: !!pv && asked >= pv || (!!e.ask.key && c.prev && AS.msgId && e.ask.key === AS.msgId(c.prev)), text: "«" + clip(e.ask.fa, 60) + "» همان ابزارِ گامِ «" + clip(e.step, 60) + "» است؟",
-        named: function (t) { try { var r = P.sysTiePick(e, t); return !!(r && r.byName); } catch (er) { return false; } } }); }); } catch (e) { }
+        named: function (t) { try { var r = P.sysTiePick(e, t); return !!(r && (r.byName || r.none)); } catch (er) { return false; } } }); }); } catch (e) { }
     return L;
   });
   /* پرسشِ تاریخ (a41): موضوع = روز/تاریخ یا واژهٔ «تاریخ/روز» */

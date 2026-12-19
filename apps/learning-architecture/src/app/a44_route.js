@@ -444,7 +444,7 @@
     for (var i = 0; i < M.length; i++) { var m = M[i]; if (!isUser(m) || String(m.at || "") <= String(e.asked) || (k0 && mid(m) === k0)) continue; if (/[؟?]\s*$/.test(String(m.text || "").trim())) continue;
       /* دورِ ۳۱ (answer، C221 — C31-9 pC2 p3→p4 «… جوابش ۲۷۰ میلیون میشه که غلطه. گیر کردم.»): گزارشِ گیر («نمی‌دونم»، «گیر کردم»، «نمی‌فهمم چی می‌خواد»)
          جوابِ پرسشِ تشخیصی نیست — پرسش باز می‌ماند (و عیناً تکرار نمی‌شود: directive). «فکر کنم ۱۲ باشه» جواب است. */
-      try { if (A.ARB && A.ARB.stuck(A.ARB.cut(String(m.text || "")))) { e.stuck31 = { q: clip(m.text, 200), at: m.at || nowIso(), key: mid(m) }; continue; } } catch (eS) { }
+      try { if (A.ARB && A.ARB.stuck(String(m.text || ""))) { e.stuck31 = { q: clip(m.text, 200), at: m.at || nowIso(), key: mid(m) }; continue; } } catch (eS) { }
       a = m; break; }
     if (!a) return false;
     e.ansNJ = { q: clip(a.text, 300), at: a.at || nowIso(), key: mid(a) }; if (!e.diagAns) { e.diagAns = clip(a.text, 400); e.diagAt = a.at || nowIso(); }

@@ -5312,7 +5312,7 @@
       /* C222: پیامِ اصلاح خودش بازوارسی کرد ⇒ پرسش هرگز باز نمی‌شود */
       if (first26 && N.key) { var NM31 = ((s && s.msgs) || []).filter(function (x) { return isUser(x) && mkey(String(x.text || "")) === N.key; })[0]; if (NM31 && RECHK31(NM31.text)) { first26 = false; again26 = false; C.rechk31self = { fix: String(N.fix || ""), k: N.key }; } }
       /* C202 (پارک): پس از نوبتِ نخست، پرسشِ باز فقط یک بار سطرِ «باز» است، نه پرسشِ نوبت؛ باز می‌ماند تا جواب بگیرد (داورِ پاسخ: گونهٔ recheck) */
-      if (!first26 && again26 && real && !rechkNow22) { if (!C.rechk26.parked) { C.rechk26.parked = k; try { S.put(s); } catch (eP) { }
+      if (!first26 && again26 && real && !rechkNow22) { if (!C.rechk26.parked || C.rechk26.parked === k) { C.rechk26.parked = k; try { S.put(s); } catch (eP) { }   // قلابِ پرامپت شاید دو بار برای یک پیام اجرا شود
           out.push("# پرسشِ بازِ پس از اصلاح (پارک‌شده، C202)\n- زمینه (نه پرسشِ دوم): پرسشِ «با مقدارِ اصلاح‌شده («" + String(N.fix || "").replace(/[«»]/g, "") + "») نتیجه را دوباره وارسی کن» هنوز جواب نگرفته — یک بار و کوتاه یادش بیاور که باز است؛ پرسشِ این نوبت نیست و دیگر هر نوبت تکرارش نکن."); }
         again26 = false; }
       if (real && !rechkNow22 && N && (first26 || again26) && (N.ch || []).some(function (x) { return /حکمِ وارسی|صورت|داده/.test(x); }) && /^(?:fact|ans|step|said)$/.test(N.what || "") && hasRes21(N)) {

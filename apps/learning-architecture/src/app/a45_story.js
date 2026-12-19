@@ -1273,7 +1273,7 @@
     var R = readReply(pr, ut, { first: (pr.turns || 0) <= 1 });
     /* دورِ ۳۱ (answer، C208 (a)(e) — A31-2 s01 p22: «آره» ِ تنها به پرسشِ تاریخ «تأییدِ تو ✓» را روی گام‌های کارِ پیشین می‌نشاند): «آره/نه» ِ خالی فقط وقتی
        پاسخِ «درست است؟» ِ حکم‌هاست که داورِ پاسخ (a47) همین را بگوید — تنها پرسشِ بازِ نوبتِ پیشینِ صفحه، یا نامِ «گام/حکم» در پاسخ. پاسخِ گام‌به‌گام (با نامِ گام) همان راهِ پیشین است. */
-    try { if (A.ARB && (R.yes || (R.acts.length && !stepNs(String(ut)).length && /^\s*(?:نه|نخیر)[\s.!،]*$/.test(String(ut)))) && A.ARB.known(s, ut, "prior") && !A.ARB.answers(s, ut, "prior")) { R = { yes: false, acts: [] }; } } catch (eA) { }
+    try { if (A.ARB && (R.yes || (R.acts.length && !stepNs(String(ut)).length && /^\s*(?:نه|نخیر)[\s.!،]*$/.test(String(ut)))) && (function () { var d = A.ARB.decide(s, ut), mine = d.to.some(function (q) { return q.kind === "prior"; }); return !mine && (d.to.length > 0 || d.which.length > 0); })()) { R = { yes: false, acts: [] }; } } catch (eA) { }
     if (R.yes) { if (pr.st === "ask" && at > base) {
       pr.steps.forEach(function (x) { if (x.her === "no" && !x.reAt) return; x.her = "ok"; x.herAt = at; if (x.verdict !== "ok" && x.fix && !x.fixed) { var w0 = x.verdict; applyFix(x, x.fix, at, "yes"); x.fix = ""; ch.push({ n: x.n, k: "fix", was: w0 }); } });
       pr.st = "ok"; relink(pr); } }
