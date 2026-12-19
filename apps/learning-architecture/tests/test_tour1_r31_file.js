@@ -63,7 +63,7 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
   /* ---------- B31·D40: جوابِ او به پرسشِ صفحه/مربی «داده» نیست ---------- */
   const DAYASK = ['sys', '📅 از حرفِ خودت: «آزمونِ ارتقای شغلیم ۱۵ آذره و بخشِ اکسلش برام سخته» — … — در «امروز» بیاید؛ درست است؟'];
   K.U_B31_D40_conf = async () => { const x = await run('آره، فردا و پس‌فردا. ۱۵ آذر هم درسته. بیشتر تو تابع‌های جست‌وجو مثلِ VLOOKUP گیر می‌کنم.', [], [['ai', 'کدام بخش؟'], DAYASK]);
-    const ok1 = await p.evaluate(() => { const S = APP.STORY; if (!S.ansClause31) return null; const um = { role: 'user', text: 'x' }, s = { msgs: [{ role: 'sys', text: 'درست است؟' }, um] }; return [S.ansClause31(s, um, '۱۵ آذر هم درسته'), S.ansClause31(s, um, 'آزمون هم: وسطِ ماهِ دیگه یعنی حدودِ ۱۵ دی'), S.ansClause31(s, um, '۶۵ درصد.'), S.ansClause31(s, um, 'اون ۶۰ درصدی و ۹۰ درصدی یکی‌ان، همون ۲۳ کارتن: شد.')]; });
+    const ok1 = await p.evaluate(() => { const S = APP.STORY; if (!S.ansClause31) return null; const um = { role: 'user', text: 'x' }, s = { msgs: [{ role: 'sys', text: '📅 … — درست است؟' }, um] }; return [S.ansClause31(s, um, '۱۵ آذر هم درسته'), S.ansClause31(s, um, 'آزمون هم: وسطِ ماهِ دیگه یعنی حدودِ ۱۵ دی'), S.ansClause31(s, um, '۶۵ درصد.'), S.ansClause31(s, um, 'اون ۶۰ درصدی و ۹۰ درصدی یکی‌ان، همون ۲۳ کارتن: شد.')]; });
     return [!x.none && x.length === 0 && J(ok1) === J([true, true, true, true]), J([x, ok1])]; };
   K.U_B31_D40_bare = async () => { const x = await run('نه، هنوز آزمون رو نگرفتم. ۶۵ درصد. میانگینِ ۱۳ رو هم الان ۸۰ درصد مطمئنم، نه ۷۰.', [], [['sys', '🎯 «بچه‌ها از آزمونِ کوتاه استقبال می‌کنن» — چند درصد مطمئنی؟']]);
     return [!x.none && !x.some(i => /^۶۵ درصد/.test(i.t)), J(x)]; };

@@ -64056,7 +64056,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   };
   /* دورِ ۳۱ (file، C210): برچسبِ آغازِ جملهٔ خودِ او — ردهٔ جمله را همان برچسب می‌گوید (نه «یک مقدار با واحد ⇒ داده») */
   var LBLPRE31 = "^\\s*(?:(?:خب|خوب|آره|اینم|و)\\s*[،,]?\\s*)?";
-  var LBLU31 = new RegExp(LBLPRE31 + "(?:نامعلوم|مجهول|ندانسته|سؤال|سوال|پرسش)(?:‌?ها)?(?:م|‌ام|یم|مون)?\\s*[:：]\\s*");
+  var LBLU31 = new RegExp(LBLPRE31 + "(?:نامعلوم(?:‌?ها)?|مجهول‌?ها|ندانسته(?:‌?ها)?)(?:م|‌ام|یم|مون)?\\s*[:：]\\s*");
   var LBLC31 = new RegExp(LBLPRE31 + "(?:شرط|قید|محدودیت)(?:‌?ها)?(?:م|‌ام|یم|مون|ش)?\\s*[:：]\\s*");
   var LBLD31 = new RegExp(LBLPRE31 + "(?:داده|معلوم|دانسته)(?:‌?ها)?(?:م|‌ام|یم|مون|ی\\s*من)?\\s*(?:اینه|این‌هاست|ایناست|این\\s*است)?\\s*[:：]\\s*");
   ST.LBL31 = { u: LBLU31, c: LBLC31, d: LBLD31 };
@@ -64087,19 +64087,23 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var UNITW31 = /(?:^|\s)(?:هزار|میلیون|میلیارد|تومن|تومان|ریال|متر|سانت|کیلو|لیتر|گرم|درصد|درصده|٪|%|تا|حدود|حدودا|حدوداً|تقریبا|تقریباً|همون|دیگه|خب|آره|بله|نه)(?=$|\s)/g;
   /* یک مقدارِ تنها («۶۵ درصد.») — نه حسابِ «۵ تا ۶۰ تا میشه ۳۰۰ سانت» (اثرِ جانبیِ B nB1 t8 در C206) */
   function bareQty31(c) { if (numsOf(c).length !== 1) return false; var t = nz(c).replace(/[0-9]+(?:\.[0-9]+)?/g, " ").replace(/[%٪]/g, " "); t = (" " + t + " ").replace(UNITW31, " ").replace(UNITW31, " "); return !toks(t).length; }
+  /* C206 (A s03 t308 «پس جمعِ … = ۵۰۵۰ هم درسته»): بندِ حساب‌دار تأییدِ مقدارِ صفحه نیست */
   var CONF31 = /(?:^|\s)(?:هم\s+)?(?:درسته|درست\s*است|درست\s*هست|صحیحه|صحیح\s*است|همینه|همین\s*است)\s*[.!]*\s*$/;
-  var OUTC31 = /[:：]\s*(?:شد|نشد|درست\s*درومد|غلط\s*درومد|درست\s*بود|غلط\s*بود)\s*[.!]*\s*$|[0-9۰-۹]+\s*(?:درصدی|٪ی)(?![آ-ی])/;
+  var OUTC31 = /[:：]\s*(?:شد|نشد|درست\s*درومد|غلط\s*درومد|درست\s*بود|غلط\s*بود)\s*[.!]*\s*$|[0-9۰-۹]+\s*(?:درصدی|٪ی)(?:م|ت|ش|مون)?(?![آ-ی])/;
   var DAYM31 = /(?:^|\s)([0-9]{1,2})\s*(?:ام|اُم|م)?\s+(?:فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)(?:ماه|ِ|ه)?(?=$|\s)/;
   function dayOnly31(c) { var N = numsOf(c), m = DAYM31.exec(nz(c)); return N.length === 1 && !!m && m[1] === N[0] && +N[0] >= 1 && +N[0] <= 31; }   // روزِ ماه کنارِ نامِ ماه («۱۵ دی») — نه «آزمونِ مهر میانگین ۱۲ بود»
   function asked31(s, um) { var M = (s && s.msgs) || [], i = M.indexOf(um); if (i < 0) return false;
     for (var j = i - 1; j >= 0; j--) { var m = M[j]; if (isUser(m)) break; if (m && (m.role === "sys" || m.role === "ai" || m.role === "assistant") && /[؟?]/.test(String(m.text || ""))) return true; } return false; }
-  ST.ansClause31 = function (s, um, c) { if (!asked31(s, um)) return false; var t = String(c || ""); return CONF31.test(t) || bareQty31(t) || OUTC31.test(t) || dayOnly31(t); };
+  /* روزِ ماه فقط وقتی جواب است که صفحه روز پرسیده بود (سطرِ 📅 با پرسش) — «اولیش ۱ اردیبهشته و …» (A s03) و «اندازه‌گیریِ بعدی ۳۰ آبانه» (A s07) بی پرسشِ روز همان می‌مانند */
+  function askedDay31(s, um) { var M = (s && s.msgs) || [], i = M.indexOf(um); for (var j = i - 1; j >= 0; j--) { var m = M[j]; if (isUser(m)) break; if (m && m.role === "sys" && /📅/.test(String(m.text || "")) && /[؟?]/.test(String(m.text || ""))) return true; } return false; }
+  ST.ansClause31 = function (s, um, c) { if (!asked31(s, um)) return false; var t = String(c || ""); return (CONF31.test(t) && !/[=×÷+*\/−]/.test(t)) || bareQty31(t) || OUTC31.test(t) || (dayOnly31(t) && askedDay31(s, um)); };
   ST.ansParts31 = { bare: bareQty31, conf: CONF31, outc: OUTC31, day: dayOnly31, asked: asked31 };
   var INF31 = /^(?:پس|یعنی|بنابراین|در\s*نتیجه)\s/;
   ST.untold31 = function (s, um, ut, OW, have, I, pid, C) {
     var m0 = mid(um), E = storyOf(s, keyFor(s, pid), true), st28 = nz(stmtOf(s, pid) || C.stmt || "");
     var unionN = function () { var o = {}; have.forEach(function (y) { numsOf(y.t).forEach(function (n) { o[n] = 1; }); }); return o; };
-    var covered = function (t, U) { var N = numsOf(t), Z = nz(t); if (Z && have.some(function (y) { return nz(y.t).indexOf(Z) >= 0; })) return true; return N.length > 0 && N.every(function (n) { return U[n]; }); };
+    var covered = function (t, U) { var N = numsOf(t), Z = nz(t); if (Z && have.some(function (y) { return nz(y.t).indexOf(Z) >= 0; })) return true; if (!N.length) return false; var T = toks(t);   /* C206 (A s02 t223، A s04 t162): پوشش با رقم فقط از یک قلم که همهٔ عددهای بند و دست‌کم یک واژه‌اش را دارد — نه اجتماعِ رقم‌ها */
+      return have.some(function (y) { var Y = numsOf(y.t), W = toks(y.t); return N.every(function (n) { return Y.indexOf(n) >= 0; }) && T.some(function (w) { return !/^[0-9.]+$/.test(w) && hit(w, W); }); }); };
     var seen = function (k, t) { var Z = nz(t); return I.concat(E.items || []).some(function (y) { return y && y.k === k && nz(y.t) === Z; }); };
     var push = function (it) { I.push(it); have.push(it); };
     sentences(ut).forEach(function (x) {
@@ -64112,12 +64116,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (st28 && st28.indexOf(nz(x).slice(0, 30)) >= 0) return;
       var U = unionN();
       if (lb === "d") {   // برچسبِ «داده‌هام:» ⇒ بند به بند (همان بُرشِ dataOf)، هر بندِ پوشش‌نیافته یک «داده»؛ کلِ جمله هرگز
-        clauses(txt(x.replace(LBLD31, ""))).forEach(function (c) { c = txt(c).replace(/[.]+$/, ""); if (!toks(c).length || covered(c, U) || NEG24.test(c) || COND24.test(c) || INF31.test(c) || forecastSent29(c) || fcBooked31(s, c) || ans(c)) return;
+        clauses(txt(x.replace(LBLD31, ""))).forEach(function (c) { c = txt(c).replace(/[.]+$/, "").replace(/^(?:و|ولی|اما)\s+/, ""); if (!toks(c).length || covered(c, U) || NEG24.test(c) || COND24.test(c) || INF31.test(c) || forecastSent29(c) || fcBooked31(s, c) || ans(c)) return;
           var ck = []; try { ck = ST.arithChk(c, ut) || []; } catch (e) { } push(ck.length ? { k: "calc", t: clip(c, 300) } : { k: "d", t: clip(c, 300) }); });
         return; }
       if (!QTY28.test(x)) return;
       var ck0 = []; try { ck0 = ST.arithChk(x, ut) || []; } catch (e) { } if (ck0.length) return;
-      var N = numsOf(x); if (!N.length || N.every(function (n) { return U[n]; })) return;
+      var N = numsOf(x); if (!N.length || have.some(function (y) { var Y = numsOf(y.t); return N.every(function (n) { return Y.indexOf(n) >= 0; }); })) return;
       var CL = clauseSpans29(x), anyCov = CL.some(function (c) { return covered(c.t, U); }), anyAns = CL.some(function (c) { return ans(c.t); });
       if (!anyCov && !anyAns) { push({ k: "d", t: clip(x, 300) }); return; }   // هیچ بندش ننشسته ⇒ همان یک سطرِ کلِ جمله (رفتارِ پیشین، C149)
       /* جمله‌ای که بندی از آن نشسته: فقط بندهای خبریِ پوشش‌نیافته (با مقدار و واحد، بی حساب، نه استنتاجِ «پس/یعنی …»، نه 🎯) */
