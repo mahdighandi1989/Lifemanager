@@ -32,3 +32,6 @@ Contracts the other round-31 fixers must respect (functions changed, exports add
 - C31-9 (pC2 p4, a stuck report counted as the diagnostic answer) — **answer** (C221). pC2 has no other prior id.
 - C31-8 — returned to the coordinator as «not a page defect» (A25-4: tested cases are not a prior ledger; her two cases are in 📜 as «حسابِ تو (از گفت‌وگو)» ✓).
 - pwB1 step 5 (p4 «پس پنل: ۰٫۱۶۴ ÷ ۴٫۵ = ۰٫۰۳۶ کیلووات … بسه؟»): the redo of step 5's calculation is not attached because the message carries a guess (A26-14 rule) — «نسنجیده», for a ruling.
+- **propagate:** A s04 p27 «اون پیشنهادِ قبلی که گفت ۲ میلیارد — آره، همون ۲ درسته» is accepted by a38 `accept28` (chat «پذیرفته ثبت شد», and now the 📜 «accept» line mirrors it); C233's look-alike requires C87 (name the stale base, accept nothing). The 📜 line follows `it.acc` — fix `accept28` and the line follows.
+- **bind / propagate:** B pwB1 p12 (head 15 ⇒ 18): ledger step 9 («۱ = ۱/۲ + ۱/۳ + ۱/۶») still gets «کهنه پس از اصلاحِ خودت»; C228 rules it is not a dependant.
+- relink's calculation-dependant rule (`calcStep31`): a numeric dependant of a step she fixed is «باید دوباره حساب شود»; a proof conclusion is not.
