@@ -4188,9 +4188,8 @@
     var fn = numOccs(String(fix)); if (fn.length !== 1) return null; var nNum = String(fix).slice(fn[0].s, fn[0].e);
     var ua = unitAt(String(frag), F[i].e), q = i > 0 && (RATEQ31.test(nz(F[i - 1].t)) || /^[آ-ی]+‌ای$/.test(String(F[i - 1].t))) && !/[،,:؛.]/.test(String(frag).slice(F[i - 1].e, F[i].s)) ? i - 1 : -1;
     /* فقط قیدِ نرخ («دقیقه‌ای ۲») هویت را از همان رقمِ کمیتِ دیگر جدا می‌کند؛ یکای تنها نه — «قالب ۲۰ سانتیه» برای «قالبِ ۲۰» ِ عنوان همان کمیت است (بانکِ R22 #176) */
-    if (q < 0) return null; var mg = F[i + 1] && MAGH31.test(nz(F[i + 1].t)) && nz(F[i + 1].t) !== "و" && !/[،,:؛.]/.test(String(frag).slice(F[i].e, F[i + 1].s)) ? F[i + 1] : null;   // «ماهی ۱۸ میلیونه» — بزرگی جزوِ همان کمیت
-    var e = mg ? mg.e : F[i].e, s0 = F[q].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
-    var n = F[q].t + " " + nNum + (mg && !/(?:هزار|میلیون|میلیارد)/.test(String(fix)) ? " " + mg.t : "");
+    if (q < 0) return null; var e = F[i].e, s0 = F[q].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
+    var n = F[q].t + " " + nNum;
     return { o: o, n: n.replace(/[\s‌]+$/, ""), id31: true }; }
   A.liveIdent31 = ident31;
   /* جملهٔ او کمیت را کامل‌تر از رقمِ مدل نام می‌برد؟ — واژه یا نشانه‌ای جز رقم و ممیز («۲٪»، «۸ سانت»، «۸ میلیارد»)؛ «۰٫۷» برای «۰.۷» نه (B s17) */
