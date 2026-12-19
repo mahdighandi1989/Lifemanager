@@ -258,7 +258,8 @@
     o = o || {}; var reg = o.reg || null, wd = !!o.wide;
     function lit(tk, X) {
       X.lits.push(tk); if (tk.ivl) return tk.ivl; var v = iv(tk.v);
-      if (reg && reg[tk.raw] && !tk.mag && !tk.pct) v = hull(v, reg[tk.raw]);
+      if (reg && reg.__sub31 && reg.__sub31[tk.raw] && !tk.mag && !tk.pct) v = iv(reg.__sub31[tk.raw]);   // دورِ ۳۱ (B31·D23): مقدارِ پیش از گرد کردن، از حسابِ خودش
+      else if (reg && reg[tk.raw] && !tk.mag && !tk.pct) { v = hull(v, reg[tk.raw]); if (!pt(v)) X.regW = (X.regW || []).concat([tk.raw]); }   // دورِ ۳۱ (B31·D23): عددِ گردکردهٔ خودش بازه شد
       else if (wd && tk.raw.indexOf(".") >= 0) v = wide(v, halfUlp(tk));
       return v;
     }
@@ -809,6 +810,15 @@
         valT: (/\//.test(said) || ((L0.frac || L0.fr1) && tkS && tkS.int)) && pt(L0.v) && L0.v.lo.d !== ONE && String(L0.v.lo.d).length <= 9 ? fa(String(L0.v.lo.n) + "/" + String(L0.v.lo.d)) : tkS ? fmtSc(dv0, dtk, magW) : fmtV(L0.v),
         ok: !!how, apx: !!apx, kind: L0.run ? "run" : R.floor ? "floor" : "chain", pos: segs[i - 1].at + L0.a, px31: L0.xa31 != null ? segs[i - 1].at + L0.xa31 : null, pe: segs[i].at + R.b, sx: !R.single || !!R.floor || R.rem != null || !!R.mixed || !!R.comp };
       if (how === "ask" || how === "scale") { c.ask = true; c.kind = how === "scale" ? "scale" : "round"; }
+      /* دورِ ۳۱ (B31·D23؛ C13 + C16): «… یعنی حدودِ ۰٫۲۹ … ۰٫۲۹ ÷ ۰٫۵ = ۰٫۵۹» — نتیجه فقط با بازهٔ عددِ گردکردهٔ خودش می‌خواند و با همان «۰٫۲۹» ِ نوشته‌اش نه (دقیقاً ۰٫۵۸) ⇒
+         نه ✓ و نه ✗ (C13: نشانِ غلط نمی‌خورد؛ C16: ✓ ِ بی‌خوانشِ دقیق نیست) — پرسشِ گرد کردن، همان پرسشِ C16 (kind "round") با نامِ عددِ گردشده */
+      if (how === "eq" && !c.ask && !L0.run && L0.regW && L0.regW.length && pt(iv(L0.lits[0].v))) {
+        var keepR = reg; reg = null; var r13 = null; try { r13 = read(i - 1, false); } catch (e13) { r13 = null; } reg = keepR;
+        var L13 = r13 && r13.trail, sub13 = {}, allS = !!SRC31 && L0.regW.every(function (x) { var S = SRC31[x]; if (!S || !S.length || S.some(function (v) { return cmp(v, S[0]) !== 0; })) return false; sub13[x] = S[0]; return true; });
+        if (allS && L13) { var reg14 = Object.assign({}, keepR, { __sub31: sub13 }); reg = reg14; var r14 = null; try { r14 = read(i - 1, false); } catch (e14) { r14 = null; } reg = keepR;   // با مقدارِ پیش از گرد کردنِ خودش می‌خواند ⇒ همان ✓ (C13)
+          if (r14 && r14.trail && agree(r14.trail, R, apx, Rd[i].leadW) === "eq") L13 = null; }
+        if (L13 && L13.a === L0.a && L13.b === L0.b && pt(L13.v) && agree(L13, R, apx, Rd[i].leadW) !== "eq") {
+          c.ok = true; c.ask = true; c.kind = "round"; c.ch13 = L0.regW.slice(0, 2); c.v13 = L13.v; } }
       if (how === "mixed") { c.ok = true; c.ask = true; c.kind = "mixed"; }
       /* C140: ✗ ِ «… = N درصد» بی عملوندِ درصدی هر دو خوانش را نشان می‌دهد — حاصل به درصد (برچسب) و کسر به درصد — یک بار ضربِ ۱۰۰، نه دو بار (C29-2 «۱۰۰۰٪») */
       if (!how && tkS && tkS.pct && !pctOps(L0) && !L0.alts) c.valT = fmtLike(L0.v, { raw: tkS.raw, mag: 0, pct: false }, "") + "٪ (اگر حاصل را به درصد نوشته) یا " + fmtLike(L0.v, tkS, "") + " (اگر کسر را به درصد نوشته)";
@@ -827,6 +837,7 @@
         if (how === "floor" || how === "rem" || (!how && R.single && R.lits[0].int && !(R.floor && R.ref))) c.valT = remT; else if (c.ask && c.kind === "round" && !(tkS && tkS.pct)) c.remT = remT; }
       if (!how && R.floor && R.ref && pt(L0.v)) c.valT = fmtLike(L0.v, { raw: R.ref.raw, mag: 0, pct: false }, "");                                   // ناهم‌خوانی در «یعنی ۲٫۹» است: مقدار به شکلِ همان اعشار
       if (c.ask && c.kind === "round" && tkS) c.valT = fmtSc(dv0, { raw: tkS.raw + ".0", mag: dtk.mag, pct: !!tkS.pct }, magW);
+      if (c.ch13 && c.v13) c.valT = tkS ? fmtF(c.v13.lo) : fmtV(c.v13);   // دورِ ۳۱ (B31·D23): مقدارِ دقیق با عددِ نوشتهٔ خودش
       /* C67 (دورِ ۲۷ب): بازحسابِ گنگ در شکلِ او — دقیق و تقریبی («√۲۰۸ ≈ ۱۴٫۴۲»)، با همان رقم‌های اعشارِ خودش (کمینه دو) */
       if (L0.sqrtTop && L0.irr && L0.rad && pt(L0.rad) && tkS && !tkS.pct && !tkS.mag) { c.valT = "√" + fmtF(L0.rad.lo) + " ≈ " + fmtD(L0.v.lo, Math.max(2, (tkS.raw.split(".")[1] || "").length)); c.irr = true; }                  // C16: مقدارِ دقیق به اعشار (یک رقم بیش از «یک رقمِ اعشار»)
       /* واحد (C10/C15): واحدِ هر عدد از واژهٔ کنارِ خودش یا از نوشتهٔ خودش در همین پیام. همه خوانا و هم‌بُعد با واحدِ نتیجه ⇒ با ضریب‌ها سنجیده می‌شود؛ عددها می‌خوانند و واحد ناخواناست ⇒ «فقط عدد»؛
@@ -879,7 +890,7 @@
         for (var q84 = 0; q84 + 1 < T84.length && T84[q84].b <= p84; q84++) { var x84t = T84[q84]; if (x84t.k === "n" && x84t.int && !x84t.mag && T84[q84 + 1].k === "w" && T84[q84 + 1].t === "تا" && cmp(x84t.v, R.v.lo) > 0) tot = x84t; }
         if (tot) { var rv84 = sub(tot.v, R.v.lo); out.push({ expr: tot.raw + " − " + R.lits[0].raw, said: String(remCl.n), saidT: String(remCl.n), val: num(rv84), valT: fmtF(rv84), ok: cmp(rv84, F(remCl.n)) === 0, kind: "remc", pos: remCl.a, pe: remCl.e, sx: false }); } }
       /* عددی که خودش گرد کرد، در حسابِ بعدی همان بازه است */
-      if (note && c.ok && !c.ask && !Lm0.length && !c.unitRead && R.single && !R.lits[0].mag && !R.lits[0].pct && pt(L0.v) && cmp(L0.v.lo, R.lits[0].v) !== 0 && how === "eq") note(R.lits[0].raw, hull(iv(R.lits[0].v), L0.v));
+      if (note && c.ok && !c.ask && !Lm0.length && !c.unitRead && R.single && !R.lits[0].mag && !R.lits[0].pct && pt(L0.v) && cmp(L0.v.lo, R.lits[0].v) !== 0 && how === "eq") { note(R.lits[0].raw, hull(iv(R.lits[0].v), L0.v)); if (SRC31) SRC31[R.lits[0].raw] = (SRC31[R.lits[0].raw] || []).concat([L0.v.lo]); }
     }
   }
 
@@ -925,7 +936,7 @@
         var ok = near(iv(exp), said, tl, apx);
         if (!ok && disowned(t, q1.a, (q3 && saidT !== q2.raw ? q3 : q2).e)) continue;
         out.push({ expr: q1.raw + (q1.mag ? " × ۱۰^" + q1.mag : "") + " " + q1.u.w, said: saidT, saidT: saidT, val: num(exp), valT: fmtLike(iv(exp), { raw: q2.raw, mag: 0, pct: false }, "") + " " + q2.u.w, ok: ok, conv: true, kind: "conv", unit: ok ? "" : "تبدیلِ " + q1.u.w + " به " + q2.u.w, pos: q1.a, pe: (q3 && saidT !== q2.raw ? q3 : q2).e });
-        if (note && !q2.mag) { if (ok && cmp(exp, q2.v) !== 0 && saidT === q2.raw) note(q2.raw, hull(iv(q2.v), iv(exp))); else if (apx) note(q2.raw, wide(iv(q2.v), tolSaid({ raw: q2.raw, mag: 0, pct: false }, false))); }
+        if (note && !q2.mag) { if (ok && cmp(exp, q2.v) !== 0 && saidT === q2.raw) { note(q2.raw, hull(iv(q2.v), iv(exp))); if (SRC31) SRC31[q2.raw] = (SRC31[q2.raw] || []).concat([exp]); } else if (apx) note(q2.raw, wide(iv(q2.v), tolSaid({ raw: q2.raw, mag: 0, pct: false }, false))); }
         continue;
       }
       /* جمع/تفریقِ دو کمیتِ هم‌جنس: «۱.۸ متر + ۲۰ سانت = ۲۱.۸» */
@@ -1307,8 +1318,11 @@
     } catch (e) { o = {}; }
     return o;
   }
+  var SRC31 = null;   // دورِ ۳۱ (B31·D23): مقدارِ دقیقِ پیش از گرد کردنِ عددی که خودش گرد کرد (از حسابِ درستِ خودش در همین پیام) — فقط در یک arithChk
   function arithChk(q, ctx) {
-    var reg = prevReg(q, ctx), note = function (raw, v) { reg[raw] = reg[raw] ? hull(reg[raw], v) : v; };
+    var reg = prevReg(q, ctx), note = function (raw, v) { reg[raw] = reg[raw] ? hull(reg[raw], v) : v; }, src0 = SRC31; SRC31 = {};
+    try { return arithChk31(q, ctx, reg, note); } finally { SRC31 = src0; } }
+  function arithChk31(q, ctx, reg, note) {
     /* عددهایی که خودش «حدود/تقریباً» نوشته یا گرد کرده (در همهٔ پیام، نه فقط همین نقل) */
     var N0 = normM(ctx || q), t0 = N0.t, ra = new RegExp("(?:≈|" + APX + ")\\s*(\\d+(?:\\.\\d+)?)(?!\\d|\\.\\d|[\\/%])", "g"), m;
     while ((m = ra.exec(t0))) { var tk = { raw: m[1], mag: 0, pct: false }; note(m[1], wide(iv(dec(m[1])), tolSaid(tk, false))); }
@@ -1339,6 +1353,8 @@
     if (c.kind === "mixed") return "«" + fa(c.expr) + " = " + fa(c.saidT || c.said) + "» نه با خوانشِ «هزار» ِ همه می‌خواند نه با خوانشِ «واحد» ِ همه؛ فقط با خوانشِ درهمِ " + (c.rdC || "") + " می‌خواند" +
       (coach ? " — نه ✓ و نه ✗؛ خوانش‌ها را نام ببر و یک بار بپرس کدام را نوشت" : " — کدام را نوشتی؟");
     if (c.kind === "scale") return "عددهای «" + fa(c.expr) + " = " + fa(c.saidT || c.said) + "» می‌خوانند، ولی مقیاسش (هزار/میلیون/میلیارد) را صفحه نسنجیده" + (coach ? " — نه ✓ و نه ✗؛ از خودش بپرس کدام مقیاس را می‌خواست" : "");
+    if (c.ch13) return "«" + fa(c.expr) + "» با همان «" + c.ch13.map(fa).join("»، «") + "» ِ نوشته‌اش دقیقاً " + c.valT + " می‌شود و «" + fa(c.saidT || c.said) + "» فقط وقتی می‌خواند که «" + c.ch13.map(fa).join("»، «") + "» خودش گردشده بوده و با مقدارِ پیش از گرد کردن حساب شده" +
+      (coach ? " — نه ✓ و نه ✗؛ مقدارِ دقیق را بگو و بپرس با کدام حساب کرد" : " — با کدام حساب کردی؟");   // دورِ ۳۱ (B31·D23؛ C13/C16)
     return "«" + fa(c.expr) + "» " + (/^≈/.test(c.valT) ? "" : "دقیقاً ") + c.valT + " می‌شود" + (c.remT ? " (خارج‌قسمتِ صحیح " + c.remT + ")" : "") + " و «" + fa(c.saidT || c.said) + "» نوشته شده" + (coach ? " — نه ✓ و نه ✗؛ مقدارِ دقیق را بگو و بپرس گرد کرده یا همین را می‌خواست" : " — گرد شده؟");
   }
   var MAGW = { 3: "هزار", 6: "میلیون", 9: "میلیارد" };
@@ -1599,7 +1615,7 @@
         if (bad.length && s) { var C = s.coach = s.coach || {}, sq = s.seq || 0; C.arithBad = (C.arithBad || []).filter(function (b) { return b.seq !== sq; }).concat(bad.map(function (c) { var b0 = { seq: sq, text: clip(mt, 600), expr: String(c.expr), said: String(c.said), saidT: String(c.saidT || c.said) }; if (c.other) b0.other = c.other; return b0; })).slice(-12); }
         if (s) { var Ca = s.coach = s.coach || {}, sa = s.seq || 0, aq = asks.filter(function (c) { return c.kind === "round" || c.kind === "reading" || c.kind === "andmul" || c.kind === "m2"; });
           /* C43 (دورِ ۲۷؛ D27-1): «؟» ِ بازِ پیامِ پیشین با «؟» ِ تازه پاک نمی‌شود — تا جواب نگرفته منتظر می‌ماند؛ سطرِ کسِ دیگر نشان‌دار است (C57) و جوابِ او به آن نمی‌خورد */
-          Ca.arithAsk = (Ca.arithAsk || []).filter(function (a) { return a.seq !== sa; }).concat(aq.map(function (c) { var a0 = { seq: sa, text: clip(mt, 600), expr: String(c.expr), said: String(c.said), saidT: String(c.saidT || c.said), kind: c.kind }; if (c.other) a0.other = c.other; if (c.kind === "m2") { a0.m2M = c.m2M; a0.m2K = c.m2K; a0.m2U = c.m2U; a0.m2A = c.m2A; a0.m2W = c.m2W; a0.m2Both = !!c.m2Both; } return a0; })).slice(-12); }
+          Ca.arithAsk = (Ca.arithAsk || []).filter(function (a) { return a.seq !== sa; }).concat(aq.map(function (c) { var a0 = { seq: sa, text: clip(mt, 600), expr: String(c.expr), said: String(c.said), saidT: String(c.saidT || c.said), kind: c.kind }; if (c.other) a0.other = c.other; if (c.ch13) a0.ch13 = c.ch13.slice(); if (c.kind === "m2") { a0.m2M = c.m2M; a0.m2K = c.m2K; a0.m2U = c.m2U; a0.m2A = c.m2A; a0.m2W = c.m2W; a0.m2Both = !!c.m2Both; } return a0; })).slice(-12); }
         /* دورِ ۲۶ (B26·D10/D35، A26-45): مسئله‌ای در کار است — گفت‌وگوی بسته به مسئلهٔ زنده (با دفتر یا بی دفتر)، یا مسئلهٔ گفت‌وگویی که صورتش پیش از این پیام ثبت شده — ⇒ سطرهای «می‌خواند» هم می‌آیند */
         var C0 = (s && s.coach) || {}, work = !!(ST.workMsg && ST.workMsg(mt)) || MINE.test(mt), full = !!pr || work || !!bl || (!!C0.stmt && (s.seq || 0) > 1);
         if (!full && !bad.length && !asks.length && !UR.length) return "";
