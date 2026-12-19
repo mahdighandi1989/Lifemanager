@@ -50830,6 +50830,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (/^[\s\u200c]*\)/.test(post) && /(?:^|[\s:،,؛\n(])$/.test(pre)) return true;   // «۱)» شمارهٔ فهرست
       return false; } catch (e) { return false; } }
   A.liveQPart31 = qPart31;
+  /* … مگر همان کمیتِ کامل (با بزرگی/بخشِ مرکبش) در تکه‌ای که مدل نقل کرد هم هست: «۸» ِ «قیمت ۸ میلیارده» در «قیمت ۸ میلیارد است» همان کمیت است (r20 RO2) */
+  function qWhole31(V, at, en) { V = String(V || ""); var pre = /([0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?[\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)[\s\u200c]+و[\s\u200c]+)$/.exec(V.slice(Math.max(0, at - 40), at)), post = /^([\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)(?:[\s\u200c]+و[\s\u200c]+[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)?)/.exec(V.slice(en, en + 40));
+    return (pre ? pre[1] : "") + V.slice(at, en) + (post ? post[1] : ""); }
+  function sameSrc31(T, at, en, D) { try { var src = String((D && (D.ctx31 || D.win)) || ""); if (!txt(src)) return false; var w = qWhole31(T, at, en); return nz(w) !== nz(String(T).slice(at, en)) && fzHas(src, w.trim()); } catch (e) { return false; } }
   /* دورِ ۳۱ (bind، C205 (1)؛ A31-33 s07 «گلدانِ دوم ۸ سانت نیست، ۹ سانته» با تکهٔ «۸» ِ مدل ⇒ «۲، ۴، ۶، ۸ و ۱۰ ساعت نور» ِ صورت): کمیتی که جملهٔ او با یکا نام برد («۸ سانت»)
      همان رقم با یکای خانوادهٔ دیگر نیست — یکای آن رقم در متن (پس از خودش، یا یکای پایانیِ فهرستی که در آن است: «… ۸ و ۱۰ ساعت») */
   function occUnit31(T, en) { T = String(T || ""); var u = unitAt(T, en); if (u) return u.u; var m = /^(?:[\s‌]*(?:[،,]|و)[\s‌]*[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)+/.exec(T.slice(en)); if (!m) return ""; var u2 = unitAt(T, en + m[0].length); return u2 ? u2.u : ""; }
@@ -50840,8 +50844,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   function ident31(frag, old, fix) { var F = tokPos(String(frag)), hit = []; F.forEach(function (x, i) { if (eqT(x.t, old)) hit.push(i); }); if (hit.length !== 1) return null; var i = hit[0];
     var fn = numOccs(String(fix)); if (fn.length !== 1) return null; var nNum = String(fix).slice(fn[0].s, fn[0].e);
     var ua = unitAt(String(frag), F[i].e), q = i > 0 && (RATEQ31.test(nz(F[i - 1].t)) || /^[آ-ی]+‌ای$/.test(String(F[i - 1].t))) && !/[،,:؛.]/.test(String(frag).slice(F[i - 1].e, F[i].s)) ? i - 1 : -1;
-    if (!ua && q < 0) return null; var e = ua ? F[i].e + ua.len : F[i].e, s0 = q >= 0 ? F[q].s : F[i].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
-    var n = (q >= 0 ? F[q].t + " " : "") + nNum + (ua ? String(frag).slice(F[i].e, F[i].e + ua.len) : "");
+    /* فقط قیدِ نرخ («دقیقه‌ای ۲») هویت را از همان رقمِ کمیتِ دیگر جدا می‌کند؛ یکای تنها نه — «قالب ۲۰ سانتیه» برای «قالبِ ۲۰» ِ عنوان همان کمیت است (بانکِ R22 #176) */
+    if (q < 0) return null; var e = F[i].e, s0 = F[q].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
+    var n = F[q].t + " " + nNum;
     return { o: o, n: n.replace(/[\s‌]+$/, ""), id31: true }; }
   A.liveIdent31 = ident31;
   /* همان قاعدهٔ A.liveRetract برای راه‌های سشن: رقمِ تنهای مدل ⇒ کمیتِ نام‌بردهٔ جملهٔ او (named28، اگر کامل‌تر است) یا هویتِ همان رقم در تکهٔ نقل‌شده (ident31) */
@@ -50850,7 +50855,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       return txt(frag) ? ident31(frag, old, fix) : null; } catch (e) { return null; } }
   A.liveForeign31 = function (T, at, en, old) { try { if (qPart31(T, at, en, old)) { var o0 = String(old || ""); if (/(?:هزار|میلیون|میلیارد)/.test(o0)) { var w = String(T).slice(Math.max(0, at - 30), en + 30); if (fzHas(w, o0)) return false; } return true; } return resAt31(T, at); } catch (e) { return false; } };
   /* عددِ c ِ متنِ V تکه‌ای از کمیتی جز کمیتِ پیشینِ D است؟ (پایانِ «N <بزرگی> و» یا آغازِ «c <بزرگی>» که با کمیتِ پیشینِ اصلاح — به مقدار، با بزرگی — یکی نیست) */
-  function foreign31(V, c, D, p) { try { V = String(V || ""); var at = c.s, en = c.e, old = String((p && (p.o0 || p.o)) || (D && D.o) || ""); if (!qPart31(V, at, en, old)) return false;
+  function foreign31(V, c, D, p) { try { V = String(V || ""); var at = c.s, en = c.e, old = String((p && (p.o0 || p.o)) || (D && D.o) || ""); if (!qPart31(V, at, en, old) || sameSrc31(V, at, en, D)) return false;
       var pre = /([0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?[\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)[\s\u200c]+و[\s\u200c]+)$/.exec(V.slice(Math.max(0, at - 40), at)), post = /^([\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)(?:[\s\u200c]+و[\s\u200c]+[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)?)/.exec(V.slice(en, en + 40));
       var whole = (pre ? pre[1] : "") + V.slice(at, en) + (post ? post[1] : ""), Q = [D && D.o, D && D.o31, old].filter(function (x) { return txt(x); });
       var wv = occs24(whole).map(function (o) { return o.v * (o.mag30 || 1); });
@@ -50880,7 +50885,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* دورِ ۳۱ (bind، C205 (1) «never digit-match»؛ A31-15 s01 «پولِ رنگ ۲ میلیون و ۴۰۰ نیست، ۲ میلیون و ۷۰۰» ⇒ «۱ میلیون و ۴۰۰ می‌مونه» ⇒ «۱ میلیون و ۷۰۰»، D31-9 tD3 «۳ م و ۴۰۰» ِ
          فهرستِ خرج): عددِ تنهای «پیشین» فقط یک کمیتِ کامل را می‌گیرد — هرگز تکه‌ای از کمیتِ مرکبِ دیگری («N میلیون و ۴۰۰»، «۴۰۰ هزار» وقتی پیشین «هزار» ندارد) — و هرگز
          شمارهٔ گام/فهرست («۱)»، C31-36) */
-      var part31 = function (mm) { if (!mm || !isNum(old)) return false; var k = mm[0].search(/[0-9۰-۹٠-٩]/), at = mm.index + (k < 0 ? 0 : k), en = mm.index + mm[0].length; return qPart31(s0, at, en, old) || resAt31(s0, at) || (!!ctx31 && (at < ctx31.s || at >= ctx31.e)) || (!!D.cur31 && unitClash31(s0, at, at + (mm[0].replace(/[^0-9۰-۹٠-٩.٫]+$/, "").length - (k < 0 ? 0 : k)), D.cur31, D.fix31)); };
+      var part31 = function (mm) { if (!mm || !isNum(old)) return false; var k = mm[0].search(/[0-9۰-۹٠-٩]/), at = mm.index + (k < 0 ? 0 : k), en = mm.index + mm[0].length; return (qPart31(s0, at, en, old) && !sameSrc31(s0, at, en, D)) || resAt31(s0, at) || (!!ctx31 && (at < ctx31.s || at >= ctx31.e)) || (!!D.cur31 && unitClash31(s0, at, at + (mm[0].replace(/[^0-9۰-۹٠-٩.٫]+$/, "").length - (k < 0 ? 0 : k)), D.cur31, D.fix31)); };
       if (m && (isNum(old) || ctx31) && (lab29(m) || part31(m) || (ctx31 && (m.index < ctx31.s || m.index >= ctx31.e)))) { var g29 = new RegExp(re.source, re.flags.indexOf("g") < 0 ? re.flags + "g" : re.flags), m2; m = null; while ((m2 = g29.exec(s0))) { if (!lab29(m2) && !part31(m2)) { m = m2; break; } if (g29.lastIndex === m2.index) g29.lastIndex++; } }
       if (!m) return null; if (ctx31 && (m.index < ctx31.s || m.index >= ctx31.e)) return null; var n2 = nw;
       if (m[m.length - 1] === "" && /ه$/.test(nz(old)) && /ه$/.test(nw)) n2 = nw.replace(/ه$/, "");
