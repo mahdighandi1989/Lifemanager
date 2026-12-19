@@ -4524,6 +4524,8 @@
     /* دورِ ۲۳ (Q4، D23-8 «۰٫۳» ⇒ «۰ ٫ ۳» و یادداشتِ رقمیِ ««۲۵» ⇐ «۳»»): ممیز و نشانه‌های عربی («٫ ٪ ٬» و رقم‌های ٠-٩ در بازهٔ آ-ی) حرف نیستند */
     var glue21 = function (t) { return String(t || "").replace(/([0-9۰-۹])(?=[آ-غف-يپچژکگیa-zA-Z])/g, "$1 ").replace(/([آ-غف-يپچژکگیa-zA-Z])(?=[0-9۰-۹])/g, "$1 "); };
     var D21 = null; try { D21 = A.liveCoreDiff ? A.liveCoreDiff(glue21(R.frag), glue21(R.fix), cu) : null; if (D21 && !D21.c88 && R.old && A.liveFixVal && (A.liveFixVal(R.frag, { o: R.old, n: R.fix }) != null || hasTok20(R.frag, R.old))) D21 = (A.liveRolePair && A.liveRolePair(R.old, R.fix, ownText(cu))) || { o: R.old, n: R.fix };   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
+      /* دورِ ۳۱ (bind، C205 (1)؛ A31-42 tA1): رقمِ تنهای مدل (old «۲») هویتِ کمیتش را از تکهٔ نقل‌شده می‌گیرد («دقیقه‌ای ۲ لیتر» ِ پمپ) — سنجه‌های پیرو (سرانجامِ حدسِ «۲ لیتر» ِ درختچه) با رقم نمی‌خوانند */
+      if (D21 && R.old && !R.edit && /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(String(R.old).trim()) && A.liveIdent31 && !(D21.c88 === "named" && /[آ-ی]/.test(String(D21.o)))) { var I31 = A.liveIdent31(R.frag, R.old, R.fix); if (I31) D21 = I31; }
       /* R8 (دورِ ۲۱، بانک #۱۶۶): در ✏️ تکه و اصلاح عینِ متن‌اند («از ساعت ۹» ⇐ «ساعت ۱۰») — همان جای‌گزینی، بی واژهٔ سرگردان؛ واژه‌هایی که فقط در نیم‌فاصله/رقم فرق دارند
          («سه‌شنبه» ⇄ «سه شنبه») از دو سر کنار می‌روند تا املای خودش بماند */
       if (R.edit && A.liveFixVal) { var nzT = function (w) { return faDigits(String(w)).replace(/[ًٌٍَُِّْ]/g, ""); }, fo = String(R.frag).replace(/‌/g, " ").split(/\s+/).filter(Boolean), fn = String(R.fix).replace(/‌/g, " ").split(/\s+/).filter(Boolean);
@@ -4547,7 +4549,7 @@
     var guard31 = function (T, v) { if (typeof T !== "string" || typeof v !== "string" || v === T || !A.liveForeign31) return v; try { var p = 0, q = 0; while (p < T.length && p < v.length && T.charAt(p) === v.charAt(p)) p++;
         while (q < T.length - p && q < v.length - p && T.charAt(T.length - 1 - q) === v.charAt(v.length - 1 - q)) q++; var a = p, b = T.length - q, DG = /[0-9۰-۹٠-٩.٫]/;
         while (a > 0 && DG.test(T.charAt(a - 1))) a--; while (b < T.length && DG.test(T.charAt(b))) b++; var seg = T.slice(a, b);
-        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg)) return null; } catch (e31) { } return v; };
+        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && (A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg) || (!R.edit && A.liveUnitClash31 && A.liveUnitClash31(T, a, b, ownText(cu), R.fix)))) return null; } catch (e31) { } return v; };
     var sub = function (T, typed) { return guard31(T, sub0(T, typed)); };
     var sub0 = function (T, typed) { var v = null;
       if (typeof T === "string" && R29n.length === 1 && R29o.length === 1) { var rs29 = rangeSub29(T); if (rs29 != null) return rs29; if (rng29(T).some(function (x) { return x.a === R29o[0].a && x.b === R29o[0].b; })) return null; }

@@ -40325,6 +40325,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۳ (Q4، D23-8 «۰٫۳» ⇒ «۰ ٫ ۳» و یادداشتِ رقمیِ ««۲۵» ⇐ «۳»»): ممیز و نشانه‌های عربی («٫ ٪ ٬» و رقم‌های ٠-٩ در بازهٔ آ-ی) حرف نیستند */
     var glue21 = function (t) { return String(t || "").replace(/([0-9۰-۹])(?=[آ-غف-يپچژکگیa-zA-Z])/g, "$1 ").replace(/([آ-غف-يپچژکگیa-zA-Z])(?=[0-9۰-۹])/g, "$1 "); };
     var D21 = null; try { D21 = A.liveCoreDiff ? A.liveCoreDiff(glue21(R.frag), glue21(R.fix), cu) : null; if (D21 && !D21.c88 && R.old && A.liveFixVal && (A.liveFixVal(R.frag, { o: R.old, n: R.fix }) != null || hasTok20(R.frag, R.old))) D21 = (A.liveRolePair && A.liveRolePair(R.old, R.fix, ownText(cu))) || { o: R.old, n: R.fix };   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
+      /* دورِ ۳۱ (bind، C205 (1)؛ A31-42 tA1): رقمِ تنهای مدل (old «۲») هویتِ کمیتش را از تکهٔ نقل‌شده می‌گیرد («دقیقه‌ای ۲ لیتر» ِ پمپ) — سنجه‌های پیرو (سرانجامِ حدسِ «۲ لیتر» ِ درختچه) با رقم نمی‌خوانند */
+      if (D21 && R.old && !R.edit && /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(String(R.old).trim()) && A.liveIdent31 && !(D21.c88 === "named" && /[آ-ی]/.test(String(D21.o)))) { var I31 = A.liveIdent31(R.frag, R.old, R.fix); if (I31) D21 = I31; }
       /* R8 (دورِ ۲۱، بانک #۱۶۶): در ✏️ تکه و اصلاح عینِ متن‌اند («از ساعت ۹» ⇐ «ساعت ۱۰») — همان جای‌گزینی، بی واژهٔ سرگردان؛ واژه‌هایی که فقط در نیم‌فاصله/رقم فرق دارند
          («سه‌شنبه» ⇄ «سه شنبه») از دو سر کنار می‌روند تا املای خودش بماند */
       if (R.edit && A.liveFixVal) { var nzT = function (w) { return faDigits(String(w)).replace(/[ًٌٍَُِّْ]/g, ""); }, fo = String(R.frag).replace(/‌/g, " ").split(/\s+/).filter(Boolean), fn = String(R.fix).replace(/‌/g, " ").split(/\s+/).filter(Boolean);
@@ -40348,7 +40350,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var guard31 = function (T, v) { if (typeof T !== "string" || typeof v !== "string" || v === T || !A.liveForeign31) return v; try { var p = 0, q = 0; while (p < T.length && p < v.length && T.charAt(p) === v.charAt(p)) p++;
         while (q < T.length - p && q < v.length - p && T.charAt(T.length - 1 - q) === v.charAt(v.length - 1 - q)) q++; var a = p, b = T.length - q, DG = /[0-9۰-۹٠-٩.٫]/;
         while (a > 0 && DG.test(T.charAt(a - 1))) a--; while (b < T.length && DG.test(T.charAt(b))) b++; var seg = T.slice(a, b);
-        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg)) return null; } catch (e31) { } return v; };
+        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && (A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg) || (!R.edit && A.liveUnitClash31 && A.liveUnitClash31(T, a, b, ownText(cu), R.fix)))) return null; } catch (e31) { } return v; };
     var sub = function (T, typed) { return guard31(T, sub0(T, typed)); };
     var sub0 = function (T, typed) { var v = null;
       if (typeof T === "string" && R29n.length === 1 && R29o.length === 1) { var rs29 = rangeSub29(T); if (rs29 != null) return rs29; if (rng29(T).some(function (x) { return x.a === R29o[0].a && x.b === R29o[0].b; })) return null; }
@@ -50745,7 +50747,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var coreDiff31 = coreDiff;
   /* … و جفت جای تکه‌ای را که مدل نقل کرد (ctx31) با خود دارد: در متنی که همان تکه را دارد، جایگزینی فقط درونِ همان تکه است — رقمِ همسانِ بندِ دیگرِ همان پیام/صورت («۳ میلیون و ۴۰۰» ِ
      فهرستِ خرج، «۸ متر» ِ فاصلهٔ تیر از دیوار) کمیتِ دیگری است */
-  coreDiff = function (frag, fix, cur) { var D = widen31(coreDiff31(frag, fix, cur)); if (D && typeof D === "object" && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 3) D.ctx31 = String(frag).trim(); return D; };
+  coreDiff = function (frag, fix, cur) { var D = widen31(coreDiff31(frag, fix, cur)); if (D && typeof D === "object" && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 3) D.ctx31 = String(frag).trim();
+    if (D && typeof D === "object" && D.cur31 == null && txt(cur) && !/^\s*\[اصلاحِ/.test(String(cur))) { D.cur31 = String(cur); D.fix31 = String(fix || ""); } return D; };
   A.liveCoreDiff = coreDiff;
   /* الگوی مبهمِ یک متن: رقم در هر سه خط، ی/ک، فاصله/نیم‌فاصله، «ه» ِ محاوره‌ایِ پایانی اختیاری؛ مرزِ واژه/عدد */
   /* دورِ ۲۱ (R3c، B·D3 s19 «یه کیلو» ≡ «یک کیلو»): چند واژهٔ محاوره/رسمیِ هم‌معنا در الگو هم‌ارزند */
@@ -50816,6 +50819,24 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (/^[\s\u200c]*\)/.test(post) && /(?:^|[\s:،,؛\n(])$/.test(pre)) return true;   // «۱)» شمارهٔ فهرست
       return false; } catch (e) { return false; } }
   A.liveQPart31 = qPart31;
+  /* دورِ ۳۱ (bind، C205 (1)؛ A31-33 s07 «گلدانِ دوم ۸ سانت نیست، ۹ سانته» با تکهٔ «۸» ِ مدل ⇒ «۲، ۴، ۶، ۸ و ۱۰ ساعت نور» ِ صورت): کمیتی که جملهٔ او با یکا نام برد («۸ سانت»)
+     همان رقم با یکای خانوادهٔ دیگر نیست — یکای آن رقم در متن (پس از خودش، یا یکای پایانیِ فهرستی که در آن است: «… ۸ و ۱۰ ساعت») */
+  function occUnit31(T, en) { T = String(T || ""); var u = unitAt(T, en); if (u) return u.u; var m = /^(?:[\s‌]*(?:[،,]|و)[\s‌]*[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)+/.exec(T.slice(en)); if (!m) return ""; var u2 = unitAt(T, en + m[0].length); return u2 ? u2.u : ""; }
+  function unitClash31(T, at, en, cur, fix) { try { if (!txt(cur)) return false; var nm = named28(cur, fix || ""); if (!nm) return false; var N = numOccs(String(nm.o)); if (N.length !== 1 || !N[0].u) return false;
+      var uo = occUnit31(T, en); return !!uo && ufam(uo) !== ufam(N[0].u); } catch (e) { return false; } }
+  A.liveUnitClash31 = unitClash31;
+  var RATEQ31 = /^(?:[آ-ی]+‌ای|روزی|ماهی|سالی|ساعتی|نفری|متری|کیلویی|لیتری|عددی|تایی|دونه‌ای|شبی|هفته‌ای)$/;
+  function ident31(frag, old, fix) { var F = tokPos(String(frag)), hit = []; F.forEach(function (x, i) { if (eqT(x.t, old)) hit.push(i); }); if (hit.length !== 1) return null; var i = hit[0];
+    var fn = numOccs(String(fix)); if (fn.length !== 1) return null; var nNum = String(fix).slice(fn[0].s, fn[0].e);
+    var ua = unitAt(String(frag), F[i].e), q = i > 0 && (RATEQ31.test(nz(F[i - 1].t)) || /^[آ-ی]+‌ای$/.test(String(F[i - 1].t))) && !/[،,:؛.]/.test(String(frag).slice(F[i - 1].e, F[i].s)) ? i - 1 : -1;
+    if (!ua && q < 0) return null; var e = ua ? F[i].e + ua.len : F[i].e, s0 = q >= 0 ? F[q].s : F[i].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
+    var n = (q >= 0 ? F[q].t + " " : "") + nNum + (ua ? String(frag).slice(F[i].e, F[i].e + ua.len) : "");
+    return { o: o, n: n.replace(/[\s‌]+$/, ""), id31: true }; }
+  A.liveIdent31 = ident31;
+  /* همان قاعدهٔ A.liveRetract برای راه‌های سشن: رقمِ تنهای مدل ⇒ کمیتِ نام‌بردهٔ جملهٔ او (named28، اگر کامل‌تر است) یا هویتِ همان رقم در تکهٔ نقل‌شده (ident31) */
+  function idOf31(frag, old, fix, cur) { try { if (!txt(old) || !isNum(old) || !txt(fix)) return null; var nm = txt(cur) ? named28(cur, fix) : null;
+      if (nm) { var a = numOccs(nm.o), b = numOccs(old); if (a.length === 1 && b.length === 1 && veq(a[0].v, b[0].v) && nz(nm.o) !== nz(old)) { var D = coreDiff(frag, fix, cur); return D && D.c88 === "named" ? D : null; } }
+      return txt(frag) ? ident31(frag, old, fix) : null; } catch (e) { return null; } }
   A.liveForeign31 = function (T, at, en, old) { try { if (qPart31(T, at, en, old)) { var o0 = String(old || ""); if (/(?:هزار|میلیون|میلیارد)/.test(o0)) { var w = String(T).slice(Math.max(0, at - 30), en + 30); if (fzHas(w, o0)) return false; } return true; } return resAt31(T, at); } catch (e) { return false; } };
   /* عددِ c ِ متنِ V تکه‌ای از کمیتی جز کمیتِ پیشینِ D است؟ (پایانِ «N <بزرگی> و» یا آغازِ «c <بزرگی>» که با کمیتِ پیشینِ اصلاح — به مقدار، با بزرگی — یکی نیست) */
   function foreign31(V, c, D, p) { try { V = String(V || ""); var at = c.s, en = c.e, old = String((p && (p.o0 || p.o)) || (D && D.o) || ""); if (!qPart31(V, at, en, old)) return false;
@@ -50848,7 +50869,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* دورِ ۳۱ (bind، C205 (1) «never digit-match»؛ A31-15 s01 «پولِ رنگ ۲ میلیون و ۴۰۰ نیست، ۲ میلیون و ۷۰۰» ⇒ «۱ میلیون و ۴۰۰ می‌مونه» ⇒ «۱ میلیون و ۷۰۰»، D31-9 tD3 «۳ م و ۴۰۰» ِ
          فهرستِ خرج): عددِ تنهای «پیشین» فقط یک کمیتِ کامل را می‌گیرد — هرگز تکه‌ای از کمیتِ مرکبِ دیگری («N میلیون و ۴۰۰»، «۴۰۰ هزار» وقتی پیشین «هزار» ندارد) — و هرگز
          شمارهٔ گام/فهرست («۱)»، C31-36) */
-      var part31 = function (mm) { if (!mm || !isNum(old)) return false; var k = mm[0].search(/[0-9۰-۹٠-٩]/), at = mm.index + (k < 0 ? 0 : k), en = mm.index + mm[0].length; return qPart31(s0, at, en, old) || resAt31(s0, at) || (!!ctx31 && (at < ctx31.s || at >= ctx31.e)); };
+      var part31 = function (mm) { if (!mm || !isNum(old)) return false; var k = mm[0].search(/[0-9۰-۹٠-٩]/), at = mm.index + (k < 0 ? 0 : k), en = mm.index + mm[0].length; return qPart31(s0, at, en, old) || resAt31(s0, at) || (!!ctx31 && (at < ctx31.s || at >= ctx31.e)) || (!!D.cur31 && unitClash31(s0, at, at + (mm[0].replace(/[^0-9۰-۹٠-٩.٫]+$/, "").length - (k < 0 ? 0 : k)), D.cur31, D.fix31)); };
       if (m && (isNum(old) || ctx31) && (lab29(m) || part31(m) || (ctx31 && (m.index < ctx31.s || m.index >= ctx31.e)))) { var g29 = new RegExp(re.source, re.flags.indexOf("g") < 0 ? re.flags + "g" : re.flags), m2; m = null; while ((m2 = g29.exec(s0))) { if (!lab29(m2) && !part31(m2)) { m = m2; break; } if (g29.lastIndex === m2.index) g29.lastIndex++; } }
       if (!m) return null; if (ctx31 && (m.index < ctx31.s || m.index >= ctx31.e)) return null; var n2 = nw;
       if (m[m.length - 1] === "" && /ه$/.test(nz(old)) && /ه$/.test(nw)) n2 = nw.replace(/ه$/, "");
@@ -50859,7 +50880,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           if (dm29) { var a29 = m.index + dm29.index; return s0.slice(0, a29) + sn29.slice(nN29[0].s, nN29[0].e) + s0.slice(a29 + dm29[0].length); } } }
       /* دورِ ۲۲ (P3، بانکِ R22 #66 «اتاقم ۵۰ متر مربعه» ⇐ «۶۰ متره»): وقتی مقدارِ درست «عدد + همان واحد (یا آغازِ واحدِ متن)» است، فقط عدد عوض می‌شود و واحدِ نوشتهٔ خودش می‌ماند */
       var nO = numOccs(old), nN = numOccs(n2); if (nO.length === 1 && nN.length === 1 && txt(nz(old)) === txt(nz(String(old).slice(nO[0].s, nO[0].e)))) { var rest = ctoks(String(n2).slice(nN[0].e)), aft = ctoks(s0.slice(m.index + m[0].length, m.index + m[0].length + 60));
-        if (txt(String(n2).slice(0, nN[0].s)) === "" && rest.length && rest.every(function (w, k) { return aft[k] && (aft[k] === w || aft[k].indexOf(w) === 0); })) return s0.slice(0, m.index) + String(n2).slice(nN[0].s, nN[0].e) + s0.slice(m.index + m[0].length);
+        /* دورِ ۳۱ (bind، C31-29 s23 «۱۵ تان» ⇒ «۱۵ تان تا مهمون»): واژهٔ پس از عددِ تازه که همان واژهٔ پس از عددِ او با پسوندِ محاوره/فعل است («تان» ⇐ «تا»، «نفرن» ⇐ «نفر») هم واژهٔ خودِ اوست — فقط عدد */
+        if (txt(String(n2).slice(0, nN[0].s)) === "" && rest.length && rest.every(function (w, k) { return aft[k] && (aft[k] === w || aft[k].indexOf(w) === 0 || (k === 0 && w.indexOf(aft[k]) === 0 && w.length - aft[k].length <= 2 && aft[k].length >= 2)); })) return s0.slice(0, m.index) + String(n2).slice(nN[0].s, nN[0].e) + s0.slice(m.index + m[0].length);
         /* دورِ ۲۳ (Q4، بانکِ R23 #108 «کیک برای قالبِ ۲۰» ⇐ «۲۲ سانتی»): مقدارِ تازه «عدد + واحد» است و متن پس از عدد واحدی ندارد ⇒ فقط عدد (متنِ بی‌واحد بی‌واحد می‌ماند) */
         /* دورِ ۲۴ (R3، A24-3 s02 «۳.۲ متر طول، ۱.۸ عرض، ۱.۶ ارتفاع» ⇐ «۱۵۰ سانت»، بانکِ R24 #57): واحدِ ناگفتهٔ جای عدد از همسایه‌های همان جمله پیداست (عددهای واحددارِ
            هم‌خانواده همه یک واحد دارند) — اگر آن واحد واحدِ مقدارِ تازه نیست، عدد با واحدِ خودش نوشته می‌شود («۱۵۰ سانت ارتفاع»، نه «۱۵۰ ارتفاع» که ۱۵۰ متر خوانده می‌شود);
@@ -52145,7 +52167,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۳۱ (bind، C205 (1)؛ C31-36 pwC2: مدل old «۱» / fix «۲» فرستاد، جملهٔ او «۲٪ … نه ۱٪»): وقتی جملهٔ خودِ او کمیتِ پیشین را کامل‌تر نام می‌برد (با یکا/درصد/بزرگی)
        و همان مقدار است، جفت از حرفِ اوست (coreDiff ⇒ named28/locate28)، نه از رقمِ تنهای مدل — رقمِ تنها «۱)» ِ فهرست را می‌گرفت */
     var nm31 = null; try { nm31 = txt(o.old) && isNum(o.old) && cur ? named28(cur, o.fix) : null; if (nm31) { var a31 = numOccs(nm31.o), b31 = numOccs(o.old); if (!(a31.length === 1 && b31.length === 1 && veq(a31[0].v, b31[0].v) && nz(nm31.o) !== nz(o.old))) nm31 = null; } } catch (e31) { nm31 = null; }
-    var D = !nm31 && txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? (rolePair(o.old, o.fix, cur) || growOld24(o.old, o.fix, msgTexts(m)) || { o: txt(o.old), n: txt(o.fix) }) : coreDiff(frag, o.fix, cur);   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
+    /* … و وقتی مدل رقمِ تنها فرستاد (old «۲»، fix «۱٫۶») و جملهٔ او کمیت را نام نمی‌برد («۱٫۶ لیتر شد، نه ۲»)، هویتِ کمیت از تکه‌ای است که مدل نقل کرد: همان یک رقم در تکه با
+       قیدِ نرخ و یکایش («دقیقه‌ای ۲ لیتره» ِ پمپ) — A31-42 tA1: «۲» ِ «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» کمیتِ دیگری است */
+    var id31 = null; try { if (!nm31 && txt(o.old) && isNum(o.old) && txt(o.fix) && txt(frag)) id31 = ident31(frag, o.old, o.fix); } catch (e31) { id31 = null; }
+    var D = id31 ? id31 : !nm31 && txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? (rolePair(o.old, o.fix, cur) || growOld24(o.old, o.fix, msgTexts(m)) || { o: txt(o.old), n: txt(o.fix) }) : coreDiff(frag, o.fix, cur);   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
     if (!D) return asResult({ ok: false, err: "اصلاح فهمیده نشد" });
     var o2 = Object.assign({}, o, { by: "model", corrId: o.by || "", frag: frag, fix: o.fix, corr: o.corr || (cm ? clip(cm.text, 120) : ""), curText: cur });
     var ch1 = retractOne(pid, se, m, D, o2), ch = ch1.concat(retractSess(se, m, D, o2));
@@ -52173,7 +52198,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var STALE31 = /^⟳ کهنه — /, HELD31 = [];
   /* سطرِ ادعای خودش: حسابِ نوشته (runs25 با حاصل)، سنجهٔ a46، یا رابطهٔ گفته‌شده میانِ دو عدد با «= / ≈ / میشه / می‌مونه / کم دارم / یعنی» («۲ متر مکعب = ۲۰۰۰ کیلوگرم»،
      «… ۸۰۰ هزار … میشه، ۱ میلیون و ۶۰۰ هزار می‌مونه») — نه سطرِ تنها-داده («پمپ باید ۱۲۵ متر مکعب رو تو ۸ ساعت بده») */
-  var REL31 = /[0-9۰-۹٠-٩][^.!؟?؛\n]*?(?:[=≈]|(?:^|[\s‌])(?:میشه|می[‌\s]?شه|می[‌\s]?شود|می[‌\s]?مونه|میمونه|می[‌\s]?ماند|کم[\s‌]*دارم|کم[\s‌]*میارم|یعنی|برابرِ?)(?![آ-ی]))[^.!؟?؛\n]*?[0-9۰-۹٠-٩]|[0-9۰-۹٠-٩][^.!؟?؛\n]*?(?:میشه|می[‌\s]?شه|می[‌\s]?مونه|میمونه|کم[\s‌]*دارم)(?![آ-ی])/;
+  var REL31 = /[0-9۰-۹٠-٩][^.!؟?؛\n]*?(?:[=≈]|(?:^|[\s‌])(?:میشه|می[‌\s]?شه|می[‌\s]?شود|می[‌\s]?مونه|میمونه|می[‌\s]?ماند|کم[\s‌]*دارم|کم[\s‌]*میارم|یعنی|برابرِ?|پس)(?![آ-ی]))[^.!؟?؛\n]*?[0-9۰-۹٠-٩]|[0-9۰-۹٠-٩][^.!؟?؛\n]*?(?:میشه|می[‌\s]?شه|می[‌\s]?مونه|میمونه|کم[\s‌]*دارم)(?![آ-ی])/;
   function claimLine31(t) { try { var O = ann25(String(t)), R = runs25(String(t), O); if (R.some(function (r) { return r && r.res; })) return true; if (A.STORY && A.STORY.arithChk && A.STORY.arithChk(String(t)).length) return true; return REL31.test(String(t)); } catch (e) { return false; } }
   A.liveHeld31 = function (t, D) { try { if (!D || !txt(t)) return false; if (!isNumD(D)) return claimLine31(t); var IT = staleCore25([{ k: "x", lab: "", t: String(t), zone: "work" }], D, null, { clause: "", noCtx: true }).filter(function (x) { return x.k === "x"; }); return IT.length > 0 || claimLine31(t); } catch (e) { return false; } };
   function staleOf31(D, IT, base) { var oT = D.parts ? D.parts.map(function (p) { return p.o; }).join("، ") : D.o, nT = D.parts ? D.parts.map(function (p) { return p.n; }).join("، ") : D.n;
@@ -52211,11 +52236,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        held31) با واژه‌های خودش می‌ماند، نشانش با همان واژه‌ها سنجیده می‌ماند، و یک سطرِ «⟳ کهنه — با … ⇒ …» می‌گیرد (پیشنهادِ دقیق؛ بی رابطهٔ شناخته ⇒ پرسش بی عدد).
        سطرِ تنها-داده («بنزین ۴ میلیون و ۲۰۰») خودِ داده است و مثلِ پیش با تاریخچه عوض می‌شود. ✏️ ِ خودش (by: user) متنِ خودش را عوض کرده است — راهِ پیشین. */
     var held31 = function (t) { if (base.by !== "model" || typeof t !== "string" || !txt(t)) return null;
-      if (!isNumD(D)) return claimLine31(t) && fixT(t) != null ? [] : null;
+      /* فقط سطری که کمیتِ بسته‌شده (به هویت، نه رقم — fixT با نگهبان‌های C205 (1)) در آن هست: «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» برای «دقیقه‌ای ۲ لیتر» ِ پمپ نه (A31-42) */
+      if (fixT(t) == null) return null;
+      if (!isNumD(D)) return claimLine31(t) ? [] : null;
       try { var IT = staleCore25([{ k: "x", lab: "", t: String(t), zone: "work" }], D, null, { clause: fragClause(oldMsg, D) || "", noCtx: true }).filter(function (x) { return x.k === "x"; }); if (IT.length) return IT;
         /* سطری که حسابِ نوشته‌شده دارد (ادعای عددیِ خودش — a46/a45 همان سطر را می‌سنجند) و مقدارِ پیشین در آن است هم سطرِ خودش است: نگه داشته می‌شود؛ عددهای وابسته‌اش را
            موتورِ کهنگیِ همان اصلاح (staleMark) پس از این پر می‌کند (fill31) */
-        if (claimLine31(t) && fixT(t) != null) return []; return null; } catch (e) { return null; } };
+        if (claimLine31(t)) return []; return null; } catch (e) { return null; } };
     Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (!it || it.mid !== mid || it.k === "prior") return; var h31 = held31(it.t); if (h31) { it.stale31 = staleOf31(D, h31, base); return; } var nv = fixT(it.t); if (nv == null) return; (it.was = it.was || []).push({ t: it.t, at: base.at }); var o0 = it.t; it.t = nv;
       if (Array.isArray(it.pieces)) it.pieces = it.pieces.map(function (p) { return fixT(p) || p; }); note("ثبتِ «از گفت‌وگو»", o0, nv); }); });
     var evFix = function (L, put) { var hit = false; (L || []).forEach(function (e) { if (!e || !e.src || e.src.mid !== mid || (e.src.sess && e.src.sess !== se.id) || !/^c(?:res|step|plan23|data|unk|whole|cond|tried|lb|calc)$/.test(String(e.k || "")) || !(e.lines || []).length) return;
@@ -52944,7 +52971,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   };
   A.liveRetractSess = function (sid, rt, curText) {
     var v = A.liveRetractCheck(sid, rt, curText); if (!v.ok) return shapeRes(Object.assign({ changed: [], ask: v.ask || [] }, v));   // ردِ این راه را مربی خودش ثبت می‌کند (coach.retracts)
-    var se = S.get(sid), D = txt(rt.old) && msgTexts(v.m).some(function (t) { return fzHas(t, rt.old); }) ? { o: txt(rt.old), n: v.fix } : coreDiff(v.frag, v.fix, v.cur); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
+    var se = S.get(sid), D = idOf31(v.frag, rt.old, v.fix, v.cur) || (txt(rt.old) && msgTexts(v.m).some(function (t) { return fzHas(t, rt.old); }) ? { o: txt(rt.old), n: v.fix } : coreDiff(v.frag, v.fix, v.cur)); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
     var ch = retractSess(se, v.m, D, { frag: v.frag, fix: v.fix, by: "model", key: rt.key || "", corr: clip(curText || "", 120) });
     if (ch.length) { (se.retracts = se.retracts || []).push({ at: nowISO(), mid: v.mid, by: "model", frag: clip(v.frag, 300), fix: clip(v.fix, 300), changed: ch, dup: false });
       if (!(v.m.corr || []).some(function (x) { return nz(x.frag) === nz(D.o) && nz(x.fix) === nz(D.n); })) (v.m.corr = v.m.corr || []).push({ at: nowISO(), by: "model", frag: clip(D.o, 300), fix: clip(D.n, 300), n: ch.length, pids: [], chat: true });   // دورِ ۲۱ (R3h): نشانِ حباب
@@ -52955,7 +52982,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      سنجیده‌شده برمی‌گرداند — تا نتیجه‌ای که به مدل و به خودش گفته می‌شود با نشانِ حباب و نمودار یکی باشد (نه «چیزی ثبت نشده بود» و سپس تغییر). دوباره‌اعمال بی‌اثر است. */
   A.liveRetractSessApply = function (sid, ref, o) {
     o = o || {}; var se = S.get(sid), m = se && msgFind(se, ref); if (!m) return shapeRes({ ok: false, err: "پیام نیست", changed: [], ask: [] });
-    var D = txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? { o: txt(o.old), n: txt(o.fix) } : coreDiff(o.frag || m.text, o.fix, o.cur || ""); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
+    var D = idOf31(o.frag || m.text, o.old, o.fix, o.cur) || (txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? { o: txt(o.old), n: txt(o.fix) } : coreDiff(o.frag || m.text, o.fix, o.cur || "")); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
     var ch = retractSess(se, m, D, { frag: o.frag || "", fix: o.fix || "", by: "model", key: o.key || "", corr: clip(o.cur || "", 120) }), mid = msgId(m);
     if (ch.length) { (se.retracts = se.retracts || []).push({ at: nowISO(), mid: mid, by: "model", frag: clip(o.frag || D.o, 300), fix: clip(o.fix || D.n, 300), changed: ch, dup: false });
       var c0 = (m.corr || []).filter(function (x) { return nz(x.frag) === nz(D.o) && nz(x.fix) === nz(D.n); })[0]; if (c0) c0.n = (c0.n || 0) + ch.length; else (m.corr = m.corr || []).push({ at: nowISO(), by: "model", frag: clip(D.o, 300), fix: clip(D.n, 300), n: ch.length, pids: [], chat: true });

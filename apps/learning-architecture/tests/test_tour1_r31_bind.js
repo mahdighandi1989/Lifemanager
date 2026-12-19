@@ -21,6 +21,36 @@ const CASES = {
     { id: 'A31-24 resolved', re: /^آره: ۴ میلیون و ۵۰۰ \+ ۱ میلیون و ۵۰۰ = ۶ میلیون/, check: (d) => { const L = logL(d).filter(l => /^ccalc/.test(l) && /هزینه‌ی سفر/.test(l));
         return { ok: L.length > 0 && L.every(l => /= ۵ میلیون و ۷۰۰/.test(l) && /✓ با ۴ میلیون و ۵۰۰ دوباره حساب کردی: ۶ میلیون/.test(l) && !/⟳ کهنه/.test(l)), got: L.join(' ‖ ').slice(0, 600) }; } },
   ],
+  A_s01: [
+    // A31-15 (s01 p65): «پولِ رنگ ۲ میلیون و ۴۰۰ نیست، ۲ میلیون و ۷۰۰» ⇒ BASE31: her other line «۱ میلیون و ۴۰۰ می‌مونه» ⇒ «۱ میلیون و ۷۰۰ می‌مونه»; «ثبتِ «از گفت‌وگو» «۷۰۰» ⇐ «۴۰۰»»
+    { id: 'A31-15', re: /پولِ رنگ ۲ میلیون و ۴۰۰ نیست/, check: (d) => { const S = sysAfter(d, /پولِ رنگ ۲ میلیون و ۴۰۰ نیست/), L = logL(d).join(' ‖ ');
+        return { ok: /«۲ میلیون و ۷۰۰» \(اصلاح شد ⇐ «۲ میلیون و ۴۰۰»\)/.test(S) && !/«۷۰۰» \(اصلاح شد ⇐ «۴۰۰»\)/.test(S) && !/۱ میلیون و ۷۰۰ می‌مونه/.test(L + S), got: S.slice(0, 500) }; } },
+    // look-alike (C136): the same digits «۴۰۰» in another quantity of the same message stay her words
+    { id: 'A31-15 look-alike', re: /پولِ رنگ ۲ میلیون و ۴۰۰ نیست/, check: (d) => { const M = (d.msg || []).filter(m => /اگه ۹۰۰ هزار بشه/.test(m)).join(' '); return { ok: /اگه ۹۰۰ هزار بشه، ۱ میلیون و ۴۰۰ می‌مونه/.test(M), got: M.slice(0, 300) }; } },
+  ],
+  D_tD3: [
+    // D31-9 (tD3 p38): «اجارهٔ چرخِ گلدوزی ۲ میلیون و ۴۰۰ نیست، ۲ میلیون و ۷۰۰ ـه» ⇒ BASE31: «۳ میلیون و ۴۰۰» of the week's expense list ⇒ «۳ میلیون و ۷۰۰»
+    { id: 'D31-9', re: /اجارهٔ چرخِ گلدوزی ۲ میلیون و ۴۰۰ نیست/, check: (d) => { const S = sysAfter(d, /اجارهٔ چرخِ گلدوزی ۲ میلیون و ۴۰۰ نیست/), L = logL(d).filter(l => /خرجای این هفته/.test(l)).join(' ‖ ');
+        return { ok: !/… و ۷۰۰ \+ …/.test(S) && /۳ میلیون و ۴۰۰/.test(L) && !/۳ میلیون و ۷۰۰/.test(L), got: (S + ' ¦¦ ' + L).slice(0, 600) }; } },
+  ],
+  C_pwC2: [
+    // C31-36 (pwC2 p24): «بیماری تو ۲٪ مردمه، نه ۱٪» ⇒ BASE31: the list marker «۱)» ⇒ «۲)», the percentage stayed «۱٪»
+    { id: 'C31-36', re: /بیماری تو ۲٪ مردمه، نه ۱٪/, check: (d) => { const S = sysAfter(d, /بیماری تو ۲٪ مردمه، نه ۱٪/); return { ok: /۲٪ مردم/.test(S) && !/۲\) یه/.test(S), got: S.slice(0, 500) }; } },
+  ],
+  A_s07: [
+    // A31-33 (s07 p12): «گلدانِ دوم ۸ سانت نیست، ۹ سانته» ⇒ BASE31: the light-hours list «۲، ۴، ۶، ۸ و ۱۰ ساعت» ⇒ «… ۶، ۹ و …»
+    { id: 'A31-33', re: /گلدانِ دوم ۸ سانت نیست/, check: (d) => { const S = sysAfter(d, /گلدانِ دوم ۸ سانت نیست/); return { ok: !/۶، ۹ و/.test(S) && /۴، ۹، ۱۳/.test(S), got: S.slice(0, 500) }; } },
+  ],
+  A_tA1: [
+    // A31-42 (tA1 p8): «۱٫۶ لیتر شد، نه ۲» (model: old «۲») ⇒ BASE31: bound to the shrubs' «۲» — «۲۴، ۲۶٫۵» stale, guess g1 reopened; the pump's «۱۳ دقیقه» not stale
+    { id: 'A31-42', re: /۱٫۶ لیتر شد، نه ۲/, check: (d) => { const S = sysAfter(d, /۱٫۶ لیتر شد، نه ۲/); return { ok: !/۲۴، ۲۶٫۵/.test(S) && /۱۳ ⇒/.test(S) && !/فکر کنم ۲ لیتر[^·]*دیگر برقرار نیست/.test(S), got: S.slice(0, 600) }; } },
+    // look-alike: her shrub calc «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» keeps its words and gets no stale mark
+    { id: 'A31-42 look-alike', re: /۱٫۶ لیتر شد، نه ۲/, check: (d) => { const L = logL(d).filter(l => /۱۲ × ۲ = ۲۴ لیتر/.test(l)); return { ok: L.length > 0 && L.every(l => !/⟳ کهنه|اصلاح شد ⇐/.test(l)), got: L.join(' ‖ ').slice(0, 400) }; } },
+  ],
+  C_s23: [
+    // C31-29 (s23 p17): «مهمونا ۱۲ تا نیستن، ۱۵ تان» ⇒ BASE31: «۱۵ تان» glued into the statement
+    { id: 'C31-29', re: /مهمونا ۱۲ تا نیستن، ۱۵ تان/, check: (d) => { const S = sysAfter(d, /مهمونا ۱۲ تا نیستن، ۱۵ تان/); return { ok: !/«۱۵ تان»/.test(S) && /۱۵/.test(S), got: S.slice(0, 400) }; } },
+  ],
 };
 module.exports = { CASES, step, at };
 if (require.main === module) (async () => {
