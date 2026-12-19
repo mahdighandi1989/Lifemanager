@@ -52,4 +52,5 @@ the coordinator's post-merge diff.
 - **A31-30** (A s08 p13, the only defect of (c) scenario A s08) ⇒ answer (its tail): «آره ۷ لیتر اضافه میاد» to the page's ✗.
 - **D s31** other ids: D26-32 (context block «میشه، بیشینه وقتی»), D25-24 («# کارِ پیشینِ تو» for a practice report) ⇒ prior/surface by
   their owners' areas; D31-38 (Latin point in the mind-card Brier) ⇒ forecast.
-- **B28·D16** (B s14 post 📜: no ✓/✗ beside her «کارِ تو» lines although the prompt had ✓) ⇒ file (a45 📜 placement of the arith clause marks).
+- **B28·D16** (B s14 post 📜: no ✓/✗ beside her «کارِ تو» lines although the prompt had ✓) ⇒ file (a45 📜 placement of the arith clause marks; not reproduced by arith — evidence is the runner's finding only).
+- **B31·D24** (answer): pwB1 p1 now carries a second rounding ask (B31·D23, `ch13`); by code reading «نه، گامِ ۲ درسته…» meets two pending asks ⇒ `arithAnswer` gives «کدام؟» instead of ✗ — the arbiter should make it answer none (C208 b).
