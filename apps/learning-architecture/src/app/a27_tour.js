@@ -4547,10 +4547,10 @@
       var na = String(R.fix).slice(nn.ia, nn.ia + nn.la), nb = String(R.fix).slice(nn.ib, nn.ib + nn.lb); return T.slice(0, h.ia) + na + T.slice(h.ia + h.la, h.ib) + nb + T.slice(h.ib + h.lb); };
     /* دورِ ۳۱ (bind، C205 (1)): هر جایگزینیِ متنی (از هر راه: liveFixVal، C88 درجا، subst20/19b) بازبینی می‌شود — اگر تنها عددِ عوض‌شده شمارهٔ فهرست («۱)»)، تکهٔ کمیتِ
        مرکبِ دیگر یا حاصلِ رابطهٔ نوشته است (a38 A.liveForeign31)، آن متن دست نمی‌خورد (C31-36 pwC2 «۲٪ نه ۱٪» ⇒ «۲) یه …») */
-    var guard31 = function (T, v) { if (typeof T !== "string" || typeof v !== "string" || v === T || !A.liveForeign31) return v; try { var p = 0, q = 0; while (p < T.length && p < v.length && T.charAt(p) === v.charAt(p)) p++;
+    var guard31 = function (T, v) { if (R.edit || typeof T !== "string" || typeof v !== "string" || v === T || !A.liveForeign31) return v; /* ✏️ ِ خودش دقیقاً می‌گوید چه عوض شود */ try { var p = 0, q = 0; while (p < T.length && p < v.length && T.charAt(p) === v.charAt(p)) p++;
         while (q < T.length - p && q < v.length - p && T.charAt(T.length - 1 - q) === v.charAt(v.length - 1 - q)) q++; var a = p, b = T.length - q, DG = /[0-9۰-۹٠-٩.٫]/;
         while (a > 0 && DG.test(T.charAt(a - 1))) a--; while (b < T.length && DG.test(T.charAt(b))) b++; var seg = T.slice(a, b);
-        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && (A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg) || (!R.edit && A.liveUnitClash31 && A.liveUnitClash31(T, a, b, ownText(cu), R.fix)))) return null; } catch (e31) { } return v; };
+        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && (A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg, R.frag) || (!R.edit && A.liveUnitClash31 && A.liveUnitClash31(T, a, b, ownText(cu), R.fix)))) return null; } catch (e31) { } return v; };
     var sub = function (T, typed) { return guard31(T, sub0(T, typed)); };
     var sub0 = function (T, typed) { var v = null;
       if (typeof T === "string" && R29n.length === 1 && R29o.length === 1) { var rs29 = rangeSub29(T); if (rs29 != null) return rs29; if (rng29(T).some(function (x) { return x.a === R29o[0].a && x.b === R29o[0].b; })) return null; }

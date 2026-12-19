@@ -1,4 +1,4 @@
-// تورِ پولیا (دستهٔ ۱، دورِ ۳۱) — fixer «bind»: C205 (1)(2) — اصلاح به کمیت بسته می‌شود، نه به رقم؛ سطرِ خودش هرگز بازنویسی نمی‌شود.
+// کتابخانه (آزمون نیست؛ test_tour1_r31_bind_{1,2,3}.js بخش‌هایش را می‌رانند تا هر کدام زیرِ سقفِ زمانِ دروازه بماند). تورِ پولیا (دستهٔ ۱، دورِ ۳۱) — fixer «bind»: C205 (1)(2) — اصلاح به کمیت بسته می‌شود، نه به رقم؛ سطرِ خودش هرگز بازنویسی نمی‌شود.
 //  هر مورد با نوبتِ خودِ دونده: fixture ِ یخ‌زدهٔ دورِ ۳۱ (tests/fixtures/r31_tour، C206) تا همان نوبت روی dist بازپخش می‌شود (tour1_r31_fullreplay.js، دامپِ غنی)
 //  و 📜 / سطرهای صفحهٔ همان نوبت سنجیده می‌شود. «Reproduce first»: هر مثبت روی BASE31 (04e8378e) قرمز بود (دامپِ BASE31 در یادداشتِ تحویل نقل شده).
 //  هر مورد همسایهٔ C136 ِ خودش را دارد (همان رقم در کمیتِ دیگر، سطرِ تنها-داده، …). ONLY=A_s02,… فقط همان fixtureها. هیچ تاریخِ تقویمی در انتظارها نیست.
@@ -55,10 +55,9 @@ const CASES = {
   // C31-29 (s23 p17 «مهمونا ۱۲ تا نیستن، ۱۵ تان»): fixed in the a38 substitution (A.liveFixVal keeps «تا»), but the page path that writes the chat statement
   // still shows «۱۵ تان» — open, reported in the bind hand-back (not asserted here so the gate stays honest).
 };
-module.exports = { CASES, step, at };
-if (require.main === module) (async () => {
+async function run(only) {
   const b = await chromium.launch(); const errors = [], res = {};
-  for (const name of Object.keys(CASES)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
+  for (const name of Object.keys(CASES)) { if (only && !only.includes(name)) continue; if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) continue;
     const fx = FR.loadFx(name), C = CASES[name].map(c => Object.assign({ k: step(fx, c.re, c.occ) }, c)); const upto = Math.max(...C.map(c => c.k)) + 1; let R = null;
     try { R = await FR.replayRun(b, name, { upto });
       (R.errors || []).forEach(e => errors.push(name + ' page error: ' + e));
@@ -68,5 +67,7 @@ if (require.main === module) (async () => {
   await b.close();
   console.log(JSON.stringify(res));
   if (errors.length) { console.log('ERRORS:\n' + errors.join('\n')); process.exit(1); }
-  console.log('NO ERRORS test_tour1_r31_bind', Object.keys(res).length);
-})();
+  console.log('NO ERRORS test_tour1_r31_bind', (only || []).join(','), Object.keys(res).length);
+}
+module.exports = { CASES, step, at, run };
+if (require.main === module) run(null);
