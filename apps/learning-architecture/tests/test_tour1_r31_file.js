@@ -76,7 +76,7 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
   /* هم‌شکل‌های منفی (C136): دادهٔ نام‌دار پس از پرسش داده می‌ماند؛ بی پرسشِ پیشین «۶۵ درصد.» هم جواب شمرده نمی‌شود (هیچ دستی در رفتارِ پیشین) */
   K.U_B31_D40_neg = async () => { const a = await run('حقوقم ماهی ۱۸ میلیون تومنه.', [], [DAYASK]), b2 = await run('۶۵ درصدِ بچه‌ها قبول شدن.', [], [DAYASK]),
       c = await p.evaluate(() => { const S = APP.STORY; const um = { role: 'user', text: 'x' }; return S.ansClause31 ? S.ansClause31({ msgs: [{ role: 'ai', text: 'خوب است.' }, um] }, um, '۶۵ درصد.') : null; });
-    const d2 = await p.evaluate(() => { const S = APP.STORY; const um = { role: 'user', text: 'x' }; return S.ansClause31 ? S.ansClause31({ msgs: [{ role: 'ai', text: 'چند تا؟' }, um] }, um, '۵ تا ۶۰ تا میشه ۳۰۰ سانت') : null; });
+    const d2 = await p.evaluate(() => { const S = APP.STORY; const um = { role: 'user', text: 'x' }; return S.ansClause31 ? [S.ansClause31({ msgs: [{ role: 'ai', text: 'چند تا؟' }, um] }, um, '۵ تا ۶۰ تا میشه ۳۰۰ سانت'), S.ansClause31({ msgs: [{ role: 'ai', text: 'چند تا؟' }, um] }, um, 'm = 10')].some(Boolean) : null; });
     /* حسابِ چندعددی پس از پرسش هم جواب شمرده نمی‌شود (B nB1 p9 ✓ ِ «۵ تا ۶۰ تا میشه ۳۰۰ سانت» می‌ماند) */
     return [a.length === 1 && a[0].k === 'd' && b2.length === 1 && b2[0].k === 'd' && c === false && d2 === false, J([a, b2, c, d2])]; };
 
