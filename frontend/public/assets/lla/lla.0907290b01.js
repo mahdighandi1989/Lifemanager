@@ -40123,7 +40123,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     for (var j = 0; j <= M.indexOf(src); j++) if (M[j] && M[j].role === "user") n++;
     /* دورِ ۳۰ (correction — یک خواننده؛ C30-5 «۱۸ تان» ⇐ «۱۶ تا میشن»): مقدارِ درستی که همان تکه است با فعل/رابطهٔ جملهٔ اصلاح («میشن»، «می‌خورن»، «ـه») همان تکه با رقمِ تازه است —
        فعلِ جملهٔ اصلاح به متنِ صورت/رکورد نمی‌رود («دخترم ۱۶ تا میشن مهمون») */
-    try { var nf30 = numOnly29(txtOf(x.old).trim() || frag, fix); if (nf30 !== fix && (nf30.match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || []).length === 1) fix = nf30; } catch (e30) { }
+    try { var nf30 = numOnly29(txtOf(x.old).trim() || frag, fix); if (nf30 !== fix && ((nf30.match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || []).length === 1 || (typeof A.liveOccs30 === "function" && A.liveOccs30(nf30).length === 1))) fix = nf30; } catch (e30) { }   // دورِ ۳۱ (C160، C31-21): مبلغِ مرکب یک مقدار است
     /* دورِ ۳۰ (A25-21 s09 p16، C88): «درست»ِ گزارش‌شده گاهی واژهٔ پیش از «نادرست» در پیامِ او و فعلِ ربطِ جملهٔ اصلاح را هم دارد (old «۱۵ آذر»، fix «تا ۲۰ آذره» در
        «باید تا ۱۵ آذر قیمت…») و جایگزینی «باید تا تا ۲۰ آذره قیمت…» می‌ساخت. نقلِ او بیرون از تکهٔ جایگزین‌شده دست نمی‌خورد: واژه‌های آغازِ fix که همان واژه‌های پیش از old
        در پیامِ اوست، و «ـه/است/ست» ِ پایانِ fix وقتی پس از old در پیامِ او چنین فعلی نیست، کنار می‌روند. */
@@ -40587,7 +40587,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var liveSt31 = chS.some(function (c) { return /^عددهای حساب‌شده از/.test(String((c && c.rec) || "")); });
     var ord31 = Object.keys(pids).length > 0;   // ✏️ کنارِ مسئلهٔ زنده: صفحه همان دم از متنِ کاملِ پیام برگرداند (A.retractMsg + ord27 ِ ویرایش) — همان راه
     /* فقط اصلاحِ یک داده (fact/said) — اصلاحِ نتیجهٔ حسابِ خودش (step/ans، C8: «۱۷۰۰ ثانیه حدودِ ۲۸ دقیقه‌ست، نه ۱۷») داده نیست و در ثبتِ اصلاح‌ها نمی‌نشیند (D26-8 pwD1) */
-    if ((!ord31 || (/^(?:fact|said)$/.test(String(R.what || "")) && !liveSt31 && !R.edit)) && typeof A.liveSessStale === "function") { try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
+    if ((!ord31 || (/^(?:fact|said)$/.test(String(R.what || "")) && !liveSt31 && !R.edit)) && typeof A.liveSessStale === "function") { try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", old31: R.old || R.frag || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
       if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); } }
     /* دفترِ کارها: خودِ اصلاح یک کارِ تاریخ‌دار است (برای پرونده و کارنامه) */
     C.acts20 = (C.acts20 || []).concat([{ at: nowIso(), kind: "correction", sess: s.id, msg: R.curId, from: R.srcId, key: R.key || R.what, old: clip(R.frag, 160), "new": clip(R.fix, 160), changed: ch.length, edit: !!R.edit }]).slice(-80);
@@ -51946,12 +51946,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      B31·D37 nB3 p15 «از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰» ⇒ «چیزی ثبت نشده بود») ----
      بازه یک مقدارِ تازه نیست: هر وابسته با همان تابعِ پیشنهاد (props29، همان زنجیره و همهٔ داده‌های جاری) یک بار با سرِ پایین و یک بار با سرِ بالا بازحساب می‌شود؛ اگر رابطه در بازه یکنواست
      (مقدارِ میانهٔ بازه میانِ دو سر می‌افتد) پیشنهاد «از a تا b» است، وگرنه پرسیده می‌شود (هیچ عددی). بازه به جای بازه: هر سر با سرِ همتای خودش (کمترین با کمترین، بیشترین با بیشترین). */
-  function range31(t) { try { t = String(t || ""); if (!/(?:^|[\s‌])تا(?=[\s‌])/.test(t)) return null; var O = occs24(t).filter(function (o) { return !o.word; }); if (O.length !== 2) return null;
+  function range31(t) { try { t = String(t || ""); if (!/(?:^|[\s‌])تا(?=[\s‌])/.test(t)) return null; var O = occs24(t).filter(function (o) { return !o.word && !/^(?:هزار|میلیون|میلیارد|میلیار)$/.test(String(o.raw || t.slice(o.s, o.e))); }); if (O.length !== 2) return null;   // واژهٔ بزرگیِ تنها («۹۰۰ هزار») عدد نیست
       var mid = t.slice(O[0].e, O[1].s); if (!/^[\s‌]*(?:هزار|میلیون|میلیارد)?[\s‌]*(?:تومن|تومان|متر|کیلو|سانت|لیتر|درصد|٪)?[\s‌]*تا[\s‌]*$/.test(mid)) return null;
       var pre = t.slice(0, O[0].s); if (!/(?:^|[\s‌،,:])(?:بین|از)[\s‌]*$/.test(pre)) return null;
       var M = function (o) { return o.mag30 || 0; }, lo = O[0], hi = O[1]; if (!M(lo) && M(hi)) { var w = MAG31.exec(mid); if (w) lo = Object.assign({}, lo, { mag30: magV27(w[1]) }); }
       var val = function (o) { return o.v * (M(o) || 1); }; if (val(lo) >= val(hi)) return null;
-      var raw = function (o, other) { var r = String(o.raw || t.slice(o.s, o.e)); if (!M(o) && M(other) && MAG31.exec(mid)) r = r + " " + MAG31.exec(mid)[1]; return r; };
+      var raw = function (o, other) { var r = String(o.raw || t.slice(o.s, o.e)); if (M(o) && !o.cmp30) { var w0 = MAG31.exec(t.slice(o.e)); if (w0 && r.indexOf(w0[1]) < 0) r = String(t.slice(o.s, o.e + w0[0].length)).trim(); }
+        if (!M(o) && M(other) && MAG31.exec(mid)) r = r + " " + MAG31.exec(mid)[1]; return r; };
       return { lo: { raw: raw(lo, hi), v: lo.v, mag: M(lo) }, hi: { raw: raw(hi, lo), v: hi.v, mag: M(hi) }, text: t.slice(O[0].s, O[1].e) }; } catch (e) { return null; } }
   A.liveRange31 = range31;
   function midRaw31(rg) { var m = rg.lo.mag || rg.hi.mag || 0, a = rg.lo.v * (rg.lo.mag || m || 1), b = rg.hi.v * (rg.hi.mag || m || 1), v = (a + b) / 2; return m && MAGN30[m] ? fmtQ30(v / m, m, false) : fmtNum(v, { fa: true }); }
@@ -51981,7 +51982,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (rg31 && D && !D.parts && !range31(D.o)) { try { var r31 = rangeMark31(pid, D, base, rg31); if (r31) return r31; } catch (e31) { console.warn(e31); } }
     /* بازه به جای بازه: دو جفت (سرِ پایین، سرِ بالا) */
     var ro31 = D && !D.parts ? range31(D.o) : null, rn31 = D && !D.parts ? range31(D.n) : null;
-    if (ro31 && rn31) D = { o: D.o, n: D.n, parts: [{ o: ro31.lo.raw, n: rn31.lo.raw }, { o: ro31.hi.raw, n: rn31.hi.raw }].filter(function (p) { return nz(p.o) !== nz(p.n); }) }; if (D.parts && !D.parts.length) D = null; if (!D) return null;
+    if (ro31 && rn31) D = { o: D.o, n: D.n, parts: [{ o: ro31.lo.raw, n: rn31.lo.raw }, { o: ro31.hi.raw, n: rn31.hi.raw }].filter(function (p) { return nz(p.o) !== nz(p.n) && (!!numPair30(p.o, p.n) || !!numPair(p.o, p.n)); }) }; if (D.parts && !D.parts.length) D = null; if (!D) return null;
     return staleMark1(pid, D, base); }
   function staleMark1(pid, D, base) {
     /* دورِ ۲۹ (C89/C142): ثبتِ اصلاح در سشن، زنجیره به اصلاحِ پیشینِ همان داده، و پیشنهاد با مقدارِ جاریِ همهٔ داده‌ها (props29) */
@@ -52663,15 +52664,24 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* دورِ ۲۶ (Q2): فهرستِ کهنگیِ یک مسئلهٔ گفت‌وگو (بی رکوردِ زنده) — صورتِ گفت‌وگو (داده)، پیام‌های خودش (زمینه)، نتیجه‌ها/برنامه‌ها/ثبت‌های «از گفت‌وگو» (رکورد). فقط سطرِ نتیجه؛ کارتِ صفحه ندارد. */
   A.liveSessStale = function (sid, D, o) { try { o = o || {}; var se = S.get(sid);
       /* دورِ ۳۱ (C199): بازه به جای بازه ⇒ دو جفت (پایین، بالا) */
-      var ro31 = D && !D.parts ? range31(D.o) : null, rn31 = D && !D.parts ? range31(D.n) : null; if (ro31 && rn31) { D = { o: D.o, n: D.n, parts: [{ o: ro31.lo.raw, n: rn31.lo.raw }, { o: ro31.hi.raw, n: rn31.hi.raw }].filter(function (p) { return nz(p.o) !== nz(p.n); }) }; if (!D.parts.length) return null; }
-      if (!se || !D || !isNumD(D)) return null; var C = se.coach || {}, RC = [], add = function (k, lab, t, zone) { if (typeof t === "string" && txt(t)) RC.push({ k: k, lab: lab, t: t, zone: zone }); };
+      var ro31 = D && !D.parts ? range31(D.o) : null, rn31 = D && !D.parts ? range31(D.n) : null;
+      if (!(ro31 && rn31) && o.old31 && o.fix31) { var ro31b = range31(o.old31), rn31b = range31(o.fix31); if (ro31b && rn31b) { ro31 = ro31b; rn31 = rn31b; } }   // تفاوتِ هسته («۹۰۰ هزار ⇐ ۱ میلیون») بازه را نیمه می‌کرد
+      if (ro31 && rn31) { D = { o: D.o, n: D.n, parts: [{ o: ro31.lo.raw, n: rn31.lo.raw }, { o: ro31.hi.raw, n: rn31.hi.raw }].filter(function (p) { return nz(p.o) !== nz(p.n) && (!!numPair30(p.o, p.n) || !!numPair(p.o, p.n)); }) }; if (!D.parts.length) return null; }   // سری که خوانندهٔ مبلغ جفتش را نمی‌خواند («۹۰۰ هزار ⇐ ۱ میلیون») کنار می‌رود — هرگز رقم‌به‌رقم
+      if (!se || !D || !(isNumD(D) || (ro31 && rn31 && D.parts && D.parts.every(function (p) { return !!numPair30(p.o, p.n); })))) return null; var C = se.coach || {}, RC = [], add = function (k, lab, t, zone) { if (typeof t === "string" && txt(t)) RC.push({ k: k, lab: lab, t: t, zone: zone }); };
       add("stmt", "صورتِ مسئلهٔ گفت‌وگو", C.stmt, "given"); umsgs(se).forEach(function (m) { add("msg:" + msgId(m), "پیامِ خودت", m.text, "ctx"); if (o.ord31 && RC.length && RC[RC.length - 1].k === "msg:" + msgId(m)) { RC[RC.length - 1].at = String(m.at || ""); RC[RC.length - 1].mid = msgId(m); } });
       /* دورِ ۳۱ (C47/C89 در گفت‌وگو): هر نوشته زمانِ نوشتنِ خودش را دارد (نخستین پیامِ خودش که آن متن را دارد) — بی آن ترتیبِ نوشتن در گفت‌وگو بی‌اثر بود و همهٔ داده‌ها با رقم بسته می‌شدند */
       /* (فقط در راهِ تازهٔ ord31 — راهِ پیشینِ سشنِ بی مسئلهٔ زنده بی زمان می‌ماند: رفتارِ پیشین، D26-8 pwD1) */
-      var at31 = function (t) { if (!o.ord31) return ""; var T = nz(t); if (T.length < 4) return ""; var h = umsgs(se).filter(function (m) { var M = nz(m.text); return M.indexOf(T) >= 0 || (T.length >= 12 && T.indexOf(M) >= 0 && M.length >= 12); })[0]; return h && h.at ? String(h.at) : ""; };
+      var dg31 = function (t) { return nz(t).replace(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g, "#"); };
+      var at31 = function (t) { if (!o.ord31) return ""; var T = nz(t); if (T.length < 4) return ""; var h = umsgs(se).filter(function (m) { var M = nz(m.text); return M.indexOf(T) >= 0 || (T.length >= 12 && T.indexOf(M) >= 0 && M.length >= 12); })[0];
+        /* صورتِ گفت‌وگو پس از اصلاح رقم‌هایش عوض شده — همان متن با رقم‌های پوشیده (نخستین پیامی که همان صورت را دارد) */
+        if (!h && T.length >= 12) { var TD = dg31(t); h = umsgs(se).filter(function (m) { var MD = dg31(m.text); return MD.indexOf(TD) >= 0 || (MD.length >= 12 && TD.indexOf(MD) >= 0); })[0]; }
+        return h && h.at ? String(h.at) : ""; };
       (se.coachEv || []).forEach(function (e, i) { if (e && !e.wd && e.ok && e.how === "res" && e.src20 && txt(e.src20.span)) { var n31 = RC.length; add("res:" + i, "نتیجهٔ گفت‌وگو", e.src20.span, "role"); if (RC.length > n31 && o.ord31) RC[RC.length - 1].at = at31(e.src20.span) || String(e.at || ""); } });
       (se.plans || []).forEach(function (q) { if (q && !q.done && txt(q.text)) { var n31 = RC.length; add("splan:" + q.id, "برنامه", q.text, "role"); if (RC.length > n31 && o.ord31) RC[RC.length - 1].at = at31(q.text) || String(q.at || ""); } });
       RC.forEach(function (x) { if (x.k === "stmt" && !x.at) x.at = at31(x.t); });
+      /* صورتی که اصلاح‌ها بازنویسی‌اش کرده‌اند: زمانِ نخستین متنِ همین صورت (نخستین «اصلاح شد» ِ پیاپیِ پایانِ stmtHist — پیش از آن صورتِ مسئلهٔ دیگری بود) */
+      try { var H31 = C.stmtHist || [], k31 = H31.length - 1; while (k31 >= 0 && /^اصلاح شد/.test(String((H31[k31] || {}).note || ""))) k31--; var f31 = H31[k31 + 1];
+        if (f31 && txt(f31.old)) RC.forEach(function (x) { if (x.k === "stmt" && !x.at) x.at = at31(f31.old); }); } catch (e31) { }
       RC = RC.filter(function (x) { return x.zone !== "ctx" || !RC.some(function (y) { return y.zone !== "ctx" && nz(y.t) === nz(x.t); }); });
       /* دورِ ۳۱ (C199): مقدارِ تازه بازه است ⇒ هر وابسته با دو سر (و میانه) از همان تابع؛ ثبتِ اصلاح ساخته نمی‌شود */
       var rg31 = o.fix31 && !D.parts && !range31(D.o) ? range31(o.fix31) : null;
