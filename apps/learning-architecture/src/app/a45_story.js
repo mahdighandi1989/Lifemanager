@@ -909,6 +909,7 @@
     var ln = nz(line || ""), fit = L.filter(function (pr) { var x = pr.steps[n - 1]; if (!x) return false; var q0 = nz(x.quote || "").slice(0, 24), c0 = nz(curText(x)).slice(0, 24); return !ln || (q0 && ln.indexOf(q0) >= 0) || (c0 && ln.indexOf(c0) >= 0); });
     var o = []; (fit.length ? fit : L.length === 1 ? L : []).forEach(function (pr) { depsOf29(pr, n).forEach(function (d) { if (o.indexOf(d) < 0) o.push(d); }); }); return o.sort(function (a, b) { return a - b; });
   };
+  function calcStep31(y) { try { return ((ST.arithChk && ST.arithChk(curText(y))) || []).length > 0; } catch (e) { return false; } }
   function relink(pr) {
     var steps = pr.steps;
     /* گامِ اصلاح‌شده‌ای که عددِ پیشینش (دیگر در متنِ تازه نیست) در گامِ بعدی به کار رفته ⇒ آن گام وابستهٔ همین است */
@@ -921,7 +922,7 @@
         /* دورِ ۳۱ (F17، B31·D25 pwB2 p3): گامی که «نادرست/ناقص» بود و خودش درستش کرد (v0 ≠ ok، به دستِ خودش، نه بازنویسیِ گامِ درست) پایهٔ گامی است که وابستگی‌اش
            ثبت شده (dep) — گامِ وابسته با پایهٔ کهنه ساخته شده و باید دوباره حساب شود، حتی وقتی عددِ پیشینِ پایه («۴۰٪») به همان شکل («۰٫۴») در آن نیامده یا پایه عددی نداشت
            («معیارها»، «نمره‌ها»). گامِ وابسته‌ای که پس از آن اصلاح خودش به‌روز شد کهنه نیست (همان شرطِ بالا). */
-        if (z.fixed && z.fixed.by === "her" && z.v0 && z.v0 !== "ok" && z.fixed.kind !== "restate" && z.verdict === "ok") return true;
+        if (z.fixed && z.fixed.by === "her" && z.v0 && z.v0 !== "ok" && z.fixed.kind !== "restate" && z.verdict === "ok" && calcStep31(y)) return true;   // فقط گامِ وابسته‌ای که حسابِ خوانده‌شده دارد (جمعِ وزنی، پنل)؛ نتیجه‌گیریِ برهانی («پس 2^n … نمی‌شمارد» پس از اکید شدنِ گامِ ۳ — A pwA1) «دوباره حساب شود» نمی‌گیرد
         return z.stale ? true : (z.oldNums || []).some(function (m) { return numRe(m).test(digs(curText(y))); }); }); });
     /* دورِ ۲۶ (A26-31): گامی که نادرستی‌اش را خودش پذیرفت، گامِ وابسته‌اش را از آن جدا کرد (rerouted: وابستگیِ تازهٔ همان گام دیگر این را ندارد) و همهٔ گام‌های بعدی بی آن درست‌اند «کنار گذاشته» است — همچنین گامی که خودش گفت کنار گذاشته (x.drop.by = her) —
        نقطهٔ ازسرگیری و پرسشِ نوبت روی آن نمی‌نشیند. گامِ بعدی‌ای که هنوز بر آن بناست، یا هنوز درست نیست ⇒ کنار گذاشته نیست. */
