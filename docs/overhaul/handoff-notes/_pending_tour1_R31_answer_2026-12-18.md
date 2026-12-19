@@ -51,8 +51,35 @@ Providers shipped: `round` (C.arithAsk, a46), `prior` (ST.priorFor, a45), `fit` 
    `settle` provider already accepts «پس شد/نشد» and any ≥4-letter word of the forecast sentence).
 5. Prove with the whole-tour diff (C206).
 
+## Contracts the other fixers must respect
+- Never re-read a bare/leading «آره/نه/باشه/شد/نشد» in your own reader when `A.ARB.known(s, t, KIND)` — ask `A.ARB.answers(s, t, KIND, id)`.
+- Never add a second «کدام؟»: when `A.ARB.which(s, t)` is non-empty the page line is already written (`k31: "arb"` on the sys message).
+- `ARB.lead` reads only the FIRST sentence («آره درسته. اگه ۶ ردیف …» is a bare yes; «نه، گامِ ۲ درسته» is not — it names a step).
+  `OBJ` (another object) = «گام…»، «حکم»، a «…» quote, a digit, a weekday/«فردا/امروز/هفته/ماه» — NOT «تاریخ» (B tB1y «نه، این که تاریخِ ابزارهاست»).
+- The prior verdict question counts as «asked in the last turn» only when the ledger is fresh (built/updated from the previous message) AND
+  the coach's last reply asked a question about verdicts/steps (B nB1 p11, D dp2: a date ask alone ⇒ «آره» books the date).
+- The model's `sys_fit` report stays valid for rejections by meaning (C tC1 p13); it is vetoed only when the reply answers another question
+  or the quoted span names another tool in «…» (C tC1t «اون «کارگاهی» همونیه»), or the quote lies in a conditional clause.
+- Providers must be read-only: `PRE.all/PRE.store` create empty scopes (D s30) — read `pre22` directly.
+
+## Functions changed (exact)
+- new `src/app/a47_answer.js` (whole file), `build.py` (one list entry).
+- a44: `sysLines` (`arbOk31` gate), `tiePick` (`REPORT31`/`PICK31`, `hypoCut`), `PRE.sysFit` (conditional quote; arbiter/other-tool veto), `ansNJ30` (C221 stuck), `directive` (stuck31 line).
+- a45: `priorReply` (one gate before `if (R.yes)`).
+- a27: the `rechk26` block in the prompt hook (`RECHK31`, `bareOk31`, self re-check `rechk31self`, C202 park).
+- a41: `PR.dateAnswer` (one line after `herDays27(t)`).
+- a46: untouched (`ST.arithAnswer` wrapped from a47; original kept as `ST.arithAnswerRaw31`).
+
 ## Tail / scenario ids handed over
 - **forecast:** C31-38 (pwC2 p32 «… پس شد»), C31-41 (pwC2 p44 «بارون نه.»), A31-10 (s01 p60 «امضا نه.»), D31-28 (tD2 p39 take-back of a named
-  verdict), B31·D46 (nB1 lapse notice for a 🎯 settled in the same turn) — all are the settle reader's binding; the arbiter's `settle`
-  provider names them; the reader must call `A.ARB.answers(s, t, "settle")` (recipe 2) — status open, not proved here.
-- See the hand-back report for the rest (A31-35, A31-23, A31-30).
+  verdict), B31·D46 (nB1 lapse notice for a 🎯 settled in the same turn) — the settle reader's binding; the `settle` provider already names
+  «پس شد/نشد» and any ≥4-letter word of the forecast; the reader must call `A.ARB.answers(s, t, "settle")` (recipe 2). Not proved here.
+- **prior:** A31-35 (pwA1 p3→p8, «تأییدِ تو ✓» on every step after accepting one) — not an arbiter binding: her replies name «گامِ ۳/۴»;
+  the likely path is the ledger rebuild at p8 (`applyFix` sets `her = "ok"` for every step her rewritten proof re-states) — a45 ledger semantics.
+- **bind:** A31-23 (s02 p18 «آره ۱۲ درصد بود» not linked to the ✗ line «۳ × ۴ = ۱۰ درصد») — the page asked no question; this is the binding of her
+  fix to a ✗ calc line (F8).
+- **arith:** A31-30 (s06 p9 «آره ۸ تا می‌مونه، ببخشید» not linked to the earlier ✗ remainder) — same shape on a remainder line (F2).
+- **dates:** A oA1 (A31-38 side): the date ask «تا پنج‌شنبه باید جواب بدم» now stays a question and, after its day, disappears from «امروز» — the
+  D31-22/C211 lifecycle defect (an unanswered ask must stay as «روزش گذشت — انجام شد؟ یا روزِ تازه؟»).
+- **loop:** C tC1t p15 «دو تا ابزار اومده. اون «کارگاهی» همونیه …» — the other tool chosen by name is not handled (C31-12 shape); the page now
+  books nothing instead of the wrong tool.
