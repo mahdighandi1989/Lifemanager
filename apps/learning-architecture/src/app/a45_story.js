@@ -209,6 +209,7 @@
   function pkAt31(se, at) { var o = ""; (((se && se.coach) || {}).pkLog || []).forEach(function (x) { if (x && String(x.at || "") <= String(at || "~")) o = pkKey31(x.pk); }); return o; }
   function newPk31(se, pk, end) { var C = (se && se.coach) || {}, f = (C.pkLog || []).filter(function (x) { return x && pkKey31(x.pk) === pk; })[0]; if (!f || !(String(f.at || "") > String(end))) return false;
     var st = pkKey31(C.pk) === pk ? C.stmt : (Object.keys(C.probs26 || {}).filter(function (k) { return pkKey31(k) === pk; }).map(function (k) { return (C.probs26[k] || {}).stmt; })[0]); return !!txt(st); }
+  ST.OWN31 = false;
   ST.owns = function (se, pid, at, ev) {
     if (!se || !pid) return true; var a = String(at || "");
     if (ev && ev.not25 && ev.not25.indexOf(pid) >= 0) return false;   // دورِ ۲۵ (P5، A25-16): تکه‌ای از پیامِ مرزی که مالِ مسئلهٔ پیشینِ همان گفت‌وگوست
@@ -222,7 +223,9 @@
        قلمی که مالِ مسئلهٔ بسته است با کلیدِ خودش («L:pid»، ST.namedClosed/priorPid27) ثبت می‌شود؛ قلمِ «c:N» ِ پس از بسته شدن مالِ مسئلهٔ گفت‌وگوی خودش است.
        هم‌شکلِ منفی: قلمِ «c:N» ِ پیش از بسته شدن (پنجرهٔ chatImp یا بستگیِ نشست) همان مالکیتِ پیشین را دارد. */
     var LC31 = (pg && pg.solve && pg.solve.live) || {}, end31 = LC31.closedAt || ((LC31.state === "solved" || LC31.state === "abandoned") ? LC31.stateAt : "");
-    if (a && end31 && a > String(end31)) { var pk31 = ev ? (/^st23_(c_\d+)_/.exec(String(ev.id || "")) || [])[1] : pkAt31(se, a);
+    /* C206 (B aB4 t15، B bp1 t18): همان قاعده بازنگری/کاربستِ روزِ بعد ِ همان مسئلهٔ بسته را هم بیرون کرد، چون صفحه برای آن پیام هم مسئلهٔ گفت‌وگوییِ صورت‌دار ساخته بود ⇒
+       خاموش (ST.OWN31 = false، قرنطینه — REMOVAL_CANDIDATES)؛ D31-4 باز می‌ماند: داوریِ «مسئلهٔ تازه است یا برگشت به بسته» باید پیش از ثبت باشد، نه در مالکیتِ پرونده. */
+    if (ST.OWN31 && a && end31 && a > String(end31)) { var pk31 = ev ? (/^st23_(c_\d+)_/.exec(String(ev.id || "")) || [])[1] : pkAt31(se, a);
       if (pk31 && newPk31(se, pk31, end31)) return false; }
     if (!a) return pidAt(se, "~") === pid;
     return pidAt(se, a) === pid;

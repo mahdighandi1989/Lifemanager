@@ -85,7 +85,8 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
     const ok = x && x.a.length && x.a.every(f => f[1]) && x.a.some(f => f[2] && /پله/.test(f[0])) && x.b.some(f => f[1] && !f[2] && /پله/.test(f[0])) && x.c.some(f => !f[1] && /پله/.test(f[0]));
     return [!!ok, J(x)]; };
   /* ---------- D31-4 (D dp2 p6–p7): مسئلهٔ گفت‌وگوییِ تازه‌ای که پس از «حل شد» ِ مسئلهٔ زنده آغاز شد مالِ آن مسئلهٔ بسته نیست ---------- */
-  K.U_D31_4 = async () => { const x = await p.evaluate(() => { const ST = APP.STORY, S = APP.S; const pid = 'pb_l_t31own';
+  /* D31-4: قاعده خاموش است (ST.OWN31 = false) — در C206 بازنگریِ روزِ بعدِ همان مسئله را هم بیرون کرد (B aB4، B bp1)؛ این بخش منطقِ قرنطینه‌شده را با کلیدِ روشن می‌سنجد و خاموشی را هم */
+  K.U_D31_4 = async () => { const x = await p.evaluate(() => { const ST = APP.STORY, S = APP.S; const pid = 'pb_l_t31own'; const off = ST.OWN31 === false; ST.OWN31 = true;
       S.put({ id: 'eprog_' + pid, type: 'eprog', solve: { live: { state: 'solved', stateAt: '2026-01-01T10:00:10.000Z' } } });
       const se = { id: 'achat_t31own', lprobLog: [{ p: pid, at: '2026-01-01T09:00:00.000Z' }], coach: { pk: 'c:1', stmt: 'سلام. امروز معلم یه سؤال داد: ماشین با سرعتِ ۷۲ کیلومتر بر ساعت میره …', pkLog: [{ pk: 'c:0', at: '2026-01-01T09:00:00.000Z' }, { pk: 'c:1', at: '2026-01-03T10:00:17.000Z' }] } };
       /* هم‌شکلِ منفی (C21): برگشتن با نام به مسئلهٔ بسته pk ِ تازه‌ای بی صورت می‌سازد — تکه‌هایش مالِ همان مسئلهٔ بسته‌اند */
@@ -96,8 +97,8 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
         ST.owns(se, pid, '2026-01-03T10:00:30.000Z', { id: 'st23_L_' + pid + '_res_3' }),     // قلمی با کلیدِ خودِ مسئلهٔ بسته ⇒ همان
         ST.owns(se, pid, '2026-01-03T10:00:31.000Z'),                                          // پیامِ مسئلهٔ تازه (بی رویداد، مثلاً سطرِ «کارِ تو در گفت‌وگو») ⇒ نه
         ST.owns(se2, pid, '2026-01-03T10:00:23.000Z', { id: 'st23_c_2_res_1' })];              // برگشتن با نام ⇒ همان
-      S.del && S.del('eprog_' + pid); return r; });
-    return [J(x) === J([false, true, true, true, false, true]), J(x)]; };
+      ST.OWN31 = false; S.del && S.del('eprog_' + pid); return r.concat([off]); });
+    return [J(x) === J([false, true, true, true, false, true, true]), J(x)]; };
 
   const only = process.env.ONLY;
   for (const k of Object.keys(K)) { if (only && k.indexOf(only) !== 0) continue; info.n++;
