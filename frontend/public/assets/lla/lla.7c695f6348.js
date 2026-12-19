@@ -61794,6 +61794,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۸ (story، A28-27 s08): قلمی که بی مسئلهٔ زنده (کلیدِ «c:N» ِ مسئلهٔ گفت‌وگو) ثبت شد و پنجره‌اش را مسئلهٔ زندهٔ دیگری که بعدتر از همان گفت‌وگو ساخته شد وارد کرده
        (chatImp)، مالِ همان مسئله است — نه مالِ مسئله‌ای که سشن در آن لحظه به آن بسته بود (نتیجهٔ معمای تازه زیرِ معمای مادر هم می‌آمد) */
     if (a && ev && /^st23_c_/.test(String(ev.id || "")) && (A.liveAll ? A.liveAll() : []).some(function (r) { if (!r || !r.p || r.p.id === pid) return false; var g = S.get("eprog_" + r.p.id), J = g && g.solve && g.solve.live && g.solve.live.chatImp; return !!(J && J.sess === se.id && a >= String(J.from || "") && a <= String(J.to || "~")); })) return false;
+    /* دورِ ۳۱ (file، D31-4 — D dp2 p6–p7، dp1 p9): مسئلهٔ زنده بسته شد (L.closedAt، یا L.stateAt ِ «حل شد/کنار گذاشته شد») و نشستِ روزِ بعد که هنوز به همان بسته بود مسئلهٔ تازه‌ای آورد («سلام. امروز معلم یه سؤال داد:
+       ماشین …»)؛ قلم‌های آن مسئلهٔ گفت‌وگو (کلیدِ «c:N»، شناسهٔ st23_c_…) که پس از بسته شدن ثبت شدند زیرِ پروندهٔ بسته هم می‌نشستند (کارِ پیشین و برنامهٔ «تا جمعه …»).
+       قلمی که مالِ مسئلهٔ بسته است با کلیدِ خودش («L:pid»، ST.namedClosed/priorPid27) ثبت می‌شود؛ قلمِ «c:N» ِ پس از بسته شدن مالِ مسئلهٔ گفت‌وگوی خودش است.
+       هم‌شکلِ منفی: قلمِ «c:N» ِ پیش از بسته شدن (پنجرهٔ chatImp یا بستگیِ نشست) همان مالکیتِ پیشین را دارد. */
+    var LC31 = (pg && pg.solve && pg.solve.live) || {}, end31 = LC31.closedAt || ((LC31.state === "solved" || LC31.state === "abandoned") ? LC31.stateAt : "");
+    if (a && ev && end31 && a > String(end31)) { var pk31 = /^st23_(c_\d+)_/.exec(String(ev.id || ""));
+      /* فقط مسئلهٔ گفت‌وگویی که خودش پس از بسته شدن آغاز شد (نخستین ردِ همان pk در C.pkLog پس از end31) — نه pk ِ خودِ همین مسئله (بازنگریِ پس از «حل شد» ِ
+         مسئله‌ای که از همان مسئلهٔ گفت‌وگو زاده شد مالِ همین است) */
+      if (pk31) { var f31 = ((se.coach && se.coach.pkLog) || []).filter(function (x) { return x && String(x.pk || "").replace(/[^\w]/g, "_") === pk31[1]; })[0];
+        if (f31 && String(f31.at || "") > String(end31)) return false; } }
     if (!a) return pidAt(se, "~") === pid;
     return pidAt(se, a) === pid;
   };
@@ -62107,8 +62117,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var T = String(ut || ""), q = String(d || "").replace(/…$/, ""), i = T.indexOf(q.slice(0, 24));
     if (inOW29(OW, i)) return "";
     var se = i >= 0 ? sentences(T).filter(function (x) { return x.indexOf(q.slice(0, 24)) >= 0; })[0] : ""; if (forecastSent29(se || q)) return "";
-    /* دورِ ۳۱ (file، B25·D24 — aB3 «… سال قبلش ۲۵ میلیون، پس سالی حدود ۳۰ میلیون»): بندِ استنتاجِ خودش («پس/یعنی …») داده نیست — حسابِ خودِ اوست (بی اثر بر مرحله) */
-    if (/^(?:پس|یعنی|بنابراین|در\s*نتیجه)\s/.test(q)) return "calc";
+    /* دورِ ۳۱ (file): بندِ استنتاجِ «پس …» ِ مسیرِ گزارشِ مدل همان «داده» می‌ماند — بردنش به «حساب» در بازپخشِ B nB1 t8 سطرِ ✓ ِ «۵ تا ۶۰ تا میشه ۳۰۰ سانت» را
+       از 📜 انداخت (اثرِ جانبی، C206) ⇒ برگشت؛ «نسنجیده»، باز در گزارشِ file (B25·D24 نیمهٔ استنتاج). */
     var ck = []; try { ck = ST.arithChk(q, i >= 0 ? T : q) || []; } catch (e) { ck = []; } return ck.length ? "calc" : "d";
   }
   ST.dataKind29 = dataKind29;
@@ -63487,6 +63497,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        قابِ دیگری که همان واژه‌ها را در دلِ تشبیه گرفته («… مثلِ همون مسئلهٔ قفسه‌ها») هم کنار می‌رود. داوری‌اش در named26FromList (like). */
     var LK = [], reL = /(?:^|[\s،؛(])(?:مثلِ?|مثل|شبیهِ?|عینِ?|مانندِ?|همانندِ?|نظیرِ?)\s+(?:(?:همون|همان|اون|آن)\s+)?(مسئله(?:ٔ|ی|‌ی)?\s*)?([^\n،,.!؟?؛:]{2,50})/g;
     while ((m = reL.exec(T))) LK.push({ tail: tailOf(m[2]), prob: !!m[1], like: true, at: m.index, end: m.index + m[0].length });
+    /* دورِ ۳۱ (file، C31-1 C s24 p2 «این مسئله‌ی کاشی‌کاری دقیقاً همون مسئله‌ی پله‌هاست! …»): «X همون مسئلهٔ Y ـه/ست/است» گزاره است (این همانیِ دو مسئله)، نه نام‌بردنِ
+       موضوعِ پیام — نهادِ جمله («این مسئله‌ی کاشی‌کاری») موضوع است. پیش‌تر قابِ «همون مسئلهٔ پله‌ها» نوبت را به مسئلهٔ بستهٔ پله‌ها می‌بست (عددهای «a_1 = 1 …» برابری را
+       به نفعِ آن شکستند، byN30) و مربی از پرسیدنِ فهمِ کاشی‌کاری منع شد. حالا همان داوریِ تشبیه (C31 ِ دورِ ۲۶): نوبت جابه‌جا نمی‌شود؛ دادهٔ بی‌صاحب ⇒ «کدام؟».
+       هم‌شکل‌های منفی: «برگردیم به همون مسئله‌ی پله‌ها» (قابِ برگشت) و «همون مسئله‌ی پله‌ها رو حل کردم» (بی ربط/فعلِ بودن) همان نام‌بردن‌اند. */
+    var reC31 = /(?:^|[\s،؛(])((?:دقیقاً|دقیقا|درست|عیناً|عینا)\s+)?(?:همون|همان)\s+(مسئله(?:ٔ|ی|‌ی)?\s*)([^\s،,.!؟?؛:]{2,30}?(?:\s+[^\s،,.!؟?؛:]{2,30}?)?)(?:‌?ست|‌?است|\s+است|\s+هست|ه)(?=$|[\s.!؟?،,؛:])/g;
+    while ((m = reC31.exec(T))) { var pre31 = T.slice(0, m.index + 1).split(/[.!؟?\n]/).pop(); if (!/(?:^|\s)(?:این|همین)(?:\s|‌|$)/.test(pre31) || /برگرد/.test(pre31)) continue; LK.push({ tail: tailOf(m[3]), prob: true, like: true, at: m.index, end: m.index + m[0].length, cop31: true }); }
     if (LK.length) out = out.filter(function (f) { var q = T.indexOf(String(f.tail || "").slice(0, 12)); return !(q >= 0 && LK.some(function (l) { return q >= l.at && q <= l.end; })); }).concat(LK);
     /* دورِ ۲۷ (story R6، C30؛ C27-18 pwC2 «مهره‌ها رو حساب کردم: …»، B27·D15 oB1 «نتیجه‌ی آزمون شام: …»): نامِ کوتاهِ مسئله در سرِ پیام — بندِ پیش از «:» یا «X رو/را» ِ آغازِ پیام —
        فقط با واژه‌ای که یکتا مالِ یک مسئلهٔ دیگرِ همین گفت‌وگوست (داوری در run26: subj). پیش‌تر بی قابِ «برگردیم/مسئلهٔ …» نوبت سرِ مسئلهٔ پیشین می‌ماند و نتیجه زیرِ آن می‌نشست. */
@@ -63557,6 +63573,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     }
   }
   ST.named26 = named26;
+  ST.frames26 = frames26;   // دورِ ۳۱ (file): برای آزمونِ قاب‌های نام‌بردن (C31-1)
   function focusTo26(s, c, why) {
     var C = s.coach = s.coach || {}, b = null; try { b = AS.boundLive ? AS.boundLive(s) : null; } catch (e) { }
     var cur = focus26(s); snap26(s);
@@ -64068,7 +64085,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   function bareQty31(c) { if (!/[0-9۰-۹]/.test(String(c || ""))) return false; var t = nz(c).replace(/[0-9]+(?:\.[0-9]+)?/g, " ").replace(/[%٪]/g, " "); t = (" " + t + " ").replace(UNITW31, " ").replace(UNITW31, " "); return !toks(t).length; }
   var CONF31 = /(?:^|\s)(?:هم\s+)?(?:درسته|درست\s*است|درست\s*هست|صحیحه|صحیح\s*است|همینه|همین\s*است)\s*[.!]*\s*$/;
   var OUTC31 = /[:：]\s*(?:شد|نشد|درست\s*درومد|غلط\s*درومد|درست\s*بود|غلط\s*بود)\s*[.!]*\s*$|[0-9۰-۹]+\s*(?:درصدی|٪ی)(?![آ-ی])/;
-  function dayOnly31(c) { var N = numsOf(c); return N.length === 1 && MONTH31.test(nz(c)) && +N[0] >= 1 && +N[0] <= 31; }
+  var DAYM31 = /(?:^|\s)([0-9]{1,2})\s*(?:ام|اُم|م)?\s+(?:فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)(?:ماه|ِ|ه)?(?=$|\s)/;
+  function dayOnly31(c) { var N = numsOf(c), m = DAYM31.exec(nz(c)); return N.length === 1 && !!m && m[1] === N[0] && +N[0] >= 1 && +N[0] <= 31; }   // روزِ ماه کنارِ نامِ ماه («۱۵ دی») — نه «آزمونِ مهر میانگین ۱۲ بود»
   function asked31(s, um) { var M = (s && s.msgs) || [], i = M.indexOf(um); if (i < 0) return false;
     for (var j = i - 1; j >= 0; j--) { var m = M[j]; if (isUser(m)) break; if (m && (m.role === "sys" || m.role === "ai" || m.role === "assistant") && /[؟?]/.test(String(m.text || ""))) return true; } return false; }
   ST.ansClause31 = function (s, um, c) { if (!asked31(s, um)) return false; var t = String(c || ""); return CONF31.test(t) || bareQty31(t) || OUTC31.test(t) || dayOnly31(t); };
