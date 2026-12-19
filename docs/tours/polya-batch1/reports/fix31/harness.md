@@ -3,7 +3,13 @@
 Branch: `worktree-agent-a819e533adbd34883` (BASE31 04e8378e merged first). Tests and fixtures only — **no page source changed** (`src/` untouched; dist is BASE31's).
 
 ## Commits
-⟪COMMITS⟫
+- `febc6172` test(lla): C218 one boot module guards the store for every browser page test
+- `280e6039` test(lla): C206 frozen fixtures of all 112 round-31 runs + whole-tour replay/dump/diff
+- `ab88bc7f` test(lla): C218 guard a new page of a used context (snapshot before close / from a sibling)
+- `5b2bfa4f` test(lla): C206 replay reproduces 8130/8281 round-31 turns on BASE31; NONREPRO lists the rest by name
+- `6b966396` docs(lla): round-31 harness — WORKLOG 180, PROGRESS 177, handbook §10/§12, AUDIT_LOG, handoff note, experiences
+- `df1cfe8a` docs(lla): round-31 harness — serial proof in WORKLOG 180 (216/216, verdicts equal the three pool runs)
+- (this report) docs(tour): round-31 harness hand-back
 
 ## C218 — one boot module for every browser page test
 - **Root cause (harness, not page):** the store guard (snapshot in `window.name`, init-script restore, validation, retry) lived only in the replay library (`tour1_replay_guard.js`). Every other page test reloaded unguarded. `LLA_GUARD_LOG` shows the class is common: even **serial** runs restore stores (`test_tour1_r19c_sched.js` 10 of 81 navigations, `test_tour1_r30_story_replay.js` 15 of 69).
@@ -18,9 +24,9 @@ Branch: `worktree-agent-a819e533adbd34883` (BASE31 04e8378e merged first). Tests
 | pool 1 | 216 passed | 1698 | 173 | 0 | 0 |
 | pool 2 | 216 passed | 1698 | 190 | 0 | 0 |
 | pool 3 | 216 passed | 1698 | 172 | 0 | 0 |
-| serial (`LLA_BROWSER_JOBS=1`) | ⟪SERIAL⟫ |
+| serial (`LLA_BROWSER_JOBS=1`, 3 h 25 min) | 216 passed | 1698 | 139 | 0 | 0 |
 
-  Verdicts of pools 1–3 are identical test by test (216/216) ⟪SERIALCMP⟫. Pools 1–3 ran while the C206 replays also loaded the machine (heavier than a normal gate); the serial run overlapped pool 3.
+  Verdicts of pools 1–3 are identical test by test (216/216) and identical to the serial run (216/216 same verdicts): zero changed verdicts, zero unrecovered losses. Pools 1–3 ran while the C206 replays also loaded the machine (heavier than a normal gate); the serial run overlapped pool 3.
 
 ## C206 — frozen fixtures, whole-tour replay, reproduction
 - `apps/learning-architecture/tests/fixtures/r31_tour/`: all **112** runs (A 21, B 34, C 21, D 36; **8281** turns), 13 MB; r28 fixture format + `flavour`, `st`/`rt`/`ot` (step and reply times), `pids`/`rids` (creation order), `terr` (scratch territory builds: A rebuilt from `mkpage.py`, B extracted from the runner's own `page_*.html`, C from `mkbuild*.py`, D from `mkbuild.py` + `mkoD1.py`), plus `<run>.ref.json.gz` = the page output of the runner's own run per turn. Packed by `tests/r31_pack.js` (read-only on T). No e-mail address (grep in the packer + `test_tour1_r31_fixtures.js`), no symlink, only what replay reads.
@@ -67,7 +73,7 @@ None assigned to harness (FIX31: «C218, C206 are its whole concern»).
 
 ## Progress columns
 - families closed: — (harness owns none); tail ids closed/assigned: 0/0; (c) scenarios: 0/0;
-- corpus/oracle: n/a; side effects: none in the page (tests only). The migration changed no test verdict (pools 1–3 = 216/216 each⟪SERIALSHORT⟫).
+- corpus/oracle: n/a; side effects: none in the page (tests only). The migration changed no test verdict (pools 1–3 = 216/216 each and serial = 216/216).
 
 ## Not done
 - B_oB1 turn 7 root not identified (47 turns excluded by name); B_tB1z 23 turns tied to unrecorded harness restarts.
