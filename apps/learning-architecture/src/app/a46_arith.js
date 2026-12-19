@@ -1261,9 +1261,24 @@
   var OFW29 = [[/^(?:نصفش|نصفِ?\s*(?:اون|این)|نیمش)$/, 1, 2, "نصفِ"], [/^(?:ثلثش|یه\s*سومش|یک\s*سومش)$/, 1, 3, "یک‌سومِ"], [/^(?:ربعش|یه\s*چهارمش|یک\s*چهارمش)$/, 1, 4, "یک‌چهارمِ"],
     [/^(?:دو\s*برابرش|دوبرابرش)$/, 2, 1, "دو برابرِ"], [/^(?:سه\s*برابرش|سه‌برابرش)$/, 3, 1, "سه برابرِ"]];
   var OFRE29 = /(نصفش|نصفِ?\s*(?:اون|این)|نیمش|ثلثش|یه\s*سومش|یک\s*سومش|ربعش|یه\s*چهارمش|یک\s*چهارمش|دو\s*برابرش|دوبرابرش|سه\s*برابرش|سه‌برابرش)\s*(?:هم\s*)?(?:میشه|می[‌\s]?شه|می[‌\s]?شود|میشود|＝|=)\s*(\d)/g;
+  /* دورِ ۳۱ (B30·D10، F2-029؛ C189/C157): «سالن هم گفتن نصفش رو الان بدین، میشه ۱ میلیون و ۳۰۰» — «نصفش (رو) … ، میشه N» هم همان بند است؛
+     مرجعِ «نصفش» نخست همان جمله (C189)، وگرنه نامی از همان جمله که در صورتِ ثبت‌شدهٔ مسئلهٔ کانون کنارِ یک مبلغ آمده («سالن ۲ میلیون و ۴۰۰ ـه»، C157) — فقط یکی؛ وگرنه «نسنجیده» (هرگز بی‌صدا) */
+  var OFRE31 = /(نصفش|نصفِ?\s*(?:اون|این)|نیمش|ثلثش|یه\s*سومش|یک\s*سومش|ربعش|یه\s*چهارمش|یک\s*چهارمش|دو\s*برابرش|دوبرابرش|سه\s*برابرش|سه‌برابرش)\s+(?:رو|را)\s+(?:[^\s\d،,.؛:!?؟＝=]+\s+){0,3}?[^\s\d،,.؛:!?؟＝=]*\s*[،,]?\s*(?:＝|=)\s*(\d)/g;
+  var NOUNX31 = /^(?:هم|گفتن|گفت|گفتند|گفته|که|و|رو|را|اون|این|یه|یک|الان|پس|بعد|حالا|برای|از|به|با|تو|من|ما|اونا|همه|فقط|دیگه)$/;
+  function stmtAnte31(t, s0, a) {
+    var st = ""; try { st = focusStmt30(); } catch (e) { st = ""; } if (!st || !st.trim()) return null; var tt = normM(st).t; if (t.indexOf(tt) >= 0) return null;
+    var W = t.slice(s0, a).split(/[\s،,]+/).map(function (w) { return w.replace(/[ِٔ]+$/, ""); }).filter(function (w) { return w && /^[آ-ی‌]{2,}$/.test(w) && !NOUNX31.test(w); });
+    if (!W.length) return null; var TS = tokens(tt), hits = [];
+    W.forEach(function (w) { for (var k = 0; k + 1 < TS.length; k++) { var x = TS[k]; if (x.k !== "w" || x.t.replace(/[ِٔ]+$/, "") !== w) continue;
+      var nx = TS[k + 1] && TS[k + 1].k === "n" ? TS[k + 1] : TS[k + 2] && TS[k + 1].k === "w" && /^(?:هم|که)$/.test(TS[k + 1].t) && TS[k + 2].k === "n" ? TS[k + 2] : null;
+      if (nx && !nx.pct && !nx.cst && (nx.mag || nx.cm)) hits.push({ w: w, tk: nx, txt: pretty(tt.slice(x.a, nx.b)) }); } });
+    return hits.length === 1 ? hits[0] : hits.length ? { many: true } : null;
+  }
   function ofPrev29(t, all, out, U) {
     var m, T = null; OFRE29.lastIndex = 0;
-    while ((m = OFRE29.exec(t))) {
+    var M31 = []; OFRE31.lastIndex = 0; while ((m = OFRE31.exec(t))) M31.push(m); OFRE31.lastIndex = 0;
+    var mx31 = 0, nxt = function () { var r = OFRE29.exec(t); if (r) return r; while (mx31 < M31.length) { var q = M31[mx31++]; if (!(all.concat(U).some(function (c) { return c.pos <= q.index && q.index < c.pe; }))) { q.o31 = true; return q; } } return null; };
+    while ((m = nxt())) {
       var w = m[1].replace(/\s+/g, " "), f = null; OFW29.forEach(function (x) { if (!f && x[0].test(w)) f = x; }); if (!f) continue;
       var pn = m.index + m[0].length - 1; if (all.some(function (c) { return c.pos <= pn && pn < c.pe; })) continue;
       T = T || tokens(t); var tk = T.filter(function (x) { return x.k === "n" && x.a === pn; })[0]; if (!tk || tk.pct) continue;
@@ -1271,7 +1286,8 @@
       var E = null; all.forEach(function (c) { if (c.pe <= m.index && c.pos >= s0 && !/\d/.test(t.slice(c.pe, m.index)) && (!E || c.pe > E.pe)) E = c; });
       /* دورِ ۳۰ (C189، F2-005): «۸۴ متر پارچه، نصفش میشه ۴۲» — مقدارِ تنهای همان جمله (بیرون از هر حساب) هم مرجعِ «نصفش» است؛ دو مقدار یا بیشتر ⇒ نسنجیده (هرگز انتخاب) */
       if (!E && !all.some(function (c) { return c.pe <= m.index && c.pos >= s0; })) { var Q9 = T.filter(function (x) { return x.k === "n" && x.a >= s0 && x.b <= m.index && !x.pct && !x.cst; });
-        if (Q9.length === 1) E = { ok: true, v29: iv(Q9[0].v), said: Q9[0].raw, saidT: pretty(t.slice(Q9[0].a, Q9[0].b)), kind: "qty30" }; }
+        if (Q9.length === 1) E = { ok: true, v29: iv(Q9[0].v), said: Q9[0].raw, saidT: pretty(t.slice(Q9[0].a, Q9[0].b)), kind: "qty30" };
+        if (!E && !Q9.length && m.o31) { var An = stmtAnte31(t, s0, m.index); if (An && !An.many) { var av = An.tk.alt || An.tk.v; E = { ok: true, v29: iv(av), said: An.tk.raw, saidT: "«" + An.txt + "» ِ صورتِ ثبت‌شده", kind: "qty31" }; } } }
       if (!E || !E.ok || E.ask || !E.v29 || !pt(E.v29) || E.kind === "remc") { U.push({ text: pretty(t.slice(m.index, tk.b)), why: "حسابی که «" + w + "» به آن برمی‌گردد " + (E ? "خودش روشن نیست" : "در همین جمله نیست"), pos: m.index, pe: tk.b, cut: m.index }); continue; }
       var tg = mul(E.v29.lo, F(B(f[1]), B(f[2]))), rd = [tk.alt, tk.v].filter(Boolean), hit = rd.filter(function (v) { return cmp(v, tg) === 0; })[0];
       if (!hit && tg.d !== ONE) { var tl = tolSaid(tk, false); hit = rd.filter(function (v) { return near(iv(tg), v, tl, false); })[0]; }
@@ -1290,9 +1306,21 @@
       U.push({ text: pretty(x), why: "میانِ حساب و نتیجه واژه آمده", pos: a + (x.length - x.replace(/^\s+/, "").length), pe: b, cut: a + cm.index + cm[0].length - cm[1].length }); }
   }
   /* ---------- درگاه ---------- */
+  /* دورِ ۳۱ (U26، B aB3 p13): «اگه ۲۰ درصدِ ۳۰۰ میلیون رو بذارم طلا، میشه ۶۰ میلیون» — «رو + فعلِ اول‌شخصِ خودش (+ نام)» میانِ حساب و «میشه N» حساب را مفعولِ همان
+     فعل می‌کند: «میشه N» نتیجهٔ همان حساب است. فقط برای خوانندهٔ زنجیره، با فاصلهٔ هم‌طول (جای‌ها دست نمی‌خورند)؛ فعلِ کسِ دیگر یا بی فعل ⇒ مثلِ پیش «نسنجیده» (claimU30) */
+  var GAP31 = /(\s+(?:رو|را)\s+((?:[آ-ی‌]+\s*){1,4})[،,]\s*)(?=＝\s*\d)/g;
+  function gap31(t) {
+    return t.replace(GAP31, function (m, g, w, off) {
+      var W = w.trim().split(/\s+/); if (!W.some(function (x) { return /^(?:ب|بی|می‌?|نمی‌?|ن)?[آ-ی‌]{1,8}(?:م|یم)$/.test(x) && !/^(?:هم|کم|رقم|قسم)$/.test(x); })) return m;
+      var b0 = off; while (b0 > 0 && !/[،,.!?؟\n؛]/.test(t[b0 - 1]) || (b0 > 0 && t[b0 - 1] === "." && /\d/.test(t[b0 - 2] || "") && /\d/.test(t[b0] || ""))) b0--;
+      if (!/\d\s*%?\s*[*\/]\s*\d/.test(t.slice(b0, off))) return m; return m.replace(/[^\n]/g, " "); })
+    /* دورِ ۳۱ (D31-30، arD1 p8): «۱۲ × ۳۰ همون ۳۵۰ میشه و ۵۰۰ − ۳۵۰ هم ۱۶۰» — «A همون B میشه» همان «A = B» است و «و C هم D» ِ پس از آن (حذفِ فعل) همان «C = D» */
+      .replace(/(\d\s+)(همون|همان)(\s+\d+(?:\.\d+)?\s*)＝((?:\s+و\s+[^،,.؛!?؟\n＝=]*?\d\s+)(هم)(?=\s+\d))?/g, function (m, a, h, b, tail, hm) {
+        return a + "＝" + new Array(h.length).join(" ") + b + " " + (tail ? tail.slice(0, tail.length - 2) + "＝ " : ""); });
+  }
   function run(t, reg, note, CU) {
     var out = [], un = [], U = [];
-    try { chains(t, reg, out, note, CU, U); } catch (e) { console.warn(e); }
+    try { chains(gap31(t), reg, out, note, CU, U); } catch (e) { console.warn(e); }
     try { units(t.replace(/＝/g, "="), un, note); } catch (e2) { console.warn(e2); }
     try { if (ST.arithRem29On) remains29(t, out.concat(un), out, U); else remains30(t, out.concat(un), out, U); } catch (e4) { console.warn(e4); }   // دورِ ۳۰: remains29 قرنطینه
     try { ofPrev29(t, out.concat(un), out, U); } catch (e5) { console.warn(e5); }
@@ -1318,6 +1346,15 @@
     } catch (e) { o = {}; }
     return o;
   }
+  /* دورِ ۳۱ (A31-36، aA1 p10): متنِ سطرِ «نسنجیده» واژهٔ خودِ او را دارد — «＝» ِ درونی از «شد/می‌شود/…» هم می‌آید و pretty همه را «میشه» می‌نوشت
+     («۶ تا میشه یکی هم موند» برای «۶ تا شد یکی هم موند»). فقط وقتی شمارِ «میشه» ِ متن با شمارِ فعل‌های همان تکه در نوشتهٔ خودش برابر است جای‌گزین می‌شود */
+  var VB31 = /(?:^|[\s،,.؛:])(میشه|می[‌\s]?شه|می[‌\s]?شود|میشود|می[‌\s]?شد|میشد|شد)(?=$|[\s،,.؛:!؟?]|[0-9۰-۹])/g;
+  function verbs31(list, orig) {
+    var fix = function (c, f) { var x = c[f]; if (!x || String(x).indexOf("میشه") < 0 || c.pos == null || c.pe == null) return; var sl = orig.slice(c.pos, c.pe), V = [], m; VB31.lastIndex = 0; while ((m = VB31.exec(sl))) V.push(m[1]);
+      var n = String(x).split("میشه").length - 1; if (!V.length || V.length !== n || V.every(function (v) { return v === "میشه"; })) return; var k = 0; c[f] = String(x).replace(/میشه/g, function () { return V[k++]; }); };
+    try { (list || []).forEach(function (c) { if (c.kind === "remc") fix(c, "saidT"); }); ((list && list.unread) || []).forEach(function (u) { fix(u, "text"); }); } catch (e) { }
+    return list;
+  }
   var SRC31 = null;   // دورِ ۳۱ (B31·D23): مقدارِ دقیقِ پیش از گرد کردنِ عددی که خودش گرد کرد (از حسابِ درستِ خودش در همین پیام) — فقط در یک arithChk
   function arithChk(q, ctx) {
     var reg = prevReg(q, ctx), note = function (raw, v) { reg[raw] = reg[raw] ? hull(reg[raw], v) : v; }, src0 = SRC31; SRC31 = {};
@@ -1331,8 +1368,8 @@
     var CU = {}; quants(t0).forEach(function (x) { if (x.mag) return; var o = CU[x.raw]; CU[x.raw] = o === undefined || (o && o.dim === x.u.dim && cmp(o.f, x.u.f) === 0) ? x.u : null; });
     /* نقلِ یک گام درونِ پیامش: همان پیام سنجیده می‌شود و فقط حساب‌هایی که در همین نقل تمام می‌شوند برمی‌گردند — جمعِ پیاپی («با ۱/۲۰ میشه ۴/۵») عددِ پیشینش را از پیام می‌گیرد */
     var tq = norm(q).trim(), at = ctx && tq ? t0.indexOf(tq) : -1;
-    if (at >= 0 && ctx) { var all = run(t0, reg, null, CU), In = function (c) { return c.pe > at && c.pe <= at + tq.length && (c.kind === "run" || c.pos >= at); }, part = all.filter(In); part.unread = (all.unread || []).filter(In); return backPos(N0.m, part); }
-    var Nq = ctx ? normM(q) : N0; return backPos(Nq.m, run(Nq.t, reg, null, CU));
+    if (at >= 0 && ctx) { var all = run(t0, reg, null, CU), In = function (c) { return c.pe > at && c.pe <= at + tq.length && (c.kind === "run" || c.pos >= at); }, part = all.filter(In); part.unread = (all.unread || []).filter(In); return verbs31(backPos(N0.m, part), String(ctx)); }
+    var Nq = ctx ? normM(q) : N0; return verbs31(backPos(Nq.m, run(Nq.t, reg, null, CU)), ctx ? String(q) : String(q));
   }
   ST.arithChk = arithChk;
   /* عددهای نتیجه برای ردگیریِ وابستگیِ گام‌ها (نه تبدیل، نه سمتِ راستِ عبارتی) */
@@ -1586,14 +1623,34 @@
         " — صفحه هیچ‌کدام را ثبت نکرد؛ در همان یک پرسشِ این پاسخ بپرس «کدام؟» (کدام را " + (yes ? "گرد کرده/این‌طور حساب کرده" : "گرد نکرده") + ")");
       C.arithAn = { key: key, out: out }; return out;
     }
-    pick.forEach(function (a) {
-      a.re = { at: at, to: yes ? "ok" : "wrong", apx: yes, her: clip(mt, 160) };
-      var ln = "«" + fa(a.expr) + (yes && a.kind !== "andmul" ? " ≈ " : " = ") + fa(a.saidT || a.said) + "»";
-      if (yes) { out.yes.push(a); out.lines.push("✓ " + (a.kind === "reading" ? "به گفتهٔ خودش همین‌طور حساب کرده بود: " : a.kind === "andmul" ? "به گفتهٔ خودش ضرب کرده بود («و» = ضرب): " : "به گفتهٔ خودش گرد کرده بود: ") + ln + " — صفحه آن را " + (a.kind === "reading" ? "با همان خوانش" : a.kind === "andmul" ? "با خوانشِ ضرب" : "تقریبی") + " و درست ثبت کرد؛ دوباره نپرس"); }
-      else { out.no.push(a); out.lines.push("✗ به گفتهٔ خودش " + (a.kind === "reading" ? "این‌طور حساب نکرده بود" : a.kind === "andmul" ? "ضرب نکرده بود (جمع)" : "گرد نکرده بود") + ": " + ln + " نمی‌خواند (عددِ درست را لو نده؛ بگذار خودش همین تکه را دوباره حساب کند)");
-        C.arithBad = (C.arithBad || []).concat([{ seq: a.seq, text: a.text, expr: a.expr, said: a.said, saidT: a.saidT, ask: true, at: sq }]).slice(-12); }
-    });
+    pick.forEach(function (a) { ST.arithAskApply(s, a, yes ? "yes" : "no", mt, { out: out, at: at }); });
     C.arithAn = { key: key, out: out };
+    return out;
+  };
+  /* ---------- دورِ ۳۱ (C208؛ برای داورِ پرسش‌های بازِ صفحه — fixer «answer»): پرسش‌گرِ گرد کردن/خوانش، تمیز و جدا ----------
+     ST.arithAskPending(s) ⇒ پرسش‌های بازِ حسابِ خودِ او: [{ id, seq, kind: "round"|"reading"|"andmul"|"m2", expr, said, saidT, ch13?, obj: "line", t: متنِ پیام }] (کارِ دیگری و جواب‌گرفته‌ها نه)
+     ST.arithAskApply(s, rec, "yes"|"no", msg, opt) ⇒ همان کارِ ST.arithAnswer برای یک پرسش: rec.re، سطرِ مربی (opt.out.lines)، ✗ ِ روی میز برای «نه»
+       (opt.noX: true ⇒ C208 (f): «گرد نکردم» به‌تنهایی ✗ نمی‌سازد — سطر «؟» می‌ماند با مقدارِ دقیق)، و یک رویدادِ 📜 (D31-29: «؟» ِ 📜 بی‌جواب نمی‌ماند).
+     «m2» با ST.arithM2Pick(msg، rec) خوانده می‌شود، نه با «آره/نه». */
+  ST.arithAskPending = function (s) {
+    var C = (s && s.coach) || {};
+    return (C.arithAsk || []).filter(function (a) { return a && !a.re && !a.other && !a.fr1; }).map(function (a) { return { id: "ar:" + a.seq + ":" + keyOf(a.expr) + "=" + keyOf(a.saidT || a.said), seq: a.seq, kind: a.kind, expr: a.expr, said: a.said, saidT: a.saidT, ch13: a.ch13, obj: "line", t: a.text, rec: a }; });
+  };
+  ST.arithAskApply = function (s, a, ans, msg, opt) {
+    opt = opt || {}; if (a && a.rec) a = a.rec; if (!s || !a || a.re) return null;
+    var C = s.coach = s.coach || {}, mt = String(msg || ""), yes = ans === "yes", at = opt.at || nowIso(), sq = s.seq || 0, out = opt.out || { yes: [], no: [], lines: [], which: [] };
+    a.re = { at: at, to: yes ? "ok" : opt.noX ? "exact" : "wrong", apx: yes, her: clip(mt, 160) };
+    var ln = "«" + fa(a.expr) + (yes && a.kind !== "andmul" ? " ≈ " : " = ") + fa(a.saidT || a.said) + "»", evL = "";
+    if (yes) { out.yes.push(a); out.lines.push("✓ " + (a.kind === "reading" ? "به گفتهٔ خودش همین‌طور حساب کرده بود: " : a.kind === "andmul" ? "به گفتهٔ خودش ضرب کرده بود («و» = ضرب): " : "به گفتهٔ خودش گرد کرده بود: ") + ln + " — صفحه آن را " + (a.kind === "reading" ? "با همان خوانش" : a.kind === "andmul" ? "با خوانشِ ضرب" : "تقریبی") + " و درست ثبت کرد؛ دوباره نپرس");
+      evL = ln + " — " + (a.kind === "reading" ? "به گفتهٔ خودت همین‌طور حساب کرده بودی" : a.kind === "andmul" ? "به گفتهٔ خودت ضرب کرده بودی" : "به گفتهٔ خودت گرد کرده بودی") + " ⇒ ✓"; }
+    else if (opt.noX) { out.no.push(a); out.lines.push("؟ به گفتهٔ خودش " + (a.kind === "reading" ? "این‌طور حساب نکرده بود" : a.kind === "andmul" ? "ضرب نکرده بود (جمع)" : "گرد نکرده بود") + ": " + ln + " — جوابِ او به‌تنهایی ✗ نمی‌سازد (C208)؛ حکمِ صفحه همان «؟» با مقدارِ دقیق است؛ دوباره نپرس");
+      evL = ln + " — به گفتهٔ خودت " + (a.kind === "andmul" ? "ضرب نکرده بودی" : "گرد نکرده بودی") + " ⇒ همان «؟» با مقدارِ دقیق"; }
+    else { out.no.push(a); out.lines.push("✗ به گفتهٔ خودش " + (a.kind === "reading" ? "این‌طور حساب نکرده بود" : a.kind === "andmul" ? "ضرب نکرده بود (جمع)" : "گرد نکرده بود") + ": " + ln + " نمی‌خواند (عددِ درست را لو نده؛ بگذار خودش همین تکه را دوباره حساب کند)");
+      C.arithBad = (C.arithBad || []).concat([{ seq: a.seq, text: a.text, expr: a.expr, said: a.said, saidT: a.saidT, ask: true, at: sq }]).slice(-12);
+      evL = ln + " — به گفتهٔ خودت " + (a.kind === "reading" ? "این‌طور حساب نکرده بودی" : a.kind === "andmul" ? "ضرب نکرده بودی" : "گرد نکرده بودی") + " ⇒ ✗"; }
+    /* 📜 (D31-29، arD1 p14): جوابِ او به «؟» ِ همان سطر در پرونده هم دیده می‌شود */
+    try { var bl = AS && AS.boundLive ? AS.boundLive(s) : null, um = lastUser(s); if (A.EVLOG && A.EVLOG.add && evL) A.EVLOG.add(Object.assign(bl && !bl.done && bl.pid ? { pid: bl.pid } : { sess: s.id }, { id: "ar31_" + String(s.id || "") + "_" + a.seq + "_" + keyOf(a.expr).replace(/[^\w]/g, "_").slice(0, 40), k: (ST.EV_K && ST.EV_K.calc) || "ccalc", at: at,
+      title: "پاسخِ تو به «؟» ِ صفحه", lines: [evL], out: "", src: um ? { sess: s.id, mid: AS.msgId ? AS.msgId(um) : "", text: um.text, at: um.at || "", title: s.title || "" } : null, by: "page" })); } catch (e5) { }
     return out;
   };
   /* دورِ ۲۷ (A27-13، سمتِ مربی): «خودم یه گامش رو رفتم: …»، «حساب کردم: …» — کارِ خودِ اوست، پس سطرهای «می‌خواند» هم به مربی می‌رسند (حتی در آغازِ گفت‌وگوی تازه) */
