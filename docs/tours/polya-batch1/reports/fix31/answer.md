@@ -10,6 +10,8 @@ Branch `worktree-agent-a07c9a47086391ac4` (BASE31 04e8378e + harness f67ae8c9 + 
 - e9e61c66 fix(lla-answer): prior question asked only when the last turn asked it; model fit report through the arbiter; diag provider read-only
 - 9f2a006b fix(lla-answer): «تاریخ» is not another object; verdict question asked = coach line only
 - aa912853 fix(lla-answer): the model's fit report is vetoed only when the reply answers another question or quotes another tool
+- def036a3 docs(lla-answer): whole-tour diff summary, handoff contracts and functions, hand-back report
+- 10f97599 fix(lla-answer): gate fixes from the whole page suite (prior open decision; «ثبتش کن» alone; tie «هیچ‌کدوم»; m2 picks; question-form attempt; C202 park idempotent; R26 #55 per C202)
 - (final) docs + report
 
 ## Root cause (F23) and the fix
@@ -38,19 +40,20 @@ consumers gated at their binding step only (a46 wrapped from a47; a44, a45, a27,
 | A31_2_A_s01 | «آره» to the key date ask: prior steps NOT «تأییدِ تو ✓» at that message; the key plan booked (T37 look-alike) | red (both steps ok) | green |
 
 ## C206 whole-tour diff (all 112 runs, every turn; only `NONREPRO.json` excluded)
-BASE = the harness's BASE31 dump `h31/B1`; NEW = my final dumps (runs touched by the last three fixes re-dumped on the final dist, the rest on 8fc680d4. The later fixes touch only runs with a prior ledger or a fit ask (all re-dumped), the three runs whose reply starts with yes/no and says «تاریخ» (re-dumped), and the diag provider's read-only fix, which removes only an empty pre22 scope — the runs outside the re-dump showed no diff even with it).
-`{"runs":112,"turns":8281,"changed":204,"excluded":199}` — 7 runs:
+BASE = the harness's BASE31 dump `h31/B1`; NEW = my dumps: every run that can reach a changed path (a prior ledger, a fit ask, a diagnostic, a re-check, a rounding/m2 ask, a reply with «ثبتش/بنویسش», a reply starting yes/no with «تاریخ», and every run that differed earlier) re-dumped on the FINAL dist (10f97599, 75 runs); the other 37 on 8fc680d4, which no later change can reach (paths above only).
+`{"runs":112,"turns":8281,"changed":202,"excluded":199}` — 7 runs:
 | run | turns | verdict |
 |---|---|---|
 | C_tC1 | 74–127 | intended (C31-11): no «🛎 ابزارِ لازم آمد … گفتی همان است»; ❓ stays in «امروز» and 🧭 shows «⏸ … منتظرِ برگهٔ #۱۰۲» until her explicit «نه، اون چیزی نیست که می‌خواستم»; the later ⚠️ no longer says «… «رسید» اعلام کرده بودم و نادرست بود» |
-| C_tC1t | 74–97 | intended (C31-11, second run); p15 «اون «کارگاهی» همونیه» no longer books the OTHER tool «خلاقیت» (the «کارگاهی» choice itself is loop's C31-12) |
-| A_oA1 | 8–128 | intended (A31-38): «تا پنج‌شنبه باید جواب بدم» not booked by «ثبتش کن. در یک جمله: …»; it stays a «📅 … درست است؟» row; after its day it leaves «امروز» — that is D31-22/C211 (dates), handed over |
+| C_tC1t | 74–97 | intended (C31-11, second run); p15 «اون «کارگاهی» همونیه» no longer books the OTHER tool «خلاقیت» (choosing «کارگاهی» itself is loop's C31-12) |
+| A_oA1 | 8–128 | intended (A31-38): «تا پنج‌شنبه باید جواب بدم» is not booked by «ثبتش کن. در یک جمله: …»; it stays a «📅 … درست است؟» row; after its day it leaves «امروز» — D31-22/C211 (dates), handed over |
 | B_s19 | 47, 57 | intended (C222): runner probe shows coach key `rechk31self` — «… ۷۴٫۵ بود نه ۷۴. پس ۳٫۵ کیلو کم کردم نه ۴» re-checked itself |
 | A_tA1 | 63 | harness artifact: the runner probe prints the page file path; my frozen dist copy's path is not normalised (no page change) |
-| C_pC2 | 21, 39 | ORDER: two seeded sample cards created in the same millisecond with random ids (`A.uid`) — flipped in two of my three pC2 dumps |
-| D_tD2 | 11–27 | ORDER: two deadlines from one message (same millisecond) in the probe's dossier text — absent in one of my dumps, present in two; «امروز»/dates sets unchanged; the C117 look-alike «زنگ زدم» ⇒ «کدام؟» unchanged |
-Side effects found by the diff DURING the work and fixed before hand-back (each re-dumped): the first date veto silenced the reader's «بی‌جواب ماند» bookkeeping (C tC1 14 turns); «آره درسته. اگه ۶ ردیف…» (A s03, F6-119) and «آره. نمرهٔ آزمون…» (A s05) lost their date booking; a false «کدام؟» in B nB1 p11 and D dp2 (the prior question was not asked that turn); B tB1y «نه، این که تاریخِ ابزارهاست» stopped rejecting; the model's by-meaning rejections (C tC1 p13, D oD1u) were vetoed; D s30 got an empty pre22 scope from a provider. None remains.
-Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — unchanged and the key plan booked (test); T6 «باشه» (A s01, B pwB2) — unchanged turns; D tD2 p27 «زنگ زدم» ⇒ «کدام؟» — unchanged page lines.
+| A_s05 | 213 | ORDER: two 🎯 created in the same millisecond (random ids, `A.uid`) listed in the other order in the runner's probe |
+| D_s31 | 39–47 | ORDER: same class (three 🎯 with one due day); the «امروز» row lists the same three, first two in another order |
+The ORDER class comes and goes between my own dumps of the same code (C pC2 21/39 and D tD2 11–27 showed it in two of my dumps and not in the final one) — not caused by the page change.
+Side effects found DURING the work and fixed before hand-back (each re-dumped or re-tested): (1) the first date veto silenced the reader's «بی‌جواب ماند» bookkeeping (C tC1, 14 turns); (2) «آره درسته. اگه ۶ ردیف…» (A s03, F6-119) and «آره. نمرهٔ آزمون…» (A s05) lost their date booking; (3) a false «کدام؟» in B nB1 p11 and D dp2; (4) B tB1y «نه، این که تاریخِ ابزارهاست» stopped rejecting; (5) the model's by-meaning rejections (C tC1 p13, D oD1u) were vetoed; (6) D s30 got an empty pre22 scope from a provider; (7) the whole page suite caught 8 old tests red: R24 #161 «آره درسته» (prior question), R26 classify (filler word «یس» broke the register vocabulary guard), R26 #55 (C202 park — assertion replaced per C202/C222 with a comment), R26 #197 «هیچ‌کدوم» to a tie, R27 #102 and R28 D28-16 «ثبتش کن» alone, R28 C106 «همون اولی»/«هزار», R30 surface C186 «یعنی …؟» (an attempt, not a stuck report). All fixed at the root. None remains.
+Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — unchanged, key plan booked (test); T6 «باشه» (A s01, B pwB2) — unchanged turns; D tD2 p27 «زنگ زدم» ⇒ «کدام؟» — unchanged page lines.
 
 ## Per-item status
 | id | status | proof |
@@ -80,7 +83,7 @@ Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — 
 - families closed: F23 (answer binding) for its S1s (B31·D24, C31-11) in every run that showed them (pwB1; tC1, tC1t);
 - tail ids closed / assigned: 6 closed (A31-2, A31-38, A31-40, C31-9, + S1s B31·D24, C31-11) / 14 assigned; 3 handed (A31-35, A31-23, A31-30), 5 open with forecast;
 - (c) scenarios: 0 / 0; corpus/oracle: n/a for answer;
-- side effects found and fixed: 6 (all before hand-back); remaining: 0.
+- side effects found and fixed: 7 groups (6 by the whole-tour diff, 8 old tests by the whole page suite), all before hand-back; remaining: 0.
 
 ## Not done
 - Forecast settle reader not migrated (C31-38, C31-41, A31-10, D31-28, B31·D46) — recipe in the handoff note.
