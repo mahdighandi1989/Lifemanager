@@ -65116,7 +65116,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        • بی سهم: «M (تا) … رو بین/میانِ N (تا) … پخش/تقسیم/قسمت» ⇒ {M, N}
      جز این ⇒ null (خوانندهٔ پیشین). خوانشی که پخش است ولی عددهایش صحیحِ بی‌مقیاس نیست ⇒ {none} (هرگز «M − N») */
   var SHARE31 = /(?:^|[\s،,:؛(])(?:هر\s*(?:کدوم|کدام|کدومشون|کدامشان|کدوم‌شون|کس|کی|نفر|یک|یکی|[^\s\d،,.؛:!?؟]+)|نفری|به\s*هر\s*(?:کدوم|کدام|نفر))\s*(?:هم\s*)?(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی]))?/g;
-  var DIST31 = /(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی])\s*)?(?:[^\s\d،,.؛:!?؟]+\s+){0,3}?(?:رو|را)\s+(?:بین|میان|میون|میانِ|میونِ)\s*(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی])\s*)?(?:[^\s\d،,.؛:!?؟]+\s+){0,3}?(?:پخش|تقسیم|قسمت|بخش)/;
+  var DIST31 = /(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی])\s*)?(?:[^\s\d،,.؛:!?؟]+\s+){0,3}?(?:رو|را)\s+(?:بین|میان|میون|میانِ|میونِ)\s*(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی])\s*)?(?:[^\s\d،,.؛:!?؟]+\s+){0,3}?(?:پخش|تقسیم|بخش)/;
   function dist215(t, T, s0, st, inChk) {
     var seg = t.slice(s0, st.a), tokAt = function (p) { for (var k = 0; k < T.length; k++) if (T[k].k === "n" && T[k].a <= p && p < T[k].b) return k; return -1; };
     var plain = function (k) { var x = k >= 0 ? T[k] : null; return x && !x.pct && !x.cst && !x.mag && !x.cm && x.v.d === ONE && String(x.raw).indexOf(".") < 0 && !inChk(x.a) ? x : null; };
@@ -65345,7 +65345,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var GAP31 = /(\s+(?:رو|را)\s+((?:[آ-ی‌]+\s*){1,4})[،,]\s*)(?=＝\s*\d)/g;
   function gap31(t) {
     return t.replace(GAP31, function (m, g, w, off) {
-      var W = w.trim().split(/\s+/); if (!W.some(function (x) { return /^(?:ب|بی|می‌?|نمی‌?|ن)?[آ-ی‌]{1,8}(?:م|یم)$/.test(x) && !/^(?:هم|کم|رقم|قسم)$/.test(x); })) return m;
+      var W = w.trim().split(/\s+/); if (!W.some(function (x) { return /^(?:ب|بی|می‌?|نمی‌?|ن)?[آ-ی‌]{1,8}(?:م|یم)$/.test(x) && !/^(?:هم|کم|رقم)$/.test(x); })) return m;
       var b0 = off; while (b0 > 0 && !/[،,.!?؟\n؛]/.test(t[b0 - 1]) || (b0 > 0 && t[b0 - 1] === "." && /\d/.test(t[b0 - 2] || "") && /\d/.test(t[b0] || ""))) b0--;
       if (!/\d\s*%?\s*[*\/]\s*\d/.test(t.slice(b0, off))) return m; return m.replace(/[^\n]/g, " "); })
     /* دورِ ۳۱ (D31-30، arD1 p8): «۱۲ × ۳۰ همون ۳۵۰ میشه و ۵۰۰ − ۳۵۰ هم ۱۶۰» — «A همون B میشه» همان «A = B» است و «و C هم D» ِ پس از آن (حذفِ فعل) همان «C = D» */

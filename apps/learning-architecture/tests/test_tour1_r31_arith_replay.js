@@ -1,6 +1,6 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۳۱، سهمِ «arith») — C137 + C206: بازپخشِ صفحه‌ایِ خودِ اجراهای دورِ ۳۱ از fixtureهای یخ‌زده (tests/fixtures/r31_tour) روی ساختِ تازه
 //  و وارسیِ همان چیزی که دونده دید: بلوکِ «# حسابِ صفحه روی همین پیام» در پرامپتِ همان نوبت (آنچه مربی خواند؛ با opt.onAsk ِ tour1_r31_fullreplay) و سطرهای 📜 (دامپِ غنیِ همان نوبت).
-//  D tD3 p31 (S1 D31-8) · A s01 p61/p62 (A31-11، A31-21، A30-9) · B nB3 p2/p19 (B30·D10، C214) · B pwB1 p1 (B31·D23) · C s25 p18 (C216) · D arD1 p8/p14 (D31-30، D31-29)
+//  D tD3 p31 (S1 D31-8) · A s01 p61/p62 (فقط با ONLY=A_s01) (A31-11، A31-21، A30-9) · B nB3 p2/p19 (B30·D10، C214) · B pwB1 p1 (B31·D23) · C s25 p18 (C216) · D arD1 p8/p14 (D31-30، D31-29)
 //  · B aB3 p13 (U26) · A aA1 p10 (A31-36) · D tD1 p25 (C136: «جمع کردنِ موکت» جوابِ «ضرب کردی؟» نیست).
 //  ساعت: همان ساعتِ fixture؛ هیچ تاریخِ تقویمی در انتظارها نیست. LLA_FILE = ساختِ دیگر (قرمزِ نخست روی BASE31)؛ ONLY=D_tD3,A_s01,…
 const { chromium } = require('./lla_boot.js');
@@ -12,7 +12,9 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   const turnOf = (u) => String(u || '').split('# نوبتِ تازه').pop();
   const head = (u) => String(u || '').split('# نوبتِ تازه')[0];
   const blockOf = (u) => { const H = head(u), i = H.indexOf('# حسابِ صفحه روی همین پیام'); return i < 0 ? '' : H.slice(i).split('\n#')[0]; };
-  const run = async (name, fn) => { if (process.env.ONLY && !process.env.ONLY.split(',').includes(name)) return; const calls = []; let R = null;
+  /* دو نیمه برای سقفِ ۹۰۰ ثانیه‌ایِ هر پرونده در استخرِ دروازه: این پرونده نیمهٔ a، test_tour1_r31_arith_replay_b.js نیمهٔ b */
+  const PART_B = ['C_s25', 'B_aB3', 'A_aA1', 'D_tD1'], part = process.env.R31_ARITH_PART || 'a';
+  const run = async (name, fn) => { if (process.env.ONLY ? !process.env.ONLY.split(',').includes(name) : (part === 'b') !== PART_B.includes(name)) return; const calls = []; let R = null;
     try { R = await replayRun(b, name, { onAsk: (pl) => calls.push(String(pl.user || '')) });
       /* 📜: دامپِ غنی دلتایی است — آخرین مقدارِ هر کلید */
       let log = {}; (R.turns || []).forEach(t => { if (t.d && t.d.log) log = t.d.log; });
@@ -29,7 +31,8 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     const P = dz(/۱۳ تا قرقره/);
     chk(P.length && P.every(l => !/۱۳ − ۶»/.test(l)) && P.some(l => /حسابِ صفحه: ✓/.test(l)), 'D_tD3 📜 (S1 D31-8): the line is ✓, never ✗ «۱۳ − ۶» :: ' + J(P));
   });
-  await run('A_s01', async ({ callFor, dz }) => {
+  /* A s01 (۳۸۰ نوبت) از سقفِ ۹۰۰ ثانیه‌ایِ دروازه می‌گذرد: فقط با ONLY=A_s01 (اثباتِ صفحه‌ای در دیفِ C206 ِ کلِ تور، A_s01 t354) */
+  if (process.env.ONLY) await run('A_s01', async ({ callFor, dz }) => {
     const B = blockOf(callFor(/اگه اجاره ۲۱٫۹۶ بشه/));
     chk(/✗ «۶۰ میلیون − ۲۱.۹۶» را «۴۰ میلیون می‌مونه» نوشته — حسابِ صفحه: با «۲۱٫۹۶ هزار» .*؛ با «۲۱٫۹۶ میلیون» ۳۸ میلیون و ۴۰ هزار/.test(B) && !/«۶۰ − ۱۸ − ۱۲» را «۴۰/.test(B), 'A_s01 p61 (A31-11): judged against its own sentence with both readings :: ' + B);
     chk(/— حسابِ «۶۰۰ میلیون کم دارم» را صفحه نسنجیده/.test(B), 'A_s01 p61 (A31-21): «۶۰۰ میلیون کم دارم» «؟ نسنجیده» :: ' + B);
