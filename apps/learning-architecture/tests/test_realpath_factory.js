@@ -1,6 +1,6 @@
 // مسیرِ واقعیِ کاربر در کارخانه ⇒ «داوری قطعی» (ممیزیِ ۲۰۲۶-۱۰-۱۵، یافته‌های B1–B7). همه از کنترل‌های واقعیِ صفحه:
 // پرونده از فرمِ خانه، کاربرگ‌ها با همان select/input ها (رقمِ فارسی تایپ می‌شود)، و «داوری قطعی (خودکار)» — هیچ ویژگی‌ای مستقیم تزریق نمی‌شود.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const W = ms => new Promise(r => setTimeout(r, ms));

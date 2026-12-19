@@ -11,7 +11,7 @@
 //  best    «کدام پرسش کمک کرد؟»: پرسشِ گفت‌وگو جای پرسشِ فهرستی که هرگز پرسیده نشد نمی‌نشیند (s28)
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلیِ «میانگینِ لفظی»، فرم‌های «🔭»)؛ داوری روی پرامپتِ فرستاده‌شده و وضعِ صفحه. خطا ⇒ کدِ خروجِ غیرصفر.
 // LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 936b50d)؛ ONLY=mid,a044 (نامِ بخش‌ها، با ویرگول) برای اجرای بخشی.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

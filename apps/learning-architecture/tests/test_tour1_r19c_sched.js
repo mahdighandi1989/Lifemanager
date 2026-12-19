@@ -2,7 +2,7 @@
 // (page.clock: install ⇒ setSystemTime ⇒ reload) و با ساعتِ آزمایشیِ درون‌صفحه (?dev=1&clock=… / APP.clock.advance).
 // هر بند شمارهٔ موردِ بانکِ مستقلِ VARIANTS_R19c (LT1.sched #0–19، LT8.clock #125–141) را دارد. پروندهٔ تمرینِ واقعی (a41) کارِ سازندهٔ
 // دیگری است؛ این‌جا همان قراردادِ A.SCHED.planSource با رکوردی به شکلِ قرارداد («tprac») آزموده می‌شود.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { until } = require('./page_sync');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');

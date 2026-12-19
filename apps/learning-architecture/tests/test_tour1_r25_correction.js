@@ -3,7 +3,7 @@
 //   (۱) جمله‌های خودِ دونده‌ها (round25{A,B,C,D}: A25-9، C25-4، C25-8، D25-18، D25-19، B25·D10) با متن‌های واقعیِ همان نوبت‌ها و فرم‌های همان سناریوها؛
 //   (۲) بانکِ مستقلِ VARIANTS_R25 (tests/variants/VARIANTS_R25.json؛ LLA_VARIANTS = مسیرِ دیگر) — هر ورودیِ P4 یک بررسی (tour1_r25_correction_bank.js).
 //  هیچ تاریخِ تقویمیِ ثابتی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

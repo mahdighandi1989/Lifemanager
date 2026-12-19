@@ -3,7 +3,7 @@
 //           pC3 «اسم فیثاغورس رو شنیدم ولی بلد نیستم»، dp3 «(۱۴−x)² … اینو هیچ‌وقت درست یاد نگرفتم»، dp2 «تبدیلِ واحد … من اون جلسه نبودم»
 //  bank     همهٔ ورودی‌های P1/P2 در بانکِ مستقلِ tests/variants/VARIANTS_R22.json (رفتارِ محضِ مدل با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=diag,reject,nested,sib,mind,route,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

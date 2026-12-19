@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۹، سهمِ «story» R6) — C101 (a)+(b): بخش‌های U* از جمله‌های خودِ دونده‌ها (قرمز روی BASE29 40b34a51)، و هر ورودیِ R6.filing_story ِ بانکِ مستقل
 //  (tests/variants/VARIANTS_R29.json، با شمارهٔ خودش؛ هیچ ورودی ویرایش نشده؛ «nc» = این‌جا سنجیده نمی‌شود، با دلیل). C138 C149 C125 C124 C172 C173 C97. ONLY=U…|B<n>.
 //  ساعتِ صفحه دست نمی‌خورد و هیچ تاریخِ تقویمی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 

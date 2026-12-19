@@ -4,7 +4,7 @@
 //  corpus   C178: همهٔ ورودی‌های tests/variants/CORPUS_R30_F2.json (ویرایش‌نشده؛ ساختهٔ عاملِ مستقل) — انتظارِ هر ورودی از متنِ «expected» ِ خودش به نشانِ بند برگردانده شده
 //           (CORPUS_EXP پایین)؛ ورودی‌ای که حکمش بیرون از موتورِ حساب است (دفترِ گام، 🎯، تاریخ) یا «expected»: None دارد جدا گزارش می‌شود، هرگز بی‌صدا رد نمی‌شود
 //  clock    هیچ انتظاری به تاریخ بسته نیست. LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE30)؛ ONLY=c180,corpus,…
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

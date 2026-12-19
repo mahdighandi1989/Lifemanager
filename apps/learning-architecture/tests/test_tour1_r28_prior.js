@@ -3,7 +3,7 @@
 //  bank     ورودی‌های R6/prior در بانکِ مستقلِ tests/variants/VARIANTS_R28.json (اگر هست)
 //  هر رفعِ مثبت «شبیهِ منفی» ِ خودش را در همان بخش دارد. روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست.
 //  LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE28)؛ ONLY=<section,...>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

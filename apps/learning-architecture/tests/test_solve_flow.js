@@ -2,7 +2,7 @@
 // ت۱ (کارتِ فهم پیش از گامِ ۱ و در «افزودنِ مسئلهٔ تو»)، ت۱۴ (یافتنی/اثباتی)، ت۱۰ (حدس با اطمینان و آزمونش)، ت۸ (وارسیِ گام‌به‌گام با
 // واژگانِ «راه عقل و برهان» + پروندهٔ کارخانه)، ت۹ (ایستِ پیشرفت، کنارگذاشتن، برگشت در «امروز» و شاهدِ s_later)، ت۲ (بازنگری ⇒ درسِ خودت،
 // کارتِ مرور، بذرِ هم‌ساختارها) و مرورِ فاصله‌دار روی نردبانِ ۱/۳/۷/۲۱/۶۰ — روی dist/learning-architecture.html. خطا ⇒ کدِ خروجِ غیرصفر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

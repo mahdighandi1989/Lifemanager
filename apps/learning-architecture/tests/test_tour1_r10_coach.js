@@ -15,7 +15,7 @@
 //  terr    «ثانیه» (زمان) حوزهٔ a_concept_types («معقولات اولی و ثانیه») را نمی‌آورد (s18)؛ نامِ جایگزینِ کامل هنوز پیوند است
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلی، فرم‌های «🔭»)؛ داوری روی پرامپتِ فرستاده‌شده و وضعِ صفحه. خطا ⇒ کدِ خروجِ غیرصفر.
 // LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 97f1595)؛ ONLY=struct,only (نامِ بخش‌ها، با ویرگول) برای اجرای بخشی؛ DUMP=1 سطرهای شمرده را چاپ می‌کند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

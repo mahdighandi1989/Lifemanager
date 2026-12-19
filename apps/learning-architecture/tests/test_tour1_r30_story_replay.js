@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۳۰، سهمِ «story») — C101 (c) + C137 + C179: بازپخشِ صفحه‌ایِ اجراهای خودِ دونده‌ها (همان گام‌های ctl و همان جواب‌های ضبط‌شدهٔ مدل؛
 //  tests/fixtures/r30_story/<گروه>_<sid>.json ساخته از T/round30X/<sid>). صفحه واقعاً اجرا می‌شود؛ فقط مدل ضبط‌شده است. ساعتِ صفحه همان ساعتِ اجرای دونده است (Playwright clock)؛
 //  هیچ تاریخِ تقویمی در انتظارها نیست. هر بخش یک شناسهٔ خانواده/دم و یک سناریو؛ مقایسهٔ کلِ سناریو با خروجیِ دورِ ۳۰ (C179) در گزارشِ بازگشت است. ONLY=<پیشوند>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r30_story');

@@ -11,7 +11,7 @@
 //  n6      N6 — برنامهٔ تاریخ‌دار/تکراریِ خودش («هر سه‌شنبه امتحان می‌کنم») ⇒ پیشنهادِ پیگیری با کنشِ موجودِ deadline؛ «امروز» نشانش می‌دهد (s15)؛ بی ساختِ خودکار
 //  strict  کنترل: یک پرسشِ نوبت در هر بلوک — همان پویشِ سخت‌گیرانهٔ test_tour1_r11_coach.js روی همهٔ پرامپت‌های این آزمون
 // LLA_FILE = ساختِ دیگر؛ ONLY=n1,n4 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 

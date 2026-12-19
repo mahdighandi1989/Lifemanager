@@ -3,7 +3,7 @@
 //  بلوکِ «جوابِ او به «؟»»، و وضعِ ذخیره‌شدهٔ گفت‌وگو (پرسشِ بازِ «کدام خوانش؟»).
 //  یک سناریو در هر گروه که خانوادهٔ F1/F2 در آن دیده شد: A s02 (A28-8/9/10/11) و pwA2 (S1 A28-40)، B nB1 (S1 B28·D1)، C aC3 (S1 C28-13، C28-11/12)، D tD1 (D28-15).
 //  ساعت: Playwright clock روی روزِ خودِ همان اجرا (clock0 ِ دونده) — هیچ تاریخِ تقویمی در انتظارها نیست. LLA_FILE = ساختِ دیگر (قرمزِ نخست روی BASE28)؛ ONLY=A_s02,…
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay');
 const DIR = path.join(__dirname, 'fixtures', 'r28_arith');

@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۷، ۲۰۲۶-۱۱-۱۵) — DECISIONS_R27 خانوادهٔ R2 «CORRECTION ENGINE» (C47، C48، C66، C67؛ fixer «correction»).
 //  نقص‌های گروه‌های A، B، C، D با **نوبتِ خودِ دونده** — بازپخشِ همان گام‌ها و همان جواب‌های مدل روی صفحهٔ ساخته‌شده (tests/tour1_r26_replay.js با opt.dir).
 //  سنجه‌ها در tests/tour1_r27_correction_cases.js (هر کدام «base» = آنچه BASE27 داد). LLA_R27_ONLY=نام،نام فقط همان موردها.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const { CASES, SNAP, J } = require('./tour1_r27_correction_cases.js');

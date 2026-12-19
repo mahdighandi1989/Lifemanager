@@ -41,7 +41,7 @@ chk(PZ && PZ.applied && PZ.decision && /بدیهیاتِ قطعی/.test(PZ.decis
 chk(PM && PM.applied && PM.decision && /بی پرسش/.test(PM.decision.owner) && /آمیزه/.test(PM.title), 'mixture inconsistency decided by the owner\'s standing criteria and applied');
 
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = require('./lla_boot.js');
   const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });

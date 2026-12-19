@@ -5,7 +5,7 @@
 //  #111: بانک «۳ موفقیت با فاصله‌های ۲→۷→۱۴ روز» را فرض کرده بود؛ این فرضِ نویسندهٔ بانک است. قاعدهٔ خودِ T41 «چرخه روز ۱، ۳ و ۷» است، شمرده
 //  از آخرین شکست (۲۲ اکتبر): ۲۳ (روزِ ۱)، ۲۵ (روزِ ۳)، ۱ نوامبر (درونِ پنجرهٔ روزِ ۷) ⇒ «تثبیت شد» در ۱ نوامبر، نه زودتر؛ ۱۵ نوامبر وارسیِ ماندگاری است.
 // LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=r2a,r5a …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./variants/VARIANTS_R21.json');

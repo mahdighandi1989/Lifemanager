@@ -4,7 +4,7 @@
 //           ردهٔ ۴ ِ تورِ مدل‌ها «پس جوابم غلط بود!»، B·D9 «withdrawn=[]» در کارنامه)
 //  bank     همهٔ موردهای سازوکارهای همین سهم در بانکِ مستقلِ tests/variants/VARIANTS_R20.json (پوشش‌داده‌نشده‌ها با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=runners,bank …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

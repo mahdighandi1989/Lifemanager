@@ -10,7 +10,7 @@
 //  W7 «امروز»: یک منبع (a38)؛ «و k تای دیگر»، «n روز پیش»، «ساخته‌شده در گفت‌وگو»؛ لایهٔ رونویسِ a27 نیست؛ هر سطر یک بار در صفحهٔ خانه.
 //  W8 دادهٔ «به کار رفته»: بلوکِ زنده/مربی فقط از A.liveUnused؛ یک سطر؛ نام بردن در گفت‌وگو نه.
 // رابطِ واقعی (پنجرهٔ دستیار، صفحهٔ خانه)، مدلِ بدلی؛ هر سیم با نمونهٔ منفی. خروج با کدِ غیرصفر در خطا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

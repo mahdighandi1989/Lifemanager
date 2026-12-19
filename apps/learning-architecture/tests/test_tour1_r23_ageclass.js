@@ -4,7 +4,7 @@
 //           با الگوریتمِ jalaali-js و تقویمِ persian ِ ICU سنجیده شدند: بانک درست است (۱ فروردین ۱۳۳۸ = 1959-03-22، چون اعتدالِ ۱۹۵۹ پس از ظهرِ تهران بود ⇒
 //           ۲۰ اردیبهشت = 1959-05-11، ۱۲ خرداد = 1959-06-03)؛ بازبینیِ دستیِ «1959-03-21» یک روز خطا داشت. ناهم‌خوانیِ آینده ⇒ info.bankWrong، نه خم کردنِ صفحه.
 // LLA_FILE = ساختِ دیگر؛ ONLY=jal,card,chat,teen,map,puzzle,strip,route,class,corr,post,turnq,reg,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

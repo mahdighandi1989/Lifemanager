@@ -1,0 +1,1972 @@
+{
+ "round": 31,
+ "base": "BASE31 04e8378e (page = main 8bcbcf9c), harness branch",
+ "rule": "C206: these turns, and only these, are excluded BY NAME (run + turn) from every fixer's whole-tour diff (tour1_r31_fullreplay.js diff --exclude this file)",
+ "reproduction": {
+  "runs": 112,
+  "turns": 8281,
+  "same": 8130,
+  "diff": 151,
+  "invalid": 0,
+  "missing": 0
+ },
+ "determinism": {
+  "runs": 112,
+  "turns": 8281,
+  "changed": 94,
+  "excluded": 0
+ },
+ "count": 199,
+ "rows": [
+  {
+   "name": "A_oA1",
+   "c": 74,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_oA1",
+   "c": 76,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_oA1",
+   "c": 106,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_oA1",
+   "c": 108,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_oA1",
+   "c": 127,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s01",
+   "c": 22,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "DOM — an empty attribute left by a highlight in the original run (style=\"\")"
+  },
+  {
+   "name": "A_s01",
+   "c": 108,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s01",
+   "c": 113,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 129,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 144,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 165,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 186,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 221,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 250,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s01",
+   "c": 284,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 285,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 286,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "REPLY — the page sent a prompt whose recorded reply is not in the fixture (the original page sent a different prompt at this point) [1 call(s)]; TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 287,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 288,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 289,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 290,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 291,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 292,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 293,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "A_s01",
+   "c": 294,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 293)"
+  },
+  {
+   "name": "A_s01",
+   "c": 315,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — the turn-284 TIMING divergence of this run put one more user line before this point, so her message ids are shifted by one (u23 ⇒ u24); text and records are the same",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s01",
+   "c": 325,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — same shift of message ids as turn 315 (u27 ⇒ u28)"
+  },
+  {
+   "name": "A_s01",
+   "c": 330,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — same shift of message ids as turn 315 (u27 ⇒ u28)"
+  },
+  {
+   "name": "A_s03",
+   "c": 170,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 187,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 204,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 231,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 258,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 285,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 317,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s03",
+   "c": 339,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "A_s05",
+   "c": 106,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 108,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 121,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 123,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 134,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 136,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 153,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 155,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 172,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 174,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 192,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 194,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 211,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 223,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s05",
+   "c": 225,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s07",
+   "c": 71,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "A_s07",
+   "c": 75,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "A_s07",
+   "c": 77,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "A_s07",
+   "c": 129,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s07",
+   "c": 141,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s07",
+   "c": 156,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s07",
+   "c": 171,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s07",
+   "c": 186,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "A_s07",
+   "c": 205,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "B_aB2",
+   "c": 16,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 17,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 18,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 19,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 20,
+   "fields": [
+    "r.e",
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 21,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 22,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 23,
+   "fields": [
+    "r.x",
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_aB2",
+   "c": 24,
+   "fields": [
+    "d.today"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB1",
+   "c": 13,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_dB1",
+   "c": 41,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_dB2",
+   "c": 9,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 10,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 11,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 12,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 13,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 14,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 15,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 14)",
+   "nondet": [
+    "r.m",
+    "d.msg"
+   ]
+  },
+  {
+   "name": "B_dB2",
+   "c": 16,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 17,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 18,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 19,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 20,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 21,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 22,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 23,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 24,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 25,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 26,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 27,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 28,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 29,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 30,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB2",
+   "c": 31,
+   "fields": [
+    "d.msg"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_dB3",
+   "c": 14,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_oB1",
+   "c": 7,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "UNEXPLAINED — first divergence of this run; root not identified (see the first-difference column of the report)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 8,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 9,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 10,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 11,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 12,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 13,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 14,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 15,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 16,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 17,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 18,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 19,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 20,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 21,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 22,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 23,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 24,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 25,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 26,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 27,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 28,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 29,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 30,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 31,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 32,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 33,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 34,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 35,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 36,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 37,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 38,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 39,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 40,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 41,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 42,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 43,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 44,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 45,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 46,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 47,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 48,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 49,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 50,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 51,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 52,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_oB1",
+   "c": 53,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 7)"
+  },
+  {
+   "name": "B_s13",
+   "c": 31,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_s13",
+   "c": 38,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "B_s17",
+   "c": 34,
+   "fields": [
+    "e",
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_s18",
+   "c": 49,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "B_s18",
+   "c": 54,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "B_s19",
+   "c": 97,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "B_s19",
+   "c": 101,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 18,
+   "fields": [
+    "a",
+    "m",
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "REPLY — the page sent a prompt whose recorded reply is not in the fixture (the original page sent a different prompt at this point) [1 call(s)]; TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 19,
+   "fields": [
+    "m",
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 20,
+   "fields": [
+    "e",
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 21,
+   "fields": [
+    "e",
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 22,
+   "fields": [
+    "e",
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 23,
+   "fields": [
+    "e",
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 24,
+   "fields": [
+    "e",
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 25,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 26,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 27,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 28,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 29,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 30,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 31,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 32,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "TIMING — the chat window at the 500 ms capture: a model reply or page line arrived before the capture in one run and after it in the other"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 33,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 34,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 35,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 36,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 37,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 38,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 39,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "B_tB1z",
+   "c": 40,
+   "fields": [
+    "m"
+   ],
+   "kind": "not reproduced",
+   "cause": "CARRY — follows from an earlier non-reproducing turn of the same run (same divergence still visible) (from turn 32)"
+  },
+  {
+   "name": "C_s22",
+   "c": 29,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id (millisecond tail of a timestamp)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "C_s22",
+   "c": 39,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id (tail of a random record id)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "C_s29",
+   "c": 97,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "C_s29",
+   "c": 103,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "C_s29",
+   "c": 110,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "C_s29",
+   "c": 113,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "C_s29",
+   "c": 119,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "C_s29",
+   "c": 128,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "C_s29",
+   "c": 138,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "D_s31",
+   "c": 55,
+   "fields": [
+    "r.e",
+    "r.x"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "D_s31",
+   "c": 57,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s32",
+   "c": 18,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s32",
+   "c": 42,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s32",
+   "c": 43,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s35",
+   "c": 50,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id (milliseconds of a timestamp)",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s37",
+   "c": 47,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s37",
+   "c": 49,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s37",
+   "c": 52,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_s37",
+   "c": 55,
+   "fields": [
+    "e"
+   ],
+   "kind": "not reproduced",
+   "cause": "PROBE — the runner's own probe prints a raw slice of the store that starts inside a timestamp or a random id",
+   "nondet": [
+    "r.e"
+   ]
+  },
+  {
+   "name": "D_tD2",
+   "c": 38,
+   "fields": [
+    "r.e"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "D_tD2",
+   "c": 47,
+   "fields": [
+    "r.e",
+    "r.x"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "D_tD2",
+   "c": 48,
+   "fields": [
+    "r.x"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "D_tD2",
+   "c": 49,
+   "fields": [
+    "r.x"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "D_tD2",
+   "c": 50,
+   "fields": [
+    "r.x"
+   ],
+   "kind": "nondeterministic",
+   "cause": "NONDET — two replays of the same build differ here (asynchronous work finishing in a different order under machine load)"
+  },
+  {
+   "name": "D_tD4",
+   "c": 32,
+   "fields": [
+    "e",
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "D_tD4",
+   "c": 33,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  },
+  {
+   "name": "D_tD4",
+   "c": 34,
+   "fields": [
+    "x"
+   ],
+   "kind": "not reproduced",
+   "cause": "ORDER — same content, different order (records or same-second events created by asynchronous work; the order follows sub-second timing of the original machine)"
+  }
+ ]
+}
