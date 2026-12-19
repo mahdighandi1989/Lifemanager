@@ -50845,13 +50845,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var fn = numOccs(String(fix)); if (fn.length !== 1) return null; var nNum = String(fix).slice(fn[0].s, fn[0].e);
     var ua = unitAt(String(frag), F[i].e), q = i > 0 && (RATEQ31.test(nz(F[i - 1].t)) || /^[آ-ی]+‌ای$/.test(String(F[i - 1].t))) && !/[،,:؛.]/.test(String(frag).slice(F[i - 1].e, F[i].s)) ? i - 1 : -1;
     /* فقط قیدِ نرخ («دقیقه‌ای ۲») هویت را از همان رقمِ کمیتِ دیگر جدا می‌کند؛ یکای تنها نه — «قالب ۲۰ سانتیه» برای «قالبِ ۲۰» ِ عنوان همان کمیت است (بانکِ R22 #176) */
-    if (q < 0) return null; var e = F[i].e, s0 = F[q].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
-    var n = F[q].t + " " + nNum;
+    if (q < 0) return null; var mg = F[i + 1] && MAGH31.test(nz(F[i + 1].t)) && nz(F[i + 1].t) !== "و" && !/[،,:؛.]/.test(String(frag).slice(F[i].e, F[i + 1].s)) ? F[i + 1] : null;   // «ماهی ۱۸ میلیونه» — بزرگی جزوِ همان کمیت
+    var e = mg ? mg.e : F[i].e, s0 = F[q].s, o = String(frag).slice(s0, e).replace(/[\s‌]+$/, "");
+    var n = F[q].t + " " + nNum + (mg && !/(?:هزار|میلیون|میلیارد)/.test(String(fix)) ? " " + mg.t : "");
     return { o: o, n: n.replace(/[\s‌]+$/, ""), id31: true }; }
   A.liveIdent31 = ident31;
+  /* جملهٔ او کمیت را کامل‌تر از رقمِ مدل نام می‌برد؟ — واژه یا نشانه‌ای جز رقم و ممیز («۲٪»، «۸ سانت»، «۸ میلیارد»)؛ «۰٫۷» برای «۰.۷» نه (B s17) */
+  function more31(a, b) { var k = function (t) { return String(t || "").replace(/[0-9۰-۹٠-٩.٫,٬\s‌]+/g, ""); }; return k(a) !== "" && k(a) !== k(b); }
   /* همان قاعدهٔ A.liveRetract برای راه‌های سشن: رقمِ تنهای مدل ⇒ کمیتِ نام‌بردهٔ جملهٔ او (named28، اگر کامل‌تر است) یا هویتِ همان رقم در تکهٔ نقل‌شده (ident31) */
   function idOf31(frag, old, fix, cur) { try { if (!txt(old) || !isNum(old) || !txt(fix)) return null; var nm = txt(cur) ? named28(cur, fix) : null;
-      if (nm) { var a = numOccs(nm.o), b = numOccs(old); if (a.length === 1 && b.length === 1 && veq(a[0].v, b[0].v) && nz(nm.o) !== nz(old)) { var D = coreDiff(frag, fix, cur); return D && D.c88 === "named" ? D : null; } }
+      if (nm) { var a = numOccs(nm.o), b = numOccs(old); if (a.length === 1 && b.length === 1 && veq(a[0].v, b[0].v) && more31(nm.o, old)) { var D = coreDiff(frag, fix, cur); return D && D.c88 === "named" ? D : null; } }
       return txt(frag) ? ident31(frag, old, fix) : null; } catch (e) { return null; } }
   A.liveForeign31 = function (T, at, en, old) { try { if (qPart31(T, at, en, old)) { var o0 = String(old || ""); if (/(?:هزار|میلیون|میلیارد)/.test(o0)) { var w = String(T).slice(Math.max(0, at - 30), en + 30); if (fzHas(w, o0)) return false; } return true; } return resAt31(T, at); } catch (e) { return false; } };
   /* عددِ c ِ متنِ V تکه‌ای از کمیتی جز کمیتِ پیشینِ D است؟ (پایانِ «N <بزرگی> و» یا آغازِ «c <بزرگی>» که با کمیتِ پیشینِ اصلاح — به مقدار، با بزرگی — یکی نیست) */
@@ -52182,7 +52185,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       return asResult({ ok: true, changed: [], ask: [], edit: true, note: "✏️: صفحه همان دم از متنِ کاملِ پیام برگرداند (نتیجه‌اش در همان ساختار است)" });
     /* دورِ ۳۱ (bind، C205 (1)؛ C31-36 pwC2: مدل old «۱» / fix «۲» فرستاد، جملهٔ او «۲٪ … نه ۱٪»): وقتی جملهٔ خودِ او کمیتِ پیشین را کامل‌تر نام می‌برد (با یکا/درصد/بزرگی)
        و همان مقدار است، جفت از حرفِ اوست (coreDiff ⇒ named28/locate28)، نه از رقمِ تنهای مدل — رقمِ تنها «۱)» ِ فهرست را می‌گرفت */
-    var nm31 = null; try { nm31 = txt(o.old) && isNum(o.old) && cur ? named28(cur, o.fix) : null; if (nm31) { var a31 = numOccs(nm31.o), b31 = numOccs(o.old); if (!(a31.length === 1 && b31.length === 1 && veq(a31[0].v, b31[0].v) && nz(nm31.o) !== nz(o.old))) nm31 = null; } } catch (e31) { nm31 = null; }
+    var nm31 = null; try { nm31 = txt(o.old) && isNum(o.old) && cur ? named28(cur, o.fix) : null; if (nm31) { var a31 = numOccs(nm31.o), b31 = numOccs(o.old); if (!(a31.length === 1 && b31.length === 1 && veq(a31[0].v, b31[0].v) && more31(nm31.o, o.old))) nm31 = null;
+        if (nm31) { var Dn31 = coreDiff(frag, o.fix, cur); if (!Dn31 || Dn31.c88 !== "named") nm31 = null; } } } catch (e31) { nm31 = null; }
     /* … و وقتی مدل رقمِ تنها فرستاد (old «۲»، fix «۱٫۶») و جملهٔ او کمیت را نام نمی‌برد («۱٫۶ لیتر شد، نه ۲»)، هویتِ کمیت از تکه‌ای است که مدل نقل کرد: همان یک رقم در تکه با
        قیدِ نرخ و یکایش («دقیقه‌ای ۲ لیتره» ِ پمپ) — A31-42 tA1: «۲» ِ «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» کمیتِ دیگری است */
     var id31 = null; try { if (!nm31 && txt(o.old) && isNum(o.old) && txt(o.fix) && txt(frag)) id31 = ident31(frag, o.old, o.fix); } catch (e31) { id31 = null; }
