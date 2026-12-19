@@ -73,7 +73,7 @@
        ریشه: بُرشِ بند (clauses) نشانِ پرسش را می‌انداخت و بندِ پرسش با عددش «داده» می‌شد. حالا جمله‌به‌جمله: از جملهٔ پرسشی فقط بندی می‌ماند که خودش پرسش نیست
        (نه بندِ آخر، نه بندی با واژهٔ پرسش) — «۵ تا دارم، بسه؟» هنوز «۵ تا دارم» را می‌دهد. */
     var QW26 = /(?:^|\s)(?:چی|چه|چرا|چطور|چطوری|چگونه|چند|چقدر|کدوم|کدام|کجا|کِی|آیا|مگه|مگر|واقعاً|واقعا)(?=$|\s)/, CL = [];
-    sentences(T0).filter(function (x) { return !ATTEMPT24.test(x) && !CORRMSG24.test(x); }).forEach(function (x) {
+    sentences(T0).filter(function (x) { return !ATTEMPT24.test(x) && !CORRMSG24.test(x) && !(ST.lblOf31 && /^[uc]$/.test(ST.lblOf31(x))); }).forEach(function (x) {   // دورِ ۳۱ (C210): جملهٔ «نامعلوم‌ها:»/«شرط:» داده نیست — ردهٔ برچسبش (ST.untold31)
       var cs = clauses(x); if (/[؟?]\s*$/.test(x)) cs = cs.slice(0, -1).filter(function (c) { return !QW26.test(nz(c)) && !/[؟?]/.test(c); }); CL = CL.concat(cs); });
     CL.forEach(function (c) {
       if (!/[0-9۰-۹]/.test(c) || /[؟?]\s*$/.test(c) || COND_RE.test(c) || (c0 && nz(c).indexOf(nz(c0)) >= 0)) return;
@@ -330,8 +330,8 @@
   var PROVERB25 = /(?:انجام(?:ش|شون)?|تموم(?:ش)?|تمام(?:ش)?|این\s*کار(?:و|\s*را|\s*رو)?|همین\s*کار(?:و|\s*را|\s*رو)?)\s*(?:می[‌\s]?(?:دم|دهم|کنم)|میدم|میکنم|بدم|بدهم|کنم)|بر[‌\s]?می[‌\s]?گردم|خبر(?:ت|تون)?\s*می[‌\s]?(?:دم|دهم)/g;
   function planHasWhat(t) { return toks(String(t || "").replace(PROVERB25, " ").replace(WHEN25, " ")).length >= 1; }
   ST.planHasWhat = planHasWhat;
-  var EV_T = { whole: "کل در یک جمله (از گفت‌وگو)", u: "مجهول (از گفت‌وگو)", c: "شرط (از گفت‌وگو)", d: "داده (از گفت‌وگو)", plan: "طرح (از گفت‌وگو)", step: "گام (از گفت‌وگو)", res: "نتیجه (از گفت‌وگو)", other: "کارِ دیگری (از گفت‌وگو) — نه نتیجهٔ تو", calc: "حسابِ تو (از گفت‌وگو)", lb: "بازنگری (از گفت‌وگو)", prior: "کارِ پیشینِ تو (از گفت‌وگو)", tried: "امتحانِ ردشده (از گفت‌وگو)" };
-  var EV_K = { whole: "cwhole", u: "cunk", c: "ccond", d: "cdata", plan: "cplan23", step: "cstep", res: "cres", other: "cother", calc: "ccalc", lb: "clb", prior: "cprior", tried: "ctried" };
+  var EV_T = { whole: "کل در یک جمله (از گفت‌وگو)", u: "مجهول (از گفت‌وگو)", c: "شرط (از گفت‌وگو)", d: "داده (از گفت‌وگو)", plan: "طرح (از گفت‌وگو)", step: "گام (از گفت‌وگو)", res: "نتیجه (از گفت‌وگو)", other: "کارِ دیگری (از گفت‌وگو) — نه نتیجهٔ تو", calc: "حسابِ تو (از گفت‌وگو)", lb: "بازنگری (از گفت‌وگو)", prior: "کارِ پیشینِ تو (از گفت‌وگو)", tried: "امتحانِ ردشده (از گفت‌وگو)", usub: "نامعلومِ تو (از گفت‌وگو)" };
+  var EV_K = { whole: "cwhole", u: "cunk", c: "ccond", d: "cdata", plan: "cplan23", step: "cstep", res: "cres", other: "cother", calc: "ccalc", lb: "clb", prior: "cprior", tried: "ctried", usub: "cunk" };
   ST.EV_K = EV_K;
   var MARK27 = { d: 1, res: 1, step: 1, other: 1, whole: 1, tried: 1, calc: 1 };
   function markOf27(it, um) {
@@ -524,6 +524,8 @@
     var T = String(ut || ""), q = String(d || "").replace(/…$/, ""), i = T.indexOf(q.slice(0, 24));
     if (inOW29(OW, i)) return "";
     var se = i >= 0 ? sentences(T).filter(function (x) { return x.indexOf(q.slice(0, 24)) >= 0; })[0] : ""; if (forecastSent29(se || q)) return "";
+    /* دورِ ۳۱ (file، B25·D24 — aB3 «… سال قبلش ۲۵ میلیون، پس سالی حدود ۳۰ میلیون»): بندِ استنتاجِ خودش («پس/یعنی …») داده نیست — حسابِ خودِ اوست (بی اثر بر مرحله) */
+    if (/^(?:پس|یعنی|بنابراین|در\s*نتیجه)\s/.test(q)) return "calc";
     var ck = []; try { ck = ST.arithChk(q, i >= 0 ? T : q) || []; } catch (e) { ck = []; } return ck.length ? "calc" : "d";
   }
   ST.dataKind29 = dataKind29;
@@ -567,7 +569,7 @@
     if (real && said.length) {
       if (said.indexOf("u") >= 0 && !corr) { var up = unkOf(ut, stmtOf(s, pid), w); if (up) I.push({ k: "u", t: clip(up, 160) }); }
       if (said.indexOf("c") >= 0 && !corr) { var c = condOf(ut); if (c) I.push({ k: "c", t: c }); }
-      if (said.indexOf("d") >= 0 && !corr) dataOf(ut, a.fail === true).forEach(function (d) { var k29 = dataKind29(ut, d, OWS29); if (k29) I.push(k29 === "calc" ? { k: "calc", t: d, wasD: 1 } : { k: "d", t: d }); });
+      if (said.indexOf("d") >= 0 && !corr) dataOf(ut, a.fail === true).forEach(function (d) { if ((ST.fcBooked31 && ST.fcBooked31(s, d)) || (ST.ansClause31 && ST.ansClause31(s, um, d))) return; var k29 = dataKind29(ut, d, OWS29); if (k29) I.push(k29 === "calc" ? { k: "calc", t: d, wasD: 1 } : { k: "d", t: d }); });
       /* امتحان‌های ردشده‌اش (بانکِ R24 #35): در تاریخچهٔ «امتحانِ ردشده»، نه «داده» */
       if ((said.indexOf("d") >= 0 || a.fail === true) && !corr) triedOf(ut, a.fail === true).forEach(function (x) { I.push({ k: "tried", t: x }); });
       if (said.indexOf("plan") >= 0 && !ASKOK24.test(ut)) {
@@ -2437,12 +2439,92 @@
         var it = { k: "calc", t: clip(t, 300) }; I.push(it); have.push(it); }); });
     /* دادهٔ بی‌گزارش (بانکِ R28 #201، D28-17 tD1 p17 «هزینهٔ جمع کردنِ موکتِ قدیمی هم ۵۰۰ هزار تومنه»): جملهٔ خبریِ او با یک مقدار و واحدش، بی حساب و بی پرسش و بی فعلِ آینده،
        که هیچ قلمِ همان پیام پوشش نمی‌دهد ⇒ «داده (از گفت‌وگو)» */
-    sentences(ut).forEach(function (x) { var i = ut.indexOf(x); if (inOW29(OW, i)) return; if (/[؟?]\s*$/.test(x) || FUTURE.test(x) || !QTY28.test(x) || forecastSent29(x)) return; var st28 = nz(stmtOf(s, pid) || C.stmt || ""); if (st28 && st28.indexOf(nz(x).slice(0, 30)) >= 0) return; var ck = []; try { ck = ST.arithChk(x, ut) || []; } catch (e) { } if (ck.length) return;
-      var N = numsOf(x); if (!N.length || have.some(function (y) { var Y = numsOf(y.t); return N.every(function (n) { return Y.indexOf(n) >= 0; }); })) return;
-      var it = { k: "d", t: clip(x, 300) }; I.push(it); have.push(it); });
+    /* دورِ ۳۱ (file، C210 — D31-1 در ۱۳ اجرا: oD1* p2/p3، arD2 p7؛ B25·D24: pwB3 p2، aB3، pwB2): یک جمله یک بار و در ردهٔ برچسبِ خودش.
+       ریشه (همین حلقه): «پوشیده» یعنی «یک قلمِ همین پیام همهٔ عددهای جمله را دارد» — جمله‌ای که به بند بریده شده بود (هر بند یک قلم با یک عدد) پوشیده دیده نمی‌شد
+       و کلِ جمله دوباره «داده» می‌شد کنارِ تکه‌هایش («داده‌هام: الف؛ ب؛ ج» ⇒ چهار تکه + کل؛ «… پس ۳ × عرض = ۱۸، یعنی عرض = ۶ …» ⇒ «داده»)؛ برچسبِ خودِ او
+       («نامعلوم‌ها:»، «شرط:») خوانده نمی‌شد و هر جمله‌ای با یک مقدار «داده» می‌شد؛ و بندِ 🎯 ای که صفحه همین نوبت ثبت کرد («… — پنجاه‌پنجاه») «داده» هم می‌شد.
+       حالا (ST.untold31): بند به بند — بندی که قلمی از همین پیام دارد پوشیده است؛ جمله‌ای که دست‌کم یک بندش نشسته هرگز کامل نمی‌آید، فقط بندهای خبریِ پوشش‌نیافته‌اش؛
+       جملهٔ برچسب‌دار بند به بند زیرِ ردهٔ برچسبش (نامعلوم ⇒ «نامعلوم (از گفت‌وگو)»، شرط ⇒ «شرط»، داده ⇒ «داده»)؛ بندی که 🎯 ِ ثبت‌شدهٔ همین گفت‌وگوست داده نیست (C170).
+       هم‌شکل‌های منفی (C136): «داده‌هام رو بعداً می‌گم» هیچ چیز ثبت نمی‌کند؛ جملهٔ دادهٔ بی‌برچسبی که هیچ بندش ننشسته همان یک سطرِ کلِ جمله می‌ماند (C149، D28-17). */
+    try { ST.untold31(s, um, ut, OW, have, I, pid, C); } catch (e31) { console.warn(e31); }
     if (!I.length) return false; var at = String(um.at || nowIso());
     I.forEach(function (it) { it.at = at; it.mid = m0; it.n = E.items.length + 1; E.items.push(it); logEv(s, pid, it, um, key); });
     return true;
+  };
+  /* دورِ ۳۱ (file، C210): برچسبِ آغازِ جملهٔ خودِ او — ردهٔ جمله را همان برچسب می‌گوید (نه «یک مقدار با واحد ⇒ داده») */
+  var LBLPRE31 = "^\\s*(?:(?:خب|خوب|آره|اینم|و)\\s*[،,]?\\s*)?";
+  var LBLU31 = new RegExp(LBLPRE31 + "(?:نامعلوم|مجهول|ندانسته|سؤال|سوال|پرسش)(?:‌?ها)?(?:م|‌ام|یم|مون)?\\s*[:：]\\s*");
+  var LBLC31 = new RegExp(LBLPRE31 + "(?:شرط|قید|محدودیت)(?:‌?ها)?(?:م|‌ام|یم|مون|ش)?\\s*[:：]\\s*");
+  var LBLD31 = new RegExp(LBLPRE31 + "(?:داده|معلوم|دانسته)(?:‌?ها)?(?:م|‌ام|یم|مون|ی\\s*من)?\\s*(?:اینه|این‌هاست|ایناست|این\\s*است)?\\s*[:：]\\s*");
+  ST.LBL31 = { u: LBLU31, c: LBLC31, d: LBLD31 };
+  ST.lblOf31 = function (x) { x = String(x || ""); return LBLU31.test(x) ? "u" : LBLC31.test(x) ? "c" : LBLD31.test(x) ? "d" : ""; };
+  /* بندهای فهرستِ نامعلوم‌ها: با شمارنده‌های خودش («یکی اینکه …؛ اون یکی …») گروه می‌شوند — بندِ بی‌شمارنده («؛ و با گرم و سرد شدن … (دریفت)») ادامهٔ همان قلم است؛
+     بی هیچ شمارنده ⇒ هر بندِ «؛» یک قلم. نقل بایت‌به‌بایت (C55). */
+  var ENUM31 = /^(?:و\s*)?(?:یکی(?:\s*(?:دیگه|دیگر))?|اون\s*یکی|آن\s*یکی|دیگری|اولی|دومی|سومی|اول(?:اً|ا)?|دوم(?:اً|ی)?|سوم(?:اً|ی)?|[0-9۰-۹]{1,2}\s*[).\-–])(?=[\s:：،,)]|$)/;
+  function unkPieces31(body) {
+    var P = String(body || "").split(/\s*[؛;\n]\s*/).map(txt).filter(function (x) { return toks(x).length; }); if (P.length < 2) return P.map(function (x) { return x.replace(/[.]+$/, ""); });
+    var en = P.slice(1).some(function (x) { return ENUM31.test(x); }), out = [];
+    P.forEach(function (x) { if (en && out.length && !ENUM31.test(x)) out[out.length - 1] += "؛ " + x; else out.push(x); });
+    return out.map(function (x) { return txt(x).replace(/[.]+$/, ""); });
+  }
+  ST.unkPieces31 = unkPieces31;
+  /* 🎯 ِ ثبت‌شدهٔ همین گفت‌وگو که متنش در این بند است (C170: بندِ پیش‌بینی 🎯 است، نه داده) — صفحه خودش ثبتش کرد؛ این‌جا دوباره حدس زده نمی‌شود */
+  function fcBooked31(s, x) { var X = nz(x); if (!X) return false; try { return (S.all ? S.all("fcast") : []).some(function (f) { var q = nz(f && f.q); return f && f.src && f.src.chat === s.id && q.length >= 8 && X.indexOf(q) >= 0; }); } catch (e) { return false; } }
+  ST.fcBooked31 = fcBooked31;
+  /* دورِ ۳۱ (file، B31·D40 — B dB3 c2 «۱۵ آذر هم درسته»، dB1 «۶۵ درصد.»، nB1 «اون ۶۰ درصدی و ۹۰ درصدی یکی‌ان، همون ۲۳ کارتن: شد.»، dB2 «آزمون هم: وسطِ ماهِ دیگه
+     یعنی حدودِ ۱۵ دی»): جوابِ او به پرسشِ خودِ صفحه/مربی (📅 «… درست است؟/کدام روز؟»، 🎯 «چند درصد مطمئنی؟»، «کدام پیش‌بینی … شد یا نشد؟») تأیید یا روشن‌کردن است،
+     نه دادهٔ تازهٔ مسئله — پیش‌تر هر بندی با عدد و واحد «داده (از گفت‌وگو)» می‌شد. جوابِ همان پرسش را سازوکارِ خودش می‌خواند (تاریخ ⇒ a41، 🎯 ⇒ دفترِ پیش‌بینی).
+     بندِ جواب (فقط وقتی آخرین نوبتِ صفحه/مربی پیش از این پیام پرسش داشت):
+       • تأیید: گزاره‌اش «درسته/درست است/صحیحه/همینه» است؛
+       • مقدارِ بی‌نام: جز عدد و واحد هیچ واژه‌ای ندارد («۶۵ درصد.») — مقداری که نامِ هیچ کمیتی را نمی‌برد دادهٔ کدام کمیت باشد؟ (C205 هویتِ کمیت)؛
+       • سرانجامِ 🎯: «…: شد/نشد» یا اشاره به پیش‌بینی با درصدش («۶۰ درصدی»)؛
+       • روشن‌کردنِ روز: تنها عددش روزِ ماه است («حدودِ ۱۵ دی»، «۱۵ آذر»).
+     هم‌شکل‌های منفی (C136): «حقوقم ماهی ۱۸ میلیونه» (نام دارد) داده است حتی پس از پرسش؛ «۶۵ درصدِ بچه‌ها قبول شدن» (نامِ کمیت دارد) داده است؛ بی پرسشِ پیشین هیچ بندی جواب شمرده نمی‌شود. */
+  var MONTH31 = /(?:^|\s)(?:فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)(?:ماه|ِ|ه)?(?=$|\s)/;
+  var UNITW31 = /(?:^|\s)(?:هزار|میلیون|میلیارد|تومن|تومان|ریال|متر|سانت|کیلو|لیتر|گرم|درصد|درصده|٪|%|تا|حدود|حدودا|حدوداً|تقریبا|تقریباً|همون|دیگه|خب|آره|بله|نه)(?=$|\s)/g;
+  function bareQty31(c) { if (!/[0-9۰-۹]/.test(String(c || ""))) return false; var t = nz(c).replace(/[0-9]+(?:\.[0-9]+)?/g, " ").replace(/[%٪]/g, " "); t = (" " + t + " ").replace(UNITW31, " ").replace(UNITW31, " "); return !toks(t).length; }
+  var CONF31 = /(?:^|\s)(?:هم\s+)?(?:درسته|درست\s*است|درست\s*هست|صحیحه|صحیح\s*است|همینه|همین\s*است)\s*[.!]*\s*$/;
+  var OUTC31 = /[:：]\s*(?:شد|نشد|درست\s*درومد|غلط\s*درومد|درست\s*بود|غلط\s*بود)\s*[.!]*\s*$|[0-9۰-۹]+\s*(?:درصدی|٪ی)(?![آ-ی])/;
+  function dayOnly31(c) { var N = numsOf(c); return N.length === 1 && MONTH31.test(nz(c)) && +N[0] >= 1 && +N[0] <= 31; }
+  function asked31(s, um) { var M = (s && s.msgs) || [], i = M.indexOf(um); if (i < 0) return false;
+    for (var j = i - 1; j >= 0; j--) { var m = M[j]; if (isUser(m)) break; if (m && (m.role === "sys" || m.role === "ai" || m.role === "assistant") && /[؟?]/.test(String(m.text || ""))) return true; } return false; }
+  ST.ansClause31 = function (s, um, c) { if (!asked31(s, um)) return false; var t = String(c || ""); return CONF31.test(t) || bareQty31(t) || OUTC31.test(t) || dayOnly31(t); };
+  ST.ansParts31 = { bare: bareQty31, conf: CONF31, outc: OUTC31, day: dayOnly31, asked: asked31 };
+  var INF31 = /^(?:پس|یعنی|بنابراین|در\s*نتیجه)\s/;
+  ST.untold31 = function (s, um, ut, OW, have, I, pid, C) {
+    var m0 = mid(um), E = storyOf(s, keyFor(s, pid), true), st28 = nz(stmtOf(s, pid) || C.stmt || "");
+    var unionN = function () { var o = {}; have.forEach(function (y) { numsOf(y.t).forEach(function (n) { o[n] = 1; }); }); return o; };
+    var covered = function (t, U) { var N = numsOf(t), Z = nz(t); if (Z && have.some(function (y) { return nz(y.t).indexOf(Z) >= 0; })) return true; return N.length > 0 && N.every(function (n) { return U[n]; }); };
+    var seen = function (k, t) { var Z = nz(t); return I.concat(E.items || []).some(function (y) { return y && y.k === k && nz(y.t) === Z; }); };
+    var push = function (it) { I.push(it); have.push(it); };
+    sentences(ut).forEach(function (x) {
+      var i = ut.indexOf(x); if (inOW29(OW, i)) return;
+      var lb = ST.lblOf31(x);
+      if (lb === "u") { var bu = txt(x.replace(LBLU31, "")); unkPieces31(bu).forEach(function (p) { if (toks(p).length && !seen("usub", p)) push({ k: "usub", t: clip(p, 300) }); }); return; }
+      if (lb === "c") { var cc = condOf(x) || txt(x.replace(LBLC31, "")).replace(/[.]+$/, ""); if (toks(cc).length && !have.some(function (y) { return y.k === "c"; }) && !seen("c", cc)) push({ k: "c", t: clip(cc, 200) }); return; }
+      if (/[؟?]\s*$/.test(x) || FUTURE.test(x) || forecastSent29(x) || fcBooked31(s, x) || ST.ansClause31(s, um, x)) return;
+      var ans = function (c) { return ST.ansClause31(s, um, c); };
+      if (st28 && st28.indexOf(nz(x).slice(0, 30)) >= 0) return;
+      var U = unionN();
+      if (lb === "d") {   // برچسبِ «داده‌هام:» ⇒ بند به بند (همان بُرشِ dataOf)، هر بندِ پوشش‌نیافته یک «داده»؛ کلِ جمله هرگز
+        clauses(txt(x.replace(LBLD31, ""))).forEach(function (c) { c = txt(c).replace(/[.]+$/, ""); if (!toks(c).length || covered(c, U) || NEG24.test(c) || COND24.test(c) || INF31.test(c) || forecastSent29(c) || fcBooked31(s, c) || ans(c)) return;
+          var ck = []; try { ck = ST.arithChk(c, ut) || []; } catch (e) { } push(ck.length ? { k: "calc", t: clip(c, 300) } : { k: "d", t: clip(c, 300) }); });
+        return; }
+      if (!QTY28.test(x)) return;
+      var ck0 = []; try { ck0 = ST.arithChk(x, ut) || []; } catch (e) { } if (ck0.length) return;
+      var N = numsOf(x); if (!N.length || N.every(function (n) { return U[n]; })) return;
+      var CL = clauseSpans29(x), anyCov = CL.some(function (c) { return covered(c.t, U); }), anyAns = CL.some(function (c) { return ans(c.t); });
+      if (!anyCov && !anyAns) { push({ k: "d", t: clip(x, 300) }); return; }   // هیچ بندش ننشسته ⇒ همان یک سطرِ کلِ جمله (رفتارِ پیشین، C149)
+      /* جمله‌ای که بندی از آن نشسته: فقط بندهای خبریِ پوشش‌نیافته (با مقدار و واحد، بی حساب، نه استنتاجِ «پس/یعنی …»، نه 🎯) */
+      CL.forEach(function (c) { if (covered(c.t, U) || ans(c.t) || !QTY28.test(c.t) || INF31.test(c.t) || FUTURE.test(c.t) || forecastSent29(c.t) || fcBooked31(s, c.t)) return;
+        var ck = []; try { ck = ST.arithChk(c.t, ut) || []; } catch (e) { } if (ck.length) return; push({ k: "d", t: clip(c.t, 300) }); });
+    });
+  };
+  /* قرنطینهٔ دورِ ۳۱ (REMOVAL_CANDIDATES): حلقهٔ «دادهٔ بی‌گزارش» ِ دورِ ۲۸ همان‌طور که بود — فقط برای مقایسه؛ ownCalc28 حالا ST.untold31 را می‌خواند */
+  ST.untold28 = function (s, ut, OW, have, I, pid, C) {
+    sentences(ut).forEach(function (x) { var i = ut.indexOf(x); if (inOW29(OW, i)) return; if (/[؟?]\s*$/.test(x) || FUTURE.test(x) || !QTY28.test(x) || forecastSent29(x)) return; var st28 = nz(stmtOf(s, pid) || C.stmt || ""); if (st28 && st28.indexOf(nz(x).slice(0, 30)) >= 0) return; var ck = []; try { ck = ST.arithChk(x, ut) || []; } catch (e) { } if (ck.length) return;
+      var N = numsOf(x); if (!N.length || have.some(function (y) { var Y = numsOf(y.t); return N.every(function (n) { return Y.indexOf(n) >= 0; }); })) return;
+      var it = { k: "d", t: clip(x, 300) }; I.push(it); have.push(it); });
   };
   var QTY28 = /[0-9۰-۹][0-9۰-۹.٫,٬]*\s*(?:هزار|میلیون|میلیارد)?\s*(?:تومن|تومان|ریال|متر|سانت|کیلو|لیتر|گرم|درصد|٪)/;
   function isSysT28(t) { return /^\s*\[(?:سامانه|اصلاحِ پیامِ قبلی)/.test(String(t || "")); }
