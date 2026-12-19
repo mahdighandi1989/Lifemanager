@@ -4304,7 +4304,10 @@
            پس‌گرفتنِ اصلاحی که مبلغِ مرکب داشت همان راهِ عددِ تنها را می‌رود؛ تکه همان مقدارِ جاری با نوشتهٔ خودِ آن اصلاح («۲ میلیون و ۷۰۰») */
         var fv31 = fxn29.length === 1 ? +fxn29[0] : null; if (fv31 == null && typeof A.liveOccs30 === "function") { try { var fo31 = A.liveOccs30(fix); if (fo31.length === 1 && fo31[0].cmp) fv31 = +fo31[0].v; } catch (e31) { } }
         var bk29 = fv31 != null ? A.liveCorrReg29(s.id).filter(function (e) { return e && !e.sup && e.cm === msgId19b(src) && Math.abs(+e.a0 - fv31) < 1e-9; }).pop() : null;
-        if (bk29) { var bn31 = String(bk29.n || ""); frag = fxn29.length !== 1 && bn31 && typeof A.liveOccs30 === "function" && A.liveOccs30(bn31).length === 1 && Math.abs(+A.liveOccs30(bn31)[0].v - +bk29.b) < 1e-9 ? A.liveOccs30(bn31)[0].raw : fa(String(+bk29.b)).replace(/\./g, "٫"); frag48 = frag; byOld = false; } } } catch (e29) { }
+        if (bk29) { var bn31 = String(bk29.n || ""), fm31 = null; try { fm31 = fxn29.length !== 1 && typeof A.liveOccs30 === "function" ? A.liveOccs30(fix)[0] : null; } catch (e31) { fm31 = null; }
+          frag = fxn29.length !== 1 && bn31 && typeof A.liveOccs30 === "function" && A.liveOccs30(bn31).length === 1 && Math.abs(+A.liveOccs30(bn31)[0].v - +bk29.b) < 1e-9 ? A.liveOccs30(bn31)[0].raw
+            : fm31 && fm31.mag && typeof A.liveFmtQ30 === "function" ? A.liveFmtQ30(+bk29.b, fm31.mag, false) : fa(String(+bk29.b)).replace(/\./g, "٫");   // مقدارِ جاری به مقیاسِ خودِ او («۲ میلیون و ۷۰۰»، نه «۲٫۷»)
+          frag48 = frag; byOld = false; } } } catch (e29) { }
     if ((!byOld && hasTok20(frag48, fix)) || (typeof A.liveSameVal === "function" && A.liveSameVal(x.old ? txtOf(x.old) : frag48, fix))) return { err: "مقدارِ «درست» همان مقدارِ پیشین است — اصلاحی نیست" };   // دورِ ۲۲: «۷۴ کیلو» = «۷۴ کیلوئه» به معنا
     /* دورِ ۲۳ (Q4، D23-7 aD3 «اولش که گفتم ۶۷ ماه اشتباه بود؛ درستش ۶۱ و نیمه»): «اشتباه گفتم» (لغزشِ گفتن) با «نتیجه‌ام رد شد» فرق دارد — حدس/نتیجه‌ای که خودش
        آزمود و رد شد بازنویسی نمی‌شود؛ «رد شد» شاهدِ کارِ اوست و مقدارِ تازه نتیجهٔ تازهٔ اوست (✏️ ِ خودِ پیام جداست) */

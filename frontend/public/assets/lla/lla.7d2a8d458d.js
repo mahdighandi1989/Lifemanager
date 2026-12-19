@@ -40105,7 +40105,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
            پس‌گرفتنِ اصلاحی که مبلغِ مرکب داشت همان راهِ عددِ تنها را می‌رود؛ تکه همان مقدارِ جاری با نوشتهٔ خودِ آن اصلاح («۲ میلیون و ۷۰۰») */
         var fv31 = fxn29.length === 1 ? +fxn29[0] : null; if (fv31 == null && typeof A.liveOccs30 === "function") { try { var fo31 = A.liveOccs30(fix); if (fo31.length === 1 && fo31[0].cmp) fv31 = +fo31[0].v; } catch (e31) { } }
         var bk29 = fv31 != null ? A.liveCorrReg29(s.id).filter(function (e) { return e && !e.sup && e.cm === msgId19b(src) && Math.abs(+e.a0 - fv31) < 1e-9; }).pop() : null;
-        if (bk29) { var bn31 = String(bk29.n || ""); frag = fxn29.length !== 1 && bn31 && typeof A.liveOccs30 === "function" && A.liveOccs30(bn31).length === 1 && Math.abs(+A.liveOccs30(bn31)[0].v - +bk29.b) < 1e-9 ? A.liveOccs30(bn31)[0].raw : fa(String(+bk29.b)).replace(/\./g, "٫"); frag48 = frag; byOld = false; } } } catch (e29) { }
+        if (bk29) { var bn31 = String(bk29.n || ""), fm31 = null; try { fm31 = fxn29.length !== 1 && typeof A.liveOccs30 === "function" ? A.liveOccs30(fix)[0] : null; } catch (e31) { fm31 = null; }
+          frag = fxn29.length !== 1 && bn31 && typeof A.liveOccs30 === "function" && A.liveOccs30(bn31).length === 1 && Math.abs(+A.liveOccs30(bn31)[0].v - +bk29.b) < 1e-9 ? A.liveOccs30(bn31)[0].raw
+            : fm31 && fm31.mag && typeof A.liveFmtQ30 === "function" ? A.liveFmtQ30(+bk29.b, fm31.mag, false) : fa(String(+bk29.b)).replace(/\./g, "٫");   // مقدارِ جاری به مقیاسِ خودِ او («۲ میلیون و ۷۰۰»، نه «۲٫۷»)
+          frag48 = frag; byOld = false; } } } catch (e29) { }
     if ((!byOld && hasTok20(frag48, fix)) || (typeof A.liveSameVal === "function" && A.liveSameVal(x.old ? txtOf(x.old) : frag48, fix))) return { err: "مقدارِ «درست» همان مقدارِ پیشین است — اصلاحی نیست" };   // دورِ ۲۲: «۷۴ کیلو» = «۷۴ کیلوئه» به معنا
     /* دورِ ۲۳ (Q4، D23-7 aD3 «اولش که گفتم ۶۷ ماه اشتباه بود؛ درستش ۶۱ و نیمه»): «اشتباه گفتم» (لغزشِ گفتن) با «نتیجه‌ام رد شد» فرق دارد — حدس/نتیجه‌ای که خودش
        آزمود و رد شد بازنویسی نمی‌شود؛ «رد شد» شاهدِ کارِ اوست و مقدارِ تازه نتیجهٔ تازهٔ اوست (✏️ ِ خودِ پیام جداست) */
@@ -52820,7 +52823,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var cur29 = null; ents.forEach(function (E) { (E.e.items || []).forEach(function (it) { if (it && !it.acc && it.k === hh.it.k && veq(it.v, hh.it.v)) cur29 = { it: it, e: E.e }; }); });
       /* دورِ ۳۱ (propagate، C87/C111؛ A s04 p27 «همون ۲ درسته»: «روی «۱۲ میلیارد» ِ کهنه» — ۱۲ میلیارد جاری است؛ پایهٔ کهنه ۶ وارث بود): پایهٔ کهنه مقدارِ پیشینِ همان داده‌ای است که
          اصلاحِ جانشین عوضش کرد (حلقهٔ ثبتِ همان نشانِ جاری)، نه مقدارِ تازهٔ نشانِ کنارگذاشته */
-      var base31 = null; try { var e31 = cur29 && cur29.e.c29 ? (s.corr29 || []).filter(function (z) { return z.id === cur29.e.c29; })[0] : null; if (e31 && txt(e31.o)) base31 = e31.o; } catch (e31b) { base31 = null; }
+      /* همان داده (نشانِ جاری و نشانِ کنارگذاشته از یک دادهٔ نخست: «۴ نفر») ⇒ رفتارِ پیشین (مقدارِ تازهٔ نشانِ کنارگذاشته: A s04 p24 «روی «۴» ِ کهنه — الان «۶ نفر»») */
+      var base31 = null; try { var e31 = cur29 && cur29.e.c29 && hh.from && nz(hh.from.o) !== nz(cur29.e.from.o) ? (s.corr29 || []).filter(function (z) { return z.id === cur29.e.c29; })[0] : null; if (e31 && txt(e31.o)) base31 = e31.o; } catch (e31b) { base31 = null; }
       s.msgs.push({ role: "sys", at: nowISO(), text: "این پیشنهاد («" + fmtV30(hh.it) + " ⇒ " + fmtRe25(hh.it) + "») روی «" + clip(base31 || (hh.from && hh.from.n) || "", 30) + "» ِ کهنه ساخته شده بود" + (cur29 ? " — الان «" + clip(cur29.e.from.n, 30) + "» است؛ پیشنهادِ دقیقِ جاری: " + fmtV30(cur29.it) + " ⇒ " + (cur29.it.re == null ? "دوباره حساب شود" : fmtRe25(cur29.it)) : "") + "؛ صفحه چیزی را بازنویسی نکرد." }); S.put(s); return true; }
     var pk = function (it) { return fmtV30(it) + " ⇒ " + fmtRe25(it); }, keys = hits.map(function (h) { return pk(h.it); }).filter(function (k, i, X) { return X.indexOf(k) === i; });
     if (keys.length > 1) { s.msgs.push({ role: "sys", at: nowISO(), text: "؟ کدام پیشنهاد را پذیرفتی؟ «" + keys.join("»، «") + "» — هر دو همین عدد را دارند." }); return true; }

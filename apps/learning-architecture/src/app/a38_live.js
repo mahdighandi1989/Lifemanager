@@ -6161,7 +6161,8 @@
       var cur29 = null; ents.forEach(function (E) { (E.e.items || []).forEach(function (it) { if (it && !it.acc && it.k === hh.it.k && veq(it.v, hh.it.v)) cur29 = { it: it, e: E.e }; }); });
       /* دورِ ۳۱ (propagate، C87/C111؛ A s04 p27 «همون ۲ درسته»: «روی «۱۲ میلیارد» ِ کهنه» — ۱۲ میلیارد جاری است؛ پایهٔ کهنه ۶ وارث بود): پایهٔ کهنه مقدارِ پیشینِ همان داده‌ای است که
          اصلاحِ جانشین عوضش کرد (حلقهٔ ثبتِ همان نشانِ جاری)، نه مقدارِ تازهٔ نشانِ کنارگذاشته */
-      var base31 = null; try { var e31 = cur29 && cur29.e.c29 ? (s.corr29 || []).filter(function (z) { return z.id === cur29.e.c29; })[0] : null; if (e31 && txt(e31.o)) base31 = e31.o; } catch (e31b) { base31 = null; }
+      /* همان داده (نشانِ جاری و نشانِ کنارگذاشته از یک دادهٔ نخست: «۴ نفر») ⇒ رفتارِ پیشین (مقدارِ تازهٔ نشانِ کنارگذاشته: A s04 p24 «روی «۴» ِ کهنه — الان «۶ نفر»») */
+      var base31 = null; try { var e31 = cur29 && cur29.e.c29 && hh.from && nz(hh.from.o) !== nz(cur29.e.from.o) ? (s.corr29 || []).filter(function (z) { return z.id === cur29.e.c29; })[0] : null; if (e31 && txt(e31.o)) base31 = e31.o; } catch (e31b) { base31 = null; }
       s.msgs.push({ role: "sys", at: nowISO(), text: "این پیشنهاد («" + fmtV30(hh.it) + " ⇒ " + fmtRe25(hh.it) + "») روی «" + clip(base31 || (hh.from && hh.from.n) || "", 30) + "» ِ کهنه ساخته شده بود" + (cur29 ? " — الان «" + clip(cur29.e.from.n, 30) + "» است؛ پیشنهادِ دقیقِ جاری: " + fmtV30(cur29.it) + " ⇒ " + (cur29.it.re == null ? "دوباره حساب شود" : fmtRe25(cur29.it)) : "") + "؛ صفحه چیزی را بازنویسی نکرد." }); S.put(s); return true; }
     var pk = function (it) { return fmtV30(it) + " ⇒ " + fmtRe25(it); }, keys = hits.map(function (h) { return pk(h.it); }).filter(function (k, i, X) { return X.indexOf(k) === i; });
     if (keys.length > 1) { s.msgs.push({ role: "sys", at: nowISO(), text: "؟ کدام پیشنهاد را پذیرفتی؟ «" + keys.join("»، «") + "» — هر دو همین عدد را دارند." }); return true; }
