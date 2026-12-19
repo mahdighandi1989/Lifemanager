@@ -52245,7 +52245,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var note = function (label, o0, n0) { var k = nz(o0); if (seen[k]) return; seen[k] = 1; var oo = o0, nn = n0;
       try { var DF = A.ASSIST && A.ASSIST.diffFrag20, d = DF ? DF(o0, n0) : null; if (d && d.runs.length === 1 && d.o.length <= 40 && d.n.length <= 40 && d.o && d.n) { oo = d.o; nn = d.n;
           /* دورِ ۳۱ (bind، C205 (1)): تکهٔ رقمیِ کمیتِ مرکب («۷۰۰» ⇐ «۴۰۰») در سطرِ تغییر همان کمیتِ کامل است («۲ میلیون و ۷۰۰» ⇐ «۲ میلیون و ۴۰۰») */
-          if (isNum(oo) && isNum(nn) && isNumD(D) && txt(D.o) && txt(D.n) && fzHas(o0, D.o) && fzHas(n0, D.n) && /(?:هزار|میلیون|میلیارد)/.test(D.o + D.n)) { oo = D.o; nn = D.n; } } } catch (e) { }
+          if ((isNum(oo) || MAGH31.test(nz(oo))) && (isNum(nn) || MAGH31.test(nz(nn))) && isNumD(D) && txt(D.o) && txt(D.n) && fzHas(o0, D.o) && fzHas(n0, D.n) && /(?:هزار|میلیون|میلیارد)/.test(D.o + D.n)) { oo = D.o; nn = D.n; } } } catch (e) { }
       ch.push({ kind: "story", label: label, old: oo, new: nn, why: "همان پیام را خودش اصلاح کرد" }); };
     /* دورِ ۳۱ (bind، C205 (2) / C88؛ S1 A31-24 s02 p19 «بنزین ۴ میلیون و ۲۰۰ نبود، ۴ میلیون و ۵۰۰ بود» ⇒ سطرِ درستِ «… = ۵ میلیون و ۷۰۰» ِ او بازنویسی و ✗ شد):
        اصلاحِ گفت‌وگو (by: model) دادهٔ او را عوض می‌کند، نه سطری را که او از آن داده حساب کرده بود. سطری که عددی حاصل از مقدارِ پیشین دارد (همان موتورِ کهنگی روی همان سطر:
@@ -52254,6 +52254,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var held31 = function (t) { if (base.by !== "model" || typeof t !== "string" || !txt(t)) return null;
       /* فقط سطری که کمیتِ بسته‌شده (به هویت، نه رقم — fixT با نگهبان‌های C205 (1)) در آن هست: «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» برای «دقیقه‌ای ۲ لیتر» ِ پمپ نه (A31-42) */
       if (fixT(t) == null) return null;
+      /* … مگر آنچه اصلاح شد حاصلِ همین سطرِ اوست («۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇐ «۲۱۶ میلیون»: درست کردنِ نتیجهٔ خودش، C86/C8) — آن سطر با تاریخچه عوض و دوباره سنجیده می‌شود */
+      try { var rr31 = fzRe(String(D.o)), mm31 = rr31 && rr31.exec(String(t)); if (mm31) { var k31 = mm31[0].search(/[0-9۰-۹٠-٩]/); if (k31 >= 0 && resAt31(String(t), mm31.index + k31)) return null; } } catch (e31) { }
       if (!isNumD(D)) return claimLine31(t) ? [] : null;
       try { var IT = staleCore25([{ k: "x", lab: "", t: String(t), zone: "work" }], D, null, { clause: fragClause(oldMsg, D) || "", noCtx: true }).filter(function (x) { return x.k === "x"; }); if (IT.length) return IT;
         /* سطری که حسابِ نوشته‌شده دارد (ادعای عددیِ خودش — a46/a45 همان سطر را می‌سنجند) و مقدارِ پیشین در آن است هم سطرِ خودش است: نگه داشته می‌شود؛ عددهای وابسته‌اش را
