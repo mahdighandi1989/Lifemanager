@@ -61427,7 +61427,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var span = herSpan(q, um.text), e = by(function (x) { return x.state === "wait" && x.ask && (x.ask.key || shownNamed(x, um)); })[0];   // دورِ ۲۷ (C54): ❓ ِ نشان‌داده‌شده هم، اگر نام برد
     /* دورِ ۳۱ (answer، C208 (b)): گزارشِ مدل هم فقط وقتی پاسخِ ❓ ِ همین ابزار است که داورِ پاسخ بگوید — C tC1t «دو تا ابزار اومده. اون «کارگاهی» همونیه …»
        ابزارِ دیگری را نام می‌برد و ❓ ِ «خلاقیت و تفکرِ واگرا» را جواب نمی‌دهد (پیش‌تر مدل fit=true گزارش کرد و همان ابزارِ پرسیده «رسید») */
-    try { if (e && A.ARB && A.ARB.known(s, um.text, "fit") && !A.ARB.answers(s, um.text, "fit", e.id)) return; } catch (eA) { }
+    /* گزارشِ مدل با نقل همان «مدل گزارش می‌دهد، صفحه می‌سنجد» است (ردِ به معنا: C tC1 p13 «من نمی‌خوام کسی رو قانع کنم …» نامِ ابزار را نمی‌برد و درست است) — پس
+       وتو فقط وقتی پاسخ به پرسشِ دیگری خورد (داور) یا نقل نامِ «…» ِ ابزارِ دیگری را دارد */
+    try { if (e && A.ARB) { var d31 = A.ARB.decide(s, um.text), mine31 = d31.to.some(function (x) { return x.kind === "fit" && String(x.id) === String(e.id); });
+      var nm31 = [e.ask.fa].concat((e.ask.alts || []).map(function (x) { return x && x.fa; })).filter(Boolean).map(function (x) { return zk(x).trim(); });
+      var hs31 = ""; try { hs31 = herSpan(q, um.text) || ""; } catch (eS) { } var qn31 = (String(q + " " + hs31).match(/«[^»]{2,80}»/g) || []).map(function (x) { return zk(x.slice(1, -1)).trim(); }).filter(Boolean);
+      var other31 = qn31.length > 0 && qn31.every(function (z) { return !nm31.some(function (n) { return n.indexOf(z) >= 0 || z.indexOf(n) >= 0; }); });
+      if (!mine31 && (d31.to.length > 0 || other31)) return; } } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }
