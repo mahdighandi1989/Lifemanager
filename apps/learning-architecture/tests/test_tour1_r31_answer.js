@@ -85,9 +85,9 @@ const FILE = require('./lla_boot.js').FILE;
   K.A31_2_A_s01 = async () => { const R = await run('A_s01', 277, () => { const out = []; APP.liveAll().forEach(r => { try { const pr = APP.STORY.priorFor(null, r.p.id); if (pr) out.push(pr.steps.map(x => [x.n, x.her || '', x.herAt || ''])); } catch (e) { } });
       try { const s = APP.ASSIST.cur(); const pr = APP.STORY.priorFor(s, ''); if (pr) out.push(pr.steps.map(x => [x.n, x.her || '', x.herAt || ''])); } catch (e) { }
       const U = APP.ASSIST.cur().msgs.filter(m => m.role === 'user'); const ya = (U.filter(m => String(m.text).trim() === 'آره').pop() || {}).at || '';
-      return { ya, steps: out, dl: APP.S.all('deadline', x => 1).map(x => x.what + ' | ' + x.date) }; });
+      return { ya, steps: out, pl: (APP.ASSIST.cur().plans || []).map(x => x.text + ' | ' + x.when) }; });
     const ya = R.x && R.x.ya; const bad = (R.x && R.x.steps || []).some(L => L.some(x => x[1] === 'ok' && ya && x[2] === ya));
-    const key = (R.x && R.x.dl || []).some(d => /کلید/.test(d));
+    const key = (R.x && R.x.pl || []).some(d => /کلید/.test(d) && !/next-session/.test(d));
     return [!!ya && !bad && key, J(R.x)]; };
 
   for (const k of Object.keys(K)) {
