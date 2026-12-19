@@ -2545,7 +2545,10 @@
       var CL = clauseSpans29(x), anyCov = CL.some(function (c) { return covered(c.t, U); }), anyAns = CL.some(function (c) { return ans(c.t); });
       if (!anyCov && !anyAns) { push({ k: "d", t: clip(x, 300) }); return; }   // هیچ بندش ننشسته ⇒ همان یک سطرِ کلِ جمله (رفتارِ پیشین، C149)
       /* جمله‌ای که بندی از آن نشسته: فقط بندهای خبریِ پوشش‌نیافته (با مقدار و واحد، بی حساب، نه استنتاجِ «پس/یعنی …»، نه 🎯) */
-      CL.forEach(function (c) { if (covered(c.t, U) || ans(c.t) || !QTY28.test(c.t) || INF31.test(c.t) || FUTURE.test(c.t) || forecastSent29(c.t) || fcBooked31(s, c.t)) return;
+      CL.forEach(function (c) { if (covered(c.t, U) || ans(c.t) || FUTURE.test(c.t) || forecastSent29(c.t) || fcBooked31(s, c.t)) return;
+        /* C206 (B s17 t13 «… V = 200 m^2 × 0.12 m = 24 m^3، یعنی ۲۴ مترمکعب شد»): بندِ حسابِ پوشش‌نیافته (با «=») که کلِ جمله پیش‌تر نگهش می‌داشت گم نمی‌شود ⇒ «حسابِ تو» */
+        if (/[=]/.test(c.t) && !covered(c.t, U)) { push({ k: "calc", t: clip(c.t, 300) }); return; }
+        if (!QTY28.test(c.t) || INF31.test(c.t)) return;
         var ck = []; try { ck = ST.arithChk(c.t, ut) || []; } catch (e) { } if (ck.length) return; push({ k: "d", t: clip(c.t, 300) }); });
     });
   };
