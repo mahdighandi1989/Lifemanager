@@ -65083,22 +65083,54 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        • «هیچی نمی‌مونه» = ۰ (پس از تقسیمِ بی‌باقی‌مانده هم)، «یکی می‌مونه» = ۱ (C60). «همون N می‌مونه» و «N تا کم میشه» بندِ باقی نیستند (C192). */
   var VERB30 = /(?<![آ-ی‌])(باقی[‌\s]?می[‌\s]?مونه|باقی[‌\s]?می[‌\s]?ماند|باقی[‌\s]?میمونه|باقی[‌\s]?نمی[‌\s]?مونه|باقی[‌\s]?نمی[‌\s]?ماند|اضافه\s*می[‌\s]?مونه|اضافه\s*میمونه|می[‌\s]?مونه|میمونه|می[‌\s]?ماند|باقی[‌\s]?موند|باقی[‌\s]?ماند|نمی[‌\s]?مونه|نمیمونه|نمی[‌\s]?ماند|نموند|نماند|موند|ماند|کم\s*میاد|کم\s*می[‌\s]?آید|کم\s*میاره|کم\s*دار(?:م|یم|ه|ند|ن|ی)|اضافه\s*میاد|اضافه\s*می[‌\s]?آید|زیاد\s*میاد)(?![آ-ی‌])/g;
   var FIL30 = "(?:(?:برام|برامون|براش|براشون|واسم|واسمون|برای\\s+[^\\s\\d،,.؛:!?؟]+|واسه\\s+[^\\s\\d،,.؛:!?؟]+)\\s*)?";
-  var PRE30 = new RegExp("(?:(?:^|[^\\d.])از\\s*(\\d+)\\s*(?:تا\\s*)?(?:[^\\s\\d،,.؛:!?؟]+\\s*)?[،,]?\\s*)?(\\d+(?:\\.\\d+)?|یکی|هیچی|هیچ\\s*چیزی?|چیزی)\\s*((?:(?:هزار|میلیون|میلیارد|تومن|تومان|ریال)(?![آ-ی])\\s*)*)(?:تا\\s*)?(?:([^\\s\\d،,.؛:!?؟]+)\\s*)?(?:(?!هم(?![آ-ی]))[^\\s\\d،,.؛:!?؟]+\\s+(?=(?:هم\\s*)?$))?(?:هم\\s*)?(?:از\\s*(\\d+)\\s*(?:تا\\s*)?)?" + FIL30 + "(?:هم\\s*)?$", "d");
+  var PRE30 = new RegExp("(?:(?:^|[^\\d.])از\\s*(\\d+)\\s*(?:تا\\s*)?(?:[^\\s\\d،,.؛:!?؟]+\\s*)?[،,]?\\s*)?(\\d+(?:\\.\\d+)?|یکی|هیچی|هیچ\\s*چیزی?|چیزی|(?<![آ-ی‌])(?:دو|سه|چهار|پنج|شش|شیش|هفت|هشت)(?=\\s*تا(?![آ-ی])))\\s*((?:(?:هزار|میلیون|میلیارد|تومن|تومان|ریال)(?![آ-ی])\\s*)*)(?:تا\\s*)?(?:([^\\s\\d،,.؛:!?؟]+)\\s*)?(?:(?!هم(?![آ-ی]))[^\\s\\d،,.؛:!?؟]+\\s+(?=(?:هم\\s*)?$))?(?:هم\\s*)?(?:از\\s*(\\d+)\\s*(?:تا\\s*)?)?" + FIL30 + "(?:هم\\s*)?$", "d");
+  /* دورِ ۳۱ (C215؛ S1 D31-8): خوانشِ «پخش» در همان جمله (پیش از بندِ باقی)، فقط با عددهای صحیحِ بی‌مقیاس:
+       • با سهم: «… N <نام> هر کدوم/هر <نام>/نفری k (تا)» و M = نزدیک‌ترین عددِ پیش از N ⇒ {M, N, k}؛ عددی میانِ سهم و بند فقط اگر همان N × k باشد («پس ۶ تا میره»)
+       • بی سهم: «M (تا) … رو بین/میانِ N (تا) … پخش/تقسیم/قسمت» ⇒ {M, N}
+     جز این ⇒ null (خوانندهٔ پیشین). خوانشی که پخش است ولی عددهایش صحیحِ بی‌مقیاس نیست ⇒ {none} (هرگز «M − N») */
+  var SHARE31 = /(?:^|[\s،,:؛(])(?:هر\s*(?:کدوم|کدام|کدومشون|کدامشان|کدوم‌شون|کس|کی|نفر|یک|یکی|[^\s\d،,.؛:!?؟]+)|نفری|به\s*هر\s*(?:کدوم|کدام|نفر))\s*(?:هم\s*)?(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی]))?/g;
+  var DIST31 = /(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی])\s*)?(?:[^\s\d،,.؛:!?؟]+\s+){0,3}?(?:رو|را)\s+(?:بین|میان|میون|میانِ|میونِ)\s*(\d+)(?![\d.\/])\s*(?:تا(?![آ-ی])\s*)?(?:[^\s\d،,.؛:!?؟]+\s+){0,3}?(?:پخش|تقسیم|قسمت|بخش)/;
+  function dist215(t, T, s0, st, inChk) {
+    var seg = t.slice(s0, st.a), tokAt = function (p) { for (var k = 0; k < T.length; k++) if (T[k].k === "n" && T[k].a <= p && p < T[k].b) return k; return -1; };
+    var plain = function (k) { var x = k >= 0 ? T[k] : null; return x && !x.pct && !x.cst && !x.mag && !x.cm && x.v.d === ONE && String(x.raw).indexOf(".") < 0 && !inChk(x.a) ? x : null; };
+    var ok3 = function (x) { return x && !x.pct && !x.cst && !inChk(x.a); };
+    SHARE31.lastIndex = 0; var m, sh = null; while ((m = SHARE31.exec(seg))) sh = m;
+    if (sh) {
+      var kk = tokAt(s0 + sh.index + sh[0].search(/\d/)), ka = kk >= 0 ? T[kk].a : -1;
+      var nk = -1, mk = -1; for (var j = kk - 1; j >= 0 && T[j].a >= s0; j--) if (T[j].k === "n") { if (nk < 0) nk = j; else { mk = j; break; } }
+      if (kk >= 0 && nk >= 0 && mk >= 0) {
+        var gap = t.slice(T[nk].b, ka); if (/\d/.test(gap) || gap.split(/\s+/).filter(Boolean).length > 6) return null;
+        if (!/(?:بین|میان|میون|میانِ|میونِ|برای|به)\s*$/.test(t.slice(Math.max(s0, T[nk].a - 12), T[nk].a))) return null;   // شمارِ گیرنده‌ها: «بین ۶ تا …»، «برای ۳ اتاق»
+        var X = plain(mk), Nn = plain(nk), K = plain(kk);
+        if (!ok3(T[mk]) || !ok3(T[nk]) || !ok3(T[kk])) return null;
+        if (!X || !Nn || !K) return { none: "پخش با عددهایی که صفحه این‌جا نمی‌خواند (مقیاس یا اعشار)" };
+        for (var q = kk + 1; q < T.length && T[q].a < st.a; q++) if (T[q].k === "n" && cmp(T[q].v, mul(Nn.v, K.v)) !== 0) return null;
+        return { M: X.v, N: Nn.v, k: K.v };
+      }
+    }
+    var dm = DIST31.exec(seg); if (!dm) return null;
+    var m1 = tokAt(s0 + dm.index), n1 = tokAt(s0 + dm.index + dm[0].indexOf(dm[2], dm[0].search(/(?:بین|میان|میون)/)));
+    if (m1 < 0 || n1 < 0 || /\d/.test(t.slice(s0 + dm.index + dm[0].length, st.a))) return null;
+    if (!ok3(T[m1]) || !ok3(T[n1])) return null;
+    var Mx = plain(m1), Nx = plain(n1); if (!Mx || !Nx || Nx.v.n === Z) return { none: "پخش با عددهایی که صفحه این‌جا نمی‌خواند (مقیاس یا اعشار)" };
+    return { M: Mx.v, N: Nx.v, k: null };
+  }
   function remains30(t, all, out, U) {
     var T = tokens(t), sts = [], m; VERB30.lastIndex = 0;
     var tokAt = function (p) { for (var k = 0; k < T.length; k++) if (T[k].k === "n" && T[k].a <= p && p < T[k].b) return k; return -1; };
     while ((m = VERB30.exec(t))) {
       var v0 = m.index, verb = m[1].replace(/\s+/g, " "), neg = /^(?:باقی[‌\s]?)?ن(?:می|مو|ما)/.test(m[1]), w0 = Math.max(0, v0 - 90), pm = PRE30.exec(t.slice(w0, v0)); if (!pm) continue;
-      var g2 = pm[2], ga = w0 + pm.indices[2][0], isD = /^\d/.test(g2), zero = /^(?:هیچ|چیزی)/.test(g2);
-      if (zero !== neg || (!isD && !zero && g2 !== "یکی")) continue;   // «۵ تا نمی‌مونه» / «هیچی می‌مونه» بندِ باقی نیست
+      var g2 = pm[2], ga = w0 + pm.indices[2][0], isD = /^\d/.test(g2), zero = /^(?:هیچ|چیزی)/.test(g2), wn31 = !isD && !zero && g2 !== "یکی" ? NUMW_U[g2] : 0;   // دورِ ۳۱ (C215): «دو تا می‌مونه» — عددِ واژه‌ای پیش از «تا»
+      if (zero !== neg || (!isD && !zero && g2 !== "یکی" && !wn31)) continue;   // «۵ تا نمی‌مونه» / «هیچی می‌مونه» بندِ باقی نیست
       var tk = null, a = ga, nb = ga + g2.length; if (isD) { var k0 = tokAt(ga); if (k0 < 0) continue; tk = T[k0]; a = tk.a; nb = tk.b; if (tk.pct || tk.cst || /[:\/]/.test(t[tk.a - 1] || "")) continue; }   // «تا ۱۰:۳۰ روشن موند» ساعت است
       var pw0 = (/([^\s\d]+)\s*$/.exec(t.slice(Math.max(0, a - 20), a)) || [])[1] || "";
       var sA = a; while (sA > 0 && !/[.!?؟\n؛]/.test(t[sA - 1])) sA--; if (/مطمئن|احتمال|شانس|فکر\s*کنم/.test(t.slice(sA, v0)) && /\d\s*(?:%|درصد)/.test(t.slice(sA, v0))) continue;   // پیش‌بینی (🎯، C90/C152)، نه بندِ باقی
-      if (/^(?:همون|همان|هنوز|ماه|روز|سال|هفته|ساعت|گام|مرحله|سطر|شماره|ردیف)$/.test(pw0) || (pw0 === "از" && !pm[1])) continue;   // C192، C136
+      if ((/^(?:همون|همان|هنوز|ماه|روز|سال|هفته|ساعت|گام|مرحله|سطر|شماره|ردیف)$/.test(pw0) && !(pw0 === "هنوز" && /^کم/.test(verb))) || (pw0 === "از" && !pm[1])) continue;   // C192، C136؛ دورِ ۳۱ (A31-21): «هنوز ۶۰۰ میلیون کم دارم» بندِ کم است (C192 فقط «همون N می‌مونه»)
       var u4 = pm[4] || ""; if ((/^(?:ب|ن)[آ-ی]+(?:م|یم|ید|ند)$/.test(u4) && !/^(?:برام|برامون|براشون|بنام)$/.test(u4)) || /^(?:می|نمی)[‌]?[آ-ی]+(?:م|یم|ید|ند)$/.test(u4)) continue;   // «۷۰ میلیون بگیریم می‌مونه ۱۱۵ − ۷۰»: فعل میانِ عدد و «می‌مونه» ⇒ بندِ باقی نیست
       var w = u4 && !/^(?:تا|هم|هم‌|و|از|اضافه|رو|را|که)$/.test(u4) && !/^(?:می|نمی)/.test(u4) && !/^(?:ب|ن)[آ-ی]+(?:م|یم|ید|ند)$/.test(u4) ? u4.replace(/[ِٔ]+$/, "") : "";
       var kd = /^کم/.test(verb) ? "short" : /^(?:اضافه|زیاد)/.test(verb) && !/مون|میمونه/.test(verb) ? "sur" : "rem", of = pm[1] || pm[5];
-      sts.push({ a: a, nb: nb, e: v0 + m[0].length, raw: zero ? "0" : g2 === "یکی" ? "1" : g2, tk: tk, nv: zero ? F(Z) : g2 === "یکی" ? F(ONE) : null, zero: zero, w: w, kd: kd, verb: verb, of: of ? dec(of) : null });
+      var ofA = pm[1] ? w0 + pm.indices[1][0] : pm[5] ? w0 + pm.indices[5][0] : -1;
+      sts.push({ ofA: ofA, a: a, nb: nb, e: v0 + m[0].length, raw: zero ? "0" : g2 === "یکی" ? "1" : wn31 ? String(wn31) : g2, tk: tk, wn31: !!wn31, nv: zero ? F(Z) : g2 === "یکی" ? F(ONE) : wn31 ? F(B(wn31)) : null, zero: zero, w: w, kd: kd, verb: verb, of: of ? dec(of) : null });
     }
     /* دورِ ۳۰ (D26-24، aD4 p4؛ C141 «هرگز بی‌صدا»): فعل پیش از عدد — «… ۱۸۰، می‌مونه حدود ۵۹ و ۷ دهم» — کلِ آن (درازای تخته، برش) در جمله نیست ⇒ «؟ نسنجیده»؛ صفحه حدس نمی‌زند */
     var VF30 = /(?<![آ-ی‌])(?:باقی[‌\s]?)?(?:می[‌\s]?مونه|میمونه|می[‌\s]?ماند)\s+(?:(?:حدود(?:ِ|اً)?|تقریباً|تقریبا)\s*)?(?=\d)/g, mv;
@@ -65115,8 +65147,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var rdT = function (x) { if (!x || x.pct || x.cst) return null; var r; if (x.alt) r = [x.alt, x.v]; else if (money && !x.mag && !x.cm && x.v.d === ONE && String(x.raw).indexOf(".") < 0) r = [mul(x.v, K3), x.v]; else r = [x.v]; r.sc = !!(x.mag || x.cm); return r; };
     var inChk = function (p) { return all.some(function (c) { return c.pos <= p && p < c.pe; }) || U.some(function (u) { return u.pos <= p && p < u.pe; }); };
     var isSt = function (p) { return sts.some(function (x) { return x.a <= p && p < x.nb; }); };
-    var cands = function (from, to) {
-      var o = []; for (var k = 0; k < T.length; k++) { var x = T[k]; if (x.k !== "n" || x.a < from || x.b > to || x.pct || x.cst || x.v.d !== ONE || inChk(x.a) || isSt(x.a)) continue;
+    var cands = function (from, to, dec31) {
+      var o = []; for (var k = 0; k < T.length; k++) { var x = T[k]; if (x.k !== "n" || x.a < from || x.b > to || x.pct || x.cst || inChk(x.a) || isSt(x.a)) continue;
+        /* دورِ ۳۱ (C244؛ A31-11): عددِ اعشاریِ تنها میانِ مبلغ‌های «میلیون» دو خوانش دارد — «هزار» (نخست، C102) و مقیاسِ همسایه */
+        if (x.v.d !== ONE) { if (!dec31 || !money || x.mag || x.cm || String(x.raw).indexOf(".") < 0) continue;
+          var gs = T.filter(function (z) { return z.k === "n" && z !== x && !z.pct && z.a >= from && z.b <= to + 40 && (z.mag || 0) >= 6; }).map(function (z) { return z.mag; });
+          if (!gs.length || gs.some(function (g) { return g !== gs[0]; })) continue;
+          var rd31 = [mul(x.v, K3), mul(x.v, F(p10(gs[0])))]; rd31.sc = true; rd31.dec31 = { raw: x.raw, g: gs[0] }; o.push({ rd: rd31, v: rd31[0], raw: x.raw, a: x.a, w: "", tail: "" }); continue; }
         if (!x.int && !x.mag && !x.cm) continue;
         var pw = T[k - 1] && T[k - 1].k === "w" ? T[k - 1].t.replace(/[ِٔ]+$/, "") : "", pw2 = T[k - 2] && T[k - 2].k === "w" ? T[k - 2].t.replace(/[ِٔ]+$/, "") : "", nx1 = T[k + 1], nx2 = T[k + 2], nx3 = T[k + 3];
         var allOf = pw === "هر" && nx1 && nx1.t === "تا" && nx2 && nx2.k === "w" && /^(?:رو|را)$/.test(nx2.t);   // «هر ۳۰ تا رو چیدیم» = همهٔ ۳۰ تا، نه نرخ
@@ -65132,12 +65169,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       return o; };
     /* نتیجهٔ حسابِ خودش: عددِ نوشته‌اش با واژهٔ مقیاسش (C108/C109: بندِ بعدی با عددِ خودِ او سنجیده می‌شود)، وگرنه مقدارِ حساب */
     var resRd = function (c) { var x = c.sv30; if (x && !x.pct && (x.mag || x.cm || !c.ok || money)) { var r = rdT(x); if (r) return r; } return c.ok && c.v29 && pt(c.v29) ? [c.v29.lo] : null; };
-    var sentA = function (p) { var q = p; while (q > 0 && !/[.!?؟\n؛]/.test(t[q - 1])) q--; return q; };
+    var sentA = function (p) { var q = p; while (q > 0 && !(/[.!?؟\n؛]/.test(t[q - 1]) && !(t[q - 1] === "." && /\d/.test(t[q - 2] || "") && /\d/.test(t[q] || "")))) q--; return q; };   // دورِ ۳۱ (A31-11): ممیزِ «۲۱٫۹۶» پایانِ جمله نیست
     var pick = function (A, i) { return A[Math.min(i, A.length - 1)]; };
     var resOf = function (c) { return c && !c.ask && !c.conv && !c.other && c.kind !== "remc" && !c.rem29 && c.v29 && pt(c.v29); };
     sts.forEach(function (st) {
       if (inChk(st.a)) return; var s0 = sentA(st.a);
       var E = null; all.forEach(function (c) { if (c.pe <= st.a && (c.pos >= s0 || st.of) && (!E || c.pe > E.pe)) E = c; });
+      /* دورِ ۳۱ (A31-11؛ C180): «اگه اجاره ۲۱٫۹۶ بشه، از ۶۰ میلیون ۴۰ میلیون می‌مونه» — جمله عددِ خودش را دارد ⇒ حسابِ جملهٔ دیگر («۶۰ − ۱۸ − ۱۲») پایه نیست.
+         «۳ تا هم از ۱۸ می‌مونه» (بی عددِ دیگر در جمله؛ C136 round28 pwA2 p11) همان حسابِ پیشین را پایه دارد */
+      if (E && E.pos < s0 && st.of) { var own31 = T.some(function (x) { return x.k === "n" && x.a >= s0 && x.b <= st.a && !(x.a <= st.ofA && st.ofA < x.b) && !(x.a <= st.a && st.a < x.b) && cmp(x.v, st.of) !== 0; }); if (own31) E = null; }   // «کیک ۵۰ برش داره، پس از ۵۰ تا ۷ تا می‌مونه» همان کل را بازمی‌گوید (F2-026)
       /* مبلغِ میلیونی در همین جمله (یا حسابِ پیش از آن) ⇒ عددِ تنها دو خوانش دارد (C154) */
       var mA = E ? Math.min(s0, E.pos) : s0; money = T.some(function (x) { return x.k === "n" && !x.pct && x.a >= mA && x.b <= st.e && ((x.mag || 0) >= 6 || x.cm); });
       var N = st.nv ? [st.nv] : rdT(st.tk); if (!N) return;
@@ -65146,18 +65186,35 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var judge = function (Qs, H, exprF) {
         var V = Qs.map(function (Q) {
           var r = [0, 1].map(function (i) { var q = pick(Q, i), h = pick(H, i), n = pick(N, i), d = cmp(q, h) >= 0 ? sub(q, h) : sub(h, q); return { q: q, h: h, d: d, ok: cmp(d, n) === 0 }; });
-          if (r[0].ok) return { ok: true, r: r[0] }; if (r[1].ok) return { ok: true, r: r[1] };
+          if (r[0].ok) return { ok: true, r: r[0], i: 0, rr: r }; if (r[1].ok) return { ok: true, r: r[1], i: 1, rr: r };
           for (var i = 0; i < 8; i++) { var q = pick(Q, i & 1), h = pick(H, (i >> 1) & 1), n = pick(N, (i >> 2) & 1), d = cmp(q, h) >= 0 ? sub(q, h) : sub(h, q); if (cmp(d, n) === 0) return { mixed: true }; }
-          return { ok: false, r: r[0] }; });
+          return { ok: false, r: r[0], rr: r }; });
         if (V.some(function (x) { return x.mixed; })) { none("خوانشِ مبلغ‌ها (هزار یا واحد) روشن نیست"); return; }
         if (V.length > 1 && !V.every(function (x) { return x.ok === V[0].ok && (x.ok || cmp(x.r.d, V[0].r.d) === 0); })) { none("چند کلِ ممکن در متنش هست و حکمِ یکسان نمی‌دهند"); return; }
         var sc = money || N.sc || H.sc || Qs.some(function (Q) { return Q.sc; });
         var fmtA = function (v) { if (sc && v.d === ONE && v.n >= B(1000)) { var s = fmtCmApx(iv(v), 9); if (s) return s; } return v.d === ONE ? String(v.n) : rs29(v); };
         var R = V[0].r, big = cmp(R.q, R.h) >= 0 ? R.q : R.h, sm = big === R.q ? R.h : R.q;
         out.push({ expr: exprF ? exprF(R) : fmtA(big) + " − " + fmtA(sm), said: st.raw, saidT: pretty(t.slice(st.a, st.e)), val: num(R.d), valT: sc ? fmtA(R.d).replace(/^\d+$/, function (x) { return fa(x); }) : fmtF(R.d),
-          ok: V[0].ok, kind: "remc", rem29: st.kd, pos: st.a, pe: st.e, sx: false }); };
+          ok: V[0].ok, kind: "remc", rem29: st.kd, pos: st.a, pe: st.e, sx: false });
+        /* دورِ ۳۱ (C244 b/c؛ A31-11): عددِ اعشاریِ تنها — درست فقط با مقیاسِ همسایه ⇒ ✓ با نامِ همان خوانش؛ نادرست در هر دو ⇒ ✗ با مقدارِ هر خوانش */
+        var DH = H.dec31 ? H : null; if (DH && V.length === 1 && V[0].rr) { var o31 = out[out.length - 1], dw = MAGW[DH.dec31.g] || "", dr = fa(DH.dec31.raw), dv = fmtF(dec(DH.dec31.raw));
+          if (V[0].ok && V[0].i === 1) { o31.rdC = "«" + dr + " " + dw + "»"; o31.rdShow = true; o31.expr = fmtA(V[0].r.q) + " − " + dr + " " + dw; }
+          else if (!V[0].ok) { var rr = V[0].rr; o31.expr = fmtA(rr[0].q) + " − " + dr; o31.valT = "با «" + dv + " هزار» " + fmtA(rr[0].d) + "؛ با «" + dv + " " + dw + "» " + fmtA(rr[1].d) + " — در هیچ خوانش «" + fa(pretty(t.slice(st.a, st.e))) + "» نمی‌شود"; o31.dec31 = true; } } };
       var uniq = function (C) { var seen = {}, Qs = []; C.slice().reverse().forEach(function (x) { var key = String(x.v.n) + "/" + String(x.v.d); if (!seen[key]) { seen[key] = 1; Qs.push(x.rd); } }); return Qs; };
       var ofRd = st.of ? (money ? [mul(st.of, K3), st.of] : [st.of]) : null;
+      if (ofRd && st.ofA >= 0) { var ko = tokAt(st.ofA); if (ko >= 0 && (T[ko].mag || T[ko].cm) && !T[ko].pct) { var ro = rdT(T[ko]); if (ro) ofRd = ro; } }   // دورِ ۳۱ (A31-11): «از ۶۰ میلیون» مقیاسِ خودش را دارد
+      /* دورِ ۳۱ (C215؛ S1 D31-8، tD3 p31): باقیِ پخش — «M رو بین N تا … (هر کدوم k تا)، r تا می‌مونه». شمارِ N هرگز چون مبلغ کم نمی‌شود («۱۳ − ۶» خطا بود) */
+      var D5 = !E && !st.of ? dist215(t, T, s0, st, inChk) : null;
+      if (st.wn31 && !D5) return;   // عددِ واژه‌ای فقط در خوانشِ پخش (C215)؛ جای دیگر مثلِ پیش بی سطر (C136: C s28 p9 «سه تا می‌مونه: پپ، پد، دپ»)
+      if (D5) { {
+        if (D5.none) { none(D5.none); return; }
+        if (st.tk && (st.tk.mag || st.tk.cm || st.tk.v.d !== ONE || String(st.tk.raw).indexOf(".") >= 0)) { none("پخش با باقی‌ای که صفحه این‌جا نمی‌خواند (مقیاس یا اعشار)"); return; }
+        var Mv = D5.M, Nv = D5.N, rv = st.nv || st.tk.v, kd5;
+        if (D5.k != null) { var got = sub(Mv, mul(Nv, D5.k)); out.push({ expr: rs29(Mv) + " − " + rs29(Nv) + " × " + rs29(D5.k), said: st.raw, saidT: pretty(t.slice(st.a, st.e)), val: num(got), valT: fmtF(got), ok: cmp(got, rv) === 0, kind: "remc", rem29: st.kd, pos: st.a, pe: st.e, sx: false, dist31: true }); return; }
+        kd5 = sub(Mv, rv); var qn = div(kd5, Nv), md = F(Mv.n % Nv.n);
+        if (cmp(kd5, F(Z)) < 0 || qn.d !== ONE) { out.push({ expr: "باقی‌ماندهٔ " + rs29(Mv) + " ÷ " + rs29(Nv), said: st.raw, saidT: pretty(t.slice(st.a, st.e)), val: num(md), valT: fmtF(md), ok: false, kind: "remc", rem29: st.kd, pos: st.a, pe: st.e, sx: false, dist31: true }); return; }
+        if (cmp(rv, Nv) >= 0) { none("با پخشِ برابر میان " + fa(rs29(Nv)) + " تا، باقیِ «" + fa(st.raw) + "» از شمارِ آن‌ها کمتر نیست — سهمِ هر کدام گفته نشده"); return; }
+        out.push({ expr: "باقی‌ماندهٔ " + rs29(Mv) + " ÷ " + rs29(Nv), said: st.raw, saidT: pretty(t.slice(st.a, st.e)), val: num(md), valT: fmtF(md), ok: true, kind: "remc", rem29: st.kd, pos: st.a, pe: st.e, sx: false, dist31: true }); return; } }
       if (E) {
         if (E.kind === "remc" || E.conv || E.rem29) return;
         if (E.ask || !E.v29 || !pt(E.v29) || (!E.ok && !(E.sv30 && !E.sv30.pct))) { none("حسابِ پیش از آن خودش " + (E.ask ? "هنوز روشن نیست" : "نمی‌خواند") + " — باقی/کم را صفحه نسنجید"); return; }
@@ -65187,7 +65244,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (!C1.length && !ofRd && !st.zero) { var P0 = null; all.forEach(function (c) { if (c.pe <= s0 && c.ok && resOf(c) && (!P0 || c.pe > P0.pe)) P0 = c; });
         var P0r = P0 && !/\d/.test(t.slice(P0.pe, s0)) ? resRd(P0) : null;
         if (P0r && P0r.some(function (v) { return N.some(function (n) { return cmp(v, n) === 0; }); })) { judge([P0r], [F(Z)], function () { return P0.expr; }); return; } }
-      if (ofRd) { var oth = C1.filter(function (x) { return cmp(x.v, st.of) !== 0 && !(x.rd.length > 1 && cmp(x.rd[1], st.of) === 0); }); if (oth.length !== 1) { none("کلِ لازم یا موجود در جمله‌اش روشن نیست"); return; } judge([ofRd], oth[0].rd); return; }
+      if (ofRd) { var oth = C1.filter(function (x) { return cmp(x.v, st.of) !== 0 && !(x.rd.length > 1 && cmp(x.rd[1], st.of) === 0) && !(st.ofA >= 0 && x.a <= st.ofA && st.ofA < x.a + String(x.raw || "").length + 1); });
+        if (!oth.length) oth = cands(s0, st.a, true).filter(function (x) { return x.rd.dec31; }); if (oth.length !== 1) { none("کلِ لازم یا موجود در جمله‌اش روشن نیست"); return; } judge([ofRd], oth[0].rd); return; }
       if (C1.length === 1) {   // یک عدد + نتیجهٔ حسابِ خودش در جملهٔ درست پیش از آن (بی عددی میانشان)
         var P = null; all.forEach(function (c) { if (c.pe <= s0 && resOf(c) && (!P || c.pe > P.pe)) P = c; });
         if (P && !/\d/.test(t.slice(P.pe, s0))) { var Pr = resRd(P); if (Pr) { judge([C1[0].rd], Pr); return; } }
