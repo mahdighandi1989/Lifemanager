@@ -58,7 +58,11 @@ const srcMsg = (src) => { const m = /^(round31[A-D]\/[^ ]+) p(\d+)/.exec(String(
       if (!D) return { id: it.id, kind: it.kind, ok: false, why: ['no pair'], frag: fragE, fix };
       /* (۱) bound */
       const vo = occV(D.o); const herV = it.kind === 'second_correction' ? occV((/(?:نیست|نبود)[^،,]*[،,]\s*([^.!؟?]*)/.exec(it.setup[0]) || [, ''])[1])[0] : occV(tok)[0];
-      if (!(vo.length >= 1 && vo.some(v => Math.abs(v - herV) <= 1e-6 * Math.max(1, Math.abs(herV))))) why.push('bound: pair «' + D.o + '» ⇒ «' + D.n + '» is not the datum «' + tok + '»');
+      /* همان کمیت: مقدارِ پیشینِ جفت (با بزرگی‌اش، یا رقمِ خامش وقتی نشانهٔ او بزرگی را در بند جدا آورده بود — «۳۲۰» ِ «۳۲۰ هزار») همان مقدارِ نشانهٔ اوست */
+      const raw = (t) => { try { return (A.liveOccs30(String(t)) || []).map(o => o.v); } catch (e) { return []; } };
+      const eqv = (a, b) => Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+      const herR = it.kind === 'second_correction' ? null : raw(tok)[0];
+      if (!(vo.length >= 1 && (vo.some(v => eqv(v, herV)) || (herR != null && raw(D.o).some(v => eqv(v, herR)))))) why.push('bound: pair «' + D.o + '» ⇒ «' + D.n + '» is not the datum «' + tok + '»');
       /* (۲) must_not_change */
       /* صفحه جفتِ اصلاح را فقط بر رکوردهای همان پیامِ منبع (و صورتی که آن پیام را دارد) می‌گذارد: متنِ هم‌رقمی که در همان پیام است با همان پیام سنجیده می‌شود —
          جایگزینی در کلِ پیام فقط درونِ بندِ نقل‌شده می‌نشیند؛ متنِ هم‌رقمِ پیامِ دیگر به این جفت نمی‌رسد (پیوندِ رکورد به پیامش)، و جداگانه هم سنجیده می‌شود (اطلاع) */
@@ -77,6 +81,6 @@ const srcMsg = (src) => { const m = /^(round31[A-D]\/[^ ]+) p(\d+)/.exec(String(
   if (process.env.VERBOSE) red.forEach(r => console.log('RED', r.id, r.kind, '«' + r.frag + '» ⇒ «' + r.fix + '»', JSON.stringify(r.D), '::', r.why.join(' | ')));
   if (process.env.SKIPS) R.filter(r => r.skip).forEach(r => console.log('SKIP', r.id, r.skip));
   if (errs.length) { console.log('ERRORS:', errs.join('\n')); process.exit(1); }
-  if (process.env.LLA_BIND_ORACLE_STRICT && red.length) process.exit(1);
+  if (red.length && !process.env.LLA_BIND_ORACLE_REPORT) { console.log('ERRORS: ' + red.length + ' binding properties red (VERBOSE=1 lists them)'); process.exit(1); }
   console.log('NO ERRORS test_tour1_r31_bind_oracle (green ' + g + '/' + t + ', builder_only/unreachable ' + sk + ')');
 })();

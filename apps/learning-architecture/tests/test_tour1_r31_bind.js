@@ -47,6 +47,10 @@ const CASES = {
     // look-alike: her shrub calc «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» keeps its words and gets no stale mark
     { id: 'A31-42 look-alike', re: /۱٫۶ لیتر شد، نه ۲/, check: (d) => { const L = logL(d).filter(l => /۱۲ × ۲ = ۲۴ لیتر/.test(l)); return { ok: L.length > 0 && L.every(l => !/⟳ کهنه|اصلاح شد ⇐/.test(l)), got: L.join(' ‖ ').slice(0, 400) }; } },
   ],
+  B_s11: [
+    // B31·D8 (s11 p5): «… صفحه ۸×۸ بود، همون صفحه‌ی شطرنج» (model fix «صفحه ۸×۸ بود») ⇒ BASE31: «۸×۸ بود» glued into statement and title
+    { id: 'B31·D8', re: /صفحه ۸×۸ بود، همون صفحه‌ی شطرنج/, check: (d) => { const S = sysAfter(d, /صفحه ۸×۸ بود، همون صفحه‌ی شطرنج/), L = logL(d).join(' ‖ '); return { ok: /۸×۸/.test(S) && !/۸×۸ بود/.test(S + L), got: S.slice(0, 400) }; } },
+  ],
   C_s23: [
     // C31-29 (s23 p17): «مهمونا ۱۲ تا نیستن، ۱۵ تان» ⇒ BASE31: «۱۵ تان» glued into the statement
     { id: 'C31-29', re: /مهمونا ۱۲ تا نیستن، ۱۵ تان/, check: (d) => { const S = sysAfter(d, /مهمونا ۱۲ تا نیستن، ۱۵ تان/); return { ok: !/«۱۵ تان»/.test(S) && /۱۵/.test(S), got: S.slice(0, 400) }; } },
