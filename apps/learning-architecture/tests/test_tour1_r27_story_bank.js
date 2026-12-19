@@ -2,7 +2,7 @@
 // شمارهٔ هر ورودی = جای آن در فایلِ بانک (۱-مبنا). ورودی‌ای که این سهم نمی‌تواند برآورده کند در info.nc با دلیل می‌آید (هرگز بی‌صدا رد نمی‌شود، هرگز ویرایش نمی‌شود).
 // «نشستِ سه‌مسئله‌ایِ ۲۷»: A «قفسه‌های انباری» (نخست، طرح دارد)، B «مهره‌های رنگی» (دوم)، C «جلسهٔ ۴۵ دقیقه‌ای» (وسطِ کار)؛ پروندهٔ تمرینِ «تمرینِ خوابِ زود».
 // LLA_FILE = ساختِ دیگر؛ ONLY=<شماره‌ها با ویرگول>. ساعتِ صفحه دست نمی‌خورد؛ هیچ تاریخِ تقویمی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -10,7 +10,7 @@
 //  ۶) محتوا: ورزشِ همهٔ حرکت‌ها، گام برای همهٔ حرکت‌ها با مسئله‌های تمرینیِ پیش‌فرض، شکل/نماد/تعریف/برهانِ خلف/ابعاد/هم‌ریختی/بازنگری/…
 //  ۷) گامِ درستِ شبیه‌ساز فردا برنمی‌گردد (همان نردبان).
 // خطا ⇒ کدِ خروجِ غیرصفر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

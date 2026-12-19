@@ -10,7 +10,7 @@
 //  plot     INF8 — جدولِ دوستونیِ عددی یا رشتهٔ عدد در پیام ⇒ نمودارِ خطیِ کوچکِ SVG زیرِ پیام (s07، s19)؛ متنِ ساده/تاریخ/تلفن ⇒ هیچ
 //  fen      INF9 — FEN در پیام ⇒ صفحهٔ ۸×۸ ِ یونیکد زیرِ پیام (s21)؛ FEN ِ بدشکل ⇒ هیچ
 // LLA_FILE = ساختِ دیگر؛ ONLY=plain,trigger … ؛ LLA_VARIANTS = مسیرِ دیگرِ بانک.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

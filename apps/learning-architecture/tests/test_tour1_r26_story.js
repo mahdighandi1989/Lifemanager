@@ -7,7 +7,7 @@
 //  bank     هر ورودیِ story در بانکِ مستقلِ tests/variants/VARIANTS_R26.json (اگر هست) — بخشِ «bank»
 //  clock    هیچ انتظاری به تاریخِ تقویم بسته نیست (موعدها از «امروز» ِ صفحه حساب می‌شوند).
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE26)؛ ONLY=u11,aA4,oB1y,oB1x,pwC2,oA1,pwD2,count,neg,close,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

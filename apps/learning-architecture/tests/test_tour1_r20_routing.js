@@ -3,7 +3,7 @@
 //  _AI_TASKS) در tests/test_lla_coach_route.py است؛ این‌جا تنها جای فراخوانیِ a26 (AS.chatTask، تابعِ خالص) و پشتیبانِ ۴۲۲/بی‌مدل.
 //  بانکِ مستقل: tests/variants/VARIANTS_R20.json (rc = MT2.routing، ۱۹ ورودی؛ LLA_VARIANTS = مسیرِ دیگر) — هر ورودی یا در صفحه سنجیده می‌شود
 //  یا صریحاً به آزمونِ سرور سپرده می‌شود (backend)، نه بی‌صدا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

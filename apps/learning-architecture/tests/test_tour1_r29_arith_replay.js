@@ -4,7 +4,7 @@
 //  A: s02 p20 (A29-9، A29-10)، s06 p9 (A29-3، A29-1)، s08 p11 (A29-18، A29-1)، pwA2 p12 (A29-18، A29-1) · B: nB2 p1 (B29·D9)، p4 (B29·D10)
 //  C: aC1 p21 (S1 C29-1)، aC3 p32 (C29-19)، p34 (S1 C29-2)، p35 (C29-20)، p36 (S1 C29-3) · D: tD1 p1 (S1 D29-1)، p20 (D29-8)، p22 (S1 D29-2)، p23 (D29-9)
 //  ساعت: Playwright clock روی روزِ خودِ همان اجرا (clock0 ِ دونده) — هیچ تاریخِ تقویمی در انتظارها نیست. LLA_FILE = ساختِ دیگر (قرمزِ نخست روی BASE29)؛ ONLY=A_s02,…
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay');
 const DIR = path.join(__dirname, 'fixtures', 'r29_arith');

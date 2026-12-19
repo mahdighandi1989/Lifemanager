@@ -6,7 +6,7 @@
 //  rn6     RN6 a b c d — «بعدی؟» پس از بستن مسئله نمی‌سازد؛ said:result ِ سنجیده با متنِ نتیجه مرحله را می‌برد؛ ضمیرِ پشتیبان فقط از حرفِ کاربر؛ شناسهٔ برنامه‌ها
 //  strict  کنترل: یک پرسشِ نوبت در هر بلوک
 // LLA_FILE = ساختِ دیگر؛ ONLY=rn1,rn3 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./tour1_variants_r19_coach.js');

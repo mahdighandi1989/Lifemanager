@@ -2,7 +2,7 @@
 // (ctl/cN.json ِ T/round28X: say / eval / eval0 / click / fill / clock / reload) و همان جواب‌های مدلی است که او گرفت (ai/rN.txt، جفت‌شده با «نوبتِ تازه»ی همان فراخوان)،
 // با ساعت/شیمِ همان گروه (C131). صفحه واقعاً اجرا می‌شود و همان دید/رکوردی که دونده دید وارسی می‌شود.
 //  LLA_FILE = ساختِ دیگر؛ ONLY=<نامِ fixtureها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r28_forecast');

@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۷ — سهمِ «dates») — بانکِ مستقلِ VARIANTS_R27 (tests/variants/VARIANTS_R27.json)، خانوادهٔ R3.date_ask_engine: #100–#150.
 //  هر قلم همان متن و همان انتظارِ بانک است (ویرایش نشده)؛ D0 روزِ ساعتِ یخ‌زده است و هیچ تاریخی در انتظارها نوشته نشده (همه از ساعت).
 //  ⟨D0+N, written yyyy/m/d⟩ از تقویمِ شمسیِ خودِ صفحه (APP.fdate) ساخته می‌شود. ONLY=<شمارهٔ بانک‌ها، با ویرگول>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

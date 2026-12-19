@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۸، ۲۰۲۶-۱۱-۱۶) — DECISIONS_R28 R2 «CORRECTION» (C87، C88، C89 + C110/C111؛ خانواده‌های F7، F8؛ fixer «correction»). همان مهارِ بانکِ دورِ ۲۷.
 //  بانکِ مستقلِ VARIANTS_R28 (tests/variants/VARIANTS_R28.json؛ LLA_VARIANTS = مسیرِ دیگر): هر ورودیِ «R2.correction_engine» یک بررسی، با شمارهٔ جایش در فایل (#n، ۰‌پایه).
 //  [chat] نوبتِ واقعیِ دستیار با گزارشِ retract ِ مدلِ لفظی (مدل گزارش می‌دهد، صفحه می‌سنجد). متنِ ورودی‌ها دست نخورده است؛ ورودیِ برآورده‌نشده با دلیل در NC.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

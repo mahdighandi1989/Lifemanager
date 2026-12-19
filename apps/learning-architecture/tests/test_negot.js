@@ -1,7 +1,7 @@
 // «🤝 کاربرگِ مذاکره» (کمبودِ sc_negotiation، ناظرِ عمومی ۲۰۲۶-۱۲-۰۲):
 // محدودهٔ توافق = هم‌پوشانیِ دو حد (قضیه، هر دو نقش)؛ هم‌پوشانیِ تهی ⇒ «ممکن نیست» با سه راه؛ حدِ بدتر از جایگزین ⇒ هشدار (A0)؛
 // پیشنهادِ اولِ طرفِ مقابل ⇒ سه لنگرشکن کنارش؛ معاملهٔ بُرد‌بُرد فقط از ترتیبِ برعکسِ اولویت‌ها (بی آستانه)؛ فرم با برچسب؛ منو، VIEW_META، گراف و قلمرو.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

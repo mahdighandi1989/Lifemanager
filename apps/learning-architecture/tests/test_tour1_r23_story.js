@@ -4,7 +4,7 @@
 //           oA1 p13 «حدسِ ۱۰۰ و اصلاحِ ۱۲ نفرِ مهمونی هم اومده — اونا که مالِ این نیستن!» (A23-32)، oB1 p6 نقشهٔ مسیرِ مسئلهٔ گفت‌وگو (B·D17)
 //  bank     همهٔ ورودی‌های Q3 در بانکِ مستقلِ tests/variants/VARIANTS_R23.json (رفتارِ محضِ مدل با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=whole,stage,import,nested,owner,labels,strip,action,forms,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -3,7 +3,7 @@
 // کارنامه: زیرِ ۵ نمونه عدد نمی‌دهد، بی شاخصِ عملکرد نمره نمی‌دهد؛ نقطه‌های سیاه و نمودارها از داده؛ PNG برای ایمیل.
 // گزارش: رویدادهای تور ⇒ HOST.mail با HTML ِ کامل (وجه‌ها، مسیرِ عبور، گفت‌وگو، کارنامه، تصویرهای cid)؛ رویدادهای ریز جمع می‌شوند؛
 // خاموش ⇒ چیزی فرستاده نمی‌شود؛ شکست ⇒ رویدادها در صف می‌مانند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path'), fs = require('fs');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

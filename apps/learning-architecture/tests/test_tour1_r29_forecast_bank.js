@@ -2,7 +2,7 @@
 // ورودی‌ای که این سهم برآورده نمی‌کند در info.nc با دلیل می‌آید (هرگز بی‌صدا رد نمی‌شود، هرگز ویرایش نمی‌شود).
 // ساعتِ صفحه روی «دوشنبهٔ بعد از امروزِ خودِ اجرا، ساعتِ ۹» ثابت است تا روزهای هفته («پنجشنبه»، «جمعه») دوپهلو نباشند (C1)؛ هر تاریخِ انتظار از همین روز حساب می‌شود —
 // هیچ تاریخِ تقویمیِ نوشته‌شده‌ای در انتظارها نیست. LLA_FILE = ساختِ دیگر؛ ONLY=<شماره‌ها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

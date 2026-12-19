@@ -8,7 +8,7 @@
 //  هیچ تاریخی در انتظارها نوشته نشده: همه از ساعتِ یخ‌زدهٔ T0 حساب می‌شوند.
 // LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=reader,ask,model,pred,corr,bank5,bank8,clar
 //  بخشِ clar: DECISIONS_R26 «Clarifications after the independent bank» C32–C35 و C37 (پس از وقفهٔ ۲۰۲۶-۱۱-۱۲ افزوده شد)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const T0 = Date.parse('2026-10-18T10:00:00+03:30');   // یکشنبه — روزهای هفته از همین حساب می‌شوند (دوشنبه +۱، سه‌شنبه +۲، چهارشنبه +۳، جمعه +۵، شنبه +۶)

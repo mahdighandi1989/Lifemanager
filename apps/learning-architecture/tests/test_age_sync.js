@@ -1,7 +1,7 @@
 // بستهٔ سن، بخشِ ۲ (بندِ ۳): یک تاریخِ تولد. در میزبان از پلِ میزبان (A.HOST.birth / setBirth ⇒ /api/me/date-of-birth، فضای خودِ کاربر؛ پشتیبانِ ۴۰۴/۴۰۵: /api/identity-profile)
 // خوانده می‌شود؛ پشتیبان settings.profile.birth ِ خودِ صفحه؛ پرکردنِ خالی در هر دو سو (هیچ‌کدام مقدارِ موجودِ دیگری را بی‌صدا نمی‌نویسد)؛
 // ثبتِ صریحِ کاربر در صفحه به هر دو می‌رود؛ نسخهٔ مستقل/GAS همان settings.profile.birth.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');

@@ -3,7 +3,7 @@
 //   (۱) جمله‌های خودِ دونده‌ها (round24{A,B,C,D}: C24-12، B24·D5، A24-3، A22-17، C24-11، B24·D17/C23-5/D23-5، A24-9/B24·D16/C24-6) با متن‌های واقعیِ همان نوبت‌ها و گزارشِ retract ِ همان مدل؛
 //   (۲) بانکِ مستقلِ VARIANTS_R24 (tests/variants/VARIANTS_R24.json = tour1_polya/VARIANTS_R24.json؛ LLA_VARIANTS = مسیرِ دیگر) — هر ورودیِ R3 یک بررسی (tour1_r24_correction_bank.js).
 //  هیچ تاریخِ تقویمیِ ثابتی در انتظارها نیست (همه از امروزِ صفحه حساب می‌شوند).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

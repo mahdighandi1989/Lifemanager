@@ -6,7 +6,7 @@
 //  ۴) «بیان دیگر» در حالتِ «مسئله» (تحلیل و ترکیب): فیلدهای شرطی، وارسیِ برگشت‌پذیری و برهانِ خلف، سفر S4/S8، کارتِ مرور.
 //  ۵) شبیه‌سازهای دوره برای تکنیک‌های ۶، ۱۴، ۱۷، ۲۷ و بخشِ «کار از پایان به آغاز» ِ تکنیکِ ۱۱ (پیش‌مرگ‌نگری سرِ جایش).
 //  و: هیچ‌جای بسته واژهٔ «پولیا» نیست (یکپارچه، نه سامانهٔ موازی).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const DIST = path.join(__dirname, '..', 'dist', 'learning-architecture.html');

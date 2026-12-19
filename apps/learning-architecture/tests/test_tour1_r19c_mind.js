@@ -7,7 +7,7 @@
 //  bank    همهٔ موردهای LT4.mind ِ بانکِ مستقل (tests/variants/VARIANTS_R19c.json)
 // LLA_FILE = ساختِ دیگر؛ ONLY=unit,bank
 // a41_practice.js (سازندهٔ پرونده‌های تمرین) در این دور موازی ساخته می‌شود؛ اگر نیست، رکوردهای practice همین‌جا با همان قرارداد ساخته می‌شوند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./variants/VARIANTS_R19c.json');

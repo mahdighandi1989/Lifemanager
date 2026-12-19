@@ -1,7 +1,7 @@
 // بستهٔ سن، بخشِ ۲ (بندِ ۵): کارنامه فقط با هنجارِ گروهِ سنیِ خودِ کاربر، با منبع.
 // تاریخِ تولدِ نامعلوم ⇒ پرسیدنِ تاریخ (نه N(0,1) با برچسبِ غلط)؛ سنِ بیرون از پوششِ منبع (زیرِ ۱۸) یا خانهٔ کم‌جمعیتِ ۵۰+ ⇒
 // «برای این سن هنجارِ معتبر در دست نیست» و فقط روندِ خودش — بی عددِ ساختگی، بی تشویق.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const sleep = ms => new Promise(r => setTimeout(r, ms));

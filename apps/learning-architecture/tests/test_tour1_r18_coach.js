@@ -13,7 +13,7 @@
 //  docx     هر فیلدِ تازهٔ coach_state در «# گزارشِ وضع» به‌صورتِ زمینه آمده
 //  strict   کنترل: یک پرسشِ نوبت در هر بلوک
 // LLA_FILE = ساختِ دیگر؛ ONLY=rm1ev,rm5plan …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./tour1_variants_r18_coach.js');

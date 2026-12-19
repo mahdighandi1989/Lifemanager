@@ -9,7 +9,7 @@
 //      سرواژهٔ مرحله هم‌خوان با پرسشِ نوبت.
 //  G7  «🌱 ثبتِ گامِ کوچک» در جا تأیید می‌کند و فرم را پاک می‌کند.
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلیِ «میانگینِ لفظی»، کنش‌های مدل، فرم‌های «🔭»). خروج با کدِ غیرصفر در خطا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

@@ -4,7 +4,7 @@
 //  ۳) «kind» (find|prove|pod) در قالبِ chat_invent ِ قلاب.
 //  ۴) «# پس از شکست» شکستِ پیامی کهنه‌تر از پیامِ پیشینِ همان روز را نمی‌خواند — پس از یک نوبت و میانِ روزها منقضی (s19 هفتهٔ ۸).
 // همه از مسیرِ واقعی (فرم‌های «🔭»، پنجرهٔ دستیار با مدلِ بدلی). خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE = ساختِ دیگر (خطِ قرمزِ پیش از اصلاح).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

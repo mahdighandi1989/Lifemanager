@@ -6,7 +6,7 @@
 //  F19 (نقشهٔ «خودِ سامانه» ِ دستیار از ثبت‌گاهِ قاعده‌ها): A oA1 p38 (A29-29؛ بانکِ مالک ۴۲/۶۴/۶۵)
 //  loop (B27·D16): B tB1 c17 — B_tB1n = B_tB1s ِ دورِ ۲۸ بی «سرکشیِ اجباری» ِ c17 (همان کارِ دونده: جابه‌جاییِ صفحه، یادداشتِ روتین، بازکردنِ «امروز») — صفحه خودش می‌خواند و می‌پرسد.
 // LLA_FILE = ساختِ دیگر (برای قرمز بودن روی BASE29)؛ ONLY=pwA1,oB1,...
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r28_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r29_surface');

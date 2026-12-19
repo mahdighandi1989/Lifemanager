@@ -1,6 +1,6 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۹، ۲۰۲۶-۱۱-۱۷) — DECISIONS_R29 R2 «CORRECTION» (C89 با یک تابعِ پیشنهاد، C142، C143، C88 بازه؛ خانوادهٔ F8؛ fixer «correction»). همان مهارِ بانکِ دورِ ۲۸.
 //  بانکِ مستقلِ VARIANTS_R29 (tests/variants/VARIANTS_R29.json): هر ورودیِ «R2.correction_engine» یک بررسی (#n = اندیسِ ۰‌پایه). متنِ ورودی‌ها دست نخورده است؛ برآورده‌نشده با دلیل در NC.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

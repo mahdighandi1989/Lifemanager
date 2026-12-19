@@ -1,7 +1,7 @@
 // بستهٔ سن، بخشِ ۲ (docs/decisions/2026-10-18-age-and-user-scope.md بندهای ۳ و ۴):
 // گروهِ سنی از تاریخِ تولد (هرگز عددِ ذخیره‌شده) ⇒ بلوکِ «# مخاطب» در پرامپتِ دستیار/مربی؛ کودک/نوجوان/بزرگسال/سالمند؛ سطرهای ایمنیِ کم‌سال؛
 // بزرگسال بی بلوک (همان قاعدهٔ ضمیر)؛ منطقِ پولیا دست نمی‌خورد (بقیهٔ قلاب‌ها با و بی تاریخِ تولد یکی‌اند)؛ تاریخِ تولدِ نامعلوم ⇒ صفحه یک بار در سشن می‌پرسد.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {
