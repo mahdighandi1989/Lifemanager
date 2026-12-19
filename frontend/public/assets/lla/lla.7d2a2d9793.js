@@ -61786,6 +61786,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   ST.probOf = function (se, pk) { var G = ST.probGroups(se), g = G.filter(function (x) { return x.pks.indexOf(pk) >= 0; })[0]; return g ? g.pk : pk; };
   function pidAt(se, at) { var L = (se && se.lprobLog) || [], o = ""; L.forEach(function (e) { if (e && e.p && String(e.at || "") <= String(at || "~")) o = e.p; else if (e && !e.p && e.s25 && String(e.at || "") <= String(at || "~")) o = ""; /* دورِ ۲۵ (P5): جدا شدن برای مسئلهٔ تازه (s25) مالکیتِ مسئلهٔ پیشین را از همان پیام می‌بُرد */ }); return o || (L.length ? "" : (se && se.lprob) || ""); }
   /* رویدادِ گفت‌وگو در لحظهٔ at مالِ مسئلهٔ زندهٔ pid است اگر: سشن در آن لحظه به pid بسته بود، یا در پنجرهٔ مسئلهٔ گفت‌وگویی بود که بعدتر همین pid شد (chatImp) */
+  /* دورِ ۳۱ (file، D31-4): مسئلهٔ گفت‌وگوییِ pk (به شکلِ «c_N») پس از end آغاز شد و صورتِ خودش را دارد — نه «برگشتن با نام به مسئلهٔ بسته» (focusTo26 برای آن pk ِ تازه‌ای
+     بی صورت می‌سازد؛ آن تکه‌ها مالِ همان مسئلهٔ بسته‌اند). نخستین ردِ pk در C.pkLog زمانِ آغازش است. */
+  function pkKey31(k) { return String(k || "").replace(/[^\w]/g, "_"); }
+  function pkAt31(se, at) { var o = ""; (((se && se.coach) || {}).pkLog || []).forEach(function (x) { if (x && String(x.at || "") <= String(at || "~")) o = pkKey31(x.pk); }); return o; }
+  function newPk31(se, pk, end) { var C = (se && se.coach) || {}, f = (C.pkLog || []).filter(function (x) { return x && pkKey31(x.pk) === pk; })[0]; if (!f || !(String(f.at || "") > String(end))) return false;
+    var st = pkKey31(C.pk) === pk ? C.stmt : (Object.keys(C.probs26 || {}).filter(function (k) { return pkKey31(k) === pk; }).map(function (k) { return (C.probs26[k] || {}).stmt; })[0]); return !!txt(st); }
   ST.owns = function (se, pid, at, ev) {
     if (!se || !pid) return true; var a = String(at || "");
     if (ev && ev.not25 && ev.not25.indexOf(pid) >= 0) return false;   // دورِ ۲۵ (P5، A25-16): تکه‌ای از پیامِ مرزی که مالِ مسئلهٔ پیشینِ همان گفت‌وگوست
@@ -61799,11 +61805,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        قلمی که مالِ مسئلهٔ بسته است با کلیدِ خودش («L:pid»، ST.namedClosed/priorPid27) ثبت می‌شود؛ قلمِ «c:N» ِ پس از بسته شدن مالِ مسئلهٔ گفت‌وگوی خودش است.
        هم‌شکلِ منفی: قلمِ «c:N» ِ پیش از بسته شدن (پنجرهٔ chatImp یا بستگیِ نشست) همان مالکیتِ پیشین را دارد. */
     var LC31 = (pg && pg.solve && pg.solve.live) || {}, end31 = LC31.closedAt || ((LC31.state === "solved" || LC31.state === "abandoned") ? LC31.stateAt : "");
-    if (a && ev && end31 && a > String(end31)) { var pk31 = /^st23_(c_\d+)_/.exec(String(ev.id || ""));
-      /* فقط مسئلهٔ گفت‌وگویی که خودش پس از بسته شدن آغاز شد (نخستین ردِ همان pk در C.pkLog پس از end31) — نه pk ِ خودِ همین مسئله (بازنگریِ پس از «حل شد» ِ
-         مسئله‌ای که از همان مسئلهٔ گفت‌وگو زاده شد مالِ همین است) */
-      if (pk31) { var f31 = ((se.coach && se.coach.pkLog) || []).filter(function (x) { return x && String(x.pk || "").replace(/[^\w]/g, "_") === pk31[1]; })[0];
-        if (f31 && String(f31.at || "") > String(end31)) return false; } }
+    if (a && end31 && a > String(end31)) { var pk31 = ev ? (/^st23_(c_\d+)_/.exec(String(ev.id || "")) || [])[1] : pkAt31(se, a);
+      if (pk31 && newPk31(se, pk31, end31)) return false; }
     if (!a) return pidAt(se, "~") === pid;
     return pidAt(se, a) === pid;
   };

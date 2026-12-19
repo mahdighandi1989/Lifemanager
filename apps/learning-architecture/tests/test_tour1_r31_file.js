@@ -85,13 +85,17 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
   /* ---------- D31-4 (D dp2 p6–p7): مسئلهٔ گفت‌وگوییِ تازه‌ای که پس از «حل شد» ِ مسئلهٔ زنده آغاز شد مالِ آن مسئلهٔ بسته نیست ---------- */
   K.U_D31_4 = async () => { const x = await p.evaluate(() => { const ST = APP.STORY, S = APP.S; const pid = 'pb_l_t31own';
       S.put({ id: 'eprog_' + pid, type: 'eprog', solve: { live: { state: 'solved', stateAt: '2026-01-01T10:00:10.000Z' } } });
-      const se = { id: 'achat_t31own', lprobLog: [{ p: pid, at: '2026-01-01T09:00:00.000Z' }], coach: { pkLog: [{ pk: 'c:0', at: '2026-01-01T09:00:00.000Z' }, { pk: 'c:1', at: '2026-01-03T10:00:17.000Z' }] } };
+      const se = { id: 'achat_t31own', lprobLog: [{ p: pid, at: '2026-01-01T09:00:00.000Z' }], coach: { pk: 'c:1', stmt: 'سلام. امروز معلم یه سؤال داد: ماشین با سرعتِ ۷۲ کیلومتر بر ساعت میره …', pkLog: [{ pk: 'c:0', at: '2026-01-01T09:00:00.000Z' }, { pk: 'c:1', at: '2026-01-03T10:00:17.000Z' }] } };
+      /* هم‌شکلِ منفی (C21): برگشتن با نام به مسئلهٔ بسته pk ِ تازه‌ای بی صورت می‌سازد — تکه‌هایش مالِ همان مسئلهٔ بسته‌اند */
+      const se2 = { id: 'achat_t31own2', lprobLog: [{ p: pid, at: '2026-01-01T09:00:00.000Z' }], coach: { pk: 'c:2', stmt: '', pkLog: [{ pk: 'c:0', at: '2026-01-01T09:00:00.000Z' }, { pk: 'c:2', at: '2026-01-03T10:00:17.000Z' }] } };
       const r = [ST.owns(se, pid, '2026-01-03T10:00:23.000Z', { id: 'st23_c_1_plan_2' }),    // مسئلهٔ تازهٔ روزِ بعد ⇒ نه
         ST.owns(se, pid, '2026-01-01T10:00:03.000Z', { id: 'st23_c_0_prior_1' }),             // پیش از بسته شدن ⇒ همان
         ST.owns(se, pid, '2026-01-01T10:05:00.000Z', { id: 'st23_c_0_lb_9' }),                // بازنگریِ پس از «حل شد» در همان مسئلهٔ گفت‌وگو ⇒ همان
-        ST.owns(se, pid, '2026-01-03T10:00:30.000Z', { id: 'st23_L_' + pid + '_res_3' })];    // قلمی با کلیدِ خودِ مسئلهٔ بسته ⇒ همان
+        ST.owns(se, pid, '2026-01-03T10:00:30.000Z', { id: 'st23_L_' + pid + '_res_3' }),     // قلمی با کلیدِ خودِ مسئلهٔ بسته ⇒ همان
+        ST.owns(se, pid, '2026-01-03T10:00:31.000Z'),                                          // پیامِ مسئلهٔ تازه (بی رویداد، مثلاً سطرِ «کارِ تو در گفت‌وگو») ⇒ نه
+        ST.owns(se2, pid, '2026-01-03T10:00:23.000Z', { id: 'st23_c_2_res_1' })];              // برگشتن با نام ⇒ همان
       S.del && S.del('eprog_' + pid); return r; });
-    return [J(x) === J([false, true, true, true]), J(x)]; };
+    return [J(x) === J([false, true, true, true, false, true]), J(x)]; };
 
   const only = process.env.ONLY;
   for (const k of Object.keys(K)) { if (only && k.indexOf(only) !== 0) continue; info.n++;
