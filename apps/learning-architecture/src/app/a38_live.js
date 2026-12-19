@@ -4700,7 +4700,9 @@
     var pairs = [];
     numParts0(D).forEach(function (p) { var pr = numPair30(p.o, p.n); if (pr) { var a = pr.a, b = pr.b, q = { a: a.v, b: b.v, u: a.u || b.u || "", mag30: a.mag30 || 0 };
         /* دورِ ۲۶ (Q2، pwC1 «باغ ۲ هکتاره» ⇐ «۲٫۵»): جفتِ بی‌یکا یکای خودِ عدد را در بندِ پیامِ او دارد («۲ هکتاره») — همان یکا برای هر دو سو */
-        if (!a.u && !b.u && clause) { var cu26 = numOccs(String(clause)).filter(function (o) { return o.u && UFAC[o.u] && veq(o.v, a.v); }); if (cu26.length === 1) q.u = cu26[0].u; }
+        /* دورِ ۳۱: یکای هر داده نخست از منبعِ خودش (cl29) — بازحسابِ «همهٔ داده‌های جاری» بندِ آن داده را ندارد؛ نبود ⇒ همان بندِ پیشین */
+        if (!a.u && !b.u && (p.cl29 || clause)) { var cu26 = p.cl29 ? numOccs(String(p.cl29)).filter(function (o) { return o.u && UFAC[o.u] && veq(o.v, a.v); }) : [];
+          if (cu26.length !== 1 && clause) cu26 = numOccs(String(clause)).filter(function (o) { return o.u && UFAC[o.u] && veq(o.v, a.v); }); if (cu26.length === 1) q.u = cu26[0].u; }
         if (a.u && b.u) { q.b = b.v * ufac(b.u) / ufac(a.u); q.u = a.u; }
         else if (!a.u && b.u && UFAC[b.u] && ufac(b.u) !== 1 || (!a.u && b.u && UFAC[b.u] && RC.some(function (rc) { return rc.O.some(function (o) { return o.u && o.u !== b.u && ufam(o.u) === ufam(b.u) && veq(o.v, a.v); }); }))) {
           var hit = null; RC.forEach(function (rc) { rc.O.forEach(function (o) { if (!hit && o.u && ufam(o.u) === ufam(b.u) && veq(o.v, a.v)) hit = o; }); });
@@ -5229,7 +5231,9 @@
      در پیامِ منبع؛ cl0: همان برای مقدارِ نخستِ داده) — فقط همان عدد با همان واژه، نه بندِ کامل (عددِ هم‌رقمِ دیگری در همان بند داده نمی‌شود). */
   var MAG31 = /^[\s\u200c]*(هزار|میلیون|میلیارد|میلیار)(?:ه|ی|ـه)?(?![\u0621-\u06cc])/;
   function magTok31(se, mid, v) { try { var m = mid ? msgFind(se, mid) : null; if (!m || v == null) return ""; var T = String(m.text || ""), hit = "";
-      numOccs(T).some(function (o) { if (!veq(o.v, v)) return false; var w = MAG31.exec(T.slice(o.e, o.e + 14)); if (w) hit = fa(String(v)).replace(/\./g, "٫") + " " + w[1]; return true; }); return hit; } catch (e) { return ""; } }
+      numOccs(T).some(function (o) { if (!veq(o.v, v)) return false; var w = MAG31.exec(T.slice(o.e, o.e + 14)); if (w) hit = fa(String(v)).replace(/\./g, "٫") + " " + w[1];
+        else { var u = unitAt(T, o.e); if (u && UFAC[u.u]) hit = fa(String(v)).replace(/\./g, "٫") + T.slice(o.e, o.e + u.len); }   // یکای همان عدد در منبعش («۵ میلی‌متر») — بازحسابِ «۰٫۰۰۵ متر» با همان داده
+        return true; }); return hit; } catch (e) { return ""; } }
   function mag31Fill(se, R) { R.forEach(function (x) { if (x.cl == null) x.cl = magTok31(se, x.src, x.a); });
     R.forEach(function (x) { if (x.cl0 != null) return; var y = x, guard = 0; while (y && y.prev && guard++ < 30) { var p0 = R.filter(function (z) { return z.id === y.prev; })[0]; if (!p0) break; y = p0; } x.cl0 = y && y !== x ? (y.cl0 != null ? y.cl0 : y.cl || "") : x.cl || ""; }); }
   function chain29(se, D, ctx) { ctx = ctx || {}; var R = reg29(se), p = pair29(D); try { mag31Fill(se, R); } catch (e31) { } if (!p) return { D: D, e: null, others: R.filter(function (e) { return !e.sup; }) };
