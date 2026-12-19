@@ -1811,6 +1811,9 @@
     try { if (A.STORY && A.STORY.hypoCut && !quoteIn(q, A.STORY.hypoCut(um.text))) return; } catch (eH) { }
     var sc = sysScope(s), R = sc && store(sc); if (!R) return; var Y = R.X.sys || [], by = function (f) { return Y.filter(function (x) { return (!n || String(x.number) === n) && f(x); }); };
     var span = herSpan(q, um.text), e = by(function (x) { return x.state === "wait" && x.ask && (x.ask.key || shownNamed(x, um)); })[0];   // دورِ ۲۷ (C54): ❓ ِ نشان‌داده‌شده هم، اگر نام برد
+    /* دورِ ۳۱ (answer، C208 (b)): گزارشِ مدل هم فقط وقتی پاسخِ ❓ ِ همین ابزار است که داورِ پاسخ بگوید — C tC1t «دو تا ابزار اومده. اون «کارگاهی» همونیه …»
+       ابزارِ دیگری را نام می‌برد و ❓ ِ «خلاقیت و تفکرِ واگرا» را جواب نمی‌دهد (پیش‌تر مدل fit=true گزارش کرد و همان ابزارِ پرسیده «رسید») */
+    try { if (e && A.ARB && A.ARB.known(s, um.text, "fit") && !A.ARB.answers(s, um.text, "fit", e.id)) return; } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }

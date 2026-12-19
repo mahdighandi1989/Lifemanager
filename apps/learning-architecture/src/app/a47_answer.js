@@ -86,7 +86,12 @@
     if (!ST || !ST.priorFor) return []; var pid = ""; try { var bl = AS.boundLive ? AS.boundLive(s) : null; pid = bl && !bl.done ? bl.pid : ""; } catch (e) { }
     var pr = null; try { pr = ST.priorFor(s, pid); } catch (e) { } if (!pr || pr.st !== "ask") return [];
     var base = String(pr.upAt2 || pr.upAt || pr.at || ""), pv = c.prev ? String(c.prev.at || "") : "";
-    return [{ kind: "prior", id: "prior", last: !!pv && base >= pv || (pr.turns || 0) <= 1, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
+    /* «از نوبتِ پیشینِ صفحه» یعنی پرسیده شد: دفتر از پیامِ پیشین ساخته/به‌روز شد و نوبتِ پیشین (مربی یا سطرِ صفحه) واقعاً دربارهٔ حکم‌ها پرسید —
+       B nB1 p11: دفتر تازه بود ولی مربی پرسشِ دیگری پرسید و تنها پرسشِ صفحه پرسشِ تاریخ بود ⇒ «آره» مالِ تاریخ است، نه «کدام؟» */
+    var M = (s && s.msgs) || [], asked = false;
+    for (var i = c.ui - 1; i >= 0 && M[i] !== c.prev; i--) { var x = M[i]; if (!x || isUser(x)) break;
+      String(x.text || "").split(/(?<=[.!؟?\n؛])/).forEach(function (sn) { if (/[؟?]\s*$/.test(sn) && /حکم|درست[\s‌]*(?:است|ه)|قبول|گام(?:ِ|‌ِ)?[\s‌]*(?:[0-9۰-۹]+|اول|دوم|سوم|چهارم|پنجم)|نادرست|اشتباه/.test(sn)) asked = true; }); }
+    return [{ kind: "prior", id: "prior", last: asked && (!!pv && base >= pv || (pr.turns || 0) <= 1), text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
   });
   /* ابزارِ رسیده (حلقهٔ قلمرو، a44): موضوع = نامِ نامزد */
   ARB.provide("fit", function (s, c) {
@@ -114,8 +119,13 @@
   });
   /* پرسشِ تشخیصی (a44، C186): موضوع = نامِ پیش‌نیاز */
   ARB.provide("diag", function (s, c) {
-    var P = A.PRE; if (!P || !P.scope || !P.all) return []; var L = [], pv = c.prev ? String(c.prev.at || "") : "";
-    try { var sc = P.scope(s); (sc ? P.all(sc) : []).forEach(function (e) { if (!e || e.state !== "diag" || !e.asked || e.ansNJ) return;
+    var P = A.PRE; if (!P || !P.scope) return []; var L = [], pv = c.prev ? String(c.prev.at || "") : "";
+    /* فقط خواندن: PRE.all/PRE.store دفترِ خالی می‌سازند (D s30 p55: «l:PID1» ِ تازه در coach.pre22) — این‌جا هیچ چیز ساخته نمی‌شود */
+    var stOf = function (sc) { if (!sc || !A.S) return []; var X = null;
+      if (sc.pid) { var pg = A.S.get("eprog_" + sc.pid); X = pg && pg.solve && pg.solve.live && pg.solve.live.pre22; }
+      else { var se = sc.s || A.S.get(sc.sess); X = se && se.coach && se.coach.pre22 && se.coach.pre22[sc.pk]; }
+      return (X && X.st) || []; };
+    try { var sc = P.scope(s); stOf(sc).forEach(function (e) { if (!e || e.state !== "diag" || !e.asked || e.ansNJ) return;
       L.push({ kind: "diag", id: e.id, last: !!pv && String(e.asked) >= pv, text: "پرسشِ تشخیصیِ «" + clip(e.concept, 60) + "»",
         named: function (t) { var W = String(e.concept || "").split(/\s+/).filter(function (w) { return w.length >= 3; }); return W.length > 0 && W.some(function (w) { return t.indexOf(w) >= 0; }); } }); }); } catch (e) { }
     return L;
