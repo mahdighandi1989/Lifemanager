@@ -51410,7 +51410,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       ops.forEach(function (o) { o.u27 = r.res.u; }); });
       rc.O.forEach(function (o) { if (o.u || o.u27 || o.word || o.struct) return; var pv = rc.O.filter(function (q) { return q !== o && q.s < o.s && q.sent === o.sent && q.u && UFAC[q.u] && veq(q.v, o.v); }).pop(); if (pv) o.u27 = pv.u; }); });
     /* … و بزرگیِ عدد («۴ میلیون») بخشی از مقدار است: عددِ با «هزار/میلیون/میلیارد» همان داده‌ای نیست که بی آن آمده («۴ نفریم» ⇐ «۵»؛ بانکِ R27 #70) */
-    var MAGRE27 = /^[\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)(?:ه|ی|ـه)?(?![\u0621-\u06cc])/, dTxt27 = String(opt.clause || "") + " " + numParts0(D).map(function (p) { return p.o + " " + p.n; }).join(" ");
+    var MAGRE27 = /^[\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)(?:ه|ی|ـه)?(?![\u0621-\u06cc])/, dTxt27 = String(opt.clause || "") + " " + numParts0(D).map(function (p) { return p.o + " " + p.n + (p.cl29 ? " " + p.cl29 : ""); }).join(" ");   /* دورِ ۳۱ (propagate، C205، A31-28/D30-6): بزرگیِ هر داده از نوشتهٔ نخستِ خودش (cl29) — نه فقط از بندِ اصلاحِ همین نوبت */
     /* بزرگیِ خودِ داده: پس از مقدارِ پیشینِ جفت در بندِ او / متنِ اصلاح (نه هر عددِ هم‌رقمِ آن بند — «۴ میلیون» کنارِ «۵ نفریم») */
     var magIn27 = function (q) { return numOccs(dTxt27).some(function (x) { return veq(x.v, q.a) && MAGRE27.test(dTxt27.slice(x.e, x.e + 14)); }); };
     occ.forEach(function (o) { o.root = rootOf(o);
@@ -51858,7 +51858,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   function reg29(se) { if (!se) return []; return (se.corr29 = se.corr29 || []); }
   function pair29(D) { if (!D || (D.parts && D.parts.length > 1)) return null; var P = numParts0(D)[0], pr = P ? numPair30(P.o, P.n) : null; return pr ? { a: pr.a.v, b: pr.b.v, au: pr.a.u || "", bu: pr.b.u || "" } : null; }
   function uok29(x, y) { return !x || !y || ufam(x) === ufam(y); }
-  function chain29(se, D, ctx) { ctx = ctx || {}; var R = reg29(se), p = pair29(D); if (!p) return { D: D, e: null, others: R.filter(function (e) { return !e.sup; }) };
+  /* دورِ ۳۱ (propagate، C205 «identity, never digits»؛ A31-28 s04 «همون ۵ نفر» پس از «۱۱ میلیارد ⇒ ۱۲»، D30-6 tD3 «۱۹۰ هم نیست، ۱۹۵»): ثبتِ اصلاح فقط رقم‌ها را نگه می‌داشت («۱۱»، «۱۸۵»)
+     و بزرگیِ داده («۱۱ میلیارد»، «۱۸۵ هزار») فقط در بندِ همان نوبتِ اصلاح دیده می‌شد (magIn27) — پس در بازحسابِ «همهٔ داده‌های جاری» و در اصلاحِ دومی که پیامِ اصلاحِ پیشین را نقل می‌کند
+     («۱۹۰ ـه»)، همان داده در نوشته‌هایش «کمیتِ دیگری» خوانده می‌شد (۲٫۲ به‌جای ۲٫۴؛ هیچ کهنه‌ای). هر حلقهٔ ثبت بزرگیِ خودش را از نوشتهٔ منبعِ همان حلقه دارد (cl: عددِ X با واژهٔ بزرگی‌اش
+     در پیامِ منبع؛ cl0: همان برای مقدارِ نخستِ داده) — فقط همان عدد با همان واژه، نه بندِ کامل (عددِ هم‌رقمِ دیگری در همان بند داده نمی‌شود). */
+  var MAG31 = /^[\s\u200c]*(هزار|میلیون|میلیارد|میلیار)(?:ه|ی|ـه)?(?![\u0621-\u06cc])/;
+  function magTok31(se, mid, v) { try { var m = mid ? msgFind(se, mid) : null; if (!m || v == null) return ""; var T = String(m.text || ""), hit = "";
+      numOccs(T).some(function (o) { if (!veq(o.v, v)) return false; var w = MAG31.exec(T.slice(o.e, o.e + 14)); if (w) hit = fa(String(v)).replace(/\./g, "٫") + " " + w[1]; return true; }); return hit; } catch (e) { return ""; } }
+  function mag31Fill(se, R) { R.forEach(function (x) { if (x.cl == null) x.cl = magTok31(se, x.src, x.a); });
+    R.forEach(function (x) { if (x.cl0 != null) return; var y = x, guard = 0; while (y && y.prev && guard++ < 30) { var p0 = R.filter(function (z) { return z.id === y.prev; })[0]; if (!p0) break; y = p0; } x.cl0 = y && y !== x ? (y.cl0 != null ? y.cl0 : y.cl || "") : x.cl || ""; }); }
+  function chain29(se, D, ctx) { ctx = ctx || {}; var R = reg29(se), p = pair29(D); try { mag31Fill(se, R); } catch (e31) { } if (!p) return { D: D, e: null, others: R.filter(function (e) { return !e.sup; }) };
     var e = R.filter(function (x) { return !x.sup && veq(x.a, p.a) && veq(x.b, p.b) && (!ctx.src || x.src === ctx.src || x.src0 === ctx.src); }).pop() || null;
     if (!e && ctx.look) return { D: D, e: null, others: [] };   // دفترِ کارِ پیشین / پذیرش: فقط اصلاحی که ثبت شده (هرگز ثبتِ تازه از این‌جا)
     if (!e) { var E = R.filter(function (x) { return !x.sup && veq(x.b, p.a) && uok29(x.bu || x.au, p.au) && (ctx.src && ctx.src === x.cm || ctx.mAt && x.at && String(ctx.mAt) >= String(x.at)); }).pop() || null;
@@ -51866,12 +51875,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       e = { id: "c" + (R.length + 1) + "_" + Date.now().toString(36), at: (cmM && cmM.at) || ctx.at || nowISO(), src: ctx.src || "", cm: ctx.cm || "", o: String(D.o || ""), n: String(D.n || ""), a: p.a, b: p.b, au: p.au, bu: p.bu,
         o0: E ? E.o0 : String((numParts0(D)[0] || {}).o || D.o || ""), a0: E ? E.a0 : p.a, src0: E ? E.src0 || E.src : ctx.src || "", prev: E ? E.id : "" };
       if (E) { E.sup = e.id; E.supAt = e.at; } if (veq(e.a0, e.b)) e.back = true;   // اصلاحِ دوم به همان مقدارِ نخست برگشت ⇒ داده دیگر اصلاح‌شده نیست
+      try { e.cl = magTok31(se, e.src, e.a); e.cl0 = E ? (E.cl0 != null ? E.cl0 : E.cl || "") : e.cl; } catch (e31) { }   // دورِ ۳۱: بزرگیِ همین حلقه و مقدارِ نخستِ داده
       R.push(e); if (R.length > 60) se.corr29 = R.slice(-60); }
     /* مقدارِ تازه در قالبِ همان داده: «۱۸۰» ِ تنها برای «۱۵۰ هزار» ⇐ «۱۸۰ هزار» (بزرگی و یکای داده از نوشتهٔ نخستش؛ #78 بانکِ R29) */
     var dg = function (t) { var o = [], re = /[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g, m; while ((m = re.exec(String(t)))) o.push({ s: m.index, e: m.index + m[0].length }); return o; };
     var nT = function () { var NO = dg(e.o0), NN = dg(e.n), rest = String(e.n).slice(0, NN.length ? NN[0].s : 0) + String(e.n).slice(NN.length ? NN[0].e : 0);
       if (NO.length !== 1 || NN.length !== 1 || /[آ-ی]{2,}/.test(rest.replace(/(?:^|[\s‌])(?:است|ـه|ه|هست|بود)(?=$|[\s‌.،])/g, " "))) return e.n; return e.o0.slice(0, NO[0].s) + String(e.n).slice(NN[0].s, NN[0].e) + e.o0.slice(NO[0].e); };
     var Dx = e.prev || e.src0 !== e.src ? { o: e.o0, n: nT() } : D;
+    if (e.cl0 && Dx === D) Dx = Object.assign({}, D, { cl29: e.cl0 }); else if (e.cl0) Dx.cl29 = e.cl0;   // دورِ ۳۱: بزرگیِ دادهٔ ریشه
     /* زمانی که مقدارِ میانیِ یک داده (x.a) «جاری» شد: نخستین اصلاحِ همان زنجیره که به آن رسید */
     var since = function (x) { var t = "", y = x, guard = 0; while (y && y.prev && guard++ < 30) { var p0 = R.filter(function (z) { return z.id === y.prev; })[0]; if (!p0) break; if (veq(p0.b, x.a) && p0.at && (!t || String(p0.at) < t)) t = String(p0.at); y = p0; } return t; };
     R.forEach(function (x) { if (x.prev) x.since29 = since(x); });
@@ -51884,12 +51895,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* staleCore25 با همهٔ داده‌های جاری؛ فقط عددهای وابسته به این اصلاح */
   function props29(RC, D, ch, dbg, opt) { var others = (ch && ch.others) || [], pe = ch && ch.prevE;
     if (!others.length && !pe) return staleCore25(RC, D, dbg, opt);
-    var part = function (x) { return { o: x.o0, n: x.n, at29: x.start29 || x.at || "" }; }, midOf = function (x) { return x.prev && x.o && !veq(x.a, x.a0) ? [{ o: x.o, n: x.n, since29: x.since29 || "", at29: x.at || "" }] : []; }, P0 = numParts0(D)[0] || { o: D.o, n: D.n };
+    var part = function (x) { return { o: x.o0, n: x.n, at29: x.start29 || x.at || "", cl29: x.cl0 || "" }; }, midOf = function (x) { return x.prev && x.o && !veq(x.a, x.a0) ? [{ o: x.o, n: x.n, since29: x.since29 || "", at29: x.at || "", cl29: x.cl || "" }] : []; }, P0 = numParts0(D)[0] || { o: D.o, n: D.n };   // دورِ ۳۱: cl29 = بزرگیِ هر داده
     /* زنجیره (C142): مقدارِ میانی («۱۱ میلیارد» پس از «۸ ⇒ ۱۱») در نوشته‌هایی که پس از اصلاحِ پیشین آمدند همان داده است */
-    var mid = pe && ch.e && ch.e.o && !ch.e.back && !veq(ch.e.a, ch.e.a0) ? [{ o: ch.e.o, n: P0.n, since29: ch.e.since29 || pe.at || "" }] : [];
-    var st29 = ch.e && ch.e.start29 && !ch.e.back ? ch.e.start29 : "";
-    var Dall = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29 }].concat(mid).concat(others.reduce(function (a, x) { return a.concat([part(x)]).concat(midOf(x)); }, [])) };
-    if (mid.length || st29) D = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29 }].concat(mid) };
+    var mid = pe && ch.e && ch.e.o && !ch.e.back && !veq(ch.e.a, ch.e.a0) ? [{ o: ch.e.o, n: P0.n, since29: ch.e.since29 || pe.at || "", cl29: ch.e.cl || "" }] : [];
+    var st29 = ch.e && ch.e.start29 && !ch.e.back ? ch.e.start29 : "", cl31 = P0.cl29 || (ch.e && ch.e.cl0) || "";
+    var Dall = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29, cl29: cl31 }].concat(mid).concat(others.reduce(function (a, x) { return a.concat([part(x)]).concat(midOf(x)); }, [])) };
+    if (mid.length || st29) D = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29, cl29: cl31 }].concat(mid) };
     /* کدام عددها به این اصلاح وابسته‌اند: همان موتور با همین یک داده (C1 — رفتارِ پیشین، بی هیچ عددِ تازه)؛ مقدارِ پیشنهادی: همان موتور با همهٔ داده‌های جاری (A1) */
     var o2 = Object.assign({}, opt || {}, { prev27: ((opt && opt.prev27) || []).filter(function (p0) { return p0 && p0.acc29; }) }), C1 = staleCore25(RC, D, dbg, opt), A1 = staleCore25(RC, Dall, null, o2);
     return C1.map(function (x) { var y = A1.filter(function (z) { return z.k === x.k && veq(z.v, x.v); })[0]; return y ? Object.assign({}, x, { re: y.re, ask: y.ask, rel: y.rel || x.rel, rd: y.rd }) : x; }); }
@@ -52245,7 +52256,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (d.length === 1) return { a: A0[d[0]], b: B0[d[0]], nums: A0.filter(function (x, i) { return i !== d[0]; }).map(function (x) { return x.v; }) }; }
     return null;
   }
-  function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "" }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o }]); }
+  function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "", cl29: p.cl29 || "" }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o, cl29: D.cl29 || "" }]); }
   function isNumD(D) { return !!D && numParts0(D).every(function (p) { return !!numPair(p.o, p.n) || (!!multVals(p.o0 || p.o) && !!multVals(p.n)); }); }   // دورِ ۲۳ (Q4، B·D3 s11): «۱۰×۱۰ ⇐ ۸×۸» هم اصلاحِ عددی است (به معنا، نه نوشتار)
   /* عددِ تنها: تکهٔ پیشین فقط یک عدد است (بی واحد، بی همسایه) */
   function loneNumD(D) { return !!D && numParts0(D).every(function (p) { var t = txt(p.o); return /^[\d.٫\/]+$/.test(nz(t)) || (RT_NUMW.indexOf(nz(t)) >= 0); }); }
