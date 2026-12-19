@@ -15,6 +15,7 @@ updated_at: "2026-10-18T20:00:00Z"
 updated_at: "2026-10-25T09:00:00Z"
 updated_at: "2026-11-15T20:00:00Z"
 updated_at: "2026-11-18T06:00:00Z"
+updated_at: "2026-12-19T06:00:00Z"
 merged_from: []
 ---
 
@@ -512,3 +513,15 @@ The page left a verdict at «maybe» whenever the model did not quote the user's
 
 ### How to Apply Elsewhere
 When you make the validator assert *more* (a stronger state, more often), replay whole real sessions turn by turn, not just the target turn, and list every downstream rule keyed on that state. A late, more precise report from the model must still be able to replace the validator's own find (keep a `by` field such as `page` vs `model` so the upgrade path stays open).
+
+## Update 2026-12-19 — "covered" is a property of the whole sentence, not of one record; the person's own label decides the class (Pólya R31 «file»)
+- **Challenge.** A fallback importer filed a sentence as new data unless ONE already-filed record of the same message contained all its numbers. When the primary reader had split the sentence into clauses (one record per clause), no single record covered it, so the whole sentence came back beside its pieces — 13 runs of one scenario family failed on that alone. Her own labels ("unknowns:", "condition:") were ignored, so any sentence with a quantity became "data"; a forecast the page had just booked was filed as data too; a reply to the page's own question ("the 15th is right", "65 percent.") became data.
+- **What worked.** Coverage by clause against the union of the message's records: a sentence any of whose clauses is already filed is never re-filed whole, only its uncovered clauses. The label at the start of her sentence decides the class (a new record kind for her sub-unknowns, so the destination/goal logic that reads the main unknown is untouched). What the page itself already recorded this turn (a booked forecast) is the authority — no second guess from wording. A reply is classified as an answer only when the page's last turn asked something AND the clause is a confirmation, a single bare quantity naming no quantity, a forecast outcome, or a day-of-month.
+- **What bit us.** Two look-alikes surfaced only in the whole-tour turn diff, not in unit tests: "a bare quantity" first matched a multi-number calculation (dropping a ✓ line), and "day of month" first matched any month name ("the Mehr exam averaged 12"). Moving an inference clause ("so about 30 a year") from data to "calculation" silently overwrote another calculation record of the same message — reverted.
+
+### How to Apply Elsewhere
+1. When two readers file pieces of the same input, decide "already covered" over the union of everything filed from that input, at the granularity the first reader split it — never per record.
+2. Let explicit user labels pick the bucket; give a new bucket its own kind rather than reusing one that other logic treats as primary.
+3. Prefer the page's own already-made record over re-detecting the same thing from text.
+4. Gate "this is an answer to us" on both: we actually asked, and the reply has an answer shape; keep each shape narrow (single quantity, adjacent day+month).
+5. Run the whole recorded-session diff after every heuristic change; list every changed line as intended or side effect before merging.
