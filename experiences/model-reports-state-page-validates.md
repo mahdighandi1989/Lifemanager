@@ -529,5 +529,5 @@ and also silenced its «still unanswered» bookkeeping — the whole-tour diff s
 When several features each ask the user short questions in one conversation, register every question with its object and let ONE
 reader route the reply (name ⇒ that question; bare yes/no ⇒ only if exactly one was asked last; else ask which). Wrap or gate the
 existing readers instead of rewriting them, veto only their binding step, compute the routing once per message before any reader
-mutates state, and prove it with a replay of whole real sessions where a change anywhere downstream is listed and explained.
+mutates state, and prove it with a replay of whole real sessions where a change anywhere downstream is listed and explained. Then run the old sentence banks too: the session replay found six side effects, but eight more (a bare «ثبتش کن» alone, a «هیچ‌کدوم» to a tie, a «همون اولی» reading pick, a question-form attempt «یعنی …؟», a verdict question the coach never re-worded) only appeared in the synthetic banks — the two proofs see different shapes.
 
