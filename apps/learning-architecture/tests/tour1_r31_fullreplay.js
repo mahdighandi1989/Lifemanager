@@ -97,6 +97,7 @@ async function replayRunOnce(browser, name, opt) {
   const used = {}, unmatched = []; const holds = []; let held = 0, holdOff = false; const release = () => { while (holds.length) holds.shift()(); };
   const NEUTRAL = '{"reply":"باشه.","status":"related","memory":"m","actions":[]}';
   const ask = async (payload) => { const k = (F === 'D') ? keyOf(payload.user) : keyOf(payload.user); let t = null, j0 = -1;
+    if (opt.onAsk) { try { opt.onAsk(payload, at); } catch (e) { } }   // دورِ ۳۱ (arith): شنودِ پرامپت برای آزمون‌های بازپخش — بی اثر بر بازپخش
     for (let j = 0; j < fx.replies.length; j++) if (!used[j] && fx.keys[j] === k) { used[j] = 1; t = fx.replies[j]; j0 = j; break; }
     if (t == null) { unmatched.push({ at, key: k.slice(0, 120), task: payload.task }); t = NEUTRAL; }
     else { await flowTo(fx.rt && fx.rt[j0]);
