@@ -4088,10 +4088,20 @@
       if (nz(o) === nz(D.o) && nz(n) === nz(D.n)) return D;
       if (!/(?:^|\s)(?:هزار|میلیون|میلیارد|میلیار)/.test(nz(o) + " " + nz(n)) || !/[0-9۰-۹٠-٩]/.test(o) || !/[0-9۰-۹٠-٩]/.test(n)) return D;
       return Object.assign({}, D, { o: o, n: n, o31: D.o, n31: D.n }); } catch (e) { return D; } }
+  /* دورِ ۳۱ (bind، B31·D8 s11 «صفحه ۸×۸ بود» ⇒ «دومینو روی صفحهٔ ۸×۸ بود بی دو گوشه»): فعلِ ربط/گذشتهٔ جملهٔ اصلاح («بود/است/ـه/شد») جزوِ مقدارِ تازه نیست و واژهٔ
+     دستوریِ پس از مقدارِ پیشین در تکه («که») جزوِ مقدارِ پیشین نیست — هر دو از دو سرِ جفت (و پنجره‌اش) کنار می‌روند تا فقط کمیت جایگزین شود */
+  var VERB31 = /^(?:بود|بوده|بودن|بودند|است|ست|هست|هستن|هستند|ه|ـه|شد|شده|شدن|میشه|می‌شه|میشن)$/;
+  function trim31(D) { try { if (!D || (D.parts || []).length) return D; var cut = function (o, n) { var O = tokz(o), N = tokz(n), ch = false;
+        while (N.length > 1 && VERB31.test(nz(N[N.length - 1])) && !(O.length && eqT(O[O.length - 1], N[N.length - 1]))) { N.pop(); ch = true; }
+        while (ch && O.length > 1 && !/[0-9۰-۹٠-٩]/.test(O[O.length - 1]) && FUNC_W.indexOf(hz(O[O.length - 1])) >= 0) O.pop();
+        return ch ? { o: O.join(" "), n: N.join(" ") } : null; };
+      var c = cut(D.o, D.n); if (!c || !/[0-9۰-۹٠-٩]/.test(c.o) || !/[0-9۰-۹٠-٩]/.test(c.n)) return D; var E = Object.assign({}, D, { o: c.o, n: c.n, o31t: D.o, n31t: D.n });
+      if (D.win && D.winN) { var w = cut(D.win, D.winN); if (w) { E.win = w.o; E.winN = w.n; } else { delete E.win; delete E.winN; } } return E; } catch (e) { return D; } }
+  A.liveTrim31 = trim31;
   var coreDiff31 = coreDiff;
   /* … و جفت جای تکه‌ای را که مدل نقل کرد (ctx31) با خود دارد: در متنی که همان تکه را دارد، جایگزینی فقط درونِ همان تکه است — رقمِ همسانِ بندِ دیگرِ همان پیام/صورت («۳ میلیون و ۴۰۰» ِ
      فهرستِ خرج، «۸ متر» ِ فاصلهٔ تیر از دیوار) کمیتِ دیگری است */
-  coreDiff = function (frag, fix, cur) { var D = widen31(coreDiff31(frag, fix, cur)); if (D && typeof D === "object" && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 3) D.ctx31 = String(frag).trim();
+  coreDiff = function (frag, fix, cur) { var D = trim31(widen31(coreDiff31(frag, fix, cur))); if (D && typeof D === "object" && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 3) D.ctx31 = String(frag).trim();
     if (D && typeof D === "object" && D.cur31 == null && txt(cur) && !/^\s*\[اصلاحِ/.test(String(cur))) { D.cur31 = String(cur); D.fix31 = String(fix || ""); } return D; };
   A.liveCoreDiff = coreDiff;
   /* الگوی مبهمِ یک متن: رقم در هر سه خط، ی/ک، فاصله/نیم‌فاصله، «ه» ِ محاوره‌ایِ پایانی اختیاری؛ مرزِ واژه/عدد */
@@ -5515,7 +5525,7 @@
        قیدِ نرخ و یکایش («دقیقه‌ای ۲ لیتره» ِ پمپ) — A31-42 tA1: «۲» ِ «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» کمیتِ دیگری است */
     var id31 = null; try { if (!nm31 && txt(o.old) && isNum(o.old) && txt(o.fix) && txt(frag)) id31 = ident31(frag, o.old, o.fix); } catch (e31) { id31 = null; }
     var D = id31 ? id31 : !nm31 && txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? (rolePair(o.old, o.fix, cur) || growOld24(o.old, o.fix, msgTexts(m)) || { o: txt(o.old), n: txt(o.fix) }) : coreDiff(frag, o.fix, cur);   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
-    if (!D) return asResult({ ok: false, err: "اصلاح فهمیده نشد" });
+    if (!D) return asResult({ ok: false, err: "اصلاح فهمیده نشد" }); if (!byId || o.by) D = trim31(D);   // دورِ ۳۱ (bind، B31·D8)
     var o2 = Object.assign({}, o, { by: "model", corrId: o.by || "", frag: frag, fix: o.fix, corr: o.corr || (cm ? clip(cm.text, 120) : ""), curText: cur });
     var ch1 = retractOne(pid, se, m, D, o2), ch = ch1.concat(retractSess(se, m, D, o2));
     var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
@@ -6315,7 +6325,7 @@
   };
   A.liveRetractSess = function (sid, rt, curText) {
     var v = A.liveRetractCheck(sid, rt, curText); if (!v.ok) return shapeRes(Object.assign({ changed: [], ask: v.ask || [] }, v));   // ردِ این راه را مربی خودش ثبت می‌کند (coach.retracts)
-    var se = S.get(sid), D = idOf31(v.frag, rt.old, v.fix, v.cur) || (txt(rt.old) && msgTexts(v.m).some(function (t) { return fzHas(t, rt.old); }) ? { o: txt(rt.old), n: v.fix } : coreDiff(v.frag, v.fix, v.cur)); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
+    var se = S.get(sid), D = idOf31(v.frag, rt.old, v.fix, v.cur) || (txt(rt.old) && msgTexts(v.m).some(function (t) { return fzHas(t, rt.old); }) ? { o: txt(rt.old), n: v.fix } : coreDiff(v.frag, v.fix, v.cur)); if (D) D = trim31(D); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
     var ch = retractSess(se, v.m, D, { frag: v.frag, fix: v.fix, by: "model", key: rt.key || "", corr: clip(curText || "", 120) });
     if (ch.length) { (se.retracts = se.retracts || []).push({ at: nowISO(), mid: v.mid, by: "model", frag: clip(v.frag, 300), fix: clip(v.fix, 300), changed: ch, dup: false });
       if (!(v.m.corr || []).some(function (x) { return nz(x.frag) === nz(D.o) && nz(x.fix) === nz(D.n); })) (v.m.corr = v.m.corr || []).push({ at: nowISO(), by: "model", frag: clip(D.o, 300), fix: clip(D.n, 300), n: ch.length, pids: [], chat: true });   // دورِ ۲۱ (R3h): نشانِ حباب
@@ -6326,7 +6336,7 @@
      سنجیده‌شده برمی‌گرداند — تا نتیجه‌ای که به مدل و به خودش گفته می‌شود با نشانِ حباب و نمودار یکی باشد (نه «چیزی ثبت نشده بود» و سپس تغییر). دوباره‌اعمال بی‌اثر است. */
   A.liveRetractSessApply = function (sid, ref, o) {
     o = o || {}; var se = S.get(sid), m = se && msgFind(se, ref); if (!m) return shapeRes({ ok: false, err: "پیام نیست", changed: [], ask: [] });
-    var D = idOf31(o.frag || m.text, o.old, o.fix, o.cur) || (txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? { o: txt(o.old), n: txt(o.fix) } : coreDiff(o.frag || m.text, o.fix, o.cur || "")); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
+    var D = idOf31(o.frag || m.text, o.old, o.fix, o.cur) || (txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? { o: txt(o.old), n: txt(o.fix) } : coreDiff(o.frag || m.text, o.fix, o.cur || "")); if (D) D = trim31(D); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
     var ch = retractSess(se, m, D, { frag: o.frag || "", fix: o.fix || "", by: "model", key: o.key || "", corr: clip(o.cur || "", 120) }), mid = msgId(m);
     if (ch.length) { (se.retracts = se.retracts || []).push({ at: nowISO(), mid: mid, by: "model", frag: clip(o.frag || D.o, 300), fix: clip(o.fix || D.n, 300), changed: ch, dup: false });
       var c0 = (m.corr || []).filter(function (x) { return nz(x.frag) === nz(D.o) && nz(x.fix) === nz(D.n); })[0]; if (c0) c0.n = (c0.n || 0) + ch.length; else (m.corr = m.corr || []).push({ at: nowISO(), by: "model", frag: clip(D.o, 300), fix: clip(D.n, 300), n: ch.length, pids: [], chat: true });

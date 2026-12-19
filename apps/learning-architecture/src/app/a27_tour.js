@@ -4525,6 +4525,7 @@
     var glue21 = function (t) { return String(t || "").replace(/([0-9۰-۹])(?=[آ-غف-يپچژکگیa-zA-Z])/g, "$1 ").replace(/([آ-غف-يپچژکگیa-zA-Z])(?=[0-9۰-۹])/g, "$1 "); };
     var D21 = null; try { D21 = A.liveCoreDiff ? A.liveCoreDiff(glue21(R.frag), glue21(R.fix), cu) : null; if (D21 && !D21.c88 && R.old && A.liveFixVal && (A.liveFixVal(R.frag, { o: R.old, n: R.fix }) != null || hasTok20(R.frag, R.old))) D21 = (A.liveRolePair && A.liveRolePair(R.old, R.fix, ownText(cu))) || { o: R.old, n: R.fix };   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
       /* دورِ ۳۱ (bind، C205 (1)؛ A31-42 tA1): رقمِ تنهای مدل (old «۲») هویتِ کمیتش را از تکهٔ نقل‌شده می‌گیرد («دقیقه‌ای ۲ لیتر» ِ پمپ) — سنجه‌های پیرو (سرانجامِ حدسِ «۲ لیتر» ِ درختچه) با رقم نمی‌خوانند */
+      if (D21 && !R.edit && A.liveTrim31) D21 = A.liveTrim31(D21);   // دورِ ۳۱ (bind، B31·D8): «بود/است» ِ جملهٔ اصلاح جزوِ مقدارِ تازه نیست
       if (D21 && R.old && !R.edit && /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(String(R.old).trim()) && A.liveIdent31 && !(D21.c88 === "named" && /[آ-ی]/.test(String(D21.o)))) { var I31 = A.liveIdent31(R.frag, R.old, R.fix); if (I31) D21 = I31; }
       /* R8 (دورِ ۲۱، بانک #۱۶۶): در ✏️ تکه و اصلاح عینِ متن‌اند («از ساعت ۹» ⇐ «ساعت ۱۰») — همان جای‌گزینی، بی واژهٔ سرگردان؛ واژه‌هایی که فقط در نیم‌فاصله/رقم فرق دارند
          («سه‌شنبه» ⇄ «سه شنبه») از دو سر کنار می‌روند تا املای خودش بماند */
