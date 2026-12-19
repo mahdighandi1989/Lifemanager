@@ -616,6 +616,14 @@
     return "";
   }
 
+  /* دورِ ۳۱ (C216): نامِ دو خوانشِ «/» (کسر، ممیز) با مقدارِ هر کدام — ok: خوانشِ ممیز می‌خواند (پس «نسنجیده»)، وگرنه هیچ‌کدام */
+  function rd31(L, R, A2, ok) {
+    var vf = function (v) { return pt(v) ? (v.lo.d !== ONE && !term10(v.lo) && String(v.lo.d).length <= 9 ? fa(String(v.lo.n) + "/" + String(v.lo.d)) + " ≈ " + fmtD(v.lo, 3) : fmtF(v.lo)) : fmtV(v); };
+    var rf = function (X) { return X && X.v && pt(X.v) ? fmtF(X.v.lo).replace(/^(.{0,14}).*$/, "$1") : ""; };
+    var fr = "به‌صورتِ کسر «" + fa(pretty(L.t)) + "» " + vf(L.v) + " است" + (R && R.v && pt(R.v) && R.v.lo.d !== ONE && term10(R.v.lo) ? " و «" + fa(pretty(R.t)) + "» " + fmtF(R.v.lo) : "");
+    var dc = "با «/» ِ ممیز «" + fa(pretty(A2.L.t)) + "» " + vf(A2.L.v) + " است و «" + fa(pretty(A2.R.t)) + "» " + rf(A2.R);
+    return ok ? " — " + fr + " (نمی‌خواند)؛ " + dc + " (می‌خواند) — کدام را نوشت؟" : " — " + fr + "؛ " + dc + " — در هیچ خوانش نمی‌خواند";
+  }
   /* ---------- زنجیره‌های تساوی ---------- */
   /* خودش آن حساب را نادرست یا مالِ دیگری خوانده («دوستم نوشته بود ۷×۸ = ۵۴ که غلطه»، «قبلاً نوشته بودم … که غلط بود») ⇒ خطای تازهٔ او نیست */
   function disowned(t, a, b) {
@@ -776,7 +784,9 @@
       if (!how && !C84) {   // خوانش‌های طبیعیِ دیگرِ همان نوشته (C84: عددِ مرکب خوانش‌هایش را بالا سنجید)
         var a1 = read(i - 1, true) || Rd[i - 1], a2 = read(i, true) || Rd[i];
         /* خوانشِ دیگری درست درمی‌آید ولی همان نوشته با خوانشِ نخست نادرست است («۱/۲ + ۱/۳ = ۲/۵»: کسر یا ممیز؟) ⇒ نه «درست»، نه «نادرست»: به مربی «نسنجیده» (دورِ ۲۶، C17) */
-        if ((a1 !== Rd[i - 1] || a2 !== Rd[i]) && a1.trail && a2.lead && agree(a1.trail, a2.lead, apx, a2.leadW)) { unread(i, "دو خوانش دارد (کسر یا ممیز؟)"); continue; }
+        /* دورِ ۳۱ (C216؛ C31-44): هر دو خوانش نام برده می‌شوند — ناهم‌سان ⇒ «نسنجیده» با مقدارِ هر خوانش (C191)؛ هر دو نادرست ⇒ ✗ با نامِ هر دو (پایین، alt31) */
+        var alt31 = (a1 !== Rd[i - 1] || a2 !== Rd[i]) && a1.trail && a2.lead && /\d\/\d/.test(String(L.t || "") + " " + String(R.t || "")) ? { L: a1.trail, R: a2.lead } : null;
+        if (alt31 && agree(a1.trail, a2.lead, apx, a2.leadW)) { unread(i, "دو خوانش دارد (کسر یا ممیز؟)" + rd31(L, R, alt31, true)); continue; }
         if (!L.run && L.lineStart && L.lits[0] && L.lits[0].raw.indexOf(".") > 0 && L.lits[0].a === L.a) {   // «۱.۲ + ۳ = ۵» = سطرِ ۱: ۲ + ۳ = ۵
           var s2 = segs[i - 1].s, cut = L.a + L.lits[0].raw.indexOf(".") + 1, T2 = tokens(s2.slice(cut)), L2 = trailOf(s2.slice(cut), T2, { reg: reg }, null);
           if (L2 && L2.s === 0 && agree(L2, R, apx, Rd[i].leadW)) continue;
@@ -807,6 +817,7 @@
       if (how === "reading") {   // C24: خوانشِ معمول (هر مقیاس روی عددِ کنارش) نمی‌خواند و خوانشِ «همه در یک مقیاس» می‌خواند ⇒ همان خوانش نشان داده و پرسیده می‌شود
         c.ask = true; c.kind = "reading"; c.rdW = MAGW[rdG] || ""; c.rdN = rdNums(L0).map(function (l) { return l.raw; });
         c.valT = fmtLike(L0.v, tkS, magW); }
+      if (!how && !C84 && alt31 && !c.ask && /\d\/\d/.test(String(R.t || ""))) { c.valT = c.valT + rd31(L0, R, alt31, false); c.alt31 = true; }   // دورِ ۳۱ (C216): هر دو خوانش نادرست ⇒ ✗ با نامِ هر دو
       if (L0.lits && L0.lits.some(function (l) { return l.uw; })) c.uw = true;
       /* C59 (دورِ ۲۷): «۸ و ۳ میشه ۱۱ متر مربع» — جمع می‌خواند و ✓ است؛ فقط مربی یک سطر می‌گیرد که واحدِ نتیجه (سطح/حجم) شاید ضرب را می‌خواست. صفحه پرچم نمی‌گذارد */
       if (how === "eq" && L0.soft && plainR) { var uq = unitAt(segs[i].s.slice(R.b)); if (uq && (uq.ex.L || 0) >= 2) c.unitQ = uq.w; }
