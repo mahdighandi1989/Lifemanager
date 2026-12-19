@@ -13,7 +13,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     try { R = await replayRun(b, name, { rich: false, upto }); await fn(R); ran.push(id); } catch (e) { errors.push(id + ' — exception: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
     if (R) await R.close().catch(() => { }); };
   /* همهٔ دفترهای کارِ پیشین (مسئلهٔ زنده و گفت‌وگو) */
-  const LED = (R) => R.page.evaluate(() => { const out = {}, dump = (P) => ({ resume: P.resume, sum: P.sum, steps: P.steps.map(x => ({ n: x.n, v: x.verdict, q: x.quote, f: x.fixed ? x.fixed.t : '', by: x.fixed ? x.fixed.by : '', her: x.her || '', ds: (x.depStale || []).slice() })) });
+  const LED = (R) => R.page.evaluate(() => { const out = {}, dump = (P) => ({ resume: P.resume, sum: P.sum, steps: P.steps.map(x => ({ n: x.n, v: x.verdict, q: x.quote, f: x.fixed ? x.fixed.t : '', by: x.fixed ? x.fixed.by : '', her: x.her || '', hno: (x.herHist || []).some(h => h.noAt), ds: (x.depStale || []).slice() })) });
     APP.S.all('eprog').forEach(pg => { const P = pg.solve && pg.solve.live && pg.solve.live.prior; if (P) out['L:' + pg.id] = dump(P); });
     APP.S.all('achat').forEach(se => { const T = (se.coach || {}).story || {}; Object.keys(T).forEach(k => { if (T[k].prior && !/^L:/.test(k)) out['C:' + k] = dump(T[k].prior); }); });
     return out; });
@@ -21,17 +21,13 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   const lastPrompt = (R) => (R.calls.filter(c => /# نوبتِ تازه/.test(c.user)).slice(-1)[0] || {}).user || '';
 
   // ===== S1 B31·D25 — pwB1 p3 «پس 294300 ÷ 3600000 = 0.082 کیلووات‌ساعت. گامِ ۳ هم میشه ۰٫۰۸۲ ÷ ۰٫۵ = ۰٫۱۶۴» =====
-  await rp('B_pwB1', 8, async (R) => {
-    const P = one(await LED(R)); chk(!!P, 'pwB1: the ledger exists');
-    const s2 = P && P.steps[1], s3 = P && P.steps[2];
-    chk(s2 && s2.v === 'ok' && /294300 ÷ 3600000 = 0\.082/.test(s2.f) && s2.by === 'her', 'B31·D25 (pwB1 p3): her verified fix of step 2 («انرژی») reaches step 2 — ✓ with her text :: ' + JSON.stringify(s2));
-    chk(s3 && s3.v === 'ok' && /۰٫۰۸۲ ÷ ۰٫۵ = ۰٫۱۶۴/.test(s3.f), 'B31·D25: step 3 fixed in the same message :: ' + JSON.stringify(s3));
-    chk(P && P.resume === 5, 'B31·D25: the resume point moves past the fixed steps to step 5 (still built on the old step 3) — not «از گامِ ۲» :: ' + (P && P.sum));
-    chk(P && P.steps[4].ds.indexOf(3) >= 0, 'B31·D25: step 5 «وابسته به گامِ ۳ که اصلاح شد» (must be recomputed) :: ' + JSON.stringify(P && P.steps[4]));
-  });
   await rp('B_pwB1', 21, async (R) => {
     const P = one(await LED(R)), u = lastPrompt(R);
-    chk(P && P.steps[1].v === 'ok', 'B31·D25 (pwB1 to p11): step 2 stays ✓ to the end :: ' + JSON.stringify(P && P.steps[1]));
+    const s2 = P && P.steps[1], s3 = P && P.steps[2];
+    chk(s2 && s2.v === 'ok' && /294300 ÷ 3600000 = 0\.082/.test(s2.f) && s2.by === 'her', 'B31·D25 (pwB1 p3): her verified fix of step 2 («انرژی») reaches step 2 — ✓ with her text, and stays ✓ to p11 :: ' + JSON.stringify(s2));
+    chk(s3 && s3.v === 'ok' && /۰٫۰۸۲ ÷ ۰٫۵ = ۰٫۱۶۴/.test(s3.f), 'B31·D25: step 3 fixed in the same message :: ' + JSON.stringify(s3));
+    chk(P && P.resume === 5, 'B31·D25: the resume point is step 5 (built on the old step 3, not redone) — never «از گامِ ۲» :: ' + (P && P.sum));
+    chk(P && P.steps[4].ds.indexOf(3) >= 0, 'B31·D25: step 5 «وابسته به گامِ ۳ که اصلاح شد» (must be recomputed) :: ' + JSON.stringify(P && P.steps[4]));
     chk(!/ازسرگیری از گامِ ۲(?![۰-۹])/.test(u), 'B31·D25: no later prompt tells the coach «ازسرگیری از گامِ ۲»');
     /* p11 «گامِ ۱۳ و ۱۴ رو قبول دارم، عجله‌ای نوشته بودم: ۱۸۰ ÷ ۱۲ = ۱۵ آمپر و کابل هم ۱۵ متر» — همان ریشه: گام‌های ۱۳ و ۱۴ اصلاح می‌شوند، نه گامِ تازهٔ ۲۰ و ۲۱ */
     chk(P && P.steps.length === 19 && P.steps[12].v === 'ok' && /۱۸۰ ÷ ۱۲ = ۱۵ آمپر/.test(P.steps[12].f) && P.steps[13].v === 'ok', 'B31·D25 look-alike (pwB1 p11): the redo of steps 13/14 fixes them (no duplicate steps 20/21) :: ' + JSON.stringify(P && P.steps.slice(12, 14)) + ' n=' + (P && P.steps.length));
@@ -39,13 +35,10 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(P && P.steps[14].her === 'no', 'B31·D26 (pwB1 p11): «ولی گامِ ۱۵ همونه که نوشتم» is a dispute of step 15 :: ' + JSON.stringify(P && P.steps[14]));
   });
   // ===== S1 B31·D25 — pwB2 p3 «… وزن‌ها … جمع ۱۰۰. نمره‌ی مادر: شیراز ۲، تهران ۹» =====
-  await rp('B_pwB2', 7, async (R) => {
-    const P = one(await LED(R));
-    /* B31·D28 — p2 «مادرم معیار نیست … چرا میگی معیارِ جاافتاده‌ست؟» دربارهٔ گامِ ۱ (گامِ ازسرگیری که پرسیده شد)، نه گامِ ۳ */
-    chk(P && P.steps[0].her === 'no' && P.steps[2].her !== 'no', 'B31·D28 (pwB2 p2): the dispute binds to step 1 (the asked resume step), not step 3 :: ' + JSON.stringify(P && P.steps.map(x => [x.n, x.her])));
-  });
   await rp('B_pwB2', 8, async (R) => {
     const P = one(await LED(R));
+    /* B31·D28 — p2 «مادرم معیار نیست … چرا میگی معیارِ جاافتاده‌ست؟» دربارهٔ گامِ ۱ (گامِ ازسرگیری که پرسیده شد)، نه گامِ ۳ (p3 «قبول» آن را پس گرفت؛ در تاریخچه می‌ماند) */
+    chk(P && P.steps[0].hno && !P.steps[2].hno, 'B31·D28 (pwB2 p2): the dispute bound to step 1 (the asked resume step), not step 3 :: ' + JSON.stringify(P && P.steps.map(x => [x.n, x.her, x.hno])));
     chk(P && P.steps[0].v === 'ok' && P.steps[1].v === 'ok' && P.steps[2].v === 'ok', 'B31·D25 (pwB2 p3): her three correct fixes (criterion, weights = 100, mother scores) reach steps 1, 2, 3 :: ' + JSON.stringify(P && P.steps.map(x => [x.n, x.v, x.f.slice(0, 40)])));
     chk(P && /حقوق ۳۰، مسکن ۲۰/.test(P.steps[1].f) && !/حقوق ۳۰/.test(P.steps[0].f), 'B31·D25: the weights clause goes to step 2, never to the just-fixed step 1 (containment) :: ' + JSON.stringify(P && P.steps.slice(0, 2)));
     chk(P && P.resume === 4 && P.steps[3].ds.length > 0, 'B31·D25: step 4 (the weighted sum on the old weights) must be recomputed — resume at step 4 :: ' + (P && P.sum));

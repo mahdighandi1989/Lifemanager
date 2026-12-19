@@ -15,6 +15,7 @@ updated_at: "2026-10-18T20:00:00Z"
 updated_at: "2026-10-25T09:00:00Z"
 updated_at: "2026-11-15T20:00:00Z"
 updated_at: "2026-11-18T06:00:00Z"
+updated_at: "2026-12-19T06:00:00Z"
 merged_from: []
 ---
 
@@ -512,3 +513,14 @@ The page left a verdict at «maybe» whenever the model did not quote the user's
 
 ### How to Apply Elsewhere
 When you make the validator assert *more* (a stronger state, more often), replay whole real sessions turn by turn, not just the target turn, and list every downstream rule keyed on that state. A late, more precise report from the model must still be able to replace the validator's own find (keep a `by` field such as `page` vs `model` so the upgrade path stays open).
+
+## Update 2026-12-19 — the model's own label is the record's identity; a verified fix must reach THAT record (Pólya R31 «prior»)
+A person corrected two steps of her worked solution in one message; the model reported both fixes correctly but gave no step number, only the short step NAMES it had itself assigned in its first report («انرژی», «وزن‌ها»). The page matched report items to ledger steps only by number, identical quote, or a «step N:» label, so the fixes found no step and were dropped: the page showed her corrected step as «✗ wrong» and kept resuming from it for the rest of the session — her correct work marked wrong, both to her and to the coach. Three related lessons: (1) the identity the model assigned to a record (its step name) is a valid key for its later reports about that record, as long as it is unique and the page verifies the content (shared word with that record, or the record's corrected value) — the verdict of the new text still comes only from the page's engine; (2) a containment match ("this quote contains that record's text") must skip records the same report already bound, or two items collapse onto one; (3) when a base record is fixed, every record that declared a dependency on it is stale even if the old numbers do not reappear verbatim (40 % vs 0.4) — the declared dependency, not digit overlap, is the relation. A fourth, smaller one: a unit word after a number («ساعت» in «4.5 h») is not evidence that two sentences talk about the same thing.
+
+### How to Apply Elsewhere
+- Give records a stable identity at creation (an id or the reporter's own label) and accept later updates keyed on it; verify with content, never trust the key alone, and refuse when the key is ambiguous (two records with the same label).
+- In one batch of updates, each target record is bound once; containment/fuzzy matching runs only over still-unbound records, and an exact identity match beats a fuzzy one.
+- Propagate staleness along the recorded dependency graph, not by searching for the old literal in dependants.
+- Exclude units and other generic tokens from "shares a word" relevance tests on numeric records.
+- After moving a pointer forward (here: the resume point), replay whole sessions: the next record it now points at may be linked by weaker rules that were never exercised.
+
