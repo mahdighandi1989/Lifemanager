@@ -552,3 +552,13 @@ A person corrected two steps of her worked solution in one message; the model re
 3. Prefer the page's own already-made record over re-detecting the same thing from text.
 4. Gate "this is an answer to us" on both: we actually asked, and the reply has an answer shape; keep each shape narrow (single quantity, adjacent day+month).
 5. Run the whole recorded-session diff after every heuristic change; list every changed line as intended or side effect before merging.
+
+## Update 2026-12-20 — the drift back to patterns, and how to stop it
+
+**What happened:** over many fix rounds, each fixer had to close a named defect «with page proof». The fastest way to do that was to add a word or digit pattern on the page that reads the user's sentence and stores its meaning. Each pattern passed its own test, but the next round's new phrasings broke it. Strict scenario passes stayed flat for four rounds, and the token cost was large. The rule «the model judges meaning, the page verifies» was written down, but nobody enforced it at review time.
+
+**How to Apply Elsewhere:**
+1. Put the rule in every fixer brief AND in the reviewer's checklist. For each change, ask: «does the page now decide meaning and store it?» If yes, quarantine the change.
+2. Ask the model for a short structured report (a few fields), so cheap, weak and local coach models can produce it. The page checks it against its own records and asks the user when it does not fit. A weak model then costs an extra question, never a wrong record.
+3. Measure every model-dependent feature with at least one real weaker model, not only with the strong model used to build the system.
+4. Add a stop rule: if the strict pass count does not rise for two rounds, stop and re-examine the method before spending more.
