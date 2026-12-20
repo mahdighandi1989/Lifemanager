@@ -5821,7 +5821,8 @@
   }
   A.liveNumOccs = numOccs;
   /* پایلوتِ F8: خانوادهٔ یکای عددهای یک متن (طول، جرم، پول، …) — برای وارسیِ «مقدارِ پیشین و درست هم‌یکا»؛ فقط عددهای یکادار */
-  A.liveUnitFams31 = function (t) { var F = []; try { numOccs(t).forEach(function (o) { var f = o.u ? ufam(o.u) : ""; if (f && F.indexOf(f) < 0) F.push(f); }); } catch (e) { } return F; };
+  /* زمان (دقیقه/ساعت)، روز/هفته و روزِ تقویم («۱۵ اسفند») یک خانواده‌اند: «۱۶ هفته» ⇐ «عروسی ۱۵ اسفنده» همان کمیت است که با تاریخ گفته شد */
+  A.liveUnitFams31 = function (t) { var F = []; try { numOccs(t).forEach(function (o) { var f = o.u ? ufam(o.u) : ""; if (/^(?:time|days|dom)$/.test(f)) f = "time"; if (f && F.indexOf(f) < 0) F.push(f); }); } catch (e) { } return F; };
   function ufam(u) { return u ? (UFAC[u] ? UFAC[u][0] : u) : ""; }
   function ufac(u) { return u && UFAC[u] ? UFAC[u][1] : 1; }
   function veq(a, b) { return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b)); }

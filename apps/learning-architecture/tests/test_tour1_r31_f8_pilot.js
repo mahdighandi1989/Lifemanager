@@ -21,7 +21,7 @@ async function page(b, q31) {
     window.__turn = async (text, actions) => { __q.push({ reply: 'باشه.', status: 'related', memory: 'm', actions: actions || [] }); await APP.ASSIST.send(text); __q.length = 0; };
     window.__fresh = () => { APP.go('home'); localStorage.removeItem('lla.assist.cur'); const s = APP.ASSIST.newSession(); __q.length = 0; return s.id; };
     window.__st = () => { const s = APP.ASSIST.cur(), C = s.coach || {}, U = (s.msgs || []).filter(m => m.role === 'user'); const lastU = U[U.length - 1];
-      return { ret: (C.retracts || []).map(x => ({ cur: x.cur, ok: !!x.ok, err: x.err || '', ask31: x.ask31 || '' })), ask: C.corrAsk31 ? { q: C.corrAsk31.q, state: C.corrAsk31.state, ans: C.corrAsk31.ans || null } : null,
+      return { ret: (C.retracts || []).map(x => ({ cur: x.cur, ok: !!x.ok, err: x.err || '', ask31: x.ask31 || '', keyMiss31: x.keyMiss31 || '' })), ask: C.corrAsk31 ? { q: C.corrAsk31.q, state: C.corrAsk31.state, ans: C.corrAsk31.ans || null } : null,
         sys: (s.msgs || []).filter(m => m.role === 'sys').map(m => String(m.text || '')), rej29: (s.coachEv || []).filter(e => e && e.rej29).length, note: C.retNote ? { ask31: C.retNote.ask31 || '', refused: C.retNote.refused || [], ch: C.retNote.ch || [] } : null,
         last: APP.ASSIST.msgId(lastU), lastPrompt: __calls[__calls.length - 1] || '', stmt: C.stmt || '' }; };
   }, T0);
@@ -91,10 +91,15 @@ async function page(b, q31) {
     /* key ِ ناموجود ⇒ «کدام؟» (خاموش)؛ یکای ناهم‌خانواده ⇒ پرسش */
     if (!ON) { await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
       await turn('اشتباه گفتم، عرضش ۴ متره.', [RT('عرضش ۵ متره', '۴ متر', { old: '۵', key: 'plan:pl9' })]); let s8 = await st(); const r8 = s8.ret[s8.ret.length - 1] || {};
-      chk(!r8.ok && /برنامهٔ «pl9» در رکوردها نیست — کدام/.test(r8.err), 'key: a key that binds to no record ⇒ «کدام؟» ' + JSON.stringify(r8));
+      chk(r8.ok && /pl9/.test(r8.keyMiss31 || ''), 'key: a key that binds to no record neither asks nor blocks — the verified quote binds; the miss is recorded ' + JSON.stringify(r8));
       await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
       await turn('اشتباه گفتم، عرضش ۵ کیلوئه.', [RT('عرضش ۵ متره', '۵ کیلو', { old: '۵ متر' })]); let s9 = await st(); const r9 = s9.ret[s9.ret.length - 1] || {};
       chk(!r9.ok && (r9.ask31 === 'confirm' || /همان مقدارِ پیشین/.test(r9.err)), 'unit: «۵ متر» ⇒ «۵ کیلو» is never applied silently ' + JSON.stringify(r9)); }
+
+    /* مقدارِ «درست» ِ گزارش عدد ندارد («جوابم ۲۴» ⇐ «غلط»، پس‌گرفتن) و جمله پرسشی است ⇒ خاموش: «… را پس می‌گیری؟»، هرگز «اصلاحِ … به «غلط»؟» */
+    if (!ON) { await p.evaluate(() => __fresh()); await turn('مسئله: ۴ ضربدر ۶ چند است؟'); await turn('جوابم ۲۴ ـه.');
+      await turn('جوابم غلط بود؟', [{ do: 'coach_state', retract: { msg: 'جوابم ۲۴', what: 'ans', fix: 'غلط' } }]); const s12 = await st(); const r12 = s12.ret[s12.ret.length - 1] || {};
+      chk(!r12.ok && r12.ask31 === 'confirm' && s12.ask && s12.ask.q === '«جوابم ۲۴» را پس می‌گیری؟', 'take-back shape: a fix with no number for a numeric old asks «… را پس می‌گیری؟» ' + JSON.stringify([r12, s12.ask])); }
 
     /* F8-4: «پس جوابم غلط بود» با guess_res ِ مدل ⇒ ردشده به گزارشِ مدل، بی rej29 ِ صفحه (خاموش)؛ روشن: rej29 ِ صفحه */
     await p.evaluate(() => __fresh()); await turn('مسئله: ۵ به توانِ ۲ چند است؟'); await turn('جوابم ۲۵ است.', [{ do: 'coach_state', ans: ['جوابم ۲۵ است'] }]);

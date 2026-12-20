@@ -269,7 +269,14 @@ const BANK = JSON.parse(fs.readFileSync(process.env.LLA_VARIANTS || [path.join(_
     x = await p.evaluate(() => (__cur().coach.stmtHist || []).length);
     T(20, s.ret && !s.ret.ok && /۱۱ میلیارد/.test(s.stmt) && x === 1, { ret: s.ret, stmt: s.stmt, hist: x });
     s = await NEG(21, {}, null); T(21, !s.ret && !s.ev.some(e => e.wd), s);
+    /* دورِ ۳۱، پایلوتِ F8 (EXPECTED-REOPENED، دوسویه): «پرسش است، نه اصلاح» دروازهٔ F8-2 است و با APP.Q31.F8_2 قرنطینه شد. پرچم روشن ⇒ همان رد (این بند باید سبز باشد)؛
+       خاموش (رفتارِ تازه) ⇒ همین بند باید قرمز باشد و به‌جایش هیچ اصلاحی نشود و صفحه یک پرسشِ بسته بپرسد (««جوابم ۲۴» را پس می‌گیری؟») — هرگز رد با الگو */
+    await p.evaluate(() => { APP.Q31.F8_2 = true; });
     s = await NEG(22, { 1: [cs({ said: ['result'], result: 'جوابم ۲۴' })] }, { msg: 'جوابم ۲۴', what: 'ans', fix: 'غلط' }); T(22, s.ret && !s.ret.ok && /پرسش/.test(s.ret.err), s.ret);
+    await p.evaluate(() => { APP.Q31.F8_2 = false; });
+    s = await NEG(22, { 1: [cs({ said: ['result'], result: 'جوابم ۲۴' })] }, { msg: 'جوابم ۲۴', what: 'ans', fix: 'غلط' });
+    chk(!(s.ret && !s.ret.ok && /پرسش/.test(s.ret.err)), 'bank#22 F8_2 off: expected-reopened — the question-shape refusal must be gone with the flag off ' + JSON.stringify(s.ret));
+    chk(s.ret && !s.ret.ok && s.ret.ask31 === 'confirm' && /«جوابم ۲۴» را پس می‌گیری؟/.test(s.ret.err || ''), 'bank#22 F8_2 off: nothing applied; one closed question instead ' + JSON.stringify(s.ret));
     await go(); await turn('خنه‌ی بابا ۸ میلیارده', 'باشه.'); await turn('خونه رو با واو ننوشتم، ببخشید', 'باشه.', RT({ msg: 'خنه‌ی بابا', what: 'said', fix: 'خونه' })); s = await st();
     T(23, /۸ میلیارده/.test(s.stmt) && !s.ev.some(e => e.wd), { ret: s.ret, stmt: s.stmt });
 

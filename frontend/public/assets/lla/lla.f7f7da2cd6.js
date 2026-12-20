@@ -40110,7 +40110,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     try {
       if (k === "guess") return (C.guesses || []).some(function (g) { return g && String(g.id) === id; }) || (C.guess && String(C.guess.id || "") === id) ? "" : "حدسِ «" + id + "» در رکوردها نیست";
       if (k === "plan") return ((s && s.plans) || []).some(function (q) { return q && String(q.id) === id; }) ? "" : "برنامهٔ «" + id + "» در رکوردها نیست";
-      if (k === "deadline") return S.get(id) || S.all("deadline", function (x) { return x && String(x.id) === id; }).length ? "" : "موعدِ «" + id + "» در رکوردها نیست";
+      if (k === "deadline") { if (S.get(id) || S.all("deadline", function (x) { return x && String(x.id) === id; }).length) return ""; var pd = sessPid(s), L0 = pd ? ((((S.get("eprog_" + pd) || {}).solve) || {}).live) || {} : {};
+        return (((L0.u || {}).dl) || []).some(function (d) { return d && String(d.id) === id; }) ? "" : "موعدِ «" + id + "» در رکوردها نیست"; }
       if (k === "step") { var n = +String(id).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }), pid = sessPid(s); if (!pid || !(n >= 1) || !lsteps(pid).length) return ""; return n <= lsteps(pid).length ? "" : "گامِ " + fa(n) + " در رکوردهای این مسئله نیست"; }
     } catch (e) { return ""; }
     return "";
@@ -40227,11 +40228,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           if (f30 && f30 !== fix) fix = f30; } } } catch (e30) { }
     /* پایلوتِ F8 — وارسی با رکوردها (نه معنا): (۱) key ِ مدل باید به یک رکوردِ موجود بخورد (guess/plan/deadline/step) — نخورد ⇒ «کدام؟»؛
        (۲) یکای مقدارِ پیشین و درست از یک خانواده باشند («۵ متر» ⇒ «۵ کیلو» نه) — نه ⇒ پرسشِ بسته؛ (۳) نشانه‌های الگو (hint31) ⇒ پرسشِ بسته. her31: خودش «بله» گفته است. */
-    if (!edit && !her31) { var kb31 = keyBind31(s, key); if (kb31) return { err: kb31 + " — کدام را اصلاح می‌کنی؟", ask28: true, ask31: "which" };
-      try { var oU31 = txtOf(x.old).trim() || (named28 && named28.o) || frag; if (A.liveUnitFams31) { var fo = A.liveUnitFams31(oU31), ff = A.liveUnitFams31(fix); if (fo.length === 1 && ff.length === 1 && fo[0] !== ff[0]) hint31.push("unit"); } } catch (eU31) { } }
+    /* key ِ بی‌رکورد پرسش نمی‌سازد و دست هم نمی‌خورد (فضای نامِ key چندگانه است: «deadline:d1» دادهٔ d1 ِ مسئلهٔ زنده هم هست) — بستن با نقلِ وارسی‌شده می‌ماند؛ فقط ثبت می‌شود (keyMiss31) */
+    var keyMiss31 = !edit && key ? keyBind31(s, key) : "";
+    if (!edit && !her31) {
+      /* یکای مقدارِ پیشین همان‌طور که خودش در همین جمله نامش برد («بام ۱۵۰ متر نیست، ۱۲۰ متره» ⇒ «۱۵۰ متر»، نه «۱۵۰ مترمربع» ِ نقلِ مدل) — ناهمخوانی در جملهٔ خودِ او است که پرسش می‌خواهد */
+      try { var nm31 = null; try { nm31 = typeof A.liveNamed28 === "function" ? A.liveNamed28(own, fix) : null; } catch (eN31) { nm31 = null; }
+        var oU31 = (nm31 && nm31.o) || txtOf(x.old).trim() || (named28 && named28.o) || frag; if (A.liveUnitFams31) { var fo = A.liveUnitFams31(oU31), ff = A.liveUnitFams31(fix); if (fo.length === 1 && ff.length === 1 && fo[0] !== ff[0]) hint31.push("unit"); } } catch (eU31) { } }
     if (!edit && !her31 && hint31.length) { var oQ31 = txtOf(x.old).trim() || (named28 && named28.o) || frag;
-      return { err: "صفحه پیش از عوض کردن از خودش پرسید: «اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160) } }; }
-    return { src: src, srcId: msgId19b(src), n: n, frag: frag, what: what, key: key, fix: fix, old: txtOf(x.old).trim(), cur: um, curId: msgId19b(um), edit: edit, rests: A.liveRestsOf ? A.liveRestsOf(x.rests) : null, srcSess: xsS ? xsS.id : "" };
+      /* «درست» ِ بی‌عدد برای مقدارِ عددی («جوابم ۲۴» ⇐ «غلط») پس‌گرفتن است، نه مقدارِ تازه ⇒ پرسش به همان صورت */
+      var wd31 = /[0-9۰-۹٠-٩]/.test(oQ31) && !/[0-9۰-۹٠-٩]/.test(fix);
+      return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + (wd31 ? "«" + clip(oQ31, 40) + "» را پس می‌گیری" : "اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»") + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160), wd: wd31 } }; }
+    return { src: src, srcId: msgId19b(src), n: n, frag: frag, what: what, key: key, keyMiss31: keyMiss31, fix: fix, old: txtOf(x.old).trim(), cur: um, curId: msgId19b(um), edit: edit, rests: A.liveRestsOf ? A.liveRestsOf(x.rests) : null, srcSess: xsS ? xsS.id : "" };
   }
   AS.retractCheck = function (s, x) { return retractCheck(s, x, lastUserMsg(s)); };
   /* دورِ ۲۳ (Q4، D23-7): هدفِ اصلاح حدسی/نتیجه‌ای است که آزموده و رد شد؟ (حدسِ گفت‌وگو با res=refuted، یا حدسِ مسئلهٔ زنده با سرانجامِ ردشده) */
@@ -40727,10 +40734,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       res.ch = nw24(res.ch, o.ch, function (t) { return String(t); }); res.pend = nw24(res.pend, o.pend, function (t) { return String(t); });
       res.out.changed = nw24(res.out.changed, o.res.changed, function (c) { return c.rec + "|" + c["new"]; }); res.out.ask = nw24(res.out.ask, o.res.ask, function (q) { return q.id || (q.label + "|" + q["new"]); });
       if (o.res.note && String(res.out.note || "").indexOf(o.res.note) < 0) res.out.note = (res.out.note ? res.out.note + " · " : "") + o.res.note;
-      RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: R.srcId, n: R.n, ok: true, what: R.what, rkey: R.key || "", frag: clip(R.frag, 160), fix: clip(R.fix, 160), changes: o.ch, pending: o.pend, edit: !!R.edit }); });
+      RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: R.srcId, n: R.n, ok: true, what: R.what, rkey: R.key || "", keyMiss31: R.keyMiss31 || undefined, her31: opt && opt.her31 ? true : undefined, frag: clip(R.frag, 160), fix: clip(R.fix, 160), changes: o.ch, pending: o.pend, edit: !!R.edit }); });
     if (RL.length > 60) C.retracts = RL.slice(-60);
     /* پایلوتِ F8: پرسشِ بستهٔ صفحه — یک پرسش برای همهٔ گزارش‌های پرسیدنیِ همین پیام؛ جوابش را داور (A.ARB، گونهٔ corr) به همین می‌بندد */
-    var ask31 = null; if (Q31L.length) { var qT31 = "اصلاحِ " + Q31L.map(function (y) { return "«" + y.q.old + "» به «" + y.q.fix + "»"; }).join(" و ") + "؟";
+    var ask31 = null; if (Q31L.length) { var qT31 = Q31L.length === 1 && Q31L[0].q.wd ? "«" + Q31L[0].q.old + "» را پس می‌گیری؟" : "اصلاحِ " + Q31L.map(function (y) { return "«" + y.q.old + "» به «" + y.q.fix + "»"; }).join(" و ") + "؟";
       C.corrAsk31 = { at: nowIso(), cur: mid, k: mkey(um.text), q: qT31, items: Q31L, state: "open" };
       ask31 = { q: qT31, line: "❓ " + qT31 + " (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" }; }
     if (ask31 && !res) C.retNote = { key: mkey(um.text), cur: mid, ask31: ask31.q, refused: [], frag: clip(Q31L.map(function (y) { return y.q.old; }).join("، "), 120), fix: clip(Q31L.map(function (y) { return y.q.fix; }).join("، "), 120), ch: [], pend: [], shown: "", same: !!(opt && opt.same),
@@ -52762,7 +52769,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
   A.liveNumOccs = numOccs;
   /* پایلوتِ F8: خانوادهٔ یکای عددهای یک متن (طول، جرم، پول، …) — برای وارسیِ «مقدارِ پیشین و درست هم‌یکا»؛ فقط عددهای یکادار */
-  A.liveUnitFams31 = function (t) { var F = []; try { numOccs(t).forEach(function (o) { var f = o.u ? ufam(o.u) : ""; if (f && F.indexOf(f) < 0) F.push(f); }); } catch (e) { } return F; };
+  /* زمان (دقیقه/ساعت)، روز/هفته و روزِ تقویم («۱۵ اسفند») یک خانواده‌اند: «۱۶ هفته» ⇐ «عروسی ۱۵ اسفنده» همان کمیت است که با تاریخ گفته شد */
+  A.liveUnitFams31 = function (t) { var F = []; try { numOccs(t).forEach(function (o) { var f = o.u ? ufam(o.u) : ""; if (/^(?:time|days|dom)$/.test(f)) f = "time"; if (f && F.indexOf(f) < 0) F.push(f); }); } catch (e) { } return F; };
   function ufam(u) { return u ? (UFAC[u] ? UFAC[u][0] : u) : ""; }
   function ufac(u) { return u && UFAC[u] ? UFAC[u][1] : 1; }
   function veq(a, b) { return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b)); }
