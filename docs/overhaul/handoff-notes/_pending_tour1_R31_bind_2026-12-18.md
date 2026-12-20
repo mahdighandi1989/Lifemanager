@@ -1,7 +1,7 @@
 # Handoff — Pólya tour round 31, fixer «bind», 2026-12-18
 
 Scope: C205 (1)(2) — a correction binds the quantity her phrase names (never its digits), and her own lines are never rewritten.
-Page source changed: `src/app/a38_live.js`, `src/app/a27_tour.js`, `src/app/a40_dossier.js` (two small, named spots). Tests: `tests/test_tour1_r31_bind.js`
+Page source changed: `src/app/a38_live.js`, `src/app/a27_tour.js`, `src/app/a40_dossier.js` (two small, named spots). Tests: `tests/test_tour1_r31_bind_{1,2,3}.js` (cases in `tests/tour1_r31_bind_cases.js`)
 (page level, frozen r31 fixtures), `tests/test_tour1_r31_bind_oracle.js` (ORACLE_R31_F8 binding properties, engine level), and one returned field in
 `tests/tour1_r31_fullreplay.js` (`replayRunOnce(...)` now also returns `p`, the page — no effect on dump/diff).
 
