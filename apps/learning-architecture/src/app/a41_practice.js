@@ -21,6 +21,11 @@
 (function (A) {
   if (!A.S || !A.V) return;
   var h = A.h, fa = A.fa, S = A.S, PR = A.PR = A.PR || {};
+  /* دورِ ۳۱ — قرنطینهٔ §10.2 (decisions/RULINGS_S10_2.md؛ docs/overhaul/REMOVAL_CANDIDATES.md): کد می‌ماند، مسیرِ ذخیره با پرچم خاموش است (پرسش‌ها می‌مانند).
+     forecast: F1 confNow31، F2c پیامدِ «مطمئنی که X؟» از متنِ مربی، F3 FUT28 ِ پهن‌شده، F4 درصدِ دوم پس از «،»، F6 داوریِ خودکارِ یگانهٔ «X نه»، F9 trim31،
+     F10 بازداوری‌های خودکار (tb31/F31/re31)، F14 dayConf31، F16 sv با چند 🎯، F17 cop31، F18 «هر دو رو N٪».
+     dates: D6 re31 ِ verbs28، D7 برداشتنِ روزِ ثبت‌شده پیش از پاسخ، D9 dayless31، D11b ثبتِ EVLOG ِ relPast31، D12 جابه‌جاییِ پیش از تأیید. */
+  var Q31 = A.Q31 = A.Q31 || {}; ['F1', 'F2c', 'F3', 'F4', 'F6', 'F9', 'F10', 'F14', 'F16', 'F17', 'F18', 'D6', 'D7', 'D9', 'D11b', 'D12'].forEach(function (k) { Q31[k] = false; });
   function nowISO() { return A.nowISO ? A.nowISO() : new Date().toISOString(); }   /* دورِ ۲۰ (RO7، A11): ساعتِ صفحه (A.now)، نه ساعتِ واقعی */
   function today() { return A.today(); }
   function clip(x, n) { x = String(x == null ? "" : x).replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n - 1) + "…" : x; }
@@ -2421,10 +2426,10 @@
   function confNow31(t) { return String(t || "").replace(/(^|[\s‌،,])(?:همین\s*)?(?:الان|الآن|حالا|اکنون)(?:\s*(?:دیگه|دیگر|هم))?\s*(?=(?:\d{1,3}|[۰-۹]{1,3}|[آ-ی]+(?:\s*و\s*[آ-ی]+)?)\s*(?:٪|%|درصد)\s*(?:مطمئن|اطمینان|احتمال))/g, "$1"); }
   PR.confNow31 = confNow31;
   function predDue(s0, text, at, own28) {
-    var I = PR.whenInfo(confNow31(text)), pl = null, hm = at ? userMsgs(s0).filter(function (m) { return String(m.at || "") === String(at); })[0] : null;
+    var I = PR.whenInfo(Q31.F1 ? confNow31(text) : text), pl = null, hm = at ? userMsgs(s0).filter(function (m) { return String(m.at || "") === String(at); })[0] : null;
     /* (۲) همان جملهٔ خودش که پیش‌بینی را دارد */
     /* دورِ ۲۸ (A28-23): بندی از چند پیش‌بینیِ یک پیام موعدش را فقط از واژه‌های خودش می‌گیرد — نه از جملهٔ بندِ دیگر */
-    if (!I && hm && !own28) { var nt = norm(text), st = sentsOf25(hm.text).filter(function (x) { var nx = norm(x); return nt.length >= 4 && nx.length >= 4 && (nx.indexOf(nt) >= 0 || nt.indexOf(nx) >= 0); })[0]; if (st) I = PR.whenInfo(confNow31(st)); }
+    if (!I && hm && !own28) { var nt = norm(text), st = sentsOf25(hm.text).filter(function (x) { var nx = norm(x); return nt.length >= 4 && nx.length >= 4 && (nx.indexOf(nt) >= 0 || nt.indexOf(nx) >= 0); })[0]; if (st) I = PR.whenInfo(Q31.F1 ? confNow31(st) : st); }
     /* C1: «تا جمعه» در خودِ جمعه ⇒ صفحه حدس نمی‌زند؛ PR.datePend یک بار می‌پرسد */
     if (I && I.amb) return { due: "", pl: null, amb: { date: I.date, wd: I.wd, opts: I.opts || undefined } };
     var due = I ? I.date : "";
@@ -2575,7 +2580,7 @@
       var aw31 = false; try { aw31 = !!(A.ARB && A.ARB.which && (A.ARB.which(s0, m) || []).length); } catch (e) { }   /* داور «کدام پرسش؟» نوشت ⇒ این پاسخ مالِ این پرسش نیست */
       if (!aw31 && pv31 && String(pv31.at || "") === CA31.at && !/[؟?]\s*$/.test(t.trim()) && !confAll28(wpct(t)).length && !CONFX26.test(wpct(t)) && !past27(t)) { var oc31 = clean28(sents28(t)[0] || t).replace(/[.!\s]+$/, "");
         if (cnt28(oc31) >= 2 && (FUT28.test(dg(oc31)) || /\d/.test(dg(oc31)))) { var bk31 = PR.bookPred(s0, oc31, at, "", "page", { p: CA31.p, raw: oc31 }); if (bk31) { sysLine25(s0, "🎯 «" + clip(bk31.text, 60) + "» — اطمینان: " + fa(CA31.p) + "٪ (همان «" + fa(CA31.p) + " درصد» ِ پیامِ پیشینت)."); return bk31; } } } }
-    t = dayConf31(t);
+    if (Q31.F14) t = dayConf31(t);
     var r28 = apply28(s0, read28(t, /پیش[‌\s]?بینی/.test(t)), at, U); if (r28 !== undefined) return r28;
     var M27 = multi27(t); if (M27.length >= 2) { var last27 = null; M27.forEach(function (x, i) { last27 = PR.bookPred(s0, x, at, at + "#" + (i + 1), "page") || last27; }); return last27; }
     /* چند پیش‌بینی در یک پیام («دو تا پیش‌بینی دارم: … (۶۰٪)، و … (۳۰٪)») ⇒ هر کدام رکوردِ خودش (قاعدهٔ «یک 🎯» برای هر پیش‌بینی است) */
@@ -2624,7 +2629,7 @@
         var at31 = ai31 ? String(ai31.text || "") : "", am31 = /(?:چقدر|چند\s*درصد)\s*(?:به\s*(?:این|اون|آن)\s*پیش[‌\s]?بینی(?:ت|ات)?\s*)?مطمئنی\s*(?:که\s*)?([^؟?]*)[؟?]/.exec(at31);
         if (am31 && /پیش[‌\s]?بینی\s*(?:کن|کنید|بکن|ات|ت)(?![آ-ی])|(?:چقدر|چند\s*درصد)\s*(?:به\s*(?:این|اون|آن)\s*پیش[‌\s]?بینی\s*)?مطمئنی/.test(at31)) {
           var cl31 = clean28(am31[1]).replace(/(?:^|\s)((?:ن?می[‌\s]?|ب|ن)?[آ-ی]{2,})ی(?=\s*$)/, function (m0) { return m0.replace(/ی$/, "م"); });
-          if (cnt28(cl31) >= 2 && !/پیش[‌\s]?بینی/.test(cl31)) return PR.bookPred(s0, cl31, String(um31.at || ""), "", "page", { p: pz31.p, raw: cl31 });
+          if (Q31.F2c && cnt28(cl31) >= 2 && !/پیش[‌\s]?بینی/.test(cl31)) return PR.bookPred(s0, cl31, String(um31.at || ""), "", "page", { p: pz31.p, raw: cl31 });
           (s0.coach = s0.coach || {}).confAsk31 = { p: pz31.p, at: String(um31.at || "") };   /* پرسشِ صفحه با شیءِ خودش (C208: یک پرسش، یک شیء) — پاسخ فقط پیامِ بعدیِ خودش */
           sysLine25(s0, "🎯 «" + fa(pz31.p) + " درصد» — اطمینانِ کدام پیامد؟ پیامدش را در یک جمله بگو (مثلاً عددی که پیش‌بینی می‌کنی) تا کنارش بنشیند — تا نگویی چیزی ثبت نمی‌شود."); return null; } } }
     if (lp && bare.length) { var pv = bare[0].bare; lp.p = pv; if (lp.duePend || lp.dueAmb) lp.dueAskAt = at;   /* C152: موعدِ پیش‌بینیِ مبهم پس از پاسخِ عدد */ var lf = fcOf27(lp) || fc27(s0, lp, ""); if (lf && !lp.fc) lp.fc0 = lf.id; if (lf && !lf.outcome) { lf.p = pv; delete lf.est; S.put(lf); }
@@ -2640,12 +2645,12 @@
        (همه عدد دارند یا همه فعلِ آینده) — «علی و رضا قبول میشن، هر دو رو ۷۰ درصد» یک پیامد است و دست نمی‌خورد. */
     var L0 = own.concat(vg).sort(function (a, b) { return a.si - b.si; }), Lx = [];
     L0.forEach(function (x) { var bm = /(?:^|[\s،—–-])هر\s*(دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*(?=\d{1,3}\s*(?:٪|%|درصد)|$)/.exec(wpct(String(x.raw || ""))) || /(?:^|[\s،—–-])هر\s*(دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*$/.exec(String(x.claim || ""));
-      if (bm && x.claim && x.p != null) { var n31 = bm[1] === "دو" ? 2 : 3, body = String(x.claim).replace(/\s*[—–\-،,]?\s*هر\s*(?:دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*$/, "").trim(), P = body.split(/\s+و\s+/).map(function (z) { return z.trim(); }).filter(Boolean);
+      if (Q31.F18 && bm && x.claim && x.p != null) { var n31 = bm[1] === "دو" ? 2 : 3, body = String(x.claim).replace(/\s*[—–\-،,]?\s*هر\s*(?:دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*$/, "").trim(), P = body.split(/\s+و\s+/).map(function (z) { return z.trim(); }).filter(Boolean);
         var dig = P.every(function (z) { return /\d/.test(dg(z)); }), fut = P.every(function (z) { return FUT28.test(dg(z)); });
         if (P.length === n31 && P.every(function (z) { return cnt28(z) >= 2; }) && (dig || fut)) { P.forEach(function (z) { Lx.push(Object.assign({}, x, { claim: z, both31: true })); }); return; } }
       Lx.push(x); });
     var L = Lx, many = L.length >= 2;
-    L.forEach(function (x, i) { did = PR.bookPred(s0, trim31(x.claim, x.raw) || clip(x.raw, 300), at, many ? at + "#" + (i + 1) : "", "page", x.vague ? { p: null, vague: x.vague, raw: x.raw } : { p: x.p, raw: x.raw, notP: x.notP, upd: x.upd }) || did; });
+    L.forEach(function (x, i) { did = PR.bookPred(s0, (Q31.F9 ? trim31(x.claim, x.raw) : x.claim) || clip(x.raw, 300), at, many ? at + "#" + (i + 1) : "", "page", x.vague ? { p: null, vague: x.vague, raw: x.raw } : { p: x.p, raw: x.raw, notP: x.notP, upd: x.upd }) || did; });
     return did;
   }
   /* دورِ ۳۱ (forecast، A30-14 s05 p21 «دوره ۲۰٪ تخفیف داره و فکر کنم ۶۰ درصد تا آخرِ ماه ظرفیتِ گروهیش پر میشه»، aA4 p8 «۱۵ سانت اضافه بماند، چون ۶۰۰ منهای ۵۸۵ می‌شود ۱۵؛ نود درصد
@@ -2769,7 +2774,10 @@
   function confAll28(w) { var out = [];
     CONF28.forEach(function (re) { re.lastIndex = 0; var m; while ((m = re.exec(w))) { var n = /\d{1,3}/.exec(m[0]); if (n && +n[0] <= 100) out.push({ i: m.index, j: m.index + m[0].length, p: +n[0] }); if (!m[0].length) re.lastIndex++; } });
     out.sort(function (a, b) { return a.i - b.i || b.j - a.j; }); var keep = []; out.forEach(function (c) { if (!keep.some(function (k) { return c.i < k.j && c.j > k.i; })) keep.push(c); }); return keep; }
-  var FUT28 = /(?:^|[\s‌])(?:ن?می[‌\s]?[آ-ی]{2,}|ن?میشه|ن?میاد|ن?میده|ن?میره|ن?میرم|خواهد|خواهم|قراره|ن?(?:بشه|بشن|بشم|بکنه|بکنم|بگیرم|بگیره|بره|برم|بیاد|بیان|بده|بدم|بمونه|بمونن|بشکنن|بشکنه|بخوره|برسه|برسم|باشه|باشن|کنه|کنن|شه|شن|بگیرن|بزنه|بزنم|بزنن|بیاره|بیارم|بیارن|بخره|بخرم|بخرن|بفرسته|بفرستن|بپذیره|ببره|ببرم|ببرن|بگه|بگن|بخونه|بخونم))(?=$|[\s.!،؛:)»])|(?:^|[\s‌])ن?(?:بر|در|ور|وا)می[‌\s]?[آ-ی]{2,}(?=$|[\s.!،؛:)»])/;   /* دورِ ۳۱ (forecast): C31-40 «… فردا زنگ بزنه»، D31-36 «… برمی‌گردونه» — التزامی‌های آیندهٔ رایج و فعلِ پیشونددار */
+  /* دورِ ۳۱ (forecast F3، قرنطینه): FUT28_R31 = خوانندهٔ پهن‌شده (کد می‌ماند)؛ با Q31.F3 = false همان FUT28 ِ پیشین به کار می‌رود */
+  var FUT28_R31 = /(?:^|[\s‌])(?:ن?می[‌\s]?[آ-ی]{2,}|ن?میشه|ن?میاد|ن?میده|ن?میره|ن?میرم|خواهد|خواهم|قراره|ن?(?:بشه|بشن|بشم|بکنه|بکنم|بگیرم|بگیره|بره|برم|بیاد|بیان|بده|بدم|بمونه|بمونن|بشکنن|بشکنه|بخوره|برسه|برسم|باشه|باشن|کنه|کنن|شه|شن|بگیرن|بزنه|بزنم|بزنن|بیاره|بیارم|بیارن|بخره|بخرم|بخرن|بفرسته|بفرستن|بپذیره|ببره|ببرم|ببرن|بگه|بگن|بخونه|بخونم))(?=$|[\s.!،؛:)»])|(?:^|[\s‌])ن?(?:بر|در|ور|وا)می[‌\s]?[آ-ی]{2,}(?=$|[\s.!،؛:)»])/;   /* دورِ ۳۱ (forecast): C31-40 «… فردا زنگ بزنه»، D31-36 «… برمی‌گردونه» — التزامی‌های آیندهٔ رایج و فعلِ پیشونددار */
+  var FUT28_R30 = /(?:^|[\s‌])(?:ن?می[‌\s]?[آ-ی]{2,}|ن?میشه|ن?میاد|ن?میده|ن?میره|ن?میرم|خواهد|خواهم|قراره|ن?(?:بشه|بشن|بشم|بکنه|بکنم|بگیرم|بگیره|بره|برم|بیاد|بیان|بده|بدم|بمونه|بمونن|بشکنن|بشکنه|بخوره|برسه|برسم|باشه|باشن|کنه|کنن|شه|شن|بگیرن))(?=$|[\s.!،؛:)»])/;
+  var FUT28 = Q31.F3 ? FUT28_R31 : FUT28_R30; PR.FUT28_R31 = FUT28_R31;
   var OTH28 = /(?:^|[\s،])(?:گفت|گفتش|میگه|می[‌\s]?گه|می[‌\s]?گوید|می[‌\s]?گفت)(?![آ-ی])|مطمئن(?:ه|ن|است|اند)(?![آ-ی])/;
   /* C90 + C119: «تقریباً/خیلی مطمئنم» و «مطمئنم» ِ ساده، بی عدد، کنارِ پیامدی در آینده ⇒ یک بار پرسشِ عدد */
   var VAGUE28 = /(?:^|[\s،])((?:(?:تقریباً|تقریبا|خیلی|نسبتاً|نسبتا|کاملاً|کاملا|تا\s*حدی|حدوداً|حدودا)\s+)?مطمئنم)\s*(?:که\s*)?/;
@@ -2831,7 +2839,7 @@
       if (!C.length) { var sh29 = /(?:^|\s)شاید\s*(\d{1,3})\s*(?:٪|%|درصد)/.exec(w); if (sh29 && +sh29[1] <= 100 && FUT28.test(w.slice(sh29.index + sh29[0].length).split(/[.!؛،]/)[0]) && !past27(s)) C.push({ i: sh29.index, j: sh29.index + sh29[0].length, p: +sh29[1] }); }
       /* دورِ ۳۱ (forecast، A31-9 s01 p59 «فکر کنم ۹۰ درصد … پس میدن، ۴۰ درصد هم وامِ ماشین رو زودتر تسویه می‌کنم»، C30-20): اطمینانِ دوم پس از «،» همان اطمینانِ دوم است که پس از «و» —
          همان شرط‌ها (پیامدِ آینده پس از آن، و بی «که» نه واژهٔ کمیت/تغییر: «…، ۲۰ درصد تخفیف می‌گیرم» داده است) */
-      if (C.length) { var re29 = /(?:\sو|[،,])\s+(\d{1,3})\s*(?:٪|%|درصد)(?!ِ)\s*(?:هم\s*)?(که\s+)?/g, m29; while ((m29 = re29.exec(w))) { var i29 = m29.index, j29 = i29 + m29[0].length, rs30 = w.slice(j29).split(/[.!؛،]/)[0];
+      if (C.length) { var re29 = Q31.F4 ? /(?:\sو|[،,])\s+(\d{1,3})\s*(?:٪|%|درصد)(?!ِ)\s*(?:هم\s*)?(که\s+)?/g : /\sو\s+(\d{1,3})\s*(?:٪|%|درصد)(?!ِ)\s*(?:هم\s*)?(که\s+)?/g, m29; while ((m29 = re29.exec(w))) { var i29 = m29.index, j29 = i29 + m29[0].length, rs30 = w.slice(j29).split(/[.!؛،]/)[0];
         if (+m29[1] <= 100 && C.some(function (c) { return c.j <= i29; }) && !C.some(function (c) { return i29 < c.j && j29 > c.i; }) && (m29[2] || !QW30.test(rs30)) && (FUT28.test(rs30) || ell30(rs30))) { C.push({ i: i29, j: j29, p: +m29[1] }); and29 = true; } } }
       if (!C.length && qc28(s)) return;   /* شرط («اگه تاس رو ۶۰ بار بندازم … ۷۰ درصد مطمئنم») با اطمینانِ خودش پیش‌بینی است؛ بی اطمینان نه */
       /* «داداشم ۹۰ درصد مطمئنه ۲۳ تا بسه، من ۷۰ درصد» (بانکِ R28 #158): اطمینانِ دیگری مالِ او نیست؛ «من N درصد» ِ پایانی اطمینانِ خودش برای همان پیامد است */
@@ -2896,7 +2904,7 @@
     var vd = /درست\s*(?:درومد|دراومد|درآمد|بود|درنیومد|نبود)|(?:غلط|اشتباه)\s*(?:بود|درومد|دراومد)/.test(d) ? 1 : 0;
     var dw = /(?:^|[\s،«])(حل|تموم|تمام|ثبت|انجام|قبول|رد|تحویل|تأیید|تایید)\s*(?:هم\s*)?ن?(?:شد|شدم|کردم|کرد|دادم|داد)(?![آ-ی])/.exec(d), dn = dw && new RegExp("(?:^|[\\s‌])" + dw[1] + "(?![آ-ی])").test(dg(yc)) ? 1 : 0;
     /* دورِ ۳۱ (forecast، D31-27 tD2 p37 «کارتن‌ها رو شمردم: ۴۲ تا شد» با سه 🎯 ِ باز): گزارشِ مقدارِ همان کمیت (نامِ مشترک + عدد با همان واحد) با چند 🎯 ِ باز هم گزارش است — نه فقط برای تنها 🎯 */
-    var sv = 0; if (solo || sh >= 1) { var v0 = val28(d); if (v0 && (cmp28(dg(yc)) || (v0.u && ny.some(function (k) { return new RegExp(k.replace(".", "\\.") + "\\s*" + v0.u).test(dg(yc)); })))) sv = 2; }
+    var sv = 0; if (solo || (Q31.F16 && sh >= 1)) { var v0 = val28(d); if (v0 && (cmp28(dg(yc)) || (v0.u && ny.some(function (k) { return new RegExp(k.replace(".", "\\.") + "\\s*" + v0.u).test(dg(yc)); })))) sv = 2; }
     var n = sh + nsh + pr + rh + vd + dn + sv + probHit27(y, u) + (sh && fv27(dg(yc), d) ? 1 : 0);
     return (sh + nsh >= 1 || pr || rh || sv) && (n >= 2 || (solo && sh >= 1)) ? n : 0;   /* تنها پیش‌بینیِ باز: یک واژهٔ خودِ ادعا بس است */
   }
@@ -2921,7 +2929,7 @@
     /* دورِ ۳۱ (forecast، tD4 p44 «داروخونه باز بود، ولی نسخه‌م آماده نبود» ⇐ «داروخونه فردا بازه»، «نسخه‌م آماده باشه» ⇒ «شد یا نشد؟» و بی‌داوری): ادعای اسنادی («X بازه»، «X آماده باشه/هست»)
        با گزارشِ همان صفت و فعلِ ربطیِ گذشته داوری‌شدنی است — «باز بود» ⇒ شد، «آماده نبود» ⇒ نشد. صفتِ تک‌واژه‌ایِ دست‌کم سه‌حرفی، همان واژه در گزارش. */
     var cop31 = /(?:^|\s)([آ-ی‌]{3,12}?)(?:ه|\s+(?:باشه|باشن|هست|است|بشه|میشه|می[‌\s]?شه|می[‌\s]?مونه))\s*$/.exec(py.replace(/[.!]+$/, "").trim());
-    if (cop31 && !/^(?:می|نمی)/.test(cop31[1])) { var cw31 = cop31[1].replace(/‌$/, ""), cr31 = new RegExp("(?:^|\\s)" + cw31 + "\\s*(ن?)(?:بود|بودن|بودند|هست|است|شد|شده|ست)(?![آ-ی])").exec(d); if (cr31) return cr31[1] ? "نشد" : "شد"; }
+    if (Q31.F17 && cop31 && !/^(?:می|نمی)/.test(cop31[1])) { var cw31 = cop31[1].replace(/‌$/, ""), cr31 = new RegExp("(?:^|\\s)" + cw31 + "\\s*(ن?)(?:بود|بودن|بودند|هست|است|شد|شده|ست)(?![آ-ی])").exec(d); if (cr31) return cr31[1] ? "نشد" : "شد"; }
     var v = val28(d), c = cmp28(py), NP = nums27(py);
     /* یکای مقدار باید یکای عددِ ادعا باشد («۸ ثانیه بود» گزارشِ «حدودِ ۸ درصد» نیست) — وگرنه عددِ هم‌یکا از همان گزارش */
     var pu28 = NP.length ? (/^\s*([آ-ی]{2,10})/.exec(py.slice(py.indexOf(NP[0]) + NP[0].length)) || [])[1] || "" : "";
@@ -3071,7 +3079,7 @@
     /* (۷) پس‌گرفتنِ داوری‌ای که همین حالا به حرفِ خودش نشست: «اشتباه گفتم، در واقع شد» ⇒ همان 🎯، با تاریخچه (بانکِ R26 #208؛ «نه، همون نشد درست بود» ⇒ هیچ: #220) */
     var pu7 = U[U.length - 2], lastJ = all.filter(function (y) { return y.out && y.out.sess === s0.id && pu7 && String(y.out.at || "") >= String(pu7.at || ""); }).sort(function (a, b) { return String(a.out.at).localeCompare(String(b.out.at)); }).pop();
     /* دورِ ۳۱ (D31-28 tD2 p40 «نه ببخشید، اشتباه کردم؛ همون درسته، شد.»): پس‌گرفتنِ همان بازنگریِ نوبتِ پیش (re31، 🎯 ِ گفت‌وگوی دیگر) — همان راهِ (۷) */
-    var re31 = (s0.coach || {}).re31; if (re31 && pu7 && String(re31.at) === String(pu7.at || "") && /(?:^|[\s،])(?:اشتباه\s*(?:گفتم|کردم|زدم)|ببخشید|در\s*واقع|برعکس)(?![آ-ی])/.test(t)) { delete s0.coach.re31;
+    var re31 = (s0.coach || {}).re31; if (Q31.F10 && re31 && pu7 && String(re31.at) === String(pu7.at || "") && /(?:^|[\s،])(?:اشتباه\s*(?:گفتم|کردم|زدم)|ببخشید|در\s*واقع|برعکس)(?![آ-ی])/.test(t)) { delete s0.coach.re31;
       var fr31 = S.get(re31.fc), d31 = dg(t), w7 = /(?:^|[\s،«؛])نشد(?![آ-ی])/.test(d31) ? "نشد" : /(?:^|[\s،«؛])شد(?![آ-ی])/.test(d31) ? "شد" : "";
       if (fr31 && w7 && w7 !== fr31.outcome) { var wr31 = fr31.outcome; PR.reverdict26(fr31, w7, t, s0); sysLine25(s0, "↩ داوریِ 🎯 «" + clip(fr31.q, 50) + "»" + (fr31.p != null ? " (" + fa(fr31.p) + "٪)" : "") + " به گفتهٔ خودت عوض شد: «" + wr31 + "» ⇒ «" + w7 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return fr31; } }
     if (lastJ && /(?:^|[\s،])(?:اشتباه\s*(?:گفتم|کردم|زدم)|در\s*واقع|راستش|اتفاقاً|برعکس)(?![آ-ی])/.test(t) && !PR.predVerdictIn(t)) { var d7 = dg(t), no7 = /(?:^|[\s،«])نشد(?![آ-ی])/.test(d7), ok7 = !no7 && (/(?:در\s*واقع|راستش|اتفاقاً|برعکس)\s*(?:هم\s*)?شد(?![آ-ی])|(?:^|[\s،«])شد\s*[.!؛»]/.test(d7)), want = no7 ? "نشد" : ok7 ? "شد" : "";
@@ -3085,11 +3093,11 @@
       var rest31 = dg(t).slice(tb31.index + tb31[0].length), want31 = /(?:^|[\s،؛:])نشد(?![آ-ی])/.test(rest31) ? "نشد" : /(?:^|[\s،؛:])شد(?![آ-ی])/.test(rest31) ? "شد" : "";
       /* همان 🎯 در گفت‌وگوی دیگر (tD2: داوری در سشنِ دیگر نشسته بود) — از دفترِ 🎯، فقط داوری‌شده با همان نام و یکتا */
       if (!J31.length && w31b.length) { var F31 = S.all("fcast", function (f) { return f && !f.sample && f.outcome && w31b.every(function (w) { return stoks(strip28(f.q)).some(function (u) { return sameW(w, u); }); }); });
-        if (F31.length === 1 && want31) { var fx31 = F31[0], wf31 = fx31.outcome, lb31 = "«" + clip(fx31.q, 50) + "»" + (fx31.p != null ? " (" + fa(fx31.p) + "٪)" : "");
+        if (Q31.F10 && F31.length === 1 && want31) { var fx31 = F31[0], wf31 = fx31.outcome, lb31 = "«" + clip(fx31.q, 50) + "»" + (fx31.p != null ? " (" + fa(fx31.p) + "٪)" : "");
           if (wf31 === want31) { sysLine25(s0, "🎯 " + lb31 + " همان «" + wf31 + "» بود — چیزی عوض نشد."); return fx31; }
           if (PR.reverdict26(fx31, want31, t, s0)) { (s0.coach = s0.coach || {}).re31 = { fc: fx31.id, at: at }; sysLine25(s0, "↩ داوریِ 🎯 " + lb31 + " به گفتهٔ خودت عوض شد: «" + wf31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return fx31; } }
         if (F31.length === 1) { sysLine25(s0, "🎯 «" + clip(F31[0].q, 50) + "» — داوریِ «" + F31[0].outcome + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return F31[0]; } }
-      if (J31.length === 1 && want31) { var y31 = J31[0], was31 = y31.out.res, f31 = fcOf27(y31); if (want31 === was31) { sysLine25(s0, "🎯 " + predLab26(y31) + " همان «" + was31 + "» بود — چیزی عوض نشد."); return y31; }
+      if (Q31.F10 && J31.length === 1 && want31) { var y31 = J31[0], was31 = y31.out.res, f31 = fcOf27(y31); if (want31 === was31) { sysLine25(s0, "🎯 " + predLab26(y31) + " همان «" + was31 + "» بود — چیزی عوض نشد."); return y31; }
         if (f31) PR.reverdict26(f31, want31, t, s0); else { (y31.outHist = y31.outHist || []).push(y31.out); y31.out = { res: want31, at: nowISO(), quote: clip(t, 200), sess: s0.id }; }
         sysLine25(s0, "↩ داوریِ 🎯 " + predLab26(y31) + " به گفتهٔ خودت عوض شد: «" + was31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return y31; }
       if (J31.length === 1) { sysLine25(s0, "🎯 " + predLab26(J31[0]) + " — داوریِ «" + J31[0].out.res + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return J31[0]; }
@@ -3103,7 +3111,7 @@
        از نوبتِ پیشینِ صفحه این‌جا داوری نمی‌شود (did). */
     if (!v && !ref && !did) { var bn31 = /^\s*([آ-ی‌\s]{2,40}?)\s+(نه|آره|بله|نخیر)\s*[.!]*\s*$/.exec(dg(t).trim()), w31 = bn31 ? kt28(bn31[1]).filter(function (w) { return w.length >= 3; }) : [];
       if (bn31 && w31.length && toks(bn31[1]).length <= 3) { var o31 = all.filter(function (y) { return !y.out && w31.every(function (w) { return stoks(strip28(y.text)).some(function (u) { return sameW(w, u); }); }); }), r31 = /^(?:نه|نخیر)$/.test(bn31[2]) ? "نشد" : "شد";
-        if (o31.length === 1) { predApply26(s0, o31[0], r31, t); sysLine25(s0, "🎯 " + predLab26(o31[0]) + " ⇐ " + r31 + " — به گفتهٔ خودت: «" + clip(t, 80) + "»."); return o31[0]; }
+        if (Q31.F6 && o31.length === 1) { predApply26(s0, o31[0], r31, t); sysLine25(s0, "🎯 " + predLab26(o31[0]) + " ⇐ " + r31 + " — به گفتهٔ خودت: «" + clip(t, 80) + "»."); return o31[0]; }
         if (o31.length > 1) { s0.predAsk = { kind: "which", msg: at, out: r31, sent: clip(t, 200), state: "open", cand: o31.map(function (y) { return String(y.at) + "|" + (y.key || ""); }) };
           sysLine25(s0, "🎯 کدام پیش‌بینی؟ — " + o31.slice(0, 4).map(predLab26).join(" · ") + ". درصدش یا چند واژه‌اش را بگو تا «" + r31 + "» روی همان بنشیند — تا نگویی چیزی داوری نمی‌شود."); return s0.predAsk; } } }
     if (!v && !ref) { if (did) return did; return outcome28(s0, t, all.filter(function (y) { return !y.out; }), false) || did; }

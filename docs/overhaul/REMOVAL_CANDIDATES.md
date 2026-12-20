@@ -574,3 +574,20 @@ Basis: `docs/tours/polya-batch1/decisions/RULINGS_S10_2.md` and the audit `docs/
 - **What:** her phrase («با ضرب چک کردم», «شرط به شرط نگاه کردم …») made the 🧭 say «حل به نتیجه رسید».
 - **Why off:** R2 — a display claim derived from a pattern. Kept: `arithOk209`, verdict/back events, the model `ansLog` path; `ST.chkText209` still selects questions (T11/T12, KEEP).
 - **Status:** `Q31.T13 = false`. Reopens: C209 label, A aA2/aA3/aA4 (phrase-only check reports).
+
+### Forecast (🎯) quarantines — `APP.Q31.F*` (apps/learning-architecture/src/app/a41_practice.js)
+Context (audit §4): on merge31 the 🎯 ledger is booked and settled almost entirely by the page from her words; every widening of that is a pattern→store change. The asks («اطمینانِ کدام پیامد؟», «شد یا نشد؟», «کدام؟») stay on.
+| Flag | Function | What is off | Reopens |
+|---|---|---|---|
+| `Q31.F1` | `confNow31` before `PR.whenInfo` in `predDue` | «الان ۸۰٪ …» no longer changes the stored due date by pattern | A31-7 |
+| `Q31.F2c` | `PR.predExplicit` `pz31`/`am31` | the outcome parsed from the COACH's «مطمئنی که X؟» is not booked; the page asks «اطمینانِ کدام پیامد؟» (F2 a) and books her next reply (F2 b, R3) | B31·D18 («مطمئنی که X؟» half) |
+| `Q31.F3` | `FUT28` | the widened future/subjunctive reader is kept as `FUT28_R31` (`APP.PR.FUT28_R31`); the round-30 `FUT28_R30` is in use | C31-40, D31-36 |
+| `Q31.F4` | `read28` `re29` | a second percent after «،» books no extra 🎯 (only after «و», as before) | A31-9 |
+| `Q31.F6` | `PR.predVerdict` `bn31` | «X نه.» no longer settles a single open 🎯 by itself (several ⇒ «کدام؟» stays) | C31-41 (single case) |
+| `Q31.F9` | `trim31` in `apply28` booking | the 🎯 text is the reader's claim, not a pattern-trimmed clause | A30-14 |
+| `Q31.F10` | `PR.predVerdict` `tb31` / cross-session `F31` / take-back `re31` | no automatic `reverdict26`/`y.out` rewrite; the «شد یا نشد؟» / «کدام؟» asks stay; the model action `fcast_verdict {id,res,quote}` is the store path | D31-28 (auto part) |
+| `Q31.F14` | `dayConf31` / `TW31` / `QW31` | her text is not rewritten into a synthesized «… مطمئنم» outcome | C31-39 |
+| `Q31.F16` | `score28` `sv` | a value report counts as a report only when one 🎯 is open (as before) | D31-27 |
+| `Q31.F17` | `verdict28` `cop31` | «X باز بود / آماده نبود» does not produce a stored verdict by pattern | tD4 p44 |
+| `Q31.F18` | `apply28` `L0`/`Lx` «هر دو رو N٪» | her sentence is not split into several 🎯 | B31·D32 |
+Status: code kept, flags false. Delete only with the owner's approval.
