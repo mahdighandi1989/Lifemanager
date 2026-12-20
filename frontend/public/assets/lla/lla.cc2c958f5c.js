@@ -66185,7 +66185,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   ARB.provide("settle", function (s, c) {
     var q = s && s.predAsk, pv = c.prev ? String(c.prev.at || "") : ""; if (!q || q.state !== "open") return [];
     return [{ kind: "settle", id: "predAsk", last: !!pv && String(q.msg || "") === pv, text: "🎯 «" + clip(q.sent, 60) + "» — شد یا نشد؟",
-      named: function (t) { if (/پیش[‌\s]?بینی|🎯/.test(t) || /(?:^|[\s،,؛.])پس[\s‌]+(?:شد|نشد)(?![آ-ی])/.test(t)) return true; var W = String(q.sent || "").split(/\s+/).filter(function (w) { return w.length >= 4; }); return W.some(function (w) { return t.indexOf(w) >= 0; }); } }];
+      named: function (t) { if (/پیش[‌\s]?بینی|🎯/.test(t) || /(?:^|[\s،,؛.])پس[\s‌]+(?:شد|نشد)(?![آ-ی])/.test(t)) return true; var W = String(q.sent || "").split(/\s+/).filter(function (w) { return w.length >= 4; }); if (W.some(function (w) { return t.indexOf(w) >= 0; })) return true;
+        /* دورِ ۳۱ (forecast، A s05 p26 «نه، ۷ دیگه حدودِ ۶.۵ نیست» به «این ۷ «حدودِ ۶٫۵» حساب می‌شود؟»): شیءِ همین پرسش متنِ خودِ 🎯 و عددهای آن و عددِ گزارش‌شده است —
+           عددی از آن‌ها یا واژهٔ چهارحرفیِ متنِ 🎯 در پاسخ ⇒ نامِ همین پرسش (نه «شیءِ دیگر») */
+        var y = ((s.coach || {}).preds || []).filter(function (z) { return z && String(z.at) === String(q.pred || "") && (q.pkey == null || String(z.key || "") === q.pkey); })[0], yt = y ? String(y.text || "") : "";
+        var dgt = function (x) { return String(x || "").replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }).replace(/[٫]/g, "."); }, NB = (dgt(yt + " " + q.sent).match(/\d+(?:\.\d+)?/g) || []), NT = (dgt(t).match(/\d+(?:\.\d+)?/g) || []);
+        if (NT.some(function (k) { return NB.indexOf(k) >= 0; })) return true;
+        return yt.split(/\s+/).filter(function (w) { return w.length >= 4; }).some(function (w) { return t.indexOf(w) >= 0; }); } }];
   });
   /* پرسشِ تشخیصی (a44، C186): موضوع = نامِ پیش‌نیاز */
   ARB.provide("diag", function (s, c) {
