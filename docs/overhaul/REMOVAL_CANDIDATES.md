@@ -541,3 +541,16 @@ Also unchanged but now unused for display: P3 records closed by a practice case 
 - **What:** after a live problem closed, an item of a chat problem begun later with its own statement is not that problem's (D31-4).
 - **Why off:** the whole-tour diff (C206) showed it also drops next-day review/application of the same closed problem (B aB4 t15, B bp1 t18), because the page had split those messages into a new chat problem too.
 - **Status:** `ST.OWN31 = false`; helpers `pkKey31`/`pkAt31`/`newPk31` kept. Delete only with the owner's approval.
+
+## Round-31 §10.2 quarantines (integration `integrate31`, 2026-12-20)
+Basis: `docs/tours/polya-batch1/decisions/RULINGS_S10_2.md` and the audit `docs/tours/polya-batch1/reports/fix31/audit_s10_2.md` (roadmap §10 item 2: the model judges meaning, the page verifies; a word pattern may only propose or ask, never store). Every item below keeps its code; one flag in `APP.Q31` switches its store path off. The reopened ids stay on the round-31 defect list and are redone through model reports, family by family. Delete only with the owner's approval.
+
+### `APP.Q31.L3` — `pickOther31` calls in `sysLines` (apps/learning-architecture/src/app/a44_route.js) — loop L3
+- **What:** her raw message names a candidate the page never asked about ⇒ the page binds that tool («رسید») or records a rejection.
+- **Why off:** candidate and polarity are guessed from her free text by name overlap and `NEG_T`/`NOFIT`, with no model report and no question, and a binding is stored.
+- **Status:** `Q31.L3 = false`; `pickOther31` kept, not called. Reopens: C31-12 (no-report half: C tC1t, tC1).
+
+### `APP.Q31.L2` — `extCands` in `tiePick` (a44_route.js) — loop L2, page-only half
+- **What:** un-asked candidates (`regDiff`) joined the name-matching of every reply.
+- **Why off:** on the page-only paths (`shownNamed`, the `sysLines` `tieAnswer(oS, …)` reader) it widened a page guess on her raw message.
+- **Status:** `Q31.L2 = false` ⇒ `extCands` joins only when the caller passes `opt.ext === true`, i.e. the model-report sites: `tieAnswer` `byQuote && yes && span`, the `sysLines` `d.fit === true` check, and the `qp31` model-quote routing (L5). Reopens: C31-12 «کارگاهی» (tC1t) on the no-report path.

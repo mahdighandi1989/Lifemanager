@@ -14,6 +14,9 @@
   var AS = A.ASSIST, S = A.S, h = A.h, fa = A.fa;
   if (!AS || !S || !A.V) return;
   var PRE = A.PRE = A.PRE || {};
+  /* دورِ ۳۱ — قرنطینهٔ §10.2 (decisions/RULINGS_S10_2.md؛ docs/overhaul/REMOVAL_CANDIDATES.md): کد می‌ماند، مسیرِ ذخیره با پرچم خاموش است.
+     L2: نامزدهای ناپرسیده (extCands) فقط در سنجشِ گزارشِ مدل (opt.ext === true)، نه در خواندنِ پیامِ خامِ او. L3: pickOther31 (گزینش/ردِ نامزدِ ناپرسیده از پیامِ خام) خاموش. */
+  var Q31 = A.Q31 = A.Q31 || {}; Q31.L2 = false; Q31.L3 = false;
   function nowIso() { return A.nowISO(); }
   function txt(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   /* دورِ ۳۰ (B30·D1 s12): بریدنِ متنی که «…» ِ درونی دارد («جدول امروز: «پایتخت کشوری که رودخانه‌ی …») گیومهٔ باز را بی‌جفت می‌گذاشت؛ گیومهٔ بیرونیِ سطر
@@ -1758,7 +1761,7 @@
   }
   function tiePick(e, m, opt) {
     opt = opt || {};
-    var C = tieCands(e).concat(opt.ext === false ? [] : extCands(e)), TK = C.map(function (c) { return labelToks(c.fa); }), pos = {}, neg = {};
+    var C = tieCands(e).concat(opt.ext === false || (!Q31.L2 && opt.ext !== true) ? [] : extCands(e)), TK = C.map(function (c) { return labelToks(c.fa); }), pos = {}, neg = {};
     var own = TK.map(function (tk, i) { return tk.filter(function (w) { return !TK.some(function (o2, j) { return j !== i && o2.indexOf(w) >= 0; }); }); });
     /* دورِ ۲۷ (C54؛ بانکِ R27 #259، #268، #255): بخشِ متمایزِ نام به ریختِ نوشته‌شدهٔ خودش هم — بی فاصله و نیم‌فاصله («دو مرحله ای» = «دومرحله‌ای»)، و با پسوندِ
        گفتاری («بلوتوثیه»، «بلوتوثی» ⊃ «بلوتوث») — فقط واژهٔ ≥۳ حرفیِ نامی که در نامِ نامزدِ دیگر نیست و واژهٔ عامِ حلقه نیست */
@@ -1838,7 +1841,7 @@
     var pk = tiePick(e, m), byN = pickName ? tieCands(e).concat(extCands(e)).filter(function (c) { return c.id === pickName || zk(c.fa) === zk(pickName); })[0] : null;
     if (pk.one) { tieChoose(o, e, pk.one, span); return true; }
     /* دورِ ۳۱ (loop، C31-12): مدل «همان است» را با نقلِ حرفِ او گزارش داد ⇒ کدام نامزد را آن نقل نام می‌برد از خودِ نقل خوانده می‌شود (مدل گزارش می‌دهد، صفحه می‌سنجد) */
-    if (byQuote && yes && span && !pk.many && !pk.none) { var pq31 = tiePick(e, span, { said: true }); if (pq31.one && !pq31.many) { tieChoose(o, e, pq31.one, span); return true; } }
+    if (byQuote && yes && span && !pk.many && !pk.none) { var pq31 = tiePick(e, span, { said: true, ext: true }); if (pq31.one && !pq31.many) { tieChoose(o, e, pq31.one, span); return true; } }
     if (byN && !pk.many && !pk.none && yes) { tieChoose(o, e, byN, span); return true; }   // مدل گزارش می‌دهد (pick)، صفحه نامزد بودنش را می‌سنجد
     if (pk.none || (no && !pk.neg.length && !pk.many)) { tieNone(o, e, byQuote, span); return true; }
     if (pk.neg.length && !pk.many) { tieDrop(o, e, pk.neg, span); return true; }
@@ -1913,13 +1916,13 @@
       var other31 = qn31.length > 0 && qn31.every(function (z) { return !nm31.some(function (n) { return n.indexOf(z) >= 0 || z.indexOf(n) >= 0; }); });
       /* دورِ ۳۱ (loop، C31-12 — C tC1 «امروز تو «امروز» دیدم ابزارِ لازم اومده. بازش کردم: میگه از رفتارِ گذشته بپرس …»): نقلِ مدل خودش یکی از نامزدهای همین ❓ را
          نام می‌برد ⇒ پاسخِ همین پرسش است، حتی اگر جای دیگری از پیام واژهٔ روز («امروز») باشد که داور را به پرسشِ تاریخ می‌برد */
-      var qp31 = null; try { qp31 = tiePick(e, hs31 || q, { said: true }); } catch (eQ) { }
+      var qp31 = null; try { qp31 = tiePick(e, hs31 || q, { said: true, ext: true }); } catch (eQ) { }
       if (qp31 && qp31.byName && !qp31.many && (qp31.one || qp31.neg.length)) mine31 = true;
       if (!mine31 && (d31.to.length > 0 || other31)) return; } } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }
-      if (d.fit === true) { var pq = null; try { pq = tiePick(e, span || q, { said: true }); } catch (eP) { } if (pq && pq.one && pq.one.ext31 && !pq.many) { tieChoose(oOf(sc, R), e, pq.one, span); return; } }
+      if (d.fit === true) { var pq = null; try { pq = tiePick(e, span || q, { said: true, ext: true }); } catch (eP) { } if (pq && pq.one && pq.one.ext31 && !pq.many) { tieChoose(oOf(sc, R), e, pq.one, span); return; } }
       fitAnswer(oOf(sc, R), e, d.fit, true, span); return;
     }
     if (/[؟?]\s*$/.test(span)) return;   // پرسش جواب نیست
@@ -1974,10 +1977,10 @@
           if (y0 || n0) { fitAnswer(oS, e, y0, false, n0 ? (nf || clip(m, 160)) : ""); dirty = true; } return; }
         if (!sn0) return;
         if ((e.ask.alts || []).length) { if (tieAnswer(oS, e, m, false, false, false, clip(nf || m, 160))) dirty = true; return; }
-        if (pickOther31(oS, e, sn0, clip(nf || m, 160))) { dirty = true; return; }
+        if (Q31.L3 && pickOther31(oS, e, sn0, clip(nf || m, 160))) { dirty = true; return; }
         fitAnswer(oS, e, !!sn0.one, false, sn0.one ? "" : (nf || clip(m, 160))); dirty = true; return; }
       if (e.state !== "wait" || !e.ask || !e.ask.key || e.ask.key === k) return;
-      if (!/[؟?]\s*$/.test(String(m || "").trim())) { var pkO = tiePick(e, m); if (pkO.byName && pickOther31(oS, e, pkO, clip(nf || m, 160))) { dirty = true; return; } }   // دورِ ۳۱ (C31-12)
+      if (Q31.L3 && !/[؟?]\s*$/.test(String(m || "").trim())) { var pkO = tiePick(e, m); if (pkO.byName && pickOther31(oS, e, pkO, clip(nf || m, 160))) { dirty = true; return; } }   // دورِ ۳۱ (C31-12)
       var yes = FIT_YES.test(m), no = !yes && (FIT_NO.test(m) || !!nf);
       /* دورِ ۲۶ (گره): نام‌بردنِ یکی همان جواب است — پیش از «آره/نه» خوانده می‌شود (پرسش جواب نیست) */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(String(m || "").trim()) && tieAnswer(oS, e, m, yes, no, false, clip(nf || m, 160))) dirty = true; return; }
