@@ -502,3 +502,4 @@
    | Decisions and rulings | ≈ 0.6 M | 6% |
 
    Report the real numbers after Step 3 and after every checkpoint. Never claim a saving that was not measured.
+- 2026-12-20 (resume by owner «ادامه بده»): **Step 1 launched.** One code-only reviewer (`worktree-agent-af78f7231d065fbe4`) audits the six unmerged branches against §10.2 (KEEP / QUARANTINE / SPLIT / RULING-NEEDED) and inventories every pattern-decides-and-stores place on merge31 23658823, by family (F8 in full). Report: `reports/fix31/audit_s10_2.md` on its branch. Next: rule on its RULING-NEEDED items, merge the KEEP parts (Step 2), then the F8 pilot (Step 3).
