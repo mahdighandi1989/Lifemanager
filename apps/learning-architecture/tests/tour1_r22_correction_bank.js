@@ -147,8 +147,12 @@ async function run(ctx) {
   C[88] = async () => { const pid = await scen({ prior: ['محیط ۴۰ متره'], live: { stmt: 'محیط ۴۰ متره', b: { verdict: 'verified', chkRes: 'نتیجه سالم ماند', chkHow: 'برای هر محیطی مربع بیشترین مساحت را دارد', use: 'مربع بهترین است' } } });
     const u = await turn('محیط ۴۴ متره نه ۴۰', 'فرستادم.', RT({ msg: 'محیط ۴۰ متره', what: 'fact', key: 'datum:محیط', fix: '۴۴', old: '۴۰', rests: [] }));
     const x = await snap(pid); return { ok: x.b.v === 'verified' && !x.b.sup && !(x.res && x.res.changed.some(c => /حکم/.test(c.rec))), got: { b: x.b, res: x.res } }; };
-  C[89] = async () => { await scen({ prior: ['اتاقم ۵۰ متره'] }); await turn('اگه اتاق ۶۰ متر بود چی می‌شد؟', 'فکر کن.', RT({ msg: 'اتاقم ۵۰ متره', what: 'fact', fix: '۶۰ متر' }));
-    const x = await snap(''); return { ok: x.rets && x.rets.ok === false && /پرسش|نشانهٔ اصلاح/.test(x.rets.err), got: x.rets }; };
+  /* دورِ ۳۱، پایلوتِ F8 (EXPECTED-REOPENED، دوسویه): «پرسش است، نه اصلاح» دروازهٔ F8-2 است (APP.Q31.F8_2). روشن ⇒ همان رد؛ خاموش ⇒ آن رد باید نباشد و به‌جایش
+     هیچ تغییری نشود و صفحه یک پرسشِ بسته بپرسد (یک «پرسشِ اضافه» که در گزارشِ پایلوت شمرده می‌شود) */
+  C[89] = async () => { const one = async () => { await scen({ prior: ['اتاقم ۵۰ متره'] }); await turn('اگه اتاق ۶۰ متر بود چی می‌شد؟', 'فکر کن.', RT({ msg: 'اتاقم ۵۰ متره', what: 'fact', fix: '۶۰ متر' })); return snap(''); };
+    const old = (x) => !!(x.rets && x.rets.ok === false && /پرسش|نشانهٔ اصلاح/.test(x.rets.err));
+    await ev(() => { APP.Q31.F8_2 = true; }); const on = await one(); await ev(() => { APP.Q31.F8_2 = false; }); const off = await one();
+    return { ok: old(on) && !old(off) && !!(off.rets && off.rets.ok === false && off.rets.ask31 === 'confirm'), got: { on: on.rets, off: off.rets } }; };
   C[90] = async () => { const c = await ev(() => APP.ASSIST.corrAsk('اشتباه کردم، فقط ۴۰ درصدشو یادم بود')); return { ok: c === false, got: c }; };
   C[91] = async () => { const c = await ev(() => APP.ASSIST.corrAsk('اون جوابی که دیروز تو تمرین گفتم غلطه')); return { ok: c === false, got: c }; };
   C[92] = async () => { const pid = await scen({ prior: ['وزنم ۷۴ کیلوئه'], live: { u: { dl: [{ id: 'd1', t: '۷۴ کیلو' }] } } });
