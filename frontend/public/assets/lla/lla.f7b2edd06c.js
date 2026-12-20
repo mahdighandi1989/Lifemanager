@@ -57573,9 +57573,19 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         if (op29.length === 1 && op29[0].p !== pu29.p) return PR.bookPred(s0, op29[0].text, at, "", "page", { p: pu29.p, raw: op29[0].text, notP: pu29.notP, upd: true }); } }
     if (!own.length && !vg.length) { if (conf.some(function (x) { return x.kind === "own" && x.pure; })) return did || undefined; return conf.length ? did : (did || undefined); }
     var L = own.concat(vg).sort(function (a, b) { return a.si - b.si; }), many = L.length >= 2;
-    L.forEach(function (x, i) { did = PR.bookPred(s0, x.claim || clip(x.raw, 300), at, many ? at + "#" + (i + 1) : "", "page", x.vague ? { p: null, vague: x.vague, raw: x.raw } : { p: x.p, raw: x.raw, notP: x.notP, upd: x.upd }) || did; });
+    L.forEach(function (x, i) { did = PR.bookPred(s0, trim31(x.claim, x.raw) || clip(x.raw, 300), at, many ? at + "#" + (i + 1) : "", "page", x.vague ? { p: null, vague: x.vague, raw: x.raw } : { p: x.p, raw: x.raw, notP: x.notP, upd: x.upd }) || did; });
     return did;
   }
+  /* دورِ ۳۱ (forecast، A30-14 s05 p21 «دوره ۲۰٪ تخفیف داره و فکر کنم ۶۰ درصد تا آخرِ ماه ظرفیتِ گروهیش پر میشه»، aA4 p8 «۱۵ سانت اضافه بماند، چون ۶۰۰ منهای ۵۸۵ می‌شود ۱۵؛ نود درصد
+     مطمئنم، مگر این‌که …»): متنِ 🎯 خودِ پیامد است — (۱) بندِ داده‌ای که پیش از «و ⟨اطمینان⟩» آمده (فعلِ خودش را دارد و آینده نیست) جزوِ پیامد نیست؛ (۲) دلیل («چون …»، «زیرا …»)
+     و شرط («مگر این‌که …»، «به شرطی که …») جزوِ پیامد نیستند؛ (۳) ویرگول/نقطه‌ویرگولِ تنها که پس از برداشتنِ اطمینان ماند پاک می‌شود. پیامدی که پس از بُرش کمتر از دو واژه دارد دست نمی‌خورد. */
+  function trim31(c, raw) { var x = String(c || ""); if (!x) return x; var r0 = String(raw || "");
+    var lead = /^(.{3,90}?)\s+و\s+(?:فکر\s*(?:می[‌\s]?)?کنم\s*)?(?:\d{1,3}|[۰-۹]{1,3}|[آ-ی]+)\s*(?:٪|%|درصد)/.exec(wpct(r0));
+    if (lead && !FUT28.test(dg(lead[1])) && /(?:^|\s)(?:داره|دارم|داریم|دارن|هست|است|نیست|بود|ـه|شده|کرد|کردم)(?=$|[\s.!،])/.test(dg(lead[1]))) { var i = norm(x).indexOf(norm(lead[1])); if (i === 0) { var y0 = x.replace(/^[\s\S]*?\s+و\s+/, ""); if (cnt28(y0) >= 2 && FUT28.test(dg(y0))) x = y0; } }
+    var y1 = x.replace(/\s*[،,؛]?\s*(?:چون(?:\s*که)?|زیرا|مگر\s*(?:این[‌\s]?که|اینکه)|به\s*شرطی\s*که)(?![آ-ی])[\s\S]*$/, ""); if (y1 !== x && cnt28(y1) >= 2) x = y1;
+    x = x.replace(/(?:\s*[،,؛])+\s*(?=[،,؛]|$)/g, "").replace(/\s*[،,؛]\s*[،,؛]\s*/g, "، ").trim();
+    return x; }
+  PR.trim31 = trim31;
   function claimN27(x) { return norm(wpct(String(x || "")).replace(new RegExp(CONFX26.source, "g"), " ").replace(/(?:^|\s)(?:مطمئنم|که|پیش‌بینیم|پیش بینیم)(?=\s|$)/g, " ").replace(/^پیش[‌\s]?بینی[^:]{0,20}:/, " ")); }
   function past27(x) { var d = dg(String(x || "").replace(CONFX26, " ").replace(/مطمئن\s*بودم/g, " بود ")); return PAST27.test(d) && !FUT27.test(d) || /کرده\s*بودم|بودم(?![آ-ی])/.test(d); }
   /* داوریِ یک 🎯 عوض می‌شود (یا باز می‌شود: out = "") و داوریِ پیشین در تاریخچه می‌ماند — رکوردِ 🎯 و پیش‌بینی‌های گفت‌وگو که به آن بسته‌اند */
@@ -57978,6 +57988,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (lastJ && /(?:^|[\s،])(?:اشتباه\s*(?:گفتم|کردم|زدم)|در\s*واقع|راستش|اتفاقاً|برعکس)(?![آ-ی])/.test(t) && !PR.predVerdictIn(t)) { var d7 = dg(t), no7 = /(?:^|[\s،«])نشد(?![آ-ی])/.test(d7), ok7 = !no7 && (/(?:در\s*واقع|راستش|اتفاقاً|برعکس)\s*(?:هم\s*)?شد(?![آ-ی])|(?:^|[\s،«])شد\s*[.!؛»]/.test(d7)), want = no7 ? "نشد" : ok7 ? "شد" : "";
       if (want && want !== lastJ.out.res) { var was7 = lastJ.out.res, f7 = fcOf27(lastJ); if (f7) PR.reverdict26(f7, want, t, s0); else { (lastJ.outHist = lastJ.outHist || []).push(lastJ.out); lastJ.out = { res: want, at: nowISO(), quote: clip(t, 200), sess: s0.id }; }
         sysLine25(s0, "↩ داوریِ 🎯 " + predLab26(lastJ) + " به گفتهٔ خودت عوض شد: «" + was7 + "» ⇒ «" + want + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return lastJ; } }
+    /* دورِ ۳۱ (forecast، D31-28 tD2 p39 «اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.» ⇒ «کدام پیش‌بینی؟» میانِ بازها، و در بازپخش داوریِ بی‌صدای 🎯 ِ بازِ دیگر): پیامی که
+       «داوریِ» یک پیش‌بینی را به نامش پس می‌گیرد بازنگریِ همان 🎯 ِ داوری‌شده است — نامزدها فقط داوری‌شده‌هایی که نامش را دارند؛ یکی ⇒ ↩ با تاریخچه؛ چند ⇒ «کدام؟»؛
+       داوریِ تازه («شد/نشد») باید در خودِ پیام باشد — بی آن صفحه می‌پرسد، حدس نمی‌زند. */
+    var tb31 = /(?:^|[\s،])(?:اون|این|همون|همان)?\s*داوری(?:ِ|ی|‌ی)?\s*(?:(?:اون|این)\s*)?(?:پیش[‌\s]?بینی(?:ِ|ی|‌ی)?\s*)?(.{2,50}?)\s*(?:رو|را)\s*(?:قبول\s*ندارم|پس\s*می[‌\s]?گیرم)/.exec(dg(t));
+    if (tb31) { var w31b = kt28(tb31[1]).filter(function (w) { return w.length >= 3 && !/^(?:داوری|پیش|بینی)/.test(w); }), J31 = w31b.length ? all.filter(function (y) { return y.out && w31b.every(function (w) { return stoks(strip28(y.text)).some(function (u) { return sameW(w, u); }); }); }) : [];
+      var rest31 = dg(t).slice(tb31.index + tb31[0].length), want31 = /(?:^|[\s،؛:])نشد(?![آ-ی])/.test(rest31) ? "نشد" : /(?:^|[\s،؛:])شد(?![آ-ی])/.test(rest31) ? "شد" : "";
+      if (J31.length === 1 && want31) { var y31 = J31[0], was31 = y31.out.res, f31 = fcOf27(y31); if (want31 === was31) { sysLine25(s0, "🎯 " + predLab26(y31) + " همان «" + was31 + "» بود — چیزی عوض نشد."); return y31; }
+        if (f31) PR.reverdict26(f31, want31, t, s0); else { (y31.outHist = y31.outHist || []).push(y31.out); y31.out = { res: want31, at: nowISO(), quote: clip(t, 200), sess: s0.id }; }
+        sysLine25(s0, "↩ داوریِ 🎯 " + predLab26(y31) + " به گفتهٔ خودت عوض شد: «" + was31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return y31; }
+      if (J31.length === 1) { sysLine25(s0, "🎯 " + predLab26(J31[0]) + " — داوریِ «" + J31[0].out.res + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return J31[0]; }
+      if (J31.length > 1) { sysLine25(s0, "🎯 داوریِ کدام پیش‌بینی؟ — " + J31.slice(0, 4).map(predLab26).join(" · ") + ". درصدش یا چند واژه‌اش را بگو — تا نگویی چیزی عوض نمی‌شود."); return J31[0]; } }
     var v = PR.predVerdictIn(t), ref = v ? null : PR.predRefIn(t);
     /* دورِ ۲۸ (بانکِ R28 #156، nB1 p18): چند داوری در یک پیام («۲۳ … درست درومد، ۲۲ تا غلط بود») ⇒ هر بند جدا (outcome28)، نه یک داوری برای کلِ پیام */
     if ((dg(t).match(/درست\s*(?:درومد|دراومد|درآمد|بود|درنیومد|نبود)|(?:غلط|اشتباه)\s*(?:بود|درومد|دراومد)/g) || []).length >= 2) { v = null; ref = null; }
@@ -58019,7 +58040,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!v) { if (x.out) return did; var ax28r = approx28(x, t); s0.predAsk = { kind: "res", msg: at, pred: String(x.at), pkey: String(x.key || ""), sent: clip(sent, 200), state: "open", approx: !!ax28r };
       if (ax28r) { sysLine25(s0, "🎯 " + predLab26(x) + " — از حرفت («" + clip(sent, 60) + "») برمی‌آید نتیجه‌اش معلوم شده: " + ax28r); return s0.predAsk; }
       sysLine25(s0, "🎯 " + predLab26(x) + " — از حرفت («" + clip(sent, 60) + "») برمی‌آید نتیجه‌اش معلوم شده: شد یا نشد؟"); return s0.predAsk; }
-    return predApply26(s0, x, out, sent);
+    /* دورِ ۳۱ (forecast، A31-29 s05 p18 «اون یکی پیش‌بینیم درست درنیومد» با یک 🎯 ِ باز): داوری همیشه سطرِ خودش را دارد — پیش‌تر این راه بی‌صدا می‌نشست و او نمی‌دید کدام 🎯 بسته شد */
+    if (x.out && x.out.res === out) return x;
+    var r31 = predApply26(s0, x, out, sent); sysLine25(s0, "🎯 " + predLab26(x) + " ⇐ " + out + " — به گفتهٔ خودت: «" + clip(sent, 80) + "»."); return r31;
   };
   /* {"do":"fcast_verdict","id":"fc…","res":"open|شد|نشد","quote":"عینِ حرفش"} — برگرداندنِ داوریِ نشسته به حرفِ خودش (B26·D32: «هیچ کنشی در گفت‌وگو داوری را برنمی‌گرداند») */
   if (AS && AS.DO && !AS.DO.fcast_verdict) AS.DO.fcast_verdict = function (a) {
@@ -59228,8 +59251,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     try { var C0 = (s0 && s0.coach) || {}, n0 = (C0.preds || []).length; PR.predExplicit(s0); if (((s0 && s0.coach && s0.coach.preds) || []).length > n0) d = true; } catch (e) { console.warn(e); }
     try { if (PR.datePend(s0)) d = true; } catch (e) { console.warn(e); }
     try { if (PR.planDlSync(s0)) d = true; } catch (e) { console.warn(e); }
+    try { if (PR.predNews31(s0)) d = true; } catch (e) { console.warn(e); }
     if (d && s0) S.put(s0);
   });
+  /* دورِ ۳۱ (forecast، D31-20 tD2 p16/p36، tD4 p37/p38/p47): هر 🎯 ِ تازه‌ای که در همین نوبت ثبت شد سطرِ خبرِ خودش را دارد — با موعد یا بی موعد. پیش‌تر 🎯 ِ بی‌موعد فقط در دفتر بود
+     و او (و دستیار، tD4 p47) نمی‌دانست ثبت شده. سطری که همین نوبت دربارهٔ همان 🎯 نوشته شد (پرسشِ موعد، «چند درصد؟»، به‌روزرسانی) خودش خبر است — دوباره نوشته نمی‌شود. */
+  PR.predNews31 = function (s0) { if (!s0) return false; var U = userMsgs(s0), m = U[U.length - 1]; if (!m) return false; var at = String(m.at || ""), M = s0.msgs || [], i0 = M.indexOf(m);
+    var L = M.slice(i0 + 1).filter(function (x) { return x && x.role === "sys"; }).map(function (x) { return String(x.text || ""); }), did = false;
+    (((s0.coach || {}).preds) || []).forEach(function (y) { if (!y || String(y.at || "") !== at || y.out || y.news31) return; var f = fcOf27(y); if (!f || f.outcome) return;
+      var k = clip(y.text, 40).replace(/…$/, ""); if (L.some(function (x) { return x.indexOf(k) >= 0; })) { y.news31 = true; return; }
+      y.news31 = true; did = true; var dd = f.due || y.due || "";
+      sysLine25(s0, "🎯 ثبت شد در «🎯 دفترِ پیش‌بینی»: «" + clip(y.text, 70) + "» — " + (f.p != null ? "اطمینان " + fa(f.p) + "٪" : "بی عدد") + " · " + (dd ? "موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "بی موعد — هر وقت نتیجه‌اش معلوم شد بگو «شد» یا «نشد»") + "."); });
+    return did; };
 
   /* «امروز» (لایهٔ آخر): قول‌های عقب‌افتادهٔ خودش از روزهای پیش، سپس ادغامِ «یک کار، یک سطر» */
   var rawDue23 = A.dueList;
