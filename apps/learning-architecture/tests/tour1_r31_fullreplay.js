@@ -280,7 +280,8 @@ async function replayRunOnce(browser, name, opt) {
       v: s.view, a: s.arg, s: s.sub, m: s.msgs, t: s.tour, rem: s.rem, o: s.overlay, k: s.marks, x: s.main, pe: lg.length ? lg : undefined, shotjs: res.shotjs === undefined ? undefined : String(res.shotjs) }, d: await richDump() }); }
   }
   holdOff = true; release(); await busy(45000);
-  return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, close: () => ctx.close(), page: p, calls };   /* page/calls: افزوده در دورِ ۳۱ (prior) برای آزمون‌ها؛ دامپ آن‌ها را نمی‌نویسد */
+  /* دورِ ۳۱ (bind): p — صفحهٔ همان اجرا برای آزمونی که با opt.upto تا نوبتی بازپخش می‌کند و سپس وضع را می‌خواند (بی اثر بر دامپ/دیف) */
+  return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, p, close: () => ctx.close(), page: p, calls };   /* page/calls: افزوده در دورِ ۳۱ (prior) برای آزمون‌ها؛ دامپ آن‌ها را نمی‌نویسد */
 }
 const replayRun = BOOT.guarded(replayRunOnce);
 
