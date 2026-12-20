@@ -61878,7 +61878,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      هم‌شکلِ منفی (C136): جمله‌ای بی برچسب و بی گیومه («می‌خوام بدونم چند تا بخرم») همان می‌ماند؛ «داده‌ها: …»/«شرط: …» هرگز مجهول نبود و نیست (LABELD26). */
   var ULBL30 = /^\s*((?:[^\s:：«»0-9۰-۹]+\s*){1,3})[:：]\s+/, UQ30 = /می[‌\s]?خوا(?:م|هم|یم)\s*(?:بدونم|بدانم|ببینم|بفهمم|بدونیم|بفهمیم)\s*(?:که\s*)?«([^»]{4,})»/;
   function unkCore30(x) { var t = txt(x), m = ULBL30.exec(t); if (m && toks(t.slice(m[0].length)).length >= 1) t = t.slice(m[0].length);
-    var q = UQ30.exec(t); if (q && toks(q[1]).length >= 2) t = txt(q[1]); return t; }
+    var q = UQ30.exec(t); if (q && toks(q[1]).length >= 2) t = txt(q[1]);
+    /* دورِ ۳۱ (stage، B31·D7 s20 «مقصد: «تحت چه شرایطی شبکه‌ی E-I-PV نوسان گاما می‌سازه؟» ولی خب جز…»): پرسشِ گیومه‌دارِ آغازِ جمله خودِ مجهول است — دنبالهٔ «ولی …» ِ پس از آن نه */
+    var q31 = /^\s*«([^«»]{4,}[؟?])»\s*(?:ولی|اما|البته|منتها|که|و\s+خب|خب)(?![آ-ی])/.exec(t); if (q31 && toks(q31[1]).length >= 2) t = txt(q31[1]);
+    /* دورِ ۳۱ (stage، D31-6 s37 «مقصد: ریال» — قیمت هر من؟»): تکه‌ای که با «»» ِ بی‌جفت (پایانِ نقلی که «؟» ِ درونش جمله را بُرید) آغاز می‌شود جزوِ مجهول نیست — پس از «—» خودِ پرسش است */
+    var q31b = /^[^«»]{0,40}»\s*[—–-]\s*(.{4,})$/.exec(t); if (q31b && toks(q31b[1]).length >= 2) t = txt(q31b[1]);
+    return t; }
   ST.unkCore30 = unkCore30;
   function unkOf(t, stmt, whole) { var u = unkOfR29(t, stmt, whole); return u ? unkCore30(u) : u; }
   ST.unkOf30 = unkOf; ST.unkOfR29 = function (t, stmt, whole) { return unkOfR29(t, stmt, whole); };   // ST.unkOfR29: نسخهٔ پیشین (برای سنجشِ هم‌شکل‌ها)
@@ -63901,7 +63906,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var METAQ27 = /(?:^|[\s،])(?:سامانه|صفحه|این\s*(?:برنامه|اپ|سایت|ابزار))(?![آ-ی])[^؟?]{0,50}(?:(?:روش|راه|ابزار|امکان|بخش)\S*\s*(?:ی\s*)?[^؟?]{0,25}(?:داره|داری|دارد|هست)|می[‌\s]?تونه|بلده)\s*[؟?]\s*$/;
   /* دورِ ۲۸ (R7 surface، C99 — D28-10): هر پرسش دربارهٔ خودِ سامانه (AS.sysQ28 ِ a27: «… خبرم می‌کنی؟»، «… ثبت شد؟» ِ حرفِ خودش) هم، نه فقط شکلِ METAQ27 */
   ST.metaQ27 = function (t) { return METAQ27.test(txt(t)) || !!(AS.sysQ28 && AS.sysQ28(txt(t))); };
-  function qSentence(t) { var L = String(t || "").match(/[^.!؟?\n]*[؟?]/g) || []; L = L.map(txt).filter(function (x) { return toks(x).length >= 1 && !METHODQ26.test(x) && !ST.metaQ27(x); }); return L.length ? L[L.length - 1] : ""; }
+  /* دورِ ۳۱ (stage، D31-6 s37 «مدخل دیگه: «۲۴ من گندم: ؟۳۵؟ ریال» — قیمت هر من؟» ⇒ مقصد «ریال» — قیمت هر من؟»): «؟» ِ درونِ نقلِ او جمله را می‌بُرد؛ تکه‌ای که با «»» ِ بی‌جفت
+     آغاز می‌شود دنبالهٔ همان نقل است و پرسش پس از «—» می‌آید */
+  function qSentence(t) { var L = String(t || "").match(/[^.!؟?\n]*[؟?]/g) || []; L = L.map(function (x) { return txt(x).replace(/^[^«»]{0,40}»\s*[—–-]\s*/, ""); }).map(txt).filter(function (x) { return toks(x).length >= 1 && !METHODQ26.test(x) && !ST.metaQ27(x); }); return L.length ? L[L.length - 1] : ""; }
   ST.R26_QUARANTINE.qSentence = function (t) { var L = String(t || "").match(/[^.!؟?\n]*[؟?]/g) || []; L = L.map(txt).filter(function (x) { return toks(x).length >= 1; }); return L.length ? L[L.length - 1] : ""; };   // قرنطینه: آخرین جملهٔ پرسشی، هر چه باشد
   ST.stmtOfSess = function (se) { var C = (se && se.coach) || {}; if (txt(C.stmt)) return txt(C.stmt); var f = ((se && se.msgs) || []).filter(isUser)[0]; return f ? txt(f.text) : ""; };
   ST.dest = function (rid) {
