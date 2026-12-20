@@ -1578,6 +1578,7 @@
   function planExists(s) { var L = live(s); return !!(L.plan && L.plan.at); }
   /* G2 (دورِ ۶، s02/s11): «همهٔ داده‌ها؟» در آغازِ طرح‌ریزی (هنوز طرحی نیست و گیر نیست) نه؛ ولی گیر در ساختنِ طرح دقیقاً لحظهٔ همین پرسشِ پولیاست */
   function qOk(s, q, stuck) { var x = norm(q), o = openStep(s); if (B3_RE.test(x) && !planExists(s) && !stuck) return false; if (o && txt(o.pred) && PRED_Q.test(x)) return false; if (o && txt(o.when) && WHEN_Q.test(x)) return false; return true; }
+  var Q_ASSUME31 = "فرضی که داشتی روشن شد — حالا گزینه‌ات با این دانستهٔ تازه همان است یا عوض می‌شود؟";
   function resultQ(r, s) { var ty = typeOf(r, s), nat = natOf(s, r);
     /* دورِ ۲۳ (Q5، B·D12 s13 p7): دو جملهٔ پرسشی مثلِ همتای عینی‌اش، نه سه («سنجیدی؟ کدام…؟ و از راهِ دیگری…؟») — «کدام پیش‌بینی» پرسشِ بازنگریِ بعدی است */
     /* دورِ ۲۵ (P6، B24·D12 «STILL» s13 p7، s19 p5–p7/p15، aB3 p13): پرسشِ نوبتِ خودِ صفحه یک پرسش است — «با واقعیت سنجیدی‌اش؟». «از راهِ دیگری هم…؟» پرسشِ دومِ
@@ -1753,6 +1754,8 @@
     /* دورِ ۲۲ (P4، بانکِ R22 #101): حدسی که آزمونش را هم خودش گفت («حالا n=4 رو امتحان می‌کنم، فکر کنم ۱۶ دربیاد») — «چطور می‌آزمایی‌اش؟» پاسخ گرفته؛ پرسشِ همین لحظه «انجامش بده و بگو چه شد» */
     if (act && T.guess && TESTSAID22.test(tx)) pick(Q_DOIT22, "turn-doit");
     if (act && T.guess) pick(Q_GUESST, "turn-guess");
+    /* دورِ ۳۱ (stage، C209 — B31·D11 s13 p7 «… پس اون فرضم غلط بود و ابهامم هم حل شد»): فرضِ روشن‌شده جوابِ مجهول نیست؛ پرسشِ همین لحظه گزینهٔ خودِ اوست با دانستهٔ تازه */
+    if (act && T.assume) pick(Q_ASSUME31, "turn-assume");
     if (ph !== "done" && ph !== "b" && T.result) pick(resultQ(r, s), "turn-result");
     if ((ph === "c" || ph === "p") && (T.analogy || (tx && CARRY_RE.test(tx)))) pick(Q_ANALIM, "turn-analogy");
     /* «نمی‌دونم چطور از X استفاده کنم» با مسئلهٔ مرتبطِ حل‌شده — دشواریِ واقعی به‌کار بردنِ آن است، نه گیرِ عام (s35) */

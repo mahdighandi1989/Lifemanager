@@ -1630,7 +1630,9 @@
       : "- زمینه (نه پرسشِ دوم): پارادوکسِ مخترع " + cite("A263") + ": اگر مسئلهٔ خاص گیر است، مسئلهٔ کلی‌تر یا جاه‌طلبانه‌تر گاهی آسان‌تر است — به شرطِ بینش، نه ادعا " + (srcQ("B189") || "") + ". همین پیام دربارهٔ کلی‌تر کردن است: اگر «کلی‌تر سخت‌تر است» گفت، رد نکن.");
     /* G3 (دورِ ۶، s07، s14، s38): B162 در لحظهٔ خودش — استدلالِ محتمل (نمونه‌ها، قیاس، الگو، «حدسم … پس …») به‌جای برهان، در هر مرحله و هر رده؛ نه به‌صرفِ مرحلهٔ اجرا/بازنگری (برهانِ واقعی) */
     /* (hc بالاتر در turnMoments ساخته شد) */
-    if (hc || PLAUS_RE.test(mt) || EVCOUNT_RE.test(faDigits(mt))) L.push("- استدلالِ اکتشافی (چند حالت، الگو، قیاس، شکل) راهنماست نه برهان " + cite("B162") + ": اگر نتیجه فقط از آن آمده، او را به برچسبِ «ناتمام — اکتشافی» برسان تا ثابت شود؛ «حل شد» نگو.");
+    /* دورِ ۳۱ (stage، C209 — B31·D6 s20 p5): «فرضم اینه که … تموم شد دیگه!» پس از شاهدِ شمارشی — همان لحظهٔ B162 (a45 ST.notAns209 «explore») */
+    var ex31 = false; try { ex31 = !!(A.STORY && A.STORY.notAnsText209 && A.STORY.notAnsText209(mt) === "explore"); } catch (e) { }
+    if (hc || PLAUS_RE.test(mt) || EVCOUNT_RE.test(faDigits(mt)) || ex31) L.push("- استدلالِ اکتشافی (چند حالت، الگو، قیاس، شکل) راهنماست نه برهان " + cite("B162") + ": اگر نتیجه فقط از آن آمده، او را به برچسبِ «ناتمام — اکتشافی» برسان تا ثابت شود؛ «حل شد» نگو.");
     /* H2 (دورِ ۷، s25؛ سهمِ «live»): وقتی پرسشِ نوبت آزمودنِ حدس است، C145 زمینه است نه پرسشِ دوم */
     if (hc) L.push(isWin("C145") ? "- **پرسشِ این نوبت همین است:** این «ثابت شد» از چند نمونه/شکل آمده، نه از برهان " + cite("C145") + ": به بازنگری نبر و «درست است» نگو؛ بپرس «" + MO.has.C145.q + "». نمونه‌ها حدس را محتمل‌تر می‌کنند، ثابتش نمی‌کنند."
       : "- زمینه (نه پرسشِ دوم) " + cite("C145") + ": این «ثابت شد» از چند نمونه آمده، نه از برهان — به بازنگری نبر و «درست است» نگو؛ " + MO.ptr + " و «برهانش؟» پس از آن.");
@@ -2209,11 +2211,13 @@
     var t = String(mt || ""), now = !auto, stuckNow = now && (STUCK_RE.test(t) || NOTKNOW_RE.test(t)), guess = now && guessNow(t, teach), related = now && RELATED_RE.test(t), asks = now && /[؟?]/.test(t);
     var found = now && !FAIL_ME.test(t) && !stuckNow && FOUND_RE.test(ownText(t));
     var resNow = now && !guess && solvedSaid(t, { intro: true }) && !OTHER18_RE.test(t) && !unsolvedNow(t, ""), fresh = resNow || guess || found || (now && AHA_RE.test(t));
+    /* دورِ ۳۱ (stage، C209 — B31·D11): «… ابهامم هم حل شد» / «فرضم اینه که …» نتیجه نیست (a45 ST.notAns209) */
+    var na31 = ""; try { na31 = now && A.STORY && A.STORY.notAnsText209 ? A.STORY.notAnsText209(ownText(t)) : ""; } catch (e) { na31 = ""; } if (na31) resNow = false;
     /* دورِ ۲۲ (P4، A22-2): گیرِ نوبتِ پیش فقط به پیامِ بی‌کارِ تازه («هوم»، سکوت، «نمی‌دونم») می‌رسد — پیامی که کارِ خودش (مقایسه کرد، ثبت کرد،
        برگزید) یا پرسشِ خودش را دارد گیر نیست و کارتِ گیر نمی‌گیرد */
     var ownT22 = ownText(t), prog22 = now && !stuckNow && !NEGOUT22.test(ownT22) && ((asks && !FILLQ22.test(ownT22.trim())) || attemptIn(t, teach) || PROG22.test(ownT22));
     fresh = fresh || prog22;
-    return { analogy: now && CARRY_RE.test(faDigits(t).replace(/‌/g, " ")), result: resNow || !!(rep && rep.result && !stuckNow && !asks && !guess),
+    return { analogy: now && CARRY_RE.test(faDigits(t).replace(/‌/g, " ")), result: resNow || !!(rep && rep.result && !stuckNow && !asks && !guess), assume: na31 === "assume" || !!(rep && rep.assume) || undefined,
       stuck: !related && (stuckNow || !!(rep && rep.stuck && !fresh)), fail: (now && unsolvedNow(t, "")) || !!(rep && rep.fail && !fresh), guess: guess, related: related,
       abandon: now && abandonNow(t), text: now ? ownText(t) : "" };   // دورِ ۷ (H1): a38 «turn-abandon» و الگوهای متنیِ خودش از حرفِ خودِ کاربر
   }
@@ -2390,6 +2394,8 @@
     /* تورِ پولیا (RM6c، B·D1 s11): «پس X = n» ِ الگو (RESULT_WEAK) به‌تنهایی مرحله را به بازنگری نمی‌برد — فرمول/عدد درونِ ادعا یا هنگامِ گفتنِ
        صورت نتیجه نیست؛ مرحله فقط با گزارشِ مدل (said:result) یا نتیجهٔ ثبت‌شده؛ الگو فقط پیشنهاد می‌کند (C.prev.weakRes ⇒ سطرِ زمینه) */
     var said = solvedSaid(mt, { intro: true }) && !OTHER18_RE.test(mt) && !guessNow(mt, teach) && !(teach && SELF_SOLVED_RE.test(mt)), uns = unsolvedNow(mt, ph0), stuck = STUCK_RE.test(mt) || NOTKNOW_RE.test(mt);
+    /* دورِ ۳۱ (stage، C209 — B31·D11 s13 «… ابهامم هم حل شد»، B31·D6 s20 «فرضم اینه که … تموم شد دیگه!»): فرضِ روشن‌شده یا فرضیهٔ اکتشافی «حل شد» نیست — همان داوریِ a45 ST.notAns209 */
+    try { if (said && A.STORY && A.STORY.notAnsText209 && A.STORY.notAnsText209(ownText(mt))) said = false; } catch (e) { }
     /* دورِ ۲۵ (P5، B25·D9 = U10 bp2 p5/p7، pwB1 p4): نتیجهٔ میانی (A.STORY.subRes — خودش گفت هنوز چه مانده، یا دفترِ کارِ پیشین/طرحش گامِ مانده دارد) کلِ مسئله را به «بازنگری» نمی‌برد */
     try { if (said && A.STORY && A.STORY.subRes && (A.STORY.subRes(s, "", mt) || (A.STORY.splitOff && A.STORY.splitOff(s, mt) > 0))) said = false; } catch (e) { }
     var weakRes = !said && !intro && solvedSaid(mt, { stmt: C.stmt }) && !guessNow(mt, teach) && !uns && !/[؟?]/.test(ownText(mt)) && !CLAIM18_RE.test(mt);
@@ -2808,11 +2814,13 @@
     if (P && P.strong && !fail && !sub25 && !nw26 && ORD[ph] < ORD[P.strong]) ph = P.strong;
     if (!(P && P.live)) { C.ph = ph; C.st = st; }
     /* دورِ ۵ (F2): نشانه‌های همین پیام برای نوبتِ بعد (A.liveCoach(pid,{turn})): گیر/شکست یک نوبت؛ «نتیجه گفت» برای مسئلهٔ زنده تا صفحه ثبتش کند یا شکستی بیاید */
-    C.rep = { key: key, stuck: stuck, fail: fail, result: said.indexOf("result") >= 0 && !sub25 && !nw26, sub: sub25 || nw26 || undefined, pk: pk };   // دورِ ۲۵: نتیجهٔ میانی پرسشِ «نتیجه‌ای گفتی ⇒ بازنگری» نمی‌گیرد
+    /* دورِ ۳۱ (stage، C209 — B31·D11 s13 p7): فرضِ روشن‌شده ⇒ پرسشِ نوبتِ مسئلهٔ زنده «گزینه‌ات با دانستهٔ تازه؟» (a38 coachCore turn-assume)، نه «نتیجه‌ای گفتی …» */
+    var as31 = ""; try { as31 = said.indexOf("result") >= 0 && A.STORY && A.STORY.notAns209 ? A.STORY.notAns209(ut, txtOf(a.result)) : ""; } catch (e) { as31 = ""; }
+    C.rep = { key: key, stuck: stuck, fail: fail, result: said.indexOf("result") >= 0 && !sub25 && !nw26, sub: sub25 || nw26 || undefined, pk: pk, assume: as31 === "assume" || undefined };   // دورِ ۲۵: نتیجهٔ میانی پرسشِ «نتیجه‌ای گفتی ⇒ بازنگری» نمی‌گیرد
     /* دورِ ۲۳ (Q3 «گفت‌وگو ⇄ صفحه یک داستان»، C23-11/A23-35/B·D5): همان said/ans ِ سنجیدهٔ همین پیام برای دفترِ داستان (a45_story.js) — یک منبع، نه سنجشِ دوم */
     C.saidOk = { key: key, at: String(um.at || ""), said: said.slice(), ans: qs.slice(), pk: pk, live: (P && P.live) || "", real: !!real, pasted: !!pasted };
     if (C.resBy) delete C.resBy;   // دورِ ۶ (G1): «نتیجه» دیگر تا ثبتِ صفحه نمی‌ماند — فقط C.rep برای پیامِ بعد
-    if (said.indexOf("u") >= 0 && !pasted && unkOk21(unkPhrase(ut))) { var UB = C.unkBy = C.unkBy || {}; UB[pk] = clip(unkPhrase(ut), 160); }   // مجهول به حرفِ خودش (برای سطرِ 🎯 ِ میانهٔ کار)
+    if (said.indexOf("u") >= 0 && !pasted && unkOk21(unkPhrase(ut)) && !(A.STORY && A.STORY.roleplay31 && A.STORY.roleplay31(ut))) { var UB = C.unkBy = C.unkBy || {}; UB[pk] = clip(unkPhrase(ut), 160); }   // مجهول به حرفِ خودش (برای سطرِ 🎯 ِ میانهٔ کار)
     /* رویدادِ مرحله (R7): خواندنِ مدل جای خواندنِ الگوی همان پیام */
     var ek = "chat|" + clip(ut, 80); s.coachEv = (s.coachEv || []).filter(function (e) { return !(e && e.src === "chat" && e.key === ek); });
     /* تورِ پولیا (RN2e): همان نوبت گامی از مسئلهٔ زنده را گزارش کرد ⇒ رویدادِ اجرای این نوبت شناسهٔ همان کار را دارد (کارنامه یک بار می‌شمارد) */
@@ -5703,12 +5711,20 @@
   function guessVerdicts22(s) { var C = s.coach || {}, G = (C.guesses || []).filter(function (g) { return g && g.text && !g.res && !g.withdrawn && !g.resRecheck; }); if (!G.length) return false;
     var V = []; try { (A.liveAll ? A.liveAll() : []).forEach(function (r) { var L = (((S.get("eprog_" + (r && r.p && r.p.id)) || {}).solve || {}).live) || {}, ch = L.chat || {};
       if (ch.sess === s.id && ch.solution && L.state === "solved") V.push({ t: ch.solution, at: ch.at || "" }); }); } catch (e) { }
-    (s.coachEv || []).forEach(function (e) { if (e && !e.wd && !e.stale && e.ok && e.how === "res" && e.src20 && e.src20.span) V.push({ t: e.src20.span, at: e.at || "" }); });   // دورِ ۲۳ (Q4): نتیجهٔ کهنه داور نیست
+    (s.coachEv || []).forEach(function (e) { if (e && !e.wd && !e.stale && e.ok && e.how === "res" && e.src20 && e.src20.span) V.push({ t: e.src20.span, at: e.at || "", pk: e.pk || "" }); });   // دورِ ۲۳ (Q4): نتیجهٔ کهنه داور نیست
+    /* دورِ ۳۱ (stage، C209 — D31-19 aD1 p4–p5، کودکِ ۹ ساله: «… پس ۵ تا گوسفنده؟ نه وایسا... ۴ تا!» سپس «۴ تا گوسفند ۱۶ تا پا … ۱۶ و ۱۲ میشه ۲۸! … درسته!»): سرانجامِ حدس
+       از وارسیِ خودِ او می‌آید — پیامِ وارسی‌ای که مدل نقل کرد (check.msgs) و صفحه در پیام‌های خودِ او یافت، از پایانِ آخرین خودتصحیحیِ همان پیام («نه وایسا …») به بعد؛ این شاهد فقط تأیید
+       می‌دهد (همهٔ عددهای حدس در آن)، هرگز رد: پیامِ وارسی که عددِ حدس را ندارد شاید وارسیِ چیزِ دیگری است. پیش‌تر حدس پس از وارسیِ درستش بی‌سرانجام ماند و داورِ بعدی نتیجهٔ مسئلهٔ
+       دیگری از همان سشن بود («۳ تا سه‌چرخه و ۵ تا دوچرخه») که «۴» را نداشت ⇒ «رد شد». حالا هر داور فقط برای حدسِ همان مسئله (pk ِ لحظهٔ حدس = pk ِ همان نتیجه). */
+    var ck31 = C.checkRep, um31 = lastUserMsg(s);
+    if (ck31 && um31 && ck31.key === mkey(um31.text)) ((ck31.msgs || [])).forEach(function (x) { var m = ((s.msgs || []).filter(isUser).filter(function (u) { return String(x || "").trim().length >= 2 && quoteIn(String(x), u.text); })[0]);
+      if (!m) return; var tl = String(m.text || ""); var tail = tl; var re31 = /(?:^|[\s.،!؟?…])نه(?:\s*(?:وایسا|صبر\s*کن|ببخشید))?[\s.،!…]+/g, mm; while ((mm = re31.exec(tl))) tail = tl.slice(mm.index + mm[0].length);
+      if (!CASES_FAIL.test(tail)) V.push({ t: tail, at: m.at || nowIso(), pk: (A.STORY && A.STORY.pkAt ? A.STORY.pkAt(s, m.at) : "") || C.pk || "", conf: true }); });
     if (!V.length) return false; var dirty = false;
-    G.forEach(function (g) { var gn = nums22(g.text); if (!gn.length) return;
-      V.filter(function (v) { return !g.at || !v.at || String(v.at) >= String(g.at); }).forEach(function (v) { if (g.res) return; var vn = nums22(v.t); if (!vn.length) return;
+    G.forEach(function (g) { var gn = nums22(g.text); if (!gn.length) return; var gpk = (A.STORY && A.STORY.pkAt && g.at ? A.STORY.pkAt(s, g.at) : "") || "";
+      V.filter(function (v) { return (!g.at || !v.at || String(v.at) >= String(g.at)) && !(gpk && v.pk && v.pk !== gpk); }).forEach(function (v) { if (g.res) return; var vn = nums22(v.t); if (!vn.length) return;
         var hitN = gn.filter(function (n) { return vn.indexOf(n) >= 0; }).length;
-        if (hitN === gn.length) { g.res = "confirmed"; } else if (!hitN) { g.res = "refuted"; } else return;
+        if (hitN === gn.length) { g.res = "confirmed"; } else if (!hitN && !v.conf) { g.res = "refuted"; } else return;
         g.resAt = nowIso(); g.resBy = "verdict"; g.resFrom = clip(v.t, 160); dirty = true; }); });
     return dirty; }
   AS.guessVerdicts22 = guessVerdicts22;
