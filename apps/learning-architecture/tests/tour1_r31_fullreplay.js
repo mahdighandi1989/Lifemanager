@@ -96,7 +96,8 @@ async function replayRunOnce(browser, name, opt) {
   /* جواب‌ها: با کلیدِ «نوبتِ تازه»؛ بی‌جفت ⇒ جوابِ خنثی (و شمرده) */
   const used = {}, unmatched = []; const holds = []; let held = 0, holdOff = false; const release = () => { while (holds.length) holds.shift()(); };
   const NEUTRAL = '{"reply":"باشه.","status":"related","memory":"m","actions":[]}';
-  const ask = async (payload) => { const k = (F === 'D') ? keyOf(payload.user) : keyOf(payload.user); let t = null, j0 = -1;
+  const calls = [];   /* دورِ ۳۱ (prior): پرامپت‌های فرستاده‌شده برای آزمون‌هایی که پرسشِ نوبت را می‌سنجند — فقط خواندنی */
+  const ask = async (payload) => { calls.push({ at, user: String(payload.user || ''), task: payload.task }); const k = (F === 'D') ? keyOf(payload.user) : keyOf(payload.user); let t = null, j0 = -1;
     if (opt.onAsk) { try { opt.onAsk(payload, at); } catch (e) { } }   // دورِ ۳۱ (arith): شنودِ پرامپت برای آزمون‌های بازپخش — بی اثر بر بازپخش
     for (let j = 0; j < fx.replies.length; j++) if (!used[j] && fx.keys[j] === k) { used[j] = 1; t = fx.replies[j]; j0 = j; break; }
     if (t == null) { unmatched.push({ at, key: k.slice(0, 120), task: payload.task }); t = NEUTRAL; }
@@ -279,7 +280,7 @@ async function replayRunOnce(browser, name, opt) {
       v: s.view, a: s.arg, s: s.sub, m: s.msgs, t: s.tour, rem: s.rem, o: s.overlay, k: s.marks, x: s.main, pe: lg.length ? lg : undefined, shotjs: res.shotjs === undefined ? undefined : String(res.shotjs) }, d: await richDump() }); }
   }
   holdOff = true; release(); await busy(45000);
-  return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, close: () => ctx.close() };
+  return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, close: () => ctx.close(), page: p, calls };   /* page/calls: افزوده در دورِ ۳۱ (prior) برای آزمون‌ها؛ دامپ آن‌ها را نمی‌نویسد */
 }
 const replayRun = BOOT.guarded(replayRunOnce);
 

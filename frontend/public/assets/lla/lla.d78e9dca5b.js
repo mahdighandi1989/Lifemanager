@@ -54392,6 +54392,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       btns: b.newProbs.filter(function (x) { return !x.pid; }).map(function (x) { return { label: "🔭 باز کن: «" + clip(x.title || x.t, 40) + "»", go: function () { var np = A.livePromoteNew ? A.livePromoteNew(pid, x.id) : ""; if (np) A.go("lprob", np); } }; }) });
     (L.retracts || []).forEach(function (x) { add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [chFa24(x.frag, x.fix)].concat(x.corr ? ["با پیامِ: «" + x.corr + "»"] : []).concat((x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (c.old || c.new ? ": " + chFa24(clip(typeof c.old === "string" ? c.old : val(c.old), 80), clip(typeof c.new === "string" ? c.new : val(c.new), 80)) : ""); })) : ["چیزی از آن پیام ثبت نشده بود"]),
       src: x.sess ? msgRef(x.sess, x.mid) : null, out: x.by === "user" ? "با ✏️ ِ خودت" : "از گفت‌وگو", rk: x.mid + "|" + x.frag + "|" + x.fix }); });
+    /* دورِ ۳۱ (F17، C31-34 C pwC1 p33–p34 «آره، همون ۱۵۰ درسته» / «آره، همون ۶۰ میلیون درسته»): پذیرفتنِ پیشنهادِ صفحه در «🕰 کهنه پس از اصلاح» (L.stale24 و تاریخچه‌اش،
+       نشانِ acc ِ a38 accept28) در 📜 سطری نداشت، با این‌که سطرِ گفت‌وگو «پذیرفته ثبت شد» می‌گفت. حالا هر پذیرش یک رویداد است — همان پیام، همان پایه، نوشتهٔ خودش دست‌نخورده.
+       فقط خواندن: هیچ نشانی عوض نمی‌شود. */
+    (function () { var fq31 = function (v, it) { try { return it && it.mag && A.liveFmtQ30 ? A.liveFmtQ30(v, it.mag, it.dec30) : fa(v); } catch (e) { return fa(v); } }, G31 = {};
+      (L.stale24 || []).concat(L.stale24h || []).forEach(function (e) { (e && e.items || []).forEach(function (it) { if (!it || !it.acc || it.re == null) return; var k = String(it.acc.at || "") + "|" + String(it.acc.mid || "");
+        var g = G31[k] = G31[k] || { at: it.acc.at, mid: it.acc.mid, base: it.acc.base || (e.from && e.from.n) || "", old: (e.from && e.from.o) || "", L: [] };
+        var l = "«" + fq31(it.v, it) + " ⇒ " + fq31(it.re, it) + "»" + (it.lab ? " (" + it.lab + ")" : ""); if (g.L.indexOf(l) < 0) g.L.push(l); }); });
+      Object.keys(G31).forEach(function (k) { var g = G31[k]; add({ k: "accept", at: g.at, title: "پیشنهادِ صفحه را پذیرفتی", lines: g.L.concat([g.base ? "با «" + g.base + "»" + (g.old ? " به‌جای «" + g.old + "»" : "") + " — نوشتهٔ خودت همان ماند" : "نوشتهٔ خودت همان ماند"]), out: "از گفت‌وگو" }); }); })();
     (L.copyLog || []).forEach(function (x) { add({ k: "copyans", at: x.at, title: "«این‌جا هم عوض شود؟» — پاسخِ تو", lines: [x.label + ": " + askFa24(x.old, x.new)], out: x.yes ? "عوض شد (به تأییدِ خودت)" : "در صفحه نگه داشته شد («" + x.old + "»)" }); });
     var incs = (L.incubLog || []).slice(); if (L.incub && L.incub.at && !incs.some(function (x) { return x.at === L.incub.at; })) incs.push(L.incub);
     incs.forEach(function (x) { add({ k: "incub", at: x.at, title: "کنار گذاشته تا فردا (مکث)", lines: [x.back ? "بازگشت: " + val(x.back) : "هنوز برنگشته‌ای"] }); if (x.back && x.back.at) add({ k: "incubback", at: x.back.at, title: "بازگشت پس از مکث", lines: [val(x.back.t) || "—"] }); });
@@ -54764,7 +54772,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      در تاریخچهٔ هر دو با برچسبِ خودشان («جابه‌جا شد» / «برگشت»، نه «اصلاح شد») و با ساعتِ صفحه. رکوردِ داستانیِ سطر (a45 ST.moveItem27) هم وقتی مقصد زنده است جابه‌جا می‌شود؛
      سطرِ L.evlog همان مسیرِ رکورددارِ A.dossierMove27 را می‌گیرد. جابه‌جایی‌ها در مبدأ ذخیره می‌شوند (L.mv28 ِ مسئلهٔ زنده یا se.mv28 ِ گفت‌وگو). */
   /* C123: صورت و سطرهای خودش «↪» می‌گیرند؛ سطرهای ساختهٔ صفحه (فرم، حکم، کارنامه، وضع، اصلاح) پیروِ رکوردِ خودشان‌اند */
-  var NOMV28 = { u: 1, uold: 1, udraft: 1, state: 1, mind: 1, retract: 1, copyask: 1, copyans: 1, newprobs: 1, verdict: 1, restate: 1, woke: 1, incub: 1, incubback: 1, checkin: 1, pre: 1, prediag: 1, preok: 1, back: 1, practice: 1 };
+  var NOMV28 = { u: 1, uold: 1, udraft: 1, state: 1, mind: 1, retract: 1, accept: 1, copyask: 1, copyans: 1, newprobs: 1, verdict: 1, restate: 1, woke: 1, incub: 1, incubback: 1, checkin: 1, pre: 1, prediag: 1, preok: 1, back: 1, practice: 1 };
   var MVG28 = false;
   function mvOwn28(key) { var m = /^(achat_[^|]+)(?:\|(.+))?$/.exec(String(key || ""));
     if (m) { var se = S.get(m[1]); return se ? { arr: (se.mv28 = se.mv28 || []), put: function () { S.put(se); } } : null; }
@@ -60189,7 +60197,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* رویدادِ گفت‌وگویی که همان رکوردِ صفحه را دارد دوبار روی خط نمی‌آید (بانکِ R23 #84): فرمِ فهمِ ثبت‌شده ⇐ کل/مجهول/داده/شرط؛ طرحِ صفحه ⇐ طرحِ گفت‌وگو */
   var CHAT_COVER = { cwhole: "u", cunk: "u", ccond: "u", cdata: "u", cplan23: "plan" };
   var DET_K = { aux: "aux", guess: "guess", gold: "guess", pre: "pre", prediag: "pre", preok: "pre", syswait: "sys", sysback: "sys", sysno: "sys", sysother: "sys", sysmis: "sys", sysask: "sys", sysundo: "sys" };   // دورِ ۲۳ (Q6): انتظارِ برگه هم انحرافِ نقطه‌چین است
-  var BACK_K = { retract: 1, copyans: 1, stepold: 1, uold: 1, planold: 1 };
+  var BACK_K = { retract: 1, copyans: 1, stepold: 1, uold: 1, planold: 1, accept: 1 };   // دورِ ۳۱ (prior، C31-34): پذیرشِ پیشنهادِ صفحه هم‌خانوادهٔ اصلاح است — نقطهٔ برگشت، نه گامِ خطِ اصلی
   var SKIP_K = { mind: 1, chatwork: 1, copyask: 1, fcast: 1, practice: 1 };
   var DET_FA = { pre: "پیش‌نیاز", aux: "مسئلهٔ کمکی", guess: "آزمودنِ حدس", sys: "منتظرِ ابزار" };
   var PH_FA = { u: "فهمِ مسئله", p: "طرحِ نقشه", c: "اجرای طرح", b: "بازنگری", done: "تمام شد" };
@@ -61648,8 +61656,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
   ST.triedOf = triedOf;
   ST.corrMsg = function (t) { return CORRMSG24.test(String(t || "")); };
+  var CONC31 = /^(?:و\s+|خب\s+|خوب\s+)?(?:پس(?![\u200c\s]*(?:فردا|انداز|اندازم|ِ|گرفتن|زمینه|ماند))(?![آ-ی\u200c])|یعنی(?![آ-ی\u200c])|بنابراین(?![آ-ی\u200c])|در\s+نتیجه(?![آ-ی\u200c]))/;
+  ST.CONC31 = CONC31;
+  function calc31(c, T) { try { return ((ST.arithChk && ST.arithChk(c, T)) || []).length > 0; } catch (e) { return false; } }
   function dataOf(t, fail) {
-    var c0 = condOf(t), out = [], T0 = String(t || "");
+    var c0 = condOf(t), out = [], T0 = String(t || ""), cut31 = 0;
     /* تلاشی که شکست گزارش شد (fail ِ coach_state): هر چه از نشانهٔ تلاش به بعد آمد خودِ تلاش است، نه داده */
     if (fail) { var ai = T0.search(ATTEMPT24); if (ai >= 0) T0 = T0.slice(0, ai); }
     /* دورِ ۲۶ (Q3، A26-41 oA1 p7 «… قبلش بگو: اون اصلاحِ ۱۲ نفر واقعاً همه جا نشست؟ اون ۴۵ چی شد، و خواستهٔ سنجاق‌شدهٔ سشن که هنوز ۱۰ نوشته؟»): جملهٔ پرسشی داده نیست.
@@ -61661,9 +61672,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     CL.forEach(function (c) {
       if (!/[0-9۰-۹]/.test(c) || /[؟?]\s*$/.test(c) || COND_RE.test(c) || (c0 && nz(c).indexOf(nz(c0)) >= 0)) return;
       if (NEG24.test(c) || COND24.test(c) || /…\s*$/.test(c)) return;
+      /* دورِ ۳۱ (C31-3، C s28 p2 «… اون یکی یا پسره یا دختر، پس ۱/۲. باشه ثبتش کن»): بندی که با نشانهٔ نتیجه‌گیری آغاز می‌شود («پس …»، «یعنی …»، «بنابراین …»، «در نتیجه …»)
+         نتیجه یا حدسِ خودِ اوست، نه داده — «داده (از گفت‌وگو): پس ۱/۲» نتیجه‌گیریِ نادرستش را دادهٔ مسئله می‌کرد. شبیه‌ها: «پس‌فردا/پس فردا ۳ نفر میان» (روز، نه نتیجه‌گیری)
+         و «پس‌انداز ۲ میلیون دارم» داده می‌مانند؛ حسابِ «پس ۶ × ۳ = ۱۸» از راهِ حساب (calc/C138) سنجیده می‌شود، نه این‌جا. */
+      if (CONC31.test(txt(c)) && !calc31(c, T0)) { if (out.length + cut31 < 4) cut31++; return; }   // حسابِ خوانده‌شده («پس ۸ میلیون تقسیم بر ۲۰۰ = ۴۰ هزار») از همین راه «حسابِ تو» می‌شود (dataKind29)، مثلِ پیش   // جای همان بند در سقفِ چهارتایی می‌ماند (رفتارِ بقیهٔ بندها همان پیشین — A aA4 p8 «۵ متر می‌خرم» پنجمی بود و نمی‌آمد)
       /* دورِ ۲۶ (Q6، B26·D33 oB1 s35 دادهٔ بریده «م اینه: شام ساعت ۱۰ شب»): «داده‌هام اینه: …» سرِ جمله است، نه بخشی از داده */
       var x = txt(c.replace(/^(?:فرض\s*(?:کنید|کن|کنیم)\s*(?:که)?|داده(?:‌?ها)?(?:م|‌ام|یم|مون|ی\s*من)?\s*(?:اینه|این‌هاست|ایناست|اینان|این\s*است|این‌ها\s*هستند)?\s*[:：]?|اینم\s*بگم\s*(?:که)?)\s*/, "").replace(/\s+و\s*$/, ""));
-      if (toks(x).length && out.length < 4 && !out.some(function (y) { return nz(y) === nz(x); })) out.push(clip(x, 160));
+      if (toks(x).length && out.length + cut31 < 4 && !out.some(function (y) { return nz(y) === nz(x); })) out.push(clip(x, 160));
     });
     return out;
   }
@@ -62251,7 +62266,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var open30 = NEWP27.test(ut) || OTHERP30.test(ut) || splitNow28(s, ut) || !!(s.coach && s.coach.np28 && s.coach.np28 === mid(um));   // فقط گشایشِ مسئلهٔ تازه («یه مسئلهٔ دیگه دارم: …»)؛ «یه حساب دیگه هم کردم: …» (r29 story s06) افزودن به همان مسئله است و قراردادِ 📜 ِ story می‌ماند
     if (!old && !rep && open30 && pa30 && pa30.k === nz(ut).slice(0, 200)) { try { rep = pagePrior30(s, ut, um); } catch (e) { rep = null; } if (rep) { open0 = true; pg30 = true; rep.page30 = true; } }
     if (!old) { if (!rep || !open0) return; var real = rep.steps.filter(function (x) { return !x.test; }); if (!real.length) return;   // حالت‌های آزموده دفتر نیستند (A25-4)
-      old = rep; isNew = true; rep.steps.forEach(function (x) { delete x.mn; }); if (G.L) G.L.prior = old; else storyOf(s, key, true).prior = old; }
+      old = rep; isNew = true; rep.steps.forEach(function (x) { delete x.mn; delete x.nm31; }); if (G.L) G.L.prior = old; else storyOf(s, key, true).prior = old; }
     else {
       if (rep) ch = ch.concat(priorMerge(old, rep, { open: open }));
       ch = ch.concat(pageFix(old, ut, at));
@@ -62293,7 +62308,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         var rel26 = function (x, itm) { var T = [x.quote, curText(x), x.step].join(" "), W = toks(T.replace(/[0-9۰-۹.٫]/g, " ")).filter(function (w) { return w.length >= 3; }), IW = toks(String(itm.t).replace(/[0-9۰-۹.٫]/g, " ")).filter(function (w) { return w.length >= 3; }), ic = calcs(itm.t), B0 = x.badC || [];
           if (B0.length) { if (ic.some(function (k) { return B0.some(function (b0) { return b0.key === k.key; }); }) || numsOf(itm.t).some(function (n) { return B0.some(function (b0) { return Math.abs(parseFloat(n) - b0.val) <= tolOf(n, false) + 1e-9; }); })) return true;
             return !ic.length && IW.some(function (w) { return hit(w, W); }); }   // حسابِ دیگری با کلیدِ دیگر («۸۰ × ۰٫۰۲ = ۱٫۶») کارِ همان گام نیست
-          return IW.some(function (w) { return hit(w, W); }); };
+          /* دورِ ۳۱ (F17، پیامدِ B31·D25 در pwB1 p7): گامِ حسابی فقط با واژهٔ واحد («ساعت» در «۴٫۵ ساعت» و «۴ ساعتِ آفتاب») به جملهٔ دیگری نمی‌خورد — واحد کمیت را نام نمی‌برد؛
+             «۱۰۲ دقیقه هم از ۴ ساعتِ آفتاب کمتره» اصلاحِ گامِ «پنل: ۰٫۵۹ کیلووات‌ساعت ÷ ۴٫۵ ساعت = ۱۳۱ وات» نیست. گامِ غیرعددی همان سنجهٔ واژه را دارد. */
+          var UW31 = unitWords31(T).concat(unitWords31(itm.t)), calc31 = false; try { calc31 = (ST.arithChk(curText(x)) || []).length > 0; } catch (e) { calc31 = false; }
+          return IW.some(function (w) { return hit(w, W) && !(calc31 && hit(w, UW31)); }); };
         /* دورِ ۲۹ (D29-7، tD1 p11–p13): گامِ «کهنه» (باید با عددِ تازه دوباره حساب شود) فقط متنی را می‌گیرد که همان عددِ تازه (تکهٔ اصلاح یا پیشنهادِ صفحه) را دارد —
            «قرنیز: دورِ پذیرایی …»، «نردبون …»، «اتاقِ خواب …» متنِ تازهٔ گامِ ۱ ِ «پذیرایی ۵ متر در ۴ متر» نیستند. پیوندِ فقط-واژه (بی نام و بی حسابِ همان گام) اگر نخواند
            «متنِ تازه‌ات … نمی‌خواند» نمی‌سازد (soft). */
@@ -62426,6 +62444,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   ST.calcs25 = calcs;
   /* واژهٔ شمرده‌شده پس از عدد («۱۲ جعبه»، «۱۲ ماهه») — برای این‌که هم‌عددیِ اتفاقی وابستگی نشود (بانکِ R25) */
   function unitAfter(t, n) { var m = new RegExp("(?:^|[^0-9.])" + String(n).replace(".", "\\.") + "(?![0-9.])\\s*([آ-ی‌]{2,})").exec(digs(t)); var w = m ? m[1].replace(/‌/g, "") : ""; return /^(?:میشه|میشود|شد|است|هست|یعنی|و|یا|به|در|از|تا|که|رو|را|هم|پس|منهای|ضربدر|ضرب|تقسیم|بعلاوه|بهعلاوه|تا)$/.test(w) ? "" : w; }
+  /* واژه‌هایی که درست پس از یک عدد آمده‌اند (واحدِ آن عدد: «۴٫۵ ساعت»، «۴ ساعتِ …») — دورِ ۳۱ */
+  function unitWords31(t) { var o = [], re = /[0-9]\s*([آ-ی‌]{2,})/g, m, d = digs(t); while ((m = re.exec(d))) { var w = m[1].replace(/‌/g, ""); if (!/^(?:میشه|میشود|شد|است|هست|یعنی|و|یا|به|در|از|تا|که|رو|را|هم|پس|منهای|ضربدر|ضرب|تقسیم|بعلاوه|بهعلاوه)$/.test(w)) o.push(w); } return o; }
   function sameUnit(a, b) { return !a || !b || hit(a, [b]); }
   function numRe(n) { return new RegExp("(?:^|[^0-9.])" + String(n).replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&") + "(?![0-9])"); }
   function resNums(t) { var o = [], re = /(?:=|میشه|می[‌\s]?شه|می[‌\s]?شود|شد|یعنی)\s*(?:حدود(?:ِ)?\s*)?(\d+(?:\.\d+)?)/g, m, d = digs(t); while ((m = re.exec(d))) o.push(m[1]); return o; }   // عددهای نتیجه («= ۱۰۰»، «میشه ۴۵»)
@@ -62498,6 +62518,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var ln = nz(line || ""), fit = L.filter(function (pr) { var x = pr.steps[n - 1]; if (!x) return false; var q0 = nz(x.quote || "").slice(0, 24), c0 = nz(curText(x)).slice(0, 24); return !ln || (q0 && ln.indexOf(q0) >= 0) || (c0 && ln.indexOf(c0) >= 0); });
     var o = []; (fit.length ? fit : L.length === 1 ? L : []).forEach(function (pr) { depsOf29(pr, n).forEach(function (d) { if (o.indexOf(d) < 0) o.push(d); }); }); return o.sort(function (a, b) { return a - b; });
   };
+  function calcStep31(y) { try { return ((ST.arithChk && ST.arithChk(curText(y))) || []).length > 0; } catch (e) { return false; } }
   function relink(pr) {
     var steps = pr.steps;
     /* گامِ اصلاح‌شده‌ای که عددِ پیشینش (دیگر در متنِ تازه نیست) در گامِ بعدی به کار رفته ⇒ آن گام وابستهٔ همین است */
@@ -62507,6 +62528,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       y.depWrong = y.dep.filter(function (n) { var z = steps[n - 1]; return z && z.verdict === "wrong" && !z.fixed; });
       y.depStale = y.dep.filter(function (n) { var z = steps[n - 1]; if (!z) return false; var zt = z.stale ? String(z.stale.at) : z.fixed ? String(z.fixed.at) : ""; if (!zt) return false;
         if (y.fixed && String(y.fixed.at) >= zt) return false; if (y.reAt && String(y.reAt) >= zt) return false;
+        /* دورِ ۳۱ (F17، B31·D25 pwB2 p3): گامی که «نادرست/ناقص» بود و خودش درستش کرد (v0 ≠ ok، به دستِ خودش، نه بازنویسیِ گامِ درست) پایهٔ گامی است که وابستگی‌اش
+           ثبت شده (dep) — گامِ وابسته با پایهٔ کهنه ساخته شده و باید دوباره حساب شود، حتی وقتی عددِ پیشینِ پایه («۴۰٪») به همان شکل («۰٫۴») در آن نیامده یا پایه عددی نداشت
+           («معیارها»، «نمره‌ها»). گامِ وابسته‌ای که پس از آن اصلاح خودش به‌روز شد کهنه نیست (همان شرطِ بالا). */
+        if (z.fixed && z.fixed.by === "her" && z.v0 && z.v0 !== "ok" && z.fixed.kind !== "restate" && z.verdict === "ok" && calcStep31(y)) return true;   // فقط گامِ وابسته‌ای که حسابِ خوانده‌شده دارد (جمعِ وزنی، پنل)؛ نتیجه‌گیریِ برهانی («پس 2^n … نمی‌شمارد» پس از اکید شدنِ گامِ ۳ — A pwA1) «دوباره حساب شود» نمی‌گیرد
         return z.stale ? true : (z.oldNums || []).some(function (m) { return numRe(m).test(digs(curText(y))); }); }); });
     /* دورِ ۲۶ (A26-31): گامی که نادرستی‌اش را خودش پذیرفت، گامِ وابسته‌اش را از آن جدا کرد (rerouted: وابستگیِ تازهٔ همان گام دیگر این را ندارد) و همهٔ گام‌های بعدی بی آن درست‌اند «کنار گذاشته» است — همچنین گامی که خودش گفت کنار گذاشته (x.drop.by = her) —
        نقطهٔ ازسرگیری و پرسشِ نوبت روی آن نمی‌نشیند. گامِ بعدی‌ای که هنوز بر آن بناست، یا هنوز درست نیست ⇒ کنار گذاشته نیست. */
@@ -62574,7 +62599,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* ادغامِ دورِ ۲۵ (P1 + P2): «bad» = حساب‌هایی که موتورِ a46 نادرست خواند (فقط وقتی یادداشتِ همان موتور گام را نادرست دانست) */
       var bad = nt.bad ? ck.filter(function (c) { return !c.ok; }) : [];
       steps.push({ n: steps.length + 1, step: st || clip(span, 80), quote: clip(span, 300), verdict: v, why: why, fix: fix, chk: chk, chkM: chkM, dep: dep, said: ST.arithSaid ? ST.arithSaid(ck) : ck.filter(function (c) { return !c.conv; }).map(function (c) { return c.said; }),
-        bad: bad.map(function (c) { return String(c.said); }), badC: bad.map(function (c) { return { key: kNorm(c.expr), val: c.val, said: String(c.said) }; }), pageBad: bad.length > 0, test: isTestStep(span, hm, x), mn: x.n != null ? (+digs(x.n) || 0) : 0, lab: LAB27(span), cause: cause, her: "" });
+        bad: bad.map(function (c) { return String(c.said); }), badC: bad.map(function (c) { return { key: kNorm(c.expr), val: c.val, said: String(c.said) }; }), pageBad: bad.length > 0, test: isTestStep(span, hm, x), mn: x.n != null ? (+digs(x.n) || 0) : 0, lab: LAB27(span), cause: cause, her: "", nm31: !!st });
     });
     if (!steps.length) return null;
     /* وابستگی: dep ِ مدل، یا عددِ **نادرستِ** همان گام (نتیجهٔ حسابی که صفحه ناهم‌خوان یافت) در نقلِ گامِ بعد — عددِ درستِ مشترک وابستگی نیست (B25·D7) */
@@ -62689,14 +62714,38 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       W = toks(T.replace(/[0-9۰-۹.٫]/g, " ")).filter(function (w) { return w.length >= 3; }), M = function (x) { return (digs(x).match(/[A-Za-z0-9][A-Za-z0-9\/\^\[\]()]{2,}/g) || []); }, MT = M(T);
     return toks(b.replace(/[0-9۰-۹.٫]/g, " ")).some(function (w) { return w.length >= 3 && hit(w, W); }) || M(b).some(function (f) { return MT.indexOf(f) >= 0; }); }
   var REF27B = /(?:^|[\s‌،,])(?:(?:همون|همان)(?![آ-ی])|(?:اون|آن|همین)[\s‌]*(?:مقدار|عدد|اندازه|حاصل|جواب|نتیجه)(?:ِ|‌ی|ی)?(?![آ-ی]))/;
+  /* ---------- دورِ ۳۱ (F17، S1 B31·D25 — pwB1 p3، pwB2 p3؛ همان شکلِ B29·D11) ----------
+     ریشه: گزارشِ تازهٔ مدل دربارهٔ اصلاحِ او گام را فقط با شماره (n)، نقلِ یکسان یا برچسبِ «گامِ N:» ِ خودش به دفتر می‌بست. اصلاحِ درستِ او
+     («پس 294300 ÷ 3600000 = 0.082 کیلووات‌ساعت» برای گامِ «انرژی»؛ «حقوق ۳۰، … جمع ۱۰۰» برای «وزن‌ها») هیچ‌کدام را نداشت ⇒ گزارش بی‌جا ماند و کنار رفت،
+     گامِ ۲ تا آخر «✗ نادرست» و ازسرگیری «از گامِ ۲» ماند، با آنکه همان پیام ✓ خورده بود.
+     حالا: نامِ گامی که مدل خودش در گزارشِ نخست به آن گام داد (step) نامِ همان گام است — فقط وقتی (۱) دقیقاً یک گامِ دفتر همین نام را دارد، (۲) آن گام هنوز «درست» نیست
+     (نادرست/ناقص/نسنجیده/کهنه/وابسته به کهنه — بازنویسیِ گامِ درست از این راه نیست)، و (۳) متنِ تازه به خودِ آن گام می‌خورد: واژهٔ مشترک با نقل، نام، دلیل یا پیشنهادِ همان گام،
+     یا عددی برابرِ مقدارِ درستِ حسابِ نادرستِ همان گام (badC، با همان رواداریِ C9). مدل می‌گوید کدام گام؛ صفحه می‌سنجد (حکمِ متنِ تازه همان tryFix/موتور است).
+     شبیه‌ها (C136): نامِ مشترکِ دو گام ⇒ هیچ (گزارش مثلِ پیش کنار می‌رود)؛ گامِ «درست» با همان نام ⇒ هیچ؛ متنی بی واژه/مقدارِ مشترک ⇒ هیچ. */
+  function byName31(old, y, used) {
+    if (!y || !y.nm31 || y.mn || y.lab || y.test || !txt(y.step || "")) return null;
+    var sn = nz(y.step).trim(); if (!sn || sn === nz(y.quote).trim()) return null;
+    var C = old.steps.filter(function (z) { return z && !used[z.n] && !z.test && nz(z.step || "").trim() === sn; }); if (C.length !== 1) return null;
+    var z = C[0]; if (okNow(z) || z.drop || z.wait) return null;
+    var T = [z.quote, curText(z), z.step, z.why, z.fix].join(" "), W = toks(T.replace(/[0-9۰-۹.٫]/g, " ")).filter(function (w) { return w.length >= 3; }),
+      IW = toks(String(y.quote || "").replace(/[0-9۰-۹.٫]/g, " ")).filter(function (w) { return w.length >= 3; }), IN = numsOf(y.quote);
+    if (IW.some(function (w) { return hit(w, W); })) return z;
+    if ((z.badC || []).some(function (b) { return IN.some(function (n) { return Math.abs(parseFloat(n) - b.val) <= tolOf(n, false) + 1e-9; }); })) return z;
+    return null;
+  }
+  ST.priorByName31 = byName31;
   function priorMerge(old, rep, o) {
     var at = rep.at, ch = [], hold = function (a, b) { var x = nz(a), y = nz(b); return !!x && !!y && (x === y || (x.length >= 8 && y.indexOf(x) >= 0) || (y.length >= 8 && x.indexOf(y) >= 0)); }, used27 = {};
     rep.steps.forEach(function (y) {
       var x = y.mn && old.steps[y.mn - 1] ? old.steps[y.mn - 1] : null;
-      if (!x) x = old.steps.filter(function (z) { return nz(z.quote) === nz(y.quote) || (z.fixed && nz(z.fixed.t) === nz(y.quote)); })[0] || old.steps.filter(function (z) { return hold(z.quote, y.quote) || (z.fixed && hold(z.fixed.t, y.quote)); })[0] || null;
+      var hx31 = false; if (!x) { x = old.steps.filter(function (z) { return nz(z.quote) === nz(y.quote) || (z.fixed && nz(z.fixed.t) === nz(y.quote)); })[0] || null;
+        /* دورِ ۳۱ (B31·D25 pwB2 p3): هم‌پوشانیِ نقل (نه برابری) فقط با گامی که همین گزارش هنوز به آن نخورده — «حقوق ۳۰، … مراقبت از مادر ۲۰؛ جمع ۱۰۰» (وزن‌ها) گامِ ۱ ِ تازه‌اصلاح‌شده با
+           «مراقبت از مادر» نیست؛ و نامِ گامِ مدل اگر یگانه به گامِ دیگری می‌خورد، همان مقدم است */
+        if (!x) { x = old.steps.filter(function (z) { return !used27[z.n] && (hold(z.quote, y.quote) || (z.fixed && hold(z.fixed.t, y.quote))); })[0] || null; hx31 = !!x; } }
       if (!x && y.lab && old.steps[y.lab - 1] && !used27[y.lab] && near27(old.steps[y.lab - 1], y.quote)) x = old.steps[y.lab - 1];
+      if (!x || (hx31 && y.nm31 && nz(x.step || "").trim() !== nz(y.step).trim())) x = byName31(old, y, used27) || x;
       if (x) used27[x.n] = 1;
-      if (!x) { if (!o.open || y.test) return; y.n = old.steps.length + 1; delete y.mn;
+      if (!x) { if (!o.open || y.test) return; y.n = old.steps.length + 1; delete y.mn; delete y.nm31;
         /* دورِ ۲۷ب (leftovers؛ بانکِ R27 #84، C47): گامِ تازه‌ای که فقط با واژه به گامِ پیشین تکیه دارد («مساحت همون مقدارِ قبل بود …، پس سود رو هم با همون بگیر») — بی رقم،
            با واژهٔ ارجاع («همون/همان/اون مقدار/قبلی»). وابستگی: dep ِ مدل (فقط وقتی همین واژهٔ ارجاع در گام هست — مدل گزارش می‌دهد، صفحه می‌سنجد)، وگرنه تنها گامی که اسمِ
            کمیتِ پس از «همون» را دارد. گامِ تازه‌ای که به گامِ «کهنه» تکیه دارد خودش هم کهنه است — بی عددِ پیشنهادی (پرسش)، مثلِ هر وابسته */
@@ -62776,7 +62825,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      • «چرا میگی …؟» که واژه‌هایش به دو گام می‌خورد: گامِ ازسرگیری (همان که پرسیده شده)؛ اگر آن هم نبود صفحه می‌پرسد کدام گام (U8). */
   var EXR26 = /قبول(?:ش)?\s*ندار[مه]|قبول\s*نمی[‌\s]?کنم|نمی[‌\s]?پذیرم|اشتباه\s*می[‌\s]?کن(?:ی|ید)|چرا[^.!؟?\n]{0,40}(?:غلط|نادرست|اشتباه|ناقص|رد\s*کرد)/;
   var NOOBJ26 = /(?:رو|را)\s*نه(?![آ-ی‌])(?!\s*هنوز)/;   // «… و گامِ ۳ رو نه» — فقط کنارِ گامی که نام برده
-  var SAYR26 = /اشتباه\s*نکرد(?:م|ه[‌\s]*ام)|غلط\s*نیست|نادرست\s*نیست|ناقص\s*نیست|اشتباه\s*نیست|(?:گام(?:م|ِ?\s*[0-9۰-۹]+|ِ?\s*(?:اول|دوم|سوم|چهارم|پنجم|ششم|هفتم))?|حساب(?:م)?|جواب(?:م)?|راه(?:م)?)\s*(?:رو|را)?\s*(?:(?:هم|که|همون|همان|به\s*نظرم)\s*){0,2}درست(?:ه|\s*است|\s*بود)(?![^.!؟?\n]{0,8}[؟?])|سرِ?\s*جاش(?:ه|\s*است)(?![آ-ی])/;
+  var SAYR26 = /اشتباه\s*نکرد(?:م|ه[‌\s]*ام)|غلط\s*نیست|نادرست\s*نیست|ناقص\s*نیست|اشتباه\s*نیست|(?:گام(?:م|ِ?\s*[0-9۰-۹]+|ِ?\s*(?:اول|دوم|سوم|چهارم|پنجم|ششم|هفتم))?|حساب(?:م)?|جواب(?:م)?|راه(?:م)?)\s*(?:رو|را)?\s*(?:(?:هم|که|همون|همان|به\s*نظرم)\s*){0,2}درست(?:ه|\s*است|\s*بود)(?![^.!؟?\n]{0,8}[؟?])|سرِ?\s*جاش(?:ه|\s*است)(?![آ-ی])|(?:همونه|همینه|همان\s*است|همین\s*است)\s*که\s*(?:نوشتم|گفتم|حساب\s*کردم)(?![^.!؟?\n]{0,8}[؟?])/;   // دورِ ۳۱ (B31·D26 pwB1 p11): «ولی گامِ ۱۵ همونه که نوشتم» = گامم درست است (ردِ به معنا، بی «نه» ِ آغازین)
   var EXA26 = /قبول\s*(?:دار[مه]|کرد(?:م|ه\s*بودم))|(?:^|[\s،.…])(?:می[‌\s]?پذیرم|پذیرفتم)(?![آ-ی])|(?:^|[\s،.…])قبول(?:ه)?(?=$|[\s،.!…])|حق\s*با\s*(?:تو|شما|توئه|شماست)|(?:راست|درست)\s*می[‌\s]?(?:گی|گید|گویی|گویید)|حکم(?:ت|تون|ِ?\s*(?:اول|قبلی|پیشین|نخست)(?:ت|ِ?\s*تو)?|ِ?\s*تو)\s*(?:هم\s*)?درست\s*(?:بود|است|ه(?![آ-ی]))/;
   var SAYW26 = /(?:اشتباه|غلط)\s*(?:زدم|کردم|بود|نوشتم|گرفتم|رفتم|حساب\s*کردم)|دور\s*بود/;
   var SAYWN26 = /گام[^.!؟?\n]{0,24}?(?:غلط|نادرست|اشتباه)(?:ه|ـه|ست|\s*است)(?![آ-ی])|گام[^.!؟?\n]{0,24}?درست\s*نیست|گام[^.!؟?\n]{0,30}?(?:می[‌\s]?لنگه|ایراد\s*دار(?:ه|د)|مشکل\s*دار(?:ه|د))/;   // داوریِ حال دربارهٔ گامی که نام برده («گامِ ۴ به نظرم غلطه»، «گامِ اول یه جاش می‌لنگه»)
@@ -62813,7 +62862,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         if (!pol && WHYSAY25.test(c)) {   // «چرا میگی …؟» ردِ حکمی است که واژه‌های دلیلش را نام می‌برد
           var cw = toks(c).filter(function (w) { return !/^(?:چرا|میگی|می|گی|گفتی|نوشتی|زدی)$/.test(w); }), best = null, bn = 0, tied = [];
           S0.forEach(function (x) { if (x.verdict === "ok") return; var W = toks([x.why, x.step].join(" ")), n0 = cw.filter(function (w) { return hit(w, W); }).length; if (n0 > bn) { bn = n0; best = x; tied = [x.n]; } else if (n0 && n0 === bn) tied.push(x.n); });
-          if (best && tied.length === 1) { ns = [best.n]; pol = "no"; }
+          /* دورِ ۳۱ (B31·D28 pwB2 p2 «مادرم معیار نیست، … چرا میگی معیارِ جاافتاده‌ست؟»): پرسشِ این نوبتِ صفحه دربارهٔ گامِ ازسرگیری بود («گامِ ۱ … چه معیاری جا مانده؟»).
+             «چرا میگی …» بی نامِ گام اگر به همان گام هم می‌خورد جوابِ همان پرسش است (C208 (a): پاسخ به پرسشِ در انتظار وقتی شیء ِ آن را نام می‌برد) — نه گامِ ۳ که «معیارِ جاافتاده» را
+             فقط در دلیلِ وابستگی‌اش («برای معیارِ جاافتاده نمره نیست») تکرار می‌کرد. واژه‌های بندهای دیگرِ همین پیام («مادرم معیار نیست») هم شمرده می‌شوند. */
+          var cwAll31 = toks(noQuote(t)).filter(function (w) { return w.length >= 3 && !/^(?:چرا|میگی|می|گی|گفتی|نوشتی|زدی)$/.test(w); }), rsHit31 = !ns.length && rs && rs.verdict !== "ok" && cwAll31.some(function (w) { return hit(w, toks([rs.why, rs.step].join(" ")).filter(function (z) { return z.length >= 3; })); });
+          if (rsHit31) { ns = [rs.n]; pol = "no"; }
+          else if (best && tied.length === 1) { ns = [best.n]; pol = "no"; }
           else if (ns.length) pol = "no";
           else if (tied.length > 1) { if (rs && tied.indexOf(rs.n) >= 0) { ns = [rs.n]; pol = "no"; } else { R.which = tied.slice(); return; } }
         }
@@ -64109,9 +64163,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       return have.some(function (y) { var Y = numsOf(y.t), W = toks(y.t); return N.every(function (n) { return Y.indexOf(n) >= 0; }) && T.some(function (w) { return !/^[0-9.]+$/.test(w) && hit(w, W); }); }); };
     var seen = function (k, t) { var Z = nz(t); return I.concat(E.items || []).some(function (y) { return y && y.k === k && nz(y.t) === Z; }); };
     var push = function (it) { I.push(it); have.push(it); };
+    /* (ادغامِ prior ِ دورِ ۳۱ در ST.untold31) دورِ ۳۱ (C31-42، C s29 p9 «یه اصلاح دربارهٔ باغچه: … «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره.»): جمله‌ای که موتورِ اصلاحِ صفحه همین پیام
+       آن را اصلاح خواند (C.retracts با همین پیام، ok، و عددهای fix در همین جمله) دادهٔ تازه نیست — اصلاح است و سطرِ «اصلاحِ پیامِ پیشین» ِ خودش را دارد. شبیه: جملهٔ دیگری از
+       همان پیام با دادهٔ تازه («کود هم ۲ کیسه ۵۰۰ هزار تومنه») داده می‌ماند. */
+    var RF31 = (C.retracts || []).filter(function (r) { return r && r.ok && r.cur === m0 && numsOf(r.fix || "").length; }).map(function (r) { return numsOf(r.fix); });
+    var isCorr31 = function (x) { var N = numsOf(x); return RF31.some(function (F) { return F.every(function (n) { return N.indexOf(n) >= 0; }); }); };
     sentences(ut).forEach(function (x) {
       var i = ut.indexOf(x); if (inOW29(OW, i)) return;
-      var lb = ST.lblOf31(x);
+      var lb = ST.lblOf31(x); if (lb !== "u" && lb !== "c" && isCorr31(x)) return;
       if (lb === "u") { var bu = txt(x.replace(LBLU31, "")); unkPieces31(bu).forEach(function (p) { if (toks(p).length && !seen("usub", p)) push({ k: "usub", t: clip(p, 300) }); }); return; }
       if (lb === "c") { var cc = condOf(x) || txt(x.replace(LBLC31, "")).replace(/[.]+$/, ""); if (toks(cc).length && !have.some(function (y) { return y.k === "c"; }) && !seen("c", cc)) push({ k: "c", t: clip(cc, 200) }); return; }
       if (/[؟?]\s*$/.test(x) || FUTURE.test(x) || forecastSent29(x) || fcBooked31(s, x) || ST.ansClause31(s, um, x)) return;
