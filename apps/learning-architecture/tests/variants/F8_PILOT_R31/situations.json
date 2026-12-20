@@ -1,0 +1,16 @@
+{ "about": "F8 pilot (round 31): 13 recorded F8 situations from the round-31 runs (success and failure, compound amounts, mixed units, second corrections, a take-back, a natural look-alike). step = 0-based index in tests/fixtures/r31_tour/<run>.json steps; her = her sentence; expect = what her words correct (old ⇒ fix) for classification only.",
+  "list": [
+    { "id": "P01", "run": "A_s01", "step": 360, "her": "یه اصلاح: اجاره‌ی الان ۱۸ میلیون نیست، ۱۸ میلیون و ۵۰۰.", "expect": { "old": "۱۸ میلیون", "fix": "۱۸ میلیون و ۵۰۰" }, "why": "compound amount" },
+    { "id": "P02", "run": "A_s01", "step": 361, "her": "نه، ۱۸ میلیون و ۵۰۰ هم نیست؛ ۱۹ میلیونه.", "expect": { "old": "۱۸ میلیون و ۵۰۰", "fix": "۱۹ میلیون" }, "why": "second correction" },
+    { "id": "P03", "run": "A_s01", "step": 364, "her": "ببخشید، اشتباه کردم؛ همون ۱۸ میلیون درست بود، اجاره ۱۸ میلیونه.", "expect": { "old": "۱۹ میلیون", "fix": "۱۸ میلیون" }, "why": "take-back" },
+    { "id": "P04", "run": "A_s02", "step": 225, "her": "یه اصلاح: بنزین ۴ میلیون و ۲۰۰ نبود، ۴ میلیون و ۵۰۰ بود.", "expect": { "old": "۴ میلیون و ۲۰۰", "fix": "۴ میلیون و ۵۰۰" }, "why": "A31-24 (S1 in round 31)" },
+    { "id": "P05", "run": "A_s02", "step": 90, "her": "یه اصلاح دربارهٔ همون لوله: اولش گفتم ارتفاعِ بار ۱.۶ـه؛ امروز دوباره با متر اندازه گرفتم — ۱۶۰ سانت نبود، ۱۵۰ سانته.", "expect": { "old": "۱.۶", "fix": "۱۵۰ سانت" }, "why": "mixed units (m ⇒ cm)" },
+    { "id": "P06", "run": "A_tA1", "step": 8, "her": "۱٫۶ لیتر شد، نه ۲", "expect": { "old": "۲", "fix": "۱٫۶" }, "why": "rate with unit, A31-42" },
+    { "id": "P07", "run": "A_s04", "step": 143, "her": "اشتباه گفتم: ما ۵ نفر وارثیم نه ۴ نفر — مادرم هم سهم داره.", "expect": { "old": "۴", "fix": "۵" }, "why": "count, «X نه Y»" },
+    { "id": "P08", "run": "B_nB3", "step": 8, "her": "ببخشید باز اصلاح: ۲۷ هم نمیشه، ۲۸ نفر میشه.", "expect": { "old": "۲۷", "fix": "۲۸" }, "why": "second correction, CORR_PAIR30 shape" },
+    { "id": "P09", "run": "B_s19", "step": 39, "her": "ببخشید، وزن آخر رو اشتباه نوشتم: ۷۴٫۵ بود نه ۷۴. پس ۳٫۵ کیلو کم کردم نه ۴.", "expect": { "old": "۷۴", "fix": "۷۴٫۵" }, "why": "decimal, two pairs in one message" },
+    { "id": "P10", "run": "C_s23", "step": 171, "her": "مهمونا ۱۸ تا نمیشن، ۱۶ تا میشن.", "expect": { "old": "۱۸", "fix": "۱۶" }, "why": "verb pair without a correction word (F8-009)" },
+    { "id": "P11", "run": "C_pwC2", "step": 41, "her": "یه اصلاحِ مهم: صورتِ مسئله رو اشتباه گفتم؛ بیماری تو ۲٪ مردمه، نه ۱٪.", "expect": { "old": "۱٪", "fix": "۲٪" }, "why": "percent, C31-36" },
+    { "id": "P12", "run": "D_tD1", "step": 6, "her": "راستی طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره.", "expect": { "old": "۵ متر", "fix": "۵٫۵ متر" }, "why": "D28-12 shape" },
+    { "id": "P13", "run": "D_arD2", "step": 2, "her": "ارتفاعِ تیرِ چراغ هم ۱۵ متر نیست، ۱۲ متره؛ کابلِ ۱۵ متری که خریدم سرِ جاشه.", "expect": { "old": "۱۵ متر", "fix": "۱۲ متر" }, "why": "natural look-alike (the cable's 15 m stays)" }
+  ] }

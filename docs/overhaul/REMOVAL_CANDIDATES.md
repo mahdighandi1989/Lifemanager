@@ -602,3 +602,15 @@ Context (audit §5): a date is booked only on her confirmation or a verified mod
 | `Q31.D11b` | `pastLog30` items from `relPast31` | a relative-past act («ماهِ پیش رفتم بانک») is not filed as an EVLOG «کارِ گذشته» event (D11 a — it no longer closes a future plan — stays) | C182, A31-5, C31-27, D31-35 (label half) |
 | `Q31.D12` | `PR.datePend` `fell31` move block | «X افتاد ⟨روزِ آینده⟩» does not move/close the booked plan or deadline before she confirms (the «(به‌جای …)» ask and `whenPend` stay) | A31-6, C203 (move half) |
 Status: code kept, flags false. Delete only with the owner's approval.
+
+### Corrections (F8 pilot) quarantines — `APP.Q31.F8_*` (apps/learning-architecture/src/app/a27_tour.js `retractCheck`, a38_live.js `A.liveRetractCheck`) — F8 pilot, 2026-12-20
+Context (audit «F8 — corrections», rows F8-1…F8-8; roadmap §10.2): the model already reports `coach_state.retract {msg, fix, old, key, rests}` and the page verifies its quotes against her messages. These wording gates threw a verified report away whenever her wording was new (CORR19b was widened seven times). They no longer decide: with the flag false a gate that does not match only turns the accept into ONE closed question «اصلاحِ ⟨old⟩ به ⟨fix⟩؟» (`coach.corrAsk31`); her reply is routed by `A.ARB` (kind `corr`, ruling R3) and only yes/no (or which of the two values) is stored, echoed with her words. Flag true ⇒ the old refusal comes back unchanged (tests: `tests/test_tour1_r31_f8_pilot.js` runs both sides).
+| Flag | Function | What is off (what stays) | Reopens |
+|---|---|---|---|
+| `Q31.F8_1` | `retractCheck` `!CORR20.test(own)` | no refusal «نشانهٔ اصلاح … ندارد»; no match ⇒ closed question (CORR20 itself stays: F8-11/12/13 still read it for prompts/asks) | — |
+| `Q31.F8_2` | `retractCheck` `fixQ22(own, fix) && !CORR19b` | no refusal «پرسش است، نه اصلاح»; question shape ⇒ closed question | — |
+| `Q31.F8_3` | `retractCheck` `OTHER_ERR19b` | no refusal «اشتباهِ دستیار یا دیگری»; ⇒ closed question | — |
+| `Q31.F8_4` | `retractCheck` `REJ29` | no page store `coachEv[].rej29 = «ردشده به حرفِ خودت»`; a model `guess_res {res:"refuted"}` in the same report ⇒ not a correction (refutation stored by the model path); otherwise ⇒ closed question | C142 shape (page-stored half) |
+| `Q31.F8_5` | `retractCheck` `rooKon20(own, fix)` olds | «X رو Y کن» no longer derives an old value; only the model `old` is verified — absent from her message ⇒ «کدام عدد را اصلاح می‌کنی؟» (nothing stored) | — |
+| `Q31.F8_8` | `A.liveRetractCheck` `selfCorr` / `contrastOld` | no refusal; the session-level path follows a27's decision for the same message (accepted, or her «بله» via `_her31`), else it asks | — |
+Added verifiers (records, not meaning): the model `key` must bind to an existing record (`guess:`/`plan:`/`deadline:`/`step:` ids; else «کدام؟»), and old/fix unit families must match (else the closed question). Status: code kept, flags false. Delete only with the owner's approval.
