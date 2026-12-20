@@ -2,7 +2,7 @@
 // بخش‌های مانده نام برده می‌شوند؛ «چیزهای هم‌زمان» خالی ⇒ هشدارِ تمرکزگرایی؛ گزارشِ تجربه‌کنندگان فقط فرق را می‌گوید؛
 // قفل پیش از رخداد و پس از آن بخش‌های ۱–۳ ویرایش نمی‌شوند؛ خطای اثر = |pred−base| − |actual−base|؛ جهتِ وارونه؛ دوام؛
 // جمع‌بندی (k+1)/(n+2) (A4) — بی داده ۵۰٪، ۲ بیش‌برآوردی از ۳ ⇒ ۶۰٪؛ سنجشِ رسیده و ثبت‌نشده ⇒ «امروز»؛ فرم با برچسب و RTL؛ منو، VIEW_META، گراف، تور و قلمرو.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');   /* integrate31: C218 — every page test opens the page through lla_boot.js (test_lla_boot_guard) */
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

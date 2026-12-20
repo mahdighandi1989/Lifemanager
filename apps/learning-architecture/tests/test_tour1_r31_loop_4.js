@@ -2,6 +2,7 @@
 //  و D27-27 (D oD1f، شاهدِ «نقصِ صفحه نیست»). روی BASE31 (+ answer) قرمز: tB1 c21 «بررسیِ بازار و رقیبان» (هم‌واژه فقط با متنِ برگه در «محصول») رد می‌شد؛
 //  tB1z p11 پرامپتِ صفحه مربی را به «(بعد در صفحه «✅ حل شد» و بازنگری)» می‌فرستاد، در حالی که صفحهٔ مسئله در «فهم» بود و آن دکمه را نداشت.
 const L = require('./tour1_r31_loop_lib.js');
+require('./lla_boot.js');   /* integrate31: C218 — the page is opened through lla_boot.js (via tour1_r31_loop_lib.js); named here for test_lla_boot_guard */
 const J = (x) => JSON.stringify(x);
 const K = {};
 /* B27·D16 (B tB1 c21): پرسیده می‌شود، نه رد؛ هم‌ریخت‌ها (همان اجرا): جوابِ بی‌ربط («مرور»)، حوزهٔ کنارگذاشته («خلاقیت»)، واژه‌های کلی ⇒ همان ⚠️ ِ پیشین،

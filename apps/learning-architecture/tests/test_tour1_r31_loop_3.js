@@ -2,6 +2,7 @@
 //  و هم‌ریخت‌های C136 روی سشنِ ساختگی. روی BASE31 (+ answer) قرمز: pwC1 برگهٔ #۱۰۱ را بی‌گام نگه می‌داشت و جوابِ بی‌نامِ روتین «📬 … فقط خبر دادم» می‌شد؛
 //  aC4 p2 / pwC2 p4 بازنویسیِ «صفحه هنوز اصلاح را انجام نداده» می‌خواستند؛ oC1 p2 نقلِ پولیای نوبتِ پیش را «نه در پیام‌های اوست نه در صفحه» می‌خواند.
 const L = require('./tour1_r31_loop_lib.js');
+require('./lla_boot.js');   /* integrate31: C218 — the page is opened through lla_boot.js (via tour1_r31_loop_lib.js); named here for test_lla_boot_guard */
 const J = (x) => JSON.stringify(x);
 const K = {};
 /* C31-30 (C pwC1 p5–p7 + روزِ ۲): برگه‌ای که یک نوبت دیرتر ثبت شد به «گام ۴ — …» ِ خودِ او بسته است؛ جوابِ روتینِ بی‌نامِ حوزه ⇒ ⚠️ و بازگشایی، نه 📬.
