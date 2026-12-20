@@ -253,6 +253,9 @@ const BANK = JSON.parse(fs.readFileSync(process.env.LLA_VARIANTS || [path.join(_
     await p.evaluate((a) => { __addArea('s_problem', a); __reply(101, ['پاسخ به برگهٔ دستیار #101 — حوزهٔ «سنجشِ ایمنیِ ساخته‌های برقیِ خانگی» افزوده شد.']); }, A_safety);
     await check(); let e = await one(101), sy = await sysMsgs();
     T(20, e.st === 'wait' && !e.tool && !sy.some(t => /🛎 ابزارِ لازم آمد/.test(t)), { e, sy: sy.slice(-3) });
+    /* دورِ ۳۱ (loop، B27·D16 — C2/C20): این حوزهٔ تازهٔ نام‌برده فقط با متنِ برگه هم‌واژه است ⇒ حالا پرسیده می‌شود (پیش‌تر رد). جوابِ «نه» ِ او پرسش را می‌بندد
+       تا موردِ #۳ همان‌طور که بود با ثبت‌گاهِ تازه شروع شود (انتظارِ #۲۰ همان «رسید نشد» است). */
+    if (e.ask === 'pr_home_safety_zz') { await turn('نه، این نیست.', 'باشه.', [cs({})]); }
     await p.evaluate(() => __dropArea('pr_home_safety_zz'));
     // #3 — one area whose title shares one specific word with the step; colloquial reply without ZWNJ
     await p.evaluate(() => { __addArea('s_problem', { id: 'pr_patent_class_zz', fa: 'ثبتِ نامِ شرکت‌ها', desc_fa: 'مدارکِ لازم برای شرکتِ تازه', key_questions_fa: [], tools: [], claims: [] });
