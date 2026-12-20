@@ -2634,7 +2634,16 @@
       if (pu29 && !did) { var op29 = PD.filter(function (y) { return y && !y.out && y.text && String(y.at || "") !== String(at) && (pu29.notP == null || y.p === pu29.notP); });
         if (op29.length === 1 && op29[0].p !== pu29.p) return PR.bookPred(s0, op29[0].text, at, "", "page", { p: pu29.p, raw: op29[0].text, notP: pu29.notP, upd: true }); } }
     if (!own.length && !vg.length) { if (conf.some(function (x) { return x.kind === "own" && x.pure; })) return did || undefined; return conf.length ? did : (did || undefined); }
-    var L = own.concat(vg).sort(function (a, b) { return a.si - b.si; }), many = L.length >= 2;
+    /* دورِ ۳۱ (forecast، B31·D32 oB1 p37 «بیداری ۶ روز از ۷ و شامِ سبک ۵ شب از ۷ — هر دو رو ۷۰ درصد مطمئنم» ⇒ یک 🎯 با «… — هر دو رو»): «هر دو/هر سه (تا)(ش) رو N درصد» یعنی همان اطمینان
+       برای هر یک از پیامدهای فهرست‌شده — هر کدام 🎯 ِ خودش. فهرست فقط با «و» و فقط وقتی شمارِ تکه‌ها همان «دو/سه» است و هر تکه دست‌کم دو واژه و هم‌شکل با بقیه است
+       (همه عدد دارند یا همه فعلِ آینده) — «علی و رضا قبول میشن، هر دو رو ۷۰ درصد» یک پیامد است و دست نمی‌خورد. */
+    var L0 = own.concat(vg).sort(function (a, b) { return a.si - b.si; }), Lx = [];
+    L0.forEach(function (x) { var bm = /(?:^|[\s،—–-])هر\s*(دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*(?=\d{1,3}\s*(?:٪|%|درصد)|$)/.exec(wpct(String(x.raw || ""))) || /(?:^|[\s،—–-])هر\s*(دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*$/.exec(String(x.claim || ""));
+      if (bm && x.claim && x.p != null) { var n31 = bm[1] === "دو" ? 2 : 3, body = String(x.claim).replace(/\s*[—–\-،,]?\s*هر\s*(?:دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*$/, "").trim(), P = body.split(/\s+و\s+/).map(function (z) { return z.trim(); }).filter(Boolean);
+        var dig = P.every(function (z) { return /\d/.test(dg(z)); }), fut = P.every(function (z) { return FUT28.test(dg(z)); });
+        if (P.length === n31 && P.every(function (z) { return cnt28(z) >= 2; }) && (dig || fut)) { P.forEach(function (z) { Lx.push(Object.assign({}, x, { claim: z, both31: true })); }); return; } }
+      Lx.push(x); });
+    var L = Lx, many = L.length >= 2;
     L.forEach(function (x, i) { did = PR.bookPred(s0, trim31(x.claim, x.raw) || clip(x.raw, 300), at, many ? at + "#" + (i + 1) : "", "page", x.vague ? { p: null, vague: x.vague, raw: x.raw } : { p: x.p, raw: x.raw, notP: x.notP, upd: x.upd }) || did; });
     return did;
   }
@@ -2645,6 +2654,7 @@
     var lead = /^(.{3,90}?)\s+و\s+(?:فکر\s*(?:می[‌\s]?)?کنم\s*)?(?:\d{1,3}|[۰-۹]{1,3}|[آ-ی]+)\s*(?:٪|%|درصد)/.exec(wpct(r0));
     if (lead && !FUT28.test(dg(lead[1])) && /(?:^|\s)(?:داره|دارم|داریم|دارن|هست|است|نیست|بود|ـه|شده|کرد|کردم)(?=$|[\s.!،])/.test(dg(lead[1]))) { var i = norm(x).indexOf(norm(lead[1])); if (i === 0) { var y0 = x.replace(/^[\s\S]*?\s+و\s+/, ""); if (cnt28(y0) >= 2 && FUT28.test(dg(y0))) x = y0; } }
     var y1 = x.replace(/\s*[،,؛]?\s*(?:چون(?:\s*که)?|زیرا|مگر\s*(?:این[‌\s]?که|اینکه)|به\s*شرطی\s*که)(?![آ-ی])[\s\S]*$/, ""); if (y1 !== x && cnt28(y1) >= 2) x = y1;
+    var y2 = x.replace(/\s*[—–\-،,]?\s*هر\s*(?:دو|سه)\s*(?:تا)?(?:ش|شون|شو)?\s*(?:رو|را)?\s*$/, ""); if (y2 !== x && cnt28(y2) >= 2) x = y2;   /* (۴) «… هر دو رو» ِ پایانی اشاره به اطمینان است، نه پیامد */
     x = x.replace(/(?:\s*[،,؛])+\s*(?=[،,؛]|$)/g, "").replace(/\s*[،,؛]\s*[،,؛]\s*/g, "، ").trim();
     return x; }
   PR.trim31 = trim31;

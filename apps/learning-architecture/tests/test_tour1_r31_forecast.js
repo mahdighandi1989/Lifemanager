@@ -141,6 +141,13 @@ const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate
     A = await run(['۸۰ درصد مطمئنم داروخونه فردا بازه.', 'دیروز داروخونهٔ محل رو دیدم.']); if (A[1].fc[0].out) bad.push('look-alike ' + J(A[1].fc));
     return [!bad.length, bad.join(' | ')]; };
 
+  /* ---------- B31·D32 (oB1 p37): «X و Y — هر دو رو ۷۰ درصد مطمئنم» ⇒ دو 🎯؛ بدل: «علی و رضا فردا قبول میشن، هر دو رو …» یک پیامد است (بی «هر دو رو» در متن) ---------- */
+  K.B31_D32 = async () => { const bad = [];
+    let A = await run(['یه پیش‌بینی برای هفته‌ی بعد: بیداری ۶ روز از ۷ و شامِ سبک ۵ شب از ۷ — هر دو رو ۷۰ درصد مطمئنم. این دو تا پیش‌بینی جدا ثبت شد یا یکی؟']);
+    if (!(A[0].fc.length === 2 && A[0].fc.some(f => nz(f.q) === nz('بیداری ۶ روز از ۷') && f.p === 70) && A[0].fc.some(f => nz(f.q) === nz('شامِ سبک ۵ شب از ۷') && f.p === 70))) bad.push('B31·D32 ' + J(A[0].fc));
+    A = await run(['علی و رضا فردا قبول میشن، هر دو رو ۷۰ درصد مطمئنم.']); if (!(A[0].fc.length === 1 && nz(A[0].fc[0].q) === nz('علی و رضا فردا قبول میشن'))) bad.push('look-alike ' + J(A[0].fc));
+    return [!bad.length, bad.join(' | ')]; };
+
   for (const k of Object.keys(K)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(k)) continue; info.n++;
     try { const r = await K[k](); if (r[0]) info.ok++; else errors.push(k + ' ⇒ ' + String(r[1]).slice(0, 1200)); } catch (e) { errors.push(k + ' exception: ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ')); } }
   console.log(JSON.stringify(info));
