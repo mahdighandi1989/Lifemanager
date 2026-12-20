@@ -2195,6 +2195,9 @@
   var CHECK209 = /(?:با|از[\s‌]*راهِ?)[\s‌]*[^.!؟?\n]{1,30}?(?:هم[\s‌]*)?(?:چک|وارسی|امتحان|تست|آزمایش)[\s‌]*(?:ش[\s‌]*)?کردم|(?:چک|وارسی|امتحان|تست)(?:ش)?[\s‌]*(?:هم[\s‌]*)?کردم[^.!؟?\n]{0,30}?(?:درست|جور|درومد|درآمد|دراومد|برقرار|می[‌\s]?خونه)|(?:با|به)[\s‌]*ضرب[^.!؟?\n]{0,20}(?:رسیدم|درومد|درآمد|جور|درست)|وارسی(?:ش)?[\s‌]*کردم|آزمودم|سنجیدم|جای[‌\s]?گذاری\s*کردم|(?:گذاشتم|جاگذاشتم)\s*(?:توی|تو|در)\s*(?:معادله|شرط|صورت)/;
   var CHKFAIL209 = /جور\s*در\s*نمیاد|جور\s*درنمیاد|درست\s*در\s*نمیاد|درست\s*درنمیاد|نمی[‌\s]?خونه|غلط\s*(?:درآمد|دراومد|درومد|بود)|نشد(?![آ-ی])|اشتباه\s*(?:بود|درآمد)/;
   function arithOk209(t) { try { var X = ST.arithChk ? ST.arithChk(String(t || ""), String(t || "")) : []; return X.some(function (c) { return c && c.ok === true; }) && !X.some(function (c) { return c && c.ok === false; }); } catch (e) { return false; } }
+  ST.chkText209 = function (t) { var o = unq209(t); return CHECK209.test(o) && !CHKFAIL209.test(o.replace(CHECK209, " ")); };
+  /* پرسشِ «نتیجه را وارسی کن» (فهرستِ بازنگریِ گفت‌وگو b1، BACK_FIND ِ مسئلهٔ زنده) */
+  ST.chkQ209 = function (q) { return /نتیجه\s*را\s*وارسی\s*کن|جواب\s*را\s*در\s*شرط\s*جای[‌\s]?گذاری/.test(String(q || "")); };
   ST.checked209 = function (rid) {
     var pairs = [];
     try { if (rid && rid.pid) S.all("achat", function (x) { return x && x.coach && x.coach.story && x.coach.story["L:" + rid.pid]; }).forEach(function (se) { pairs.push({ se: se, items: se.coach.story["L:" + rid.pid].items || [], pid: rid.pid }); });

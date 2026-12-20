@@ -1703,7 +1703,11 @@
     /* H2 (دورِ ۷): متنِ همین نوبت — اگر نشانه‌های نوبت متن نیاوردند، همان پیامِ کاربر در زمینهٔ قلاب (نه پیامِ سامانه) */
     var hc0 = o.turn && !T.text && A.ASSIST && A.ASSIST._hookCtx, hm0 = hc0 && !/^\s*\[سامانه/.test(String(hc0.msg || "")) ? String(hc0.msg || "") : "";
     if (hm0) T = Object.assign({}, T, { text: hm0 });
-    var stuckT = !!(T.stuck || o.stuck), tx = norm(T.text || ""), ok = function (x) { return x && !isAsked(x) && qOk(s, x, stuckT); };
+    /* دورِ ۳۱ (stage، C209 — D31-17 dp1 p6–p8، B31·D22 aB4 p8، B24·D15 bp1 p11): پرسشِ «نتیجه را وارسی کن / جواب را در شرط جای‌گذاری کن» پس از وارسیِ خودِ او (همین پیام یا
+       پیش‌تر، a45 ST.checked209) یا حکمِ «وارسی شد» ِ بستنِ گفت‌وگو پرسیده نمی‌شود — پاسخ گرفته است */
+    var chk31 = null, chkDone31 = function () { if (chk31 === null) { chk31 = false; try { var ST31 = A.STORY || {}, bb = (pg.solve && pg.solve.b && pg.solve.b[1]) || {};
+        chk31 = !!((ST31.chkText209 && ST31.chkText209(T.text || "")) || (ST31.checked209 && ST31.checked209({ pid: r.p.id })) || (bb.verdict === "verified" && (bb.chkMsgs || []).length)); } catch (e) { chk31 = false; } } return chk31; };
+    var stuckT = !!(T.stuck || o.stuck), tx = norm(T.text || ""), ok = function (x) { return x && !isAsked(x) && qOk(s, x, stuckT) && !(A.STORY && A.STORY.chkQ209 && A.STORY.chkQ209(x) && chkDone31()); };
     /* (۴) پرسشِ بازِ کارتِ طرح/اجرا */
     var pageQ = "", c0Mark = false, own25none = false;   // دورِ ۲۵ (C25-5، بانکِ R25 #170): مسئلهٔ خودساختهٔ بیدارشده — نردبانِ فهم («کل»، «مجهول چیست؟») پرسشِ صفحه نیست؛ پرسش از حرفِ خودش می‌آید
     /* دورِ ۲۳ (Q3، A23-35/B·D5): فهم را در گفت‌وگو تمام کرد (کل + مجهول + داده/شرط، یا طرح/نتیجه — سنجیدهٔ coach_state، a45) ⇒ پرسش‌های فرمِ فهم پرسشِ نوبت نیستند؛
@@ -6574,6 +6578,9 @@
       if (!onPage && bp !== pid) { var mt0 = toks(msg), pt = toks([r.p.title, r.p.statement, (uOf(so) || {}).u].join(" ")); if (mt0.filter(function (w) { return hit(w, pt); }).length < 2) return ""; }
       var nat = natOf(so, r), ki = A.liveKindInfo(pid), cl = A.liveClosure(pid), L0 = live(so), u0 = uOf(so) || {};
       var Q = phaseQs(r, so, ph);
+      /* دورِ ۳۱ (stage، C209 — B31·D22 aB4 p8): پرسشِ «جواب را در شرط جای‌گذاری کن» پس از وارسیِ خودِ او (حکمِ «وارسی شد» ِ بستن، همین پیام، یا a45 ST.checked209) پاسخ گرفته است */
+      var chkAns31 = function (x) { try { var ST31 = A.STORY || {}; if (!(ST31.chkQ209 && ST31.chkQ209(x))) return false; var bb = (so.b && so.b[1]) || {};
+        return !!((bb.verdict === "verified" && (bb.chkMsgs || []).length) || (ST31.chkText209 && ST31.chkText209(msg)) || (ST31.checked209 && ST31.checked209({ pid: pid }))); } catch (e) { return false; } };
       var tu = (s && (s.lpTutor = s.lpTutor || {})) || {}, k = pid + "|" + ph, mt = String(msg || "").trim();
       if (mt && !/^\[سامانه/.test(mt) && tu.last !== mt) { tu[k] = tu.last == null || tu.ph !== k ? (tu[k] || 0) : (tu[k] || 0) + 1; tu.last = mt; tu.ph = k; }
       /* پرسشِ پیشنهادی: همان که A.liveCoach می‌دهد (هم‌گام با صفحه؛ پرسشِ پاسخ‌گرفته در صفحه نه) */
@@ -6606,7 +6613,7 @@
         Q.length && co.ladderEnd ? (kindTurn ? CTX : "- ") + "نردبانِ پرسش‌های این مرحله تمام شد: اگر نردبان تمام شد: ایدهٔ کلیدی را جدا کن و فقط گامِ بعد را بگو، سپس «کتاب را ببند و خودت دوباره حل کن»." : "",
         refT && refFirst ? CTX + "حدسی که خودش با آزمون رد کرد: «" + clip(refT, 100) + "» — آن را دوباره پیشنهاد نکن؛ «از ردش چه آموخت و کدام فرضِ پنهان شکست؟» " + (TQ ? "برای پس از پرسشِ این نوبت است" : "نامزدِ پرسشی است که مربی برای همین نوبت برمی‌گزیند (یک پرسش)") + "، اگر خودش به آن نرسید." : "",
         /* E3/E8 (دورِ ۴، s11/s25): فهرست کامل و هر پرسش کامل — پرسشِ پیشنهادیِ هشتم یا پرسشِ بلندِ استقرا دیگر بریده نمی‌شود */
-        Q.length > 1 ? "- پرسش‌های همین مرحله (برای همین نوعِ مسئله): " + Q.map(function (x) { return "«" + x + "»"; }).join(" · ") : "",
+        Q.length > 1 ? "- پرسش‌های همین مرحله (برای همین نوعِ مسئله): " + Q.map(function (x) { return "«" + x + "»" + (chkAns31(x) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : ""); }).join(" · ") : "",
         pv ? "- حکمتِ ضرب‌المثل‌ها برای همین مرحله (فقط اگر به کار آمد، همراهِ پرسشی که پشتیبانی می‌کند؛ قاعدهٔ قطعی نیست): «" + pv.t + "» ⇐ «" + pv.q + "»" : "",
         /* E3 (دورِ ۴، s30/s33/s35): «همهٔ داده‌ها؟» پس از وجودِ طرح یا وقتی کاربر گیر کرده — نه در آغازِ طرح‌ریزی که هر داده‌ای هنوز «به‌کارنرفته» است */
         un.length && (ph === "c" || ph === "b" || (ph === "p" && stuckNow)) ? CTX + "داده‌هایی که هنوز در کارِ حل نیامده‌اند (نام بردنش در گفت‌وگو به کار بردن نیست): " + un.map(function (d) { return "«" + clip(d.t, 50) + "»"; }).join("، ") + " — «همهٔ داده‌ها را به کار بردی؟» و پس از آن «از … استفاده کردی؟» (با نامِ یکی) نامزدِ پرسشِ نوبت‌اند وقتی گیر است، نه پرسشی کنارِ پرسشِ این نوبت." : "",

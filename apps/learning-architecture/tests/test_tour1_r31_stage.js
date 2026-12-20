@@ -4,7 +4,7 @@
 //  runners  بازپخشِ صفحه‌ایِ خودِ اجراهای دورِ ۳۱ از fixtureهای یخ‌زدهٔ tests/fixtures/r31_tour (C206): B s15 p6 (B31·D4)، B s20 p5 (B31·D6)، B s13 p7 (B31·D11)، D aD1 p4–p5 (D31-19)
 //           و شبیه‌های نگه‌داشته: A s10 (C183: «مقصد: حل شد ✓»)، B aB2f (PASS).
 //  units    شبیه‌های C136 روی همان تابع‌های صفحه (APP.STORY) از جمله‌های خودِ دونده‌ها.
-//  هیچ انتظاری به تاریخِ تقویم بسته نیست (ساعت از fixture). LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE31). ONLY=B_s15,B_s20,B_s13,D_aD1,A_s10,B_aB2f,units
+//  هیچ انتظاری به تاریخِ تقویم بسته نیست (ساعت از fixture). LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE31). ONLY=B_s15,B_s20,B_s13,D_aD1,D_dp1,B_bp1,B_aB4,A_s10,B_aB2f,units
 const { chromium } = require('./lla_boot.js');
 const { replayRun } = require('./tour1_r31_fullreplay.js');
 
@@ -62,6 +62,25 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
       pg.solve.b[1] = JSON.parse(keep); APP.S.put(pg); return { before, after }; });
     chk(B26 && B26.before.st === 'حل شد' && B26.before.dest === 'حل شد ✓', 'look-alike B26·D31: a solved problem with its verdict standing keeps «حل شد» / «حل شد ✓» :: ' + J(B26));
     chk(B26 && /حکمِ وارسی پس از اصلاحِ خودت کنار رفت/.test(B26.after.st) && !/✓/.test(B26.after.dest) && B26.after.ev.some(l => /دوباره وارسی شود/.test(l)), 'B26·D31 (unit on real records): «حل شد» whose verdict her correction superseded is marked in 📜 and 🧭 :: ' + J(B26 && B26.after));
+  });
+  // ===== «نتیجه را وارسی کن» پس از وارسیِ خودِ او پرسیده نمی‌شود — D31-17 (D dp1 p6–p8)، B24·D15 (B bp1 p11)، B31·D22 (B aB4 p8) =====
+  const ANS = '[در گفت‌وگو پاسخ گرفته — دوباره نپرس]';
+  const listLine = (u, re) => String(u || '').split('# نوبتِ تازه')[0].split('\n').filter(l => re.test(l))[0] || '';
+  await rp('D_dp1', { rich: false }, async (R) => {
+    const P = callFor(R, /دوست داشتم که خودم فهمیدم مثلث نصفِ مستطیله/), Lb = listLine(P, /پرسش‌های «بازنگری»/);
+    chk(Lb && new RegExp('b1\\) می‌توانی نتیجه را وارسی کنی[^\\n]*?' + ANS.replace(/[[\]]/g, '\\$&')).test(Lb), 'D31-17 (dp1 p7, after her two checks «۴ در ۲ …» / «۱۰ در ۷ …»): b1 «می‌توانی نتیجه را وارسی کنی» is answered, not proposed again :: ' + Lb.slice(0, 300));
+  });
+  await rp('B_bp1', { rich: false }, async (R) => {
+    const P = callFor(R, /x²−9 = \(x−3\)\(x\+3\)\. درسته؟/), Lb = listLine(P, /پرسش‌های «بازنگری»/);
+    chk(Lb && Lb.indexOf('b1) می‌توانی نتیجه را وارسی کنی') >= 0 && Lb.split('b2)')[0].indexOf(ANS) >= 0, 'B24·D15 (bp1 p11 «… درسته؟ با ضرب پرانتز هم چک کردم»): her own check in the same message answers b1 :: ' + Lb.slice(0, 300));
+    const P10 = callFor(R, /اینکه خودم الگو رو پیدا کردم خیلی حال داد/), L10 = listLine(P10, /پرسش‌های «بازنگری»/);
+    chk(L10.split('b2)')[0].indexOf(ANS) >= 0, 'look-alike bp1 p10: the earlier answered b1 stays answered :: ' + L10.slice(0, 200));
+  });
+  await rp('B_aB4', { rich: false }, async (R) => {
+    const P = callFor(R, /درسم این بود: وقتی حدس زدم و زیاد شد/), Lb = listLine(P, /پرسش‌های همین مرحله \(برای همین نوعِ مسئله\)/);
+    chk(Lb && Lb.split('b2)')[0].indexOf(ANS) >= 0, 'B31·D22 (aB4 p8): «جواب را در شرط جای‌گذاری کن» after her «وارسی کردم: ۲۳ + ۱۲ = ۳۵ سر …» is answered :: ' + Lb.slice(0, 300));
+    const V = await R.page.evaluate(() => (APP.liveAll() || []).map(r => { const b = ((APP.S.get('eprog_' + r.p.id) || {}).solve || {}).b; return b && b[1] ? b[1].verdict + '|' + b[1].chkBy : ''; }));
+    chk(V.some(v => /^verified\|page31$/.test(v)), 'B31·D22: the closing verdict is «وارسی شد — با پیام‌های خودت» from her own numeric check message (not «شاید») :: ' + J(V));
   });
   // ===== شبیه‌های نگه‌داشته (C209) =====
   await rp('A_s10', {}, async (R) => {

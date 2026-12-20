@@ -1530,7 +1530,9 @@
     if (swPh && qsFollow) ph = swPh;
     var qs = qsFollow && swPh ? [] : (o.qs || []).filter(Boolean); if (!qs.length) qs = phaseQs(ph, cls, o.pid);
     /* دورِ ۶ (G1، s01 روزِ ۲۰): «گفته‌شده» ِ الگو (statedParts) فقط مرحله را جلو می‌برد؛ هرگز پرسشی را «[پاسخ گرفته]» نمی‌کند — فقط دفترِ سنجیده/صفحه */
-    var asked = s ? askedInChat(s) : [], ans = qs.filter(function (q) { return answeredQ(s, q, asked) || (!o.live && storyAns24(s, q, mt)); }), open = qs.filter(function (q) { return ans.indexOf(q) < 0; });
+    /* دورِ ۳۱ (stage، C209 — D31-17 dp1 p6–p8، B24·D15 bp1 p11 «… درسته؟ با ضرب پرانتز هم چک کردم»): «نتیجه را وارسی کن» پس از وارسیِ خودِ او (همین پیام یا پیش‌تر) پاسخ گرفته است */
+    var chk31 = null, chkDone31 = function () { if (chk31 === null) { chk31 = false; try { var ST31 = A.STORY || {}; chk31 = !!((ST31.chkText209 && ST31.chkText209(mt)) || (ST31.checked209 && ST31.checked209(o.pid ? { pid: o.pid } : { sess: s && s.id }))); } catch (e) { chk31 = false; } } return chk31; };
+    var asked = s ? askedInChat(s) : [], ans = qs.filter(function (q) { return answeredQ(s, q, asked) || (!o.live && storyAns24(s, q, mt)) || (A.STORY && A.STORY.chkQ209 && A.STORY.chkQ209(q) && chkDone31()); }), open = qs.filter(function (q) { return ans.indexOf(q) < 0; });
     /* D2: پیشنهاد به ترتیبِ کلی ⇐ خاص بر پایهٔ پلهٔ کاربر در همین مرحله (چند پرسشِ آن پاسخ گرفته) — نخستین پرسشِ پاسخ‌نگرفته؛ نه با شمارِ پیام.
        E3 (دورِ ۴، s08): در طرح، رو به جلو گیر کرده ⇒ «از خواسته به عقب» نخست (اگر هنوز پاسخ نگرفته) */
     var back = ph === "p" && o.stuck ? open.filter(function (q) { return /به\s*عقب/.test(q); })[0] : "";
@@ -2075,8 +2077,13 @@
        گزارش می‌کند، دفترِ سنجیده (WHOLE_OK) تکرارش را در نوبتِ بعد می‌گیرد؛ کارتِ صفحه تا «ثبتِ کل» می‌ماند */
     var WQ = A.liveWholeQ, w0 = nq.ph === "u" && WQ && nq.coach && nq.coach.pageQ === WQ && nq.list.indexOf(WQ) < 0;
     if (C && w0) C.qmap.u0 = WQ;
-    return (w0 ? ["u0) «" + WQ + "»" + (ledgerAns(s, WQ, pk) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : "")] : []).concat(nq.list.map(function (x, k) { var id = pre + (k + 1); if (C) C.qmap[id] = x; return id + ") «" + x + "»" + (ledgerAns(s, x, pk) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : ""); })).join(" · ");
+    return (w0 ? ["u0) «" + WQ + "»" + (ledgerAns(s, WQ, pk) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : "")] : []).concat(nq.list.map(function (x, k) { var id = pre + (k + 1); if (C) C.qmap[id] = x; return id + ") «" + x + "»" + (ledgerAns(s, x, pk) || chkAns31(s, x, nq) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : ""); })).join(" · ");
   }
+  /* دورِ ۳۱ (stage، C209 — B31·D22 aB4 p8: «جواب را در شرط جای‌گذاری کن» پس از «وارسی کردم: ۲۳ + ۱۲ = ۳۵ سر …» که بستنِ گفت‌وگو وارسی‌اش شمرد): پرسشِ وارسیِ نتیجه پس از وارسیِ
+     خودِ او پاسخ گرفته است — همان داوریِ a45 ST.checked209 / حکمِ «وارسی شد» ِ بستن، و همان که a38 coachCore برای پرسشِ نوبت به کار می‌برد */
+  function chkAns31(s, x, nq) { try { var ST31 = A.STORY || {}; if (!(ST31.chkQ209 && ST31.chkQ209(x))) return false; var pid = nq && nq.coach && nq.coach.pid; if (!pid) return false;
+    var pg = S.get("eprog_" + pid), bb = (pg && pg.solve && pg.solve.b && pg.solve.b[1]) || {}; if (bb.verdict === "verified" && (bb.chkMsgs || []).length) return true;
+    var um = lastUserMsg(s); return !!((um && ST31.chkText209 && ST31.chkText209(um.text)) || (ST31.checked209 && ST31.checked209({ pid: pid }))); } catch (e) { return false; } }
   function liveExtra(pid, block, dataOk, fresh, tq) { var ph = A.livePhase ? A.livePhase(pid) : ""; return [ph !== "u" && dataOk !== false && !UNUSED_HEAD.test(block) ? unusedLine(pid) : "", /با آزمون رد کرد/.test(block) ? "" : refutedLine(pid, fresh, tq)].filter(Boolean).join("\n"); }
   /* پرسشِ هم‌گام، با کنار گذاشتنِ پرسشِ پاسخ‌گرفته در گفت‌وگو (نه فقط در صفحه) */
   /* B3 (تورِ پولیا دورِ ۳، s02): گیر (گیر کردم/نمی‌دونم/جور نمی‌شه) و دادهٔ به‌کارنرفته ⇒ پرسشِ کلیِ «همهٔ داده‌ها را به کار بردی؟ کلِ شرط را؟» پیش از
@@ -3505,6 +3512,13 @@
     if (any && !msgs && !rep) { var need30 = Math.min(2, tk.length), own30 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))); })
         .map(function (m) { var u = tokN(m.text); return { m: m, n: tk.filter(function (w) { return u.indexOf(w) >= 0; }).length }; }).filter(function (x) { return need30 >= 2 && x.n >= need30; }).sort(function (x, y) { return y.n - x.n; });
       if (own30.length) { b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "page30"; b.chkMsgs = [clip(own30[0].m.text, 160)]; return; } }
+    /* دورِ ۳۱ (stage، C209 — B31·D22 aB4 p5/p8 «وارسی کردم: ۲۳ + ۱۲ = ۳۵ سر. پاها: ۲۳×۲ = ۴۶ و ۱۲×۴ = ۴۸، روی هم ۹۴. درسته!»): وارسیِ عددی واژهٔ معنادارِ کافی برای هم‌پوشانیِ C186
+       ندارد، پس «شاید» ماند و صفحهٔ مسئله دوباره «جواب را در شرط جای‌گذاری کن» پرسید. حالا اگر گزارشِ وارسیِ مدل عیناً در پیامی از خودِ او (پس از صورت) هست و آن پیام وارسیِ
+       گزارش‌شدهٔ خودش است یا حسابی که صفحه ✓ می‌خواند (a45 ST.chkText209 / ST.arithChk) ⇒ «وارسی شد — با پیام‌های خودت». هم‌شکلِ منفی: نقلی که در پیامِ او نیست، یا پیامی
+       که وارسی نیست ⇒ همان «شاید». */
+    if (any && String(a.check || "").trim().length >= 6) { var ST31 = A.STORY || {}, own31 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))) && quoteIn(String(a.check), m.text); })
+        .filter(function (m) { var ok31 = false; try { ok31 = !!(ST31.chkText209 && ST31.chkText209(m.text)); if (!ok31 && ST31.arithChk) { var X = ST31.arithChk(String(m.text), String(m.text)); ok31 = X.some(function (c) { return c && c.ok === true; }) && !X.some(function (c) { return c && c.ok === false; }); } } catch (e) { } return ok31; });
+      if (own31.length) { b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "page31"; b.chkMsgs = [clip(own31[0].text, 160)]; return; } }
     if (any) { b.verdict = "maybe"; b.chkBy = "overlap"; b.chkRes = "نتیجه سالم ماند — به گزارشِ گفت‌وگو؛ از پیام‌های خودت هنوز سنجیده نشد"; }
     else { b.verdict = "unverified"; b.chkBy = "none"; }
   }
@@ -3512,7 +3526,7 @@
   /* coach_state.check که پس از chat_solved ِ همین نوبت (یا دیرتر) می‌رسد: حکمِ مسئلهٔ بسته‌شدهٔ همین سشن به‌روز می‌شود */
   function chkLate(s, ok) {
     var mine = chatClosed().filter(function (x) { return (x.L.chat || {}).sess === s.id; }).pop(); if (!mine || !ok.length) return;
-    var b = mine.b; if (b.verdict === "verified" && b.chkBy !== "page30") return;   // دورِ ۳۰ (C186): پیامِ وارسی‌ای که صفحه خودش یافت جای نقلِ دقیقِ دیرآمدهٔ مدل را نمی‌گیرد
+    var b = mine.b; if (b.verdict === "verified" && b.chkBy !== "page30" && b.chkBy !== "page31") return;   // دورِ ۳۰ (C186): پیامِ وارسی‌ای که صفحه خودش یافت جای نقلِ دقیقِ دیرآمدهٔ مدل را نمی‌گیرد
     var W = chkWindow(s, mine.r.p.statement, mine.r), ok2 = ok.filter(function (m) { return W.indexOf(m) >= 0; }); if (!ok2.length) return;
     b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "msgs"; b.chkMsgs = ok2.map(function (m) { return clip(m.text, 160); }); S.put(mine.pg);
   }
