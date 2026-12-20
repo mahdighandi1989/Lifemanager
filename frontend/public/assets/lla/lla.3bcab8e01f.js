@@ -63948,9 +63948,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      نتیجه به بعد (همان مسئله)، وارسیِ خودش را گزارش می‌کند («با ضرب هم چک کردم»، «وارسی کردم … درست درمیاد»، «آزمودم») بی گزارشِ شکست، یا حسابی است که صفحه ✓ می‌خواند
      («۴ تا گوسفند ۱۶ تا پا … ۱۶ و ۱۲ میشه ۲۸! … درسته!»). بی هیچ‌کدام ⇒ null: نتیجه هست ولی هنوز وارسی نشده. بی عدد و آستانه. */
   var CHECK209 = /(?:با|از[\s‌]*راهِ?)[\s‌]*[^.!؟?\n]{1,30}?(?:هم[\s‌]*)?(?:چک|وارسی|امتحان|تست|آزمایش)[\s‌]*(?:ش[\s‌]*)?کردم|(?:چک|وارسی|امتحان|تست)(?:ش)?[\s‌]*(?:هم[\s‌]*)?کردم[^.!؟?\n]{0,30}?(?:درست|جور|درومد|درآمد|دراومد|برقرار|می[‌\s]?خونه)|(?:با|به)[\s‌]*ضرب[^.!؟?\n]{0,20}(?:رسیدم|درومد|درآمد|جور|درست)|وارسی(?:ش)?[\s‌]*کردم|آزمودم|سنجیدم|جای[‌\s]?گذاری\s*کردم|(?:گذاشتم|جاگذاشتم)\s*(?:توی|تو|در)\s*(?:معادله|شرط|صورت)|(?:^|[.!؟?\n]\s*)(?:وارسی|چک|امتحان|آزمون)\s*[:：]|(?:ثابت|اثبات)(?:ش)?\s*(?:هم\s*)?کردم|(?:معلم|استاد|مربی|دبیر)(?:م|مون|ش|مان)?\s*(?:هم\s*)?(?:گفت|تأیید\s*کرد|تایید\s*کرد)\s*(?:که\s*)?درست/;   // دورِ ۳۱: برهانِ خودش، یا تأییدِ معلم، وارسیِ نتیجهٔ اثباتی است (A aA2 p1 «با استقرا ثابت کردم … معلم گفت درسته»)
+  /* وارسیِ گزارش‌شده با فعلِ دیگر (C136 از جمله‌های دونده‌ها: A aA3 p12 «شرط به شرط نگاه کردم: … همه درست درآمد»، A aA4 p15 «واحدها را نگاه کردم …»، p11 «… پس ۳ قواره درست است»،
+     p21 «… درست همان که پیش‌بینی کرده بودم»): نگاه/حسابِ دوباره با نتیجه‌گیریِ مثبت، سنجشِ ابعاد/واحد، یا واقعیتی که همان پیش‌بینی را داد */
+  var CHECK209B = /(?:شرط\s*به\s*شرط|یکی[‌\s]?یکی|دوباره)\s*(?:نگاه|حساب|امتحان|بررسی)\s*کردم|(?:نگاه|حساب|بررسی)\s*کردم[^.!؟?\n]{0,80}?(?:درست|جور|برقرار|می[‌\s]?خونه|می[‌\s]?خواند)\s*(?:درآمد|درومد|دراومد|است|ه|بود|شد)?|(?:واحد|بعد|ابعاد)(?:ها)?\s*(?:را|رو)?\s*(?:هم\s*)?(?:نگاه|چک|وارسی|بررسی)\s*کردم|(?:درست|دقیقاً|عیناً)\s*(?:همان|همون)\s*(?:که|چیزی\s*که)\s*پیش[‌\s]?بینی|پیش[‌\s]?بینی(?:‌ام|ام|م)?\s*(?:هم\s*)?درست\s*(?:بود|درآمد|درومد|دراومد)/;
   var CHKFAIL209 = /جور\s*در\s*نمیاد|جور\s*درنمیاد|درست\s*در\s*نمیاد|درست\s*درنمیاد|نمی[‌\s]?خونه|غلط\s*(?:درآمد|دراومد|درومد|بود)|نشد(?![آ-ی])|اشتباه\s*(?:بود|درآمد)/;
   function arithOk209(t) { try { var X = ST.arithChk ? ST.arithChk(String(t || ""), String(t || "")) : []; return X.some(function (c) { return c && c.ok === true; }) && !X.some(function (c) { return c && c.ok === false; }); } catch (e) { return false; } }
-  ST.chkText209 = function (t) { var o = unq209(t); return CHECK209.test(o) && !CHKFAIL209.test(o.replace(CHECK209, " ")); };
+  ST.chkText209 = function (t) { var o = unq209(t); return (CHECK209.test(o) && !CHKFAIL209.test(o.replace(CHECK209, " "))) || (CHECK209B.test(o) && !CHKFAIL209.test(o.replace(CHECK209B, " "))); };
   /* پرسشِ «نتیجه را وارسی کن» (فهرستِ بازنگریِ گفت‌وگو b1، BACK_FIND ِ مسئلهٔ زنده) */
   ST.chkQ209 = function (q) { return /نتیجه\s*را\s*وارسی\s*کن|جواب\s*را\s*در\s*شرط\s*جای[‌\s]?گذاری/.test(String(q || "")); };
   ST.checked209 = function (rid) {
@@ -63958,13 +63961,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     try { if (rid && rid.pid) S.all("achat", function (x) { return x && x.coach && x.coach.story && x.coach.story["L:" + rid.pid]; }).forEach(function (se) { pairs.push({ se: se, items: se.coach.story["L:" + rid.pid].items || [], pid: rid.pid }); });
       else if (rid && rid.sess) { var se = S.get(rid.sess), C = (se && se.coach) || {}; if (se) pairs.push({ se: se, items: storyOf(se, String(C.pk || "c:0")).items, pk: String(C.pk || "c:0") }); } } catch (e) { return null; }
     var hit = null;
-    pairs.forEach(function (P) { var R = (P.items || []).filter(function (x) { return x && x.k === "res" && x.fin !== false && !x.mv27; }).pop(); if (!R || hit) return;
-      if (arithOk209(R.t)) { hit = { by: "page", quote: clip(R.t, 160) }; return; }
-      var M = ((P.se && P.se.msgs) || []).filter(function (m) { return isUser(m) && String(m.at || "") >= String(R.at || "").slice(0, 19) || (isUser(m) && m.id === R.mid); });
+    /* وارسی پس از نخستین نتیجهٔ کلِ همین مسئله (A aA3: وارسیِ p12 پیش از بازگوییِ «پس برنامه همان است که چیدم» در p19) — نتیجه‌ای که بعد با اصلاحِ داده کهنه شد را cs26 ِ a44 جدا می‌گوید */
+    pairs.forEach(function (P) { var RR = (P.items || []).filter(function (x) { return x && x.k === "res" && x.fin !== false && !x.mv27; }), R = RR[0]; if (!R || hit) return;
+      if (RR.some(function (x) { return arithOk209(x.t); })) { hit = { by: "page", quote: clip(R.t, 160) }; return; }
+      /* هر پیامِ خودش در همین مسئله (pk ِ گفت‌وگو / مالکِ مسئلهٔ زنده) — وارسی گاهی پیش از جملهٔ نتیجه می‌آید (A aA3: «شرط به شرط نگاه کردم … همه درست درآمد» پیش از «پس برنامه همان است») */
+      var M = ((P.se && P.se.msgs) || []).filter(function (m) { return isUser(m); });
       M.forEach(function (m) { if (hit) return; var t = String(m.text || ""), o = unq209(t);
         if (P.pk && ST.pkAt && (P.se.coach || {}).pkLog && (P.se.coach.pkLog || []).length && ST.pkAt(P.se, m.at) !== P.pk) return;
         if (P.pid && ST.owns && !ST.owns(P.se, P.pid, m.at)) return;
-        if ((CHECK209.test(o) && !CHKFAIL209.test(o.replace(CHECK209, " "))) || (m.id !== R.mid && arithOk209(t))) hit = { by: "her", quote: clip(t, 160) }; }); });
+        if (ST.chkText209(t) || (m.id !== R.mid && String(m.at || "") >= String(R.at || "").slice(0, 19) && arithOk209(t))) hit = { by: "her", quote: clip(t, 160) }; });
+      /* گزارشِ مدل که پرسشِ وارسیِ همین مرحله («نتیجه را وارسی کن …») با پیامی از او پس از نتیجه پاسخ گرفت (دفترِ سنجیدهٔ ansLog: فقط پیامِ واقعیِ او) — مدل گزارش می‌دهد، صفحه پیام را می‌سنجد */
+      if (!hit) { var key0 = P.pid ? "l:" + P.pid : P.pk; ((P.se.coach || {}).ansLog || []).forEach(function (e) { if (hit || !e || !ST.chkQ209(e.q) || String(e.at || "") < String(R.at || "").slice(0, 19) || (key0 && e.pk && e.pk !== key0 && !(P.pid && e.pk === P.pk))) return; hit = { by: "her", quote: "پاسخِ تو به «" + clip(e.q, 60) + "»" }; }); } });
     return hit;
   };
   /* دورِ ۳۱ (stage، C209 — B31·D6): آخرین نتیجهٔ گزارش‌شدهٔ همین مسئله (برای سطرِ «ناتمام — اکتشافی» ِ 🧭) */
