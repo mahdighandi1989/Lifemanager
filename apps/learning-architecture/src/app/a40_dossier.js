@@ -147,7 +147,10 @@
           return isRes ? { at: c.at, old: hv(String(c.old == null ? "" : c.old)) || "—", new: String(c["new"] || "").trim() ? hv(String(c["new"])) : "سرانجام کنار رفت — دوباره آزموده شود", why: c.note || "" } : { at: c.at, old: val(c.old), new: val(c["new"]), why: c.note || "" }; }),
         mind: g.res ? [{ row: "حدس/کالیبراسیون", sign: g.res === "confirmed" ? "+" : "−" }] : [] }); });
     /* دورِ ۲۷ (story R5، C53؛ A27-12 s05 «دو 🎯 ِ تازه در پروندهٔ مسئله نیست»): پیش‌بینی‌های گفت‌وگو در پروندهٔ مسئلهٔ خودشان — مسئلهٔ ثبت‌شده با پیش‌بینی (x.prob)، وگرنه مالکِ لحظهٔ پیام */
-    if (pid) (((se.coach || {}).preds) || []).forEach(function (x) { if (!x || !x.text) return; var f = predFc27(x); if (f && f.prc) return; if (!(x.prob ? x.prob.pid === pid : own23(x.at || ""))) return; add(predEv27(se, x)); });
+    /* دورِ ۳۱ (forecast، B29·D2 aB3/oB1/nB2/dB2): پیش‌بینی‌ای که پیش از ثبتِ مسئله زیرِ مسئلهٔ گفت‌وگو (x.prob.pk) نشست، پس از ثبت در 📜 ِ همان مسئلهٔ زنده است — همان پیوندِ
+       «مسئلهٔ گفت‌وگو ⇐ زنده» ِ a45 (STORY.lived26)؛ پیش‌تر فقط در پروندهٔ گفت‌وگو می‌ماند */
+    var lv31 = function (pk) { try { return A.STORY && A.STORY.lived26 ? A.STORY.lived26(se, pk) : ""; } catch (e) { return ""; } };
+    if (pid) (((se.coach || {}).preds) || []).forEach(function (x) { if (!x || !x.text) return; var f = predFc27(x); if (f && f.prc) return; if (!(x.prob ? (x.prob.pid === pid || (x.prob.pk && lv31(x.prob.pk) === pid)) : own23(x.at || ""))) return; add(predEv27(se, x)); });
     (se.copyAsk || []).forEach(function (q) { if (pid && q.pid !== pid) return; if (q.state === "open") add({ k: "copyask", at: q.at, title: "پرسشِ صفحه: «این‌جا هم عوض شود؟»", lines: [q.label + ": " + askFa24(q.old, q.new)], out: "هنوز جواب نداده‌ای — همان «" + q.old + "» مانده" }); });
     (se.evlog || []).forEach(function (e) { if (pid && e.pid && e.pid !== pid) return; if (pid && !e.pid && A.STORY && A.STORY.owns && !own23(e.at || "", e)) return;   /* دورِ ۲۵ (P5، A25-16): خودِ رویداد هم — تکهٔ پیامِ مرزی که مالِ مسئلهٔ پیشین است (e.not25) */ add(Object.assign({}, e, { k: e.k || "act" })); });
   }
@@ -308,7 +311,10 @@
       add({ k: "verdict", at: (sup && sup.at) || b.at, title: "حکمِ وارسی", lines: vl.concat((b.chkMsgs || []).map(function (t) { return "پیامِ وارسی: «" + t + "»"; })),
         hist: (b.verdictHist || []).map(function (x) { return { at: x.at, old: verdFa(x.verdict), new: verdFa(b.verdict), why: "اصلاح شد ⇐ " + (x.why || "") }; }).concat(b.chkSup && !b.superseded ? [{ at: b.chkSup.at, old: verdFa(b.chkSup.verdictPrev), new: verdFa(b.verdict), why: b.chkSup.note || "" }] : []), out: sup ? "حکمِ پیشین کنار رفت" : "" });
     }
-    if (L.state === "solved" || L.state === "abandoned") add({ k: "state", at: L.stateAt, title: L.state === "solved" ? "حل شد" : "آگاهانه کنار گذاشته شد", lines: [] });
+    /* دورِ ۳۱ (stage، C209 — B26·D31 oB1 p27: «حل شد» ِ بیداری پس از اصلاحِ «۵ روز از ۷» ⇐ ۴ بی‌نشان ماند، با آنکه حکمِ وارسی درست کنار رفت): «حل شد» فقط پس از نتیجهٔ
+       وارسی‌شده — حکمی که اصلاحِ خودش کنار زد و هنوز وارسیِ تازه نگرفته، کنارِ همان «حل شد» گفته می‌شود (بی بازکردنِ خودکار؛ بستن کارِ خودِ اوست) */
+    var sup31 = L.state === "solved" && b && b.chkSup && b.verdict !== "verified" && b.verdict !== "proved" ? b.chkSup : null;
+    if (L.state === "solved" || L.state === "abandoned") add({ k: "state", at: L.stateAt, title: L.state === "solved" ? "حل شد" : "آگاهانه کنار گذاشته شد", lines: sup31 ? ["حکمِ وارسی پس از اصلاحِ خودت کنار رفت — نتیجه با مقدارِ درست دوباره وارسی شود"] : [], out: sup31 ? "وارسی‌نشده پس از اصلاح" : "" });
     /* دورِ ۲۱ (R3d): «حل شد»ی که داده‌اش عوض شد کنار رفت و اجرا دوباره باز شد — همان رکورد، با دلیل */
     (L.stateHist || []).forEach(function (x) { if (x.state !== "solved") return; add({ k: "state", at: x.was || x.at, title: "حل شد", lines: [], out: "کنار رفت: " + (x.why || "") + " — اجرا دوباره باز شد", withdrawn: true }); });
     /* دورِ ۲۱ (R4، B·D5 s12/s18، bank #95): مسئله‌ای که در گفت‌وگو بسته شد کارِ گفت‌وگویش را نگه می‌دارد — پیام‌های کارِ خودش تا بستن (هر کدام با منبعِ خودش) */
@@ -359,7 +365,7 @@
     var last = ev.reduce(function (m, e) { return e.at && e.at > m ? e.at : m; }, String(r.updated || ""));
     /* دورِ ۲۰ (RO6، B·D7): یک منبعِ وضع — مرحله‌ها از همان A.livePhase که خطِ «وضع» می‌خواند (مرحلهٔ جاری «در جریان» است، نه «هنوز نرسیده») */
     var ORD = ["u", "p", "c", "b"], pi = ph === "done" ? 4 : Math.max(0, ORD.indexOf(ph));
-    var state = L.state === "solved" ? (rev26(pid) ? "در بازنگری — هنوز بسته نشده («✅ حل شد» زده شد؛ بازنگری ثبت نشده)" : "حل شد") : L.state === "abandoned" ? "آگاهانه کنار گذاشته" : L.incub && L.incub.at && !L.incub.back ? "مکث — کنار گذاشته تا فردا" : r.dormant && r.dormant > A.today() && !r.woke ? "خفته تا " + A.fdate(r.dormant) : ph === "done" ? "تمام شد" : "در جریان — " + (PH_FA[ph] || "");
+    var state = L.state === "solved" ? (rev26(pid) ? "در بازنگری — هنوز بسته نشده («✅ حل شد» زده شد؛ بازنگری ثبت نشده)" : sup31 ? "حل شد — ولی حکمِ وارسی پس از اصلاحِ خودت کنار رفت؛ با مقدارِ درست دوباره وارسی شود" : "حل شد") : L.state === "abandoned" ? "آگاهانه کنار گذاشته" : L.incub && L.incub.at && !L.incub.back ? "مکث — کنار گذاشته تا فردا" : r.dormant && r.dormant > A.today() && !r.woke ? "خفته تا " + A.fdate(r.dormant) : ph === "done" ? "تمام شد" : "در جریان — " + (PH_FA[ph] || "");
     return { pid: pid, title: r.p.title, statement: r.p.statement, phase: ph, state: state, last: last, stages: ORD.map(function (k, j) { return { k: k, fa: PH_FA[k], reached: j <= pi || (L.state === "solved"), now: j === pi && ph !== "done" && L.state !== "solved" }; }),
       sessions: sessionsOf(pid, r).map(function (x) { return { id: x.id, title: x.title || clip(((x.msgs || [])[0] || {}).text, 50) || "گفت‌وگو", last: x.updated || "" }; }), events: ev };
   };
@@ -449,7 +455,10 @@
     if (b && b.done) add({ k: "back", at: b.at, title: "بازنگری", lines: [b.glance ? "در یک نگاه: " + b.glance : "", b.use ? "درس: " + b.use : "", b.chkHow ? "وارسی: " + b.chkHow : ""].filter(Boolean), from: b.from === "chat" ? "از گفت‌وگو" : "" });
     (L.retracts || []).forEach(function (x) { add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [chFa24(x.frag, x.fix)].concat(x.corr ? ["با پیامِ: «" + x.corr + "»"] : []).concat((x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (c.old || c.new ? ": " + chFa24(clip(typeof c.old === "string" ? c.old : "", 80), clip(typeof c.new === "string" ? c.new : "", 80)) : ""); })) : ["چیزی از آن پیام ثبت نشده بود"]),
       src: x.sess ? msgRef(x.sess, x.mid) : null, out: x.by === "user" ? "با ✏️ ِ خودت" : "از گفت‌وگو" }); });
-    if (L.state === "solved" || L.state === "abandoned") add({ k: "state", at: L.stateAt, title: L.state === "solved" ? "حل شد" : "آگاهانه کنار گذاشته شد", lines: [] });
+    /* دورِ ۳۱ (stage، C209 — B26·D31 oB1 p27: «حل شد» ِ بیداری پس از اصلاحِ «۵ روز از ۷» ⇐ ۴ بی‌نشان ماند، با آنکه حکمِ وارسی درست کنار رفت): «حل شد» فقط پس از نتیجهٔ
+       وارسی‌شده — حکمی که اصلاحِ خودش کنار زد و هنوز وارسیِ تازه نگرفته، کنارِ همان «حل شد» گفته می‌شود (بی بازکردنِ خودکار؛ بستن کارِ خودِ اوست) */
+    var sup31 = L.state === "solved" && b && b.chkSup && b.verdict !== "verified" && b.verdict !== "proved" ? b.chkSup : null;
+    if (L.state === "solved" || L.state === "abandoned") add({ k: "state", at: L.stateAt, title: L.state === "solved" ? "حل شد" : "آگاهانه کنار گذاشته شد", lines: sup31 ? ["حکمِ وارسی پس از اصلاحِ خودت کنار رفت — نتیجه با مقدارِ درست دوباره وارسی شود"] : [], out: sup31 ? "وارسی‌نشده پس از اصلاح" : "" });
     if (L.incub && L.incub.at) add({ k: "incub", at: L.incub.at, title: "کنار گذاشته تا فردا (مکث)", lines: [L.incub.back ? "بازگشت: " + L.incub.back : "هنوز برنگشته‌ای"] });
     /* رویدادهای کارنامهٔ ذهن (a29) که به همین مسئله مربوط‌اند — پس‌گرفته‌ها فعال شمرده نمی‌شوند */
     try { var M0 = A.MIND && A.MIND.model ? A.MIND.model() : null, tt = r.p.title;
@@ -458,7 +467,7 @@
     ev.sort(function (a, b2) { var x = String(a.at || "9999"), y = String(b2.at || "9999"); return x < y ? -1 : x > y ? 1 : a.i - b2.i; });
     var last = ev.reduce(function (m, e) { return e.at && e.at > m ? e.at : m; }, String(r.updated || ""));
     var stDone = ph === "done", reach = { u: !!(u1 && u1.done), p: !!(L.plan && L.plan.at), c: L.steps.some(function (x) { return x.out || x.closed; }) || L.steps.length > 0, b: !!(b && b.done) };
-    var state = L.state === "solved" ? (rev26(pid) ? "در بازنگری — هنوز بسته نشده («✅ حل شد» زده شد؛ بازنگری ثبت نشده)" : "حل شد") : L.state === "abandoned" ? "آگاهانه کنار گذاشته" : L.incub && L.incub.at && !L.incub.back ? "مکث — کنار گذاشته تا فردا" : r.dormant && r.dormant > A.today() && !r.woke ? "خفته تا " + A.fdate(r.dormant) : stDone ? "تمام شد" : "در جریان — " + (PH_FA[ph] || "");
+    var state = L.state === "solved" ? (rev26(pid) ? "در بازنگری — هنوز بسته نشده («✅ حل شد» زده شد؛ بازنگری ثبت نشده)" : sup31 ? "حل شد — ولی حکمِ وارسی پس از اصلاحِ خودت کنار رفت؛ با مقدارِ درست دوباره وارسی شود" : "حل شد") : L.state === "abandoned" ? "آگاهانه کنار گذاشته" : L.incub && L.incub.at && !L.incub.back ? "مکث — کنار گذاشته تا فردا" : r.dormant && r.dormant > A.today() && !r.woke ? "خفته تا " + A.fdate(r.dormant) : stDone ? "تمام شد" : "در جریان — " + (PH_FA[ph] || "");
     return { pid: pid, title: r.p.title, statement: r.p.statement, phase: ph, state: state, last: last, stages: ["u", "p", "c", "b"].map(function (k) { return { k: k, fa: PH_FA[k], reached: reach[k] }; }),
       sessions: sessionsOf(pid, r).map(function (x) { return { id: x.id, title: x.title || clip(((x.msgs || [])[0] || {}).text, 50) || "گفت‌وگو", last: x.updated || "" }; }), events: ev };
   }

@@ -309,7 +309,11 @@ const BANK = JSON.parse(fs.readFileSync(process.env.LLA_VARIANTS || [path.join(_
     await reply(101, ['پاسخ به برگهٔ دستیار #۱۰۱ — حوزهٔ «نرخِ پایه در برآورد» (pr_base_rates) افزوده شد.']); await check();
     e = await one(101); sy = await sysMsgs(); const misL = sy.filter(t => MIS.test(t)).slice(-1)[0] || '';
     const stepTk = await toks(G_oD1.step), cited = ((/با خودِ این گام فقط در ((?:«[^»]+»،? ?)+)/.exec(misL) || [])[1] || '').match(/«[^»]+»/g) || [];
-    R7.d19 = !!e && e.st === 'wait' && !!misL && !/با نیازِ این گام فقط در «پایه» مشترک است/.test(misL) && cited.every(w => stepTk.indexOf(w.replace(/[«»]/g, '')) >= 0) && (/با خودِ این گام هیچ واژهٔ مشترکی ندارد/.test(misL) || cited.length > 0);
+    /* دورِ ۳۱ (loop، B27·D16 — DECISIONS_R31 tail، C2/C20، R27 R7): حوزهٔ تازهٔ نام‌برده‌ای که فقط با متنِ برگه («پایه») هم‌واژه است دیگر رد نمی‌شود، پرسیده
+       می‌شود — پس سطرِ «جواب نداد» شاید نباشد. قیدِ D26-19 (هرگز «پایه» را واژهٔ خودِ او نخوان) برای هر دو سطر می‌ماند: ⚠️ ِ صادق، یا ❓ با «واژهٔ مشترک فقط با متنِ برگه». */
+    const askL19 = (e && e.why || []).filter(w => /از خودش می‌پرسم/.test(w)).slice(-1)[0] || '';
+    R7.d19 = !!e && e.st === 'wait' && !/با نیازِ این گام فقط در «پایه» مشترک است/.test(misL) && ((!!misL && cited.every(w => stepTk.indexOf(w.replace(/[«»]/g, '')) >= 0) && (/با خودِ این گام هیچ واژهٔ مشترکی ندارد/.test(misL) || cited.length > 0))
+      || (!misL && e.ask === 'pr_base_rates' && /واژهٔ مشترک فقط با متنِ برگه: «پایه»/.test(askL19) && !/واژهٔ مشترک با خودِ گام/.test(askL19)));
     chk(R7.d19, 'D26-19 oD1n/oD1r: the «جواب نداد» reason never says «با نیازِ این گام فقط در «پایه» مشترک است» — «پایه» is the sheet\'s word («آستانه بر پایهٔ نویز»), not hers :: ' + JSON.stringify({ e, misL }));
     info.R7 = R7;
   });

@@ -7,7 +7,7 @@ source:
   origin: "claude-code"
   imported_at: "2026-10-17T12:00:00Z"
 created_at: "2026-10-17T12:00:00Z"
-updated_at: "2026-11-27T05:00:00Z"
+updated_at: "2026-12-20T09:00:00Z"
 merged_from: []
 ---
 
@@ -138,3 +138,19 @@ same act; keep the owner line (the one with the person's answer buttons) and fol
 - **How to apply elsewhere:** after adopting a clock rule, grep the existing suite for weekday words / relative-day helpers (`nextDow`, «tomorrow»)
   that still read the machine clock, and convert them in the same change. Probing all seven days also surfaces product gaps on days nobody ran
   (here: a reminder path without the two-way question that the plan path has) — record them even when the fix is out of scope.
+
+## Update 2026-12-20 (round 31, «dates»: lifecycle tests, and a regression that was a second reader)
+- **A pending question needs a state for "its day passed unanswered".** The old machine had ask → booked / withdrawn / lapsed, and
+  "lapsed" silently deleted the row (and turned the linked plan into an undated promise). Single-turn corpus tests could never see it;
+  only a day sequence did (ask on day 0, nothing on day 1, look at «today» on day 3 before and after a message, day 5, then "done").
+  The fix is a sixth state, in place on the same record: an open undated row «its day (X) passed — done? or a new day?» that keeps its
+  links, answers to "done" / a new day / "withdraw", and is rendered identically whether or not a message has arrived since.
+- **Generate the days from the run's own "today", never from a calendar literal.** The test freezes the page clock at 10:00 of the day
+  it runs, loops over seven weekday offsets, and builds every expected date with the page's own calendar (`addDays`, `fdate`, the
+  Jalali month-day of `today − 33`). A month-day "already past this year" or "half a year away" is generated, not typed.
+- **Bisect on built pages, not on branches.** Each merge commit of the previous round was archived (`git archive … | tar`), built in a
+  scratch dir and replayed against the same frozen fixture; one run per page. The regression came from a rule added for a different
+  sentence (a colon-framed one-clause ask) that also fired when the whole edited message was re-read on an ✏️ turn — the root was the
+  edit path re-reading untouched clauses, not the new rule. Fix the reader that over-reads, keep the rule.
+- **A "regression" can be a different input path.** The other one reproduced on the previous round's base too: the model now reported
+  the plan with the past date, and the plan path built next year on its own. Show that with the base replay before touching code.

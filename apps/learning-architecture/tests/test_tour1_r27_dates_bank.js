@@ -77,7 +77,8 @@ const HELPERS = () => {
   await run(108, async () => { await fresh(1); const r = await E(async () => { const o = { d1: __D(1), d2: __D(2) }; await __say('فردا صبح میرم آزمایش'); await __say('آره'); o.dl0 = __dl(); await __say('فردا نه، پس‌فردا'); o.pend = __pend(); await __say('آره'); o.dl = __dl(); o.all = __dlAll(); return o; });
     B(108, r.dl0.length === 1 && r.dl0[0].date === r.d1 && r.pend.length === 1 && r.pend[0].date === r.d2 && r.dl.length === 1 && r.dl[0].date === r.d2 && !r.dl.some(x => x.date === r.d1), r); });
   await run(109, async () => { await fresh(1); await E(async () => { await __say('سه‌شنبه میرم بانک.'); }); await day(4); const r = await E(async () => { const n0 = __sys().length; await __say('سلام'); return { l: __sys().slice(n0), pend: __pend(), dl: __dl(), dq: __dq(), td: APP.today() }; });
-    B(109, !r.l.some(x => /^📅 از حرفِ خودت/.test(x)) && r.l.filter(x => /^📅/.test(x)).length <= 1 && r.pend.length === 0 && r.dq.length === 0 && r.dl.length === 0, r); });
+    /* DECISIONS_R31 C211 (D31-22) جای «پرسش ناپدید شود» را گرفت: پرسشِ بی‌جواب پس از روزش یک ردیفِ بازِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» می‌ماند؛ ثبت و پرسشِ تازه همچنان نه */
+    B(109, !r.l.some(x => /^📅 از حرفِ خودت/.test(x)) && r.l.filter(x => /^📅/.test(x)).length <= 1 && r.pend.length === 1 && r.pend[0].free && r.dq.length === 1 && /روزش \(.*\) گذشت — انجام شد؟ یا روزِ تازه؟/.test(r.dq[0]) && r.dl.length === 0, r); });
   await run(110, async () => { await fresh(1); const d1 = await E(async () => { await __say('فردا صبح زنگ می‌زنم به لوله‌کش'); return __D(1); }); await day(2); const r = await E(async () => { await __say('صبح بخیر'); return { pend: __pend(), dq: __dq() }; });
     B(110, r.pend.length === 1 && r.pend[0].date === d1 && r.dq.length === 1, { r, d1 }); });
   await run(111, async () => { await fresh(1); await E(async () => { await __say('فردا صبح زنگ می‌زنم به لوله‌کش'); }); await day(2); const r = await E(async () => { const n0 = __sys().length; await __say('زنگ زدم، گفت پس‌فردا میاد'); return { l: __sys().slice(n0), pend: __pend(), dq: __dq(), dl: __dl() }; });
@@ -110,7 +111,8 @@ const HELPERS = () => {
   await run(124, async () => { await fresh(6); const r = await E(async () => { const o = { a: __D(5), b: __D(6) }; await __say('آخرِ هفته کمد رو مرتب می‌کنم'); o.p = __pend(); return o; });
     B(124, r.p.length === 1 && r.p[0].amb && r.p[0].opts && r.p[0].opts[0] === r.a && r.p[0].opts[1] === r.b, r); });
   await run(125, async () => { await fresh(1); await E(async () => { await __say('فردا میرم بانک.'); }); await day(3); const r = await E(async () => { const n0 = __sys().length; await __say('آره'); return { l: __sys().slice(n0), dl: __dl(), pend: __pend() }; });
-    B(125, r.dl.length === 0 && r.pend.length === 0 && r.l.filter(x => /گذشته بود/.test(x)).length === 1, r); });
+    /* DECISIONS_R31 C211 (D31-22) جای «پرسش ناپدید شود» را گرفت: پرسشِ بی‌جواب پس از روزش یک ردیفِ بازِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» می‌ماند؛ ثبت و پرسشِ تازه همچنان نه */
+    B(125, r.dl.length === 0 && r.pend.length === 1 && r.pend[0].free && r.l.filter(x => /گذشت/.test(x)).length === 1, r); });
   await run(126, async () => { await fresh(0); let k = 0; for (; k < 40; k++) { await day(k); const f = await E(() => APP.fdate(APP.today())); if (/^۵ /.test(f)) break; } await E(() => __wipe());
     const r = await E(async () => { const o = { d: __D(15) }; await __say('تا بیستم باید گزارش رو تحویل بدم'); o.p = __pend(); return o; }); B(126, r.p.length === 1 && r.p[0].date === r.d, r); });
   await run(127, async () => { await fresh(2); const r = await E(async () => { await __say('آخرِ هفته کتاب‌ها رو پس میدم.'); const n0 = __sys().length; await __say('باشه'); return { l: __sys().slice(n0), dl: __dl(), p: __pend() }; });
@@ -136,7 +138,8 @@ const HELPERS = () => {
     B(139, r.dl.length === 0, r); });
   await none(140, 1, 'دیروز رفتم بانک');
   await run(141, async () => { await fresh(1); await E(async () => { await __say('یکشنبه با همسایه‌ها جلسه می‌ذارم'); await __say('خب ببینیم.'); }); await day(21); const r = await E(async () => { const n0 = __sys().length; await __say('یه مسئلهٔ تازه دارم'); return { l: __sys().slice(n0), p: __pend(), dq: __dq() }; });
-    B(141, !r.l.some(x => /^📅 از حرفِ خودت/.test(x)) && r.p.length === 0 && r.dq.length === 0, r); });
+    /* DECISIONS_R31 C211 (D31-22) جای «پرسش ناپدید شود» را گرفت: پرسشِ بی‌جواب پس از روزش یک ردیفِ بازِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» می‌ماند؛ ثبت و پرسشِ تازه همچنان نه */
+    B(141, !r.l.some(x => /^📅 از حرفِ خودت/.test(x)) && r.p.length === 1 && r.p[0].free && r.dq.length === 1 && /روزش \(.*\) گذشت — انجام شد؟ یا روزِ تازه؟/.test(r.dq[0]), r); });
   await none(142, 1, 'این جمعه نه');
   await none(143, 1, 'مامانم سرِ برج حقوق می‌گیره');
   await none(144, 1, 'عیدِ پارسال رفتیم شمال');

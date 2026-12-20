@@ -541,3 +541,64 @@ Also unchanged but now unused for display: P3 records closed by a practice case 
 - **What:** after a live problem closed, an item of a chat problem begun later with its own statement is not that problem's (D31-4).
 - **Why off:** the whole-tour diff (C206) showed it also drops next-day review/application of the same closed problem (B aB4 t15, B bp1 t18), because the page had split those messages into a new chat problem too.
 - **Status:** `ST.OWN31 = false`; helpers `pkKey31`/`pkAt31`/`newPk31` kept. Delete only with the owner's approval.
+
+## Round-31 §10.2 quarantines (integration `integrate31`, 2026-12-20)
+Basis: `docs/tours/polya-batch1/decisions/RULINGS_S10_2.md` and the audit `docs/tours/polya-batch1/reports/fix31/audit_s10_2.md` (roadmap §10 item 2: the model judges meaning, the page verifies; a word pattern may only propose or ask, never store). Every item below keeps its code; one flag in `APP.Q31` switches its store path off. The reopened ids stay on the round-31 defect list and are redone through model reports, family by family. Delete only with the owner's approval.
+
+### `APP.Q31.L3` — `pickOther31` calls in `sysLines` (apps/learning-architecture/src/app/a44_route.js) — loop L3
+- **What:** her raw message names a candidate the page never asked about ⇒ the page binds that tool («رسید») or records a rejection.
+- **Why off:** candidate and polarity are guessed from her free text by name overlap and `NEG_T`/`NOFIT`, with no model report and no question, and a binding is stored.
+- **Status:** `Q31.L3 = false`; `pickOther31` kept, not called. Reopens: C31-12 (no-report half: C tC1t, tC1).
+
+### `APP.Q31.L2` — `extCands` in `tiePick` (a44_route.js) — loop L2, page-only half
+- **What:** un-asked candidates (`regDiff`) joined the name-matching of every reply.
+- **Why off:** on the page-only paths (`shownNamed`, the `sysLines` `tieAnswer(oS, …)` reader) it widened a page guess on her raw message.
+- **Status:** `Q31.L2 = false` ⇒ `extCands` joins only when the caller passes `opt.ext === true`, i.e. the model-report sites: `tieAnswer` `byQuote && yes && span`, the `sysLines` `d.fit === true` check, and the `qp31` model-quote routing (L5). Reopens: C31-12 «کارگاهی» (tC1t) on the no-report path.
+
+### `APP.Q31.T3` — `ST.notAns209` veto in `ST.finOf` / `ST.wholeRes` (a45_story.js) — stage T3
+- **What:** «ابهامم حل شد» / «فرضم اینه که …» vetoed the MODEL-reported whole result (`said:result`, `ph:"b"`).
+- **Why off:** a word pattern overrules a model report (R1, quarantine side). Proper form: a model field such as `coach_state.result_kind` verified by quote, or the page asks «این جوابِ نهاییِ «مجهول» است؟».
+- **Status:** `Q31.T3 = false`; `ST.notAns209` kept (still used by T2 `coachPhase0`/`turnSig` and T4 `assume`, both KEEP). Reopens: B31·D6, B31·D11 (model-overriding half).
+
+### `APP.Q31.T5` — `x209` label on the `res` item and the 🧭 «ناتمام — اکتشافی» line (a45 `onState`, a44 `A.ROUTE.model`) — stage T5
+- **What:** a pattern class `x209:"explore"` stored on her story item and shown in 🧭.
+- **Why off:** a class decided by `EXPLORE209` on her text, no model report, no question, is stored.
+- **Status:** `Q31.T5 = false` (no `x209` stored; old stored labels not displayed). Reopens: B31·D6 (label half).
+
+### `APP.Q31.T6` — `ST.roleplay31` / `ROLE31` (a45 `onState`, a27 `unkBy` guard) — stage T6
+- **What:** «تو شاگرد باش …» dropped the model's `said` u/d/c and skipped `wholeSaid`.
+- **Why off:** overrides a model report by a pattern; the model field `coach_state.role: "self|teacher"` exists for this.
+- **Status:** `Q31.T6 = false`; `ST.roleplay31` kept, not consulted. Reopens: B31·D4.
+
+### `APP.Q31.T13` — `CHECK209`/`CHECK209B` phrase branch inside `ST.checked209` (a45_story.js) — stage T13 (split)
+- **What:** her phrase («با ضرب چک کردم», «شرط به شرط نگاه کردم …») made the 🧭 say «حل به نتیجه رسید».
+- **Why off:** R2 — a display claim derived from a pattern. Kept: `arithOk209`, verdict/back events, the model `ansLog` path; `ST.chkText209` still selects questions (T11/T12, KEEP).
+- **Status:** `Q31.T13 = false`. Reopens: C209 label, A aA2/aA3/aA4 (phrase-only check reports).
+
+### Forecast (🎯) quarantines — `APP.Q31.F*` (apps/learning-architecture/src/app/a41_practice.js)
+Context (audit §4): on merge31 the 🎯 ledger is booked and settled almost entirely by the page from her words; every widening of that is a pattern→store change. The asks («اطمینانِ کدام پیامد؟», «شد یا نشد؟», «کدام؟») stay on.
+| Flag | Function | What is off | Reopens |
+|---|---|---|---|
+| `Q31.F1` | `confNow31` before `PR.whenInfo` in `predDue` | «الان ۸۰٪ …» no longer changes the stored due date by pattern | A31-7 |
+| `Q31.F2c` | `PR.predExplicit` `pz31`/`am31` | the outcome parsed from the COACH's «مطمئنی که X؟» is not booked; the page asks «اطمینانِ کدام پیامد؟» (F2 a) and books her next reply (F2 b, R3) | B31·D18 («مطمئنی که X؟» half) |
+| `Q31.F3` | `FUT28` | the widened future/subjunctive reader is kept as `FUT28_R31` (`APP.PR.FUT28_R31`); the round-30 `FUT28_R30` is in use | C31-40, D31-36 |
+| `Q31.F4` | `read28` `re29` | a second percent after «،» books no extra 🎯 (only after «و», as before) | A31-9 |
+| `Q31.F6` | `PR.predVerdict` `bn31` | «X نه.» no longer settles a single open 🎯 by itself (several ⇒ «کدام؟» stays) | C31-41 (single case) |
+| `Q31.F9` | `trim31` in `apply28` booking | the 🎯 text is the reader's claim, not a pattern-trimmed clause | A30-14 |
+| `Q31.F10` | `PR.predVerdict` `tb31` / cross-session `F31` / take-back `re31` | no automatic `reverdict26`/`y.out` rewrite; the «شد یا نشد؟» / «کدام؟» asks stay; the model action `fcast_verdict {id,res,quote}` is the store path | D31-28 (auto part) |
+| `Q31.F14` | `dayConf31` / `TW31` / `QW31` | her text is not rewritten into a synthesized «… مطمئنم» outcome | C31-39 |
+| `Q31.F16` | `score28` `sv` | a value report counts as a report only when one 🎯 is open (as before) | D31-27 |
+| `Q31.F17` | `verdict28` `cop31` | «X باز بود / آماده نبود» does not produce a stored verdict by pattern | tD4 p44 |
+| `Q31.F18` | `apply28` `L0`/`Lx` «هر دو رو N٪» | her sentence is not split into several 🎯 | B31·D32 |
+Status: code kept, flags false. Delete only with the owner's approval.
+
+### Dates quarantines — `APP.Q31.D*` (apps/learning-architecture/src/app/a41_practice.js)
+Context (audit §5): a date is booked only on her confirmation or a verified model `plan.when`; work that only shapes an ASK row is kept, work that removes/moves a booked date, closes a plan or files an event before she answers is off.
+| Flag | Function | What is off (what stays) | Reopens |
+|---|---|---|---|
+| `Q31.D6` | `verbs28` `re31` | «باید/قراره … بفرستم» no longer yields a past form, so her «فرستادم» does not close that plan by pattern (`coach_state.plan_done` is the model path) | D31-22 («فرستادم» half) |
+| `Q31.D7` | `putOff31` / `LATER31` (called from `PR.datePend`) | the booked day is NOT removed and the deadline NOT closed before she answers (the «کدام روز؟» ask row stays; `q.dateAsk` still set) | C212, F6-031 (removal half) |
+| `Q31.D9` | `dayless31` (call in `PR.datePend`) | no «کدام روز؟» row / open call from a pattern reading of her dayless intention; the ruled form (ask only for a model-reported `plan {when:"next-session"}`) is open work | C213, F6-063, F6-042 |
+| `Q31.D11b` | `pastLog30` items from `relPast31` | a relative-past act («ماهِ پیش رفتم بانک») is not filed as an EVLOG «کارِ گذشته» event (D11 a — it no longer closes a future plan — stays) | C182, A31-5, C31-27, D31-35 (label half) |
+| `Q31.D12` | `PR.datePend` `fell31` move block | «X افتاد ⟨روزِ آینده⟩» does not move/close the booked plan or deadline before she confirms (the «(به‌جای …)» ask and `whenPend` stay) | A31-6, C203 (move half) |
+Status: code kept, flags false. Delete only with the owner's approval.
