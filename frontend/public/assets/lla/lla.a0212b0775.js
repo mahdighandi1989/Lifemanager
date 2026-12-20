@@ -57949,6 +57949,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var pick28 = function (L, said, pc) { var keep = C.preds; C.preds = L; var r = null; try { r = PR.predFor(s0, said, pc, false); } catch (e) { } C.preds = keep; return r; };
       var px = Q.kind === "res" ? all.filter(function (y) { return String(y.at) === String(Q.pred) && (Q.pkey == null || String(y.key || "") === Q.pkey) && !y.out; })[0] : (L28.length && ansWhich28(t, L28) ? pick28(L28, t, pctOf(t)) : null);
       var res = !px ? "" : Q.kind === "res" ? (Q.approx && /^\s*(?:آره|بله|آری|حساب\s*می[‌\s]?شه|میشه)(?![آ-ی])/.test(t) ? "شد" : Q.approx && /^\s*(?:نه|نخیر|حساب\s*نمی[‌\s]?شه|نمیشه)(?![آ-ی])/.test(t) ? "نشد" : ansRes28(px, t)) : Q.out || verdict28(px, Q.sent || "") || ansRes28(px, t);
+      /* دورِ ۳۱ (forecast، C31-38 pwC2 p32 «حدودِ ۱۰ برای من یعنی ۹ تا ۱۱؛ پس شد.» به «این ۹ «حدودِ ۱۰» حساب می‌شود؟» ِ خودِ صفحه ⇒ «بی‌جواب ماند»): نتیجه‌گیریِ پایانِ پیامِ خودش
+         («پس/یعنی/بنابراین شد|نشد|حساب می‌شه|حساب نمی‌شه») پاسخِ همان پرسشِ یگانهٔ صفحه است — داوری همان نتیجه‌گیری است، نه نفیِ میانِ پیام (C209). */
+      if (px && !res && Q.kind === "res") { var cz31 = /(?:^|[\s،؛.:])(?:پس|یعنی|بنابراین|در\s*نتیجه)\s*(?:(?:دیگه|هم)\s*)?(?:حساب\s*)?(ن?شد|می[‌\s]?شه|نمی[‌\s]?شه|نشده|شده)\s*[.!]*\s*$/.exec(dg(t).trim());
+        if (cz31) res = /^ن/.test(cz31[1].replace(/\s|‌/g, "")) ? "نشد" : "شد"; }
       /* دورِ ۳۰ (forecast؛ B30·D5 dB2 c26→c28 «اون پیش‌بینیِ حدودِ ۶٫۵ نشد، چون ۷ شد» پس از پرسشِ خودِ صفحه دربارهٔ همان 🎯): داوریِ صریحِ «پیش‌بینیِ … شد/نشد» در پاسخ به
          پرسشِ «شد یا نشد؟ / حدودِ N حساب می‌شود؟» ِ صفحه به همان 🎯 ِ پرسیده می‌نشیند — مگر 🎯 ِ بازِ دیگری به‌روشنی بیشتر با همان جمله بخواند. پیش‌تر داوری فقط در آغازِ پیام پذیرفته می‌شد و
          صفحه میانِ همهٔ 🎯 ها «کدام؟» می‌پرسید */
@@ -57970,6 +57974,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۸ (بانکِ R28 #156، nB1 p18): چند داوری در یک پیام («۲۳ … درست درومد، ۲۲ تا غلط بود») ⇒ هر بند جدا (outcome28)، نه یک داوری برای کلِ پیام */
     if ((dg(t).match(/درست\s*(?:درومد|دراومد|درآمد|بود|درنیومد|نبود)|(?:غلط|اشتباه)\s*(?:بود|درومد|دراومد)/g) || []).length >= 2) { v = null; ref = null; }
     /* دورِ ۲۷ (story R5، C53؛ A27-11 s05 p17، C27-20 pwC2 p28/p29): سرانجامِ روشن بی واژهٔ «پیش‌بینی» («مدیرم امروز درخواستم رو تأیید کرد!»، «… ۳۰٪. درست درومد») */
+    /* دورِ ۳۱ (forecast، C31-41 pwC2 p44 «بارون نه.» پس از 🎯 ِ «فردا بارون بیاد»): پیامی که فقط نامِ پیامدِ یک 🎯 ِ باز است و «نه/آره» — نامِ شیءِ همان پرسش (C208 (a)) —
+       داوریِ همان است: «نه» ⇒ نشد، «آره/بله» ⇒ شد؛ چند 🎯 با همان نام ⇒ «کدام؟». واژهٔ روز/زمان («جمعه نه»، «فردا نه») نامِ پیامد نیست (پاسخِ پرسشِ تاریخ است) و پرسشِ بازِ دیگر
+       از نوبتِ پیشینِ صفحه این‌جا داوری نمی‌شود (did). */
+    if (!v && !ref && !did) { var bn31 = /^\s*([آ-ی‌\s]{2,40}?)\s+(نه|آره|بله|نخیر)\s*[.!]*\s*$/.exec(dg(t).trim()), w31 = bn31 ? kt28(bn31[1]).filter(function (w) { return w.length >= 3; }) : [];
+      if (bn31 && w31.length && toks(bn31[1]).length <= 3) { var o31 = all.filter(function (y) { return !y.out && w31.every(function (w) { return stoks(strip28(y.text)).some(function (u) { return sameW(w, u); }); }); }), r31 = /^(?:نه|نخیر)$/.test(bn31[2]) ? "نشد" : "شد";
+        if (o31.length === 1) { predApply26(s0, o31[0], r31, t); sysLine25(s0, "🎯 " + predLab26(o31[0]) + " ⇐ " + r31 + " — به گفتهٔ خودت: «" + clip(t, 80) + "»."); return o31[0]; }
+        if (o31.length > 1) { s0.predAsk = { kind: "which", msg: at, out: r31, sent: clip(t, 200), state: "open", cand: o31.map(function (y) { return String(y.at) + "|" + (y.key || ""); }) };
+          sysLine25(s0, "🎯 کدام پیش‌بینی؟ — " + o31.slice(0, 4).map(predLab26).join(" · ") + ". درصدش یا چند واژه‌اش را بگو تا «" + r31 + "» روی همان بنشیند — تا نگویی چیزی داوری نمی‌شود."); return s0.predAsk; } } }
     if (!v && !ref) { if (did) return did; return outcome28(s0, t, all.filter(function (y) { return !y.out; }), false) || did; }
     /* داوریِ ضعیف (بی واژهٔ «پیش‌بینی») فقط با واژهٔ مشترک با یک پیش‌بینیِ باز داوری است؛ وگرنه ارجاع است (صفحه می‌پرسد) */
     if (v && v.weak) { var ow = all.filter(function (y) { return !y.out; }); if (!ow.length) return did; if (!(ow.length === 1 && ovS(ow[0].text, t) >= 1)) { ref = { sent: v.sent }; v = null; } }
@@ -58536,6 +58548,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (done.length) sysLine25(s0, "✓ به گفتهٔ خودت ثبت شد و در «امروز» می‌آید: " + done.join(" · "));
       else if (said && !quiet) sysLine25(s0, "باشد — تاریخی ثبت نشد.");
       if (noAlt.length) sysLine25(s0, "📅 «" + clip(noAlt[0].what, 60) + "» — آن روز را کنار گذاشتی و چیزی ثبت نشد؛ کدام روز؟ خودِ روز را بنویس.");
+      /* دورِ ۳۱ (forecast، A31-41 oA1 p22، B31·D46): 🎯 ای که در همین نوبت داوری شد («… ⇐ شد») دیگر موعدی برای تأیید ندارد — پرسشِ موعدش بسته می‌شود، نه «🎯 موعدِ پیش‌بینی بی‌جواب ماند»
+         در همان نوبت، و در «امروز» هم پرسشش نمی‌ماند */
+      left = left.filter(function (z) { return !(z.pred && (((s0.coach || {}).preds) || []).some(function (y) { return y && y.out && String(y.at || "") === String(z.pred) && String(y.key || "") === String(z.pk || ""); })); });
       if (!left.length) { P0.state = done.length ? "booked" : lap.length && !said ? "lapsed" : "dropped"; P0.answeredAt = at; return; }
       P0.items = left; P0.state = "waiting"; if (said) P0.answeredAt = at;
       if (first) {
