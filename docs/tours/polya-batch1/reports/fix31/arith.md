@@ -27,7 +27,7 @@ The answer fixer's branch was not available, so I did not merge it. Numbering: f
 
 ## Tests (red on BASE31 ⇒ green)
 - `tests/test_tour1_r31_arith.js`: 21 claims red on BASE31 (incl. the API section), green now. Every look-alike is green on both builds.
-- `tests/test_tour1_r31_arith_replay.js`: page-level replay of 9 round-31 runs from the frozen fixtures (coach prompt block + 📜): 14 claims red on BASE31, green now; the D tD1 look-alike is green on both.
+- `tests/test_tour1_r31_arith_replay.js` + `_replay_b.js`: page-level replay of 9 round-31 runs (A s01 only with `ONLY=A_s01`; serial run green) from the frozen fixtures (coach prompt block + 📜): 14 claims red on BASE31, green now; the D tD1 look-alike is green on both.
 - R25–R30 arith tests and replays all green. Two R30 assertions were replaced, each with a comment:
   - R30 U26 «نسنجیده» ⇒ ✓ (U26 STILL in round 31);
   - F2-034 «known» ⇒ C214.
@@ -100,7 +100,7 @@ No regression is assigned to arith.
 
 ## Suite
 - Docs gate: `pytest tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py` gives 14 passed.
-- Whole page suite (pytest gate module, default pool): see the final reply.
+- Whole page suite (pytest gate module `tests/test_learning_architecture_graph_browser.py`, default 4-job pool) on head 42663cd3: **219 passed** (1 h 04 min). The first pool run had 2 failures, both mine and both fixed: the register-vocabulary guard of `test_tour1_r26_classify.js` caught a new «قسم» stem in a46, and `test_tour1_r31_arith_replay.js` hit the 900 s per-file cap. That replay is now split into `_replay.js` and `_replay_b.js`; A s01 (380 turns) runs only with `ONLY=A_s01`, and its page proof is the C206 dump (A_s01 t354) plus the passing serial run.
 
 ## Progress columns
 - Families closed: F2 S1 (D31-8) and the arith S2s (A31-11, C214) in every group that showed them. C216 is partial (needs a ruling).
