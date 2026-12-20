@@ -200,7 +200,10 @@
         var head = wide(c, a) && !wide(a, c) ? e.lines[0] : o.lines[0], other = head === o.lines[0] ? (e.lines || [])[0] : (o.lines || [])[0], seen = {};
         var L = [head].concat(wide(core(head), core(other)) ? [] : [other]).concat((o.lines || []).slice(1)).concat((e.lines || []).slice(1)).filter(function (x, k, X) { if (X.indexOf(x) !== k) return false; var lb = labOf(x); if (!lb || k === 0) return true; var key = lb + "|" + (core(String(x).replace(/^[^:]*:\s*/, "")) || [""])[0]; if (seen[key]) return false; seen[key] = 1; return true; });
         o.lines = L; if (e.at && (!o.at || e.at < o.at)) o.at = e.at; R[i] = null; drop[i] = 1; break; } });
-    var arrow27 = function (l) { return String(l).replace(/([0-9۰-۹][0-9۰-۹.٫\/]*)\s*⇒\s*([0-9۰-۹][0-9۰-۹.٫\/]*)/g, "$2 ⇐ $1"); };
+    /* دورِ ۳۱ (bind، C205؛ A31-24 s02: «(۵ میلیون و ۷۰۰ ⇒ ۶ میلیون)» ⇒ «(۵ میلیون و ۶ ⇐ ۷۰۰ میلیون)»): پیشنهادِ کمیتِ مرکب («N میلیون و M»، «a و b cم ≈ x») یک کمیت است —
+       درونِ پرانتزِ پیشنهادها هر بندِ «پیشین ⇒ تازه» (جدا با «، ») کامل جابه‌جا می‌شود؛ بیرونِ پرانتز همان خوانشِ پیشینِ عدد ⇒ عدد */
+    var arrow27 = function (l) { var X = String(l).replace(/\(([^()]*⇒[^()]*)\)/g, function (m0, inner) { return "(" + inner.split("، ").map(function (it) { var q = it.split(" ⇒ "); return q.length === 2 && /[0-9۰-۹]/.test(q[0]) && /[0-9۰-۹]/.test(q[1]) ? q[1] + " ⇐ " + q[0] : it; }).join("، ") + ")"; });
+      return X.replace(/([0-9۰-۹][0-9۰-۹.٫\/]*)\s*⇒\s*([0-9۰-۹][0-9۰-۹.٫\/]*)/g, "$2 ⇐ $1"); };
     ev.forEach(function (e, i) { if (e && !drop[i] && e.k === "retract") e.lines = (e.lines || []).map(arrow27); });
     return ev.filter(function (e, i) { return !drop[i]; });
   }
@@ -787,4 +790,6 @@
   }
   A.dossierMvApply28 = mvApply28;
   var rawDos28 = A.dossier; A.dossier = function () { return mvApply28(rawDos28.apply(this, arguments)); };
+  /* دورِ ۳۱ (bind، C205 (2)): سطرِ «⟳ کهنه» ِ سطرِ خودش (a38 e.stale31) در لحظهٔ نمایش — اگر خودش با مقدارِ تازه دوباره حساب کرد «✓ … دوباره حساب کردی» (a38 A.liveStale31View) */
+  var rawDos31 = A.dossier; A.dossier = function () { var D = rawDos31.apply(this, arguments); return A.liveStale31View ? A.liveStale31View(D) : D; };
 })(APP);

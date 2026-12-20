@@ -4524,6 +4524,9 @@
     /* دورِ ۲۳ (Q4، D23-8 «۰٫۳» ⇒ «۰ ٫ ۳» و یادداشتِ رقمیِ ««۲۵» ⇐ «۳»»): ممیز و نشانه‌های عربی («٫ ٪ ٬» و رقم‌های ٠-٩ در بازهٔ آ-ی) حرف نیستند */
     var glue21 = function (t) { return String(t || "").replace(/([0-9۰-۹])(?=[آ-غف-يپچژکگیa-zA-Z])/g, "$1 ").replace(/([آ-غف-يپچژکگیa-zA-Z])(?=[0-9۰-۹])/g, "$1 "); };
     var D21 = null; try { D21 = A.liveCoreDiff ? A.liveCoreDiff(glue21(R.frag), glue21(R.fix), cu) : null; if (D21 && !D21.c88 && R.old && A.liveFixVal && (A.liveFixVal(R.frag, { o: R.old, n: R.fix }) != null || hasTok20(R.frag, R.old))) D21 = (A.liveRolePair && A.liveRolePair(R.old, R.fix, ownText(cu))) || { o: R.old, n: R.fix };   // دورِ ۲۴ (R3، B24·D5): نقشِ عدد
+      /* دورِ ۳۱ (bind، C205 (1)؛ A31-42 tA1): رقمِ تنهای مدل (old «۲») هویتِ کمیتش را از تکهٔ نقل‌شده می‌گیرد («دقیقه‌ای ۲ لیتر» ِ پمپ) — سنجه‌های پیرو (سرانجامِ حدسِ «۲ لیتر» ِ درختچه) با رقم نمی‌خوانند */
+      if (D21 && !R.edit && A.liveTrim31) D21 = A.liveTrim31(D21);   // دورِ ۳۱ (bind، B31·D8): «بود/است» ِ جملهٔ اصلاح جزوِ مقدارِ تازه نیست
+      if (D21 && R.old && !R.edit && /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(String(R.old).trim()) && A.liveIdent31 && !(D21.c88 === "named" && /[آ-ی]/.test(String(D21.o)))) { var I31 = A.liveIdent31(R.frag, R.old, R.fix); if (I31) D21 = I31; }
       /* R8 (دورِ ۲۱، بانک #۱۶۶): در ✏️ تکه و اصلاح عینِ متن‌اند («از ساعت ۹» ⇐ «ساعت ۱۰») — همان جای‌گزینی، بی واژهٔ سرگردان؛ واژه‌هایی که فقط در نیم‌فاصله/رقم فرق دارند
          («سه‌شنبه» ⇄ «سه شنبه») از دو سر کنار می‌روند تا املای خودش بماند */
       if (R.edit && A.liveFixVal) { var nzT = function (w) { return faDigits(String(w)).replace(/[ًٌٍَُِّْ]/g, ""); }, fo = String(R.frag).replace(/‌/g, " ").split(/\s+/).filter(Boolean), fn = String(R.fix).replace(/‌/g, " ").split(/\s+/).filter(Boolean);
@@ -4542,18 +4545,28 @@
     var R29n = rng29(R.fix), R29o = (function () { var m = /(?:^|[\s،,])نه[\s‌]+(?:از[\s‌]+)?([0-9۰-۹٠-٩]+[\s‌]*تا[\s‌]*[0-9۰-۹٠-٩]+)/.exec(ownText(cu)); if (m) return rng29(m[1]); var f = rng29(R.frag); return f.length === 1 ? f : []; })();
     var rangeSub29 = function (T) { if (R29n.length !== 1 || R29o.length !== 1) return null; var o = R29o[0], nn = R29n[0]; if (o.a === nn.a && o.b === nn.b) return null; var hit = rng29(T).filter(function (x) { return x.a === o.a && x.b === o.b; }); if (hit.length !== 1) return null; var h = hit[0];
       var na = String(R.fix).slice(nn.ia, nn.ia + nn.la), nb = String(R.fix).slice(nn.ib, nn.ib + nn.lb); return T.slice(0, h.ia) + na + T.slice(h.ia + h.la, h.ib) + nb + T.slice(h.ib + h.lb); };
-    var sub = function (T, typed) { var v = null;
+    /* دورِ ۳۱ (bind، C205 (1)): هر جایگزینیِ متنی (از هر راه: liveFixVal، C88 درجا، subst20/19b) بازبینی می‌شود — اگر تنها عددِ عوض‌شده شمارهٔ فهرست («۱)»)، تکهٔ کمیتِ
+       مرکبِ دیگر یا حاصلِ رابطهٔ نوشته است (a38 A.liveForeign31)، آن متن دست نمی‌خورد (C31-36 pwC2 «۲٪ نه ۱٪» ⇒ «۲) یه …») */
+    var guard31 = function (T, v) { if (R.edit || typeof T !== "string" || typeof v !== "string" || v === T || !A.liveForeign31) return v; /* ✏️ ِ خودش دقیقاً می‌گوید چه عوض شود */ try { var p = 0, q = 0; while (p < T.length && p < v.length && T.charAt(p) === v.charAt(p)) p++;
+        while (q < T.length - p && q < v.length - p && T.charAt(T.length - 1 - q) === v.charAt(v.length - 1 - q)) q++; var a = p, b = T.length - q, DG = /[0-9۰-۹٠-٩.٫]/;
+        while (a > 0 && DG.test(T.charAt(a - 1))) a--; while (b < T.length && DG.test(T.charAt(b))) b++; var seg = T.slice(a, b);
+        if (/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(seg) && (A.liveForeign31(T, a, b, (D21 && D21.o) || R.old || seg, R.frag) || (!R.edit && A.liveUnitClash31 && A.liveUnitClash31(T, a, b, ownText(cu), R.fix)))) return null; } catch (e31) { } return v; };
+    var sub = function (T, typed) { return guard31(T, sub0(T, typed)); };
+    var sub0 = function (T, typed) { var v = null;
       if (typeof T === "string" && R29n.length === 1 && R29o.length === 1) { var rs29 = rangeSub29(T); if (rs29 != null) return rs29; if (rng29(T).some(function (x) { return x.a === R29o[0].a && x.b === R29o[0].b; })) return null; }
       try { if (D21 && A.liveFixVal && (D21.n || "").trim()) v = A.liveFixVal(T, D21); } catch (e) { v = null; }
       /* دورِ ۲۸ (R2، C88): جفتِ کمینه از حرفِ خودش (D21.c88) که جایگزینیِ درجایش برابریِ نوشته‌شده‌ای را دروغ می‌کرد رد شد — جایگزینیِ زمخت‌تر («۵ متر²)») جایش نمی‌نشیند؛ عددهای کهنه را موتورِ کهنگی می‌گوید */
       if (v == null && D21 && D21.c88 && typeof T === "string" && String(D21.o).trim()) { var esc28 = String(D21.o).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[.٫]/g, "[.٫]"), re28 = new RegExp("(^|[^0-9۰-۹٠-٩.٫])(" + esc28 + ")(?![0-9۰-۹٠-٩]|[.٫][0-9۰-۹٠-٩])", "g"), m28 = T.match(re28) || [];
         /* همان یک جای X در این رکورد (جایگزینیِ کمینه؛ برابریِ نوشته‌شده‌ای که دیگر برقرار نیست را موتورِ کهنگی «کهنه» می‌گوید) — چند جا ⇒ هیچ (نه حدس) */
-        m28 = (function () { var g = new RegExp(re28.source, "g"), x, k = []; while ((x = g.exec(T))) { var at = x.index + x[1].length; if (!LABEL29.test(T.slice(Math.max(0, at - 12), at))) k.push(x[0]); } return k; })();   // دورِ ۲۹ (D29-5): برچسبِ گام شمرده نمی‌شود
+        /* دورِ ۳۱ (bind، C205 (1)؛ C31-36 pwC2 «۲٪ نه ۱٪» ⇒ «۱)» ِ فهرست): شمارهٔ فهرست، تکهٔ کمیتِ مرکبِ دیگر و حاصلِ رابطهٔ نوشته (a38 A.liveQPart31) کمیتِ این اصلاح نیستند */
+        var q31 = function (at, len) { try { return !!(A.liveQPart31 && A.liveQPart31(T, at, at + len, String(D21.o))); } catch (e31) { return false; } };
+        m28 = (function () { var g = new RegExp(re28.source, "g"), x, k = []; while ((x = g.exec(T))) { var at = x.index + x[1].length; if (!LABEL29.test(T.slice(Math.max(0, at - 12), at)) && !q31(at, x[2].length)) k.push(x[0]); } return k; })();   // دورِ ۲۹ (D29-5): برچسبِ گام شمرده نمی‌شود
         /* دورِ ۲۹ (R2 correction، C88/C143؛ D29-26 arD2 «عرضِ حیاط ۵ نیست، ۴» — «۵» سه جا در صورت بود و صورت دست نخورد): چند جا ⇒ همان جایی که تکهٔ نام‌بردهٔ او («حیاط ۵ متر در ۸ متره») در همین متن است؛ وگرنه هیچ (نه حدس) */
         if (m28.length > 1 && R.frag) { var fz29 = String(T).indexOf(String(R.frag).trim()), fl29 = String(R.frag).trim().length; if (fz29 < 0) { var fr29 = fragRe(String(R.frag).trim()), mm29 = fr29 && fr29.exec(String(T)); if (mm29) { fz29 = mm29.index; fl29 = mm29[0].length; } }
           if (fz29 >= 0) { var g29 = new RegExp(re28.source, "g"), x29, hit29 = []; while ((x29 = g29.exec(T))) { var at29 = x29.index + x29[1].length; if (at29 >= fz29 && at29 < fz29 + fl29) hit29.push({ s: at29, e: at29 + x29[2].length }); }
+            hit29 = hit29.filter(function (h) { return !q31(h.s, h.e - h.s); });
             if (hit29.length === 1) return T.slice(0, hit29[0].s) + numOnly29(T.slice(hit29[0].s, hit29[0].e), String(D21.n)) + T.slice(hit29[0].e); } }
-        if (m28.length !== 1) return null; var g1 = new RegExp(re28.source, "g"), y1; while ((y1 = g1.exec(T))) { var a1 = y1.index + y1[1].length; if (LABEL29.test(T.slice(Math.max(0, a1 - 12), a1))) continue; return T.slice(0, a1) + numOnly29(y1[2], String(D21.n)) + T.slice(a1 + y1[2].length); } return null; }
+        if (m28.length !== 1) return null; var g1 = new RegExp(re28.source, "g"), y1; while ((y1 = g1.exec(T))) { var a1 = y1.index + y1[1].length; if (LABEL29.test(T.slice(Math.max(0, a1 - 12), a1)) || q31(a1, y1[2].length)) continue; return T.slice(0, a1) + numOnly29(y1[2], String(D21.n)) + T.slice(a1 + y1[2].length); } return null; }
       if (v == null) v = subst20(T, R.frag, R.fix, cu, R.old); if (v == null) v = subst19b(T, R.frag, R.fix, cu, R.old);
       if (v == null && fullNew21 && String(T || "").trim() && (String(T).trim() === srcT.trim() || (String(T).length >= 40 && srcT.indexOf(String(T).replace(/…$/, "")) === 0))) v = clip(fullNew21, 400);
       /* دورِ ۲۴ (R3، C24-12 s23 «۱.۵.۷۵ برابر» ⇒ «۱۲۰»): رکوردِ همان نوع که تکه را ندارد فقط وقتی کلاً با مقدارِ درست جایگزین می‌شود که نه ✏️ باشد (در ✏️ تکه و
