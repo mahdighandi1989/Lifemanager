@@ -3,7 +3,7 @@
 // A1 — خانواده فقط با ردِ همهٔ تبیین‌های فرعی‌اش کنار می‌رود.
 // A4 — نشانهٔ مشترکِ چند خانواده «زمینه» است نه شاهد؛ «هیچ‌وقت» ِ متنِ معما دربارهٔ تو نیست.
 // بی هیچ عددِ قراردادی: وضع‌ها «شاهد دارد» / «هنوز معلوم نیست» / «کنار رفت».
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

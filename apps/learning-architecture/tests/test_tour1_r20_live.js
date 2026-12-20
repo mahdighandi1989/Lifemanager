@@ -4,7 +4,7 @@
 //   (۲) بانکِ مستقلِ VARIANTS_R20 (tests/variants/VARIANTS_R20.json = tour1_polya/VARIANTS_R20.json؛ LLA_VARIANTS = مسیرِ دیگر) — هر ورودیِ سازوکارهای این سهم
 //       (RO1.by_fact و RO2.src_everywhere سویِ صفحه، RO5.edit_path سویِ صفحه، RO6.dossier_log، RO9.small جز نشانِ ساعت، MT1 بندهای ۷/۸/۱۷/۱۸) یک بررسی دارد؛
 //       ورودی‌هایی که مالِ مربی (a27/a29)، تمرین (a41/a42) یا مسیریابی‌اند با دلیل «not covered» چاپ می‌شوند و این آزمون را قرمز نمی‌کنند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

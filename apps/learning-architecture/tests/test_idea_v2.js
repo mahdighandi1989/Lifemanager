@@ -1,6 +1,6 @@
 // «💡 جایگاهِ ایده» — ممیزیِ ۲۰۲۶-۱۰-۱۵ (A1–A5). ایده همان‌گونه ساخته می‌شود که دستیار می‌سازد (AS.DO.idea_*، با سشنِ حرفِ کاربر)؛
 // پرونده‌ها، حکم، نتیجهٔ واقعی، نقد، جوابِ نقد، انتخابِ تصدیق و «🌱» همه با کنترل‌های واقعیِ صفحه؛ گذرِ روز با جابه‌جاییِ ساعتِ مرورگر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const W = ms => new Promise(r => setTimeout(r, ms));

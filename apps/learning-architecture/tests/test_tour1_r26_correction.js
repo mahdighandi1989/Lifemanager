@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۶، ۲۰۲۶-۱۱-۱۲) — DECISIONS_R26، خانوادهٔ Q2 «CORRECTION REACHES EVERYTHING BUILT ON IT, AND NOTHING ELSE» (fixer «correction»).
 //  بخشِ یکم: نقص‌های گروهِ B (U-table ِ داورِ کور، COMPARE26_judge) با **نوبتِ خودِ دونده** — بازپخشِ همان گام‌ها و همان جواب‌های مدل روی صفحهٔ ساخته‌شده (tests/tour1_r26_replay.js).
 //  بخشِ دوم (گروه‌های A، C، D): tests/test_tour1_r26_correction_acd.js ؛ بانکِ مستقل: tests/test_tour1_r26_correction_bank.js. LLA_R26_ONLY=نام،نام فقط همان موردها.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const { replay } = require('./tour1_r26_replay.js');
 const { CASES, SNAP, J } = require('./tour1_r26_correction_cases.js');
 const GROUP = process.env.LLA_R26_GROUP || 'B';

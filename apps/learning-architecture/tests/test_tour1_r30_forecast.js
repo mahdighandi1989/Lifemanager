@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۳۰، سهمِ «forecast»: خانوادهٔ F4؛ DECISIONS_R30 + C170، C120، C90، C91، C132/C152) — قرمزِ نخست با جمله‌های خودِ دونده‌های
 // هر چهار گروه (ctl/ai ِ T/round30X)، هر مثبت با بدلِ منفیِ خودش از همان رونوشت‌ها و از پیکرهٔ C178 (CORPUS_R30_F6/F2/F8؛ C136). روی ساختِ BASE30 (5c7ce364) قرمز.
 //  ساعتِ صفحه روی «دوشنبهٔ بعد از امروزِ خودِ اجرا، ۹ صبح» ثابت است؛ هیچ تاریخِ تقویمی در انتظارها نیست.  LLA_FILE = ساختِ دیگر؛ ONLY=<نامِ بخش‌ها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== 1); return d; })();

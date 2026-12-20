@@ -1,7 +1,7 @@
 // تورِ دستهٔ ۱ ِ پولیا — دورِ ۵ ِ اصلاح («live»): تونلِ «🔭 مسئلهٔ حل‌نشدهٔ خودم» با کنترل‌های واقعیِ صفحه (پهنای ۳۹۰، ساعتِ ساختگی).
 // بندها تصمیم‌های DECISIONS_R5 اند (F2 اولویتِ پرسشِ نوبت و کارتِ صفحه، F4 پیشنهادِ داور/نوع، F5 صداقتِ بازنگری، F7). هر بند روی مسیرِ واقعیِ کاربر و رکوردِ واقعی آزموده می‌شود.
 // خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE (اختیاری) = مسیرِ html ِ دیگری (برای دیدنِ خطِ قرمزِ پیش از اصلاح روی ساختِ پیشین).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

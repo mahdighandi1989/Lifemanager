@@ -3,7 +3,7 @@
 //  اجرا می‌شود (ساعتِ صفحه یخ‌زده: دوشنبه ۲۵ آبان ۱۴۰۵ + k، k = ۰…۶) و هیچ تاریخی در انتظارها نوشته نشده — D0 روزِ ساعتِ صفحه است و هر روز از تقویمِ خودِ صفحه
 //  ساخته می‌شود. قلم‌هایی که بانک روزِ هفته‌شان را بسته است (#144 «دوشنبه»، #153 «سه‌شنبه»، #173 «چهارشنبه») یک بار در همان روز و شش بار در شکلِ هم‌ارزِ
 //  روزهای دیگر (نامِ روزها نسبت به D0) اجرا می‌شوند. ONLY=<شماره‌ها> WD=<k‌ها>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

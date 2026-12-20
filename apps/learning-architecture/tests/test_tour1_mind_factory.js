@@ -5,7 +5,7 @@
 //  ۳) کارخانه (s32): تصدیقی که راهش «استقراء» است و با پیامدِ تأییدشده بیش‌اطمینان است ⇒ نخستین نقطهٔ خطا «راه استقراء»، نه «راه عقل و برهان».
 //  ۴) کاربرگِ «راه استقراء»: «علت یا هم‌بستگی؟» ⇒ hidden_ctrl ِ همان تصدیق (r_istiqra_hidden) — فقط خانهٔ خالی.
 //  ۵) پیوستِ CSV ⇒ نمودارِ خطیِ ستون‌های عددی، بی روند/برازش.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const W = ms => new Promise(r => setTimeout(r, ms));

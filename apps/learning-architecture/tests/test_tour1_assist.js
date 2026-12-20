@@ -19,7 +19,7 @@
 // 17) قدمِ ناموجود ⇒ صادقانه گفته می‌شود چه باز شد
 // 18) فرمول در حبابِ گفت‌وگو جدا (bdi) می‌نشیند
 // 20) پیوستِ CSV ⇒ نمودارِ A.MIND.csvBlock؛ 6b) مرحلهٔ ضعیف فقط به‌صورتِ احتمال؛ 12b) APP.HEUR_WISDOM
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

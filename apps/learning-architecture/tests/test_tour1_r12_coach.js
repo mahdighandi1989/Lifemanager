@@ -14,7 +14,7 @@
 //  terr    L7: آمار (σ/√n، n−1، «میانگینِ نمونه») ⇒ pr_statistical از نشانهٔ خودِ مسئله (cues_fa)؛ a_induction از B162 فقط برای استقرا از نمونه‌ها (s14 p9)
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلی، فرم‌های «🔭»)؛ خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE = ساختِ دیگر (خطِ قرمز: 53d0fc6)؛ ONLY=… ؛ DUMP=1؛
 // LLA_STRUCT_FIX=0 فیکسچرهای دورهای ۷–۱۲ را اجرا نمی‌کند (فقط پرامپت‌های همین آزمون).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');

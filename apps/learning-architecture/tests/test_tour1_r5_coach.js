@@ -8,7 +8,7 @@
 //  F4  ردهٔ «life» برای زندگی؛ سرواژه از نوع × داور؛ واژهٔ «اثبات» نوع را اثباتی نمی‌کند؛ به‌روزرسانیِ chat_invent نوع را دوباره حدس می‌زند.
 //  F6  سطرهای کتاب در قلاب با شناسهٔ دفترِ پوشش، در لحظهٔ خودشان.
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلیِ «میانگینِ لفظی»، کنش‌های مدل، فرم‌های «🔭»). خروج با کدِ غیرصفر در خطا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

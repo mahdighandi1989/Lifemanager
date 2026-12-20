@@ -6,7 +6,7 @@
 //  lt2 lt3 lt5 lt6 lt7  همهٔ موردهای LT2.case / LT3.stable / LT5.one / LT6.link / LT7.list ِ بانکِ مستقل (tests/variants/VARIANTS_R19c.json)،
 //                      هر کدام روی روزهای شبیه‌سازی‌شده (page.clock) — بازگشتِ دیر، فراموشی، پسرفت، تکرارِ همان روز، فروکشِ پس از «تثبیت شد»
 // LLA_FILE = ساختِ دیگر؛ ONLY=lt2,lt3 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./variants/VARIANTS_R19c.json');

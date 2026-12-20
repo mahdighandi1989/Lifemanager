@@ -5,7 +5,7 @@
 //      D28-4 (arD2 p10)، D28-7 (aD2 p6)، D28-16 (tD1 p16)، D28-27 (tD2 p20)، D28-28 (tD2 p21)، C28-10 (aC3 p28)، A27-19 (aA3 p8)، A28-34 (oA1 p33)
 //  هیچ تاریخی در انتظارها نوشته نشده: همه از ساعتِ یخ‌زدهٔ T0 و تقویمِ خودِ صفحه. LLA_FILE = ساختِ دیگر (قرمزِ اول). ONLY=<نامِ بخش‌ها، با ویرگول>
 //  گواهِ صفحه‌ای (C101 c) در test_tour1_r28_dates_replay.js است.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const T0 = Date.parse('2026-11-16T10:00:00+03:30');   // دوشنبه ۲۵ آبان: سه‌شنبه +۱، چهارشنبه +۲، پنجشنبه +۳، جمعه +۴، شنبه +۵، یکشنبه (۱ آذر) +۶

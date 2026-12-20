@@ -9,7 +9,7 @@
 //  neither  کنارِ هر اصلاحِ مثبت، شبیهِ منفی‌اش در همان بخش (واژهٔ مقیاس لغزشِ واقعی را نمی‌پوشاند؛ «≈» اتحادِ نادرست را ✓ نمی‌کند؛ …)
 //  clock    روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE26)؛ ONLY=engine,block,contest,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

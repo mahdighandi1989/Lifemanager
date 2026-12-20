@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۸، سهمِ «story»: R5 — C86، C95، C96، C97؛ F3، F9، F10، F11؛ A28-12، A28-13، A28-27) — قرمزِ نخست با جمله‌های خودِ دونده‌ها
 //  (ctl/cN.json و ai/rN.txt ِ T/round28X)، هر مثبت با بدلِ منفیِ خودش. LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE28)؛ ONLY=<پیشوندِ بخش‌ها با ویرگول>.
 //  ساعتِ صفحه دست نمی‌خورد و هیچ تاریخِ تقویمی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 

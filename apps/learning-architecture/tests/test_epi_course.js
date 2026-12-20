@@ -1,5 +1,5 @@
 // دورهٔ گام‌به‌گامِ کارخانهٔ معرفت‌شناسی (a13_epi_course.js) — روی نسخهٔ مستقلِ ساخته‌شده (dist/learning-architecture.html)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { installWriteSpy, settle, until } = require('./page_sync');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');

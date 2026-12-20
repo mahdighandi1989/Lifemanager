@@ -2,7 +2,7 @@
 //  بانکِ مستقلِ VARIANTS_R26 (tests/variants/VARIANTS_R26.json؛ LLA_VARIANTS = مسیرِ دیگر): هر ورودیِ «Q2.correction_reach» یک بررسی، با شمارهٔ جایش در فایل (#n، ۱‌پایه مثلِ VARIANTS_R26.md).
 //  هر بررسی نقشِ همان ورودی را اجرا می‌کند: [chat] نوبتِ واقعیِ دستیار با گزارشِ retract ِ مدلِ لفظی (مدل گزارش می‌دهد، صفحه می‌سنجد)، [edit] ✏️ ِ کامل، [page]/[prompt]/[time] خودِ صفحه و پرامپتِ بعدی.
 //  متنِ ورودی‌ها دست نخورده است؛ ورودی‌ای که برآورده نمی‌شود با دلیل در NC (not covered) گزارش می‌شود، نه بی‌صدا. هیچ تاریخِ تقویمیِ ثابتی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

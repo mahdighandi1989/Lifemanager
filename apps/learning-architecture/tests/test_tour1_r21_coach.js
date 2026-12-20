@@ -4,7 +4,7 @@
 //  runners  جمله‌های خودِ گزارش‌های دورِ ۲۱ (B·D1/D3/D7/D10/D12/D14، C21-1/6/7/9/10/15، D·1/4/7/10/11، A21-1/2/5/12/20/22، models N1/N5/ردهٔ ۲/۵)
 //  bank     همهٔ ورودی‌های سازوکارهای همین سهم در بانکِ مستقلِ tests/variants/VARIANTS_R21.json (بقیه با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=route,runners,r3,r6,r7,r8,addA
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

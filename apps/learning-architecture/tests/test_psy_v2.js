@@ -2,7 +2,7 @@
 // H2 رقم‌های فارسی در پاسخِ آزاد · H3 اطمینان به پاسخ ≠ احتمالِ رویداد · M1 ساعتِ معما ماندگار · M2 روزی یکی · M3 روزِ محلی ·
 // M4 ماندگاری = نخستین پاسخِ پس از موعد · M5 بی شمارشِ دوباره · M6 بی برشِ قراردادی · M7 اسلایدرِ دست‌نخورده ≠ اطمینان ·
 // M8 گوشیِ ۳۹۰px بی لغزشِ افقی · M9 درصدِ هم‌سن‌ها در گویهٔ توصیفی · LOW: شمارِ لنگرها، تاریخِ فارسی، «دیده‌ام»/پایانِ زمان، قاعدهٔ دستیار.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const sleep = ms => new Promise(r => setTimeout(r, ms));

@@ -2,7 +2,7 @@
 //   C58 یک راه (اصلاحِ رکوردِ ثبت‌شده: یک تاریخچه، یک پرسش)، C68 (پذیرفتنِ پیشنهاد خودش اصلاح است)، D27-24 (گامِ فرمِ بی‌زمان)، C63 / C67 / بانکِ R27 #71 (حساب)،
 //   جای‌های هم‌طولِ norm (WORKLOG 137)، بانکِ R27 #84 (وابستگیِ فقط‌واژه)، B27·D18 (مرحله از رکوردِ خودِ صفحه)، بانکِ R27 #317.
 //   هر مثبت جفتِ منفیِ هم‌شکلش را دارد. ساعتِ صفحه یخ زده است (هیچ تاریخِ تقویمیِ ثابتی در انتظارها نیست). SEC=<نامِ بخش‌ها با ویرگول>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const T0 = Date.parse('2026-10-18T10:00:00+03:30');   // یکشنبه

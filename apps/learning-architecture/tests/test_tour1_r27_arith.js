@@ -7,7 +7,7 @@
 //  neither  کنارِ هر اصلاحِ مثبت، شبیهِ منفی‌اش (C40: جمعِ درست جمع می‌ماند؛ C41: «۳ تا ۴ تا مهمون» بازه است؛ C42: سه‌نقطهٔ غیرِ حسابی نسنجیده؛ C43: «آره» ِ تنها به سطرِ کسِ دیگر نمی‌خورد؛ …)
 //  clock    روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست (تاریخِ بانکِ #63 از امروز ساخته می‌شود)
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE27)؛ ONLY=engine,answer,block,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -4,7 +4,7 @@
 //  C28-21: دکمهٔ برگشت گیومهٔ دوتایی نمی‌گیرد. B30·D23: C117 و C89 در ثبت‌گاهِ قاعده‌ها (بسته به تابعِ خودشان).
 //  B26·D16: همان تاریخِ تولدِ ثبت‌شده دوباره ⇒ یک سطرِ «از پیش ثبت است». D26-36: «بپرس» ِ list_update فقط برای مدل است.
 // LLA_FILE = ساختِ دیگر (برای قرمز بودن روی BASE30).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {
