@@ -1,0 +1,104 @@
+// تورِ پولیا (دستهٔ ۱، دورِ ۳۱، سهمِ «forecast»: خانوادهٔ F4؛ DECISIONS_R31 + C208 (a)–(f) برای پرسش‌گرهای 🎯) — قرمزِ نخست با جمله‌های خودِ دونده‌های
+// هر چهار گروه (fixtures/r31_tour)، هر مثبت با بدلِ منفیِ خودش (C136). روی ساختِ BASE31 (پس از ادغامِ harness/oracle/prior/arith) قرمز.
+//  ساعتِ صفحه روی «دوشنبهٔ بعد از امروزِ خودِ اجرا، ۹ صبح» ثابت است؛ هیچ تاریخِ تقویمی در انتظارها نیست.  LLA_FILE = ساختِ دیگر؛ ONLY=<نامِ بخش‌ها با ویرگول>.
+//  نوبتِ {u, ai}: پیامِ او با جوابِ مربیِ همان نوبت (برای پرسشِ خودِ مربی، B31·D18).
+const { chromium } = require('./lla_boot.js');
+const path = require('path');
+const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
+const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== 1); return d; })();
+
+(async () => {
+  const b = await chromium.launch(); const errors = []; const info = { n: 0, ok: 0 };
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+  p.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  p.on('dialog', d => { d.dismiss(); });
+  await p.route('**/fonts.googleapis.com/**', r => r.abort());
+  await p.clock.install({ time: D0 });
+  await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(250);
+  await p.evaluate(() => {
+    APP.S.loaded = true; window.__q = []; window.__noNav = true;
+    APP.HOST = { report: async () => ({ id: 'sh1', number: 1 }), sheets: async () => [], sheet: async () => null, note: async () => ({ ok: true }), remind: async () => ({ ok: true }), unremind: async () => ({ ok: true }), mail: async () => ({ status: 'sent' }) };
+    APP.callAI = async (sys, user, opts) => { let r = __q.shift(); const t = r === undefined ? { reply: 'باشه.', status: 'related', memory: 'm', actions: [] } : r; const text = typeof t === 'string' ? t : JSON.stringify(t); return opts && opts.withMeta ? { text, files: [] } : text; };
+    window.__turn = async (text, acts) => { __q.push({ reply: 'خوب.', status: 'related', memory: 'm', actions: acts || [] }); await APP.ASSIST.send(text); __q.length = 0; };
+    window.__live = () => { ['achat', 'eprog', 'eprob', 'kcase', 'pr', 'card', 'deadline', 'fcast', 'prereq', 'topic', 'wchain', 'case', 'practice', 'prc', 'ex'].forEach(t => APP.S.all(t).forEach(r => APP.S.del(r.id))); localStorage.removeItem('lla.assist.cur');
+      APP.go('home'); APP.ASSIST.newSession(); const pid = APP.liveCreate('مسئلهٔ آزمون', 'یه مسئلهٔ واقعی دارم که باید حلش کنم و ببینم چی میشه.', 'find', { by: 'user', sess: APP.ASSIST.cur().id }).p.id; APP.liveBindSession(pid, APP.ASSIST.cur(), { force: true }); return pid; };
+    window.__st = () => { const s = APP.ASSIST.cur(); let dq = []; try { dq = (APP.dueList() || []).filter(x => x.k === 'dq').map(x => x.txt); } catch (e) { dq = ['ERR ' + e.message]; }
+      return { fc: APP.S.all('fcast').filter(x => !x.sample).map(x => ({ q: x.q, p: x.p, due: x.due || '', out: x.outcome || '' })), sys: s.msgs.filter(m => m.role === 'sys').map(m => m.text), dq }; };
+  });
+  const run = async (turns) => { await p.evaluate(() => __live()); const out = []; for (const t of turns) { if (t && t.clock) { await p.clock.runFor(t.clock); continue; } const [x, a, r] = Array.isArray(t) ? t : (t && t.u ? [t.u, t.a || null, t.ai] : [t, null]); await p.evaluate(([x, a, r]) => { if (r) { __q.push({ reply: r, status: 'related', memory: 'm', actions: a || [] }); return APP.ASSIST.send(x).then(() => { __q.length = 0; }); } return __turn(x, a); }, [x, a, r || null]); out.push(await p.evaluate(() => __st())); } return out; };
+
+  const J = (x) => JSON.stringify(x);
+  const nz = (x) => String(x || '').replace(/[‌\s]+/g, ' ').trim();
+  const newSys = (A, i) => A[i].sys.slice(i ? A[i - 1].sys.length : 0);
+  const K = {};
+  const ASKQ = 'پیش از خرید پیش‌بینی کن: مخزنِ ۱۰ هزار لیتری در سالِ اول چقدر پر می‌شود، و چقدر به این پیش‌بینی مطمئنی؟';
+
+  /* ---------- B31·D18 (bp2 p12): اطمینانِ تنها در پاسخِ درخواستِ پیش‌بینیِ مربی ⇒ «اطمینانِ کدام پیامد؟» و پاسخش 🎯 — هرگز 🎯 با متنِ «هشتاد درصد مطمئنم» (B28·D15) ---------- */
+  K.B31_D18 = async () => { const bad = [];
+    let A = await run([{ u: 'با ۱۴۰ میلی‌متر: ۶۰ × ۰.۱۴ = ۸.۴ متر مکعب، یعنی ۸۴۰۰ لیتر. تصمیم گرفتم یه مخزن پلی‌اتیلن ۱۰ هزار لیتری بخرم که یه کم هم جای اضافه داشته باشه.', ai: ASKQ }, 'هشتاد درصد مطمئنم. راستش اولش که میلی‌متر و متر رو قاطی کردم فکر کردم دیگه سنم رفته بالا و ریاضیم ضعیفه.', 'سالِ اول حدودِ ۸ هزار لیتر پر میشه.']);
+    if (A[1].fc.length || !newSys(A, 1).some(x => /^🎯 «۸۰ درصد» — اطمینانِ کدام پیامد؟/.test(x))) bad.push('ask ' + J([A[1].fc, newSys(A, 1)]));
+    if (!(A[2].fc.length === 1 && A[2].fc[0].p === 80 && /۸ هزار لیتر پر میشه/.test(A[2].fc[0].q))) bad.push('answer ' + J(A[2].fc));
+    /* بدل: مربی پیامد را نام برد ⇒ 🎯 ِ همان بی پرسش */
+    A = await run([{ u: 'تصمیم گرفتم مخزن ۱۰ هزار لیتری بخرم.', ai: 'چقدر مطمئنی که مخزن تا آخرِ سال پر میشه؟' }, 'هشتاد درصد مطمئنم. راستش خیلی بارون نمیاد.']);
+    if (!(A[1].fc.length === 1 && A[1].fc[0].p === 80 && /مخزن تا آخرِ سال پر میشه/.test(A[1].fc[0].q)) || newSys(A, 1).some(x => /کدام پیامد/.test(x))) bad.push('named ' + J([A[1].fc, newSys(A, 1)]));
+    /* بدل: پیامِ بعدی پاسخ نیست ⇒ هیچ 🎯 */
+    A = await run([{ u: 'تصمیم گرفتم یه مخزن ۱۰ هزار لیتری بخرم.', ai: ASKQ }, 'هشتاد درصد مطمئنم.', 'مرسی، فعلاً همین.']); if (A[2].fc.length) bad.push('noans ' + J(A[2].fc));
+    /* بدل: مربی پیش‌بینی نخواست ⇒ نه 🎯، نه پرسش */
+    A = await run([{ u: 'مخزن رو خریدم.', ai: 'خوب است.' }, 'هشتاد درصد مطمئنم. راستش خسته‌م.']); if (A[1].fc.length || newSys(A, 1).some(x => /کدام پیامد/.test(x))) bad.push('nocoach ' + J(newSys(A, 1)));
+    return [!bad.length, bad.join(' | ')]; };
+
+  /* ---------- A31-7 (s01 p55): «الان N٪ مطمئنم» زمانِ اطمینان است ⇒ موعدِ «امروز» نمی‌سازد + بدل‌ها (روزِ خودِ ادعا) ---------- */
+  K.A31_7 = async () => { const bad = [];
+    let A = await run(['الان ۸۰ درصد مطمئنم که صاحبخونه سرِ امضا میاد.']); if (!(A[0].fc.length === 1 && A[0].fc[0].due === '' && A[0].fc[0].p === 80)) bad.push('A31-7 ' + J(A[0].fc));
+    A = await run(['الان ۸۰ درصد مطمئنم که صاحبخونه فردا سرِ امضا میاد.']); if (!newSys(A, 0).some(x => /^🎯 موعدِ این پیش‌بینی/.test(x))) bad.push('fardā ' + J(newSys(A, 0)));
+    A = await run(['۸۰ درصد مطمئنم که همین امروز صاحبخونه سرِ امضا میاد.']); if (!(A[0].fc.length === 1 && A[0].fc[0].due)) bad.push('emruz ' + J(A[0].fc));
+    return [!bad.length, bad.join(' | ')]; };
+
+  /* ---------- A31-9 / C30-20: درصدِ دوم پس از «،» ⇒ 🎯 ِ دوم + بدل (C148/QW30: «…، ۲۰ درصد تخفیف …» داده است) ---------- */
+  K.A31_9 = async () => { const bad = [];
+    let A = await run(['فکر کنم ۹۰ درصد آخرِ قرارداد ودیعه رو کامل پس میدن، ۴۰ درصد هم وامِ ماشین رو زودتر تسویه می‌کنم.']);
+    if (!(A[0].fc.length === 2 && A[0].fc.some(f => nz(f.q) === nz('آخرِ قرارداد ودیعه رو کامل پس میدن') && f.p === 90) && A[0].fc.some(f => nz(f.q) === nz('وامِ ماشین رو زودتر تسویه می‌کنم') && f.p === 40))) bad.push('A31-9 ' + J(A[0].fc));
+    A = await run(['فکر کنم ۹۰ درصد آخرِ قرارداد ودیعه رو کامل پس میدن، ۲۰ درصد تخفیف هم می‌گیرم.']); if (A[0].fc.length !== 1) bad.push('QW ' + J(A[0].fc));
+    return [!bad.length, bad.join(' | ')]; };
+
+  /* ---------- C31-40 / D31-36: «شاید N٪ … زنگ بزنه»، «تقریباً مطمئنم … برمی‌گردونه» آینده‌اند + بدل (گذشته) ---------- */
+  K.FUT31 = async () => { const bad = [];
+    let A = await run(['شاید ۴۰٪ همکارم فردا زنگ بزنه.']); if (!(A[0].fc.length === 1 && A[0].fc[0].p === 40)) bad.push('C31-40 ' + J(A[0].fc));
+    A = await run(['تقریباً مطمئنم هفتهٔ بعد بیمه پولِ اضافه رو برمی‌گردونه.']); if (!newSys(A, 0).some(x => /برمی‌گردونه» — چند درصد مطمئنی؟/.test(x))) bad.push('D31-36 ' + J(newSys(A, 0)));
+    A = await run(['تقریباً مطمئنم هفتهٔ پیش بیمه پولِ اضافه رو برگردوند.']); if (A[0].fc.length || newSys(A, 0).some(x => /چند درصد مطمئنی/.test(x))) bad.push('past ' + J(newSys(A, 0)));
+    return [!bad.length, bad.join(' | ')]; };
+
+  /* ---------- C31-38 (pwC2 p32): نتیجه‌گیریِ «… پس شد» پاسخِ پرسشِ «حدودِ N حساب می‌شود؟» ِ صفحه + بدل‌ها («پس نشد»، پیامِ بی‌ربط) ---------- */
+  K.C31_38 = async () => { const bad = []; const pre = ['۷۰ درصد مطمئنم حدودِ ۱۰ تا مشتری تا جمعه میان.', 'تا جمعه ۹ تا مشتری اومدن.'];
+    let A = await run(pre.concat(['حدودِ ۱۰ برای من یعنی ۹ تا ۱۱؛ پس شد.'])); if (A[2].fc[0].out !== 'شد' || newSys(A, 2).some(x => /بی‌جواب ماند — چیزی داوری نشد/.test(x))) bad.push('C31-38 ' + J([A[2].fc, newSys(A, 2)]));
+    A = await run(pre.concat(['برای من حدودِ ۱۰ یعنی دقیقاً ۱۰؛ پس نشد.'])); if (A[2].fc[0].out !== 'نشد') bad.push('nashod ' + J(A[2].fc));
+    A = await run(pre.concat(['یه سؤال دیگه دارم دربارهٔ قیمت.'])); if (A[2].fc[0].out) bad.push('unrelated ' + J(A[2].fc));
+    return [!bad.length, bad.join(' | ')]; };
+
+  /* ---------- C31-41 (pwC2 p44) + A31-41 / B31·D46: «بارون نه.» 🎯 ِ یگانه‌ای را که نامش را دارد می‌بندد و پرسشِ موعدش هم بسته می‌شود؛ بدل‌ها (دو نامزد ⇒ «کدام؟»؛ «جمعه نه»؛ نامِ دیگر) ---------- */
+  K.C31_41 = async () => { const bad = [];
+    let A = await run(['فکر کنم ۷۰ درصد فردا بارون بیاد.', { clock: 86400000 }, 'بارون نه.']);
+    if (A[1].fc[0].out !== 'نشد' || newSys(A, 1).some(x => /موعدِ پیش‌بینی بی‌جواب ماند/.test(x)) || A[1].dq.some(x => /بارون/.test(x))) bad.push('C31-41 ' + J([A[1].fc, newSys(A, 1), A[1].dq]));
+    A = await run(['فکر کنم ۷۰ درصد فردا بارون بیاد. ۶۰ درصد هم مطمئنم بارون تا شنبه بند میاد.', 'بارون نه.']); if (A[1].fc.some(f => f.out) || !newSys(A, 1).some(x => /^🎯 کدام پیش‌بینی؟/.test(x))) bad.push('two ' + J(newSys(A, 1)));
+    A = await run(['۷۰ درصد مطمئنم جمعه امتحانِ آمارم رو قبول میشم.', 'جمعه نه.']); if (A[1].fc.some(f => f.out)) bad.push('day ' + J(A[1].fc));
+    A = await run(['فکر کنم ۷۰ درصد فردا بارون بیاد.', 'ماشین نه.']); if (A[1].fc.some(f => f.out)) bad.push('noun ' + J(A[1].fc));
+    A = await run(['۷۰ درصد مطمئنم فردا جلسه برگزار میشه.', 'آره، جلسه برگزار شد.']); if (A[1].fc[0].out !== 'شد' || newSys(A, 1).some(x => /موعدِ پیش‌بینی بی‌جواب ماند/.test(x))) bad.push('A31-41 ' + J(newSys(A, 1)));
+    return [!bad.length, bad.join(' | ')]; };
+
+  /* ---------- D31-24 (tD1 p23/p33) + A31-8 (s01 p56/p59): نهادِ ادعا به‌تنهایی، یا جمله‌ای با اطمینانِ تازه، گزارشِ سرانجام نیست + بدل‌ها (گزارشِ واقعی) ---------- */
+  K.D31_24 = async () => { const bad = []; const P = '۸۰ درصد مطمئنم پارکت تا آخرِ آذر نصب میشه.';
+    let A = await run([P, 'کارتن‌های پارکت: ۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه.', 'برگردیم به پارکت. گامِ ۳ رو قبول ندارم؛ ۲۲ × ۸۵۰ هزار میشه ۱۸ میلیون و ۷۰۰ هزار تومن.']);
+    if ([1, 2].some(i => newSys(A, i).some(x => /نتیجه‌اش معلوم شده|پرسشِ داوری بی‌جواب/.test(x)))) bad.push('D31-24 ' + J([newSys(A, 1), newSys(A, 2)]));
+    A = await run([P, 'پارکت نصب شد.']); if (A[1].fc[0].out !== 'شد') bad.push('real ' + J(A[1].fc));
+    A = await run([P, 'نصب تموم شد.']); if (!(A[1].fc[0].out === 'شد' || newSys(A, 1).some(x => /نتیجه‌اش معلوم شده/.test(x)))) bad.push('verb ' + J(newSys(A, 1)));
+    A = await run(['۸۰ درصد مطمئنم که صاحبخونه سرِ امضا میاد.', 'فکر کنم الان صاحبخونه داره متنِ قرارداد رو می‌خونه، شاید ۷۰ درصد.', 'پنجشنبه. فکر کنم ۹۰ درصد آخرِ قرارداد ودیعه رو کامل پس میدن، ۴۰ درصد هم وامِ ماشین رو زودتر تسویه می‌کنم.']);
+    if ([1, 2].some(i => newSys(A, i).some(x => /نتیجه‌اش معلوم شده|پرسشِ داوری بی‌جواب/.test(x)))) bad.push('A31-8 ' + J([newSys(A, 1), newSys(A, 2)]));
+    A = await run(['۸۰ درصد مطمئنم که صاحبخونه سرِ امضا میاد.', 'صاحبخونه اومد و امضا کرد.']); if (A[1].fc[0].out !== 'شد') bad.push('A31-8 real ' + J(A[1].fc));
+    return [!bad.length, bad.join(' | ')]; };
+
+  for (const k of Object.keys(K)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(k)) continue; info.n++;
+    try { const r = await K[k](); if (r[0]) info.ok++; else errors.push(k + ' ⇒ ' + String(r[1]).slice(0, 1200)); } catch (e) { errors.push(k + ' exception: ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ')); } }
+  console.log(JSON.stringify(info));
+  console.log(errors.length ? 'ERRORS(' + errors.length + '):\n' + errors.join('\n') : 'NO ERRORS');
+  await b.close(); process.exit(errors.length ? 1 : 0);
+})();
