@@ -3521,12 +3521,15 @@
       if (typeof x === "number" || /^\d+$/.test(String(x))) { var u = all[+x - 1]; m = u && W.indexOf(u) >= 0 ? u : null; }
       else if (String(x || "").trim().length >= 2) m = W.filter(function (u) { return quoteIn(String(x), u.text); })[0] || null;
       if (!m) return;
-      var ans = /(?:جواب|پاسخ)[^0-9۰-۹.؟?!\n]{0,12}([0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?)/.exec(String(m.text || ""));
-      if (ans && sol && dataNums(sol).length && dataNums(sol).indexOf(faDigits(ans[1]).replace("٫", ".")) < 0) return;   // وارسیِ جوابِ رهاشده
+      if (chkAbandoned31(m, sol)) return;   // وارسیِ جوابِ رهاشده
       if (out.indexOf(m) < 0) out.push(m);
     });
     return out;
   }
+  /* وارسیِ جوابِ رهاشده (همان سنجهٔ RC4 ِ chkMsgsOk، بیرون کشیده برای دو راهِ پشتیبان — پایلوتِ F8، دورِ ۳۱): جوابی که پیامِ وارسی نام می‌برد با پاسخِ گزارش‌شدهٔ مدل
+     (chat_solved.solution) نمی‌خواند ⇒ آن پیام وارسیِ همین پاسخ نیست. وارسی با رکوردها/عدد است، نه معنای واژه: «نه، جوابم عوض شد، ۸ است.» پس از «جواب ۶ رو جایگذاری کردم» */
+  function chkAbandoned31(m, sol) { var ans = /(?:جواب|پاسخ)[^0-9۰-۹.؟?!\n]{0,12}([0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?)/.exec(String((m && m.text) || ""));
+    return !!(ans && sol && dataNums(sol).length && dataNums(sol).indexOf(faDigits(ans[1]).replace("٫", ".")) < 0); }
   var LIGHT = /^(?:کرد|کن|شد|بود|هست|دار|دیگه|دیگر|خیلی|بعد|اون|همون|هم|چیز)/;
   function chkVerdict(s, b, a, st) {
     if (!b) return; var C = (s && s.coach) || {}, um = lastUserMsg(s), key = um ? mkey(um.text) : "";
@@ -3540,14 +3543,14 @@
        فقط هم‌پوشانی می‌دید و «شاید» می‌گفت، حتی وقتی وارسی در پیامِ خودِ او بود. حالا صفحه خودش در پیام‌های او (پس از صورت، نه خودِ پیامِ صورت) پیامی می‌جوید که وارسیِ گزارش‌شده
        را با دست‌کم دو واژهٔ معنادار در خود دارد؛ یافت ⇒ «وارسی شد — با پیام‌های خودت» با نقلِ همان پیام. «شاید …» فقط وقتی پیام‌هایش چنین وارسی‌ای ندارند.
        هم‌شکلِ منفی: هم‌پوشانیِ یک‌واژه‌ای یا فقط با خودِ صورت ⇒ همان «شاید». */
-    if (any && !msgs && !rep) { var need30 = Math.min(2, tk.length), own30 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))); })
+    if (any && !msgs && !rep) { var need30 = Math.min(2, tk.length), own30 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))) && !chkAbandoned31(m, a && a.solution); })
         .map(function (m) { var u = tokN(m.text); return { m: m, n: tk.filter(function (w) { return u.indexOf(w) >= 0; }).length }; }).filter(function (x) { return need30 >= 2 && x.n >= need30; }).sort(function (x, y) { return y.n - x.n; });
       if (own30.length) { b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "page30"; b.chkMsgs = [clip(own30[0].m.text, 160)]; return; } }
     /* دورِ ۳۱ (stage، C209 — B31·D22 aB4 p5/p8 «وارسی کردم: ۲۳ + ۱۲ = ۳۵ سر. پاها: ۲۳×۲ = ۴۶ و ۱۲×۴ = ۴۸، روی هم ۹۴. درسته!»): وارسیِ عددی واژهٔ معنادارِ کافی برای هم‌پوشانیِ C186
        ندارد، پس «شاید» ماند و صفحهٔ مسئله دوباره «جواب را در شرط جای‌گذاری کن» پرسید. حالا اگر گزارشِ وارسیِ مدل عیناً در پیامی از خودِ او (پس از صورت) هست و آن پیام وارسیِ
        گزارش‌شدهٔ خودش است یا حسابی که صفحه ✓ می‌خواند (a45 ST.chkText209 / ST.arithChk) ⇒ «وارسی شد — با پیام‌های خودت». هم‌شکلِ منفی: نقلی که در پیامِ او نیست، یا پیامی
        که وارسی نیست ⇒ همان «شاید». */
-    if (any && String(a.check || "").trim().length >= 6) { var ST31 = A.STORY || {}, own31 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))) && quoteIn(String(a.check), m.text); })
+    if (any && String(a.check || "").trim().length >= 6) { var ST31 = A.STORY || {}, own31 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))) && quoteIn(String(a.check), m.text) && !chkAbandoned31(m, a.solution); })
         .filter(function (m) { var ok31 = false; try { ok31 = !!(ST31.chkText209 && ST31.chkText209(m.text)); if (!ok31 && ST31.arithChk) { var X = ST31.arithChk(String(m.text), String(m.text)); ok31 = X.some(function (c) { return c && c.ok === true; }) && !X.some(function (c) { return c && c.ok === false; }); } } catch (e) { } return ok31; });
       if (own31.length) { b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "page31"; b.chkMsgs = [clip(own31[0].text, 160)]; return; } }
     if (any) { b.verdict = "maybe"; b.chkBy = "overlap"; b.chkRes = "نتیجه سالم ماند — به گزارشِ گفت‌وگو؛ از پیام‌های خودت هنوز سنجیده نشد"; }
