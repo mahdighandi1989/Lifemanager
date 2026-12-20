@@ -6,7 +6,21 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
 
 (async () => {
   const b = await chromium.launch(); const errors = []; const ran = [];
-  const chk = (c, m) => { if (!c) errors.push(m); };
+  /* EXPECTED-REOPENED (decisions/RULINGS_S10_2.md, integration integrate31): the checks whose message starts with a prefix below test behaviour that
+     the §10.2 integration QUARANTINED — code kept, store path off by a flag in APP.Q31 (docs/overhaul/REMOVAL_CANDIDATES.md). Such a run is replayed
+     twice: flags ON (set before load) ⇒ every check must pass (the kept code still does what the fixer proved); flags OFF (the shipped state) ⇒ the
+     named checks must FAIL (the id is reopened and stays on the round-31 defect list) and every other check must still pass.
+     Remove an entry only when the id is redone through a model report. */
+  const REOPEN31 = {
+    A_s01: [['F4'], ['A31-9 s01 p59'], 'A31-9'],
+    C_pwC2: [['F14', 'F3', 'F6'], ['C31-39/C30-20 pwC2', 'C31-40 pwC2 p41', 'C31-41 pwC2 p44'], 'C31-39, C31-40, C31-41 single case'],
+    D_tD2: [['F16', 'F10'], ['D31-27 tD2 p37', 'D31-28 tD2 p39'], 'D31-27, D31-28 auto part'],
+    D_tD4: [['F3', 'F14', 'F17'], ['D31-36 tD4 p24', 'D31-20 tD4 p38', 'tD4 p44'], 'D31-36, C31-39 (D31-20 «۷۰٪ باران/۳۰٪ برف» is the dayConf31 rewrite), tD4 p44'],
+    A_s05: [['F9'], ['A30-14 s05 p21'], 'A30-14'],
+    A_aA4: [['F9'], ['A30-14 aA4 p8'], 'A30-14'],
+    B_oB1: [['F18', 'F9'], ['B31·D32 oB1 p37'], 'B31·D32'] };
+  let OFF = null;
+  const chk = (c, m) => { const n = OFF && OFF.names.filter(x => String(m).indexOf(x) === 0)[0]; if (n) { if (!c) OFF.fail[n] = 1; return; } if (!c) errors.push(m); };
   const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').indexOf(n) >= 0;
   /* سطرهای صفحه پس از نخستین پیامِ او که با re می‌خواند (تا پیامِ بعدیِ او)، در همهٔ سشن‌ها */
   const ST = (R) => R.page.evaluate(() => { const o = { turns: [], fc: APP.S.all('fcast').filter(x => !x.sample).map(x => ({ q: x.q, p: x.p, due: x.due || '', out: x.outcome || '' })) };
@@ -14,8 +28,11 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     return o; });
   const at = (S, re) => S.turns.filter(t => re.test(t.u));
   const J = (x) => JSON.stringify(x).slice(0, 900);
-  const rp = async (name, fn) => { if (!want(name)) return; let R = null;
-    try { R = await replayRun(b, name, { rich: false }); const S = await ST(R); await fn(S, R); ran.push(name); } catch (e) { errors.push(name + ' — exception: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
+  const rp = async (name, fn) => { const Q = REOPEN31[name]; if (!Q || !want(name)) return rp0(name, fn);
+    await rp0(name, fn, Q[0]);
+    OFF = { names: Q[1], fail: {} }; try { await rp0(name, fn); } finally { const o = OFF; OFF = null; Q[1].forEach(n => { if (!o.fail[n]) errors.push(n + ' :: quarantined (' + Q[0].join('+') + ', ' + Q[2] + ') but it still passes with the flag off'); }); } };
+  const rp0 = async (name, fn, q31) => { if (!want(name)) return; let R = null;
+    try { R = await replayRun(b, name, { rich: false, q31: q31 || [] }); const S = await ST(R); await fn(S, R); ran.push(name); } catch (e) { errors.push(name + ' — exception: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
     if (R) await R.close().catch(() => { }); };
 
   // B31·D18 — bp2 p12 «هشتاد درصد مطمئنم. راستش …» ⇒ «اطمینانِ کدام پیامد؟» (نه 🎯 با متنِ «هشتاد درصد مطمئنم»)

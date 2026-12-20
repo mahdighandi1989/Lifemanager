@@ -78,7 +78,8 @@ async function replayRunOnce(browser, name, opt) {
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
   await ctx.addInitScript(BOOT.INIT);
   /* integrate31 (RULINGS_S10_2): opt.q31 = پرچم‌های قرنطینه‌ای که آزمون پیش از بارگذاری روشن می‌کند (APP.Q31؛ دامپ هرگز آن را نمی‌دهد) */
-  if (opt.q31 && opt.q31.length) await ctx.addInitScript('window.__llaQ31=' + JSON.stringify(Object.fromEntries(opt.q31.map(f => [f, true]))) + ';');
+  const q31 = opt.q31 && opt.q31.length ? opt.q31 : process.env.LLA_Q31 ? process.env.LLA_Q31.split(',') : [];   /* LLA_Q31=T13,F3: آزمایشِ دستی */
+  if (q31.length) await ctx.addInitScript('window.__llaQ31=' + JSON.stringify(Object.fromEntries(q31.map(f => [f, true]))) + ';');
   if (fx.terr) await ctx.addInitScript(TERR_INIT(fx.terr, fx.terr0));   /* D: صفحهٔ خراش از نخستین سند (spec.html) */
   const p = await ctx.newPage(); BOOT.guardPage(p);
   const lost = []; let at = 0; const errors = [], log = [];

@@ -29,7 +29,8 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     const c = callFor(/^\s*صبح بخیر\. جدول امروز: «پایتخت کشوری/);
     chk(c.length && c.every(x => x.task === 'lla_coach'), 'B_s12 p8 (B31·D1): the opening of the fresh session goes to lla_coach :: ' + J(c.map(x => x.task)));
     const D = await postDossier(p);
-    chk(D.length && D.every(t => !/بازنگریِ خودت(?![آ-ی‌])/.test(t)) && D.some(t => /بازنگریِ خودتان/.test(t)), 'B_s12 post (B30·D1): the 🧭 strip speaks «شما» in the first view after reload :: ' + J(D.map(t => (t.match(/مانده:[^\n]{0,60}/) || [''])[0])));
+    /* integrate31: پس از ادغامِ stage (F20/C209) «مانده» ِ نتیجهٔ وارسی‌نشده «وارسیِ نتیجه و بازنگری — نتیجه هنوز وارسی نشده» است (بی ضمیر)؛ قاعدهٔ B30·D1 همان می‌ماند: هیچ «خودت» */
+    chk(D.length && D.every(t => !/بازنگریِ خودت(?![آ-ی‌])/.test(t)) && D.some(t => /بازنگریِ خودتان/.test(t) || /مانده: وارسیِ نتیجه و بازنگری — نتیجه هنوز وارسی نشده/.test(t)), 'B_s12 post (B30·D1): the 🧭 strip speaks «شما» in the first view after reload :: ' + J(D.map(t => (t.match(/مانده:[^\n]{0,60}/) || [''])[0])));
   });
   await run('B_aB3', async ({ p }) => {
     const D = await postDossier(p);
