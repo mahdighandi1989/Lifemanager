@@ -1,5 +1,5 @@
 // ممیزیِ کامل ۲۰۲۶-۱۰-۱۳ — آزمونِ بازگشت برای اصلاح‌های کارخانه و گره‌گشا (روی dist/learning-architecture.html)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

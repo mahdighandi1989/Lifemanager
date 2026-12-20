@@ -1,6 +1,6 @@
 // دست‌به‌دستِ h…c5a0 (بک‌تست دورِ ۴۵): سطرِ «پیشنهادهای منتظرِ تصمیمِ مالک» در پرامپتِ دستیار سقف دارد —
 // با هر چند پیشنهادِ بی‌تصمیم، در صفحهٔ بلند هر فیلد و دکمه می‌ماند؛ در نوبتِ عادی سطر کامل است. روی dist/learning-architecture.html
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

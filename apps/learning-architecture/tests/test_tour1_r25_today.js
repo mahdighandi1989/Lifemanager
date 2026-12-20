@@ -7,7 +7,7 @@
 //  و بانکِ مستقلِ VARIANTS_R25 (tests/variants/VARIANTS_R25.json، P7 = #216–#241).
 //  هیچ تاریخی در انتظارها نوشته نشده: همه از ساعتِ یخ‌زدهٔ T0 حساب می‌شوند.
 // LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=pred,dates …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

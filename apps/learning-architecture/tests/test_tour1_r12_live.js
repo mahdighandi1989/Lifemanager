@@ -11,7 +11,7 @@
 //          قابِ مسئلهٔ عینی پرسشِ «روشن می‌بینی…؟ می‌توانی ثابت کنی؟» را بی‌نشان نمی‌آورد؛ سطرِ کتاب («به تعریف‌ها برگرد»، …) زمینه است؛
 //          سطرِ «# امروز» ِ a26 («… یک بار بپرس») هم زمینه است
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدل، فرم‌های «🔭»)؛ خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 53d0fc6)؛ ONLY=whole,multi.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

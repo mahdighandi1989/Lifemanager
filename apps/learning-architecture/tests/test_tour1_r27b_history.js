@@ -2,7 +2,7 @@
 //  هر بخش از جملهٔ خودِ دونده‌ها یا ورودیِ بانکِ مستقلِ tests/variants/VARIANTS_R27.json (شمارهٔ ۱-مبنا) ساخته شده و «شبیهِ منفی» ِ خودش را دارد.
 //  قرمزِ نخست: LLA_FILE=<ساختِ BASE27B> — بخش‌های مثبت باید قرمز شوند. ساعتِ صفحه روی «اکنون» نصب می‌شود (بخش‌ها همان روزِ واقعی را می‌بینند)؛ فقط بخشِ پایانیِ C52 آن را روزبه‌روز جلو می‌برد تا هر هفت روزِ هفته سنجیده شود. هیچ تاریخِ تقویمی در انتظارها نیست.
 //  ONLY=<نامِ بخش‌ها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -4,7 +4,7 @@
 //  A: s06 p11 (A30-2)، pA1 p12 / pwA2 p12 (A30-9)، pA2 p6 (A30-20) · B: nB3 p7 (B30·D11)، aB1 p5 / aB3 p15 / s14 p3 (U26)
 //  C: aC1 p22، p33 (S1 C30-7)، p37، p38، p39 (F2) · aC3 p47، p53 (C30-13) · D: tD3 p1، p3، p7 (D30-5)، aD4 p4 (D26-24)
 //  ساعت: همان ساعتِ اجرای دونده (Playwright clock)؛ هیچ تاریخِ تقویمی در انتظارها نیست. LLA_FILE = ساختِ دیگر (قرمزِ نخست روی BASE30)؛ ONLY=A_s06,…
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay');
 const DIR = path.join(__dirname, 'fixtures', 'r30_arith');

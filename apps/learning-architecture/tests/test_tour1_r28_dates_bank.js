@@ -2,7 +2,7 @@
 //  هر قلم همان متن و همان انتظارِ بانک است (ویرایش نشده؛ C102–C131 ِ DECISIONS_R28 جایی که بانک را روشن می‌کنند). D0 روزِ ساعتِ یخ‌زده است و هیچ تاریخی در
 //  انتظارها نوشته نشده (همه از ساعتِ صفحه و تقویمِ شمسیِ خودش). قلم‌هایی که برنامهٔ خودِ او را می‌گویند دو بار اجرا می‌شوند: بی گزارشِ مدل، و با گزارشِ برنامهٔ
 //  مدل (plan، when: next-session) — همان راهی که در دورِ ۲۸ «امروز خودش جمعه است» را می‌ساخت (F5). ONLY=<شماره‌ها، با ویرگول>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

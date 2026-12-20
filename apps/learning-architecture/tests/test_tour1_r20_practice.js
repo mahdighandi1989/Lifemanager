@@ -3,7 +3,7 @@
 //  روی روزهای شبیه‌سازی‌شده (page.clock + بازبارگذاری؛ #128 با APP.clock ِ حالتِ توسعه) و صفحهٔ واقعی (Today، صفحهٔ پرونده، صفحهٔ مسئله، «📜 پرونده»، پرامپت).
 //  بی وصله: موردی که سهمِ لایهٔ دیگری است (کارنامهٔ #126 — a29) فقط از سویِ خودِ پرونده سنجیده می‌شود و این در گزارش گفته می‌شود.
 // LLA_FILE = ساختِ دیگر (مثلاً ساختِ پایه برای «قرمز اول»)؛ ONLY=b121,b123 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./variants/VARIANTS_R20.json');

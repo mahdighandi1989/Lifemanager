@@ -1,4 +1,4 @@
-const { chromium } = require('playwright'); const path=require('path');
+const { chromium } = require('./lla_boot.js'); const path=require('path');
 (async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
 await p.route('**/fonts.googleapis.com/**', r => r.abort());
 await p.goto('file://'+path.join(__dirname,'..','dist','learning-architecture.html'));await p.waitForSelector('.nav');

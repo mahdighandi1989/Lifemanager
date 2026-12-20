@@ -142,7 +142,7 @@ console.log(JSON.stringify(info, null, 1));
 
 // ---------- مرورگر (اختیاری اگر dist و playwright هست) ----------
 const DIST = path.join(ROOT, 'dist', 'learning-architecture.html');
-let pw = null; try { pw = require('playwright'); } catch (e) { pw = null; }
+let pw = null; try { pw = require('./lla_boot.js'); } catch (e) { pw = null; }
 (async () => {
   if (pw && fs.existsSync(DIST)) {
     const browser = await pw.chromium.launch();

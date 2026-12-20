@@ -8,7 +8,7 @@
 //  ana    RC2d — پیوندِ «حرف‌اضافهٔ مرکب + اشاره» (D·8 s36) + بانک RC2.anaphora.
 //  rep    RC2e — یکی کردن روی شیءِ پرسش، نه قاب (A·D3 s01) + بانک RC2.repeat.
 // مسئله و سشن مستقیم در انباره ساخته می‌شوند (همان شکلِ رکوردی که دستیار می‌سازد) و گزینه‌ها از APP.liveChatQItems خوانده می‌شوند — همان منبعِ #lpBBest/#lpRBest.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

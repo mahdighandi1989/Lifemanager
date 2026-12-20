@@ -10,7 +10,7 @@
 //  bank     همهٔ ۲۰ ورودیِ Q7 در بانکِ مستقلِ tests/variants/VARIANTS_R26.json
 // هر مثبت منفیِ هم‌شکلِ خودش را در همان بخش دارد. هیچ تاریخِ تقویمی‌ای در این آزمون ثابت نیست: ساعتِ صفحه با APP.clock.off (روز) جابه‌جا می‌شود.
 // LLA_FILE = ساختِ دیگر؛ ONLY=runners,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

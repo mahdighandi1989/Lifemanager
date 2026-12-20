@@ -101,7 +101,7 @@ const VB = fs.readFileSync(path.join(__dirname, '..', 'docs', 'VERIFIED_BOOKLET.
 chk(/## فراتر از جزوه/.test(VB) && /`r_aql_conseq`/.test(VB) && /`r_aql_analogy`/.test(VB), 'verified booklet lists the beyond-the-booklet rules');
 
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = require('./lla_boot.js');
   const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });

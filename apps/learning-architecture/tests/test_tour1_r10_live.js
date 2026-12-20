@@ -8,7 +8,7 @@
 //  ctx     سطرهای خودِ بلوکِ زنده (عملی، ضرب‌المثل، ردِ حدس، داورِ انتخاب‌نشده) کنارِ پرسشِ نوبت «زمینه (نه پرسشِ دوم)» و بی «بپرس»
 //  one     ساختاری: در همهٔ نوبت‌های واقعیِ این آزمون، بلوکِ زنده ≤ ۱ دستورِ پرسشِ بی‌نشان دارد
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدل، فرم‌های «🔭»)؛ خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ 97f1595)؛ ONLY=head,d5.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

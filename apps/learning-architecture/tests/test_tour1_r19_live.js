@@ -9,7 +9,7 @@
 //  reg   RN6c (سویِ گزینه) — یادداشتِ حدس با ضمیرِ گفت‌وگو: «حدسِ شما» در گفت‌وگوی «شما» (B·D5 s12/s13) + بانکِ RN6.edge (138، 145).
 //  kit   RN2c/INF11 — حدسِ گفت‌وگو جعبهٔ حدس را پنهان نمی‌کند؛ از پیش پر است تا اطمینان و آزمون پر شوند (D·1 s30).
 //  math  INF13 — فرمول در نماهای ذخیره‌شده هم: فهرستِ گام‌ها، سرِ صفحه (صورت)، خلاصهٔ فهم (B s11).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
