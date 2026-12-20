@@ -13,7 +13,7 @@
 //  cosm        A·D6 «همان/همان‌ها» با شمار؛ B·D5 مبدلِ «شما» فعلِ امری را از ستاکِ فعل می‌شناسد («بزن» ⇒ «بزنید»)
 //  strict      کنترل: یک پرسشِ نوبت در هر بلوک (همان پویشِ r11/r16)
 // LLA_FILE = ساختِ دیگر؛ ONLY=rc1plan,rc4 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./tour1_variants_r17.js');

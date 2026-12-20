@@ -1,6 +1,6 @@
 // «📐 سنجشِ استاندارد» (مالک ۲۰۲۶-۱۰-۱۵): هر عدد یک احتمال از A3+A4، بی‌برش و بی‌میانگینِ قراردادی؛ سازه‌ها از CHC و مدلِ عقلانیت؛
 // مقایسه با مردم فقط با معماهای لنگردار (دشواریِ جمعیتی از منبع) و راش؛ سن از تاریخِ تولدِ خودِ کاربر؛ معما فقط با دستِ خودِ کاربر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

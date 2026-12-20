@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۴، سهمِ «age») — بانکِ مستقلِ tests/variants/VARIANTS_R24.json، همهٔ ورودی‌های R5.age_register
 //  هر ورودی با متنِ خودش به یک داور بسته است (نه شماره — بانک ممکن است شماره‌گذاریِ تازه بگیرد)؛ ورودیِ بی‌داور خطاست تا هیچ ورودیِ تازه‌ای بی‌صدا رد نشود.
 //  ساعتِ صفحه یخ زده (D0)؛ «شنبهٔ بعد» از همان D0 حساب می‌شود، نه از تقویمِ واقعی (درسِ بانکِ #87).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

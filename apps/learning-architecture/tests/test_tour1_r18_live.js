@@ -8,7 +8,7 @@
 //  win     RM6e — پنجرهٔ مسئلهٔ بسته‌شده در گفت‌وگو از نخستین آوردنِ صورتش آغاز می‌شود (B·D4 s14).
 //  full    INF7 — «پیامِ کامل» کنارِ #lpBBest پیامِ کاملِ گزینهٔ برگزیده را نشان می‌دهد.
 //  plain   RM2a/INF2 — گزینه‌های 💬 از APP.MATH.toPlain می‌گذرند (بی آن، همان متن).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

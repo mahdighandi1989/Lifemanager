@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۳۰، سهمِ «prior» — ۲۰۲۶-۱۱-۱۸) — DECISIONS_R30: F17 (D30-1، A30-22/D30-2، A30-21/B30·D14)، F11 سمتِ prior (C30-11)، دنباله C27-3.
 //  runners  بازپخشِ صفحه‌ایِ خودِ اجراهای دونده‌ها (tests/fixtures/r30_prior از T/round30X/<sid>/ctl و ai — فقط خواندن) + بدل‌های منفیِ همان سناریو (C136)
 //  هیچ انتظاری به تاریخِ تقویم بسته نیست (ساعتِ Playwright از fixture). LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE30)؛ ONLY=D_tD1|D_tD3|A_pwA2|A_pwA1|B_nB3|C_s28|C_s29|units
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay');
 const FXD = path.join(__dirname, 'fixtures', 'r30_prior');

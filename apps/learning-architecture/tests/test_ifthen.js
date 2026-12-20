@@ -2,7 +2,7 @@
 // جملهٔ «اگر [کی]، در [کجا]، آنگاه [کار]» فقط وقتی هر سه هست؛ بخشِ مانده نام برده می‌شود؛ مانعِ بی‌پاسخ ⇒ هشدار، مانعِ بی‌نام شمرده نمی‌شود؛
 // برآوردِ نرخِ اجرا (k+1)/(n+2) (A4) — بی داده ۵۰٪، ۳ از ۴ ⇒ ۶۶٫۷٪؛ مرور شمرده می‌شود؛ بازبینیِ رسیده بی ثبتِ تازه ⇒ «امروز»، با ثبت ⇒ بیرون؛
 // فرم با برچسب و RTL؛ منو، VIEW_META، گراف، تور و قلمرو.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

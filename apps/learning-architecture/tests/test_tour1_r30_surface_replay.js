@@ -5,7 +5,7 @@
 //  B30·D1: B s12 (نوارِ 🧭 «خودتان») · F13: A s06 (A30-1) · A26-19: A pA3 · A26-25 (C185): A aA2 · C26-18 (C186): C tC1 · C26-23/24: C aC2 · B26·D12: B bp3 · B26·D16: B aB1
 //  D26-40: D aD3 · D25-17: D arD2 · B24·D16/C30-6: B s17 (یک پیکان) · C28-21: C tC1 · D28-10: D oD1e (مقصدِ 🧭) · C26-39: C s27
 // LLA_FILE = ساختِ دیگر (برای قرمز بودن روی BASE30)؛ ONLY=tB1,s12,...
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r28_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r30_surface');

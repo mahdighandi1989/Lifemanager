@@ -4,7 +4,7 @@
 //           tC1 p7 (TRIZ؛ «تو این سامانه چیزی برای این هست؟»)، oD1/tB1 (نقشهٔ سامانه بریده: «بقیهٔ نقشهٔ سامانه جا نشد»، s_comm/s_self نرسید)
 //  bank     همهٔ ورودی‌های Q2/Q6 در بانکِ مستقلِ tests/variants/VARIANTS_R23.json (رفتارِ محضِ مدل با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=opening,causes,nested,rewrite,ability,follow,territory,manifest,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

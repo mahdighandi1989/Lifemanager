@@ -7,7 +7,7 @@ source:
   origin: "claude-code"
   imported_at: "2026-12-18T00:00:00Z"
 created_at: "2026-12-18T00:00:00Z"
-updated_at: "2026-12-18T00:00:00Z"
+updated_at: "2026-12-18T12:00:00Z"
 merged_from: []
 ---
 
@@ -60,3 +60,20 @@ if (!same) { localStorage.clear(); for (const k in snap) localStorage.setItem(k,
 
 ## 🔗 References
 - Related: pinned-playwright-vs-preinstalled-browser-shim
+
+## Update 2026-12-18
+- The class is not limited to long replays: an ordinary page test that reloads once lost its
+  store in the pool too, and even **serial** runs showed a few "empty at document start"
+  documents (repaired silently by the guard). So the guard must sit in the **boot path of every
+  browser test**, not in the replay library only.
+- The cheapest migration is a drop-in browser module: export the browser-type object with
+  `launch()` / `launchPersistentContext()` wrapped so every new context gets the init script and
+  every page's `goto`/`reload` is guarded. Each test changes one line (`require('<boot module>')`
+  instead of the test framework).
+- Detect a loss without a snapshot, too: if the new document starts with fewer keys than the old
+  one had and nothing was restored, treat it as lost and redo **the navigation** (put the snapshot
+  back in `window.name` first) before giving up with "harness invalid".
+- Make the guard testable: a self-test that empties the store between the snapshot and the
+  navigation (restore path), wipes the snapshot on every try (red path) and once only (retry
+  path), plus a look-alike where the test itself clears the store on purpose (must stay cleared).
+

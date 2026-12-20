@@ -2,7 +2,7 @@
 //  C134: هر مورد روی هفت روزِ هفته اجرا می‌شود (ساعتِ صفحه یخ‌زده: دوشنبه ۲۵ آبان ۱۴۰۵ + k) و هر روزِ انتظار از تقویمِ خودِ صفحه ساخته می‌شود؛ نامِ روزهای هفته در جمله‌ها
 //  نسبت به همان روز (نه نامِ ثابت) تا هیچ موردی در روزِ هم‌نامش دوپهلو نشود. ابزارهای صفحه (HELPERS) همان ابزارهای test_tour1_r29_dates_bank.js اند (از همان فایل خوانده می‌شوند).
 //  هر مورد یک منفیِ هم‌شکل از رونوشت‌های واقعی هم دارد (C136). ONLY=<نام‌ها> WD=<k‌ها>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

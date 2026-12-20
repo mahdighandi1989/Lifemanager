@@ -2,7 +2,7 @@
 // (درایو + هوش مصنوعی در حافظه). ۱) فرمِ «افزودنِ مسئلهٔ تو»: عکس/PDF ِ صورت یا حل پیش از تجزیه پیوست می‌شود، در فولدرِ همان
 // مسئله می‌نشیند و هوش مصنوعی هنگامِ تجزیه آن را می‌خواند (فقط عکس/PDF، تا ۴)؛ بی متن و بی پیوست ⇒ رد. ۲) صفحهٔ هر مسئلهٔ خودِ
 // مالک کادرِ «📎 پیوست‌ها» دارد؛ نمونه‌های آمادهٔ سازنده ندارند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { until } = require('./page_sync');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');

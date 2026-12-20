@@ -10,7 +10,7 @@
 //       قابِ عملی — جدولِ حالت‌ها/تفاضل‌ها، فرمولِ دقیق، رقیب‌ها و حالتِ جداکننده با کد؛ سازنده‌های کدی از کارت و صفحهٔ حرکت، فاصله‌دار؛ مرورِ حدس.
 //  ت) مسئله‌های کوتاهِ تمرینی پیش‌فرض روشن (نمونه‌های تاریخیِ سازنده هنوز پنهان)، با تیکِ تنظیمات و دکمهٔ «فهرست خالی است» هم‌خوان.
 // خطا ⇒ کدِ خروجِ غیرصفر.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

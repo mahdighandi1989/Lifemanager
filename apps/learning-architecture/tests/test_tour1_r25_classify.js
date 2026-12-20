@@ -4,7 +4,7 @@
 //  bank     همهٔ ورودی‌های P6 در بانکِ مستقلِ tests/variants/VARIANTS_R25.json (#187–#215)؛ آن‌چه برآورده نشد با دلیل در info.nc — هیچ ورودی‌ای بی‌صدا رد نمی‌شود.
 //  ساعتِ صفحه یخ زده است (APP.today = روزِ ثابت) — هیچ انتظاری به تاریخِ تقویم بسته نیست؛ سن‌ها از همان روزِ یخ‌زده حساب می‌شوند.
 // LLA_FILE = ساختِ دیگر؛ ONLY=nav,intro,reg,store,post,invent,oneq,ladder,fact,still,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

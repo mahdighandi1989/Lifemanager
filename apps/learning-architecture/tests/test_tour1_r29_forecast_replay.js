@@ -2,7 +2,7 @@
 // کنترلِ دونده (ctl/cN.json ِ T/round29X) و همان جواب‌های مدلی است که او گرفت (ai/rN.txt، جفت‌شده با «نوبتِ تازه»ی همان فراخوان)، با ساعت/شیمِ همان گروه.
 // صفحه واقعاً اجرا می‌شود؛ دونده‌ها به صفحهٔ کهنه جواب دادند، پس فقط آن‌چه صفحه از حرفِ خودِ او می‌سازد وارسی می‌شود (نه پاسخِ او به پرسشی که دیگر پرسیده نمی‌شود).
 //  LLA_FILE = ساختِ دیگر؛ ONLY=<نامِ fixtureها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r29_forecast');

@@ -1,6 +1,6 @@
 // کارزارِ v08 (ترسِ بی‌کاری تا ۹۱ روز): بندِ بحران پس از ردِ صریحِ کاربر تکرار نمی‌شود؛ پاسِ ماندگاری به کارنامه می‌رسد؛
 // دوباره‌سنجیِ موقعیتِ نخست ثبت می‌شود؛ موعدِ گذشته (بازبینیِ پرونده) یادآور می‌گیرد.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

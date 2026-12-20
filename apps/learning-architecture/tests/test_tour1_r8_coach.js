@@ -10,7 +10,7 @@
 //  mid     «میانهٔ راه» ِ مربی نمی‌آید وقتی پرسشِ نوبتِ بلوکِ زنده کارت/ردِ صفحه است (s19، s34)
 // همه از رابطِ واقعی (پنجرهٔ دستیار با مدلِ بدلیِ «میانگینِ لفظی»، کنش‌های مدل، فرم‌های «🔭»). خطا ⇒ کدِ خروجِ غیرصفر.
 // LLA_FILE = ساختِ دیگر (خطِ قرمزِ پیش از اصلاح)؛ ONLY=list,ref (نامِ بخش‌ها، با ویرگول) برای اجرای بخشی.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

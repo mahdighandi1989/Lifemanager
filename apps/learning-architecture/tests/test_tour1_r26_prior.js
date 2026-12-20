@@ -4,7 +4,7 @@
 //  bank     همهٔ ۳۰ ورودیِ Q4 در بانکِ مستقلِ tests/variants/VARIANTS_R26.json (#99–#128)؛ آنچه سهمِ سازوکارِ دیگر است با دلیل در info.nc
 //  هر رفعِ مثبت «شبیهِ منفی» ِ خودش را در همان بخش دارد (look-alike). روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست.
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE26)؛ ONLY=pwB2,pwB1,pwA1,pwA2,s04,pwD1,pwD2,mid,page,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

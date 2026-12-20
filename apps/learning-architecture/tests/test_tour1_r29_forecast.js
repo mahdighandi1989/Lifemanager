@@ -2,7 +2,7 @@
 // هر چهار گروه (ai/pN.json ِ T/round29X)، هر مثبت با بدلِ منفیِ خودش از همان رونوشت‌ها (C136). روی ساختِ BASE29 (40b34a51) قرمز.
 //  ساعتِ صفحه روی «دوشنبهٔ بعد از امروزِ خودِ اجرا، ۹ صبح» ثابت است (روزهای هفته دوپهلو نیستند)؛ هیچ تاریخِ تقویمی در انتظارها نیست.
 //  LLA_FILE = ساختِ دیگر؛ ONLY=<نامِ بخش‌ها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate(d.getDate() + 1); } while (d.getDay() !== 1); return d; })();

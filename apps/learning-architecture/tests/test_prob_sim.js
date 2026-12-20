@@ -1,7 +1,7 @@
 // «مسئله‌های بزرگ» (a8_prob + a19_moves) — آزمون‌های بازگشتِ ممیزی: ترتیبِ تصادفی و اندازهٔ یکسانِ گزینه‌ها، بستنِ راهِ دورزدنِ
 // تأیید، validP ِ سخت‌گیر و رکوردِ خراب، نگه‌داشتنِ پاسخ و نمرهٔ بار اولِ سطح ۳–۴، سالِ منفی (پ.م.)، «↩ برگرد» روی محتوا،
 // JSON ِ خرابِ هوش مصنوعی، برچسبِ textarea، پیوندِ منابع، برچسبِ حرکتِ چهاررنگ، نشتِ پاسخ در «گیر کردم» — روی dist/learning-architecture.html
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const SHOTS = process.env.PB_SHOTS || path.join(__dirname, '..', 'dist');

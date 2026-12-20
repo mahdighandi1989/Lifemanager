@@ -1,5 +1,5 @@
 // گره‌گشا: نقشهٔ ذهن، نمودارها و شبیه‌سازهای گره (a18_kmap.js) — روی نسخهٔ مستقلِ ساخته‌شده (dist/learning-architecture.html)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 const FA = s => String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);

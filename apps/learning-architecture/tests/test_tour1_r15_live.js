@@ -12,7 +12,7 @@
 //  ctl     کنترل‌ها: دو پرسش دربارهٔ دو مسئلهٔ جدا هر کدام در فهرستِ خودش؛ پرسشِ صفحه که در صفحه پاسخ گرفت 💬 نیست؛ پرسش‌های پیش از ساخت
 //          (R14 N1) با واژه‌های خودِ دستیار (R14 N2)؛ «آفرین، ادامه بده.» گزینه نیست.
 // LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ fac11d42)؛ ONLY=split,t1 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

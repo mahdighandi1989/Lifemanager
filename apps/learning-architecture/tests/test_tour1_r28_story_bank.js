@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۲۸، سهمِ «story») — بانکِ مستقلِ R5 (tests/variants/VARIANTS_R28.json، ورودی‌های R5.filing_story با شمارهٔ خودشان؛ هیچ ورودی ویرایش نشده).
 //  ورودیِ «nc» یعنی این‌جا ساخته نمی‌شود، با دلیل (و کجا سنجیده می‌شود). ONLY=B<شماره>.
 //  ساعتِ صفحه دست نمی‌خورد و هیچ تاریخِ تقویمی در انتظارها نیست.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 
