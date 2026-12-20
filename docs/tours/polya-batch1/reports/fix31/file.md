@@ -1,8 +1,8 @@
 # Round-31 fixer «file»: hand-back (C210, B31·D40, F11)
 
-Branch: `worktree-agent-af6dccd1a1b1122f8`. Merged first: BASE31 04e8378e, harness f67ae8c9, oracle builder 9ccfbc2a.
+Branch: `worktree-agent-af6dccd1a1b1122f8`. Merged first: BASE31 04e8378e, harness f67ae8c9, oracle builder 9ccfbc2a. Merged before the final proofs, on the coordinator's note: arith (`worktree-agent-a7c5de5931412636b`) and prior (`worktree-agent-a4aafc75f09c722cc`). prior's correction-sentence guard (C31-42) now sits inside `ST.untold31`.
 Page source changed: `apps/learning-architecture/src/app/a45_story.js` only. Nothing was added to a26 AS.SYS.
-Numbering on this branch: WORKLOG 181, PROGRESS 178, HANDBOOK §12 #117. These were the first free numbers; the launch line had 186/183, and the coordinator renumbers at merge.
+Numbering on this branch, in merge order: arith 181/178/§12 #117, prior 182/179/#118, file **183/180/#119**. The coordinator renumbers at merge.
 
 ## Commits
 - `11ca4fc1` fix(lla): C210/B31·D40 one sentence filed once by its label; a reply to the page's ask is not data
@@ -14,6 +14,9 @@ Numbering on this branch: WORKLOG 181, PROGRESS 178, HANDBOOK §12 #117. These w
 - `bf059c1b` fix(lla): switch off the D31-4 post-closure ownership rule — C206 showed it drops next-day review of the same problem
 - `c639c789` fix(lla): C206 an uncovered calculation clause of a split sentence is kept as her calculation
 - `b52a90a4` fix(lla): C206 a Latin-named quantity («m = 10») is never a bare answer
+- `ab0156c2` build sync; merges of arith and prior
+- `63874a7f` fix(lla): D31-7 a digit comma is not a clause boundary; B28·D16 «کارِ تو در گفت‌وگو» lines carry the page's mark
+- `5add34ab` fix(lla): D31-7 also in clauseSpans29; B28·D16 marks only a ✓/✗ verdict
 - (final) docs + this report
 
 ## Root causes (file:function)
@@ -61,6 +64,11 @@ Numbering on this branch: WORKLOG 181, PROGRESS 178, HANDBOOK §12 #117. These w
   9. B aB4/B bp1/C s25: dropped by the D31-4 ownership rule, which is now off.
   10. Moving the inference «پس …» from data to «حساب» overwrote another calculation line (B nB1). Reverted.
 
+## Proof of the two late items (D31-7, B28·D16)
+- **Method:** I replayed the 28 runs that contain a «کارِ تو در گفت‌وگو» line with a number, plus D s31 (the only fixture with «digit،digit»). Each was replayed on the merged build twice: without the two changes (M0, from `git archive HEAD`) and with them (M1, then M2 after the ✓/✗ narrowing).
+- **Result:** the only changed lines are the new ✓/✗ marks on «کارِ تو در گفت‌وگو» and D s31's «۳،۳،۴» line.
+- **Build artifact, not a page change:** in M0 the sheet's «قلمرو» reads `lla-page` instead of `sys-territory` (A tA1 only). M0 was built from `git archive`; BASE31, M1 and M2 all show `sys-territory`.
+
 ## Bisect (C220)
 - **C31-4 (aC2):** reproduces as «phase=u», with no chat-solved card, on BASE30 5c7ce364 and on 9bb1fda4 (after the round-30 story merge). **Not caused by round 30.**
   - Root seen: the opening message's result («ثابت کردم که … = n²», coach `said:["result"]`) never reaches any story, because the a27 said-filter drops it on the opening/pasted message.
@@ -73,6 +81,8 @@ Numbering on this branch: WORKLOG 181, PROGRESS 178, HANDBOOK §12 #117. These w
 | B25·D24 | **closed with page proof** for the whole-sentence half (pwB3, aB3, pwB2 unchanged/clean). Still open: the inference half («پس سالی حدود ۳۰ میلیون» stays «داده»; moving it was reverted) and subject-less fragments («سال قبلش ۲۵ میلیون») |
 | B31·D40 | **closed with page proof** in all 4 runs: nB1 t30, dB1 t30, dB2 t1/t28, dB3 t1 |
 | C31-1 | **closed with page proof**: s24 prompt of p2 captured on BASE31 and on the branch |
+| D31-7 (from arith) | **closed with page proof**: D s31 replayed; the line is «اگه صحیح باشن ۳،۳،۴ میشه ۳۶» (its arith verdict «نسنجیده» belongs to arith), not «۴ میشه ۳۶» |
+| B28·D16 (from arith) | **closed with page proof**: B s14 and 27 more runs with «کارِ تو در گفت‌وگو» lines; each line that has a calculation now carries the page's ✓/✗, and messages with no calculation get no mark |
 | D31-4 | **open**: fix written, then switched off after the diff (see above) |
 | C31-4 | **open**: bisected, not round 30; root in the a27 opening said-path |
 | C31-45 (problem-slot half) | open, not built |
@@ -95,13 +105,13 @@ Numbering on this branch: WORKLOG 181, PROGRESS 178, HANDBOOK §12 #117. These w
 - **Next step:** the coordinator runs the C204 judge on the final dumps (see «Proof files» below).
 
 ## Suite
-- `test_tour1_r31_file.js`: 14/14.
+- `test_tour1_r31_file.js`: 16/16.
 - Docs gate (`test_learning_architecture_handbook.py` + `test_supervisor_ownership.py`): 14 passed.
 - Whole page suite (`tests/test_learning_architecture_graph_browser.py`, 4-job pool): see the final line appended below.
 
 ## Progress columns
 - **Families closed:** C210 (D31-1, B25·D24 whole-sentence half) and B31·D40 closed in every group that showed them. F11: C31-1 closed. The rest of F11 is open.
-- **Tail ids closed / assigned:** 4 / 15 (D31-1, B25·D24 partial, B31·D40, plus C31-1 from the F11 family list).
+- **Tail ids closed / assigned:** 4 / 15 (D31-1, B25·D24 partial, B31·D40, plus C31-1 from the F11 family list), plus 2 handed over by arith (D31-7, B28·D16), both closed.
 - **(c) scenarios green-ready / assigned:** 0 / 24 (judge not run).
 - **Corpus / oracle:** n/a for file.
 - **Side effects found and fixed:** 10.

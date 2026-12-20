@@ -14,6 +14,10 @@ Page source changed: `apps/learning-architecture/src/app/a45_story.js` only. Not
 - `frames26` — «(دقیقاً) همون مسئلهٔ Y ـه/ست/است» after a deictic subject («این …») is a like-frame (`cop31: true`), so the C31 like-rule applies (no focus switch; un-owned data ⇒ «کدام؟»). Exported for tests as `ST.frames26`.
 - `ST.owns(se, pid, at, ev)` — a post-closure rule (`ST.OWN31`, helpers `pkKey31`/`pkAt31`/`newPk31`) was written for D31-4 and is **switched off** (`ST.OWN31 = false`): the whole-tour diff showed it also hid next-day review of the same closed problem (B aB4, B bp1, C s25), because the page splits those messages into a new chat problem with a statement too. Ownership is unchanged from BASE31. D31-4 stays open: the «new problem or back to the closed one» decision belongs before filing (a27 / `closedNew28` / `priorPid27`).
 
+- `clauses()` and `clauseSpans29`: a comma between two digits with no space («۳،۳،۴») is not a clause boundary (D31-7, from arith). Note for arith: a46 `ST.arithClauses` already agrees.
+- `a40_dossier.js`, the «کارِ تو در گفت‌وگو» (`chatwork`) line: when the message has a calculation, it now carries `ST.markOf27`'s ✓/✗ line, added only when the verdict contains ✓ or ✗ (B28·D16, from arith).
+- Merged arith + prior. `ST.untold31` now carries prior's correction-sentence guard (`RF31`/`isCorr31`). The tour replay keeps both prior's `calls` and arith's `opt.onAsk`.
+
 ## Contracts for the other fixers
 - A sentence is filed once: never add a second «داده» line for a sentence whose clauses were already filed from the same message (check the union of the message's records, clause by clause).
 - Her label decides the class of a labelled line.
