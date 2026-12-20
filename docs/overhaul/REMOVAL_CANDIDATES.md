@@ -530,3 +530,14 @@ Also unchanged but now unused for display: P3 records closed by a practice case 
 - **Why replaced:** DECISIONS_R30 C180 (S1 C30-7: a stale statement of another problem and a per-unit rate became a remainder's total), F2 (C30-13, D30-5,
   A30-2, A30-9, B30·D11, D26-24), C189, C191, C192.
 - **Status:** reachable only by flipping the switches; not called. Delete only with the owner's approval.
+
+### `APP.STORY.untold28` (apps/learning-architecture/src/app/a45_story.js) — quarantined 2026-12-19 (Pólya R31 «file»)
+- **What:** the round-28 «دادهٔ بی‌گزارش» loop of `ST.ownCalc28`, kept verbatim as a function (single-record coverage: a sentence was covered only if ONE record of the message held all its numbers).
+- **Replaced by:** `ST.untold31` (clause coverage over the union of the message's records; her label decides the class; booked 🎯 and replies to the page's own question are not data).
+- **Why replaced:** DECISIONS_R31 C210 (D31-1 in 13 runs, B25·D24), B31·D40.
+- **Status:** not called. Delete only with the owner's approval.
+
+### `APP.STORY.OWN31` ownership rule in `ST.owns` (apps/learning-architecture/src/app/a45_story.js) — quarantined (switched off) 2026-12-19 (Pólya R31 «file»)
+- **What:** after a live problem closed, an item of a chat problem begun later with its own statement is not that problem's (D31-4).
+- **Why off:** the whole-tour diff (C206) showed it also drops next-day review/application of the same closed problem (B aB4 t15, B bp1 t18), because the page had split those messages into a new chat problem too.
+- **Status:** `ST.OWN31 = false`; helpers `pkKey31`/`pkAt31`/`newPk31` kept. Delete only with the owner's approval.
