@@ -16,7 +16,8 @@
   /* دورِ ۳۱ — قرنطینهٔ §10.2 (decisions/RULINGS_S10_2.md؛ docs/overhaul/REMOVAL_CANDIDATES.md): کد می‌ماند، مسیر با پرچم خاموش است.
      T3: وتوی notAns209 بر گزارشِ نتیجهٔ مدل (finOf/wholeRes). T5: برچسبِ x209 روی res و سطرِ «ناتمام — اکتشافی». T6: roleplay31 گزارشِ u/d/c ِ مدل را نمی‌اندازد.
      T13: شاخهٔ عبارتیِ CHECK209/CHECK209B در checked209 (حسابِ صفحه، رویدادهای حکم و ansLog ِ مدل می‌مانند). */
-  var Q31 = A.Q31 = A.Q31 || {}; Q31.T3 = false; Q31.T5 = false; Q31.T6 = false; Q31.T13 = false;
+  var Q31 = A.Q31 = A.Q31 || Object.assign({}, (typeof window !== "undefined" && window.__llaQ31) || {});   /* window.__llaQ31: فقط برای آزمون‌ها (پرچم پیش از بارگذاری)؛ پیش‌فرض همه خاموش */
+  ["T3", "T5", "T6", "T13"].forEach(function (k) { if (!(k in Q31)) Q31[k] = false; });
   function nowIso() { return A.nowISO ? A.nowISO() : new Date().toISOString(); }
   function txt(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   function clip(t, n) { var s = txt(t); return s.length > n ? s.slice(0, n - 1) + "…" : s; }

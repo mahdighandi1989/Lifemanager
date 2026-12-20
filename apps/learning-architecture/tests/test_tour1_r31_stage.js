@@ -10,9 +10,19 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
 
 (async () => {
   const b = await chromium.launch(); const errors = []; const ran = [];
-  const chk = (c, m) => { if (!c) errors.push(m); };
+  /* EXPECTED-REOPENED (decisions/RULINGS_S10_2.md, integration integrate31): the checks whose message starts with a prefix below test behaviour that
+     the §10.2 integration QUARANTINED — code kept, store/display path off by a flag in APP.Q31 (docs/overhaul/REMOVAL_CANDIDATES.md). Such a run is
+     replayed twice: flags ON (set before load) ⇒ every check must pass (the kept code still does what the fixer proved); flags OFF (the shipped state)
+     ⇒ the named checks must FAIL (the id is reopened and stays on the round-31 defect list) and every other check of the run must still pass.
+     Remove an entry only when the id is redone through a model report. */
+  const REOPEN31 = { B_s15: [['T6'], ['B31·D4 (s15 p3)'], 'B31·D4'], B_s20: [['T5'], ['B31·D6: the 🧭 strip names'], 'B31·D6 label half'], B_s13: [['T3'], ['B31·D11 (s13 p7)'], 'B31·D6/B31·D11 model-overriding half'] };
+  let OFF = null;
+  const chk = (c, m) => { const n = OFF && OFF.names.filter(x => String(m).indexOf(x) === 0)[0]; if (n) { if (!c) OFF.fail[n] = 1; return; } if (!c) errors.push(m); };
   const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').indexOf(n) >= 0;
-  const rp = async (name, opt, fn) => { if (!want(name)) return; let R = null;
+  const rp = async (name, opt, fn) => { const Q = REOPEN31[name]; if (!Q || !want(name)) return rp0(name, opt, fn);
+    await rp0(name, Object.assign({}, opt || {}, { q31: Q[0] }), fn);
+    OFF = { names: Q[1], fail: {} }; try { await rp0(name, opt, fn); } finally { const o = OFF; OFF = null; Q[1].forEach(n => { if (!o.fail[n]) errors.push(n + ' :: quarantined (' + Q[0].join('+') + ', ' + Q[2] + ') but it still passes with the flag off'); }); } };
+  const rp0 = async (name, opt, fn) => { if (!want(name)) return; let R = null;
     try { R = await replayRun(b, name, Object.assign({ rich: true }, opt || {})); await fn(R); ran.push(name); } catch (e) { errors.push(name + ' — exception: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
     if (R && R.close) await R.close().catch(() => { }); };
   /* نوارِ 🧭 ِ هر نوبت (متنِ صفحه) */

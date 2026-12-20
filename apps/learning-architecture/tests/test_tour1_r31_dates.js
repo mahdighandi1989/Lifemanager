@@ -13,15 +13,31 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
 (async () => {
   let b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); const errors = [], res = {};
   let ctx = null, p = null, K = 0;
+  /* EXPECTED-REOPENED (decisions/RULINGS_S10_2.md, integration integrate31): the checks named below test behaviour that the §10.2 integration
+     QUARANTINED — code kept, store path off by a flag in APP.Q31 (docs/overhaul/REMOVAL_CANDIDATES.md). Such a block runs twice: flags ON ⇒ every check
+     must pass (the kept code still does what the fixer proved); flags OFF (the shipped state) ⇒ the named checks must FAIL at least once (the id is
+     reopened and stays on the round-31 defect list) and every other check of the block must still pass. Remove an entry only when the id is redone
+     through a model report. */
+  const REOPEN31 = {
+    'C211 lifecycle': [['D6'], ['C211 «فرستادم» ⇒ ردیف بسته'], 'D31-22 «فرستادم» half'],
+    'F6-031 s01': [['D7'], ['F6-031: روزِ ثبت‌شده برداشته شد (پیش‌تر ثبت بود)'], 'C212 / F6-031 removal half'],
+    'C213 tD4': [['D9'], ['C213: سه نیتِ بی‌روز سه ردیفِ باز («کدام روز؟»)', 'C213/C117: «زنگ زدم» ⇒ سطرِ صفحهٔ «کدام؟» با دو تماس (نه داروخانه)؛ چیزی بسته نشد', 'C213: پاسخِ «به تعمیرکارِ کولر» فقط همان را می‌بندد'], 'C213, F6-063'],
+    'C213 F6-042 dB3': [['D9'], ['C213 F6-042: «زنگ زدم» ⇒ «کدام؟» با بیمه و داروخانه؛ بیمه هنوز باز'], 'C213, F6-042'],
+    'C182 rel past': [['D11b'], ['C182 rel: «📜 کارِ گذشته — ماهِ پیش» و «… — هفتهٔ پیش»'], 'C182 / A31-5 / C31-27 / D31-35 label half'],
+    'A31-6 s01': [['D12'], ['A31-6: «آره» ⇒ یک رکورد روی روزِ تازه، بی ثبتِ کهنه'], 'A31-6 / C203 move half'] };
+  let Q31ON = [], OFF = null;
   const open = async (ms) => { if (ctx) await ctx.close().catch(() => { }); if (!b.isConnected()) b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Tehran' }); p = await ctx.newPage();
     p.on('pageerror', e => errors.push('pageerror: ' + e.message)); p.on('dialog', d => { d.dismiss(); }); await p.route('**/fonts.googleapis.com/**', r => r.abort());
-    await p.clock.install({ time: new Date(ms) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS); };
+    await p.clock.install({ time: new Date(ms) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS); if (Q31ON.length) await p.evaluate(F => { F.forEach(f => { APP.Q31[f] = true; }); }, Q31ON); };
   const E = (fn, arg) => p.evaluate(fn, arg);
   const fresh = async (n) => { await open(T0 + (K + (n || 0)) * 864e5); };
   const day = async (n) => { await p.clock.setSystemTime(new Date(T0 + (K + n) * 864e5)); };
   const WDS = (process.env.WD ? process.env.WD.split(',').map(Number) : [0, 1, 2, 3, 4, 5, 6]);
-  const X = (name, ok, x) => { res[name] = (res[name] === undefined ? true : res[name]) && !!ok; if (!ok) errors.push(name + ' (k=' + K + ') :: ' + JSON.stringify(x).slice(0, 1600)); };
-  const run = async (name, fn) => { if (process.env.ONLY && !process.env.ONLY.split(',').some(o => name.indexOf(o) === 0)) return; for (const k of WDS) { K = k; for (let t = 0; t < 2; t++) { try { await fn(); break; } catch (e) { const m = String(e && e.message || e).split('\n')[0]; if (t === 0 && /crashed|ERR_|closed/i.test(m)) { try { await b.close(); } catch (e2) { } b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = null; continue; } errors.push(name + ' k=' + k + ' exception: ' + m); res[name] = false; break; } } } };
+  const X = (name, ok, x) => { if (OFF && OFF.names.indexOf(name) >= 0) { if (!ok) OFF.fail[name] = 1; return; } res[name] = (res[name] === undefined ? true : res[name]) && !!ok; if (!ok) errors.push(name + ' (k=' + K + ') :: ' + JSON.stringify(x).slice(0, 1600)); };
+  const run = async (name, fn) => { const R = REOPEN31[name]; if (!R || (process.env.ONLY && !process.env.ONLY.split(',').some(o => name.indexOf(o) === 0))) return run0(name, fn);
+    Q31ON = R[0]; try { await run0(name, fn); } finally { Q31ON = []; }
+    OFF = { names: R[1], fail: {} }; try { await run0(name, fn); } finally { const o = OFF; OFF = null; R[1].forEach(n => { if (!o.fail[n]) { errors.push(n + ' :: quarantined (' + R[0].join('+') + ', ' + R[2] + ') but it still passes with the flag off'); res[n] = false; } }); } };
+  const run0 = async (name, fn) => { if (process.env.ONLY && !process.env.ONLY.split(',').some(o => name.indexOf(o) === 0)) return; for (const k of WDS) { K = k; for (let t = 0; t < 2; t++) { try { await fn(); break; } catch (e) { const m = String(e && e.message || e).split('\n')[0]; if (t === 0 && /crashed|ERR_|closed/i.test(m)) { try { await b.close(); } catch (e2) { } b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = null; continue; } errors.push(name + ' k=' + k + ' exception: ' + m); res[name] = false; break; } } } };
   const Y = (d) => +String(d).slice(0, 4);
 
   /* ---------- A31-32 (A s07 p11، F6-115، پسرفت؛ C93/C116/C147): «اندازه‌گیریِ بعدی ⟨روز و ماهِ گذشته⟩ه.» و مدل plan.when = همان روزِ گذشته ⇒ «این روز … گذشته — کدام روز؟»؛ هرگز سالِ بعد ---------- */

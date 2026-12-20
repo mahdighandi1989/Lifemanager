@@ -55402,7 +55402,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      forecast: F1 confNow31، F2c پیامدِ «مطمئنی که X؟» از متنِ مربی، F3 FUT28 ِ پهن‌شده، F4 درصدِ دوم پس از «،»، F6 داوریِ خودکارِ یگانهٔ «X نه»، F9 trim31،
      F10 بازداوری‌های خودکار (tb31/F31/re31)، F14 dayConf31، F16 sv با چند 🎯، F17 cop31، F18 «هر دو رو N٪».
      dates: D6 re31 ِ verbs28، D7 برداشتنِ روزِ ثبت‌شده پیش از پاسخ، D9 dayless31، D11b ثبتِ EVLOG ِ relPast31، D12 جابه‌جاییِ پیش از تأیید. */
-  var Q31 = A.Q31 = A.Q31 || {}; ['F1', 'F2c', 'F3', 'F4', 'F6', 'F9', 'F10', 'F14', 'F16', 'F17', 'F18', 'D6', 'D7', 'D9', 'D11b', 'D12'].forEach(function (k) { Q31[k] = false; });
+  var Q31 = A.Q31 = A.Q31 || Object.assign({}, (typeof window !== "undefined" && window.__llaQ31) || {});   /* window.__llaQ31: فقط برای آزمون‌ها (پرچم پیش از بارگذاری)؛ پیش‌فرض همه خاموش */
+  ["F1", "F2c", "F3", "F4", "F6", "F9", "F10", "F14", "F16", "F17", "F18", "D6", "D7", "D9", "D11b", "D12"].forEach(function (k) { if (!(k in Q31)) Q31[k] = false; });
   function nowISO() { return A.nowISO ? A.nowISO() : new Date().toISOString(); }   /* دورِ ۲۰ (RO7، A11): ساعتِ صفحه (A.now)، نه ساعتِ واقعی */
   function today() { return A.today(); }
   function clip(x, n) { x = String(x == null ? "" : x).replace(/\s+/g, " ").trim(); return x.length > n ? x.slice(0, n - 1) + "…" : x; }
@@ -58154,7 +58155,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* دورِ ۳۱ (forecast F3، قرنطینه): FUT28_R31 = خوانندهٔ پهن‌شده (کد می‌ماند)؛ با Q31.F3 = false همان FUT28 ِ پیشین به کار می‌رود */
   var FUT28_R31 = /(?:^|[\s‌])(?:ن?می[‌\s]?[آ-ی]{2,}|ن?میشه|ن?میاد|ن?میده|ن?میره|ن?میرم|خواهد|خواهم|قراره|ن?(?:بشه|بشن|بشم|بکنه|بکنم|بگیرم|بگیره|بره|برم|بیاد|بیان|بده|بدم|بمونه|بمونن|بشکنن|بشکنه|بخوره|برسه|برسم|باشه|باشن|کنه|کنن|شه|شن|بگیرن|بزنه|بزنم|بزنن|بیاره|بیارم|بیارن|بخره|بخرم|بخرن|بفرسته|بفرستن|بپذیره|ببره|ببرم|ببرن|بگه|بگن|بخونه|بخونم))(?=$|[\s.!،؛:)»])|(?:^|[\s‌])ن?(?:بر|در|ور|وا)می[‌\s]?[آ-ی]{2,}(?=$|[\s.!،؛:)»])/;   /* دورِ ۳۱ (forecast): C31-40 «… فردا زنگ بزنه»، D31-36 «… برمی‌گردونه» — التزامی‌های آیندهٔ رایج و فعلِ پیشونددار */
   var FUT28_R30 = /(?:^|[\s‌])(?:ن?می[‌\s]?[آ-ی]{2,}|ن?میشه|ن?میاد|ن?میده|ن?میره|ن?میرم|خواهد|خواهم|قراره|ن?(?:بشه|بشن|بشم|بکنه|بکنم|بگیرم|بگیره|بره|برم|بیاد|بیان|بده|بدم|بمونه|بمونن|بشکنن|بشکنه|بخوره|برسه|برسم|باشه|باشن|کنه|کنن|شه|شن|بگیرن))(?=$|[\s.!،؛:)»])/;
-  var FUT28 = Q31.F3 ? FUT28_R31 : FUT28_R30; PR.FUT28_R31 = FUT28_R31;
+  var FUT28 = { test: function (x) { return (Q31.F3 ? FUT28_R31 : FUT28_R30).test(x); } }; PR.FUT28_R31 = FUT28_R31;   /* پرچم در زمانِ اجرا خوانده می‌شود (آزمون‌ها می‌توانند آن را روشن کنند) */
   var OTH28 = /(?:^|[\s،])(?:گفت|گفتش|میگه|می[‌\s]?گه|می[‌\s]?گوید|می[‌\s]?گفت)(?![آ-ی])|مطمئن(?:ه|ن|است|اند)(?![آ-ی])/;
   /* C90 + C119: «تقریباً/خیلی مطمئنم» و «مطمئنم» ِ ساده، بی عدد، کنارِ پیامدی در آینده ⇒ یک بار پرسشِ عدد */
   var VAGUE28 = /(?:^|[\s،])((?:(?:تقریباً|تقریبا|خیلی|نسبتاً|نسبتا|کاملاً|کاملا|تا\s*حدی|حدوداً|حدودا)\s+)?مطمئنم)\s*(?:که\s*)?/;
@@ -60407,7 +60408,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var PRE = A.PRE = A.PRE || {};
   /* دورِ ۳۱ — قرنطینهٔ §10.2 (decisions/RULINGS_S10_2.md؛ docs/overhaul/REMOVAL_CANDIDATES.md): کد می‌ماند، مسیرِ ذخیره با پرچم خاموش است.
      L2: نامزدهای ناپرسیده (extCands) فقط در سنجشِ گزارشِ مدل (opt.ext === true)، نه در خواندنِ پیامِ خامِ او. L3: pickOther31 (گزینش/ردِ نامزدِ ناپرسیده از پیامِ خام) خاموش. */
-  var Q31 = A.Q31 = A.Q31 || {}; Q31.L2 = false; Q31.L3 = false;
+  var Q31 = A.Q31 = A.Q31 || Object.assign({}, (typeof window !== "undefined" && window.__llaQ31) || {});   /* window.__llaQ31: فقط برای آزمون‌ها (پرچم پیش از بارگذاری)؛ پیش‌فرض همه خاموش */
+  ["L2", "L3"].forEach(function (k) { if (!(k in Q31)) Q31[k] = false; });
   function nowIso() { return A.nowISO(); }
   function txt(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   /* دورِ ۳۰ (B30·D1 s12): بریدنِ متنی که «…» ِ درونی دارد («جدول امروز: «پایتخت کشوری که رودخانه‌ی …») گیومهٔ باز را بی‌جفت می‌گذاشت؛ گیومهٔ بیرونیِ سطر
@@ -62535,7 +62537,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* دورِ ۳۱ — قرنطینهٔ §10.2 (decisions/RULINGS_S10_2.md؛ docs/overhaul/REMOVAL_CANDIDATES.md): کد می‌ماند، مسیر با پرچم خاموش است.
      T3: وتوی notAns209 بر گزارشِ نتیجهٔ مدل (finOf/wholeRes). T5: برچسبِ x209 روی res و سطرِ «ناتمام — اکتشافی». T6: roleplay31 گزارشِ u/d/c ِ مدل را نمی‌اندازد.
      T13: شاخهٔ عبارتیِ CHECK209/CHECK209B در checked209 (حسابِ صفحه، رویدادهای حکم و ansLog ِ مدل می‌مانند). */
-  var Q31 = A.Q31 = A.Q31 || {}; Q31.T3 = false; Q31.T5 = false; Q31.T6 = false; Q31.T13 = false;
+  var Q31 = A.Q31 = A.Q31 || Object.assign({}, (typeof window !== "undefined" && window.__llaQ31) || {});   /* window.__llaQ31: فقط برای آزمون‌ها (پرچم پیش از بارگذاری)؛ پیش‌فرض همه خاموش */
+  ["T3", "T5", "T6", "T13"].forEach(function (k) { if (!(k in Q31)) Q31[k] = false; });
   function nowIso() { return A.nowISO ? A.nowISO() : new Date().toISOString(); }
   function txt(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   function clip(t, n) { var s = txt(t); return s.length > n ? s.slice(0, n - 1) + "…" : s; }

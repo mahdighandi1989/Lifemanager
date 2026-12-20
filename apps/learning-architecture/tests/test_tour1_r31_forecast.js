@@ -148,8 +148,20 @@ const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate
     A = await run(['علی و رضا فردا قبول میشن، هر دو رو ۷۰ درصد مطمئنم.']); if (!(A[0].fc.length === 1 && nz(A[0].fc[0].q) === nz('علی و رضا فردا قبول میشن'))) bad.push('look-alike ' + J(A[0].fc));
     return [!bad.length, bad.join(' | ')]; };
 
+  /* EXPECTED-REOPENED (decisions/RULINGS_S10_2.md, integration integrate31): the cases below test behaviour that the §10.2 integration
+     QUARANTINED — its code is kept, its store path is off by a flag in APP.Q31 (docs/overhaul/REMOVAL_CANDIDATES.md). Each such case runs twice:
+     flag off (the shipped state) ⇒ it must FAIL — the id is reopened and stays on the round-31 defect list; flag on ⇒ it must PASS — the kept code
+     still does what the fixer proved. Remove an entry only when the id is redone through a model report. */
+  const REOPEN31 = { B31_D18: [['F2c'], 'B31·D18 «مطمئنی که X؟» half'], A31_7: [['F1'], 'A31-7'], A31_9: [['F4'], 'A31-9'], FUT31: [['F3'], 'C31-40, D31-36'],
+    C31_41: [['F6'], 'C31-41 single case'], D31_28: [['F10'], 'D31-28 auto part'], A30_14: [['F9'], 'A30-14'], C31_39: [['F14'], 'C31-39'], COP31: [['F17'], 'tD4 p44'], B31_D32: [['F18'], 'B31·D32'] };
+  const q31 = (F, v) => p.evaluate(([F, v]) => { F.forEach(f => { APP.Q31[f] = v; }); }, [F, v]);
   for (const k of Object.keys(K)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(k)) continue; info.n++;
-    try { const r = await K[k](); if (r[0]) info.ok++; else errors.push(k + ' ⇒ ' + String(r[1]).slice(0, 1200)); } catch (e) { errors.push(k + ' exception: ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ')); } }
+    try { const Q = REOPEN31[k];
+      if (Q) { const off = await K[k](); await q31(Q[0], true); let on = [false, '']; try { on = await K[k](); } finally { await q31(Q[0], false); }
+        if (!off[0] && on[0]) { info.ok++; info.reopened = (info.reopened || 0) + 1; }
+        else errors.push(k + (off[0] ? ' ⇒ quarantined (' + Q[0].join('+') + ', ' + Q[1] + ') but it still passes with the flag off' : ' ⇒ fails even with ' + Q[0].join('+') + ' on: ' + String(on[1]).slice(0, 800)));
+        continue; }
+      const r = await K[k](); if (r[0]) info.ok++; else errors.push(k + ' ⇒ ' + String(r[1]).slice(0, 1200)); } catch (e) { errors.push(k + ' exception: ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ')); } }
   console.log(JSON.stringify(info));
   console.log(errors.length ? 'ERRORS(' + errors.length + '):\n' + errors.join('\n') : 'NO ERRORS');
   await b.close(); process.exit(errors.length ? 1 : 0);
