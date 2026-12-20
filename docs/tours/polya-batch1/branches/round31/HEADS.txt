@@ -1,13 +1,8 @@
-worktree-agent-af6dccd1a1b1122f8 e2b80bc8 bundled
+worktree-agent-af6dccd1a1b1122f8 e2b80bc8 already-in-work-branch
 worktree-agent-a9655d00531067610 05b6616e bundled
 worktree-agent-a4116897efe4ae027 37c67174 bundled
 worktree-agent-a925cc22b559d7810 6bb559d4 bundled
 worktree-agent-ae15c438618abc9d2 f7d66381 bundled
 worktree-agent-acea12b889bc6b1ac 0f3e7c2f bundled
 worktree-agent-a72941f9bd351f1fd 93e103c0 bundled
-worktree-agent-a4aafc75f09c722cc 8e7d5437 already-in-work-branch
-worktree-agent-a7c5de5931412636b 77a7c9b8 already-in-work-branch
-worktree-agent-ac470e9b198d7f520 e3ea5507 already-in-work-branch
-worktree-agent-a07c9a47086391ac4 025bf25a already-in-work-branch
-worktree-agent-a819e533adbd34883 f67ae8c9 already-in-work-branch
-merge31 cee3d560 already-in-work-branch
+merge31 23658823 already-in-work-branch

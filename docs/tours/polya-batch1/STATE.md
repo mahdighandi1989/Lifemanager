@@ -459,3 +459,4 @@
 - Cross-owner items: forecast's B31·D34 (from dates), B28·D13 (bind/propagate), `coach.confAsk31` and stage's «turn-assume» to register on `A.ARB`, U59 «open after resume» (harness host status), and answer's A31-38 date gate, which unbooked oA1 «تا پنج‌شنبه» (forecast saw it; dates' C211 owns it).
 
 **Step 5:** full gate `kit/gate_rest.sh <head>` (edit its paths for the new scratchpad) (fail=0), then main. Then RUNNER32/LAUNCH32 and round 32.
+- **2026-12-20 (last step before the pause): file MERGED.** merge31 = 23658823 (WL185/PR182/§12 121). On the merged head all 10 tests passed: r31 file 16/16, answer 8/8, bind 1/2/3, bind_oracle 373/373, r31 prior, r31 arith, r30 prior, r26_story_bank. Merged into the work branch and pushed. **So in the resume card: Step 1 is DONE. Use `git branch merge31 23658823` (not cee3d560). Next merge numbers are WL186+/PR183+/§12 122+. Start at Step 2.**
