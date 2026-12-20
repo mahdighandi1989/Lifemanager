@@ -4,7 +4,7 @@ Branch `integrate31` from merge31 23658823. Plan: `decisions/RULINGS_S10_2.md` +
 
 ## ▶ RESUME
 - Done: all six merges (propagate ceef77f6, loop 773f3a28, dates 0c67ed9f, forecast 55099fdc, stage 70aac19f, surface 41a06e65) and all quarantines (loop f16af578, stage e10fba78, forecast 58039953, dates 82208778; flags in `APP.Q31`, recorded in REMOVAL_CANDIDATES).
-- Next: step 4 tests (r31 fixer tests → mark quarantined assertions expected-reopened; old banks; page suite; docs gate), then step 5 whole-tour diff (`int31/BASE` on 23658823, `int31/NEW` on head), then step 6 docs.
+- Step 4 in progress: green so far — file, answer, loop 1–5, surface, stage (3 expected-reopened), forecast (10 expected-reopened), dates (6 blocks expected-reopened). Running: forecast_replay, then bind 1/2/3, bind_oracle, prior, arith, propagate, surface_replay (queue logs in `int31/t/`). Then: page suite, docs gate, step 5 dumps, step 6 docs.
 - Doc conflict helper: `/tmp/claude-0/s/967059300564/scratchpad/int31/resolve_docs.py`; bundle helper `int31/bundle_fix.sh`.
 
 ## Merges
