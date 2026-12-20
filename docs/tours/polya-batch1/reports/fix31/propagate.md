@@ -75,7 +75,27 @@ R22–R25 correction tests green.
 - `DISPUTED.md`: all ruled (C223–C235); none disputed by this fixer.
 
 ## C206 whole-tour diff (all 112 runs, BASE31 dumps h31/B1 vs this branch, `--exclude NONREPRO.json`)
-(pending: final redump of the 24 multi-correction runs on 1cbc86ed; interim result on 93b22123 below)
+**Result on my own code (1cbc86ed, built without the sibling merges): 112 runs, 8281 turns, 182 changed, 199 excluded by name (NONREPRO).**
+Full table: `propagate_c206_diff.md` (next to this report). Dumps: BASE31 `scratchpad/h31/B1`; branch `scratchpad/prop31/NF` (runs without any correction
+from the 34ad3029 dump N1/N2 — their code path is never reached; the 24 multi-correction runs re-dumped on 1cbc86ed, N5).
+
+| run | origin turns (intended) | carried turns |
+|---|---|---|
+| A_s01 | 360 (p68 paint take-back accepted; display «۴۰۰ ⇐ ۷۰۰» mirrors bind-era record) | 361–379 same line; 374/378 runner probe (dossier, mind card «۵۷٪ ⇒ ۵۸٪» because the take-back is now a recorded self-correction) |
+| A_s04 | 190 (A31-28 ⇒ 2.4/2400/240), 191 (p27 stale base «۶ نفریم», current 2.4) | 192–194 |
+| A_s07 | — | 104 runner probe prints the stale entry's new stored fields (`cl31`, `o27`) — store shape, no page text |
+| B_nB3 | 14 (B31·D37 range ⇐ range) | 15–29 |
+| B_s17 | 36 (B31·D12), 45 (16.8 ⇒ 16.2) | 10 |
+| C_aC3 | 95 (C31-21) | 20 |
+| C_pwC1 | 84 (p35 100 ⇒ 180), 85 (p36 100 ⇒ 210), 86 (p37 stale base 6, current 210) | rest |
+| C_s23 | 165, 167, 169–174 (chat-only chain: 24 ⇒ 30/36/54/48, 3 ⇒ 3.75/2.4/3.6) | rest |
+| D_s35 | — | 31 runner probe lists APP exports (new `liveRange31`, `liveFmtRg31`) |
+| D_tD3 | 23 (D30-6), 24 (C87 current 16.38), 53 (C160 «۷»), 57 (range mark, asked) | rest |
+
+**Side effects found by this diff and fixed before hand-back:** A s01 p68 «⇐ «۲٫۷»» label; A s04 p24 «روی «۵»» (was «۴»); C pwC1 p35 «۱۰۰ ⇒ ۱۵۰» (unit lost);
+C s23 p18 «۳ ⇒ ۳٫۳۳» (was right «۳٫۷۵»); B nB1/nB2/nB3 proposals after the undated-record rule (nB3 p12 «۹ میلیون و ۸۰۰» back). **Known, not fixed (open):**
+C s23 p24 «۳ ⇒ ۴» (oracle 4.8; BASE had no stale line); D tD3 p45 range mark built only on the brother's «۶۰۰ هزار» and asked (oracle 5,880–6,720).
+The merged-build diff (with answer/arith/prior/bind/file) is the coordinator's C206 (3).
 
 ## C220
 **A31-28 is not caused by round 30.** The r31 fixture of A s04 replayed on the round-30 start page (`5c7ce364`, the page the round-30
@@ -128,3 +148,37 @@ Closed with page proof: 6 (A31-28, D30-6, C31-21, B31·D12, B31·D37, A31-20 pai
 7. The generated 961 oracle properties at page level (no scripted-retract harness).
 8. C204 independent judges for nB2, nB3.
 9. The C206 diff is of my own code (pre-merge build); the merged diff is the coordinator's (C206 (3)).
+
+## Coordinator rulings received while running
+- file (worktree-agent-af6dccd1a1b1122f8): the tA1 pump flow now lives only in her «حدس» line; ruling: her guess «دقیقه‌ای ۲ لیتره» keeps her words and
+  gets «⟳ کهنه» with a proposal (C205 (2)). Not merged here (optional); A31-42 stays open with this contract.
+
+## ▶ RESUME (session paused by the owner; resume from here, zero steps back)
+**Branch** `worktree-agent-a925cc22b559d7810`. Head = the commit that adds this section (see `git log -1`). Working tree clean. Nothing pushed.
+**Merged in:** BASE31 04e8378e, harness f67ae8c9, oracle 9ccfbc2a, prior, arith, bind (e3ea5507). **Not merged:** answer (in coordinator's cee3d560), file.
+
+**Done, with proof**
+- Code (a38 `chain29`/`props29`/`refresh31`/`staleCore25` `alt31`·`tOk31`/`range31`…`rangeMark31`/`staleMark`→`staleMark1`/`A.liveSessStale`/`accept28`;
+  a27 `numOnly29`/`retractCheck` `bk29`/`retractApply` chat path) — see «Root causes».
+- `tests/test_tour1_r31_propagate.js` 13/13 green on branch and merged build; 9 red on BASE31.
+- Old correction tests R22–R30 + banks green; sibling r31 tests (bind 1/2/3, bind_oracle, prior, arith ×3) green on the merged build.
+- C206 diff of my code: table above; `propagate_c206_diff.md`.
+- Docs: WORKLOG 184, PROGRESS 181, HANDBOOK §10 row + §12 row 120, AUDIT_LOG, handoff note `docs/overhaul/handoff-notes/_pending_tour1_R31_propagate_2026-12-18.md`,
+  experience `experiences/propagate-a-correction-by-recorded-identity.md`. Docs gate green.
+
+**Half-done**
+- C s23 p24 «۳ ⇒ ۴» (a38 `props29` all-data recompute on the chat statement record): wrong proposal introduced by the new chat path (BASE had none).
+- D tD3 p45 range (a38 `rangeMark31`): dependant set is the binder's; «۴۲ × ۱۵۰ = ۶ میلیون و ۳۰۰» missed.
+- Not done list above (C200, C197, range in record, closure misses, A31-14, bind/prior hand-overs, generated oracle at page level, C204 judges).
+
+**Exact next step**
+1. `git merge` the coordinator's latest merge branch (answer + file) or wait for the coordinator to merge this branch; renumber docs to the coordinator's numbers.
+2. Fix C s23 p24: probe `node /tmp/.../prop31/probe.js C_s23 173` style (or a replay to the turn «مهمونا ۱۸ تا نمیشن») and inspect which pair roots «÷ ۸» / «× ۲» in
+   `A.liveSessStale` (ord31 path); expected 48 / 4.8 (oracle O8-C-s23-party-026).
+3. Then bind's hand-overs (A31-39 66 via «۹ = n − 1», A31-42 exact 16.5625 and the guess line ⟳, B31·D27 stale set) using `A.liveQPart31`/`liveForeign31`/`liveUnitClash31`.
+
+**Re-run after any change** (one browser at a time, `LLA_BROWSER_JOBS=1`): `tests/test_tour1_r31_propagate.js`, `test_tour1_r30/r29/r27_correction.js`,
+`test_tour1_r26_correction_acd.js`, the bind/prior/arith r31 tests; then the C206 dump of the multi-correction runs
+(A_s01 A_s02 A_s03 A_s04 A_s07 A_s09 B_nB1 B_nB2 B_nB3 B_s17 B_s18 B_s19 C_aC3 C_oC1 C_pwC1 C_s22 C_s23 D_aD3 D_arD2 D_pwD1 D_s34 D_tD1 D_tD3 D_s35)
+with `tour1_r31_fullreplay.js dump --only …` and `diff …/h31/B1 NEW --exclude tests/fixtures/r31_tour/NONREPRO.json`. Scratch dumps may be lost with the container;
+BASE dumps can be regenerated from BASE31 with the same tool.
