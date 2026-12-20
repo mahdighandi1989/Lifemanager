@@ -58381,6 +58381,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!first && /(?:^| )(?:برادر|داداش|خواهر|آبجی|مادر|مامان|پدر|بابا|مدیر|رئیس|استاد|معلم|همکار|دوست|رفیق|همسر|شوهر|دختر|پسر|بچه|نوه|مربی|دکتر|همسایه)(?: ?ها)?(?:م|مون|مان) ?(?:ـ ?)?(?:ه|ست|است)(?![آ-ی])/.test(x)) return null;
     if (third && !first) return null;   /* برنامهٔ دیگری («جلسه‌های خواهرم سه‌شنبه عصره») — حتی با واژهٔ قرار/جلسه */
     /* دورِ ۲۷ (D27-32): شمارِ واژه‌های بند بی خودِ گروهِ زمانی سنجیده می‌شود («نصبِ چراغ بمونه برای بعد از عید») */
+    /* دورِ ۳۱ (C212 / C194، F6-050 B dB3 c25 «کلاسِ پیشرفته‌ی اکسل دو دوره داره، اولیش ۱ اردیبهشت»): «اولیش ⟨روز⟩» ِ دوره/کلاسی که در همان جمله نام برده و مالکِ دیگری ندارد
+       برنامهٔ خودِ اوست ⇒ پرسیده می‌شود (C147). منفی (C19، D31-14): «کلاسِ داداشم/خیاطیِ نوه‌م …» — مالکِ دیگر در هر جای جمله ⇒ نه. */
+    var ord31 = /(?:^| )(?:اولیش|اولیشم|اولینش|اولی ش|اولیش هم)(?![آ-ی])/.test(piece);
+    if (ord31 && !first && (THIRD26.test(nrm26(st)) || OTHERN27.test(nrm26(st)))) return null;
+    if (!(first || cn || ev) && ord31 && /(?:^| )(?:کلاس|دوره|کارگاه|ترم|جلسه|مسابقه|المپیاد|آزمون|امتحان)/.test(nrm26(st)) && !THIRD26.test(nrm26(st)) && !OTHERN27.test(nrm26(st)) && !OTHER26.test(nrm26(st))) return { first: false };
     if (!(first || cn || ev)) { var xs = nrm26(st), pz = piece.replace(x.slice(sp.i, sp.j), " "); if (third || toks(pz).length > 4 || !(FIRST26.test(xs) || COMMITN26.test(xs)) || OTHER26.test(xs)) return null; }
     /* روزِ هفته‌ای که جزوِ صورتِ مسئله است («پسرِ سه‌شنبه») — مگر خودش کارِ اول‌شخص بگوید */
     if (!first && !ev && I.wd && stmt && wdToks26(stmt).some(function (w) { return w.name === I.wd; })) return null;
@@ -58833,7 +58838,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       out.push({ past: P, pre: LIGHT28.test(st) && pre && !/^(?:رو|را|هم|تا|که|و|به|با|از)$/.test(pre) ? pre : "" }); }
     /* دورِ ۳۱ (C211، D31-22 s32 «تا پنجشنبه باید بفرستم» ⇐ «فرستادم»): فعلِ التزامیِ پس از «باید/قراره/می‌خوام» («بفرستم»، «برم»، «بزنم») هم فعلِ همان کار است —
        پیش‌تر فقط «می…م» خوانده می‌شد و گزارشِ انجامِ کارِ «باید …» هرگز به آن نمی‌رسید */
-    var re31 = /(?:^| )(?:باید|قراره|قرار است|میخوام|می خوام|می خواهم|بتونم|میتونم|می تونم)(?: [آ-ی]+){0,4}? ب([آ-ی]+?)(?:م|یم)(?![آ-ی])/g;
+    var re31 = /(?:^| )(?:باید|قراره|قرار است|میخوام|می خوام|می خواهم|بتونم|میتونم|می تونم)(?: [آ-ی]+){0,8}? ب([آ-ی]+?)(?:م|یم)(?![آ-ی])/g;
     while ((m = re31.exec(x))) { var st31 = m[1], P31 = STEM28[st31]; if (!P31) continue; var i31 = m.index + m[0].lastIndexOf(" ب" + st31), pre31 = x.slice(0, i31).trim().split(" ").pop() || "";
       if (out.some(function (o) { return o.past === P31; })) continue; out.push({ past: P31, pre: LIGHT28.test(st31) && pre31 && !/^(?:رو|را|هم|تا|که|و|به|با|از|باید|قراره|میخوام)$/.test(pre31) ? pre31 : "" }); }
     return out;
@@ -59078,6 +59083,24 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return out;   /* سطرِ صفحه همان یک پرسشِ «… — کدام روز؟ خودِ روز را بنویس (نه ⟨روزِ برداشته⟩)» ِ datePend است */
   }
   PR.putOff31 = putOff31;
+  /* دورِ ۳۱ (C213، F6-063 D tD4 p6/p12 «یه روز هم باید به تعمیرکارِ کولر زنگ بزنم»؛ F6-042 B dB3 p7 «باید به داروخونه هم زنگ بزنم که …»): نیتِ خودش برای کاری بی روز ثبت می‌شود —
+     یک ردیفِ بازِ بی‌تاریخ که یک بار «کدام روز؟» پرسیده می‌شود (C12) و تماسِ بازِ C117/C195 است («زنگ زدم» با دو تماسِ باز ⇒ سطرِ صفحهٔ «کدام؟»). فقط دو شکل:
+     «یه روز(ی) (هم) … ⟨فعلِ اول‌شخص⟩» و «باید به ⟨کسی/جایی⟩ (هم) زنگ بزنم». منفی‌ها: نیتِ کسِ دیگر («داداشم یه روز زنگ می‌زنه»، C19)، عادتِ گذشته («همیشه یه روز زنگ می‌زدم»،
+     A26-30)، فرضی («اگه یه روز وقت کنم …»)، پرسش، و جمله‌ای که روزی دارد (راهِ herDates). */
+  function dayless31(text, s0) {
+    var out = [];
+    sentsOf25(text).forEach(function (st) { var x = nrm26(st); if (/[؟?]\s*$/.test(st) || /(?:^| )(?:اگه|اگر|شاید|کاش|همیشه|معمولا|معمولاً)(?![آ-ی])/.test(x) || HABIT25.test(st)) return;
+      String(st).split(/\s*[،؛]\s*/).forEach(function (c) { var xc = nrm26(c), I = null; try { I = PR.whenInfo(c); } catch (e) { } if (I && I.date) return;
+        if ((THIRD26.test(xc) && !FIRST26.test(xc)) || OTHER26.test(xc) || PAST26.test(xc) || pastHabit30(c)) return;   /* «مدرسهٔ نوه‌م» مفعولِ کارِ خودش است، نه مالکِ کار */
+        var oneDay = /(?:^| )(?:یه|یک) ?روز(?:ی)?(?: هم)?(?![آ-ی])/.test(xc), callI = /(?:^| )باید (?:به |با )[آ-ی ]{2,40}?(?: هم)? زنگ بزنم(?![آ-ی])/.test(xc);
+        if (!oneDay && !callI) return;
+        if (!(/(?:^| )(?:باید|قراره|میخوام|می خوام)(?![آ-ی])/.test(xc) || pres28(xc).length)) return;   /* نیتِ اول‌شخص، نه گزارش */
+        if (/(?:^| )ن?می ?(?!وه(?![آ-ی]))[آ-ی]{1,8}(?:ه|ن|ند)(?![آ-ی])/.test(xc) && !/(?:^| )(?:باید|قراره)(?![آ-ی])/.test(xc)) return;   /* فعلِ سوم‌شخص */
+        var w = clip(String(c).replace(/^\s*(?:و|هم)\s+/, "").replace(/[.!\s]+$/, ""), 120); if (toks(nrm26(w)).length < 3) return;
+        out.push({ what: w, date: add(today(), 1), amb: true, free: true, wd: "", fq: "کدام روز؟", first: true, dayless31: true }); }); });
+    return out;
+  }
+  PR.dayless31 = dayless31;
   /* موعدِ ثبت‌شدهٔ «حرفِ خودش» که روزش را حالا نفی کرد (بانکِ R27 #108: «فردا نه، پس‌فردا») ⇒ رکورد «جایگزین شد» (بسته، با تاریخچه) و روزِ تازه یک بار پرسیده می‌شود */
   function negBookedDl27(s0, t, at) {
     var R = herDays27(t), out = [], td = today(); if (!R.neg.length) return out;
@@ -59229,6 +59252,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     try { own = PR.herDates(ed27 ? ed27.text : t, s0); (own.neg || []).forEach(function (d) { (s0.dateNo = s0.dateNo || []).push(d); }); } catch (e) { console.warn(e); own = []; }
     /* دورِ ۳۱ (B31·D39، dB3 c15، F6-044 — پسرفت از دورِ ۳۰: قاعدهٔ «فردا بانک.» ِ یک‌بندی (F6-037) روی متنِ ✏️شده هم اجرا می‌شد): در نوبتِ ✏️ فقط بندی که متنش با همین ✏️
        عوض شد حرفِ تازهٔ اوست (C58/C144) — بندِ دست‌نخوردهٔ همان پیام («فردا بانک») پیش‌تر خوانده و پرسیده/ثبت/انجام شده و با «امروزِ» تازه دوباره خوانده نمی‌شود. */
+    /* دورِ ۳۱ (C213): نیتِ بی‌روزِ خودش (فقط نوبتِ عادی، نه ✏️) — ردیفِ بازِ «کدام روز؟» */
+    if (!ed27) { try { var dl31 = dayless31(t, s0).filter(function (z) { return !own.some(function (o) { return norm(o.what) === norm(z.what) || ovS(String(o.what), z.what) >= 2; }); }); if (dl31.length) own = own.concat(dl31); } catch (e) { console.warn(e); } }
     if (ed27 && own.length) { var nb31 = own.neg; own = own.filter(function (o) { var w = String(o.what || ""); return nrm26(ed27.unapply(w)) !== nrm26(w) || nrm26(ed27.apply(w)) !== nrm26(w); }); own.neg = nb31; }
     /* دورِ ۲۷ (C51، بانکِ R27 #104): «جمعهٔ بعد … این جمعه نه» — از دو جمعه یکی می‌ماند؛ روزِ نفی‌شده خودش پرسیده نمی‌شود */
     try { var RD27 = herDays27(ed27 ? ed27.text : t); own = own.filter(function (o) { return o.amb || RD27.neg.indexOf(o.date) < 0; }); own.forEach(function (o) { if (!o.amb || o.free || !o.opts) return; var lf = o.opts.filter(function (d) { return RD27.neg.indexOf(d) < 0; }); if (lf.length === 1 && lf.length < o.opts.length) { o.date = lf[0]; o.amb = false; delete o.opts; } }); } catch (e) { }

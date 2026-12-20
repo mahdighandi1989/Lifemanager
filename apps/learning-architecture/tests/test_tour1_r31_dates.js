@@ -98,6 +98,29 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     const r2 = await E(async () => { await __say('بعداً بهت می‌گم.'); return { pend: __pend(), w: __when(/بیمه/) }; });
     X('F6-031 neg: «بعداً بهت می‌گم» چیزی را عوض نمی‌کند', r2.w === r.d3 && !r2.pend.length, r2); });
 
+  /* ---------- C212 / C194 (F6-050، B dB3 c25): «کلاسِ … دو دوره داره، اولیش ⟨روز⟩» ِ کلاسِ خودش ⇒ پرسیده؛ منفی (C19، D31-14): کلاسِ داداش/نوه ⇒ نه ---------- */
+  await run('F6-050 dB3', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d: __D(150) }; await __say('سلام. ' + __dm(__D(-2)) + ' رفتم بانک و قسطِ وام رو دادم. کلاسِ پیشرفته‌ی اکسل دو دوره داره، اولیش ' + __dm(o.d) + '.'); o.pend = __pend();
+      o.n1 = APP.PR.herDates('کلاسِ داداشم دو دوره داره، اولیش ' + __dm(o.d) + '.', null).length; o.n2 = APP.PR.herDates('کلاسِ خیاطیِ نوه‌م سه جلسه‌ست، اولیش ' + __dm(o.d) + '.', null).length; return o; });
+    X('F6-050: کلاسِ خودش ⇒ یک پرسشِ همان روز', r.pend.filter(x => /اکسل|اولیش/.test(x.what) && x.date === r.d && !x.free).length === 1, r);
+    X('F6-050 neg (C19، D31-14): کلاسِ داداش/نوه ⇒ هیچ پرسشی', r.n1 === 0 && r.n2 === 0, r); });
+
+  /* ---------- C213 (F6-063 D tD4 p6/p12/p13؛ F6-042 B dB3 p7/p8): نیتِ بی‌روزِ خودش ردیف است؛ «زنگ زدم» با دو تماسِ باز ⇒ سطرِ صفحهٔ «کدام؟» ---------- */
+  await run('C213 tD4', async () => { await fresh(0);
+    const r = await E(async () => { const o = {}; await __say('یه روز باید برم داروخونه نسخه‌م رو تمدید کنم.'); o.l0 = __sys().slice(-1);
+      await __say('یه روز هم باید به تعمیرکارِ کولر زنگ بزنم.'); await __say('یه روز هم باید به مدرسهٔ نوه‌م زنگ بزنم.'); o.p = __pend();
+      const n0 = __sys().length; await __say('زنگ زدم.'); o.l = __sys().slice(n0); o.p2 = __pend(); await __say('به تعمیرکارِ کولر.'); o.p3 = __pend(); return o; });
+    X('C213: سه نیتِ بی‌روز سه ردیفِ باز («کدام روز؟»)', r.p.filter(x => x.free).length === 3 && /کدام روز؟/.test(r.l0[0] || ''), r);
+    X('C213/C117: «زنگ زدم» ⇒ سطرِ صفحهٔ «کدام؟» با دو تماس (نه داروخانه)؛ چیزی بسته نشد', r.l.some(x => /کدام؟/.test(x) && /کولر/.test(x) && /نوه/.test(x) && !/داروخونه/.test(x)) && r.p2.length === 3, r);
+    X('C213: پاسخِ «به تعمیرکارِ کولر» فقط همان را می‌بندد', !r.p3.some(x => /کولر/.test(x.what)) && r.p3.some(x => /نوه/.test(x.what)) && r.p3.some(x => /داروخونه/.test(x.what)), r); });
+  await run('C213 F6-042 dB3', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d2: __D(2) }; await __say('پس‌فردا هم باید به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه.'); await __say('آره.');
+      await __say('امروز خسته‌ام. باید به داروخونه هم زنگ بزنم که نسخه‌ی مامانم رو تمدید کنه.'); const n0 = __sys().length; await __say('زنگ زدم.'); o.l = __sys().slice(n0); o.ins = __when(/بیمه/); return o; });
+    X('C213 F6-042: «زنگ زدم» ⇒ «کدام؟» با بیمه و داروخانه؛ بیمه هنوز باز', r.l.some(x => /کدام؟/.test(x) && /بیمه/.test(x) && /داروخونه/.test(x)) && r.ins === r.d2, r); });
+  await run('C213 neg', async () => { await fresh(0);
+    const r = await E(async () => ['داداشم یه روز زنگ می‌زنه.', 'همیشه یه روز زنگ می‌زدم.', 'اگه یه روز وقت کنم به تعمیرکار زنگ می‌زنم.', 'سلام، یه روز گذشت.', 'یه روز خوب بود.'].map(x => APP.PR.dayless31(x).length));
+    X('C213 neg: نیتِ دیگری، عادتِ گذشته، فرضی و روایت ثبت نمی‌شوند', r.every(n => n === 0), r); });
+
   try { await b.close(); } catch (e) { }
   const ks = Object.keys(res); console.log(JSON.stringify({ cases: ks.length, ok: ks.filter(k => res[k]).length, red: ks.filter(k => !res[k]) }));
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n' + errors.join('\n')); process.exit(1); }
