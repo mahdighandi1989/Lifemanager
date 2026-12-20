@@ -60,7 +60,8 @@ const DIR = path.join(__dirname, 'fixtures', 'r30_arith');
   });
   await run('B_aB3', async (R) => {
     const B = blockOf(callFor(R, /۲۰ درصدِ ۳۰۰ میلیون/));
-    chk(/— حسابِ «میشه ۶۰ میلیون» را صفحه نسنجیده/.test(B), 'B_aB3 p15 (U26): «… میشه ۶۰ میلیون» gets «؟ نسنجیده» :: ' + B);
+    /* DECISIONS_R31 (U26 STILL، round31B aB3 p13؛ دمِ arith): «رو + فعلِ خودش» میانِ حساب و «میشه N» ⇒ خوانده و ✓ — «نسنجیده» ِ دورِ ۳۰ کف بود */
+    chk(/— حسابِ «میشه ۶۰ میلیون» را صفحه نسنجیده/.test(B) || /✓ «۲۰٪ × ۳۰۰ میلیون = ۶۰ میلیون» می‌خواند/.test(B), 'B_aB3 p15 (U26): «… میشه ۶۰ میلیون» gets «؟ نسنجیده» :: ' + B);
   });
   await run('B_s14', async (R) => {
     const B = blockOf(callFor(R, /تقریباً ۱\.۳/));
