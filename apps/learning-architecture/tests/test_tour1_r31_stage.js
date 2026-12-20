@@ -73,6 +73,9 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await rp('B_bp1', { rich: false }, async (R) => {
     const P = callFor(R, /x²−9 = \(x−3\)\(x\+3\)\. درسته؟/), Lb = listLine(P, /پرسش‌های «بازنگری»/);
     chk(Lb && Lb.indexOf('b1) می‌توانی نتیجه را وارسی کنی') >= 0 && Lb.split('b2)')[0].indexOf(ANS) >= 0, 'B24·D15 (bp1 p11 «… درسته؟ با ضرب پرانتز هم چک کردم»): her own check in the same message answers b1 :: ' + Lb.slice(0, 300));
+    /* B31·D16 (bp1 p7 «پس برای هر n فرد n²−1 بر ۸ بخش‌پذیره. حل شد!»): نتیجهٔ «برای هر n» حرفِ کلی‌تر کردن نیست ⇒ پارادوکسِ مخترع پرسشِ نوبت نیست */
+    const P7 = callFor(R, /پس برای هر n فرد n²−1 بر ۸ بخش‌پذیره/);
+    chk(P7 && !/پارادوکسِ مخترع/.test(P7.split('# نوبتِ تازه')[0]), 'B31·D16 (bp1 p7): «پس برای هر n … حل شد!» is not talk of generalising — no invention-paradox line :: ' + (P7 ? 'present' : 'no prompt'));
     const P10 = callFor(R, /اینکه خودم الگو رو پیدا کردم خیلی حال داد/), L10 = listLine(P10, /پرسش‌های «بازنگری»/);
     chk(L10.split('b2)')[0].indexOf(ANS) >= 0, 'look-alike bp1 p10: the earlier answered b1 stays answered :: ' + L10.slice(0, 200));
   });
