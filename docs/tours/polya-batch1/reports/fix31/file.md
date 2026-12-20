@@ -17,6 +17,7 @@ Numbering on this branch, in merge order: arith 181/178/§12 #117, prior 182/179
 - `ab0156c2` build sync; merges of arith and prior
 - `63874a7f` fix(lla): D31-7 a digit comma is not a clause boundary; B28·D16 «کارِ تو در گفت‌وگو» lines carry the page's mark
 - `5add34ab` fix(lla): D31-7 also in clauseSpans29; B28·D16 marks only a ✓/✗ verdict
+- `a5069205` fix(lla): C31-1 copula frame never overlaps a like-frame (bank R26 C31_datum)
 - (final) docs + this report
 
 ## Root causes (file:function)
@@ -107,7 +108,10 @@ Numbering on this branch, in merge order: arith 181/178/§12 #117, prior 182/179
 ## Suite
 - `test_tour1_r31_file.js`: 16/16.
 - Docs gate (`test_learning_architecture_handbook.py` + `test_supervisor_ownership.py`): 14 passed.
-- Whole page suite (`tests/test_learning_architecture_graph_browser.py`, 4-job pool): see the final line appended below.
+- **Whole page suite** (`tests/test_learning_architecture_graph_browser.py`, 4-job pool), on `a5069205` (arith and prior merged): **220 passed, 1 failed** — `test_lla_boot_guard.js`.
+  - The failing check is the harness self-test «look-alike: a store the test itself cleared stays cleared».
+  - It is flaky on its own: run serially on this branch it failed 1 of 5 times, and on the BASE31 dist (04e8378e) it failed 2 of 6 times. So it is a pre-existing harness flake, not a page change ⇒ **harness**.
+- **One real failure, found by the previous full run and fixed:** `test_tour1_r26_story_bank.js` C31_datum. The C31-1 copula frame overlapped the «مثلِ همون …» comparison frame. It is now skipped where a comparison frame already covers the same words (`a5069205`); the bank is 53/53.
 
 ## Progress columns
 - **Families closed:** C210 (D31-1, B25·D24 whole-sentence half) and B31·D40 closed in every group that showed them. F11: C31-1 closed. The rest of F11 is open.
