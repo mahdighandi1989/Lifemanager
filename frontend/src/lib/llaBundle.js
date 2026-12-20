@@ -6,12 +6,12 @@
 export const LLA_BUNDLE = {
   "css": "lla.80c8dd141a.css",
   "docs": {
-    "HANDBOOK": "docs/HANDBOOK.ac5b02a46d.md",
-    "PROGRESS": "docs/PROGRESS.fb5fad6192.md",
+    "HANDBOOK": "docs/HANDBOOK.91c5e5ca0a.md",
+    "PROGRESS": "docs/PROGRESS.ac3e14f898.md",
     "TERRITORY": "docs/TERRITORY.e2969bcfdc.md",
     "VERIFIED_BOOKLET": "docs/VERIFIED_BOOKLET.4770f3083f.md",
-    "WORKLOG": "docs/WORKLOG.c1a1d35507.md",
-    "progress": "docs/progress.bf91d1a8b7.json"
+    "WORKLOG": "docs/WORKLOG.9b748158de.md",
+    "progress": "docs/progress.0ef85bc89e.json"
   },
   "github": "https://github.com/mahdighandi1989/Lifemanager/blob/main/apps/learning-architecture/docs/",
   "js": "lla.d9f63844ba.js"
