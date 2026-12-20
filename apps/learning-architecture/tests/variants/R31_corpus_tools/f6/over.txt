@@ -1,0 +1,30 @@
+41|WHICHDAY||C50/C92: «بعد از عید» ⇒ «کدام روز؟» anchored on 1 Farvardin 1406, no suggested day
+43|WHICHDAY||C92: «آخرِ سالِ تحصیلی» is not «آخرِ سال» ⇒ «کدام روز؟» with no suggested day
+45|BOOK|سه‌شنبه ۱۵ دی ۱۴۰۵|C133: «وسطِ ماه یعنی حدودِ ۱۵ دی» answers the open «کدام روز؟» row ⇒ booked 15 Dey with her words as label, no extra question
+51|ASKS|پنجشنبه ۱۲ آذر ۱۴۰۵|جمعه ۱۳ آذر ۱۴۰۵|C92 per act: bank «فردا» and notary «پس‌فردا», one ask each
+54|ASKS|پنجشنبه ۱۲ آذر ۱۴۰۵|جمعه ۱۳ آذر ۱۴۰۵|C92 per act: repairman call «فردا» and pharmacy «پس‌فردا»
+80|PAST|یکشنبه ۳ آبان ۱۴۰۵|C182 (A31-16 shape): «امروز زنگ زدم و ازش عذرخواهی کردم» is her past act today ⇒ one 📜 «کارِ گذشته» line, no ask; the regret «دیروز … داد زدم» is not a mind-card event (C219)
+110|TODAYORNEXT|جمعه ۸ آبان ۱۴۰۵|جمعه ۱۵ آبان ۱۴۰۵|«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)
+112|ASKS|شنبه ۹ آبان ۱۴۰۵|یکشنبه ۱۰ آبان ۱۴۰۵|C92 per act: guest list «فردا», cake order «پس‌فردا»
+128|NOOP||a solving report («همون روش دیروز رو زدم»), not a dated errand
+136|BOOK+ASK|سه‌شنبه ۱ دی ۱۴۰۵|C49: «آره، درسته» books the newest pending ask; «سرِ برج هم نمره‌ها رو جمع می‌زنم» ⇒ «سه‌شنبه ۱ دی ۱۴۰۵ — درست است؟» (C50)
+137|BOOK+ASK|شنبه ۲۹ اسفند ۱۴۰۵|C49 «باشه» books the newest pending ask; «آخرِ سال …» ⇒ «شنبه ۲۹ اسفند ۱۴۰۵ — درست است؟» (C50)
+138|BOOK+WHICHDAY||C49 «آره» books the newest pending ask; «بعد از عید …» ⇒ «کدام روز؟» anchored on 1 Farvardin 1406 (C50)
+139|WHICHDAY||C50/C92: «بعد از عیدِ نوروز» keeps the «کدام روز؟» row; «وسطِ ماه هم یه آزمونِ دیگه می‌گیرم» ⇒ «کدام روز؟» with no suggested day (C114)
+151|ASKS|سه‌شنبه ۳ آذر ۱۴۰۵|چهارشنبه ۴ آذر ۱۴۰۵|C92 per act: bank call «فردا», landlord call «پس‌فردا»
+169|WHICHDAY||C213 (F6-041/F6-063): «باید به داروخونه هم زنگ بزنم» is her dayless intention ⇒ RECORDED as an open undated row, «کدام روز؟» once; no invented date; «امروز خسته‌ام» moves nothing (C147)
+213|TODAYORNEXT|جمعه ۸ آبان ۱۴۰۵|جمعه ۱۵ آبان ۱۴۰۵|«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)
+223|NOOP||past narration of a lesson (no errand)
+226|NOOP||a regret about yesterday (no errand; C219: not a mind-card event)
+250|BOOK|سه‌شنبه ۱۵ دی ۱۴۰۵|C133: her own day «حدودِ ۱۵ دی» ⇒ booked with her words as label, no extra question
+254|ASKS|یکشنبه ۸ آذر ۱۴۰۵|دوشنبه ۹ آذر ۱۴۰۵|C92 per act
+280|TODAYORNEXT|جمعه ۱ آبان ۱۴۰۵|جمعه ۸ آبان ۱۴۰۵|«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)
+307|NOOP||C219 (C31-46): an everyday regret about yesterday — no date row, no mind-card event
+328|TODAYORNEXT|جمعه ۲۲ آبان ۱۴۰۵|جمعه ۲۹ آبان ۱۴۰۵|«تا جمعه» said on a Friday ⇒ «همین امروز یا جمعهٔ بعد؟» (F6-D1)
+342|NOOP||a solving report (her test of the problem), filed under the problem, not a date row
+366|NOOP||a practice report (practice owns it)
+376|NOOP||a practice/progress report
+396|ASKS|سه‌شنبه ۲۶ آبان ۱۴۰۵|چهارشنبه ۲۷ آبان ۱۴۰۵|C92 per act: moving company «فردا», boxes «پس‌فردا»
+410|ASKS|دوشنبه ۲ آذر ۱۴۰۵|سه‌شنبه ۳ آذر ۱۴۰۵|C92 per act
+414|BOOK|سه‌شنبه ۱۵ دی ۱۴۰۵|C133
+430|ASKS|دوشنبه ۲ آذر ۱۴۰۵|سه‌شنبه ۳ آذر ۱۴۰۵|C92 per act
