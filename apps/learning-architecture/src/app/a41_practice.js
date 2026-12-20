@@ -2972,9 +2972,11 @@
        A31-8 s01 p56 «فکر کنم الان صاحبخونه داره … می‌خونه، شاید ۷۰ درصد» و p59 پیش‌بینیِ تازه ⇒ «… نتیجه‌اش معلوم شده»): (۱) جمله‌ای که خودش اطمینانِ تازه دارد پیش‌بینی/باور است،
        نه گزارشِ سرانجامِ 🎯 ِ دیگر؛ (۲) در قاعدهٔ «تنها 🎯 ِ باز، یک واژه بس است» آن یک واژه نباید فقط نهادِ ادعا (نخستین واژهٔ محتواییِ آن) باشد — دربارهٔ «پارکت» یا «صاحبخونه»
        حرف‌زدن گزارشِ «نصب شد» یا «امضا کرد» نیست. «پارکت نصب شد» / «نصب تموم شد» همان‌طور گزارش است. */
-    var conf31 = function (x) { var w = wpct(x); return (confAll28(w).length || CONFX26.test(w) || /(?:^|\s)شاید\s*\d{1,3}\s*(?:٪|%|درصد)/.test(w)) && !/مطمئن\s*بودم/.test(dg(x)); };
+    var conf31 = function (x) { var w = wpct(x); return (confAll28(w).length || CONFX26.test(w) || /(?:^|\s)شاید\s*\d{1,3}\s*(?:٪|%|درصد)/.test(w)) && !/مطمئن\s*بودم|گفته\s*بودم|گفتم|بود(?:م|یم)?(?![آ-ی])/.test(dg(x)); };   /* «… همون‌طور که با ۹۰ درصد گفته بودم» ارجاع به اطمینانِ پیشین است، نه اطمینانِ تازه (بانکِ R28 #154) */
     var subjOnly31 = function (y, x) { if (/درست\s*(?:درومد|دراومد|درآمد|درنیومد|نبود|بود)|(?:غلط|اشتباه)\s*(?:بود|درومد|دراومد)|پیش[‌\s]?بینی/.test(dg(x))) return false;   /* داوریِ صریح یا نامِ پیش‌بینی ⇒ راهِ پیشین؛ «مسئلهٔ همان 🎯» (probHit27) به‌تنهایی گزارش نمی‌سازد (tD1 p23) */ var K = kt28(strip28(y.text)), U1 = kt28(x), sh = K.filter(function (w) { return U1.some(function (v) { return sameW(w, v); }); });
       /* ادعای عددی («حدودِ ۱۰ تا مشتری») با عددی در جمله («۹ تا مشتری اومدن») گزارشِ مقدار است، نه فقط نامِ نهاد */
+      /* فعلِ همان پیامد («بیاد» ⇐ «اومد»، بانکِ R28 #159) گزارش است */
+      if (fv27(dg(strip28(y.text)), dg(x))) return false;
       return sh.length === 1 && K.length >= 2 && sameW(sh[0], K[0]) && !(nums27(strip28(y.text)).length && nums27(strip28(x)).length); };
     sents28(t).forEach(function (s) { s = s.replace(CONV29, " ").trim(); if (!s || !isRep28(s) || conf31(s)) return;
       var sc = open.map(function (y) { return { y: y, n: score28(y, s, open.length === 1) }; }).filter(function (z) { return z.n > 0 && !(open.length === 1 && subjOnly31(z.y, s)); }).sort(function (a, b) { return b.n - a.n; });
