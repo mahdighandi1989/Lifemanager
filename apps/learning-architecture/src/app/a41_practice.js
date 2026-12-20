@@ -3296,6 +3296,14 @@
         var i1 = st2.indexOf(g1.c), i2 = st2.indexOf(g2.c, i1 + g1.c.length); if (i1 < 0 || i2 < 0 || !/^\s*[،,]\s*$/.test(st2.slice(i1 + g1.c.length, i2))) continue;
         if (!parts.some(function (c) { return !PR.whenInfo(c) && toks(nrm26(c)).length; })) continue;   /* یک کارِ نام‌برده در همان جمله */
         got.splice(gi, 2, { c: st.trim(), I: { date: g1.I.date, amb: true, opts: [g1.I.date, g2.I.date], wd: "", dis30: true }, first: g1.first || g2.first }); } })();
+      /* دورِ ۳۱ (B30·D20 STILL، B dB3 c15/c29، T38/C203: «جلسه‌ی … با همکارم افتاد سه‌شنبه‌ی هفته‌ی بعد، ۱۴ آبان»): بندِ «فقط تاریخ» که درست پس از بندِ کار با روزِ هفته
+         (با ویرگول) آمده و آن روزِ هفته با تاریخ نمی‌خواند ⇒ همان یک قلمِ «کدام یکی؟» با هر دو روز (N6 #1) — پیش‌تر بندِ کار (فعلِ «افتاد» ⇒ گزارشِ گذشته) کنار می‌رفت و
+         تاریخِ نوشته بی‌صدا برداشته می‌شد. فقط وقتی هر دو روز امروز یا پس از آن‌اند؛ روزِ هم‌خوان همان یک روز است. */
+      (function () { got.slice().forEach(function (g) { if (g.I.amb || g.I.free || !bare29(g.c) || g.I.src === "weekday" || g.I.src === "nextweek" || g.I.src === "weekday-next") return;
+        var i2 = st2.indexOf(g.c.trim()); if (i2 <= 0) return; var pre = st2.slice(0, i2), mc = /[،,]\s*$/.exec(pre); if (!mc) return; var pc = pre.slice(0, mc.index).split(/[.!؟?؛]|\s+و\s+/).pop();
+        if (!pc || got.some(function (h) { return h !== g && pc.indexOf(h.c.trim()) >= 0; })) return; var J = null; try { J = PR.whenInfo(pc); } catch (e) { }
+        if (!J || !J.date || J.amb || !(J.src === "weekday" || J.src === "nextweek" || J.src === "weekday-next") || J.date === g.I.date || J.date < today() || g.I.date < today()) return;
+        got.splice(got.indexOf(g), 1, { c: st.trim(), I: { date: J.date, amb: true, opts: [J.date, g.I.date], wd: "", dis30: true }, first: g.first }); }); })();
       got.forEach(function (g) { if (g.I.amb) return; var p29 = pastDay28(g.c, today()); if (p29 && A.daysBetween(p29, today()) < A.daysBetween(today(), g.I.date)) g.past29 = p29; });
       got.forEach(function (g) { var lab = g.lab30 ? g.c : (toks(g.c).length >= 3 || got.length > 1) && !bare29(g.c) ? g.c : st;   /* دورِ ۲۹ (بانکِ R29 #148/#153): دو بندِ تاریخ‌دار در یک جمله دو کارند — هر کدام برچسبِ خودش (پیش‌تر هر دو کلِ جمله ⇒ یک رکورد) */ if (g.past29) { out.push({ what: clip(lab.replace(/[.!\s]+$/, ""), 120), date: today(), amb: true, free: true, wd: "", fq: "این روز (" + fdate(g.past29) + ") گذشته — کدام روز؟", past: g.past29, next29: g.I.date, first: !!g.first }); return; } out.push({ self29: g.self29 || undefined, what: clip(lab.replace(/[.!\s]+$/, ""), 120), date: g.I.date, amb: !!g.I.amb, wd: g.I.wd || "", opts: g.I.opts || undefined, free: g.I.free || undefined, fq: g.I.fq || undefined, dis30: g.I.dis30 || undefined, ev30: g.ev30 || undefined, first: !!g.first }); });
     });
@@ -4036,6 +4044,9 @@
     /* دورِ ۲۷ (C58): نوبتِ ✏️ — فقط «متنِ درستِ پیامم» حرفِ اوست؛ نقلِ متنِ کهنه تعهدی نیست */
     var ed27 = editOf27(s0, t);
     try { own = PR.herDates(ed27 ? ed27.text : t, s0); (own.neg || []).forEach(function (d) { (s0.dateNo = s0.dateNo || []).push(d); }); } catch (e) { console.warn(e); own = []; }
+    /* دورِ ۳۱ (B31·D39، dB3 c15، F6-044 — پسرفت از دورِ ۳۰: قاعدهٔ «فردا بانک.» ِ یک‌بندی (F6-037) روی متنِ ✏️شده هم اجرا می‌شد): در نوبتِ ✏️ فقط بندی که متنش با همین ✏️
+       عوض شد حرفِ تازهٔ اوست (C58/C144) — بندِ دست‌نخوردهٔ همان پیام («فردا بانک») پیش‌تر خوانده و پرسیده/ثبت/انجام شده و با «امروزِ» تازه دوباره خوانده نمی‌شود. */
+    if (ed27 && own.length) { var nb31 = own.neg; own = own.filter(function (o) { var w = String(o.what || ""); return nrm26(ed27.unapply(w)) !== nrm26(w) || nrm26(ed27.apply(w)) !== nrm26(w); }); own.neg = nb31; }
     /* دورِ ۲۷ (C51، بانکِ R27 #104): «جمعهٔ بعد … این جمعه نه» — از دو جمعه یکی می‌ماند؛ روزِ نفی‌شده خودش پرسیده نمی‌شود */
     try { var RD27 = herDays27(ed27 ? ed27.text : t); own = own.filter(function (o) { return o.amb || RD27.neg.indexOf(o.date) < 0; }); own.forEach(function (o) { if (!o.amb || o.free || !o.opts) return; var lf = o.opts.filter(function (d) { return RD27.neg.indexOf(d) < 0; }); if (lf.length === 1 && lf.length < o.opts.length) { o.date = lf[0]; o.amb = false; delete o.opts; } }); } catch (e) { }
     /* دورِ ۲۷ (C51، A27-2، بانکِ R27 #108): روزِ برنامهٔ ثبت‌شده‌ای که حالا نفی کرد ⇒ ثبت کنار می‌رود (تاریخچه) و روزی که به جایش گفت یک بار پرسیده می‌شود */
