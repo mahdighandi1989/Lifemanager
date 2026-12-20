@@ -583,3 +583,14 @@ Three runs showed «solved — look back» after messages that were not answers:
 - A keyword that names its own subject («the ambiguity is resolved») is about that subject, not the task.
 - When a record can be judged by later evidence, scope the evidence to the same task id before comparing values; allow a weak source to confirm but never to refute.
 - Bisect a regression against the previous release before fixing: here the suspected recent change was innocent and the cause was three rounds older.
+
+## Update 2026-12-20 — integrating fixer branches under the rule: quarantine by flag, and keep the tests honest both ways (Pólya R31 integration)
+- **Challenge.** Six fixer branches had to land together, but an audit ruled that some of their changes let the page guess meaning from words and store it. Deleting them loses proven work; leaving them in breaks the rule; leaving their tests red hides every other regression.
+- **What worked.** Each ruled-out change stays in the code behind one named flag (default off) that only switches its store path; asks the change added stay on. Each test case of such behaviour runs twice: flag on ⇒ must pass (the kept code still works when the proper model report later drives it), flag off ⇒ must fail (the defect is honestly reopened). Flags are read at call time (a regex constant is wrapped), and a test hook presets them before load for whole-session replays.
+- **What bit us.** Merge interactions appear only in the whole suite: a static harness rule tripped on a test from another routine, and an old bank regressed from a change the audit had kept (found by bisecting merge by merge). A stale expectation in one fixer's test came from another fixer's wording change. Several flag pairs depend on each other (a "close" path needs another flag's verb reader) — the "flag on" run reveals this.
+
+### How to Apply Elsewhere
+1. Quarantine = flag + record (what, where, why, reopened ids), never deletion; keep the asks.
+2. Turn every test of quarantined behaviour into a two-sided check (on ⇒ pass, off ⇒ fail) rather than deleting or skipping it.
+3. Make flags runtime-readable and presettable, so replays and unit tests can exercise both states.
+4. After merging several branches, run the whole suite once and bisect any red old bank by merge commit before blaming a quarantine.

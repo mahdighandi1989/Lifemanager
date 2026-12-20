@@ -3,9 +3,9 @@
 Branch `integrate31` from merge31 23658823. Plan: `decisions/RULINGS_S10_2.md` + `reports/fix31/audit_s10_2.md` «What to merge».
 
 ## ▶ RESUME
-- Done: all six merges (propagate ceef77f6, loop 773f3a28, dates 0c67ed9f, forecast 55099fdc, stage 70aac19f, surface 41a06e65) and all quarantines (loop f16af578, stage e10fba78, forecast 58039953, dates 82208778; flags in `APP.Q31`, recorded in REMOVAL_CANDIDATES).
-- Step 4 done (suite below). BASE dump done (`int31/BASE`, 112 runs). NEW dump running on a696def6 (`int31/NEW`). Next: `node apps/learning-architecture/tests/tour1_r31_fullreplay.js diff …/int31/BASE …/int31/NEW --exclude apps/learning-architecture/tests/fixtures/r31_tour/NONREPRO.json`, classify, docs gate, step 6 docs (WL192/PR189/§12 127).
-- Doc conflict helper: `/tmp/claude-0/s/967059300564/scratchpad/int31/resolve_docs.py`; bundle helper `int31/bundle_fix.sh`.
+- **All steps done** (head = the commit carrying this report; branch `integrate31`, not pushed, main untouched per RULINGS_S10_2 / owner rule 4b).
+- Open after this step: the r17 rc4- regression from the stage merge (below); the reopened ids (HANDBOOK §12 row 127) — redone later through model reports, family by family (F8 pilot first).
+- If resumed: nothing to redo; bundle the branch with `kit/save_branches.sh`. Dumps: `/tmp/claude-0/s/967059300564/scratchpad/int31/BASE|NEW`, `diff.json`, classifier `cls2.py` + `rules.tsv` (scratch, may be gone).
 
 ## Merges
 | # | Branch | Commit | Conflicts → resolution |
@@ -52,3 +52,113 @@ Expected-reopened = a case of quarantined behaviour, now run twice: flag ON ⇒ 
 | `test_lla_boot_guard.js` | C218 static rule: `test_affect.js` (supervisor 79d95131) used `require('playwright')`; r31 `loop_3`/`loop_4` opened the page via the lib only — merge interaction | a696def6: both open through `lla_boot.js`; re-run: affect, loop_3, loop_4 green; boot_guard green alone (twice); one parallel run hit its «look-alike» self-test once (flake under load) |
 | `test_tour1_r11_coach.js`, `test_tour1_r12_coach.js` | `prompt_tap.js` requires `apps/learning-architecture/node_modules/playwright`, absent in this environment (playwright is global here) — environment, unrelated to the merge | none |
 | `test_tour1_r17_coach.js` rc4- | **regression from the stage merge**: the «abandoned answer» negative (she checked «۶», then «نه، جوابم عوض شد، ۸ است.») is now «verified». Bisected: green at 55099fdc (after forecast), red at 70aac19f (after stage), red at head; green on 23658823. Not a quarantine; the stage changes touching this are KEEP items (T10 `guessVerdicts22` `ck31`, T11 `chkVerdict` `page31`, T14 `sup31`). Not fixed here (no fixing of defects in this step) | **open** — for the stage family / coordinator |
+
+### Docs gate
+`python -m pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py` — 14 passed.
+
+## Whole-tour filter (step 5)
+`tour1_r31_fullreplay.js dump --jobs 3` on 23658823 (`int31/BASE`) and on a696def6 (`int31/NEW`), then `diff BASE NEW --exclude …/NONREPRO.json`:
+**112 runs, 8281 turns; 3022 turns changed in 95 runs; 199 excluded; 0 invalid; unmatched replies 2 in both.**
+Classification: each run's first changed turn and every changed line were matched to the merged KEEP changes (rules in `int31/rules.tsv`); later turns of a run carry the same change forward (messages accumulate) and `r.x`/`r.e` are cut at 1500/2500 chars, so later lines shift out — those are counted as cascade/clip, not causes.
+- **Intended fixes: 95 runs.** Families (runs): loop L11 close-path hint B31·D30 (50), stage F20/C209 «مانده» (29), surface S3 «شما» pass (21), forecast F12 news line D31-20 (20), dates D4 gone31 row C211 (19), dates ask rows D2/D5/D12-ask (17), propagate P1–P7 (14), forecast F7/F8 (14), forecast F11 A31-29 (9), dates D10 A31-1 (9), loop L9/L12/L8/L1/L13 (6/6/5/4/1), forecast settle/ARB (4), forecast F15 (3), stage T11/T14 (3), stage T15 (2), stage T10/T12 (1 each), forecast F2(a) (1), supervisor affect tool / territory % (3). Reports: `reports/fix31/{loop,stage,surface,forecast,dates,propagate}.md`.
+- **Quarantine reopenings: 0 runs.** BASE never had the quarantined behaviour, so switching it off shows no difference against BASE; where only the ask half was kept (D7, D12) the ask is the intended change (e.g. B_dB3 c16: «… افتاد سه‌شنبه‌ی هفته‌ی بعد، ۱۴ آبان» ⇒ one «کدام یکی؟» row, booked only after her «سه‌شنبه، ۱۲ آبان.»).
+- **Unexplained: 0 runs.** Checked by hand: B_dB3 (D2/D12 ask), D_tD2/D_tD3 (D10, L11), C_pwC2 `[object Object]` (dump format, same in BASE).
+
+Per run (changed turns, first changed turn, causes, residual lines that are cascade/clip of the same causes):
+| run | turns | first | causes | residual |
+|---|---|---|---|---|
+| A_aA2 | 116 | 13 | stage F20 | 2 |
+| A_aA3 | 108 | 5 | dates ask rows, forecast F11, forecast F12, stage F20, surface S3 | 2 |
+| A_aA4 | 92 | 1 | dates ask rows, forecast F11, forecast F12, loop L11, surface S3 | 2 |
+| A_oA1 | 116 | 8 | dates D4, dates ask rows, forecast F11, forecast F12, forecast F15, forecast F7/F8, loop L11, loop L12, surface S3 | 63 |
+| A_pA3 | 38 | 38 | stage F20 | 0 |
+| A_pwA1 | 53 | 5 | loop L11, propagate, stage F20 | 43 |
+| A_s01 | 120 | 245 | dates D10, dates D4, dates ask rows, forecast F12, forecast F7/F8, forecast settle/ARB, loop L12, propagate | 382 |
+| A_s02 | 2 | 88 | loop L11, stage T12 | 6 |
+| A_s03 | 48 | 33 | dates D4, loop L11 | 30 |
+| A_s04 | 14 | 45 | loop L11, propagate | 16 |
+| A_s05 | 56 | 80 | dates D4, dates ask rows, forecast F11, forecast F12, forecast F15, forecast F7/F8, loop L11 | 4 |
+| A_s06 | 112 | 28 | stage F20 | 0 |
+| A_s07 | 5 | 104 | dates D10, dates D4, dates ask rows | 20 |
+| A_s08 | 120 | 41 | stage F20 | 0 |
+| A_s09 | 16 | 53 | loop L11 | 0 |
+| A_s10 | 65 | 162 | dates D4, dates ask rows | 20 |
+| A_tA1 | 126 | 3 | loop L1, loop L11, loop L8, loop L9, propagate, stage F20 | 11 |
+| B_aB3 | 22 | 4 | forecast F11, forecast F12, loop L11, surface S3 | 0 |
+| B_aB3x | 2 | 4 | surface S3 | 0 |
+| B_aB3y | 2 | 4 | surface S3 | 0 |
+| B_aB4 | 16 | 1 | stage T11/T14, surface S3 | 6 |
+| B_bp1 | 3 | 22 | stage F20 | 0 |
+| B_bp2 | 27 | 9 | forecast F2a, loop L11 | 1 |
+| B_dB1 | 27 | 25 | dates D10, dates D4, dates ask rows, forecast F12, forecast F7/F8 | 4 |
+| B_dB2 | 6 | 3 | forecast F12 | 0 |
+| B_dB3 | 18 | 15 | dates D4, dates ask rows, forecast F12, forecast F7/F8, stage F20 | 70 |
+| B_nB1 | 32 | 5 | forecast F11, forecast F12, forecast F7/F8, loop L11, stage F20 | 0 |
+| B_nB2 | 28 | 2 | dates D10, dates ask rows, forecast F11, forecast F12, forecast F7/F8 | 0 |
+| B_nB3 | 16 | 14 | propagate | 0 |
+| B_oB1 | 2 | 6 | forecast F11, forecast F12, forecast F7/F8, stage T11/T14 | 2 |
+| B_pwB1 | 5 | 12 | loop L11 | 0 |
+| B_pwB2 | 20 | 13 | dates D4, dates ask rows, loop L11 | 4 |
+| B_s12 | 13 | 1 | stage F20, surface S3 | 0 |
+| B_s13 | 8 | 35 | dates D4, stage F20 | 2 |
+| B_s14 | 18 | 30 | dates D4 | 30 |
+| B_s15 | 2 | 7 | stage F20 | 3 |
+| B_s16 | 4 | 5 | stage F20 | 0 |
+| B_s17 | 42 | 3 | loop L11, propagate | 0 |
+| B_s18 | 3 | 24 | loop L11 | 0 |
+| B_s19 | 58 | 50 | dates D4, forecast F12, forecast F7/F8 | 11 |
+| B_s20 | 7 | 3 | stage F20, stage T15 | 0 |
+| B_tB1 | 27 | 8 | loop L1, loop L11, loop L8, loop L9, stage F20 | 71 |
+| B_tB1x | 4 | 8 | loop L11 | 0 |
+| B_tB1y | 8 | 8 | loop L11 | 2 |
+| B_tB1z | 4 | 8 | loop L11 | 0 |
+| C_aC1 | 3 | 21 | stage F20 | 0 |
+| C_aC2 | 13 | 16 | loop L11, stage F20 | 0 |
+| C_aC3 | 104 | 5 | dates D10, dates D4, dates ask rows, loop L11, propagate, surface S3 | 383 |
+| C_aC4 | 44 | 4 | loop L11, loop L12, surface S3 | 0 |
+| C_oC1 | 62 | 3 | forecast F7/F8, loop L11, loop L12, loop L13, propagate | 5 |
+| C_pC1 | 6 | 5 | loop L11, stage F20, supervisor 79d95131 | 0 |
+| C_pC2 | 8 | 3 | loop L11, propagate, supervisor 79d95131 | 24 |
+| C_pC3 | 8 | 3 | loop L11, supervisor 79d95131, surface S3 | 31 |
+| C_pwC1 | 101 | 4 | loop L11, loop L8, loop L9, propagate, surface S3 | 166 |
+| C_pwC2 | 91 | 4 | dates ask rows, forecast F11, forecast F12, forecast F7/F8, forecast settle/ARB, loop L11, loop L12, propagate | 183 |
+| C_s22 | 128 | 48 | dates D10, dates D4, dates ask rows, loop L12, stage F20 | 79 |
+| C_s23 | 27 | 165 | propagate, stage T11/T14, surface S3 | 0 |
+| C_s24 | 54 | 15 | loop L11, stage F20 | 3 |
+| C_s25 | 19 | 2 | stage F20, surface S3 | 1 |
+| C_s27 | 5 | 1 | surface S3 | 0 |
+| C_s28 | 49 | 10 | loop L11, stage F20 | 3 |
+| C_s29 | 8 | 1 | loop L11 | 0 |
+| C_tC1 | 66 | 3 | loop L1, loop L11, loop L8, surface S3 | 46 |
+| C_tC1t | 38 | 3 | loop L1, loop L11, loop L8 | 4 |
+| D_aD1 | 9 | 13 | stage T10 | 28 |
+| D_aD3 | 17 | 2 | surface S3 | 0 |
+| D_aD4 | 9 | 4 | surface S3 | 0 |
+| D_arD2 | 11 | 7 | dates D10, dates ask rows, forecast F12 | 0 |
+| D_dp1 | 7 | 28 | stage F20 | 0 |
+| D_dp2 | 2 | 10 | stage F20 | 0 |
+| D_oD1 | 50 | 6 | forecast F12, loop L11 | 2 |
+| D_oD1b | 7 | 6 | loop L11 | 0 |
+| D_oD1e | 15 | 6 | loop L11, loop L9 | 0 |
+| D_oD1e2 | 6 | 6 | loop L11 | 0 |
+| D_oD1f | 6 | 6 | loop L11 | 0 |
+| D_oD1g | 15 | 6 | loop L11, loop L9 | 0 |
+| D_oD1n | 7 | 6 | loop L11 | 0 |
+| D_oD1r | 6 | 6 | loop L11 | 0 |
+| D_oD1t | 16 | 6 | loop L11, loop L9 | 0 |
+| D_oD1t2 | 6 | 6 | loop L11 | 0 |
+| D_oD1u | 7 | 6 | loop L11 | 0 |
+| D_oD1x | 8 | 6 | loop L11 | 0 |
+| D_pwD1 | 36 | 6 | forecast F12, loop L11, propagate | 8 |
+| D_pwD2 | 21 | 7 | forecast F12, loop L11 | 5 |
+| D_s31 | 6 | 15 | forecast F15, stage F20 | 0 |
+| D_s32 | 14 | 32 | dates D10, dates D4, surface S3 | 4 |
+| D_s33 | 2 | 13 | stage F20 | 0 |
+| D_s34 | 17 | 15 | loop L11 | 0 |
+| D_s35 | 27 | 2 | dates D4, surface S3 | 41 |
+| D_s37 | 36 | 23 | stage F20, stage T15 | 1 |
+| D_s38 | 31 | 28 | dates D4, stage F20 | 14 |
+| D_tD1 | 36 | 6 | forecast F7/F8, forecast settle/ARB, loop L11 | 0 |
+| D_tD2 | 39 | 2 | dates D10, dates D4, dates ask rows, forecast F12, forecast F7/F8, forecast settle/ARB, surface S3 | 4 |
+| D_tD3 | 53 | 3 | loop L11, propagate | 132 |
+| D_tD4 | 35 | 24 | dates D4, dates ask rows, forecast F12, forecast F7/F8 | 28 |
