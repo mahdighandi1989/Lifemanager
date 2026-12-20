@@ -45,7 +45,7 @@ K.B31_D30_lookalike_phase_c = async (run, b) => {
    D24-1، fix27)؛ همان حوزه اگر پس از ثبت می‌آمد واژه‌های قابِ برگه را دارد و پرسیده می‌شد (frameWords ناتهی). */
 K.D27_27_D_oD1f_evidence = async (run) => {
   const R = await run('D_oD1f', 23, () => { const x = APP.PRE.sysAll().filter(o => String(o.e.number) === '101')[0]; if (!x) return null; const e = x.e;
-    const it = { kind: 'area', id: 'pr_idea_place', fa: (APP.SYST.byId('pr_idea_place') || { a: {} }).a.fa || '', text: '' };
+    const a = (APP.SYST.byId('pr_idea_place') || { a: {} }).a || {}; const it = { kind: 'area', id: 'pr_idea_place', fa: a.fa || '', text: [a.fa, a.en || '', a.desc_fa || '', (a.key_questions_fa || []).join(' ')].join(' ') };
     return { inFp: !!(e.fp && e.fp.a && e.fp.a.pr_idea_place != null), diff: APP.PRE.regDiff(e.fp).map(i => i.id), fw: APP.PRE.sysFrameWords(e, it), st: e.state }; });
   const x = R.x || {};
   return [x.inFp === true && x.diff.indexOf('pr_idea_place') < 0 && (x.fw || []).length > 0 && x.st === 'wait', J(x)];
