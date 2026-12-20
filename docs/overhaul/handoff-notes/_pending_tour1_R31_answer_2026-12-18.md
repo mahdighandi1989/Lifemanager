@@ -26,7 +26,8 @@ Providers shipped: `round` (C.arithAsk, a46), `prior` (ST.priorFor, a45), `fit` 
 
 ## Consumers moved onto it (this branch)
 - **arith rounding (C16/C24/C25)** — `ST.arithAnswer` is wrapped in a47 (`ST.arithAnswerRaw31` = the original; a46 untouched): a reply
-  that the arbiter does not give to `round` records nothing (B31·D24 S1).
+  that the arbiter does not give to `round` records nothing (B31·D24 S1, also with arith's second ask B31·D23 on the same turn); a reply it
+  DOES give to `round` is applied with arith's `ST.arithAskApply(…, {noX: true})` (C208 (f): «گرد نکردم» alone never makes ✗).
 - **loop fit** — a44 `sysLines` (`arbOk31` gate on every `e.state==="wait" && e.ask` entry); `tiePick` drops conditional clauses
   (`A.STORY.hypoCut`) and report clauses (`REPORT31` «دیدم … ساخته/آمده» without an explicit pick word `PICK31`); `PRE.sysFit`
   ignores a model quote that lies only in a conditional clause (C31-11 S1).

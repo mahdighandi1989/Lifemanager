@@ -55,6 +55,15 @@ The ORDER class comes and goes between my own dumps of the same code (C pC2 21/3
 Side effects found DURING the work and fixed before hand-back (each re-dumped or re-tested): (1) the first date veto silenced the reader's «بی‌جواب ماند» bookkeeping (C tC1, 14 turns); (2) «آره درسته. اگه ۶ ردیف…» (A s03, F6-119) and «آره. نمرهٔ آزمون…» (A s05) lost their date booking; (3) a false «کدام؟» in B nB1 p11 and D dp2; (4) B tB1y «نه، این که تاریخِ ابزارهاست» stopped rejecting; (5) the model's by-meaning rejections (C tC1 p13, D oD1u) were vetoed; (6) D s30 got an empty pre22 scope from a provider; (7) the whole page suite caught 8 old tests red: R24 #161 «آره درسته» (prior question), R26 classify (filler word «یس» broke the register vocabulary guard), R26 #55 (C202 park — assertion replaced per C202/C222 with a comment), R26 #197 «هیچ‌کدوم» to a tie, R27 #102 and R28 D28-16 «ثبتش کن» alone, R28 C106 «همون اولی»/«هزار», R30 surface C186 «یعنی …؟» (an attempt, not a stuck report). All fixed at the root. None remains.
 Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — unchanged, key plan booked (test); T6 «باشه» (A s01, B pwB2) — unchanged turns; D tD2 p27 «زنگ زدم» ⇒ «کدام؟» — unchanged page lines.
 
+## Merges (coordinator, before the final proofs)
+- prior `worktree-agent-a4aafc75f09c722cc` and arith `worktree-agent-a7c5de5931412636b` merged (db81047b): no source conflict; docs renumbered in merge order
+  (answer WORKLOG 181 / PROGRESS 178 / §12 117; prior 182 / 179 / 118; arith 183 / 180 / 119); `tour1_r31_fullreplay.js` keeps both prompt taps
+  (prior `calls`, arith `opt.onAsk`).
+- prior's `priorReply` `R.yes` branch: my arbiter gate sits right after `readReply` and survives the merge (a whole-message yes books the ledger
+  only when the arbiter gives the reply to `prior`).
+- arith's hooks: B31·D24 with arith's second rounding ask (B31·D23) — the reply names neither ask ⇒ none answered (test green on the merged head);
+  C208 (f) wired through `arithAskApply(…, {noX: true})` (6363e5aa); R26 (C26, C26+C29) and R27 #62 assertions replaced per C208 (f).
+
 ## Per-item status
 | id | status | proof |
 |---|---|---|
@@ -68,6 +77,7 @@ Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — 
 | A31-23 | handed to bind (fix ⇒ ✗ line link; no page question) | analysis only |
 | A31-30 | handed to arith (same, remainder line) | analysis only |
 | C31-38, C31-41, A31-10, D31-28, B31·D46 | open — forecast's settle reader must call the arbiter (provider ready) | — |
+| C208 (f) | closed: arbiter-routed rounding answers never ✗ by themselves | R26/R27 banks updated + green |
 | asker migration | rounding, fit, prior verdict, C202 re-check, diagnostic: on the arbiter; date: «آره» gate only; forecast: provider only | — |
 
 ## (c) scenarios / C204 judge / C220
