@@ -698,6 +698,8 @@
     /* دورِ ۲۴ (R4، D24-13 — پسرفتِ دورِ ۲۳): گزارشِ تمرین/کاربستِ خودش («امروز مدخلِ … رو با همون روش حل کردم: ۱۵ = ۳ × ۵») و خودسنجی («۸۰٪ یادم بود»)
        مسئلهٔ تازه نیستند (statesProblem ⇒ نه، تا «اول کل» و صورتِ تازه نیاید) ولی کارِ مربی‌اند: سنجشِ جلسه، کالیبراسیون، پرسشِ بازنگری — همان ردهٔ خودِ صفحه */
     if (!sig && AS.metaMsg22) { var mk24 = AS.metaMsg22(msg); if (mk24 === "use" || mk24 === "rating") sig = true; }
+    /* دورِ ۳۱ (surface، B31·D1): مجهول/شرطِ برچسب‌دارِ خودش = بیانِ مسئله (AS.polyaLbl31 ِ a27) */
+    if (!sig && AS.polyaLbl31 && AS.polyaLbl31(msg)) sig = true;
     if (COACH_BLOCK.test(p) && (sig || o.prev === "lla_coach")) return "lla_coach";
     return "lla_assistant";
   };

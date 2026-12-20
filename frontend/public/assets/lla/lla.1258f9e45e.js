@@ -35235,6 +35235,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۴ (R4، D24-13 — پسرفتِ دورِ ۲۳): گزارشِ تمرین/کاربستِ خودش («امروز مدخلِ … رو با همون روش حل کردم: ۱۵ = ۳ × ۵») و خودسنجی («۸۰٪ یادم بود»)
        مسئلهٔ تازه نیستند (statesProblem ⇒ نه، تا «اول کل» و صورتِ تازه نیاید) ولی کارِ مربی‌اند: سنجشِ جلسه، کالیبراسیون، پرسشِ بازنگری — همان ردهٔ خودِ صفحه */
     if (!sig && AS.metaMsg22) { var mk24 = AS.metaMsg22(msg); if (mk24 === "use" || mk24 === "rating") sig = true; }
+    /* دورِ ۳۱ (surface، B31·D1): مجهول/شرطِ برچسب‌دارِ خودش = بیانِ مسئله (AS.polyaLbl31 ِ a27) */
+    if (!sig && AS.polyaLbl31 && AS.polyaLbl31(msg)) sig = true;
     if (COACH_BLOCK.test(p) && (sig || o.prev === "lla_coach")) return "lla_coach";
     return "lla_assistant";
   };
@@ -37762,6 +37764,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return !(o && o.cmd) && NAMED_PROB.test(t) && !/^(?:این|اون|آن)\s*(?:صفحه|دکمه)/.test(t);
   }
   AS.statesProblem = statesProblem;
+  /* تورِ پولیا دورِ ۳۱ (surface، F22 — B31·D1 B s12 p8؛ R21 #5): گشایشِ سشنِ تازه «صبح بخیر. جدول امروز: «…» شش حرفی. اول مجهول: … بعد بخش‌های شرط: …» به دستیار رفت —
+     آشکارساز نشانهٔ گیر/پرسش/فرمول ندید. خودش مجهول و شرطِ مسئله را با برچسب نام برده: این همان تعریفِ مسئله نزدِ پولیاست (مجهول، داده، شرط) ⇒ نوبتِ مربی.
+     فقط مسیریابی (a26 chatTask)؛ ساختنِ «مسئلهٔ گفت‌وگو» همان آشکارسازِ پیشین می‌ماند. «داده‌هام: …» تنها، «شرط می‌بندم»، «مجهولش رو نمی‌دونم» (بی «:») و برچسبِ درونِ «…» نه. */
+  var POLYA_LBL31 = /(?:^|[.!؟?\n،؛]|[\s‌](?:اول|اولاً|اولش|بعد|بعدش|دوم|سوم|و|حالا))[\s‌]*(?:مجهول|نامعلوم|بخش[\s‌]*(?:ها|های)[\s‌]*(?:ی[\s‌]*)?شرط|شرط(?:[\s‌]*ها)?)(?:ش|م|مون|‌اش)?[\s‌]*[:：]/;
+  AS.polyaLbl31 = function (t) { try { return POLYA_LBL31.test(ownText(String(t || ""))); } catch (e) { return false; } };
   /* پیامِ بستن/سپاس («ممنون حل شد، عالی بود») هرگز صورتِ مسئله نیست (R8، C21-10) */
   function closureOnly(t) { t = String(t || ""); return solvedSaid(t) && !statesProblem(t) && !/[؟?]/.test(ownText(t)) && qToks(t).length <= 8; }
   AS.closureOnly = closureOnly;
@@ -38862,7 +38869,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     TASK25.lastIndex = 0; return x; }
   AS.userVoice25 = userVoice25;
   function fbSigns(t0) {
-    t0 = noNounYi25(userVoice25(unMach24(t0)));   // دورِ ۲۴ (R5، B24·D11)؛ دورِ ۲۵ (P6): صدای مسئله و «تو» ِ عامِ درس کنار
+    t0 = noSh31(noNounYi25(userVoice25(unMach24(t0))));   // دورِ ۳۱ (surface): «تمدید»، «نرسید» شاهد نیستند (noSh31)؛ دورِ ۲۴ (R5، B24·D11)؛ دورِ ۲۵ (P6): صدای مسئله و «تو» ِ عامِ درس کنار
     var o = unq18(t0).replace(/(?:^|[\s،])(?:گفتم|گفت|گفتش|گفتن|گفته|میگه|می[‌\s]گه|می[‌\s]?گفت|بهش\s*گفتم|نوشته)(?![آ-ی‌])[^.!؟?\n]*/g, " ")
       .replace(/(?:^|[\s،])[آ-ی‌]{1,14}(?:م|یم|مون)(?![آ-ی‌])/g, " ").replace(/(?:^|[^آ-ی‌])تو(?![آ-ی‌])/g, " ");
     var sh = /(?:^|[^آ-ی‌])(?:شما|خودتان|خودتون|جنابعالی|حضرتعالی)(?![آ-ی‌])/.test(o) || SIGN_SH18.test(o), to = SIGN_TO18.test(o);
@@ -39025,8 +39032,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   function hersText26() { var n = 0, parts = []; try { S.all("achat").forEach(function (x) { (x.msgs || []).forEach(function (m) { if (isUser(m)) { n++; parts.push(String(m.text || "")); } }); if (x.title) parts.push(x.title); });
       ["eprob", "idea", "case", "kcase", "topic"].forEach(function (ty) { S.all(ty).forEach(function (r) { n++; var p = r.p || r; [p.title, p.statement, r.title, r.text, r.note].forEach(function (v) { if (typeof v === "string" && v) parts.push(v); }); }); }); } catch (e) { }
     if (n !== hers26.n) { hers26.n = n; hers26.t = parts.join("\n").replace(/\s+/g, " "); } return hers26.t; }
+  /* تورِ پولیا دورِ ۳۱ (surface، B30·D1 B s12، B29·D3 B aB3، D26-40 D aD3؛ C220: نه از دورِ ۳۰ — دیفِ 38ce2710..8bcbcf9c فقط nav.side را افزود): سه شکافِ همین گذرگاه.
+     (۱) نوارِ 🧭 و دکمه‌های صفحهٔ مسئله را پوشش‌گرِ A.render ِ a44 **پس از** این گذر می‌گذارد و فقط ناظرِ تغییر آن‌ها را می‌دید؛ در نخستین نقش پس از بارگذاری ناظر
+     هنوز مسلح نبود ⇒ «مانده: فقط بازنگریِ خودت»، «🔭 برگرد به مسئله» کنارِ «↩ برگردید». حالا همان گذر یک بارِ دیگر در ریزکار ِ پس از همهٔ پوشش‌گرها می‌نشیند.
+     (۲) ضمیرِ «شما» ِ سالمند (a43) پیش از نخستین پیامش هم معلوم است ⇒ بی سشن هم سنجیده می‌شود (convRegister(null) ⇒ همان elder24/نمایه).
+     (۳) ضمیر وسطِ کار «شما» می‌شود (کارتِ سن، گزارشِ مدل) ولی متنِ ایستای نمایِ باز («امروز»: «نمی‌دانی از کجا شروع کنی؟») تا نقشِ بعدی «تو» می‌ماند ⇒ پس از هر S.put
+     اگر ضمیر تازه «شما» شد، همان گذر روی نمای باز. برگشت از «شما» به «تو» همان نقشِ بعدیِ نما است (رفتارِ پیشین). */
+  var regLast31 = "";
   function regDom26(root) {
-    try { if (!root || typeof document === "undefined" || !document.createTreeWalker) return; var se = pageSess26(); if (!se || AS.convRegister(se, "", []) !== "shoma") return;
+    try { if (!root || typeof document === "undefined" || !document.createTreeWalker) return; var se = pageSess26(), rg31 = AS.convRegister(se || null, "", []); regLast31 = rg31; if (rg31 !== "shoma") return;
       var H = null, w = document.createTreeWalker(root, 4 /* TEXT */, null), nd, L = [];
       while ((nd = w.nextNode())) L.push(nd);
       L.forEach(function (nd) { var t = nd.nodeValue; if (!t || nd.__r26 === t || !/[آ-ی]/.test(t) || !/[تیونشکرزدهآ]/.test(t)) return;   /* __r26: متنی که همین گذرگاه نوشت دوباره خوانده نمی‌شود (ناظرِ تغییر حلقه نمی‌زند) */ var el = nd.parentNode; if (!el || !el.closest) return;
@@ -39037,11 +39051,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         nd.__r26 = out; nd.nodeValue = out; });
     } catch (e) { } }
   AS.regDom26 = regDom26;
-  if (typeof document !== "undefined" && !A.render._reg26) { var render26 = A.render; A.render = function () { var r = render26.apply(this, arguments); try { regDom26(document.getElementById("main")); regDom26(document.querySelector(".crumbs, .here, #here")); regDom26(document.querySelector("nav.side")); } catch (e) { } return r; }; A.render._reg26 = true;   // دورِ ۳۰ (surface، D26-40 aD3 «تو کجای آنی»، «از کجا شروع کنی»، «برای یادگرفتنِ خودت»): منوی کناری هم متنِ ایستای صفحه است
+  function regAll31() { try { regDom26(document.getElementById("main")); regDom26(document.querySelector(".crumbs, .here, #here")); regDom26(document.querySelector("nav.side")); } catch (e) { } }
+  var mtq31 = function (f) { try { if (typeof queueMicrotask === "function") queueMicrotask(f); else Promise.resolve().then(f); } catch (e) { } };
+  if (typeof document !== "undefined" && !A.render._reg26) { var render26 = A.render; A.render = function () { var r = render26.apply(this, arguments); try { regDom26(document.getElementById("main")); regDom26(document.querySelector(".crumbs, .here, #here")); regDom26(document.querySelector("nav.side")); } catch (e) { } mtq31(regAll31); return r; }; A.render._reg26 = true;   // دورِ ۳۰ (surface، D26-40 aD3 «تو کجای آنی»، «از کجا شروع کنی»، «برای یادگرفتنِ خودت»): منوی کناری هم متنِ ایستای صفحه است
     try { if (typeof MutationObserver !== "undefined") { var mo26 = new MutationObserver(function (ms) { try { var seen = []; ms.forEach(function (m) { var el = m.target && m.target.nodeType === 3 ? m.target.parentNode : m.target; var mn = el && el.closest ? el.closest("#main") : null; if (mn && seen.indexOf(mn) < 0) seen.push(mn); }); seen.forEach(regDom26); } catch (e) { } });
       var arm26 = function () { var mn = document.getElementById("main"); if (mn) mo26.observe(mn, { childList: true, subtree: true, characterData: true }); else setTimeout(arm26, 300); }; arm26(); } } catch (e) { } }
   AS.sysRaw25 = function (m) { return m && m.text0 != null && m.text === m.textR ? m.text0 : (m ? m.text : ""); };
   if (!S.put._reg25) { var put25 = S.put; S.put = function (r) { try { if (r && r.type === "achat") regStore25(r); } catch (e) { } return put25.apply(this, arguments); }; S.put._reg25 = true; }
+  /* دورِ ۳۱ (surface، D26-40 (۳) بالا): پس از نوشتن، اگر ضمیرِ صفحه تازه «شما» شد، نمای باز همان‌جا (یک بار در هر کار، نه در هر put) */
+  var regPend31 = false;
+  if (typeof document !== "undefined" && !S.put._reg31) { var put31 = S.put; S.put = function () { var out = put31.apply(this, arguments);
+      if (!regPend31 && regLast31 !== "shoma") { regPend31 = true; setTimeout(function () { regPend31 = false; try { if (regLast31 !== "shoma" && AS.convRegister(pageSess26() || null, "", []) === "shoma") regAll31(); } catch (e) { } }, 0); }
+      return out; }; S.put._reg31 = true; S.put._reg25 = true; }
   /* دورِ ۲۶ (Q9، C22 — C26-22): عنوان‌ها و برچسب‌ها از «صورتِ نگه‌داشتهٔ مسئلهٔ گفت‌وگو» (C.stmt)، عنوانِ سشن و عنوانِ مسئلهٔ زنده ساخته می‌شوند (نوارِ 🧭، «امروز»، 📜، پشتهٔ 🧩).
      نامِ مدرسه/معلم/شخصِ سوم هنگامِ **نوشتنِ** همین سه فیلد جایش را به «[نامِ …]» می‌دهد (A.AGE.privLabel، a43) — همان درسِ دورِ ۲۵: تبدیل هنگامِ ذخیره، نه فقط هنگامِ نقش بستن.
      پیامِ خودش در گفت‌وگو (msgs) و «صورتِ خامِ گشایش» (C.stmtRaw24، ورودیِ آشکارساز) دست نمی‌خورد. */
@@ -39258,8 +39279,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var MONTHS28 = /(^|[^آ-ی‌])(?:فروردین|اردیبهشت|خرداد|مرداد|شهریور|آبان|بهمن|اسفند)(?![آ-ی‌])/g;
   function noCal28(t) { return String(t || "").replace(MONTHS28, "$1 "); }
   AS.noCal28 = noCal28;
-  function regSigns(t) { t = noCal28(noNounYi25(unMach24(t))); var o = unq18(t), r = regSignsR17(t); return { sh: r.sh || SIGN_SH18.test(no3sg21(o)), to: r.to || SIGN_TO18.test(o) }; }
+  /* تورِ پولیا دورِ ۳۱ (surface، A31-3 A s01 p38/p63 «شرایطِ تمدید»، C31-15 C oC1 p23 «به من نرسید»؛ C220: الگوها از دورِ ۲۶‌اند — دیفِ 38ce2710..8bcbcf9c هیچ‌کدام را
+     دست نزد): دو صورت شاهدِ «شما» نیستند. (۱) اسمِ تَفعیلِ عربی «ت + حرف + د + ید» (تمدید، تردید، تشدید) — هیچ ستاکِ گذشتهٔ فارسی «تـ؟د» نیست، پس «ـید» ِ آن فعلِ
+     دومِ‌شخصِ جمع نیست. (۲) «نـ + ستاکی که گذشته‌اش خودِ ستاک + ید است + ید» («نرسید»، «نپرسید»، «نکشید») هم سومِ‌شخصِ گذشتهٔ منفی است هم امرِ جمعِ منفی — دوپهلو؛
+     صورتِ دوپهلو شاهد نیست (C136: نه حدس). «برسید»، «نکنید»، «می‌رسید» و «شما» ِ صریح همان شاهدِ پیشین‌اند. پیش از هر خواندنِ ضمیر (پاسخِ مدل و پیامِ او). */
+  var NOSH31 = /(^|[^آ-ی‌])(?:ت[آ-ی]دید|ن(?:رس|پرس|ترس|کش|خر|فهم|خواب|خند|چرخ|پیچ|چسب|کوب|تراش|چش|پاش|دو|مال|بخش|پوش|رقص|لرز|جنگ|بلع|طلب)ید)(?![آ-ی‌])/g;
+  function noSh31(t) { return String(t || "").replace(NOSH31, "$1 "); }
+  AS.noSh31 = noSh31;
+  function regSigns(t) { t = noSh31(noCal28(noNounYi25(unMach24(t)))); var o = unq18(t), r = regSignsR17(t); return { sh: r.sh || SIGN_SH18.test(no3sg21(o)), to: r.to || SIGN_TO18.test(o) }; }
   AS.regSigns = regSigns;
+  AS.R31_QUARANTINE = Object.assign(AS.R31_QUARANTINE || {}, { regSigns30: function (t) { t = noCal28(noNounYi25(unMach24(t))); var o = unq18(t), r = regSignsR17(t); return { sh: r.sh || SIGN_SH18.test(no3sg21(o)), to: r.to || SIGN_TO18.test(o) }; } });
   /* حدس روی مسئلهٔ تکراری‌ای که همین نوبت به آن پیوند خورد (فقط اگر هنوز حدسی ندارد — حدسِ صفحه‌اش دست نمی‌خورد) */
   /* دورِ ۲۴ (R4، A24-8، بانکِ R24 #92/#94): اطمینانِ حدس فقط وقتی ثبت می‌شود که خودش گفت — «هشتاد درصد مطمئنم …» ⇒ ۸۰؛ «فکر کنم ج رو انتخاب می‌کنم» یا درصدِ داده ⇒ هیچ */
   var FA_TENS24 = { "ده": 10, "بیست": 20, "سی": 30, "چهل": 40, "پنجاه": 50, "شصت": 60, "هفتاد": 70, "هشتاد": 80, "نود": 90, "صد": 100 };
