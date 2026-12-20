@@ -17,6 +17,7 @@ updated_at: "2026-11-15T20:00:00Z"
 updated_at: "2026-11-18T06:00:00Z"
 updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
+updated_at: "2026-12-20T12:00:00Z"
 merged_from: []
 ---
 
@@ -552,3 +553,23 @@ A person corrected two steps of her worked solution in one message; the model re
 3. Prefer the page's own already-made record over re-detecting the same thing from text.
 4. Gate "this is an answer to us" on both: we actually asked, and the reply has an answer shape; keep each shape narrow (single quantity, adjacent day+month).
 5. Run the whole recorded-session diff after every heuristic change; list every changed line as intended or side effect before merging.
+## Update 2026-12-20 — when the page cannot rank candidates, it names them all; the answer binds to what she names (Pólya R31 «loop»)
+A "does this new tool answer your waiting step?" loop had three silent picks. (1) Two newly built tools arrived, neither clearly fitting;
+the page asked only about the one with more shared words — a word count choosing between two unclear candidates is an invented threshold.
+(2) She then described the OTHER tool in her own words and the model reported «fit: true» with her quote; the page applied that to the
+tool it had asked about, because the report carried only yes/no, not which tool. (3) She later named a third, never-asked candidate
+by a distinct word of its name, and the page recorded nothing. The fix: when no candidate is clear, ask naming every candidate that
+shares any need word (and label it "came along", not "tied"); read the model's quote with the same name-matcher the page uses for her
+own replies, so the quote decides which candidate a «yes» means; widen the candidate set to everything relevant that arrived for the same
+need, so naming an un-asked candidate is still a pick. Two smaller lessons from the same loop: a negation that is part of a candidate's
+own name («… past behaviour, not opinion») is not a rejection; and a post-hoc reply checker must not flag a claim that another action in
+the same reply backs («I registered it» beside the register action) or a quote the page itself gave one turn earlier.
+
+### How to Apply Elsewhere
+- If your validator cannot order candidates without a made-up metric, present all of them and let the person choose; never ask about
+  one silently.
+- A model's "yes" without an object is half a report: make the page resolve the object from the model's quoted evidence with the same
+  matcher it uses for direct replies.
+- Let a person's explicit choice reach any relevant candidate, not only the ones in the current question.
+- Text the page writes about "where to click" must be computed from the page's current state, never a fixed string.
+

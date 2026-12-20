@@ -606,6 +606,103 @@
     return root;
   };
 
+  /* ---------- 💭 پیش‌بینیِ احساس (کمبودِ dc_affective_forecasting، ناظرِ عمومی ۲۰۲۶-۱۲-۲۰) ----------
+     Wilson و Gilbert (۲۰۰۵)؛ Gilbert و همکاران (۱۹۹۸): مردم شدت و دوامِ واکنشِ عاطفیِ خود را بیش از واقع برآورد می‌کنند (سوگیریِ اثر)،
+     با دو سازوکار: تمرکزگرایی (بقیهٔ زندگی فراموش می‌شود) و نادیده‌گرفتنِ توانِ سازگاری. سه پرسشِ کلیدیِ حوزه سه بخشِ کاربرگ‌اند:
+     «چقدر و تا کی؟» (پیش‌بینیِ عددی و هفته‌ها)، «چه چیزهای دیگری هم‌زمان ادامه دارند؟» (فهرست؛ خالی ⇒ هشدارِ تمرکزگرایی)،
+     و «تجربه‌کنندگان چه گفتند؟» (اختیاری؛ فقط فرق نشان داده می‌شود، داوری نه).
+     حلقهٔ بازخورد: پیش‌بینی پیش از رخداد «قفل» می‌شود (دیگر ویرایش نمی‌شود — وگرنه سنجش بی‌معناست)، در تاریخِ سنجش احساسِ واقعی ثبت می‌شود.
+     خطای اثر = |تغییرِ پیش‌بینی‌شده| − |تغییرِ واقعی| نسبت به حالِ پایه (مثبت = بیش‌برآوردی). جمع‌بندی روی سنجش‌های بسته: نرخِ بیش‌برآوردیِ خودت
+     با (k+1)/(n+2) (A4) — بی داده ½. هیچ آستانه‌ای برای «خطای بزرگ» گذاشته نمی‌شود؛ و گزارهٔ «بیش‌برآوردی همیشه زیان‌آور است» (outside) گفته نمی‌شود. */
+  A.afNum = function (v) { if (v === "" || v == null) return null; var n = Number(v); return isFinite(n) ? Math.max(-5, Math.min(5, n)) : null; };
+  A.afCalc = function (c) {
+    var N = A.afNum, out = { miss: [], warn: [], note: "" }, b = N(c.base), p = N(c.pred), a = N(c.actual);
+    if (b === null) out.miss.push("حالِ امروز");
+    if (p === null) out.miss.push("حالِ پیش‌بینی‌شده");
+    if (!c.check) out.miss.push("تاریخِ سنجش");
+    out.ready = !out.miss.length;
+    if (!(c.others || []).some(function (x) { return String(x || "").trim(); })) out.warn.push("هنوز ننوشته‌ای چه چیزهای دیگری از زندگی‌ات در همان روزها ادامه دارند — پیش‌بینیِ احساس وقتی فقط به همین یک رویداد نگاه کند، معمولاً شدت را بیش از واقع می‌بیند (تمرکزگرایی).");
+    var sv = c.sur ? N(c.sur.val) : null;
+    if (sv !== null && p !== null && sv !== p) out.note = "کسانی که همین را تجربه کرده‌اند حالشان را " + fa(sv) + " گفتند؛ پیش‌بینیِ تو " + fa(p) + " است.";
+    out.predD = b !== null && p !== null ? p - b : null;
+    out.closed = !!c.locked && a !== null && b !== null && p !== null;
+    if (out.closed) {
+      out.actD = a - b;
+      out.err = Math.abs(out.predD) - Math.abs(out.actD);
+      out.dirMiss = out.predD * out.actD < 0;
+      var pw = c.predWeeks === "" || c.predWeeks == null ? null : Number(c.predWeeks), aw = c.actWeeks === "" || c.actWeeks == null ? null : Number(c.actWeeks);
+      out.durErr = pw !== null && aw !== null && isFinite(pw) && isFinite(aw) ? pw - aw : null;
+    }
+    return out;
+  };
+  A.afSum = function (list) {
+    var cl = (list || []).map(function (x) { return A.afCalc(x); }).filter(function (k) { return k.closed; });
+    var over = cl.filter(function (k) { return k.err > 0; }).length, under = cl.filter(function (k) { return k.err < 0; }).length, n = cl.length;
+    var d = cl.filter(function (k) { return k.durErr !== null; });
+    return { n: n, over: over, under: under, exact: n - over - under, est: Math.round(1000 * (over + 1) / (n + 2)) / 10,
+      mean: n ? Math.round(10 * cl.reduce(function (s, k) { return s + k.err; }, 0) / n) / 10 : null,
+      dn: d.length, dOver: d.filter(function (k) { return k.durErr > 0; }).length };
+  };
+  A.afDue = function (c, t) { return !!(c.locked && c.check && c.check <= t && A.afNum(c.actual) === null); };
+  A.V.affect = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "💭 پیش‌بینیِ احساس: پیش از تصمیم بنویس چه حالی خواهی داشت، بعد بسنج", "«اگر این شغل را بگیرم خوشحال‌تر می‌شوم» یک پیش‌بینی است. عددش را پیش از رخداد بنویس و قفل کن؛ در تاریخِ سنجش حالِ واقعی‌ات را ثبت کن تا ببینی پیش‌بینی‌های احساسیِ خودت چقدر درست‌اند."));
+    var c = arg && S.get(arg);
+    if (!c) {
+      var list = S.all("aforec").sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); }), sm = A.afSum(list);
+      var t = h("input", { type: "text", id: "afT", placeholder: "مثلاً «اگر به شهرِ دیگر نقل‌مکان کنم»، «اگر این خانه را بخرم»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "پیش‌بینیِ تازه"), h("label", { for: "afT" }, "کدام تصمیم یا رخداد؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس دربارهٔ کدام تصمیم است.", "bad"); return; }
+          var x = S.put({ id: A.uid("af"), type: "aforec", title: t.value.trim(), base: "", pred: "", predWeeks: "", check: "", others: ["", ""], sur: { txt: "", val: "" }, actual: "", actWeeks: "" });
+          A.go("affect", x.id);
+        } }, "ساختنِ پیش‌بینیِ احساس")));
+      root.appendChild(h("section", { class: "card af-sum", "aria-live": "polite" }, h("h2", {}, "پیش‌بینی‌های احساسیِ خودت تا امروز"),
+        sm.n ? h("p", {}, fa(sm.n) + " سنجشِ بسته: " + fa(sm.over) + " بار شدت را بیش از واقع دیدی، " + fa(sm.under) + " بار کمتر، " + fa(sm.exact) + " بار درست. میانگینِ خطای اثر " + fa(sm.mean) + " واحد. برآوردِ این‌که پیش‌بینیِ بعدی‌ات بیش‌برآورد باشد: " + fa(sm.est) + "٪." + (sm.dn ? " دوام: در " + fa(sm.dOver) + " از " + fa(sm.dn) + " بار ماندگاری را بیشتر از واقع دیدی." : ""))
+          : h("p", { class: "small muted" }, "هنوز سنجشِ بسته‌ای نیست — بی داده برآورد ۵۰٪ است، نه صفر و نه یک. پژوهش‌ها (Wilson و Gilbert ۲۰۰۵) بیش‌برآوردی را رایج یافته‌اند؛ این‌که برای تو هم چنین است را فقط ثبتِ خودت نشان می‌دهد.")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "همهٔ پیش‌بینی‌ها (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.afCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("affect", x.id); } }, x.title), h("span", { class: "small muted" }, k.closed ? " — سنجیده شد (خطای اثر " + fa(k.err) + ")" : x.locked ? " — قفل شد؛ منتظرِ " + A.fdate(x.check) : " — هنوز قفل نشده")); })) : h("p", { class: "small muted" }, "هنوز پیش‌بینی‌ای ننوشته‌ای.")));
+      return root;
+    }
+    c.others = c.others || []; c.sur = c.sur || { txt: "", val: "" };
+    function save() { S.put(c); A.render(); }
+    var k = A.afCalc(c), lk = !!c.locked;
+    function num(key, id, label, o) { o = o || c; return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "number", id: id, min: "-5", max: "5", step: "1", value: o[key] === "" || o[key] == null ? "" : String(o[key]), disabled: lk ? true : null, onchange: function (e) { o[key] = e.target.value === "" ? "" : A.afNum(e.target.value); save(); } })); }
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) چقدر و تا کی؟"),
+      h("p", { class: "small muted" }, "مقیاس از −۵ (بسیار بد) تا +۵ (بسیار خوب)؛ ۰ یعنی معمولی."),
+      h("div", { class: "row gap wrap" }, num("base", "af_base", "حالِ معمولِ این روزهایت"), num("pred", "af_pred", "پیش‌بینی: حالت در تاریخِ سنجش"),
+        h("div", { class: "col" }, h("label", { for: "af_pw" }, "پیش‌بینی: چند هفته طول می‌کشد تا به حالِ معمول برگردی؟"), h("input", { type: "number", id: "af_pw", min: "0", step: "1", value: c.predWeeks === "" || c.predWeeks == null ? "" : String(c.predWeeks), disabled: lk ? true : null, onchange: function (e) { c.predWeeks = e.target.value === "" ? "" : Math.max(0, Number(e.target.value) || 0); save(); } })),
+        h("div", { class: "col" }, h("label", { for: "af_check" }, "تاریخِ سنجش (کی حالت را می‌سنجی؟)"), h("input", { type: "date", id: "af_check", value: c.check || "", disabled: lk ? true : null, onchange: function (e) { c.check = e.target.value; save(); } }))),
+      k.predD !== null ? h("p", { class: "af-pd" }, "تغییرِ پیش‌بینی‌شده نسبت به امروز: " + (k.predD > 0 ? "+" : "") + fa(k.predD) + " واحد.") : null));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) چه چیزهای دیگری هم‌زمان ادامه دارند؟"),
+      h("p", { class: "small muted" }, "کار، رابطه‌ها، سلامت، رفت‌وآمد، کارهای روزمره… این‌ها در همان روزها هم هستند و بخشِ بزرگی از حالت را می‌سازند."),
+      h("div", { class: "col gap" }, c.others.map(function (o, j) { return h("input", { type: "text", "aria-label": "چیزِ هم‌زمانِ " + fa(j + 1), placeholder: "مثلاً «همان رفت‌وآمدِ هرروزه»", value: o || "", disabled: lk ? true : null, onchange: function (e) { c.others[j] = e.target.value; save(); } }); })),
+      lk ? null : h("button", { class: "btn sm", type: "button", onclick: function () { c.others.push(""); save(); } }, "+ یکی دیگر"),
+      k.warn.map(function (w) { return h("p", { class: "warnline af-warn" }, w); })));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۳) کسانی که همین را تجربه کرده‌اند چه حالی داشتند؟ (اختیاری)"),
+      h("div", { class: "row gap wrap" }, h("div", { class: "col" }, h("label", { for: "af_sur" }, "از چه کسی/کجا شنیدی؟"), h("input", { type: "text", id: "af_sur", placeholder: "مثلاً «دو دوستی که همین کار را کردند»", value: c.sur.txt || "", disabled: lk ? true : null, onchange: function (e) { c.sur.txt = e.target.value; save(); } })),
+        num("val", "af_surv", "حالی که گفتند (−۵ تا +۵)", c.sur)),
+      k.note ? h("p", { class: "af-note" }, k.note) : null));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۴) قفلِ پیش‌بینی"),
+      lk ? h("p", { class: "af-locked" }, "پیش‌بینی در " + A.fdate(c.locked) + " قفل شد و دیگر عوض نمی‌شود — سنجش فقط همین‌طور معنا دارد.")
+        : h("div", {}, h("p", { class: "small muted" }, "پیش از رخداد قفلش کن؛ پس از قفل، بخش‌های ۱ تا ۳ ویرایش نمی‌شوند."),
+          k.ready ? null : h("p", { class: "warnline af-miss" }, "هنوز کامل نیست — مانده: " + k.miss.join("، ") + "."),
+          h("button", { class: "btn", type: "button", id: "af_lock", disabled: k.ready ? null : true, onclick: function () { c.locked = A.today(); save(); } }, "قفل کن"))));
+    if (lk) {
+      var actIn = h("div", { class: "col" }, h("label", { for: "af_act" }, "حالِ واقعی‌ات در تاریخِ سنجش (−۵ تا +۵)"), h("input", { type: "number", id: "af_act", min: "-5", max: "5", step: "1", value: c.actual === "" || c.actual == null ? "" : String(c.actual), onchange: function (e) { c.actual = e.target.value === "" ? "" : A.afNum(e.target.value); save(); } }));
+      var awIn = h("div", { class: "col" }, h("label", { for: "af_aw" }, "در واقع چند هفته طول کشید تا به حالِ معمول برگردی؟ (اگر می‌دانی)"), h("input", { type: "number", id: "af_aw", min: "0", step: "1", value: c.actWeeks === "" || c.actWeeks == null ? "" : String(c.actWeeks), onchange: function (e) { c.actWeeks = e.target.value === "" ? "" : Math.max(0, Number(e.target.value) || 0); save(); } }));
+      root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۵) سنجش — واقعاً چه حالی داشتی؟"),
+        h("p", { class: "small muted" }, "حالِ خودِ آن روز را بنویس، نه آنچه فکر می‌کنی «باید» می‌بود."),
+        h("div", { class: "row gap wrap" }, actIn, awIn),
+        k.closed ? h("div", { class: "af-res" },
+          h("p", {}, "تغییرِ پیش‌بینی‌شده " + (k.predD > 0 ? "+" : "") + fa(k.predD) + "، تغییرِ واقعی " + (k.actD > 0 ? "+" : "") + fa(k.actD) + " ⇒ خطای اثر " + (k.err > 0 ? "+" : "") + fa(k.err) + " واحد" + (k.err > 0 ? " (شدت را بیش از واقع دیدی)." : k.err < 0 ? " (شدت را کمتر از واقع دیدی)." : " (درست بود).")),
+          k.dirMiss ? h("p", { class: "warnline" }, "جهت هم برعکس شد: پیش‌بینی بهتر/بدترشدن بود و واقعیت عکسش.") : null,
+          k.durErr !== null ? h("p", {}, "دوام: پیش‌بینی " + fa(c.predWeeks) + " هفته، واقعیت " + fa(c.actWeeks) + " هفته.") : null) : null,
+        h("div", { class: "col" }, h("label", { for: "af_lesson" }, "چه چیزی را پیش‌بینی نکرده بودی؟"), h("input", { type: "text", id: "af_lesson", placeholder: "مثلاً «زود به خانهٔ تازه عادت کردم»", value: c.lesson || "", onchange: function (e) { c.lesson = e.target.value; save(); } }))));
+    }
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("affect"); } }, "← همهٔ پیش‌بینی‌های احساس"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -619,6 +716,7 @@
       var lm = S.all("meaning").map(function (m) { return m.date; }).sort().pop();
       if ((S.all("value").length || lm) && (!lm || A.daysBetween(lm, t) >= 30)) items.push({ k: "p", txt: "🧭 وارسیِ ماهانهٔ معنا", sub: lm ? "آخرین بار " + A.fdate(lm) : "نخستین وارسی", go: function () { A.go("vals"); } });
       S.all("ifthen", function (x) { return A.itDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "🔁 بازبینیِ اگر–آنگاهِ «" + x.title + "» — لحظه‌اش رسید؟ انجام دادی؟", sub: "از تاریخِ بازبینی هنوز ثبتی نیست", go: function () { A.go("ifthen", x.id); } }); });
+      S.all("aforec", function (x) { return A.afDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "💭 سنجشِ پیش‌بینیِ احساسِ «" + x.title + "» — واقعاً چه حالی داری؟", sub: "تاریخِ سنجش رسیده و حالِ واقعی هنوز ثبت نشده", go: function () { A.go("affect", x.id); } }); });
       S.all("pmort", function (x) { return x.rev && x.rev <= t && !x.happened; }).forEach(function (x) { items.push({ k: "p", txt: "🧯 بازبینیِ پیش‌مرگِ «" + x.title + "» — چه شد؟", sub: "کدام دلیلِ نوشته‌شده رخ داد، یا موفق شد؟", go: function () { A.go("pmort", x.id); } }); });
       return items;
     };
@@ -632,6 +730,7 @@
   A.VIEW_META.dtree = { j: "judge", what: "درختِ تصمیم: حالت‌های جهان با احتمال (جمعِ ۱۰۰٪ وارسی می‌شود)، پیامدِ هر گزینه در هر حالت، مطلوبیتِ مورد انتظار و بدترین پیامدِ هر گزینه، چیرگی (بی نیاز به احتمال)، ارزشِ اطلاعاتِ کامل، گرایشِ فعلی، و تصمیم و حالتی که رخ داد.", why: "تا گزینه‌ها را با همهٔ حالت‌هایشان یک‌جا ببینی، گزینهٔ زیرِ چیرگی را کنار بگذاری، و بدانی جمع‌کردنِ اطلاعاتِ بیشتر پیش از تصمیم تا چه اندازه می‌ارزد." };
   A.VIEW_META.pmort = { j: "judge", what: "پیش‌مرگ: فرض کن طرح شکست خورده؛ دلیل‌های شکست با احتمال، اقدامِ پیشگیرانه و احتمالِ پس از اقدام؛ صدای مخالف (تیمِ قرمز)؛ احتمالِ «دست‌کم یک دلیل» با فرضِ استقلال و کران‌هایش بی آن فرض؛ ناسازگاریِ حسِ کلی با دلیل‌ها؛ پیوند به جدولِ تصمیم، تاریخِ بازبینی و این‌که کدام دلیل رخ داد.", why: "تا خطرهایی که خوش‌بینی پنهان می‌کند پیش از اجرا دیده شوند و ببینی خطرهای کوچک روی‌هم چقدر می‌شوند — و بعداً بسنجی کدام را درست دیده بودی." };
   A.VIEW_META.ifthen = { j: "judge", what: "اگر–آنگاه (نیتِ اجرایی): هدف، نشانهٔ «کی + کجا» و کارِ دقیق در یک جمله؛ مانع‌های محتمل با پاسخِ آماده؛ مرورِ برنامه؛ ثبتِ هر بار که لحظه رسید (انجام دادم/ندادم) با برآوردِ نرخِ اجرای (k+1)/(n+2) برای هر برنامه؛ تاریخِ بازبینی در «امروز».", why: "تا هدف به جای «باید» به یک لحظهٔ دیدنی بسته شود، مانع‌ها از پیش جواب داشته باشند، و از ثبتِ خودت ببینی برنامه واقعاً اجرا می‌شود یا نشانه‌اش باید عوض شود." };
+  A.VIEW_META.affect = { j: "judge", what: "پیش‌بینیِ احساس: حالِ امروز و حالِ پیش‌بینی‌شده در تاریخِ سنجش (−۵ تا +۵) و هفته‌های تا بازگشت به حالِ معمول؛ چیزهای دیگری که هم‌زمان ادامه دارند (هشدارِ تمرکزگرایی اگر خالی)؛ گزارشِ تجربه‌کنندگان؛ قفلِ پیش‌بینی پیش از رخداد؛ حالِ واقعی در تاریخِ سنجش با خطای اثر (|تغییرِ پیش‌بینی| − |تغییرِ واقعی|) و دوام؛ جمع‌بندیِ نرخِ بیش‌برآوردیِ تو با (k+1)/(n+2)؛ سنجشِ رسیده در «امروز».", why: "تا تصمیم‌هایی که روی «حالم بهتر/بدتر می‌شود» بنا شده‌اند با پیش‌بینیِ ثبت‌شده و سنجشِ بعدی‌اش روبه‌رو شوند و از دادهٔ خودت ببینی پیش‌بینی‌های احساسی‌ات چقدر درست‌اند." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -646,6 +745,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);

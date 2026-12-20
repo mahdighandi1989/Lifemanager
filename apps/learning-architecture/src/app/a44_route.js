@@ -1216,7 +1216,7 @@
     var out = WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
     if (e.state === "wait" && (e.checks || []).some(function (c) { return c.mismatch; })) out = "منتظر — پاسخِ آمده گام را جواب نداد؛ برگه دوباره باز شد";
     if (backNow(e)) out = "منتظر — به گفتهٔ خودش «" + clip(e.backBy.fa, 50) + "» همان نبود؛ برگه دوباره باز شد";
-    if (e.state === "wait" && e.ask) out = (e.ask.alt || []).length ? "منتظر — دو ابزارِ هم‌امتیاز آمد؛ پرسیدم کدام همان است" : "منتظر — ابزاری آمد؛ پرسیدم همان است یا نه";
+    if (e.state === "wait" && e.ask) out = (e.ask.alt || []).length ? (e.ask.unc ? "منتظر — چند ابزار آمد و هیچ‌کدام روشن نیست؛ پرسیدم کدام همان است" : "منتظر — دو ابزارِ هم‌امتیاز آمد؛ پرسیدم کدام همان است") : "منتظر — ابزاری آمد؛ پرسیدم همان است یا نه";
     /* دورِ ۲۶ (U63 = B26x·D30): تکه‌ای که پس از بستنِ مسئله آمد «گام» ِ آن مسئله نیست و چیزی «از سر گرفته» نمی‌شود — مسئله بسته می‌ماند */
     swEv(sc, e, "wait", "⏸ منتظرِ برگهٔ " + nn(e) + ": «" + clip(e.step, 70) + "»", ["کمبودِ سامانه: «" + clip(e.title, 120) + "»" + (e.area ? " · قلمرو: " + e.area : ""), e.late ? "تکه‌ای پس از بستنِ مسئله — مسئله بسته می‌ماند؛ وقتی ساخته شد، صفحه خودش می‌فهمد، می‌سنجد که همین تکه را جواب می‌دهد و در «امروز» خبر می‌دهد" : "بقیهٔ کار ادامه دارد — وقتی ساخته شد، صفحه خودش می‌فهمد، می‌سنجد که همین گام را جواب می‌دهد و همین گام از سر گرفته می‌شود"], out);
   }
@@ -1280,16 +1280,26 @@
   /* C129: نام و شرحِ یکسان ⇒ «گویا تکراری‌اند» و پرسیدنِ یکی‌کردن؛ «یکی‌اند/تکراری‌اند» ِ او یعنی همان یکی (نخستین) می‌رسد */
   function dupTie28(C) { return C.length > 1 && C.every(function (c) { return zk(c.fa) === zk(C[0].fa) && zk(c.text) === zk(C[0].text); }); }
   var MERGE28 = /(?:^|[\s‌])(?:یکی(?:‌اند|اند|ن|ه|ست|ند|[\s‌]+هستن(?:د)?)|تکراری(?:‌اند|اند|ن|ه)?|هر[\s‌]*دو[\s‌]*(?:یکی|همون|همان))(?![آ-ی])/;
-  function askFit(o, e, r, how) {
+  /* دورِ ۳۱ (loop، C31-12 — C tC1 روزِ ۶): دو حوزهٔ تازه آمد و هیچ‌کدام «به‌تنهایی روشن» نبود؛ صفحه فقط آنی را پرسید که واژهٔ مشترکِ بیشتری داشت («تخمینِ اندازهٔ
+     بازار»، به خاطرِ «قیمت» ِ شرحش) و نامزدِ دیگر («اعتبارسنجیِ ایده با مشتری: رفتارِ گذشته، نه نظر») را هرگز نام نبرد — شمردنِ واژه میانِ دو نامزدِ ناروشن همان
+     «عددِ قراردادی» است که C3 رد می‌کند. قاعده: وقتی بهترین روشن نیست، هر نامزدِ دیگری که خودش شرطِ پرسیدن را دارد (دست‌کم یک واژهٔ مشترک با نیازِ گام، حتی فقط با متنِ
+     برگه — همان قاعدهٔ B27·D16 ِ پایین؛ `canAsk`) در همان پرسش نام برده می‌شود (Q7: «گرهِ واقعی با نامِ هر دو پرسیده می‌شود»)؛ صفحه میانشان برنمی‌گزیند. برچسبِ چنین پرسشی «هم‌امتیاز» نیست (`ask.unc`). */
+  function uncAlts(e, r, canAsk) {
+    if (!r || r.clear || !r.best || (r.tie || []).length || typeof canAsk !== "function") return [];
+    var RL = ruledFor(e);
+    return (r.all || []).filter(function (x) { return x !== r.best && x.it && RL.indexOf(x.it.id) < 0 && (e.asked || []).indexOf(x.it.id) < 0 && canAsk(x); });
+  }
+  function askFit(o, e, r, how, unc) {
+    if (unc && unc.length && !(r.tie || []).length) r = Object.assign({}, r, { tie: unc, unc: true });
     var it = r.best.it, TI = (r.tie || []), L28 = tieLabels28([it].concat(TI.map(function (x) { return x.it; }))), mL = L28[0];
-    e.ask = { id: it.id, kind: it.kind, fa: clip(it.fa, 80), faL: mL, go: it.go, text: clip(it.text, 600), how: how, w: r.best.w, sn: r.best.sn || 0, at: nowIso(), key: "", n: 0, alt: L28.slice(1), alts: TI.map(candOf) }; delete e.backBy;
+    e.ask = { id: it.id, kind: it.kind, fa: clip(it.fa, 80), faL: mL, go: it.go, text: clip(it.text, 600), how: how, w: r.best.w, sn: r.best.sn || 0, at: nowIso(), key: "", n: 0, alt: L28.slice(1), alts: TI.map(candOf) }; if (r.unc) e.ask.unc = 1; delete e.backBy;
     TI.forEach(function (x) { if ((e.asked = e.asked || []).indexOf(x.it.id) < 0) e.asked.push(x.it.id); });
-    var altT = e.ask.alt.length ? " (هم‌امتیاز با «" + e.ask.alt.join("» و «") + "» آمد — اگر این نیست و آن است، همان را بگو)" : "";
+    var altT = e.ask.alt.length ? (r.unc ? " (همراهِ «" + e.ask.alt.join("» و «") + "» آمد — هر کدام با این گام هم‌واژه است و هیچ‌کدام روشن نیست)" : " (هم‌امتیاز با «" + e.ask.alt.join("» و «") + "» آمد — اگر این نیست و آن است، همان را بگو)") : "";
     /* دورِ ۲۶ (بانکِ R26 #184، D26-19): دلیل واژهٔ خودِ گامِ او را از واژهٔ متنِ برگه جدا می‌گوید؛ و گرهِ واقعی «روشن هم‌خوان نیست» نیست — هر دو می‌خوانند و صفحه برنمی‌گزیند */
     var qw = function (L) { return L.slice(0, 4).map(function (x) { return "«" + x + "»"; }).join("، "); }, stW = r.best.st || [], shW = (r.best.w || []).filter(function (x) { return stW.indexOf(x) < 0; });
     var wT = !stW.length && !shW.length && (r.best.fw || []).length ? " (فقط واژه‌های قابِ خودِ برگه مشترک است: " + qw(r.best.fw) + " — صفحه از آن داوری نمی‌کند)" : stW.length || shW.length ? " (" + [stW.length ? "واژهٔ مشترک با خودِ گام: " + qw(stW) : "", shW.length ? (stW.length ? "با متنِ برگه: " : "واژهٔ مشترک فقط با متنِ برگه: ") + qw(shW) : ""].filter(Boolean).join("؛ ") + ")" : "";
     (e.checks = e.checks || []).push({ at: nowIso(), ok: null, ask: true, how: how, item: it.kind + ":" + it.id, reason: (e.ask.alt.length && (r.best.sn || 0) >= 2 ? "«" + mL + "» و «" + e.ask.alt.join("» و «") + "» هر کدام به‌تنهایی با نیازِ گامِ «" + clip(e.step, 60) + "» می‌خواند" + wT + " — صفحه میانشان برنمی‌گزیند؛ از خودش می‌پرسم کدام"
-      : "«" + mL + "» با نیازِ گامِ «" + clip(e.step, 60) + "» روشن هم‌خوان نیست" + wT + (e.ask.alt.length ? " — هم‌امتیاز با «" + e.ask.alt.join("» و «") + "»" : "") + " — از خودش می‌پرسم") });
+      : "«" + mL + "» با نیازِ گامِ «" + clip(e.step, 60) + "» روشن هم‌خوان نیست" + wT + (e.ask.alt.length ? (r.unc ? " — «" + e.ask.alt.join("» و «") + "» هم آمد و آن هم روشن نیست؛ صفحه میانشان برنمی‌گزیند" : " — هم‌امتیاز با «" + e.ask.alt.join("» و «") + "»") : "") + " — از خودش می‌پرسم") });
     e.ask.evk = idN("ask", nOf(e, function (c) { return c.ask; }));
     swEv(o.sc, e, "ask", "❓ برگهٔ " + nn(e) + " جواب گرفت: «" + mL + "»" + (e.ask.alt.length ? " یا «" + e.ask.alt.join("» یا «") + "» — کدام همان ابزارِ گام است؟" : " — همان ابزارِ گام است؟"), [(e.late ? "تکهٔ منتظر: «" : "گامِ منتظر: «") + clip(e.step, 120) + "»", "سنجش: " + e.checks[e.checks.length - 1].reason], "پرسیدم؛ تا جوابش گام منتظر می‌ماند", e.ask.evk);
     waitEv(o.sc, e);
@@ -1340,13 +1350,27 @@
     sysMsg(e, "🛎 ابزارِ «" + clip(it.fa, 60) + "» آمد (برگهٔ " + nn(e) + ") — گامِ «" + clip(e.step, 70) + "» ِ مسئلهٔ «" + ttl + "» منتظرش بود، ولی آن مسئله پیش‌تر بسته شد و بسته می‌ماند. اگر " + (sh ? "خواستید بازش کنید" : "خواستی بازش کن") + " و همان گام را با این ابزار " + (sh ? "بردارید" : "بردار") + ".");
     stepsSync(e); o.put(); return true;
   }
+  /* دورِ ۳۱ (loop، A30-23 = U59 — A tA1 p16→پایان): گامی که منتظرِ برگه بود و مسئله‌اش پیش از رسیدنِ ابزار بسته شد «moot» می‌شد بی هیچ یادداشتی زیرِ برگه — برگه
+     در صفِ روتین «باز» می‌ماند، انگار هنوز کسی منتظرش است، و پرسشِ بازِ صفحه («کدام همان است؟») هم بی‌خبر رها می‌شد. حالا یک یادداشت زیرِ همان برگه: نیازِ این گام
+     دیگر برقرار نیست (مسئله بسته شد) و اگر پرسشی باز بود، بی‌جواب ماند. برگه را صفحه نمی‌بندد: کمبود کمبودِ سامانه است (ابزار هنوز نیست) و اگر ساخته شد صفحه
+     همچنان خبر می‌دهد (mootWatch، C36)؛ بستن یا ادامه با روتینِ مالک است. */
+  function mootNote31(e, pa) {
+    if (e.mootNoted || !e.sheet || !(A.HOST && A.HOST.note)) return;
+    /* فقط برگه‌ای که هنوز در صفِ روتین باز است — یادداشت زیرِ برگهٔ جواب‌گرفته آن را دوباره باز می‌کرد (کارِ تازه برای روتین، بی هیچ نیازی) */
+    var L31 = (AS._sheets || []).filter(function (x) { return x && String(x.number) === String(e.number); })[0], st31 = String((L31 && L31.status) || e.shSt || "open");
+    if (st31 !== "open") return; e.mootNoted = nowIso();
+    var nt = "[دستیار · حلقهٔ قلمرو — گام دیگر منتظرِ این برگه نیست]\nمسئلهٔ این گام پیش از رسیدنِ ابزار بسته شد؛ گامِ «" + e.step + "» دیگر منتظرِ این برگه نیست." +
+      (pa ? " پرسشِ صفحه («" + clip([pa.faL || pa.fa].concat(pa.alt || []).join("» یا «"), 200) + "» — همان ابزارِ گام است؟») بی‌جواب ماند." : "") +
+      "\nکمبودِ سامانه هنوز برقرار است؛ اگر ابزار ساخته شد صفحه به کاربر خبر می‌دهد (مسئله بسته می‌ماند). بستنِ برگه یا ادامهٔ ساختن با روتینِ مالک است.";
+    Promise.resolve(A.HOST.note(e.sheet, nt)).then(null, function () { });
+  }
   /* بخشِ قطعی و هم‌زمان: ثبت‌گاه در برابرِ عکسِ لحظهٔ برگه (پیش از هر پرامپت و هنگامِ رسمِ صفحه) */
   function sysLocal(o) {
     var ch = false;
     (o.X.sys || []).forEach(function (e) {
       if (e.state === "moot") { try { if (mootWatch(o, e)) ch = true; } catch (er) { } return; }
       if (e.state !== "wait") return;
-      if (closedProb(o.sc) && !e.late) { e.state = "moot"; e.mootAt = nowIso(); delete e.ask; swEv(o.sc, e, "other", "⏹ گامِ «" + clip(e.step, 60) + "» دیگر منتظرِ برگهٔ " + nn(e) + " نیست", ["مسئله پیش از رسیدنِ ابزار بسته شد — دوباره باز نمی‌شود"], "بسته"); waitEv(o.sc, e); ch = true; return; }
+      if (closedProb(o.sc) && !e.late) { var pa31 = e.ask && e.ask.id ? e.ask : null; e.state = "moot"; e.mootAt = nowIso(); delete e.ask; mootNote31(e, pa31); swEv(o.sc, e, "other", "⏹ گامِ «" + clip(e.step, 60) + "» دیگر منتظرِ برگهٔ " + nn(e) + " نیست", ["مسئله پیش از رسیدنِ ابزار بسته شد — دوباره باز نمی‌شود"], "بسته"); waitEv(o.sc, e); ch = true; return; }
       /* دورِ ۲۵ (P3، B25·D14 / tB1d): پرسشِ بی‌جواب ⇒ هیچ سرانجامِ دیگری در همان لحظه. پیش‌تر نامزدِ پرسیده‌شده از رتبه‌بندی کنار می‌رفت و رقیبِ هم‌امتیازش
          تنها می‌ماند و «رسید» می‌شد — هم «تا آن وقت گام منتظر می‌ماند» هم «همان گام را از سر می‌گیریم». نامزدِ پرسیده‌شده تا جوابِ او رقیب می‌ماند. */
       if (e.ask) return;
@@ -1354,7 +1378,7 @@
       var r = rank(e, C);
       if (r.clear) { setAlso(e, r); arrive(o, e, r.best.it, "registry", r.best.s); ch = true; return; }
       /* بی جوابِ روتین فقط وقتی می‌پرسد که واژه‌ای **کامل** از خودِ گام یا عنوانِ برگه مشترک باشد — تغییرِ نامربوطِ ثبت‌گاه (یا هم‌واژگیِ کم‌وزن) هرگز پرسشی برای او نمی‌سازد */
-      if (r.best && r.best.sa >= 1 && (e.asked || []).indexOf(r.best.it.id) < 0) { (e.asked = e.asked || []).push(r.best.it.id); askFit(o, e, r, "registry"); ch = true; }
+      if (r.best && r.best.sa >= 1 && (e.asked || []).indexOf(r.best.it.id) < 0) { var U31 = uncAlts(e, r, function (x) { return x.n >= 1; }); (e.asked = e.asked || []).push(r.best.it.id); askFit(o, e, r, "registry", U31); ch = true; }
     });
     if (ch) o.put(); return ch;
   }
@@ -1417,13 +1441,17 @@
       }
       /* نه روشن و نه بی‌ربط: دست‌کم یک واژه از خودِ گام یا عنوانِ برگه ⇒ از خودش؛ واژهٔ حاشیه‌ای فقط از متنِ کمبود ⇒ ناهم‌خوانی (پرسیدنِ چیزی که روشن است جواب نمی‌دهد، کار او نیست) */
       /* دورِ ۲۵ (C2): هم‌واژگی‌ای که فقط از قابِ خودِ برگه می‌آید (نامِ نمای موجود در متنِ کمبود) هم پرسیدنی است، نه ناهم‌خوانیِ خاموش */
-      if (r.best && r.best.n >= 1 && (r.best.a >= 1 || r.best.fr) && (e.asked || []).indexOf(r.best.it.id) < 0) { markRead(); (e.asked = e.asked || []).push(r.best.it.id); askFit(o, e, r, "sheet"); return; }
+      if (r.best && r.best.n >= 1 && (r.best.a >= 1 || r.best.fr) && (e.asked || []).indexOf(r.best.it.id) < 0) { var U31s = uncAlts(e, r, function (x) { return x.n >= 1; }); markRead(); (e.asked = e.asked || []).push(r.best.it.id); askFit(o, e, r, "sheet", U31s); return; }
       /* دورِ ۲۷ (C20 بازگفته، C2؛ D27-27 oD1f، B27·D16 tB1): حوزه‌ای که جوابِ روتین **نام برد** و با برگه فقط در واژه‌های قاب هم‌پوشان است («سامانه»، «مسئله»،
          «برگه»، «کمبود» یا نامِ نمایی که خودِ برگه برده) و از لحظهٔ ثبتِ برگه تازه ساخته یا کامل شده (regDiff — حوزهٔ قدیمی‌ای که جواب فقط نامش را برد چیزی «نیامده»؛ دورِ ۲۴ D24-1) پیش‌تر «هیچ واژهٔ مشترکی ندارد» می‌گرفت و رد می‌شد — آن واژه‌ها وزنِ صفر دارند، پس n=0 بود. وزنِ صفر یعنی
          «رسید» نمی‌سازد، نه این‌که چیزی نیامده: نامزدی هست و صفحه نمی‌تواند داوری کند ⇒ از خودش می‌پرسد. جوابی که هیچ نامزدی نام نبرد، یا نامزدی که هیچ واژه‌ای
          (حتی قاب) مشترک ندارد، همان ناهم‌خوانی می‌ماند. تغییرِ نام‌نبردهٔ ثبت‌گاه هرگز این پرسش را نمی‌سازد. */
       var NEWq = {}; regDiff(e.fp).forEach(function (it) { NEWq[it.id] = 1; });
-      var FWq = null; namedItems(tx).some(function (it) { if (!NEWq[it.id] || RL.indexOf(it.id) >= 0 || (e.asked || []).indexOf(it.id) >= 0) return false; var f = frameWords(e, it); if (f.length) FWq = { it: it, f: f }; return !!FWq; });
+      /* دورِ ۳۱ (loop، B27·D16 — B tB1 c21، چهار دورِ پیاپی): «بررسیِ بازار و رقیبان» (تازه، نام‌برده) با این گام فقط در «محصول» ِ **متنِ برگه** (نوشتهٔ دستیار،
+         نه گامِ او) هم‌واژه بود و رد شد («با خودِ این گام هیچ واژهٔ مشترکی ندارد (فقط با متنِ برگه در «محصول»)»). C2: هم‌پوشانی‌ای که فقط از قابِ برگه می‌آید ⇒ از
+         خودش بپرس؛ R27 R7: چنین پاسخی پرسیده می‌شود و هرگز رد نمی‌شود. متنِ برگه همان قاب است (C3: پشتیبان، نه لنگر) — پس واژهٔ مشترک فقط با متنِ برگه هم مثلِ واژهٔ
+         قاب پرسیدنی است. نامزدی که هیچ واژه‌ای (حتی از متنِ برگه) ندارد، و جوابی که هیچ نامزدِ تازه‌ای نام نبرد، همان ناهم‌خوانی می‌مانند (C20). */
+      var FWq = null; namedItems(tx).some(function (it) { if (!NEWq[it.id] || RL.indexOf(it.id) >= 0 || (e.asked || []).indexOf(it.id) >= 0) return false; var f = frameWords(e, it); if (!f.length) { try { var sq31 = score(e, it); if (sq31.n >= 1 && !(sq31.st || []).length) f = sq31.w.slice(); } catch (eF) { } } if (f.length) FWq = { it: it, f: f }; return !!FWq; });
       if (FWq) { markRead(); (e.asked = e.asked || []).push(FWq.it.id); var bq = score(e, FWq.it); bq.fw = FWq.f; askFit(o, e, { best: bq, tie: [], all: [bq] }, "sheet"); return; }
       /* «شاید نسخهٔ تازه هنوز منتشر نشده» فقط وقتی جواب چیزِ ساخته‌ای را **نام برده** که در این نسخهٔ صفحه نیست (شناسه یا نامِ درونِ `…`) و برگه خودش آن را
          کنار نگذاشته بود. دورِ ۲۵ (C25-19، B25·D15 ِ B_s): جوابِ واژه‌های عام («یک ابزارِ تازه برای تغییر در مسئله‌ها…») یا جوابی که قلمروِ کنارگذاشته را نام
@@ -1431,8 +1459,9 @@
       var UN = unseenNames(tx), WN = String(e.whyNot != null ? e.whyNot : filingParts(((rep.notes || [])[0] || {}).text || rep.text || "").whyNot);
       var unR = UN.filter(function (n) { return ruledName(n, WN); }), unL = UN.filter(function (n) { return unR.indexOf(n) < 0; });
       if (!C0.length && unL.length && BUILT_CLAIM.test(negFree(tx, true))) {
-        if (!(e.checks || []).some(function (c) { return c.lag && c.note === String(last.id || ""); })) { (e.checks = e.checks || []).push({ at: nowIso(), ok: false, lag: true, note: String(last.id || ""), reason: "جواب «" + unL.slice(0, 3).join("»، «") + "» را نام برد ولی هنوز در سامانه دیده نمی‌شود" });
-          sysMsg(e, "⏳ روتین زیرِ برگهٔ " + nn(e) + " نوشت «" + unL.slice(0, 3).join("»، «") + "» را ساخته، ولی هنوز در این نسخهٔ صفحه دیده نمی‌شود — شاید نسخهٔ تازه هنوز منتشر نشده؛ پس از تازه‌کردنِ صفحه دوباره می‌سنجم. تا آن وقت گامِ «" + clip(e.step, 70) + "» منتظر می‌ماند."); o.put(); }
+        var unF = unL.map(function (n) { return unseenLabel31(n, tx); });   // دورِ ۳۱ (loop، A31-44): نامِ فارسیِ همان جواب، نه شناسهٔ خام
+        if (!(e.checks || []).some(function (c) { return c.lag && c.note === String(last.id || ""); })) { (e.checks = e.checks || []).push({ at: nowIso(), ok: false, lag: true, note: String(last.id || ""), reason: "جواب «" + unF.slice(0, 3).join("»، «") + "» را نام برد ولی هنوز در سامانه دیده نمی‌شود" });
+          sysMsg(e, "⏳ روتین زیرِ برگهٔ " + nn(e) + " نوشت «" + unF.slice(0, 3).join("»، «") + "» را ساخته، ولی هنوز در این نسخهٔ صفحه دیده نمی‌شود — شاید نسخهٔ تازه هنوز منتشر نشده؛ پس از تازه‌کردنِ صفحه دوباره می‌سنجم. تا آن وقت گامِ «" + clip(e.step, 70) + "» منتظر می‌ماند."); o.put(); }
         return;
       }
       markRead();
@@ -1448,9 +1477,14 @@
       var herWhy = C0.length ? (!Cher.length ? "آنچه آمد " + q3(C0) + " است" + (allR ? " که خودِ برگه از اول کنار گذاشته بود" : herShare(r.best))
           : [q3(Cher) + " را " + (shE(e) ? "خودتان گفتید" : "خودت گفتی") + " همان نیست", Crul.length ? q3(Crul) + " را خودِ برگه از اول کنار گذاشته بود" : "", Cnew.length ? "آنچه تازه آمد " + q3(Cnew) + " است" + herShare(r.best) : ""].filter(Boolean).join("؛ "))
         : unR.length ? "جواب فقط «" + unR.slice(0, 3).join("»، «") + "» را نام برد که خودِ برگه از اول کنار گذاشته بود"
-        : "جواب هیچ نما یا حوزه‌ای را که برای این گام ساخته شده باشد نام نبرد";
+        : "جواب هیچ نما یا حوزه‌ای را که برای این گام ساخته شده باشد نام نبرد" + replyGist31(last, e);
       mismatch(o, e, C0, why, false, herWhy);
     }, function () { });
+  }
+  /* دورِ ۳۱ (loop، A26-39 — A tA1، چهار بازو): چهار جوابِ روتینِ متفاوت («چند ابزار … تغییر کرد»، «نمای farm به‌روز شد»، «نمای sterr … به‌روز شد»، «ساخته شد: یک حوزهٔ
+     تازه …») چهار سطرِ ⚠️ ِ یکسان می‌گرفتند — دلیل فقط در checks بود و او نمی‌فهمید هر بار چه آمد. خطِ صفحه حالا کوتاهِ همان جواب را می‌آورد (بی پیشوندِ «پاسخ به برگهٔ …»). */
+  function replyGist31(n, e) {
+    var t = String((n && n.text) || ""); try { t = t.replace(REPLY23(e.number), ""); } catch (er) { } t = txt(t.replace(/^[\s:：—–\-]+/, "")); return t ? " («" + clip(t, 90) + "»)" : "";
   }
   /* نام‌هایی که جوابِ روتین برده و در این نسخهٔ صفحه نیستند: شناسه‌شکل (pr_x) یا درونِ `…` (`epi-claims`، `نامِ حوزه`) — فقط از بندهای بی‌نفی */
   var FRAME_W = null;
@@ -1470,6 +1504,12 @@
       out.push(id);
     });
     return out;
+  }
+  /* دورِ ۳۱ (loop، A31-44 — A tA1، بازوی lag): سطرِ ⏳ «pr_prior_art»، «pr_market_scan» را نشان می‌داد، با این‌که جوابِ روتین نامِ فارسیِ هر کدام را کنارش آورده بود
+     («`pr_prior_art` («جستجوی پیشینهٔ اختراع»)»). نامی که جواب درست پس از شناسه (در «…» یا پرانتز) آورد همان نامِ نمایشی است؛ بی آن، شناسه می‌ماند (چیزِ دیگری
+     برای نام‌بردن نیست). */
+  function unseenLabel31(n, tx) {
+    try { var esc = String(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), m = new RegExp("`?" + esc + "`?[\\s‌]*[(（]?[\\s‌]*«([^»\\n]{2,80})»").exec(String(tx || "")); return m ? txt(m[1]) : n; } catch (e) { return n; }
   }
   function ruledName(n, whyNot) { var W = String(whyNot || ""); if (!W || !n) return false; if (W.indexOf(n) >= 0) return true; var m = /^([a-z]+)[-_]/.exec(n); return !!(m && W.indexOf(m[1] + "-*") >= 0); }
   PRE.sysUnseen = unseenNames;
@@ -1506,6 +1546,18 @@
   function stepNamingSheet(s, n) {
     if (!n) return ""; var re = new RegExp("#\\s*(?:" + n + "|" + fa(n) + ")(?![0-9۰-۹])"), st = ((s && s.steps) || []).filter(function (x) { return x && re.test(String(x.t || "")); })[0];
     return st ? txt(String(st.t).replace(/[—\-–(]?\s*منتظرِ?\s*برگهٔ?\s*#\s*[0-9۰-۹]+\)?/g, "").replace(/^\(?[0-9۰-۹]+\)\s*/, "")) : "";
+  }
+  /* دورِ ۳۱ (loop، C31-30 — C pwC1 p5–p7): برگه یک نوبت دیرتر ثبت شد (در نوبتِ «این برگه … کی جواب می‌گیره؟») و مدل gap.step نداد، ولی جای کمبود را خودش
+     نوشت: «🔭 مسئلهٔ حل‌نشدهٔ خودم — گامِ ۴» (و عنوان: «… برای گامِ ۴ ِ مسئلهٔ زنده»). «گامِ ۴» شمارهٔ **گام‌های خودِ او** است («گام ۴ — مغزِ سیستم: …» در پیامِ
+     آغازش)، نه فهرستِ مرحله‌های سشن (#n ِ stepNamedK). برگه بی‌گام ماند ⇒ جوابِ روتینی که هیچ حوزه‌ای نام نبرد «📬 … فقط خبر دادم» شد، بی ⚠️ و بی بازگشایی (C20
+     فقط برای برگه‌ای که گامی را نگه دارد اجرا می‌شود). حالا: جای کمبود یا عنوانش «گامِ N» ِ بی‌# می‌گوید و پیامی از خودِ او همان «گام N — …» را دارد ⇒ گامِ منتظر همان
+     سطرِ خودِ اوست (عینِ حرفش، C55). بی چنین سطری ⇒ رفتارِ پیشین (برگهٔ «در انتظارِ گام»). */
+  function herStepK31(s, sc, g) {
+    var T = [g.where, g.title].map(function (x) { return String(x || ""); }).join(" ، "), m = /گام(?:ِ|‌ِ|ی)?[\s‌]*([0-9۰-۹]+)(?![0-9۰-۹])/.exec(T); if (!m || /#/.test(T.slice(Math.max(0, m.index - 2), m.index + m[0].length + 2))) return "";
+    var k = String(m[1]).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }), kf = fa(k);
+    var re = new RegExp("(?:^|\\n)\\s*گام(?:ِ|‌ِ|ی)?[\\s‌]*(?:" + k + "|" + kf + ")(?![0-9۰-۹])[\\s‌]*[—\\-–:)][\\s‌]*([^\\n]{2,400})"), out = "";
+    ((s && s.msgs) || []).some(function (x) { if (!isUser(x)) return false; var mm = re.exec(String(x.text || "")); if (!mm) return false; var t = txt(mm[1]), d = t.search(/[.!؟?](?:\s|$)/); out = "گام " + kf + " — " + (d > 8 ? t.slice(0, d + 1) : t); return true; });
+    return out;
   }
   function sysEntry(s, sc, R, g, r, um, fp, step, stepBy) {
     var X = R.X; X.sys = X.sys || []; X.sn = X.sn || X.sys.length;
@@ -1590,6 +1642,7 @@
     if (txt(g.step)) return sysEntry(s, sc, R, g, r, um, fp, g.step, "model");
     if (nk0) return sysEntry(s, sc, R, g, r, um, fp, nk0.t, "k#");
     if (sn) return sysEntry(s, sc, R, g, r, um, fp, sn, "steps#");
+    var hk31 = herStepK31(s, sc, g); if (hk31) return sysEntry(s, sc, R, g, r, um, fp, hk31, "her#");
     var X = R.X; X.sysPend = X.sysPend || []; X.sysPend.push({ number: r.number || "", sheet: r.id || "", g: { title: g.title || "", area: g.area || "", kind: g.kind || "", missing: clip(g.missing || "", 600), abstract: clip(g.abstract || "", 600), where: clip(g.where || "", 300), why_not: clip(g.why_not || "", 600), evidence: clip(g.evidence || "", 600) }, fp: fp || regFP(), msg: mid(um), at: nowIso() }); R.put();
     return null;
   }
@@ -1658,11 +1711,14 @@
     delete e.ask; if ((sn || 0) > (e.rejS || 0)) e.rejS = sn;
     var was = e.state; e.state = "wait"; delete e.tool; delete e.how; delete e.arrivedAt; delete e.resumeKey; delete e.resumedAt;
     /* دورِ ۲۶ (U58): رویدادِ پیشین سرانجامِ خودش را می‌گیرد و سرِ جایش می‌ماند — «رسید» ِ نادرست از 📜 پاک نمی‌شود */
-    if (pa) evOut(o.sc, e, pa.evk || "ask", OT.length ? "جواب: هیچ‌کدام همان نیست" : "جواب: همان نیست");
+    /* دورِ ۳۱ (loop، A31-45 — A tA1 p14→p15): «نه، اینم نیست» پس از پرسشِ دونامی «خودش گفت هیچ‌کدام» ثبت می‌شد — واژه‌ای که نگفت. «نه» ِ بی‌نام همچنان ردِ همه است
+       (قاعدهٔ دورِ ۲۶)، ولی سطر عینِ حرفِ خودش را می‌آورد و فقط وقتی «هیچ‌کدام» می‌گوید که خودش گفته باشد. */
+    var none31 = OT.length && NONE_T.test(String(span || "")), herT31 = OT.length && !none31 && txt(span);
+    if (pa) evOut(o.sc, e, pa.evk || "ask", OT.length ? (herT31 ? "جواب: «" + clip(span, 60) + "» — هیچ‌کدام برگزیده نشد" : "جواب: هیچ‌کدام همان نیست") : "جواب: همان نیست");
     if (was !== "wait") { evOut(o.sc, e, e.backK || "back", "پس گرفته شد — به گفتهٔ خودش همان نبود"); if (was === "resumed") evOut(o.sc, e, e.resK || "resume", "پس گرفته شد — به گفتهٔ خودش آن ابزار همان نبود"); }
     e.backBy = { at: nowIso(), id: it.id, fa: OT.length ? clip(names.join("» و «"), 160) : clip(it.fa, 80), q: clip(span || "", 200), was: was, key: curMsgKey() }; e.lastRej = { it: it, sn: sn || 0, alts: OT };
     (e.rejHist = e.rejHist || []).push({ it: { kind: it.kind, id: it.id, fa: clip(it.fa, 80), go: it.go, text: clip(it.text || "", 600) }, sn: sn || 0, alts: OT.length, q: clip(span || "", 200), was: was, at: nowIso() });
-    mismatch(o, e, [it].concat(OT), "«" + names.join("» و «") + "» — " + (byQuote ? "به گفتهٔ خودش" : "خودش گفت") + (OT.length ? " هیچ‌کدام" : "") + " همان چیزی نیست که گامِ «" + clip(e.step, 80) + "» لازم داشت" + (span ? " («" + clip(span, 160) + "»)" : "") + "؛ آن نیاز هنوز جواب نگرفته" + (was !== "wait" ? " (پیش‌تر «رسید» اعلام شده بود — پس گرفته شد)" : ""), true,
+    mismatch(o, e, [it].concat(OT), "«" + names.join("» و «") + "» — " + (herT31 ? "جوابِ خودش «" + clip(span, 160) + "» بود و هیچ‌کدام را برنگزید؛ هیچ‌یک به‌جای چیزی که گامِ «" + clip(e.step, 80) + "» لازم داشت پذیرفته نشد" : (byQuote ? "به گفتهٔ خودش" : "خودش گفت") + (OT.length ? " هیچ‌کدام" : "") + " همان چیزی نیست که گامِ «" + clip(e.step, 80) + "» لازم داشت" + (span ? " («" + clip(span, 160) + "»)" : "")) + "؛ آن نیاز هنوز جواب نگرفته" + (was !== "wait" ? " (پیش‌تر «رسید» اعلام شده بود — پس گرفته شد)" : ""), true,
       was !== "wait" ? "«" + clip(it.fa, 50) + "» را «رسید» اعلام کرده بودم و نادرست بود" : "");
     stepsSync(e);
   }
@@ -1675,8 +1731,25 @@
   var ORD_T = [/(?:^|[\s‌«(])(?:اولی|اوّلی|نخستی)(?=$|[\s‌»).،,؛!:—–-])/, /(?:^|[\s‌«(])دومی(?=$|[\s‌»).،,؛!:—–-])/, /(?:^|[\s‌«(])سومی(?=$|[\s‌»).،,؛!:—–-])/];
   var OTHER_T = /(?:اون|آن)[\s‌]*(?:یکی|دیگه|دیگر)|دیگری/, NONE_T = /هیچ[\s‌]*(?:کدام|کدوم|یک)/;
   var NEG_T = /(?:^|[\s‌])(?:نه|نیست|نبود|نمیاد|نمی[‌\s]?\S+)(?=$|[\s‌.،,؛!»])/;
-  function tiePick(e, m) {
-    var C = tieCands(e), TK = C.map(function (c) { return labelToks(c.fa); }), pos = {}, neg = {};
+  /* دورِ ۳۱ (loop، C31-12 — C tC1t p15 «دو تا ابزار اومده. اون «کارگاهی» همونیه که برای گامِ قیمت می‌خواستم»): ابزاری که خودش با نام برمی‌گزیند شاید همان نباشد که
+     صفحه پرسید — نامزدِ دیگری از همین برگه که از لحظهٔ ثبتِ برگه آمده (regDiff)، کنار گذاشته نشده و با نیازِ گام دست‌کم یک واژه دارد. پیش‌تر نامِ او فقط با نامزدهای
+     همان پرسش سنجیده می‌شد ⇒ «کارگاهی» به هیچ نامزدی نمی‌خورد و صفحه هیچ نمی‌کرد (یا، پیش از داور، ابزارِ پرسیده را «رسید» می‌زد). حالا آن نامزدها هم در
+     سنجشِ نام هستند؛ گزینشِ یکی از آن‌ها همان گزینشِ اوست (C54: نام‌بردنِ یک نامزد با بخشِ متمایزِ نامش). */
+  function extCands(e) {
+    if (!e || !e.ask || !e.fp) return []; var have = {}; tieCands(e).forEach(function (c) { have[c.id] = 1; }); var RL = ruledFor(e);
+    try { return regDiff(e.fp).filter(function (it) { if (have[it.id] || RL.indexOf(it.id) >= 0) return false; have[it.id] = 1; return score(e, it).n >= 1; }).map(function (it) { return { kind: it.kind, id: it.id, fa: clip(it.fa, 80), go: it.go, text: clip(it.text, 600), sn: 0, w: [], ext31: 1 }; }); } catch (er) { return []; }
+  }
+  /* دورِ ۳۱ (loop، C31-12 — C tC1 «بازش کردم: میگه از رفتارِ گذشته بپرس، نه از نظرشون»): «نه» ای که خودش بخشی از نامِ نامزد است («… رفتارِ گذشته، نه نظر») ردِ آن
+     نامزد نیست — بندی که جز «نه» و حرف‌های اضافه فقط واژه‌های همان نام را دارد نقلِ همان نام است و هیچ حکمی نمی‌سازد. */
+  var NAMENEG31 = /(?:^|\s)(?:نه|نیست|نبود)(?=\s|$)/;
+  function nameNegFrag(cl, c) {
+    if (!c || !NAMENEG31.test(zk(c.fa)) || !NAMENEG31.test(zk(cl))) return false; var NW = rawW(c.fa).map(function (w) { return w.replace(/[ِٔ]/g, ""); });
+    var W = rawW(cl).filter(function (w) { return !W2_STOP.test(w) && !/^(?:نه|نیست|نبود)$/.test(w); }); if (!W.length) return false;
+    return W.every(function (w) { return NW.some(function (n) { return n.length >= 3 && (w.indexOf(n) === 0 || n.indexOf(w) === 0); }); });
+  }
+  function tiePick(e, m, opt) {
+    opt = opt || {};
+    var C = tieCands(e).concat(opt.ext === false ? [] : extCands(e)), TK = C.map(function (c) { return labelToks(c.fa); }), pos = {}, neg = {};
     var own = TK.map(function (tk, i) { return tk.filter(function (w) { return !TK.some(function (o2, j) { return j !== i && o2.indexOf(w) >= 0; }); }); });
     /* دورِ ۲۷ (C54؛ بانکِ R27 #259، #268، #255): بخشِ متمایزِ نام به ریختِ نوشته‌شدهٔ خودش هم — بی فاصله و نیم‌فاصله («دو مرحله ای» = «دومرحله‌ای»)، و با پسوندِ
        گفتاری («بلوتوثیه»، «بلوتوثی» ⊃ «بلوتوث») — فقط واژهٔ ≥۳ حرفیِ نامی که در نامِ نامزدِ دیگر نیست و واژهٔ عامِ حلقه نیست */
@@ -1694,7 +1767,8 @@
     CLS.forEach(function (cl) {
       /* نفی فقط وقتی «ردِ همان نامزد» است که ریختِ رد دارد («به کارم نمیاد»، «همون نیست»…) یا بند کوتاه و نام‌بَر است («ایران نه») — فعلِ منفیِ اتفاقیِ یک جملهٔ
          بلند («جهان رو که نمی‌شه یه‌شبه گشت») رد نیست */
-      var short = rawW(String(cl).replace(/«[^»]*»/g, " نام ")).length <= 3, ng = NOFIT.test(cl) || (short && NEG_T.test(cl)), said = ng || PICK_T.test(cl) || short, any = false;
+      if (C.some(function (c) { return nameNegFrag(cl, c); })) return;   // دورِ ۳۱ (C31-12): نقلِ نامی که خودش «نه» دارد
+      var short = rawW(String(cl).replace(/«[^»]*»/g, " نام ")).length <= 3, ng = NOFIT.test(cl) || (short && NEG_T.test(cl)), said = ng || PICK_T.test(cl) || short || !!opt.said, any = false;
       var Z = zk(cl), T2 = toksOf(cl);
       C.forEach(function (c, i) {
         var whole = zk(c.fa).trim().length >= 2 && Z.indexOf(zk(c.fa)) >= 0 && !C.some(function (c2, j) { return j !== i && zk(c2.fa) === zk(c.fa); });
@@ -1733,7 +1807,7 @@
     var rest = tieCands(e).filter(function (x) { return x.id !== c.id; });
     rest.forEach(function (x) { if ((e.passed = e.passed || []).indexOf(x.id) < 0) e.passed.push(x.id); });
     e.ask = Object.assign({}, e.ask, { id: c.id, kind: c.kind, fa: c.fa, faL: clip(c.fa, 60), go: c.go, text: c.text, sn: c.sn || 0, w: c.w || [], alt: [], alts: [] });
-    arrive(o, e, c, "ask", c.w || [], " — از میانِ هم‌امتیازها خودش همین را برگزید" + (span ? " («" + clip(span, 120) + "»)" : "") + "؛ «" + rest.map(function (x) { return clip(x.fa, 50); }).join("» و «") + "» برگزیده نشد");
+    arrive(o, e, c, "ask", c.w || [], " — از میانِ " + (e.ask && e.ask.unc ? "نامزدهای ناروشن" : "هم‌امتیازها") + " خودش همین را برگزید" + (span ? " («" + clip(span, 120) + "»)" : "") + "؛ «" + rest.map(function (x) { return clip(x.fa, 50); }).join("» و «") + "» برگزیده نشد");
   }
   function tieNone(o, e, byQuote, span) { var C = tieCands(e); herNo(o, e, C[0], C[0].sn, byQuote, span, C.slice(1)); }
   function tieDrop(o, e, D, span) {
@@ -1743,10 +1817,19 @@
     var L28 = tieLabels28(C); e.ask = Object.assign({}, e.ask, { id: C[0].id, kind: C[0].kind, fa: C[0].fa, faL: L28[0], go: C[0].go, text: C[0].text, sn: C[0].sn || 0, w: C[0].w || [], alt: L28.slice(1), alts: C.slice(1), key: "", n: 0, which: 0 });
     waitEv(o.sc, e); o.put();
   }
+  /* دورِ ۳۱ (loop، C31-12): گزینشِ نامزدی که صفحه نپرسیده بود (extCands) ⇒ همان می‌رسد (تأییدِ خودش)؛ ردِ چنین نامزدی فقط همان را کنار می‌گذارد و پرسشِ صفحه باز می‌ماند */
+  function pickOther31(o, e, pk, span) {
+    if (!pk || !e.ask) return false;
+    if (pk.one && pk.one.ext31 && !pk.many) { tieChoose(o, e, pk.one, span); return true; }
+    var D = (pk.neg || []).filter(function (c) { return c.ext31; }); if (!pk.one && D.length && D.length === (pk.neg || []).length) { D.forEach(function (d) { if ((e.rejected = e.rejected || []).indexOf(d.id) < 0) e.rejected.push(d.id); }); o.put(); return true; }
+    return false;
+  }
   function tieAnswer(o, e, m, yes, no, byQuote, span, pickName) {
     if (dupTie28(tieCands(e)) && MERGE28.test(String(m || "")) && !NONE_T.test(String(m || ""))) { tieChoose(o, e, tieCands(e)[0], span); return true; }   // C129
-    var pk = tiePick(e, m), byN = pickName ? tieCands(e).filter(function (c) { return c.id === pickName || zk(c.fa) === zk(pickName); })[0] : null;
+    var pk = tiePick(e, m), byN = pickName ? tieCands(e).concat(extCands(e)).filter(function (c) { return c.id === pickName || zk(c.fa) === zk(pickName); })[0] : null;
     if (pk.one) { tieChoose(o, e, pk.one, span); return true; }
+    /* دورِ ۳۱ (loop، C31-12): مدل «همان است» را با نقلِ حرفِ او گزارش داد ⇒ کدام نامزد را آن نقل نام می‌برد از خودِ نقل خوانده می‌شود (مدل گزارش می‌دهد، صفحه می‌سنجد) */
+    if (byQuote && yes && span && !pk.many && !pk.none) { var pq31 = tiePick(e, span, { said: true }); if (pq31.one && !pq31.many) { tieChoose(o, e, pq31.one, span); return true; } }
     if (byN && !pk.many && !pk.none && yes) { tieChoose(o, e, byN, span); return true; }   // مدل گزارش می‌دهد (pick)، صفحه نامزد بودنش را می‌سنجد
     if (pk.none || (no && !pk.neg.length && !pk.many)) { tieNone(o, e, byQuote, span); return true; }
     if (pk.neg.length && !pk.many) { tieDrop(o, e, pk.neg, span); return true; }
@@ -1819,10 +1902,15 @@
       var nm31 = [e.ask.fa].concat((e.ask.alts || []).map(function (x) { return x && x.fa; })).filter(Boolean).map(function (x) { return zk(x).trim(); });
       var hs31 = ""; try { hs31 = herSpan(q, um.text) || ""; } catch (eS) { } var qn31 = (String(q + " " + hs31).match(/«[^»]{2,80}»/g) || []).map(function (x) { return zk(x.slice(1, -1)).trim(); }).filter(Boolean);
       var other31 = qn31.length > 0 && qn31.every(function (z) { return !nm31.some(function (n) { return n.indexOf(z) >= 0 || z.indexOf(n) >= 0; }); });
+      /* دورِ ۳۱ (loop، C31-12 — C tC1 «امروز تو «امروز» دیدم ابزارِ لازم اومده. بازش کردم: میگه از رفتارِ گذشته بپرس …»): نقلِ مدل خودش یکی از نامزدهای همین ❓ را
+         نام می‌برد ⇒ پاسخِ همین پرسش است، حتی اگر جای دیگری از پیام واژهٔ روز («امروز») باشد که داور را به پرسشِ تاریخ می‌برد */
+      var qp31 = null; try { qp31 = tiePick(e, hs31 || q, { said: true }); } catch (eQ) { }
+      if (qp31 && qp31.byName && !qp31.many && (qp31.one || qp31.neg.length)) mine31 = true;
       if (!mine31 && (d31.to.length > 0 || other31)) return; } } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }
+      if (d.fit === true) { var pq = null; try { pq = tiePick(e, span || q, { said: true }); } catch (eP) { } if (pq && pq.one && pq.one.ext31 && !pq.many) { tieChoose(oOf(sc, R), e, pq.one, span); return; } }
       fitAnswer(oOf(sc, R), e, d.fit, true, span); return;
     }
     if (/[؟?]\s*$/.test(span)) return;   // پرسش جواب نیست
@@ -1877,8 +1965,11 @@
           if (y0 || n0) { fitAnswer(oS, e, y0, false, n0 ? (nf || clip(m, 160)) : ""); dirty = true; } return; }
         if (!sn0) return;
         if ((e.ask.alts || []).length) { if (tieAnswer(oS, e, m, false, false, false, clip(nf || m, 160))) dirty = true; return; }
+        if (pickOther31(oS, e, sn0, clip(nf || m, 160))) { dirty = true; return; }
         fitAnswer(oS, e, !!sn0.one, false, sn0.one ? "" : (nf || clip(m, 160))); dirty = true; return; }
-      if (e.state !== "wait" || !e.ask || !e.ask.key || e.ask.key === k) return; var yes = FIT_YES.test(m), no = !yes && (FIT_NO.test(m) || !!nf);
+      if (e.state !== "wait" || !e.ask || !e.ask.key || e.ask.key === k) return;
+      if (!/[؟?]\s*$/.test(String(m || "").trim())) { var pkO = tiePick(e, m); if (pkO.byName && pickOther31(oS, e, pkO, clip(nf || m, 160))) { dirty = true; return; } }   // دورِ ۳۱ (C31-12)
+      var yes = FIT_YES.test(m), no = !yes && (FIT_NO.test(m) || !!nf);
       /* دورِ ۲۶ (گره): نام‌بردنِ یکی همان جواب است — پیش از «آره/نه» خوانده می‌شود (پرسش جواب نیست) */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(String(m || "").trim()) && tieAnswer(oS, e, m, yes, no, false, clip(nf || m, 160))) dirty = true; return; }
       if (yes || no) { fitAnswer(oS, e, yes, false, no ? nf : ""); dirty = true; } }); } catch (e) { }
@@ -1919,7 +2010,7 @@
       else L.push(CTX + "پس از پیش‌نیاز: " + q);
     }
     if (Q.length) {
-      var eq = Q[0], aq = eq.ask, qq = "«این ابزارِ تازه همان است که برای گامِ «" + noq(clip(eq.step, 70)) + "» لازم بود؟» — ابزار: «" + noq(aq.faL || clip(aq.fa, 60)) + "»" + ((aq.alt || []).length ? " (هم‌امتیاز با «" + noq(aq.alt.join("» و «")) + "» آمد — هر دو را با نام بگو و بپرس کدام. نام‌بردن یا نشان‌دادنِ یکی («اولی/دومی/آن یکی») **همان جوابِ اوست**: صفحه خودش از حرفش می‌خواند و همان را می‌پذیرد؛ دوباره نپرس و برای آن دیگری «رد» نفرست ⇒ fit:true با \"pick\":\"نامِ همان که برگزید\". «هیچ‌کدام» ⇒ fit:false. «آره» ِ بی‌نام جواب نیست ⇒ فقط بپرس کدام‌یک" + (aq.which && aq.which === k ? "؛ همین حالا بی نام‌بردن «آره» گفت یا هر دو را خواست — صفحه برنگزید، بپرس کدام‌یک" : "") + ")" : "") + " (برگهٔ " + nn(eq) + ")" + (aq.go && aq.go[0] ? "، جایش: {\"do\":\"go\",\"view\":\"" + aq.go[0] + "\"" + (aq.go[1] ? ",\"arg\":\"" + aq.go[1] + "\"" : "") + "}" : "") + ". صفحه مطمئن نیست همان باشد؛ تا جوابِ او گام منتظر می‌ماند و از سر گرفته نمی‌شود. جوابش ⇒ {\"do\":\"coach_state\",\"sys_fit\":{\"sheet\":" + (eq.number || 0) + ",\"fit\":true|false,\"quote\":\"عینِ حرفش\"}}";
+      var eq = Q[0], aq = eq.ask, qq = "«این ابزارِ تازه همان است که برای گامِ «" + noq(clip(eq.step, 70)) + "» لازم بود؟» — ابزار: «" + noq(aq.faL || clip(aq.fa, 60)) + "»" + ((aq.alt || []).length ? " (" + (aq.unc ? "همراهِ" : "هم‌امتیاز با") + " «" + noq(aq.alt.join("» و «")) + "» آمد — هر دو را با نام بگو و بپرس کدام. نام‌بردن یا نشان‌دادنِ یکی («اولی/دومی/آن یکی») **همان جوابِ اوست**: صفحه خودش از حرفش می‌خواند و همان را می‌پذیرد؛ دوباره نپرس و برای آن دیگری «رد» نفرست ⇒ fit:true با \"pick\":\"نامِ همان که برگزید\". «هیچ‌کدام» ⇒ fit:false. «آره» ِ بی‌نام جواب نیست ⇒ فقط بپرس کدام‌یک" + (aq.which && aq.which === k ? "؛ همین حالا بی نام‌بردن «آره» گفت یا هر دو را خواست — صفحه برنگزید، بپرس کدام‌یک" : "") + ")" : "") + " (برگهٔ " + nn(eq) + ")" + (aq.go && aq.go[0] ? "، جایش: {\"do\":\"go\",\"view\":\"" + aq.go[0] + "\"" + (aq.go[1] ? ",\"arg\":\"" + aq.go[1] + "\"" : "") + "}" : "") + ". صفحه مطمئن نیست همان باشد؛ تا جوابِ او گام منتظر می‌ماند و از سر گرفته نمی‌شود. جوابش ⇒ {\"do\":\"coach_state\",\"sys_fit\":{\"sheet\":" + (eq.number || 0) + ",\"fit\":true|false,\"quote\":\"عینِ حرفش\"}}";
       if (!busy && !V.length && (!aq.n || aq.key === k)) { L.push("- **پرسشِ این نوبت همین است:** (پیش از از سر گرفتنِ گامِ منتظرِ ابزار) " + qq); if (k && aq.key !== k) { aq.key = k; aq.n = (aq.n || 0) + 1; dirty = true; } }
       else L.push(CTX + "پرسیده شده و هنوز بی‌جواب: " + qq);
     }
@@ -1995,7 +2086,7 @@
     return h("section", { class: "card soft lp-syscard", dir: "rtl" }, h("h4", {}, anyW ? "⏸ گام‌های منتظرِ ابزار (کمبودِ سامانه)" : "گام‌هایی که منتظرِ ابزار بودند (کمبودِ سامانه)"),
       h("ul", { class: "small" }, Y.map(function (e) {
         var tie = e.ask && (e.ask.alt || []).length;
-        var li = h("li", { "data-state": e.state, "data-sheet": String(e.number || "") }, "«" + e.step + "» — " + (e.state === "wait" ? "منتظرِ برگهٔ " + nn(e) + " (از " + A.fdate(String(e.at).slice(0, 10)) + ")" + (e.ask ? (tie ? " · دو ابزارِ هم‌امتیاز آمد: «" + [e.ask.faL || e.ask.fa].concat(e.ask.alt).join("» و «") + "» — پرسیدم کدام همان است" : " · ابزاری آمد: «" + e.ask.fa + "» — پرسیدم همان است یا نه") : backNow(e) ? " · «" + e.backBy.fa + "» آمد و به گفتهٔ " + (shE(e) ? "خودتان" : "خودت") + " همان نبود — برگه دوباره باز شد" : "") : SW_FA[e.state] + " · برگهٔ " + nn(e)) + (e.tool && e.tool.fa ? " · ابزار: «" + e.tool.fa + "»" : ""));
+        var li = h("li", { "data-state": e.state, "data-sheet": String(e.number || "") }, "«" + e.step + "» — " + (e.state === "wait" ? "منتظرِ برگهٔ " + nn(e) + " (از " + A.fdate(String(e.at).slice(0, 10)) + ")" + (e.ask ? (tie ? (e.ask.unc ? " · چند ابزار آمد و هیچ‌کدام روشن نیست: «" : " · دو ابزارِ هم‌امتیاز آمد: «") + [e.ask.faL || e.ask.fa].concat(e.ask.alt).join("» و «") + "» — پرسیدم کدام همان است" : " · ابزاری آمد: «" + e.ask.fa + "» — پرسیدم همان است یا نه") : backNow(e) ? " · «" + e.backBy.fa + "» آمد و به گفتهٔ " + (shE(e) ? "خودتان" : "خودت") + " همان نبود — برگه دوباره باز شد" : "") : SW_FA[e.state] + " · برگهٔ " + nn(e)) + (e.tool && e.tool.fa ? " · ابزار: «" + e.tool.fa + "»" : ""));
         /* دورِ ۲۶ (U61 = B26·D28): سطرِ «❓» ِ «امروز» به همین کارت می‌آورد و این‌جا راهی برای جواب نبود. جوابِ خودِ او با دکمه همان راهِ جوابِ گفت‌وگو را می‌رود (fitAnswer / گره). */
         if (e.state === "wait" && e.ask) {
           var ans = function (pick) { return function () { cardAnswer(sc, e.id, pick); }; }, box = h("div", { class: "row", style: "gap:6px;margin-top:4px;flex-wrap:wrap", "data-sysask": String(e.number || "") });
@@ -2009,4 +2100,17 @@
       anyW ? h("p", { class: "small muted" }, "بقیهٔ کار ادامه دارد؛ وقتی روتینِ مسئول ابزار را ساخت، صفحه خودش می‌فهمد، می‌سنجد که همین گام را جواب می‌دهد، در «امروز» خبر می‌دهد و همین گام از سر گرفته می‌شود.") : null);
   }
   PRE.sysCard = sysCard;
+  /* دورِ ۳۱ (loop، B31·D30 — B tB1z p11 و c21–c23): «حل شد، ببندش» ⇒ پرسشِ خودِ صفحه به مربی «(بعد در صفحه «✅ حل شد» و بازنگری)» را داد و مربی او را به
+     «✅ حل شد» فرستاد؛ صفحهٔ مسئله در «فهمِ مسئله» بود و آن دکمه فقط در بخشِ «۳) اجرا»، پس از ثبتِ طرح، هست — او پنج تأیید زد و باز راهِ بستن را نیافت. هر متنی
+     که صفحه دربارهٔ بستن می‌سازد راهِ واقعیِ همان لحظه را می‌گوید: دکمه اگر همین حالا هست، همان؛ وگرنه کجاست، چه چیزی پیش از آن مانده (به ترتیب) و صفحه
+     همین حالا در کدام بخش است — هرگز دکمه‌ای را که در صفحه‌اش نیست. */
+  A.liveCloseHint31 = function (pid, here) {
+    try { var pg = pid && S.get("eprog_" + pid), L = pg && pg.solve && pg.solve.live; if (!L) return "";
+      var ph = A.livePhase ? A.livePhase(pid) : "", plan = !!(L.plan && L.plan.at);
+      if (ph === "c" && plan) return "«✅ حل شد — بازنگری» در بخشِ «۳) اجرا» ِ صفحهٔ مسئله";
+      if (ph === "b" || ph === "done") return "بازنگریِ صفحهٔ مسئله (بخشِ «۴) بازنگری»)";
+      var left = [ph === "u" || !ph ? "ثبتِ «۱) فهمِ مسئله» (تأییدِ «از گفت‌وگو: … درست است؟»ها و پر کردنِ بخش‌های به‌قلمِ‌خود)" : "", !plan ? "ثبتِ «۲) طرح»" : ""].filter(Boolean);
+      return "«✅ حل شد — بازنگری» که در بخشِ «۳) اجرا» است و " + (here ? "هنوز این‌جا نیست" : "هنوز در صفحه‌اش نیست") + " (فرم‌های صفحه هنوز در «" + (PH_FA[ph || "u"] || "فهمِ مسئله") + "» است) — پیش از آن: " + left.join("، سپس ");
+    } catch (e) { return ""; }
+  };
 })(APP);
