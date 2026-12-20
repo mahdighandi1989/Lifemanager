@@ -133,6 +133,22 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     const r = await E(async () => ['فروشنده گفت رنگ از ماهِ پیش ۱۲٪ گرون‌تر شده.', 'قبضِ ماهِ پیش ۵۰۰ کیلووات‌ساعت بود.', 'برگ‌هاش ۱۰ روز پیش زرد شد — درست درومد.', 'پارسال یعنی ۳۷٪ مشتری‌ها دوباره سفارش دادن.'].map(x => APP.PR.pastActs30(x, APP.today()).length));
     X('C182 rel neg: هیچ کارِ گذشته‌ای', r.every(n => n === 0), r); });
 
+  /* ---------- A31-6 (A s01 p54، C203): «امضای دفترخونه افتاد سه‌شنبه‌ی هفته‌ی بعد.» ⇒ همان کارِ ثبت‌شده با روزِ تازه پرسیده («به‌جای …»)؛ منفی: «… افتاد» ِ گذشته (روزِ گذشته) ⇒ نه ---------- */
+  await run('A31-6 s01', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d2: __D(2) }; o.tu = APP.PR.whenInfo('سه‌شنبه‌ی هفته‌ی بعد').date; await __say(__wn(o.d2) + ' می‌رم دفترخونه برای امضا.'); await __say('آره.'); o.w0 = __when(/دفترخونه/);
+      const n0 = __sys().length; await __say('امضای دفترخونه افتاد سه‌شنبه‌ی هفته‌ی بعد.'); o.l = __sys().slice(n0); o.pend = __pend(); o.w1 = __when(/دفترخونه/); await __say('آره.'); o.w2 = __when(/دفترخونه/); o.pl = __pl(); o.dl = __dlAll(); return o; });
+    X('A31-6: همان کار با سه‌شنبهٔ هفتهٔ بعد پرسیده («به‌جای»)', r.w0 === r.d2 && r.pend.some(x => x.date === r.tu) && r.l.some(x => /به‌جای/.test(x)), r);
+    X('A31-6: «آره» ⇒ یک رکورد روی روزِ تازه، بی ثبتِ کهنه', r.w2 === r.tu && (r.pl.filter(q => /دفترخونه/.test(q.text) && q.state === 'open').length + r.dl.filter(x => /دفترخونه/.test(x.what) && !x.done).length) === 1, r); });
+  await run('A31-6 neg', async () => { await fresh(0);
+    const r = await E(async () => APP.PR.herDates('امضای دفترخونه دیروز افتاد عقب، خیلی بد شد.', null).length + APP.PR.herDates('امضای دفترخونه ' + __wn(__D(-2)) + 'ِ پیش افتاد عقب.', null).length);
+    X('A31-6 neg: «… افتاد» با روزِ گذشته ⇒ هیچ پرسشی', r === 0, r); });
+
+  /* ---------- C31-26 (C aC3 p38): «فردا بانک.» کارِ تازه است و ردیفِ «کدام روز؟» ِ کارِ دیگر را جواب نمی‌دهد؛ منفی: «⟨روز⟩.» ِ خالی همان ردیف را جواب می‌دهد ---------- */
+  await run('C31-26 aC3', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d1: __D(1), d3: __D(3) }; await __say('ماهِ دیگه باید برم چکاپ.'); o.p0 = __pend();
+      await __say('فردا بانک.'); o.p1 = __pend(); o.ck = __when(/چکاپ/); await __say(__wn(o.d3) + '.'); o.ck2 = __when(/چکاپ/); o.p2 = __pend(); return o; });
+    X('C31-26: «فردا بانک.» ⇒ پرسشِ تازهٔ بانک؛ ردیفِ چکاپ باز و ثبت‌نشده', r.p0.some(x => /چکاپ/.test(x.what) && x.free) && r.p1.some(x => /چکاپ/.test(x.what) && x.free) && r.p1.some(x => /بانک/.test(x.what) && x.date === r.d1) && r.ck !== r.d1, r); });
+
   try { await b.close(); } catch (e) { }
   const ks = Object.keys(res); console.log(JSON.stringify({ cases: ks.length, ok: ks.filter(k => res[k]).length, red: ks.filter(k => !res[k]) }));
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n' + errors.join('\n')); process.exit(1); }

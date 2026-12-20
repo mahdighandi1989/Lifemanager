@@ -3217,7 +3217,11 @@
     var x = nrm26(c), sp = dateSpan26(x); if (!sp) sp = { i: 0, j: 0 };
     if (/(?:^|[ ،])نه[،,]? ?$/.test(x.slice(0, sp.i)) || /^ ?(?:ی ?)?(?:هم ?)?(?:نه|نیست|نبود|نمیشه|نمی شه)(?![آ-ی])/.test(x.slice(sp.j))) return { neg: true };
     var piece = pieceAt26(x, sp.i), ev = /^ ?(?:ـ ?)?(?:ه|هست|است|ست)(?![آ-ی])/.test(x.slice(sp.j));
-    if (PAST26.test(piece) || PAST25.test(c) || OTHER26.test(piece)) return null;
+    /* دورِ ۳۱ (A31-6 s01 p54، C203؛ F6R31-051 «امضای دفترخونه افتاد سه‌شنبه‌ی هفته‌ی بعد»): «X افتاد ⟨روزِ آینده⟩» جابه‌جاییِ کارِ آینده است، نه گزارشِ گذشته — «افتاد» فقط وقتی
+       فعلِ گذشتهٔ بند را می‌سازد و روزِ بند امروز یا پس از آن است از سنجشِ گذشته بیرون می‌ماند (گذشتهٔ دیگری در همان بند هنوز ردش می‌کند) */
+    var fell31 = I && I.date && I.date >= today() && !pastDay28(c, today()) && /(?:^| )(?:افتاد|افتاده|موکول شد)(?![آ-ی])/.test(piece), pieceP = fell31 ? piece.replace(/(?:^| )(?:افتاد|افتاده|موکول شد)(?![آ-ی])/g, " ") : piece;
+    if (PAST26.test(pieceP) || (!fell31 && PAST25.test(c)) || OTHER26.test(piece)) return null;
+    if (fell31) return { first: false, fell31: true };
     var first = FIRST26.test(piece) || IMPER27.test(piece), cn = COMMITN26.test(x), third = THIRD26.test(piece);
     /* دورِ ۳۰ (C19؛ F6-080 tD2 p6 «ودیعه رو صاحبخونه آخرِ سال پس میده» ⇒ «… — شنبه ۲۹ اسفند — درست است؟»): بندی که فعلش سوم‌شخص است («پس میده»، «میاد»، «میرن») و
        هیچ فعلِ اول‌شخص یا واژهٔ تعهدِ او ندارد، کارِ کسِ دیگری است — پرسشِ روزِ او نمی‌سازد (THIRD26 فقط «صاحب‌خونه‌م» ِ با ضمیر را می‌شناخت) */
@@ -3271,7 +3275,7 @@
         if (I2 && I2.date) return [m[1], m[2]]; if (v1 && v2) { sh30[m[2]] = m[1]; return [m[1], m[2]]; } return [c]; }));
       var got = [];
       parts.forEach(function (c) { var I = sh30[c] ? (function () { var J = null; try { J = PR.whenInfo(sh30[c]); } catch (e) { } return J; })() : PR.whenInfo(c); if (!I || !I.date) return; var ok = clauseOk26(c, st2, I, stmt); if (ok && ok.neg) { neg.push(I.date); return; }
-        if (!ok || I.date < today() || (I.date === today() && !I.amb && I.src !== "idiom" && I.src !== "monthend")) return;   /* دورِ ۲۹ (بانکِ R29 #174): «آخرِ ماه» در روزِ آخرِ ماه همان امروز است */ got.push({ c: c.trim(), I: I, first: ok.first, ev30: ok.ev30 }); });
+        if (!ok || I.date < today() || (I.date === today() && !I.amb && I.src !== "idiom" && I.src !== "monthend")) return;   /* دورِ ۲۹ (بانکِ R29 #174): «آخرِ ماه» در روزِ آخرِ ماه همان امروز است */ got.push({ c: c.trim(), I: I, first: ok.first, ev30: ok.ev30, fell31: ok.fell31 }); });
       if (!got.length && parts.length > 1 && !parts.some(function (c) { return PR.whenInfo(c); })) { var I0 = PR.whenInfo(st2), ok0 = I0 && I0.date > today() ? clauseOk26(st2, st2, I0, stmt) : null; if (ok0 && !ok0.neg) got = [{ c: st2.trim(), I: I0, first: ok0.first }]; }
       /* دورِ ۲۹ (C147/C116، A29-17 s07 p11 «اندازه‌گیریِ بعدی ۳۰ آبانه» در ۳ دی ⇒ «۳۰ آبان ۱۴۰۶»): روزِ ماهِ بی‌سال که نزدیک‌ترین رخدادش گذشته است، «سالِ بعد» نیست —
          پرسشِ C93 («این روز گذشته — کدام روز؟»). مرز از خودِ داده: نزدیک‌ترین رخداد (گذشتهٔ امسال یا آیندهٔ سالِ بعد)، نه عددی قراردادی */
@@ -3306,11 +3310,13 @@
          تاریخِ نوشته بی‌صدا برداشته می‌شد. فقط وقتی هر دو روز امروز یا پس از آن‌اند؛ روزِ هم‌خوان همان یک روز است. */
       (function () { got.slice().forEach(function (g) { if (g.I.amb || g.I.free || !bare29(g.c) || g.I.src === "weekday" || g.I.src === "nextweek" || g.I.src === "weekday-next") return;
         var i2 = st2.indexOf(g.c.trim()); if (i2 <= 0) return; var pre = st2.slice(0, i2), mc = /[،,]\s*$/.exec(pre); if (!mc) return; var pc = pre.slice(0, mc.index).split(/[.!؟?؛]|\s+و\s+/).pop();
-        if (!pc || got.some(function (h) { return h !== g && pc.indexOf(h.c.trim()) >= 0; })) return; var J = null; try { J = PR.whenInfo(pc); } catch (e) { }
-        if (!J || !J.date || J.amb || !(J.src === "weekday" || J.src === "nextweek" || J.src === "weekday-next") || J.date === g.I.date || J.date < today() || g.I.date < today()) return;
-        got.splice(got.indexOf(g), 1, { c: st.trim(), I: { date: J.date, amb: true, opts: [J.date, g.I.date], wd: "", dis30: true }, first: g.first }); }); })();
+        if (!pc) return; var hp = got.filter(function (h) { return h !== g && pc.indexOf(h.c.trim()) >= 0; })[0] || null;   /* بندِ کار خودش هم خوانده شده (C203 «افتاد ⟨روز⟩») ⇒ هر دو یک قلم */
+        var J = null; try { J = PR.whenInfo(pc); } catch (e) { }
+        if (!J || !J.date || J.amb || !(J.src === "weekday" || J.src === "nextweek" || J.src === "weekday-next") || J.date === g.I.date || J.date < today() || g.I.date < today()) { if (hp && J && J.date === g.I.date) got.splice(got.indexOf(g), 1); return; }
+        if (hp) got.splice(got.indexOf(hp), 1);
+        got.splice(got.indexOf(g), 1, { c: st.trim(), I: { date: J.date, amb: true, opts: [J.date, g.I.date], wd: "", dis30: true }, first: g.first || !!(hp && hp.first) }); }); })();
       got.forEach(function (g) { if (g.I.amb) return; var p29 = pastDay28(g.c, today()); if (p29 && A.daysBetween(p29, today()) < A.daysBetween(today(), g.I.date)) g.past29 = p29; });
-      got.forEach(function (g) { var lab = g.lab30 ? g.c : (toks(g.c).length >= 3 || got.length > 1) && !bare29(g.c) ? g.c : st;   /* دورِ ۲۹ (بانکِ R29 #148/#153): دو بندِ تاریخ‌دار در یک جمله دو کارند — هر کدام برچسبِ خودش (پیش‌تر هر دو کلِ جمله ⇒ یک رکورد) */ if (g.past29) { out.push({ what: clip(lab.replace(/[.!\s]+$/, ""), 120), date: today(), amb: true, free: true, wd: "", fq: "این روز (" + fdate(g.past29) + ") گذشته — کدام روز؟", past: g.past29, next29: g.I.date, first: !!g.first }); return; } out.push({ self29: g.self29 || undefined, what: clip(lab.replace(/[.!\s]+$/, ""), 120), date: g.I.date, amb: !!g.I.amb, wd: g.I.wd || "", opts: g.I.opts || undefined, free: g.I.free || undefined, fq: g.I.fq || undefined, dis30: g.I.dis30 || undefined, ev30: g.ev30 || undefined, first: !!g.first }); });
+      got.forEach(function (g) { var lab = g.lab30 ? g.c : (toks(g.c).length >= 3 || got.length > 1) && !bare29(g.c) ? g.c : st;   /* دورِ ۲۹ (بانکِ R29 #148/#153): دو بندِ تاریخ‌دار در یک جمله دو کارند — هر کدام برچسبِ خودش (پیش‌تر هر دو کلِ جمله ⇒ یک رکورد) */ if (g.past29) { out.push({ what: clip(lab.replace(/[.!\s]+$/, ""), 120), date: today(), amb: true, free: true, wd: "", fq: "این روز (" + fdate(g.past29) + ") گذشته — کدام روز؟", past: g.past29, next29: g.I.date, first: !!g.first }); return; } out.push({ self29: g.self29 || undefined, what: clip(lab.replace(/[.!\s]+$/, ""), 120), date: g.I.date, amb: !!g.I.amb, wd: g.I.wd || "", opts: g.I.opts || undefined, free: g.I.free || undefined, fq: g.I.fq || undefined, dis30: g.I.dis30 || undefined, ev30: g.ev30 || undefined, fell31: g.fell31 || undefined, first: !!g.first }); });
     });
     out = out.filter(function (x, i, X) { return X.findIndex(function (y) { return y.date === x.date && y.what === x.what; }) === i; });
     out.neg = neg; return out;
@@ -3535,7 +3541,8 @@
         if (!it.amb && !it.free && R.ok.indexOf(it.date) >= 0) { var l9 = bookItem26(s0, P0, it); if (l9) done.push(l9); said = true; return; }
         /* دورِ ۲۸ (C92؛ B28·D6 dB1 p10، D28-22 tD2 p7): ردیفِ «کدام روز؟» فقط با روزی جواب می‌گیرد که برای همان کار نوشت — پیامی که جز روز چیزی نمی‌گوید، یا جمله‌ای
            که همان کار را می‌گوید؛ روزِ کارِ دیگری در همان پیام («عید هم یه برنامهٔ تمرین …»، «عید که شد میریم خونهٔ مادرم») پاسخِ آن نیست */
-        if (it.free) { var cand = R.pos.filter(function (d) { return d >= it.date && (bare27 || (isNew && R.bareD.indexOf(d) >= 0) || forAct29(R.posC[d] || "", it.what) || (R.bareS && R.bareS[d] && ovD27(R.bareS[d], it.what) >= 1 && !newObj29(R.bareS[d], it.what))); });   /* دورِ ۲۹ (C145 B29·D20، C147 C29-6) */
+        /* دورِ ۳۱ (C31-26 aC3 p38، F6R31-231): «فردا بانک.» کارِ تازه‌ای را نام می‌برد — پاسخِ ردیفِ «کدام روز؟» ِ کارِ دیگری («ماهِ دیگه … چکاپ») نیست (newObj29) */
+        if (it.free) { var cand = R.pos.filter(function (d) { return d >= it.date && (bare27 || (isNew && R.bareD.indexOf(d) >= 0 && !newObj29(R.posC[d] || "", it.what)) || forAct29(R.posC[d] || "", it.what) || (R.bareS && R.bareS[d] && ovD27(R.bareS[d], it.what) >= 1 && !newObj29(R.bareS[d], it.what))); });   /* دورِ ۲۹ (C145 B29·D20، C147 C29-6) */
           /* دورِ ۲۹ (C133، A29-5): روزی که خودش برای همان کار گفت («… یعنی حدودِ ۱۵ دی؛ همون موقع کنتور رو می‌بینم») ردیفِ «کدام روز؟» را جواب می‌دهد، تازه‌ترین باشد یا نه */
           if (!isNew && cand.length === 1 && ((R.bareS && R.bareS[cand[0]] && ovD27(R.bareS[cand[0]], it.what) >= 1) || forAct29(R.posC[cand[0]] || "", it.what))) { it.date = cand[0]; it.amb = false; delete it.free; var bs29 = R.bareS && R.bareS[it.date], l09 = bookItem26(s0, P0, it); if (l09) done.push(l09 + (bs29 ? " (از حرفِ خودت: «" + clip(String(bs29).split(/[؛،]/)[0], 40) + "»)" : "")); said = true; s0._ans28 = { at: at, d: cand.slice() }; return; }
           if (isNew && cand.length === 1) { it.date = cand[0]; it.amb = false; delete it.free; var l0 = bookItem26(s0, P0, it); if (l0) done.push(l0); said = true; s0._ans28 = { at: at, d: cand.slice() }; }
@@ -4131,6 +4138,13 @@
     try { own = PR.herDates(ed27 ? ed27.text : t, s0); (own.neg || []).forEach(function (d) { (s0.dateNo = s0.dateNo || []).push(d); }); } catch (e) { console.warn(e); own = []; }
     /* دورِ ۳۱ (B31·D39، dB3 c15، F6-044 — پسرفت از دورِ ۳۰: قاعدهٔ «فردا بانک.» ِ یک‌بندی (F6-037) روی متنِ ✏️شده هم اجرا می‌شد): در نوبتِ ✏️ فقط بندی که متنش با همین ✏️
        عوض شد حرفِ تازهٔ اوست (C58/C144) — بندِ دست‌نخوردهٔ همان پیام («فردا بانک») پیش‌تر خوانده و پرسیده/ثبت/انجام شده و با «امروزِ» تازه دوباره خوانده نمی‌شود. */
+    /* دورِ ۳۱ (A31-6، C203): «X افتاد ⟨روزِ تازه⟩» برای کاری که ثبت شده ⇒ همان رکورد جابه‌جا پرسیده می‌شود («(به‌جای …)»)، نه کارِ دوم کنارِ ثبتِ کهنه */
+    if (!ed27) { try { own.forEach(function (o) { if (!o.fell31 || o.amb) return; var hit = null;
+        (s0.plans || []).forEach(function (q) { if (!hit && q && /^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) && q.when !== o.date && !q.done && (!q.state || q.state === "open") && String(q.at || "") !== at && ovD27(q.text, o.what) >= 1 && sameAct28(o.what, q.text)) hit = q; });
+        if (hit) { (hit.whenHist = hit.whenHist || []).push({ was: hit.when, at: nowISO(), why: "افتاد به روزِ دیگر (C203)", msg: at }); var was = hit.when; hit.when = "next-session"; delete hit.dateBy; hit.dateAsk = true; hit.whenPend = { date: o.date, src: "her" }; items.push({ what: o.what, date: o.date, plan: hit.id, src: "her", was: was }); o.ev30 = true; dirty = true; return; }
+        S.all("deadline", function (r) { return r && !r.done && r.date && r.date !== o.date && r.date >= today() && (r.sess === s0.id || (r.src && r.src.sess === s0.id)) && /^her/.test(String(r.by || "")) && ovD27(r.quote || r.what, o.what) >= 1 && sameAct28(o.what, r.quote || r.what); }).slice(0, 1).forEach(function (r) {
+          (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: o.date, why: "افتاد به روزِ دیگر (C203)", msg: at }); var was = r.date; r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "fell31" }; S.put(r);
+          items.push({ what: o.what, date: o.date, src: "her", was: was }); o.ev30 = true; dirty = true; }); }); } catch (e) { console.warn(e); } }
     /* دورِ ۳۱ (C213): نیتِ بی‌روزِ خودش (فقط نوبتِ عادی، نه ✏️) — ردیفِ بازِ «کدام روز؟» */
     if (!ed27) { try { var dl31 = dayless31(t, s0).filter(function (z) { return !own.some(function (o) { return norm(o.what) === norm(z.what) || ovS(String(o.what), z.what) >= 2; }); }); if (dl31.length) own = own.concat(dl31); } catch (e) { console.warn(e); } }
     if (ed27 && own.length) { var nb31 = own.neg; own = own.filter(function (o) { var w = String(o.what || ""); return nrm26(ed27.unapply(w)) !== nrm26(w) || nrm26(ed27.apply(w)) !== nrm26(w); }); own.neg = nb31; }
