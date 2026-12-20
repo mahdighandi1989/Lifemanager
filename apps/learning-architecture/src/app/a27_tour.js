@@ -4027,13 +4027,18 @@
     return null; }
   AS.retractLabel29 = LABEL29;
   /* دورِ ۲۹ (D29-26 arD2 «چراغ ۱۵ متره» ⇒ «چراغ ۱۲ متر»): وقتی پیشین و تازه فقط در عدد فرق دارند (پسوندِ «ـه/است» جزوِ داده نیست) فقط رقم‌ها عوض می‌شوند — نقلِ او بیرون از عدد بایت‌به‌بایت */
-  function numOnly29(o, n) { o = String(o); n = String(n); var D0 = /[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g, a = o.match(D0) || [], b = n.match(D0) || []; if (a.length !== 1 || b.length !== 1) return n;
+  function numOnly29(o, n) { o = String(o); n = String(n); var D0 = /[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g, a = o.match(D0) || [], b = n.match(D0) || [];
+    /* دورِ ۳۱ (propagate، C160 + C205؛ C31-21 aC3 p45 «همون ۴ میلیون و ۲۰۰ درست بود» ⇒ «داده: «همون ۴ میلیون و ۲۰۰ درست بود»»): مبلغِ مرکب یک مقدار است (همان خوانندهٔ a38 liveOccs30) —
+       وقتی هر دو سو یک مقدار دارند، همان مقدار جای عدد می‌نشیند */
+    if ((a.length !== 1 || b.length !== 1) && typeof A.liveOccs30 === "function") { try { var a31 = A.liveOccs30(o), b31 = A.liveOccs30(n); if (a31.length === 1 && b31.length === 1 && (a31[0].cmp || b31[0].cmp)) { a = [a31[0].raw]; b = [b31[0].raw]; } } catch (e31) { } }
+    if (a.length !== 1 || b.length !== 1) return n;
     var cut = function (t, d) { return t.replace(d, "#").replace(/[\s‌]*[،,:؛.]+[\s‌]*$/, "").replace(/[\s‌]*(?:ـ?ه|است|هست|اند|ان)[\s‌]*$/, "").replace(/[\s‌]+/g, " ").trim(); };
     if (cut(o, a[0]) === cut(n, b[0])) return o.replace(a[0], b[0]);
     /* دورِ ۳۰ (correction، C30-5/C142 «۱۸ تان» ⇐ «۱۶ تا میشن» ⇒ «دخترم ۱۶ تا میشن مهمون»): واژه‌های تازهٔ مقدارِ درست که فعل/رابطه‌اند («میشن»، «می‌خورن»، «تان»، «ـه») جزوِ مقدار نیستند —
        فقط رقم عوض می‌شود؛ واژهٔ معنادارِ تازه («۱۶ تا بزرگسال») همان رفتارِ پیشین */
     var W = function (t, d) { return cut(t, d).replace("#", " ").split(/[\s‌]+/).filter(Boolean); }, Wo = W(o, a[0]), extra = W(n, b[0]).filter(function (w) { return Wo.indexOf(w) < 0; });
-    return extra.length && extra.every(function (w) { return (/^(?:می|نمی)/.test(w) && !/^(?:میلی|میلیون|میلیارد|میلیار)/.test(w)) ||   /* «میلیون/میلی‌متر» بزرگی/یکاست، نه فعل (R28 story C86_neg_stillwrong) */ /^(?:تا|تان|تاست|است|هست|هستن|بود|بودن|شد|شدن|میشن|میشه|ه|ـه|ست|ان)$/.test(w); }) ? o.replace(a[0], b[0]) : n; }
+    return extra.length && extra.every(function (w) { return (/^(?:می|نمی)/.test(w) && !/^(?:میلی|میلیون|میلیارد|میلیار)/.test(w)) ||   /* «میلیون/میلی‌متر» بزرگی/یکاست، نه فعل (R28 story C86_neg_stillwrong) */ /^(?:تا|تان|تاست|است|هست|هستن|بود|بودن|شد|شدن|میشن|میشه|ه|ـه|ست|ان)$/.test(w) ||
+      /^(?:همون|همان|همین|درست|درسته|بوده)$/.test(w); }) ? o.replace(a[0], b[0]) : n; }   // دورِ ۳۱ (C160؛ D tD3 p41 «همون ۷ تا»): واژهٔ پس‌گرفتن («همون … درست بود») جزوِ مقدار نیست
   function nums19b(t) { return (faDigits(String(t || "")).replace(/٫/g, ".").match(/\d+(?:\.\d+)?/g) || []); }
   function rawNums(t) { return String(t || "").match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || []; }
   var WD19b = /(?:سه[‌\s]?شنبه|پنج[‌\s]?شنبه|یک[‌\s]?شنبه|دو[‌\s]?شنبه|چهار[‌\s]?شنبه|شنبه|جمعه|پس[‌\s]?فردا|فردا|امروز|امشب)(?:[‌\s]?ی[\s‌]+(?:بعد|دیگه|آینده))?/;
@@ -4294,8 +4299,15 @@
     var old48 = txtOf(x.old).trim(), byOld = (!!old48 && hasTok20(frag, old48) && !hasTok20(old48, fix)) || !!(cd28 && cd28.c88 === "named" && !cd28.absent28);   // دورِ ۲۸ (C88): X ِ نام‌برده‌اش در تکه پیدا شد («۴» ِ «√(۳² + ۴²)»)
     /* دورِ ۲۹ (R2 correction، C160/C142؛ بانکِ R29 #97 «نه ببخشید، همون ۴ درست بود»): پس‌گرفتنِ اصلاح — منبع پیامِ اصلاحِ پیشین است و مقدارِ «درست» همان مقدارِ نخستِ داده؛
        تکه همان مقدارِ جاری (مقدارِ اصلاح) است، نه X ِ نفی‌شدهٔ آن پیام ⇒ داده با تاریخچه برمی‌گردد (ثبتِ اصلاح‌ها back) */
-    try { if (!edit && A.liveCorrReg29) { var fxn29 = nums19b(fix), bk29 = fxn29.length === 1 ? A.liveCorrReg29(s.id).filter(function (e) { return e && !e.sup && e.cm === msgId19b(src) && Math.abs(+e.a0 - +fxn29[0]) < 1e-9; }).pop() : null;
-        if (bk29) { frag = fa(String(+bk29.b)).replace(/\./g, "٫"); frag48 = frag; byOld = false; } } } catch (e29) { }
+    try { if (!edit && A.liveCorrReg29) { var fxn29 = nums19b(fix);
+        /* دورِ ۳۱ (propagate، C160؛ A31-20 s01 p68 «پولِ رنگ هم همون ۲ میلیون و ۴۰۰ درست بود» ⇒ «مقدارِ درست با مقدارِ پیشین فرقی نداشت»): مبلغِ مرکب یک مقدار است (a38 liveOccs30) —
+           پس‌گرفتنِ اصلاحی که مبلغِ مرکب داشت همان راهِ عددِ تنها را می‌رود؛ تکه همان مقدارِ جاری با نوشتهٔ خودِ آن اصلاح («۲ میلیون و ۷۰۰») */
+        var fv31 = fxn29.length === 1 ? +fxn29[0] : null; if (fv31 == null && typeof A.liveOccs30 === "function") { try { var fo31 = A.liveOccs30(fix); if (fo31.length === 1 && fo31[0].cmp) fv31 = +fo31[0].v; } catch (e31) { } }
+        var bk29 = fv31 != null ? A.liveCorrReg29(s.id).filter(function (e) { return e && !e.sup && e.cm === msgId19b(src) && Math.abs(+e.a0 - fv31) < 1e-9; }).pop() : null;
+        if (bk29) { var bn31 = String(bk29.n || ""), fm31 = null; try { fm31 = fxn29.length !== 1 && typeof A.liveOccs30 === "function" ? A.liveOccs30(fix)[0] : null; } catch (e31) { fm31 = null; }
+          frag = fxn29.length !== 1 && bn31 && typeof A.liveOccs30 === "function" && A.liveOccs30(bn31).length === 1 && Math.abs(+A.liveOccs30(bn31)[0].v - +bk29.b) < 1e-9 ? A.liveOccs30(bn31)[0].raw
+            : fm31 && fm31.mag && typeof A.liveFmtQ30 === "function" ? A.liveFmtQ30(+bk29.b, fm31.mag, false) : fa(String(+bk29.b)).replace(/\./g, "٫");   // مقدارِ جاری به مقیاسِ خودِ او («۲ میلیون و ۷۰۰»، نه «۲٫۷»)
+          frag48 = frag; byOld = false; } } } catch (e29) { }
     if ((!byOld && hasTok20(frag48, fix)) || (typeof A.liveSameVal === "function" && A.liveSameVal(x.old ? txtOf(x.old) : frag48, fix))) return { err: "مقدارِ «درست» همان مقدارِ پیشین است — اصلاحی نیست" };   // دورِ ۲۲: «۷۴ کیلو» = «۷۴ کیلوئه» به معنا
     /* دورِ ۲۳ (Q4، D23-7 aD3 «اولش که گفتم ۶۷ ماه اشتباه بود؛ درستش ۶۱ و نیمه»): «اشتباه گفتم» (لغزشِ گفتن) با «نتیجه‌ام رد شد» فرق دارد — حدس/نتیجه‌ای که خودش
        آزمود و رد شد بازنویسی نمی‌شود؛ «رد شد» شاهدِ کارِ اوست و مقدارِ تازه نتیجهٔ تازهٔ اوست (✏️ ِ خودِ پیام جداست) */
@@ -4313,7 +4325,7 @@
     for (var j = 0; j <= M.indexOf(src); j++) if (M[j] && M[j].role === "user") n++;
     /* دورِ ۳۰ (correction — یک خواننده؛ C30-5 «۱۸ تان» ⇐ «۱۶ تا میشن»): مقدارِ درستی که همان تکه است با فعل/رابطهٔ جملهٔ اصلاح («میشن»، «می‌خورن»، «ـه») همان تکه با رقمِ تازه است —
        فعلِ جملهٔ اصلاح به متنِ صورت/رکورد نمی‌رود («دخترم ۱۶ تا میشن مهمون») */
-    try { var nf30 = numOnly29(txtOf(x.old).trim() || frag, fix); if (nf30 !== fix && (nf30.match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || []).length === 1) fix = nf30; } catch (e30) { }
+    try { var nf30 = numOnly29(txtOf(x.old).trim() || frag, fix); if (nf30 !== fix && ((nf30.match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || []).length === 1 || (typeof A.liveOccs30 === "function" && A.liveOccs30(nf30).length === 1))) fix = nf30; } catch (e30) { }   // دورِ ۳۱ (C160، C31-21): مبلغِ مرکب یک مقدار است
     /* دورِ ۳۰ (A25-21 s09 p16، C88): «درست»ِ گزارش‌شده گاهی واژهٔ پیش از «نادرست» در پیامِ او و فعلِ ربطِ جملهٔ اصلاح را هم دارد (old «۱۵ آذر»، fix «تا ۲۰ آذره» در
        «باید تا ۱۵ آذر قیمت…») و جایگزینی «باید تا تا ۲۰ آذره قیمت…» می‌ساخت. نقلِ او بیرون از تکهٔ جایگزین‌شده دست نمی‌خورد: واژه‌های آغازِ fix که همان واژه‌های پیش از old
        در پیامِ اوست، و «ـه/است/ست» ِ پایانِ fix وقتی پس از old در پیامِ او چنین فعلی نیست، کنار می‌روند. */
@@ -4784,7 +4796,13 @@
     if (!Object.keys(pids).length && !R.edit && typeof A.liveRetractSessApply === "function") { try { var ls22 = A.liveRetractSessApply(s.id, R.srcId, { frag: R.frag, fix: R.fix, old: R.old, key: R.key || "", cur: cu });
       (ls22.changed || []).forEach(function (c) { var o0 = typeof c.old === "string" ? c.old : "", n0 = typeof c["new"] === "string" ? c["new"] : ""; chS.push({ rec: String(c.label || c.rec || "رکورد"), old: clip(plainTx(o0), 160), "new": clip(plainTx(n0), 160), why: !String(c.why || "").trim() || /^اصلاح شد ⇐ «/.test(String(c.why)) ? why23 : String(c.why) }); ch.push(o0 || n0 ? chLine20(String(c.label || c.rec || "رکورد"), o0, n0) : String(c.label || "")); }); } catch (e) { console.warn(e); } }
     /* دورِ ۲۶ (Q2، C26-37 s23 p6 «یعنی ۱۰۰ دقیقه»، بانکِ R26 #52): مسئلهٔ گفت‌وگو (بی رکوردِ زنده) هم فهرستِ «عددهای حساب‌شده از …» ِ خودش را دارد — همان موتور، روی نوشته‌های همین سشن */
-    if (!Object.keys(pids).length && typeof A.liveSessStale === "function") { try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
+    /* دورِ ۳۱ (propagate، C205 + C30-9/D31-25 «chat-only records»؛ C s23 p17–p26 «مهمونا ۱۲ ⇒ ۱۵ ⇒ ۱۸ ⇒ ۱۶»، D tD1 p26 «۱۸ × ۱۶۰»): فهرستِ کهنگیِ مسئلهٔ گفت‌وگو فقط وقتی ساخته می‌شد که سشن
+       هیچ مسئلهٔ زنده‌ای نداشت — داده‌ای که فقط در گفت‌وگو ثبت شده (صورتِ گفت‌وگو، دفترِ کارِ پیشینِ گفت‌وگو، پیام‌های خودش) کنارِ یک مسئلهٔ زندهٔ دیگر نه کهنه‌ای داشت، نه ثبتِ اصلاح
+       (زنجیرهٔ اصلاحِ دوم و پس‌گرفتن از آن می‌آید). حالا وقتی هیچ مسئلهٔ زنده‌ای از همین اصلاح فهرستِ کهنه نساخت، همان تابعِ گفت‌وگو روی نوشته‌های همین سشن می‌رود (یک فهرست، نه دو). */
+    var liveSt31 = chS.some(function (c) { return /^عددهای حساب‌شده از/.test(String((c && c.rec) || "")); });
+    var ord31 = Object.keys(pids).length > 0;   // ✏️ کنارِ مسئلهٔ زنده: صفحه همان دم از متنِ کاملِ پیام برگرداند (A.retractMsg + ord27 ِ ویرایش) — همان راه
+    /* فقط اصلاحِ یک داده (fact/said) — اصلاحِ نتیجهٔ حسابِ خودش (step/ans، C8: «۱۷۰۰ ثانیه حدودِ ۲۸ دقیقه‌ست، نه ۱۷») داده نیست و در ثبتِ اصلاح‌ها نمی‌نشیند (D26-8 pwD1) */
+    if ((!ord31 || (/^(?:fact|said)$/.test(String(R.what || "")) && !liveSt31 && !R.edit)) && typeof A.liveSessStale === "function") { try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", old31: R.old || R.frag || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
       if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); } }
     /* دفترِ کارها: خودِ اصلاح یک کارِ تاریخ‌دار است (برای پرونده و کارنامه) */
     C.acts20 = (C.acts20 || []).concat([{ at: nowIso(), kind: "correction", sess: s.id, msg: R.curId, from: R.srcId, key: R.key || R.what, old: clip(R.frag, 160), "new": clip(R.fix, 160), changed: ch.length, edit: !!R.edit }]).slice(-80);
