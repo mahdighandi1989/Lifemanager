@@ -419,3 +419,43 @@
 - All six running fixers were told: commit everything (WIP too), add a «▶ RESUME» section to the report, stop their own processes, hand back. Their local branches are saved as git bundles in `docs/tours/polya-batch1/branches/round31/` (`kit/save_branches.sh`; restore: `git fetch <bundle> <branch>:<branch>`). `HEADS.txt` there lists every head.
 - **loop handed back** (05b6616e, clean). C31-12, C31-30, B27·D16, A26-39, A31-44, A31-45, C31-6, C31-35, C31-13 closed with page proof; B31·D30 half done; D27-27 returned to the coordinator as not a page defect. **NOT DONE: the C206 whole-tour diff and the whole page suite.** Its partial dumps lived only in the scratchpad, so they are lost by design. On resume, rebuild BASE from 7907a5ad and NEW from the head (its RESUME section). Note: its worktree started from 79d95131 (a supervisor commit), so that commit comes in with the merge.
 - **surface handed back** (37c67174, clean, all WIP). It merged cee3d560 + file; its setup head 7c1c69b8 = its diff BASE. In code with unit proof, no page replay yet: A31-3, C31-15, B31·D1, B30·D1, B29·D3, D26-40 (root causes in its report). Bisect: none caused by round 30. Not started: the other F13/C219/label ids and pC3. Not run: `test_tour1_r31_surface_replay.js`, the whole-tour diff, docs and suite. Its RESUME section gives the exact order. The BASE build copy in scratch is lost by design; rebuild it from 7c1c69b8.
+- **All six running fixers handed back** (each clean, each report has a «▶ RESUME» section). Heads are in `branches/round31/HEADS.txt`:
+  - propagate 6bb559d4: 6 closed, 4 partial, ≈35 open, C206 done on its own code.
+  - forecast f7d66381: 21½ of 23 closed with page proof; C206 partial, 15 runs.
+  - stage 0f3e7c2f: F20 closed, 7 of 16; 2 side effects open (A pA3 T30, D s31 T12/T14); NEW dump 32 of 112.
+  - dates 93e103c0: 14 closed at test level, 1 with page proof; B31·D39 bisected to round-30 commit d540ae09 (`pc30`); replays and corpus not run.
+  - loop 05b6616e and surface 37c67174, as above.
+  - No fixer has run the whole page suite on its final head.
+
+## ▶ RESUME CARD — round 31 (written 2026-12-20, at the owner's pause; read this first)
+**Where we are:** round 31, fixer stage. 12 fixers launched.
+- Merged and pushed to the work branch: harness, oracle, prior, arith, bind and answer. The coordinator merge `merge31` is at cee3d560 and is in the work branch.
+- file: merge resolved in `S/merge31`, but NOT committed. Its merged-head tests had passed file 16/16, answer 8/8 and bind_1 when the pause came.
+- Handed back, NOT merged: propagate, forecast, stage, dates, loop, surface. All are WIP and need finishing.
+- `main` is untouched in round 31 (still BASE31's main).
+
+**Step 0 — restore (new container):**
+1. `git fetch origin claude/life-program-flow-diagram-q37jvr` and check it out.
+2. For each `<b>.bundle` in `docs/tours/polya-batch1/branches/round31/`: `git fetch docs/tours/polya-batch1/branches/round31/<b>.bundle <b>:<b>`.
+3. `git branch merge31 cee3d560`.
+4. Recreate the venv per `S/gate_rest.sh` notes (`python -m venv`, `pip install -r requirements.txt`; `cd apps/learning-architecture && npm i` if `node_modules` is missing).
+5. The scratchpad (h31 dumps, every fixer's partial dumps, `res_*.py`) is gone by design. Everything needed is in git or rebuilt below.
+
+**Step 1 — file merge:** `git worktree add S/merge31 merge31`, then `git merge worktree-agent-af6dccd1a1b1122f8`. Resolve with the rule: keep HEAD's side and append file's entries as WL185/PR182/§12 121, citing WORKLOG (185), followed by the bundle recipe in `kit/resolve_bundle.sh` (run its steps INSIDE merge31, not via the script, which cd's to the main repo). Run build.py and the docs gate. Run tests r31 file, answer, bind 1/2/3, bind_oracle, prior, arith, r30 prior and r26_story_bank. Commit, merge into the work branch, push.
+- **Watch the supervisor commit 79d95131.** It is on main and inside forecast/stage/loop/surface/dates, and holds a WORKLOG/PROGRESS entry. When the first of those merges, keep it as one entry, numbered by arrival.
+
+**Step 2 — ONE shared BASE dump (METHOD change; don't repeat the pause cost).** Every fixer spent hours dumping its own BASE, and five of six were cut off mid-dump. On resume, the coordinator makes ONE dump of the merge31 head (after file) with `tour1_r31_fullreplay.js dump --out S/hB --jobs 3`. Each resumed fixer diffs against it, plus a NEW dump of only the runs its code can touch (`--only`).
+
+**Step 3 — resume the six** (one agent each, Opus, on its own branch via `git worktree add`):
+- The brief is «continue from your report's ▶ RESUME section; merge merge31 first; your BASE is S/hB …».
+- Their RESUME sections hold the exact next steps.
+- At most four browser jobs at once on this machine.
+- Order: propagate, dates and stage first (most open), then forecast, loop and surface.
+- Then a «file-2» continuation for file's open tail (listed above).
+
+**Step 4 — coordinator owes:**
+- C204 independent judges, once, on the fully merged head. One fresh judge per group, both need maps. Scenarios: pwA1, pC2, D s31, arD1, A s08, B s11, nB2, nB3, A s05, aA4, tD2, nB1, B tB1, C pC3, file's 24, stage's 13, dates' 10.
+- Rulings: C216 (two examples), arith 313 «≈ −0.69٪», prior pwB1 p4, C31-8/A31-35 (accept as not page defects), D26-24, loop's D27-27 (accept: not a page defect, R24/D24-1), propagate's C31-22 (refused for lack of a correction marker, not C198).
+- Cross-owner items: forecast's B31·D34 (from dates), B28·D13 (bind/propagate), `coach.confAsk31` and stage's «turn-assume» to register on `A.ARB`, U59 «open after resume» (harness host status), and answer's A31-38 date gate, which unbooked oA1 «تا پنج‌شنبه» (forecast saw it; dates' C211 owns it).
+
+**Step 5:** full gate `S/gate_rest.sh <head>` (fail=0), then main. Then RUNNER32/LAUNCH32 and round 32.
