@@ -460,3 +460,13 @@
 
 **Step 5:** full gate `kit/gate_rest.sh <head>` (edit its paths for the new scratchpad) (fail=0), then main. Then RUNNER32/LAUNCH32 and round 32.
 - **2026-12-20 (last step before the pause): file MERGED.** merge31 = 23658823 (WL185/PR182/§12 121). On the merged head all 10 tests passed: r31 file 16/16, answer 8/8, bind 1/2/3, bind_oracle 373/373, r31 prior, r31 arith, r30 prior, r26_story_bank. Merged into the work branch and pushed. **So in the resume card: Step 1 is DONE. Use `git branch merge31 23658823` (not cee3d560). Next merge numbers are WL186+/PR183+/§12 122+. Start at Step 2.**
+
+## ⚑ METHOD RESET — decided 2026-12-20 with the owner (binds the resume; read before Step 2 above)
+**Why:** PASS has been flat or falling for four rounds (17, 17, 18, 13). Root cause: the fixers made the PAGE decide meaning with word patterns and store it, against roadmap §10 item 2 («قضاوتِ معنایی با مدل، وارسی با صفحه؛ الگوی کلمه فقط پیشنهاد/پرسش، هرگز ذخیره»). Every new phrasing produced a new pattern, a new defect and a new round, at heavy token cost. It was the coordinator's lapse not to enforce §10 item 2.
+**New order (replaces Steps 2–3 above; Step 4 rulings and Step 5 gate stay):**
+1. **Audit the six unmerged branches against §10 item 2** (propagate, forecast, stage, dates, loop, surface). One code-only reviewer, no browser. Per change: KEEP (verification or ask) or QUARANTINE (page guesses meaning and stores it). Merge only what is kept.
+2. **One inventory**, done once: every place the page decides meaning by pattern and stores it, grouped by family (correction/F8, reply target, dates, filing, forecast …).
+3. **Pilot ONE family, F8 corrections.** The model reports a short structured field (old value, new value, which datum) in coach_state. The page verifies it (the datum exists, units match, arithmetic holds) and otherwise ASKS. Measure on the frozen r31 fixtures plus ORACLE_R31_F8 (cheap, no model), AND with at least one real weaker model (§11 owner clarification 2026-12-20). Go on to the next family only if the numbers improve; otherwise report to the owner before spending more.
+4. **Cost controls:** live tours only after the cheap checks are green, on a rotating subset (same strictness per scenario); ONE shared BASE dump; at most 3 fixers at once; every fixer brief carries «verify and ask, never guess meaning»; mechanical work (inventories, checks, summaries) may run on a lighter model, while judging and fixing stay on the current strong model.
+5. **Stop rule:** if strict PASS does not rise for two rounds in a row, do NOT start another round. Stop, find the cause, and tell the owner.
+6. Unchanged: zero-defect bar, two need maps, deep scenarios, independent judges, «تورِ مدل‌ها» restored as a fixed part.
