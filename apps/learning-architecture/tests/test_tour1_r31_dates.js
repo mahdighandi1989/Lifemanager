@@ -1,0 +1,92 @@
+// تورِ پولیا (دستهٔ ۱، دورِ ۳۱ — سهمِ «dates»، DECISIONS_R31 F6 + C207 چرخهٔ عمر، C211–C213، پسرفت‌های A31-32 و B31·D39) — قرمزِ اول از جمله‌های خودِ دونده‌ها.
+//  ساعتِ صفحه یخ‌زده و از «امروزِ» اجرای آزمون ساخته می‌شود (هیچ تاریخِ تقویمیِ ثابت در آزمون نیست): T0 = ساعتِ ۱۰ ِ تهرانِ امروز، و هر مورد روی هفت روزِ هفته
+//  (T0 + k) اجرا می‌شود؛ هر روزِ انتظار از تقویمِ خودِ صفحه (APP.addDays/fdate) ساخته می‌شود. چرخهٔ عمر (C207): روزهای پشتِ‌سرِ‌هم با p.clock.setSystemTime.
+//  هر مورد یک منفیِ هم‌شکل دارد (C136). ONLY=<نام‌ها> WD=<k‌ها>
+const { chromium } = require('./lla_boot.js');
+const path = require('path');
+const fs = require('fs');
+const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
+const SRC = fs.readFileSync(path.join(__dirname, 'test_tour1_r29_dates_bank.js'), 'utf8');
+const HELPERS = eval('(' + SRC.split('const HELPERS = ')[1].split('\n};\n')[0] + '\n})');
+const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.getTime(); })();   /* ۱۰:۰۰ ِ تهرانِ امروز */
+
+(async () => {
+  let b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); const errors = [], res = {};
+  let ctx = null, p = null, K = 0;
+  const open = async (ms) => { if (ctx) await ctx.close().catch(() => { }); if (!b.isConnected()) b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Tehran' }); p = await ctx.newPage();
+    p.on('pageerror', e => errors.push('pageerror: ' + e.message)); p.on('dialog', d => { d.dismiss(); }); await p.route('**/fonts.googleapis.com/**', r => r.abort());
+    await p.clock.install({ time: new Date(ms) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS); };
+  const E = (fn, arg) => p.evaluate(fn, arg);
+  const fresh = async (n) => { await open(T0 + (K + (n || 0)) * 864e5); };
+  const day = async (n) => { await p.clock.setSystemTime(new Date(T0 + (K + n) * 864e5)); };
+  const WDS = (process.env.WD ? process.env.WD.split(',').map(Number) : [0, 1, 2, 3, 4, 5, 6]);
+  const X = (name, ok, x) => { res[name] = (res[name] === undefined ? true : res[name]) && !!ok; if (!ok) errors.push(name + ' (k=' + K + ') :: ' + JSON.stringify(x).slice(0, 1600)); };
+  const run = async (name, fn) => { if (process.env.ONLY && !process.env.ONLY.split(',').some(o => name.indexOf(o) === 0)) return; for (const k of WDS) { K = k; for (let t = 0; t < 2; t++) { try { await fn(); break; } catch (e) { const m = String(e && e.message || e).split('\n')[0]; if (t === 0 && /crashed|ERR_|closed/i.test(m)) { try { await b.close(); } catch (e2) { } b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = null; continue; } errors.push(name + ' k=' + k + ' exception: ' + m); res[name] = false; break; } } } };
+  const Y = (d) => +String(d).slice(0, 4);
+
+  /* ---------- A31-32 (A s07 p11، F6-115، پسرفت؛ C93/C116/C147): «اندازه‌گیریِ بعدی ⟨روز و ماهِ گذشته⟩ه.» و مدل plan.when = همان روزِ گذشته ⇒ «این روز … گذشته — کدام روز؟»؛ هرگز سالِ بعد ---------- */
+  await run('A31-32 s07', async () => { await fresh(0);
+    const r = await E(async () => { const o = { past: __D(-33) }; o.dm = __dm(o.past); const t = '۱۶ − ۱۵ = ۱. اندازه‌گیریِ بعدی ' + o.dm + 'ه.';
+      const n0 = __sys().length; await __say(t, 'درست است. اندازه‌گیریِ بعدی را برای چه روزی می‌گذاری؟', [__cs({ said: ['d', 'plan'], plan: { text: 'اندازه‌گیریِ بعدی ' + o.dm + 'ه', when: o.past } })]);
+      o.l = __sys().slice(n0); o.pend = __pend(); o.pl = __pl(); o.y = +APP.today().slice(0, 4); return o; });
+    X('A31-32: پرسشِ «… گذشته — کدام روز؟» (C93)', r.pend.some(x => x.free && x.past === r.past) && r.l.some(x => /گذشته — کدام روز؟/.test(x)), r);
+    X('A31-32: هیچ پرسش/برنامه‌ای با سالِ بعد', !r.pend.some(x => !x.free && x.date > r.past && Y(x.date) > r.y && x.date.slice(5) === r.past.slice(5)) && !r.pl.some(q => /^\d{4}/.test(q.when) && q.when.slice(5) === r.past.slice(5)), r); });
+  /* منفیِ A31-32 (C136؛ بانکِ R26 U50 «اولیش ۱ اردیبهشت»): مدل همان روز را با سالِ بعد گزارش کرد و رخدادِ آینده نزدیک‌تر نیست ⇒ همان یک پرسشِ «… سالِ بعد — درست است؟» می‌ماند */
+  await run('A31-32 neg U50', async () => { await fresh(0);
+    const r = await E(async () => { const o = { past: __D(-170) }; o.dm = __dm(o.past); const I = APP.PR.whenInfo(o.dm); o.next = I && I.date; const t = 'کلاسِ پیشرفته دو دوره داره، اولیش ' + o.dm + '.';
+      await __say(t, 'خب.', [__cs({ said: ['plan'], plan: { text: 'اولیش ' + o.dm, when: o.next } })]); o.pend = __pend(); return o; });
+    X('A31-32 neg: یک پرسش با روزِ سالِ بعد (از گزارشِ مدل)، بی پرسشِ «گذشته»', r.pend.filter(x => x.date === r.next && !x.free).length === 1 && !r.pend.some(x => x.free && x.past), r); });
+
+  /* ---------- B31·D39 (B dB3 c15، F6-044، پسرفت از d540ae09): ✏️ ِ «پس‌فردا ⇐ ⟨روزِ هفته⟩» فقط بیمه را می‌پرسد؛ «فردا بانک» ِ دست‌نخورده (انجام‌شده) دوباره پرسیده نمی‌شود ---------- */
+  await run('B31·D39 dB3', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d1: __D(1), d2: __D(2), d4: __D(4) }; const W4 = __wn(o.d4);
+      const t = 'سلام. آزمونِ ارتقای شغلیم نزدیکه و بخشِ اکسلش برام سخته. اینم بگم: فردا بانک. پس‌فردا هم باید به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه.';
+      await __say(t); o.p0 = __pend(); await __say('آره، فردا و پس‌فردا.'); o.dl0 = __dlAll(); o.pl0 = __pl(); return o; });
+    await day(1); await E(async () => { await __say('بانک هم امروز رفتم.'); });
+    await day(2);
+    const r2 = await E(async (o) => { const W4 = __wn(o.d4); const m = __um(0); const nt = m.text.replace('پس‌فردا هم باید', W4 + ' هم باید'); const n0 = __sys().length;
+      o.ok = await __edit(m, nt); o.l = __sys().slice(n0); o.pend = __pend(); o.bankDone = __done(/بانک/); return o; }, r);
+    X('B31·D39: ✏️ بانک را دوباره نپرسید', !r2.pend.some(x => /بانک/.test(x.what)) && !r2.l.some(x => /«فردا بانک»/.test(x)), r2);
+    X('B31·D39 neg (F6-044): بیمه با روزِ تازه پرسیده شد', r2.pend.some(x => /بیمه/.test(x.what) && x.date === r2.d4) || r2.l.some(x => /بیمه/.test(x) && /به‌جای/.test(x)), r2); });
+
+  /* ---------- B30·D20 (B dB3 c15/c29، T38): «جلسه … افتاد سه‌شنبه‌ی هفته‌ی بعد، ⟨تاریخِ ناجور⟩» ⇒ «کدام یکی؟» با هر دو؛ هم‌خوان ⇒ همان یک روز ---------- */
+  await run('B30·D20', async () => { await fresh(0);
+    const r = await E(async () => { const o = {}; o.tu = APP.PR.whenInfo('سه‌شنبه‌ی هفته‌ی بعد').date; o.th = APP.addDays(o.tu, 2);
+      const n0 = __sys().length; await __say('جلسه‌ی رفعِ اشکالِ اکسل با همکارم افتاد سه‌شنبه‌ی هفته‌ی بعد، ' + __dm(o.th) + '.'); o.l = __sys().slice(n0); o.pend = __pend();
+      await __say('سه‌شنبه، ' + __dm(o.tu) + '.'); o.pend2 = __pend(); o.when = __when(/جلسه/); return o; });
+    X('B30·D20: یک «کدام یکی؟» با هر دو روز', r.pend.length === 1 && r.pend[0].amb && r.l.some(x => /کدام یکی؟/.test(x)), r);
+    X('B30·D20: پاسخِ «سه‌شنبه، …» همان سه‌شنبه را می‌گذارد', (r.when === r.tu || (r.pend2[0] && r.pend2[0].date === r.tu && !r.pend2[0].amb)) && !r.pend2.some(x => x.amb), r); });
+  await run('B30·D20 neg', async () => { await fresh(0);
+    const r = await E(async () => { const o = {}; o.tu = APP.PR.whenInfo('سه‌شنبه‌ی هفته‌ی بعد').date;
+      await __say('جلسه‌ی مرور با همکارم افتاد سه‌شنبه‌ی هفته‌ی بعد، ' + __dm(o.tu) + '.'); o.pend = __pend(); return o; });
+    X('B30·D20 neg: روزِ هم‌خوان ⇒ یک پرسشِ همان روز (بی «کدام یکی؟»)', r.pend.length === 1 && !r.pend[0].amb && r.pend[0].date === r.tu, r); });
+
+  /* ---------- C211 / C207 چرخهٔ عمر (D31-22 s32/s35/tD2/tD4، C31-48 s22، A oA1): پرسشِ بی‌جواب پس از روزش گم نمی‌شود و «قولِ بی‌تاریخ» نمی‌شود ---------- */
+  await run('C211 lifecycle', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d2: __D(2), d1: __D(1) }; const W2 = __wn(o.d2);
+      await __say('امروز خسته‌ام. فردا بانک.'); await __say('آره.'); o.bank0 = __when(/بانک/);
+      const t = 'تا ' + W2 + ' باید گزارش رو برای مدیرعامل بفرستم.'; await __say(t, 'خب.', __plan('تا ' + W2 + ' باید گزارش رو برای مدیرعامل بفرستم'));
+      o.p0 = __pend(); o.rows0 = __rows(); return o; });
+    await day(1); const r1 = await E(async () => { await __say('امروز فقط داده‌ها رو مرتب کردم.'); return { pend: __pend(), rows: __rows(), bank: __when(/بانک/) }; });
+    await day(3); const r3 = await E(async () => ({ rows: __rows() }));
+    const r3b = await E(async () => { await __say('سلام، برگشتم سرِ گزارش.'); return { pend: __pend(), rows: __rows(), pl: __pl() }; });
+    await day(5); const r5 = await E(async () => ({ rows: __rows(), pend: __pend() }));
+    const r6 = await E(async () => { await __say('گزارش رو فرستادم.'); return { pend: __pend(), rows: __rows(), pl: __pl() }; });
+    const gone = (rows) => rows.filter(x => /گزارش/.test(x) && /روزش \(.*\) گذشت — انجام شد؟ یا روزِ تازه؟/.test(x));
+    X('C211 روزِ ۰: پرسیده (روزِ +۲)', r.p0.some(x => /گزارش/.test(x.what) && x.date === r.d2), r);
+    X('C211 روزِ ۱: پرسش هنوز باز، بانک دست‌نخورده', r1.pend.some(x => /گزارش/.test(x.what) && x.date === r.d2) && r1.bank === r.bank0, r1);
+    X('C211 روزِ ۳ (پیش از پیام): یک ردیفِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟»؛ نه «قولِ بی‌تاریخ»', gone(r3.rows).length === 1 && !r3.rows.some(x => /گزارش/.test(x) && /قولِ بی‌تاریخ/.test(x)), r3);
+    X('C211 روزِ ۳ (پس از پیام): همان یک ردیف، کار باز، بی ثبتِ بی‌صدا', gone(r3b.rows).length === 1 && !r3b.rows.some(x => /گزارش/.test(x) && /قولِ بی‌تاریخ/.test(x)) && !r3b.pl.some(q => /گزارش/.test(q.text) && /^\d{4}/.test(q.when)), r3b);
+    X('C211 روزِ ۵: ردیف گم نشد', gone(r5.rows).length === 1, r5);
+    X('C211 «فرستادم» ⇒ ردیف بسته', !gone(r6.rows).length && !r6.pend.some(x => /گزارش/.test(x.what)), r6); });
+  /* منفیِ C211: پرسشی که خودش پس گرفت («نه، نمی‌فرستم») ناپدید می‌شود و پس از روزش برنمی‌گردد */
+  await run('C211 neg withdrawn', async () => { await fresh(0);
+    await E(async () => { const W2 = __wn(__D(2)); await __say('تا ' + W2 + ' باید گزارش رو برای مدیرعامل بفرستم.', 'خب.', __plan('تا ' + W2 + ' باید گزارش رو برای مدیرعامل بفرستم')); await __say('تاریخ نه.'); });
+    await day(4); const r = await E(async () => ({ rows: __rows(), pend: __pend() }));
+    X('C211 neg: پس‌گرفته ⇒ هیچ ردیفی', !r.rows.some(x => /گزارش/.test(x) && /گذشت/.test(x)) && !r.pend.some(x => /گزارش/.test(x.what)), r); });
+
+  try { await b.close(); } catch (e) { }
+  const ks = Object.keys(res); console.log(JSON.stringify({ cases: ks.length, ok: ks.filter(k => res[k]).length, red: ks.filter(k => !res[k]) }));
+  if (errors.length) { console.log('ERRORS (' + errors.length + '):\n' + errors.join('\n')); process.exit(1); }
+  console.log('NO ERRORS — test_tour1_r31_dates');
+})();
