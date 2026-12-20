@@ -180,7 +180,7 @@ const BANK = JSON.parse(fs.readFileSync(process.env.LLA_VARIANTS || path.join(__
     await wipe(); await fresh();
     await turn('۹۰ ÷ ۷ = ۱۳', 'گرد کردی؟', [csn({})]);
     u = await turn('نه، گرد نکردم، فکر کردم دقیقاً ۱۳ ـه', 'باشه.', [csn({})]); B = blockOf(u.user, '# جوابِ او به «؟» ِ صفحه');
-    info.bank[61] = /✗ به گفتهٔ خودش گرد نکرده بود/.test(B) && !/۱۲٫۸/.test(B); chk(info.bank[61], 'bank#62: «نه» leaves ✗, no exact value told :: ' + B);
+    /* دورِ ۳۱ (C208 (f)): «نه، گرد نکردم» به‌تنهایی ✗ نمی‌سازد — «؟» می‌ماند (پیش‌تر: ✗) */ info.bank[61] = /؟ به گفتهٔ خودش گرد نکرده بود/.test(B) && /به‌تنهایی ✗ نمی‌سازد/.test(B) && !/۱۲٫۸/.test(B); chk(info.bank[61], 'bank#62 → C208f: «نه» leaves «؟», no exact value told :: ' + B);
     // C40 + جواب: «آره ضرب کردم» ⇒ ✓ با خوانشِ ضرب
     await wipe(); await fresh();
     u = await turn('۵×۵=۲۵، با ۴ و ۶ میشه ۲۴', 'ضرب کردی؟', [csn({})]); B = blockOf(u.user);

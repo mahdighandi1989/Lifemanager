@@ -172,8 +172,13 @@
   function wrapArith() {
     if (!ST || !ST.arithAnswer || ST.arithAnswer._arb31) return; var raw = ST.arithAnswer;
     ST.arithAnswer = function (s, msg) {
-      try { var mt = String(msg || ""); if (s && mt.trim() && !/^\s*\[/.test(mt) && ARB.known(s, mt, "round") && !ARB.answers(s, mt, "round")) return null; } catch (e) { }
-      return raw.apply(this, arguments); };
+      var mine = false;
+      try { var mt = String(msg || ""); if (s && mt.trim() && !/^\s*\[/.test(mt) && ARB.known(s, mt, "round")) { if (!ARB.answers(s, mt, "round")) return null; mine = true; } } catch (e) { }
+      /* C208 (f): پاسخی که داور به پرسشِ گرد کردن داد به‌تنهایی سطرِ سنجیدنیِ صفحه را ✗ نمی‌کند — «گرد نکردم» ادعای اوست؛ سطر «؟» با مقدارِ دقیق می‌ماند
+         (قلابِ arith: ST.arithAskApply(…, {noX: true})؛ یادداشتِ تحویلِ arith ِ دورِ ۳۱) */
+      var ap = ST.arithAskApply; if (!mine || typeof ap !== "function") return raw.apply(this, arguments);
+      ST.arithAskApply = function (s1, a1, ans1, m1, o1) { return ap.call(this, s1, a1, ans1, m1, Object.assign({}, o1 || {}, { noX: true })); };
+      try { return raw.apply(this, arguments); } finally { ST.arithAskApply = ap; } };
     ST.arithAnswer._arb31 = true; ST.arithAnswerRaw31 = raw;
   }
   wrapArith();
