@@ -2470,6 +2470,10 @@
   /* دورِ ۲۸ (forecast R4): o28 = { p, raw, notP, upd, vague } از read28 — اطمینانِ همین بند (نه نخستین درصدِ پیام)، و «همان پیامد با عددِ تازه» با same28 */
   PR.bookPred = function (s0, text, at, key, by, o28) {
     if (!s0 || !text) return null; var C = s0.coach = s0.coach || {}, PD = C.preds = C.preds || [];
+    /* دورِ ۳۱ (forecast، B31·D33 oB1 p42 «چرا جمله‌های پیش‌بینیم تو پرونده «داده» نوشته میشن و 🎯 ندارن؟» 🎯 شد — از نقلِ مدل): پرسش پیش‌بینی نیست — نه خودِ متن و نه جمله‌ای
+       از پیامِ او که متن را دارد وقتی با «؟» تمام می‌شود (راه‌های خودِ صفحه پرسش را پیش‌تر کنار می‌گذارند؛ این دروازهٔ مشترکِ همه است) */
+    try { var qt31 = String(text).trim(); if (/[؟?]\s*[»"]?\s*$/.test(qt31)) return null; var hm31 = at ? userMsgs(s0).filter(function (m) { return String(m.at || "") === String(at); })[0] : null;
+      if (hm31 && norm(qt31).length >= 4 && sents28(hm31.text).some(function (z) { return /[؟?]\s*[»"]?\s*$/.test(z) && norm(z).indexOf(norm(qt31)) >= 0; })) return null; } catch (e) { }
     /* کلیدِ «…#n» = یکی از چند پیش‌بینیِ یک پیام (بانکِ R25 #230): با زمانِ پیام یکی نمی‌شود */
     var multi = /#\d+$/.test(String(key || ""));
     var ex = PD.filter(function (x) { return (key && x.key === key) || (!multi && at && x.at === at && !/#\d+$/.test(String(x.key || ""))) || norm(x.text) === norm(text); })[0];
@@ -2540,6 +2544,22 @@
     return out.filter(function (x) { return !past27(x); });
   }
   PR.multi27 = multi27;
+  /* دورِ ۳۱ (forecast، C31-39 pwC2 p37 «جمعه ۶۰ درصد امتحانِ آمارم رو قبول میشم و ۴۰ درصد که نمره‌م بالای ۱۸ بشه»؛ tD4 p38 «۷۰ درصد جمعه بارون میاد و ۳۰ درصد برف»): «N درصد» ِ بی
+     «مطمئنم» درست کنارِ روزِ پیامدی در آینده (روزِ هفته، فردا/پس‌فردا، امشب، هفته/ماهِ بعد، آخرِ …) اطمینانِ همان پیامد است (شکلِ C132) — برای خواندن همان «N درصد مطمئنم» می‌شود
+     و همهٔ راهِ خواننده (دو درصد، بندِ دوم، موعد با تأیید) همان است. بی روز («۳۰ درصد حقوقم رو پس‌انداز می‌کنم»)، با اضافه («۷۰ درصدِ کارتن‌ها») یا واژهٔ کمیت/تغییر
+     («فردا ۲۰ درصد تخفیف میدن») مقدار است و دست نمی‌خورد. «و N درصد ⟨یک نام⟩» ِ بی‌فعل پس از آن («… و ۳۰ درصد برف») همان پیامد با آن نام است («جمعه برف میاد»). */
+  var TW31 = "(?:شنبه|یکشنبه|یک\\s*شنبه|دوشنبه|سه[‌\\s]?شنبه|چهارشنبه|پنج[‌\\s]?شنبه|جمعه|فردا|پس[‌\\s]?فردا|امشب|(?:هفته|ماه|سال)[ٔی‌]?\\s*(?:ی\\s*)?(?:بعد|آینده|دیگه)|آخرِ?\\s*(?:هفته|ماه|سال|آذر|دی|بهمن|اسفند|فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان))";
+  var QW31 = /^\s*(?:هم\s*)?(?:بیشتر|کمتر|زیاد|کم|گرون|گرونتر|ارزون|ارزونتر|رشد|افزایش|کاهش|تخفیف|سود|ضرر|مالیات|پرت|اصطکاک|راندمان|بازده|از|اضافه|بالا|پایین)(?![آ-ی])/;
+  function dayConf31(t) { return sents28(t).map(function (s) { var w = wpct(s); if (confAll28(w).length || CONFX26.test(w) || /[؟?]\s*$/.test(s)) return s;
+      var re = new RegExp("(^|\\s)(?:(" + TW31 + "[ِی]?\\s+)(\\d{1,3}\\s*(?:٪|%|درصد))(?!ِ)(?=\\s)|(\\d{1,3}\\s*(?:٪|%|درصد))(?!ِ)(?=\\s+" + TW31 + "(?![آ-ی])))"), m = re.exec(w); if (!m) return s;
+      var pc = m[3] || m[4], j = m.index + m[0].length, rest = w.slice(j).split(/[.!؛]/)[0], first = rest.split(/\s+و\s+\d{1,3}\s*(?:٪|%|درصد)/)[0];
+      if (+/\d{1,3}/.exec(pc)[0] > 100 || QW31.test(rest) || !FUT28.test(first) || past27(s)) return s;
+      var out = w.slice(0, j) + " مطمئنم" + w.slice(j);
+      /* «… و ۳۰ درصد برف» ⇒ «… و ۳۰ درصد که جمعه برف میاد» (فعل و روزِ بندِ نخست، نامِ تازه به‌جای نهادِ پیش از فعل) */
+      var el = /\s+و\s+(\d{1,3})\s*(?:٪|%|درصد)\s+([آ-ی‌]{2,20})\s*([.!]?)\s*$/.exec(out), fm = /^(.*?)([آ-ی‌]{2,20})\s+((?:ن?می[‌\s]?[آ-ی]{2,}|ن?میشه|ن?میاد|ن?میده|بشه|بیاد|باشه))\s*$/.exec(first.trim());
+      if (el && fm && !FUT28.test(" " + el[2] + " ")) out = out.slice(0, el.index) + " و " + el[1] + " درصد که " + fm[1] + el[2] + " " + fm[3] + (el[3] || "");
+      return out; }).join(" "); }
+  PR.dayConf31 = dayConf31;
   PR.predExplicit = function (s0) {
     var U = userMsgs(s0), m = U[U.length - 1]; if (!m) return null; var t = String(m.text || ""), at = String(m.at || "");
     /* دورِ ۲۷ (C75): اطمینانی که از کسِ دیگری نقل کرد («مربی گفت ۷۰ درصد») پیش‌بینیِ او نیست — تکهٔ «کارِ دیگری» (a45 ST.otherWork27) خوانده نمی‌شود */
@@ -2554,6 +2574,7 @@
     var CA31 = (s0.coach || {}).confAsk31; if (CA31) { delete s0.coach.confAsk31; var pv31 = U[U.length - 2];
       if (pv31 && String(pv31.at || "") === CA31.at && !/[؟?]\s*$/.test(t.trim()) && !confAll28(wpct(t)).length && !CONFX26.test(wpct(t)) && !past27(t)) { var oc31 = clean28(sents28(t)[0] || t).replace(/[.!\s]+$/, "");
         if (cnt28(oc31) >= 2 && (FUT28.test(dg(oc31)) || /\d/.test(dg(oc31)))) { var bk31 = PR.bookPred(s0, oc31, at, "", "page", { p: CA31.p, raw: oc31 }); if (bk31) { sysLine25(s0, "🎯 «" + clip(bk31.text, 60) + "» — اطمینان: " + fa(CA31.p) + "٪ (همان «" + fa(CA31.p) + " درصد» ِ پیامِ پیشینت)."); return bk31; } } } }
+    t = dayConf31(t);
     var r28 = apply28(s0, read28(t, /پیش[‌\s]?بینی/.test(t)), at, U); if (r28 !== undefined) return r28;
     var M27 = multi27(t); if (M27.length >= 2) { var last27 = null; M27.forEach(function (x, i) { last27 = PR.bookPred(s0, x, at, at + "#" + (i + 1), "page") || last27; }); return last27; }
     /* چند پیش‌بینی در یک پیام («دو تا پیش‌بینی دارم: … (۶۰٪)، و … (۳۰٪)») ⇒ هر کدام رکوردِ خودش (قاعدهٔ «یک 🎯» برای هر پیش‌بینی است) */

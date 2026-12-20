@@ -123,6 +123,17 @@ const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate
   K.A31_29 = async () => { const A = await run(['۷۰ درصد مطمئنم مدیرم درخواستم رو تأیید می‌کنه.', '۴۰ درصد مطمئنم رضا تا آخرِ هفته جواب میده.', 'مدیرم امروز درخواستم رو تأیید کرد!', 'اون یکی پیش‌بینیم درست درنیومد.']);
     const r = A[3].fc.filter(f => /رضا/.test(f.q))[0]; return [r && r.out === 'نشد' && newSys(A, 3).some(x => /^🎯 «رضا/.test(x) && /⇐ نشد/.test(x)), J([A[3].fc, newSys(A, 3)])]; };
 
+  /* ---------- C31-39 (pwC2 p37 ⇒ p38) + tD4 p38: «جمعه N درصد …» اطمینانِ پیامدِ همان روز (C132: موعد با یک تأیید)؛ «الان ۸۰ درصد … قبول میشم» به‌روزرسانیِ همان 🎯 (A31-7)؛
+     «و ۳۰ درصد برف» ⇒ «جمعه برف میاد»؛ بدل‌ها: بی روز، «درصدِ»، «تخفیف» مقدارند ---------- */
+  K.C31_39 = async () => { const bad = [];
+    let A = await run(['جمعه ۶۰ درصد امتحانِ آمارم رو قبول میشم و ۴۰ درصد که نمره‌م بالای ۱۸ بشه.', 'الان ۸۰ درصد مطمئنم که امتحان رو قبول میشم.']);
+    const q = (i) => A[i].fc.filter(f => /قبول میشم/.test(f.q));
+    if (!(A[0].fc.length === 2 && q(0).length === 1 && q(0)[0].p === 60 && A[0].fc.some(f => /نمره‌م بالای ۱۸/.test(f.q) && f.p === 40) && newSys(A, 0).some(x => /^🎯 موعدِ این پیش‌بینی «جمعه امتحانِ آمارم/.test(x) && /جمعه/.test(x)))) bad.push('p37 ' + J([A[0].fc, newSys(A, 0)]));
+    if (!(A[1].fc.length === 2 && q(1).length === 1 && q(1)[0].p === 80)) bad.push('p38 update ' + J(A[1].fc));
+    A = await run(['۷۰ درصد جمعه بارون میاد و ۳۰ درصد برف.']); if (!(A[0].fc.length === 2 && A[0].fc.some(f => nz(f.q) === 'جمعه بارون میاد' && f.p === 70) && A[0].fc.some(f => nz(f.q) === 'جمعه برف میاد' && f.p === 30))) bad.push('tD4 p38 ' + J(A[0].fc));
+    for (const l of ['۳۰ درصد حقوقم رو پس‌انداز می‌کنم.', 'فردا ۲۰ درصد تخفیف میدن.', 'جمعه ۷۰ درصدِ کارتن‌ها رو می‌بریم.']) { A = await run([l]); if (A[0].fc.length) bad.push('look-alike ' + l + ' ' + J(A[0].fc)); }
+    return [!bad.length, bad.join(' | ')]; };
+
   for (const k of Object.keys(K)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(k)) continue; info.n++;
     try { const r = await K[k](); if (r[0]) info.ok++; else errors.push(k + ' ⇒ ' + String(r[1]).slice(0, 1200)); } catch (e) { errors.push(k + ' exception: ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ')); } }
   console.log(JSON.stringify(info));
