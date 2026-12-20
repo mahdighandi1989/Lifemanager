@@ -54,8 +54,11 @@ async function run(ctx) {
   const RECHK = async () => { const pid = await scen({ prior: ['حوضِ مستطیلی ۴ در ۶ متره؛ مساحتش چقدره؟', RES('۴ × ۶ = ۲۴ مترمربع')], live: { stmt: 'حوضِ مستطیلی ۴ در ۶ متره؛ مساحتش چقدره؟', u: { one: 'مساحتِ حوض', dl: [{ id: 'd1', t: 'حوض ۴ در ۶ متر' }] }, solved: '۲۴ مترمربع' } });
     await turn('عرضِ حوض ۴ نیست، ۵ متره', 'فرستادم.', RT({ msg: 'حوضِ مستطیلی ۴ در ۶ متره', key: 'datum:عرض', what: 'fact', fix: '۵ متر', old: '۴', rests: ['solved'] })); return pid; };
   const QRE = /با مقدارِ اصلاح‌شده \(«[^»]*»\) نتیجه را دوباره وارسی کند/;
+  /* دورِ ۳۱ (C202 ِ RUNNER31 + C222 ِ DECISIONS_R31 جای C26-36 را در این بند می‌گیرند): پرسشِ بازوارسی باز می‌ماند ولی «پارک» می‌شود — نوبتِ نخست پرسشِ نوبت،
+     نوبتِ دوم یک بار سطرِ «باز»، بعد نه این و نه آن (تکرارِ هر نوبت S3 است؛ گم شدنش S2) — پیش‌تر: هر سه نوبت پرسشِ نوبت */
+  const QPARK = /پارک‌شده، C202/;
   C[55] = async () => { await RECHK(); const t1 = await turn('راستی فردا مهمون دارم.', 'خوش بگذره.'), t2 = await turn('هوا هم سرد شده.', 'بله.'), t3 = await turn('یه چای هم دم کردم.', 'نوشِ جان.');
-    return { ok: QRE.test(t1.user) && QRE.test(t2.user) && QRE.test(t3.user), got: { t1: QRE.test(t1.user), t2: QRE.test(t2.user), t3: QRE.test(t3.user) } }; };
+    return { ok: QRE.test(t1.user) && !QRE.test(t2.user) && QPARK.test(t2.user) && !QRE.test(t3.user) && !QPARK.test(t3.user), got: { t1: QRE.test(t1.user), t2: [QRE.test(t2.user), QPARK.test(t2.user)], t3: [QRE.test(t3.user), QPARK.test(t3.user)] } }; };
   C[72] = async () => { await RECHK(); const t1 = await turn('راستی فردا مهمون دارم.', 'خوش بگذره.'), t2 = await turn('آره دوباره بسنج', 'می‌سنجیم.'), t3 = await turn('خب.', 'خب.'), t4 = await turn('دیگه چی؟', 'هیچ.');
     return { ok: QRE.test(t1.user) && !QRE.test(t3.user) && !QRE.test(t4.user), got: { t1: QRE.test(t1.user), t2: QRE.test(t2.user), t3: QRE.test(t3.user), t4: QRE.test(t4.user) } }; };
   C[56] = async () => { const M = 'جدولِ ۱۲×۱۲ داریم؛ می‌خوام با کاشیِ ۱×۲ بپوشونمش.'; const pid = await scen({ prior: [M], live: { title: 'کاشی‌کاریِ جدولِ ۱۲×۱۲', stmt: M, u: { one: 'جدولِ ۱۲×۱۲ را می‌شود با کاشیِ ۱×۲ پوشاند؟', dl: [{ id: 'd1', t: 'جدولِ ۱۲×۱۲ (۱۴۴ خانه)' }] }, steps: ['جدول ۱۴۴ خانه دارد', 'نصفش ۷۲ تا کاشی می‌شود'] } });
