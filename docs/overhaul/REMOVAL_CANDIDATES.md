@@ -591,3 +591,14 @@ Context (audit §4): on merge31 the 🎯 ledger is booked and settled almost ent
 | `Q31.F17` | `verdict28` `cop31` | «X باز بود / آماده نبود» does not produce a stored verdict by pattern | tD4 p44 |
 | `Q31.F18` | `apply28` `L0`/`Lx` «هر دو رو N٪» | her sentence is not split into several 🎯 | B31·D32 |
 Status: code kept, flags false. Delete only with the owner's approval.
+
+### Dates quarantines — `APP.Q31.D*` (apps/learning-architecture/src/app/a41_practice.js)
+Context (audit §5): a date is booked only on her confirmation or a verified model `plan.when`; work that only shapes an ASK row is kept, work that removes/moves a booked date, closes a plan or files an event before she answers is off.
+| Flag | Function | What is off (what stays) | Reopens |
+|---|---|---|---|
+| `Q31.D6` | `verbs28` `re31` | «باید/قراره … بفرستم» no longer yields a past form, so her «فرستادم» does not close that plan by pattern (`coach_state.plan_done` is the model path) | D31-22 («فرستادم» half) |
+| `Q31.D7` | `putOff31` / `LATER31` (called from `PR.datePend`) | the booked day is NOT removed and the deadline NOT closed before she answers (the «کدام روز؟» ask row stays; `q.dateAsk` still set) | C212, F6-031 (removal half) |
+| `Q31.D9` | `dayless31` (call in `PR.datePend`) | no «کدام روز؟» row / open call from a pattern reading of her dayless intention; the ruled form (ask only for a model-reported `plan {when:"next-session"}`) is open work | C213, F6-063, F6-042 |
+| `Q31.D11b` | `pastLog30` items from `relPast31` | a relative-past act («ماهِ پیش رفتم بانک») is not filed as an EVLOG «کارِ گذشته» event (D11 a — it no longer closes a future plan — stays) | C182, A31-5, C31-27, D31-35 (label half) |
+| `Q31.D12` | `PR.datePend` `fell31` move block | «X افتاد ⟨روزِ آینده⟩» does not move/close the booked plan or deadline before she confirms (the «(به‌جای …)» ask and `whenPend` stay) | A31-6, C203 (move half) |
+Status: code kept, flags false. Delete only with the owner's approval.

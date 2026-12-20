@@ -3844,7 +3844,7 @@
     /* دورِ ۳۱ (C211، D31-22 s32 «تا پنجشنبه باید بفرستم» ⇐ «فرستادم»): فعلِ التزامیِ پس از «باید/قراره/می‌خوام» («بفرستم»، «برم»، «بزنم») هم فعلِ همان کار است —
        پیش‌تر فقط «می…م» خوانده می‌شد و گزارشِ انجامِ کارِ «باید …» هرگز به آن نمی‌رسید */
     var re31 = /(?:^| )(?:باید|قراره|قرار است|میخوام|می خوام|می خواهم|بتونم|میتونم|می تونم)(?: [آ-ی]+){0,8}? ب([آ-ی]+?)(?:م|یم)(?![آ-ی])/g;
-    while ((m = re31.exec(x))) { var st31 = m[1], P31 = STEM28[st31]; if (!P31) continue; var i31 = m.index + m[0].lastIndexOf(" ب" + st31), pre31 = x.slice(0, i31).trim().split(" ").pop() || "";
+    while (Q31.D6 && (m = re31.exec(x))) { var st31 = m[1], P31 = STEM28[st31]; if (!P31) continue; var i31 = m.index + m[0].lastIndexOf(" ب" + st31), pre31 = x.slice(0, i31).trim().split(" ").pop() || "";
       if (out.some(function (o) { return o.past === P31; })) continue; out.push({ past: P31, pre: LIGHT28.test(st31) && pre31 && !/^(?:رو|را|هم|تا|که|و|به|با|از|باید|قراره|میخوام)$/.test(pre31) ? pre31 : "" }); }
     return out;
   }
@@ -3938,7 +3938,7 @@
   function notThis30(c, t, PA) { if (!PA.length) return false; var cd = candDay30(c); if (!cd) return false;
     var hits = sentsOf25(String(t || "")).filter(function (st) { return did28(st, c.what); }); if (!hits.length) return false;
     return hits.every(function (st) { var p = PA.filter(function (z) { return z.c === String(st).trim(); })[0]; return p && p.day < cd; }); }
-  function pastLog30(s0, t, at, m) { var PA = pastActs30(t, today()); PA.forEach(function (z, i) {
+  function pastLog30(s0, t, at, m) { var PA = pastActs30(t, today()); PA.forEach(function (z, i) { if (z.lab && !Q31.D11b) return;   /* Q31.D11b (قرنطینه): کارِ گذشتهٔ نسبی (relPast31) در پرونده ثبت نمی‌شود */
       try { if (A.EVLOG && A.EVLOG.add) A.EVLOG.add({ sess: s0.id, id: "past30_" + String(at).replace(/\D/g, "") + "_" + i, k: "pastact", at: at, title: "کارِ گذشته — " + (z.lab || fdate(z.day)), lines: ["«" + clip(z.c, 200) + "»"], out: "به گفتهٔ خودت؛ برنامه‌ای از آن ساخته یا پرسیده نشد", src: m ? { sess: s0.id, mid: AS.msgId ? AS.msgId(m) : "", text: m.text, at: at, title: s0.title || "" } : null, by: "her" }); } catch (e) { console.warn(e); }
       sysLine25(s0, "📜 کارِ گذشته — " + (z.lab || fdate(z.day)) + ": «" + clip(z.c, 80) + "» در پرونده آمد؛ چیزی پرسیده نمی‌شود."); });
     return PA; }
@@ -4092,12 +4092,13 @@
       if (/(?:^| )(?:بهت|بهتون|به تو|به شما) ?(?:می ?گم|میگم|می گویم|خبر می ?دم)(?![آ-ی])/.test(xs)) return;
       var core = xs.replace(LATER31, " ").replace(/(?:^| )(?:رو|را|هم|بمونه|بماند|بذار|بگذار|باشه|برای|واسه|دیگه|فعلا|فعلاً|پس)(?![آ-ی])/g, " "); if (!toks(core).length) return;
       (s0.plans || []).forEach(function (q) { if (!q || !/^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) || q.when < td || q.done || (q.state && q.state !== "open") || String(q.at || "") === at || ovD27(core, q.text) < 1) return;
-        (q.whenHist = q.whenHist || []).push({ was: q.when, at: nowISO(), why: "گذاشت برای بعد (C193)", msg: at }); var was = q.when;
+        var was = q.when;   /* Q31.D7 (قرنطینه): روزِ ثبت‌شده پیش از پاسخِ او برداشته نمی‌شود — فقط پرسیده می‌شود */
+        if (Q31.D7) { (q.whenHist = q.whenHist || []).push({ was: q.when, at: nowISO(), why: "گذاشت برای بعد (C193)", msg: at });
         try { S.all("deadline", function (r) { return r && !r.done && r.plan && r.plan.id === q.id && r.date === was; }).forEach(function (r) { r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", plan: q.id }; S.put(r); }); } catch (e) { }
-        q.when = "next-session"; delete q.dateBy; q.dateAsk = true; out.push({ what: q.text, date: add(td, 1), amb: true, free: true, wd: "", plan: q.id, why: "later31", was: was }); });
+        q.when = "next-session"; delete q.dateBy; } q.dateAsk = true; out.push({ what: q.text, date: add(td, 1), amb: true, free: true, wd: "", plan: q.id, why: "later31", was: was }); });
       S.all("deadline", function (r) { return r && !r.done && !r.plan && r.date && r.date >= td && (r.sess === s0.id || (r.src && r.src.sess === s0.id)) && /^her/.test(String(r.by || "")) && String((r.src && r.src.at) || "") !== at && ovD27(core, r.quote || r.what) >= 1; }).forEach(function (r) {
-        (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: "", why: "گذاشت برای بعد (C193)", msg: at });
-        r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "later31" }; S.put(r); out.push({ what: r.quote || r.what, date: add(td, 1), amb: true, free: true, wd: "", why: "later31", was: r.date }); }); });
+        if (Q31.D7) { (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: "", why: "گذاشت برای بعد (C193)", msg: at });
+        r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "later31" }; S.put(r); } out.push({ what: r.quote || r.what, date: add(td, 1), amb: true, free: true, wd: "", why: "later31", was: r.date }); }); });
     return out;   /* سطرِ صفحه همان یک پرسشِ «… — کدام روز؟ خودِ روز را بنویس (نه ⟨روزِ برداشته⟩)» ِ datePend است */
   }
   PR.putOff31 = putOff31;
@@ -4273,12 +4274,12 @@
     /* دورِ ۳۱ (A31-6، C203): «X افتاد ⟨روزِ تازه⟩» برای کاری که ثبت شده ⇒ همان رکورد جابه‌جا پرسیده می‌شود («(به‌جای …)»)، نه کارِ دوم کنارِ ثبتِ کهنه */
     if (!ed27) { try { own.forEach(function (o) { if (!o.fell31 || o.amb) return; var hit = null;
         (s0.plans || []).forEach(function (q) { if (!hit && q && /^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) && q.when !== o.date && !q.done && (!q.state || q.state === "open") && String(q.at || "") !== at && ovD27(q.text, o.what) >= 1 && sameAct28(o.what, q.text)) hit = q; });
-        if (hit) { (hit.whenHist = hit.whenHist || []).push({ was: hit.when, at: nowISO(), why: "افتاد به روزِ دیگر (C203)", msg: at }); var was = hit.when; hit.when = "next-session"; delete hit.dateBy; hit.dateAsk = true; hit.whenPend = { date: o.date, src: "her" }; items.push({ what: o.what, date: o.date, plan: hit.id, src: "her", was: was }); o.ev30 = true; dirty = true; return; }
+        if (hit) { var was = hit.when; if (Q31.D12) { (hit.whenHist = hit.whenHist || []).push({ was: hit.when, at: nowISO(), why: "افتاد به روزِ دیگر (C203)", msg: at }); hit.when = "next-session"; delete hit.dateBy; } hit.dateAsk = true;   /* Q31.D12 (قرنطینه): جابه‌جاییِ پیش از تأیید خاموش؛ پرسش می‌ماند */ hit.whenPend = { date: o.date, src: "her" }; items.push({ what: o.what, date: o.date, plan: hit.id, src: "her", was: was }); o.ev30 = true; dirty = true; return; }
         S.all("deadline", function (r) { return r && !r.done && r.date && r.date !== o.date && r.date >= today() && (r.sess === s0.id || (r.src && r.src.sess === s0.id)) && /^her/.test(String(r.by || "")) && ovD27(r.quote || r.what, o.what) >= 1 && sameAct28(o.what, r.quote || r.what); }).slice(0, 1).forEach(function (r) {
-          (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: o.date, why: "افتاد به روزِ دیگر (C203)", msg: at }); var was = r.date; r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "fell31" }; S.put(r);
+          var was = r.date; if (Q31.D12) { (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: o.date, why: "افتاد به روزِ دیگر (C203)", msg: at }); r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "fell31" }; S.put(r); }
           items.push({ what: o.what, date: o.date, src: "her", was: was }); o.ev30 = true; dirty = true; }); }); } catch (e) { console.warn(e); } }
     /* دورِ ۳۱ (C213): نیتِ بی‌روزِ خودش (فقط نوبتِ عادی، نه ✏️) — ردیفِ بازِ «کدام روز؟» */
-    if (!ed27) { try { var dl31 = dayless31(t, s0).filter(function (z) { return !own.some(function (o) { return norm(o.what) === norm(z.what) || ovS(String(o.what), z.what) >= 2; }); }); if (dl31.length) own = own.concat(dl31); } catch (e) { console.warn(e); } }
+    if (Q31.D9 && !ed27) { try { var dl31 = dayless31(t, s0).filter(function (z) { return !own.some(function (o) { return norm(o.what) === norm(z.what) || ovS(String(o.what), z.what) >= 2; }); }); if (dl31.length) own = own.concat(dl31); } catch (e) { console.warn(e); } }
     if (ed27 && own.length) { var nb31 = own.neg; own = own.filter(function (o) { var w = String(o.what || ""); return nrm26(ed27.unapply(w)) !== nrm26(w) || nrm26(ed27.apply(w)) !== nrm26(w); }); own.neg = nb31; }
     /* دورِ ۲۷ (C51، بانکِ R27 #104): «جمعهٔ بعد … این جمعه نه» — از دو جمعه یکی می‌ماند؛ روزِ نفی‌شده خودش پرسیده نمی‌شود */
     try { var RD27 = herDays27(ed27 ? ed27.text : t); own = own.filter(function (o) { return o.amb || RD27.neg.indexOf(o.date) < 0; }); own.forEach(function (o) { if (!o.amb || o.free || !o.opts) return; var lf = o.opts.filter(function (d) { return RD27.neg.indexOf(d) < 0; }); if (lf.length === 1 && lf.length < o.opts.length) { o.date = lf[0]; o.amb = false; delete o.opts; } }); } catch (e) { }
