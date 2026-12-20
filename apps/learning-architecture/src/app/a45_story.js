@@ -2213,13 +2213,16 @@
   ST.paintChips = paintChips;
   /* دورِ ۲۴ (R2، A24-18، B24·D2): نوارِ مرحله‌های 🔭 همان داستان را نشان می‌دهد — مرحله‌هایی که گفت‌وگو از آن‌ها گذشت «✓ (از گفت‌وگو)»، مرحلهٔ کنونیِ گفت‌وگو
      نشان‌دار، و یک سطر که فرم‌های پیشین منتظرِ تأییدند (فرم عقب‌تر بماند هم، «فهمِ مسئله» تنها مرحلهٔ دیده‌شده نیست) */
+  /* دورِ ۳۱ (loop، B31·D30 — B tB1z c21–c23): این سطر نیمه‌راست بود — پس از هر پنج تأیید، بخش‌های به‌قلمِ‌خودِ او و طرح هنوز مانده بود و «✅ حل شد» در صفحه‌اش
+     نبود. سطر حالا راهِ بستن را هم می‌گوید (A.liveCloseHint31 ِ a44)، فقط وقتی آن دکمه همین حالا در صفحه نیست. */
+  function closeNote31(pid) { try { var h = A.liveCloseHint31 ? A.liveCloseHint31(pid, true) : ""; return h && !/^«✅ حل شد — بازنگری» در بخشِ/.test(h) ? " — برای بستنِ مسئله: " + h.replace(/^«✅ حل شد — بازنگری» که /, "«✅ حل شد — بازنگری» ") : ""; } catch (e) { return ""; } }
   function paintStrip(pid) {
     var m = document.getElementById("main"); if (!m || m.querySelector(".lp-storynote")) return;
     var fp = A.livePhase ? A.livePhase(pid) : "", sp = A.liveStoryPhase ? A.liveStoryPhase(pid) : ""; if (!sp || !(ORD[sp] > ORD[fp || "u"])) return;
     var chs = m.querySelectorAll(".lp-strip .chip[data-ph]"); if (!chs.length) return;
     [].forEach.call(chs, function (c) { var k = c.getAttribute("data-ph"); if (ORD[k] < ORD[sp] && ORD[k] >= ORD[fp || "u"]) { c.classList.add("lp-story-done"); c.setAttribute("data-story", "done"); c.textContent = "✓ " + c.textContent; c.title = "در گفت‌وگو انجام شد — فرمش منتظرِ تأیید است"; }
       else if (k === sp) { c.classList.add("lp-story-now"); c.setAttribute("data-story", "now"); c.textContent = c.textContent + " (گفت‌وگو)"; } });
-    var strip = m.querySelector(".lp-strip"); if (strip && strip.parentNode) strip.parentNode.insertBefore(h("p", { class: "small muted lp-storynote", dir: "rtl" }, "گفت‌وگو تا «" + PH_FA[sp] + "» جلو رفته است؛ فرم‌های پیش از آن با «از گفت‌وگو: … درست است؟» منتظرِ تأییدند."), strip.nextSibling);
+    var strip = m.querySelector(".lp-strip"); if (strip && strip.parentNode) strip.parentNode.insertBefore(h("p", { class: "small muted lp-storynote", dir: "rtl" }, "گفت‌وگو تا «" + PH_FA[sp] + "» جلو رفته است؛ فرم‌های پیش از آن با «از گفت‌وگو: … درست است؟» منتظرِ تأییدند" + closeNote31(pid) + "."), strip.nextSibling);
   }
   ST.paintStrip = paintStrip;
   if (typeof A.render === "function" && !A.render._r23story) {
