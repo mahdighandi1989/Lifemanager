@@ -78,9 +78,11 @@ const FILE = require('./lla_boot.js').FILE;
   /* C202 (هم‌ریخت، A oA1 p7–p16): اصلاحِ بی بازوارسی («۱۲ نفره بود، نه ۱۰») ⇒ یک بار پرسشِ نوبت، یک بار سطرِ «باز» (پارک)، نه هر نوبت؛ A31-38 (p5): «ثبتش کن. در یک جمله: …»
      پرسشِ تاریخِ «تا پنج‌شنبه» را ثبت نمی‌کند */
   K.C202_A31_38_A_oA1 = async () => { const R = await run('A_oA1', 40, () => APP.S.all('deadline', x => 1).map(x => [x.what, !!(x.src && x.src.quote && /ثبتش کن/.test(x.src.quote))]));
-    const tq = R.taps.filter(t => /\*\*پرسشِ این نوبت همین است:\*\* با مقدارِ اصلاح‌شده/.test(t.user)).length, park = R.taps.filter(t => /پارک‌شده، C202/.test(t.user)).length;
+    /* شمارشِ پیام‌ها، نه پرامپت‌ها: یک پیام شاید دو پرامپت بسازد (مسیریابی + مربی) */
+    const per = (re) => new Set(R.taps.filter(t => re.test(t.user)).map(t => t.user.split('# نوبتِ تازه').pop().trim().split('\n')[0])).size;
+    const tq = per(/\*\*پرسشِ این نوبت همین است:\*\* با مقدارِ اصلاح‌شده/), park = per(/پارک‌شده، C202/);
     const M = [].concat(...R.msgs); const booked = M.some(m => /ثبتش کن/.test(m) && false) || M.some(m => /^sys: .*به گفتهٔ خودت ثبت شد/.test(m) && /پنج/.test(m));
-    return [tq <= 1 && park <= 1 && !booked, J({ turnQ: tq, parked: park, booked, dl: R.x })]; };
+    return [tq <= 1 && park <= 1 && !booked, J({ turnQ: tq, parked: park, booked, dl: R.x, pm: R.taps.filter(t => /پارک‌شده، C202/.test(t.user)).map(t => t.user.split('# نوبتِ تازه').pop().trim().slice(0, 60) + ' || ' + (t.user.match(/پارک‌شده[^\n]*\n[^\n]*/) || [''])[0].slice(0, 160)) })]; };
   /* A31-2 (A s01 p22→p23) + هم‌ریخت T37: «آره» ِ تنها به پرسشِ تاریخِ کلید ⇒ تاریخ (تنها پرسشِ نوبتِ پیشین) و نه «تأییدِ تو ✓» روی گام‌های کارِ پیشین */
   K.A31_2_A_s01 = async () => { const R = await run('A_s01', 277, () => { const out = []; APP.liveAll().forEach(r => { try { const pr = APP.STORY.priorFor(null, r.p.id); if (pr) out.push(pr.steps.map(x => [x.n, x.her || '', x.herAt || ''])); } catch (e) { } });
       try { const s = APP.ASSIST.cur(); const pr = APP.STORY.priorFor(s, ''); if (pr) out.push(pr.steps.map(x => [x.n, x.her || '', x.herAt || ''])); } catch (e) { }

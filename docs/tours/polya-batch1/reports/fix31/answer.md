@@ -76,8 +76,9 @@ Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — 
 - C220: C31-9 is from my own ruling C186 (round 30 `ansNJ30`, surface) — confirmed by code: the round-30 rule took «the first non-question message» as the answer; no other commit involved.
 
 ## Suite / gates
-- Docs gate: `python -m pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py` — see the final reply.
-- Whole page suite once (4-job pool): see the final reply.
+- Docs gate: `python -m pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py` — 14 passed.
+- Whole page suite, 4-job pool, run 1 (on aa912853): 209 passed, 8 failed (old banks — all fixed in 10f97599, each re-run green alone).
+- Whole page suite, 4-job pool, run 2 (on 10f97599): 216 passed, 1 failed — my own `test_tour1_r31_answer.js` C202 check counted PROMPTS, and one message builds two prompts (routing + coach); the check now counts messages (the page showed the parked line for ONE message). Re-run of `test_tour1_r31_answer.js` alone: see the final reply.
 
 ## Progress columns
 - families closed: F23 (answer binding) for its S1s (B31·D24, C31-11) in every run that showed them (pwB1; tC1, tC1t);
