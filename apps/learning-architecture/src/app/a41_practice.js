@@ -3529,7 +3529,7 @@
         /* C49/C69: پرسشی که روزش گذشته با هیچ پاسخی ثبت نمی‌شود و تاریخِ تازه‌ای هم از آن ساخته نمی‌شود */
         /* دورِ ۳۱ (C211): پرسشِ بی‌جوابی که روزش گذشت بسته و گم نمی‌شود — ردیفِ بازِ بی‌تاریخِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» (gone31) و همین پیام همان‌جا خوانده می‌شود
            (از پیامِ بعد: روزِ تازه ⇒ همان راهِ «کدام روز؟»)؛ «آره» به آن هرگز روزِ گذشته را ثبت نمی‌کند (C238 منفی). پرسشِ موعدِ 🎯 راهِ خودش را دارد (lap) */
-        if (ds.length && ds.every(function (d) { return d < td; })) { if (it.pred) { lap.push(it); return; } gone31(s0, it); gone31L.push(it); left.push(it); return; }
+        if (ds.length && ds.every(function (d) { return d < td; })) { if (it.pred || lapsed27(s0, it, P0.d0) === "done") { lap.push(it); return; } gone31(s0, it); gone31L.push(it); left.push(it); return; }
         /* C51: روزِ پرسیده را نفی کرد ⇒ کنار؛ روزی که به جایش گفت (اگر یکی است) برای همان کار یک بار پرسیده می‌شود؛ وگرنه «کدام روز؟» (C71) */
         /* دورِ ۲۸ (C92، A28-1 s01 p23 «برای ودیعه هم باید برم بانک؛ پنجشنبه نه، شنبه می‌رم» پرسشِ «فردا به بنگاه زنگ می‌زنم» را جابه‌جا کرد): «X نه، Y» فقط کارِ جملهٔ خودش را
            جابه‌جا می‌کند — جمله‌ای که جز روز و واژه‌های قاب («مهلت»، «نیست») چیزی ندارد، یا همان کار را می‌گوید */
@@ -3598,7 +3598,7 @@
         /* پرسشِ دوپهلو دوباره زیرِ همین پاسخ پرسیده شد ⇒ هنوز تازه‌ترین پرسش است (پاسخِ بعدی‌اش، مثلاً «جمعهٔ بعد»، همین را جواب می‌دهد) */
         if (ambL.length && R.yes && R.generic && short) { sysLine25(s0, "📅 «" + clip(t, 30) + "» را به یکی از دو روز نتوانستم بخوانم — " + ambL.map(function (z) { return itemLine26(z, P0.d0); }).join(" · ") + "؟ یکی را بنویس (" + ambHint26(ambL[0]) + ")."); P0.state = "open"; }
         /* دورِ ۳۰ (forecast؛ D30-3، C30-17، A30-14): تأییدِ بی‌جوابِ موعدِ 🎯 سطرِ 🎯 ِ خودش را دارد (PR.fcDueLeft30) — هرگز سطرِ «📅» ِ برنامه */
-        else { var lf30 = left.filter(function (z) { return !z.pred; }), lp30 = left.filter(function (z) { return z.pred; }), aL30 = lf30.filter(function (z) { return z.amb && !z.free; });
+        else { var lf30 = left.filter(function (z) { return !z.pred && gone31L.indexOf(z) < 0; }), lp30 = left.filter(function (z) { return z.pred; }), aL30 = lf30.filter(function (z) { return z.amb && !z.free; });
           if (lf30.length) sysLine25(s0, "📅 پرسشِ تاریخ بی‌جواب ماند و چیزی ثبت نشد: " + lf30.map(function (z) { return itemLine26(z, P0.d0); }).join(" · ") + ". " + unL31(lf30) + (aL30.length && !lf30.every(function (z) { return z.free; }) ? " (برای روزِ دوپهلو خودِ روز را بنویس)" : "") + "؛ تا آن وقت در «امروز» به‌شکلِ پرسش می‌ماند.");
           if (lp30.length) PR.fcDueLeft30(s0, lp30, P0); }
       }
@@ -3679,10 +3679,11 @@
   /* پرسشِ سرآمده؟ ⇒ دلیل («date» | «done») یا "" — روزش تمام شده (C69: در خودِ روزش هنوز باز است)، برنامه‌اش بسته شد، پیگیری‌اش انجام شد */
   function lapsed27(s0, it, d0) {
     if (!it) return ""; var td = today();
-    if (!it.free) { var ds = it.amb ? ambO26(it, d0 || td) : [it.date]; if (ds.every(function (d) { return d < td; })) return "date"; }
+    /* دورِ ۳۱ (C211): «انجام شد» پیش از «روزش گذشت» سنجیده می‌شود — کاری که انجام شده ردیفِ «روزش گذشت» نمی‌گیرد */
+    var dt31 = false; if (!it.free) { var ds = it.amb ? ambO26(it, d0 || td) : [it.date]; if (ds.every(function (d) { return d < td; })) dt31 = true; }
     if (it.plan) { var q = (s0.plans || []).filter(function (y) { return y && y.id === it.plan; })[0]; if (q && (q.done || q.state === "done" || q.state === "notdone" || q.state === "expired")) return "done"; }
     if (it.dl && it.dl.what) { try { if (S.all("deadline", function (r) { return r && r.done && r.what === it.dl.what && (r.sess === s0.id || (r.src && r.src.sess === s0.id)); }).length) return "done"; } catch (e) { } }
-    return "";
+    return dt31 ? "date" : "";
   }
   PR.lapsed27 = lapsed27;
   /* «زنگ زدم»، «خریدیم!» — گزارشِ انجامِ همان کار در پیامِ تازه: بندِ گذشته با هم‌پوشانیِ کار، یا گزارشِ کوتاهِ گذشته زیرِ تازه‌ترین پرسش */
