@@ -524,3 +524,13 @@ A person corrected two steps of her worked solution in one message; the model re
 - Exclude units and other generic tokens from "shares a word" relevance tests on numeric records.
 - After moving a pointer forward (here: the resume point), replay whole sessions: the next record it now points at may be linked by weaker rules that were never exercised.
 
+
+## Update 2026-12-20 — a stage change needs the page's own evidence of an answer AND a check (Pólya R31 «stage», C209)
+Three runs showed «solved — look back» after messages that were not answers: a teacher reporting «two students gave ideas», a researcher's hypothesis ending «done!», and «so my assumption was wrong and the ambiguity is resolved». Each passed because a lexical cue stood in for the answer: «حل شد» in «ابهامم هم حل شد», «تموم شد», the unknown's verb found inside a question she was QUOTING, or the model's own phase report alone. A fourth run marked a correct, self-checked guess «refuted» because the guess was compared with the result of ANOTHER problem in the same chat. The fix keeps the model's report as a claim and lets the stage move only when the page sees (a) a result that answers the recorded unknown, judged on her own words outside quotes and not when the sentence is a clarified assumption or her hypothesis, and (b) separately, a check by her or by the page before it says «solved». Every judge of an outcome is scoped to the same problem.
+
+### How to Apply Elsewhere
+- Separate "an answer exists" from "the answer was verified"; label the state by the weaker of the two you can prove.
+- Strip quoted speech before keyword or verb matching on a user's text — quotes are someone else's words.
+- A keyword that names its own subject («the ambiguity is resolved») is about that subject, not the task.
+- When a record can be judged by later evidence, scope the evidence to the same task id before comparing values; allow a weak source to confirm but never to refute.
+- Bisect a regression against the previous release before fixing: here the suspected recent change was innocent and the cause was three rounds older.
