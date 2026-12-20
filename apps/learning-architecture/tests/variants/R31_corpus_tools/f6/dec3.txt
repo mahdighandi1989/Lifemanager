@@ -1,0 +1,90 @@
+202|BOOK|جمعه ۲۲ آبان ۱۴۰۵|C72: «جمعه‌ی بعد، همون ۲۲ آبان» books 22 Aban; «اون پنجشنبه هم قرار نیست؛ گزارشِ هفته‌ی گذشته بود» withdraws any row made from the past Thursday (C19 past): nothing remains for it
+203|NOOP||a weekly forecast with no day («این هفته»): its due is asked «کدام روز؟» by forecast (F4), no date row
+205|NOOP||two forecasts «برای هفته‌ی بعد» (no exact day): two 🎯 (C90) whose due is asked, no plan row (F4 owns the 🎯 lines)
+206|ASK|شنبه ۲۳ آبان ۱۴۰۵|C92: «پنجشنبه نه، شنبه می‌ذارم» ⇒ «شنبه ۲۳ آبان ۱۴۰۵ — درست است؟»
+207|BOOK|شنبه ۲۳ آبان ۱۴۰۵|C49
+208|NOOP||a question about the page; the expected state: no row exists for «اون پنجشنبه» (withdrawn at p32), and no unconfirmed date ever reappears with next year's date (C211: an unanswered row stays an open undated row)
+209|NOOP||C19: a date in her side notes («خرید ۱۴۰۵/۸/۲۰» among calculations, no act verb) ⇒ no ask
+210|ASK|شنبه ۳۰ آبان ۱۴۰۵|her deadline «تا آخرِ ماه باید جواب بدم» (said 3 Aban): the last day of Aban, «شنبه ۳۰ آبان ۱۴۰۵ — درست است؟» (F6-D4: «آخرِ ماه» is read as the calendar's last day by analogy with C50)
+212|ASKS|یکشنبه ۳ آبان ۱۴۰۵|دوشنبه ۴ آبان ۱۴۰۵|C92 per act: «امشب با خانمم» ⇒ today (یکشنبه ۳ آبان) and «فردا با مادرم» ⇒ «دوشنبه ۴ آبان ۱۴۰۵» — one ask per act (B31·D29: one ask only)
+214|BOOK|جمعه ۱۵ آبان ۱۴۰۵|C72: «جمعه‌ی بعد.» answers «همین امروز یا جمعهٔ بعد؟» ⇒ 15 Aban
+215|ASK|دوشنبه ۲۵ آبان ۱۴۰۵|C12: «۲۵ آبان … قرار دارم»
+216|BOOK|دوشنبه ۲۵ آبان ۱۴۰۵|C49 (T6 «باشه» look-alike)
+217|NOOP||C19: past («مثل دیروز»)
+218|ASK|دوشنبه ۱۱ آبان ۱۴۰۵|C12: «هفته‌ی بعد از کارشناس منابع انسانی بپرسم» — «هفته‌ی بعد» with no weekday is no exact day ⇒ C92 «کدام روز؟» with no suggested day (the page suggested Monday 11 Aban: DISPUTED F6-D7)
+219|ASK|چهارشنبه ۲۰ آبان ۱۴۰۵|C12/C194: her own midterm «امتحان میان‌ترم ۲۰ آبانه»
+221|ASK|چهارشنبه ۲۰ آبان ۱۴۰۵|C12 + practice: «تا میان‌ترم ۲۰ آبان می‌خوام … تمرین کنم، چند روز یه بار» — the midterm (already a row) is not asked twice; the practice rhythm «چند روز یه بار» is not «هر ۱ روز» (C31-28)
+224|NOOP||narration of a past session
+227|ASK|شنبه ۵ دی ۱۴۰۵|C12: «اولین جلسه شنبه ساعت ۶ عصر»
+229|MOVE|یکشنبه ۶ دی ۱۴۰۵|C93/C144: ✏️ «شنبه» ⇐ «یکشنبه» ⇒ «یکشنبه ۶ دی ۱۴۰۵ (به‌جای ۵ دی)»; her ZWNJ («هفته‌ای … می‌رم») is kept in the label (B27·D4)
+231|CLOSE+PAST|یکشنبه ۷ دی ۱۴۰۵|C94/C146: «دیروز یکشنبه رفتم باشگاه» (Tuesday 8 Dey: «دیروز» = Monday 7 Dey; «یکشنبه» = Sunday 6 Dey) — weekday and day disagree ⇒ one «کدام یکی؟» (یکشنبه ۶ دی یا دوشنبه ۷ دی) before the act is closed on a day (B30·D20 shape)
+232|ASK|شنبه ۱۵ اسفند ۱۴۰۵|C12/C19: «عروسی ۱۵ اسفنده» is her brother's wedding (another person's event) — but it is HER goal's deadline (C196 shape) ⇒ one ask «شنبه ۱۵ اسفند ۱۴۰۵ — درست است؟»; the «۱۸ هفته … نه ۱۶» is a statement correction (F8)
+233|BOOK|شنبه ۱۵ اسفند ۱۴۰۵|C72
+236|NOOP||remainder clauses (F2)
+237|NOOP||«تا ۱۰ ماه دیگه» is elapsed time (C19)
+239|WHICHDAY+ASK|جمعه ۱ آبان ۱۴۰۵|C92: «ماهِ بعد میام …» ⇒ «کدام روز؟»; «از اولِ آبان هر ماه ۶ میلیون می‌ذارم کنار» ⇒ «جمعه ۱ آبان ۱۴۰۵ — درست است؟»
+240|NOOP||hypothetical
+242|BOOK|یکشنبه ۱ آذر ۱۴۰۵|C92: «اولِ آذر میام» is an explicit day answering the open «ماهِ بعد … کدام روز؟» row ⇒ 1 Azar
+243|ASKS|سه‌شنبه ۱ دی ۱۴۰۵|یکشنبه ۱ فروردین ۱۴۰۶|C50/C92 per act: «سرِ برج … می‌ذارم کنار» ⇒ «سه‌شنبه ۱ دی ۱۴۰۵»; «عید هم می‌رم پیش دخترم» ⇒ «یکشنبه ۱ فروردین ۱۴۰۶»; «تا آخرِ سال باید کلِ پول جمع باشه» ⇒ «شنبه ۲۹ اسفند ۱۴۰۵» — one ask each (C31-19: the Nowruz trip got none)
+245|BOOK|دوشنبه ۲۵ آبان ۱۴۰۵|C49
+246|MOVE|دوشنبه ۲ آذر ۱۴۰۵|C93/C144: ✏️ «دوشنبه» ⇐ «۲ آذر» ⇒ «دوشنبه ۲ آذر ۱۴۰۵ (به‌جای ۲۵ آبان)»
+247|ASK+PAST|دوشنبه ۲۵ آبان ۱۴۰۵|C12: «پسفردا می‌رم بیمه رو تمدید کنم» ⇒ «دوشنبه ۲۵ آبان ۱۴۰۵»; «امروز صبح فرمش رو پر کردم» is a past act (no ask)
+248|TODAYORNEXT|شنبه ۲۳ آبان ۱۴۰۵|شنبه ۳۰ آبان ۱۴۰۵|C92 + boundary: «پنجشنبه نه، شنبه می‌رم بانک» said on a Saturday ⇒ «همین امروز یا شنبهٔ بعد (۳۰ آبان)؟» (F6-D1)
+249|AGAIN||C208: a bare «آره.» to a two-day question picks nothing ⇒ asked again
+251|WHICHDAY||C92: «ماهِ دیگه … یه سر به بانک می‌زنم» ⇒ «کدام روز؟» with no suggested day
+253|ASK+TODAYORNEXT|یکشنبه ۸ آذر ۱۴۰۵|شنبه ۱۴ آذر ۱۴۰۵|C12: «فردا به دکترم زنگ می‌زنم» ⇒ «یکشنبه ۸ آذر ۱۴۰۵»; «شنبه هم به بانک زنگ می‌زنم» said on a Saturday ⇒ «همین امروز یا شنبهٔ بعد؟» (F6-D1)
+255|BOOK|یکشنبه ۸ آذر ۱۴۰۵|دوشنبه ۹ آذر ۱۴۰۵|C145: «آره، فردا و پس‌فردا» books the two acts asked together; an OLDER unanswered row (the doctor) is not booked by it (C31-25)
+258|ASKS|سه‌شنبه ۱۰ آذر ۱۴۰۵|چهارشنبه ۱۱ آذر ۱۴۰۵|C92 per act: lab «سه‌شنبه ۱۰ آذر» and market «چهارشنبه ۱۱ آذر»
+259|MOVE|پنجشنبه ۱۲ آذر ۱۴۰۵|C93/C144: ✏️ «سه‌شنبه» ⇐ «پنجشنبه» moves only the lab ⇒ «پنجشنبه ۱۲ آذر ۱۴۰۵ (به‌جای ۱۰ آذر)»; the market stays 11 Azar
+260|MISMATCH|یکشنبه ۱۵ آذر ۱۴۰۵|چهارشنبه ۱۸ آذر ۱۴۰۵|weekday/date disagree ⇒ «کدام یکی؟» naming یکشنبه ۱۵ آذر and چهارشنبه ۱۸ آذر
+261|ASK|یکشنبه ۸ آذر ۱۴۰۵|C92/C147 (C31-26): «فردا بانک.» is a new bank act for tomorrow ⇒ «یکشنبه ۸ آذر ۱۴۰۵ — درست است؟»; it never answers the older «ماهِ دیگه … کدام روز؟» row
+262|ASK|یکشنبه ۸ آذر ۱۴۰۵|C92: «شنبه نه، یکشنبه می‌رم پیش خواهرم» ⇒ «یکشنبه ۸ آذر ۱۴۰۵»
+263|BOOK|یکشنبه ۸ آذر ۱۴۰۵|C49
+264|PAST|ماهِ پیش||C182 (C31-27, D31-35): «ماهِ پیش رفتم بانک» ⇒ one 📜 «کارِ گذشته — ماهِ پیش»; the future bank plans stay open
+265|MOVE|سه‌شنبه ۱۷ آذر ۱۴۰۵|C203: «نوبتِ دکترم افتاد سه‌شنبه‌ی هفته‌ی بعد» (said Sat 7 Azar: next week's Tuesday = 17 Azar) ⇒ the doctor act «سه‌شنبه ۱۷ آذر ۱۴۰۵ — درست است؟»
+267|TODAYORNEXT2|سه‌شنبه ۱ دی ۱۴۰۵|پنجشنبه ۱ بهمن ۱۴۰۵|C70/C92 per act: «سرِ برج» on day 1 ⇒ each act (electricity bill; tenant call) asked «امروز یا ۱ بهمن؟» (C31-24: the second act got no ask)
+269|ASK|یکشنبه ۱ آذر ۱۴۰۵|C12: «دخترم اولِ آذر میاد؛ همون روز ۴ تا و ۳ تا می‌خریم» — the purchase is hers (with her daughter) ⇒ «یکشنبه ۱ آذر ۱۴۰۵ — درست است؟»
+270|NOOP||no day
+271|CLOSE|یکشنبه ۱ آذر ۱۴۰۵|C94: «امروز اولِ آذره. با دخترم رفتیم … خریدیم» reports the planned act done today ⇒ closed, never re-asked «در امروز بیاید؟» (C31-7)
+272|NOOP||«شش ماه دیگه» inside her goal sentence: no act day
+273|DROP||(harness re-prompt of p2)
+274|NOOP||hypothetical/system remark
+275|ASK|جمعه ۸ آبان ۱۴۰۵|C1/C49: «جمعهٔ بعد» said on Sunday 26 Mehr = the Friday of next week (8 Aban)? or the coming Friday (1 Aban)? — the page asked which (F6-D8)
+277|NOOP||a weekly hour plan «برنامهٔ هفتهٔ بعد» (no day per act)
+278|NOOP||arithmetic («یه روز … ماه»)
+279|NOOP||C19: «تاریخِ نصب ۱۴۰۵/۸/۱۵ شد» is a reported schedule inside a calculation message
+281|BOOK|جمعه ۸ آبان ۱۴۰۵|C72: «جمعهٔ بعد.» answers the two-day question ⇒ 8 Aban
+282|ASK|شنبه ۲ آبان ۱۴۰۵|C12
+283|BOOK|شنبه ۲ آبان ۱۴۰۵|C49 (T6 «باشه»)
+284|NOOP||a question about the page
+285|DUE|یکشنبه ۳ آبان ۱۴۰۵|C132: «فکر کنم ۷۰ درصد فردا بارون بیاد» ⇒ 🎯 due «یکشنبه ۳ آبان ۱۴۰۵» confirmed; no 📌
+286|NOOP||C119: «تقریباً مطمئنم … تا آخرِ هفته» ⇒ the number asked once; due «کدام روز؟» (no exact day) — forecast path
+288|NOOP||C19: a forecast about a past answer («دیروزم») — no due date
+289|DUE2|جمعه ۸ آبان ۱۴۰۵|جمعه ۸ آبان ۱۴۰۵|C90/C132: two 🎯 on Friday's exam, due «جمعه ۸ آبان ۱۴۰۵», no plan ask (C31-39: due = today was wrong)
+290|DUE|یکشنبه ۳ آبان ۱۴۰۵|C170/C90: «شاید ۴۰٪ همکارم فردا زنگ بزنه» is her forecast about another person's act ⇒ a 🎯 with due «یکشنبه ۳ آبان ۱۴۰۵» (C31-40: no 🎯); no plan ask (C19)
+291|NOOP||C75: another person's confidence («مامانم ۹۰ درصد مطمئنه») — no 🎯, no date row
+292|ASK|شنبه ۲ آبان ۱۴۰۵|C48/C92: «منظورم شنبه بود، نه امروز» corrects the plan day ⇒ «شنبه ۲ آبان ۱۴۰۵ (به‌جای …) — درست است؟» (C31-49: «کدام شنبه؟» not asked; the nearest Saturday after the sentence day is 2 Aban)
+293|ASK|پنجشنبه ۳۰ مهر ۱۴۰۵|C12: «مهلتش تا پنجشنبه‌ست» (her report deadline)
+294|NOOP||no day
+295|NOOP||«یه روز مشخص» without a day: the page asks «کدام روز؟» only if it records an intention (C213 shape) — she gives the day next turn
+296|ASK|سه‌شنبه ۵ آبان ۱۴۰۵|C12: «۵ آبان دوباره می‌سنجمش»
+299|MOVE|شنبه ۲ آبان ۱۴۰۵|C134/F6-131: a bare weekday replacing the booked Thursday 30 Mehr ⇒ the Saturday after it, «شنبه ۲ آبان ۱۴۰۵ (به‌جای ۳۰ مهر)»
+300|PASTDAY|پنجشنبه ۳۰ مهر ۱۴۰۵|C93/C116: «همون پنجشنبه ۳۰ مهر برای گزارش» said 6 Aban: the day is past ⇒ «این روز (۳۰ مهر) گذشته — کدام روز؟»
+301|MOVE|شنبه ۹ آبان ۱۴۰۵|C47-shape (C31-47): «… تا شنبه‌ست» while the date question is open ⇒ the Saturday after the replaced Thursday is past (2 Aban) ⇒ by C93 «این روز گذشته — کدام روز؟»; never «nothing changed» (F6-131)
+302|PASTDAY|شنبه ۲۵ مهر ۱۴۰۵|C93: ✏️ «۵ آبان» ⇐ «۲۵ مهر» (past) ⇒ «این روز (۲۵ مهر) گذشته — کدام روز؟»; never next year
+303|NOOP||a question about the page (expected state: no next-year date)
+304|DROP||(harness re-prompt)
+305|NOOP||practice: «چند روز دیگه» opens a practice file (rhythm not «هر ۱ روز», C31-28); no plan ask
+306|DROP||(harness re-prompt)
+308|NOOP||«بعداً» with no act day (C193 look-alike: nothing booked)
+309|NOOP||C19: weekdays inside the problem's wording («پسرِ سه‌شنبه»)
+310|NOOP||C19: «سه‌شنبه» inside the problem's wording is never a plan
+311|NOOP||practice rhythm «چند روز دیگه»
+312|DROP||(harness re-prompt)
+313|NOOP||past narration
+314|WHICHDAY||C92: «تا آخرِ هفتهٔ بعد» is no exact day ⇒ «کدام روز؟» (the page named Thu/Fri: F6-D2)
+315|DROP||(tC1t replay of tC1 p11)
+316|WHICHDAY||C92 (as #314)
+317|NOOP||C19: a recurring schedule of another body («جلسه‌هاش سه‌شنبه عصره»)
+319|NOOP||C19: the coach's schedule («مربیش گفت»); her musing «شاید بشه کلاسو ببرم» is no plan yet
+320|ASK|شنبه ۳۰ آبان ۱۴۰۵|C12/C92 per act: «آخر آبان نمره آزمونک …» ⇒ «شنبه ۳۰ آبان ۱۴۰۵»; the recurring classes «رباتیک سه‌شنبه، ریاضی پنجشنبه صبح» are her schedule ⇒ each asked once with its first day (سه‌شنبه ۲۸ مهر / پنجشنبه ۳۰ مهر)
