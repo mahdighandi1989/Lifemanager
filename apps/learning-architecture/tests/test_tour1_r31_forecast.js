@@ -153,7 +153,7 @@ const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate
      flag off (the shipped state) ⇒ it must FAIL — the id is reopened and stays on the round-31 defect list; flag on ⇒ it must PASS — the kept code
      still does what the fixer proved. Remove an entry only when the id is redone through a model report. */
   const REOPEN31 = { B31_D18: [['F2c'], 'B31·D18 «مطمئنی که X؟» half'], A31_7: [['F1'], 'A31-7'], A31_9: [['F4'], 'A31-9'], FUT31: [['F3'], 'C31-40, D31-36'],
-    C31_41: [['F6'], 'C31-41 single case'], D31_28: [['F10'], 'D31-28 auto part'], A30_14: [['F9'], 'A30-14'], C31_39: [['F14'], 'C31-39'], COP31: [['F17'], 'tD4 p44'], B31_D32: [['F18'], 'B31·D32'] };
+    C31_41: [['F6'], 'C31-41 single case'], D31_28: [['F10'], 'D31-28 auto part'], A30_14: [['F9'], 'A30-14'], C31_39: [['F14'], 'C31-39'], COP31: [['F17'], 'tD4 p44'], B31_D32: [['F18', 'F9'], 'B31·D32 (its trailing «هر دو رو» trim is trim31 step 4)'] };
   const q31 = (F, v) => p.evaluate(([F, v]) => { F.forEach(f => { APP.Q31[f] = v; }); }, [F, v]);
   for (const k of Object.keys(K)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(k)) continue; info.n++;
     try { const Q = REOPEN31[k];
