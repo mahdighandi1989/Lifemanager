@@ -15,6 +15,7 @@ updated_at: "2026-10-18T20:00:00Z"
 updated_at: "2026-10-25T09:00:00Z"
 updated_at: "2026-11-15T20:00:00Z"
 updated_at: "2026-11-18T06:00:00Z"
+updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 merged_from: []
 ---
@@ -514,6 +515,22 @@ The page left a verdict at «maybe» whenever the model did not quote the user's
 ### How to Apply Elsewhere
 When you make the validator assert *more* (a stronger state, more often), replay whole real sessions turn by turn, not just the target turn, and list every downstream rule keyed on that state. A late, more precise report from the model must still be able to replace the validator's own find (keep a `by` field such as `page` vs `model` so the upgrade path stays open).
 
+## Update 2026-12-18 — one arbiter for every pending question, not one reader per asker (Pólya R31 «answer», C208)
+Seven subsystems each asked the person something (rounding, a tool fit, prior-step verdicts, a date, a forecast outcome, a diagnostic,
+a re-check) and each bound her next short reply to ITS question. «نه، گامِ ۲ درسته…» (a dispute of step 2) became "no, I did not round"
+on another line; «اگه این به کارم نمیاد، صبر می‌کنم» became "yes, this tool arrived"; a bare «آره» to a date ask accepted every prior
+verdict. Fixing each reader would never end: the root is that no one owned the question "which pending question is this reply for?".
+The fix is a single arbiter: every asker registers a provider (kind, id, asked-in-the-last-turn, `named(t)`), the arbiter decides once
+per message before any consumer closes its own question (named question wins; a bare or leading yes/no goes to the ONE kind asked in
+the page's last turn; two kinds ⇒ the page asks «کدام؟»; a conditional clause or a stuck report answers nothing), and consumers
+only bind when the arbiter says the reply is theirs. Vetoing only the BINDING matters: the first version skipped a whole date reader
+and also silenced its «still unanswered» bookkeeping — the whole-tour diff showed the lapse line moving 14 turns.
+
+### How to Apply Elsewhere
+When several features each ask the user short questions in one conversation, register every question with its object and let ONE
+reader route the reply (name ⇒ that question; bare yes/no ⇒ only if exactly one was asked last; else ask which). Wrap or gate the
+existing readers instead of rewriting them, veto only their binding step, compute the routing once per message before any reader
+mutates state, and prove it with a replay of whole real sessions where a change anywhere downstream is listed and explained. Then run the old sentence banks too: the session replay found six side effects, but eight more (a bare «ثبتش کن» alone, a «هیچ‌کدوم» to a tie, a «همون اولی» reading pick, a question-form attempt «یعنی …؟», a verdict question the coach never re-worded) only appeared in the synthetic banks — the two proofs see different shapes.
 ## Update 2026-12-19 — the model's own label is the record's identity; a verified fix must reach THAT record (Pólya R31 «prior»)
 A person corrected two steps of her worked solution in one message; the model reported both fixes correctly but gave no step number, only the short step NAMES it had itself assigned in its first report («انرژی», «وزن‌ها»). The page matched report items to ledger steps only by number, identical quote, or a «step N:» label, so the fixes found no step and were dropped: the page showed her corrected step as «✗ wrong» and kept resuming from it for the rest of the session — her correct work marked wrong, both to her and to the coach. Three related lessons: (1) the identity the model assigned to a record (its step name) is a valid key for its later reports about that record, as long as it is unique and the page verifies the content (shared word with that record, or the record's corrected value) — the verdict of the new text still comes only from the page's engine; (2) a containment match ("this quote contains that record's text") must skip records the same report already bound, or two items collapse onto one; (3) when a base record is fixed, every record that declared a dependency on it is stale even if the old numbers do not reappear verbatim (40 % vs 0.4) — the declared dependency, not digit overlap, is the relation. A fourth, smaller one: a unit word after a number («ساعت» in «4.5 h») is not evidence that two sentences talk about the same thing.
 
