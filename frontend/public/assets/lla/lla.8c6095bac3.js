@@ -54388,6 +54388,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         /* دورِ ۳۱ (file، B28·D16 — B s14 post 📜): سطرِ «کارِ تو در گفت‌وگو» که حساب دارد نشانِ صفحه را کنارِ خودش ندارد، هرچند مربی همان نوبت ✓/✗ را دیده بود — همان یک
            داور (ST.markOf27 / a46، C139) روی متنِ همان پیام؛ پیامِ بی‌حساب نشانی نمی‌گیرد. */
         var mk31 = ""; try { mk31 = A.STORY && A.STORY.markOf27 ? A.STORY.markOf27({ k: "calc", t: String(m.text || "") }, m) : ""; } catch (e31) { mk31 = ""; }
+        if (!/[✓✗]/.test(mk31)) mk31 = "";   // فقط حکمِ صفحه (✓/✗)؛ «— نسنجیده» ِ تنها روی پیامِ پیش‌بینی یا گزارش («۷۰ درصد مطمئنم …») سطرِ تازه نمی‌سازد
         add({ k: "chatwork", at: m.at || "", title: "کارِ تو در گفت‌وگو", lines: [clip(m.text, 400)].concat(mk31 ? [mk31] : []), src: { sess: seC.id, mid: mid0, text: m.text, at: m.at || "", title: seC.title || "" } }); }); }
     if (b && b.done) add({ k: "back", at: b.at, title: "بازنگری", lines: [b.glance ? "در یک نگاه: " + val(b.glance) : "", b.use ? "درس: " + val(b.use) : "", b.chkHow ? "وارسی: " + val(b.chkHow) : "", b.bestQ ? "پرسشی که بیشتر کمک کرد: " + val(b.bestQ) : "", b.taste ? "این نوع مسئله برایت: " + val(b.taste) : ""].filter(Boolean), from: b.from === "chat" ? "از گفت‌وگو" : "", hist: histOf(b, "use"), src: b.src && b.src.use ? srcOf(pid, { src: b.src.use }) : null });
     /* دورِ ۲۱ (R9، D·s31، bank #184/#187): مسئله‌های تازه‌ای که در بازنگری ساختی — هر کدام با «باز کن» (فقط به انتخابِ خودت) */
@@ -61989,7 +61990,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var CLM29 = /(?:=|(?:^|[\s،,])(?:میشه|می[‌\s]?شه|می[‌\s]?شود|میشن|می[‌\s]?شن|درمیاد|در\s*میاد|درمی[‌\s]?آد|در\s*می[‌\s]?آد))\s*(?:[^\s0-9۰-۹=]+\s+){0,2}?[0-9۰-۹]/;
   var OPW29 = /(?:^|[\s،,])(?:نصف|دو\s*برابر|سه\s*برابر|چهار\s*برابر|[0-9۰-۹]+\s*برابر|یک[‌\s]?(?:سوم|چهارم|پنجم|دهم)|ثلث|ربع|جمع|مجموع|حاصل|باقی|بقیه|تفاضل|اختلاف|ضرب|تقسیم)/;
   var REM29 = /[0-9۰-۹][0-9۰-۹.٫,٬\/]*(?:\s+[^\s0-9۰-۹،,.]+){0,3}?\s+(?:(?:کم|اضافه|زیاد)\s*(?:میاد|می[‌\s]?آد|می[‌\s]?آید|میاره|می[‌\s]?مونه)|(?:باقی\s*)?می[‌\s]?مونه|(?:باقی\s*)?میمونه)(?![آ-ی])/;
-  function clauseSpans29(q) { var o = [], re = /[،؛;!؟?\n]|\.(?![0-9۰-۹])|,\s/g, m, a = 0; while ((m = re.exec(q))) { o.push({ a: a, b: m.index }); a = m.index + m[0].length; } o.push({ a: a, b: q.length });
+  function clauseSpans29(q) { var o = [], re = /(?<![0-9۰-۹])،|،(?![0-9۰-۹])|[؛;!؟?\n]|\.(?![0-9۰-۹])|,\s/g,   /* دورِ ۳۱ (file، D31-7): «۳،۳،۴» یک بند (همان قاعدهٔ clauses) */ m, a = 0; while ((m = re.exec(q))) { o.push({ a: a, b: m.index }); a = m.index + m[0].length; } o.push({ a: a, b: q.length });
     return o.map(function (x) { var t = q.slice(x.a, x.b), l = t.length - t.replace(/^\s+/, "").length; return { a: x.a + l, b: x.a + txt(t).length + l, t: txt(t) }; }).filter(function (x) { return x.t && /[0-9۰-۹]/.test(x.t); }); }
   /* دورِ ۳۰ (story F15، C30-1 s24 p2 «a_1 = 1، a_2 = 2، a_3 = 4»؛ A30-9 s03 p17 «اگه 2x + 3 = 11 باشه x = 4»، p18 «دستورِ n(n+1)/2 = ۵۰۵۰»): «=» ای که سمتِ چپش متغیر دارد
      (حرفِ لاتینِ تک — a_2، x، 2x، n(n+1)) تعریف یا معادله است، نه ادعای حسابیِ عددی — پیش‌تر رقمِ زیرنویس («a_2») یا ضریب («2x») پیش از «=» آن را «ادعای حساب» می‌کرد و

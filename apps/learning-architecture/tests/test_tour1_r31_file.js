@@ -107,7 +107,9 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
   /* ---------- D31-7 (D s31 p8, از arith): «۳،۳،۴ میشه ۳۶» در ویرگولِ میانِ رقم‌ها بریده نمی‌شود ---------- */
   K.U_D31_7 = async () => { const x = await p.evaluate(() => [APP.STORY.dataOf('ضلع‌ها ۳،۳،۴ میشه ۳۶ تا کاشی.'), APP.STORY.dataOf('دیوار ۳ متره، قفسه ۶۰ سانته.'), APP.STORY.dataOf('عددها ۳، ۴ و ۵ هستن.')]);
     /* هم‌شکل‌های منفی: «۳ متره، قفسه ۶۰ سانته» و «۳، ۴» (با فاصله) همان مرزِ بندند */
-    return [!x[0].some(d => /^۴ میشه/.test(d)) && x[0].some(d => /۳،۳،۴ میشه ۳۶/.test(d)) && x[1].length === 2, J(x)]; };
+    const y = await run('آره امتحان کردم: ۳،۳،۴ میشه ۳۶ که از ۳۲ بیشتره.', [['d', 'هیچی']]);
+    const z = await p.evaluate(() => APP.STORY.markOf27({ k: 'calc', t: '۳،۳،۴ میشه ۳۶' }, { text: 'آره امتحان کردم: ۳،۳،۴ میشه ۳۶ که از ۳۲ بیشتره.' }));
+    return [!x[0].some(d => /^۴ میشه/.test(d)) && x[0].some(d => /۳،۳،۴ میشه ۳۶/.test(d)) && x[1].length === 2 && !/«۴ میشه ۳۶»/.test(z), J([x, y, z])]; };
   /* ---------- B28·D16 (B s14 post 📜): سطرِ «کارِ تو در گفت‌وگو» نشانِ صفحه را دارد ---------- */
   K.U_B28_D16 = async () => { const x = await p.evaluate(() => { const S = APP.S; const sid = 'achat_t31b28', pid = 'pb_l_t31b28';
       const m1 = { role: 'user', text: 'خب: t = (960-988)/(20/√25) = -28/4 = -7.', at: '2026-01-01T10:00:00.000Z' }, m2 = { role: 'user', text: 'فهمیدم کجاش غلطه.', at: '2026-01-01T10:01:00.000Z' };

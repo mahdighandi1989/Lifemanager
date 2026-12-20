@@ -319,6 +319,7 @@
         /* دورِ ۳۱ (file، B28·D16 — B s14 post 📜): سطرِ «کارِ تو در گفت‌وگو» که حساب دارد نشانِ صفحه را کنارِ خودش ندارد، هرچند مربی همان نوبت ✓/✗ را دیده بود — همان یک
            داور (ST.markOf27 / a46، C139) روی متنِ همان پیام؛ پیامِ بی‌حساب نشانی نمی‌گیرد. */
         var mk31 = ""; try { mk31 = A.STORY && A.STORY.markOf27 ? A.STORY.markOf27({ k: "calc", t: String(m.text || "") }, m) : ""; } catch (e31) { mk31 = ""; }
+        if (!/[✓✗]/.test(mk31)) mk31 = "";   // فقط حکمِ صفحه (✓/✗)؛ «— نسنجیده» ِ تنها روی پیامِ پیش‌بینی یا گزارش («۷۰ درصد مطمئنم …») سطرِ تازه نمی‌سازد
         add({ k: "chatwork", at: m.at || "", title: "کارِ تو در گفت‌وگو", lines: [clip(m.text, 400)].concat(mk31 ? [mk31] : []), src: { sess: seC.id, mid: mid0, text: m.text, at: m.at || "", title: seC.title || "" } }); }); }
     if (b && b.done) add({ k: "back", at: b.at, title: "بازنگری", lines: [b.glance ? "در یک نگاه: " + val(b.glance) : "", b.use ? "درس: " + val(b.use) : "", b.chkHow ? "وارسی: " + val(b.chkHow) : "", b.bestQ ? "پرسشی که بیشتر کمک کرد: " + val(b.bestQ) : "", b.taste ? "این نوع مسئله برایت: " + val(b.taste) : ""].filter(Boolean), from: b.from === "chat" ? "از گفت‌وگو" : "", hist: histOf(b, "use"), src: b.src && b.src.use ? srcOf(pid, { src: b.src.use }) : null });
     /* دورِ ۲۱ (R9، D·s31، bank #184/#187): مسئله‌های تازه‌ای که در بازنگری ساختی — هر کدام با «باز کن» (فقط به انتخابِ خودت) */
