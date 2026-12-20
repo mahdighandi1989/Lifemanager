@@ -2572,7 +2572,8 @@
     /* دورِ ۳۱ (B31·D18): پاسخ به «اطمینانِ کدام پیامد؟» ِ صفحه — فقط پیامِ بعدیِ او، که خودش اطمینانی ندارد، پرسش نیست و پیامدی می‌گوید (فعلِ آینده یا عدد) ⇒ 🎯 ِ همان با همان درصد.
        پیامِ دیگر پاسخ نیست و پرسش کنار می‌رود (هیچ‌چیز بی صدا ثبت نمی‌شود). این پرسش‌گر یک شیء دارد (coach.confAsk31) تا داورِ پرسش‌های صفحه (C208) آن را بگیرد. */
     var CA31 = (s0.coach || {}).confAsk31; if (CA31) { delete s0.coach.confAsk31; var pv31 = U[U.length - 2];
-      if (pv31 && String(pv31.at || "") === CA31.at && !/[؟?]\s*$/.test(t.trim()) && !confAll28(wpct(t)).length && !CONFX26.test(wpct(t)) && !past27(t)) { var oc31 = clean28(sents28(t)[0] || t).replace(/[.!\s]+$/, "");
+      var aw31 = false; try { aw31 = !!(A.ARB && A.ARB.which && (A.ARB.which(s0, m) || []).length); } catch (e) { }   /* داور «کدام پرسش؟» نوشت ⇒ این پاسخ مالِ این پرسش نیست */
+      if (!aw31 && pv31 && String(pv31.at || "") === CA31.at && !/[؟?]\s*$/.test(t.trim()) && !confAll28(wpct(t)).length && !CONFX26.test(wpct(t)) && !past27(t)) { var oc31 = clean28(sents28(t)[0] || t).replace(/[.!\s]+$/, "");
         if (cnt28(oc31) >= 2 && (FUT28.test(dg(oc31)) || /\d/.test(dg(oc31)))) { var bk31 = PR.bookPred(s0, oc31, at, "", "page", { p: CA31.p, raw: oc31 }); if (bk31) { sysLine25(s0, "🎯 «" + clip(bk31.text, 60) + "» — اطمینان: " + fa(CA31.p) + "٪ (همان «" + fa(CA31.p) + " درصد» ِ پیامِ پیشینت)."); return bk31; } } } }
     t = dayConf31(t);
     var r28 = apply28(s0, read28(t, /پیش[‌\s]?بینی/.test(t)), at, U); if (r28 !== undefined) return r28;
@@ -2972,7 +2973,7 @@
        نه گزارشِ سرانجامِ 🎯 ِ دیگر؛ (۲) در قاعدهٔ «تنها 🎯 ِ باز، یک واژه بس است» آن یک واژه نباید فقط نهادِ ادعا (نخستین واژهٔ محتواییِ آن) باشد — دربارهٔ «پارکت» یا «صاحبخونه»
        حرف‌زدن گزارشِ «نصب شد» یا «امضا کرد» نیست. «پارکت نصب شد» / «نصب تموم شد» همان‌طور گزارش است. */
     var conf31 = function (x) { var w = wpct(x); return (confAll28(w).length || CONFX26.test(w) || /(?:^|\s)شاید\s*\d{1,3}\s*(?:٪|%|درصد)/.test(w)) && !/مطمئن\s*بودم/.test(dg(x)); };
-    var subjOnly31 = function (y, x) { if (score28(y, x, false) > 0) return false; var K = kt28(strip28(y.text)), U1 = kt28(x), sh = K.filter(function (w) { return U1.some(function (v) { return sameW(w, v); }); });
+    var subjOnly31 = function (y, x) { if (/درست\s*(?:درومد|دراومد|درآمد|درنیومد|نبود|بود)|(?:غلط|اشتباه)\s*(?:بود|درومد|دراومد)|پیش[‌\s]?بینی/.test(dg(x))) return false;   /* داوریِ صریح یا نامِ پیش‌بینی ⇒ راهِ پیشین؛ «مسئلهٔ همان 🎯» (probHit27) به‌تنهایی گزارش نمی‌سازد (tD1 p23) */ var K = kt28(strip28(y.text)), U1 = kt28(x), sh = K.filter(function (w) { return U1.some(function (v) { return sameW(w, v); }); });
       /* ادعای عددی («حدودِ ۱۰ تا مشتری») با عددی در جمله («۹ تا مشتری اومدن») گزارشِ مقدار است، نه فقط نامِ نهاد */
       return sh.length === 1 && K.length >= 2 && sameW(sh[0], K[0]) && !(nums27(strip28(y.text)).length && nums27(strip28(x)).length); };
     sents28(t).forEach(function (s) { s = s.replace(CONV29, " ").trim(); if (!s || !isRep28(s) || conf31(s)) return;
@@ -3031,6 +3032,11 @@
     var all = (C.preds || []).filter(function (y) { return y && y.text && String(y.at || "") !== at; }), Q = s0.predAsk, did = null;
     var pick = function (said, pc) { var keep = C.preds; C.preds = all; var r = null; try { r = PR.predFor(s0, said, pc, false); } catch (e) { } C.preds = keep; return r; };
     /* پاسخ به پرسشِ پیشینِ صفحه */
+    /* دورِ ۳۱ (forecast، C208 — داورِ پرسش‌های صفحه، a47 A.ARB): پاسخِ او به پرسشِ داوریِ 🎯 (s.predAsk، فراهم‌کنندهٔ «settle») فقط وقتی پاسخ است که داور بگوید؛ وگرنه
+       پیوند وتو می‌شود (پرسش بسته می‌شود و سطرِ «بی‌جواب ماند» همان است). داور «کدام پرسش؟» نوشته باشد ⇒ هیچ داوری‌ای در این نوبت (C208 d). */
+    var arb31 = A.ARB && A.ARB.known ? A.ARB : null, arbW31 = false, arbNo31 = false;
+    try { if (arb31) { arbW31 = (arb31.which(s0, m) || []).length > 0; arbNo31 = Q && Q.state === "open" && Q.msg !== at && arb31.known(s0, m, "settle") && !arb31.answers(s0, m, "settle"); } } catch (e) { arb31 = null; }
+    if (arbW31) { if (Q && Q.state === "open" && Q.msg !== at) Q.state = "closed"; return Q || null; }
     if (Q && Q.state === "open" && Q.msg !== at) { Q.state = "closed"; did = Q;
       /* دورِ ۲۷ (story R5، C53؛ D27-13 pwD1 p7): «… حل شد» / «تموم شد» / «ثبت شد» سرانجامِ کارِ دیگری است، نه «شد» ِ این پیش‌بینی — مگر خودِ پیش‌بینی دربارهٔ همان کار باشد
          (پیش‌تر «به نظرم این دیگه حل شد» 🎯 ِ «درصدِ فراموشی حدودِ ۸ درصد» را «شد» بست؛ واقعیت ۱۵٪ بود) */
@@ -3042,7 +3048,7 @@
          («میانگین شد ۱۳٫۲»، «دیدم، الان درست شد»، «قسطِ آخرِ حصار …») پاسخ خوانده می‌شد. */
       var k28 = function (y) { return String(y.at) + "|" + (y.key || ""); }, L28 = Q.kind === "which" ? all.filter(function (y) { return !y.out && (!Q.cand || Q.cand.indexOf(k28(y)) >= 0); }) : [];
       var pick28 = function (L, said, pc) { var keep = C.preds; C.preds = L; var r = null; try { r = PR.predFor(s0, said, pc, false); } catch (e) { } C.preds = keep; return r; };
-      var px = Q.kind === "res" ? all.filter(function (y) { return String(y.at) === String(Q.pred) && (Q.pkey == null || String(y.key || "") === Q.pkey) && !y.out; })[0] : (L28.length && ansWhich28(t, L28) ? pick28(L28, t, pctOf(t)) : null);
+      var px = arbNo31 ? null : Q.kind === "res" ? all.filter(function (y) { return String(y.at) === String(Q.pred) && (Q.pkey == null || String(y.key || "") === Q.pkey) && !y.out; })[0] : (L28.length && ansWhich28(t, L28) ? pick28(L28, t, pctOf(t)) : null);
       var res = !px ? "" : Q.kind === "res" ? (Q.approx && /^\s*(?:آره|بله|آری|حساب\s*می[‌\s]?شه|میشه)(?![آ-ی])/.test(t) ? "شد" : Q.approx && /^\s*(?:نه|نخیر|حساب\s*نمی[‌\s]?شه|نمیشه)(?![آ-ی])/.test(t) ? "نشد" : ansRes28(px, t)) : Q.out || verdict28(px, Q.sent || "") || ansRes28(px, t);
       /* دورِ ۳۱ (forecast، C31-38 pwC2 p32 «حدودِ ۱۰ برای من یعنی ۹ تا ۱۱؛ پس شد.» به «این ۹ «حدودِ ۱۰» حساب می‌شود؟» ِ خودِ صفحه ⇒ «بی‌جواب ماند»): نتیجه‌گیریِ پایانِ پیامِ خودش
          («پس/یعنی/بنابراین شد|نشد|حساب می‌شه|حساب نمی‌شه») پاسخِ همان پرسشِ یگانهٔ صفحه است — داوری همان نتیجه‌گیری است، نه نفیِ میانِ پیام (C209). */
@@ -3571,6 +3577,9 @@
     if (/^\s*\[اصلاحِ پیامِ قبلی\]/.test(t)) return false;
     var L = pends26(s0).filter(function (P) { return String(P.msg) !== at && P.seen !== at; }); if (!L.length) return false;
     var R = herDays27(t), short = toks(t).length <= 6, td = today();
+    /* دورِ ۳۱ (answer، C208 (a)(b) — A31-38 oA1 p5 «ثبتش کن. در یک جمله: …» برای ثبتِ مسئله پرسشِ تاریخ را «به گفتهٔ خودت ثبت شد» کرد): «آره/ثبتش کن» ِ پاسخ فقط
+       وقتی پاسخِ پرسشِ تاریخ است که داورِ پاسخ (a47) بگوید — بقیهٔ خواننده دست‌نخورده (کوچِ کامل با dates) */
+    try { if (R.yes && A.ARB && A.ARB.dateYesOk && !A.ARB.dateYesOk(s0, t)) { R.yes = false; R.yesDates = []; } } catch (eA) { }
     /* «شنبه.» / «نه، پنجشنبه» — پیامی که جز روز چیزی نمی‌گوید؛ «امروز خسته‌ام» روزی برای آن کار نمی‌گذارد */
     var bare27 = !toks(x0.replace(DATEW27, " ").replace(/(?:^| )(?:یکم|اول|دوم|سوم|چهارم|پنجم|ششم|شیشم|هفتم|هشتم|نهم|دهم|یازدهم|دوازدهم|سیزدهم|چهاردهم|پانزدهم|پونزدهم|شانزدهم|شونزدهم|هفدهم|هجدهم|نوزدهم|بیستم|بیست|سی ?ام|ام|حدود|حدودا|حدوداً|تقریبا|تقریباً)(?![آ-ی])/g, " ").replace(/(?:^| )(?:نه|آره|بله|باشه|پس|بذار|بگذار|بعدش|بعدی|همون|همان)(?![آ-ی])/g, " ")).length;
     /* دورِ ۲۹ (C147، بانکِ R29 #158 در پنجشنبه): «امروز» ِ جملهٔ حال («امروز خیلی خسته‌ام») گزینهٔ «همین امروز» ِ پرسشِ دوپهلو نیست */
