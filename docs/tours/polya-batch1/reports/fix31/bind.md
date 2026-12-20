@@ -45,8 +45,7 @@ are propagation properties — **propagate's**. Disputed: none raised. Note for 
 CORPUS_R30_F8 binding entries: proved through the existing page tests that replay them (test_tour1_r30_correction.js, r29 bank) in the suite.
 
 ## C206 whole-tour diff (all 112 runs, every turn; BASE31 h31/B1 vs final; `--exclude tests/fixtures/r31_tour/NONREPRO.json`)
-`{"runs":112,"turns":8281,"changed":846,"excluded":199}`; BASE vs BASE (h31/B1 vs h31/B2) = 0. Final dump: N7 at 3 jobs + re-dump of B_aB3, B_s17,
-A_tA1 on the final page (the last code delta only reaches those runs; N6 ⇒ N7 ⇒ final differ nowhere else). 0 harness-invalid.
+`{"runs":112,"turns":8281,"changed":854,"excluded":199}`; BASE vs BASE (h31/B1 vs h31/B2) = 0. Final dump: a full 112-run dump of f092f826 (2 jobs) + re-dump of A_s07 and B_s11 on the final head (the last delta only removes a stored `edit31` field; those two runs are identical to the previous full dump otherwise). 0 harness-invalid.
 Every changed run, explained (a run's count includes the later turns that carry the same changed record):
 
 | run(s) | first turn | what changed | verdict |
@@ -63,7 +62,7 @@ Every changed run, explained (a run's count includes the later turns that carry 
 | B_nB2, B_nB3, C_pwC1, C_s23, D_tD1, D_arD2 | 7, 8, 54, 163, 3, 2 | 📜 retract line: compound proposals reversed as one item («۶ میلیون و ۲۴۰ ⇐ ۶ میلیون و ۱۵۰», «۱ و ۹ یازدهم ≈ ۱٫۸۲ ⇐ ۱٫۷۵») instead of the garbled «۶ میلیون و ۶ ⇐ ۱۵۰ میلیون و ۲۴۰» | intended (a40 arrow27) |
 | D_pwD1 | 17 | «با «میانگینِ هر مرور ۸ ثانیه» دوباره حساب شود» (copula «بود» trimmed) | intended |
 | B_aB3 | 14 | pair label «ماهی ۱۸» / «ماهی ۱۹» instead of «۱۸ میلیونه» / «۱۹ میلیونه» in the stale line and change notes; numbers and proposals unchanged | **side effect, not fixed** (display only: the magnitude word drops from the label; the attempt to keep it broke `numCopy23` — reverted) |
-| A_pwA1, A_s05, D_tD2, D_s35 | 80, 71, 11, 31 | `r.e` (runner probe) list order only; base-vs-base shows the same class (D_tD2, D_s35, A_s05 order) | not a page change (async order) |
+| A_pwA1, A_s05, B_s19, D_tD2, D_s31, D_s35 | 80, 71, 72, 11, 39, 31 | `r.e` (runner probe) list order only (same items); base-vs-base shows the same class (D_tD2, D_s31, D_s35, A_s05) | not a page change (async order) |
 | C_tC1, C_tC1t | 85 | `r.e` contains the page file path (LLA_FILE) | harness artifact |
 
 Side effects found by this diff **and fixed before hand-back**: (1) A_s01 «۲۱۶ میلیون، هزار رو اشتباه نوشتم» — her own fix of her result was held
@@ -106,7 +105,7 @@ stale engine — handed to propagate.
 | B s11 | yes (whole run, final dump) | **not run** — this session has no tool to launch a fresh agent; the coordinator must launch it | B31·D9 (S2) ⇒ propagate (the now-correct pair already produces the stale line «۴۹ ⇒ ۳۱ …» and the «این‌جا هم عوض شود؟» asks); not green-ready |
 
 ## Suite
-SUITE_RESULT
+Whole page suite on the final head, 4-job pool (`LLA_BROWSER_JOBS=4 pytest tests/test_learning_architecture_graph_browser.py`): **220 passed** (1:07:53). An earlier run on f092f826~ found 4 red (r23 #109, r26 U6/U38 — a syntax slip in my a27 comment, r28 story bank B179/B180 ✏️, and my own test over the 900 s limit); all fixed and re-proved before this run. Docs gate (`tests/test_learning_architecture_handbook.py`, `tests/test_supervisor_ownership.py`): 14 passed.
 
 ## Progress columns
 - families closed: F8-binding (a+b) in A, B, C, D — binding half of every round-31 F8 S1/S2 instance closed with page proof; their stale/proposal halves are propagate's.
