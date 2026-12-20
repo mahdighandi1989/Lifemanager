@@ -54385,7 +54385,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var I30 = (L.chatImp && L.chatImp.sess === seC.id) ? L.chatImp : null;
       var own30 = function (m) { try { var a = String(m.at || ""); if (!(A.STORY && A.STORY.owns) || A.STORY.owns(seC, pid, a)) return true; return !!(I30 && I30.cut && a >= String(I30.cut) && a <= String(I30.to || "~")); } catch (e) { return true; } };
       if (seC) (seC.msgs || []).filter(function (m) { return m && m.role === "user" && !sysTurn(m.text) && String(m.at || "") <= String(L.chat.at || L.stateAt || "~") && own30(m); }).forEach(function (m) { var mid0 = A.liveMsgId ? A.liveMsgId(m) : ""; if (usedM[mid0]) return;
-        add({ k: "chatwork", at: m.at || "", title: "کارِ تو در گفت‌وگو", lines: [clip(m.text, 400)], src: { sess: seC.id, mid: mid0, text: m.text, at: m.at || "", title: seC.title || "" } }); }); }
+        /* دورِ ۳۱ (file، B28·D16 — B s14 post 📜): سطرِ «کارِ تو در گفت‌وگو» که حساب دارد نشانِ صفحه را کنارِ خودش ندارد، هرچند مربی همان نوبت ✓/✗ را دیده بود — همان یک
+           داور (ST.markOf27 / a46، C139) روی متنِ همان پیام؛ پیامِ بی‌حساب نشانی نمی‌گیرد. */
+        var mk31 = ""; try { mk31 = A.STORY && A.STORY.markOf27 ? A.STORY.markOf27({ k: "calc", t: String(m.text || "") }, m) : ""; } catch (e31) { mk31 = ""; }
+        add({ k: "chatwork", at: m.at || "", title: "کارِ تو در گفت‌وگو", lines: [clip(m.text, 400)].concat(mk31 ? [mk31] : []), src: { sess: seC.id, mid: mid0, text: m.text, at: m.at || "", title: seC.title || "" } }); }); }
     if (b && b.done) add({ k: "back", at: b.at, title: "بازنگری", lines: [b.glance ? "در یک نگاه: " + val(b.glance) : "", b.use ? "درس: " + val(b.use) : "", b.chkHow ? "وارسی: " + val(b.chkHow) : "", b.bestQ ? "پرسشی که بیشتر کمک کرد: " + val(b.bestQ) : "", b.taste ? "این نوع مسئله برایت: " + val(b.taste) : ""].filter(Boolean), from: b.from === "chat" ? "از گفت‌وگو" : "", hist: histOf(b, "use"), src: b.src && b.src.use ? srcOf(pid, { src: b.src.use }) : null });
     /* دورِ ۲۱ (R9، D·s31، bank #184/#187): مسئله‌های تازه‌ای که در بازنگری ساختی — هر کدام با «باز کن» (فقط به انتخابِ خودت) */
     if (b && (b.newProbs || []).length) add({ k: "newprobs", at: b.newProbs[0].at || b.at || "", title: "مسئله‌های تازه‌ای که در بازنگری ساختی", lines: b.newProbs.map(function (x) { return "«" + x.t + "»" + (x.pid ? " — مسئلهٔ زنده شد" : ""); }), from: "از گفت‌وگو",
@@ -61639,7 +61642,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
   ST.wholeSaid = wholeSaid; AS.wholeSaid = wholeSaid;
   /* دورِ ۲۵ (classify P6، A25-12-b pwA1 «کل» بریده در «n!»): «!» ِ چسبیده به متغیرِ لاتین/پرانتز فاکتوریل است، نه پایانِ جمله (همان AS.FACT25 ِ a26) */
-  function clauses(t) { return String(t || "").split(/(?:(?<![A-Za-z)])!|[.؟?؛;\n])+(?=\s|$)|،\s*|,\s+|\s+و\s+(?=(?:شرط|به\s*شرط))|\s+(?:ولی|اما)\s+/).map(txt).filter(Boolean); }
+  /* دورِ ۳۱ (file، D31-7 — D s31 p8 «۳،۳،۴ میشه ۳۶»): ویرگولِ میانِ دو رقم (بی فاصله) جداکنندهٔ فهرستِ عددهاست، نه مرزِ بند — پیش‌تر «۴ میشه ۳۶» تنها «داده» شد
+     (a46 ‏ST.arithClauses همان را یک بند نگه می‌دارد). هم‌شکلِ منفی: «۳، ۴» (با فاصله) و «۲۰۰۰ وات، روزی ۳ ساعت» همان مرزِ بندند. */
+  function clauses(t) { return String(t || "").split(/(?:(?<![A-Za-z)])!|[.؟?؛;\n])+(?=\s|$)|،(?![0-9۰-۹])\s*|(?<![0-9۰-۹])،\s*|,\s+|\s+و\s+(?=(?:شرط|به\s*شرط))|\s+(?:ولی|اما)\s+/).map(txt).filter(Boolean); }
   var COND_RE = /(?:شرط(?:ش|ها|‌ها|مون)?\s*(?:اینه|این\s*است|اینست)\s*(?:که)?|به\s*شرطِ?\s*(?:این[‌\s]*که)?|شرط(?:ها|‌ها)?\s*[:：])\s*([^.!؟?\n]{3,})/;
   function condOf(t) { var m = COND_RE.exec(String(t || "")); return m ? clip(txt(m[1]).replace(/[،,]\s*$/, ""), 200) : ""; }
   /* دورِ ۲۴ (R2، A24-7، B24·D22): دادهٔ مسئله نه تلاشِ ردشده‌اش است («اولی را امتحان کردم: ساعت ۸ صبح …»)، نه پیامِ اصلاحش («یه اشتباه کردم: حقوقم ۱۸ نیست»)،

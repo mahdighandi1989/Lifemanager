@@ -104,6 +104,21 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
       ST.OWN31 = false; S.del && S.del('eprog_' + pid); return r.concat([off]); });
     return [J(x) === J([false, true, true, true, false, true, true]), J(x)]; };
 
+  /* ---------- D31-7 (D s31 p8, از arith): «۳،۳،۴ میشه ۳۶» در ویرگولِ میانِ رقم‌ها بریده نمی‌شود ---------- */
+  K.U_D31_7 = async () => { const x = await p.evaluate(() => [APP.STORY.dataOf('ضلع‌ها ۳،۳،۴ میشه ۳۶ تا کاشی.'), APP.STORY.dataOf('دیوار ۳ متره، قفسه ۶۰ سانته.'), APP.STORY.dataOf('عددها ۳، ۴ و ۵ هستن.')]);
+    /* هم‌شکل‌های منفی: «۳ متره، قفسه ۶۰ سانته» و «۳، ۴» (با فاصله) همان مرزِ بندند */
+    return [!x[0].some(d => /^۴ میشه/.test(d)) && x[0].some(d => /۳،۳،۴ میشه ۳۶/.test(d)) && x[1].length === 2, J(x)]; };
+  /* ---------- B28·D16 (B s14 post 📜): سطرِ «کارِ تو در گفت‌وگو» نشانِ صفحه را دارد ---------- */
+  K.U_B28_D16 = async () => { const x = await p.evaluate(() => { const S = APP.S; const sid = 'achat_t31b28', pid = 'pb_l_t31b28';
+      const m1 = { role: 'user', text: 'خب: t = (960-988)/(20/√25) = -28/4 = -7.', at: '2026-01-01T10:00:00.000Z' }, m2 = { role: 'user', text: 'فهمیدم کجاش غلطه.', at: '2026-01-01T10:01:00.000Z' };
+      S.put({ id: sid, type: 'achat', title: 't', msgs: [m1, m2], lprob: pid, lprobLog: [{ p: pid, at: '2026-01-01T09:00:00.000Z' }] });
+      const r = APP.liveCreate('آمار', 'احتمالِ کمتر از ۹۶۰ گرم؟', 'find', { by: 'user' }); const id = r.p.id; const g = S.get('eprog_' + id); g.solve = g.solve || {}; g.solve.live = Object.assign(g.solve.live || {}, { state: 'solved', stateAt: '2026-01-01T10:05:00.000Z', chat: { sess: sid, at: '2026-01-01T10:05:00.000Z' } }); S.put(g);
+      const sx = S.get(sid); sx.lprob = id; sx.lprobLog = [{ p: id, at: '2026-01-01T09:00:00.000Z' }]; S.put(sx);
+      const D = APP.dossier(id); const cw = (D.events || []).filter(e => e.k === 'chatwork').map(e => e.lines); return cw; });
+    /* هم‌شکلِ منفی: پیامِ بی‌حساب («فهمیدم کجاش غلطه.») نشانی نمی‌گیرد */
+    const a = x.filter(L => /-28\/4/.test(L[0]))[0], b2 = x.filter(L => /کجاش غلطه/.test(L[0]))[0];
+    return [!!a && a.some(l => /^حسابِ صفحه:/.test(l)) && !!b2 && b2.length === 1, J(x)]; };
+
   const only = process.env.ONLY;
   for (const k of Object.keys(K)) { if (only && k.indexOf(only) !== 0) continue; info.n++;
     let r; try { r = await K[k](); } catch (e) { r = [false, 'EXC ' + e.message]; }
