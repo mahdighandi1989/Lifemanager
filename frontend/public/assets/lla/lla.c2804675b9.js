@@ -38640,7 +38640,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۳ (Q3 «گفت‌وگو ⇄ صفحه یک داستان»، C23-11/A23-35/B·D5): همان said/ans ِ سنجیدهٔ همین پیام برای دفترِ داستان (a45_story.js) — یک منبع، نه سنجشِ دوم */
     C.saidOk = { key: key, at: String(um.at || ""), said: said.slice(), ans: qs.slice(), pk: pk, live: (P && P.live) || "", real: !!real, pasted: !!pasted };
     if (C.resBy) delete C.resBy;   // دورِ ۶ (G1): «نتیجه» دیگر تا ثبتِ صفحه نمی‌ماند — فقط C.rep برای پیامِ بعد
-    if (said.indexOf("u") >= 0 && !pasted && unkOk21(unkPhrase(ut)) && !(A.STORY && A.STORY.roleplay31 && A.STORY.roleplay31(ut))) { var UB = C.unkBy = C.unkBy || {}; UB[pk] = clip(unkPhrase(ut), 160); }   // مجهول به حرفِ خودش (برای سطرِ 🎯 ِ میانهٔ کار)
+    if (said.indexOf("u") >= 0 && !pasted && unkOk21(unkPhrase(ut)) && !(A.Q31 && A.Q31.T6 && A.STORY && A.STORY.roleplay31 && A.STORY.roleplay31(ut))) { var UB = C.unkBy = C.unkBy || {}; UB[pk] = clip(unkPhrase(ut), 160); }   // مجهول به حرفِ خودش (برای سطرِ 🎯 ِ میانهٔ کار)
     /* رویدادِ مرحله (R7): خواندنِ مدل جای خواندنِ الگوی همان پیام */
     var ek = "chat|" + clip(ut, 80); s.coachEv = (s.coachEv || []).filter(function (e) { return !(e && e.src === "chat" && e.key === ek); });
     /* تورِ پولیا (RN2e): همان نوبت گامی از مسئلهٔ زنده را گزارش کرد ⇒ رویدادِ اجرای این نوبت شناسهٔ همان کار را دارد (کارنامه یک بار می‌شمارد) */
@@ -61134,7 +61134,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       else chk209 = ST.checked209 ? ST.checked209(rid.pid ? { pid: rid.pid } : { sess: (se0 && se0.id) || rid.sess }) : null;
       if (!chk209 && rev26) chk209 = { by: "closed" }; } } catch (e209) { chk209 = null; }
     /* C209 (B31·D6 s20 p5 «فرضم اینه که … تموم شد دیگه!»): فرضیهٔ اکتشافیِ او مرحله را جابه‌جا نمی‌کند و نوار برچسبِ «ناتمام — اکتشافی» (B162) را نشان می‌دهد */
-    var ex209 = null; try { if (!solvedNow && !atBack24 && ST.lastRes209) { var lr209 = ST.lastRes209(rid.pid ? { pid: rid.pid } : { sess: (se0 && se0.id) || rid.sess }); if (lr209 && lr209.x209 === "explore") ex209 = lr209; } } catch (e209b) { ex209 = null; }
+    var ex209 = null; try { if (!solvedNow && !atBack24 && ST.lastRes209) { var lr209 = ST.lastRes209(rid.pid ? { pid: rid.pid } : { sess: (se0 && se0.id) || rid.sess }); if (Q31.T5 && lr209 && lr209.x209 === "explore") ex209 = lr209; } } catch (e209b) { ex209 = null; }
     var remain = solvedNow ? (/کنار رفت/.test(String(D.state || "")) ? "وارسیِ نتیجه با مقدارِ اصلاح‌شده — حکمِ پیشین کنار رفت" : "هیچ — به مقصد رسیدی") : atBack24 ? [cs26 ? "نتیجه با عددِ پیشین به دست آمده بود" + (cs26.o && cs26.n ? " («" + clip(cs26.o, 24) + "» ⇐ «" + clip(cs26.n, 24) + "»)" : "") + " — با مقدارِ درست دوباره حساب شود" : chk209 ? "فقط بازنگریِ خودت — حل به نتیجه رسید" : "وارسیِ نتیجه و بازنگری — نتیجه هنوز وارسی نشده", openD.length ? fa(openD.length) + " پیش‌نیازِ باز تا برگشت به خط" : "", openW.length ? openW.map(function (d) { return "⏸ «" + clip(d.step, 40) + "» منتظرِ برگهٔ " + (d.sheet ? "#" + fa(d.sheet) : "محلی"); }).join("، ") : ""].filter(Boolean).join(" · ") : [ex209 ? "ناتمام — اکتشافی: «" + clip(String(ex209.t || "").replace(/[«»]/g, "").trim(), 50) + "» هنوز ثابت نشده" : "", planTx, st.length ? fa(left) + " مرحله از " + fa(st.length) : "", openD.length ? fa(openD.length) + " پیش‌نیازِ باز تا برگشت به خط" : "", openW.length ? openW.map(function (d) { return "⏸ «" + clip(d.step, 40) + "» منتظرِ برگهٔ " + (d.sheet ? "#" + fa(d.sheet) : "محلی"); }).join("، ") : ""].filter(Boolean).join(" · ");
     var nowFa = solvedNow ? (livedPh === "b" ? "بازنگری — حل شد" : "مقصد — حل شد") : rev26 ? "بازنگری — هنوز بسته نشده" : openD.length ? "پیش‌نیازِ «" + clip(openD[openD.length - 1].concept, 50) + "»" : (cur ? cur.fa.replace(/^[۰-۹0-9]\)\s*/, "") : PH_FA[phNow] || "");
     /* دورِ ۳۰ (story، C183 — A23-8 s10 «مقصد: هیچ چیدمانی نیست که همهٔ قوانین را با هم برآورد» پس از آنکه چیدمان پیدا و وارسی شد): وقتی نتیجهٔ وارسی‌شده‌ای خواسته را جواب
@@ -62523,6 +62523,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var AS = A.ASSIST, S = A.S, h = A.h, fa = A.fa;
   if (!AS || !S || !A.V) return;
   var ST = A.STORY = A.STORY || {};
+  /* دورِ ۳۱ — قرنطینهٔ §10.2 (decisions/RULINGS_S10_2.md؛ docs/overhaul/REMOVAL_CANDIDATES.md): کد می‌ماند، مسیر با پرچم خاموش است.
+     T3: وتوی notAns209 بر گزارشِ نتیجهٔ مدل (finOf/wholeRes). T5: برچسبِ x209 روی res و سطرِ «ناتمام — اکتشافی». T6: roleplay31 گزارشِ u/d/c ِ مدل را نمی‌اندازد.
+     T13: شاخهٔ عبارتیِ CHECK209/CHECK209B در checked209 (حسابِ صفحه، رویدادهای حکم و ansLog ِ مدل می‌مانند). */
+  var Q31 = A.Q31 = A.Q31 || {}; Q31.T3 = false; Q31.T5 = false; Q31.T6 = false; Q31.T13 = false;
   function nowIso() { return A.nowISO ? A.nowISO() : new Date().toISOString(); }
   function txt(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   function clip(t, n) { var s = txt(t); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
@@ -62840,7 +62844,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        پیش‌تر جوابِ دومش «میانی» ماند و کارتِ «در گفت‌وگو به نتیجه رسیدی» تا پایان همان جوابِ نخستِ ردشده («۵ متر می‌خرم») را نشان داد. */
     if (ST.subRes(s, pid, ut, true)) return false;
     /* دورِ ۳۱ (stage، C209 — F20): فرضِ روشن‌شده («پس اون فرضم غلط بود و ابهامم هم حل شد»، B31·D11) یا فرضیهٔ اکتشافی («فرضم اینه که …»، B31·D6) جوابِ مجهول نیست */
-    if (ST.notAns209(ut, rx)) return false;
+    if (Q31.T3 && ST.notAns209(ut, rx)) return false;
     /* C209 (B31·D4 s15 p6): فعلِ مجهول در نقلِ «…» ِ او (پرسشی که سرِ کلاس پرسید) جوابِ خودِ او نیست — فقط حرفِ بیرون از گیومه */
     if (ansUnk(s, pid, rx) || ansUnk(s, pid, unq209(ut))) return true;
     if (ST.subRes(s, pid, ut)) return false;
@@ -62882,7 +62886,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     try { if (ST.arithChk && ST.arithChk(String(ut || ""), String(ut || "")).some(function (c) { return c && c.ok === false; })) return false; } catch (e) { }
     /* دورِ ۳۱ (stage، C209): فرضِ روشن‌شده / فرضیهٔ اکتشافی — و نتیجه‌ای که مدل در همان کنش «حدس» ثبتش کرد (s20 p5: result همان guess.text) — جوابِ مجهول نیست،
        حتی اگر مدل مرحله را «بازنگری» (ph:"b") خوانده باشد: گزارشِ مدل بی شاهدِ صفحه مرحله را جابه‌جا نمی‌کند */
-    if (ST.notAns209(ut, rx)) return false;
+    if (Q31.T3 && ST.notAns209(ut, rx)) return false;
     var gt209 = txtOf(a.guess); if (gt209 && rt && (quoteIn(gt209, rt) || quoteIn(nz(rt).replace(/[«»"]/g, "").trim(), gt209))) return false;
     if (ST.finOf(s, pid, ut, rx)) return true;
     return String(a.ph || "") === "b" && !ST.subRes(s, pid, ut);
@@ -63137,8 +63141,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var corr = !!(a.retract && typeof a.retract === "object") || CORRMSG24.test(ut);
     /* دورِ ۳۱ (stage، C209 — B31·D4 s15 p3 «خب بیا تمرین کنیم، تو شاگرد باش من معلم. مسئله: دو مثلث … طول x رو پیدا کن»): مسئلهٔ بازیِ نقشِ تمرینی مجهول/داده/شرطِ مسئلهٔ خودِ او
        (کلاسِ ساکت) نیست — پیش‌تر مقصدِ 🧭 همان مثلثِ تمرین شد و حرفِ بعدی‌اش «جوابِ» آن */
-    if (ST.roleplay31(ut)) said = said.filter(function (k) { return !/^(?:u|d|c)$/.test(k); });
-    var w = so && !corr && !ST.roleplay31(ut) ? wholeSaid(ut) : ""; if (w) I.push({ k: "whole", t: w });
+    if (Q31.T6 && ST.roleplay31(ut)) said = said.filter(function (k) { return !/^(?:u|d|c)$/.test(k); });
+    var w = so && !corr && !(Q31.T6 && ST.roleplay31(ut)) ? wholeSaid(ut) : ""; if (w) I.push({ k: "whole", t: w });
     if (real && said.length) {
       if (said.indexOf("u") >= 0 && !corr) { var up = unkOf(ut, stmtOf(s, pid), w); if (up) I.push({ k: "u", t: clip(up, 160) }); }
       if (said.indexOf("c") >= 0 && !corr) { var c = condOf(ut); if (c) I.push({ k: "c", t: c }); }
@@ -63154,7 +63158,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (said.indexOf("result") >= 0) { var rt = txtOf(a.result), rx = clip(rt && quoteIn(rt, ut) ? rt : ut, 300);
         /* نتیجه‌ای که فقط پرسش است («پس اصلاً تموم نمیشه؟») نتیجه نیست؛ نتیجهٔ کل (fin) یا میانی */
         if (!/[؟?]\s*$/.test(rx) || (rt && quoteIn(rt, ut) && !/[؟?]\s*$/.test(rt))) {
-          if (!(ST.splitOff(s, ut) > 0)) { var fin209 = ST.wholeRes(s, pid, ut, a), x209 = fin209 ? "" : ST.notAns209(ut, rx); I.push(x209 ? { k: "res", t: rx, fin: fin209, x209: x209 } : { k: "res", t: rx, fin: fin209 }); }   // دورِ ۲۶ (Q6): همان یک داوریِ مرحله (ST.wholeRes) — نتیجهٔ آزمونی که شکست خورد یا مدل «بازنگری» نخواندش جوابِ کل نیست   // دورِ ۲۵ (P5): یک داوری (ST.finOf) — نتیجهٔ میانی هرگز fin نیست؛ جواب با فعلِ خودِ مجهول fin است
+          if (!(ST.splitOff(s, ut) > 0)) { var fin209 = ST.wholeRes(s, pid, ut, a), x209 = fin209 || !Q31.T5 ? "" : ST.notAns209(ut, rx); I.push(x209 ? { k: "res", t: rx, fin: fin209, x209: x209 } : { k: "res", t: rx, fin: fin209 }); }   // دورِ ۲۶ (Q6): همان یک داوریِ مرحله (ST.wholeRes) — نتیجهٔ آزمونی که شکست خورد یا مدل «بازنگری» نخواندش جوابِ کل نیست   // دورِ ۲۵ (P5): یک داوری (ST.finOf) — نتیجهٔ میانی هرگز fin نیست؛ جواب با فعلِ خودِ مجهول fin است
         }
       }
     }
@@ -64762,7 +64766,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       M.forEach(function (m) { if (hit) return; var t = String(m.text || ""), o = unq209(t);
         if (P.pk && ST.pkAt && (P.se.coach || {}).pkLog && (P.se.coach.pkLog || []).length && ST.pkAt(P.se, m.at) !== P.pk) return;
         if (P.pid && ST.owns && !ST.owns(P.se, P.pid, m.at)) return;
-        if (ST.chkText209(t) || (m.id !== R.mid && String(m.at || "") >= String(R.at || "").slice(0, 19) && arithOk209(t))) hit = { by: "her", quote: clip(t, 160) }; });
+        if ((Q31.T13 && ST.chkText209(t)) || (m.id !== R.mid && String(m.at || "") >= String(R.at || "").slice(0, 19) && arithOk209(t))) hit = { by: "her", quote: clip(t, 160) }; });
       /* گزارشِ مدل که پرسشِ وارسیِ همین مرحله («نتیجه را وارسی کن …») با پیامی از او پس از نتیجه پاسخ گرفت (دفترِ سنجیدهٔ ansLog: فقط پیامِ واقعیِ او) — مدل گزارش می‌دهد، صفحه پیام را می‌سنجد */
       if (!hit) { var key0 = P.pid ? "l:" + P.pid : P.pk; ((P.se.coach || {}).ansLog || []).forEach(function (e) { if (hit || !e || !ST.chkQ209(e.q) || String(e.at || "") < String(R.at || "").slice(0, 19) || (key0 && e.pk && e.pk !== key0 && !(P.pid && e.pk === P.pk))) return; hit = { by: "her", quote: "پاسخِ تو به «" + clip(e.q, 60) + "»" }; }); } });
     return hit;

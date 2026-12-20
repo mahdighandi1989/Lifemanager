@@ -554,3 +554,23 @@ Basis: `docs/tours/polya-batch1/decisions/RULINGS_S10_2.md` and the audit `docs/
 - **What:** un-asked candidates (`regDiff`) joined the name-matching of every reply.
 - **Why off:** on the page-only paths (`shownNamed`, the `sysLines` `tieAnswer(oS, …)` reader) it widened a page guess on her raw message.
 - **Status:** `Q31.L2 = false` ⇒ `extCands` joins only when the caller passes `opt.ext === true`, i.e. the model-report sites: `tieAnswer` `byQuote && yes && span`, the `sysLines` `d.fit === true` check, and the `qp31` model-quote routing (L5). Reopens: C31-12 «کارگاهی» (tC1t) on the no-report path.
+
+### `APP.Q31.T3` — `ST.notAns209` veto in `ST.finOf` / `ST.wholeRes` (a45_story.js) — stage T3
+- **What:** «ابهامم حل شد» / «فرضم اینه که …» vetoed the MODEL-reported whole result (`said:result`, `ph:"b"`).
+- **Why off:** a word pattern overrules a model report (R1, quarantine side). Proper form: a model field such as `coach_state.result_kind` verified by quote, or the page asks «این جوابِ نهاییِ «مجهول» است؟».
+- **Status:** `Q31.T3 = false`; `ST.notAns209` kept (still used by T2 `coachPhase0`/`turnSig` and T4 `assume`, both KEEP). Reopens: B31·D6, B31·D11 (model-overriding half).
+
+### `APP.Q31.T5` — `x209` label on the `res` item and the 🧭 «ناتمام — اکتشافی» line (a45 `onState`, a44 `A.ROUTE.model`) — stage T5
+- **What:** a pattern class `x209:"explore"` stored on her story item and shown in 🧭.
+- **Why off:** a class decided by `EXPLORE209` on her text, no model report, no question, is stored.
+- **Status:** `Q31.T5 = false` (no `x209` stored; old stored labels not displayed). Reopens: B31·D6 (label half).
+
+### `APP.Q31.T6` — `ST.roleplay31` / `ROLE31` (a45 `onState`, a27 `unkBy` guard) — stage T6
+- **What:** «تو شاگرد باش …» dropped the model's `said` u/d/c and skipped `wholeSaid`.
+- **Why off:** overrides a model report by a pattern; the model field `coach_state.role: "self|teacher"` exists for this.
+- **Status:** `Q31.T6 = false`; `ST.roleplay31` kept, not consulted. Reopens: B31·D4.
+
+### `APP.Q31.T13` — `CHECK209`/`CHECK209B` phrase branch inside `ST.checked209` (a45_story.js) — stage T13 (split)
+- **What:** her phrase («با ضرب چک کردم», «شرط به شرط نگاه کردم …») made the 🧭 say «حل به نتیجه رسید».
+- **Why off:** R2 — a display claim derived from a pattern. Kept: `arithOk209`, verdict/back events, the model `ansLog` path; `ST.chkText209` still selects questions (T11/T12, KEEP).
+- **Status:** `Q31.T13 = false`. Reopens: C209 label, A aA2/aA3/aA4 (phrase-only check reports).
