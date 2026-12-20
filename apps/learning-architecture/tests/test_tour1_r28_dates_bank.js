@@ -161,7 +161,9 @@ const HELPERS = () => {
   await run(45, async () => { await fresh(4); const r = await E(async () => { const o = { td: APP.today(), d7: __D(7) }; const n0 = __sys().length; await __say('تا جمعه گزارش رو می‌فرستم'); o.l = __sys().slice(n0); o.pend = __pend(); o.dl = __dl(); return o; });
     B(45, r.pend.length === 1 && r.pend[0].amb && one(r.l).length === 1 && /همین امروز یا/.test(one(r.l)[0]) && r.dl.length === 0, r); });
   await run(46, async () => { await fresh(0); await E(async () => { await __say('فردا دارو می‌خرم'); }); await day(2); const r = await E(async () => { const n0 = __sys().length; await __say('آره'); return { l: __sys().slice(n0), dl: __dl(), pend: __pend() }; });
-    B(46, r.dl.length === 0 && r.pend.length === 0 && !r.l.some(x => /📅 از حرفِ خودت/.test(x)), r); });
+    /* DECISIONS_R31 C211 (D31-22) جای «pend خالی» را گرفت: پرسشی که روزش بی‌جواب گذشت گم نمی‌شود — یک ردیفِ بازِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» می‌ماند؛
+       «آره» ِ پس از آن روز هنوز هیچ چیز ثبت نمی‌کند (بخشِ ثبت‌نشدنِ همین مورد دست‌نخورده) */
+    B(46, r.dl.length === 0 && r.pend.every(x => x.free) && r.pend.length <= 1 && !r.l.some(x => /📅 از حرفِ خودت/.test(x)) && r.l.filter(x => /گذشت/.test(x)).length <= 1, r); });
   await none(47, () => fresh(0), '۸ ماهه دارم پس‌انداز می‌کنم');
   await run(48, async () => { await fresh(0); const r = await E(async () => { await __say('شنبه کتاب می‌خرم'); await __say('یه مثال برای کسرها می‌خوام', 'می‌خوای یه مثال ببینی؟'); await __say('باشه'); return { dl: __dl() }; });
     B(48, r.dl.length === 0, r); });
