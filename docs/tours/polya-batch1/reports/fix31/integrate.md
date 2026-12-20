@@ -4,7 +4,7 @@ Branch `integrate31` from merge31 23658823. Plan: `decisions/RULINGS_S10_2.md` +
 
 ## ▶ RESUME
 - Done: all six merges (propagate ceef77f6, loop 773f3a28, dates 0c67ed9f, forecast 55099fdc, stage 70aac19f, surface 41a06e65) and all quarantines (loop f16af578, stage e10fba78, forecast 58039953, dates 82208778; flags in `APP.Q31`, recorded in REMOVAL_CANDIDATES).
-- Step 4: every r31 fixer test green (table below). Whole page suite running (`int31/suite.txt`); BASE dump running on 23658823 (`int31/BASE`, worktree `int31/basewt`, ~1 run/min). Next: NEW dump on the integrate31 head into `int31/NEW` (`node apps/learning-architecture/tests/tour1_r31_fullreplay.js dump --out …/int31/NEW --jobs 3`), then `diff BASE NEW --exclude apps/learning-architecture/tests/fixtures/r31_tour/NONREPRO.json`, docs gate, step 6 docs (WL192/PR189/§12 127).
+- Step 4 done (suite below). BASE dump done (`int31/BASE`, 112 runs). NEW dump running on a696def6 (`int31/NEW`). Next: `node apps/learning-architecture/tests/tour1_r31_fullreplay.js diff …/int31/BASE …/int31/NEW --exclude apps/learning-architecture/tests/fixtures/r31_tour/NONREPRO.json`, classify, docs gate, step 6 docs (WL192/PR189/§12 127).
 - Doc conflict helper: `/tmp/claude-0/s/967059300564/scratchpad/int31/resolve_docs.py`; bundle helper `int31/bundle_fix.sh`.
 
 ## Merges
@@ -44,3 +44,11 @@ Expected-reopened = a case of quarantined behaviour, now run twice: flag ON ⇒ 
 | forecast_replay | green; expected-reopened A_s01 F4, C_pwC2 F14+F3+F6, D_tD2 F16+F10, D_tD4 F3+F14+F17, A_s05 F9, A_aA4 F9, B_oB1 F18+F9. Runtime > 25 min (it exceeds the gate's default 900 s per file) |
 | dates | green; expected-reopened blocks C211 lifecycle (D6), F6-031 s01 (D7), C213 tD4 (D9+D6), C213 F6-042 (D9+D6), C182 rel past (D11b), A31-6 s01 (D12). One flaky page-open timeout (A31-6 neg k=5) on the first run, not repeated |
 | surface_replay | green after one test change: B_s12 B30·D1 expected «بازنگریِ خودتان»; after the stage merge an unchecked result's «مانده» is the neutral «وارسیِ نتیجه و بازنگری — نتیجه هنوز وارسی نشده» (stage F20/C209, also with T13 on — checked with `LLA_Q31=T13`). Merge interaction, not a quarantine; the «no خودت» rule is kept |
+
+### Whole page suite (`python -m pytest tests/ -q -k "learning_architecture or lla"`, LLA_BROWSER_JOBS=4, LLA_BROWSER_TIMEOUT=3600, on 4838a8f6)
+**4 failed, 261 passed** in 1 h 51 min. Each failure:
+| Test | Cause | Action |
+|---|---|---|
+| `test_lla_boot_guard.js` | C218 static rule: `test_affect.js` (supervisor 79d95131) used `require('playwright')`; r31 `loop_3`/`loop_4` opened the page via the lib only — merge interaction | a696def6: both open through `lla_boot.js`; re-run: affect, loop_3, loop_4 green; boot_guard green alone (twice); one parallel run hit its «look-alike» self-test once (flake under load) |
+| `test_tour1_r11_coach.js`, `test_tour1_r12_coach.js` | `prompt_tap.js` requires `apps/learning-architecture/node_modules/playwright`, absent in this environment (playwright is global here) — environment, unrelated to the merge | none |
+| `test_tour1_r17_coach.js` rc4- | **regression from the stage merge**: the «abandoned answer» negative (she checked «۶», then «نه، جوابم عوض شد، ۸ است.») is now «verified». Bisected: green at 55099fdc (after forecast), red at 70aac19f (after stage), red at head; green on 23658823. Not a quarantine; the stage changes touching this are KEEP items (T10 `guessVerdicts22` `ck31`, T11 `chkVerdict` `page31`, T14 `sup31`). Not fixed here (no fixing of defects in this step) | **open** — for the stage family / coordinator |
