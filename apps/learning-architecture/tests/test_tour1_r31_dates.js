@@ -121,6 +121,18 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     const r = await E(async () => ['داداشم یه روز زنگ می‌زنه.', 'همیشه یه روز زنگ می‌زدم.', 'اگه یه روز وقت کنم به تعمیرکار زنگ می‌زنم.', 'سلام، یه روز گذشت.', 'یه روز خوب بود.'].map(x => APP.PR.dayless31(x).length));
     X('C213 neg: نیتِ دیگری، عادتِ گذشته، فرضی و روایت ثبت نمی‌شوند', r.every(n => n === 0), r); });
 
+  /* ---------- C182 (A31-5 s01 p53، C31-27 aC3 p41، D31-35 tD4 p32): «ماهِ پیش … رفتم بانک» ⇒ یک سطرِ «📜 کارِ گذشته — ماهِ پیش»؛ «فردا بانک» ِ ثبت‌شده باز می‌ماند ---------- */
+  await run('C182 rel past', async () => { await fresh(0);
+    const r = await E(async () => { const o = { d1: __D(1) }; await __say('امروز خسته‌ام. فردا بانک.'); await __say('آره.'); o.w0 = __when(/بانک/);
+      const n0 = __sys().length; await __say('ماهِ پیش هم یه بار رفتم بانک و درباره‌ی وام پرسیدم.'); o.l = __sys().slice(n0); o.w1 = __when(/بانک/); o.open = __open(/بانک/);
+      const n1 = __sys().length; await __say('هفته‌ی پیش رفتم بانک و دفترچه‌م رو گرفتم.'); o.l2 = __sys().slice(n1); o.w2 = __when(/بانک/); return o; });
+    X('C182 rel: بانکِ فردا باز ماند (ثبت بود)', r.w0 === r.d1 && r.w1 === r.d1 && r.w2 === r.d1 && r.open, r);
+    X('C182 rel: «📜 کارِ گذشته — ماهِ پیش» و «… — هفتهٔ پیش»', r.l.some(x => /کارِ گذشته — ماهِ پیش/.test(x)) && r.l2.some(x => /کارِ گذشته — هفتهٔ پیش/.test(x)), r); });
+  /* منفی‌ها (F6R31-082/168/284/353): زمانِ گذشتهٔ نسبی در گزارشِ چیزِ دیگر یا کسِ دیگر ⇒ هیچ سطرِ کارِ گذشته */
+  await run('C182 rel neg', async () => { await fresh(0);
+    const r = await E(async () => ['فروشنده گفت رنگ از ماهِ پیش ۱۲٪ گرون‌تر شده.', 'قبضِ ماهِ پیش ۵۰۰ کیلووات‌ساعت بود.', 'برگ‌هاش ۱۰ روز پیش زرد شد — درست درومد.', 'پارسال یعنی ۳۷٪ مشتری‌ها دوباره سفارش دادن.'].map(x => APP.PR.pastActs30(x, APP.today()).length));
+    X('C182 rel neg: هیچ کارِ گذشته‌ای', r.every(n => n === 0), r); });
+
   try { await b.close(); } catch (e) { }
   const ks = Object.keys(res); console.log(JSON.stringify({ cases: ks.length, ok: ks.filter(k => res[k]).length, red: ks.filter(k => !res[k]) }));
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n' + errors.join('\n')); process.exit(1); }
