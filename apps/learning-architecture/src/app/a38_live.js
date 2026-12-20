@@ -5820,6 +5820,8 @@
     return out.sort(function (a, b) { return a.s - b.s; });
   }
   A.liveNumOccs = numOccs;
+  /* پایلوتِ F8: خانوادهٔ یکای عددهای یک متن (طول، جرم، پول، …) — برای وارسیِ «مقدارِ پیشین و درست هم‌یکا»؛ فقط عددهای یکادار */
+  A.liveUnitFams31 = function (t) { var F = []; try { numOccs(t).forEach(function (o) { var f = o.u ? ufam(o.u) : ""; if (f && F.indexOf(f) < 0) F.push(f); }); } catch (e) { } return F; };
   function ufam(u) { return u ? (UFAC[u] ? UFAC[u][0] : u) : ""; }
   function ufac(u) { return u && UFAC[u] ? UFAC[u][1] : 1; }
   function veq(a, b) { return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(a), Math.abs(b)); }
@@ -6448,7 +6450,12 @@
     var Ft0 = tokz(frag).map(nz), Xt0 = tokz(fix).map(nz);
     if (nz(fix) === nz(frag) || (Xt0.length && Xt0.every(function (w) { return Ft0.indexOf(w) >= 0; }))) return { ok: false, err: "اصلاح همان مقدارِ پیشین است (تأیید، نه اصلاح)" };
     var curOwn = String(cur).replace(/«[^»]*»|"[^"]*"|“[^”]*”/g, " ");   // دورِ ۲۱ (bank #87): حرفِ نقل‌شده نشانهٔ اصلاحِ حرفِ خودش نیست
-    if (!selfCorr(curOwn) && !contrastOld(curOwn, frag)) return { ok: false, err: "پیامِ کنونی نشانهٔ اصلاحِ حرفِ خودش را ندارد" };
+    /* F8-8 (قرنطینه با Q31.F8_8؛ پایلوتِ F8 ِ دورِ ۳۱): selfCorr/contrastOld گزارشِ مدل را رد نمی‌کنند. خاموش ⇒ نشانه فقط وقتی نیست که پرسیده شود: این راه همان تصمیمِ a27
+       (retractCheck، همین پیام) را دنبال می‌کند — آن‌جا پذیرفته شد یا خودش به پرسشِ صفحه «بله» گفت (_her31) ⇒ پذیرفته؛ وگرنه پرسش (چیزی عوض نمی‌شود). */
+    if (!selfCorr(curOwn) && !contrastOld(curOwn, frag)) { var Q31 = A.Q31 || {};
+      if (Q31.F8_8) return { ok: false, err: "پیامِ کنونی نشانهٔ اصلاحِ حرفِ خودش را ندارد" };
+      if (!rt._her31) { var cm31 = U0[ci], cid31 = msgId(cm31), RL31 = ((se.coach || {}).retracts || []).filter(function (x) { return x && x.cur === cid31; });
+        if (!RL31.some(function (x) { return x.ok; })) return { ok: false, err: "صفحه پیش از عوض کردن از خودش می‌پرسد: «اصلاحِ «" + clip(txt(rt.old) || frag, 40) + "» به «" + clip(fix, 40) + "»؟»", ask31: "confirm", ask: [] }; } }
     return { ok: true, m: m, mid: msgId(m), frag: frag, fix: fix, what: KIND_OF[rt.what] ? rt.what : "", cur: cur };
   };
   /* دورِ ۲۱ (R3a/R4، bank #73/#96): ردِ گزارشِ اصلاح هم یک نتیجه است — در دفترِ اصلاح‌های سشن (برای پرونده و پرامپتِ نوبتِ بعد) و با note ِ ساده */

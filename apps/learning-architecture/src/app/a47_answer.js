@@ -144,6 +144,15 @@
       named: function (t) { if (/دوباره|بازوارسی|وارسی|همون[\s‌]*جواب|همان[\s‌]*جواب|نتیجه/.test(t)) return true; var n = NUMS(P26.fix); return n.length > 0 && NUMS(t).some(function (x) { return n.indexOf(x) >= 0; }); } }];
   });
 
+  /* پرسشِ بستهٔ اصلاح (پایلوتِ F8 ِ دورِ ۳۱، a27 retractRun20 ⇒ coach.corrAsk31): موضوع = واژهٔ «اصلاح» یا یکی از دو مقدارِ همان پرسش (پیشین/درست) */
+  ARB.provide("corr", function (s, c) {
+    var P = s && s.coach && s.coach.corrAsk31; if (!P || P.state !== "open") return []; var pk = c.prev && AS.msgId ? AS.msgId(c.prev) : "";
+    if (c.um && AS.msgId && AS.msgId(c.um) === P.cur) return [];   // خودِ پیامی که پرسش از آن آمد جوابِ آن نیست
+    var N = []; (P.items || []).forEach(function (y) { N = N.concat(NUMS(y.q && y.q.old), NUMS(y.q && y.q.fix)); });
+    return [{ kind: "corr", id: "corrAsk31", last: !!pk && P.cur === pk, text: "❓ " + clip(P.q, 80),
+      named: function (t) { if (/اصلاح/.test(t)) return true; var n = NUMS(t); return N.length > 0 && n.some(function (x) { return N.indexOf(x) >= 0; }); } }];
+  });
+
   /* ---------- تصمیم ---------- */
   ARB.pending = function (s, msg) {
     var c = ctxOf(s, msg), L = [];
