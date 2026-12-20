@@ -405,4 +405,5 @@
 ## ⏸▶ 2026-12-20 05:35 UTC — wave 2 stopped by the weekly limit (all six fixers, 2026-12-19); resuming
 - Heads at stop: answer 972c9faf (clean), arith 42663cd3 (clean), prior 8e7d5437 (clean; its hand-back report is committed, its final reply was not sent), bind f092f826 (6 uncommitted files), propagate 5bce8a88 (1 uncommitted file), file b52a90a4 (clean).
 - Resume: send each agent a message to continue from where it stopped. If an agent cannot be resumed, launch a new one on the same branch: «continue from the last commit; check `git status`; finish your FIX31 scope; hand back».
+- 05:40 UTC: all six resumed via SendMessage (same agents, same worktrees).
 - Nothing has been merged from wave 2 yet. merge31 = harness + oracle (work branch cc71a72a+).
