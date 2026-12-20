@@ -88,7 +88,8 @@ Look-alikes (C208): A s01 T37 «شنبه نه، یکشنبه» + «آره» — 
 ## Suite / gates
 - Docs gate: `python -m pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py` — 14 passed.
 - Whole page suite, 4-job pool, run 1 (on aa912853): 209 passed, 8 failed (old banks — all fixed in 10f97599, each re-run green alone).
-- Whole page suite, 4-job pool, run 2 (on 10f97599): 216 passed, 1 failed — my own `test_tour1_r31_answer.js` C202 check counted PROMPTS, and one message builds two prompts (routing + coach); the check now counts messages (the page showed the parked line for ONE message). Re-run of `test_tour1_r31_answer.js` alone: see the final reply.
+- Whole page suite, 4-job pool, run 2 (on 10f97599): 216 passed, 1 failed — my own `test_tour1_r31_answer.js` C202 check counted PROMPTS, and one message builds two prompts (routing + coach); the check now counts messages (the page showed the parked line for ONE message). Re-run of `test_tour1_r31_answer.js` alone: 8/8 NO ERRORS.
+- Whole page suite, 4-job pool, run 3 (merged head with prior + arith, 6363e5aa + docs): **220 passed, 1 failed — `test_lla_boot_guard.js`** (harness self-test, look-alike «a store the test itself cleared stays cleared» got the store back with no counted restore). Not a page change: it fails the same way alone, twice, and also with `LLA_FILE` = the BASE31 dist; `lla_boot.js` / `test_lla_boot_guard.js` are byte-identical to the harness head f67ae8c9; it passed in my run 2 two days earlier ⇒ environmental (harness area) — handed to harness / the coordinator.
 
 ## Progress columns
 - families closed: F23 (answer binding) for its S1s (B31·D24, C31-11) in every run that showed them (pwB1; tC1, tC1t);
