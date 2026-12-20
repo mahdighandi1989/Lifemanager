@@ -4,7 +4,7 @@
 //  C136     هم‌شکل‌های منفی از رونوشت‌های round28*/round29* (aB4 p4، aD3 p4، pwA2 p11 ِ دورِ ۲۸) — حکمی که دونده درست دانسته بود می‌ماند
 //  bank     همهٔ ورودی‌های R1.arith_reader در بانکِ مستقلِ tests/variants/VARIANTS_R29.json (ویرایش‌نشده)
 //  clock    هیچ انتظاری به تاریخ بسته نیست. LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE29)؛ ONLY=engine,clauses,block,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

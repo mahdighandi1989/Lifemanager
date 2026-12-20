@@ -1,5 +1,5 @@
 // «گره‌گشا» — ورزیدگی و پیگیری (a17_kpractice.js) روی نسخهٔ مستقلِ ساخته‌شده (dist/learning-architecture.html)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

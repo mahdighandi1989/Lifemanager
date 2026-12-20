@@ -4,7 +4,7 @@
 //  bank     همهٔ ورودی‌های P1 در بانکِ مستقلِ tests/variants/VARIANTS_R25.json (رفتارِ محضِ مدل یا سهمِ سازوکارِ دیگر با دلیل در info.nc)
 //  clock    روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE25)؛ ONLY=pwA1,pwA2,pwD1,pwB2,aA4,mid,recall,retract,proof,page,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

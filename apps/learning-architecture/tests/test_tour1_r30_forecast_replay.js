@@ -1,7 +1,7 @@
 // تورِ پولیا (دستهٔ ۱، دورِ ۳۰، سهمِ «forecast») — C101 (ج) + C137 + C179: بازپخشِ صفحه‌ای در هر چهار گروه. هر fixture (tests/fixtures/r30_forecast/*.json) همان گام‌های
 // کنترلِ دونده (ctl/cN.json ِ T/round30X) و همان جواب‌های مدلی است که او گرفت (ai/rN.txt، جفت‌شده با «نوبتِ تازه»ی همان فراخوان)، با ساعتِ همان اجرا.
 // صفحه واقعاً اجرا می‌شود؛ فقط آن‌چه صفحه از حرفِ خودِ او می‌سازد وارسی می‌شود. LLA_FILE = ساختِ دیگر؛ ONLY=<نامِ fixtureها با ویرگول>.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r30_forecast');

@@ -12,7 +12,7 @@
 //  own     s23 (قیاس)، s02 (resultQ ِ بازگفته)، s11 r1 (A191 ⇐ u5) با واژه‌های خودِ دستیار؛ بازگفتِ عینیِ پرسشِ صفحه همان متن (کنترل)
 //  best    «کدام پرسش کمک کرد؟» (#lpBBest) در بازنگری: گزینهٔ 💬 با واژه‌های دستیار؛ پرسشِ صفحه که در گفت‌وگو هم عیناً پرسیده شد یک گزینه است (یکی کردن)
 // LLA_FILE = ساختِ دیگر (خطِ قرمز: ساختِ bd815fb)؛ ONLY=lnew,ended …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

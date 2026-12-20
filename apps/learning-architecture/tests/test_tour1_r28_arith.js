@@ -6,7 +6,7 @@
 //  neither  کنارِ هر مثبت شبیهِ منفی‌اش (C84: هر دو خوانش ⇒ پرسش؛ C85: پس از تقسیم «می‌مونه» باقی‌مانده است؛ «آره» ِ تنها خوانش برنمی‌گزیند؛ …)
 //  clock    روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE28)؛ ONLY=engine,answer,block,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

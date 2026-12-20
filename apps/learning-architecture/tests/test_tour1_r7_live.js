@@ -1,7 +1,7 @@
 // تورِ دستهٔ ۱ ِ پولیا — دورِ ۷ ِ اصلاح («live»): DECISIONS_R7 بندهای H2 (اولویتِ پرسشِ نوبت در coachCore) و H3 (واژه‌ها و پرچم‌ها).
 // هر بند روی مسیرِ واقعیِ کاربر: فرم‌های «🔭 مسئلهٔ حل‌نشدهٔ خودم» و پنجرهٔ واقعیِ دستیار با مدلِ بدلیِ «میانگینِ لفظی» (پرسشِ نوبت از خودِ پرامپتِ ساخته‌شده خوانده می‌شود).
 // خطا ⇒ کدِ خروجِ غیرصفر. LLA_FILE (اختیاری) = مسیرِ html ِ ساختِ دیگر (خطِ قرمزِ پیش از اصلاح). ONLY=<پیشوندِ بند> فقط همان بند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 (async () => {

@@ -6,7 +6,7 @@
 //  c100   A28-36 oA1 «(دورِ ۲۷، C53)»؛ A28-39 pwA2 «(اصلاح شد ⇐ «maybe»)»؛ A28-31 aA3 «موعدِ «…» در موعدهای باز نیست».
 //  bank   ورودی‌های R7 در بانکِ مستقلِ tests/variants/VARIANTS_R28.json (اگر هست)
 // هر مثبت منفیِ هم‌شکلِ خودش را دارد. هیچ تاریخِ تقویمی‌ای ثابت نیست. LLA_FILE = ساختِ دیگر؛ ONLY=c99,route,reg,tie,c100,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

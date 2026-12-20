@@ -2,7 +2,7 @@
 //  runners  بازپخشِ صفحه‌ایِ خودِ اجراهای دونده‌ها (tests/fixtures/r29_prior از T/round29X/<sid>/ctl و ai — فقط خواندن): B nB2، B pwB1، B pwB3، D tD1، C s28
 //  bank     همهٔ ورودی‌های R3.prior_work در بانکِ مستقلِ tests/variants/VARIANTS_R29.json (۱۰۱–۱۳۷)
 //  هیچ انتظاری به تاریخِ تقویم بسته نیست (روزِ صفحه منجمد / ساعتِ Playwright). LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE29)؛ ONLY=runners|B_nB2|…|bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

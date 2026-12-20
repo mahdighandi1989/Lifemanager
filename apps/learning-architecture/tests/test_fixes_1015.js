@@ -1,6 +1,6 @@
 // اصلاح‌های صفِ بازبینیِ اجرا (۲۰۲۶-۱۰-۱۵) — روی نسخهٔ مستقلِ ساخته‌شده (dist/learning-architecture.html)
 // هر بخش یک نقصِ کارزارِ زنده (camp/v01…v08) یا بازبینِ UI را می‌سنجد؛ شمارهٔ بخش = شمارهٔ نقص در دستورِ کار.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

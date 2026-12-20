@@ -57,7 +57,7 @@ const r3 = run('run'); chk(r3.routine.alarms.some(a => /اصلاح‌نشده/.t
 fs.rmSync(dir, { recursive: true, force: true });
 delete process.env.EPI_BT_DIR;
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = require('./lla_boot.js');
   const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
   const b = await chromium.launch(); const info = {};
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });

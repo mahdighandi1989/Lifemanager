@@ -2,7 +2,7 @@
 // ورودی‌ای که این سهم برآورده نمی‌کند در info.nc با دلیل می‌آید (هرگز بی‌صدا رد نمی‌شود، هرگز ویرایش نمی‌شود). جایی که روشن‌سازیِ DECISIONS_R28 (C102–C131) با
 // ورودی ناسازگار است، روشن‌سازی برنده است و ناسازگاری همین‌جا گزارش می‌شود (#153 ⇐ C120).
 // LLA_FILE = ساختِ دیگر؛ ONLY=<شماره‌ها با ویرگول>. هیچ تاریخِ تقویمی در انتظارها نیست (#160: ساعتِ صفحه دو روز جلو می‌رود، نسبت به امروزِ خودِ اجرا).
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -4,7 +4,7 @@
 //  جایگزین می‌شود. ONLY=<پیشوندِ بخش‌ها>.
 //   F15 (C138) A: s06 p9، s08، pwA2 · F18 (C149) A: s06، s09 · B: aB3، oB1، nB1، dB1 · F9 (C125) A: s09 · B: nB2 · C: aC1 · D: tD1 ·
 //   F10 (C124) A: oA1 c140 · B: nB2 c18 · C: s23 c182، pwC1 c106 (کاوشِ خودِ دونده، بی تغییر) · F11 (C97) C: aC1 p25
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const { replay } = require('./tour1_r26_replay.js');

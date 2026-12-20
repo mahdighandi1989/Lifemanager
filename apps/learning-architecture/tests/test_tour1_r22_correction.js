@@ -3,7 +3,7 @@
 //   (۱) جمله‌های خودِ دونده‌ها (round22{A,B,C,D}: A22-4/8/17/18/19/20/30، B·D2/D3/D4/D5/D15/D16/D19، C22-5/6/7/8/9/10/14، D s30/s34/s36/s37/s38) با متن‌های واقعیِ همان نوبت‌ها؛
 //   (۲) بانکِ مستقلِ VARIANTS_R22 (tests/variants/VARIANTS_R22.json = tour1_polya/VARIANTS_R22.json؛ LLA_VARIANTS = مسیرِ دیگر) — هر ورودیِ P3 یک بررسی دارد؛
 //       ورودیِ سازوکارهای دیگر با دلیل «not covered» چاپ می‌شود و این آزمون را قرمز نمی‌کند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
