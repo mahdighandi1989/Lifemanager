@@ -134,6 +134,13 @@ const D0 = (() => { const d = new Date(); d.setHours(9, 0, 0, 0); do { d.setDate
     for (const l of ['۳۰ درصد حقوقم رو پس‌انداز می‌کنم.', 'فردا ۲۰ درصد تخفیف میدن.', 'جمعه ۷۰ درصدِ کارتن‌ها رو می‌بریم.']) { A = await run([l]); if (A[0].fc.length) bad.push('look-alike ' + l + ' ' + J(A[0].fc)); }
     return [!bad.length, bad.join(' | ')]; };
 
+  /* ---------- tD4 p44 (D31-20 پیامد): «داروخونه باز بود، ولی نسخه‌م آماده نبود» دو 🎯 ِ اسنادی را می‌بندد؛ بدل: نامِ همان نهاد بی صفت/فعلِ ربطی داوری نیست ---------- */
+  K.COP31 = async () => { const bad = [];
+    let A = await run(['۸۰ درصد مطمئنم داروخونه فردا بازه و ۵۰ درصد که نسخه‌م آماده باشه.', 'داروخونه باز بود، ولی نسخه‌م آماده نبود.']);
+    if (!(A[1].fc.some(f => /داروخونه/.test(f.q) && f.out === 'شد') && A[1].fc.some(f => /نسخه‌م/.test(f.q) && f.out === 'نشد'))) bad.push('tD4 p44 ' + J(A[1].fc));
+    A = await run(['۸۰ درصد مطمئنم داروخونه فردا بازه.', 'دیروز داروخونهٔ محل رو دیدم.']); if (A[1].fc[0].out) bad.push('look-alike ' + J(A[1].fc));
+    return [!bad.length, bad.join(' | ')]; };
+
   for (const k of Object.keys(K)) { if (process.env.ONLY && !process.env.ONLY.split(',').includes(k)) continue; info.n++;
     try { const r = await K[k](); if (r[0]) info.ok++; else errors.push(k + ' ⇒ ' + String(r[1]).slice(0, 1200)); } catch (e) { errors.push(k + ' exception: ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ')); } }
   console.log(JSON.stringify(info));
