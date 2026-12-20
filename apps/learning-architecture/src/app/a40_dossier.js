@@ -200,7 +200,10 @@
         var head = wide(c, a) && !wide(a, c) ? e.lines[0] : o.lines[0], other = head === o.lines[0] ? (e.lines || [])[0] : (o.lines || [])[0], seen = {};
         var L = [head].concat(wide(core(head), core(other)) ? [] : [other]).concat((o.lines || []).slice(1)).concat((e.lines || []).slice(1)).filter(function (x, k, X) { if (X.indexOf(x) !== k) return false; var lb = labOf(x); if (!lb || k === 0) return true; var key = lb + "|" + (core(String(x).replace(/^[^:]*:\s*/, "")) || [""])[0]; if (seen[key]) return false; seen[key] = 1; return true; });
         o.lines = L; if (e.at && (!o.at || e.at < o.at)) o.at = e.at; R[i] = null; drop[i] = 1; break; } });
-    var arrow27 = function (l) { return String(l).replace(/([0-9۰-۹][0-9۰-۹.٫\/]*)\s*⇒\s*([0-9۰-۹][0-9۰-۹.٫\/]*)/g, "$2 ⇐ $1"); };
+    /* دورِ ۳۱ (bind، C205؛ A31-24 s02: «(۵ میلیون و ۷۰۰ ⇒ ۶ میلیون)» ⇒ «(۵ میلیون و ۶ ⇐ ۷۰۰ میلیون)»): پیشنهادِ کمیتِ مرکب («N میلیون و M»، «a و b cم ≈ x») یک کمیت است —
+       درونِ پرانتزِ پیشنهادها هر بندِ «پیشین ⇒ تازه» (جدا با «، ») کامل جابه‌جا می‌شود؛ بیرونِ پرانتز همان خوانشِ پیشینِ عدد ⇒ عدد */
+    var arrow27 = function (l) { var X = String(l).replace(/\(([^()]*⇒[^()]*)\)/g, function (m0, inner) { return "(" + inner.split("، ").map(function (it) { var q = it.split(" ⇒ "); return q.length === 2 && /[0-9۰-۹]/.test(q[0]) && /[0-9۰-۹]/.test(q[1]) ? q[1] + " ⇐ " + q[0] : it; }).join("، ") + ")"; });
+      return X.replace(/([0-9۰-۹][0-9۰-۹.٫\/]*)\s*⇒\s*([0-9۰-۹][0-9۰-۹.٫\/]*)/g, "$2 ⇐ $1"); };
     ev.forEach(function (e, i) { if (e && !drop[i] && e.k === "retract") e.lines = (e.lines || []).map(arrow27); });
     return ev.filter(function (e, i) { return !drop[i]; });
   }
@@ -323,6 +326,14 @@
       btns: b.newProbs.filter(function (x) { return !x.pid; }).map(function (x) { return { label: "🔭 باز کن: «" + clip(x.title || x.t, 40) + "»", go: function () { var np = A.livePromoteNew ? A.livePromoteNew(pid, x.id) : ""; if (np) A.go("lprob", np); } }; }) });
     (L.retracts || []).forEach(function (x) { add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [chFa24(x.frag, x.fix)].concat(x.corr ? ["با پیامِ: «" + x.corr + "»"] : []).concat((x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (c.old || c.new ? ": " + chFa24(clip(typeof c.old === "string" ? c.old : val(c.old), 80), clip(typeof c.new === "string" ? c.new : val(c.new), 80)) : ""); })) : ["چیزی از آن پیام ثبت نشده بود"]),
       src: x.sess ? msgRef(x.sess, x.mid) : null, out: x.by === "user" ? "با ✏️ ِ خودت" : "از گفت‌وگو", rk: x.mid + "|" + x.frag + "|" + x.fix }); });
+    /* دورِ ۳۱ (F17، C31-34 C pwC1 p33–p34 «آره، همون ۱۵۰ درسته» / «آره، همون ۶۰ میلیون درسته»): پذیرفتنِ پیشنهادِ صفحه در «🕰 کهنه پس از اصلاح» (L.stale24 و تاریخچه‌اش،
+       نشانِ acc ِ a38 accept28) در 📜 سطری نداشت، با این‌که سطرِ گفت‌وگو «پذیرفته ثبت شد» می‌گفت. حالا هر پذیرش یک رویداد است — همان پیام، همان پایه، نوشتهٔ خودش دست‌نخورده.
+       فقط خواندن: هیچ نشانی عوض نمی‌شود. */
+    (function () { var fq31 = function (v, it) { try { return it && it.mag && A.liveFmtQ30 ? A.liveFmtQ30(v, it.mag, it.dec30) : fa(v); } catch (e) { return fa(v); } }, G31 = {};
+      (L.stale24 || []).concat(L.stale24h || []).forEach(function (e) { (e && e.items || []).forEach(function (it) { if (!it || !it.acc || it.re == null) return; var k = String(it.acc.at || "") + "|" + String(it.acc.mid || "");
+        var g = G31[k] = G31[k] || { at: it.acc.at, mid: it.acc.mid, base: it.acc.base || (e.from && e.from.n) || "", old: (e.from && e.from.o) || "", L: [] };
+        var l = "«" + fq31(it.v, it) + " ⇒ " + fq31(it.re, it) + "»" + (it.lab ? " (" + it.lab + ")" : ""); if (g.L.indexOf(l) < 0) g.L.push(l); }); });
+      Object.keys(G31).forEach(function (k) { var g = G31[k]; add({ k: "accept", at: g.at, title: "پیشنهادِ صفحه را پذیرفتی", lines: g.L.concat([g.base ? "با «" + g.base + "»" + (g.old ? " به‌جای «" + g.old + "»" : "") + " — نوشتهٔ خودت همان ماند" : "نوشتهٔ خودت همان ماند"]), out: "از گفت‌وگو" }); }); })();
     (L.copyLog || []).forEach(function (x) { add({ k: "copyans", at: x.at, title: "«این‌جا هم عوض شود؟» — پاسخِ تو", lines: [x.label + ": " + askFa24(x.old, x.new)], out: x.yes ? "عوض شد (به تأییدِ خودت)" : "در صفحه نگه داشته شد («" + x.old + "»)" }); });
     var incs = (L.incubLog || []).slice(); if (L.incub && L.incub.at && !incs.some(function (x) { return x.at === L.incub.at; })) incs.push(L.incub);
     incs.forEach(function (x) { add({ k: "incub", at: x.at, title: "کنار گذاشته تا فردا (مکث)", lines: [x.back ? "بازگشت: " + val(x.back) : "هنوز برنگشته‌ای"] }); if (x.back && x.back.at) add({ k: "incubback", at: x.back.at, title: "بازگشت پس از مکث", lines: [val(x.back.t) || "—"] }); });
@@ -695,7 +706,7 @@
      در تاریخچهٔ هر دو با برچسبِ خودشان («جابه‌جا شد» / «برگشت»، نه «اصلاح شد») و با ساعتِ صفحه. رکوردِ داستانیِ سطر (a45 ST.moveItem27) هم وقتی مقصد زنده است جابه‌جا می‌شود؛
      سطرِ L.evlog همان مسیرِ رکورددارِ A.dossierMove27 را می‌گیرد. جابه‌جایی‌ها در مبدأ ذخیره می‌شوند (L.mv28 ِ مسئلهٔ زنده یا se.mv28 ِ گفت‌وگو). */
   /* C123: صورت و سطرهای خودش «↪» می‌گیرند؛ سطرهای ساختهٔ صفحه (فرم، حکم، کارنامه، وضع، اصلاح) پیروِ رکوردِ خودشان‌اند */
-  var NOMV28 = { u: 1, uold: 1, udraft: 1, state: 1, mind: 1, retract: 1, copyask: 1, copyans: 1, newprobs: 1, verdict: 1, restate: 1, woke: 1, incub: 1, incubback: 1, checkin: 1, pre: 1, prediag: 1, preok: 1, back: 1, practice: 1 };
+  var NOMV28 = { u: 1, uold: 1, udraft: 1, state: 1, mind: 1, retract: 1, accept: 1, copyask: 1, copyans: 1, newprobs: 1, verdict: 1, restate: 1, woke: 1, incub: 1, incubback: 1, checkin: 1, pre: 1, prediag: 1, preok: 1, back: 1, practice: 1 };
   var MVG28 = false;
   function mvOwn28(key) { var m = /^(achat_[^|]+)(?:\|(.+))?$/.exec(String(key || ""));
     if (m) { var se = S.get(m[1]); return se ? { arr: (se.mv28 = se.mv28 || []), put: function () { S.put(se); } } : null; }
@@ -779,4 +790,6 @@
   }
   A.dossierMvApply28 = mvApply28;
   var rawDos28 = A.dossier; A.dossier = function () { return mvApply28(rawDos28.apply(this, arguments)); };
+  /* دورِ ۳۱ (bind، C205 (2)): سطرِ «⟳ کهنه» ِ سطرِ خودش (a38 e.stale31) در لحظهٔ نمایش — اگر خودش با مقدارِ تازه دوباره حساب کرد «✓ … دوباره حساب کردی» (a38 A.liveStale31View) */
+  var rawDos31 = A.dossier; A.dossier = function () { var D = rawDos31.apply(this, arguments); return A.liveStale31View ? A.liveStale31View(D) : D; };
 })(APP);

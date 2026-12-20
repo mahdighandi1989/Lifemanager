@@ -7,7 +7,7 @@
 //           pC2 p13 (C27-7): تکهٔ پس از بستن («همون بخاری که حلش کردیم و بستیم: یه تیکهٔ تازه») مسئلهٔ گفت‌وگوی تازه شد، بی سطرِ «امروز».
 //  bank     ورودی‌های R7 در بانکِ مستقلِ tests/variants/VARIANTS_R27.json (اگر هست)
 // هر مثبت منفیِ هم‌شکلِ خودش را دارد. هیچ تاریخِ تقویمی‌ای ثابت نیست. LLA_FILE = ساختِ دیگر؛ ONLY=runners,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -2,7 +2,7 @@
 //  هر fixture (tests/fixtures/r30_correction/<گروه>_<سناریو>.json از T/round30X/<sid>/ctl و ai) یک بار کامل بازپخش می‌شود (همان گام‌های دونده، همان جواب‌های مدل؛ tests/tour1_r26_replay.js)،
 //  سپس سطرهای سامانهٔ هر نوبتِ او (پس از پیامش تا پیامِ بعدی‌اش) با انتظارِ پیکره سنجیده می‌شود. «Reproduce first»: هر مورد روی BASE30 (5c7ce364) قرمز بود — LLA_FILE=<ساختِ BASE30>.
 //  هیچ تاریخِ تقویمی در انتظارها نیست (ساعتِ صفحه روی روزِ همان اجرا ثابت است). ONLY=B_nB3,… فقط همان fixtureها.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r30_correction');

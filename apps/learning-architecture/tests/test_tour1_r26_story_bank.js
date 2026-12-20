@@ -2,7 +2,7 @@
 // شمارهٔ هر ورودی = جای آن در فایلِ بانک (۱-مبنا). ورودی‌ای که این سهم نمی‌تواند برآورده کند در info.nc با دلیل می‌آید (هرگز بی‌صدا رد نمی‌شود، هرگز ویرایش نمی‌شود).
 // «نشستِ سه‌مسئله»: A «چیدنِ قفسه‌های انباری» (پیش‌تر ثبت‌شده، طرح دارد)، B «برنامهٔ امتحانِ فیزیک» (مسئلهٔ زندهٔ کنونیِ گفت‌وگو)، C «قبضِ آبِ زیاد» (سومی).
 // LLA_FILE = ساختِ دیگر (قرمزِ نخست: ساختِ BASE26)؛ ONLY=<شمارهٔ ورودی‌ها با ویرگول>
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -2,7 +2,7 @@
 //  runners  جمله‌های خودِ گزارش‌های دورِ ۲۲ (A22-1/2/3/5/7/14/22/27، C22-1/2/3/4/13، B·D1/D9/D10/D11/D12/D17، D s31/s34/s35/dp3)
 //  bank     همهٔ ورودی‌های P4 و P5 در بانکِ مستقلِ tests/variants/VARIANTS_R22.json (بقیه با دلیل در info.nc)
 // LLA_FILE = ساختِ دیگر؛ ONLY=next,recheck,stuck,twoq,scan,class,route,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

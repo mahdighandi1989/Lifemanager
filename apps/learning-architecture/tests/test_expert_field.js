@@ -76,7 +76,7 @@ chk(tool('add', path.join(dir, 'c.json')).out.added === 1, 'case with x_field ad
 const au = tool('audit'); chk(au.code === 3 && au.out.violations.some(v => /xf_bad/.test(v)), 'audit refuses a claim whose population has no measured frame');
 
 (async () => {
-  const { chromium } = require('playwright');
+  const { chromium } = require('./lla_boot.js');
   const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
   const b = await chromium.launch(); const info = {};
   const p = await b.newPage({ viewport: { width: 1280, height: 900 } });

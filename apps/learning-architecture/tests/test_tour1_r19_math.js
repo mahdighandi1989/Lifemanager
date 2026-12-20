@@ -8,7 +8,7 @@
 //  add    INF14 — «افزودنِ نقطه» به همان نمودار، ماندگار در سشن
 //  dir    INF12 — فیلدِ ریاضی‌دار هر سطر را با جهتِ محتوایش تایپ می‌کند (unicode-bidi:plaintext)؛ نثرِ فارسی دست‌نخورده
 // LLA_FILE = ساختِ دیگر؛ ONLY=run,plot … ؛ LLA_VARIANTS = مسیرِ دیگرِ بانک.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

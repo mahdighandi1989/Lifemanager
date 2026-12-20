@@ -16,7 +16,7 @@
 //  B13 chat_invent ِ بی پدر داور می‌گیرد؛ مسئلهٔ تازهٔ بازنگری و chat_invent ِ همان دو مسئله نمی‌شوند
 //  B14 ضرب‌المثلِ نوع‌دار و هم‌جا؛ سلیقه و «بگذار ته‌نشین شود» در میانهٔ کار
 // همه از رابطِ واقعی (پنجرهٔ دستیار، فرم‌های صفحه) با مدلِ بدلی. خروج با کدِ غیرصفر در خطا.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

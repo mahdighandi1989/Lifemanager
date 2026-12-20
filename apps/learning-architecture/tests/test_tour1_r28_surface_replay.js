@@ -6,7 +6,7 @@
 //  aA3  A28-31 (p8): «موعدِ «…» در موعدهای باز نیست».                   oA1  A28-36: «(دورِ ۲۷، C53)» در «🎯 دفترِ پیش‌بینی».
 //  pwA2 A28-39 (p7): «(اصلاح شد ⇐ «maybe»)».                            tB1  B27·D16: با گذرِ زمان (سرکشیِ برگه) صفحه می‌پرسد؛ با زمان‌بندیِ دونده (c17 درونِ دو دقیقهٔ پس از جابه‌جاییِ صفحه) خاموش.
 // LLA_FILE = ساختِ دیگر (برای قرمز بودن روی BASE28)؛ ONLY=oD1,tD2,s27,tA1,aA3,oA1,pwA2,tB1
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const { replay } = require('./tour1_r28_replay.js');
 (async () => {
   const errors = [], info = {};   // one browser per run: the 12 MB page in several contexts crashed the renderer

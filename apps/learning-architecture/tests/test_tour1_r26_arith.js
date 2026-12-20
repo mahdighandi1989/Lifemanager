@@ -9,7 +9,7 @@
 //  neither  کنارِ هر اصلاحِ مثبت، شبیهِ منفی‌اش در همان بخش (واژهٔ مقیاس لغزشِ واقعی را نمی‌پوشاند؛ «≈» اتحادِ نادرست را ✓ نمی‌کند؛ …)
 //  clock    روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE26)؛ ONLY=engine,block,contest,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
@@ -347,9 +347,10 @@ const BANK = JSON.parse(fs.readFileSync(process.env.LLA_VARIANTS || [path.join(_
     await turn('هر جعبه ۱۰۰ ÷ ۷ = ۱۴ تا', 'باشه.', [csn({ ph: 'u', said: [] })]);
     u = await turn('نه، همین ۱۴ رو می‌خواستم', 'باشه.', [csn({ ph: 'u', said: [] })]);
     B = blockOf(u.user, '# جوابِ او به «؟» ِ صفحه'); let Bd = await badOf();
-    chk(/✗ به گفتهٔ خودش گرد نکرده بود: «۱۰۰ \/ ۷ = ۱۴» نمی‌خواند/.test(B) && !/۱۴٫۲|۱۴\.۲|باقی‌مانده/.test(B) && Bd.some(b => b.ask && b.said === '14'), 'C26: her «نه» leaves ✗ — without the right number, and on the table for a contest :: ' + B + ' :: ' + JSON.stringify(Bd));
+    /* دورِ ۳۱ (C208 (f) ِ DECISIONS_R31 جای «نه ⇒ ✗» ِ C26 را می‌گیرد): «نه، همین ۱۴ رو می‌خواستم» ادعای اوست و به‌تنهایی ✗ نمی‌سازد — سطر «؟» با مقدارِ دقیق می‌ماند و ✗ ای روی میز نیست */
+    chk(/؟ به گفتهٔ خودش گرد نکرده بود: «۱۰۰ \/ ۷ = ۱۴»/.test(B) && /به‌تنهایی ✗ نمی‌سازد/.test(B) && !/۱۴٫۲|۱۴\.۲|باقی‌مانده/.test(B) && !Bd.some(b => b.ask && b.said === '14'), 'C26→C208f: her «نه» leaves «؟», not ✗ — without the right number, and on the table for a contest :: ' + B + ' :: ' + JSON.stringify(Bd));
     u = await turn('ولی من درست حساب کردم', 'ببینیم.', [csn({ ph: 'u', said: [] })]); B = blockOf(u.user, '# بازسنجیِ حسابِ صفحه');
-    chk(/حکم ماند/.test(B) && !/درست: «/.test(B), 'C26 + C29: contesting that ✗ re-checks once and the ✗ stays (the exact value is still not 14) :: ' + B.slice(0, 300));
+    chk(!/حکم ماند/.test(B) && !/درست: «/.test(B), 'C26 + C29 → C208f: with no ✗ on the table there is nothing to contest — no re-check verdict and no false «درست» :: ' + B.slice(0, 300));
     await wipe(); await fresh();
     await turn('هر جعبه ۱۰۰ ÷ ۷ = ۱۴ تا', 'باشه.', [csn({ ph: 'u', said: [] })]);
     u = await turn('بریم سراغ بخشِ بعدی', 'باشه.', [csn({ ph: 'u', said: [] })]);

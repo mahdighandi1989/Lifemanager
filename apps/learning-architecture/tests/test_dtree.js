@@ -2,7 +2,7 @@
 // قضیه‌ها — (۱) جمعِ احتمالِ حالت‌ها ۱۰۰٪ وگرنه EU گزارش نمی‌شود و هشدار؛ (۲) چیرگی بی نیاز به احتمال (≥ در همه، > در یکی)؛ برابریِ کامل چیرگی نیست؛
 // (۳) ارزشِ اطلاعاتِ کامل = Σp·max − maxEU ≥ ۰ و صفر وقتی یک گزینه در همه بهترین است؛ گرایشِ زیرِ چیرگی ⇒ هشدار؛ گرایشِ زیرِ بیشینه ⇒ عدد، نه «خطا»؛
 // برابری ⇒ بی هشدار (بی آستانه)؛ فرم با برچسب و RTL؛ منو، VIEW_META، گراف، تور و قلمرو.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');
 (async () => {

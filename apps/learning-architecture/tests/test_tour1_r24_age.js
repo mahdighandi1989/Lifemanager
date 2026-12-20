@@ -2,7 +2,7 @@
 //  جمله‌ها از خودِ گزارش‌های دورِ ۲۴: B24·D1/D6/D7/D8/D11 + مدرسهٔ کم‌سال (aB1)، A24-10/A24-13/A24-20/A23-14، C24-10/C24-15/C24-18، D24-5/D24-6/D24-10
 //  ساعتِ صفحه یخ زده است (T0) — هیچ تاریخِ تقویمی‌ای در انتظارها با گذشتِ زمان کهنه نمی‌شود؛ تاریخ‌های مورد انتظار با ICU (Intl persian) هم سنجیده می‌شوند
 // LLA_FILE = ساختِ دیگر؛ ONLY=conf,card,words,elder,iso,reg,mind,puzzle,school
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 

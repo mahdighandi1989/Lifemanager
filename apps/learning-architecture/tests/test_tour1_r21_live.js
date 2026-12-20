@@ -3,7 +3,7 @@
 //   (۱) نقلِ عینیِ دونده‌ها (round21{A,B,C,D}): B·D3/D4/D5/D13، C21-3/4/13/14/16، D·3/4/5/6/11/s31، A21-2/3/4/6/7/14/19/21.
 //   (۲) بانکِ مستقلِ VARIANTS_R21 (tests/variants/VARIANTS_R21.json = tour1_polya/VARIANTS_R21.json؛ LLA_VARIANTS = مسیرِ دیگر) — هر ورودیِ R3، R4، R6 (سویِ صفحه) و R9 یک بررسی
 //       دارد؛ ورودی‌هایی که مالِ مربی (a27/a29) یا تمرین (a41) اند با دلیل «not covered» چاپ می‌شوند و این آزمون را قرمز نمی‌کنند.
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

@@ -10,7 +10,7 @@
 //   B·D21 (s18: مدلِ دستیار و «کاربستِ مدل» ِ صفحه دو مورد شدند) · A23-12 (aA2: «امروز» ۲۷–۲۸، پرونده/گفت‌وگو ۲۷–۲۹) · A23-15 (aA3 p7: پیش‌بینیِ پاسخِ e1 «حدسِ تازه» شد)
 //  و بانکِ مستقلِ VARIANTS_R23 (tests/variants/VARIANTS_R23.json) برای Q7.
 // LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=a11,d31 …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

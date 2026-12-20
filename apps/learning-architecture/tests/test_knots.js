@@ -1,6 +1,6 @@
 // «گره‌گشا» (a16_knots): ثبت، تونل‌های ۰ تا ۴، رتبه، آزمون‌ها، نردبان، ریشه، مداخله، کارتِ گره، ایمنی و هوش مصنوعی —
 // روی نسخهٔ مستقلِ ساخته‌شده (dist/learning-architecture.html)
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const { installWriteSpy, settle } = require('./page_sync');
 const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architecture.html');

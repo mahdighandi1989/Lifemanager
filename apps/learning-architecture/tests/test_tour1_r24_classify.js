@@ -6,7 +6,7 @@
 //  bank     همهٔ ورودی‌های R4 و R6 در بانکِ مستقلِ tests/variants/VARIANTS_R24.json؛ آن‌چه سازوکارِ سهمِ دیگری است با دلیل در info.nc.
 //  ساعتِ صفحه یخ زده است (APP.today = روزِ ثابت) — هیچ انتظاری به تاریخِ تقویم بسته نیست.
 // LLA_FILE = ساختِ دیگر؛ ONLY=open,silence,stuck,route,next,ability,guess,conf,post,quote,back,sysq,subst,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

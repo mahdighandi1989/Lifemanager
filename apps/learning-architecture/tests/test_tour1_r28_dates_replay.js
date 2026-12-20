@@ -4,7 +4,7 @@
 //  نمای «امروز» (#main) و 📜 (نمای پرونده). خانواده‌ها: F5 (A28-4، B28·D6، C28-9، D28-22) و F6 (A28-1/2/3، B28·D7، B28·D14، D28-4، D28-7، D28-16، D28-27، D28-28، C28-10،
 //  A27-19، A28-34). LLA_FILE = ساختِ دیگر (قرمزِ اول). ONLY=<نامِ fixtureها، با ویرگول>
 const path = require('path');
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const { replay } = require('./tour1_r26_replay.js');
 const DIR = path.join(__dirname, 'fixtures', 'r28_dates');
 

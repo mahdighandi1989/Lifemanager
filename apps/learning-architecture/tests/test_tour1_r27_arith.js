@@ -7,7 +7,7 @@
 //  neither  کنارِ هر اصلاحِ مثبت، شبیهِ منفی‌اش (C40: جمعِ درست جمع می‌ماند؛ C41: «۳ تا ۴ تا مهمون» بازه است؛ C42: سه‌نقطهٔ غیرِ حسابی نسنجیده؛ C43: «آره» ِ تنها به سطرِ کسِ دیگر نمی‌خورد؛ …)
 //  clock    روزِ صفحه منجمد است (APP.today)؛ هیچ انتظاری به تاریخِ تقویم بسته نیست (تاریخِ بانکِ #63 از امروز ساخته می‌شود)
 // LLA_FILE = ساختِ دیگر (برای «قرمزِ نخست»: ساختِ BASE27)؛ ONLY=engine,answer,block,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
@@ -180,7 +180,7 @@ const BANK = JSON.parse(fs.readFileSync(process.env.LLA_VARIANTS || path.join(__
     await wipe(); await fresh();
     await turn('۹۰ ÷ ۷ = ۱۳', 'گرد کردی؟', [csn({})]);
     u = await turn('نه، گرد نکردم، فکر کردم دقیقاً ۱۳ ـه', 'باشه.', [csn({})]); B = blockOf(u.user, '# جوابِ او به «؟» ِ صفحه');
-    info.bank[61] = /✗ به گفتهٔ خودش گرد نکرده بود/.test(B) && !/۱۲٫۸/.test(B); chk(info.bank[61], 'bank#62: «نه» leaves ✗, no exact value told :: ' + B);
+    /* دورِ ۳۱ (C208 (f)): «نه، گرد نکردم» به‌تنهایی ✗ نمی‌سازد — «؟» می‌ماند (پیش‌تر: ✗) */ info.bank[61] = /؟ به گفتهٔ خودش گرد نکرده بود/.test(B) && /به‌تنهایی ✗ نمی‌سازد/.test(B) && !/۱۲٫۸/.test(B); chk(info.bank[61], 'bank#62 → C208f: «نه» leaves «؟», no exact value told :: ' + B);
     // C40 + جواب: «آره ضرب کردم» ⇒ ✓ با خوانشِ ضرب
     await wipe(); await fresh();
     u = await turn('۵×۵=۲۵، با ۴ و ۶ میشه ۲۴', 'ضرب کردی؟', [csn({})]); B = blockOf(u.user);

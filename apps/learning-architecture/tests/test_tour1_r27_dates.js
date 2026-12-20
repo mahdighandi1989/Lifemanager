@@ -8,7 +8,7 @@
 //   C50 تاریخِ نوشته و اصطلاحی — D27-4 (arD1 p9) · D27-32 (arD2 p10)
 //   C52 یک تعهد، یک سطر — C27-17 / U50 (pwC2 p20–p21)
 //  هیچ تاریخی در انتظارها نوشته نشده: همه از ساعتِ یخ‌زدهٔ T0 حساب می‌شوند. LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=yes,lapse,neg,edit,trig,idiom,one
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const T0 = Date.parse('2026-10-18T10:00:00+03:30');   // یکشنبه: دوشنبه +۱، سه‌شنبه +۲، چهارشنبه +۳، پنجشنبه +۴، جمعه +۵، شنبه +۶

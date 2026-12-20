@@ -441,7 +441,11 @@
      (سطرِ 📜) و پرسش دیگر هرگز همان‌طور دوباره پرسیده نمی‌شود. پرسشِ تازهٔ او پس از پرسشِ تشخیصی جواب نیست (C186 look-alike). */
   function ansNJ30(s, sc, X, um) {
     var e = topOf(X); if (!e || e.state !== "diag" || !e.asked || e.ansNJ) return false; var M = (s && s.msgs) || [], k0 = mid(um), a = null;
-    for (var i = 0; i < M.length; i++) { var m = M[i]; if (!isUser(m) || String(m.at || "") <= String(e.asked) || (k0 && mid(m) === k0)) continue; if (/[؟?]\s*$/.test(String(m.text || "").trim())) continue; a = m; break; }
+    for (var i = 0; i < M.length; i++) { var m = M[i]; if (!isUser(m) || String(m.at || "") <= String(e.asked) || (k0 && mid(m) === k0)) continue; if (/[؟?]\s*$/.test(String(m.text || "").trim())) continue;
+      /* دورِ ۳۱ (answer، C221 — C31-9 pC2 p3→p4 «… جوابش ۲۷۰ میلیون میشه که غلطه. گیر کردم.»): گزارشِ گیر («نمی‌دونم»، «گیر کردم»، «نمی‌فهمم چی می‌خواد»)
+         جوابِ پرسشِ تشخیصی نیست — پرسش باز می‌ماند (و عیناً تکرار نمی‌شود: directive). «فکر کنم ۱۲ باشه» جواب است. */
+      try { if (A.ARB && A.ARB.stuck(String(m.text || ""))) { e.stuck31 = { q: clip(m.text, 200), at: m.at || nowIso(), key: mid(m) }; continue; } } catch (eS) { }
+      a = m; break; }
     if (!a) return false;
     e.ansNJ = { q: clip(a.text, 300), at: a.at || nowIso(), key: mid(a) }; if (!e.diagAns) { e.diagAns = clip(a.text, 400); e.diagAt = a.at || nowIso(); }
     evlog(sc, e, "prediag", "🧩 پرسشِ تشخیصی: «" + clip(e.concept, 60) + "»", ["پاسخِ تو: «" + clip(a.text, 200) + "»"], "جواب داد — مربی حکمی نداد (بود یا نبود گزارش نشد)", a, s);
@@ -451,6 +455,8 @@
     var e = topOf(X); if (!e) return "";
     var back = restate(sc, X, e);
     if (e.state === "diag" && e.ansNJ) return "- **پرسشِ این نوبت همین است:** او به پرسشِ تشخیصیِ «" + noq(clip(e.concept, 60)) + "» پیش‌تر جواب داد («" + noq(clip(e.ansNJ.q, 120)) + "») و حکمی گزارش نشد — آن پرسش را دوباره نپرس. اگر همین پیام یا آن جواب نشان می‌دهد مفهوم را دارد یا ساخت: {\"do\":\"coach_state\",\"prereq_res\":{\"id\":\"" + e.id + "\",\"diag\":\"had\",\"quote\":\"عینِ حرفش در همین پیام\"}} ⇒ «" + noq(back) + "»؛ اگر نشان می‌دهد ندارد: \"diag\":\"missing\" ⇒ فقط به اندازهٔ گامِ «" + noq(clip(e.step, 60)) + "» یاد بده و **یک** پرسشِ تسلط با مثالِ تازه بپرس.";
+    /* دورِ ۳۱ (C221): پس از گزارشِ گیرِ او پرسشِ تشخیصی باز است ولی عیناً دوباره پرسیده نمی‌شود — از راهِ کوچک‌ترِ همان مفهوم */
+    if (e.state === "diag" && e.stuck31 && !e.ansNJ) return "- **پرسشِ این نوبت همین است:** او گفت گیر کرده («" + noq(clip(e.stuck31.q, 120)) + "») — این جوابِ پرسشِ تشخیصیِ «" + noq(clip(e.concept, 60)) + "» نیست و آن پرسش باز می‌ماند؛ همان را عیناً تکرار نکن: یک پرسشِ کوچک‌ترِ همان مفهوم با یک مثالِ ساده بپرس. اگر همین پیام پاسخش است: {\"do\":\"coach_state\",\"prereq_res\":{\"id\":\"" + e.id + "\",\"diag\":\"missing|had\",\"quote\":\"عینِ پاسخش\"}}.";
     if (e.state !== "teach") return "- **پرسشِ این نوبت همین است:** " + (e.q ? "پرسشِ تشخیصیِ «" + noq(clip(e.concept, 60)) + "» («" + noq(e.q) + "»)." : "پرسشِ تشخیصیِ کوتاهِ «" + noq(clip(e.concept, 60)) + "».") + " اگر همین پیام پاسخش است: {\"do\":\"coach_state\",\"prereq_res\":{\"id\":\"" + e.id + "\",\"diag\":\"missing|had\",\"quote\":\"عینِ پاسخش\"}} (اگر پاسخش نشان داد خودش ساختش، \"mastery\":\"yes\" هم بده). " +
       "missing ⇒ «" + noq(clip(e.concept, 60)) + "» را فقط به اندازهٔ گامِ «" + noq(clip(e.step, 60)) + "» یاد بده (کوتاه، با یک مثالِ کوچکِ غیرِ همین مسئله؛ نامش را صریح بگو) و **یک** پرسشِ تسلط با مثالِ تازه بپرس؛ had ⇒ «" + noq(back) + "». اگر پاسخ نداد، همان پرسشِ تشخیصی را کوتاه‌تر دوباره بپرس.";
     if (e.mastPending) return "- **پرسشِ این نوبت همین است:** «" + noq(clip(e.concept, 60)) + "» را پیش‌تر نشان داده بود («" + noq(clip(e.mastPending.q, 100)) + "») و پیش‌نیازِ درونی‌اش هم حالا بسته است؛ برگرد به همین پیش‌نیاز و بپرس گامِ «" + noq(clip(e.step, 60)) + "» را با آن تا آخر چطور برمی‌دارد. اگر همین پیام آن را برداشت: {\"do\":\"coach_state\",\"prereq_res\":{\"id\":\"" + e.id + "\",\"mastery\":\"yes\",\"quote\":\"عینِ حرفش\"}} ⇒ برگشت به «" + noq(restate(sc, X, e)) + "».";
@@ -590,7 +596,7 @@
   /* رویدادِ گفت‌وگویی که همان رکوردِ صفحه را دارد دوبار روی خط نمی‌آید (بانکِ R23 #84): فرمِ فهمِ ثبت‌شده ⇐ کل/مجهول/داده/شرط؛ طرحِ صفحه ⇐ طرحِ گفت‌وگو */
   var CHAT_COVER = { cwhole: "u", cunk: "u", ccond: "u", cdata: "u", cplan23: "plan" };
   var DET_K = { aux: "aux", guess: "guess", gold: "guess", pre: "pre", prediag: "pre", preok: "pre", syswait: "sys", sysback: "sys", sysno: "sys", sysother: "sys", sysmis: "sys", sysask: "sys", sysundo: "sys" };   // دورِ ۲۳ (Q6): انتظارِ برگه هم انحرافِ نقطه‌چین است
-  var BACK_K = { retract: 1, copyans: 1, stepold: 1, uold: 1, planold: 1 };
+  var BACK_K = { retract: 1, copyans: 1, stepold: 1, uold: 1, planold: 1, accept: 1 };   // دورِ ۳۱ (prior، C31-34): پذیرشِ پیشنهادِ صفحه هم‌خانوادهٔ اصلاح است — نقطهٔ برگشت، نه گامِ خطِ اصلی
   var SKIP_K = { mind: 1, chatwork: 1, copyask: 1, fcast: 1, practice: 1 };
   var DET_FA = { pre: "پیش‌نیاز", aux: "مسئلهٔ کمکی", guess: "آزمودنِ حدس", sys: "منتظرِ ابزار" };
   var PH_FA = { u: "فهمِ مسئله", p: "طرحِ نقشه", c: "اجرای طرح", b: "بازنگری", done: "تمام شد" };
@@ -1680,7 +1686,10 @@
        نفی، یا بندِ کوتاهِ نام‌بَر) تا واژهٔ اتفاقی («بذار اول مقایسه‌شون کنم») گزینش خوانده نشود؛ (۲) شماره — «اولی/دومی/سومی» به ترتیبِ خودِ پرسشِ صفحه؛ (۳) «آن یکی» —
        نسبت به آنچه در همین پیام نام برده شد، و اگر چیزی نام برده نشد نسبت به «این» ِ پرسش (نامزدِ دوم). نام بر شماره مقدم است؛ «هیچ‌کدام» بر همه. */
     /* دورِ ۲۷ (C80): در «کوتاه» بودنِ بند، نامِ درونِ «…» یک واژه است («‌«تشخیصِ پلهٔ ماندگار …» نه» بندِ کوتاهِ رد است) */
-    var CLS = String(m || "").split(/[،,؛;.!؟?\n|]+|\s(?:ولی|اما|بلکه)\s/).filter(function (cl) { return !!txt(cl); }), mark = function (o2, i, ng) { (ng ? o2.neg : o2.pos)[i] = 1; };
+    /* دورِ ۳۱ (answer، C208 (c) — C31-11 tC1 p16 S1): بندِ شرطی/فرضی پاسخ نیست (ST.hypoCut ِ a45، هم‌طول)؛ و بندی که فقط رسیدن/ساختنِ ابزار را گزارش می‌کند
+       («دیدم روتین برای همون برگه این بار «خلاقیت» رو ساخته») برگزیدن نیست — «همون» ِ آن «همون برگه» است، نه «همون ابزار». */
+    var m0 = String(m || ""); try { if (A.STORY && A.STORY.hypoCut) m0 = A.STORY.hypoCut(m0); } catch (eH) { }
+    var CLS = m0.split(/[،,؛;.!؟?\n|]+|\s(?:ولی|اما|بلکه)\s/).filter(function (cl) { return !!txt(cl) && !(REPORT31.test(cl) && !PICK31.test(cl)); }), mark = function (o2, i, ng) { (ng ? o2.neg : o2.pos)[i] = 1; };
     var NM = { pos: {}, neg: {} }, OR = { pos: {}, neg: {} }, OTH = [];
     CLS.forEach(function (cl) {
       /* نفی فقط وقتی «ردِ همان نامزد» است که ریختِ رد دارد («به کارم نمیاد»، «همون نیست»…) یا بند کوتاه و نام‌بَر است («ایران نه») — فعلِ منفیِ اتفاقیِ یک جملهٔ
@@ -1704,6 +1713,9 @@
     var P = none ? [] : Object.keys(pos).filter(function (i) { return !neg[i]; }), N = none ? [] : Object.keys(neg).filter(function (i) { return !pos[i]; });
     return { one: P.length === 1 ? C[+P[0]] : null, many: P.length > 1, none: none, neg: N.map(function (i) { return C[+i]; }), byName: refd && (P.length > 0 || N.length > 0) };
   }
+  /* دورِ ۳۱ (C208): گزارشِ رسیدن/ساختن (نه گزینش) و واژه‌های گزینشِ صریح که گزارش را گزینش می‌کنند («همون رو ساخته که می‌خواستم») */
+  var REPORT31 = /(?:^|[\s‌])(?:دیدم|دیدیم)(?![آ-ی])|ساخته(?:ن|اند|‌اند)?(?![آ-ی])|(?:^|[\s‌])ساخت(?:ن|ند)?(?![آ-ی])|فرستاده|جواب[\s‌]*(?:داده|گرفته)|اومده|آمده/;
+  var PICK31 = /می[‌\s]?خوا(?:م|هم|ستم)|به[\s‌]*کارم[\s‌]*میاد|لازم[\s‌]*(?:دارم|داشتم)|انتخاب|برمی[‌\s]?دارم|همینه|همونه|همون[\s‌]*(?:بود|است)(?![آ-ی])|درسته/;
   var PICK_T = /همون|همان|همین|می[‌\s]?خوام|می[‌\s]?خواهم|می[‌\s]?خواستم|درسته|خوبه|بهتره|به[\s‌]*کارم[\s‌]*میاد|لازم(?:ه|[\s‌]*دار|[\s‌]*داشت)|انتخاب|برمی[‌\s]?دارم/;
   PRE.sysTiePick = function (e, m) { var r = tiePick(e, m); return { one: r.one ? r.one.id : "", many: r.many, none: r.none, neg: r.neg.map(function (c) { return c.id; }), byName: !!r.byName }; };
   /* دورِ ۲۷ (C54؛ D27-28 oD1e2 p6، C27-28 tC1t p17، B27·D19 tB1z p9): ❓ ِ صفحه در گفت‌وگو و «امروز» به او **نشان داده شد** (خطِ صفحه)، ولی هنوز «پرسشِ نوبت» ِ
@@ -1795,8 +1807,19 @@
   PRE.sysFit = function (s, a) {
     var um = lastUser(s), d = a && a.sys_fit; if (!um || !d || typeof d !== "object" || typeof d.fit !== "boolean") return;
     var q = txt(d.quote), n = String(d.sheet || d.number || "").replace(/[^0-9۰-۹]/g, "").replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }); if (!q || !quoteIn(q, um.text)) return;
+    /* دورِ ۳۱ (C208 (c)): نقلی که فقط در بندِ شرطی/فرضی است («اگه این به کارم نمیاد، صبر می‌کنم») پاسخ نیست — صفحه نه «رسید» می‌نشاند نه «همان نیست» */
+    try { if (A.STORY && A.STORY.hypoCut && !quoteIn(q, A.STORY.hypoCut(um.text))) return; } catch (eH) { }
     var sc = sysScope(s), R = sc && store(sc); if (!R) return; var Y = R.X.sys || [], by = function (f) { return Y.filter(function (x) { return (!n || String(x.number) === n) && f(x); }); };
     var span = herSpan(q, um.text), e = by(function (x) { return x.state === "wait" && x.ask && (x.ask.key || shownNamed(x, um)); })[0];   // دورِ ۲۷ (C54): ❓ ِ نشان‌داده‌شده هم، اگر نام برد
+    /* دورِ ۳۱ (answer، C208 (b)): گزارشِ مدل هم فقط وقتی پاسخِ ❓ ِ همین ابزار است که داورِ پاسخ بگوید — C tC1t «دو تا ابزار اومده. اون «کارگاهی» همونیه …»
+       ابزارِ دیگری را نام می‌برد و ❓ ِ «خلاقیت و تفکرِ واگرا» را جواب نمی‌دهد (پیش‌تر مدل fit=true گزارش کرد و همان ابزارِ پرسیده «رسید») */
+    /* گزارشِ مدل با نقل همان «مدل گزارش می‌دهد، صفحه می‌سنجد» است (ردِ به معنا: C tC1 p13 «من نمی‌خوام کسی رو قانع کنم …» نامِ ابزار را نمی‌برد و درست است) — پس
+       وتو فقط وقتی پاسخ به پرسشِ دیگری خورد (داور) یا نقل نامِ «…» ِ ابزارِ دیگری را دارد */
+    try { if (e && A.ARB) { var d31 = A.ARB.decide(s, um.text), mine31 = d31.to.some(function (x) { return x.kind === "fit" && String(x.id) === String(e.id); });
+      var nm31 = [e.ask.fa].concat((e.ask.alts || []).map(function (x) { return x && x.fa; })).filter(Boolean).map(function (x) { return zk(x).trim(); });
+      var hs31 = ""; try { hs31 = herSpan(q, um.text) || ""; } catch (eS) { } var qn31 = (String(q + " " + hs31).match(/«[^»]{2,80}»/g) || []).map(function (x) { return zk(x.slice(1, -1)).trim(); }).filter(Boolean);
+      var other31 = qn31.length > 0 && qn31.every(function (z) { return !nm31.some(function (n) { return n.indexOf(z) >= 0 || z.indexOf(n) >= 0; }); });
+      if (!mine31 && (d31.to.length > 0 || other31)) return; } } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
       if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }
@@ -1841,7 +1864,12 @@
         if (e.ask) { evOut(oQ.sc, e, e.ask.evk || "ask", "لازم نشد — «نه» ِ پیشینش را با نقل پس گرفت"); delete e.ask; }
         e.lastRej = { it: H.it, sn: H.sn || 0, alts: [] }; e.backBy = e.backBy || { at: H.at, id: H.it.id, fa: H.it.fa, q: H.q, was: H.was, key: "" };
         takeBack(oQ, e, clip(m, 160)); QB.push(e); dirty = true; }); }); } } catch (e) { }
+    /* دورِ ۳۱ (answer، C208 — C31-11 tC1 p16 S1): پاسخ به ❓ ِ ابزار فقط وقتی خوانده می‌شود که داورِ پاسخ (a47) بگوید مالِ همین پرسش است — بندِ شرطی
+       («اگه این به کارم نمیاد، صبر می‌کنم») هیچ پاسخی نیست؛ پاسخی که موضوعِ دیگری را نام می‌برد (گام، روز، …) به این پرسش نمی‌خورد؛ «آره/نه» ِ خالی فقط وقتی همین
+       تنها پرسشِ نوبتِ پیشینِ صفحه است. بی داور (یا گونه‌ای که داور نمی‌شناسد) ⇒ رفتارِ پیشین. */
+    var arbOk31 = function (e) { try { return !A.ARB || !A.ARB.known(s, m, "fit") || A.ARB.answers(s, m, "fit", e.id); } catch (er) { return true; } };
     try { Y.forEach(function (e) { if (QB.indexOf(e) >= 0) return;
+      if (e.state === "wait" && e.ask && !arbOk31(e)) return;
       /* دورِ ۲۷ (C54): ❓ ِ نشان‌داده‌شده که مربی هنوز نپرسیده — فقط جوابِ «با نام» (shownNamed) */
       if (e.state === "wait" && e.ask && !e.ask.key) { var sn0 = shownNamed(e, um);
         if (!sn0 && askLast(e, s, um) && !/[؟?]\s*$/.test(String(m || "").trim())) { var y0 = FIT_YES.test(m), n0 = !y0 && (!!nf || (FIT_NO.test(m) && rawW(m).length <= 3));   // «نه، فردا نمی‌تونم …» دربارهٔ چیزِ دیگر است، نه جوابِ ❓

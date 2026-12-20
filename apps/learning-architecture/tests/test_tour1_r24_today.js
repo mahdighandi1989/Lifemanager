@@ -7,7 +7,7 @@
 //   C24-5 (s25: حدسی که در بازنگری می‌آزماید فقط یادداشت شد) · D24-4 (s31: «ثبت نمی‌شود» به مدل در برابرِ «🔭 نگه داشتم») · A24-16 (oA1: «فیلدهای این صفحه را پر کن» برای 🧭)
 //  و بانکِ مستقلِ VARIANTS_R24 (tests/variants/VARIANTS_R24.json، R7 = #142–#160).
 // LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=dl,guess …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

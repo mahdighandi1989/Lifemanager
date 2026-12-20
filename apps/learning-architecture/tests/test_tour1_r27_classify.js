@@ -5,7 +5,7 @@
 //  ساعتِ صفحه یخ زده است (APP.today = روزِ ثابت) — هیچ انتظاری به تاریخِ تقویم بسته نیست.
 // LLA_FILE = ساختِ دیگر؛ ONLY=c55,names,small,bank
 // LLA_FILE = ساختِ دیگر؛ ONLY=pii,titles,reg,dom,post,child,mind,u54,q10,bank
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));

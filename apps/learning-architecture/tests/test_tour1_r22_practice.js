@@ -5,7 +5,7 @@
 //  وصل نیست)، D·s36 («یه ماه دیگه» آهنگ نشد)، D·s34 (T23 روی پروژه — معیارها نمی‌خوانند)، D·s31 (متنِ معیارِ T24 «قاعدهٔ گره»)، A22-28/B·D8/C22-15/C22-16/D·s32/D·s36 (فهرست‌ها جزیره‌اند)،
 //  C22-14 (موعدِ گذشته بی «تحویل دادی؟»)، B·D20 («۴۵ تکنیک ›»).
 // LLA_FILE = ساختِ دیگر (قرمزِ اول)؛ ONLY=r6a,r7b …
-const { chromium } = require('playwright');
+const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const BANK = require('./variants/VARIANTS_R22.json');
