@@ -4710,7 +4710,7 @@
         var an = annText25(p.o, a.v); if (an) { q.kind = an.kind; q.pct = an.pct; if (an.struct) q.skip = true; }
         if (p.at29) q.at29 = p.at29;   // دورِ ۲۹ (C89): جفتِ اصلاحِ پیشینِ هنوز جاری
         if (p.since29) q.since29 = p.since29;   // دورِ ۲۹ (C142): مقدارِ میانیِ زنجیره — فقط در نوشته‌های پس از اصلاحِ پیشین
-        if (p.cid31) q.cid31 = p.cid31;   // دورِ ۳۱: کدام داده (ریشهٔ زنجیرهٔ ثبت) — جفتِ جایگزینِ alt31 فقط از دادهٔ دیگر
+        if (p.cid31) q.cid31 = p.cid31; if (p.oth31) q.oth31 = true;   // دورِ ۳۱: کدام داده (ریشهٔ زنجیرهٔ ثبت) — جفتِ جایگزینِ alt31 فقط از دادهٔ دیگر
         pairs.push(q); return; }
       var A0 = multVals(p.o0 || p.o), B0 = multVals(p.n); if (A0 && B0 && A0.length === B0.length) A0.forEach(function (a, i) { pairs.push({ a: a, b: B0[i], u: "", mult: true }); }); });
     return pairs.filter(function (q) { return !veq(q.a, q.b) && !q.skip; });
@@ -4804,12 +4804,14 @@
     /* دورِ ۳۱ (propagate، C205 «identity, never digits»؛ C s23 p21 «مهمونا ۱۵ تا هم نیستن، ۱۸» ⇒ «۳ ⇒ ۴»: «÷ ۸» ِ تکه‌های کیک با «۸ ⇒ ۹» ِ تخم‌مرغ‌ها بازحساب شد): وقتی یک عدد با چند
        دادهٔ ثبت‌شده هم‌رقم است، دادهٔ آن عدد همانی است که زمانِ نوشتنش با آن می‌خواند (پیش از اصلاحِ آن / پس از مقدارِ میانی) — نه نخستین جفتِ فهرست. اگر جفتِ نخست به زمان نمی‌خورد،
        جفتِ دیگری که هم‌رقم است و به زمان می‌خورد (و بزرگی‌اش هم) داده است؛ هیچ ⇒ ریشه نیست (همان رفتارِ پیشین). */
-    var tOk31 = function (q, o) { var at = RC[o.ri].at; if (q.at29 && at && String(at) >= String(q.at29)) return false; if (q.since29 && RC[o.ri].zone !== "given" && (!at || String(at) < String(q.since29))) return false; return true; };
+    var tOk31 = function (q, o) { var at = RC[o.ri].at; if (q.oth31 && !at) return false; if (q.at29 && at && String(at) >= String(q.at29)) return false; if (q.since29 && RC[o.ri].zone !== "given" && (!at || String(at) < String(q.since29))) return false; return true; };
     var alt31 = function (o, q0) { for (var i = 0; i < pairs.length; i++) { var q = pairs[i]; if (q === q0 || !ucompat25(ufam(q.u), ufam(o.u)) || o.struct || !!q.pct !== !!o.pct && q.pct != null) continue; var k = q.u && o.u && UFAC[q.u] && UFAC[o.u] ? ufac(o.u) / ufac(q.u) : 1;
         if (!q0 || !q0.cid31 || !q.cid31 || q.cid31 === q0.cid31) continue;   // همان داده (یا بی‌نشان) ⇒ نه — «تازه» همان می‌ماند
         if (!veq(q.a, o.v * k) || !tOk31(q, o)) continue; if (!o.u && MAGRE27.test(RC[o.ri].t.slice(o.e, o.e + 14)) && !magIn27(q)) continue; return { q: q, st: "old" }; } return null; };
     occ.forEach(function (o) { var q = o.root && o.root.q, at = RC[o.ri].at; if (q && q.at29 && at && String(at) >= String(q.at29)) { o.fresh29 = true; o.root = null; }
       if (q && q.since29 && RC[o.ri].zone !== "given" && (!at || String(at) < String(q.since29))) { o.pre29 = true; o.root = null; }
+      /* دورِ ۳۱: دادهٔ دیگری از ثبت (بازحسابِ همهٔ داده‌ها) فقط نوشته‌ای را می‌گیرد که زمانِ نوشتنش معلوم است — بی زمان، هم‌رقمی شاهد نیست (C s23 p18 «۲۴ ÷ ۸» با «۸ ⇒ ۹» ِ تخم‌مرغ) */
+      if (q && q.oth31 && o.root && !at) { o.unk31 = true; o.root = null; }
       if (q && !o.root && pairs.length > 1) { var a31 = alt31(o, q); if (a31) { o.root = a31; o.alt31 = true; delete o.fresh29; delete o.pre29; } } });
     /* دورِ ۲۹ (R2، C143 «the correction binds to the quantity her sentence names»؛ بانکِ R29 #83 «۵ تا پنجره نه ۴» کنارِ «۶ متر در ۴ متر»، #71 «ضخامت ۵ نیست، ۶ میلی‌متره» کنارِ «۸ × ۵ = ۴۰ میلیون»؛ C29-10 pwC1):
        (۱) داده‌ای که شمرده می‌شود («N تا پنجره») کمیتِ یکادار («۴ متر») نیست؛ (۲) داده‌ای با یکای فیزیکی («میلی‌متر») عملوندِ بی‌یکای حسابی نیست که حاصلش پول/بزرگی («… = ۴۰ میلیون») است،
@@ -5267,7 +5269,7 @@
     var R31 = (ch && ch.e && ch.e.id) || others.length ? (function () { var all = others.slice(); if (ch && ch.e) all.push(ch.e); if (pe) all.push(pe); return all; })() : [];
     var rootId31 = function (x) { var y = x, g = 0; while (y && y.prev && g++ < 30) { var p0 = R31.filter(function (z) { return z.id === y.prev; })[0]; if (!p0) return "p:" + y.prev; y = p0; } return y ? y.id : ""; };
     var curId31 = ch && ch.e ? rootId31(ch.e) : "cur";
-    var part = function (x) { return { o: x.o0, n: x.n, at29: x.start29 || x.at || "", cl29: x.cl0 || "", cid31: rootId31(x) }; }, midOf = function (x) { return x.prev && x.o && !veq(x.a, x.a0) ? [{ o: x.o, n: x.n, since29: x.since29 || "", at29: x.at || "", cl29: x.cl || "", cid31: rootId31(x) }] : []; }, P0 = numParts0(D)[0] || { o: D.o, n: D.n };   // دورِ ۳۱: cl29 = بزرگیِ هر داده؛ cid31 = کدام داده
+    var part = function (x) { return { o: x.o0, n: x.n, at29: x.start29 || x.at || "", cl29: x.cl0 || "", cid31: rootId31(x), oth31: true }; }, midOf = function (x) { return x.prev && x.o && !veq(x.a, x.a0) ? [{ o: x.o, n: x.n, since29: x.since29 || "", at29: x.at || "", cl29: x.cl || "", cid31: rootId31(x), oth31: true }] : []; }, P0 = numParts0(D)[0] || { o: D.o, n: D.n };   // دورِ ۳۱: cl29 = بزرگیِ هر داده؛ cid31 = کدام داده
     /* زنجیره (C142): مقدارِ میانی («۱۱ میلیارد» پس از «۸ ⇒ ۱۱») در نوشته‌هایی که پس از اصلاحِ پیشین آمدند همان داده است */
     var mid = pe && ch.e && ch.e.o && !ch.e.back && !veq(ch.e.a, ch.e.a0) ? [{ o: ch.e.o, n: P0.n, since29: ch.e.since29 || pe.at || "", cl29: ch.e.cl || "", cid31: curId31 }] : [];
     var st29 = ch.e && ch.e.start29 && !ch.e.back ? ch.e.start29 : "", cl31 = P0.cl29 || (ch.e && ch.e.cl0) || "";
@@ -5681,7 +5683,7 @@
       if (d.length === 1) return { a: A0[d[0]], b: B0[d[0]], nums: A0.filter(function (x, i) { return i !== d[0]; }).map(function (x) { return x.v; }) }; }
     return null;
   }
-  function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "", cl29: p.cl29 || "", cid31: p.cid31 || "" }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o, cl29: D.cl29 || "" }]); }
+  function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "", cl29: p.cl29 || "", cid31: p.cid31 || "", oth31: !!p.oth31 }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o, cl29: D.cl29 || "" }]); }
   function isNumD(D) { return !!D && numParts0(D).every(function (p) { return !!numPair(p.o, p.n) || (!!multVals(p.o0 || p.o) && !!multVals(p.n)); }); }   // دورِ ۲۳ (Q4، B·D3 s11): «۱۰×۱۰ ⇐ ۸×۸» هم اصلاحِ عددی است (به معنا، نه نوشتار)
   /* عددِ تنها: تکهٔ پیشین فقط یک عدد است (بی واحد، بی همسایه) */
   function loneNumD(D) { return !!D && numParts0(D).every(function (p) { var t = txt(p.o); return /^[\d.٫\/]+$/.test(nz(t)) || (RT_NUMW.indexOf(nz(t)) >= 0); }); }
