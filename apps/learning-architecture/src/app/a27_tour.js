@@ -1106,7 +1106,9 @@
   var GUESS_REF_RE = /حدس(?:م|مون|ش|ِ?\s*اولم)?\s*(?:که\s+[^.؟?!\n]*?\s)?(?:غلط|اشتباه|رد|نادرست|درست\s*نبود)|[؟?]\s*(?:نه|نخیر)[.!…،\s]+(?:اشتباه|غلط)\s*(?:بود|درآمد|شد)/;
   var GEN_RE = /کلی[‌\s]?تر|تعمیم|برای\s*هر\s*n|n\s*(?:دلخواه|تایی|پله‌?ای)|عمومی[‌\s]?تر/;
   /* دورِ ۷ (H1، s38): «حالتِ کلی» فقط وقتی حرف از کلی کردنِ مسئله است — نه «برای حالت کلی نمی‌دونم چطور ثابت کنم» (حالتِ عامِ همان حکم، در جملهٔ گیر) */
-  function genTalk(t) { t = String(t || ""); if (GEN_RE.test(t)) return true; return t.split(/[.!؟?؛\n]/).some(function (cl) { return /حالتِ?\s*کلی/.test(cl) && !STUCK_RE.test(cl) && !NOTKNOW_RE.test(cl); }); }
+  /* دورِ ۳۱ (stage، B31·D16 bp1 p7 «پس برای هر n فرد n²−1 بر ۸ بخش‌پذیره. حل شد!»): نتیجه‌ای که برای هر n گفته می‌شود («پس/بنابراین/یعنی برای هر n …») حرف از کلی‌تر کردن نیست —
+     لحظهٔ وارسیِ استدلال است، نه پارادوکسِ مخترع. هم‌شکل: «برای هر n هم درسته؟ کلی‌ترش کنم؟» همچنان حرفِ تعمیم است. */
+  function genTalk(t) { t = String(t || "").replace(/(?:^|[\s.،:])(?:پس|بنابراین|یعنی|در\s*نتیجه)\s+برای\s*هر\s*n[^.!؟?\n]*[.!]?/g, " "); if (GEN_RE.test(t)) return true; return t.split(/[.!؟?؛\n]/).some(function (cl) { return /حالتِ?\s*کلی/.test(cl) && !STUCK_RE.test(cl) && !NOTKNOW_RE.test(cl); }); }
   /* دورِ ۶ (G3، s12، s14): «شما که ماشینی، بگو» (بی واژهٔ «جواب») هم «فقط جواب» است؛ «چرا X؟» ⇒ اول حدسِ خودش (WHY_RE) */
   /* دورِ ۱۱ (K3، s01، s02، s04، s05): خانوادهٔ «فقط جواب» — «زود بگو»، «یه راه‌حل بده»، «فقط بگو X یا Y؟» (پرسشِ تصمیمِ دوگزینه‌ای با «فقط بگو») */
   var ONLY_ANS_RE = /زود\s*(?:بگو|جواب\s*بده)|(?:یه|یک)\s*راه[‌\s]?حل(?:ی)?\s*(?:بهم\s*)?(?:بده|بگو)|فقط\s*بگو[^.؟?!\n]{0,60}?\sیا\s[^.؟?!\n]{0,40}[؟?]|فقط\s*(?:جواب|پاسخ)|جواب(?:ش|شو)?\s*(?:رو|را)?\s*(?:فقط\s*)?بگو|جوابِ?\s*آخر(?:ش)?\s*(?:رو|را)?\s*بده|(?:تو|شما)\s*(?:خودت\s*|خودتون\s*)?که\s*(?:ماشینی|ماشین\s*هستی|هوش\s*مصنوعی|کامپیوتری)[^.؟?]{0,25}?بگو|خودت\s*بگو/;
@@ -1532,7 +1534,9 @@
     if (swPh && qsFollow) ph = swPh;
     var qs = qsFollow && swPh ? [] : (o.qs || []).filter(Boolean); if (!qs.length) qs = phaseQs(ph, cls, o.pid);
     /* دورِ ۶ (G1، s01 روزِ ۲۰): «گفته‌شده» ِ الگو (statedParts) فقط مرحله را جلو می‌برد؛ هرگز پرسشی را «[پاسخ گرفته]» نمی‌کند — فقط دفترِ سنجیده/صفحه */
-    var asked = s ? askedInChat(s) : [], ans = qs.filter(function (q) { return answeredQ(s, q, asked) || (!o.live && storyAns24(s, q, mt)); }), open = qs.filter(function (q) { return ans.indexOf(q) < 0; });
+    /* دورِ ۳۱ (stage، C209 — D31-17 dp1 p6–p8، B24·D15 bp1 p11 «… درسته؟ با ضرب پرانتز هم چک کردم»): «نتیجه را وارسی کن» پس از وارسیِ خودِ او (همین پیام یا پیش‌تر) پاسخ گرفته است */
+    var chk31 = null, chkDone31 = function () { if (chk31 === null) { chk31 = false; try { var ST31 = A.STORY || {}; chk31 = !!((ST31.chkText209 && ST31.chkText209(mt)) || (ST31.checked209 && ST31.checked209(o.pid ? { pid: o.pid } : { sess: s && s.id }))); } catch (e) { chk31 = false; } } return chk31; };
+    var asked = s ? askedInChat(s) : [], ans = qs.filter(function (q) { return answeredQ(s, q, asked) || (!o.live && storyAns24(s, q, mt)) || (A.STORY && A.STORY.chkQ209 && A.STORY.chkQ209(q) && chkDone31()); }), open = qs.filter(function (q) { return ans.indexOf(q) < 0; });
     /* D2: پیشنهاد به ترتیبِ کلی ⇐ خاص بر پایهٔ پلهٔ کاربر در همین مرحله (چند پرسشِ آن پاسخ گرفته) — نخستین پرسشِ پاسخ‌نگرفته؛ نه با شمارِ پیام.
        E3 (دورِ ۴، s08): در طرح، رو به جلو گیر کرده ⇒ «از خواسته به عقب» نخست (اگر هنوز پاسخ نگرفته) */
     var back = ph === "p" && o.stuck ? open.filter(function (q) { return /به\s*عقب/.test(q); })[0] : "";
@@ -1632,7 +1636,9 @@
       : "- زمینه (نه پرسشِ دوم): پارادوکسِ مخترع " + cite("A263") + ": اگر مسئلهٔ خاص گیر است، مسئلهٔ کلی‌تر یا جاه‌طلبانه‌تر گاهی آسان‌تر است — به شرطِ بینش، نه ادعا " + (srcQ("B189") || "") + ". همین پیام دربارهٔ کلی‌تر کردن است: اگر «کلی‌تر سخت‌تر است» گفت، رد نکن.");
     /* G3 (دورِ ۶، s07، s14، s38): B162 در لحظهٔ خودش — استدلالِ محتمل (نمونه‌ها، قیاس، الگو، «حدسم … پس …») به‌جای برهان، در هر مرحله و هر رده؛ نه به‌صرفِ مرحلهٔ اجرا/بازنگری (برهانِ واقعی) */
     /* (hc بالاتر در turnMoments ساخته شد) */
-    if (hc || PLAUS_RE.test(mt) || EVCOUNT_RE.test(faDigits(mt))) L.push("- استدلالِ اکتشافی (چند حالت، الگو، قیاس، شکل) راهنماست نه برهان " + cite("B162") + ": اگر نتیجه فقط از آن آمده، او را به برچسبِ «ناتمام — اکتشافی» برسان تا ثابت شود؛ «حل شد» نگو.");
+    /* دورِ ۳۱ (stage، C209 — B31·D6 s20 p5): «فرضم اینه که … تموم شد دیگه!» پس از شاهدِ شمارشی — همان لحظهٔ B162 (a45 ST.notAns209 «explore») */
+    var ex31 = false; try { ex31 = !!(A.STORY && A.STORY.notAnsText209 && A.STORY.notAnsText209(mt) === "explore"); } catch (e) { }
+    if (hc || PLAUS_RE.test(mt) || EVCOUNT_RE.test(faDigits(mt)) || ex31) L.push("- استدلالِ اکتشافی (چند حالت، الگو، قیاس، شکل) راهنماست نه برهان " + cite("B162") + ": اگر نتیجه فقط از آن آمده، او را به برچسبِ «ناتمام — اکتشافی» برسان تا ثابت شود؛ «حل شد» نگو.");
     /* H2 (دورِ ۷، s25؛ سهمِ «live»): وقتی پرسشِ نوبت آزمودنِ حدس است، C145 زمینه است نه پرسشِ دوم */
     if (hc) L.push(isWin("C145") ? "- **پرسشِ این نوبت همین است:** این «ثابت شد» از چند نمونه/شکل آمده، نه از برهان " + cite("C145") + ": به بازنگری نبر و «درست است» نگو؛ بپرس «" + MO.has.C145.q + "». نمونه‌ها حدس را محتمل‌تر می‌کنند، ثابتش نمی‌کنند."
       : "- زمینه (نه پرسشِ دوم) " + cite("C145") + ": این «ثابت شد» از چند نمونه آمده، نه از برهان — به بازنگری نبر و «درست است» نگو؛ " + MO.ptr + " و «برهانش؟» پس از آن.");
@@ -2075,8 +2081,13 @@
        گزارش می‌کند، دفترِ سنجیده (WHOLE_OK) تکرارش را در نوبتِ بعد می‌گیرد؛ کارتِ صفحه تا «ثبتِ کل» می‌ماند */
     var WQ = A.liveWholeQ, w0 = nq.ph === "u" && WQ && nq.coach && nq.coach.pageQ === WQ && nq.list.indexOf(WQ) < 0;
     if (C && w0) C.qmap.u0 = WQ;
-    return (w0 ? ["u0) «" + WQ + "»" + (ledgerAns(s, WQ, pk) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : "")] : []).concat(nq.list.map(function (x, k) { var id = pre + (k + 1); if (C) C.qmap[id] = x; return id + ") «" + x + "»" + (ledgerAns(s, x, pk) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : ""); })).join(" · ");
+    return (w0 ? ["u0) «" + WQ + "»" + (ledgerAns(s, WQ, pk) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : "")] : []).concat(nq.list.map(function (x, k) { var id = pre + (k + 1); if (C) C.qmap[id] = x; return id + ") «" + x + "»" + (ledgerAns(s, x, pk) || chkAns31(s, x, nq) ? " [در گفت‌وگو پاسخ گرفته — دوباره نپرس]" : ""); })).join(" · ");
   }
+  /* دورِ ۳۱ (stage، C209 — B31·D22 aB4 p8: «جواب را در شرط جای‌گذاری کن» پس از «وارسی کردم: ۲۳ + ۱۲ = ۳۵ سر …» که بستنِ گفت‌وگو وارسی‌اش شمرد): پرسشِ وارسیِ نتیجه پس از وارسیِ
+     خودِ او پاسخ گرفته است — همان داوریِ a45 ST.checked209 / حکمِ «وارسی شد» ِ بستن، و همان که a38 coachCore برای پرسشِ نوبت به کار می‌برد */
+  function chkAns31(s, x, nq) { try { var ST31 = A.STORY || {}; if (!(ST31.chkQ209 && ST31.chkQ209(x))) return false; var pid = nq && nq.coach && nq.coach.pid; if (!pid) return false;
+    var pg = S.get("eprog_" + pid), bb = (pg && pg.solve && pg.solve.b && pg.solve.b[1]) || {}; if (bb.verdict === "verified" && (bb.chkMsgs || []).length) return true;
+    var um = lastUserMsg(s); return !!((um && ST31.chkText209 && ST31.chkText209(um.text)) || (ST31.checked209 && ST31.checked209({ pid: pid }))); } catch (e) { return false; } }
   function liveExtra(pid, block, dataOk, fresh, tq) { var ph = A.livePhase ? A.livePhase(pid) : ""; return [ph !== "u" && dataOk !== false && !UNUSED_HEAD.test(block) ? unusedLine(pid) : "", /با آزمون رد کرد/.test(block) ? "" : refutedLine(pid, fresh, tq)].filter(Boolean).join("\n"); }
   /* پرسشِ هم‌گام، با کنار گذاشتنِ پرسشِ پاسخ‌گرفته در گفت‌وگو (نه فقط در صفحه) */
   /* B3 (تورِ پولیا دورِ ۳، s02): گیر (گیر کردم/نمی‌دونم/جور نمی‌شه) و دادهٔ به‌کارنرفته ⇒ پرسشِ کلیِ «همهٔ داده‌ها را به کار بردی؟ کلِ شرط را؟» پیش از
@@ -2211,11 +2222,13 @@
     var t = String(mt || ""), now = !auto, stuckNow = now && (STUCK_RE.test(t) || NOTKNOW_RE.test(t)), guess = now && guessNow(t, teach), related = now && RELATED_RE.test(t), asks = now && /[؟?]/.test(t);
     var found = now && !FAIL_ME.test(t) && !stuckNow && FOUND_RE.test(ownText(t));
     var resNow = now && !guess && solvedSaid(t, { intro: true }) && !OTHER18_RE.test(t) && !unsolvedNow(t, ""), fresh = resNow || guess || found || (now && AHA_RE.test(t));
+    /* دورِ ۳۱ (stage، C209 — B31·D11): «… ابهامم هم حل شد» / «فرضم اینه که …» نتیجه نیست (a45 ST.notAns209) */
+    var na31 = ""; try { na31 = now && A.STORY && A.STORY.notAnsText209 ? A.STORY.notAnsText209(ownText(t)) : ""; } catch (e) { na31 = ""; } if (na31) resNow = false;
     /* دورِ ۲۲ (P4، A22-2): گیرِ نوبتِ پیش فقط به پیامِ بی‌کارِ تازه («هوم»، سکوت، «نمی‌دونم») می‌رسد — پیامی که کارِ خودش (مقایسه کرد، ثبت کرد،
        برگزید) یا پرسشِ خودش را دارد گیر نیست و کارتِ گیر نمی‌گیرد */
     var ownT22 = ownText(t), prog22 = now && !stuckNow && !NEGOUT22.test(ownT22) && ((asks && !FILLQ22.test(ownT22.trim())) || attemptIn(t, teach) || PROG22.test(ownT22));
     fresh = fresh || prog22;
-    return { analogy: now && CARRY_RE.test(faDigits(t).replace(/‌/g, " ")), result: resNow || !!(rep && rep.result && !stuckNow && !asks && !guess),
+    return { analogy: now && CARRY_RE.test(faDigits(t).replace(/‌/g, " ")), result: resNow || !!(rep && rep.result && !stuckNow && !asks && !guess), assume: na31 === "assume" || !!(rep && rep.assume) || undefined,
       stuck: !related && (stuckNow || !!(rep && rep.stuck && !fresh)), fail: (now && unsolvedNow(t, "")) || !!(rep && rep.fail && !fresh), guess: guess, related: related,
       abandon: now && abandonNow(t), text: now ? ownText(t) : "" };   // دورِ ۷ (H1): a38 «turn-abandon» و الگوهای متنیِ خودش از حرفِ خودِ کاربر
   }
@@ -2392,6 +2405,8 @@
     /* تورِ پولیا (RM6c، B·D1 s11): «پس X = n» ِ الگو (RESULT_WEAK) به‌تنهایی مرحله را به بازنگری نمی‌برد — فرمول/عدد درونِ ادعا یا هنگامِ گفتنِ
        صورت نتیجه نیست؛ مرحله فقط با گزارشِ مدل (said:result) یا نتیجهٔ ثبت‌شده؛ الگو فقط پیشنهاد می‌کند (C.prev.weakRes ⇒ سطرِ زمینه) */
     var said = solvedSaid(mt, { intro: true }) && !OTHER18_RE.test(mt) && !guessNow(mt, teach) && !(teach && SELF_SOLVED_RE.test(mt)), uns = unsolvedNow(mt, ph0), stuck = STUCK_RE.test(mt) || NOTKNOW_RE.test(mt);
+    /* دورِ ۳۱ (stage، C209 — B31·D11 s13 «… ابهامم هم حل شد»، B31·D6 s20 «فرضم اینه که … تموم شد دیگه!»): فرضِ روشن‌شده یا فرضیهٔ اکتشافی «حل شد» نیست — همان داوریِ a45 ST.notAns209 */
+    try { if (said && A.STORY && A.STORY.notAnsText209 && A.STORY.notAnsText209(ownText(mt))) said = false; } catch (e) { }
     /* دورِ ۲۵ (P5، B25·D9 = U10 bp2 p5/p7، pwB1 p4): نتیجهٔ میانی (A.STORY.subRes — خودش گفت هنوز چه مانده، یا دفترِ کارِ پیشین/طرحش گامِ مانده دارد) کلِ مسئله را به «بازنگری» نمی‌برد */
     try { if (said && A.STORY && A.STORY.subRes && (A.STORY.subRes(s, "", mt) || (A.STORY.splitOff && A.STORY.splitOff(s, mt) > 0))) said = false; } catch (e) { }
     var weakRes = !said && !intro && solvedSaid(mt, { stmt: C.stmt }) && !guessNow(mt, teach) && !uns && !/[؟?]/.test(ownText(mt)) && !CLAIM18_RE.test(mt);
@@ -2810,11 +2825,13 @@
     if (P && P.strong && !fail && !sub25 && !nw26 && ORD[ph] < ORD[P.strong]) ph = P.strong;
     if (!(P && P.live)) { C.ph = ph; C.st = st; }
     /* دورِ ۵ (F2): نشانه‌های همین پیام برای نوبتِ بعد (A.liveCoach(pid,{turn})): گیر/شکست یک نوبت؛ «نتیجه گفت» برای مسئلهٔ زنده تا صفحه ثبتش کند یا شکستی بیاید */
-    C.rep = { key: key, stuck: stuck, fail: fail, result: said.indexOf("result") >= 0 && !sub25 && !nw26, sub: sub25 || nw26 || undefined, pk: pk };   // دورِ ۲۵: نتیجهٔ میانی پرسشِ «نتیجه‌ای گفتی ⇒ بازنگری» نمی‌گیرد
+    /* دورِ ۳۱ (stage، C209 — B31·D11 s13 p7): فرضِ روشن‌شده ⇒ پرسشِ نوبتِ مسئلهٔ زنده «گزینه‌ات با دانستهٔ تازه؟» (a38 coachCore turn-assume)، نه «نتیجه‌ای گفتی …» */
+    var as31 = ""; try { as31 = said.indexOf("result") >= 0 && A.STORY && A.STORY.notAns209 ? A.STORY.notAns209(ut, txtOf(a.result)) : ""; } catch (e) { as31 = ""; }
+    C.rep = { key: key, stuck: stuck, fail: fail, result: said.indexOf("result") >= 0 && !sub25 && !nw26, sub: sub25 || nw26 || undefined, pk: pk, assume: as31 === "assume" || undefined };   // دورِ ۲۵: نتیجهٔ میانی پرسشِ «نتیجه‌ای گفتی ⇒ بازنگری» نمی‌گیرد
     /* دورِ ۲۳ (Q3 «گفت‌وگو ⇄ صفحه یک داستان»، C23-11/A23-35/B·D5): همان said/ans ِ سنجیدهٔ همین پیام برای دفترِ داستان (a45_story.js) — یک منبع، نه سنجشِ دوم */
     C.saidOk = { key: key, at: String(um.at || ""), said: said.slice(), ans: qs.slice(), pk: pk, live: (P && P.live) || "", real: !!real, pasted: !!pasted };
     if (C.resBy) delete C.resBy;   // دورِ ۶ (G1): «نتیجه» دیگر تا ثبتِ صفحه نمی‌ماند — فقط C.rep برای پیامِ بعد
-    if (said.indexOf("u") >= 0 && !pasted && unkOk21(unkPhrase(ut))) { var UB = C.unkBy = C.unkBy || {}; UB[pk] = clip(unkPhrase(ut), 160); }   // مجهول به حرفِ خودش (برای سطرِ 🎯 ِ میانهٔ کار)
+    if (said.indexOf("u") >= 0 && !pasted && unkOk21(unkPhrase(ut)) && !(A.STORY && A.STORY.roleplay31 && A.STORY.roleplay31(ut))) { var UB = C.unkBy = C.unkBy || {}; UB[pk] = clip(unkPhrase(ut), 160); }   // مجهول به حرفِ خودش (برای سطرِ 🎯 ِ میانهٔ کار)
     /* رویدادِ مرحله (R7): خواندنِ مدل جای خواندنِ الگوی همان پیام */
     var ek = "chat|" + clip(ut, 80); s.coachEv = (s.coachEv || []).filter(function (e) { return !(e && e.src === "chat" && e.key === ek); });
     /* تورِ پولیا (RN2e): همان نوبت گامی از مسئلهٔ زنده را گزارش کرد ⇒ رویدادِ اجرای این نوبت شناسهٔ همان کار را دارد (کارنامه یک بار می‌شمارد) */
@@ -3499,6 +3516,13 @@
     if (any && !msgs && !rep) { var need30 = Math.min(2, tk.length), own30 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))); })
         .map(function (m) { var u = tokN(m.text); return { m: m, n: tk.filter(function (w) { return u.indexOf(w) >= 0; }).length }; }).filter(function (x) { return need30 >= 2 && x.n >= need30; }).sort(function (x, y) { return y.n - x.n; });
       if (own30.length) { b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "page30"; b.chkMsgs = [clip(own30[0].m.text, 160)]; return; } }
+    /* دورِ ۳۱ (stage، C209 — B31·D22 aB4 p5/p8 «وارسی کردم: ۲۳ + ۱۲ = ۳۵ سر. پاها: ۲۳×۲ = ۴۶ و ۱۲×۴ = ۴۸، روی هم ۹۴. درسته!»): وارسیِ عددی واژهٔ معنادارِ کافی برای هم‌پوشانیِ C186
+       ندارد، پس «شاید» ماند و صفحهٔ مسئله دوباره «جواب را در شرط جای‌گذاری کن» پرسید. حالا اگر گزارشِ وارسیِ مدل عیناً در پیامی از خودِ او (پس از صورت) هست و آن پیام وارسیِ
+       گزارش‌شدهٔ خودش است یا حسابی که صفحه ✓ می‌خواند (a45 ST.chkText209 / ST.arithChk) ⇒ «وارسی شد — با پیام‌های خودت». هم‌شکلِ منفی: نقلی که در پیامِ او نیست، یا پیامی
+       که وارسی نیست ⇒ همان «شاید». */
+    if (any && String(a.check || "").trim().length >= 6) { var ST31 = A.STORY || {}, own31 = chkWindow(s, st).filter(function (m) { return !(st && (quoteIn(st, m.text) || sameStmt(m.text, st))) && quoteIn(String(a.check), m.text); })
+        .filter(function (m) { var ok31 = false; try { ok31 = !!(ST31.chkText209 && ST31.chkText209(m.text)); if (!ok31 && ST31.arithChk) { var X = ST31.arithChk(String(m.text), String(m.text)); ok31 = X.some(function (c) { return c && c.ok === true; }) && !X.some(function (c) { return c && c.ok === false; }); } } catch (e) { } return ok31; });
+      if (own31.length) { b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "page31"; b.chkMsgs = [clip(own31[0].text, 160)]; return; } }
     if (any) { b.verdict = "maybe"; b.chkBy = "overlap"; b.chkRes = "نتیجه سالم ماند — به گزارشِ گفت‌وگو؛ از پیام‌های خودت هنوز سنجیده نشد"; }
     else { b.verdict = "unverified"; b.chkBy = "none"; }
   }
@@ -3506,7 +3530,7 @@
   /* coach_state.check که پس از chat_solved ِ همین نوبت (یا دیرتر) می‌رسد: حکمِ مسئلهٔ بسته‌شدهٔ همین سشن به‌روز می‌شود */
   function chkLate(s, ok) {
     var mine = chatClosed().filter(function (x) { return (x.L.chat || {}).sess === s.id; }).pop(); if (!mine || !ok.length) return;
-    var b = mine.b; if (b.verdict === "verified" && b.chkBy !== "page30") return;   // دورِ ۳۰ (C186): پیامِ وارسی‌ای که صفحه خودش یافت جای نقلِ دقیقِ دیرآمدهٔ مدل را نمی‌گیرد
+    var b = mine.b; if (b.verdict === "verified" && b.chkBy !== "page30" && b.chkBy !== "page31") return;   // دورِ ۳۰ (C186): پیامِ وارسی‌ای که صفحه خودش یافت جای نقلِ دقیقِ دیرآمدهٔ مدل را نمی‌گیرد
     var W = chkWindow(s, mine.r.p.statement, mine.r), ok2 = ok.filter(function (m) { return W.indexOf(m) >= 0; }); if (!ok2.length) return;
     b.verdict = "verified"; b.chkRes = "نتیجه سالم ماند"; b.chkBy = "msgs"; b.chkMsgs = ok2.map(function (m) { return clip(m.text, 160); }); S.put(mine.pg);
   }
@@ -5761,12 +5785,20 @@
   function guessVerdicts22(s) { var C = s.coach || {}, G = (C.guesses || []).filter(function (g) { return g && g.text && !g.res && !g.withdrawn && !g.resRecheck; }); if (!G.length) return false;
     var V = []; try { (A.liveAll ? A.liveAll() : []).forEach(function (r) { var L = (((S.get("eprog_" + (r && r.p && r.p.id)) || {}).solve || {}).live) || {}, ch = L.chat || {};
       if (ch.sess === s.id && ch.solution && L.state === "solved") V.push({ t: ch.solution, at: ch.at || "" }); }); } catch (e) { }
-    (s.coachEv || []).forEach(function (e) { if (e && !e.wd && !e.stale && e.ok && e.how === "res" && e.src20 && e.src20.span) V.push({ t: e.src20.span, at: e.at || "" }); });   // دورِ ۲۳ (Q4): نتیجهٔ کهنه داور نیست
+    (s.coachEv || []).forEach(function (e) { if (e && !e.wd && !e.stale && e.ok && e.how === "res" && e.src20 && e.src20.span) V.push({ t: e.src20.span, at: e.at || "", pk: e.pk || "" }); });   // دورِ ۲۳ (Q4): نتیجهٔ کهنه داور نیست
+    /* دورِ ۳۱ (stage، C209 — D31-19 aD1 p4–p5، کودکِ ۹ ساله: «… پس ۵ تا گوسفنده؟ نه وایسا... ۴ تا!» سپس «۴ تا گوسفند ۱۶ تا پا … ۱۶ و ۱۲ میشه ۲۸! … درسته!»): سرانجامِ حدس
+       از وارسیِ خودِ او می‌آید — پیامِ وارسی‌ای که مدل نقل کرد (check.msgs) و صفحه در پیام‌های خودِ او یافت، از پایانِ آخرین خودتصحیحیِ همان پیام («نه وایسا …») به بعد؛ این شاهد فقط تأیید
+       می‌دهد (همهٔ عددهای حدس در آن)، هرگز رد: پیامِ وارسی که عددِ حدس را ندارد شاید وارسیِ چیزِ دیگری است. پیش‌تر حدس پس از وارسیِ درستش بی‌سرانجام ماند و داورِ بعدی نتیجهٔ مسئلهٔ
+       دیگری از همان سشن بود («۳ تا سه‌چرخه و ۵ تا دوچرخه») که «۴» را نداشت ⇒ «رد شد». حالا هر داور فقط برای حدسِ همان مسئله (pk ِ لحظهٔ حدس = pk ِ همان نتیجه). */
+    var ck31 = C.checkRep, um31 = lastUserMsg(s);
+    if (ck31 && um31 && ck31.key === mkey(um31.text)) ((ck31.msgs || [])).forEach(function (x) { var m = ((s.msgs || []).filter(isUser).filter(function (u) { return String(x || "").trim().length >= 2 && quoteIn(String(x), u.text); })[0]);
+      if (!m) return; var tl = String(m.text || ""); var tail = tl; var re31 = /(?:^|[\s.،!؟?…])نه(?:\s*(?:وایسا|صبر\s*کن|ببخشید))?[\s.،!…]+/g, mm; while ((mm = re31.exec(tl))) tail = tl.slice(mm.index + mm[0].length);
+      if (!CASES_FAIL.test(tail)) V.push({ t: tail, at: m.at || nowIso(), pk: (A.STORY && A.STORY.pkAt ? A.STORY.pkAt(s, m.at) : "") || C.pk || "", conf: true }); });
     if (!V.length) return false; var dirty = false;
-    G.forEach(function (g) { var gn = nums22(g.text); if (!gn.length) return;
-      V.filter(function (v) { return !g.at || !v.at || String(v.at) >= String(g.at); }).forEach(function (v) { if (g.res) return; var vn = nums22(v.t); if (!vn.length) return;
+    G.forEach(function (g) { var gn = nums22(g.text); if (!gn.length) return; var gpk = (A.STORY && A.STORY.pkAt && g.at ? A.STORY.pkAt(s, g.at) : "") || "";
+      V.filter(function (v) { return (!g.at || !v.at || String(v.at) >= String(g.at)) && !(gpk && v.pk && v.pk !== gpk); }).forEach(function (v) { if (g.res) return; var vn = nums22(v.t); if (!vn.length) return;
         var hitN = gn.filter(function (n) { return vn.indexOf(n) >= 0; }).length;
-        if (hitN === gn.length) { g.res = "confirmed"; } else if (!hitN) { g.res = "refuted"; } else return;
+        if (hitN === gn.length) { g.res = "confirmed"; } else if (!hitN && !v.conf) { g.res = "refuted"; } else return;
         g.resAt = nowIso(); g.resBy = "verdict"; g.resFrom = clip(v.t, 160); dirty = true; }); });
     return dirty; }
   AS.guessVerdicts22 = guessVerdicts22;
