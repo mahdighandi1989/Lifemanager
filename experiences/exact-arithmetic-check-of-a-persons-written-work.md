@@ -7,7 +7,7 @@ source:
   origin: "claude-code"
   imported_at: "2026-11-11T12:00:00Z"
 created_at: "2026-11-11T12:00:00Z"
-updated_at: "2026-11-15T12:00:00Z"
+updated_at: "2026-12-18T12:00:00Z"
 merged_from: []
 ---
 
@@ -179,3 +179,25 @@ clause is dropped, and never split inside a quantity («2 million and 850»).
 Any system with more than one validator for the same user claim should route the verdict through one authority and let the others only annotate;
 diff-based «changed» markers must compare like with like (return the source unchanged when the transform is a no-op), and any text shown as «yours»
 must be traceable to the user's own input.
+
+## Update 2026-12-18 (Pólya round 31, «arith») — a count is never an amount; a sentence ends at a full stop, not at a decimal point; name every reading
+
+**Challenge.** A remainder reader built for «have − spent = left» met «13 spools shared among 6 workers, 2 each, one is left» and judged
+«13 − 6 = 7 ✗» on a right line (the round's S1): the count of receivers was subtracted as if it were an amount. In the same round the
+same reader took the base of «if the rent becomes 21.96, out of 60 million 40 million is left» from another sentence, because its sentence
+splitter treated the decimal point of «21.96» as a full stop — so the sentence's own operand disappeared and a neighbour sentence's result
+stood in for it. Elsewhere the page answered «unchecked: fraction or decimal?» without saying what either reading gives, and marked a result
+✓ that fitted only through the person's own rounded intermediate (0.29 ⇒ 0.58 exactly; she wrote 0.59).
+
+**Rule.** (1) Give each number its role before any arithmetic: a share «each k» plus a count «among N» means M − N × k; with no share,
+the remainder is M mod N (r ≥ N cannot be judged); never subtract a count from an amount. (2) Segment sentences on full stops only — a
+point between digits belongs to the number. (3) A claim is judged only against its own sentence or the recorded statement; another sentence's
+result is a base only when the sentence has no number of its own. (4) When a notation has two readings, the verdict is given only when every
+reading agrees, and the line names each reading's value either way. (5) A rounded number the person wrote stands for its interval, but a
+result that fits only through that interval (not through the number as written, nor through her own unrounded source) is a question, not ✓.
+
+### How to Apply Elsewhere
+Any checker of free-text arithmetic should type numbers (count, amount, rate, share) before combining them, tokenize sentence boundaries
+with the number grammar, scope every comparison to the claim's own clause and declared sources, and when ambiguity remains, report all
+candidate values rather than one confident verdict.
+
