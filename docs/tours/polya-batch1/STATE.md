@@ -470,3 +470,35 @@
 4. **Cost controls:** live tours only after the cheap checks are green, on a rotating subset (same strictness per scenario); ONE shared BASE dump; at most 3 fixers at once; every fixer brief carries «verify and ask, never guess meaning»; mechanical work (inventories, checks, summaries) may run on a lighter model, while judging and fixing stay on the current strong model.
 5. **Stop rule:** if strict PASS does not rise for two rounds in a row, do NOT start another round. Stop, find the cause, and tell the owner.
 6. Unchanged: zero-defect bar, two need maps, deep scenarios, independent judges. (Re-running «تورِ مدل‌ها» is NOT part of this plan; the owner decides when.)
+
+## ⚑ OWNER DECISIONS 2026-12-20 (binding; read together with «METHOD RESET» above — they REPLACE anything above that conflicts)
+1. **Resume = continue round 31, NOT from the start.**
+   - Keep everything merged: harness, oracle, prior, arith, bind, answer, file; the frozen 112 runs; ORACLE_R31_F8; the round-31 defect list.
+   - Do NOT redo the six unmerged fixers (propagate, forecast, stage, dates, loop, surface). Audit them against roadmap §10.2: keep and merge what verifies or asks; quarantine what lets the page guess meaning and store it. Their defects stay on the list until fixed properly with proof.
+2. **The page understands nothing by itself.** Meaning comes from the model's short structured report; the page only verifies it against its own records and ASKS when it does not fit. A word pattern may only suggest or ask, never store (§10.2). Every fixer brief and every review checks this, change by change.
+3. **Live tour = runners playing the scenario people on the page, plus judges.** Between checkpoints, the cheap check is replaying all 112 recorded round-31 runs (8281 turns) on the new page; it costs no model tokens. Replay is a filter, never a verdict.
+4. **FULL live tour at fixed checkpoints (the owner chose this over a rotating subset):**
+   - (a) after each defect family is green on the cheap checks: a full live tour on ALL scenarios. Nothing is declared closed before it passes there.
+   - (b) before every merge to `main` that changes page behaviour.
+   Same strictness as before: zero defects, both need maps, deep scenarios, independent judges.
+5. **Order:**
+   - Step 1: one code-only reviewer audits the six branches and inventories every pattern-decides-and-stores place.
+   - Step 2: merge what is kept, run the full gate, then main.
+   - Step 3: pilot ONE family, F8 corrections, with one fixer. Its new model field needs fresh model replies on a SMALL sample of F8 contexts, generated once and frozen for reuse.
+   - Step 4: report the numbers to the owner (defects, extra questions to the user, tokens) BEFORE going further.
+   - Then one family at a time, at most 3 fixers at once, each family ending in a full live tour (4a).
+6. **Quality guards:**
+   - Count the EXTRA QUESTIONS to the user; too many is a failure, not a success.
+   - Every closed defect keeps a permanent test.
+   - Stop rule: two rounds or cycles without a rise in strict PASS ⇒ stop and tell the owner.
+7. **Not in the current plan:** re-running «تورِ مدل‌ها» with weaker coach models (roadmap §11 record). The owner decides when. All build work (coordinator, runners, fixers, judges) stays on the current strong model.
+8. **Token accounting, measured from this session's records (subagent tokens; the coordinator's own tokens are not counted):** round 31 ≈ 11 M in total.
+
+   | Part | Tokens | Share |
+   |---|---|---|
+   | 12 fixers | ≈ 7.2 M | 66% |
+   | Live tour: runners + group summary (group B runner estimated) | ≈ 2.2 M | 20% |
+   | Oracle builder | ≈ 0.8 M | 7% |
+   | Decisions and rulings | ≈ 0.6 M | 6% |
+
+   Report the real numbers after Step 3 and after every checkpoint. Never claim a saving that was not measured.
