@@ -53,6 +53,15 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(P.length && P.every(g => g.res === 'confirmed'), 'D31-19 (aD1 p5): her own check confirms the guess «۴ تا» — «تأیید شد», never «رد شد» :: ' + J(P));
     chk(P.every(g => !/سه‌چرخه|دوچرخه/.test(g.from)), 'D31-19: the guess is never judged by the result of another problem of the same session («۳ تا سه‌چرخه و ۵ تا دوچرخه») :: ' + J(P));
     chk(G.length, 'D31-19: the guess line is in 📜 :: ' + J(L.filter(l => /حدس/.test(l))));
+    /* B26·D31 (B oB1 p27؛ unit-only: oB1 از نوبتِ ۷ در NONREPRO است، پس بازپخشِ صفحه‌ای به آن نمی‌رسد) — روی رکوردِ واقعیِ همین مسئلهٔ حل‌شده در گفت‌وگو: حکمی که اصلاحِ خودش کنار زد */
+    const B26 = await R.page.evaluate(() => { const r = (APP.liveAll() || []).filter(x => APP.dossier(x.p.id).state === 'حل شد')[0]; if (!r) return null; const pid = r.p.id;
+      const before = { st: APP.dossier(pid).state, dest: APP.ROUTE.model(pid).dest };
+      const pg = APP.S.get('eprog_' + pid), b = pg.solve.b[1], keep = JSON.stringify(b);
+      b.chkSup = { at: new Date().toISOString(), by: 'u9', from: 'u5', verdictPrev: b.verdict || 'verified', note: 'اصلاح شد ⇐ حکمِ «وارسی شد» روی داده‌ای بود که خودش اصلاح کرد' }; b.verdict = 'unverified'; APP.S.put(pg);
+      const after = { st: APP.dossier(pid).state, dest: APP.ROUTE.model(pid).dest, ev: APP.dossier(pid).events.filter(e => e.k === 'state').map(e => (e.lines || []).join(' ') + ' | ' + (e.out || '')) };
+      pg.solve.b[1] = JSON.parse(keep); APP.S.put(pg); return { before, after }; });
+    chk(B26 && B26.before.st === 'حل شد' && B26.before.dest === 'حل شد ✓', 'look-alike B26·D31: a solved problem with its verdict standing keeps «حل شد» / «حل شد ✓» :: ' + J(B26));
+    chk(B26 && /حکمِ وارسی پس از اصلاحِ خودت کنار رفت/.test(B26.after.st) && !/✓/.test(B26.after.dest) && B26.after.ev.some(l => /دوباره وارسی شود/.test(l)), 'B26·D31 (unit on real records): «حل شد» whose verdict her correction superseded is marked in 📜 and 🧭 :: ' + J(B26 && B26.after));
   });
   // ===== شبیه‌های نگه‌داشته (C209) =====
   await rp('A_s10', {}, async (R) => {
