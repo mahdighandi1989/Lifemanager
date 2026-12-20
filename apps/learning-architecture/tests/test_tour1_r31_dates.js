@@ -85,6 +85,19 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     await day(4); const r = await E(async () => ({ rows: __rows(), pend: __pend() }));
     X('C211 neg: پس‌گرفته ⇒ هیچ ردیفی', !r.rows.some(x => /گزارش/.test(x) && /گذشت/.test(x)) && !r.pend.some(x => /گزارش/.test(x.what)), r); });
 
+  /* ---------- C212 / C193 (F6-031، A s01 p48 «بیمه رو بعداً.»): روزِ ثبت‌شده برداشته می‌شود و کار ردیفِ بازِ «کدام روز؟» می‌شود ---------- */
+  const book = async () => E(async () => { const o = { d3: __D(3) }; await __say(__wn(o.d3) + ' به بیمه زنگ می‌زنم که بیمه‌ی ماشین رو تمدید کنه.'); await __say('آره.'); o.w0 = __when(/بیمه/); return o; });
+  await run('F6-031 s01', async () => { await fresh(0); const r = await book();
+    const r2 = await E(async () => { const n0 = __sys().length; await __say('بیمه رو بعداً.'); return { l: __sys().slice(n0), pend: __pend(), w: __when(/بیمه/), rows: __rows() }; });
+    X('F6-031: روزِ ثبت‌شده برداشته شد (پیش‌تر ثبت بود)', r.w0 === r.d3 && r2.w !== r.d3, [r, r2]);
+    X('F6-031: یک ردیفِ بازِ «کدام روز؟» برای بیمه، یک سطرِ صفحه', r2.pend.filter(x => /بیمه/.test(x.what) && x.free).length === 1 && r2.l.filter(x => /بیمه/.test(x) && /کدام روز؟/.test(x)).length === 1, r2); });
+  await run('F6-031 neg same day', async () => { await fresh(0); const r = await book();
+    const r2 = await E(async (o) => { await __say('بیمه رو بعداً زنگ می‌زنم، همون ' + __wn(o.d3) + '.'); return { pend: __pend(), w: __when(/بیمه/) }; }, r);
+    X('F6-031 neg: «… بعداً زنگ می‌زنم، همون ⟨روز⟩» روز را نگه می‌دارد', r2.w === r.d3 && !r2.pend.some(x => /بیمه/.test(x.what) && x.free), r2); });
+  await run('F6-031 neg no act', async () => { await fresh(0); const r = await book();
+    const r2 = await E(async () => { await __say('بعداً بهت می‌گم.'); return { pend: __pend(), w: __when(/بیمه/) }; });
+    X('F6-031 neg: «بعداً بهت می‌گم» چیزی را عوض نمی‌کند', r2.w === r.d3 && !r2.pend.length, r2); });
+
   try { await b.close(); } catch (e) { }
   const ks = Object.keys(res); console.log(JSON.stringify({ cases: ks.length, ok: ks.filter(k => res[k]).length, red: ks.filter(k => !res[k]) }));
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n' + errors.join('\n')); process.exit(1); }

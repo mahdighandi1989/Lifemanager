@@ -59058,6 +59058,26 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return out;
   }
   PR.negBooked27 = negBooked27;
+  /* دورِ ۳۱ (C212 / C193، F6-031 A s01 p48 «بیمه رو بعداً.» که پنجشنبهٔ ثبت‌شده را نگه داشت): کارِ ثبت‌شده‌ای که حالا «بعداً» گذاشت (بی روزِ تازه برای همان کار) ⇒ روزِ ثبت‌شده
+     برداشته می‌شود (تاریخچه) و همان کار ردیفِ بازِ «کدام روز؟» می‌شود — نگه‌داشتنِ روزی که همین حالا پس انداخت به او می‌گوید آن روز انجامش بدهد.
+     منفی‌ها: «بیمه رو بعداً زنگ می‌زنم، همون پنجشنبه» (روزِ همان جمله) روز را نگه می‌دارد؛ «بعداً بهت می‌گم» (کاری نام نمی‌برد) چیزی را عوض نمی‌کند. */
+  var LATER31 = /(?:^| )(?:بعدا|بعداً|یه وقت دیگه|یه روز دیگه|یه وقت دیگر)(?![آ-ی])/;
+  function putOff31(s0, t, at) {
+    var out = [], td = today(), x = nrm26(t); if (!LATER31.test(x)) return out;
+    sentsOf25(t).forEach(function (sn) { var xs = nrm26(sn); if (!LATER31.test(xs) || THIRD26.test(xs) || OTHER26.test(xs) || /[؟?]\s*$/.test(sn)) return;
+      var I = null; try { I = PR.whenInfo(sn); } catch (e) { } if (I && I.date) return;   /* روزِ همان جمله ⇒ نه «بعداً» ِ بی‌روز */
+      if (/(?:^| )(?:بهت|بهتون|به تو|به شما) ?(?:می ?گم|میگم|می گویم|خبر می ?دم)(?![آ-ی])/.test(xs)) return;
+      var core = xs.replace(LATER31, " ").replace(/(?:^| )(?:رو|را|هم|بمونه|بماند|بذار|بگذار|باشه|برای|واسه|دیگه|فعلا|فعلاً|پس)(?![آ-ی])/g, " "); if (!toks(core).length) return;
+      (s0.plans || []).forEach(function (q) { if (!q || !/^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) || q.when < td || q.done || (q.state && q.state !== "open") || String(q.at || "") === at || ovD27(core, q.text) < 1) return;
+        (q.whenHist = q.whenHist || []).push({ was: q.when, at: nowISO(), why: "گذاشت برای بعد (C193)", msg: at }); var was = q.when;
+        try { S.all("deadline", function (r) { return r && !r.done && r.plan && r.plan.id === q.id && r.date === was; }).forEach(function (r) { r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", plan: q.id }; S.put(r); }); } catch (e) { }
+        q.when = "next-session"; delete q.dateBy; q.dateAsk = true; out.push({ what: q.text, date: add(td, 1), amb: true, free: true, wd: "", plan: q.id, why: "later31", was: was }); });
+      S.all("deadline", function (r) { return r && !r.done && !r.plan && r.date && r.date >= td && (r.sess === s0.id || (r.src && r.src.sess === s0.id)) && /^her/.test(String(r.by || "")) && String((r.src && r.src.at) || "") !== at && ovD27(core, r.quote || r.what) >= 1; }).forEach(function (r) {
+        (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: "", why: "گذاشت برای بعد (C193)", msg: at });
+        r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "later31" }; S.put(r); out.push({ what: r.quote || r.what, date: add(td, 1), amb: true, free: true, wd: "", why: "later31", was: r.date }); }); });
+    return out;   /* سطرِ صفحه همان یک پرسشِ «… — کدام روز؟ خودِ روز را بنویس (نه ⟨روزِ برداشته⟩)» ِ datePend است */
+  }
+  PR.putOff31 = putOff31;
   /* موعدِ ثبت‌شدهٔ «حرفِ خودش» که روزش را حالا نفی کرد (بانکِ R27 #108: «فردا نه، پس‌فردا») ⇒ رکورد «جایگزین شد» (بسته، با تاریخچه) و روزِ تازه یک بار پرسیده می‌شود */
   function negBookedDl27(s0, t, at) {
     var R = herDays27(t), out = [], td = today(); if (!R.neg.length) return out;
@@ -59213,7 +59233,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۷ (C51، بانکِ R27 #104): «جمعهٔ بعد … این جمعه نه» — از دو جمعه یکی می‌ماند؛ روزِ نفی‌شده خودش پرسیده نمی‌شود */
     try { var RD27 = herDays27(ed27 ? ed27.text : t); own = own.filter(function (o) { return o.amb || RD27.neg.indexOf(o.date) < 0; }); own.forEach(function (o) { if (!o.amb || o.free || !o.opts) return; var lf = o.opts.filter(function (d) { return RD27.neg.indexOf(d) < 0; }); if (lf.length === 1 && lf.length < o.opts.length) { o.date = lf[0]; o.amb = false; delete o.opts; } }); } catch (e) { }
     /* دورِ ۲۷ (C51، A27-2، بانکِ R27 #108): روزِ برنامهٔ ثبت‌شده‌ای که حالا نفی کرد ⇒ ثبت کنار می‌رود (تاریخچه) و روزی که به جایش گفت یک بار پرسیده می‌شود */
-    if (!ed27) { try { negBooked27(s0, t, at).concat(negBookedDl27(s0, t, at)).forEach(function (z) { items.push(z); dirty = true; }); } catch (e) { console.warn(e); } }
+    if (!ed27) { try { negBooked27(s0, t, at).concat(negBookedDl27(s0, t, at)).forEach(function (z) { items.push(z); dirty = true; }); } catch (e) { console.warn(e); }
+      try { putOff31(s0, t, at).forEach(function (z) { items.push(z); dirty = true; }); } catch (e) { console.warn(e); } }
     else { try { editBooked27(s0, ed27, at).forEach(function (z) { items.push(z); dirty = true; }); } catch (e) { console.warn(e); } }
     /* پیامی که همین نوبت موعد یا برنامهٔ ثبت‌شده‌ای را اصلاح کرد («تحویل ۸ آبان نیست، ۱۰ آبانه» ⇒ همان رکورد جابه‌جا شد): روزِ درونِ آن، روزِ همان رکورد است — تعهدِ تازه نیست */
     try { var R26 = (((s0.coach || {}).retracts) || []).slice(-1)[0]; if (R26 && R26.ok && norm(R26.key || "") === norm(t) && (R26.changes || []).some(function (c) { return /^(?:یادآور|برنامه|موعد)/.test(String(c)); })) own = []; } catch (e) { }
