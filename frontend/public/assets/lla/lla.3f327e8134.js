@@ -53283,6 +53283,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var later28 = []; hh.b.P.steps.forEach(function (y) { [y.stale].concat(y.staleHist || []).forEach(function (z) { if (z && z.at && String(z.at) > String(st.at || "") && String(z.at) < at && txt(z.frag) && txt(z.fix)) later28.push(z); }); });
     var fixV28 = numOccs(String(st.fix || "")).map(function (o) { return o.v; }), stale28 = later28.filter(function (z) { return numOccs(String(z.frag)).some(function (o) { return fixV28.some(function (v) { return veq(v, o.v); }); }); })[0];
     if (stale28) { s.msgs.push({ role: "sys", at: nowISO(), text: "پیشنهادِ گامِ " + fa(x.n) + " بر «" + clip(st.fix, 30) + "» بنا بود که بعداً «" + clip(stale28.fix, 30) + "» شد — صفحه آن گام را بازنویسی نکرد؛ با «" + clip(stale28.fix, 30) + "» دوباره حساب شود." }); return true; }
+    /* دورِ ۳۲ (corr32، C32-12 C s23 p20 «آره، همون ۳٫۷۵» ⇒ «۳۰ ÷ ۸ = ۳٫۷۵» پذیرفته شد، با این‌که همان نوبتِ پیش «۸ ⇒ ۱۰» اصلاح شده بود): پایهٔ پیشنهاد فقط دادهٔ همان
+       اصلاح نیست — هر عملوندِ دیگرِ همین گام که اصلاحِ پذیرفته‌شده‌ای (C.retracts، ok) پس از ساختنِ پیشنهاد مقدارِ پیشینش را عوض کرد، پیشنهاد را کهنه می‌کند. وارسی = رکوردِ اصلاح‌ها
+       (زمان + مقدارِ پیشین/تازه) و عددهای متنِ همین گام؛ همان سطرِ C87، بی بازنویسی. */
+    var ownV32 = numOccs(String(st.frag || "")).map(function (o) { return o.v; }), stepV32 = numOccs(nt).filter(function (o) { return !o.word; }).map(function (o) { return o.v; });
+    var later32 = ((s.coach && s.coach.retracts) || []).filter(function (r) { if (!r || !r.ok || !r.at || String(r.at) <= String(st.at || "") || String(r.at) >= at || !txt(r.frag) || !txt(r.fix)) return false;
+      var ov = numOccs(String(r.frag)).map(function (o) { return o.v; }), nv = numOccs(String(r.fix)).map(function (o) { return o.v; }); r._o32 = ov.filter(function (v) { return !nv.some(function (w) { return veq(v, w); }); });
+      return r._o32.length && r._o32.some(function (v) { return stepV32.some(function (w) { return veq(v, w); }) && !ownV32.some(function (w) { return veq(v, w); }); }); })[0];
+    if (later32) { var lf32 = clip(String(later32.fix), 30), lo32 = fmtNum(later32._o32[0], { fa: true }); delete later32._o32;
+      s.msgs.push({ role: "sys", at: nowISO(), text: "پیشنهادِ گامِ " + fa(x.n) + " بر «" + lo32 + "» بنا بود که بعداً «" + lf32 + "» شد — صفحه آن گام را بازنویسی نکرد؛ با «" + lf32 + "» دوباره حساب شود." }); return true; }
+    ((s.coach && s.coach.retracts) || []).forEach(function (r) { if (r) delete r._o32; });
     var D0 = numOccs(String(st.frag || "")), D1 = numOccs(String(st.fix || "")); if (D0.length === 1 && D1.length === 1 && !veq(D0[0].v, D1[0].v)) reps.push({ v: D0[0].v, re: D1[0].v });
     st.nums.forEach(function (q) { reps.push({ v: q.v, re: q.re }); });
     /* دورِ ۲۸ (R2، C87؛ بانکِ R28 #55 «آره، همون ۷ درسته» برای «۵۴ ÷ ۹ = ۶»): عملوندی که حاصلِ گامِ وابسته‌اش است و آن گام هم با همین اصلاح کهنه است (۵۴ ⇒ ۶۳) با مقدارِ پیشنهادیِ همان گام

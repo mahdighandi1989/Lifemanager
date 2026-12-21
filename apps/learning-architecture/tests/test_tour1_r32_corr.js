@@ -82,6 +82,13 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await rp('A_s01', 365, async (R) => { const st = await STMT(R);
     chk(/کردم: ۱۸ میلیون، با/.test(st) && !/۱۹ میلیون/.test(st), 'A32-18 (A s01 p73): after «همون ۱۸ میلیون درست بود» the chat statement says ۱۸ میلیون again :: ' + st.slice(80, 200)); });
 
+  // ===== S2 C32-12 — C s23 p20 «آره، همون ۳٫۷۵ درسته.» پس از «۸ ⇒ ۱۰» (p19) =====
+  const SYS2 = (R) => R.page.evaluate(() => (APP.ASSIST.cur().msgs || []).filter(m => m.role === 'sys').slice(-2).map(m => String(m.text || '')));
+  await rp('C_s23', 166, async (R) => { const y = await SYS2(R);   /* شبیه: p18 «آره، همون ۳۰ درسته» — پیشنهادِ جاری پذیرفته می‌شود */
+    chk(/پیشنهادِ صفحه را پذیرفتی — گامِ ۱: «گام ۱: ۱۵ × ۲ = ۳۰ تیکه»/.test(y.join(' ')), 'C32-12 look-alike (C s23 p18): accepting the current proposal «۳۰» still rewrites step 1 :: ' + JSON.stringify(y)); }, 'C_s23_p18');
+  await rp('C_s23', 168, async (R) => { const y = await SYS2(R);
+    chk(!/پذیرفتی — گامِ ۲: «[^»]*۳٫۷۵/.test(y.join(' ')) && /بر «۸» بنا بود که بعداً «۱۰/.test(y.join(' ')), 'C32-12 (C s23 p20): a proposal built on «۸» is not accepted after «۸ ⇒ ۱۰»; the page names the base :: ' + JSON.stringify(y)); });
+
   await b.close();
   console.log('ran: ' + ran.join(', '));
   if (errors.length) { console.log('FAIL ' + errors.length + '\n- ' + errors.join('\n- ')); process.exit(1); }
