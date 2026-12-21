@@ -28,8 +28,10 @@ const PID = /pb_l_[a-z0-9]{6,}/g;
 /* دورِ ۳۱: شناسه‌های زمان‌دارِ رکوردهای دیگر (pq_…، fc_…، achat_…) هم در کلید یکی می‌شوند — پرامپتِ «[سامانه: … باز شد]» شناسهٔ همین اجرا را دارد */
 const nb = (t) => String(t).trim().replace(PID, 'PID').replace(/\b[a-z]{1,6}_m[a-z0-9]{9,}\b/g, 'RID').replace(/[\u{10000}-\u{10FFFF}]/gu, '');
 const keyOf = (u) => { u = String(u || ''); return (u.indexOf('# نوبتِ تازه') >= 0 ? nb(u.split('# نوبتِ تازه').pop()).slice(0, 240) : 'RAW:' + nb(u).slice(0, 120)); };
-const loadFx = (name) => JSON.parse(fs.readFileSync(path.join(FX, name + '.json'), 'utf8'));
-const loadRef = (name) => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(FX, name + '.ref.json.gz'))).toString('utf8'));
+/* دورِ ۳۲ (FIX32): نامِ «r32_tour/C_s22» ⇒ tests/fixtures/r32_tour/C_s22 (نامِ بی «/» همان r31_tour) */
+const fxPath = (name) => String(name).indexOf('/') >= 0 ? path.join(FX, '..', name) : path.join(FX, name);
+const loadFx = (name) => JSON.parse(fs.readFileSync(fxPath(name) + '.json', 'utf8'));
+const loadRef = (name) => JSON.parse(zlib.gunzipSync(fs.readFileSync(fxPath(name) + '.ref.json.gz')).toString('utf8'));
 const allRuns = () => JSON.parse(fs.readFileSync(path.join(FX, 'INDEX.json'), 'utf8')).list.map(x => x.name);
 
 /* نسخهٔ خراشِ قلمرو: هنگامِ تعریفِ window.SYS_TERR / SYS_TERR_LEDGER حوزه‌های افزوده را می‌گذارد (کلیدِ __terr31 در فروشگاه = نامِ نسخه؛ تعریف‌ها از fixture) */
