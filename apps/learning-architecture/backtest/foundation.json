@@ -1,6 +1,6 @@
 {
- "round": 62,
- "at": "2026-12-18",
+ "round": 63,
+ "at": "2026-12-20",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 472,
+    "ok": 480,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1145,10 +1145,10 @@
   },
   "deg": {
    "kinds": {
-    "ok": 420,
+    "ok": 427,
     "health_alarm": 0,
     "missed": 94,
-    "mislocated": 35
+    "mislocated": 36
    },
    "changed": [
     {
@@ -1468,12 +1468,18 @@
      "t": "نسبت‌دادنِ رسالهٔ بی‌نامِ قرنِ هجدهم به یک فیلسوف",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r63_abs_xphi_unblinded_coding",
+     "t": "فلسفهٔ تجربی و کدگذاریِ بی‌کورِ پاسخ‌ها",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 472,
+    "ok": 480,
     "health_alarm": 0,
     "missed": 62,
     "mislocated": 15
@@ -1482,10 +1488,10 @@
   },
   "both": {
    "kinds": {
-    "ok": 420,
+    "ok": 427,
     "health_alarm": 0,
     "missed": 94,
-    "mislocated": 35
+    "mislocated": 36
    },
    "changed": [
     {
@@ -1803,6 +1809,12 @@
     {
      "id": "r61_abs_anonymous_treatise_attribution",
      "t": "نسبت‌دادنِ رسالهٔ بی‌نامِ قرنِ هجدهم به یک فیلسوف",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r63_abs_xphi_unblinded_coding",
+     "t": "فلسفهٔ تجربی و کدگذاریِ بی‌کورِ پاسخ‌ها",
      "from": "ok",
      "to": "mislocated"
     }
@@ -1967,8 +1979,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 261,
-   "fullAfter": 261
+   "fullBefore": 267,
+   "fullAfter": 267
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1977,8 +1989,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 261,
-   "fullAfter": 261
+   "fullBefore": 267,
+   "fullAfter": 267
   },
   "p_found_scope": null
  },
