@@ -63,7 +63,12 @@ async function page(b, q31) {
       /* پاسخِ نامربوط ⇒ پرسش کنار می‌رود، چیزی ثبت نمی‌شود */
       await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
       await turn('عرضِ حیاط ۴ متره.', [RT('عرضش ۵ متره', '۴ متر', { old: '۵' })]); await turn('راستی فردا باید برم خرید.'); const s3 = await st();
-      chk(s3.ask && s3.ask.state === 'lapsed' && !s3.ret.some(x => x.ok), 'F8 answer: an unrelated reply answers nothing (lapsed, nothing stored) ' + JSON.stringify(s3.ask)); }
+      chk(s3.ask && s3.ask.state === 'lapsed' && !s3.ret.some(x => x.ok), 'F8 answer: an unrelated reply answers nothing (lapsed, nothing stored) ' + JSON.stringify(s3.ask));
+      /* جوابی که هر دو مقدار را نام می‌برد و بله/نه ندارد ⇒ ناروشن: بسته می‌شود، چیزی ثبت نمی‌شود، و در نوبتِ بعد دوباره به آن بسته نمی‌شود */
+      await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
+      await turn('عرضِ حیاط ۴ متره.', [RT('عرضش ۵ متره', '۴ متر', { old: '۵' })]); await turn('با ۵ محیط ۲۶ میشه، با ۴ میشه ۲۴.'); const s3b = await st();
+      await turn('آره.'); const s3c = await st();
+      chk(s3b.ask && s3b.ask.state === 'unclear' && !s3b.ret.some(x => x.ok) && s3c.ask.state === 'unclear' && !s3c.ret.some(x => x.ok), 'F8 answer: a reply naming both values without yes/no is unclear — closed, nothing stored, a later «آره» does not bind to it ' + JSON.stringify([s3b.ask, s3c.ask])); }
 
     /* F8-1 با واژهٔ اصلاح ⇒ مستقیم پذیرفته (هر دو حالت) */
     await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
