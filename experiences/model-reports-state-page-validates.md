@@ -605,3 +605,16 @@ Three runs showed «solved — look back» after messages that were not answers:
 2. Turn every test of quarantined behaviour into a two-sided check (on ⇒ pass, off ⇒ fail) rather than deleting or skipping it.
 3. Make flags runtime-readable and presettable, so replays and unit tests can exercise both states.
 4. After merging several branches, run the whole suite once and bisect any red old bank by merge commit before blaming a quarantine.
+
+## Update 2026-12-20 — ending a wording-gate treadmill: the model report decides, the gate may only turn an accept into one closed question (Pólya R31 F8 pilot)
+- **Challenge.** The page already had a structured model report for corrections (`retract {msg, fix, old, key}`) and verified its quotes, but a wording gate in front of it (a regex of "correction words") threw the verified report away whenever her phrasing was new. Each tour round found a new phrasing, widened the regex, and found the next one — seven widenings, no end.
+- **What worked.** Keep every gate's code behind a flag, but change its role: when the report's quotes verify, the report is accepted; a gate that does not match (no correction word, question shape, "someone else's error", "my answer was wrong", an old value not in her message, a unit-family mismatch) only turns the accept into ONE closed question ("correct ⟨old⟩ to ⟨fix⟩?"). Her reply is routed by the same arbiter every other page question uses; only yes/no (or which of the two values) is stored, and the page's line repeats her words. Verifiers stay records-based: quote present, value/unit family, key resolving to an existing record.
+- **What bit us.** (1) A "key must resolve" verifier that asks on a miss produced false questions: the key namespace was overloaded (`deadline:d1` was also a live-problem datum id). A verifier that cannot be trusted must only record its miss, not ask. (2) A unit check on the model's quote asked about «۱۵۰ مترمربع» ⇒ «۱۲۰ متر» although she herself said «۱۵۰ متر نیست، ۱۲۰ متره» — compare the old value as SHE named it in the same sentence; and time/day/calendar-date are one family. (3) A fix with no number for a numeric old is a take-back of that value, not a missing value — ask «… را پس می‌گیری؟», do not treat it as a refusal. (4) A fresh sample of model replies all passed the old gates too (the gates were tuned to exactly these sentences), so the difference only shows on recorded runs where the phrasing was new — measure on both.
+- **Also.** A regression where a page fallback re-accepted evidence that the model-quoted path had already rejected was fixed by applying the same records check in the fallback, not by a new pattern.
+
+### How to Apply Elsewhere
+1. If a structured model report exists, never put a wording gate in front of it that can reject; at most let the gate convert "accept" into "ask".
+2. Make every ask closed (yes/no or which-of-two), route the reply through the one arbiter that owns all open questions, store only her choice, and echo her words.
+3. Only verifiers you can trust may ask; an untrusted verifier (overloaded ids) records a miss and lets the verified quote bind.
+4. Count the extra questions the change adds (replay + fresh sample) — too many is a failure, not safety.
+5. Quarantine by flag with two-sided tests (flag on ⇒ old behaviour passes; off ⇒ the old assertion must fail) instead of deleting.
