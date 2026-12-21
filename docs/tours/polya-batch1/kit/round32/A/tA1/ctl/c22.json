@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"lprob\",__ID(0));const t=document.getElementById(\"main\").innerText;const i=t.indexOf(\"🕰\");return t.slice(i,i+900)})()"}

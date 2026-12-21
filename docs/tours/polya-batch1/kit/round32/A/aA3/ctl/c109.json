@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify(APP.S.all(\"fcast\",x=>1).map(x=>[(x.text||\"\").slice(0,40),x.p,x.due,x.verdict]))+\" REG:\"+(APP.ASSIST.cur().coach||{}).reg"}

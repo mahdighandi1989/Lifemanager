@@ -125,10 +125,10 @@
    "sha256": "cf8b9e1caaace5ca25a9965ff65c461ca01643950c9cd96f796e84e9f45b66fe"
   },
   {
-   "bytes": 961469,
+   "bytes": 978691,
    "path": "blocks/round32.jsonl.gz",
-   "records": 1407,
-   "sha256": "08ff308394b03fdc8123badb1000153eb257baee30e43ade29a0d9bde9aaa366"
+   "records": 1426,
+   "sha256": "b1e8c51fda0dc6d618f70ab7fde1735a523020afb8f1797f9df88fcb56dcd09b"
   }
  ],
  "build_commits": {
@@ -583,8 +583,8 @@
  },
  "counts": {
   "bank_cases": 2918,
-  "blocks": 15622,
-  "exchanges_total": 7979,
+  "blocks": 15641,
+  "exchanges_total": 8006,
   "per_round": {
    "models20": {
     "by_author": {
@@ -793,11 +793,11 @@
    "round32": {
     "by_author": {
      "no-reply": 2,
-     "runner-simulated": 707
+     "runner-simulated": 734
     },
-    "exchanges": 709,
-    "with_full_request": 709,
-    "with_page_outcome": 705,
+    "exchanges": 736,
+    "with_full_request": 736,
+    "with_page_outcome": 732,
     "with_turn_verdict": 464
    },
    "round4": {
@@ -862,10 +862,10 @@
  },
  "generator": "scripts/tours/collect_dataset.py",
  "scenarios": {
-  "bytes": 1270424,
+  "bytes": 1270543,
   "path": "scenarios.jsonl.gz",
   "records": 50,
-  "sha256": "1e62fea7019323b42346bbbac0b96db4ec6917c301ccdb40939c7573adb41509"
+  "sha256": "e72dfa96279a89e32e70f04f894a73fb7fba1a7f8873bcc142956a193b213197"
  },
  "schema_version": 1,
  "shards": [
@@ -1230,11 +1230,11 @@
    ]
   },
   {
-   "bytes": 484993,
+   "bytes": 499169,
    "path": "exchanges/round32.jsonl.gz",
    "preserved": false,
-   "records": 709,
-   "sha256": "22de04a06c828f9f260dc6d753970557d558846ee44c4ed2c616463d2de07ded",
+   "records": 736,
+   "sha256": "8e61accacb00714056aab6dc7967c63720d56218c7fa6e0d21a8168b49396f8a",
    "sources": [
     "round32A",
     "round32B",
@@ -1600,7 +1600,7 @@
   "eval_fraction": 0.2,
   "exchanges": {
    "eval": 674,
-   "train": 2510
+   "train": 2537
   },
   "per_stratum": {
    "age_band": {
@@ -1677,7 +1677,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 18495860,
+ "total_bytes": 18527377,
  "verdict_linking": {
   "by_kind": {
    "criterion": {

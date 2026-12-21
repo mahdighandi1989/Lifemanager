@@ -1,0 +1,1 @@
+{"eval": "(()=>{const v=APP.state.view;return v+\" \"+APP.state.arg})()"}

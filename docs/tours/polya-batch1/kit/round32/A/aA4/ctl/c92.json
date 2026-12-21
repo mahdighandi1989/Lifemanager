@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"today\");const t=document.getElementById(\"main\").innerText;const i=t.indexOf(\"کارهای موعددار\");return t.slice(i,i+600)+\" || AGE:\"+APP.AGE.birth()+\" FC:\"+JSON.stringify(APP.S.all(\"fcast\",x=>1).map(x=>[x.q,x.p,x.outcome]))})()"}
