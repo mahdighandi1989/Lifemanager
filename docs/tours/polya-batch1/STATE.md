@@ -517,3 +517,4 @@
 
 - 2026-12-21 · OWNER: «قرار شد سوال نکنی و تا زمانی که دستور توقف ندادم ادامه بدی» — binding: never ask for a go-ahead between steps (not even before a checkpoint live tour); report numbers and continue; stop only on his «متوقف شو».
 - 2026-12-21 · **Checkpoint (a) launched = round 32 full live tour**, runners A–D on Opus per `runners/LAUNCH32.md` + `RUNNER32.md`, page = work branch (source 801d3e07). After each hand-back: `kit/checkpoint.sh` + STATE + push. After all four: judge vs round 31 (regressions / FIXED / REOPENED-BY-QUARANTINE / questions count / §10.2 roots), C204 independent judges on S3-only scenarios, then full gate `kit/gate_rest.sh`, then main if no regression; report numbers + tokens to the owner and continue with the next family (F8b apply + forecast/dates reopened ids), max 3 fixers.
+- 2026-12-21 03:50 UTC · round-32 checkpoint: DONE A 4 B 16 C 7 D 0 (A 23 · B 35 · C 23 · D 49 total).

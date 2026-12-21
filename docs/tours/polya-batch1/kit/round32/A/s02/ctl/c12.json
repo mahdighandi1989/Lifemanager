@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify(APP.liveKindInfo(__ID(0)))+\" PH:\"+APP.livePhase(__ID(0))+\"\\n\"+MT(\"❔ پرسشِ همین لحظه\",500)"}

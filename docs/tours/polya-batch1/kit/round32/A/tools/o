@@ -1,0 +1,12 @@
+#!/bin/bash
+# o SID N : show round-31 reply N (reply text + actions minus coach_state basics)
+python3 - "$@" <<'P'
+import json,sys
+s,n=sys.argv[1],sys.argv[2]
+try: d=json.load(open(f'/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round31A/{s}/ai/r{n}.txt'))
+except Exception as e: print('no r31',e); sys.exit()
+print('R31:',d.get('reply'))
+for a in d.get('actions',[]):
+  b={k:v for k,v in a.items() if k not in('stuck','fail','role','register','ans') and v not in([],'',False)}
+  print('  ',json.dumps(b,ensure_ascii=False)[:500])
+P

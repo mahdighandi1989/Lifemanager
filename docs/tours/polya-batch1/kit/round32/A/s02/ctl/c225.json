@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify(APP.S.all(\"fcast\",x=>1).map(x=>(x.text||x.q||\"\").slice(0,40)))"}

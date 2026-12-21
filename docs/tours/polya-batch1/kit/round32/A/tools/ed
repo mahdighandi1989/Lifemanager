@@ -1,0 +1,13 @@
+#!/bin/bash
+# ed SID "MATCH" "FROM" "TO" : ✏️ edit her last message containing MATCH (FROM->TO), shot with editor open, save; show pending
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round32A
+J=$(python3 - "$2" "$3" "$4" <<'P'
+import json,sys
+m,f,t=sys.argv[1:4]
+js="(async()=>{const s=APP.ASSIST.cur();const pn=document.querySelector('.as-panel');if(!pn||pn.hidden)APP.ASSIST.toggle(true);await new Promise(r=>setTimeout(r,300));const ms=s.msgs.filter(m=>m.role=='user'&&!m.text.startsWith('[')&&m.text.includes(%s));const m=ms[ms.length-1];if(!m)return 'NOMSG';const MID=APP.ASSIST.msgId(m);const b=document.querySelector('.as-mtools[data-mid=\"'+MID+'\"] .as-editb');if(!b)return 'NOEDIT '+MID;b.click();await new Promise(r=>setTimeout(r,400));const ta=document.querySelector('.as-edtx');ta.scrollIntoView({block:'center'});ta.value=m.text.replace(%s,%s);ta.dispatchEvent(new Event('input',{bubbles:true}));return 'OPEN '+MID+' '+ta.value})()"%(json.dumps(m),json.dumps(f),json.dumps(t))
+print(json.dumps({"eval":js},ensure_ascii=False))
+P
+)
+python3 $R/tools/drv.py $1 ctl "$J" | grep -E "EVAL|ERROR" | cut -c1-300
+python3 $R/tools/drv.py $1 ctl '{"shot":{"name":"edit_'$(date +%s)'","fold":false}}' > /dev/null
+python3 $R/tools/drv.py $1 ctl '{"eval":"(()=>{document.querySelector(\".as-edsave\").click();return \"saved\"})()"}' | grep -E "^===|TURN|LASTSYS|EVAL|ERROR" | cut -c1-500

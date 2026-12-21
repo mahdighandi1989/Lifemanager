@@ -1,0 +1,1 @@
+{"eval": "(()=>{const P=document.querySelector(\".as-panel\");const bs=[...P.querySelectorAll(\"button\")].filter(b=>b.getClientRects().length&&/بله، این‌جا هم|نه، همان بماند/.test(b.textContent));return bs.length+\" :: \"+bs.map(b=>b.textContent.trim()+\" @ \"+(b.closest(\"div\")||{}).textContent.slice(0,120)).join(\" || \")})()"}

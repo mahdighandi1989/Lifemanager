@@ -1,0 +1,1 @@
+{"eval": "(async()=>{const s=APP.ASSIST.cur();APP.go('dossier',s.id);await new Promise(r=>setTimeout(r,900));return document.querySelector('#main').innerText.slice(0,2500)})()"}
