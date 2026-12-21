@@ -160,6 +160,14 @@
         return !OPS.test(t) && String(t).trim().split(/\s+/).length <= 6; } }];
   });
 
+  /* دورِ ۳۲ (ask32، R32-D-13): پرسشِ بستهٔ «داوریِ ⟨…⟩ را به ⟨شد/نشد⟩ عوض کنم؟» (a41 rjAsk32 ⇒ coach.rj32): موضوع = «داوری»، «پیش‌بینی»، یا واژهٔ چهارحرفیِ نامِ همان 🎯 */
+  ARB.provide("rejudge", function (s, c) {
+    var Q = s && s.coach && s.coach.rj32, pv = c.prev ? String(c.prev.at || "") : ""; if (!Q || Q.state !== "open") return [];
+    if (c.um && String(c.um.at || "") === String(Q.msg || "")) return [];
+    return [{ kind: "rejudge", id: "rj32", last: !!pv && String(Q.msg || "") === pv && !Q.parked, text: "🎯 " + clip(Q.lab, 60) + " — «" + Q.was + "» را به «" + Q.want + "» عوض کنم؟",
+      named: function (t) { if (/داوری|پیش[‌\s]?بینی|🎯/.test(t)) return true; var W = String(Q.lab || "").replace(/[«»()٪0-9۰-۹]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 4; }); return W.some(function (w) { return t.indexOf(w) >= 0; }); } }];
+  });
+
   /* ---------- تصمیم ---------- */
   ARB.pending = function (s, msg) {
     var c = ctxOf(s, msg), L = [];

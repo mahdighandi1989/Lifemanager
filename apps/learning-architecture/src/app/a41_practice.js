@@ -3038,9 +3038,33 @@
     if (toks(t).length <= 6) return true;
     return /(?:^|[\s،])(?:مالِ?|منظورم|رو\s*میگم|را\s*می[‌\s]?گویم|همون\s*که|اون\s*که|پیش[‌\s]?بینیِ)(?![آ-ی])/.test(d) && !FUT28.test(d.replace(/پیش[‌\s]?بینی[^\s]*/g, " ")); }
   PR.ansWhich28 = ansWhich28;
+  /* دورِ ۳۲ (ask32، R32-D-13 D tD2 p39 «اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.»): داوریِ تازه را خودش در همان پیام گفت — پرسشِ «پس شد یا نشد؟» همان را دوباره
+     می‌پرسید (نویز). الگو هنوز ثبت نمی‌کند (قرنطینهٔ F10)، پس صفحه پرسشِ بسته را با حرفِ خودِ او می‌پرسد: «… را به «نشد» عوض کنم؟» — «بله» (داورِ پاسخ، گونهٔ rejudge) ⇒ همان
+     داوری با تاریخچه؛ «نه» ⇒ همان می‌ماند؛ پاسخی که به آن نخورد ⇒ پرسش باز و کنار گذاشته (parked، C202)، هرگز «نه». */
+  function rjAsk32(s0, ref, lab, was, want, t, at) { var C = s0.coach = s0.coach || {};
+    C.rj32 = { at: nowISO(), msg: at, ref: ref, lab: lab, was: was, want: want, quote: clip(t, 160), state: "open" };
+    sysLine25(s0, "❓ 🎯 " + lab + " — داوریِ «" + was + "» را به «" + want + "» عوض کنم؟ (بله / نه — تا نگویی همان «" + was + "» می‌ماند.)"); }
+  function rjAnswer32(s0, t, at, all) {
+    var C = (s0 && s0.coach) || {}, Q = C.rj32; if (!Q || Q.state !== "open" || Q.msg === at || /^\s*\[/.test(t) || !A.ARB) return null;
+    var mine = false; try { mine = A.ARB.answers(s0, t, "rejudge"); } catch (e) { mine = false; }
+    if (!mine) { if (!Q.parked) Q.parked = { at: nowISO(), by: at }; return null; }
+    var d = A.ARB.decide(s0, t), pol = d.bare || d.lead || "", dt = dg(t);
+    if (pol !== "yes" && pol !== "no" && pol !== "ok") { var hw = /(?:^|[\s،«؛:])نشد(?![آ-ی])/.test(dt) ? "نشد" : /(?:^|[\s،«؛:])شد(?![آ-ی])/.test(dt) ? "شد" : ""; pol = hw === Q.want ? "yes" : hw === Q.was ? "no" : ""; }
+    /* «نه، … همون درسته، شد.» — «نه» و داوریِ پیشین هم‌سو؛ «آره» با داوریِ دیگر ناروشن ⇒ چیزی ثبت نمی‌شود */
+    if (!pol) { Q.state = "unclear"; Q.ans = { at: nowISO(), t: clip(t, 160) }; return null; }
+    var yes = pol !== "no"; Q.state = yes ? "yes" : "no"; Q.ans = { at: nowISO(), t: clip(t, 160), pol: pol };
+    if (!yes) { sysLine25(s0, "باشه — 🎯 " + Q.lab + " همان «" + Q.was + "» ماند — به گفتهٔ خودت: «" + clip(t, 60) + "»."); return { rj32: Q }; }
+    var tg = null; if (Q.ref.fc) { var f = S.get(Q.ref.fc); if (f && f.outcome === Q.was && PR.reverdict26(f, Q.want, Q.quote, s0)) tg = f; }
+    else { var y = all.filter(function (z) { return z && z.out && String(z.at || "") === Q.ref.pat && String(z.key || "") === Q.ref.pkey; })[0];
+      if (y && y.out.res === Q.was) { var f2 = fcOf27(y); if (f2) PR.reverdict26(f2, Q.want, Q.quote, s0); else { (y.outHist = y.outHist || []).push(y.out); y.out = { res: Q.want, at: nowISO(), quote: Q.quote, sess: s0.id }; } tg = y; } }
+    sysLine25(s0, tg ? "↩ داوریِ 🎯 " + Q.lab + " به گفتهٔ خودت عوض شد: «" + Q.was + "» ⇒ «" + Q.want + "» (داوریِ پیشین در تاریخچه می‌ماند) — «" + clip(Q.quote, 60) + "»." : "🎯 " + Q.lab + " دیگر همان داوری را ندارد — چیزی عوض نشد.");
+    return tg || { rj32: Q };
+  }
+  PR.rjAnswer32 = rjAnswer32;
   PR.predVerdict = function (s0) {
     var U = userMsgs(s0), m = U[U.length - 1]; if (!m) return null; var t = String(m.text || ""), at = String(m.at || ""), C = (s0 && s0.coach) || {};
     var all = (C.preds || []).filter(function (y) { return y && y.text && String(y.at || "") !== at; }), Q = s0.predAsk, did = null;
+    { var rj = rjAnswer32(s0, t, at, all); if (rj) return rj; }
     var pick = function (said, pc) { var keep = C.preds; C.preds = all; var r = null; try { r = PR.predFor(s0, said, pc, false); } catch (e) { } C.preds = keep; return r; };
     /* پاسخ به پرسشِ پیشینِ صفحه */
     /* دورِ ۳۱ (forecast، C208 — داورِ پرسش‌های صفحه، a47 A.ARB): پاسخِ او به پرسشِ داوریِ 🎯 (s.predAsk، فراهم‌کنندهٔ «settle») فقط وقتی پاسخ است که داور بگوید؛ وگرنه
@@ -3097,10 +3121,12 @@
         if (Q31.F10 && F31.length === 1 && want31) { var fx31 = F31[0], wf31 = fx31.outcome, lb31 = "«" + clip(fx31.q, 50) + "»" + (fx31.p != null ? " (" + fa(fx31.p) + "٪)" : "");
           if (wf31 === want31) { sysLine25(s0, "🎯 " + lb31 + " همان «" + wf31 + "» بود — چیزی عوض نشد."); return fx31; }
           if (PR.reverdict26(fx31, want31, t, s0)) { (s0.coach = s0.coach || {}).re31 = { fc: fx31.id, at: at }; sysLine25(s0, "↩ داوریِ 🎯 " + lb31 + " به گفتهٔ خودت عوض شد: «" + wf31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return fx31; } }
+        if (F31.length === 1 && want31 && want31 !== F31[0].outcome) { rjAsk32(s0, { fc: F31[0].id }, "«" + clip(F31[0].q, 50) + "»", F31[0].outcome, want31, t, at); return F31[0]; }
         if (F31.length === 1) { sysLine25(s0, "🎯 «" + clip(F31[0].q, 50) + "» — داوریِ «" + F31[0].outcome + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return F31[0]; } }
       if (Q31.F10 && J31.length === 1 && want31) { var y31 = J31[0], was31 = y31.out.res, f31 = fcOf27(y31); if (want31 === was31) { sysLine25(s0, "🎯 " + predLab26(y31) + " همان «" + was31 + "» بود — چیزی عوض نشد."); return y31; }
         if (f31) PR.reverdict26(f31, want31, t, s0); else { (y31.outHist = y31.outHist || []).push(y31.out); y31.out = { res: want31, at: nowISO(), quote: clip(t, 200), sess: s0.id }; }
         sysLine25(s0, "↩ داوریِ 🎯 " + predLab26(y31) + " به گفتهٔ خودت عوض شد: «" + was31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return y31; }
+      if (J31.length === 1 && want31 && want31 !== J31[0].out.res) { rjAsk32(s0, { pat: String(J31[0].at || ""), pkey: String(J31[0].key || "") }, predLab26(J31[0]), J31[0].out.res, want31, t, at); return J31[0]; }
       if (J31.length === 1) { sysLine25(s0, "🎯 " + predLab26(J31[0]) + " — داوریِ «" + J31[0].out.res + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return J31[0]; }
       if (J31.length > 1) { sysLine25(s0, "🎯 داوریِ کدام پیش‌بینی؟ — " + J31.slice(0, 4).map(predLab26).join(" · ") + ". درصدش یا چند واژه‌اش را بگو — تا نگویی چیزی عوض نمی‌شود."); return J31[0]; } }
     var v = PR.predVerdictIn(t), ref = v ? null : PR.predRefIn(t);
@@ -3158,6 +3184,7 @@
     var fc = L.filter(function (f) { return f.id === String((a && a.id) || ""); })[0]; if (!fc && a && a.pct != null) { var byP = L.filter(function (f) { return f.p === +a.pct; }); if (byP.length === 1) fc = byP[0]; }
     if (!fc) return "این 🎯 در پیش‌بینی‌های این گفت‌وگو نیست — شناسه‌اش را از بلوکِ «🎯 داوری‌های این گفت‌وگو» بده؛ داوری عوض نشد";
     var was = fc.outcome || "", lab = "«" + clip(fc.q, 50) + "»" + (fc.p != null ? " (" + fa(fc.p) + "٪)" : "");
+    try { var rq32 = s0.coach && s0.coach.rj32; if (rq32 && rq32.state === "open" && rq32.ref && rq32.ref.fc === fc.id) { rq32.state = "model"; rq32.ans = { at: nowISO(), t: clip(q, 160), model: true }; } } catch (e32) { }   // دورِ ۳۲ (ask32): گزارشِ مدل (با نقل) همان پرسشِ بسته را می‌بندد
     if (!PR.reverdict26(fc, out, q, s0)) return { info: "🎯 " + lab + " همان «" + (was || "هنوز باز") + "» بود — چیزی عوض نشد." };
     S.put(s0);
     return { info: "↩ داوریِ 🎯 " + lab + " به گفتهٔ خودت برگشت: «" + (was || "هنوز باز") + "» ⇒ «" + (out || "هنوز باز") + "» (داوریِ پیشین در تاریخچه می‌ماند)" + (!out && fc.due ? " — سرِ موعدش (" + fdate(fc.due) + ") در «امروز» می‌آید." : ".") };
