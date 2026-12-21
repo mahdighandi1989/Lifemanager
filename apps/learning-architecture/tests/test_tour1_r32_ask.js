@@ -80,12 +80,7 @@ const FILE = require('./lla_boot.js').FILE;
   K.C32_3_lookalike_C31_11 = async () => { const R = await run('C_tC1', 75); const after = sysAfter(R, 'اگه این به کارم نمیاد') || [];
     return [!after.slice(0, 4).some(m => /🛎 ابزارِ لازم آمد/.test(m)), J(after.slice(0, 4).map(m => String(m).slice(0, 160)))]; };
 
-  /* ---- C32-2 (C aC2 p1): «وارسیِ نتیجه» پیش از هر وارسی «[در گفت‌وگو پاسخ گرفته]» نیست؛ دوسویه: Q31.T13 روشن ⇒ رفتارِ پیشین برمی‌گردد */
-  const b1Mark = (R) => R.calls.filter(c => /b1\)/.test(c.user)).map(c => /b1\)[^\n]*?وارسی کنی[^\n]*?\[در گفت‌وگو پاسخ گرفته/.test(c.user));
-  K.C32_2_C_aC2 = async () => { const R = await run('C_aC2', 3), R2 = await run('C_aC2', 3, null, ['T13']);
-    const off = b1Mark(R), on = b1Mark(R2);
-    return [off.length > 0 && off.every(x => !x) && on.length > 0 && on.some(x => x), J({ off, on })]; };
-
+  /* ---- C32-2 (C aC2 p1): NOT FIXED here — «ثابت کردم» is a check by the round-31 stage rule (CHECK209 «(?:ثابت|اثبات) کردم»; audit T12 KEEP); ruling requested in reports/fix32/ask32.md */
   /* ---- C31-22 (C aC3 p51): پرسشِ بستهٔ اصلاح خوش‌ساخت — عدد با عدد، هر دو جمله برای جا */
   K.C31_22_C_aC3 = async () => { const R = await run('C_aC3', 101); const q = R.msgs.filter(m => /❓ اصلاحِ «۷»/.test(m));
     return [q.length === 1 && /به «۸» \(از «میزِ دوم ۸ تیکه»\)/.test(q[0]) && !/به «میزِ دوم ۸ تیکه»؟/.test(q[0]), J(q)]; };
