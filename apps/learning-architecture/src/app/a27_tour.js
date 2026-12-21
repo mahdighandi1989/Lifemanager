@@ -4771,7 +4771,9 @@
         var AO30 = A.liveAnn25(C.stmt).filter(function (x) { return ov30.some(function (v) { return Math.abs(v - x.v) < 1e-9; }); }); res30 = AO30.length > 0 && AO30.every(function (x) { return x.mark && !x.opnd; });
         /* فقط وقتی صورت دادهٔ دیگری هم دارد («۶ ثانیه»، «۱۲۲۴») — صورتی که خودش فقط جوابِ اوست («جواب نهایی ۸۹ است»؛ بانکِ R19b #15.4/#17.71) همان رکوردِ جواب است و عوض می‌شود */
         if (res30) res30 = A.liveAnn25(C.stmt).some(function (x) { return !x.word && !x.struct && !ov30.some(function (v) { return Math.abs(v - x.v) < 1e-9; }) && !(x.mark && !x.opnd); }); } } catch (e30) { res30 = false; }
-    if (C.stmt && !res30 && (hasFrag(R.src.text, String(C.stmt).slice(0, 40)) || stBy29) && rel19b(C.stmt, R.frag)) { var sv = sub(C.stmt, false);
+    /* دورِ ۳۲ (corr32، A32-18): کمیتِ مرکب در صورت کامل جایگزین می‌شود («۱۸ میلیون و ۵۰۰» ⇒ «۱۹ میلیون»، نه «۱۹ میلیون و ۵۰۰») — وارسیِ مقدار (a38 cmp32)، فقط برای صورت */
+    var D32 = null; try { D32 = A.liveCmp32 && D21 ? A.liveCmp32(glue21(R.frag), glue21(R.fix), D21, String(R.src.text || "")) : null; } catch (e32) { D32 = null; }
+    if (C.stmt && !res30 && (hasFrag(R.src.text, String(C.stmt).slice(0, 40)) || stBy29) && rel19b(C.stmt, R.frag)) { var sv = null; try { sv = D32 && A.liveFixVal ? A.liveFixVal(C.stmt, D32) : null; } catch (e32) { sv = null; } if (sv == null) sv = sub(C.stmt, false);
       /* دورِ ۲۳ (Q4، B·D4 s19): جایگزینیِ درجایی که ترتیبِ واژه‌ها را وارونه می‌کند («عروسی ۱۵ اسفنده برادرم مونده») نه — صورتِ گفت‌وگو همان می‌ماند و جملهٔ اصلاحِ خودش کنارش */
       if (sv != null && sv !== C.stmt && D21 && A.liveGrowGarble && A.liveGrowGarble(C.stmt, D21)) { var fs23 = (A.liveFragSent ? A.liveFragSent(ownText(cu), R.fix) : "") || R.fix; sv = String(C.stmt).replace(/[\s.!]+$/, "") + " (اصلاحِ خودم: " + String(fs23).trim().replace(/[.!]+$/, "") + ")."; }
       if (sv != null && sv !== C.stmt) { var stP = false; try { stP = !AS.notProblem(C.stmt) && (/[؟?0-9۰-۹=]/.test(C.stmt) || qToks(C.stmt).length >= 6) && (/[0-9۰-۹=+\-−×÷^√]/.test(R.frag + " " + R.fix) || qToks(R.frag).length >= 6 || R.what === "fact" || R.what === "ans"); } catch (e) { }

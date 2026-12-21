@@ -3942,6 +3942,21 @@
     for (var i = cut.length - 1; i >= 0; i--) out = out.slice(0, cut[i][0]) + out.slice(cut[i][1]);
     return out.replace(/[\s‌]{2,}/g, " ").replace(/[\s‌]+([،,.؛!؟?])/g, "$1").trim(); }
   A.liveNegStrip48 = negStrip48;
+  /* دورِ ۳۲ (corr32، A32-18 A s01 p72–p73 «۱۸ میلیون و ۵۰۰ هم نیست؛ ۱۹ میلیونه» ⇒ صورت «… ۱۹ میلیون و ۵۰۰ …»، و سپس «همون ۱۸ میلیون» به صورت نرسید): هستهٔ تفاوتِ واژه‌به‌واژه
+     از کمیتِ مرکب فقط رقمِ نخست را برمی‌داشت («۱۸» ⇒ «۱۹») و «و ۵۰۰» جا می‌ماند — مقداری ساخت که نه او گفت نه مدل (۱۹٬۰۰۰٬۵۰۰). وارسی با مقدار (همان خوانندهٔ مبلغِ صفحه، numPair30):
+     وقتی نقلِ مدل و fix ِ او هر کدام یک کمیتِ مرکب‌اند و هستهٔ واژه‌ای تکه‌ای از آن کمیت است، جفت همان دو کمیتِ کامل است («۱۸ میلیون و ۵۰۰» ⇒ «۱۹ میلیون»). بی واژه‌خوانی. */
+  function cmp32(frag, fix, r, srcT) { try { if (!r || (r.parts || []).length || !txt(frag) || !txt(fix)) return null;
+      var A0 = occs24(String(frag)).filter(function (x) { return !x.word; }), B0 = occs24(String(fix)).filter(function (x) { return !x.word; });
+      if (A0.length !== 1 || B0.length !== 1) return null;
+      var MG = /^\s*(هزار|میلیون|میلیارد)(?![آ-ی])/, span = function (T, x) { var e = x.e, m = MG.exec(String(T).slice(e)); if (m) e += m[0].length; return String(T).slice(x.s, e).trim(); };
+      var ao = span(frag, A0[0]), bn = span(fix, B0[0]);
+      /* «۱۹» (نقلِ مدل، بی بزرگی) ⇐ «۱۸ میلیون»: بزرگیِ مقدارِ پیشین همان است که خودش در پیامِ منبع کنارِ همان عدد نوشت («۱۹ میلیونه») — وارسی با متنِ پیام، نه حدس */
+      if (!A0[0].cmp30 && !B0[0].cmp30) { var mb = MG.exec(String(fix).slice(B0[0].e)); if (!mb || MG.test(String(frag).slice(A0[0].e)) || !txt(srcT) || nz(ao) !== nz(r.o)) return null;
+        var re = new RegExp("(?:^|[^0-9۰-۹٠-٩.٫])" + String(ao).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*" + mb[1] + "(?![آ-ی]{2})"); if (!re.test(String(srcT))) return null;
+        return { o: ao + " " + mb[1], n: bn, cmp32: true }; }
+      if (!txt(ao) || !txt(bn) || nz(ao) === nz(r.o) || nz(ao).indexOf(nz(r.o)) < 0 || !numPair30(ao, bn)) return null;
+      return { o: ao, n: bn, cmp32: true }; } catch (e) { return null; } }
+  A.liveCmp32 = cmp32;
   function coreDiff(frag, fix, cur) {
     /* دورِ ۲۷ (R2، C48): بخشِ نفی‌شدهٔ نقلِ پیشین هستهٔ تفاوت نیست («ما ۵ نفر وارثیم نه ۴ نفر» ⇐ «۴ نفر»: ۵ ⇒ ۴، نه «۴ نفر» ⇒ «۴ نفر») */
     var fs48 = negStrip48(frag); if (fs48 && nz(fs48) !== nz(frag) && tokz(fs48).length) frag = fs48;

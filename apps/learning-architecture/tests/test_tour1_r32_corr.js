@@ -75,6 +75,13 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(o.ev.some(L => /متری ۱۶۰ هزار، پس ۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰/.test(L[0]) && L.some(l => /^⟳ کهنه/.test(l))), 'R32-D-14 look-alike: her line keeps her words and carries «⟳ کهنه» :: ' + JSON.stringify(o.ev));
   });
 
+  // ===== S2 A32-18 — A s01 p72 «۱۸ میلیون و ۵۰۰ هم نیست؛ ۱۹ میلیونه» ⇒ p73 «همون ۱۸ میلیون درست بود» (صورتِ گفت‌وگو) =====
+  const STMT = (R) => R.page.evaluate(() => String(((APP.ASSIST.cur() || {}).coach || {}).stmt || ''));
+  await rp('A_s01', 362, async (R) => { const st = await STMT(R);
+    chk(/کردم: ۱۹ میلیون، با/.test(st) && !/۱۹ میلیون و ۵۰۰/.test(st), 'A32-18 look-alike (A s01 p72): the second correction replaces the whole amount «۱۸ میلیون و ۵۰۰» ⇒ «۱۹ میلیون» (never «۱۹ میلیون و ۵۰۰») :: ' + st.slice(80, 200)); }, 'A_s01_p72');
+  await rp('A_s01', 365, async (R) => { const st = await STMT(R);
+    chk(/کردم: ۱۸ میلیون، با/.test(st) && !/۱۹ میلیون/.test(st), 'A32-18 (A s01 p73): after «همون ۱۸ میلیون درست بود» the chat statement says ۱۸ میلیون again :: ' + st.slice(80, 200)); });
+
   await b.close();
   console.log('ran: ' + ran.join(', '));
   if (errors.length) { console.log('FAIL ' + errors.length + '\n- ' + errors.join('\n- ')); process.exit(1); }
