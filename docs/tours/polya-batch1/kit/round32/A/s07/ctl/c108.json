@@ -1,0 +1,1 @@
+{"eval": "(()=>{APP.go('practice');return APP.state.view+'\\n'+MT('فهرست‌های جاری',700)})()"}

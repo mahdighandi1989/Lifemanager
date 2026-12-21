@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify({sys:APP.ASSIST.cur().msgs.filter(m=>m.role==\"sys\").slice(-3).map(m=>m.text.slice(0,220)),due:(APP.dueList()||[]).map(x=>x.txt).filter(x=>/📅|⏰/.test(x))})"}

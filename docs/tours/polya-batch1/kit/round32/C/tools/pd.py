@@ -16,7 +16,7 @@ def blocks(u):
         h=pt.split('\n',1)[0]
         if not h.startswith('# '): continue
         k=norm(h)[:40]; d[k]=[norm(l) for l in pt.split('\n') if l.strip()]
-        if k.startswith('# صفحهٔ فعلی'): d[k]=[re.sub(r'(k\d+=«.{0,14})[^،]*','\\1',l) for l in d[k]]
+        if k.startswith('# صفحهٔ فعلی'): d[k]=[re.sub(r'(k\d+=«.{0,14})[^،]*','\\1',l) for l in d[k] if not l.startswith('[سامانه: بقیهٔ فهرست')]; d[k]=[l[:60] if l.startswith('- k') else l for l in d[k]]
     return d
 try: a=json.load(open(f'{T}/round31C/{s}/ai/p{m}.json'))
 except Exception: print('NO r31 p'+m); sys.exit(2)
@@ -25,7 +25,7 @@ A=blocks(a['user']); B=blocks(b['user']); ch=0
 if a.get('task')!=b.get('task'): print('TASK',a.get('task'),'->',b.get('task')); ch=1
 IGN=('# پیام‌های اخیر','# نقشهٔ سامانه','# گفت‌وگو تا','# سنجشِ استاندارد','# کارنامهٔ ذهن','# حافظهٔ')
 for k in sorted(set(A)|set(B)):
-    if k.startswith(IGN): continue
+    if k.startswith(IGN) or any(k.startswith(x) for x in __import__('os').environ.get('IGNB','').split('|') if x): continue
     if k not in A: print('+ BLOCK',k); [print('   +',l[:W]) for l in B[k][1:6]]; ch=1; continue
     if k not in B: print('- BLOCK',k); ch=1; continue
     if A[k]!=B[k]:

@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify([...document.querySelectorAll(\"#main button, #main a\")].map(b=>b.innerText.trim()).filter(t=>/نه|همان|بله|آره|✓|✗/.test(t)).slice(0,12))"}
