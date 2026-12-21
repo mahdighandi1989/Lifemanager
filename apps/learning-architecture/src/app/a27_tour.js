@@ -4618,7 +4618,7 @@
   }
   function retractApply(s, R) {
     if (R.srcSess && R.srcSess !== s.id) return retractXs22(s, R);
-    var C = s.coach = s.coach || {}, ch = [], pend = [], chS = [], askS = [], notes = [], ctx = { by: R.curId, from: R.srcId, what: R.what }, cu = String(R.cur.text || ""), srcT = String(R.src.text || "");
+    var C = s.coach = s.coach || {}, ch = [], pend = [], chS = [], askS = [], notes = [], kept32 = [], ctx = { by: R.curId, from: R.srcId, what: R.what }, cu = String(R.cur.text || ""), srcT = String(R.src.text || "");
     /* دورِ ۲۳ (Q4، C23-16 oC1 p8 «صورتِ مسئلهٔ گفت‌وگو» قدیم==تازه پس از برشِ ۱۶۰ نویسه، why خالی): وقتی برشِ دو سو یکی است، پنجره‌ای دورِ بخشِ عوض‌شده؛
        و دلیل هرگز خالی نیست (حرفِ خودش در پیامِ اصلاح) */
     var why23 = "به گفتهٔ خودش: «" + clip(plainTx(ownText(cu)), 90) + "»";
@@ -4808,11 +4808,21 @@
         return; }   // اصلاحِ درس داده‌ای نیست که حکمِ وارسی به کارش برد
       if (b.verdict !== "verified" || !/^(?:ans|fact|step|said)$/.test(R.what)) return;
       var inChk = (b.chkMsgs || []).some(function (t) { return qNorm(t) && qNorm(clip(R.src.text, 160)) === qNorm(t); }), inSt = !!x.r.p.statement && (hasTok20(x.r.p.statement, R.frag) || quoteIn(R.frag, x.r.p.statement));
-      if (!inChk && !inSt) return;
+      /* دورِ ۳۲ (corr32، S1 B32·D14 B s14 p8 «نه، جوابم عوض شد: ۰.۱۹ است»؛ شکلِ r17 rc4-): حکمِ «وارسی شد» حکمِ همان نتیجهٔ ثبت‌شده است. وقتی پیامی که اصلاح شد منبعِ
+         رویدادِ «نتیجه» ِ همین مسئله است (در دفترِ مسئله، یا در دفترِ همان گفت‌وگویی که مسئله از آن بسته شد) و مقدارِ پیشین در همان سطر است (وارسیِ رکورد: شناسهٔ پیام + مقدار)، حکم روی چیزی بود که خودش پس گرفت ⇒ کنار می‌رود (نه حذف:
+         chkSup با حکمِ پیشین). معنا (این‌که پس گرفتن است) از گزارشِ مدل است؛ صفحه فقط رکوردِ «نتیجه از همان پیام» را می‌سنجد. pilot (chkAbandoned31) فقط راهِ پشتیبانِ صفحه را داشت. */
+      var oV32 = D21 && D21.o ? D21.o : (R.old || R.frag), inRes = !!oV32 && ((x.L && x.L.evlog) || []).concat(((x.L && x.L.chat) || {}).sess === s.id ? (s.evlog || []) : []).some(function (e) { return e && e.k === "cres" && e.src && e.src.mid === R.srcId && (!e.src.sess || e.src.sess === s.id) && hasTok20(String((e.lines || [])[0] || ""), oV32); });
+      if (!inChk && !inSt && !inRes) return;
       /* دورِ ۲۳ (Q4، C23-5 s25): بی rests، حکمی کنار می‌رود که دادهٔ اصلاح‌شده را مصرف کرده باشد (همان سنجهٔ بخشِ مسئله: شاهدِ حکم یا داده‌های اعلام‌شده؛ برهانِ کلی نه) — نه هر حکمی که صورتش آن تکه را دارد */
-      if (!inChk && typeof A.liveVerdictUses === "function" && !A.liveVerdictUses(x.r.p.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, R.rests)) return;
-      b.chkSup = { at: nowIso(), by: R.curId, from: R.srcId, verdictPrev: b.verdict, note: "اصلاح شد ⇐ حکمِ «وارسی شد» روی داده‌ای بود که خودش اصلاح کرد («" + clip(R.frag, 60) + "» ⇐ «" + clip(R.fix, 60) + "»)" }; b.verdict = "unverified"; b.chkBy = "superseded"; S.put(x.pg);
-      verdictMoved.push(x.r.p.id); put("حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "»", "وارسی شد", "نیازِ وارسیِ دوباره", "داده‌ای که به کارش رفت عوض شد", "حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "» دیگر «وارسی شد» نیست — داده‌ای که به کارش رفت عوض شد؛ با مقدارِ درست دوباره وارسی شود"); }); } catch (e) { console.warn(e); }
+      if (!inChk && !inRes && typeof A.liveVerdictUses === "function" && !A.liveVerdictUses(x.r.p.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, R.rests)) return;
+      var res32 = inRes && !inChk && !inSt; b.chkSup = { at: nowIso(), by: R.curId, from: R.srcId, verdictPrev: b.verdict, note: "اصلاح شد ⇐ حکمِ «وارسی شد» روی " + (res32 ? "نتیجه‌ای" : "داده‌ای") + " بود که خودش اصلاح کرد («" + clip(R.frag, 60) + "» ⇐ «" + clip(R.fix, 60) + "»)" }; b.verdict = "unverified"; b.chkBy = "superseded"; S.put(x.pg);
+      /* دورِ ۳۲ (corr32، B32·D14 / oB1 B26·D31): «حل شد» هم کنار می‌رود وقتی گزارشِ مدل گفت «حل شد» بر همین بنا بود (retract.rests ∋ solved) و صفحه همین‌جا سنجید که حکمِ
+         همان مسئله بر پیامِ اصلاح‌شده بود (inChk / inSt / inRes / liveVerdictUses) — همان قراردادِ a38 setAsideDeps (stateHist + reopened، نه پاک). بی solved در گزارش ⇒ مثلِ پیش. */
+      var RS32 = typeof A.liveRestsOf === "function" ? A.liveRestsOf(R.rests) : null, L32 = x.L || {};
+      if (RS32 && RS32.indexOf("solved") >= 0 && L32.state === "solved") { var why32 = "خودش " + (res32 ? "نتیجه" : "داده") + " را اصلاح کرد («" + clip(R.frag, 60) + "» ⇐ «" + clip(R.fix, 60) + "»)";
+        (L32.stateHist = L32.stateHist || []).push({ state: "solved", at: nowIso(), was: L32.stateAt || "", why: why32 }); L32.state = "open"; L32.reopened = { at: nowIso(), why: why32 }; S.put(x.pg);
+        put("وضعِ «" + clip(x.r.p.title, 40) + "»", "حل شد", "دوباره باز", why32, "«حل شد» ِ «" + clip(x.r.p.title, 40) + "» کنار رفت — بر همان " + (res32 ? "نتیجه" : "داده") + " بنا بود؛ مسئله دوباره باز است"); }
+      verdictMoved.push(x.r.p.id); put("حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "»", "وارسی شد", "نیازِ وارسیِ دوباره", res32 ? "نتیجه‌ای که وارسی شده بود عوض شد" : "داده‌ای که به کارش رفت عوض شد", "حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "» دیگر «وارسی شد» نیست — " + (res32 ? "نتیجه‌ای که وارسی شده بود («" + clip(oV32, 30) + "») عوض شد؛ «" + clip(R.fix, 30) + "» هنوز وارسی نشده" : "داده‌ای که به کارش رفت عوض شد؛ با مقدارِ درست دوباره وارسی شود")); }); } catch (e) { console.warn(e); }
     /* فرم‌هایی که کنشِ دستیار در آن نوبت پر کرد */
     (s.fills || []).forEach(function (f) { if (!fromMsg(f, R) || !fillOk21(f)) return; if (!(R.what === "form" || over(f.val) === true || (over(f.val) == null && rel19b(f.val, R.frag)))) return; var v = sub(f.val, R.what === "form"); if (v == null || v === f.val) return;
       var st = A.state || {}, here = st.view === f.view && String(st.arg) === String(f.arg), x = here ? fieldBySig(f.sig) : null, o = f.val;
@@ -4895,6 +4905,8 @@
       askS.push({ field: q.path, label: q.label, old: clip(q.old, 300), "new": clip(q["new"], 300), id: q.id }); pend.push(q.label + ": " + (A.liveAskPart ? A.liveAskPart(q) : "«" + clip(q.old, 40) + "» ⇐ «" + clip(q["new"], 40) + "»") + " (در صفحه پرسیده شد «این‌جا هم عوض شود؟»)"); }); } catch (e) { console.warn(e); } }
     /* دورِ ۲۲ (P3، B·D16 s19، D s38): سشنِ بی مسئلهٔ زنده — موعد، اندازه‌ها و کارتِ همان پیام هم پیش از نوشتنِ نتیجه (نه پس از آن، با «چیزی ثبت نشده بود») */
     if (!Object.keys(pids).length && !R.edit && typeof A.liveRetractSessApply === "function") { try { var ls22 = A.liveRetractSessApply(s.id, R.srcId, { frag: R.frag, fix: R.fix, old: R.old, key: R.key || "", cur: cu });
+      /* دورِ ۳۲ (corr32، A32-5): سطرِ حسابِ درستِ خودش که صفحه بازنویسی نکرد (موتورِ حساب: با مقدارِ تازه نمی‌خواند) — راستش گفته می‌شود، نه «رکوردی نبود» */
+      (ls22.kept32 || []).forEach(function (k) { kept32.push(k); notes.push("حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"); });
       (ls22.changed || []).forEach(function (c) { var o0 = typeof c.old === "string" ? c.old : "", n0 = typeof c["new"] === "string" ? c["new"] : ""; chS.push({ rec: String(c.label || c.rec || "رکورد"), old: clip(plainTx(o0), 160), "new": clip(plainTx(n0), 160), why: !String(c.why || "").trim() || /^اصلاح شد ⇐ «/.test(String(c.why)) ? why23 : String(c.why) }); ch.push(o0 || n0 ? chLine20(String(c.label || c.rec || "رکورد"), o0, n0) : String(c.label || "")); }); } catch (e) { console.warn(e); } }
     /* دورِ ۲۶ (Q2، C26-37 s23 p6 «یعنی ۱۰۰ دقیقه»، بانکِ R26 #52): مسئلهٔ گفت‌وگو (بی رکوردِ زنده) هم فهرستِ «عددهای حساب‌شده از …» ِ خودش را دارد — همان موتور، روی نوشته‌های همین سشن */
     /* دورِ ۳۱ (propagate، C205 + C30-9/D31-25 «chat-only records»؛ C s23 p17–p26 «مهمونا ۱۲ ⇒ ۱۵ ⇒ ۱۸ ⇒ ۱۶»، D tD1 p26 «۱۸ × ۱۶۰»): فهرستِ کهنگیِ مسئلهٔ گفت‌وگو فقط وقتی ساخته می‌شد که سشن
@@ -4915,7 +4927,7 @@
     /* دورِ ۲۵ (P7، A25-21 s09 p17 «اصلاح شد ⇐ «یکشنبه ۱۵ آذر ۱۴۰۵»»، بانکِ R25 #227/#239): دلیلِ هر تغییر حرفِ خودِ اوست (یا ✏️ ِ خودش) — تغییرهایی که از راهِ رکوردهای
        سشن می‌آیند (موعد، اندازه، کارت — پایین، liveRetractSessApply، و یادآوریِ همین تابع) دلیلِ پیش‌فرضِ «اصلاح شد ⇐ «مقدارِ پیشین»» یا دلیلِ خالی می‌آوردند، که مقدارِ قدیم است
        نه دلیل. رکوردهای مسئلهٔ زنده (liveRes20) دست نخورده‌اند — سطرِ «اصلاح شد ⇐» ِ آن‌ها قراردادِ دورهای پیش است. */
-    return { ch: ch, pend: pend, nEv: nE, res: { changed: chS, ask: askS, note: notes.join(" · ") } };
+    return { ch: ch, pend: pend, nEv: nE, res: { changed: chS, ask: askS, note: notes.join(" · "), kept32: kept32 } };
   }
   /* یک موتور برای گفت‌وگو و ✏️ (RO5): همان سنجش، همان برگرداندن، همان «نتیجهٔ صفحه» (retNote) و همان یک شاهدِ «بازنگری» */
   function herTexts25(s) { return ((s && s.msgs) || []).filter(function (m) { return m && m.role === "user" && !/^\[(?:سامانه|اصلاحِ پیامِ قبلی)/.test(String(m.text || "")); }).map(function (m) { return String(m.text || ""); }).join("\n"); }
@@ -4931,6 +4943,7 @@
       var o = retractApply(s, R); Rs.push(R); res = res || { ch: [], pend: [], R: R, out: { changed: [], ask: [], note: "" } };
       res.ch = nw24(res.ch, o.ch, function (t) { return String(t); }); res.pend = nw24(res.pend, o.pend, function (t) { return String(t); });
       res.out.changed = nw24(res.out.changed, o.res.changed, function (c) { return c.rec + "|" + c["new"]; }); res.out.ask = nw24(res.out.ask, o.res.ask, function (q) { return q.id || (q.label + "|" + q["new"]); });
+      if ((o.res.kept32 || []).length) res.out.kept32 = (res.out.kept32 || []).concat(o.res.kept32);
       if (o.res.note && String(res.out.note || "").indexOf(o.res.note) < 0) res.out.note = (res.out.note ? res.out.note + " · " : "") + o.res.note;
       RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: R.srcId, n: R.n, ok: true, what: R.what, rkey: R.key || "", keyMiss31: R.keyMiss31 || undefined, her31: opt && opt.her31 ? true : undefined, frag: clip(R.frag, 160), fix: clip(R.fix, 160), changes: o.ch, pending: o.pend, edit: !!R.edit }); });
     if (RL.length > 60) C.retracts = RL.slice(-60);
@@ -5086,6 +5099,7 @@
     var aT = A0.length ? (A0.some(function (q) { return q.field === "value"; }) ? "مقدارِ درست را نگفتی — چه بود؟" : "در صفحه می‌پرسم «این‌جا هم عوض شود؟» برای " + A0.slice(0, 3).map(function (q) { return "«" + clip(q.label, 40) + "»" + (q.old || q["new"] ? " (" + (A.liveAskPart ? A.liveAskPart(q) : "«" + clip(q.old, 30) + "» ⇐ «" + clip(q["new"], 30) + "»") + ")" : ""); }).join("، ") + " — تا خودت «بله» نزنی، عوض نمی‌شود.") : "";
     if (!alone) return aT ? " · " + aT : "";
     if (aT) return "اصلاحت رسید. " + aT;
+    if ((o.kept32 || []).length) return "اصلاحت رسید. " + o.kept32.slice(0, 2).map(function (k) { return "حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"; }).join(" · ") + ".";
     return "اصلاحت رسید، ولی از آن بخشِ پیامت چیزی در صفحه ثبت نشده بود — چیزی برای عوض کردن نبود.";
   }
   AS.askUser20 = askUser20;

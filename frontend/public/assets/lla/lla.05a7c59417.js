@@ -40422,7 +40422,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
   function retractApply(s, R) {
     if (R.srcSess && R.srcSess !== s.id) return retractXs22(s, R);
-    var C = s.coach = s.coach || {}, ch = [], pend = [], chS = [], askS = [], notes = [], ctx = { by: R.curId, from: R.srcId, what: R.what }, cu = String(R.cur.text || ""), srcT = String(R.src.text || "");
+    var C = s.coach = s.coach || {}, ch = [], pend = [], chS = [], askS = [], notes = [], kept32 = [], ctx = { by: R.curId, from: R.srcId, what: R.what }, cu = String(R.cur.text || ""), srcT = String(R.src.text || "");
     /* دورِ ۲۳ (Q4، C23-16 oC1 p8 «صورتِ مسئلهٔ گفت‌وگو» قدیم==تازه پس از برشِ ۱۶۰ نویسه، why خالی): وقتی برشِ دو سو یکی است، پنجره‌ای دورِ بخشِ عوض‌شده؛
        و دلیل هرگز خالی نیست (حرفِ خودش در پیامِ اصلاح) */
     var why23 = "به گفتهٔ خودش: «" + clip(plainTx(ownText(cu)), 90) + "»";
@@ -40612,11 +40612,21 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         return; }   // اصلاحِ درس داده‌ای نیست که حکمِ وارسی به کارش برد
       if (b.verdict !== "verified" || !/^(?:ans|fact|step|said)$/.test(R.what)) return;
       var inChk = (b.chkMsgs || []).some(function (t) { return qNorm(t) && qNorm(clip(R.src.text, 160)) === qNorm(t); }), inSt = !!x.r.p.statement && (hasTok20(x.r.p.statement, R.frag) || quoteIn(R.frag, x.r.p.statement));
-      if (!inChk && !inSt) return;
+      /* دورِ ۳۲ (corr32، S1 B32·D14 B s14 p8 «نه، جوابم عوض شد: ۰.۱۹ است»؛ شکلِ r17 rc4-): حکمِ «وارسی شد» حکمِ همان نتیجهٔ ثبت‌شده است. وقتی پیامی که اصلاح شد منبعِ
+         رویدادِ «نتیجه» ِ همین مسئله است (در دفترِ مسئله، یا در دفترِ همان گفت‌وگویی که مسئله از آن بسته شد) و مقدارِ پیشین در همان سطر است (وارسیِ رکورد: شناسهٔ پیام + مقدار)، حکم روی چیزی بود که خودش پس گرفت ⇒ کنار می‌رود (نه حذف:
+         chkSup با حکمِ پیشین). معنا (این‌که پس گرفتن است) از گزارشِ مدل است؛ صفحه فقط رکوردِ «نتیجه از همان پیام» را می‌سنجد. pilot (chkAbandoned31) فقط راهِ پشتیبانِ صفحه را داشت. */
+      var oV32 = D21 && D21.o ? D21.o : (R.old || R.frag), inRes = !!oV32 && ((x.L && x.L.evlog) || []).concat(((x.L && x.L.chat) || {}).sess === s.id ? (s.evlog || []) : []).some(function (e) { return e && e.k === "cres" && e.src && e.src.mid === R.srcId && (!e.src.sess || e.src.sess === s.id) && hasTok20(String((e.lines || [])[0] || ""), oV32); });
+      if (!inChk && !inSt && !inRes) return;
       /* دورِ ۲۳ (Q4، C23-5 s25): بی rests، حکمی کنار می‌رود که دادهٔ اصلاح‌شده را مصرف کرده باشد (همان سنجهٔ بخشِ مسئله: شاهدِ حکم یا داده‌های اعلام‌شده؛ برهانِ کلی نه) — نه هر حکمی که صورتش آن تکه را دارد */
-      if (!inChk && typeof A.liveVerdictUses === "function" && !A.liveVerdictUses(x.r.p.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, R.rests)) return;
-      b.chkSup = { at: nowIso(), by: R.curId, from: R.srcId, verdictPrev: b.verdict, note: "اصلاح شد ⇐ حکمِ «وارسی شد» روی داده‌ای بود که خودش اصلاح کرد («" + clip(R.frag, 60) + "» ⇐ «" + clip(R.fix, 60) + "»)" }; b.verdict = "unverified"; b.chkBy = "superseded"; S.put(x.pg);
-      verdictMoved.push(x.r.p.id); put("حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "»", "وارسی شد", "نیازِ وارسیِ دوباره", "داده‌ای که به کارش رفت عوض شد", "حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "» دیگر «وارسی شد» نیست — داده‌ای که به کارش رفت عوض شد؛ با مقدارِ درست دوباره وارسی شود"); }); } catch (e) { console.warn(e); }
+      if (!inChk && !inRes && typeof A.liveVerdictUses === "function" && !A.liveVerdictUses(x.r.p.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, R.rests)) return;
+      var res32 = inRes && !inChk && !inSt; b.chkSup = { at: nowIso(), by: R.curId, from: R.srcId, verdictPrev: b.verdict, note: "اصلاح شد ⇐ حکمِ «وارسی شد» روی " + (res32 ? "نتیجه‌ای" : "داده‌ای") + " بود که خودش اصلاح کرد («" + clip(R.frag, 60) + "» ⇐ «" + clip(R.fix, 60) + "»)" }; b.verdict = "unverified"; b.chkBy = "superseded"; S.put(x.pg);
+      /* دورِ ۳۲ (corr32، B32·D14 / oB1 B26·D31): «حل شد» هم کنار می‌رود وقتی گزارشِ مدل گفت «حل شد» بر همین بنا بود (retract.rests ∋ solved) و صفحه همین‌جا سنجید که حکمِ
+         همان مسئله بر پیامِ اصلاح‌شده بود (inChk / inSt / inRes / liveVerdictUses) — همان قراردادِ a38 setAsideDeps (stateHist + reopened، نه پاک). بی solved در گزارش ⇒ مثلِ پیش. */
+      var RS32 = typeof A.liveRestsOf === "function" ? A.liveRestsOf(R.rests) : null, L32 = x.L || {};
+      if (RS32 && RS32.indexOf("solved") >= 0 && L32.state === "solved") { var why32 = "خودش " + (res32 ? "نتیجه" : "داده") + " را اصلاح کرد («" + clip(R.frag, 60) + "» ⇐ «" + clip(R.fix, 60) + "»)";
+        (L32.stateHist = L32.stateHist || []).push({ state: "solved", at: nowIso(), was: L32.stateAt || "", why: why32 }); L32.state = "open"; L32.reopened = { at: nowIso(), why: why32 }; S.put(x.pg);
+        put("وضعِ «" + clip(x.r.p.title, 40) + "»", "حل شد", "دوباره باز", why32, "«حل شد» ِ «" + clip(x.r.p.title, 40) + "» کنار رفت — بر همان " + (res32 ? "نتیجه" : "داده") + " بنا بود؛ مسئله دوباره باز است"); }
+      verdictMoved.push(x.r.p.id); put("حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "»", "وارسی شد", "نیازِ وارسیِ دوباره", res32 ? "نتیجه‌ای که وارسی شده بود عوض شد" : "داده‌ای که به کارش رفت عوض شد", "حکمِ وارسیِ «" + clip(x.r.p.title, 40) + "» دیگر «وارسی شد» نیست — " + (res32 ? "نتیجه‌ای که وارسی شده بود («" + clip(oV32, 30) + "») عوض شد؛ «" + clip(R.fix, 30) + "» هنوز وارسی نشده" : "داده‌ای که به کارش رفت عوض شد؛ با مقدارِ درست دوباره وارسی شود")); }); } catch (e) { console.warn(e); }
     /* فرم‌هایی که کنشِ دستیار در آن نوبت پر کرد */
     (s.fills || []).forEach(function (f) { if (!fromMsg(f, R) || !fillOk21(f)) return; if (!(R.what === "form" || over(f.val) === true || (over(f.val) == null && rel19b(f.val, R.frag)))) return; var v = sub(f.val, R.what === "form"); if (v == null || v === f.val) return;
       var st = A.state || {}, here = st.view === f.view && String(st.arg) === String(f.arg), x = here ? fieldBySig(f.sig) : null, o = f.val;
@@ -40699,6 +40709,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       askS.push({ field: q.path, label: q.label, old: clip(q.old, 300), "new": clip(q["new"], 300), id: q.id }); pend.push(q.label + ": " + (A.liveAskPart ? A.liveAskPart(q) : "«" + clip(q.old, 40) + "» ⇐ «" + clip(q["new"], 40) + "»") + " (در صفحه پرسیده شد «این‌جا هم عوض شود؟»)"); }); } catch (e) { console.warn(e); } }
     /* دورِ ۲۲ (P3، B·D16 s19، D s38): سشنِ بی مسئلهٔ زنده — موعد، اندازه‌ها و کارتِ همان پیام هم پیش از نوشتنِ نتیجه (نه پس از آن، با «چیزی ثبت نشده بود») */
     if (!Object.keys(pids).length && !R.edit && typeof A.liveRetractSessApply === "function") { try { var ls22 = A.liveRetractSessApply(s.id, R.srcId, { frag: R.frag, fix: R.fix, old: R.old, key: R.key || "", cur: cu });
+      /* دورِ ۳۲ (corr32، A32-5): سطرِ حسابِ درستِ خودش که صفحه بازنویسی نکرد (موتورِ حساب: با مقدارِ تازه نمی‌خواند) — راستش گفته می‌شود، نه «رکوردی نبود» */
+      (ls22.kept32 || []).forEach(function (k) { kept32.push(k); notes.push("حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"); });
       (ls22.changed || []).forEach(function (c) { var o0 = typeof c.old === "string" ? c.old : "", n0 = typeof c["new"] === "string" ? c["new"] : ""; chS.push({ rec: String(c.label || c.rec || "رکورد"), old: clip(plainTx(o0), 160), "new": clip(plainTx(n0), 160), why: !String(c.why || "").trim() || /^اصلاح شد ⇐ «/.test(String(c.why)) ? why23 : String(c.why) }); ch.push(o0 || n0 ? chLine20(String(c.label || c.rec || "رکورد"), o0, n0) : String(c.label || "")); }); } catch (e) { console.warn(e); } }
     /* دورِ ۲۶ (Q2، C26-37 s23 p6 «یعنی ۱۰۰ دقیقه»، بانکِ R26 #52): مسئلهٔ گفت‌وگو (بی رکوردِ زنده) هم فهرستِ «عددهای حساب‌شده از …» ِ خودش را دارد — همان موتور، روی نوشته‌های همین سشن */
     /* دورِ ۳۱ (propagate، C205 + C30-9/D31-25 «chat-only records»؛ C s23 p17–p26 «مهمونا ۱۲ ⇒ ۱۵ ⇒ ۱۸ ⇒ ۱۶»، D tD1 p26 «۱۸ × ۱۶۰»): فهرستِ کهنگیِ مسئلهٔ گفت‌وگو فقط وقتی ساخته می‌شد که سشن
@@ -40719,7 +40731,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۵ (P7، A25-21 s09 p17 «اصلاح شد ⇐ «یکشنبه ۱۵ آذر ۱۴۰۵»»، بانکِ R25 #227/#239): دلیلِ هر تغییر حرفِ خودِ اوست (یا ✏️ ِ خودش) — تغییرهایی که از راهِ رکوردهای
        سشن می‌آیند (موعد، اندازه، کارت — پایین، liveRetractSessApply، و یادآوریِ همین تابع) دلیلِ پیش‌فرضِ «اصلاح شد ⇐ «مقدارِ پیشین»» یا دلیلِ خالی می‌آوردند، که مقدارِ قدیم است
        نه دلیل. رکوردهای مسئلهٔ زنده (liveRes20) دست نخورده‌اند — سطرِ «اصلاح شد ⇐» ِ آن‌ها قراردادِ دورهای پیش است. */
-    return { ch: ch, pend: pend, nEv: nE, res: { changed: chS, ask: askS, note: notes.join(" · ") } };
+    return { ch: ch, pend: pend, nEv: nE, res: { changed: chS, ask: askS, note: notes.join(" · "), kept32: kept32 } };
   }
   /* یک موتور برای گفت‌وگو و ✏️ (RO5): همان سنجش، همان برگرداندن، همان «نتیجهٔ صفحه» (retNote) و همان یک شاهدِ «بازنگری» */
   function herTexts25(s) { return ((s && s.msgs) || []).filter(function (m) { return m && m.role === "user" && !/^\[(?:سامانه|اصلاحِ پیامِ قبلی)/.test(String(m.text || "")); }).map(function (m) { return String(m.text || ""); }).join("\n"); }
@@ -40735,6 +40747,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var o = retractApply(s, R); Rs.push(R); res = res || { ch: [], pend: [], R: R, out: { changed: [], ask: [], note: "" } };
       res.ch = nw24(res.ch, o.ch, function (t) { return String(t); }); res.pend = nw24(res.pend, o.pend, function (t) { return String(t); });
       res.out.changed = nw24(res.out.changed, o.res.changed, function (c) { return c.rec + "|" + c["new"]; }); res.out.ask = nw24(res.out.ask, o.res.ask, function (q) { return q.id || (q.label + "|" + q["new"]); });
+      if ((o.res.kept32 || []).length) res.out.kept32 = (res.out.kept32 || []).concat(o.res.kept32);
       if (o.res.note && String(res.out.note || "").indexOf(o.res.note) < 0) res.out.note = (res.out.note ? res.out.note + " · " : "") + o.res.note;
       RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: R.srcId, n: R.n, ok: true, what: R.what, rkey: R.key || "", keyMiss31: R.keyMiss31 || undefined, her31: opt && opt.her31 ? true : undefined, frag: clip(R.frag, 160), fix: clip(R.fix, 160), changes: o.ch, pending: o.pend, edit: !!R.edit }); });
     if (RL.length > 60) C.retracts = RL.slice(-60);
@@ -40890,6 +40903,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var aT = A0.length ? (A0.some(function (q) { return q.field === "value"; }) ? "مقدارِ درست را نگفتی — چه بود؟" : "در صفحه می‌پرسم «این‌جا هم عوض شود؟» برای " + A0.slice(0, 3).map(function (q) { return "«" + clip(q.label, 40) + "»" + (q.old || q["new"] ? " (" + (A.liveAskPart ? A.liveAskPart(q) : "«" + clip(q.old, 30) + "» ⇐ «" + clip(q["new"], 30) + "»") + ")" : ""); }).join("، ") + " — تا خودت «بله» نزنی، عوض نمی‌شود.") : "";
     if (!alone) return aT ? " · " + aT : "";
     if (aT) return "اصلاحت رسید. " + aT;
+    if ((o.kept32 || []).length) return "اصلاحت رسید. " + o.kept32.slice(0, 2).map(function (k) { return "حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"; }).join(" · ") + ".";
     return "اصلاحت رسید، ولی از آن بخشِ پیامت چیزی در صفحه ثبت نشده بود — چیزی برای عوض کردن نبود.";
   }
   AS.askUser20 = askUser20;
@@ -52631,8 +52645,19 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (!sure.every(function (x) { return vals.some(function (v) { return veq(v, x.re); }); })) return st.line;
       return "✓ با " + clip(st.n, 40) + " دوباره حساب کردی: " + sure.map(function (x) { return x.redisp; }).join("، ") + " (پیشین: " + sure.map(function (x) { return x.disp; }).join("، ") + ")"; } catch (e2) { return e && e.stale31 ? e.stale31.line : null; } };
   A.liveStale31View = function (D) { try { ((D && D.events) || []).forEach(function (ev) { if (!ev || !ev.stale31 || !Array.isArray(ev.lines)) return; var l = A.liveStale31Line(ev); if (l == null) return; ev.lines = ev.lines.map(function (x) { return STALE31.test(String(x || "")) ? l : x; }); }); } catch (e) { console.warn(e); } return D; };
+  /* دورِ ۳۲ (corr32، S1 A32-5 A s08 p14؛ C88): «نتیجهٔ همین سطرِ اوست» فقط وقتی سطر بازنویسی می‌شود که حسابِ خودِ سطر با مقدارِ تازه بخواند — سطری که حسابش
+     درست بود («۹+۴=۱۳» ✓) و با مقدارِ تازه غلط می‌شود («۹+۴=۱۴» ✗) حسابِ درستِ خودش است، نه آنچه پس گرفت (جوابِ مسئله: «۱۳ دقیقه» ⇒ «۱۴ دقیقه»). وارسی = موتورِ
+     حسابِ صفحه (a46 ST.arithChk) روی دو متن، نه واژه: پیش همه ✓ و پس از جایگزینی دست‌کم یک ✗ ⇒ سطر با واژه‌های خودش و نشانِ خودش می‌ماند (بی «⟳ کهنه»: هیچ عددِ آن از
+     مقدارِ پس‌گرفته حساب نشده است). C86 («۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇐ «۲۱۶ میلیون»: حسابِ غلطِ خودش درست می‌شود) دست نمی‌خورد. */
+  var KEEP32 = [], KEPT32 = [];
+  function arithKeep32(t, nv) { try { var AC = A.STORY && A.STORY.arithChk; if (!AC || nv == null) return false; var a = AC(String(t), String(t)) || [], b = AC(String(nv), String(nv)) || [];
+      return a.length > 0 && a.every(function (c) { return c && c.ok === true; }) && b.some(function (c) { return c && c.ok === false; }); } catch (e) { return false; } }
+  /* دورِ ۳۲ (corr32، B32·D22 nB3 p9/p12 «۲۵ ⇐ ۲۷ ⇐ ۲۸ ⇐ ۲۷»): ثبتِ «از گفت‌وگو» ای که مقدارِ کنونی‌اش را اصلاحِ پیشینی از **همین** پیام گرفت (it.was[].corr = متنِ پیامِ اصلاح‌کننده)
+     همان داده است، نه نسخه‌ای در پیامِ دیگر — اصلاحِ دوم مثلِ اولی خودکار به آن می‌رسد و «این‌جا هم عوض شود؟» پرسیده نمی‌شود. وارسی = زنجیرهٔ رکورد (متنِ همان پیام)، نه واژه. */
+  function chain32(it, srcText) { var k = nz(clip(String(srcText || ""), 120)); return !!k && ((it && it.was) || []).some(function (w) { return w && txt(w.corr) && nz(w.corr) === k; }); }
   function storyFollow26(se, m, D, base, ch, oldMsg) {
     var mid = msgId(m), C = se.coach || {}, T = C.story || {}, seen = {}; HELD31 = [];
+    var kept32 = function (t) { var k = nz(t); if (!KEPT32.some(function (x) { return nz(x.t) === k; })) KEPT32.push({ t: clip(String(t), 160), o: D.o, n: D.n }); };
     var fixT = function (t) { if (typeof t !== "string" || !txt(t)) return null; var nv = null; try { nv = fixVal(t, D, oldMsg); } catch (e) { nv = null; } if ((nv == null || nz(nv) === nz(t)) && D.alt) { try { nv = fixVal(t, D.alt, oldMsg); } catch (e2) { nv = null; } } return nv != null && nz(nv) !== nz(t) ? nv : null; };
     /* بانکِ R21 #75: سطرِ تغییر فقط تکهٔ متفاوت («۲۵۰» ⇐ «۲۰۰»)، نه کلِ نقلِ «بارش …» — متنِ کامل در تاریخچهٔ خودِ رکورد است */
     var note = function (label, o0, n0) { var k = nz(o0); if (seen[k]) return; seen[k] = 1; var oo = o0, nn = n0;
@@ -52648,16 +52673,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* فقط سطری که کمیتِ بسته‌شده (به هویت، نه رقم — fixT با نگهبان‌های C205 (1)) در آن هست: «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» برای «دقیقه‌ای ۲ لیتر» ِ پمپ نه (A31-42) */
       if (fixT(t) == null) return null;
       /* … مگر آنچه اصلاح شد حاصلِ همین سطرِ اوست («۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇐ «۲۱۶ میلیون»: درست کردنِ نتیجهٔ خودش، C86/C8) — آن سطر با تاریخچه عوض و دوباره سنجیده می‌شود */
-      try { var rr31 = fzRe(String(D.o)), mm31 = rr31 && rr31.exec(String(t)); if (mm31) { var k31 = mm31[0].search(/[0-9۰-۹٠-٩]/); if (k31 >= 0 && resAt31(String(t), mm31.index + k31)) return null; } } catch (e31) { }
+      try { var rr31 = fzRe(String(D.o)), mm31 = rr31 && rr31.exec(String(t)); if (mm31) { var k31 = mm31[0].search(/[0-9۰-۹٠-٩]/); if (k31 >= 0 && resAt31(String(t), mm31.index + k31)) return arithKeep32(t, fixT(t)) ? KEEP32 : null; } } catch (e31) { }
       if (!isNumD(D)) return claimLine31(t) ? [] : null;
       try { var IT = staleCore25([{ k: "x", lab: "", t: String(t), zone: "work" }], D, null, { clause: fragClause(oldMsg, D) || "", noCtx: true }).filter(function (x) { return x.k === "x"; }); if (IT.length) return IT;
         /* سطری که حسابِ نوشته‌شده دارد (ادعای عددیِ خودش — a46/a45 همان سطر را می‌سنجند) و مقدارِ پیشین در آن است هم سطرِ خودش است: نگه داشته می‌شود؛ عددهای وابسته‌اش را
            موتورِ کهنگیِ همان اصلاح (staleMark) پس از این پر می‌کند (fill31) */
         if (claimLine31(t)) return []; return null; } catch (e) { return null; } };
-    Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (!it || it.mid !== mid || it.k === "prior") return; var h31 = held31(it.t); if (h31) { it.stale31 = staleOf31(D, h31, base); return; } var nv = fixT(it.t); if (nv == null) return; (it.was = it.was || []).push({ t: it.t, at: base.at }); var o0 = it.t; it.t = nv;
+    Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (!it || (it.mid !== mid && !chain32(it, m.text)) || it.k === "prior") return; var h31 = held31(it.t); if (h31 === KEEP32) { kept32(it.t); return; } if (h31) { it.stale31 = staleOf31(D, h31, base); return; } var nv = fixT(it.t); if (nv == null) return; (it.was = it.was || []).push({ t: it.t, at: base.at, corr: base.corr || "" }); var o0 = it.t; it.t = nv;
       if (Array.isArray(it.pieces)) it.pieces = it.pieces.map(function (p) { return fixT(p) || p; }); note("ثبتِ «از گفت‌وگو»", o0, nv); }); });
     var evFix = function (L, put) { var hit = false; (L || []).forEach(function (e) { if (!e || !e.src || e.src.mid !== mid || (e.src.sess && e.src.sess !== se.id) || !/^c(?:res|step|plan23|data|unk|whole|cond|tried|lb|calc)$/.test(String(e.k || "")) || !(e.lines || []).length) return;
-        var h31 = held31(e.lines[0]); if (h31) { var st31 = staleOf31(D, h31, base); e.stale31 = st31; e.lines = e.lines.filter(function (l) { return !STALE31.test(String(l || "")); }).concat([st31.line]); hit = true; if (!h31.length) HELD31.push({ e: e, put: put || function () { S.put(se); }, D: D, base: base }); return; }
+        var h31 = held31(e.lines[0]); if (h31 === KEEP32) { kept32(e.lines[0]); return; } if (h31) { var st31 = staleOf31(D, h31, base); e.stale31 = st31; e.lines = e.lines.filter(function (l) { return !STALE31.test(String(l || "")); }).concat([st31.line]); hit = true; if (!h31.length) HELD31.push({ e: e, put: put || function () { S.put(se); }, D: D, base: base }); return; }
         var nv = fixT(e.lines[0]); if (nv == null) return; var o0 = e.lines[0];
         /* دورِ ۲۸ (story، C86، S1 A28-5): نشانِ صفحه از متنِ تازهٔ سطر دوباره سنجیده می‌شود؛ نشانِ پیشین (بی جایگزینیِ رشته‌ای) به تاریخچه می‌رود (a45 ST.relines28) */
         e.lines = A.STORY && A.STORY.relines28 ? A.STORY.relines28(e, nv, o0, "اصلاح شد ⇐ «" + clip(o0, 160) + "»", fixT) : [nv].concat(e.lines.slice(1).map(function (l) { return /^اصلاح شد ⇐/.test(l) ? l : (fixT(l) || l); })).concat(["اصلاح شد ⇐ «" + clip(o0, 160) + "»"]); hit = true; note(String(e.title || "ثبتِ «از گفت‌وگو»"), o0, nv); }); if (hit && put) put(); };
@@ -53186,7 +53211,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        واقعیت را دارد پرسیده می‌شود (ثبتِ همان پیام را storyFollow26 خودش تازه می‌کند) */
     var ST26 = (se.coach || {}).story || {}, LB26 = { whole: "کل در یک جمله (از گفت‌وگو)", u: "مجهول (از گفت‌وگو)", c: "شرط (از گفت‌وگو)", d: "داده (از گفت‌وگو)", plan: "طرح (از گفت‌وگو)", step: "گام (از گفت‌وگو)", res: "نتیجه (از گفت‌وگو)" };
     var CX26 = umsgs(se).map(function (m) { return String(m.text || ""); });
-    Object.keys(ST26).forEach(function (key) { ((ST26[key] && ST26[key].items) || []).forEach(function (it) { if (!it || !LB26[it.k] || !txt(it.t) || (R.mid && it.mid === R.mid)) return; if (numD && !sameDatum26(it.t, D, oc0, CX26)) return; mk("st:" + key + ":" + it.k + ":" + it.n, LB26[it.k], it.t, false); }); });
+    Object.keys(ST26).forEach(function (key) { ((ST26[key] && ST26[key].items) || []).forEach(function (it) { if (!it || !LB26[it.k] || !txt(it.t) || (R.mid && it.mid === R.mid) || chain32(it, srcT)) return; if (numD && !sameDatum26(it.t, D, oc0, CX26)) return; mk("st:" + key + ":" + it.k + ":" + it.n, LB26[it.k], it.t, false); }); });
     ((se.coach || {}).guesses || []).forEach(function (g) { if (!g || !txt(g.text) || g.res === "refuted" || g.withdrawn || (R.mid && (g.src === R.mid || (g.src20 && g.src20.msg === R.mid)))) return; mk("cg:" + g.id, "حدسِ «" + clip(g.text, 40) + "»", g.text, true); });
     return out;
   }
@@ -53437,11 +53462,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   A.liveRetractSessApply = function (sid, ref, o) {
     o = o || {}; var se = S.get(sid), m = se && msgFind(se, ref); if (!m) return shapeRes({ ok: false, err: "پیام نیست", changed: [], ask: [] });
     var D = idOf31(o.frag || m.text, o.old, o.fix, o.cur) || (txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? { o: txt(o.old), n: txt(o.fix) } : coreDiff(o.frag || m.text, o.fix, o.cur || "")); if (D) D = trim31(D); if (D && !(D.parts || []).length && D.ctx31 == null && txt(o.frag) && tokz(o.frag).length >= 2) D = Object.assign({}, D, { ctx31: String(o.frag).trim() }); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
-    var ch = retractSess(se, m, D, { frag: o.frag || "", fix: o.fix || "", by: "model", key: o.key || "", corr: clip(o.cur || "", 120) }), mid = msgId(m);
+    KEPT32 = []; var ch = retractSess(se, m, D, { frag: o.frag || "", fix: o.fix || "", by: "model", key: o.key || "", corr: clip(o.cur || "", 120) }), mid = msgId(m), kp32 = KEPT32; KEPT32 = [];
     if (ch.length) { (se.retracts = se.retracts || []).push({ at: nowISO(), mid: mid, by: "model", frag: clip(o.frag || D.o, 300), fix: clip(o.fix || D.n, 300), changed: ch, dup: false });
       var c0 = (m.corr || []).filter(function (x) { return nz(x.frag) === nz(D.o) && nz(x.fix) === nz(D.n); })[0]; if (c0) c0.n = (c0.n || 0) + ch.length; else (m.corr = m.corr || []).push({ at: nowISO(), by: "model", frag: clip(D.o, 300), fix: clip(D.n, 300), n: ch.length, pids: [], chat: true });
       S.put(se); }
-    return shapeRes({ ok: true, changed: ch, ask: [], note: ch.length ? retractNote(ch, {}, []) : "" });
+    return shapeRes({ ok: true, changed: ch, ask: [], note: ch.length ? retractNote(ch, {}, []) : "", kept32: kp32 });
   };
   /* بی گزارشِ مدل: فقط نامزدها برای پرسشِ «کدام را اصلاح کنم؟» — هرگز برگرداندن */
   A.liveRetractCands = function (sid) {

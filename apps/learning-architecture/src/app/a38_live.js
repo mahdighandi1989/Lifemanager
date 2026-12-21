@@ -5677,8 +5677,19 @@
       if (!sure.every(function (x) { return vals.some(function (v) { return veq(v, x.re); }); })) return st.line;
       return "✓ با " + clip(st.n, 40) + " دوباره حساب کردی: " + sure.map(function (x) { return x.redisp; }).join("، ") + " (پیشین: " + sure.map(function (x) { return x.disp; }).join("، ") + ")"; } catch (e2) { return e && e.stale31 ? e.stale31.line : null; } };
   A.liveStale31View = function (D) { try { ((D && D.events) || []).forEach(function (ev) { if (!ev || !ev.stale31 || !Array.isArray(ev.lines)) return; var l = A.liveStale31Line(ev); if (l == null) return; ev.lines = ev.lines.map(function (x) { return STALE31.test(String(x || "")) ? l : x; }); }); } catch (e) { console.warn(e); } return D; };
+  /* دورِ ۳۲ (corr32، S1 A32-5 A s08 p14؛ C88): «نتیجهٔ همین سطرِ اوست» فقط وقتی سطر بازنویسی می‌شود که حسابِ خودِ سطر با مقدارِ تازه بخواند — سطری که حسابش
+     درست بود («۹+۴=۱۳» ✓) و با مقدارِ تازه غلط می‌شود («۹+۴=۱۴» ✗) حسابِ درستِ خودش است، نه آنچه پس گرفت (جوابِ مسئله: «۱۳ دقیقه» ⇒ «۱۴ دقیقه»). وارسی = موتورِ
+     حسابِ صفحه (a46 ST.arithChk) روی دو متن، نه واژه: پیش همه ✓ و پس از جایگزینی دست‌کم یک ✗ ⇒ سطر با واژه‌های خودش و نشانِ خودش می‌ماند (بی «⟳ کهنه»: هیچ عددِ آن از
+     مقدارِ پس‌گرفته حساب نشده است). C86 («۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇐ «۲۱۶ میلیون»: حسابِ غلطِ خودش درست می‌شود) دست نمی‌خورد. */
+  var KEEP32 = [], KEPT32 = [];
+  function arithKeep32(t, nv) { try { var AC = A.STORY && A.STORY.arithChk; if (!AC || nv == null) return false; var a = AC(String(t), String(t)) || [], b = AC(String(nv), String(nv)) || [];
+      return a.length > 0 && a.every(function (c) { return c && c.ok === true; }) && b.some(function (c) { return c && c.ok === false; }); } catch (e) { return false; } }
+  /* دورِ ۳۲ (corr32، B32·D22 nB3 p9/p12 «۲۵ ⇐ ۲۷ ⇐ ۲۸ ⇐ ۲۷»): ثبتِ «از گفت‌وگو» ای که مقدارِ کنونی‌اش را اصلاحِ پیشینی از **همین** پیام گرفت (it.was[].corr = متنِ پیامِ اصلاح‌کننده)
+     همان داده است، نه نسخه‌ای در پیامِ دیگر — اصلاحِ دوم مثلِ اولی خودکار به آن می‌رسد و «این‌جا هم عوض شود؟» پرسیده نمی‌شود. وارسی = زنجیرهٔ رکورد (متنِ همان پیام)، نه واژه. */
+  function chain32(it, srcText) { var k = nz(clip(String(srcText || ""), 120)); return !!k && ((it && it.was) || []).some(function (w) { return w && txt(w.corr) && nz(w.corr) === k; }); }
   function storyFollow26(se, m, D, base, ch, oldMsg) {
     var mid = msgId(m), C = se.coach || {}, T = C.story || {}, seen = {}; HELD31 = [];
+    var kept32 = function (t) { var k = nz(t); if (!KEPT32.some(function (x) { return nz(x.t) === k; })) KEPT32.push({ t: clip(String(t), 160), o: D.o, n: D.n }); };
     var fixT = function (t) { if (typeof t !== "string" || !txt(t)) return null; var nv = null; try { nv = fixVal(t, D, oldMsg); } catch (e) { nv = null; } if ((nv == null || nz(nv) === nz(t)) && D.alt) { try { nv = fixVal(t, D.alt, oldMsg); } catch (e2) { nv = null; } } return nv != null && nz(nv) !== nz(t) ? nv : null; };
     /* بانکِ R21 #75: سطرِ تغییر فقط تکهٔ متفاوت («۲۵۰» ⇐ «۲۰۰»)، نه کلِ نقلِ «بارش …» — متنِ کامل در تاریخچهٔ خودِ رکورد است */
     var note = function (label, o0, n0) { var k = nz(o0); if (seen[k]) return; seen[k] = 1; var oo = o0, nn = n0;
@@ -5694,16 +5705,16 @@
       /* فقط سطری که کمیتِ بسته‌شده (به هویت، نه رقم — fixT با نگهبان‌های C205 (1)) در آن هست: «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» برای «دقیقه‌ای ۲ لیتر» ِ پمپ نه (A31-42) */
       if (fixT(t) == null) return null;
       /* … مگر آنچه اصلاح شد حاصلِ همین سطرِ اوست («۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇐ «۲۱۶ میلیون»: درست کردنِ نتیجهٔ خودش، C86/C8) — آن سطر با تاریخچه عوض و دوباره سنجیده می‌شود */
-      try { var rr31 = fzRe(String(D.o)), mm31 = rr31 && rr31.exec(String(t)); if (mm31) { var k31 = mm31[0].search(/[0-9۰-۹٠-٩]/); if (k31 >= 0 && resAt31(String(t), mm31.index + k31)) return null; } } catch (e31) { }
+      try { var rr31 = fzRe(String(D.o)), mm31 = rr31 && rr31.exec(String(t)); if (mm31) { var k31 = mm31[0].search(/[0-9۰-۹٠-٩]/); if (k31 >= 0 && resAt31(String(t), mm31.index + k31)) return arithKeep32(t, fixT(t)) ? KEEP32 : null; } } catch (e31) { }
       if (!isNumD(D)) return claimLine31(t) ? [] : null;
       try { var IT = staleCore25([{ k: "x", lab: "", t: String(t), zone: "work" }], D, null, { clause: fragClause(oldMsg, D) || "", noCtx: true }).filter(function (x) { return x.k === "x"; }); if (IT.length) return IT;
         /* سطری که حسابِ نوشته‌شده دارد (ادعای عددیِ خودش — a46/a45 همان سطر را می‌سنجند) و مقدارِ پیشین در آن است هم سطرِ خودش است: نگه داشته می‌شود؛ عددهای وابسته‌اش را
            موتورِ کهنگیِ همان اصلاح (staleMark) پس از این پر می‌کند (fill31) */
         if (claimLine31(t)) return []; return null; } catch (e) { return null; } };
-    Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (!it || it.mid !== mid || it.k === "prior") return; var h31 = held31(it.t); if (h31) { it.stale31 = staleOf31(D, h31, base); return; } var nv = fixT(it.t); if (nv == null) return; (it.was = it.was || []).push({ t: it.t, at: base.at }); var o0 = it.t; it.t = nv;
+    Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (!it || (it.mid !== mid && !chain32(it, m.text)) || it.k === "prior") return; var h31 = held31(it.t); if (h31 === KEEP32) { kept32(it.t); return; } if (h31) { it.stale31 = staleOf31(D, h31, base); return; } var nv = fixT(it.t); if (nv == null) return; (it.was = it.was || []).push({ t: it.t, at: base.at, corr: base.corr || "" }); var o0 = it.t; it.t = nv;
       if (Array.isArray(it.pieces)) it.pieces = it.pieces.map(function (p) { return fixT(p) || p; }); note("ثبتِ «از گفت‌وگو»", o0, nv); }); });
     var evFix = function (L, put) { var hit = false; (L || []).forEach(function (e) { if (!e || !e.src || e.src.mid !== mid || (e.src.sess && e.src.sess !== se.id) || !/^c(?:res|step|plan23|data|unk|whole|cond|tried|lb|calc)$/.test(String(e.k || "")) || !(e.lines || []).length) return;
-        var h31 = held31(e.lines[0]); if (h31) { var st31 = staleOf31(D, h31, base); e.stale31 = st31; e.lines = e.lines.filter(function (l) { return !STALE31.test(String(l || "")); }).concat([st31.line]); hit = true; if (!h31.length) HELD31.push({ e: e, put: put || function () { S.put(se); }, D: D, base: base }); return; }
+        var h31 = held31(e.lines[0]); if (h31 === KEEP32) { kept32(e.lines[0]); return; } if (h31) { var st31 = staleOf31(D, h31, base); e.stale31 = st31; e.lines = e.lines.filter(function (l) { return !STALE31.test(String(l || "")); }).concat([st31.line]); hit = true; if (!h31.length) HELD31.push({ e: e, put: put || function () { S.put(se); }, D: D, base: base }); return; }
         var nv = fixT(e.lines[0]); if (nv == null) return; var o0 = e.lines[0];
         /* دورِ ۲۸ (story، C86، S1 A28-5): نشانِ صفحه از متنِ تازهٔ سطر دوباره سنجیده می‌شود؛ نشانِ پیشین (بی جایگزینیِ رشته‌ای) به تاریخچه می‌رود (a45 ST.relines28) */
         e.lines = A.STORY && A.STORY.relines28 ? A.STORY.relines28(e, nv, o0, "اصلاح شد ⇐ «" + clip(o0, 160) + "»", fixT) : [nv].concat(e.lines.slice(1).map(function (l) { return /^اصلاح شد ⇐/.test(l) ? l : (fixT(l) || l); })).concat(["اصلاح شد ⇐ «" + clip(o0, 160) + "»"]); hit = true; note(String(e.title || "ثبتِ «از گفت‌وگو»"), o0, nv); }); if (hit && put) put(); };
@@ -6232,7 +6243,7 @@
        واقعیت را دارد پرسیده می‌شود (ثبتِ همان پیام را storyFollow26 خودش تازه می‌کند) */
     var ST26 = (se.coach || {}).story || {}, LB26 = { whole: "کل در یک جمله (از گفت‌وگو)", u: "مجهول (از گفت‌وگو)", c: "شرط (از گفت‌وگو)", d: "داده (از گفت‌وگو)", plan: "طرح (از گفت‌وگو)", step: "گام (از گفت‌وگو)", res: "نتیجه (از گفت‌وگو)" };
     var CX26 = umsgs(se).map(function (m) { return String(m.text || ""); });
-    Object.keys(ST26).forEach(function (key) { ((ST26[key] && ST26[key].items) || []).forEach(function (it) { if (!it || !LB26[it.k] || !txt(it.t) || (R.mid && it.mid === R.mid)) return; if (numD && !sameDatum26(it.t, D, oc0, CX26)) return; mk("st:" + key + ":" + it.k + ":" + it.n, LB26[it.k], it.t, false); }); });
+    Object.keys(ST26).forEach(function (key) { ((ST26[key] && ST26[key].items) || []).forEach(function (it) { if (!it || !LB26[it.k] || !txt(it.t) || (R.mid && it.mid === R.mid) || chain32(it, srcT)) return; if (numD && !sameDatum26(it.t, D, oc0, CX26)) return; mk("st:" + key + ":" + it.k + ":" + it.n, LB26[it.k], it.t, false); }); });
     ((se.coach || {}).guesses || []).forEach(function (g) { if (!g || !txt(g.text) || g.res === "refuted" || g.withdrawn || (R.mid && (g.src === R.mid || (g.src20 && g.src20.msg === R.mid)))) return; mk("cg:" + g.id, "حدسِ «" + clip(g.text, 40) + "»", g.text, true); });
     return out;
   }
@@ -6483,11 +6494,11 @@
   A.liveRetractSessApply = function (sid, ref, o) {
     o = o || {}; var se = S.get(sid), m = se && msgFind(se, ref); if (!m) return shapeRes({ ok: false, err: "پیام نیست", changed: [], ask: [] });
     var D = idOf31(o.frag || m.text, o.old, o.fix, o.cur) || (txt(o.old) && txt(o.fix) && msgTexts(m).some(function (t) { return fzHas(t, o.old); }) ? { o: txt(o.old), n: txt(o.fix) } : coreDiff(o.frag || m.text, o.fix, o.cur || "")); if (D) D = trim31(D); if (D && !(D.parts || []).length && D.ctx31 == null && txt(o.frag) && tokz(o.frag).length >= 2) D = Object.assign({}, D, { ctx31: String(o.frag).trim() }); if (!D) return shapeRes({ ok: false, err: "اصلاح فهمیده نشد", changed: [], ask: [] });
-    var ch = retractSess(se, m, D, { frag: o.frag || "", fix: o.fix || "", by: "model", key: o.key || "", corr: clip(o.cur || "", 120) }), mid = msgId(m);
+    KEPT32 = []; var ch = retractSess(se, m, D, { frag: o.frag || "", fix: o.fix || "", by: "model", key: o.key || "", corr: clip(o.cur || "", 120) }), mid = msgId(m), kp32 = KEPT32; KEPT32 = [];
     if (ch.length) { (se.retracts = se.retracts || []).push({ at: nowISO(), mid: mid, by: "model", frag: clip(o.frag || D.o, 300), fix: clip(o.fix || D.n, 300), changed: ch, dup: false });
       var c0 = (m.corr || []).filter(function (x) { return nz(x.frag) === nz(D.o) && nz(x.fix) === nz(D.n); })[0]; if (c0) c0.n = (c0.n || 0) + ch.length; else (m.corr = m.corr || []).push({ at: nowISO(), by: "model", frag: clip(D.o, 300), fix: clip(D.n, 300), n: ch.length, pids: [], chat: true });
       S.put(se); }
-    return shapeRes({ ok: true, changed: ch, ask: [], note: ch.length ? retractNote(ch, {}, []) : "" });
+    return shapeRes({ ok: true, changed: ch, ask: [], note: ch.length ? retractNote(ch, {}, []) : "", kept32: kp32 });
   };
   /* بی گزارشِ مدل: فقط نامزدها برای پرسشِ «کدام را اصلاح کنم؟» — هرگز برگرداندن */
   A.liveRetractCands = function (sid) {
