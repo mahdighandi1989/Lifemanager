@@ -2,8 +2,14 @@
 
 ## ▶ RESUME
 - **Base:** 9afe1d36 (work branch claude/life-program-flow-diagram-q37jvr). Worktree branch of this fixer; not pushed, not on main.
-- **State:** code + tests + docs committed (head 6f52ce5e). Running: whole-tour dump of 6f52ce5e (snapshot `<S>/corr32/newdist`, `--jobs 2`, out `<S>/corr32/NEW`) then the gate list `<S>/corr32/gate_list.txt` (out `<S>/corr32/gate_new2/RESULTS`). Next: diff vs `<S>/f8/DUMP_MERGED` (same src as base 9afe1d36) with NONREPRO, classify, count closed questions, fill «Numbers», hand back.
-- **If resumed:** `python apps/learning-architecture/build.py`; if `<S>/corr32/NEW` has < 112 dumps, rerun `tour1_r31_fullreplay.js dump --out <S>/corr32/NEW --jobs 2 --only <missing>` with `LLA_FILE=<S>/corr32/newdist/learning-architecture.html` (or a fresh snapshot of dist at the head).
+- **State: STOPPED by the owner (2026-12-21).** All code, tests and docs are committed on this worktree branch (not pushed, not merged). Code head for the replay = 6f52ce5e (later commits are docs only). Tested green so far: `test_tour1_r32_corr.js` (every id case red on base 9afe1d36 ⇒ green), `test_tour1_r31_f8_pilot.js`, `test_tour1_r23_correction.js`, `test_tour1_r17_coach.js`, r18/r19b coach; docs gate 14 passed.
+- **Lost scratch results (must be re-run):** the whole-tour dump of the new build (stopped at 11/112 runs, `<S>/corr32/NEW` — discard), the diff against the pilot dump, the closed-question count, and the gate list `<S>/corr32/gate_list.txt` (bind_oracle 373/373, r31 answer/propagate, correction banks r22–r29, r28 story/prior, r27b leftovers, r19b/r20/r21 live). Nothing else is only in scratch.
+- **Exact next step (S = /tmp/claude-0/s/967059300564/scratchpad; W = this worktree):**
+  1. `cd W/apps/learning-architecture && python build.py && rm -rf S/corr32/newdist S/corr32/NEW && cp -r dist S/corr32/newdist`
+  2. `LLA_FILE=S/corr32/newdist/learning-architecture.html LLA_BROWSER_TIMEOUT=3600 node tests/tour1_r31_fullreplay.js dump --out S/corr32/NEW --jobs 2` (≈1.5–3 h; at most 2 browser jobs machine-wide)
+  3. `node tests/tour1_r31_fullreplay.js diff S/f8/DUMP_MERGED S/corr32/NEW --exclude tests/fixtures/r31_tour/NONREPRO.json --report S/corr32/diff.md` (DUMP_MERGED = pilot final dump, same src as base 9afe1d36; if it is gone, dump the base build `S/corr32/basetree` the same way first — recreate it with `git archive 9afe1d36 apps/learning-architecture frontend/public/assets/lla | tar -x -C S/corr32/basetree` + `build.py` there).
+  4. Classify every changed run (intended / side effect / unexplained), count page closed questions («❓» sys lines) base ⇒ new, then run the gate list: for each file `LLA_FILE=S/corr32/newdist/learning-architecture.html LLA_BROWSER_TIMEOUT=3600 node tests/<file>` (list in S/corr32/gate_list.txt, or rebuild it from this card).
+  5. Fill «Numbers», commit, hand back to the coordinator.
 - **Base build for red-first:** `git archive 9afe1d36 apps/learning-architecture frontend/public/assets/lla | tar -x -C <S>/basetree` + `build.py` there; run tests with `LLA_FILE=<that dist>`.
 - **If resumed:** `python apps/learning-architecture/build.py`; compare `git log` with the «Commits» table below; continue at the first id not marked.
 
