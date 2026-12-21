@@ -614,3 +614,10 @@ Context (audit «F8 — corrections», rows F8-1…F8-8; roadmap §10.2): the mo
 | `Q31.F8_5` | `retractCheck` `rooKon20(own, fix)` olds | «X رو Y کن» no longer derives an old value; only the model `old` is verified — absent from her message ⇒ «کدام عدد را اصلاح می‌کنی؟» (nothing stored) | — |
 | `Q31.F8_8` | `A.liveRetractCheck` `selfCorr` / `contrastOld` | no refusal; the session-level path follows a27's decision for the same message (accepted, or her «بله» via `_her31`), else it asks | — |
 Added verifiers (records, not meaning): the model `key` must bind to an existing record (`guess:`/`plan:`/`deadline:`/`step:` ids; else «کدام؟»), and old/fix unit families must match (else the closed question). Status: code kept, flags false. Delete only with the owner's approval.
+
+### Answer routing (round 32, fixer «ask32») — `APP.Q31.ASK32_*` (a44_route.js `PRE.sysFit`, a27_tour.js `retractCheck`) — 2026-12-21
+Two earlier behaviours that let a page pattern overrule a verified model report are switched off by flag (code kept; flag on = old behaviour; two-sided tests).
+| Flag | Function | What is off (flag off = new) | Reopens if on |
+|---|---|---|---|
+| `ASK32_HYPO` | a44 `PRE.sysFit` | the hypothetical-clause veto (`ST.hypoCut`) on the model's `sys_fit {fit:false, quote}` — now only blocks `fit:true` («arrived»); a verified «not the same tool» is taken (step waits again, sheet reopened) | C32-3 (C tC1/tC1t: the stale «همان است؟» ask holds every later tool) — test `test_tour1_r31_answer.js` S1_C31_11 (two-sided) |
+| `ASK32_REJ` | a27 `retractCheck` (F8-4 off path) | the closed question «نتیجهٔ ⟨…⟩ را خودت رد کردی؟» when the model's own `retract` targets her answer (`what`/`key` = `ans`) — now her refutation is stored at once (never a rewrite, C74/C142) | R32-D-11 (D s31) — test `test_tour1_r31_f8_pilot.js` (F8-4 block, two-sided) |
