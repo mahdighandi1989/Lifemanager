@@ -65,6 +65,16 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(o.items.some(x => /۱۸ \+ ۷ = ۲۵ نفر/.test(x[2])), 'B32·D22 look-alike: her own sum «۱۸ + ۷ = ۲۵ نفر» (another message) stays :: ' + JSON.stringify(o.items.filter(x => /۱۸/.test(x[2]))));
   });
 
+  // ===== S2 R32-D-14 — D tD1 p26 «قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه.» (retract «متری ۱۶۰ هزار» ⇒ «۱۷۰ هزار») =====
+  await rp('D_tD1', 50, async (R) => {
+    const o = await R.page.evaluate(() => { const s = APP.ASSIST.cur(), ev = []; APP.liveAll().forEach(r => { const pg = APP.S.get('eprog_' + r.p.id), L = ((pg && pg.solve) || {}).live || {}; (L.evlog || []).forEach(e => { if (/قرنیز/.test((e.lines || []).join(' '))) ev.push(e.lines); }); });
+      return { sys: (s.msgs || []).filter(m => m.role === 'sys').slice(-1).map(m => String(m.text || '')), ev }; });
+    const last = o.sys[0] || '';
+    chk(!/ثبت نشده بود/.test(last) && /قرنیز/.test(last) && /⟳ کهنه/.test(last), 'R32-D-14 (tD1 p26): the page line names the record that got the stale mark — never «nothing was recorded» :: ' + JSON.stringify(o.sys));
+    /* شبیه: سطرِ خودش با واژه‌های خودش می‌ماند (C88) و نشانِ کهنه دارد */
+    chk(o.ev.some(L => /متری ۱۶۰ هزار، پس ۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰/.test(L[0]) && L.some(l => /^⟳ کهنه/.test(l))), 'R32-D-14 look-alike: her line keeps her words and carries «⟳ کهنه» :: ' + JSON.stringify(o.ev));
+  });
+
   await b.close();
   console.log('ran: ' + ran.join(', '));
   if (errors.length) { console.log('FAIL ' + errors.length + '\n- ' + errors.join('\n- ')); process.exit(1); }
