@@ -76,6 +76,17 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
         await __say('زنگ به دکترم افتاد سه‌شنبه‌ی هفته‌ی بعد.', 'باشه.', acts); return { l: __sys().slice(n0), pl: __pl() }; }, acts); };
       for (const k of ['none', 'same']) { r = await mk(k); chk(r.l.some(x => /\(به‌جای [^)]*\)/.test(x) && /درست است؟/.test(x)), 'C32-19 look-alike (' + k + '): the move of the booked plan is asked :: ' + J(r)); }
       r = await mk('new'); chk(!r.l.some(x => /به‌جای/.test(x)) && r.l.some(x => /درست است؟/.test(x)), 'C32-19 synth: the model reports a new plan ⇒ no tie to the booked one; one ask :: ' + J(r));
+      // D11b (A31-5 برچسب، A31-16، C31-27، D31-35): «کارِ گذشته» از گزارشِ مدل (coach_state.past) با واژهٔ زمانِ خودش؛ گزارشِ ناسازگار هیچ؛ جملهٔ روزدار یک سطر (نه دو)
+      const past = async (t, pa) => { await open(); return E(async (A) => { const n0 = __sys().length; const cs = __cs({}); if (A.pa) cs.past = A.pa; await __say(A.t, 'خب.', [cs]); return __sys().slice(n0); }, { t, pa }); };
+      r = await past('ماهِ پیش هم یه بار رفتم بانک و درباره‌ی وام پرسیدم.', [{ text: 'ماهِ پیش هم یه بار رفتم بانک و درباره‌ی وام پرسیدم', when: 'ماهِ پیش' }]);
+      chk(r.filter(x => /^📜 کارِ گذشته — ماهِ پیش: «ماهِ پیش هم یه بار رفتم بانک/.test(x)).length === 1, 'A31-5 s01 p53 label: «کارِ گذشته — ماهِ پیش» from the verified report :: ' + J(r));
+      r = await past('ماهِ پیش رفتم بانک.', [{ text: 'ماهِ پیش رفتم بانک', when: 'هفتهٔ پیش' }]);
+      chk(!r.some(x => /کارِ گذشته/.test(x)), 'verify: a time word not in her sentence ⇒ nothing :: ' + J(r));
+      r = await past('ماهِ پیش رفتم بانک.', null);
+      chk(!r.some(x => /کارِ گذشته/.test(x)), 'look-alike: no model report ⇒ no label from the page pattern (D11b stays quarantined) :: ' + J(r));
+      r = await E(() => __dm(__D(-10)));
+      const dp = r; r = await past(dp + ' رفتم بانک و قبضِ آب رو دادم.', [{ text: dp + ' رفتم بانک و قبضِ آب رو دادم', when: dp }]);
+      chk(r.filter(x => /^📜 کارِ گذشته/.test(x)).length === 1, 'dated past act: one line (model report and the page reader do not both write) :: ' + J(r));
     } catch (e) { errors.push('synth — exception: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
     if (ctx) await ctx.close().catch(() => { }); ran.push('synth'); }
 

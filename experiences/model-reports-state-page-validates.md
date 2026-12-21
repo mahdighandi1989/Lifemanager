@@ -18,6 +18,7 @@ updated_at: "2026-11-18T06:00:00Z"
 updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
+updated_at: "2026-12-21T12:00:00Z"
 merged_from: []
 ---
 
@@ -618,3 +619,16 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Only verifiers you can trust may ask; an untrusted verifier (overloaded ids) records a miss and lets the verified quote bind.
 4. Count the extra questions the change adds (replay + fresh sample) — too many is a failure, not safety.
 5. Quarantine by flag with two-sided tests (flag on ⇒ old behaviour passes; off ⇒ the old assertion must fail) instead of deleting.
+
+## Update 2026-12-21 — a quarantined pattern store is replaced by a new verified report field, not re-enabled (Pólya R32 «dates32»)
+- **Challenge.** Quarantining the page's forecast readers (they booked 🎯 from her wording) reopened eleven ids: two percents in one sentence became one 🎯, «الان ۸۰٪» got a due date of today, data clauses stayed inside the 🎯 text. Re-enabling the readers was forbidden; widening them again was the old treadmill.
+- **What worked.** Give the model a field for exactly the fact the page was guessing (`coach_state.fcast [{text, p}]`: the outcome verbatim, its own percent, one item per outcome) and let the page verify only checkable facts — the text is a substring of her message, it is no question, and the percent is a number she wrote next to «درصد». A failed check drops that item; nothing is guessed. When the verified report exists, the page's own pattern reader does not read that message at all (one source per message, no duplicate 🎯). Settling used an action that already existed (`fcast_verdict {id, res, quote}`) but the model was never shown the ids of OPEN items — listing them in the prompt was the whole fix.
+- **What bit us.** (1) A word-overlap test that decides "this sentence names the same act" counted a copula fragment («شنبه‌ست»/«پنجشنبه‌ست» ⇒ «ست») as a shared word and booked a deadline without asking; strip date words AND frame/copula fragments before counting overlap. (2) A page link by word overlap («نوبتِ دکتر» ~ «زنگ به دکتر») must yield when the model reported the message as a NEW plan (no `same`). (3) One day must never answer several open rows at once — when more than one row would take it, ask (the normal new-item ask), don't pick. (4) A quarantine that keeps the ask but not the move (whenPend set, booking unchanged) left a state another reader mistook for "an edited plan" and asked a stray move question two turns later — check every reader of the intermediate state the quarantine leaves behind.
+- **Proof limits.** Replays reuse recorded model replies, so a new report field is never exercised there; prove it with synthetic replies on the runners' own sentences (red on the base build, green after) and leave the verdict to the next live tour.
+
+### How to Apply Elsewhere
+1. When a pattern store is quarantined, add the missing report field to the model contract instead of re-widening the pattern; verify only facts (quote ⊂ message, number present, id exists).
+2. When the verified report exists for a message, switch the page's own reader off for that message — two sources make duplicates.
+3. Never let one user phrase resolve several open questions; if it fits more than one, ask.
+4. After any quarantine, list every reader of the half-state it leaves (pending fields, flags) and test each for stray questions.
+

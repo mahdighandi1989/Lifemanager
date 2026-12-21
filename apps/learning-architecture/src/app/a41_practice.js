@@ -3978,7 +3978,17 @@
   function notThis30(c, t, PA) { if (!PA.length) return false; var cd = candDay30(c); if (!cd) return false;
     var hits = sentsOf25(String(t || "")).filter(function (st) { return did28(st, c.what); }); if (!hits.length) return false;
     return hits.every(function (st) { var p = PA.filter(function (z) { return z.c === String(st).trim(); })[0]; return p && p.day < cd; }); }
-  function pastLog30(s0, t, at, m) { var PA = pastActs30(t, today()); PA.forEach(function (z, i) { if (z.lab && !Q31.D11b) return;   /* Q31.D11b (قرنطینه): کارِ گذشتهٔ نسبی (relPast31) در پرونده ثبت نمی‌شود */
+  /* دورِ ۳۲ (dates32، §10.2 — D11b ِ ممیزی؛ شناسه‌های بازشده با قرنطینهٔ D11b: A31-5 برچسب، A31-16، C31-27، D31-35): «کارِ گذشته» را مدل گزارش می‌کند — coach_state.past
+     [{text, when}] — و صفحه فقط می‌سنجد: text عیناً جمله/بندی از همین پیامش (دست‌کم دو واژه، پرسش نیست) و when عیناً واژهٔ زمانش در همان text («ماهِ پیش»، «دیروز»، «۲۰ آبان»).
+     پذیرفته ⇒ همان سطرِ 📜 «کارِ گذشته — ⟨when⟩» و سطرِ صفحه (حرفِ خودش، چیزی پرسیده یا بسته نمی‌شود)؛ ناسازگار ⇒ هیچ. خوانندهٔ الگوییِ pastLog30 همان جمله را دوباره نمی‌نویسد. */
+  PR.pastAct32 = function (s0, L, ut, at, m) { if (!s0 || !Array.isArray(L)) return 0; var u = String(ut || ""), n = 0, C = s0.coach = s0.coach || {};
+    L.slice(0, 4).forEach(function (f, i) { if (!f || typeof f !== "object") return; var tx = String(f.text || "").replace(/^[\s«"]+|[\s»".!،,؛]+$/g, ""), wh = String(f.when || "").replace(/^[\s«"]+|[\s»".!،,؛]+$/g, "");
+      if (!tx || !wh || norm(u).indexOf(norm(tx)) < 0 || norm(tx).indexOf(norm(wh)) < 0 || norm(wh).length < 3 || toks(tx).length < 2 || /[؟?]/.test(tx)) return;
+      try { if (A.EVLOG && A.EVLOG.add) A.EVLOG.add({ sess: s0.id, id: "past32_" + String(at).replace(/\D/g, "") + "_" + i, k: "pastact", at: at, title: "کارِ گذشته — " + clip(wh, 40), lines: ["«" + clip(tx, 200) + "»"], out: "به گفتهٔ خودت؛ برنامه‌ای از آن ساخته یا پرسیده نشد", src: m ? { sess: s0.id, mid: AS.msgId ? AS.msgId(m) : "", text: m.text, at: at, title: s0.title || "" } : null, by: "her" }); } catch (e) { console.warn(e); }
+      sysLine25(s0, "📜 کارِ گذشته — " + clip(wh, 40) + ": «" + clip(tx, 80) + "» در پرونده آمد؛ چیزی پرسیده نمی‌شود.");
+      C.past32 = C.past32 && C.past32.at === at ? C.past32 : { at: at, t: [] }; C.past32.t.push(norm(tx)); n++; });
+    return n; };
+  function pastLog30(s0, t, at, m) { var PA = pastActs30(t, today()); PA.forEach(function (z, i) { if (z.lab && !Q31.D11b) return; var P32 = (s0.coach || {}).past32; if (P32 && P32.at === at && P32.t.some(function (x) { var c = norm(z.c); return c.indexOf(x) >= 0 || x.indexOf(c) >= 0; })) return;   /* دورِ ۳۲: همان جمله را مدل گزارش کرد و نوشته شد */   /* Q31.D11b (قرنطینه): کارِ گذشتهٔ نسبی (relPast31) در پرونده ثبت نمی‌شود */
       try { if (A.EVLOG && A.EVLOG.add) A.EVLOG.add({ sess: s0.id, id: "past30_" + String(at).replace(/\D/g, "") + "_" + i, k: "pastact", at: at, title: "کارِ گذشته — " + (z.lab || fdate(z.day)), lines: ["«" + clip(z.c, 200) + "»"], out: "به گفتهٔ خودت؛ برنامه‌ای از آن ساخته یا پرسیده نشد", src: m ? { sess: s0.id, mid: AS.msgId ? AS.msgId(m) : "", text: m.text, at: at, title: s0.title || "" } : null, by: "her" }); } catch (e) { console.warn(e); }
       sysLine25(s0, "📜 کارِ گذشته — " + (z.lab || fdate(z.day)) + ": «" + clip(z.c, 80) + "» در پرونده آمد؛ چیزی پرسیده نمی‌شود."); });
     return PA; }
