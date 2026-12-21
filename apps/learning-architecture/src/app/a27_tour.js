@@ -1541,7 +1541,9 @@
     var qs = qsFollow && swPh ? [] : (o.qs || []).filter(Boolean); if (!qs.length) qs = phaseQs(ph, cls, o.pid);
     /* دورِ ۶ (G1، s01 روزِ ۲۰): «گفته‌شده» ِ الگو (statedParts) فقط مرحله را جلو می‌برد؛ هرگز پرسشی را «[پاسخ گرفته]» نمی‌کند — فقط دفترِ سنجیده/صفحه */
     /* دورِ ۳۱ (stage، C209 — D31-17 dp1 p6–p8، B24·D15 bp1 p11 «… درسته؟ با ضرب پرانتز هم چک کردم»): «نتیجه را وارسی کن» پس از وارسیِ خودِ او (همین پیام یا پیش‌تر) پاسخ گرفته است */
-    var chk31 = null, chkDone31 = function () { if (chk31 === null) { chk31 = false; try { var ST31 = A.STORY || {}; chk31 = !!((ST31.chkText209 && ST31.chkText209(mt)) || (ST31.checked209 && ST31.checked209(o.pid ? { pid: o.pid } : { sess: s && s.id }))); } catch (e) { chk31 = false; } } return chk31; };
+    /* دورِ ۳۲ (ask32، C32-2 C aC2 p1 «ثابت کردم … با یه شکل»): شاخهٔ عبارتیِ CHECK209 همان قرنطینهٔ T13 است (RULINGS_S10_2: ادعای نمایشی از الگو نه) — بی آن، پرسشِ «نتیجه را
+       وارسی کن» پیش از هر وارسی «[در گفت‌وگو پاسخ گرفته]» می‌شد؛ پاسخ‌گرفتن از دفترِ مدل (ansLog/ledgerAns) یا وارسیِ رکوردیِ checked209 می‌آید */
+    var chk31 = null, chkDone31 = function () { if (chk31 === null) { chk31 = false; try { var ST31 = A.STORY || {}; chk31 = !!((Q31.T13 && ST31.chkText209 && ST31.chkText209(mt)) || (ST31.checked209 && ST31.checked209(o.pid ? { pid: o.pid } : { sess: s && s.id }))); } catch (e) { chk31 = false; } } return chk31; };
     var asked = s ? askedInChat(s) : [], ans = qs.filter(function (q) { return answeredQ(s, q, asked) || (!o.live && storyAns24(s, q, mt)) || (A.STORY && A.STORY.chkQ209 && A.STORY.chkQ209(q) && chkDone31()); }), open = qs.filter(function (q) { return ans.indexOf(q) < 0; });
     /* D2: پیشنهاد به ترتیبِ کلی ⇐ خاص بر پایهٔ پلهٔ کاربر در همین مرحله (چند پرسشِ آن پاسخ گرفته) — نخستین پرسشِ پاسخ‌نگرفته؛ نه با شمارِ پیام.
        E3 (دورِ ۴، s08): در طرح، رو به جلو گیر کرده ⇒ «از خواسته به عقب» نخست (اگر هنوز پاسخ نگرفته) */
@@ -4437,6 +4439,12 @@
       /* دورِ ۳۲ (ask32، R32-D-11 D s31 p5 «… پس جوابم غلط بود!»): گزارشِ خودِ مدل همان را می‌گوید — retract با what/key «ans» (جوابِ خودش) و تکهٔ وارسی‌شدهٔ همان نتیجه ⇒
          ردِ نتیجهٔ خودش به گزارشِ مدل ثبت می‌شود (model32)، بی پرسشِ «رد کردی؟» — همان کارِ «بله» (نوشته‌اش بازنویسی نمی‌شود، C74/C142). بی آن گزارش (what دیگر) ⇒ همان پرسش. */
       if (rejSrc31) { var qr31 = "نتیجهٔ «" + clip(frag, 40) + "» را خودت رد کردی؟"; return { err: "صفحه پیش از ثبت از خودش پرسید: «" + qr31 + "»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(frag, 60), fix: clip(fix, 60), frag: clip(frag, 160), rej: { src: msgId19b(src), q: qr31, model32: what === "ans" || String(key || "") === "ans" } } }; }
+      /* دورِ ۳۲ (ask32، C31-22 C aC3 p51 «❓ اصلاحِ «۷» به «میزِ دوم ۸ تیکه»؟»): پرسشِ بسته باید خوش‌ساخت باشد — مقدارِ پیشینِ تنها‌عدد با «درستِ» عبارت‌دار جفت نمی‌شود؛ وقتی
+         «درست» دقیقاً یک عدد دارد، پرسش عدد را با عدد می‌پرسد و هر دو جمله را برای جا نشان می‌دهد («۷» در «هر میز ۷ تیکه کیک» ⇒ «۸» از «میزِ دوم ۸ تیکه»)، و «بله» همان را اعمال
+         می‌کند (fixN) — نه جایگزینیِ عدد با کلِ عبارت. */
+      var nO32 = String(oQ31).trim(), nF32 = String(fix).match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || [], fixN32 = /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(nO32) && nF32.length === 1 && String(fix).trim() !== nF32[0] ? nF32[0] : "";
+      if (fixN32 && !wd31) { var qn32 = "اصلاحِ «" + nO32 + "» (در «" + clip(frag, 40) + "») به «" + fixN32 + "» (از «" + clip(fix, 40) + "»)";
+        return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + qn32 + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(nO32, 60), fix: fixN32, fixN: fixN32, ctxO: clip(frag, 60), ctxF: clip(fix, 60), frag: clip(frag, 160), wd: false } }; }
       return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + (wd31 ? "«" + clip(oQ31, 40) + "» را پس می‌گیری" : "اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»") + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160), wd: wd31 } }; }
     return { src: src, srcId: msgId19b(src), n: n, frag: frag, what: what, key: key, keyMiss31: keyMiss31, fix: fix, old: txtOf(x.old).trim(), cur: um, curId: msgId19b(um), edit: edit, rests: A.liveRestsOf ? A.liveRestsOf(x.rests) : null, srcSess: xsS ? xsS.id : "" };
   }
@@ -4928,7 +4936,7 @@
     var nw24 = function (A0, B0, key) { B0.forEach(function (y) { if (!A0.some(function (z) { return key(z) === key(y); })) A0.push(y); }); return A0; };
     (Array.isArray(xs) ? (opt && opt.edit ? xs : xs.slice(0, 3)) : [xs]).forEach(function (x) { var R = retractCheck(s, x, um, { her31: !!(opt && opt.her31), act: (opt && opt.act) || null });
       /* پایلوتِ F8: گزارشی که نقل‌هایش وارسی شد ولی نشانه‌ای جور نبود ⇒ یک پرسشِ بسته (ذخیرهٔ «پرسیده شد»، نه اصلاح) */
-      if (R.err && R.ask31 === "confirm") { Q31L.push({ x: JSON.parse(JSON.stringify(x)), q: R.q31, hints: R.hints || [] }); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, ask31: "confirm", err: R.err, hints: R.hints || [], x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
+      if (R.err && R.ask31 === "confirm") { var xq32 = JSON.parse(JSON.stringify(x)); if (R.q31 && R.q31.fixN) xq32.fix = R.q31.fixN; Q31L.push({ x: xq32, q: R.q31, hints: R.hints || [] }); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, ask31: "confirm", err: R.err, hints: R.hints || [], x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
       if (R.err) { errs.push(R.err); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, err: R.err, ask31: R.ask31 || (R.ask28 ? "which" : undefined), x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
       var o = retractApply(s, R); Rs.push(R); res = res || { ch: [], pend: [], R: R, out: { changed: [], ask: [], note: "" } };
       res.ch = nw24(res.ch, o.ch, function (t) { return String(t); }); res.pend = nw24(res.pend, o.pend, function (t) { return String(t); });
@@ -4937,7 +4945,7 @@
       RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: R.srcId, n: R.n, ok: true, what: R.what, rkey: R.key || "", keyMiss31: R.keyMiss31 || undefined, her31: opt && opt.her31 ? true : undefined, frag: clip(R.frag, 160), fix: clip(R.fix, 160), changes: o.ch, pending: o.pend, edit: !!R.edit }); });
     if (RL.length > 60) C.retracts = RL.slice(-60);
     /* پایلوتِ F8: پرسشِ بستهٔ صفحه — یک پرسش برای همهٔ گزارش‌های پرسیدنیِ همین پیام؛ جوابش را داور (A.ARB، گونهٔ corr) به همین می‌بندد */
-    var ask31 = null; if (Q31L.length) { var qT31 = Q31L.length === 1 && Q31L[0].q.rej ? Q31L[0].q.rej.q : Q31L.length === 1 && Q31L[0].q.wd ? "«" + Q31L[0].q.old + "» را پس می‌گیری؟" : "اصلاحِ " + Q31L.map(function (y) { return "«" + y.q.old + "» به «" + y.q.fix + "»"; }).join(" و ") + "؟";
+    var ask31 = null; if (Q31L.length) { var qT31 = Q31L.length === 1 && Q31L[0].q.rej ? Q31L[0].q.rej.q : Q31L.length === 1 && Q31L[0].q.wd ? "«" + Q31L[0].q.old + "» را پس می‌گیری؟" : "اصلاحِ " + Q31L.map(function (y) { return y.q.fixN ? "«" + y.q.old + "» (در «" + y.q.ctxO + "») به «" + y.q.fix + "» (از «" + y.q.ctxF + "»)" : "«" + y.q.old + "» به «" + y.q.fix + "»"; }).join(" و ") + "؟";
       C.corrAsk31 = { at: nowIso(), cur: mid, k: mkey(um.text), q: qT31, items: Q31L, state: "open" };
       ask31 = { q: qT31, line: "❓ " + qT31 + " (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" };
       if (!(opt && opt.edit) && Q31L.every(function (y) { return y.q && y.q.rej && y.q.rej.model32; })) { var r32 = rejStore32(s, C.corrAsk31, String(um.text || ""), mid, "model"); ask31 = { q: qT31, line: r32, done32: true }; } }
