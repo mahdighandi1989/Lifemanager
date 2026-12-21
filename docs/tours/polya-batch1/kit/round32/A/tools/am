@@ -1,0 +1,43 @@
+#!/bin/bash
+# am SID [count] : auto-answer pending prompts by matching the TURN text to round-31's prompt with the same TURN and reusing that reply (after id remap); stops when no match / kit end
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round32A; S=$1; C=${2:-5}
+for k in $(seq 1 $C); do
+ P=$(ls $R/$S/ai | grep -c '^p'); { [ $P = 0 ] || [ -f $R/$S/ai/r$P.txt ]; } && { timeout 110 python3 $R/tools/drv.py $S > $R/$S/_am.out 2>&1; grep -q "KIT EXIT\|SRC END\|UNTIL" $R/$S/_am.out && { grep -E "KIT|SRC END|UNTIL" $R/$S/_am.out; break; }; P=$(ls $R/$S/ai | grep -c '^p'); [ -f $R/$S/ai/r$P.txt ] && continue; }
+ python3 - $S $P <<'PY' || break
+import json,sys,re,os
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; s,n=sys.argv[1],int(sys.argv[2])
+def turn(u):
+    i=u.find('# نوبتِ تازه'); return u[i:].strip()
+pu=json.load(open(f'{R}/round32A/{s}/ai/p{n}.json'))
+cur=turn(pu['user'])
+D=f'{R}/round31A/{s}/ai'
+best=None
+for f in sorted(os.listdir(D),key=lambda x:int(re.sub(r'\D','',x) or 0)):
+    m=re.match(r'p(\d+)\.json$',f)
+    if not m: continue
+    k=int(m.group(1))
+    try: u=json.load(open(f'{D}/{f}'))
+    except: continue
+    if u.get('task')!=pu.get('task'): continue
+    if turn(u['user'])==cur and os.path.exists(f'{D}/r{k}.txt') and (best is None or abs(k-n)<abs(best-n)): best=k
+if best is None:
+    print('NOMATCH p%d [%s]: %s'%(n,pu.get('task'),cur[:400])); sys.exit(1)
+t=open(f'{D}/r{best}.txt').read()
+for pat in [r'prc_[a-z0-9]+', r'pb_l_[a-z0-9]+']:
+    new=sorted(set(re.findall(pat,pu['user']))); old=sorted(set(re.findall(pat,t)))
+    if old and new and len(new)==1: t=re.sub(pat,new[0],t)
+open(f'{R}/round32A/{s}/ai/r{n}.txt','w').write(t)
+try: d=json.loads(t); rp=d.get('reply','(advisor)')
+except: rp='(raw)'
+print('p%d <= r31 r%d | %s'%(n,best,cur[13:200].replace('\n',' ')))
+print('   AI:',rp[:160])
+PY
+done
+python3 - $S <<'PY'
+import json,sys,os,re
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round32A'; s=sys.argv[1]
+fs=sorted([f for f in os.listdir(f'{R}/{s}/out') if re.match(r's\d+\.json$',f)],key=lambda f:int(f[1:-5]))
+o=json.load(open(f'{R}/{s}/out/'+fs[-1])); m=(o.get('state') or {}).get('msgs') or []
+for x in m[-4:]:
+  if x.startswith('sys'): print('  >',x[:500])
+PY

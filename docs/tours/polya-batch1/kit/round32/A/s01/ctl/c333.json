@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify((p=>[p.when,p.whenPend,p.whenHist&&p.whenHist.map(h=>h.was)])(APP.ASSIST.cur().plans.find(p=>p.id==\"pl14\")))"}

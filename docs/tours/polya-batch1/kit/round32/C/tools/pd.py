@@ -8,6 +8,9 @@ def reg(x):
     x=re.sub(r'«✅ حل شد — بازنگری» که در بخشِ «۳\) اجرا» است و هنوز در صفحه‌اش نیست[^»]*»[^»]*»[^)]*\)?[^،.]*','«✅ حل شد»',x)
     for a,b in (('برگردید','برگرد'),('جای شما','جای تو'),('دادید','دادی'),('برایتان','برایت'),('خودتان','خودت'),('کنید','کن'),('شما','تو'),('تان','ت')): x=x.replace(a,b)
     x=re.sub(r'«?✅ ح.*','✅',x); x=x.replace('(بعد در صفحه ','(بعد: ')
+    if __import__('os').environ.get('LOOPNORM'):
+        x=re.sub(r' · ⏸ منتظرِ برگهٔ #[۰-۹]+','',x); x=re.sub(r' \(گامِ [۰-۹]+ منتظرِ برگه است و سرِ جایش می‌ماند\)','',x); x=x.replace('[answered','[open')
+        if 'گام‌های منتظرِ برگه (کمبودِ سامانه)' in x: x=''
     return x
 def norm(x): return reg(re.sub(r'pb_l_[a-z0-9]+|achat_[a-z0-9]+|\d{4}-\d\d-\d\dT[\d:.]+Z|lv_[a-z0-9]+|sh\d+|[a-z]+_[a-z0-9]{8,}|\d\d:\d\d(:\d\d)?|\d+ (دقیقه|ثانیه)','X',x))
 def blocks(u):
@@ -15,7 +18,7 @@ def blocks(u):
     for pt in re.split(r'(?m)^(?=# )',u):
         h=pt.split('\n',1)[0]
         if not h.startswith('# '): continue
-        k=norm(h)[:40]; d[k]=[norm(l) for l in pt.split('\n') if l.strip()]
+        k=norm(h)[:40]; d[k]=[y for y in (norm(l) for l in pt.split('\n') if l.strip()) if y.strip() and y.strip()!='-']
         if k.startswith('# صفحهٔ فعلی'): d[k]=[re.sub(r'(k\d+=«.{0,14})[^،]*','\\1',l) for l in d[k] if not l.startswith('[سامانه: بقیهٔ فهرست')]; d[k]=[l[:60] if l.startswith('- k') else l for l in d[k]]
     return d
 try: a=json.load(open(f'{T}/round31C/{s}/ai/p{m}.json'))
