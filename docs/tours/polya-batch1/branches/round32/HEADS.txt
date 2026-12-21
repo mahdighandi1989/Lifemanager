@@ -1,3 +1,3 @@
-worktree-agent-a789ad519656167d0 d38d1b01 bundled
-worktree-agent-a9e58f0202ccb000a 59cd10c4 bundled
-worktree-agent-aa3d38155aeb6edf3 8cc92850 bundled
+worktree-agent-a789ad519656167d0 1987f548 bundled
+worktree-agent-a9e58f0202ccb000a 429830e6 bundled
+worktree-agent-aa3d38155aeb6edf3 b1f32a7e bundled

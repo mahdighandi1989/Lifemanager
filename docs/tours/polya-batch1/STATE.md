@@ -530,3 +530,50 @@
 - 2026-12-21 06:58 UTC · **Step 5 launched:** fixers corr32, ask32, dates32 (Opus, own worktrees from 9afe1d36, brief runners/FIX32.md; reports reports/fix32/<name>.md with ▶ RESUME). Round-32 runner tokens measured: A 0.90M · B 0.65M · C 0.86M · D 0.65M = 3.06M (above the 2.2M of round 31's tour). If interrupted: the fixers' worktree branches are bundled by kit/save_branches.sh at the stop; resume each from its ▶ RESUME.
 
 - **2026-12-21 10:40 — Step 5 mid-run checkpoint.** The three fixer branches are bundled in `branches/round32/` (HEADS.txt: corr32 d38d1b01, ask32 59cd10c4, dates32 8cc92850). Each branch carries its RESUME card in `reports/fix32/<name>.md`. All three are in the final proof step: the whole-tour replay against the pilot dump. **If resumed after a stop:** unbundle each branch from `branches/round32/` and read its RESUME. The scratchpad replay dumps will be gone, so re-run them: the base dump from 9afe1d36 and the new dump from the branch head. This is machine time only. No decision or fix is redone. Then go on with Step 5: verify, merge into the work branch, run the replay filter, then the round-33 live tour.
+
+- **2026-12-21 — OWNER STOP («متوقف شو») during Step 5. Resume from here; nothing is redone except machine replays.**
+  - All three fixers stopped cleanly. Each committed everything on its own branch: no uncommitted files, no gmail address, no conflict markers, no symlinks. All three branches are bundled in `branches/round32/`, and HEADS.txt names them.
+    - **corr32** `worktree-agent-a789ad519656167d0` @ 1987f548. The last code commit is 6f52ce5e.
+    - **ask32** `worktree-agent-a9e58f0202ccb000a` @ 429830e6.
+    - **dates32** `worktree-agent-aa3d38155aeb6edf3` @ b1f32a7e.
+  - Each branch's report `reports/fix32/<name>.md` has a «▶ RESUME» card with the exact commands. Read it inside the unbundled branch.
+  - Tokens measured: corr32 0.49M · ask32 0.50M · dates32 0.45M = **1.44M** (round-31 fixers ≈7.2M).
+  - **corr32**
+    - FIXED: S1 A32-5, S1 B32·D14, B26·D31, B32·D22, R32-D-14, A32-18, C32-12, A32-3 noise, R32-D-7, C32-8, C32-11. R32-D-6 has the code fix but no test.
+    - NOT FIXED (staleness engine): C32-5/7/17, A32-8, R32-D-4.
+    - NOT FIXED (second correction does not reach rewritten records): A32-2.
+    - Not worked: units/scale, A32-16, R32-D-2, C31-23, P01/P06.
+    - New flags: C32_SIGN, C32_THIRD.
+    - Open: the B32·D18 ruling (pinned goal = model summary; see report).
+    - Not yet re-run: the gate list, bind_oracle included.
+  - **ask32**
+    - FIXED: B32·D11, A32-10, R32-D-11/12, B32·D23/D25, R32-D-13 (one ask in her word), C32-3, C31-22, B32·D4.
+    - C32-2 was reverted, because the audit keeps «ثابت کردم» as a check (T12). Ruling owed.
+    - New flags: ASK32_HYPO, ASK32_REJ.
+    - The commits 032d7237 and 59cd10c4 are not yet re-tested.
+    - Docs owed: WL/PR/§12/AUDIT.
+    - Possible conflict with dates32 in a41 `dateAnswer`.
+  - **dates32**
+    - FIXED by replay: C32-13, C32-18, C32-19, A32-17, D31-16/R32-D-1.
+    - FIXED in synthetic proof only, verdict in the live tour:
+      - forecast booking through the new verified field `coach_state.fcast`;
+      - settling through `fcast_verdict` with the open ids in the prompt;
+      - the D11b label through `coach_state.past`.
+    - NOT FIXED: D7 and D9 (remedies written in the report); D6 is left to the model's `plan_done`.
+    - Watch: `doneFromHer28` closes an unbooked row without a model report.
+    - Docs done (WL194/PR191/§12 129).
+  - **Docs numbering clash on merge:** corr32 and dates32 both took WL194/PR191/§12 129. Renumber on merge (dates32 → 195/192/130, ask32 → 196/193/131).
+  - **Lost scratch, to re-run on resume (~11 min each when alone; run one at a time):**
+    - the whole-tour dump per branch;
+    - the diff against the base dump;
+    - the closed-question count.
+    - The base dump `f8/DUMP_MERGED` is lost too. Re-dump it from 9afe1d36 first (`tour1_r31_fullreplay.js dump`).
+  - **NEXT STEP on resume:**
+    1. `git fetch` the bundles into local branches (`git fetch <bundle> <branch>:<branch>`).
+    2. `build.py`, then the base dump from 9afe1d36.
+    3. For each fixer in the order corr32 → dates32 → ask32: finish the RESUME items (dump, diff, count, the missing gate tests, ask32 docs).
+    4. Merge into the work branch, renumbering the docs; rebuild; run the docs gate, bind_oracle, r17 and f8_pilot.
+    5. Run the whole-tour replay filter on the merged tree.
+    6. Round-33 checkpoint full live tour (RUNNER33 modelled on RUNNER32).
+    7. Run the gate; then main only if there is no regression.
+    8. Owed rulings: B32·D18, C32-2, plus the round-31 list above.
