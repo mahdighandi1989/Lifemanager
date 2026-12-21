@@ -1,0 +1,30 @@
+#!/bin/bash
+# ar SID N 'reply' : answer with my reply text + the round-31 actions (reviewed via tools/o first), then continue (as aa)
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round32A; S=$1; N=$2
+python3 - "$S" "$N" "$3" > $R/$S/ai/r$N.txt <<'P'
+import json,sys
+s,n,rep=sys.argv[1:4]
+d=json.load(open(f'/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round31A/{s}/ai/r{n}.txt'))
+d["reply"]=rep
+import re as _re
+P=sorted(set(_re.findall(r"prc_[a-z0-9]+",json.load(open(f"/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round32A/{s}/ai/p{n}.json"))["user"])))
+if P:
+  t=json.dumps(d,ensure_ascii=False); t=_re.sub(r"prc_[a-z0-9]+",P[0],t); d=json.loads(t)
+print(json.dumps(d,ensure_ascii=False))
+P
+cp $R/$S/ai/r$N.txt $R/$S/_q.json
+: > $R/$S/_aa.out
+for i in 1 2 3 4 5 6; do
+  P=$(ls $R/$S/ai | grep -c '^p'); [ -f $R/$S/ai/r$P.txt ] || break
+  timeout 110 python3 $R/tools/drv.py $S >> $R/$S/_aa.out 2>&1; grep -q "KIT EXIT\|SRC END\|UNTIL reached" $R/$S/_aa.out && break
+done
+python3 - $S <<'P'
+import json,sys,os,re
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round32A'; s=sys.argv[1]
+fs=sorted([f for f in os.listdir(f'{R}/{s}/out') if re.match(r's\d+\.json$',f)],key=lambda f:int(f[1:-5]))
+o=json.load(open(f'{R}/{s}/out/'+fs[-1])); m=(o.get('state') or {}).get('msgs') or []
+k=max([i for i,x in enumerate(m) if x.startswith('ai:')] or [0])
+for x in m[k:]: print('  >',x[:600])
+P
+grep -E "KIT|ERROR|TIMEOUT" $R/$S/_aa.out | cut -c1-300
+P=$(ls $R/$S/ai | grep -c '^p'); if [ ! -f $R/$S/ai/r$P.txt ]; then W=${W:-420} python3 $R/tools/vv.py $S | grep -E "^===|^TQ|^TURN|^#|^   ·|^  changed|^  ask|^  note|PRIOR" | cut -c1-${W:-420}; $R/tools/o $S $P; fi

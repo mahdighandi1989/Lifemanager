@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify((APP.PR&&APP.PR.all?APP.PR.all():[]).map(c=>({st:c.state||c.status,due:c.due||c.next,ses:(c.sessions||c.log||[]).map(s=>[s.d||s.date||s.at,s.ok]).slice(-8)})))"}

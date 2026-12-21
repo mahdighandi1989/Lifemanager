@@ -1,0 +1,1 @@
+{"eval":"(()=>{try{return APP.MIND.phasesText()}catch(e){return \"ERR \"+e}})()+\" ## \"+(()=>{APP.go(\"mind\");document.querySelectorAll(\"details\").forEach(d=>d.open=true);const t=document.getElementById(\"main\").innerText;return (t.match(/.{0,60}بر پایهٔ.{0,80}/g)||[]).slice(0,4).join(\" | \")})()"}

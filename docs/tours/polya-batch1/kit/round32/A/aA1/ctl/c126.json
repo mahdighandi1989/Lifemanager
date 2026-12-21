@@ -1,0 +1,1 @@
+{"eval":"(()=>{const id=APP.ASSIST.cur().id;APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;return t.slice(Math.max(0,t.indexOf(\"📜\")))})()"}
