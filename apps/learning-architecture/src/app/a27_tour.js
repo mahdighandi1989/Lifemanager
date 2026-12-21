@@ -2242,7 +2242,9 @@
     var ownT22 = ownText(t), prog22 = now && !stuckNow && !NEGOUT22.test(ownT22) && ((asks && !FILLQ22.test(ownT22.trim())) || attemptIn(t, teach) || PROG22.test(ownT22));
     fresh = fresh || prog22;
     return { analogy: now && CARRY_RE.test(faDigits(t).replace(/‌/g, " ")), result: resNow || !!(rep && rep.result && !stuckNow && !asks && !guess), assume: na31 === "assume" || !!(rep && rep.assume) || undefined,
-      stuck: !related && (stuckNow || !!(rep && rep.stuck && !fresh)), fail: (now && unsolvedNow(t, "")) || !!(rep && rep.fail && !fresh), guess: guess, related: related,
+      /* دورِ ۳۲ (ask32، B32·D4 B aB3 p11 «ببخشید، یه اشتباه کردم: حقوقم ماهی ۱۸ نیست، ۱۹ میلیونه»): «اشتباه کردم» ِ پیامِ اصلاح شکستِ گام نیست (همان «خود-اصلاح، نه شکست» ِ
+         retractPost20) — الگوی شکست در پیامِ اصلاح وتو می‌شود (R1: فقط باریک‌کردنِ راهِ الگو)؛ پرسشِ «این گام جواب نداد» برای او برگزیده نمی‌شود */
+      stuck: !related && (stuckNow || !!(rep && rep.stuck && !fresh)), fail: (now && unsolvedNow(t, "") && !corrAsk20(t)) || !!(rep && rep.fail && !fresh), guess: guess, related: related,
       abandon: now && abandonNow(t), text: now ? ownText(t) : "" };   // دورِ ۷ (H1): a38 «turn-abandon» و الگوهای متنیِ خودش از حرفِ خودِ کاربر
   }
   function turnOf(s, pid, mt, auto) { var st = ""; try { var r0 = A.liveRec(pid); st = (r0 && r0.p && r0.p.statement) || ""; } catch (e) { }
