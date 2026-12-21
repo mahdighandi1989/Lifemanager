@@ -614,3 +614,11 @@ Context (audit «F8 — corrections», rows F8-1…F8-8; roadmap §10.2): the mo
 | `Q31.F8_5` | `retractCheck` `rooKon20(own, fix)` olds | «X رو Y کن» no longer derives an old value; only the model `old` is verified — absent from her message ⇒ «کدام عدد را اصلاح می‌کنی؟» (nothing stored) | — |
 | `Q31.F8_8` | `A.liveRetractCheck` `selfCorr` / `contrastOld` | no refusal; the session-level path follows a27's decision for the same message (accepted, or her «بله» via `_her31`), else it asks | — |
 Added verifiers (records, not meaning): the model `key` must bind to an existing record (`guess:`/`plan:`/`deadline:`/`step:` ids; else «کدام؟»), and old/fix unit families must match (else the closed question). Status: code kept, flags false. Delete only with the owner's approval.
+
+### Corrections, round 32 (fixer «corr32») — opt-back flags `APP.Q31.C32_*` (apps/learning-architecture/src/app/a27_tour.js) — 2026-12-21
+Context (round-32 F8 checkpoint; roadmap §10.2): two closed-question behaviours of the F8 pilot asked when the meaning was already verified by records. The new behaviour is the default; each flag (runtime-read, presettable via `window.__llaQ31`) brings the pilot behaviour back unchanged. Nothing deleted.
+| Flag | Function | What is off by default (what stays) | Reopens if set |
+|---|---|---|---|
+| `Q31.C32_SIGN` | `retractCheck` «sign» hint (`!CORR20.test(own)`) | a model `retract` whose `old` and `fix` are both found in her own current sentence (quote or number values) no longer becomes the closed «اصلاحِ ⟨old⟩ به ⟨fix⟩؟» (without `old`, or with only the new value, the question stays) | A32-3, R32-D-7 (noise asks) |
+| `Q31.C32_THIRD` | `AS.corrAnswer31` third-value close; `wd31` word-number fix | a reply carrying a value that is neither of the question's two values is not stored as «نه» (closes `third`, nothing stored, her words echoed); a fix written in words is named in the question | C32-8, R32-D-6, C32-11 |
+Status: code kept, flags false. Delete only with the owner's approval.

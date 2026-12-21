@@ -18,6 +18,7 @@ updated_at: "2026-11-18T06:00:00Z"
 updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
+updated_at: "2026-12-21T12:00:00Z"
 merged_from: []
 ---
 
@@ -618,3 +619,15 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Only verifiers you can trust may ask; an untrusted verifier (overloaded ids) records a miss and lets the verified quote bind.
 4. Count the extra questions the change adds (replay + fresh sample) — too many is a failure, not safety.
 5. Quarantine by flag with two-sided tests (flag on ⇒ old behaviour passes; off ⇒ the old assertion must fail) instead of deleting.
+
+## Update 2026-12-21 — after the model decides, the page's records must finish the job: take-backs, chains and closed questions (Pólya R32 «corr32»)
+- **Challenge.** Once the correction report was trusted, the round-32 tour showed what the records did with it: a take-back of a checked answer rewrote her *correct* line («۹+۴=۱۳» ⇒ «۹+۴=۱۴» ✗) or left «solved — verified» on the withdrawn answer; a second correction of a compound amount produced a value nobody said («۱۸ میلیون و ۵۰۰» ⇒ «۱۹ میلیون و ۵۰۰»), so the third (take-back) could not find it; the page claimed «nothing was recorded» while it had marked a line stale; a proposal built on an operand corrected one turn earlier was accepted; and the closed question asked about corrections whose sentence already named both values, or read a third value as «no».
+- **What worked (each a records/arithmetic check, no new word reader).** (1) Before rewriting the result of her own line, run the page's arithmetic on the line before and after: correct before and wrong after ⇒ keep her line and say so. (2) A verdict is about the result it checked: if the corrected message is the source of the problem's result record, the verdict goes; «solved» goes too when the model's `rests` names it. (3) A record a previous correction rewrote *from this very message* is the same datum — follow the chain, don't ask «also here?». (4) Compare amounts by value (the page's amount reader), and take the magnitude of a bare quoted number from what she wrote next to it. (5) Every change line must list what changed, including a stale mark on a kept line. (6) A proposal is stale if any operand in its step text was corrected after it was made (the correction log has time and old value). (7) A closed question is needed only when the report is not already verified by her own sentence (both reported values in it); an answer with a third value is not yes/no — close the question without a store and echo her words.
+- **What bit us.** A "value-correct" diff applied globally (to the staleness engine too) broke a dependency chain that relied on the bare first number; scope such a check to the record you are fixing. Rebuilding the page while a long replay is reading it corrupts the replay — snapshot the build for dumps.
+
+### How to Apply Elsewhere
+1. When a user takes back a result, check the arithmetic of every line you are about to rewrite; never make a correct line wrong.
+2. Tie verdicts and "done" states to the record they judged, so withdrawing that record withdraws them.
+3. Keep a correction chain on each record (which message produced its current value) and follow it on the next correction.
+4. Ask only when the report is not already confirmed by the user's own words; an answer that is neither option is not "no".
+5. A status line must be derived from the full list of changes, including "kept, now stale" — never a default "nothing happened".
