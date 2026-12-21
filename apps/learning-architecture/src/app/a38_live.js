@@ -6388,10 +6388,48 @@
     var T = " " + ftoks(t).join(" ") + " ", named = Q.filter(function (q) { var lb = ftoks(caLabel(q)).join(" "); return lb && T.indexOf(" " + lb + " ") >= 0; });
     var pick = named.length ? named : /(?:^|[\s])(?:همه|همه‌?ش|همه‌?شون|همه‌?جا)(?![آ-ی])/.test(nz(t)) && (chg || no) ? Q : Q.length === 1 && (chg || no) ? Q : [];
     if (!pick.length) return [];
-    return pick.map(function (q) { var r = A.liveCopyAnswer(sid, q.id, !no); return { id: q.id, label: q.label, yes: !no, ok: !!(r && r.ok) }; });
+    /* دورِ ۳۲ (ask32، B32·D11 s19 p16 «اون خواسته‌ی بالای گفت‌وگو رو هم عوض کن، ولی بنویس «۱۹ هفته تا عروسی»»): «عوض کن» با مقدارِ دیگری از خودِ او «بله» به
+       پیشنهادِ صفحه («۱۸ …») نیست — پیشنهاد ثبت نمی‌شود و پرسش باز می‌ماند (her32). اگر در همین نوبت گزارشِ اصلاحِ مدل (retract) که صفحه پذیرفت همان عددِ پیشنهاد را
+       به عددِ خودِ او برد، پس از نوبت همان پرسش با مقدارِ او جواب می‌گیرد (copyHer32، پایین) — وگرنه باز می‌ماند. فقط وارسی (عددِ او در پیشنهاد نیست)، هیچ معنایی حدس زده نمی‌شود. */
+    /* عددِ او فقط وقتی «مقدارِ دیگر» است که با همان واژهٔ پسِ عدد در پیشنهاد آمده باشد («۱۹ هفته» برای «۱۸ هفته …») — «دادهٔ ۲ رو هم عوض کن» شمارهٔ ردیف است، مقدار نیست */
+    var NO32 = function (x) { return (nz(x).match(/\d+(?:[.٫]\d+)?/g) || []); }, NU32 = function (x) { var o = [], re = /(\d+(?:[.٫]\d+)?)[\s‌]*([آ-ی]{2,})/g, m; x = nz(x); while ((m = re.exec(x))) o.push({ n: m[1], u: m[2] }); return o; };
+    var hold32 = !no ? pick.filter(function (q) { var K = NO32(q.old).concat(NO32(q.new)), U = NU32(q.old).concat(NU32(q.new)).map(function (z) { return z.u; }); return NU32(t).some(function (z) { return K.indexOf(z.n) < 0 && U.indexOf(z.u) >= 0; }); }) : [];
+    if (hold32.length) { var se32 = S.get(sid); hold32.forEach(function (q0) { var q = ((se32 && se32.copyAsk) || []).filter(function (x) { return x.id === q0.id; })[0]; if (!q) return; var K = NO32(q.old).concat(NO32(q.new)), U = NU32(q.old).concat(NU32(q.new)).map(function (z) { return z.u; });
+        q.her32 = { at: nowISO(), t: clip(text, 300), n: NU32(t).filter(function (z) { return K.indexOf(z.n) < 0 && U.indexOf(z.u) >= 0; }).map(function (z) { return z.n; }) }; }); if (se32) S.put(se32); }
+    pick = pick.filter(function (q) { return hold32.indexOf(q) < 0; });
+    return pick.map(function (q) { var r = A.liveCopyAnswer(sid, q.id, !no); return { id: q.id, label: q.label, yes: !no, ok: !!(r && r.ok), old: q.old, new: q.new }; });
   };
+  /* دورِ ۳۲ (ask32، B32·D11): پاسخِ گفت‌وگو به «این‌جا هم عوض شود؟» سطرِ خودش را می‌گیرد (پیش‌تر بی هیچ سطری به او عوض می‌شد) — حرفِ خودش بازگفته می‌شود (R3) */
+  function copyEcho32(did, text) { var L = (did || []).filter(function (d) { return d && d.ok; }); if (!L.length) return "";
+    return L.map(function (d) { return d.yes ? "✓ " + d.label + ": «" + clip(d.new, 90) + "» (اصلاح شد ⇐ «" + clip(d.old, 90) + "»)" : "باشه — " + d.label + " همان «" + clip(d.old, 90) + "» ماند"; }).join(" · ") + " — به گفتهٔ خودت: «" + clip(text, 60) + "»."; }
+  A.liveCopyEcho32 = copyEcho32;
+  /* دورِ ۳۲ (ask32، B32·D11): پس از نوبت — پرسشِ «این‌جا هم عوض شود؟» که او با مقدارِ خودش گفت «عوض کن» (her32)؛ گزارشِ اصلاحِ مدل در همین نوبت (retract با old = عددِ پیشنهاد،
+     fix با عددِ خودِ او) که صفحه پذیرفت (coach.retracts ok) ⇒ پیشنهاد با همان یک عدد عوض و با «بله» ِ خودِ او ثبت می‌شود؛ هر چیزِ دیگر ⇒ پرسش باز می‌ماند. */
+  function copyHer32(s, o, acts, msg) {
+    if (!s || !s.id) return false; var se = S.get(s.id) || s, Q = ((se.copyAsk) || []).filter(function (q) { return q.state === "open" && q.her32 && q.her32.t === clip(String(msg || ""), 300); }); if (!Q.length) return false;
+    var NO32 = function (x) { return (nz(x).match(/\d+(?:[.٫]\d+)?/g) || []); }, RX = [];
+    (acts || []).forEach(function (a) { if (!a || a.do !== "coach_state") return; [].concat(a.retract || []).forEach(function (x) { if (x && typeof x === "object") RX.push(x); }); });
+    var okL = (((s.coach || {}).retracts) || []).filter(function (r) { return r && r.ok && String(r.at || "") >= String(Q[0].her32.at || "").slice(0, 19); });
+    var did = [];
+    Q.forEach(function (q) { var hit = null;
+      RX.forEach(function (x) { if (hit) return; var o0 = NO32(String(x.old || "")), f0 = NO32(String(x.fix || "")), nn = NO32(q.new);
+        if (o0.length !== 1 || !f0.length || f0.indexOf(o0[0]) >= 0) return; var nf = f0.filter(function (n) { return q.her32.n.indexOf(n) >= 0; }); if (nf.length !== 1) return;
+        if (nn.filter(function (n) { return n === o0[0]; }).length !== 1) return;
+        if (!okL.some(function (r) { return NO32(r.fix).indexOf(nf[0]) >= 0; })) return;
+        hit = { o: o0[0], n: nf[0] }; });
+      if (!hit) return;
+      var re = new RegExp("(^|[^0-9۰-۹٫.])(" + [hit.o, String(hit.o).replace(/[0-9]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[+c]; })].join("|") + ")(?![0-9۰-۹٫.])"), nw = String(q.new).replace(re, function (m0, a, b) { return a + (/[۰-۹]/.test(b) ? String(hit.n).replace(/[0-9]/g, function (c) { return "۰۱۲۳۴۵۶۷۸۹"[+c]; }) : hit.n); });
+      if (nw === q.new) return; (q.newHist32 = q.newHist32 || []).push({ at: nowISO(), was: q.new, why: "گزارشِ اصلاحِ همین نوبت (" + hit.o + " ⇒ " + hit.n + ") با عددِ خودِ او" }); q.new = nw; S.put(se);
+      var r = A.liveCopyAnswer(s.id, q.id, true); if (r && r.ok) did.push({ ok: true, yes: true, label: q.label, old: q.old, new: nw }); });
+    if (!did.length) return false;
+    var se2 = S.get(s.id); if (se2 && se2 !== s) { s.copyAsk = se2.copyAsk; s.retracts = se2.retracts; s.pinned = se2.pinned; s.fixHist = se2.fixHist; if (se2.coach) s.coach = se2.coach; }
+    (s.msgs = s.msgs || []).push({ role: "sys", at: nowISO(), k32: "copy", text: copyEcho32(did, msg) }); return true;
+  }
+  A.liveCopyHer32 = copyHer32;
+  setTimeout(function () { if (!A.ASSIST || !A.ASSIST.afterTurnHooks) return; A.ASSIST.afterTurnHooks.push(function (s, o, acts, msg) { try { if (copyHer32(s, o, acts, msg)) S.put(s); } catch (e) { console.warn(e); } }); }, 0);
   if (A.ASSIST && typeof A.ASSIST.prompt === "function" && !A.ASSIST.prompt._ca23) { var rawPrompt23 = A.ASSIST.prompt;
-    A.ASSIST.prompt = function (s0, msg) { try { if (s0 && s0.id && msg && !sysTurn(msg)) { var did = A.liveCopyChat(s0.id, msg); if (did.length) { var s1 = S.get(s0.id); if (s1 && s1 !== s0) { s0.copyAsk = s1.copyAsk; s0.retracts = s1.retracts; if (s1.coach) s0.coach = s1.coach; } } } } catch (e) { console.warn(e); } return rawPrompt23.apply(this, arguments); };
+    A.ASSIST.prompt = function (s0, msg) { try { if (s0 && s0.id && msg && !sysTurn(msg)) { var did = A.liveCopyChat(s0.id, msg); if (did.length) { var s1 = S.get(s0.id); if (s1 && s1 !== s0) { s0.copyAsk = s1.copyAsk; s0.retracts = s1.retracts; s0.pinned = s1.pinned; s0.fixHist = s1.fixHist; if (s1.coach) s0.coach = s1.coach; }   /* دورِ ۳۲ (ask32، B32·D11): خواستهٔ سنجاق‌شده هم — وگرنه s0 ِ کهنه آن را برمی‌گرداند */
+          var ec32 = copyEcho32(did, msg); if (ec32) (s0.msgs = s0.msgs || []).push({ role: "sys", at: nowISO(), k32: "copy", text: ec32 }); } } } catch (e) { console.warn(e); } return rawPrompt23.apply(this, arguments); };
     A.ASSIST.prompt._ca23 = true; }
   /* دورِ ۲۲ (P3، A22-18/D15): سطرِ پرسش بخشِ عوض‌شده را نشان می‌دهد (نه دو سرِ بریدهٔ یکسان) و متنِ کاملِ تازه را */
   /* دورِ ۲۴ (R3، B24·D16 s18، بانکِ R24 #65/#79): هر سطرِ «تغییر» یک سو دارد — «تازه» (اصلاح شد ⇐ «پیشین»)؛ پرسشِ «این‌جا هم عوض شود؟» پیشنهاد است، نه تغییر:
