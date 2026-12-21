@@ -21,7 +21,7 @@ async function page(b, q31) {
     window.__turn = async (text, actions) => { __q.push({ reply: 'باشه.', status: 'related', memory: 'm', actions: actions || [] }); await APP.ASSIST.send(text); __q.length = 0; };
     window.__fresh = () => { APP.go('home'); localStorage.removeItem('lla.assist.cur'); const s = APP.ASSIST.newSession(); __q.length = 0; return s.id; };
     window.__st = () => { const s = APP.ASSIST.cur(), C = s.coach || {}, U = (s.msgs || []).filter(m => m.role === 'user'); const lastU = U[U.length - 1];
-      return { ret: (C.retracts || []).map(x => ({ cur: x.cur, ok: !!x.ok, err: x.err || '', ask31: x.ask31 || '', keyMiss31: x.keyMiss31 || '' })), ask: C.corrAsk31 ? { q: C.corrAsk31.q, state: C.corrAsk31.state, ans: C.corrAsk31.ans || null } : null,
+      return { ret: (C.retracts || []).map(x => ({ cur: x.cur, ok: !!x.ok, err: x.err || '', ask31: x.ask31 || '', keyMiss31: x.keyMiss31 || '' })), ask: C.corrAsk31 ? { q: C.corrAsk31.q, state: C.corrAsk31.state, ans: C.corrAsk31.ans || null, parked: !!C.corrAsk31.parked } : null,
         sys: (s.msgs || []).filter(m => m.role === 'sys').map(m => String(m.text || '')), rej29: (s.coachEv || []).filter(e => e && e.rej29).length, note: C.retNote ? { ask31: C.retNote.ask31 || '', refused: C.retNote.refused || [], ch: C.retNote.ch || [] } : null,
         last: APP.ASSIST.msgId(lastU), lastPrompt: __calls[__calls.length - 1] || '', stmt: C.stmt || '' }; };
   }, T0);
@@ -63,12 +63,14 @@ async function page(b, q31) {
       /* پاسخِ نامربوط ⇒ پرسش کنار می‌رود، چیزی ثبت نمی‌شود */
       await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
       await turn('عرضِ حیاط ۴ متره.', [RT('عرضش ۵ متره', '۴ متر', { old: '۵' })]); await turn('راستی فردا باید برم خرید.'); const s3 = await st();
-      chk(s3.ask && s3.ask.state === 'lapsed' && !s3.ret.some(x => x.ok), 'F8 answer: an unrelated reply answers nothing (lapsed, nothing stored) ' + JSON.stringify(s3.ask));
+      /* دورِ ۳۲ (ask32، A32-10، C202): پرسشِ نادیده‌گرفته باز و کنار گذاشته (parked) می‌ماند — نه lapsed، نه «نه»؛ چیزی ثبت نمی‌شود */
+      chk(s3.ask && s3.ask.state === 'open' && s3.ask.parked && !s3.ret.some(x => x.ok), 'F8 answer: an unrelated reply answers nothing (parked, nothing stored) ' + JSON.stringify(s3.ask));
       /* جوابی که هر دو مقدار را نام می‌برد و بله/نه ندارد ⇒ ناروشن: بسته می‌شود، چیزی ثبت نمی‌شود، و در نوبتِ بعد دوباره به آن بسته نمی‌شود */
       await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
       await turn('عرضِ حیاط ۴ متره.', [RT('عرضش ۵ متره', '۴ متر', { old: '۵' })]); await turn('با ۵ محیط ۲۶ میشه، با ۴ میشه ۲۴.'); const s3b = await st();
       await turn('آره.'); const s3c = await st();
-      chk(s3b.ask && s3b.ask.state === 'unclear' && !s3b.ret.some(x => x.ok) && s3c.ask.state === 'unclear' && !s3c.ret.some(x => x.ok), 'F8 answer: a reply naming both values without yes/no is unclear — closed, nothing stored, a later «آره» does not bind to it ' + JSON.stringify([s3b.ask, s3c.ask])); }
+      /* دورِ ۳۲ (ask32): عددهای بی یکا در جملهٔ بلند نامِ پرسش نیستند ⇒ پرسش parked (نه unclear)؛ همان قول: چیزی ثبت نمی‌شود و «آره» ِ بعدی به آن بسته نمی‌شود */
+      chk(s3b.ask && (s3b.ask.state === 'unclear' || (s3b.ask.state === 'open' && s3b.ask.parked)) && !s3b.ret.some(x => x.ok) && s3c.ask.state === s3b.ask.state && !s3c.ret.some(x => x.ok) && !(s3c.ask.ans && s3c.ask.ans.pol), 'F8 answer: a reply naming both values without yes/no stores nothing and a later «آره» does not bind to it ' + JSON.stringify([s3b.ask, s3c.ask])); }
 
     /* F8-1 با واژهٔ اصلاح ⇒ مستقیم پذیرفته (هر دو حالت) */
     await p.evaluate(() => __fresh()); await turn(PROB); await turn('عرضش ۵ متره.');
@@ -114,10 +116,15 @@ async function page(b, q31) {
     else chk(!r10.ok && /guess_res/.test(r10.err) && s10.rej29 === 0, 'F8-4 off: refutation comes from the model guess_res, the page stores no rej29 ' + JSON.stringify([r10, s10.rej29]));
 
     /* F8-4 بی guess_res ِ مدل ⇒ خاموش: پرسشِ «نتیجهٔ … را خودت رد کردی؟» (نه «اصلاح … به …»)؛ «آره» ⇒ فقط «ردشده به گفتهٔ خودت»، نوشته‌اش بازنویسی نمی‌شود (C142/C74) */
+    /* دورِ ۳۲ (ask32، R32-D-11): retract ِ «ans» ِ خودِ مدل همان ردِ نتیجهٔ خودش است ⇒ بی پرسش ثبت می‌شود (هرگز بازنویسی)؛ دوسویه: ASK32_REJ روشن ⇒ همان پرسشِ پایلوت */
     if (!ON) { await p.evaluate(() => __fresh()); await turn('مسئله: ۵ به توانِ ۲ چند است؟'); await turn('جوابم ۲۵ است.', [{ do: 'coach_state', ans: ['جوابم ۲۵ است'] }]);
       await turn('دوباره حساب کردم، ۳۹ شد. پس جوابم غلط بود!', [{ do: 'coach_state', retract: { msg: 'جوابم ۲۵ است', fix: '۳۹', what: 'ans', key: 'ans', old: '۲۵' } }]);
+      const s13n = await st(); chk(!(s13n.ask && s13n.ask.state === 'open') && !s13n.ret.some(x => x.ok) && s13n.sys.some(t => /ردشده ثبت شد.*نوشته‌ات همان می‌ماند — به گفتهٔ خودت: «پس جوابم غلط بود!»/.test(t)) && !s13n.sys.some(t => /رد کردی؟/.test(t)), 'F8-4 off + model «ans» (ask32): her refutation stored without a question, never rewritten ' + JSON.stringify([s13n.ask, s13n.ret.slice(-1), s13n.sys.slice(-1)])); }
+    if (!ON) { const P2 = await page(b, { ASK32_REJ: true }), p = P2.p; const turn = (t, a) => p.evaluate(([t, a]) => __turn(t, a), [t, a || []]); const st = () => p.evaluate(() => __st());
+      await p.evaluate(() => __fresh()); await turn('مسئله: ۵ به توانِ ۲ چند است؟'); await turn('جوابم ۲۵ است.', [{ do: 'coach_state', ans: ['جوابم ۲۵ است'] }]);
+      await turn('دوباره حساب کردم، ۳۹ شد. پس جوابم غلط بود!', [{ do: 'coach_state', retract: { msg: 'جوابم ۲۵ است', fix: '۳۹', what: 'ans', key: 'ans', old: '۲۵' } }]);
       const s13 = await st(); chk(s13.ask && /^نتیجهٔ «جوابم ۲۵ است» را خودت رد کردی؟$/.test(s13.ask.q), 'F8-4 off, no guess_res: the closed question is about refuting, not rewriting ' + JSON.stringify(s13.ask));
-      await turn('آره.'); const s14 = await st(); chk(s14.ask && s14.ask.state === 'yes' && !s14.ret.some(x => x.ok) && s14.sys.some(t => /ردشده ثبت شد.*نوشته‌ات همان می‌ماند — به گفتهٔ خودت: «آره\.»/.test(t)), 'F8-4 off: «آره» stores only her refutation, never rewrites ' + JSON.stringify([s14.ask, s14.ret.slice(-1), s14.sys.slice(-1)])); }
+      await turn('آره.'); const s14 = await st(); chk(s14.ask && s14.ask.state === 'yes' && !s14.ret.some(x => x.ok) && s14.sys.some(t => /ردشده ثبت شد.*نوشته‌ات همان می‌ماند — به گفتهٔ خودت: «آره\.»/.test(t)), 'F8-4 off: «آره» stores only her refutation, never rewrites ' + JSON.stringify([s14.ask, s14.ret.slice(-1), s14.sys.slice(-1)])); await P2.close(); }
 
     /* F8-8 (a38): liveRetractChat ِ مستقیم (بی تصمیمِ a27 در همان پیام) */
     const r11 = await p.evaluate(() => { const sid = __fresh(); const s = APP.S.get(sid); s.msgs.push({ role: 'user', text: 'عرضش ۵ متره.', at: '2026-10-17T10:00:00.000Z' }); s.msgs.push({ role: 'user', text: 'عرضِ حیاط ۴ متره.', at: '2026-10-17T10:01:00.000Z' }); APP.S.put(s);

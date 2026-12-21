@@ -17,6 +17,8 @@
      خاموش ⇒ همان الگو فقط «نشانه» است: پذیرش را به یک پرسشِ بسته («اصلاحِ ⟨old⟩ به ⟨fix⟩؟») بدل می‌کند؛ جوابِ او از راهِ داور (A.ARB، گونهٔ «corr»، R3) خوانده می‌شود. */
   var Q31 = A.Q31 = A.Q31 || Object.assign({}, (typeof window !== "undefined" && window.__llaQ31) || {});   /* window.__llaQ31: فقط برای آزمون‌ها (پرچم پیش از بارگذاری)؛ پیش‌فرض همه خاموش */
   ["F8_1", "F8_2", "F8_3", "F8_4", "F8_5", "F8_8"].forEach(function (k) { if (!(k in Q31)) Q31[k] = false; });
+  /* دورِ ۳۲ (ask32): ASK32_REJ روشن ⇒ رفتارِ پایلوت — حتی با retract ِ «ans» ِ مدل، «… را خودت رد کردی؟» پرسیده می‌شود (R32-D-11 باز) */
+  if (!("ASK32_REJ" in Q31)) Q31.ASK32_REJ = false;
 
   var KIND = {
     knot: { fa: "گرهِ ذهنی", ic: "🪢", view: "kcases" },
@@ -4438,11 +4440,11 @@
       /* «جوابم غلط بود» (F8-4، بی guess_res ِ مدل): پرسش دربارهٔ رد شدنِ همان نتیجه است، نه بازنویسی‌اش (C142/C74) — «بله» فقط «ردشده به گفتهٔ خودت» را می‌گذارد */
       /* دورِ ۳۲ (ask32، R32-D-11 D s31 p5 «… پس جوابم غلط بود!»): گزارشِ خودِ مدل همان را می‌گوید — retract با what/key «ans» (جوابِ خودش) و تکهٔ وارسی‌شدهٔ همان نتیجه ⇒
          ردِ نتیجهٔ خودش به گزارشِ مدل ثبت می‌شود (model32)، بی پرسشِ «رد کردی؟» — همان کارِ «بله» (نوشته‌اش بازنویسی نمی‌شود، C74/C142). بی آن گزارش (what دیگر) ⇒ همان پرسش. */
-      if (rejSrc31) { var qr31 = "نتیجهٔ «" + clip(frag, 40) + "» را خودت رد کردی؟"; return { err: "صفحه پیش از ثبت از خودش پرسید: «" + qr31 + "»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(frag, 60), fix: clip(fix, 60), frag: clip(frag, 160), rej: { src: msgId19b(src), q: qr31, model32: what === "ans" || String(key || "") === "ans" } } }; }
+      if (rejSrc31) { var qr31 = "نتیجهٔ «" + clip(frag, 40) + "» را خودت رد کردی؟"; return { err: "صفحه پیش از ثبت از خودش پرسید: «" + qr31 + "»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(frag, 60), fix: clip(fix, 60), frag: clip(frag, 160), rej: { src: msgId19b(src), q: qr31, model32: !Q31.ASK32_REJ && (what === "ans" || String(key || "") === "ans") } } }; }
       /* دورِ ۳۲ (ask32، C31-22 C aC3 p51 «❓ اصلاحِ «۷» به «میزِ دوم ۸ تیکه»؟»): پرسشِ بسته باید خوش‌ساخت باشد — مقدارِ پیشینِ تنها‌عدد با «درستِ» عبارت‌دار جفت نمی‌شود؛ وقتی
          «درست» دقیقاً یک عدد دارد، پرسش عدد را با عدد می‌پرسد و هر دو جمله را برای جا نشان می‌دهد («۷» در «هر میز ۷ تیکه کیک» ⇒ «۸» از «میزِ دوم ۸ تیکه»)، و «بله» همان را اعمال
          می‌کند (fixN) — نه جایگزینیِ عدد با کلِ عبارت. */
-      var nO32 = String(oQ31).trim(), nF32 = String(fix).match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || [], fixN32 = /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(nO32) && nF32.length === 1 && String(fix).trim() !== nF32[0] ? nF32[0] : "";
+      var nO32 = String(oQ31).trim(), nF32 = String(fix).match(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g) || [], fixN32 = /^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?$/.test(nO32) && nF32.length === 1 && String(fix).replace(nF32[0], " ").trim().split(/\s+/).filter(Boolean).length >= 2 ? nF32[0] : "";   // «۴ متر» (عدد + یکا) خودش مقدار است
       if (fixN32 && !wd31) { var qn32 = "اصلاحِ «" + nO32 + "» (در «" + clip(frag, 40) + "») به «" + fixN32 + "» (از «" + clip(fix, 40) + "»)";
         return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + qn32 + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(nO32, 60), fix: fixN32, fixN: fixN32, ctxO: clip(frag, 60), ctxF: clip(fix, 60), frag: clip(frag, 160), wd: false } }; }
       return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + (wd31 ? "«" + clip(oQ31, 40) + "» را پس می‌گیری" : "اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»") + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160), wd: wd31 } }; }

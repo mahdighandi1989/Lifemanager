@@ -11,13 +11,13 @@ const FILE = require('./lla_boot.js').FILE;
   const b = await chromium.launch(); const errors = []; const info = { n: 0, ok: 0 }; const J = (x) => JSON.stringify(x); const K = {};
   const ONLY = (process.env.LLA_R31_ANSWER_ONLY || '').split(',').filter(Boolean);
   /* بازپخش با شنودِ پرامپت‌ها و ارزیابیِ پایانی روی همان صفحه (پیش از بستن) */
-  const run = async (name, upto, fin) => {
+  const run = async (name, upto, fin, q31) => {
     const taps = []; let page = null;
     const nc = b.newContext.bind(b);
     b.newContext = async (...a) => { const c = await nc(...a); const np = c.newPage.bind(c); c.newPage = async (...x) => { const p = await np(...x); page = p; const ef = p.exposeFunction.bind(p);
       p.exposeFunction = async (n, f) => ef(n, n === '__ask31' ? async (pl) => { const t = await f(pl); taps.push({ task: pl.task, user: String(pl.user || '') }); return t; } : f); return p; }; return c; };
     let r = null, x = null;
-    try { r = await R31.replayRunOnce(b, name, { upto, rich: false }); if (fin && page) x = await page.evaluate(fin).catch(e => ({ err: String(e) })); }
+    try { r = await R31.replayRunOnce(b, name, { upto, rich: false, q31: q31 || [] }); if (fin && page) x = await page.evaluate(fin).catch(e => ({ err: String(e) })); }
     finally { b.newContext = nc; if (r) await r.close().catch(() => { }); }
     return { r, taps, x, msgs: r ? r.turns.map(t => t.r.m || t.r.n || []) : [] };
   };
@@ -61,10 +61,14 @@ const FILE = require('./lla_boot.js').FILE;
     const ok = !!p2 && !/گرد نکرده بود/.test(p2.user) && !/جوابِ او به «؟» ِ صفحه/.test(p2.user) && (R.x || []).some(a => /294300/.test(a[0]) && a[1] === false);
     return [ok, J({ p2: !!p2, ask: R.x })]; };
   /* S1 C31-11 (C tC1 p16): «اگه این به کارم نمیاد، صبر می‌کنم» ⇒ نه «ابزارِ لازم آمد»، ❓ باز می‌ماند */
-  K.S1_C31_11_C_tC1 = async () => { const R = await run('C_tC1', 76, () => APP.PRE.sysAll().map(x => [x.e.number, x.e.state, !!x.e.ask, (x.e.ask || {}).fa || '']));
-    const A = after(R, 'اگه این به کارم نمیاد') || [];
-    const ok = A.length > 0 && !A.some(m => /🛎 ابزارِ لازم آمد/.test(m)) && (R.x || []).some(e => e[1] === 'wait' && e[2] && /خلاقیت/.test(e[3]));
-    return [ok, J({ after: A.map(m => m.slice(0, 90)), sys: R.x })]; };
+  /* دورِ ۳۲ (ask32، C32-3): دوسویه — ASK32_HYPO روشن ⇒ رفتارِ دورِ ۳۱ (پرسشِ «خلاقیت» باز می‌ماند)؛ خاموش ⇒ fit:false ِ وارسی‌شدهٔ مدل پذیرفته می‌شود (پرسش بسته، گام منتظر)
+     — در هر دو هرگز «🛎 ابزارِ لازم آمد» (S1 ِ C31-11) */
+  K.S1_C31_11_C_tC1 = async () => { const fin = () => APP.PRE.sysAll().map(x => [x.e.number, x.e.state, !!x.e.ask, (x.e.ask || {}).fa || '']);
+    const R = await run('C_tC1', 76, fin, ['ASK32_HYPO']), R0 = await run('C_tC1', 76, fin);
+    const A = after(R, 'اگه این به کارم نمیاد') || [], A0 = after(R0, 'اگه این به کارم نمیاد') || [];
+    const on = A.length > 0 && !A.some(m => /🛎 ابزارِ لازم آمد/.test(m)) && (R.x || []).some(e => e[1] === 'wait' && e[2] && /خلاقیت/.test(e[3]));
+    const off = A0.length > 0 && !A0.some(m => /🛎 ابزارِ لازم آمد/.test(m)) && !(R0.x || []).some(e => e[1] === 'wait' && e[2] && /خلاقیت/.test(e[3])) && A0.some(m => /جواب نداد \(گفتی همان نیست\)/.test(m));
+    return [on && off, J({ on: { after: A.map(m => m.slice(0, 90)), sys: R.x }, off: { after: A0.map(m => m.slice(0, 90)), sys: R0.x } })]; };
   /* C221 / C31-9 (C pC2 p3→p4): گزارشِ گیر جوابِ پرسشِ تشخیصی نیست — پرامپتِ p4 نمی‌گوید «پیش‌تر جواب داد («فهم رو ثبت کردم…»)» */
   K.C221_C31_9_C_pC2 = async () => { const R = await run('C_pC2', 7);
     const p4 = R.taps.filter(t => /آره همه رو آوردم/.test(t.user.split('# نوبتِ تازه').pop()))[0];
