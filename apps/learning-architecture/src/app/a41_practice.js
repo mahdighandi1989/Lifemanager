@@ -3649,6 +3649,13 @@
       if (it.pred && P0cur30) c = c.filter(function (d) { return !(P0cur30.items || []).some(function (z) { return z !== it && !z.amb && z.date === d; }); });
       if (c.length === 1) return c[0]; var c2 = c.filter(function (d) { return ovD27(R.posC[d] || "", it.what) >= 1; }); return c2.length === 1 ? c2[0] : ""; };
     var P0cur30 = null;
+    /* دورِ ۳۲ (ask32، یک پاسخ ⇒ حداکثر یک پرسش): گزینه‌های پرسش‌های دوپهلوی بازِ همین لحظه (پیش از خواندن) — روزی که گزینهٔ پرسشِ دوپهلوی دیگری است جابه‌جاییِ این قلم نیست */
+    var ambOpt32 = {}; L.forEach(function (P) { (P.items || []).forEach(function (z) { if (z && z.amb && !z.free) (ambO26(z, P.d0) || []).forEach(function (d) { ambOpt32[d] = 1; }); }); });
+    /* … و روزی که پاسخ برای کارِ دیگری می‌گوید: پیامی که جز روزها چیزی دارد، روزهای نام‌برده‌اش همه بیرون از گزینه‌های این پرسش‌اند و هیچ جمله‌اش کارِ همین قلم را نام نمی‌برد ⇒
+       گزینه‌ای انتخاب نمی‌شود (B32·D25 dB3 p13 «امروز پنجشنبه‌ست … شنبه ۱۶ آبان …» ⇏ پنجشنبه ۱۴ آبان ِ جلسه؛ B32·D23 dB2 c18 «… آزمایشیِ شنبه‌ی بعد …» ⇏ «بعدی») — وتو، نه ثبت */
+    var elsewhere32 = function (it, P) { if (bare27) return false; var O = ambO26(it, P.d0) || []; if (!R.pos.length && !R.amb.length) return false;
+      if (R.pos.some(function (d) { return O.indexOf(d) >= 0; }) || R.amb.some(function (I) { return (I.opts || [I.date]).some(function (d) { return O.indexOf(d) >= 0; }); })) return false;
+      if (/(?:^|[ ،])(?:اولی|دومی)(?![آ-ی])/.test(x0)) return false; return !sentsOf25(t).some(function (c) { return forAct29(c, it.what); }); };
     /* دورِ ۳۰ (B30·D16): متنِ 🎯 خودِ پیش‌بینی است — جملهٔ تأییدِ روز («پنجشنبه درسته») هرگز جایش نمی‌نشیند */
     var whatFor = function (it, d) { if (it.pred) return it.what; var q = planOf(it); if (q) return q.text; var c = R.posC[d] || ""; return toks(c).length >= 2 && !bare29(c) ? clip(c.replace(/[.!\s]+$/, ""), 120) : it.what; };   /* دورِ ۲۹ (بانکِ R29 #173): «سه‌شنبه» ِ تنها نامِ کار نیست */
     L.forEach(function (P0) { P0cur30 = P0;
@@ -3680,10 +3687,14 @@
         if (it.amb) {
           /* دورِ ۲۷ (C49): نامِ روز («جمعهٔ بعد»، «همین امروز») فقط تازه‌ترین پرسش را جواب می‌دهد — پرسشِ باز، یا اگر پرسشِ بازی نیست تنها/تازه‌ترینِ مانده‌ها */
           if (!first && !(isNew && !open)) { var mw = it.opts ? mine.filter(function (o) { return it.opts.indexOf(o.date) >= 0 && ovD27(o.what, it.what) >= 1; })[0] : null;
+            /* دورِ ۳۲ (ask32، B32·D23 dB2 c19 «همون سه‌شنبه ۱۰ آذر.»؛ B32·D25 dB3 p14 «جلسه با همکارم همون سه‌شنبه ۱۲ آبانه.»): پاسخی که جز روز چیزی ندارد (یا جمله‌اش کارِ همین قلم را نام می‌برد) و دقیقاً یکی از دو گزینهٔ همین پرسشِ دوپهلو را نام می‌برد، و آن روز روزِ پرسیدهٔ قلمِ بازِ دیگری نیست ⇒ پاسخِ همین است */
+            if (!mw && it.opts && (bare27 || sentsOf25(t).some(function (c) { return forAct29(c, it.what); }))) { var bo32 = R.pos.filter(function (d) { return it.opts.indexOf(d) >= 0; });
+              if (bo32.length === 1 && !L.some(function (P) { return (P.items || []).some(function (z) { return z !== it && !z.amb && !z.free && z.date === bo32[0]; }); })) mw = { date: bo32[0] }; }
             if (mw) { it.date = mw.date; it.amb = false; delete it.opts; var lw = bookItem26(s0, P0, it); if (lw) done.push(lw); said = true; } else left.push(it); return; }
           /* دورِ ۲۸ (C134 ← C92/C49؛ بانکِ R22 #80 در یک سه‌شنبه): پرسشِ دوپهلویی که دیگر زیرِ آخرین پاسخِ صفحه باز نیست («بی‌جواب ماند») فقط با پیامی جواب می‌گیرد
              که جز روز چیزی نمی‌گوید یا همان کار را نام می‌برد — «امروز وقت ندارم» سه پیام بعد، «نه امروز» ِ آن موعد نیست و «سه‌شنبهٔ بعد» را ثبت نمی‌کند */
           if (!first && !bare27 && !(isNew && R.bareD.length) && !sentsOf25(t).some(function (c) { return forAct29(c, it.what); })) { left.push(it); return; }   /* دورِ ۲۹ (C147): جملهٔ همان کار، نه هر جای پیام */
+          if (elsewhere32(it, P0)) { left.push(it); return; }
           var k26 = ambPick26(it, P0.d0, xA, same, next, R.pos), od = k26 >= 0 ? ambO26(it, P0.d0)[k26] : "";
           if (od && od < td) { left.push(it); return; }   /* دورِ ۲۸ (F6، B28·D7 dB1 p11): گزینهٔ «همان روز» ِ پرسشی که روزش گذشته ثبت نمی‌شود (۲ آذر در ۶ آذر) */
           if (od && R.neg.indexOf(od) < 0) { it.date = od; it.amb = false; delete it.opts; var l1 = bookItem26(s0, P0, it); if (l1) done.push(l1); said = true; }
@@ -3708,7 +3719,7 @@
         /* دورِ ۲۹ (A28-1 p24 STILL، بانکِ R29 #153 «بانک پنجشنبه نه، شنبه»): نفیِ کارِ دیگری اصلاحِ این کار نیست */
         /* دورِ ۳۰ (C181/C92، A30-3 ریشه در s01 p24 «نه، زنگِ بنگاه همون پنجشنبه‌ست؛ فقط بانک شنبه‌ست» ردیفِ بانک را به پنجشنبه برد): روزِ جایگزین باید روزِ همین کار باشد —
            بندی که آن روز را برای کارِ دیگری می‌گوید (چیزِ تازه‌ای جز روز و قاب و پاره‌های روز، مثلِ «بنگاه») جابه‌جایی نیست */
-        else if (first && altFor(it) && !otherAct30(R.posC[altFor(it)], it.what) && !(R.neg.length && !R.neg.some(function (d) { return negBound28(R, d, it.what, bare27); })) && (R.corr || NO25b.test(t) || (AS.CORR_RE && AS.CORR_RE.test(t)) || (short && (bare27 || forAct29(R.posC[altFor(it)] || "", it.what))))) { var a2 = altFor(it); said = true; quiet = true; (s0.dateNo = s0.dateNo || []).push(it.date); re27.push(Object.assign({}, it, { date: a2, what: whatFor(it, a2), was: it.date })); }
+        else if (first && altFor(it) && !ambOpt32[altFor(it)] && (P0.items || []).filter(function (z) { return z !== it && !z.amb && !z.free && altFor(z) === altFor(it); }).length === 0 && !otherAct30(R.posC[altFor(it)], it.what) && !(R.neg.length && !R.neg.some(function (d) { return negBound28(R, d, it.what, bare27); })) && (R.corr || NO25b.test(t) || (AS.CORR_RE && AS.CORR_RE.test(t)) || (short && (bare27 || forAct29(R.posC[altFor(it)] || "", it.what))))) { var a2 = altFor(it); said = true; quiet = true; (s0.dateNo = s0.dateNo || []).push(it.date); re27.push(Object.assign({}, it, { date: a2, what: whatFor(it, a2), was: it.date })); }
         else if (isNew && (first ? (NO25b.test(t) || exNo) : exNo)) { said = true; (s0.dateNo = s0.dateNo || []).push(it.date); unpend(it); }   /* دورِ ۳۱ (C211 منفی): «تاریخ نه» در نخستین پاسخ هم */
         else left.push(it);
       });
