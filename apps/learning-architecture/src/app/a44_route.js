@@ -1904,7 +1904,9 @@
     var um = lastUser(s), d = a && a.sys_fit; if (!um || !d || typeof d !== "object" || typeof d.fit !== "boolean") return;
     var q = txt(d.quote), n = String(d.sheet || d.number || "").replace(/[^0-9۰-۹]/g, "").replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }); if (!q || !quoteIn(q, um.text)) return;
     /* دورِ ۳۱ (C208 (c)): نقلی که فقط در بندِ شرطی/فرضی است («اگه این به کارم نمیاد، صبر می‌کنم») پاسخ نیست — صفحه نه «رسید» می‌نشاند نه «همان نیست» */
-    try { if (A.STORY && A.STORY.hypoCut && !quoteIn(q, A.STORY.hypoCut(um.text))) return; } catch (eH) { }
+    /* دورِ ۳۲ (ask32، C32-3 C tC1t p16 «اگه این به کارم نمیاد، صبر می‌کنم تا ابزارِ درستش بیاد» + fit:false ِ مدل): وتوی بندِ شرطی فقط جلوی «رسید» (fit:true) را می‌گیرد — گزارشِ
+       «همان نیست» ِ مدل با نقلِ وارسی‌شده وتو نمی‌شود (§10.2: الگو گزارشِ وارسی‌شدهٔ مدل را وتو نمی‌کند)؛ پیامدش برگشت‌پذیر است: گام دوباره منتظر و برگه دوباره باز */
+    try { if (d.fit === true && A.STORY && A.STORY.hypoCut && !quoteIn(q, A.STORY.hypoCut(um.text))) return; } catch (eH) { }
     var sc = sysScope(s), R = sc && store(sc); if (!R) return; var Y = R.X.sys || [], by = function (f) { return Y.filter(function (x) { return (!n || String(x.number) === n) && f(x); }); };
     var span = herSpan(q, um.text), e = by(function (x) { return x.state === "wait" && x.ask && (x.ask.key || shownNamed(x, um)); })[0];   // دورِ ۲۷ (C54): ❓ ِ نشان‌داده‌شده هم، اگر نام برد
     /* دورِ ۳۱ (answer، C208 (b)): گزارشِ مدل هم فقط وقتی پاسخِ ❓ ِ همین ابزار است که داورِ پاسخ بگوید — C tC1t «دو تا ابزار اومده. اون «کارگاهی» همونیه …»
