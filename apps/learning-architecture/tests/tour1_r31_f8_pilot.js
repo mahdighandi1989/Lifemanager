@@ -46,12 +46,12 @@ async function run(outFile) {
   const one = async (x) => { const reply = typeof RP[x.id] === 'string' ? RP[x.id] : JSON.stringify(RP[x.id]); let used = 0;
     const R = await replayRun(b, x.run, { upto: x.step + 1, rich: false, reply: (payload) => { if (!used && isHer(payload, x.her)) { used = 1; return reply; } return null; } });
     let st = null; try { st = await R.p.evaluate(STATE, x.her); } catch (e) { st = { err: String(e.message || e) }; }
-    const c = st.err ? { cls: 'harness', why: st.err } : classify(x, st, reply); res.push(Object.assign({ id: x.id, run: x.run, used: !!used }, c, { state: st })); await R.close(); };
+    const c = st.err ? { cls: 'harness', why: st.err } : classify(x, st, reply); const r1 = Object.assign({ id: x.id, run: x.run, used: !!used }, c, { state: st }); res.push(r1); await R.close();
+    console.log(x.id, r1.cls, used ? '' : '(reply not used!)', String(r1.why || '').slice(0, 160)); if (outFile) fs.appendFileSync(outFile + '.part', JSON.stringify(r1) + '\n'); };
   for (let i = 0; i < Q.length; i += jobs) await Promise.all(Q.slice(i, i + jobs).map(one));
   await b.close(); res.sort((a, c) => a.id < c.id ? -1 : 1);
   const sum = {}; res.forEach(r => { sum[r.cls] = (sum[r.cls] || 0) + 1; });
   if (outFile) fs.writeFileSync(outFile, JSON.stringify({ sum, res }, null, 1));
-  res.forEach(r => console.log(r.id, r.cls, r.used ? '' : '(reply not used!)', String(r.why || '').slice(0, 160)));
   console.log(JSON.stringify(sum)); return { sum, res };
 }
 
