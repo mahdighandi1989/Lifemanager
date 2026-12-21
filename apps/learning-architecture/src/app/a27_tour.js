@@ -4323,7 +4323,13 @@
     if (frag.length < 1) return { err: "تکهٔ پیامِ پیشین نیامد" };
     var own = ownText(ut), edit = EDIT20.test(ut);
     /* F8-1/F8-2/F8-3 (قرنطینه با Q31.F8_1/F8_2/F8_3): الگوی واژه گزارشِ مدل را رد نمی‌کند؛ فقط نشانهٔ «بپرس» است */
-    if (!edit && !CORR20.test(own)) { if (Q31.F8_1) return { err: "پیامِ کنونی نشانهٔ اصلاحِ حرفِ خودش را ندارد" }; hint31.push("sign"); }
+    /* دورِ ۳۲ (corr32، A32-3 s09/s03/pA2، R32-D-7، نوبت‌های زائدِ C s23): گزارشی که مقدارِ پیشین (old ِ خودِ مدل) و مقدارِ درست را هر دو در **جملهٔ کنونیِ خودش** دارد
+       («اون ۳۸۰ هزار رو سرسری گفته بودم؛ … ۴۰۰ هزار درمیاد») با حرفِ خودش وارسی شده است — نبودنِ واژهٔ فهرستِ CORR20 دیگر پرسش نمی‌سازد. وارسیِ نقل (دو مقدارِ گزارش، با رقم و
+       بزرگی، در متنِ خودش)، نه واژه‌خوانی؛ old ِ نیامده یا مقدارِ تنها («عرضِ حیاط ۴ متره») ⇒ همان پرسشِ بسته. */
+    var both32 = false; try { var o32 = txtOf(x.old).trim(), V32 = function (t) { return A.liveNumOccs ? A.liveNumOccs(String(t)).filter(function (q) { return !q.word; }).map(function (q) { return q.v; }) : []; };
+      var inOwn32 = function (t) { if (!String(t || "").trim()) return false; if (hasTok20(own, t)) return true; var tv = V32(t), ov = V32(own); return !!tv.length && tv.every(function (v) { return ov.some(function (w) { return Math.abs(v - w) < 1e-9; }); }); };
+      both32 = !!o32 && !!fix && qNorm(o32) !== qNorm(fix) && inOwn32(o32) && inOwn32(fix) && V32(o32).join() !== V32(fix).join(); } catch (e32) { both32 = false; }
+    if (!edit && !CORR20.test(own) && !(both32 && !Q31.C32_SIGN)) { if (Q31.F8_1) return { err: "پیامِ کنونی نشانهٔ اصلاحِ حرفِ خودش را ندارد" }; hint31.push("sign"); }
     /* دورِ ۲۲ (P3، D s36 «ظرفِ اول ۳۰ لیتر بود، نه ۲۰ لیتر. پس جوابم عوض میشه؟»): داوری با بندی است که مقدارِ درست در آن آمده، نه با «؟» ِ پایانِ پیام */
     if (!edit && fixQ22(own, fix) && !CORR19b.test(own)) { if (Q31.F8_2) return { err: "پرسش است، نه اصلاح" }; hint31.push("question"); }
     if (!edit && OTHER_ERR19b.test(own) && !/(?:اشتباه|غلط)[\s‌]*(?:گفتم|نوشتم)/.test(own)) { if (Q31.F8_3) return { err: "اصلاحِ اشتباهِ دستیار یا دیگری است، نه حرفِ خودش" }; hint31.push("other"); }
@@ -4432,7 +4438,8 @@
         var oU31 = (nm31 && nm31.o) || txtOf(x.old).trim() || (named28 && named28.o) || frag; if (A.liveUnitFams31) { var fo = A.liveUnitFams31(oU31), ff = A.liveUnitFams31(fix); if (fo.length === 1 && ff.length === 1 && fo[0] !== ff[0]) hint31.push("unit"); } } catch (eU31) { } }
     if (!edit && !her31 && hint31.length) { var oQ31 = txtOf(x.old).trim() || (named28 && named28.o) || frag;
       /* «درست» ِ بی‌عدد برای مقدارِ عددی («جوابم ۲۴» ⇐ «غلط») پس‌گرفتن است، نه مقدارِ تازه ⇒ پرسش به همان صورت */
-      var wd31 = /[0-9۰-۹٠-٩]/.test(oQ31) && !/[0-9۰-۹٠-٩]/.test(fix);
+      /* دورِ ۳۲ (corr32، C32-11 C s23 p33 «یه میلیون و دویست تومنه» ⇒ ««۲۵۰ هزار» را پس می‌گیری؟»): مقدارِ درستِ به حروف هم مقدار است (خوانندهٔ مبلغِ صفحه، a38 occs30) — پرسش آن را نام می‌برد */
+      var wd31 = /[0-9۰-۹٠-٩]/.test(oQ31) && !/[0-9۰-۹٠-٩]/.test(fix); if (wd31 && !Q31.C32_THIRD) { try { if (A.liveOccs30 && A.liveOccs30(fix).length) wd31 = false; } catch (e32) { } }
       /* «جوابم غلط بود» (F8-4، بی guess_res ِ مدل): پرسش دربارهٔ رد شدنِ همان نتیجه است، نه بازنویسی‌اش (C142/C74) — «بله» فقط «ردشده به گفتهٔ خودت» را می‌گذارد */
       if (rejSrc31) { var qr31 = "نتیجهٔ «" + clip(frag, 40) + "» را خودت رد کردی؟"; return { err: "صفحه پیش از ثبت از خودش پرسید: «" + qr31 + "»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(frag, 60), fix: clip(fix, 60), frag: clip(frag, 160), rej: { src: msgId19b(src), q: qr31 } } }; }
       return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + (wd31 ? "«" + clip(oQ31, 40) + "» را پس می‌گیری" : "اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»") + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160), wd: wd31 } }; }
@@ -5118,7 +5125,17 @@
     if (pol !== "yes" && pol !== "no" && pol !== "ok") { var NT = nums31(ARB31cut(mt)), NO = [], NF = []; P.items.forEach(function (y) { NO = NO.concat(nums31(y.q.old)); NF = NF.concat(nums31(y.q.fix)); });
       var hF = NT.some(function (n) { return NF.indexOf(n) >= 0 && NO.indexOf(n) < 0; }), hO = NT.some(function (n) { return NO.indexOf(n) >= 0 && NF.indexOf(n) < 0; });
       pol = hF && !hO ? "yes" : hO && !hF ? "no" : ""; }
-    if (!pol) { P.state = "unclear"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "" }; try { S.put(s); } catch (e) { } return null; }   // جوابِ نام‌دارِ ناروشن ⇒ هیچ ثبت (پرسش بسته می‌شود؛ مدل حرفش را در همین نوبت می‌بیند و اگر اصلاح است گزارشِ تازه می‌دهد)
+    if (!pol) { P.state = "unclear"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "" }; try { S.put(s); } catch (e) { } return null; }
+    /* دورِ ۳۲ (corr32، R32-D-6 tD3 «نه، دقیقش ۲ میلیون و ۸۵۰»، C32-8 C s23 p34 «نه، یه میلیون و صد»): جوابی که مقدارِ سومی دارد (نه پیشین، نه درستِ پرسش) «نه» ِ سادهٔ همان پرسش
+       نیست — پرسش بسته می‌شود بی هیچ ثبت (R3: فقط بله/نه/کدام)، و سطرِ صفحه حرفِ خودش را بازمی‌گوید؛ اگر اصلاحِ تازه است، گزارشِ همین نوبتِ مدل همان را می‌آورد. وارسی = عددهای
+       جوابِ او در برابرِ دو مقدارِ پرسش (همان سنجهٔ «کدام» در بالا)، نه واژه. */
+    if (!Q31.C32_THIRD) { var OC32 = function (t) { try { if (A.liveOccs30) return A.liveOccs30(String(t || "")).map(function (o) { return { v: o.v, w: o.v * (o.mag || 1), raw: o.raw }; }); } catch (e) { } return nums31(t).map(function (n) { return { v: +n, w: +n, raw: n }; }); };
+      var NT32 = OC32(ARB31cut(mt)), NO32 = [], NF32 = []; P.items.forEach(function (y) { NO32 = NO32.concat(OC32(y.q.old)); NF32 = NF32.concat(OC32(y.q.fix)); });
+      var eq32 = function (a, b) { return Math.abs(a.v - b.v) < 1e-9 || Math.abs(a.w - b.w) < 1e-9; };
+      var third32 = NT32.filter(function (n) { return !NO32.some(function (q) { return eq32(n, q); }) && !NF32.some(function (q) { return eq32(n, q); }); }).map(function (n) { return n.raw; });
+      if (third32.length && (NO32.length || NF32.length)) { P.state = "third"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "third" };
+        var l32 = "پرسشِ «" + P.q + "» کنار رفت — در جوابت مقدارِ دیگری آمد، نه «" + P.items.map(function (y) { return y.q.old; }).join("»، «") + "» و نه «" + P.items.map(function (y) { return y.q.fix; }).join("»، «") + "»؛ صفحه از این پرسش چیزی ثبت نکرد — به گفتهٔ خودت: «" + clip(mt, 60) + "».";
+        try { (s.msgs = s.msgs || []).push({ role: "sys", at: nowIso(), k31: "corr", text: l32 }); S.put(s); } catch (e) { } return { yes: false, third: true, line: l32 }; } }   // جوابِ نام‌دارِ ناروشن ⇒ هیچ ثبت (پرسش بسته می‌شود؛ مدل حرفش را در همین نوبت می‌بیند و اگر اصلاح است گزارشِ تازه می‌دهد)
     var yes = pol !== "no", k = mkey(mt), um0 = (s.msgs || []).filter(function (m) { return isUser(m) && msgId19b(m) === P.cur; })[0], line = "";
     P.state = yes ? "yes" : "no"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: pol };
     var RJ31 = P.items.filter(function (y) { return y.q && y.q.rej; });

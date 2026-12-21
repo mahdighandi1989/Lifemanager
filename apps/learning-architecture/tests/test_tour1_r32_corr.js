@@ -89,6 +89,25 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await rp('C_s23', 168, async (R) => { const y = await SYS2(R);
     chk(!/پذیرفتی — گامِ ۲: «[^»]*۳٫۷۵/.test(y.join(' ')) && /بر «۸» بنا بود که بعداً «۱۰/.test(y.join(' ')), 'C32-12 (C s23 p20): a proposal built on «۸» is not accepted after «۸ ⇒ ۱۰»; the page names the base :: ' + JSON.stringify(y)); });
 
+  // ===== A32-3 (noise) — a clear correction whose sentence names both values gets no closed question =====
+  const ASKQ = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), C = s.coach || {}; return { ask: C.corrAsk31 ? { q: C.corrAsk31.q, state: C.corrAsk31.state, cur: C.corrAsk31.cur } : null, last: APP.ASSIST.msgId((s.msgs || []).filter(m => m.role === 'user').pop()), sys: (s.msgs || []).filter(m => m.role === 'sys').slice(-1).map(m => String(m.text || '')), ret: (C.retracts || []).slice(-1).map(x => ({ ok: !!x.ok, ask31: x.ask31 || '' })) }; });
+  for (const [nm, up, tag, want] of [['A_s09', 218, 'A32-3 s09 p18 «اون ۳۸۰ هزار … ۴۰۰ هزار»', /۴۰۰ هزار/], ['A_s03', 340, 'A32-3 s03 p21 «اون ۵۰ نقطه … ۴۸ تا نقطه»', /۴۸/], ['A_pA2', 102, 'A32-3 pA2 p10 «اون ۲۰۰ جفت … ۱۸۰ جفته»', /۱۸۰/]]) {
+    await rp(nm, up, async (R) => { const o = await ASKQ(R);
+      chk(!(o.ask && o.ask.state === 'open' && o.ask.cur === o.last), tag + ': no closed «اصلاحِ … به …؟» — both values are in her own sentence :: ' + JSON.stringify(o));
+      chk(o.ret[0] && o.ret[0].ok && want.test(o.sys.join(' ')), tag + ': the model report is applied and the page line names the new value :: ' + JSON.stringify(o)); }, nm + '_A32-3'); }
+
+  // ===== C32-8 / C32-11 — C s23 p33 «قیمتِ کیک رو هم بد نوشتم؛ یه میلیون و دویست تومنه.» ⇒ p34 «نه، یه میلیون و صد.» =====
+  const CA = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), C = s.coach || {}; return { sys: (s.msgs || []).filter(m => m.role === 'sys').slice(-3).map(m => String(m.text || '')), ask: C.corrAsk31 ? { q: C.corrAsk31.q, st: C.corrAsk31.state, ans: C.corrAsk31.ans || null } : null }; });
+  await rp('C_s23', 194, async (R) => { const o = await CA(R);   /* شبیه: «آره.» به پرسشِ «۱۶ ⇒ ۱۷» همان را اعمال می‌کند */
+    chk(o.ask && o.ask.st === 'yes' && o.sys.some(l => /به گفتهٔ خودت: «آره\.»/.test(l)), 'C32-8 look-alike (C s23 p31): «آره.» to the closed question is still a yes, echoed :: ' + JSON.stringify(o)); }, 'C_s23_p31');
+  await rp('C_s23', 196, async (R) => { const o = await CA(R);
+    chk(o.ask && /یه میلیون و دویست/.test(o.ask.q), 'C32-11 (C s23 p33): the closed question names the new value written in words — never «… را پس می‌گیری؟» :: ' + JSON.stringify(o.ask)); }, 'C_s23_p33');
+  await rp('C_s23', 197, async (R) => { const o = await CA(R);
+    chk(o.ask && o.ask.st === 'third' && !o.sys.some(l => /همان ماند؛ چیزی عوض نشد — به گفتهٔ خودت: «نه، یه میلیون و صد/.test(l)), 'C32-8 (C s23 p34): a third value is not read as «no» of the question; nothing stored from the question :: ' + JSON.stringify(o)); }, 'C_s23_p34');
+  // ===== R32-D-7 — D tD3 p55 «… ۲۸۰۰ هزار تومنه، اون ۲ میلیون و ۷۰۰ رو قاطی کردم.» (اصلاحِ صریح در مقیاسِ تومان) =====
+  await rp('D_tD3', 68, async (R) => { const o = await CA(R);
+    chk(!(o.ask && o.ask.st === 'open'), 'R32-D-7 (tD3 p55): an explicit correction naming both values asks no closed question :: ' + JSON.stringify(o)); });
+
   await b.close();
   console.log('ran: ' + ran.join(', '));
   if (errors.length) { console.log('FAIL ' + errors.length + '\n- ' + errors.join('\n- ')); process.exit(1); }
