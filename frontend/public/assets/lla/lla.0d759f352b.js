@@ -40201,7 +40201,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!edit && !Q31.F8_4 && REJ29.test(own) && /[0-9۰-۹٠-٩]/.test(fix) && !/غلط[\s‌]*نبود|اشتباه[\s‌]*نبود/.test(own) && !/[0-9۰-۹٠-٩][^.!؟?\n]{0,15}نیست[\s‌]*[،,]/.test(own)) {
       var gr31 = act31 && act31.guess_res, gl31 = (Array.isArray(gr31) ? gr31 : gr31 ? [gr31] : []).filter(function (g) { return g && typeof g === "object" && String(g.res || "") === "refuted"; });
       if (gl31.length) return { err: "آن نتیجه را خودش آزمود و رد شد («" + clip(frag, 40) + "») — به گزارشِ مدل (guess_res) ردشده ثبت شد؛ نوشته‌اش همان می‌ماند و مقدارِ تازه نتیجهٔ تازهٔ اوست", refuted: true };
-      hint31.push("rej"); }
+      hint31.push("rej"); var rejSrc31 = true; }
     if (!edit && Q31.F8_4 && REJ29.test(own) && /[0-9۰-۹٠-٩]/.test(fix) && !/غلط[\s‌]*نبود|اشتباه[\s‌]*نبود/.test(own) && !/[0-9۰-۹٠-٩][^.!؟?\n]{0,15}نیست[\s‌]*[،,]/.test(own)) { var nR29 = 0;
       (s.coachEv || []).forEach(function (e) { if (e && !e.wd && e.ok && (e.how === "res" || e.how === "solved") && (e.msg === msgId19b(src) || (e.src20 && hasTok20(String(e.src20.span || ""), frag)))) { e.rej29 = { at: nowIso(), by: msgId19b(um), why: "ردشده به حرفِ خودت" }; nR29++; } });
       return { err: "آن نتیجه را خودش آزمود و رد شد («" + clip(frag, 40) + "») — «ردشده به حرفِ خودت» ثبت شد؛ نوشته‌اش همان می‌ماند و مقدارِ تازه نتیجهٔ تازهٔ اوست", refuted: true, rej29: nR29 }; }
@@ -40237,6 +40237,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!edit && !her31 && hint31.length) { var oQ31 = txtOf(x.old).trim() || (named28 && named28.o) || frag;
       /* «درست» ِ بی‌عدد برای مقدارِ عددی («جوابم ۲۴» ⇐ «غلط») پس‌گرفتن است، نه مقدارِ تازه ⇒ پرسش به همان صورت */
       var wd31 = /[0-9۰-۹٠-٩]/.test(oQ31) && !/[0-9۰-۹٠-٩]/.test(fix);
+      /* «جوابم غلط بود» (F8-4، بی guess_res ِ مدل): پرسش دربارهٔ رد شدنِ همان نتیجه است، نه بازنویسی‌اش (C142/C74) — «بله» فقط «ردشده به گفتهٔ خودت» را می‌گذارد */
+      if (rejSrc31) { var qr31 = "نتیجهٔ «" + clip(frag, 40) + "» را خودت رد کردی؟"; return { err: "صفحه پیش از ثبت از خودش پرسید: «" + qr31 + "»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(frag, 60), fix: clip(fix, 60), frag: clip(frag, 160), rej: { src: msgId19b(src), q: qr31 } } }; }
       return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + (wd31 ? "«" + clip(oQ31, 40) + "» را پس می‌گیری" : "اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»") + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160), wd: wd31 } }; }
     return { src: src, srcId: msgId19b(src), n: n, frag: frag, what: what, key: key, keyMiss31: keyMiss31, fix: fix, old: txtOf(x.old).trim(), cur: um, curId: msgId19b(um), edit: edit, rests: A.liveRestsOf ? A.liveRestsOf(x.rests) : null, srcSess: xsS ? xsS.id : "" };
   }
@@ -40737,7 +40739,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: R.srcId, n: R.n, ok: true, what: R.what, rkey: R.key || "", keyMiss31: R.keyMiss31 || undefined, her31: opt && opt.her31 ? true : undefined, frag: clip(R.frag, 160), fix: clip(R.fix, 160), changes: o.ch, pending: o.pend, edit: !!R.edit }); });
     if (RL.length > 60) C.retracts = RL.slice(-60);
     /* پایلوتِ F8: پرسشِ بستهٔ صفحه — یک پرسش برای همهٔ گزارش‌های پرسیدنیِ همین پیام؛ جوابش را داور (A.ARB، گونهٔ corr) به همین می‌بندد */
-    var ask31 = null; if (Q31L.length) { var qT31 = Q31L.length === 1 && Q31L[0].q.wd ? "«" + Q31L[0].q.old + "» را پس می‌گیری؟" : "اصلاحِ " + Q31L.map(function (y) { return "«" + y.q.old + "» به «" + y.q.fix + "»"; }).join(" و ") + "؟";
+    var ask31 = null; if (Q31L.length) { var qT31 = Q31L.length === 1 && Q31L[0].q.rej ? Q31L[0].q.rej.q : Q31L.length === 1 && Q31L[0].q.wd ? "«" + Q31L[0].q.old + "» را پس می‌گیری؟" : "اصلاحِ " + Q31L.map(function (y) { return "«" + y.q.old + "» به «" + y.q.fix + "»"; }).join(" و ") + "؟";
       C.corrAsk31 = { at: nowIso(), cur: mid, k: mkey(um.text), q: qT31, items: Q31L, state: "open" };
       ask31 = { q: qT31, line: "❓ " + qT31 + " (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" }; }
     if (ask31 && !res) C.retNote = { key: mkey(um.text), cur: mid, ask31: ask31.q, refused: [], frag: clip(Q31L.map(function (y) { return y.q.old; }).join("، "), 120), fix: clip(Q31L.map(function (y) { return y.q.fix; }).join("، "), 120), ch: [], pend: [], shown: "", same: !!(opt && opt.same),
@@ -40907,7 +40909,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!pol) return null;   // جوابِ نام‌دارِ ناروشن ⇒ هیچ ثبت؛ مدل در همین نوبت می‌بیند
     var yes = pol !== "no", k = mkey(mt), um0 = (s.msgs || []).filter(function (m) { return isUser(m) && msgId19b(m) === P.cur; })[0], line = "";
     P.state = yes ? "yes" : "no"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: pol };
-    if (yes && um0) { var run = retractRun20(s, P.items.map(function (y) { return y.x; }), um0, { same: true, her31: true }); retractPost20(s, um0, run);
+    var RJ31 = P.items.filter(function (y) { return y.q && y.q.rej; });
+    if (yes && RJ31.length) { var nR = 0; RJ31.forEach(function (y) { (s.coachEv || []).forEach(function (e) { if (e && !e.wd && e.ok && (e.how === "res" || e.how === "solved") && (e.msg === y.q.rej.src || (e.src20 && hasTok20(String(e.src20.span || ""), y.q.frag)))) { e.rej29 = { at: nowIso(), by: mid, why: "ردشده به گفتهٔ خودت («" + clip(mt, 40) + "»)" }; nR++; } }); });
+      line = "✓ «" + RJ31.map(function (y) { return y.q.old; }).join("»، «") + "» ردشده ثبت شد" + (nR ? "" : " (رکوردِ نتیجه‌ای از آن پیام نبود)") + "؛ نوشته‌ات همان می‌ماند — به گفتهٔ خودت: «" + clip(mt, 60) + "».";
+      C.retNote = { key: k, cur: P.cur, refused: ["خودش گفت آن نتیجه را رد کرد («" + clip(mt, 40) + "») — ردشده ثبت شد؛ نوشته‌اش بازنویسی نمی‌شود"], frag: clip(RJ31[0].q.old, 120), fix: clip(RJ31[0].q.fix, 120), ch: [], pend: [], shown: "", same: true, res: { changed: [], ask: [], note: "ردشده به گفتهٔ خودش" } }; }
+    else if (yes && um0) { var run = retractRun20(s, P.items.map(function (y) { return y.x; }), um0, { same: true, her31: true }); retractPost20(s, um0, run);
       P.items.forEach(function (y) { try { if (typeof A.liveRetractSess === "function") A.liveRetractSess(s.id, Object.assign({}, y.x, { _her31: true }), String(um0.text || "")); } catch (e) { console.warn(e); } });
       var ch = run && run.res ? run.res.ch : [];
       line = "✓ " + (ch.length ? "اصلاح شد: " + ch.slice(0, 4).join(" · ") + (ch.length > 4 ? " · و " + fa(ch.length - 4) + " تغییرِ دیگر" : "") : run && run.res ? "اصلاحت ثبت شد، ولی از آن بخشِ پیامت چیزی در صفحه ثبت نشده بود — چیزی برای عوض کردن نبود" : "اصلاح انجام نشد: " + plainErr20((run && run.errs[0]) || "")) + " — به گفتهٔ خودت: «" + clip(mt, 60) + "».";
@@ -54797,7 +54803,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
          اعمال‌شده‌ای آن «درست» را ندارد، سر نمی‌شود؛ سرِ رویداد جفتِ نخستین تغییرِ اعمال‌شده است («۱۸ هفته» ⇐ «۱۶ هفته») */
       var hd27 = fr || fx ? chFa24(val(fr), val(fx)) : "اصلاح", CH27 = ch.map(val), pr27 = CH27.map(function (l) { return /«([^»]*)»\s*\(اصلاح شد ⇐ «([^»]*)»\)/.exec(String(l || "")); }).filter(Boolean);
       if (fx && pr27.length && !pr27.some(function (m0) { var a = nzk(m0[1]).replace(/…/g, "").trim(), b = nzk(fx).replace(/…/g, "").trim(); return a && b && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0); })) hd27 = chFa24(pr27[0][2], pr27[0][1]);
-      add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd27].concat(x.err && x.ask31 === "confirm" ? ["پرسشِ صفحه (چیزی عوض نشد تا جوابِ تو): " + val(String(x.err).replace(/^صفحه پیش از عوض کردن از خودش پرسید:\s*/, ""))] : x.err ? ["صفحه نپذیرفت: " + val(x.err)] : ch.length ? ch.map(val) : ["چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود"]), out: x.edit ? "با ✏️ ِ خودت" : "از گفت‌وگو", src: x.src ? msgRef(se.id, x.src) : null }); });
+      add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd27].concat(x.err && x.ask31 === "confirm" ? ["پرسشِ صفحه (چیزی عوض نشد تا جوابِ تو): " + val(String(x.err).replace(/^صفحه پیش از (?:عوض کردن|ثبت) از خودش پرسید:\s*/, ""))] : x.err ? ["صفحه نپذیرفت: " + val(x.err)] : ch.length ? ch.map(val) : ["چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود"]), out: x.edit ? "با ✏️ ِ خودت" : "از گفت‌وگو", src: x.src ? msgRef(se.id, x.src) : null }); });
     /* دورِ ۲۱ (R4، C21-13/C21-14، bank #93): حدس‌های گفت‌وگو و سرانجامشان (تأیید/رد/کنار رفت) */
     /* دورِ ۲۳ (Q3، A23-32): هر رویدادِ گفت‌وگو مالِ مسئلهٔ خودش — مسئله‌ای که سشن در آن لحظه به آن بسته بود یا مسئلهٔ گفت‌وگویی که بعدتر همین مسئلهٔ زنده شد (A.STORY.owns)؛
        «تنها مسئلهٔ زندهٔ سشن» (chatScope) دیگر کافی نیست: حدسِ ۱۰۰ ِ مهمانی مالِ «پیشنهادِ کار» نبود */

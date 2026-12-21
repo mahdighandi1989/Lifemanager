@@ -108,6 +108,12 @@ async function page(b, q31) {
     if (ON) chk(!r10.ok && /رد شد/.test(r10.err), 'F8-4 on: REJ29 refuses (page store path) ' + JSON.stringify(r10));
     else chk(!r10.ok && /guess_res/.test(r10.err) && s10.rej29 === 0, 'F8-4 off: refutation comes from the model guess_res, the page stores no rej29 ' + JSON.stringify([r10, s10.rej29]));
 
+    /* F8-4 بی guess_res ِ مدل ⇒ خاموش: پرسشِ «نتیجهٔ … را خودت رد کردی؟» (نه «اصلاح … به …»)؛ «آره» ⇒ فقط «ردشده به گفتهٔ خودت»، نوشته‌اش بازنویسی نمی‌شود (C142/C74) */
+    if (!ON) { await p.evaluate(() => __fresh()); await turn('مسئله: ۵ به توانِ ۲ چند است؟'); await turn('جوابم ۲۵ است.', [{ do: 'coach_state', ans: ['جوابم ۲۵ است'] }]);
+      await turn('دوباره حساب کردم، ۳۹ شد. پس جوابم غلط بود!', [{ do: 'coach_state', retract: { msg: 'جوابم ۲۵ است', fix: '۳۹', what: 'ans', key: 'ans', old: '۲۵' } }]);
+      const s13 = await st(); chk(s13.ask && /^نتیجهٔ «جوابم ۲۵ است» را خودت رد کردی؟$/.test(s13.ask.q), 'F8-4 off, no guess_res: the closed question is about refuting, not rewriting ' + JSON.stringify(s13.ask));
+      await turn('آره.'); const s14 = await st(); chk(s14.ask && s14.ask.state === 'yes' && !s14.ret.some(x => x.ok) && s14.sys.some(t => /ردشده ثبت شد.*نوشته‌ات همان می‌ماند — به گفتهٔ خودت: «آره\.»/.test(t)), 'F8-4 off: «آره» stores only her refutation, never rewrites ' + JSON.stringify([s14.ask, s14.ret.slice(-1), s14.sys.slice(-1)])); }
+
     /* F8-8 (a38): liveRetractChat ِ مستقیم (بی تصمیمِ a27 در همان پیام) */
     const r11 = await p.evaluate(() => { const sid = __fresh(); const s = APP.S.get(sid); s.msgs.push({ role: 'user', text: 'عرضش ۵ متره.', at: '2026-10-17T10:00:00.000Z' }); s.msgs.push({ role: 'user', text: 'عرضِ حیاط ۴ متره.', at: '2026-10-17T10:01:00.000Z' }); APP.S.put(s);
       const v = APP.liveRetractCheck(sid, { msg: 'عرضش ۵ متره', fix: '۴ متره', old: '۵' }, 'عرضِ حیاط ۴ متره.'); const w = APP.liveRetractCheck(sid, { msg: 'عرضش ۵ متره', fix: '۴ متره', old: '۵', _her31: true }, 'عرضِ حیاط ۴ متره.'); return [v.ok, v.err || '', v.ask31 || '', w.ok]; });
