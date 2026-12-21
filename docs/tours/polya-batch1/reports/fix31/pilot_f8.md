@@ -11,12 +11,12 @@
 | 1adbb93e | r17 rc4- fix: the page fallbacks (`page30`, `page31`) apply the existing abandoned-answer records check (`chkAbandoned31`) |
 | 4ec1d92a | the model `retract` decides; F8-1/2/3/4/5/8 quarantined behind `APP.Q31.F8_*`; closed ask (`coach.corrAsk31`) + her answer via `A.ARB` kind `corr` |
 | d137374c | key / unit checks only verify (key miss recorded, never asked; unit family of the old value as she named it; time/day/date one family); take-back ask wording |
-| (tests) | `test_tour1_r31_f8_pilot.js`, `tour1_r31_f8_pilot.js`, `fullreplay opt.reply`, situations; r20 #22 two-sided |
+| dd741741 | `test_tour1_r31_f8_pilot.js`, `tour1_r31_f8_pilot.js`, `fullreplay opt.reply`, situations; r20 #22 two-sided |
 | c4951064 | 13 fresh replies frozen before any run; r22 #89 two-sided |
 | 76bb4f45 | 📜 shows the page's closed question as a question (not «صفحه نپذیرفت») |
 | e52608ba | F8-4 off: «جوابم غلط بود» asks «نتیجهٔ ⟨…⟩ را خودت رد کردی؟»; yes stores only her refutation |
 | 6033e037 | a reply naming both values without yes/no closes the ask as `unclear` |
-| (docs) | WORKLOG (193), PROGRESS 190, HANDBOOK §12 row 128, AUDIT_LOG, experience update, this report |
+| 32404436 | WORKLOG (193), PROGRESS 190, HANDBOOK §12 row 128, AUDIT_LOG, experience update, this report |
 
 ## What each quarantine flag covers (all default `false` = new behaviour; `true` = the old refusal, code untouched)
 | Flag | Where | Old (flag on) | New (flag off) |
