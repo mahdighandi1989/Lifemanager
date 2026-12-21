@@ -3682,7 +3682,11 @@
        گزینه‌ای انتخاب نمی‌شود (B32·D25 dB3 p13 «امروز پنجشنبه‌ست … شنبه ۱۶ آبان …» ⇏ پنجشنبه ۱۴ آبان ِ جلسه؛ B32·D23 dB2 c18 «… آزمایشیِ شنبه‌ی بعد …» ⇏ «بعدی») — وتو، نه ثبت */
     var elsewhere32 = function (it, P) { if (bare27) return false; var O = ambO26(it, P.d0) || []; if (!R.pos.length && !R.amb.length) return false;
       if (R.pos.some(function (d) { return O.indexOf(d) >= 0; }) || R.amb.some(function (I) { return (I.opts || [I.date]).some(function (d) { return O.indexOf(d) >= 0; }); })) return false;
-      if (/(?:^|[ ،])(?:اولی|دومی)(?![آ-ی])/.test(x0)) return false; return !sentsOf25(t).some(function (c) { return forAct29(c, it.what); }); };
+      if (/(?:^|[ ،])(?:اولی|دومی)(?![آ-ی])/.test(x0)) return false;
+      /* جملهٔ تنهای روز («پنجشنبه.» — A s01 p45 به «پنجشنبه ۱۹ آذر یا جمعه ۲۰ آذر؟») با روزِ هفتهٔ یکی از دو گزینه پاسخِ همین است؛ «امروز پنجشنبه‌ست» گزارشِ امروز است، نه گزینه */
+      var dw = O.map(function (d) { return dowOf(d); });
+      if (sentsOf25(t).some(function (c) { var xc = nrm26(c); return bare29(c) && !/(?:^| )(?:امروز|دیروز|فردا|پس ?فردا|امشب|دیشب)(?![آ-ی])/.test(xc) && wdToks26(xc).some(function (w) { return dw.indexOf(w.dow) >= 0; }); })) return false;
+      return !sentsOf25(t).some(function (c) { return forAct29(c, it.what); }); };
     /* دورِ ۳۰ (B30·D16): متنِ 🎯 خودِ پیش‌بینی است — جملهٔ تأییدِ روز («پنجشنبه درسته») هرگز جایش نمی‌نشیند */
     var whatFor = function (it, d) { if (it.pred) return it.what; var q = planOf(it); if (q) return q.text; var c = R.posC[d] || ""; return toks(c).length >= 2 && !bare29(c) ? clip(c.replace(/[.!\s]+$/, ""), 120) : it.what; };   /* دورِ ۲۹ (بانکِ R29 #173): «سه‌شنبه» ِ تنها نامِ کار نیست */
     L.forEach(function (P0) { P0cur30 = P0;
