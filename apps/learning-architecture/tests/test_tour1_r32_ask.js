@@ -44,8 +44,11 @@ const FILE = require('./lla_boot.js').FILE;
   K.A32_10_lookalike = async () => { const p = await page();
     const x = await p.evaluate(() => { const A = APP.ARB; const mk = (reply) => ({ id: 'cr_' + Math.random().toString(36).slice(2), seq: 3, msgs: [{ role: 'user', id: 'u1', text: 'اون ۲۰۰ جفت رو سرانگشتی گفتم؛ دقیقش ۱۸۰ جفته.', at: '2026-01-01T10:00:00.000Z' }, { role: 'ai', text: '…', at: '2026-01-01T10:00:05.000Z' }, { role: 'user', id: 'u2', text: reply, at: '2026-01-01T10:01:00.000Z' }],
         coach: { corrAsk31: { at: '2026-01-01T10:00:06.000Z', cur: 'u1', q: 'اصلاحِ «۲۰۰ جفت» به «۱۸۰ جفت»؟', state: 'open', items: [{ q: { old: '۲۰۰ جفت', fix: '۱۸۰ جفت' } }] } } });
-      return ['قیمتِ فروشِ جدید رو این‌جوری حساب کردم: ۹۸۰ + ۴۰ + ۲۰۰ = یک میلیون و ۲۲۰ هزار.', 'نه، همون ۲۰۰ جفت درسته', '۱۸۰.', 'آره اصلاحش کن', 'آره'].map(t => { const s = mk(t); return A.answers(s, t, 'corr'); }); }); await p.close();
-    return [J(x) === J([false, true, true, true, true]), J(x)]; };
+      const r = ['قیمتِ فروشِ جدید رو این‌جوری حساب کردم: ۹۸۰ + ۴۰ + ۲۰۰ = یک میلیون و ۲۲۰ هزار.', 'نه، همون ۲۰۰ جفت درسته', '۱۸۰.', 'آره اصلاحش کن', 'آره'].map(t => { const s = mk(t); return A.answers(s, t, 'corr'); });
+      /* A s01 p62: «ببخشید، درآمد همون ۶۰ بود …» به «اصلاحِ «درآمدمون ۶۰ میلیونه» به «بین ۵۸ تا ۶۲ میلیون»؟» — عددِ پرسش با واژهٔ همان چیز ⇒ نامِ پرسش */
+      const t2 = 'ببخشید، درآمد همون ۶۰ بود. پولِ رنگ هم همون ۲ میلیون و ۴۰۰ درست بود، اشتباه کردم.', s2 = mk(t2); s2.coach.corrAsk31.items = [{ q: { old: 'درآمدمون ۶۰ میلیونه', fix: 'بین ۵۸ تا ۶۲ میلیون' } }]; s2.coach.corrAsk31.q = 'اصلاحِ «درآمدمون ۶۰ میلیونه» به «بین ۵۸ تا ۶۲ میلیون»؟';
+      r.push(A.answers(s2, t2, 'corr')); return r; }); await p.close();
+    return [J(x) === J([false, true, true, true, true, true]), J(x)]; };
 
   /* ---- R32-D-11/R32-D-12 (D s31 p5/p6): «پس جوابم غلط بود!» + retract ِ «ans» ِ مدل ⇒ «ردشده ثبت شد» بی پرسشِ «رد کردی؟»؛ 📜 همان سطر را دارد */
   K.R32_D_11_12_D_s31 = async () => { const R = await run('D_s31', 11, () => { const s = APP.ASSIST.cur(); let lines = []; try { const ids = [s.id].concat(APP.liveAll().map(r => r.p.id)); ids.forEach(id => { try { APP.dossier(id).events.forEach(e => { if (e.k === 'retract') lines = lines.concat(e.lines || []); }); } catch (e) { } }); } catch (e) { }

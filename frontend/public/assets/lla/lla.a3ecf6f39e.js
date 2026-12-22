@@ -67292,6 +67292,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       named: function (t) { if (/اصلاح/.test(t)) return true; var n = NUMS(t); if (!(N.length > 0 && n.some(function (x) { return N.indexOf(x) >= 0; }))) return false;
         var tn = String(t).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); });
         if (U.some(function (z) { return new RegExp("(?:^|[^0-9.])" + z.n.replace(".", "\\.") + "[\\s‌]*" + z.u).test(tn); })) return true;
+        /* … یا عددِ همان پرسش با واژهٔ همان چیز، بیرون از حساب (A s01 p62 «ببخشید، درآمد همون ۶۰ بود …» به «اصلاحِ «درآمدمون ۶۰ میلیونه» به …؟») */
+        var W = []; (P.items || []).forEach(function (y) { String((y.q && y.q.old) || "") .concat(" ", (y.q && y.q.fix) || "").split(/[\s،,.:؛]+/).forEach(function (w) { if (w.length >= 4 && !/[0-9۰-۹]/.test(w)) W.push(w.slice(0, 4)); }); });
+        if (!OPS.test(t) && String(t).split(/[\s،,.:؛!؟?]+/).some(function (w) { return w.length >= 4 && W.indexOf(w.slice(0, 4)) >= 0; })) return true;
         return !OPS.test(t) && String(t).trim().split(/\s+/).length <= 6; } }];
   });
 
