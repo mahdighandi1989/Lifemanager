@@ -623,3 +623,10 @@ Two earlier behaviours that let a page pattern overrule a verified model report 
 |---|---|---|---|
 | `ASK32_HYPO` | a44 `PRE.sysFit` | the hypothetical-clause veto (`ST.hypoCut`) on the model's `sys_fit {fit:false, quote}` — now only blocks `fit:true` («arrived»); a verified «not the same tool» is taken (step waits again, sheet reopened) | C32-3 (C tC1/tC1t: the stale «همان است؟» ask holds every later tool) — test `test_tour1_r31_answer.js` S1_C31_11 (two-sided) |
 | `ASK32_REJ` | a27 `retractCheck` (F8-4 off path) | the closed question «نتیجهٔ ⟨…⟩ را خودت رد کردی؟» when the model's own `retract` targets her answer (`what`/`key` = `ans`) — now her refutation is stored at once (never a rewrite, C74/C142) | R32-D-11 (D s31) — test `test_tour1_r31_f8_pilot.js` (F8-4 block, two-sided) |
+### Corrections, round 32 (fixer «corr32») — opt-back flags `APP.Q31.C32_*` (apps/learning-architecture/src/app/a27_tour.js) — 2026-12-21
+Context (round-32 F8 checkpoint; roadmap §10.2): two closed-question behaviours of the F8 pilot asked when the meaning was already verified by records. The new behaviour is the default; each flag (runtime-read, presettable via `window.__llaQ31`) brings the pilot behaviour back unchanged. Nothing deleted.
+| Flag | Function | What is off by default (what stays) | Reopens if set |
+|---|---|---|---|
+| `Q31.C32_SIGN` | `retractCheck` «sign» hint (`!CORR20.test(own)`) | a model `retract` whose `old` and `fix` are both found in her own current sentence (quote or number values) no longer becomes the closed «اصلاحِ ⟨old⟩ به ⟨fix⟩؟» (without `old`, or with only the new value, the question stays) | A32-3, R32-D-7 (noise asks) |
+| `Q31.C32_THIRD` | `AS.corrAnswer31` third-value close; `wd31` word-number fix | a reply carrying a value that is neither of the question's two values is not stored as «نه» (closes `third`, nothing stored, her words echoed); a fix written in words is named in the question | C32-8, R32-D-6, C32-11 |
+Status: code kept, flags false. Delete only with the owner's approval.

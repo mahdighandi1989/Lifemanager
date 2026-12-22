@@ -21,7 +21,7 @@
 //  LLA_FILE: صفحهٔ دیگری به جای dist (همان قراردادِ بازپخش‌های پیشین).
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const BOOT = require('./lla_boot.js');
-const FX = path.join(__dirname, 'fixtures', 'r31_tour');
+const FX = process.env.LLA_FX_DIR ? path.resolve(process.env.LLA_FX_DIR) : path.join(__dirname, 'fixtures', 'r31_tour');   /* دورِ ۳۲: LLA_FX_DIR=tests/fixtures/r32_tour (با --only) */
 const FILE = BOOT.FILE;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const PID = /pb_l_[a-z0-9]{6,}/g;
