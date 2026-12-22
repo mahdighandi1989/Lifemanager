@@ -2498,6 +2498,7 @@
     return toks(m[1]).map(stem).filter(function (w) { return w.length >= 3 && !/^(?:بشم|شم|کنم|بکنم|برم|بدم|بیام|ببینم|بفهمم|بدونم|بشه|کنه)$/.test(w); }); }
   ST.vagueGoal27 = function (s0) {
     var PR27 = A.PR; if (!PR27 || !PR27.bookPred || !s0) return null; var U = (s0.msgs || []).filter(isUser), m = U[U.length - 1]; if (!m) return null;
+    if (!(A.Q31 && A.Q31.FC33_READ)) return null;   /* دورِ ۳۳ (fcast33، §10.2 — FC-7 ِ ممیزی): صفحه از جملهٔ مبهمِ او 🎯 نمی‌سازد؛ فقط coach_state.fcast (قرنطینه با Q31.FC33_READ) */
     var t = String(m.text || ""), at = String(m.at || ""), C0 = s0.coach || {};
     /* (۲) پاسخِ کوتاهِ عددی به پرسشِ عددِ همان پیش‌بینی */
     var pu = U[U.length - 2], lp = pu ? (C0.preds || []).filter(function (y) { return y && y.pAsk && y.p == null && !y.out && String(y.at) === String(pu.at || ""); }).pop() : null, pv = lp ? bareNum27(t) : null;
