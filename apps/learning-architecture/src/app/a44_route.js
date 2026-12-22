@@ -749,10 +749,17 @@
     var cs26 = null; try { cs26 = !solvedNow && typeof A.liveCorrStale === "function" ? A.liveCorrStale({ pid: rid.pid || "", sess: (se0 && se0.id) || rid.sess || "" }) : null; } catch (e26) { cs26 = null; }
     /* دورِ ۳۱ (stage، C209 — F20): «حل به نتیجه رسید» فقط پس از وارسیِ نتیجه (به دستِ او یا صفحه: a45 ST.checked209، حکمِ «وارسی شد» ِ پرونده، یا فرمِ بازنگری).
        نتیجه‌ای که هنوز وارسی نشده ⇒ «مانده: وارسیِ نتیجه» — نه «حل به نتیجه رسید». */
-    var chk209 = null; try { if (atBack24 && !cs26) { var EV209 = (D.events || []).filter(function (e) { return e && !e.withdrawn; }), vr209 = EV209.filter(function (e) { return e.k === "verdict"; }).pop();
+    /* دورِ ۳۳ (take33، B33·D1 B s14 «نه، جوابم عوض شد: ۰.۱۹ است»): پس از پس‌گرفتنِ جواب، وارسی‌ها و بازنگریِ پیش از آن مالِ جوابِ پس‌گرفته‌اند — «فقط بازنگریِ خودت — حل به نتیجه رسید» دروغ بود.
+       وارسیِ رکورد (نه واژه): زمانِ آخرین پس‌گرفتن = حکمِ «وارسی شد» که به‌خاطرِ همان کنار رفت (b.chkSup / b.superseded) یا اصلاحِ پذیرفتهٔ جواب در دفترِ اصلاح‌های همان سشن (what = ans).
+       فقط رویدادها و وارسی‌های پس از آن شمرده می‌شوند. قرنطینه: Q31.TK33_CHK ⇒ راهِ پیشین. */
+    var tb33 = ""; try { if (!Q31.TK33_CHK) { var mx33 = function (t) { t = String(t || ""); if (t > tb33) tb33 = t; };
+        if (rid.pid) { var pg33 = A.S.get("eprog_" + rid.pid), b33 = pg33 && pg33.solve && pg33.solve.b && pg33.solve.b[1]; if (b33 && b33.verdict !== "verified") { if (b33.chkSup) mx33(b33.chkSup.at); if (b33.superseded) mx33(b33.superseded.at); } }
+        var se33 = se0 || (rid.sess ? A.S.get(rid.sess) : null); (((se33 && se33.coach) || {}).retracts || []).forEach(function (x) { if (x && x.ok && x.what === "ans" && !x.undone33 && !(x.undo33)) mx33(x.at); }); } } catch (e33) { tb33 = ""; }
+    var aft33 = function (e) { return !tb33 || String((e && e.at) || "") > tb33; };
+    var chk209 = null; try { if (atBack24 && !cs26) { var EV209 = (D.events || []).filter(function (e) { return e && !e.withdrawn && aft33(e); }), vr209 = EV209.filter(function (e) { return e.k === "verdict"; }).pop();
       if (vr209 && !/کنار رفت/.test(String(vr209.out || "")) && /^(?:وارسی شد|اثبات شد|ناممکن \(اثبات شد\)|درست در دامنه)/.test(String((vr209.lines || [])[0] || ""))) chk209 = { by: "verdict" };
       else if (EV209.some(function (e) { return e.k === "back"; })) chk209 = { by: "back" };
-      else chk209 = ST.checked209 ? ST.checked209(rid.pid ? { pid: rid.pid } : { sess: (se0 && se0.id) || rid.sess }) : null;
+      else chk209 = ST.checked209 ? ST.checked209(rid.pid ? { pid: rid.pid, since: tb33 } : { sess: (se0 && se0.id) || rid.sess, since: tb33 }) : null;
       if (!chk209 && rev26) chk209 = { by: "closed" }; } } catch (e209) { chk209 = null; }
     /* C209 (B31·D6 s20 p5 «فرضم اینه که … تموم شد دیگه!»): فرضیهٔ اکتشافیِ او مرحله را جابه‌جا نمی‌کند و نوار برچسبِ «ناتمام — اکتشافی» (B162) را نشان می‌دهد */
     var ex209 = null; try { if (!solvedNow && !atBack24 && ST.lastRes209) { var lr209 = ST.lastRes209(rid.pid ? { pid: rid.pid } : { sess: (se0 && se0.id) || rid.sess }); if (Q31.T5 && lr209 && lr209.x209 === "explore") ex209 = lr209; } } catch (e209b) { ex209 = null; }
@@ -761,7 +768,7 @@
     /* دورِ ۳۰ (story، C183 — A23-8 s10 «مقصد: هیچ چیدمانی نیست که همهٔ قوانین را با هم برآورد» پس از آنکه چیدمان پیدا و وارسی شد): وقتی نتیجهٔ وارسی‌شده‌ای خواسته را جواب
        داده و فقط بازنگری مانده، مقصد «پیدا شد: <نتیجه>» است و مرحلهٔ بعد را نام می‌برد — نه خواستهٔ آغازین چنانکه هنوز جسته شود. هم‌شکلِ منفی: پیش از وارسی (حدس، نتیجه‌ای که
        صفحه نسنجید، «شاید»، یا نتیجه‌ای که با عددِ کهنه به دست آمد — cs26) مقصد همان خواسته می‌ماند. */
-    var found30 = ""; try { if (atBack24 && !cs26) { var EV30 = (D.events || []).filter(function (e) { return e && !e.withdrawn; });
+    var found30 = ""; try { if (atBack24 && !cs26) { var EV30 = (D.events || []).filter(function (e) { return e && !e.withdrawn && aft33(e); });   /* دورِ ۳۳ (take33): نتیجهٔ پس‌گرفته «پیدا شد» نیست */
       var ver30 = EV30.filter(function (e) { return e.k === "verdict"; }).pop(), okV30 = ver30 && !/کنار رفت/.test(String(ver30.out || "")) && /^(?:وارسی شد|اثبات شد|ناممکن \(اثبات شد\)|درست در دامنه)/.test(String((ver30.lines || [])[0] || ""));
       var res30 = EV30.filter(function (e) { return (e.k === "ans" || e.k === "cres") && txt(String((e.lines || [])[0] || "")); }).pop();
       if (okV30 && res30) found30 = "پیدا شد: «" + clip(String(res30.lines[0]), 70) + "» — گامِ بعد: بازنگری"; } } catch (e30) { found30 = ""; }

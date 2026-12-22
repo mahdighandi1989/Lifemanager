@@ -4095,17 +4095,39 @@
     var pl30 = []; try { pl30 = pastLog30(s0, t, at, m); } catch (e) { console.warn(e); }   /* دورِ ۳۰ (C182) */
     var W = s0._which29; delete s0._which29;
     if (W && W.at !== at && W.list && W.list.length) { if (which29(s0, W, t, at)) { stay29(s0, t, at); return true; } }
+    /* دورِ ۳۳ (take33): پاسخِ او به پرسشِ بستهٔ «… انجام شد؟» ِ پیامِ پیشین */
+    if (!Q31.TK33_DONE) { try { if (done33Ans(s0, t, at)) { stay29(s0, t, at); return true; } } catch (e33) { console.warn(e33); } }
     var C = cands29(s0, t, at);
     if (!C.length) return stay29(s0, t, at) > 0 || pl30.length > 0;
     var strong = C.filter(function (c) { return c.k === 2; }), pick = strong.length ? strong : C;
     if (!strong.length && C.length > 1) { var q29 = sentsOf25(t).map(function (z) { return String(z).split(/\s*[،,؛]\s*/); }).reduce(function (a, b) { return a.concat(b); }, []).filter(function (z) { return did28(z, C[0].what); })[0] || t;   /* نقلِ همان بندِ گزارش («زنگ زدم»)، نه کلِ پیام */
       sysLine25(s0, "📅 «" + clip(q29, 40) + "» — کدام؟ " + C.map(function (c) { return "«" + clip(c.what, 50) + "»"; }).join(" یا ") + " — بگو کدام را انجام دادی تا همان بسته شود؛ تا نگویی چیزی بسته نمی‌شود.");
       s0._which29 = { at: at, list: C }; return true; }
+    /* دورِ ۳۳ (take33، B31·D45 dB1/dB3، C33-17 aC3 p41 «ماهِ پیش رفتم بانک» ⇒ «شنبه می‌رم بانک» بی خبر «انجام شد»؛ §10.2): صفحه دیگر خودش از هم‌فعلی/هم‌چیزیِ جمله کار را «انجام شد»
+       نمی‌بندد — بستن فقط با گزارشِ مدل (plan_done، deadline_done؛ همان نوبت پیش از این قلاب اعمال شده و آن کار دیگر نامزد نیست). نامزدِ الگو فقط پیشنهاد است ⇒ یک پرسشِ بسته:
+       «⟨بندِ خودش⟩ — همان ⟨کار⟩ بود؟ انجام شد؟»؛ «بله» ِ او (داور A.ARB، گونهٔ done) همان را می‌بندد، «نه» باز نگه می‌دارد. قرنطینه: Q31.TK33_DONE ⇒ بستنِ پیشینِ صفحه. */
+    if (!Q31.TK33_DONE) { var cl33 = sentsOf25(t).map(function (z) { return String(z).split(/\s*[،,؛]\s*/); }).reduce(function (a, b) { return a.concat(b); }, []).filter(function (z) { return pick.some(function (c) { return did28(z, c.what); }); })[0] || t;
+      s0._done33 = { at: at, state: "open", quote: clip(cl33, 80), list: pick.map(function (c) { return c.q ? { k: "q", id: c.q.id, what: clip(c.what, 80) } : c.r ? { k: "r", id: c.r.id, what: clip(c.what, 80) } : { k: "ask", pmsg: String(c.ask.P.msg || ""), what: clip(c.what, 80), date: c.ask.it.date || "" }; }) };
+      sysLine25(s0, "📅 «" + clip(cl33, 40) + "» — همان " + pick.map(function (c) { return "«" + clip(c.what, 50) + "»"; }).join(" و ") + " بود؟ انجام شد؟ (بله / نه — تا نگویی، چیزی بسته نمی‌شود.)");
+      stay29(s0, t, at); return true; }
     pick.forEach(function (c) { close29(s0, c, at, t); });
     stay29(s0, t, at);
     try { PR.planDlSync(s0); } catch (e) { }
     return true;
   };
+  /* دورِ ۳۳ (take33): پاسخ به «… انجام شد؟» — فقط وقتی داور بگوید پاسخِ همین پرسش است؛ «بله/باشه/شد» ⇒ همان کارهای هنوز باز بسته (حرفِ خودش نقل می‌شود)، «نه/نشد» ⇒ باز می‌مانند */
+  function done33Ans(s0, t, at) {
+    var Q = s0._done33; if (!Q || Q.state !== "open" || Q.at === at || !A.ARB) return false;
+    if (!A.ARB.answers(s0, t, "done")) { if (!Q.parked) Q.parked = { at: nowISO() }; return false; }
+    var d = A.ARB.decide(s0, t), pol = d.bare || d.lead || "";
+    var live = (Q.list || []).map(function (z) { if (z.k === "q") { var q = (s0.plans || []).filter(function (y) { return y && y.id === z.id; })[0]; return q && !q.done && (!q.state || q.state === "open") ? { k: 1, q: q, what: q.text } : null; }
+      if (z.k === "r") { var r = S.get(z.id); return r && !r.done ? { k: 1, r: r, what: r.quote || r.what } : null; }
+      var hit = null; pends26(s0).forEach(function (P) { if (String(P.msg || "") !== z.pmsg) return; (P.items || []).forEach(function (it) { if (!hit && it && nrm26(it.what) === nrm26(z.what)) hit = { k: 1, ask: { P: P, it: it }, what: it.what }; }); }); return hit; }).filter(Boolean);
+    if (pol === "yes" || pol === "ok" || pol === "done") { Q.state = "yes"; Q.ans = { at: at, quote: clip(t, 120) }; live.forEach(function (c) { close29(s0, c, at, t); });
+      if (live.length) sysLine25(s0, "✓ به «" + clip(t, 30) + "» ِ خودت «انجام شد»: " + live.map(function (c) { return "«" + clip(c.what, 50) + "»"; }).join(" و ")); try { PR.planDlSync(s0); } catch (e) { } return true; }
+    if (pol === "no" || pol === "notdone") { Q.state = "no"; Q.ans = { at: at, quote: clip(t, 120) }; sysLine25(s0, "📅 باز ماند — به «" + clip(t, 30) + "» ِ خودت: " + live.map(function (c) { return "«" + clip(c.what, 50) + "»"; }).join(" و ")); return true; }
+    return false;
+  }
   PR.cands29 = cands29;
   PR.R29_QUARANTINE = PR.R29_QUARANTINE || {};
   /* دورِ ۲۸ — بدنهٔ پیشینِ doneFromHer28 (قرنطینه، صدا زده نمی‌شود؛ دورِ ۲۹ C117/F6: پرسش‌های بازِ روز را نمی‌شمرد) */
