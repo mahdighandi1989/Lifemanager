@@ -595,3 +595,16 @@
   - Docs keep WL194/PR191/§12 129. corr32 → 195/192/130, ask32 → 196/193/131 on merge.
   - My checks on the merged tree, all green: build in sync; docs gate 14 passed; bind_oracle 373/373; r17_coach, r32_dates, r32_fcast and f8_pilot passed.
   - **Ruling: the `doneFromHer28` side effect** («ماهِ پیش رفتم بانک» closes an unbooked row with no model report). This is a page-decided close (§10.2). It goes to the next fixer list, «close only on the model's `plan_done`, else ask», and the round-33 live tour judges it. It does not block the work-branch merge (main is gated anyway).
+
+- **2026-12-22 — ask32 handed back and merged into the work branch** (merge 9767022b; ask32 head 2b668c97; 0.55M tokens).
+  - The docs were renumbered on merge to WL195/PR192/§12 130. The bundle was rebuilt. `r32_pack.js` keeps dates32's full copy.
+  - Ids: 10 of 11 FIXED, each with a replay test.
+  - Whole-tour replay: 226 turns changed in 12 runs. 8 runs are intended and 5 runs are environment. Unexplained: 0.
+  - Closed questions to her: 301 → 300.
+  - New flags: ASK32_HYPO, ASK32_REJ.
+  - **Ruling C32-2:** keep the audit's T12. Her «ثابت کردم» stays a check, and the reverted change stays reverted. If the model's report says no check was done, the model wins; the round-33 live tour judges it.
+  - **For the next fixer list:**
+    - «۱۲ آبانه» is not read as a date (dates).
+    - The pinned goal still carries the garbled text «… بود نه ۱۶» (corr).
+  - My checks on the merged tree: docs gate 14 passed. The page tests are running in the background: oracle, r17, f8_pilot, r31_answer, r32_ask, r32_dates, r32_fcast.
+  - Still waiting for corr32. It merges as WL196/PR193/§12 131.
