@@ -636,3 +636,7 @@
     - **Environment:** B_s19 (ids/order), C_pC1, C_pC2, C_pC3 (card order; dates32 and corr32 both proved this by re-dumps).
     - **Unexplained: 0.**
   - **NEXT:** launch the round-33 checkpoint full live tour (4 runners A/B/C/D per `runners/LAUNCH33.md`, page = work branch head) ⇒ totals vs round 32 + stop rule ⇒ `kit/gate_rest.sh` ⇒ main only if regression-free.
+
+- **2026-12-22 — round 33 (checkpoint full live tour) LAUNCHED.** 4 runners (A/B/C/D, Opus, background) per `runners/LAUNCH33.md`, page = work branch @ 077569a4, ports A 9300 · B 9350 · C 9400 · D 9450, output T/round33X, hand-backs T/reports/round33X_handback.md. Hourly checkpoint = `kit/checkpoint.sh` + STATE + push.
+  - **If interrupted:** re-launch each group with the LAUNCH33 line (HEAD 077569a4); it resumes from scenarios without DONE.
+  - **NEXT after all four hand back:** totals vs round 32 (PASS, defects by severity, questions to her, fresh/total), stop rule, regressions ⇒ if regression-free: `kit/gate_rest.sh` ⇒ merge to main ⇒ C204 zero-defect judges ⇒ next fixer cycle (list in the corr32/ask32 entries above).
