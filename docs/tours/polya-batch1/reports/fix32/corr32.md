@@ -2,14 +2,8 @@
 
 ## ▶ RESUME
 - **Base:** 9afe1d36 (work branch claude/life-program-flow-diagram-q37jvr). Worktree branch of this fixer; not pushed, not on main.
-- **State: STOPPED by the owner (2026-12-21).** All code, tests and docs are committed on this worktree branch (not pushed, not merged). Code head for the replay = 6f52ce5e (later commits are docs only). Tested green so far: `test_tour1_r32_corr.js` (every id case red on base 9afe1d36 ⇒ green), `test_tour1_r31_f8_pilot.js`, `test_tour1_r23_correction.js`, `test_tour1_r17_coach.js`, r18/r19b coach; docs gate 14 passed.
-- **Lost scratch results (must be re-run):** the whole-tour dump of the new build (stopped at 11/112 runs, `<S>/corr32/NEW` — discard), the diff against the pilot dump, the closed-question count, and the gate list `<S>/corr32/gate_list.txt` (bind_oracle 373/373, r31 answer/propagate, correction banks r22–r29, r28 story/prior, r27b leftovers, r19b/r20/r21 live). Nothing else is only in scratch.
-- **Exact next step (S = /tmp/claude-0/s/967059300564/scratchpad; W = this worktree):**
-  1. `cd W/apps/learning-architecture && python build.py && rm -rf S/corr32/newdist S/corr32/NEW && cp -r dist S/corr32/newdist`
-  2. `LLA_FILE=S/corr32/newdist/learning-architecture.html LLA_BROWSER_TIMEOUT=3600 node tests/tour1_r31_fullreplay.js dump --out S/corr32/NEW --jobs 2` (≈1.5–3 h; at most 2 browser jobs machine-wide)
-  3. `node tests/tour1_r31_fullreplay.js diff S/f8/DUMP_MERGED S/corr32/NEW --exclude tests/fixtures/r31_tour/NONREPRO.json --report S/corr32/diff.md` (DUMP_MERGED = pilot final dump, same src as base 9afe1d36; if it is gone, dump the base build `S/corr32/basetree` the same way first — recreate it with `git archive 9afe1d36 apps/learning-architecture frontend/public/assets/lla | tar -x -C S/corr32/basetree` + `build.py` there).
-  4. Classify every changed run (intended / side effect / unexplained), count page closed questions («❓» sys lines) base ⇒ new, then run the gate list: for each file `LLA_FILE=S/corr32/newdist/learning-architecture.html LLA_BROWSER_TIMEOUT=3600 node tests/<file>` (list in S/corr32/gate_list.txt, or rebuild it from this card).
-  5. Fill «Numbers», commit, hand back to the coordinator.
+- **State:** DONE (resumed 2026-12-22 after the owner's stop). Code head cc24aa08; whole-tour replay, diff, question count and gate list done — numbers below. Remaining step for the coordinator: verify, then bundle or merge into the work branch (not main).
+- **If resumed:** nothing is pending in this card; the scratch evidence is `/tmp/claude-0/s/967059300564/scratchpad/corr32/FINAL` (112 dumps), `/tmp/claude-0/s/967059300564/scratchpad/corr32/diff_final.md`, `/tmp/claude-0/s/967059300564/scratchpad/corr32/gate_final/RESULTS` and `/tmp/claude-0/s/967059300564/scratchpad/corr32/final_tests.log`.
 - **Base build for red-first:** `git archive 9afe1d36 apps/learning-architecture frontend/public/assets/lla | tar -x -C <S>/basetree` + `build.py` there; run tests with `LLA_FILE=<that dist>`.
 - **If resumed:** `python apps/learning-architecture/build.py`; compare `git log` with the «Commits» table below; continue at the first id not marked.
 
@@ -22,6 +16,10 @@
 | ac7e749d | A32-18: compound amount replaced whole in the chat statement (value check; magnitude from her source sentence) |
 | 6dabfce6 | C32-12: proposal refused after another operand of its step was corrected |
 | d7718cd2 | closed questions: both reported values in her sentence ⇒ no ask (A32-3, R32-D-7); third value ⇒ no «no» (C32-8, R32-D-6); word-number fix named (C32-11); flags C32_SIGN / C32_THIRD |
+| 5503f710 | replay side effects: a third value counts only when no reply number is one of the question's values (A_s01 «درآمد همون ۶۰ بود …» stays «no»); the held note never quotes page-made text |
+| 939da399 | a held stale line in the chat-only path is shown as «her line — stale note», not a text diff (B_nB1) |
+| 99eab3f9 | both-values check also needs the fix's quantity word in the quoted record (bank R24 #81 «۱۲ نفر» vs «۱۵ صندلی») |
+| cc24aa08 | the C32-12 check skips the correction that built the proposal (bank R27b c68) |
 | 19edf7d4, 6f52ce5e | docs: WORKLOG 194, PROGRESS 191, HANDBOOK §12 row 129, AUDIT_LOG, experience, REMOVAL_CANDIDATES; docs gate 14 passed |
 
 ## Per id (test = `apps/learning-architecture/tests/test_tour1_r32_corr.js`, red on base 9afe1d36 ⇒ green)
@@ -43,3 +41,26 @@
 | A32-16, R32-D-2, C31-23, pilot P01/P06 | NOT FIXED (not reached) | apply-engine identity/statement-garble cases; not worked in this round |
 | R32-D-3, R32-D-10, dp2 «۲۰۰ ⇒ ۱۰», tD3 bags «۱۰ ⇒ ۱۰٫۵», A32-7 | NOT FIXED (not reached) | units/scale family; A32-7 is a date ask on a past report ⇒ belongs to «dates32» |
 | R32-D-4 (coincidental number), R32-D-5 (chat «بله» to «این‌جا هم عوض شود؟» ignored), A32-6 | NOT FIXED | R32-D-5 is answer routing of the copy ask (→ «ask32»); R32-D-4 is the staleness engine (same as C32-5) |
+
+## Numbers (before = base 9afe1d36, after = this branch)
+- **bind_oracle** (`test_tour1_r31_bind_oracle.js`): 373/373 ⇒ 373/373 (correction 119/0/36, lookalike_synthetic 69/0/27, second_correction 119/0/36, lookalike_natural 66/0/10).
+- **Tests:** `test_tour1_r32_corr.js` has 23 replay checks over 18 round-32 fixtures. On base 9afe1d36 every id check is red and every look-alike is green; after the fix all are green. Gate list on the final build: r17/r18/r19b coach, f8_pilot, r23/r24/r25/r22 correction, banks r26–r29, r28 story/prior, r27b leftovers, r20 coach, r19b/r20/r21 live, r31 answer, r31 propagate — all green. r24 #81 and r27b c68 were red on the intermediate build and are fixed in 99eab3f9 / cc24aa08. Docs gate 14 passed.
+- **Whole-tour replay** (`tour1_r31_fullreplay.js`, 112 runs / 8281 turns; base = `/tmp/claude-0/s/967059300564/scratchpad/f8/DUMP_MERGED`, the pilot's final dump with the same source as 9afe1d36; NONREPRO excluded, 199 turns). The new build was dumped at 6f52ce5e. The 18 runs that changed were dumped again at 5503f710, and B_nB1 at 939da399. Result: **268 turns changed in 13 runs. Unexplained: 0.**
+  | Run | Turns | Class | Why |
+  |---|---|---|---|
+  | A_s01 | 22 | intended (+2 environment) | the second correction of «پولِ رنگ» reaches the chat record it already rewrote (record chain), with no «این‌جا هم عوض شود؟»; turns 232/261 have the same lines in another order |
+  | A_s02, C_aC3, C_pwC1, D_tD1, D_tD3 | 5/22/21/31/42 | intended | the kept line that got «⟳ کهنه» is listed among the changes (R32-D-14 family); C_pwC1 and D_tD1 no longer say «چیزی ثبت نشده بود»; D_tD3 msg `corr.n` +1 |
+  | B_nB1 | 33 | intended | same, chat-only path: «her line» — stale note |
+  | B_nB3 | 21 | intended | B32·D22: the second and third corrections reach the same row, with no copy question |
+  | B_s18 | 32 | intended | the model's rests include «solved» and the verdict is withdrawn ⇒ «حل شد» is set aside too (B26·D31 family) |
+  | C_s23 | 28 | intended (+4 environment) | C32-12: «آره، همون ۳٫۷۵» after «۸ ⇒ ۱۰» is refused, and the page names the base; then the turns shift. Turns 133–159: same-minute dossier lines in another order |
+  | D_s35 | 1 | intended | the API listing gains `liveCmp32` |
+  | B_oB1 | 1 | environment | a millisecond timestamp (`ptsAt`) inside a recorded message |
+  | B_s19 | 9 | environment | ids and ordering only; two dumps of the base differ in the same 9 turns |
+  Environment candidates were checked against a second dump of the base (`/tmp/claude-0/s/967059300564/scratchpad/corr32/BASE2`): A_pwA1, C_pC2, C_pC3, D_s31 and D_tD2 differ only in order or ids, and they no longer differ in the final diff.
+- **Page questions to her** (distinct lines in the replay): closed «❓» 16 ⇒ 16; «این‌جا هم عوض شود؟» 18 ⇒ 16 (A_s01 −1, B_nB3 −1: both were noise about a datum that had just been corrected); «کدام …؟» 1 ⇒ 1. **Total 35 ⇒ 33, and no new question.** The round-32 fixtures also lose 4 noise asks (A s09 p18, s03 p21, pA2 p10, tD3 p55), and C s23 p34 no longer stores a wrong «نه».
+- **Tokens:** my own usage is not visible to me, so it is not reported.
+
+## Open ruling requests
+1. **B32·D18:** the pinned goal is the model's own summary. Should the page stop asking «این‌جا هم عوض شود؟» about it (the model re-emits `pinned`; this reopens the page-ask half of A23-30), or should it get a model field?
+2. **Staleness engine (C32-5/7/17, A32-8, R32-D-4):** it treats «can be computed from» as «was computed from», and it uses stale operands. Proposal: its own family. Tier-4 implicit relations would stop proposing a number, and every operand would be taken at its current or accepted value.
