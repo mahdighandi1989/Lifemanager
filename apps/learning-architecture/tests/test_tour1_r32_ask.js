@@ -73,7 +73,9 @@ const FILE = require('./lla_boot.js').FILE;
     return [R.msgs.some(m => /✓ به گفتهٔ خودت ثبت شد/.test(m) && /۱۲ آبان/.test(m)), J(R.msgs.filter(m => /آبان/.test(m)).slice(-4))]; };
 
   /* ---- R32-D-13 (D tD2 p39/p40): «… قبول ندارم؛ نشد.» ⇒ پرسشِ بسته با واژهٔ خودش («… به «نشد» عوض کنم؟»)، نه «پس شد یا نشد؟»؛ «نه … همون درسته، شد.» ⇒ همان «شد» */
-  K.R32_D_13_D_tD2 = async () => { const R = await run('D_tD2', 50, () => APP.S.all('fcast', f => f && /باربری/.test(f.q || '')).map(f => f.outcome));
+  /* دورِ ۳۳ (fcast33): جواب‌های یخ‌زدهٔ دورِ ۳۲ هنوز coach_state.fcast نداشتند — آن 🎯 را خوانندهٔ خودِ صفحه ساخته و داوریِ خودکارش بسته بود (اکنون پشتِ APP.Q31.FC33_READ و FC33_VERDICT)؛ پرسشِ «عوض کنم؟» (rjAsk32) می‌ماند،
+     پس این بازپخش با همان دو پرچم روشن اجرا می‌شود (سوی خاموش: هیچ 🎯 ِ باربری ساخته نمی‌شود — test_tour1_r33_fcast.js) */
+  K.R32_D_13_D_tD2 = async () => { const R = await run('D_tD2', 50, () => APP.S.all('fcast', f => f && /باربری/.test(f.q || '')).map(f => f.outcome), ['FC33_READ', 'FC33_VERDICT']);
     const old = R.msgs.some(m => /پس «شد» یا «نشد»؟/.test(m)), ask = R.msgs.some(m => /به «نشد» عوض کنم؟/.test(m)), kept = R.msgs.some(m => /همان «شد» ماند/.test(m));
     return [!old && ask && kept && J(R.x) === J(['شد']), J({ old, ask, kept, x: R.x })]; };
 
