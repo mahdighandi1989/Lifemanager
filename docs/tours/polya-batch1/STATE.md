@@ -663,3 +663,19 @@
   - **A33-2 S1 — DATA LOSS, also on main:** after her contest of a ✗, the round-26 contest cache `C.arithRe` (BigInt inside) sits in the saved session ⇒ JSON.stringify throws ⇒ every save fails («ذخیره ناموفق (فضای مرورگر)»); 9 turns were lost on reload. **Fixed on the work branch now** (outside the fixer cycle because it is data loss): root = `C.arithRe` is non-enumerable (a per-turn cache, never saved); guard = `BigInt.prototype.toJSON` ⇒ digit string, so no save can fail on a BigInt again. Test `test_tour1_r33_bigint.js`: red on the old build («Do not know how to serialize a BigInt»), green on the new. Regression set running (`scratchpad/m34/summary.txt`).
   - **Main ruling:** main also has this bug. Per the owner's rule, main gets behavioural code only after a regression-free full live tour, so this fix rides with the next regression-free merge. It is flagged to the owner in plain words, since he may want it sooner.
   - Report: reports/round33A_handback.md. Waiting: C.
+- 2026-12-22 · round-33 **C handed back** (page 077569a4; **fresh 444/444**, LIVE; 0.65M tokens): PASS **4/21** (r32 4) — s24, s27, s28, pC2. Rows S1 1 · S2 27 · S3 36. Questions 85/73/12 (r32 85/69/16). Roots page-decided 34 · other 14 · display 9 · verify-failed 7 · model-missed 0.
+  - **New regressions:** **C33-15 S1** (pwC1: a correction of the brother's flow «۱۲ ⇒ ۹ m³/h» rewrote her own checked prior-work step «۱۲ پنل ⇒ ۹ پنل» by number match, with no «آره», labelled «به دستِ خودش ✓», and proposed «۵۲ ⇒ ۴۹» — page-decided, staleness/number-match family); C33-10 S2 (a two-item fcast booked only the last); C33-11 S2 (page self-settled 🎯 «شد» without fcast_verdict); C30-16 reopened (aC3, take-back of a correction).
+  - Kit fix owed: s21's kit solution is an illegal move (real key 1.Qd7), yet the page printed «حل شد» (C33-1).
+
+- **2026-12-22 — ROUND 33 COMPLETE (first fully LIVE round: fresh 1810/1810).**
+  - **PASS 20/112** — A 4/21 · B 7/34 · C 4/21 · D 5/36 (r32 25/112: A 2 · B 6 · C 4 · D 13; r32 D was inflated by 487/505 reused replies).
+  - Highest S1 in 2 scenarios: A s09 (A33-2 data loss, **fixed** in deae8207) and C pwC1 (C33-15). Questions to her 335 total / 42 noise (r32 341 / 49).
+  - Runner tokens: A 0.14M · B 0.62M · C 0.65M · D 0.59M = **2.00M**.
+  - **Not regression-free ⇒ main stays blocked.**
+  - **Stop rule (counted conservatively):** by the raw numbers PASS fell 25 ⇒ 20, so this is **cycle 1 of 2 without a rise**. Most of the fall is measurement (D), but I do not use that to reset the count. ⇒ **The next cycle MUST raise PASS above 20, or I stop and tell the owner.**
+  - **Next fixer cycle (Step 5 of round 33), ≤ 3 fixers, grouped by §10.2 root, not by id (decision of 2026-12-22):**
+    1. **fcast33** — the page books and settles 🎯 ONLY from model `fcast`/`fcast_verdict` verified against her words; the page's own 🎯 heuristics are quarantined behind a flag. Ids: B33·D12, B33·D19, R33-D-13, C33-10, C33-11, A33-18.
+    2. **stale33** — staleness and recompute proposals ONLY via the stored derivation (which value was computed from which), never by number matching; a rewrite of her own line always needs her «آره». Ids: **C33-15 S1**, R33-D-14/15/5/11/3/12/17, A33-16/6/10/15/17/20, C32-5/7/17, A32-8, A31-33/39, R32-D-2.
+    3. **take33** — take-back and correction chain + the model fields still owed: A33-9/11/12, C30-16, C33-20, B31·D37, B33·D1, B31·D45 / C33-17 (doneFromHer28: close only on plan_done, else ask), `coach_state.goal_update` for B32·D18, A32-2/C33-7.
+    - Then: the 9 INCOMPLETE D scenarios + any re-run in round 34 with FRESH coach replies (arms reached by her side). Kit fix C33-1 (s21 solution).
+  - **NEXT:** write `runners/FIX33.md` (three briefs) ⇒ BASE33 = work branch head ⇒ launch the 3 fixers ⇒ merged-tree filter ⇒ round-34 live tour.
