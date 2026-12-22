@@ -2,14 +2,9 @@
 
 ## ▶ RESUME
 - **Base:** 9afe1d36 (work branch claude/life-program-flow-diagram-q37jvr). Own worktree branch; not pushed, not on main.
-- **State (OWNER STOP 2026-12-21):** code, tests, flags (`APP.Q31.ASK32_HYPO`, `ASK32_REJ`, recorded in REMOVAL_CANDIDATES), experience update and rebuilt bundle are committed. Green on this code: `test_tour1_r32_ask.js` (on the page before 032d7237/59cd10c4; re-run), bind_oracle 373/373, r17_coach, f8_pilot (updated two-sided), r31_answer C31-11 (two-sided), r31_forecast 14/14, r31_dates 33/33, r31_stage, r31_prior, r31_loop_1…5, r31_forecast_replay. Fixed (replay-verified): B32·D11, A32-10, R32-D-11, R32-D-12, B32·D23, B32·D25, R32-D-13 (confirm ask in her word — still 1 question; full removal needs a model report: fcast_verdict was not offered for another conversation's 🎯), C32-3, C31-22, B32·D4. **NOT fixed — RULING NEEDED: C32-2** («ثابت کردم» counts as a check by round-31 CHECK209; question-selection path is audit T12 KEEP).
-- **LOST (scratch, must be re-run):** the whole-tour NEW dump (was ~64/112 on an older page) and its diff vs the pilot dump; question count before→after not measured yet. Partial diff (46 runs, older page) showed only A_s01 (a lone «پنجشنبه.» no longer answered the 🎯 due «کدام یکی؟» — fixed in 59cd10c4, unverified), A_s05 / C_pC2 order-only (environment).
-- **Next step (exact):**
-  1. `python apps/learning-architecture/build.py`
-  2. `cd apps/learning-architecture && LLA_BROWSER_TIMEOUT=3600 node tests/test_tour1_r32_ask.js` (expect 14/14; C32-2 check removed)
-  3. `S=/tmp/claude-0/s/967059300564/scratchpad/ask32; LLA_BROWSER_TIMEOUT=3600 node tests/tour1_r31_fullreplay.js dump --out $S/NEW --jobs 2` (BASE = `scratchpad/f8/DUMP_MERGED`, src identical to 9afe1d36; if the scratchpad is gone, dump BASE from 9afe1d36 with `LLA_FILE=` its built page)
-  4. `node tests/tour1_r31_fullreplay.js diff <BASE> $S/NEW --exclude tests/fixtures/r31_tour/NONREPRO.json --report $S/diff.md`; classify every changed run (intended / side effect / unexplained); count page questions with `python3 $S/count_q.py <BASE> $S/NEW` (copy of the script: distinct sys lines with «؟» per run).
-  5. Docs: WORKLOG entry (194), PROGRESS row, HANDBOOK §12 row (129), AUDIT_LOG line; docs gate; hand-back.
+- **State: DONE (2026-12-22, resumed after the owner's stop).** Head = the commit with this card. All tests green on the final code; whole-tour replay done and classified; docs written (WORKLOG 194, PROGRESS 191, HANDBOOK §12 row 129, AUDIT_LOG — numbers placeholder for the coordinator's renumbering); docs gate 14 passed. Next = coordinator: merge with corr32/dates32 (possible conflict in a41 `dateAnswer`), then checkpoint (a) live tour.
+- **Numbers.** bind_oracle 373/373 ⇒ 373/373. `test_tour1_r32_ask.js` 14/14 (base: every id replay red). Regression set green: r17_coach, f8_pilot (two-sided ASK32_REJ), r31_answer 8/8 (two-sided ASK32_HYPO), forecast 14/14, dates 33/33, stage, prior, loop_1–5, forecast_replay. Whole-tour replay vs `scratchpad/f8/DUMP_MERGED`: 226 changed turns in 12 runs — intended 8 (A_s01 📜 answer line, C_aC3 C31-22 wording, C_oC1 copy-ask echo, C_tC1/C_tC1t C32-3, D_s31 R32-D-11/12, D_tD2 R32-D-13, D_s35 API list), environment 5 (A_s05, A_tA1, B_s19, C_pC2, D_tD2 eval order/random ids/page URL), unexplained 0. A_s01 «پنجشنبه.» same as BASE. Questions to her 301 ⇒ 300.
+- **Found on resume:** the stricter corr naming lost A_s01 p62 «ببخشید، درآمد همون ۶۰ بود» (a correct «no»); fixed in 4024411d (number + word of the same thing, outside a sum) and verified by re-dump.
 - **If resumed:** `python apps/learning-architecture/build.py`; compare `git log` with the «Commits» list below; the first id without a FIXED test is the next step.
 
 ## Commits
@@ -25,3 +20,5 @@
 | 032d7237 | flags ASK32_HYPO / ASK32_REJ + two-sided tests; fixN only for phrase fixes |
 | 59cd10c4 | lone weekday sentence still answers «کدام یکی؟» |
 | (stop) | REMOVAL_CANDIDATES, experience update, bundle, this card |
+| 4024411d | corr ask named by its number with a word of the same thing outside a sum (A_s01 p62) |
+| (final) | docs numbers, resume card |
