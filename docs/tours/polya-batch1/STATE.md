@@ -683,3 +683,9 @@
 - **2026-12-22 — round-33 fixer cycle LAUNCHED** (brief `runners/FIX33.md`, base 7d3d9e05): **fcast33**, **stale33**, **take33** (Opus, background). Each works in its own worktree `scratchpad/wt_<name>` on local branch `fix33-<name>` (NOT pushed; saved by `kit/save_branches.sh` at every checkpoint), RESUME card `docs/tours/polya-batch1/reports/fix33/<name>.md` in its branch.
   - **If interrupted:** run `kit/save_branches.sh 33 fix33-fcast33 fix33-stale33 fix33-take33` FIRST, then re-launch each fixer with the same prompt plus «resume from your RESUME card».
   - **NEXT after the hand-backs:** merge the three (overlap expected between stale33 and take33) ⇒ merged-tree filter (page tests + whole-tour dump/diff) ⇒ round-34 live tour (all 112 + the 9 INCOMPLETE D re-run with fresh replies) ⇒ stop rule: PASS must exceed 20.
+- **2026-12-22 — STOP-RULE CONTINGENCY (told to the owner, who said «ادامه بده»).** If round 34 does not raise PASS above 20, then:
+  1. Stop the fix ⇒ tour ⇒ fix cycle.
+  2. Run an independent architecture review by an agent that wrote no fixes. It reads the page source, the defect lists of rounds 30–34 and the owner rulings, and writes `docs/decisions/<date>-lla-meaning-layer-review.md`. The report answers: which page layers still decide meaning, why the patches regress one another, and whether a layer must be redesigned.
+  3. Rebuild that layer ONCE (model says the meaning, page verifies; old path quarantined behind a flag), then one full live tour.
+  4. Meanwhile, safe proven changes (e.g. the A33-2 data-loss fix) go to main separately with the full gate, but only with the owner's OK, since the current rule requires a regression-free tour.
+  - **Never:** lower the bar (S3 counted as pass, scenarios dropped).
