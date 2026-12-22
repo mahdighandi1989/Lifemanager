@@ -6319,6 +6319,7 @@
     var ownV32 = numOccs(String(st.frag || "")).map(function (o) { return o.v; }), stepV32 = numOccs(nt).filter(function (o) { return !o.word; }).map(function (o) { return o.v; });
     var later32 = ((s.coach && s.coach.retracts) || []).filter(function (r) { if (!r || !r.ok || !r.at || String(r.at) <= String(st.at || "") || String(r.at) >= at || !txt(r.frag) || !txt(r.fix)) return false;
       var ov = numOccs(String(r.frag)).map(function (o) { return o.v; }), nv = numOccs(String(r.fix)).map(function (o) { return o.v; }); r._o32 = ov.filter(function (v) { return !nv.some(function (w) { return veq(v, w); }); });
+      if (r._o32.some(function (v) { return ownV32.some(function (w) { return veq(v, w); }); })) return false;   /* همان اصلاحی که این پیشنهاد را ساخت (بانکِ R27b c68: «۲٫۴ متر در ۱٫۵ متر» ⇒ «۲٫۸») */
       return r._o32.length && r._o32.some(function (v) { return stepV32.some(function (w) { return veq(v, w); }) && !ownV32.some(function (w) { return veq(v, w); }); }); })[0];
     if (later32) { var lf32 = clip(String(later32.fix), 30), lo32 = fmtNum(later32._o32[0], { fa: true }); delete later32._o32;
       s.msgs.push({ role: "sys", at: nowISO(), text: "پیشنهادِ گامِ " + fa(x.n) + " بر «" + lo32 + "» بنا بود که بعداً «" + lf32 + "» شد — صفحه آن گام را بازنویسی نکرد؛ با «" + lf32 + "» دوباره حساب شود." }); return true; }
