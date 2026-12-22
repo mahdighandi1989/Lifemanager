@@ -131,10 +131,10 @@
    "sha256": "de099f4ac2f2d7c82919d2f30bdbe1140a54f3936fe78a0318b545e4af78de43"
   },
   {
-   "bytes": 604570,
+   "bytes": 919826,
    "path": "blocks/round33.jsonl.gz",
-   "records": 978,
-   "sha256": "c9275880aaa51f523eb93ecb7d210aa9ec82da25d9b12f9d44ce22b3cf3e8d27"
+   "records": 1559,
+   "sha256": "2e3754690ec999bb4921b036e5d3405f4c684baa2065f609120f54d6800ae36b"
   }
  ],
  "build_commits": {
@@ -605,8 +605,8 @@
  },
  "counts": {
   "bank_cases": 2918,
-  "blocks": 16752,
-  "exchanges_total": 8468,
+  "blocks": 17333,
+  "exchanges_total": 8655,
   "per_round": {
    "models20": {
     "by_author": {
@@ -824,13 +824,13 @@
    },
    "round33": {
     "by_author": {
-     "no-reply": 2,
-     "runner-simulated": 382
+     "no-reply": 4,
+     "runner-simulated": 567
     },
-    "exchanges": 384,
-    "with_full_request": 384,
-    "with_page_outcome": 382,
-    "with_turn_verdict": 146
+    "exchanges": 571,
+    "with_full_request": 571,
+    "with_page_outcome": 567,
+    "with_turn_verdict": 311
    },
    "round4": {
     "by_author": {
@@ -894,10 +894,10 @@
  },
  "generator": "scripts/tours/collect_dataset.py",
  "scenarios": {
-  "bytes": 1289240,
+  "bytes": 1302383,
   "path": "scenarios.jsonl.gz",
   "records": 50,
-  "sha256": "ed3fb3e25aac70b9d546dcbb482a9fc537f2bb602054afeb594aa6908f5a6f52"
+  "sha256": "18c73bf453bf963945b35a7c7c763edca60d1ee7704b9941df5521c1f8b3cd57"
  },
  "schema_version": 1,
  "shards": [
@@ -1275,11 +1275,11 @@
    ]
   },
   {
-   "bytes": 279686,
+   "bytes": 421374,
    "path": "exchanges/round33.jsonl.gz",
    "preserved": false,
-   "records": 384,
-   "sha256": "0c81d54d07472b8354c5a18d384ef671b502d0a48c42f9e52ec44989c67b7213",
+   "records": 571,
+   "sha256": "7b14a073bf051237063c4a343315573cb0be0638221b631204c0e06b55017899",
    "sources": [
     "round33A",
     "round33B",
@@ -1644,8 +1644,8 @@
   },
   "eval_fraction": 0.2,
   "exchanges": {
-   "eval": 722,
-   "train": 2951
+   "eval": 804,
+   "train": 3056
   },
   "per_stratum": {
    "age_band": {
@@ -1722,7 +1722,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 19569650,
+ "total_bytes": 20039737,
  "verdict_linking": {
   "by_kind": {
    "criterion": {
@@ -1731,30 +1731,30 @@
     "with_turn_ref": 2190
    },
    "defect": {
-    "items": 1952,
-    "linked": 257,
-    "with_turn_ref": 716
+    "items": 1961,
+    "linked": 262,
+    "with_turn_ref": 721
    },
    "need": {
-    "items": 1813,
+    "items": 1826,
     "linked": 76,
     "with_turn_ref": 209
    },
    "turn_note": {
-    "items": 1716,
-    "linked": 134,
-    "with_turn_ref": 622
+    "items": 1772,
+    "linked": 175,
+    "with_turn_ref": 663
    },
    "turn_row": {
-    "items": 2393,
-    "linked": 1056,
-    "with_turn_ref": 2392
+    "items": 2507,
+    "linked": 1170,
+    "with_turn_ref": 2506
    }
   },
-  "items": 12262,
-  "linked": 2364,
-  "ratio_linked": 0.1928,
-  "scenario_level": 9898,
-  "with_turn_ref": 6129
+  "items": 12454,
+  "linked": 2524,
+  "ratio_linked": 0.2027,
+  "scenario_level": 9930,
+  "with_turn_ref": 6289
  }
 }

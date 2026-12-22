@@ -1,0 +1,1 @@
+{"eval": "(()=>{const bs=[...document.querySelectorAll(\".as-panel button, #main button\")].filter(b=>b.getClientRects().length).map(b=>b.textContent.trim().slice(0,40));return JSON.stringify(bs.filter(t=>/بله|نه|عوض|آری/.test(t)))})()"}

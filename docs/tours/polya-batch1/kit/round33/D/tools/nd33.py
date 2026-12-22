@@ -14,6 +14,8 @@ for x in parts:
     h=x.split('\n')[0]
     if h.startswith('# امروز'): print(x.split('\n')[1][:40])
     if h.startswith('# سشن'): print(x.replace('\n',' / ')[:400])
+    if h.startswith('# دانسته‌های قلمرو'):
+        import re as _r; print('----- DOMAIN:', ' | '.join(_r.findall(r'\] (pr_\w+ «[^»]+»)',x))[:600])
     if any(h.startswith(k) for k in skip): continue
     if h.startswith('# گفت‌وگو تا این لحظه'):
         L=x.split('\n')[1:]; print('----- CHAT (last 8 of %d)'%len(L)); [print('  '+l[:700]) for l in L[-8:]]; continue

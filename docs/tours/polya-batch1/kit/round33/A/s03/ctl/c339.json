@@ -1,0 +1,1 @@
+{"eval":"(()=>{const out=[];APP.S.all(\"eprob\",r=>r&&r.p&&/^pb_l_/.test(r.p.id)).forEach(r=>{APP.go(\"dossier\",r.p.id);const t=document.getElementById(\"main\").innerText;out.push(\"#### \"+r.p.id+\" \"+r.p.title+\"\\n\"+t.slice(Math.max(0,t.indexOf(\"📜\"))))});return out.join(\"\\n\")})()"}
