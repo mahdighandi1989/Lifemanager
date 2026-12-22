@@ -4961,11 +4961,6 @@
       var E = ord27.edit; if (!E || !mid || mid !== E.mid) return; var off = E.oldT.indexOf(rc.t), sp = E.spans; if (off < 0) { off = E.newT.indexOf(rc.t); sp = E.spansN; } if (off < 0) return;
       if (!inSp27(sp, off + o.s, off + o.e)) { o.eq27 = true; o.root = null; } });
     occ.forEach(function (o) { if (o.root && o.root.st === "old" && indep(o)) { o.twin = true; o.root = null; } });
-    /* دورِ ۳۳ (stale33، A33-15 A s03 p22 «اون ۵۰ نقطه رو بی‌حواس نوشتم؛ کلاً ۴۸ تا» ⇒ «نتیجهٔ «۱ + ۲ + … + ۱۰ = ۵۰»: از «۵۰» حساب شده بود؟»): عددی که درست پس از «=» ِ عبارتی آمده که
-       مقدارِ کهنه در آن نیست، حاصلِ همان عبارتِ نوشتهٔ اوست (حتی وقتی صفحه «…» را حساب نمی‌کند) — نه همان داده. وارسیِ شکلِ نوشته، نه معنا. قرنطینه: Q31.S33_RES. */
-    if (!(A.Q31 && A.Q31.S33_RES)) occ.forEach(function (o) { if (!o.root || o.root.st !== "old") return; var T = RC[o.ri].t, z = sents25(T).filter(function (q) { return o.s >= q[0] && o.s < q[1]; })[0] || [0, T.length], L = T.slice(z[0], o.s);
-      var m = /([^=:؛;،,]*?[0-9۰-۹٠-٩][^=]*?[+\-−×*÷\/][^=]*?)=\s*$/.exec(L); if (!m) return; var lhs = m[1]; if (!/[+\-−×*÷\/]/.test(lhs)) return;
-      if (numOccs(lhs).some(function (x) { return oldIs(x.v); })) return; o.twin = true; o.res33 = true; o.root = null; });
     /* دورِ ۲۶ (Q2، A26-34 tA1 «دبیش دقیقه‌ای ۲ لیتره» ⇐ «۱٫۶»؛ «هر روز: ۱۲ × ۲ = ۲۴ لیتر» ِ همان پیام): هم‌مقدار در بندی با نرخِ زمانیِ دیگر کمیتِ دیگری است (a38 rate26، همان سنجهٔ نسخه‌ها) */
     var R026 = RATE26.filter(function (r) { return r[1].test(String(opt.clause || "") + " " + numParts0(D).map(function (p) { return p.o; }).join(" ")); }).map(function (r) { return r[0]; });
     if (R026.length) occ.forEach(function (o) { if (!o.root || o.root.st !== "old" || o.zone === "given") return; var r1 = rate26(RC[o.ri].t, o); if (r1.length && !r1.some(function (x) { return R026.indexOf(x) >= 0; })) { o.twin = true; o.root = null; } });
