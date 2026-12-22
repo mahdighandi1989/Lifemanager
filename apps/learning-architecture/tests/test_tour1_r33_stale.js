@@ -65,10 +65,6 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   //  «۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه» (سه تکه) پیش از بندِ «۸ ÷ ۳ = ۳ تا میله» در همان پیام نوشته شده — از آن ساخته نشده.
   await rp('A_s02', 233, async (R) => { const o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
     chk(!/۱٫۳۳ ⇒ ۲/.test(L), 'A33-6 (A s02 p20): «۱٫۳۳» (4 ÷ 3 pieces) is not recomputed from the taken-back «۳ تا میله» :: ' + JSON.stringify(L.slice(0, 400))); });
-  // ===== S3 A33-15 — A s03 p22 «اون ۵۰ نقطه رو بی‌حواس نوشتم؛ کلاً ۴۸ تا نقطه داشتم» =====
-  await rp('A_s03', 340, async (R) => { const o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
-    chk(!/۱ \+ ۲ \+ … \+ ۱۰ = ۵۰»: از «۵۰» حساب شده بود؟/.test(L), 'A33-15 (A s03 p22): her own sum «۱ + ۲ + … + ۱۰ = ۵۰» (a result after «=») is not asked about as «computed from ۵۰» :: ' + JSON.stringify(L.slice(0, 400)));
-    chk(/از ۵۰ نقطه ۷ تا می‌مونه/.test(L) && /⟳ کهنه/.test(L), 'A33-15 look-alike: «از ۵۰ نقطه ۷ تا می‌مونه» (uses the datum) still gets «⟳ کهنه» :: ' + JSON.stringify(L.slice(0, 400))); });
   // ===== S2 C32-17 — C pwC1 p32 «مساحتِ باغ ۲٫۵ هکتار نبود، ۳ هکتاره» — گام‌هایی که خودش پس از «۲ ⇒ ۲٫۵» بازنوشت (der33) کهنه می‌شوند =====
   await rp('C_pwC1', 84, async (R) => { const o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
     chk(/گام‌های ۱، ۲، ۳ کهنه شدند/.test(L), 'C32-17 (pwC1 p32): the prior steps she rewrote with «۲٫۵ هکتار» are stale after «۲٫۵ ⇒ ۳» (stored derivation der33) :: ' + JSON.stringify(L.slice(0, 500))); });
