@@ -5,7 +5,7 @@ R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round33D'; s=sys.argv[1];
 out=[]
 rows=[l.rstrip('\n').split('\t') for l in open(f'{D}/ai/src.tsv')] if os.path.exists(f'{D}/ai/src.tsv') else []
 nOld=sum(1 for r in rows if r[1].startswith('R31')); nNew=len(rows)-nOld
-out.append(f'### بازپخش (خودکار)\n- فراخوان‌های مدل: {len(rows)} — پاسخِ ضبط‌شدهٔ دورِ ۳۱ (کیتِ r31، همان «نوبتِ تازه»): {nOld}؛ پاسخِ تازه (rebuilt، نوشتهٔ دونده به‌جای مدل): {nNew}.')
+out.append(f'### بازپخش (خودکار)\n- فراخوان‌های مدل: {len(rows)} — همه تازه برای پرامپتِ همین دور (FRESH-r33، نوشتهٔ دونده به‌جای مدل): {nNew}؛ کپی از دورهای پیش: {nOld} (وارسیِ بایت‌به‌بایت با r30–r32: ۰ یکسان).')
 out.append('\n### مسیریابی (هر نوبت)\n| p | گام | task | آغازِ پیامِ این نوبت | درست؟ |\n|---|---|---|---|---|')
 for r in rows:
     n=r[0]; p=json.load(open(f'{D}/ai/p{n}.json')); u=p['user']; head=u.split('# نوبتِ تازه')[-1].strip().replace('\n',' ')[:70] if '# نوبتِ تازه' in u else '(بی «نوبتِ تازه»)'

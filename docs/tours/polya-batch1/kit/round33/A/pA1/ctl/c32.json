@@ -1,0 +1,1 @@
+{"eval": "(()=>{APP.go(\"lprob\",__ID(0));return APP.state.sub+\" | \"+MT(\"❔\",400)+\"\\n\"+BL().split(\" | \").filter(x=>/lp-/.test(x)).join(\" | \")})()"}

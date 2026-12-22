@@ -1,0 +1,1 @@
+{"eval":"(()=>{const b=[...document.querySelectorAll(\"#main button\")].find(x=>/همه با هم/.test(x.textContent));const box=b.closest(\"div,li,section\");return box.innerText.slice(0,600)+\" ## BTNS: \"+[...box.querySelectorAll(\"button\")].map(x=>x.textContent.trim().slice(0,60)).join(\" | \")})()"}

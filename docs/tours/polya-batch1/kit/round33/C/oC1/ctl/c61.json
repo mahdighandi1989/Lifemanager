@@ -1,0 +1,1 @@
+{"eval": "(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const r=APP.liveAll()[0];APP.go(\"dossier\",r.p.id);await W(1200);const t=document.querySelector(\"#main\").innerText;const i=t.lastIndexOf(\"برنامهٔ هفتهٔ بعد\");return \"LEN \"+t.length+\" || \"+(i<0?\"NONE\":t.slice(i-400,i+700))+\" || TAIL \"+t.slice(-1800)})()"}

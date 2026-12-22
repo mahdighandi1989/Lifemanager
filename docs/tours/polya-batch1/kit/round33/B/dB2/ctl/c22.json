@@ -1,0 +1,1 @@
+{"eval": "(()=>{const R=JSON.parse(localStorage.getItem('mla.records.v1')||'{}');return JSON.stringify({F:Object.values(R).filter(r=>r&&r.type==='fcast').map(f=>({q:f.q,p:f.p,due:f.due})),D:Object.values(R).filter(r=>r&&/deadline|plan|dl/.test(r.type||'')).map(d=>({t:r=d.type,w:(d.what||d.text||'').slice(0,50),d:d.date||d.when,st:d.st||d.done}))})})()"}
