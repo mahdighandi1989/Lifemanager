@@ -654,3 +654,15 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Keep a correction chain on each record (which message produced its current value) and follow it on the next correction.
 4. Ask only when the report is not already confirmed by the user's own words; an answer that is neither option is not "no".
 5. A status line must be derived from the full list of changes, including "kept, now stale" — never a default "nothing happened".
+
+## Update 2026-12-22 — undo a taken-back correction from that correction's own journal; fix families at the root, not ids (Pólya R33 «take33»)
+- **Problem.** Four rounds stayed flat because every take-back id was patched where it showed up, and each patch made the page's own meaning logic bigger. The page read «that 4,200 was right after all» as a fresh correction of the correction message (which had no records of its own ⇒ «nothing recorded», stale marks kept, verdict/«solved»/title not restored), counted a chat's result event for every problem closed from that chat, rewrote a statement when an answer record was missing, rebooked a new unchecked answer as «correct work», counted checks of the withdrawn answer for the new one, asked about the pinned goal on any numeric correction, and closed plans on verb matches.
+- **Solution.** One mechanism per meaning, always a model report plus a record check: a take-back of a correction = a model `retract` whose `msg` lies in an accepted correction message and whose `fix` returns to that correction's old value ⇒ restore every history row stamped during that correction's synchronous application window (record `t0`..`at` on each accepted correction); a second correction reaches the rows that same window wrote. Scope verdict withdrawal by record identity (problem id, recorded solution, source-message story key). The pin changes only by a new verified field (`goal_update`), plans close only by `plan_done`; any pattern candidate becomes one closed question. Every old path stays behind a runtime flag with a two-sided test.
+- **What bit us.** Undo plus the ordinary correction path on the same message re-withdrew the verdict the undo had just restored — mark the report as an undo so the ordinary path skips verdict/«solved». A chat-level event without a problem id must not be attributed by "same chat".
+
+### How to Apply Elsewhere
+1. Give every applied change a journal window (start/end time of its synchronous application); undo = restore rows in that window whose current value still equals what the change wrote.
+2. Decide "this is a take-back" from the model's report and the change log (target message is a logged change; value returns to its old value), never from wording.
+3. Let a second change follow the first change's journal, not only the records built from the original message.
+4. Attribute shared-context events to an entity only by an explicit record link (id, stored solution, source message), never by "same conversation".
+5. When moving a decision from the page to a model field, keep the old path behind a flag and test both sides.

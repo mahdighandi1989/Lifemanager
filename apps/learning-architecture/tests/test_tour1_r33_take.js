@@ -65,9 +65,10 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     /* شبیه: اصلاح خودش اعمال شد («حل شد» ِ بیداری کنار رفت) */
     const Pw = P(o, /بیداری/); chk(Pw && Pw.state !== 'solved', 'B32·D18 look-alike: the correction itself still sets aside «حل شد» of the wake-up problem :: ' + JSON.stringify(Pw));
     /* goal_update (ساختگی روی همین وضع): عددِ تازه در پیامِ خودش ⇒ پذیرفته؛ عددی که نگفت ⇒ پرسشِ بسته و سنجاق دست نمی‌خورد */
-    const g = await R.page.evaluate(() => { const s = APP.ASSIST.cur(), p0 = s.pinned; APP.ASSIST.goalUpd33(s, { text: 'بیداریِ زود، ۴ روز از ۷' }); const p1 = s.pinned;
-      APP.ASSIST.goalUpd33(s, { text: 'بیداریِ زود، ۹ روز از ۷' }); const p2 = s.pinned, q = (s.coach || {}).goalAsk33; return { p0, p1, p2, q: q ? [q.state, q.text] : null, sys: (s.msgs || []).filter(m => m.role === 'sys').slice(-2).map(m => m.text) }; });
-    chk(g.p1 === 'بیداریِ زود، ۴ روز از ۷' && g.p2 === g.p1 && g.q && g.q[0] === 'open' && /۹ روز/.test(g.q[1]), 'goal_update: verified report changes the pin; an unverifiable number asks one closed question and changes nothing :: ' + JSON.stringify(g));
+    const g = await R.page.evaluate(() => { const s = APP.ASSIST.cur(), p0 = s.pinned, U = (s.msgs || []).filter(m => m.role === 'user' && !/^\s*\[/.test(String(m.text || ''))).pop(), n = (String((U && U.text) || '').match(/[۰-۹0-9]+/) || [''])[0];
+      const t1 = 'هدفِ تازهٔ خودم: ' + n + ' روزِ موفق در هفته'; APP.ASSIST.goalUpd33(s, { text: t1 }); const p1 = s.pinned;
+      APP.ASSIST.goalUpd33(s, { text: 'هدفِ تازهٔ خودم: ۹۸۷ روزِ موفق در هفته' }); const p2 = s.pinned, q = (s.coach || {}).goalAsk33; return { n, t1, p0, p1, p2, q: q ? [q.state, q.text] : null, sys: (s.msgs || []).filter(m => m.role === 'sys').slice(-2).map(m => m.text) }; });
+    chk(!!g.n && g.p1 === g.t1 && g.p2 === g.p1 && g.q && g.q[0] === 'open' && /۹۸۷/.test(g.q[1]), 'goal_update: a report whose new number is in her own message changes the pin; an unverifiable number asks one closed question and changes nothing :: ' + JSON.stringify(g));
   });
   // ===== B32·D18 در s19 p14 — «اون خواسته‌ی بالای گفت‌وگو رو هم عوض کن، ولی بنویس «۱۹ هفته تا عروسی»» ⇒ سنجاقِ مدل (۱۹ در پیامش) پذیرفته؛ پرسشِ سنجاق نه =====
   await rp('B_s19', 89, async (R) => { const o = await LIVE(R);
