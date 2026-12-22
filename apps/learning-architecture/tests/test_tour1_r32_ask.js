@@ -37,9 +37,11 @@ const FILE = require('./lla_boot.js').FILE;
     return [ok, J(x)]; };
 
   /* ---- A32-10 (A pA2 p11): پرسشِ «اصلاحِ «۲۰۰ جفت» به «۱۸۰ جفت»؟» که او نادیده گرفت («۹۸۰ + ۴۰ + ۲۰۰ = …») باز و کنار گذاشته می‌ماند — «همان ماند» نیست */
-  K.A32_10_A_pA2 = async () => { const R = await run('A_pA2', 103, () => { const C = APP.ASSIST.cur().coach || {}; return { st: (C.corrAsk31 || {}).state, parked: !!(C.corrAsk31 || {}).parked }; });
+  K.A32_10_A_pA2 = async () => { const R = await run('A_pA2', 103, () => { const C = APP.ASSIST.cur().coach || {}; return { st: (C.corrAsk31 || {}).state, parked: !!(C.corrAsk31 || {}).parked, applied: (C.retracts || []).some(x => x.ok && /۱۸۰/.test(JSON.stringify(x))) }; });
     const after = sysAfter(R, '۹۸۰ + ۴۰ + ۲۰۰') || []; const bad = after.some(m => /همان ماند/.test(m));
-    return [R.x && R.x.st === 'open' && R.x.parked && !bad, J({ x: R.x, after })]; };
+    /* پس از corr32 (A32-3): اصلاحِ روشنِ p10 بی‌پرسش اعمال می‌شود ⇒ پرسشی نیست که نادیده بماند؛ سازوکار را A32_10_lookalike می‌سنجد */
+    const okState = R.x && ((R.x.st === 'open' && R.x.parked) || (R.x.st !== 'open' && R.x.applied));
+    return [okState && !bad, J({ x: R.x, after })]; };
   /* هم‌ریخت (داور): نامِ پرسش = «اصلاح»، مقدار با یکایش، یا عددِ تنها در پاسخِ کوتاهِ بی‌حساب؛ عددِ درونِ حساب نه */
   K.A32_10_lookalike = async () => { const p = await page();
     const x = await p.evaluate(() => { const A = APP.ARB; const mk = (reply) => ({ id: 'cr_' + Math.random().toString(36).slice(2), seq: 3, msgs: [{ role: 'user', id: 'u1', text: 'اون ۲۰۰ جفت رو سرانگشتی گفتم؛ دقیقش ۱۸۰ جفته.', at: '2026-01-01T10:00:00.000Z' }, { role: 'ai', text: '…', at: '2026-01-01T10:00:05.000Z' }, { role: 'user', id: 'u2', text: reply, at: '2026-01-01T10:01:00.000Z' }],

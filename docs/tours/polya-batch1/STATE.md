@@ -626,3 +626,13 @@
     - the page tests on the merged tree (`scratchpad/m33/*.log`);
     - the whole-tour dump of the merged page, detached (`scratchpad/m33/NEW`, `m33/dump.done`), diffed against `f8/DUMP_MERGED`. The expected change set is the union of the three fixers' intended runs.
   - **NEXT:** if 0 unexplained ⇒ write RUNNER33/LAUNCH33 (copy RUNNER32, page = the work branch @ 7cf46861+) ⇒ round-33 checkpoint full live tour ⇒ `kit/gate_rest.sh` ⇒ main only if regression-free.
+
+- **2026-12-22 — merged-tree filter DONE (after dates32 + ask32 + corr32).**
+  - Page tests, all green: bind_oracle 373/373; r17_coach, f8_pilot, r31_answer NO ERRORS; r32_dates PASS; r32_fcast PASS; r32_corr OK (17 runs); r32_ask 14/14.
+  - **Merge overlap found and settled:** r32_ask A32_10_A_pA2 went red only after the corr32 merge. corr32 (A32-3) now applies «۲۰۰ جفت → ۱۸۰ جفت» on pA2 p10 straight from the model report, with no closed question, so the A32-10 situation on pA2 (an open question she ignored) can no longer arise there. **Ruling:** the pA2 check now passes in either state, open+parked or applied with no open question, and «همان ماند» is never allowed. The mechanism itself stays covered by `A32_10_lookalike`, which builds the question synthetically (green). Test-only change in `test_tour1_r32_ask.js`.
+  - Whole-tour replay of the merged page vs `f8/DUMP_MERGED`: 112 runs / 8281 turns, 521 turns changed in 23 runs, 199 excluded (NONREPRO). Classification:
+    - **Intended:** the union of the three fixers' intended runs: A_s01, A_s02, B_nB1, B_nB3, B_s18, C_aC3, C_oC1, C_pwC1, C_s22, C_s23, C_tC1, C_tC1t, D_s31, D_s35, D_s38, D_tD1, D_tD2, D_tD3.
+    - **Intended, reached through the merge:** B_oB1 turn 28/54. After «۴ روز از ۷، نه ۵», the «حل شد» of «بیداریِ ساعت ۶» is set aside together with the verdict. This is corr32's B26·D31 rule (as in B_s18), now reaching this run in combination. It is the right outcome because «حل شد» rested on the corrected number. The live tour judges it.
+    - **Environment:** B_s19 (ids/order), C_pC1, C_pC2, C_pC3 (card order; dates32 and corr32 both proved this by re-dumps).
+    - **Unexplained: 0.**
+  - **NEXT:** launch the round-33 checkpoint full live tour (4 runners A/B/C/D per `runners/LAUNCH33.md`, page = work branch head) ⇒ totals vs round 32 + stop rule ⇒ `kit/gate_rest.sh` ⇒ main only if regression-free.
