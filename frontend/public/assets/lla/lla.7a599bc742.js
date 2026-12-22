@@ -40132,7 +40132,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        بزرگی، در متنِ خودش)، نه واژه‌خوانی؛ old ِ نیامده یا مقدارِ تنها («عرضِ حیاط ۴ متره») ⇒ همان پرسشِ بسته. */
     var both32 = false; try { var o32 = txtOf(x.old).trim(), V32 = function (t) { return A.liveNumOccs ? A.liveNumOccs(String(t)).filter(function (q) { return !q.word; }).map(function (q) { return q.v; }) : []; };
       var inOwn32 = function (t) { if (!String(t || "").trim()) return false; if (hasTok20(own, t)) return true; var tv = V32(t), ov = V32(own); return !!tv.length && tv.every(function (v) { return ov.some(function (w) { return Math.abs(v - w) < 1e-9; }); }); };
-      both32 = !!o32 && !!fix && qNorm(o32) !== qNorm(fix) && inOwn32(o32) && inOwn32(fix) && V32(o32).join() !== V32(fix).join(); } catch (e32) { both32 = false; }
+      both32 = !!o32 && !!fix && qNorm(o32) !== qNorm(fix) && inOwn32(o32) && inOwn32(fix) && V32(o32).join() !== V32(fix).join()
+      /* … و کمیتِ fix همان کمیتِ نقلِ مدل است: هر واژهٔ نام‌گذارِ fix («نقطه»، «جفت») در تکهٔ نقل‌شده هست (بزرگی/پول/«تا» کنار) — «۱۲ نفر» برای «۱۵ صندلی داریم» نه (بانکِ R24 #81) */
+      if (both32) { var W32 = function (t) { return String(t || "").replace(/[0-9۰-۹٠-٩.,٫٬]+/g, " ").split(/[\s‌،,:؛.!؟?()«»]+/).filter(function (w) { return w.length >= 2 && !/^(?:هزار|میلیون|میلیارد|تومن|تومان|ریال|تا|و|هم|ه|ـه)$/.test(w); }); };
+        var FW32 = W32(String(fix).replace(/(?:ه|ست|است)$/, "")), SW32 = W32(frag); both32 = FW32.every(function (w) { var r = w.replace(/(?:ه|ست)$/, ""); return SW32.some(function (y) { return y.indexOf(r) === 0 || r.indexOf(y) === 0; }); }); } } catch (e32) { both32 = false; }
     if (!edit && !CORR20.test(own) && !(both32 && !Q31.C32_SIGN)) { if (Q31.F8_1) return { err: "پیامِ کنونی نشانهٔ اصلاحِ حرفِ خودش را ندارد" }; hint31.push("sign"); }
     /* دورِ ۲۲ (P3، D s36 «ظرفِ اول ۳۰ لیتر بود، نه ۲۰ لیتر. پس جوابم عوض میشه؟»): داوری با بندی است که مقدارِ درست در آن آمده، نه با «؟» ِ پایانِ پیام */
     if (!edit && fixQ22(own, fix) && !CORR19b.test(own)) { if (Q31.F8_2) return { err: "پرسش است، نه اصلاح" }; hint31.push("question"); }
