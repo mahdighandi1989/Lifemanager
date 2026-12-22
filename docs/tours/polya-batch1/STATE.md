@@ -577,3 +577,14 @@
     6. Round-33 checkpoint full live tour (RUNNER33 modelled on RUNNER32).
     7. Run the gate; then main only if there is no regression.
     8. Owed rulings: B32·D18, C32-2, plus the round-31 list above.
+
+- **2026-12-22 — RESUMED («ادامه بده").**
+  - The container and scratchpad survived the stop. `f8/DUMP_MERGED` (112 runs) and the three worktrees are still there, so no re-dump of the base is needed.
+  - The three fixers were resumed in their own worktrees to finish their RESUME items:
+    - the whole-tour dump of their head, with `--jobs 1` each so that three run at once on the 4 cores;
+    - the diff against `f8/DUMP_MERGED` with NONREPRO;
+    - the classification of the changed runs;
+    - the closed-question count;
+    - the missing gate tests;
+    - for ask32, its docs.
+  - Then: hand-backs, then merge (step 4 of the NEXT STEP list above).
