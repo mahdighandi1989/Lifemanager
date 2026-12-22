@@ -479,8 +479,8 @@
    "source": null
   },
   "round33D": {
-   "commit": null,
-   "source": null
+   "commit": "077569a4",
+   "source": "reports/round33D_handback.md"
   },
   "round3A": {
    "commit": null,
@@ -830,7 +830,7 @@
     "exchanges": 671,
     "with_full_request": 671,
     "with_page_outcome": 667,
-    "with_turn_verdict": 412
+    "with_turn_verdict": 565
    },
    "round4": {
     "by_author": {
@@ -894,10 +894,10 @@
  },
  "generator": "scripts/tours/collect_dataset.py",
  "scenarios": {
-  "bytes": 1309168,
+  "bytes": 1312607,
   "path": "scenarios.jsonl.gz",
   "records": 50,
-  "sha256": "af956ced6e69156c8bda1dd5f753dc4c744af0b046393e276c392e783ae78044"
+  "sha256": "e9b19836398fc21d7c6a6cbd583717cd7dc178ebd8d15553ec4a91f5110040ce"
  },
  "schema_version": 1,
  "shards": [
@@ -1275,11 +1275,11 @@
    ]
   },
   {
-   "bytes": 494474,
+   "bytes": 497769,
    "path": "exchanges/round33.jsonl.gz",
    "preserved": false,
    "records": 671,
-   "sha256": "b435f1c3cd86a9ff8acb3f7c8a554cc7f3988b3c0bfff0b608a0fe3be882ef6c",
+   "sha256": "9132ee2f77354c6179186056eb4e1c6dba3cb0e384a36e28172cadae3b2eef81",
    "sources": [
     "round33A",
     "round33B",
@@ -1722,7 +1722,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 20296743,
+ "total_bytes": 20303477,
  "verdict_linking": {
   "by_kind": {
    "criterion": {
@@ -1736,7 +1736,7 @@
     "with_turn_ref": 722
    },
    "need": {
-    "items": 1826,
+    "items": 1909,
     "linked": 76,
     "with_turn_ref": 209
    },
@@ -1746,15 +1746,15 @@
     "with_turn_ref": 704
    },
    "turn_row": {
-    "items": 2557,
-    "linked": 1220,
-    "with_turn_ref": 2556
+    "items": 2710,
+    "linked": 1373,
+    "with_turn_ref": 2709
    }
   },
-  "items": 12549,
-  "linked": 2616,
-  "ratio_linked": 0.2085,
-  "scenario_level": 9933,
-  "with_turn_ref": 6381
+  "items": 12785,
+  "linked": 2769,
+  "ratio_linked": 0.2166,
+  "scenario_level": 10016,
+  "with_turn_ref": 6534
  }
 }

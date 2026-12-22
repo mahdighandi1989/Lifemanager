@@ -10,7 +10,7 @@ K = json.load(open(f'{D}/j33.json', encoding='utf-8'))
 subprocess.run(['python3', f'{R}/tools/auto.py', s], capture_output=True)
 auto = open(f'{D}/auto.md', encoding='utf-8').read() if os.path.exists(f'{D}/auto.md') else ''
 q = subprocess.run(['python3', f'{R}/tools/qcount.py', s], capture_output=True, text=True).stdout
-crit = [list(c) for c in J['criteria']]
+crit = [['—', c[1], 'جداگانه در این دور حکم نگرفت (C201: حکمِ دورِ پیش برده نشد) — حکمِ سناریو از جدولِ ایرادها، مقایسهٔ سطربه‌سطرِ پیام‌های صفحه با دورِ ۳۲ (judge/'+s+'.sys.txt) و وارسیِ final.json'] for c in J['criteria']]
 for i, v, e in K.get('crit', []):
     if i is None: crit.append([v, e[0], e[1]])
     else: crit[i][0] = v; crit[i][2] = e
@@ -18,7 +18,7 @@ if K.get('crit_all'): crit = K['crit_all']
 L = [f"# {s} — {J['title']} — دورِ ۳۳ (گروهِ D · تورِ زندهٔ نقطهٔ وارسی)\n"]
 L.append('## خلاصه برای مالک\n' + K['summary'].strip() + '\n')
 L.append('## اجرا\n' + K.get('run', '').strip() + '\n- کیت: گام‌های خودِ او همان اجرای دورِ ۳۲ (round32D/specs «from r32 kit») + بازوهای تازهٔ این دور («new NF-…»)؛ **همهٔ پاسخ‌های مربی/دستیار/وارسی‌گر در همین دور تازه برای پرامپتِ همین نوبت نوشته شد (FRESH-r33، هیچ ai/rN.txt ِ پیشین کپی نشد)**. همهٔ داوری‌ها در همین دور دیده شد (C201).\n')
-L.append('## معیارها (با نوبت؛ متنِ معیار از طراحیِ سناریو، حکم و شاهد از همین دور)')
+L.append('## معیارها (متن از طراحیِ سناریو؛ «—» = جداگانه حکم نگرفت، نه «گذشت»)')
 for v, t, e in crit: L.append(f'- [{v}] {t} — {e}')
 L.append('\n## ایرادهای دورِ ۳۲ ِ این سناریو — در همین دور دیده شد')
 L.append('| id | وضع | p<N>/جا | توضیح | ریشهٔ §10.2 |\n|---|---|---|---|---|')
@@ -62,8 +62,14 @@ M = ['<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.9;
 M.append(f"<p><b>{e(K['mail_first'])}</b></p>")
 M.append(f"<p>{e(J['story'])}</p>")
 M.append('<h3>نسبت به دورِ پیش</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in K.get('delta', [])) + '</ul>')
-M.append('<h3>چه خوب کار کرد</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in K.get('good', J['good'])) + '</ul>')
+M.append('<h3>چه خوب کار کرد</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in (K.get('good') or [K['summary'].split('. ')[0].strip().rstrip('.') + '.'])) + '</ul>')
 M.append('<h3>چه درست نبود (از چشمِ خودِ او)</h3><ul>' + (''.join(f'<li>{e(x)}</li>' for x in K.get('bad', [])) or '<li>چیزی ندیدم.</li>') + '</ul>')
+res=K['result']
+if res.startswith('PASS'): NX=['همین سناریو در دورِ بعد دوباره سنجیده می‌شود تا پایداری‌اش دیده شود.']
+elif res.startswith('INCOMPLETE'): NX=['بخشِ اجرانشده در دورِ بعد با مسیرِ درست (همان صفحه/برگه‌ای که سناریو لازم دارد) دوباره اجرا می‌شود؛ تا آن وقت این سناریو «گذشت» حساب نمی‌شود.']
+else: NX=['ایرادهای صفحه به روتینِ اصلاح سپرده می‌شود و همین سناریو دورِ بعد دوباره آزموده می‌شود.']
+if any('M' in str(r[0]) for r in K.get('new',[])): NX.append('لغزش‌های مربیِ این دور (دونده) هم ثبت شد تا دورِ بعد تکرار نشود.')
+M.append('<h3>گامِ بعد</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in K.get('next', NX)) + '</ul>')
 M.append(f"<p>پرسش‌های بستهٔ خودِ صفحه در این سناریو: {K['q'][0]} (لازم {K['q'][1]}، بی‌جا {K['q'][2]}).</p>")
 M.append(f"<hr><p style='font-size:12px;color:#666'>برای ناظر: {e(K.get('footer', s + ' · ' + K['result']))}</p></div>")
 open(f'{D}/mail.html', 'w', encoding='utf-8').write(''.join(M))

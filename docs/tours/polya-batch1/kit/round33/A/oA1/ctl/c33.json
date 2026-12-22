@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"route\",__ID(0));const t=document.getElementById(\"main\").innerText;return (t.match(/.{0,60}(۱۰۰|۱۲ نفر|دست).{0,60}/g)||[\"NONE\"]).slice(0,5).join(\" ## \")})()"}
