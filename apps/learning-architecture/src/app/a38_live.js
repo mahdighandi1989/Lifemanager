@@ -4954,12 +4954,18 @@
         var r29 = o.run || o.rel; if (r29 && r29.res && r29.res !== o && (MAGRE27.test(T29.slice(r29.res.e, r29.res.e + 14)) || /^[\s‌]*(?:تومن|تومان|ریال)/.test(T29.slice(r29.res.e, r29.res.e + 10)))) { o.c143 = true; o.root = null; } } });
     var ord27 = opt.ord27 || null, inSp27 = function (sp, a, b) { return (sp || []).some(function (z) { return a < z[1] && b > z[0]; }); };
     if (ord27) occ.forEach(function (o) { var rc = RC[o.ri], mid = rc.mid || rc.hmid || "", at = rc.at || "";
+      if (ord27.srcT && o.root && o.root.st === "old" && o.s < ord27.srcAt && (mid ? mid === ord27.srcMid : nz(rc.t) === nz(ord27.srcT)) && nz(rc.t) === nz(ord27.srcT)) { o.pre33 = true; o.root = null; return; }   // دورِ ۳۳ (A33-6): پیش از بندِ داده در همان پیام
       if (mid && (ord27.fresh || []).indexOf(mid) >= 0 || ord27.freshAt && at && at >= ord27.freshAt) { o.fresh27 = true; o.root = null; return; }
       if (!o.root || o.root.st !== "old") return;
       if (ord27.preAt && at && at < ord27.preAt && rc.zone !== "given") { o.pre27 = true; o.root = null; return; }   // دادهٔ صورت/فرمِ فهم خودِ داده است، هر وقت نوشته شده باشد
       var E = ord27.edit; if (!E || !mid || mid !== E.mid) return; var off = E.oldT.indexOf(rc.t), sp = E.spans; if (off < 0) { off = E.newT.indexOf(rc.t); sp = E.spansN; } if (off < 0) return;
       if (!inSp27(sp, off + o.s, off + o.e)) { o.eq27 = true; o.root = null; } });
     occ.forEach(function (o) { if (o.root && o.root.st === "old" && indep(o)) { o.twin = true; o.root = null; } });
+    /* دورِ ۳۳ (stale33، A33-15 A s03 p22 «اون ۵۰ نقطه رو بی‌حواس نوشتم؛ کلاً ۴۸ تا» ⇒ «نتیجهٔ «۱ + ۲ + … + ۱۰ = ۵۰»: از «۵۰» حساب شده بود؟»): عددی که درست پس از «=» ِ عبارتی آمده که
+       مقدارِ کهنه در آن نیست، حاصلِ همان عبارتِ نوشتهٔ اوست (حتی وقتی صفحه «…» را حساب نمی‌کند) — نه همان داده. وارسیِ شکلِ نوشته، نه معنا. قرنطینه: Q31.S33_RES. */
+    if (!(A.Q31 && A.Q31.S33_RES)) occ.forEach(function (o) { if (!o.root || o.root.st !== "old") return; var T = RC[o.ri].t, z = sents25(T).filter(function (q) { return o.s >= q[0] && o.s < q[1]; })[0] || [0, T.length], L = T.slice(z[0], o.s);
+      var m = /([^=:؛;،,]*?[0-9۰-۹٠-٩][^=]*?[+\-−×*÷\/][^=]*?)=\s*$/.exec(L); if (!m) return; var lhs = m[1]; if (!/[+\-−×*÷\/]/.test(lhs)) return;
+      if (numOccs(lhs).some(function (x) { return oldIs(x.v); })) return; o.twin = true; o.res33 = true; o.root = null; });
     /* دورِ ۲۶ (Q2، A26-34 tA1 «دبیش دقیقه‌ای ۲ لیتره» ⇐ «۱٫۶»؛ «هر روز: ۱۲ × ۲ = ۲۴ لیتر» ِ همان پیام): هم‌مقدار در بندی با نرخِ زمانیِ دیگر کمیتِ دیگری است (a38 rate26، همان سنجهٔ نسخه‌ها) */
     var R026 = RATE26.filter(function (r) { return r[1].test(String(opt.clause || "") + " " + numParts0(D).map(function (p) { return p.o; }).join(" ")); }).map(function (r) { return r[0]; });
     if (R026.length) occ.forEach(function (o) { if (!o.root || o.root.st !== "old" || o.zone === "given") return; var r1 = rate26(RC[o.ri].t, o); if (r1.length && !r1.some(function (x) { return R026.indexOf(x) >= 0; })) { o.twin = true; o.root = null; } });
@@ -5347,6 +5353,9 @@
       /* دورِ ۳۳ (stale33، R33-D-14 tD3 p39 «میزِ دوم ۸ تا آستین می‌گیره، نه ۷»: در پیامِ منبع «۷» دو بار آمده ⇒ کلیدی ساخته نشد ⇒ ترتیبِ نوشتن خاموش ماند و ۱۴ عددِ نوشته‌شده
          در پیام‌های پیشین «حساب‌شده از ۷» شدند): بی کلید، نخستین بیانِ داده همان پیامی است که مدل نقل کرد (منبعِ وارسی‌شده) — نوشتهٔ پیش از آن از این داده ساخته نشده. قرنطینه: Q31.S33_ORD. */
       if (!o.preAt && !key && mi >= 0 && m.at && !(A.Q31 && A.Q31.S33_ORD)) o.preAt = String(m.at);
+      /* دورِ ۳۳ (stale33، A33-6 A s02 p20: «۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه، ۸ ÷ ۳ = ۳ تا میله» ⇒ پس‌گرفتنِ «۳ تا میله» «۱٫۳۳» را کهنه کرد): ترتیبِ نوشتن درونِ همان پیامِ منبع —
+         هم‌رقمی که **پیش از** بندِ داده در همان پیام نوشته شده، پیش از آن‌که داده را بگوید نوشته شده است و آن داده نیست. وارسیِ جایِ نوشته، نه معنا. قرنطینه: Q31.S33_ORD. */
+      if (!(A.Q31 && A.Q31.S33_ORD) && mi >= 0 && !o.edit) { var cl33 = fragClause(String(m.text || ""), D), i33 = cl33 ? String(m.text || "").indexOf(cl33) : -1; if (i33 > 0) { o.srcMid = msgId(m); o.srcT = String(m.text || ""); o.srcAt = i33; } }
     } catch (e) { console.warn(e); } return o; }
   A.liveOrd27 = function (sid, ref, D, x) { var se = S.get(sid), m = se && msgFind(se, ref); return ord27Of(se, m, D, x); };
   /* ---- دورِ ۲۹ (R2 correction، C89 + C142؛ خانوادهٔ F8: B29·D13 nB2 «۱۸ هم نه، ۲۰ هزار» ⇒ «۴۵۰ ⇒ ۴۸۰، ۳۰ ⇒ ۳۲»؛ D29-10 tD1 «۱۷۰ هم نیست، ۱۸۰»؛ D29-11 «۳۰۰۰ ⇒ ۳۶۰۰» (دقیق ۲۲ × ۱۸۰)؛
