@@ -1,0 +1,1 @@
+{"eval":"(()=>{const id=APP.S.all(\"eprob\",r=>r&&r.p&&/^pb_l_/.test(r.p.id)).map(r=>r.p.id)[0];APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;return t.split(\"\\n\").filter(l=>/دبیش|۱٫۶ لیتر|۲ لیتره/.test(l)).slice(0,8).join(\"\\n\")})()"}

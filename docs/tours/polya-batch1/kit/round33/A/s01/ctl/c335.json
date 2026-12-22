@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"today\");const t=document.getElementById(\"main\").innerText;const i=t.indexOf(\"کارهای موعددار\");return t.slice(i,i+250)+\" ||REM:\"+JSON.stringify((APP.S.all(\"rem\",x=>1)||[]).length)})()"}

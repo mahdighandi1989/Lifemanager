@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify((APP.ASSIST.cur().plans||[]).filter(p=>/تعمیر|داروخ|بیمه/.test(p.text)).map(p=>[p.id,p.text.slice(0,20),p.when,p.done,p.state,!!p.whenPend]))"}

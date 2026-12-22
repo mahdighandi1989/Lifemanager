@@ -1,0 +1,1 @@
+{"eval":"(()=>{const id=APP.S.all(\"achat\",x=>x&&x.msgs&&x.msgs.length).map(x=>x.id)[0];APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;const L=t.split(\"\\n\").filter(l=>/کهنه|برگهٔ #|۱۹٫۲|منتظر|🛎|⚠️|⏳|❓|↩/.test(l)).map(l=>l.slice(0,200));return id+\"\\n\"+L.join(\"\\n\")})()"}
