@@ -79,7 +79,9 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   // ===== B31·D45 — B dB1 p13 «آزمون رو امروز گرفتم» ⇒ نامزدِ صفحه فقط پیشنهاد (پرسشِ بسته)، بستن با گزارشِ مدل =====
   await rp('B_dB1', 35, async (R) => { const o = await LIVE(R), q = (await R.page.evaluate(() => { const s = APP.ASSIST.cur(); return s._done33 ? [s._done33.state, (s._done33.list || []).map(z => z.what)] : null; }));
     const closedByPage = o.plans.some(x => /آزمون/.test(x[0]) && x[1]) && !q;
-    chk(!closedByPage, 'B31·D45 (dB1 p13): the page never closes a plan from its own word match :: ' + JSON.stringify({ plans: o.plans, q })); });
+    chk(!closedByPage, 'B31·D45 (dB1 p13): the page never closes a plan from its own word match :: ' + JSON.stringify({ plans: o.plans, q }));
+    /* … و کارِ بازِ آزمون یا با گزارشِ مدل بسته شد، یا یک پرسشِ بستهٔ «همان … بود؟ انجام شد؟» دارد — نه «گذشت — انجام شد؟» ِ بی‌راه */
+    chk(o.plans.some(x => /آزمون/.test(x[0]) && x[1]) || (q && q[0] === 'open' && q[1].some(w => /آزمون/.test(w))), 'B31·D45 (dB1 p13): after «آزمون رو امروز گرفتم» the open exam item is either closed by the model report or asked once as a closed question :: ' + JSON.stringify({ plans: o.plans, q })); });
 
   // ===== A32-2 — A s09 p21 «… ۴۰۰ هم دقیق نبود … ۳۹۰» (retract msg = جملهٔ اصلاحِ نخست «۳۸۰ ⇐ ۴۰۰») ⇒ صورت و دادهٔ فرم که اصلاحِ نخست نوشت هم ۳۹۰ =====
   const STMT = (R) => R.page.evaluate(() => APP.liveAll().map(r => { const pg = APP.S.get('eprog_' + r.p.id), u1 = ((pg && pg.solve && pg.solve.u) || [])[1] || {}; return { t: r.p.title, stmt: String(r.p.statement || ''), dl: (u1.dl || []).map(x => x.t).join(' | '), one: u1.one || '' }; }));
@@ -87,6 +89,11 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(/۳۹۰/.test(j) && !/۴۰۰ هزار تموم|هر کیک ۴۰۰/.test(j.replace(/۴۰۰ هم دقیق/g, '')), 'A32-2 (A s09 p21): the second correction reaches the records the first correction wrote (statement / form datum show ۳۹۰, not ۴۰۰) :: ' + j.slice(0, 600)); });
   await rp('A_s09', 225, async (R) => { const L = await STMT(R), j = JSON.stringify(L);
     chk(!/۳۹۰/.test(j), 'TK33_CHAIN on: the old selection by source message only comes back (records keep ۴۰۰) :: ' + j.slice(0, 300)); }, 'A_s09_TK33_CHAIN', ['TK33_CHAIN']);
+
+  // ===== C33-7 — C oC1 p8 «… هفته‌ای ۱۵ ساعت … واقعیش ۱۲ ساعته» ⇒ صورتِ 🔭 ِ ساخته از پیامِ دیگر («… ۱۵ ساعت در هفته …») پرسیده می‌شود (بازنویسی نه) =====
+  await rp('C_oC1', 9, async (R) => { const o = await LIVE(R), Pp = o.P.filter(x => /۱۵ ساعت/.test(x.stmt))[0];
+    chk(o.asks.some(q => /صورتِ مسئله/.test(q[1]) && /۱۵/.test(q[2]) && /۱۲/.test(q[3])) || (Pp == null && o.P.some(x => /۱۲ ساعت/.test(x.stmt))), 'C33-7 (oC1 p8): the 🔭 statement built from another message with the same datum is asked once («این‌جا هم عوض شود؟»), never left silently :: ' + JSON.stringify({ asks: o.asks, P: o.P.map(x => x.stmt.slice(0, 80)) }));
+    chk(!o.P.some(x => /۱۲ ساعت/.test(x.stmt)) || o.asks.some(q => q[0] === 'yes'), 'C33-7: the page does not rewrite that statement without her «بله» :: ' + JSON.stringify(o.P.map(x => x.stmt.slice(0, 80)))); });
 
   console.log('ran: ' + ran.join(', '));
   await b.close();
