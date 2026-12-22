@@ -5343,6 +5343,9 @@
           return pw ? U.slice(0, mi + 1).filter(function (u) { return fzHas(String(u.text || ""), k0) || String(u.text || "").indexOf(k0) >= 0; })[0] : null; }).filter(Boolean);
         if (firsts.length === o.edit.spans.length && firsts.every(function (f) { return f.at; })) o.preAt = firsts.map(function (f) { return String(f.at); }).sort()[0]; return o; }
       var key = datumKey27(m.text, D); if (key && mi >= 0) { var first = U.slice(0, mi + 1).filter(function (u) { return fzHas(String(u.text || ""), key); })[0]; if (first && first.at) o.preAt = String(first.at); }
+      /* دورِ ۳۳ (stale33، R33-D-14 tD3 p39 «میزِ دوم ۸ تا آستین می‌گیره، نه ۷»: در پیامِ منبع «۷» دو بار آمده ⇒ کلیدی ساخته نشد ⇒ ترتیبِ نوشتن خاموش ماند و ۱۴ عددِ نوشته‌شده
+         در پیام‌های پیشین «حساب‌شده از ۷» شدند): بی کلید، نخستین بیانِ داده همان پیامی است که مدل نقل کرد (منبعِ وارسی‌شده) — نوشتهٔ پیش از آن از این داده ساخته نشده. قرنطینه: Q31.S33_ORD. */
+      if (!o.preAt && !key && mi >= 0 && m.at && !(A.Q31 && A.Q31.S33_ORD)) o.preAt = String(m.at);
     } catch (e) { console.warn(e); } return o; }
   A.liveOrd27 = function (sid, ref, D, x) { var se = S.get(sid), m = se && msgFind(se, ref); return ord27Of(se, m, D, x); };
   /* ---- دورِ ۲۹ (R2 correction، C89 + C142؛ خانوادهٔ F8: B29·D13 nB2 «۱۸ هم نه، ۲۰ هزار» ⇒ «۴۵۰ ⇒ ۴۸۰، ۳۰ ⇒ ۳۲»؛ D29-10 tD1 «۱۷۰ هم نیست، ۱۸۰»؛ D29-11 «۳۰۰۰ ⇒ ۳۶۰۰» (دقیق ۲۲ × ۱۸۰)؛
