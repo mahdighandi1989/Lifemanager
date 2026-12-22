@@ -1,0 +1,1 @@
+{"eval":"(()=>{const s=APP.ASSIST.cur();const r=APP.S.recs[s.id];const st=JSON.parse(localStorage.getItem(\"mla.records.v1\"))[s.id];return \"same=\"+(s===r)+\" mem=\"+s.msgs.length+\" rec=\"+r.msgs.length+\" ls=\"+st.msgs.length+\" status=\"+APP.S.status})()"}

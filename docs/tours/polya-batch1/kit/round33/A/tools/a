@@ -1,0 +1,17 @@
+#!/bin/bash
+# a SID N 'reply' ['cs json'] ['extra actions'] ['top'] : answer and print the sys lines that followed + next pending
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round33A
+L=$(ls $R/$1/out | grep -c '^s[0-9]*\.json')
+$R/tools/q "$@" > $R/$1/_a.out 2>&1
+grep -E "^===|TURN|TQ|ERROR|SRC END|EXIT" $R/$1/_a.out | cut -c1-500
+python3 - $1 <<'P'
+import json,sys,os,re
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round33A'; s=sys.argv[1]
+fs=sorted([f for f in os.listdir(f'{R}/{s}/out') if re.match(r's\d+\.json$',f)],key=lambda f:int(f[1:-5]))
+o=json.load(open(f'{R}/{s}/out/'+fs[-1]))
+m=(o.get('state') or {}).get('msgs') or []
+k=max([i for i,x in enumerate(m) if x.startswith('ai:')] or [0])
+for x in m[k:]: print('  >',x[:600])
+P
+N=$(ls $R/$1/ai | grep -c '^p'); [ -f $R/$1/ai/r$N.txt ] || python3 $R/tools/pk.py $1 $N 600 2>/dev/null | grep -E "^# (حسابِ|تاریخ|اصلاح|دو مسئله|مسئلهٔ دوم|کارِ دیگری|بستن|کارِ پیشینِ تو \(حکم)|^· (✓|✗|—|؟|گامِ|کارِ پیشینِ تو:|صفحه همین|در همین)" | cut -c1-${W2:-300}
+python3 $R/tools/vv.py $1 2>/dev/null | grep -E "^TQ" | cut -c1-260

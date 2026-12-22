@@ -129,6 +129,12 @@
    "path": "blocks/round32.jsonl.gz",
    "records": 1559,
    "sha256": "de099f4ac2f2d7c82919d2f30bdbe1140a54f3936fe78a0318b545e4af78de43"
+  },
+  {
+   "bytes": 604570,
+   "path": "blocks/round33.jsonl.gz",
+   "records": 978,
+   "sha256": "c9275880aaa51f523eb93ecb7d210aa9ec82da25d9b12f9d44ce22b3cf3e8d27"
   }
  ],
  "build_commits": {
@@ -460,6 +466,22 @@
    "commit": null,
    "source": null
   },
+  "round33A": {
+   "commit": null,
+   "source": null
+  },
+  "round33B": {
+   "commit": null,
+   "source": null
+  },
+  "round33C": {
+   "commit": null,
+   "source": null
+  },
+  "round33D": {
+   "commit": null,
+   "source": null
+  },
   "round3A": {
    "commit": null,
    "source": null
@@ -583,8 +605,8 @@
  },
  "counts": {
   "bank_cases": 2918,
-  "blocks": 15774,
-  "exchanges_total": 8084,
+  "blocks": 16752,
+  "exchanges_total": 8468,
   "per_round": {
    "models20": {
     "by_author": {
@@ -800,6 +822,16 @@
     "with_page_outcome": 810,
     "with_turn_verdict": 470
    },
+   "round33": {
+    "by_author": {
+     "no-reply": 2,
+     "runner-simulated": 382
+    },
+    "exchanges": 384,
+    "with_full_request": 384,
+    "with_page_outcome": 382,
+    "with_turn_verdict": 146
+   },
    "round4": {
     "by_author": {
      "no-reply": 1,
@@ -862,10 +894,10 @@
  },
  "generator": "scripts/tours/collect_dataset.py",
  "scenarios": {
-  "bytes": 1271742,
+  "bytes": 1289240,
   "path": "scenarios.jsonl.gz",
   "records": 50,
-  "sha256": "103102dede04a8c858ba6ef892208a4b63a950be18ac1c2dd0548606012c9df4"
+  "sha256": "ed3fb3e25aac70b9d546dcbb482a9fc537f2bb602054afeb594aa6908f5a6f52"
  },
  "schema_version": 1,
  "shards": [
@@ -1241,6 +1273,19 @@
     "round32C",
     "round32D"
    ]
+  },
+  {
+   "bytes": 279686,
+   "path": "exchanges/round33.jsonl.gz",
+   "preserved": false,
+   "records": 384,
+   "sha256": "0c81d54d07472b8354c5a18d384ef671b502d0a48c42f9e52ec44989c67b7213",
+   "sources": [
+    "round33A",
+    "round33B",
+    "round33C",
+    "round33D"
+   ]
   }
  ],
  "source_root": "<scratchpad>/tour1_polya",
@@ -1599,8 +1644,8 @@
   },
   "eval_fraction": 0.2,
   "exchanges": {
-   "eval": 674,
-   "train": 2615
+   "eval": 722,
+   "train": 2951
   },
   "per_stratum": {
    "age_band": {
@@ -1677,7 +1722,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 18667896,
+ "total_bytes": 19569650,
  "verdict_linking": {
   "by_kind": {
    "criterion": {
@@ -1686,30 +1731,30 @@
     "with_turn_ref": 2190
    },
    "defect": {
-    "items": 1926,
-    "linked": 244,
-    "with_turn_ref": 702
+    "items": 1952,
+    "linked": 257,
+    "with_turn_ref": 716
    },
    "need": {
-    "items": 1785,
+    "items": 1813,
     "linked": 76,
     "with_turn_ref": 209
    },
    "turn_note": {
-    "items": 1672,
-    "linked": 110,
-    "with_turn_ref": 598
+    "items": 1716,
+    "linked": 134,
+    "with_turn_ref": 622
    },
    "turn_row": {
-    "items": 2271,
-    "linked": 935,
-    "with_turn_ref": 2270
+    "items": 2393,
+    "linked": 1056,
+    "with_turn_ref": 2392
    }
   },
-  "items": 12042,
-  "linked": 2206,
-  "ratio_linked": 0.1832,
-  "scenario_level": 9836,
-  "with_turn_ref": 5969
+  "items": 12262,
+  "linked": 2364,
+  "ratio_linked": 0.1928,
+  "scenario_level": 9898,
+  "with_turn_ref": 6129
  }
 }

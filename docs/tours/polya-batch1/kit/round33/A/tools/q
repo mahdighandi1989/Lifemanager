@@ -1,0 +1,15 @@
+#!/bin/bash
+# q SID N 'reply' ['coach_state extras JSON'] ['extra actions JSON list'] ['top-level extras JSON']
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round33A
+python3 - "$3" "${4:-{\}}" "${5:-[]}" "${6:-{\}}" > $R/$1/_q.json <<'P' || exit 1
+import json,sys
+reply,cs,ex,top=sys.argv[1],(None if sys.argv[2]=="none" else json.loads(sys.argv[2])),json.loads(sys.argv[3]),json.loads(sys.argv[4])
+acts=[]
+if cs is not None and cs!="none":
+    c={"do":"coach_state","ph":"u","said":[],"ans":[],"stuck":False,"fail":False,"role":"self","nat":"practical","register":"تو"}
+    c.update(cs); acts.append(c)
+d={"reply":reply,"status":"related","next":False,"outside":"","know":[],"actions":acts+ex}
+d.update(top)
+print(json.dumps(d,ensure_ascii=False))
+P
+cp $R/$1/_q.json $R/$1/ai/r$2.txt; sleep 2; timeout 100 python3 $R/tools/drv.py $1

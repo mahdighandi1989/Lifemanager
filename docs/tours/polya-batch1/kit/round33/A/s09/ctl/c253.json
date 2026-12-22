@@ -1,0 +1,1 @@
+{"eval":"(()=>{const x=APP.S.all(\"fcast\",x=>1);const t=document.getElementById(\"main\").innerText;return JSON.stringify(x).slice(0,1500)+\" ## \"+t.slice(t.indexOf(\"داوری‌شده\"),t.indexOf(\"داوری‌شده\")+600)})()"}

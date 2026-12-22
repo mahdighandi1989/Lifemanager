@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"dossier\",\"pb_l_mvdlho4ygy5\");const t=document.getElementById(\"main\").innerText;return t.split(\"\\n\").filter(l=>/[۹9] ?[+\\-−] ?[۴۵]/.test(l)).slice(0,10).join(\"\\n\")})()"}

@@ -1,0 +1,6 @@
+#!/bin/bash
+# plog SID N ok(true/false) "reply" "quote"
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round33A; PRC=$(cat $R/$1/prc)
+A=$(python3 -c "import json,sys;print(json.dumps([{'do':'practice_log','prc':sys.argv[1],'what':'بازیابیِ بی‌نگاهِ برهانِ کاشی‌های L','ok':sys.argv[2]=='true','quote':sys.argv[3]}],ensure_ascii=False))" "$PRC" "$3" "$5")
+$R/tools/a $1 $2 "$4" '{"ph":"b","said":[],"nat":"proof"}' "$A" | grep -E "===|TURN|  >" | cut -c1-300
+for i in 1 2 3; do $R/tools/c $1 > $R/$1/_c2.out; grep -q "still running" $R/$1/_c2.out || break; done; grep -E "===|TURN|KIT" $R/$1/_c2.out | tail -2 | cut -c1-300

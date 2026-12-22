@@ -1,0 +1,1 @@
+{"eval": "(()=>{F('lpOReflect','نه؛ اشتباهم این بود که فقط طول رو با ۴ مقایسه کردم. حدس اصلاح‌شده: بلندترین جای بار قطر فضاییه.');C('.lp-outsave');C('.lp-solved');\nconst st=()=>[...document.querySelectorAll('[aria-live]')].map(e=>e.textContent.trim()).filter(x=>x&&x.length<300).join(' || ');\nreturn st()+'\\nSUB:'+APP.state.sub+'\\n'+FL('lpB')+'\\n'+MT('وارسیِ شکل',1500)})()\n"}

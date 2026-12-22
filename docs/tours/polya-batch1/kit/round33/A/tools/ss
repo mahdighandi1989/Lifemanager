@@ -1,0 +1,6 @@
+#!/bin/bash
+# ss SID "text" : new say (logged in rebuilt.log as «new»), then compact view of pending prompt
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round33A; S=$1
+python3 $R/tools/drv.py $S say "$2" > $R/$S/_ss.out 2>&1
+grep -E "^live|ERROR|TIMEOUT" $R/$S/_ss.out | cut -c1-300
+P=$(ls $R/$S/ai | grep -c '^p'); if [ ! -f $R/$S/ai/r$P.txt ]; then W=${W:-420} python3 $R/tools/vv.py $S | grep -E "^===|^TQ|^TURN|^#|^   ·|^  changed|^  ask|^  note|PRIOR|LASTSYS" | cut -c1-${W:-420}; python3 $R/tools/pk.py $S $P 600 2>/dev/null | grep -E "^· (✓|✗|—|؟)" | cut -c1-300; fi

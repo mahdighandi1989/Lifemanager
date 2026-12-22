@@ -1,0 +1,1 @@
+{"eval":"(()=>{const j=JSON.stringify(APP.S.recs);const by={};for(const k in APP.S.recs){const r=APP.S.recs[k];const n=JSON.stringify(r).length;by[r.type||\"?\"]=(by[r.type||\"?\"]||0)+n}return j.length+\" status=\"+APP.S.status+\" mode=\"+APP.S.mode+\" \"+JSON.stringify(by)})()"}
