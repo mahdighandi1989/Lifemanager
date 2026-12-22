@@ -609,3 +609,20 @@
   - My checks on the merged tree, all green: docs gate 14 passed; oracle 373/373; r17, f8_pilot, r31_answer, r32_ask, r32_dates and r32_fcast passed.
   - **Merge defect found and fixed:** the two fixers used different fixture names (ask32 `../r32_tour/X`, dates32 `r32_tour/X`), so r32_ask failed with ENOENT. `fxPath` in `tour1_r31_fullreplay.js` now accepts both.
   - Still waiting for corr32. It merges as WL196/PR193/§12 131.
+
+- **2026-12-22 — corr32 handed back and merged into the work branch** (merge 7cf46861; corr32 head 6e12960b; 0.57M tokens). **All three Step-5 fixers are now merged.**
+  - Docs were renumbered to WL196/PR193/§12 131, with the row date set to the merge day.
+  - Whole-tour replay: 268 turns changed in 13 runs. 11 runs are intended and 2 are environment. Unexplained: 0.
+  - Questions in the replay: 35 → 33, with no new question.
+  - Not fixed:
+    - the staleness-engine family: C32-5/7/17, A32-8, R32-D-4;
+    - A32-2;
+    - units and scale: R32-D-3/10, dp2, tD3.
+  - **Rulings:**
+    - **B32·D18:** the pinned goal is the model's own summary, so the page must not decide whether it changes (§10.2). The remedy is a model field, `coach_state.goal_update`, that the page verifies against her words. This goes to the next fixer list. Until then the current ask stays: it is one closed question, which is better than a silent page decision.
+    - **Staleness engine:** it gets its own fixer in the next cycle. The remedy is to treat «computed from» only by the record's stored derivation, never by «could be computed».
+  - **Step-5 fixer tokens:** corr32 0.57M + ask32 0.55M + dates32 0.48M = **1.60M** (round-31 fixers ≈ 7.2M).
+  - **Now running:**
+    - the page tests on the merged tree (`scratchpad/m33/*.log`);
+    - the whole-tour dump of the merged page, detached (`scratchpad/m33/NEW`, `m33/dump.done`), diffed against `f8/DUMP_MERGED`. The expected change set is the union of the three fixers' intended runs.
+  - **NEXT:** if 0 unexplained ⇒ write RUNNER33/LAUNCH33 (copy RUNNER32, page = the work branch @ 7cf46861+) ⇒ round-33 checkpoint full live tour ⇒ `kit/gate_rest.sh` ⇒ main only if regression-free.
