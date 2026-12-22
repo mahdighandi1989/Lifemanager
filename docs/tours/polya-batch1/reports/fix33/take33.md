@@ -5,6 +5,8 @@
 - **Done:** fixtures (4a326605); the family fix + test `tests/test_tour1_r33_take.js` + REMOVAL_CANDIDATES (41f4a721). First full run of the test on the new build: all checks green except A33-12 verdict and the synthetic goal_update check — both fixed in 41f4a721 (re-run owed).
 - **Red-first done:** `test_tour1_r33_take.js` on the base build (7d3d9e05): every id check red (A33-9, A33-11, A33-12 ×3, C30-16 ×2, B33·D1, C33-20, B_oB1 goal_update (no API), B32·D18 s19, C33-17, A32-2); the flag-on checks and look-alikes green. On the new build all green except the two fixed in 41f4a721 (re-run owed in the gate run).
 - **Since then:** 41964892 C33-7 (copy ask for a statement built from another message); bundle rebuilt in e2c9c746. The machine restarted once mid-gate (all jobs killed); base dump resumed with `--only <runs not yet in BASE>` (68/112 were done).
+- **Gate run B (on e2c9c746 build):** `test_tour1_r33_take` all green except B31·D45 (no candidate: the model sent only `past`) ⇒ fixed in a5e9fc0f (re-run owed on the next build); bigint, bind_oracle 373/373, r17_coach, f8_pilot green; rest of the list running.
+- **NEW dump:** built from a detached checkout of a5e9fc0f in `<scratch>/take33/newtree` (copied to `<scratch>/take33/newdist`), queued to start when the base dump ends (`start_new.sh`).
 - **Step now:** 3 — proof. Owed, in order: (a) re-run `test_tour1_r33_take.js` on the new build (`ONLY=A_s08,B_oB1,A_s09,A_s09_TK33_CHAIN` first); (b) red-first: same test with `LLA_FILE=<base build>` (base build = `git archive 7d3d9e05 apps/learning-architecture frontend/public/assets/lla | tar -x -C <S>/basetree` + `build.py` there, or the copy in `<scratch>/take33/basedist`); (c) gate list (bigint, bind_oracle 373/373, r17_coach, f8_pilot, r32 corr/ask/dates/fcast, r31 answer/propagate); (d) whole-tour dump BASE (7d3d9e05) and NEW, `--jobs 1` each (≈2 browser jobs total), diff, classify, count closed questions; (e) docs (WORKLOG next number, PROGRESS, HANDBOOK §12, AUDIT_LOG, experience update); (f) hand-back.
 - **If resumed:** `python apps/learning-architecture/build.py`; compare `git log 7d3d9e05..` with the «Commits» table; continue at the first owed item. Scratch (dumps, logs) may be gone: re-run, nothing is decided there.
 
@@ -18,3 +20,4 @@
 | 2232dd98 | docs: WORKLOG 198, PROGRESS 195, HANDBOOK §12 133, AUDIT_LOG, experience; goal_update synthetic check |
 | 41964892 | C33-7 copy ask (src) |
 | e2c9c746 | bundle rebuilt |
+| a5e9fc0f | B31·D45 (model `past` + one due plan ⇒ one closed question); R28 bank `doneRep` two-sided (src; bundle owed) |
