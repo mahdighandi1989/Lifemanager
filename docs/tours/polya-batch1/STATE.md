@@ -606,5 +606,6 @@
   - **For the next fixer list:**
     - «۱۲ آبانه» is not read as a date (dates).
     - The pinned goal still carries the garbled text «… بود نه ۱۶» (corr).
-  - My checks on the merged tree: docs gate 14 passed. The page tests are running in the background: oracle, r17, f8_pilot, r31_answer, r32_ask, r32_dates, r32_fcast.
+  - My checks on the merged tree, all green: docs gate 14 passed; oracle 373/373; r17, f8_pilot, r31_answer, r32_ask, r32_dates and r32_fcast passed.
+  - **Merge defect found and fixed:** the two fixers used different fixture names (ask32 `../r32_tour/X`, dates32 `r32_tour/X`), so r32_ask failed with ENOENT. `fxPath` in `tour1_r31_fullreplay.js` now accepts both.
   - Still waiting for corr32. It merges as WL196/PR193/§12 131.

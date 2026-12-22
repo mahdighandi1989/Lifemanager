@@ -29,7 +29,7 @@ const PID = /pb_l_[a-z0-9]{6,}/g;
 const nb = (t) => String(t).trim().replace(PID, 'PID').replace(/\b[a-z]{1,6}_m[a-z0-9]{9,}\b/g, 'RID').replace(/[\u{10000}-\u{10FFFF}]/gu, '');
 const keyOf = (u) => { u = String(u || ''); return (u.indexOf('# نوبتِ تازه') >= 0 ? nb(u.split('# نوبتِ تازه').pop()).slice(0, 240) : 'RAW:' + nb(u).slice(0, 120)); };
 /* دورِ ۳۲ (FIX32): نامِ «r32_tour/C_s22» ⇒ tests/fixtures/r32_tour/C_s22 (نامِ بی «/» همان r31_tour) */
-const fxPath = (name) => String(name).indexOf('/') >= 0 ? path.join(FX, '..', name) : path.join(FX, name);
+const fxPath = (name) => { name = String(name).replace(/^\.\.\//, ''); return name.indexOf('/') >= 0 ? path.join(FX, '..', name) : path.join(FX, name); }; /* «../r32_tour/X» (ask32) و «r32_tour/X» (dates32) یکی‌اند */
 const loadFx = (name) => JSON.parse(fs.readFileSync(fxPath(name) + '.json', 'utf8'));
 const loadRef = (name) => JSON.parse(zlib.gunzipSync(fs.readFileSync(fxPath(name) + '.ref.json.gz')).toString('utf8'));
 const allRuns = () => JSON.parse(fs.readFileSync(path.join(FX, 'INDEX.json'), 'utf8')).list.map(x => x.name);
