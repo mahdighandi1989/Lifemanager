@@ -690,3 +690,4 @@
   4. Meanwhile, safe proven changes (e.g. the A33-2 data-loss fix) go to main separately with the full gate, but only with the owner's OK, since the current rule requires a regression-free tour.
   - **Never:** lower the bar (S3 counted as pass, scenarios dropped).
 - 2026-12-22 20:13Z — fix33 hourly checkpoint. Branches bundled (round33): fcast33 128fcb21 (5 commits), stale33 bde290fe (2), take33 4a326605 (2). A33-2 regression set: boot_guard OK. r32_corr was killed by my own 50-min `timeout` (rc 124; its only 4 errors are the «browser has been closed» exceptions after the kill, under load from 3 fixers). Re-running it with no limit → `scratchpad/m34/r32_corr_rerun.log`.
+- 2026-12-22 21:17Z — fix33 hourly checkpoint. Bundled: fcast33 1878c40c (10); stale33 9674b1ff (4); take33 2232dd98 (5); r32_corr re-run (A33-2) still running (slow under load from 3 fixers).
