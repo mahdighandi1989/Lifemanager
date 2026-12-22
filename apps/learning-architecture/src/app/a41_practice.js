@@ -4098,6 +4098,13 @@
     /* دورِ ۳۳ (take33): پاسخِ او به پرسشِ بستهٔ «… انجام شد؟» ِ پیامِ پیشین */
     if (!Q31.TK33_DONE) { try { if (done33Ans(s0, t, at)) { stay29(s0, t, at); return true; } } catch (e33) { console.warn(e33); } }
     var C = cands29(s0, t, at);
+    /* دورِ ۳۳ (take33، B31·D45 dB1 p13 «آزمون رو امروز گرفتم» ⇒ «یکشنبه … گذشت — انجام شد؟» ماند): مدل گزارش کرد کاری گذشته انجام شد (coach_state.past، وارسی‌شده در pastAct32) ولی
+       plan_done نداد. یکی بودنش با کارِ ثبت‌شده معناست ⇒ صفحه نمی‌بندد؛ فقط وقتی دقیقاً یک کارِ بازِ ثبت‌شده که روزش رسیده یا گذشته (برنامهٔ تاریخ‌دار، یا ردیفِ «روزش گذشت») با متنِ
+       همان گزارش واژه‌ای مشترک دارد، همان یک پرسشِ بستهٔ «… همان ⟨کار⟩ بود؟ انجام شد؟» پرسیده می‌شود (آره ⇒ بسته). */
+    if (!C.length && !Q31.TK33_DONE) { try { var P32 = (s0.coach || {}).past32, td33 = today(); if (P32 && P32.at === at && (P32.t || []).length) { var px33 = P32.t.join(" ");
+        var K33 = (s0.plans || []).filter(function (q) { var w = String((q && q.when) || ""); return q && !q.done && (!q.state || q.state === "open") && String(q.at || "") !== at && /^\d{4}-\d\d-\d\d$/.test(w) && w <= td33 && ovD27(px33, q.text) >= 1; }).map(function (q) { return { k: 1, q: q, what: q.text }; });
+        pends26(s0).forEach(function (P) { (P.items || []).forEach(function (it) { if (it && it.gone31 && !it.pred && !(it.plan && K33.some(function (c) { return c.q.id === it.plan; })) && ovD27(px33, it.what) >= 1) K33.push({ k: 1, ask: { P: P, it: it }, what: it.what }); }); });
+        if (K33.length === 1) C = K33; } } catch (e33) { console.warn(e33); } }
     if (!C.length) return stay29(s0, t, at) > 0 || pl30.length > 0;
     var strong = C.filter(function (c) { return c.k === 2; }), pick = strong.length ? strong : C;
     if (!strong.length && C.length > 1) { var q29 = sentsOf25(t).map(function (z) { return String(z).split(/\s*[،,؛]\s*/); }).reduce(function (a, b) { return a.concat(b); }, []).filter(function (z) { return did28(z, C[0].what); })[0] || t;   /* نقلِ همان بندِ گزارش («زنگ زدم»)، نه کلِ پیام */
