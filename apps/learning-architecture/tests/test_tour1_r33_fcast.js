@@ -18,7 +18,7 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
   const b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); const errors = [], ran = []; let nq = 0;
   const chk = (c, m) => { if (!c) errors.push(m); };
   const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').indexOf(n) >= 0;
-  const J = (x) => JSON.stringify(x).slice(0, 900);
+  const J = (x) => String(JSON.stringify(x === undefined ? null : x)).slice(0, 900);
   /* هر پیامِ او با سطرهای صفحه پس از آن (همهٔ سشن‌ها) + دفترِ 🎯 */
   const ST = (R) => R.page.evaluate(() => { const o = { turns: [] };
     APP.S.all('achat').forEach(se => { const M = se.msgs || []; M.forEach((m, i) => { if (m.role !== 'user') return; const sys = []; for (let j = i + 1; j < M.length && M[j].role !== 'user'; j++) if (M[j].role === 'sys') sys.push(String(M[j].text)); o.turns.push({ u: String(m.text), sys }); }); });
@@ -40,7 +40,7 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     /* هم‌شکل: دو پیش‌بینیِ تازهٔ همان پیام ثبت می‌شوند */
     chk(fcOf(S, /^نصب تا عصرِ شنبه/).some(f => f.p === 70) && fcOf(S, /کاشی‌ها بشکنن/).some(f => f.p === 50), 'nB1 p17 look-alike: the two new forecasts are booked :: ' + J(S.fc));
     /* هم‌شکل (بازوی c): سه fcast_verdict ِ p18 می‌نشینند */
-    const t18 = at(S, /^تا ساعتِ ۴ عصر تموم شد/)[0]; chk(t18 && t18.sys.filter(x => /⇐ شد — به گفتهٔ خودت/.test(x)).length >= 2, 'nB1 p18 look-alike: the model verdicts settle :: ' + J(t18)); });
+    const t18 = at(S, /نصب تموم شد! تا ساعتِ ۴ عصر تموم شد/)[0]; chk(t18 && (t18.sys.join(' ').match(/⇐ شد — به گفتهٔ خودت/g) || []).length >= 3, 'nB1 p18 look-alike: the model verdicts settle :: ' + J(t18)); });
 
   // B33·D12 (dB1 p13) + B33·D19 (dB1 p16)
   await rp('B_dB1', async (S) => { const t = at(S, /^نه، هنوز آزمون رو نگرفتم\. ۶۵ درصد/)[0], F = S.fc.filter(f => /میانگین/.test(f.q) && /۱۳/.test(f.q));

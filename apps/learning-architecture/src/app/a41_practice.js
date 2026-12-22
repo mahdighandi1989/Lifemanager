@@ -2500,7 +2500,7 @@
     S.all("fcast", function (f) { return f && !f.sample && !f.outcome && f.src && f.src.chat === (s0 && s0.id); }).forEach(function (f) { if (!o.some(function (z) { return z.f && z.f.id === f.id; })) o.push({ y: null, f: f }); });
     return o; }
   PR.open33 = open33;
-  function pctOcc33(NU) { var O = [], re = /(?:^| )(\d{1,3}) ?(?:٪|%|درصد)(?= |$)/g, m; while ((m = re.exec(NU))) { var s = m.index + (m[0].charAt(0) === " " ? 1 : 0); O.push({ v: +m[1], s: s, e: m.index + m[0].length }); } return O; }
+  function pctOcc33(NU) { var O = [], re = /(?:^| )(\d{1,3}) ?(?:٪|%|درصد)/g, m; while ((m = re.exec(NU))) { var s = m.index + (m[0].charAt(0) === " " ? 1 : 0); O.push({ v: +m[1], s: s, e: m.index + m[0].length }); } return O; }
   PR.fcUpd33 = function (s0, z, p, raw) { var y = z.y, f = z.f || (y ? fcOf27(y) : null), was = y ? y.p : f ? f.p : null; if (was === p) return false;
     if (y) { (y.pHist = y.pHist || []).push({ p: y.p, at: nowISO(), why: clip(raw, 120), by: "model" }); y.p = p; }
     if (f && !f.outcome) { (f.pHist = f.pHist || []).push({ p: f.p, at: nowISO() }); f.p = p; delete f.est; S.put(f); } else if (!f && y) { var nf = fc27(s0, y, ""); y.fc0 = nf.id; }
@@ -3166,10 +3166,11 @@
         /* دورِ ۲۷ (C53؛ C27-20 pwC2 p29): پیامی که پاسخِ آن پرسش نبود ممکن است سرانجامِ روشنِ پیش‌بینیِ دیگری باشد («تاس رو ۶۰ بار انداختم، ۱۱ بار …») */
         var oc27 = null; try { oc27 = outcome28(s0, t, all.filter(function (y) { return !y.out && !(Q.kind === "res" && String(y.at) === String(Q.pred)); }), false); } catch (e) { console.warn(e); } return oc27 || Q; } }
     /* دورِ ۳۳ (fcast33، §10.2 — B33·D19 dB1 p16 / dB3 p17، p19، C33-11 pwC2 p29): از این‌جا به بعد صفحه خودش از حرفِ او داوری می‌کرد (سرانجامِ هم‌واژه، «… نه/آره»، پس‌گرفتن،
-       «داوریِ … رو قبول ندارم») و 🎯 هایی را می‌بست که او درباره‌شان چیزی نگفته بود. داوری فقط از fcast_verdict ِ مدل (شناسهٔ موجود + نقلِ عینی) — این راه پشتِ Q31.FC33_VERDICT */
-    if (!Q31.FC33_VERDICT) return did;
+       «داوریِ … رو قبول ندارم» بی پرسش) و 🎯 هایی را می‌بست که او درباره‌شان چیزی نگفته بود. داوری فقط از fcast_verdict ِ مدل (شناسهٔ موجود + نقلِ عینی) — این راه پشتِ Q31.FC33_VERDICT.
+       خاموش ⇒ فقط پرسش‌های بستهٔ «داوریِ … رو قبول ندارم» (tb31 ⇒ rjAsk32، بازبینیِ ask32) می‌مانند — و آن هم نه وقتی مدل در همین نوبت همان را با fcast_verdict ِ سنجیده گزارش کرد (C.fv33). */
+    var V33 = !!Q31.FC33_VERDICT; if (!V33 && String(C.fv33 || "") === at) return did;
     /* (۷) پس‌گرفتنِ داوری‌ای که همین حالا به حرفِ خودش نشست: «اشتباه گفتم، در واقع شد» ⇒ همان 🎯، با تاریخچه (بانکِ R26 #208؛ «نه، همون نشد درست بود» ⇒ هیچ: #220) */
-    var pu7 = U[U.length - 2], lastJ = all.filter(function (y) { return y.out && y.out.sess === s0.id && pu7 && String(y.out.at || "") >= String(pu7.at || ""); }).sort(function (a, b) { return String(a.out.at).localeCompare(String(b.out.at)); }).pop();
+    var pu7 = U[U.length - 2], lastJ = !V33 ? null : all.filter(function (y) { return y.out && y.out.sess === s0.id && pu7 && String(y.out.at || "") >= String(pu7.at || ""); }).sort(function (a, b) { return String(a.out.at).localeCompare(String(b.out.at)); }).pop();
     /* دورِ ۳۱ (D31-28 tD2 p40 «نه ببخشید، اشتباه کردم؛ همون درسته، شد.»): پس‌گرفتنِ همان بازنگریِ نوبتِ پیش (re31، 🎯 ِ گفت‌وگوی دیگر) — همان راهِ (۷) */
     var re31 = (s0.coach || {}).re31; if (Q31.F10 && re31 && pu7 && String(re31.at) === String(pu7.at || "") && /(?:^|[\s،])(?:اشتباه\s*(?:گفتم|کردم|زدم)|ببخشید|در\s*واقع|برعکس)(?![آ-ی])/.test(t)) { delete s0.coach.re31;
       var fr31 = S.get(re31.fc), d31 = dg(t), w7 = /(?:^|[\s،«؛])نشد(?![آ-ی])/.test(d31) ? "نشد" : /(?:^|[\s،«؛])شد(?![آ-ی])/.test(d31) ? "شد" : "";
@@ -3196,6 +3197,7 @@
       if (J31.length === 1 && want31 && want31 !== J31[0].out.res) { rjAsk32(s0, { pat: String(J31[0].at || ""), pkey: String(J31[0].key || "") }, predLab26(J31[0]), J31[0].out.res, want31, t, at); return J31[0]; }
       if (J31.length === 1) { sysLine25(s0, "🎯 " + predLab26(J31[0]) + " — داوریِ «" + J31[0].out.res + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return J31[0]; }
       if (J31.length > 1) { sysLine25(s0, "🎯 داوریِ کدام پیش‌بینی؟ — " + J31.slice(0, 4).map(predLab26).join(" · ") + ". درصدش یا چند واژه‌اش را بگو — تا نگویی چیزی عوض نمی‌شود."); return J31[0]; } }
+    if (!V33) return did;   /* دورِ ۳۳ (fcast33): بقیه داوریِ خودکارِ صفحه از حرفِ اوست (قرنطینه) */
     var v = PR.predVerdictIn(t), ref = v ? null : PR.predRefIn(t);
     /* دورِ ۲۸ (بانکِ R28 #156، nB1 p18): چند داوری در یک پیام («۲۳ … درست درومد، ۲۲ تا غلط بود») ⇒ هر بند جدا (outcome28)، نه یک داوری برای کلِ پیام */
     if ((dg(t).match(/درست\s*(?:درومد|دراومد|درآمد|بود|درنیومد|نبود)|(?:غلط|اشتباه)\s*(?:بود|درومد|دراومد)/g) || []).length >= 2) { v = null; ref = null; }
@@ -3257,6 +3259,7 @@
     if (!fc) return "این 🎯 در پیش‌بینی‌های این گفت‌وگو نیست — شناسه‌اش را از بلوکِ «🎯 داوری‌های این گفت‌وگو» بده؛ داوری عوض نشد";
     var was = fc.outcome || "", lab = "«" + clip(fc.q, 50) + "»" + (fc.p != null ? " (" + fa(fc.p) + "٪)" : "");
     try { var rq32 = s0.coach && s0.coach.rj32; if (rq32 && rq32.state === "open" && rq32.ref && rq32.ref.fc === fc.id) { rq32.state = "model"; rq32.ans = { at: nowISO(), t: clip(q, 160), model: true }; } } catch (e32) { }   // دورِ ۳۲ (ask32): گزارشِ مدل (با نقل) همان پرسشِ بسته را می‌بندد
+    try { (s0.coach = s0.coach || {}).fv33 = String(m.at || ""); } catch (e33) { }   /* دورِ ۳۳ (fcast33): گزارشِ سنجیدهٔ مدل در این نوبت ⇒ پرسشِ «داوریِ … رو قبول ندارم» ِ صفحه دوباره پرسیده نمی‌شود */
     if (!PR.reverdict26(fc, out, q, s0)) return { info: "🎯 " + lab + " همان «" + (was || "هنوز باز") + "» بود — چیزی عوض نشد." };
     S.put(s0);
     /* دورِ ۳۲ (dates32، §10.2): نخستین داوریِ 🎯 ِ باز از گزارشِ سنجیدهٔ مدل (نقلِ عینی + شناسهٔ موجود) — سطرِ خودش، نه «برگشت» */
@@ -3272,8 +3275,11 @@
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
   });
   if (AS && AS.promptHooks) AS.promptHooks.push(function (s0, msg) {
-    var t = String(msg || ""); if (!s0 || !/پیش[‌\s]?بینی/.test(t) || !/اشتباه|درستش\s*کن|برگردون|برش\s*گردون|پس\s*بگیر|هنوز|زده(?![آ-ی])|نزن|غلط\s*(?:زد|نشست|ثبت)/.test(t)) return "";
-    var L = S.all("fcast", function (f) { return f && !f.sample && f.outcome && ((f.src && f.src.chat === s0.id) || (f.judgedBy && f.judgedBy.sess === s0.id)); }); if (!L.length) return "";
+    var t = String(msg || ""); if (!s0 || /^\s*\[/.test(t)) return "";
+    /* دورِ ۳۳ (fcast33): پس‌گرفتن/اعتراض بی واژهٔ «پیش‌بینی» («نه ببخشید، اشتباه کردم؛ همون درسته، شد»، «داوریِ باربری رو قبول ندارم») هم شناسه را لازم دارد — 🎯 ِ داوری‌شدهٔ همین گفت‌وگو
+       در دو پیامِ اخیرش همیشه فهرست می‌شود؛ بقیه فقط با همان نشانه‌های پیشین */
+    var U33 = userMsgs(s0), pv33 = U33.length >= 2 ? String(U33[U33.length - 2].at || "") : "", ask33 = /پیش[‌\s]?بینی|داوری/.test(t) && /اشتباه|درستش\s*کن|برگردون|برش\s*گردون|پس\s*بگیر|هنوز|زده(?![آ-ی])|نزن|غلط\s*(?:زد|نشست|ثبت)|قبول\s*ندارم/.test(t);
+    var L = S.all("fcast", function (f) { return f && !f.sample && f.outcome && ((f.src && f.src.chat === s0.id) || (f.judgedBy && f.judgedBy.sess === s0.id)) && (ask33 || (pv33 && String(f.outcomeAt || "") >= pv33)); }); if (!L.length) return "";
     return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این پیش‌بینی‌ها اشتباه نشسته یا هنوز وقتش نرسیده، همان را با {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"open|شد|نشد\",\"quote\":\"عینِ حرفش در همین پیام\"} برگردان — صفحه نقل را می‌سنجد، داوریِ پیشین را در تاریخچه نگه می‌دارد و نتیجه را خودش زیرِ پیام می‌گوید؛ تا آن نتیجه نیامده نگو «درست شد»: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
   });
@@ -3501,6 +3507,9 @@
       if (/[؟?]\s*$/.test(st) || /(?:^|[\s،])(?:اگه|اگر|شاید|کاش)(?![آ-ی])/.test(st) || HABIT25.test(st) || PRED_EXPL.test(st) || PR.predVerdictIn(st) || /پیش[‌\s]?بینی|(?:٪|%|درصد)\s*(?:مطمئن|احتمال|اطمینان)/.test(st) || BIRTH26.test(st)) return;
       /* دورِ ۲۸ (بانکِ R28 #30، B28·D14 nB1 p16): «احتمالش ۴۰ درصده که جمعه بارون بیاد» — جملهٔ درصد‌دار با احتمال/اطمینان/شانس، به هر ترتیب، پیش‌بینی است (🎯 ِ R4)، نه کارِ تاریخ‌دارِ او */
       if (/(?:٪|%|درصد)/.test(st) && /(?:مطمئن|احتمال|اطمینان|شانس)/.test(st)) return;
+      /* دورِ ۳۳ (fcast33، C_pwC2 p33 «تقریباً مطمئنم تا آخرِ هفته فصلِ بیز رو تموم می‌کنم» ⇒ «📅 … کدام روز؟» پس از قرنطینهٔ خوانندهٔ 🎯 ِ صفحه): جملهٔ اطمینانِ بی‌عددِ خودش پیش‌بینی است
+         و مربی عددش را می‌پرسد (coach_state.fcast) — صفحه برایش پرسشِ روز نمی‌سازد (فقط پرسشِ صفحه کنار می‌رود؛ چیزی ثبت نمی‌شود) */
+      if (/(?:^|[\s،])(?:تقریباً\s*|خیلی\s*|کاملاً\s*)?مطمئنم(?![آ-ی])/.test(st)) return;
       /* دورِ ۲۸ (C19/C35؛ A28-34 oA1 p33 «تو «امروز» هنوز از من می‌پرسه «پنج‌شنبه رسماً جواب می‌دم»»): نقلِ سطرِ صفحه یا حرفِ پیشین در گلایه تعهدِ تازه نیست — روزِ درونِ «…» خوانده نمی‌شود */
       if (/«/.test(st) && /(?:^|[\s،])(?:می[‌\s]?پرسه|می[‌\s]?پرسی|پرسیدی|پرسید|نوشتی|نوشته|نوشتین|گفتی|میگه|می[‌\s]?گه|نشون[‌\s]?میده|نشون[‌\s]?می[‌\s]?ده|آوردی|زدی|اومده|آمده)(?![آ-ی])/.test(st)) st = st.replace(/«[^»]*(?:»|$)/g, " ");
       /* «هفتهٔ بعد، جمعه، …» یک تاریخ است — ویرگولش بند نمی‌شکند */

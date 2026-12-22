@@ -185,7 +185,10 @@ for (const G of ['A', 'B', 'C', 'D']) for (const sid of RUNS[G].sort()) {
     const inReply = {}; r.fx.replies.forEach(t => { let m; RID.lastIndex = 0; while ((m = RID.exec(String(t || '')))) inReply[m[1]] = 1; });
     if (Object.keys(inReply).length) { (r.prompts || []).forEach(addR); r.ref.forEach(x => addR(JSON.stringify(x)));
       Object.keys(rids).forEach(k => { if (!inReply[k]) delete rids[k]; });
-      r.fx.rids = Object.fromEntries(Object.entries(rids).map(([k, v]) => [k, [...v].sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0))])); } }
+      r.fx.rids = Object.fromEntries(Object.entries(rids).map(([k, v]) => [k, [...v].sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0))]));
+      /* دورِ ۳۳ (fcast33): متنِ هر 🎯 که پرامپت کنارِ شناسه‌اش نشان داد («fc_… «متن»») — بازپخش شناسه را با همین متن به رکوردِ همان 🎯 می‌برد، نه با ترتیبِ ساخت */
+      const RQ = /\b(fc_m[a-z0-9]{9,}) «([^«»]{1,80})»/g, ridq = {}; (r.prompts || []).forEach(t => { let m; RQ.lastIndex = 0; while ((m = RQ.exec(String(t || '')))) if (!ridq[m[1]]) ridq[m[1]] = m[2]; });
+      if (Object.keys(ridq).length) r.fx.ridq = ridq; } }
   const fxs = JSON.stringify(r.fx), refs = JSON.stringify({ name, ref: r.ref });
   const em = EMAIL.exec(fxs) || EMAIL.exec(refs); if (em) throw new Error(name + ': e-mail-like text in the fixture: ' + em[0].replace(/@.*/, '@…'));
   fs.writeFileSync(path.join(OUT, name + '.json'), fxs);

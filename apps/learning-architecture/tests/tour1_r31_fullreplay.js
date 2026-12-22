@@ -122,8 +122,12 @@ async function replayRunOnce(browser, name, opt) {
     await sync(); t = sub(t);
     /* شناسه‌های رکوردهای دیگر (pq_/fc_/prc_ … زمان‌دار): اگر در صفحهٔ این اجرا نیست، i-امینِ ضبط‌شده ⇐ i-امینِ ساخته‌شده با همان پیشوند */
     if (fx.rids) { const need = {}; t.replace(/\b([a-z]{1,6})_(m[a-z0-9]{9,})\b/g, (id, pf) => { if (fx.rids[pf]) need[pf] = 1; return id; });
-      if (Object.keys(need).length) { const cur = await p.evaluate((pfs) => { const o = {}; pfs.forEach(pf => { o[pf] = Object.keys(APP.S.recs || {}).filter(k => k.indexOf(pf + '_m') === 0).sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0)); }); return o; }, Object.keys(need)).catch(() => ({}));
-        t = t.replace(/\b([a-z]{1,6})_(m[a-z0-9]{9,})\b/g, (id, pf) => { const C = cur[pf] || [], O = fx.rids[pf] || []; if (C.indexOf(id) >= 0) return id; const i = O.indexOf(id); return i >= 0 && C[i] ? C[i] : id; }); } }
+      if (Object.keys(need).length) { const cur = await p.evaluate((pfs) => { const o = {}; pfs.forEach(pf => { o[pf] = Object.keys(APP.S.recs || {}).filter(k => k.indexOf(pf + '_m') === 0).sort((a, b) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0)); });
+          /* دورِ ۳۳ (fcast33): متنِ بریده‌شدهٔ هر 🎯 (همان clip(q, 60) ِ پرامپت) برای نگاشت با fx.ridq */
+          o.__q = {}; (o.fc || []).forEach(k => { const r = APP.S.recs[k]; let x = String((r && r.q) || '').replace(/\s+/g, ' ').trim(); x = x.length > 60 ? x.slice(0, 59) + '…' : x; o.__q[k] = x.replace(/[«»]/g, ''); }); return o; }, Object.keys(need)).catch(() => ({}));
+        t = t.replace(/\b([a-z]{1,6})_(m[a-z0-9]{9,})\b/g, (id, pf) => { const C = cur[pf] || [], O = fx.rids[pf] || []; if (C.indexOf(id) >= 0) return id;
+          if (pf === 'fc' && fx.ridq && fx.ridq[id] && cur.__q) { const hit = C.filter(k => cur.__q[k] === fx.ridq[id]); if (hit.length === 1) return hit[0]; }
+          const i = O.indexOf(id); return i >= 0 && C[i] ? C[i] : id; }); } }
     return t; };
   await p.exposeFunction('__ask31', ask);
   /* میزبان: برگه‌ها/درایو/نامه درون‌حافظه، ماندگار در بارگذاریِ دوباره (همان رفتارِ دیسکِ سازِ دونده) */

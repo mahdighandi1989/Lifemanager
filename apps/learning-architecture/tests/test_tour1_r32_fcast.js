@@ -18,8 +18,8 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     p.on('pageerror', e => errors.push('pageerror: ' + e.message)); p.on('dialog', d => { d.dismiss(); }); await p.route('**/fonts.googleapis.com/**', r => r.abort());
     await p.clock.install({ time: new Date(T0) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS); };
   /* یک پیام با گزارشِ fcast ِ داده‌شده ⇒ 🎯 های گفت‌وگو و سطرهای صفحه */
-  const say = async (t, fc, extra) => { await open(); return p.evaluate(async (A) => { const n0 = __sys().length; const cs = __cs(Object.assign({ said: ['pred'] }, A.extra || {})); if (A.fc) cs.fcast = A.fc;
-    await __say(A.t, 'خب.', [cs]); const C = (__cur().coach || {}); return { l: __sys().slice(n0), preds: (C.preds || []).map(y => ({ text: y.text, p: y.p, due: y.due || y.duePend || '', by: y.by })), fc: APP.S.all('fcast').filter(f => !f.sample).map(f => ({ q: f.q, p: f.p, due: f.due || '' })), td: APP.today() }; }, { t, fc, extra }); };
+  const say = async (t, fc, extra, q31) => { await open(); return p.evaluate(async (A) => { (A.q31 || []).forEach(k => { APP.Q31[k] = true; }); const n0 = __sys().length; const cs = __cs(Object.assign({ said: ['pred'] }, A.extra || {})); if (A.fc) cs.fcast = A.fc;
+    await __say(A.t, 'خب.', [cs]); const C = (__cur().coach || {}); return { l: __sys().slice(n0), preds: (C.preds || []).map(y => ({ text: y.text, p: y.p, due: y.due || y.duePend || '', by: y.by })), fc: APP.S.all('fcast').filter(f => !f.sample).map(f => ({ q: f.q, p: f.p, due: f.due || '' })), td: APP.today() }; }, { t, fc, extra, q31 }); };
   try {
     await open(); const px = await p.evaluate(() => String(APP.ASSIST && APP.ASSIST.COACH_STATE_X || (window.AS && AS.COACH_STATE_X) || ''));
     // قرارداد در پرامپت (همان سطرِ «گزارشِ وضع»)
@@ -51,9 +51,11 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     chk(!r.preds.some(y => y.text === 'بارون' && y.p === 30), 'verify: a one-word outcome must sit next to its own percent :: ' + J(r));
     r = await say('چرا ۷۰ درصد گفتم جمعه بارون میاد؟', [{ text: 'گفتم جمعه بارون میاد', p: 70 }]);
     chk(!r.preds.length, 'verify: a question is no forecast :: ' + J(r));
-    // بی گزارشِ مدل: خوانندهٔ پیشینِ صفحه همان کارِ پیش را می‌کند (یک 🎯 برای جملهٔ ساده)
+    // بی گزارشِ مدل: دورِ ۳۳ (fcast33، §10.2) — خوانندهٔ پیشینِ صفحه قرنطینه است (APP.Q31.FC33_READ): خاموش ⇒ هیچ 🎯؛ روشن ⇒ همان کارِ پیش (یک 🎯 برای جملهٔ ساده) — دوسویه
     r = await say('۸۰ درصد مطمئنم فردا داروخونه بازه.', null, { said: [] });
-    chk(r.preds.length === 1 && r.preds[0].p === 80, 'look-alike: no model report ⇒ the page reader still books the simple case :: ' + J(r));
+    chk(!r.preds.length, 'FC33_READ off: no model report ⇒ no 🎯 from the page reader :: ' + J(r));
+    r = await say('۸۰ درصد مطمئنم فردا داروخونه بازه.', null, { said: [] }, ['FC33_READ']);
+    chk(r.preds.length === 1 && r.preds[0].p === 80, 'two-sided FC33_READ on: the page reader still books the simple case :: ' + J(r));
     // C31-41 / D31-28 / D31-27 — داوری از گزارشِ مدل: پرامپت شناسهٔ 🎯 ِ باز را دارد؛ fcast_verdict با نقلِ عینی ⇒ داوری با سطرِ خودش؛ نقلِ ساختگی ⇒ هیچ
     const settle = async (q, quote, res) => { await open(); return p.evaluate(async (A) => { await __say('۷۰ درصد فردا بارون میاد.', 'خب.', [Object.assign(__cs({ said: ['pred'] }), { fcast: [{ text: 'فردا بارون میاد', p: 70 }] })]);
       const f = APP.S.all('fcast').filter(x => !x.sample)[0]; let prompt = ''; const ca = APP.callAI; APP.callAI = async (sys, user, opts) => { prompt = String(user || ''); return ca(sys, user, opts); };
