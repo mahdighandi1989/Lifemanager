@@ -5133,7 +5133,8 @@
       var NT32 = OC32(ARB31cut(mt)), NO32 = [], NF32 = []; P.items.forEach(function (y) { NO32 = NO32.concat(OC32(y.q.old)); NF32 = NF32.concat(OC32(y.q.fix)); });
       var eq32 = function (a, b) { return Math.abs(a.v - b.v) < 1e-9 || Math.abs(a.w - b.w) < 1e-9; };
       var third32 = NT32.filter(function (n) { return !NO32.some(function (q) { return eq32(n, q); }) && !NF32.some(function (q) { return eq32(n, q); }); }).map(function (n) { return n.raw; });
-      if (third32.length && (NO32.length || NF32.length)) { P.state = "third"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "third" };
+      /* فقط وقتی هیچ عددِ جوابش یکی از دو مقدارِ پرسش نیست — «درآمد همون ۶۰ بود. پولِ رنگ هم همون ۲ میلیون و ۴۰۰» (عددِ دادهٔ دیگر کنارِ «۶۰» ِ پیشین) همان «نه» است (A_s01 r31) */
+      if (third32.length && third32.length === NT32.length && (NO32.length || NF32.length)) { P.state = "third"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "third" };
         var l32 = "پرسشِ «" + P.q + "» کنار رفت — در جوابت مقدارِ دیگری آمد، نه «" + P.items.map(function (y) { return y.q.old; }).join("»، «") + "» و نه «" + P.items.map(function (y) { return y.q.fix; }).join("»، «") + "»؛ صفحه از این پرسش چیزی ثبت نکرد — به گفتهٔ خودت: «" + clip(mt, 60) + "».";
         try { (s.msgs = s.msgs || []).push({ role: "sys", at: nowIso(), k31: "corr", text: l32 }); S.put(s); } catch (e) { } return { yes: false, third: true, line: l32 }; } }   // جوابِ نام‌دارِ ناروشن ⇒ هیچ ثبت (پرسش بسته می‌شود؛ مدل حرفش را در همین نوبت می‌بیند و اگر اصلاح است گزارشِ تازه می‌دهد)
     var yes = pol !== "no", k = mkey(mt), um0 = (s.msgs || []).filter(function (m) { return isUser(m) && msgId19b(m) === P.cur; })[0], line = "";

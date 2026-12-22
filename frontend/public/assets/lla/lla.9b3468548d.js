@@ -40937,7 +40937,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var NT32 = OC32(ARB31cut(mt)), NO32 = [], NF32 = []; P.items.forEach(function (y) { NO32 = NO32.concat(OC32(y.q.old)); NF32 = NF32.concat(OC32(y.q.fix)); });
       var eq32 = function (a, b) { return Math.abs(a.v - b.v) < 1e-9 || Math.abs(a.w - b.w) < 1e-9; };
       var third32 = NT32.filter(function (n) { return !NO32.some(function (q) { return eq32(n, q); }) && !NF32.some(function (q) { return eq32(n, q); }); }).map(function (n) { return n.raw; });
-      if (third32.length && (NO32.length || NF32.length)) { P.state = "third"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "third" };
+      /* فقط وقتی هیچ عددِ جوابش یکی از دو مقدارِ پرسش نیست — «درآمد همون ۶۰ بود. پولِ رنگ هم همون ۲ میلیون و ۴۰۰» (عددِ دادهٔ دیگر کنارِ «۶۰» ِ پیشین) همان «نه» است (A_s01 r31) */
+      if (third32.length && third32.length === NT32.length && (NO32.length || NF32.length)) { P.state = "third"; P.ans = { at: nowIso(), by: mid, t: clip(mt, 160), pol: "third" };
         var l32 = "پرسشِ «" + P.q + "» کنار رفت — در جوابت مقدارِ دیگری آمد، نه «" + P.items.map(function (y) { return y.q.old; }).join("»، «") + "» و نه «" + P.items.map(function (y) { return y.q.fix; }).join("»، «") + "»؛ صفحه از این پرسش چیزی ثبت نکرد — به گفتهٔ خودت: «" + clip(mt, 60) + "».";
         try { (s.msgs = s.msgs || []).push({ role: "sys", at: nowIso(), k31: "corr", text: l32 }); S.put(s); } catch (e) { } return { yes: false, third: true, line: l32 }; } }   // جوابِ نام‌دارِ ناروشن ⇒ هیچ ثبت (پرسش بسته می‌شود؛ مدل حرفش را در همین نوبت می‌بیند و اگر اصلاح است گزارشِ تازه می‌دهد)
     var yes = pol !== "no", k = mkey(mt), um0 = (s.msgs || []).filter(function (m) { return isUser(m) && msgId19b(m) === P.cur; })[0], line = "";
@@ -52694,7 +52695,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۳۲ (corr32، R32-D-14 tD1 p26 «قرنیز ۱۶۰ نیست، ۱۷۰» ⇒ «… چیزی در صفحه ثبت نشده بود» با این‌که سطرِ «متری ۱۶۰ … ۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰» نشانِ «⟳ کهنه» گرفت):
        سطرِ نگه‌داشته‌ای که نشانِ کهنه گرفت هم تغییرِ ثبت‌شده است (kind: stale ⇒ «<رکورد>: «<سطرِ او>» — ⟳ کهنه …») — وگرنه سطرِ صفحه به او دروغ می‌گفت. */
     var LB32 = { whole: "کل در یک جمله (از گفت‌وگو)", u: "مجهول (از گفت‌وگو)", c: "شرط (از گفت‌وگو)", d: "داده (از گفت‌وگو)", plan: "طرح (از گفت‌وگو)", step: "گام (از گفت‌وگو)", res: "نتیجه (از گفت‌وگو)", calc: "حسابِ تو (از گفت‌وگو)" };
-    var heldNote32 = function (label, t, line) { var k = "held:" + nz(t); if (seen[k]) return; seen[k] = 1; ch.push({ kind: "stale", label: label, old: clip(String(t), 90), new: line, why: "سطرِ خودش با واژه‌های خودش ماند؛ عددهای وابسته‌اش کهنه شد" }); };
+    var heldNote32 = function (label, t, line) { var k = "held:" + nz(t); if (seen[k] || /⟳|اصلاح شد ⇐/.test(String(t || ""))) return;   /* متنِ ساختهٔ صفحه (نشانِ کهنه/تاریخچه) سطرِ او نیست (B_nB1 r31) */ seen[k] = 1; ch.push({ kind: "stale", label: label, old: clip(String(t), 90), new: line, why: "سطرِ خودش با واژه‌های خودش ماند؛ عددهای وابسته‌اش کهنه شد" }); };
     var kept32 = function (t) { var k = nz(t); if (!KEPT32.some(function (x) { return nz(x.t) === k; })) KEPT32.push({ t: clip(String(t), 160), o: D.o, n: D.n }); };
     var fixT = function (t) { if (typeof t !== "string" || !txt(t)) return null; var nv = null; try { nv = fixVal(t, D, oldMsg); } catch (e) { nv = null; } if ((nv == null || nz(nv) === nz(t)) && D.alt) { try { nv = fixVal(t, D.alt, oldMsg); } catch (e2) { nv = null; } } return nv != null && nz(nv) !== nz(t) ? nv : null; };
     /* بانکِ R21 #75: سطرِ تغییر فقط تکهٔ متفاوت («۲۵۰» ⇐ «۲۰۰»)، نه کلِ نقلِ «بارش …» — متنِ کامل در تاریخچهٔ خودِ رکورد است */
