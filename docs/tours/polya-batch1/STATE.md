@@ -642,3 +642,4 @@
   - **NEXT after all four hand back:** totals vs round 32 (PASS, defects by severity, questions to her, fresh/total), stop rule, regressions ⇒ if regression-free: `kit/gate_rest.sh` ⇒ merge to main ⇒ C204 zero-defect judges ⇒ next fixer cycle (list in the corr32/ask32 entries above).
 - 2026-12-22 14:10Z — round-33 hourly checkpoint. Scenarios DONE: A 3, B 15, C 6, D 0 (the round-32 kits have A 21, B 34, C 33, D 37 dirs, tools included). Findings and kits are checkpointed. To verify at hand-back: B's scenarios finished in about 2–6 min each, so check fresh/total against the «LIVE MEANS LIVE» rule before accepting any PASS.
 - 2026-12-22 15:13Z — round-33 hourly checkpoint. DONE: A 8, B 26, C 11, D 0, findings/kits checkpointed.
+  - Correction: group D marks completion in `T/round33D/progress.log` (END lines), not DONE files. 27 D scenarios had ended by 15:12Z, and oD1u is running. Count D with `grep -c END` at hand-back.
