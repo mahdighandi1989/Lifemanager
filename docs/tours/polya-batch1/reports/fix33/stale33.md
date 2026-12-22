@@ -7,6 +7,9 @@
   Three page-deciding paths found: (a) a45 retract→prior-step rewrite chooses the step by digits + one shared word (`inStep`) and substitutes 12⇒9 as «her» fix;
   (b) the datum's unit is read from the cut core pair «۱۲ متر» instead of her source sentence «۱۲ متر مکعب» (so «۴۰ + ۱۲ = ۵۲ متر» passes the unit check);
   (c) the chat path without a live problem (`liveSessStale`, no `ord31`) has no writing order, so a number written 40 messages before the datum binds by digits.
-- **Next step:** step 3 — quarantine the implicit one-op relations (tiers ج/د, «can be computed from») behind Q31.S33_IMPL; then A33-16 (current inputs), the other ids; fixtures for A s04 s02 s08 s03 pA2 s07 oA1 · C s23 · D tD3 pwD1 tD1 s36 oD1 are packed (uncommitted until used).
+- **Step 3 (code committed, tests running):** a38 `props29` `hist33` — every value a datum had in its correction log maps, inside its own time window, to the CURRENT value (A33-16; Q31.S33_CUR);
+  a38 `staleCore25` implicit one-op relations (tiers ج/د) only when she wrote the connective in the same sentence (anch29) — otherwise no mark, no question (Q31.S33_IMPL);
+  a38 `staleMark1` a take-back withdraws only the prior-step marks of THAT correction chain (R33-D-15; Q31.S33_BACK). Test batch `stale33/g1/RESULTS`; base dump `stale33/BASE` (restarted with `--only` the missing runs, list in `stale33/base_rem.txt`).
+- **Then:** step 4 — quarantine the implicit one-op relations (tiers ج/د, «can be computed from») behind Q31.S33_IMPL; then A33-16 (current inputs), the other ids; fixtures for A s04 s02 s08 s03 pA2 s07 oA1 · C s23 · D tD3 pwD1 tD1 s36 oD1 are packed (uncommitted until used).
 - Base build for red-first: `/tmp/claude-0/s/967059300564/scratchpad/stale33/basetree` (git archive 7d3d9e05 + build.py); `LLA_FILE=<it>/apps/learning-architecture/dist/learning-architecture.html`.
 - Scratch: `/tmp/claude-0/s/967059300564/scratchpad/stale33/` (probe.js, dumps).

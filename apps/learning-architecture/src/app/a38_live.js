@@ -4834,7 +4834,7 @@
         var an = annText25(p.o, a.v); if (an) { q.kind = an.kind; q.pct = an.pct; if (an.struct) q.skip = true; }
         if (p.at29) q.at29 = p.at29;   // دورِ ۲۹ (C89): جفتِ اصلاحِ پیشینِ هنوز جاری
         if (p.since29) q.since29 = p.since29;   // دورِ ۲۹ (C142): مقدارِ میانیِ زنجیره — فقط در نوشته‌های پس از اصلاحِ پیشین
-        if (p.cid31) q.cid31 = p.cid31; if (p.oth31) q.oth31 = true;   // دورِ ۳۱: کدام داده (ریشهٔ زنجیرهٔ ثبت) — جفتِ جایگزینِ alt31 فقط از دادهٔ دیگر
+        if (p.cid31) q.cid31 = p.cid31; if (p.oth31) q.oth31 = true; if (p.h33) q.h33 = true;   // دورِ ۳۱: کدام داده (ریشهٔ زنجیرهٔ ثبت) — جفتِ جایگزینِ alt31 فقط از دادهٔ دیگر
         pairs.push(q); return; }
       var A0 = multVals(p.o0 || p.o), B0 = multVals(p.n); if (A0 && B0 && A0.length === B0.length) A0.forEach(function (a, i) { pairs.push({ a: a, b: B0[i], u: "", mult: true }); }); });
     return pairs.filter(function (q) { return !veq(q.a, q.b) && !q.skip; });
@@ -4930,7 +4930,7 @@
        جفتِ دیگری که هم‌رقم است و به زمان می‌خورد (و بزرگی‌اش هم) داده است؛ هیچ ⇒ ریشه نیست (همان رفتارِ پیشین). */
     var tOk31 = function (q, o) { var at = RC[o.ri].at; if (q.oth31 && !at && opt.und31) return false; if (q.at29 && at && String(at) >= String(q.at29)) return false; if (q.since29 && RC[o.ri].zone !== "given" && (!at || String(at) < String(q.since29))) return false; return true; };
     var alt31 = function (o, q0) { for (var i = 0; i < pairs.length; i++) { var q = pairs[i]; if (q === q0 || !ucompat25(ufam(q.u), ufam(o.u)) || o.struct || !!q.pct !== !!o.pct && q.pct != null) continue; var k = q.u && o.u && UFAC[q.u] && UFAC[o.u] ? ufac(o.u) / ufac(q.u) : 1;
-        if (!q0 || !q0.cid31 || !q.cid31 || q.cid31 === q0.cid31) continue;   // همان داده (یا بی‌نشان) ⇒ نه — «تازه» همان می‌ماند
+        if (!q0 || !q0.cid31 || !q.cid31 || (q.cid31 === q0.cid31 && !q.h33)) continue;   // همان داده (یا بی‌نشان) ⇒ نه — «تازه» همان می‌ماند؛ دورِ ۳۳ (A33-16): مقدارِ دیگری از تاریخچهٔ همان داده در بازهٔ خودش (h33) جانشینِ مقدارِ ناهم‌زمان است
         if (!veq(q.a, o.v * k) || !tOk31(q, o)) continue; if (!o.u && MAGRE27.test(RC[o.ri].t.slice(o.e, o.e + 14)) && !magIn27(q)) continue; return { q: q, st: "old" }; } return null; };
     occ.forEach(function (o) { var q = o.root && o.root.q, at = RC[o.ri].at; if (q && q.at29 && at && String(at) >= String(q.at29)) { o.fresh29 = true; o.root = null; }
       if (q && q.since29 && RC[o.ri].zone !== "given" && (!at || String(at) < String(q.since29))) { o.pre29 = true; o.root = null; }
@@ -5198,8 +5198,12 @@
            حلِ حاصل برای یکی از عامل‌ها («۱۸ ⇒ ۱۵ = ۲۷۰۰ ÷ ۱۸۰»، «۲ ⇒ ≈ ۱٫۶۷») ضربِ آن عامل در نسبتِ اصلاح است؛ (ب) بندِ باقی‌مانده («۶ تا می‌مونه») که رابطه‌اش را C141/C162 می‌خوانند،
            نه رابطهٔ حدسی («۶ ⇒ ۵ = ۹۰۰ ÷ ۱۸۰»). رده‌های (ج)/(د) برای بقیه می‌مانند (بانک‌های R24–R26: «صدی ۸ … پس ۳۳٫۶»، «۸٪ آن رب ⇒ ۲٫۴»، «محیط ۲۶») */
         var rat29 = !!(c.opnd || c.run) || /^[\s‌]*(?:تا[\s‌]+)?(?:می[\s‌]*مونه|می[\s‌]*ماند|کم[\s‌]*میاد|اضافه[\s‌]*میاد)/.test(RC[c.ri].t.slice(c.ue != null ? c.ue : c.e, (c.ue != null ? c.ue : c.e) + 20));
-        var imp27 = false; if ((Q29C89.on || !rat29 || anch29) && !cand.length && !wr27) { cand = implicit(c, 3, false, rat29 && !Q29C89.on).map(function (z) { return { re: z }; }); }
-        if ((Q29C89.on || !rat29) && !cand.length && t4 && !wr27) { cand = implicit(c, 4).map(function (z) { return { re: z }; }); }
+        /* دورِ ۳۳ (stale33، §10.2 «can be computed from ≠ was computed from»؛ A33-16 A s04 «دو سال خیلی دیره» ⇒ «۲ ⇒ ۳» = ۸ ÷ ۴؛ C32-5/C32-7 s23؛ R33-D-14 tD3 «۷ ⇐ ۸» ⇒ ۱۴ عددِ سراسری):
+           رابطهٔ یک‌عملیِ حدسی میانِ دو عددِ هر جای مسئله (ردهٔ د) و میانِ جمله‌ها (ردهٔ ج ِ بی‌لنگر) وابستگیِ **ثبت‌شده** نیست — صفحه از هم‌رقمی تصمیم می‌گرفت که این عدد از داده ساخته شده.
+           می‌ماند فقط آنچه خودش در همان جمله با «پس/میشه/یعنی» نوشت (anch29، عملوندها از همان جمله). بی وابستگیِ ثبت‌شده ⇒ نه نشانِ کهنه، نه پرسش. قرنطینهٔ راهِ پیشین: Q31.S33_IMPL. */
+        var IMPL33 = !!(A.Q31 && A.Q31.S33_IMPL);
+        var imp27 = false; if ((Q29C89.on || !rat29 || anch29) && !cand.length && !wr27 && (IMPL33 || anch29)) { cand = implicit(c, 3, false, IMPL33 ? rat29 && !Q29C89.on : true).map(function (z) { return { re: z }; }); }
+        if ((Q29C89.on || !rat29) && !cand.length && t4 && !wr27 && IMPL33) { cand = implicit(c, 4).map(function (z) { return { re: z }; }); }
         if (dbg) dbg.push({ v: c.v, k: RC[c.ri].k, cand: cand });
         /* دورِ ۲۶ (Q2، D25-19 s36 «۰٫۱×۲۰ + ۰٫۲۵×ح = ۰٫۱۵(۲۰+ح) ⇒ ۰٫۱ح = ۱ ⇒ ح = ۱۰»): نتیجهٔ یک زنجیرهٔ «⇒» که معادلهٔ نمادینِ آغازش مقدارِ کهنه را دارد به آن وابسته است؛ صفحه جبر را حساب نمی‌کند ⇒ می‌پرسد */
         /* دورِ ۲۶ (Q2، s17 «۲۴ × ۰.۷ = ۱۶.۸ مترمکعب، پس یه مخزن بتنی ۱۷ مترمکعبی»): عددِ صحیحی که گردِ بالا/پایینِ یک حاصلِ کهنهٔ هم‌جنس در همان پیام است از آن برداشته شده — انتخابِ خودِ اوست، صفحه عدد پیشنهاد نمی‌کند، می‌پرسد */
@@ -5362,7 +5366,7 @@
         return true; }); return hit; } catch (e) { return ""; } }
   function mag31Fill(se, R) { R.forEach(function (x) { if (x.cl == null) x.cl = magTok31(se, x.src, x.a); });
     R.forEach(function (x) { if (x.cl0 != null) return; var y = x, guard = 0; while (y && y.prev && guard++ < 30) { var p0 = R.filter(function (z) { return z.id === y.prev; })[0]; if (!p0) break; y = p0; } x.cl0 = y && y !== x ? (y.cl0 != null ? y.cl0 : y.cl || "") : x.cl || ""; }); }
-  function chain29(se, D, ctx) { ctx = ctx || {}; var R = reg29(se), p = pair29(D); try { mag31Fill(se, R); } catch (e31) { } if (!p) return { D: D, e: null, others: R.filter(function (e) { return !e.sup; }) };
+  function chain29(se, D, ctx) { ctx = ctx || {}; var R = reg29(se), p = pair29(D); try { mag31Fill(se, R); } catch (e31) { } if (!p) return { D: D, e: null, others: R.filter(function (e) { return !e.sup; }), reg: R };
     var e = R.filter(function (x) { return !x.sup && veq(x.a, p.a) && veq(x.b, p.b) && (!ctx.src || x.src === ctx.src || x.src0 === ctx.src); }).pop() || null;
     if (!e && ctx.look) return { D: D, e: null, others: [] };   // دفترِ کارِ پیشین / پذیرش: فقط اصلاحی که ثبت شده (هرگز ثبتِ تازه از این‌جا)
     if (!e) { var E = R.filter(function (x) { return !x.sup && veq(x.b, p.a) && uok29(x.bu || x.au, p.au) && (ctx.src && ctx.src === x.cm || ctx.mAt && x.at && String(ctx.mAt) >= String(x.at)); }).pop() || null;
@@ -5386,7 +5390,7 @@
     R.forEach(function (x) { if (x.prev) x.start29 = start(x); });
     /* پس‌گرفتن (C160): داده به مقدارِ نخست برگشت — نوشته‌هایی که با مقدارِ پس‌گرفته («۱۱ / ۵») پس از آن اصلاح آمدند با مقدارِ نخست بازحساب می‌شوند؛ نوشتهٔ پیش از آن دست نمی‌خورد */
     if (e.back && e.prev) Dx = { o: e.o, n: e.n, parts: [{ o: e.o, n: e.n, since29: e.since29 || "" }] };
-    return { D: Dx, e: e, chained: !!e.prev, prevE: e.prev ? R.filter(function (x) { return x.id === e.prev; })[0] || null : null, others: R.filter(function (x) { return !x.sup && x !== e && !x.back && x.id !== e.prev; }) }; }
+    return { D: Dx, e: e, chained: !!e.prev, prevE: e.prev ? R.filter(function (x) { return x.id === e.prev; })[0] || null : null, others: R.filter(function (x) { return !x.sup && x !== e && !x.back && x.id !== e.prev; }), reg: R }; }
   /* staleCore25 با همهٔ داده‌های جاری؛ فقط عددهای وابسته به این اصلاح */
   function props29(RC, D, ch, dbg, opt) { var others = (ch && ch.others) || [], pe = ch && ch.prevE;
     if (!others.length && !pe) return staleCore25(RC, D, dbg, opt);
@@ -5396,8 +5400,18 @@
     var part = function (x) { return { o: x.o0, n: x.n, at29: x.start29 || x.at || "", cl29: x.cl0 || "", cid31: rootId31(x), oth31: true }; }, midOf = function (x) { return x.prev && x.o && !veq(x.a, x.a0) ? [{ o: x.o, n: x.n, since29: x.since29 || "", at29: x.at || "", cl29: x.cl || "", cid31: rootId31(x), oth31: true }] : []; }, P0 = numParts0(D)[0] || { o: D.o, n: D.n };   // دورِ ۳۱: cl29 = بزرگیِ هر داده؛ cid31 = کدام داده
     /* زنجیره (C142): مقدارِ میانی («۱۱ میلیارد» پس از «۸ ⇒ ۱۱») در نوشته‌هایی که پس از اصلاحِ پیشین آمدند همان داده است */
     var mid = pe && ch.e && ch.e.o && !ch.e.back && !veq(ch.e.a, ch.e.a0) ? [{ o: ch.e.o, n: P0.n, since29: ch.e.since29 || pe.at || "", cl29: ch.e.cl || "", cid31: curId31 }] : [];
+    /* دورِ ۳۳ (stale33، A33-16 A s04 p23 «قیمتِ خونه ۱۲ میلیارده» در حالی که شمارِ وارث‌ها ۴ ⇒ ۵ ⇒ ۴ ⇒ ۵ ⇒ ۶ رفته بود: «۱۱ / ۴ = ۲٫۷۵» ِ نوشته‌شده وقتی ۴ دوباره جاری بود
+       «⇒ ۳ میلیارد» گرفت — یعنی با ورودیِ کهنه): بازحساب با ورودیِ **جاریِ** هر داده. هر مقداری که یک داده در تاریخچهٔ ثبتِ اصلاح‌هایش داشت، در بازهٔ زمانیِ خودش
+       (از اصلاحی که به آن رسید تا اصلاحِ بعدی) همان داده است و با مقدارِ جاریِ آن داده وارد می‌شود — وارسیِ رکورد (زنجیرهٔ ثبت + زمانِ نوشتن)، نه هم‌رقمی. قرنطینهٔ راهِ پیشین
+       (فقط یک مقدارِ میانی): Q31.S33_CUR. */
+    var hist33 = function (x, nNow, cid, cur) { if ((A.Q31 && A.Q31.S33_CUR) || !x) return []; var REG33 = (ch && ch.reg) || R31, C33 = [], y = x, g = 0; while (y && g++ < 30) { C33.unshift(y); var p0 = y.prev ? REG33.filter(function (z) { return z.id === y.prev; })[0] : null; if (!p0) break; y = p0; }
+      var out = []; for (var i = 0; i < C33.length - 1; i++) { var e0 = C33[i], e1 = C33[i + 1]; if (veq(e0.b, x.b) || !e0.at || !e1.at || !txt(e0.n)) continue;
+        if (cur && e0.id === x.prev && mid.length) continue;   // همان مقدارِ میانیِ راهِ پیشین (mid)
+        out.push({ o: e0.n, n: nNow, since29: String(e0.at), at29: String(e1.at), cl29: e0.cl || "", cid31: cid, oth31: !cur, h33: true }); }
+      return out; };
+    if (ch && ch.e && !ch.e.back) mid = mid.concat(hist33(ch.e, P0.n, curId31, true));
     var st29 = ch.e && ch.e.start29 && !ch.e.back ? ch.e.start29 : "", cl31 = P0.cl29 || (ch.e && ch.e.cl0) || "";
-    var Dall = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29, cl29: cl31, cid31: curId31 }].concat(mid).concat(others.reduce(function (a, x) { return a.concat([part(x)]).concat(midOf(x)); }, [])) };
+    var Dall = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29, cl29: cl31, cid31: curId31 }].concat(mid).concat(others.reduce(function (a, x) { var h33 = hist33(x, x.n, rootId31(x), false); return a.concat([part(x)]).concat(h33.length || !(A.Q31 && A.Q31.S33_CUR) && x.prev ? h33 : midOf(x)); }, [])) };
     if (mid.length || st29) D = { o: D.o, n: D.n, parts: [{ o: P0.o, n: P0.n, at29: st29, cl29: cl31 }].concat(mid) };
     /* کدام عددها به این اصلاح وابسته‌اند: همان موتور با همین یک داده (C1 — رفتارِ پیشین، بی هیچ عددِ تازه)؛ مقدارِ پیشنهادی: همان موتور با همهٔ داده‌های جاری (A1) */
     var o2 = Object.assign({}, opt || {}, { prev27: ((opt && opt.prev27) || []).filter(function (p0) { return p0 && p0.acc29; }) }), C1 = staleCore25(RC, D, dbg, opt), A1 = staleCore25(RC, Dall, null, o2);
@@ -5469,7 +5483,11 @@
         x.items = (x.items || []).filter(function (it) { var hit = items.some(function (y) { return y.k === it.k && veq(y.v, it.v); }); if (hit) (L.stale24h = L.stale24h || []).push({ supAt: nowISO(), how: "superseded (current value of every datum)", from: x.from, item: it, c29: x.c29 || "" }); return !hit; });
         if (x.items.length) keep.push(x); }); L.stale24 = keep;
       /* دورِ ۲۹ (C160؛ بانکِ R29 #97 «نه ببخشید، همون ۴ درست بود»): اصلاحی که پس گرفته شد — داده به مقدارِ نخستش برگشت؛ پیشنهادهای ساخته بر مقدارِ پس‌گرفته در دفتر «کنار رفته» می‌شوند (در تاریخچه)، نه کهنهٔ باز */
-      if (ch29.e && ch29.e.back && L.prior && Array.isArray(L.prior.steps)) L.prior.steps.forEach(function (x) { ["stale", "stale25"].forEach(function (k) { if (!x[k]) return; (x.staleHist = x.staleHist || []).push(Object.assign({ done: nowISO(), how: "withdrawn: the correction was taken back (C160)" }, x[k])); delete x[k]; }); });
+      /* دورِ ۳۳ (stale33، R33-D-15 tD3 p15 «نه، همون ۱۲۰ درست بود» نشانِ کهنهٔ گام‌های ۲ و ۴ را هم پاک کرد که از اصلاحِ دیگری («۱۸۵ ⇐ ۱۹۵») بودند ⇒ «همه درست» با عددهای کهنه):
+         پس‌گرفتنِ یک اصلاح فقط نشان‌هایی را کنار می‌گذارد که **همان** اصلاح ساخت — نشانِ هر گام منبعِ خودش را دارد (c29 ِ ثبت، یا جفتِ کهنه/تازه‌اش)؛ نشانِ دادهٔ دیگر می‌ماند. قرنطینه: Q31.S33_BACK. */
+      var ids33 = {}, vals33 = []; try { var REG33 = ch29.reg || [], y33 = ch29.e, g33 = 0; while (y33 && g33++ < 30) { ids33[y33.id] = true; vals33.push(y33.a, y33.b); var p33 = y33.prev ? REG33.filter(function (z) { return z.id === y33.prev; })[0] : null; y33 = p33; } } catch (e33) { }
+      var mine33 = function (m) { if (A.Q31 && A.Q31.S33_BACK) return true; if (m.c29) return !!ids33[m.c29]; var N = numOccs(String(m.from || m.frag || "") + " " + String(m.to || m.fix || "")).map(function (o) { return o.v; }); return !N.length || N.some(function (v) { return vals33.some(function (w) { return veq(v, w); }); }); };
+      if (ch29.e && ch29.e.back && L.prior && Array.isArray(L.prior.steps)) L.prior.steps.forEach(function (x) { ["stale", "stale25"].forEach(function (k) { if (!x[k] || !mine33(x[k])) return; (x.staleHist = x.staleHist || []).push(Object.assign({ done: nowISO(), how: "withdrawn: the correction was taken back (C160)" }, x[k])); delete x[k]; }); });
       S.put(pg); }
     if (!items.length) return null;
     var ent = { at: (base && base.at) || nowISO(), src: (base && base.src) || "", sess: (base && base.sess) || "", c29: ch29 && ch29.e ? ch29.e.id : "", from: { o: D.parts ? D.parts.map(function (p) { return p.o; }).join("، ") : D.o, n: D.parts ? D.parts.map(function (p) { return p.n; }).join("، ") : D.n }, items: items,
@@ -5477,7 +5495,7 @@
     L.stale24 = (L.stale24 || []).filter(function (x) { return !(x.from.o === ent.from.o && x.from.n === ent.from.n); }).concat([ent]);
     try { refresh31(L.stale24, ent, se29, function () { return staleRecs(pid, base && base.sess); }); } catch (e31) { console.warn(e31); }
     /* دفترِ «کارِ پیشین» (با P1): گامی که عددش کهنه شد نشان می‌گیرد — حکمش دست نمی‌خورد (نمایشِ ردیف با a45) */
-    if (L.prior && Array.isArray(L.prior.steps)) L.prior.steps.forEach(function (x, i) { var mine = items.filter(function (it) { return it.k === "prior:" + (x.n || i + 1); }); if (mine.length) x.stale25 = { at: ent.at, from: ent.from.o, to: ent.from.n, nums: mine.map(function (it) { return { v: it.v, re: it.re, ask: !!it.ask }; }) }; });
+    if (L.prior && Array.isArray(L.prior.steps)) L.prior.steps.forEach(function (x, i) { var mine = items.filter(function (it) { return it.k === "prior:" + (x.n || i + 1); }); if (mine.length) x.stale25 = { at: ent.at, from: ent.from.o, to: ent.from.n, c29: ent.c29 || "", nums: mine.map(function (it) { return { v: it.v, re: it.re, ask: !!it.ask }; }) }; });
     S.put(pg);
     var U = function (X) { return X.filter(function (t, i) { return X.indexOf(t) === i; }); };
     var sure = items.filter(function (x) { return x.re != null; }), askI = items.filter(function (x) { return x.re == null; });
@@ -5881,7 +5899,7 @@
       if (d.length === 1) return { a: A0[d[0]], b: B0[d[0]], nums: A0.filter(function (x, i) { return i !== d[0]; }).map(function (x) { return x.v; }) }; }
     return null;
   }
-  function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "", cl29: p.cl29 || "", cid31: p.cid31 || "", oth31: !!p.oth31 }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o, cl29: D.cl29 || "" }]); }
+  function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "", cl29: p.cl29 || "", cid31: p.cid31 || "", oth31: !!p.oth31, h33: !!p.h33 }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o, cl29: D.cl29 || "" }]); }
   function isNumD(D) { return !!D && numParts0(D).every(function (p) { return !!numPair(p.o, p.n) || (!!multVals(p.o0 || p.o) && !!multVals(p.n)); }); }   // دورِ ۲۳ (Q4، B·D3 s11): «۱۰×۱۰ ⇐ ۸×۸» هم اصلاحِ عددی است (به معنا، نه نوشتار)
   /* عددِ تنها: تکهٔ پیشین فقط یک عدد است (بی واحد، بی همسایه) */
   function loneNumD(D) { return !!D && numParts0(D).every(function (p) { var t = txt(p.o); return /^[\d.٫\/]+$/.test(nz(t)) || (RT_NUMW.indexOf(nz(t)) >= 0); }); }
