@@ -729,6 +729,11 @@
       (C.retracts || []).forEach(function (r) { if (r.cur !== mid(um) || !r.ok) return; var hitR = RX.filter(function (x) { return nz(x.fix) === nz(r.fix); })[0]; if (hitR) { hitR.ok = true; if (r.frag) hitR.frag2 = r.frag; } else RX.push({ frag: r.frag, fix: r.fix, ok: true }); });
       RX.forEach(function (r) { if (!r.frag || !r.fix || !quoteIn(r.fix, ut) && numsOf(r.fix).some(function (n) { return !numRe(n).test(digs(ut)); })) return;
         var fn = numsOf(r.frag), fw = toks(String(r.frag).replace(/[0-9۰-۹.٫]/g, " ")), inStep = function (x) { var T = curText(x), d = digs(T); return fn.length > 0 && fn.every(function (n) { return numRe(n).test(d); }) && (fw.length ? fw.some(function (w) { return hit(w, toks(T)); }) : true); };
+        /* دورِ ۳۳ (stale33، C33-15 S1 pwC1 p36 «پمپش ۱۲ نیست، ۹ متر مکعب در ساعته» ⇒ گامِ ۳ «… ⇒ ۱۲ پنل» به «۹ پنل» بازنویسی و «به دستِ خودش» شد): گامی که این راه بازنویسی می‌کند
+           فقط **خانهٔ خودِ داده** است — متنِ گام نقلِ مدل (retract.msg، وارسی‌شده در پیامِ او) را دارد یا تکه‌ای از همان نقل است؛ «همهٔ رقم‌های تکه + یک واژهٔ مشترک» هم‌رقمی است، نه
+           شاهدِ همان داده. گامِ دیگر را فقط موتورِ کهنگی (EN26، وابستگیِ ثبت‌شده) نشان می‌زند و هرگز بی «آره» ِ او بازنویسی نمی‌شود. قرنطینهٔ راهِ پیشین: Q31.S33_RX. */
+        if (!Q31.S33_RX) { var inStep0 = inStep, Q33 = nz(r.frag2 || r.frag).replace(/[\s‌]+/g, " ").trim(), home33 = function (x) { return [curText(x), x.quote].some(function (t) { var T = nz(t).replace(/[\s‌]+/g, " ").trim(); return T.length >= 4 && Q33.length >= 4 && (T.indexOf(Q33) >= 0 || Q33.indexOf(T) >= 0 || quoteIn(r.frag2 || r.frag, t)); }); };
+          inStep = function (x) { return inStep0(x) && home33(x); }; }
         var cand = old.steps.filter(inStep); if (!fw.length && cand.length !== 1) cand = [];
         /* دورِ ۲۶ (Q2، U4/U5 pwB1 «ارتفاع ۱۵ ⇐ ۱۸ متر»: گامِ کابلِ «۱۵ متری» کهنه شد و گام‌های ۲ تا ۵ و ۱۰ تا ۱۲ نه؛ C25-15): گامِ درستی که کهنه می‌شود را موتورِ اصلاحِ صفحه می‌گوید
            (a38 A.livePriorStale — وابستگیِ نوشتهٔ خودش، زنجیره‌ای)، نه «عددِ تکه در متنِ گام هست». null ⇒ اصلاحِ غیرِ عددی: همان سنجهٔ پیشین. */

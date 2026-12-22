@@ -4827,6 +4827,10 @@
         else if (!a.u && b.u && UFAC[b.u] && ufac(b.u) !== 1 || (!a.u && b.u && UFAC[b.u] && RC.some(function (rc) { return rc.O.some(function (o) { return o.u && o.u !== b.u && ufam(o.u) === ufam(b.u) && veq(o.v, a.v); }); }))) {
           var hit = null; RC.forEach(function (rc) { rc.O.forEach(function (o) { if (!hit && o.u && ufam(o.u) === ufam(b.u) && veq(o.v, a.v)) hit = o; }); });
           if (hit) { q.b = b.v * ufac(b.u) / ufac(hit.u); q.u = hit.u; } else { q.nore = true; q.u = ""; } }
+        /* دورِ ۳۳ (stale33، C33-15 pwC1 p36 «ساعتی ۱۲ متر مکعب» ⇐ «۹ متر مکعب در ساعته»: هستهٔ بریدهٔ جفت «۱۲ متر / ۹ متر» یکای «متر» گرفت و «۴۰ + ۱۲ = ۵۲ متر» ِ افتِ فشار همان داده شد):
+           یکای داده همانی است که در جملهٔ منبعِ خودش کنارِ همان عدد نوشته شده — اگر آن‌جا یکای خانوادهٔ دیگری دارد، یکای هستهٔ بریده کنار می‌رود (وارسیِ رکورد، نه معنا). قرنطینه: Q31.S33_UNIT. */
+        if (a.u && UFAC[a.u] && !(A.Q31 && A.Q31.S33_UNIT) && (p.cl29 || clause)) { var su33 = []; [p.cl29, clause].some(function (t) { if (!t) return false; su33 = numOccs(String(t)).filter(function (o) { return veq(o.v, a.v); }); return su33.length > 0; });
+          if (su33.length === 1 && su33[0].u && UFAC[su33[0].u] && ufam(su33[0].u) !== ufam(a.u)) { q.u = su33[0].u; q.b = b.u && ufam(b.u) === ufam(a.u) ? b.v : b.u && UFAC[b.u] ? b.v * ufac(b.u) / ufac(su33[0].u) : b.v; q.src33 = true; } }
         var an = annText25(p.o, a.v); if (an) { q.kind = an.kind; q.pct = an.pct; if (an.struct) q.skip = true; }
         if (p.at29) q.at29 = p.at29;   // دورِ ۲۹ (C89): جفتِ اصلاحِ پیشینِ هنوز جاری
         if (p.since29) q.since29 = p.since29;   // دورِ ۲۹ (C142): مقدارِ میانیِ زنجیره — فقط در نوشته‌های پس از اصلاحِ پیشین
@@ -6205,21 +6209,24 @@
       staleCore25(RC, D, null, { clause: clause || "", info: info, noCtx: true }); return (info.occ || []).some(function (o) { return o.rk === "x" && o.root && o.root.st === "old"; }); } catch (e) { return true; } }
   /* دورِ ۲۶ (Q2): فهرستِ کهنگیِ یک مسئلهٔ گفت‌وگو (بی رکوردِ زنده) — صورتِ گفت‌وگو (داده)، پیام‌های خودش (زمینه)، نتیجه‌ها/برنامه‌ها/ثبت‌های «از گفت‌وگو» (رکورد). فقط سطرِ نتیجه؛ کارتِ صفحه ندارد. */
   A.liveSessStale = function (sid, D, o) { try { o = o || {}; var se = S.get(sid);
+      /* دورِ ۳۳ (stale33، C33-15 pwC1 p36: «۴۰ + ۱۲ = ۵۲» ِ ۴۰ پیام پیش از «پمپِ برادرم ساعتی ۱۲ …» با رقم بسته شد): ترتیبِ نوشتن (زمانِ هر نوشته) همیشه — نه فقط کنارِ مسئلهٔ زنده (ord31).
+         نوشته‌ای که پیش از نخستین پیامِ داده آمد از آن ساخته نشده است؛ این وارسیِ رکورد است (زمان)، نه معنا. قرنطینهٔ راهِ پیشینِ بی‌زمان: Q31.S33_ORD. */
+      var ORD33 = !!o.ord31 || !(A.Q31 && A.Q31.S33_ORD);
       /* دورِ ۳۱ (C199): بازه به جای بازه ⇒ دو جفت (پایین، بالا) */
       var ro31 = D && !D.parts ? range31(D.o) : null, rn31 = D && !D.parts ? range31(D.n) : null;
       if (!(ro31 && rn31) && o.old31 && o.fix31) { var ro31b = range31(o.old31), rn31b = range31(o.fix31); if (ro31b && rn31b) { ro31 = ro31b; rn31 = rn31b; } }   // تفاوتِ هسته («۹۰۰ هزار ⇐ ۱ میلیون») بازه را نیمه می‌کرد
       if (ro31 && rn31) { D = { o: D.o, n: D.n, parts: [{ o: ro31.lo.raw, n: rn31.lo.raw }, { o: ro31.hi.raw, n: rn31.hi.raw }].filter(function (p) { return nz(p.o) !== nz(p.n) && (!!numPair30(p.o, p.n) || !!numPair(p.o, p.n)); }) }; if (!D.parts.length) return null; }   // سری که خوانندهٔ مبلغ جفتش را نمی‌خواند («۹۰۰ هزار ⇐ ۱ میلیون») کنار می‌رود — هرگز رقم‌به‌رقم
       if (!se || !D || !(isNumD(D) || (ro31 && rn31 && D.parts && D.parts.every(function (p) { return !!numPair30(p.o, p.n); })))) return null; var C = se.coach || {}, RC = [], add = function (k, lab, t, zone) { if (typeof t === "string" && txt(t)) RC.push({ k: k, lab: lab, t: t, zone: zone }); };
-      add("stmt", "صورتِ مسئلهٔ گفت‌وگو", C.stmt, "given"); umsgs(se).forEach(function (m) { add("msg:" + msgId(m), "پیامِ خودت", m.text, "ctx"); if (o.ord31 && RC.length && RC[RC.length - 1].k === "msg:" + msgId(m)) { RC[RC.length - 1].at = String(m.at || ""); RC[RC.length - 1].mid = msgId(m); } });
+      add("stmt", "صورتِ مسئلهٔ گفت‌وگو", C.stmt, "given"); umsgs(se).forEach(function (m) { add("msg:" + msgId(m), "پیامِ خودت", m.text, "ctx"); if (ORD33 && RC.length && RC[RC.length - 1].k === "msg:" + msgId(m)) { RC[RC.length - 1].at = String(m.at || ""); RC[RC.length - 1].mid = msgId(m); } });
       /* دورِ ۳۱ (C47/C89 در گفت‌وگو): هر نوشته زمانِ نوشتنِ خودش را دارد (نخستین پیامِ خودش که آن متن را دارد) — بی آن ترتیبِ نوشتن در گفت‌وگو بی‌اثر بود و همهٔ داده‌ها با رقم بسته می‌شدند */
       /* (فقط در راهِ تازهٔ ord31 — راهِ پیشینِ سشنِ بی مسئلهٔ زنده بی زمان می‌ماند: رفتارِ پیشین، D26-8 pwD1) */
       var dg31 = function (t) { return nz(t).replace(/[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?/g, "#"); };
-      var at31 = function (t) { if (!o.ord31) return ""; var T = nz(t); if (T.length < 4) return ""; var h = umsgs(se).filter(function (m) { var M = nz(m.text); return M.indexOf(T) >= 0 || (T.length >= 12 && T.indexOf(M) >= 0 && M.length >= 12); })[0];
+      var at31 = function (t) { if (!ORD33) return ""; var T = nz(t); if (T.length < 4) return ""; var h = umsgs(se).filter(function (m) { var M = nz(m.text); return M.indexOf(T) >= 0 || (T.length >= 12 && T.indexOf(M) >= 0 && M.length >= 12); })[0];
         /* صورتِ گفت‌وگو پس از اصلاح رقم‌هایش عوض شده — همان متن با رقم‌های پوشیده (نخستین پیامی که همان صورت را دارد) */
         if (!h && T.length >= 12) { var TD = dg31(t); h = umsgs(se).filter(function (m) { var MD = dg31(m.text); return MD.indexOf(TD) >= 0 || (MD.length >= 12 && TD.indexOf(MD) >= 0); })[0]; }
         return h && h.at ? String(h.at) : ""; };
-      (se.coachEv || []).forEach(function (e, i) { if (e && !e.wd && e.ok && e.how === "res" && e.src20 && txt(e.src20.span)) { var n31 = RC.length; add("res:" + i, "نتیجهٔ گفت‌وگو", e.src20.span, "role"); if (RC.length > n31 && o.ord31) RC[RC.length - 1].at = at31(e.src20.span) || String(e.at || ""); } });
-      (se.plans || []).forEach(function (q) { if (q && !q.done && txt(q.text)) { var n31 = RC.length; add("splan:" + q.id, "برنامه", q.text, "role"); if (RC.length > n31 && o.ord31) RC[RC.length - 1].at = at31(q.text) || String(q.at || ""); } });
+      (se.coachEv || []).forEach(function (e, i) { if (e && !e.wd && e.ok && e.how === "res" && e.src20 && txt(e.src20.span)) { var n31 = RC.length; add("res:" + i, "نتیجهٔ گفت‌وگو", e.src20.span, "role"); if (RC.length > n31 && ORD33) RC[RC.length - 1].at = at31(e.src20.span) || String(e.at || ""); } });
+      (se.plans || []).forEach(function (q) { if (q && !q.done && txt(q.text)) { var n31 = RC.length; add("splan:" + q.id, "برنامه", q.text, "role"); if (RC.length > n31 && ORD33) RC[RC.length - 1].at = at31(q.text) || String(q.at || ""); } });
       RC.forEach(function (x) { if (x.k === "stmt" && !x.at) x.at = at31(x.t); });
       /* صورتی که اصلاح‌ها بازنویسی‌اش کرده‌اند: زمانِ نخستین متنِ همین صورت (نخستین «اصلاح شد» ِ پیاپیِ پایانِ stmtHist — پیش از آن صورتِ مسئلهٔ دیگری بود) */
       try { var H31 = C.stmtHist || [], k31 = H31.length - 1; while (k31 >= 0 && /^اصلاح شد/.test(String((H31[k31] || {}).note || ""))) k31--; var f31 = H31[k31 + 1];
@@ -6235,7 +6242,7 @@
       var ch29 = null; try { ch29 = chain29(se, D, { src: o.mid || "", cm: o.cm || "", mAt: o.mAt || "", at: o.cAt || "" }); D = ch29.D; } catch (e29) { ch29 = null; }
       /* دورِ ۳۱ (C47 ترتیبِ نوشتن): در راهِ تازهٔ «گفت‌وگو کنارِ مسئلهٔ زنده» (ord31) همان ord27 ِ مسئلهٔ زنده — نوشته‌ای که پیش از نخستین پیامِ داده آمد از آن ساخته نشده
          (B27·D12 pwB2: جمعِ تهران پیش از «نمرهٔ مادر … ۲»)؛ راهِ پیشینِ سشنِ بی مسئلهٔ زنده دست نخورده است (رفتارِ پیشین) */
-      var o27s = null; if (o.ord31) { try { var m31 = o.mid ? msgFind(se, o.mid) : null, cm31 = o.cm ? msgFind(se, o.cm) : null; o27s = m31 ? ord27Of(se, m31, D, { cur: cm31 && cm31 !== m31 ? cm31 : null }) : null;
+      var o27s = null; if (ORD33) { try { var m31 = o.mid ? msgFind(se, o.mid) : null, cm31 = o.cm ? msgFind(se, o.cm) : null; o27s = m31 ? ord27Of(se, m31, D, { cur: cm31 && cm31 !== m31 ? cm31 : null }) : null;
           if (o27s && ch29 && ch29.e && ch29.e.src0 && ch29.e.src0 !== ch29.e.src) { var m0s = msgFind(se, ch29.e.src0); o27s = Object.assign({}, o27s, { preAt: m0s && m0s.at ? String(m0s.at) : "", edit: null }); } } catch (e31) { o27s = null; } }
       var items = props29(RC, D, ch29, null, { clause: fragClause(String(o.src || ""), D) || String(o.clause || ""), qual30: o.cur30 ? qual30Of(o.cur30) : null, ord27: o27s });
       if (ch29 && (ch29.prevE || items.length)) { se.stale26h = se.stale26h || []; se.stale26 = (se.stale26 || []).filter(function (x) { if (ch29.prevE && x.c29 === ch29.prevE.id) { se.stale26h.push(Object.assign({ supAt: nowISO() }, x)); return false; }
