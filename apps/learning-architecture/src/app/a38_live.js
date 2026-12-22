@@ -4829,7 +4829,7 @@
           if (hit) { q.b = b.v * ufac(b.u) / ufac(hit.u); q.u = hit.u; } else { q.nore = true; q.u = ""; } }
         /* دورِ ۳۳ (stale33، C33-15 pwC1 p36 «ساعتی ۱۲ متر مکعب» ⇐ «۹ متر مکعب در ساعته»: هستهٔ بریدهٔ جفت «۱۲ متر / ۹ متر» یکای «متر» گرفت و «۴۰ + ۱۲ = ۵۲ متر» ِ افتِ فشار همان داده شد):
            یکای داده همانی است که در جملهٔ منبعِ خودش کنارِ همان عدد نوشته شده — اگر آن‌جا یکای خانوادهٔ دیگری دارد، یکای هستهٔ بریده کنار می‌رود (وارسیِ رکورد، نه معنا). قرنطینه: Q31.S33_UNIT. */
-        if (a.u && UFAC[a.u] && !(A.Q31 && A.Q31.S33_UNIT) && (p.cl29 || clause)) { var su33 = []; [p.cl29, clause].some(function (t) { if (!t) return false; su33 = numOccs(String(t)).filter(function (o) { return veq(o.v, a.v); }); return su33.length > 0; });
+        if (a.u && UFAC[a.u] && !(A.Q31 && A.Q31.S33_UNIT) && (p.cl29 || clause)) { var su33 = []; [p.cl29, clause].some(function (t) { if (!t) return false; var T33 = String(t), i33 = T33.indexOf(String(p.o0 || p.o)); if (i33 < 0) i33 = T33.indexOf(String(p.o)); if (i33 < 0) return false; su33 = numOccs(T33).filter(function (o) { return veq(o.v, a.v) && o.s >= i33 && o.s < i33 + String(p.o0 || p.o).length; }); return su33.length > 0; });   // همان جایی از جمله که هستهٔ جفت آمده — نه هر هم‌رقمِ آن جمله (بانکِ R28 #52 «۴ لیتری» کنارِ «۴ متر»)
           if (su33.length === 1 && su33[0].u && UFAC[su33[0].u] && ufam(su33[0].u) !== ufam(a.u)) { q.u = su33[0].u; q.b = b.u && ufam(b.u) === ufam(a.u) ? b.v : b.u && UFAC[b.u] ? b.v * ufac(b.u) / ufac(su33[0].u) : b.v; q.src33 = true; } }
         var an = annText25(p.o, a.v); if (an) { q.kind = an.kind; q.pct = an.pct; if (an.struct) q.skip = true; }
         if (p.at29) q.at29 = p.at29;   // دورِ ۲۹ (C89): جفتِ اصلاحِ پیشینِ هنوز جاری
