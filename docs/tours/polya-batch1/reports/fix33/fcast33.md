@@ -12,3 +12,46 @@
 - Regression green: bind_oracle 373/373, bigint, r17_coach, f8_pilot, r31_answer; the 12 q31_legacy tests flags-on.
 - NOW (machine restarts twice killed long jobs): whole-tour replay of the 112 r31 runs, resumable — `bash scratchpad/fcast33/dumpall.sh scratchpad/fcast33/BASE112 scratchpad/fcast33/base.html` and the same for `NEW112` with `final.html` (each dumps only runs without a dump file; re-launch after a restart; `base.html` = build of 7d3d9e05, `final.html` = build of efe51a6e src). `r32_corr` / `r32_dates` flags-off runs still owed (interrupted).
 - NEXT: when both dumps are complete: `LLA_FX_DIR` unset, `node tests/tour1_r31_fullreplay.js diff BASE112 NEW112 --exclude tests/fixtures/r31_tour/NONREPRO.json --report …` ⇒ classify every changed run ⇒ table here ⇒ hand-back.
+
+## The family root (what decided meaning, and where it went)
+| Page path that decided | Now | Flag |
+|---|---|---|
+| a41 `PR.predExplicit` (read28/apply28/multi27/intro/PRED_EXPL/CONFX26 sentence; confAsk31/pAsk replies) — booked 🎯 and re-numbered them from her words | off; 🎯 only from `coach_state.fcast` verified by `PR.fcast33` | `Q31.FC33_READ` |
+| a41 `PR.bookPred` `same28` («same outcome, new number» by word similarity) | off; the model names the 🎯 by `{id,p}` (exact-text identity / same-message dedup stay) | `Q31.FC33_READ` |
+| a45 `ST.vagueGoal27`, a27 guess ⇒ 🎯 via `predTurn23` | off | `Q31.FC33_READ` |
+| a41 `PR.predVerdict` auto-verdicts (outcome27/28, «X نه/آره», take-back (7), `predVerdictIn`/`predRefIn` verdicts and «کدام پیش‌بینی؟» asks) | off; settling only via `fcast_verdict` (id exists + quote verbatim); bad quote with a valid id ⇒ one closed «شد یا نشد؟» (`A.ARB`) | `Q31.FC33_VERDICT` |
+| kept (R3 / ask-only) | her reply to the page's own closed «شد یا نشد؟»; `rjAnswer32`; tb31 «داوریِ … رو قبول ندارم ⇒ عوض کنم؟» (skipped when the model's verified verdict ran that turn, `C.fv33`) | — |
+New model field: `coach_state.fcast` item `{id, p}` (contract in a27 `STATE_X` + the open-🎯 prompt block, which lists the ids). Verification only: p = a number she wrote next to «درصد/٪» (or the whole message is that number); text verbatim (or verbatim after removing that very percent; or, for a bare-number reply, in her previous two messages); her confidence occurrence outside the text; no length veto (a short text passes when the nearest percent is p, or when it names exactly one open 🎯 and her old % is in the message).
+
+## Per id
+| Id | Status | Proof (`tests/test_tour1_r33_fcast.js`) |
+|---|---|---|
+| B33·D12 nB1 p17 | FIXED — «۲۳ تا … ۶۰٪، نه ۷۰» updates the open 🎯 (line «پیش‌تر ۷۰٪»), no drop | `B33·D12 nB1 p17`, `nB1: one 🎯 at 60`; look-alikes: two new forecasts booked, p18 three model verdicts |
+| B33·D12 dB1 p13 | FIXED — one 🎯 at 80, no second «میانگینِ ۱۳» | `B33·D12 dB1 p13`, `dB1: one … 🎯 at 80` |
+| B33·D12 dB3 p5 | FIXED — «نمودارها رو هم» (60) booked beside «جدولِ محوری» (80) | `B33·D12 dB3 p5` |
+| B33·D19 dB1 p16 | FIXED — «هیچ‌کس زیرِ ۱۰ نگیره» stays open | `B33·D19 dB1 p16`; two-sided (FC33_VERDICT on ⇒ returns) |
+| B33·D19 dB3 p17, p19 | FIXED — «… آرایه‌ای …» and «VLOOKUP …» stay open; the model's two verdicts settle | `B33·D19 dB3 p17/p19` + look-alike; two-sided |
+| R33-D-13 tD2 p11 | FIXED — the share «۷۰ درصد کارتن‌ها …» books nothing without a model report | `R33-D-13 tD2 p11` ×2; look-alike p17 model verdict; two-sided (FC33_READ on ⇒ returns) |
+| C33-10 pwC2 p28, p36 | FIXED — both items of each message booked (a % inside the outcome no longer rejects; text verbatim after removing her %) | `C33-10 pwC2 p28/p36` |
+| C33-11 pwC2 p29 | FIXED — the dice 🎯 is not settled by the beads' «درست درومد» | `C33-11 pwC2 p29` |
+| A33-18 s05 p26 | FIXED — no «بی‌جواب ماند» beside the model's «⇐ نشد» (the asked 🎯 settled this turn closes the ask) | `A33-18 s05 p26` |
+Red first: on the base build (7d3d9e05) the test fails 19 named checks covering every id; the replay look-alikes pass there too.
+
+## Quarantine flags added
+`APP.Q31.FC33_READ`, `APP.Q31.FC33_VERDICT` (default false; runtime-read; presettable via `window.__llaQ31`; recorded in `docs/overhaul/REMOVAL_CANDIDATES.md`). Legacy tests of the quarantined reader keep running with the flags on through `tests/q31_legacy.json` (read by `tests/lla_boot.js`; `LLA_Q31_LEGACY=0` disables): r25_today, r26_today, r26_story, r26_story_bank, r27_story, r27_story_bank, r28_forecast, r28_forecast_bank, r29_forecast, r29_forecast_bank, r30_forecast, r31_forecast — all 12 green flags-on, all red flags-off (logs `scratchpad/fcast33/leg/`). `test_tour1_r32_fcast.js` look-alike and `test_tour1_r32_ask.js` R32_D_13 made two-sided / flag-on (frozen r32 replies carry no `fcast`).
+
+## Cross-area edits (minimal, named for the coordinator)
+- a41 `PR.herDates`: no day ask for a numberless «… مطمئنم …» sentence (ask-veto only; it had been swallowed by the page's 🎯 reader).
+- `tests/tour1_r31_fullreplay.js` (shared harness): recorded `fc_` ids are mapped by the 🎯 text the prompt showed (`fx.ridq`, packed by `tests/r33_pack.js`) before falling back to creation order; no effect on fixtures without `ridq` (all r31/r32).
+- `tests/lla_boot.js` (shared): optional per-test flag preset from `tests/q31_legacy.json`.
+
+## Six-run replay (BASE6b = base build vs FINAL; r33 fixtures; scratch `fcast33/diff_final.md`): 166 changed turns in 6 runs
+| Run | Turns | Class | Why |
+|---|---|---|---|
+| B_nB1 | 10 | intended | B33·D12 update line; p18 the page's own «۲۲ کارتن بسه ⇐ نشد» gone (her p19 words settle it via the model); B33·D13 (due on the wrong 🎯) gone |
+| B_dB1 | 22 | intended + replay artefact | update to 80, no second record, D19 open; the frozen p-later `fcast_verdict` names the record the fix no longer creates ⇒ one «این 🎯 … نیست» line and one unmatched retry (not live behaviour) |
+| B_dB3 | 30 | intended | «نمودارها رو هم» booked; D19 auto-verdicts and the page's approx ask gone; model verdicts settle |
+| C_pwC2 | 49 | intended + side effect | C33-10/C33-11; page «چند درصد؟» for «تا آخرِ هفته …» gone (the model's fcast on «۸۰» books it); «جمعه امتحانِ آمارم …» due ask (C31-39 direction); side effect: the model-reported plan «آخرِ هفته» now gets its own «کدام روز؟» (+1 ask, +1 unanswered line) — no longer hidden by the page-read 🎯 |
+| D_tD2 | 42 | intended | R33-D-13; page «چند درصد؟» ×2, «کدام پیش‌بینی؟» + «بی‌جواب ماند» gone; the contest ask «عوض کنم؟» kept |
+| A_s05 | 13 | intended + replay artefact | A33-18; page «چند درصد؟» and approx ask gone; «مدیرم …» not booked because the frozen reply on «۶۰» had no `fcast` (live, the page had booked it) |
+Unexplained: 0. Closed questions to her in these six replays (test count): 43 ⇒ 36.
