@@ -52706,7 +52706,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* ADDENDUM R3+ (A21-19): ✏️ ِ تکراری روی پیامی که اصلاحِ پیشینش چیزی را عوض کرده بود ⇒ «پیش‌تر اصلاح شده بود»، نه «هیچ رکوردی ساخته نشده بود» */
     var earlierFix = (m.corr || []).some(function (x) { return x.n > 0; });
     var asks = [];
-    pidsOf(se).forEach(function (pid) { var ch = retractOne(pid, se, m, D, Object.assign({}, o, { by: ev.by, curText: o.cur || "" })); if (ch.length) { ev.pids.push(pid); ch.forEach(function (c) { c.pid = pid; ev.changed.push(c); }); } asks = asks.concat(ch.asks || []).concat(copyCands(pid, D, fragClause(o.full ? o.full.old : m.text, D), o.key, { sent: fragSent(o.full ? o.full.old : m.text, D), rests: o.rests, mid: mid, sid: se.id })); });
+    pidsOf(se).forEach(function (pid) { var ch = retractOne(pid, se, m, D, Object.assign({}, o, { by: ev.by, curText: o.cur || "" })); if (ch.length) { ev.pids.push(pid); ch.forEach(function (c) { c.pid = pid; ev.changed.push(c); }); } asks = asks.concat(ch.asks || []).concat(copyCands(pid, D, fragClause(o.full ? o.full.old : m.text, D), o.key, { sent: fragSent(o.full ? o.full.old : m.text, D), rests: o.rests, mid: mid, sid: se.id, what: o.what || "" })); });
     retractSess(se, m, D, Object.assign({}, o, { by: ev.by })).forEach(function (c) { ev.changed.push(c); });
     try { asks = asks.concat(sessCands(se, D, o.full ? o.full.old : m.text, { mid: mid, rests: o.rests })); } catch (e) { console.warn(e); }   // دورِ ۲۳ (Q4، A23-30): خواستهٔ سنجاق‌شده و حدس‌های گفت‌وگو
     asks = askCopies(se, asks, { mid: mid, frag: o.frag, fix: o.fix, key: o.key, rests: o.rests }); ev.ask = asks;
@@ -52777,7 +52777,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (D && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 2) D = Object.assign({}, D, { ctx31: String(frag).trim() });   // دورِ ۳۱: کمیتِ کاملِ تکهٔ نقل‌شده («۱۵۰ میلیون») همان کمیت است   // دورِ ۳۱ (bind، B31·D8)
     var o2 = Object.assign({}, o, { edit31: /^\s*\[اصلاحِ?[\s‌]*پیامِ?[\s‌]*قبلی\]/.test(String(cur || "")) || !!o.edit, by: "model", corrId: o.by || "", frag: frag, fix: o.fix, corr: o.corr || (cm ? clip(cm.text, 120) : ""), curText: cur });
     var ch1 = retractOne(pid, se, m, D, o2), ch = ch1.concat(retractSess(se, m, D, o2));
-    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
+    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
     try { if (ch1.length || asks.length || msgInWin26(se, pid, m) || HELD31.length) { var sc24 = staleMark(pid, D, { at: nowISO(), src: msgId(m), sess: se.id, cur30: cur || "", fix31: o.fix || "", cm: cm ? msgId(cm) : "", mAt: m.at || "", cAt: (cm && cm.at) || "", clause: fragClause(m.text, D), ord27: ord27Of(se, m, D, { cur: cm && cm !== m ? cm : null }) }); if (sc24) ch.push(sc24); } } catch (e) { console.warn(e); }   // دورِ ۲۴ (R3، B24·D17)؛ دورِ ۲۶ (Q2): پیامِ اصلاح‌شده در پنجرهٔ همین مسئله
     try { fill31(pid); } catch (e31) { console.warn(e31); }
     /* دورِ ۲۱ (R3h، B·D13 s19): اصلاحِ گفت‌وگو هم حبابِ منبع را نشان می‌زند (همان m.corr ِ ✏️) — یک بار برای هر تکه */
@@ -53319,7 +53319,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (nv == null || nz(nv) === nz(v)) return;
       out.push({ pid: pid, path: path, field: path, sig: sig || "", label: label, old: v, new: nv, named: named, d: { o: D.o, n: D.n, parts: D.parts || null } }); };
     var pageSrc = function (sr) { return !sr || !!sr.edited; };
-    cand("stmt", "صورتِ مسئله", r.p, "statement", r.src ? !!r.src.edited : !(r.sess && (r.srcMid || r.by === "assistant")), "lpNewS");
+    /* دورِ ۳۳ (take33، C33-7 C oC1 p8 «هفته‌ای ۱۵ ساعت … واقعیش ۱۲»): صورتِ 🔭 که از پیامِ **دیگری** ساخته شد و همان واقعیت را دارد («با ۱۵ ساعت در هفته») نه عوض می‌شد، نه پرسیده —
+       صورتِ ساخته از گفت‌وگو فقط از راهِ «رکوردِ همان پیام» دنبال می‌شد. یکی بودنِ دو داده معناست، پس صفحه بازنویسی نمی‌کند و فقط همان پرسشِ بستهٔ «این‌جا هم عوض شود؟» را می‌پرسد
+       (همان سنجهٔ «همان واقعیت به معنا»، numCopy). اصلاحِ جواب (what = ans) هرگز صورت را نمی‌پرسد (C88). پرچم: Q31.TK33_NOSTMTASK ⇒ رفتارِ پیشین (نپرسیدن). */
+    var stOther33 = !(A.Q31 || {}).TK33_NOSTMTASK && !!r.src && !r.src.edited && !!cx.mid && String(r.src.mid || r.srcMid || "") !== String(cx.mid) && !(r.src.parts || []).some(function (p0) { return p0 && p0.mid === cx.mid; }) && cx.what !== "ans";
+    cand("stmt", "صورتِ مسئله", r.p, "statement", stOther33 || (r.src ? !!r.src.edited : !(r.sess && (r.srcMid || r.by === "assistant"))), "lpNewS");
     if (u1) {
       ["one", "u", "c"].forEach(function (k) { var sr = u1.src && u1.src[k]; cand("u." + k, "فهمِ مسئله — «" + CAND_FA[k] + "»", u1, k, sr ? !!sr.edited : !(u1.from === "chat" && !u1.srcSet && k !== "c"), CAND_SIG["u." + k]); });
       (u1.dl || []).forEach(function (x, i) { cand("dl:" + (x.id || ""), "داده‌ها — «دادهٔ " + fa(i + 1) + "»", x, "t", pageSrc(x.src), "lpD_" + (x.id || "")); });
