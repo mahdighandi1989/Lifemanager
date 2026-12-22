@@ -588,3 +588,10 @@
     - the missing gate tests;
     - for ask32, its docs.
   - Then: hand-backs, then merge (step 4 of the NEXT STEP list above).
+
+- **2026-12-22 — dates32 handed back and merged into the work branch** (merge ca8be921; dates32 head e9e998b7; 0.48M tokens).
+  - Whole-tour replay: 143 turns changed in 9 runs. 4 runs are intended: A_s01, C_aC3, C_s22, D_s38. 5 runs differ only in list order, which comes from the environment and was proved by re-dumps. Unexplained: 0.
+  - Closed questions to her: 54 → 53. One needed question was added; two noise questions were removed.
+  - Docs keep WL194/PR191/§12 129. corr32 → 195/192/130, ask32 → 196/193/131 on merge.
+  - My checks on the merged tree: build in sync; docs gate 14 passed; bind_oracle / r32_dates / r32_fcast / f8_pilot running.
+  - **Ruling: the `doneFromHer28` side effect** («ماهِ پیش رفتم بانک» closes an unbooked row with no model report). This is a page-decided close (§10.2). It goes to the next fixer list, «close only on the model's `plan_done`, else ask», and the round-33 live tour judges it. It does not block the work-branch merge (main is gated anyway).
