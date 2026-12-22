@@ -649,3 +649,4 @@
   - **New regressions (block main):** B33·D12 S2 (🎯 % update dropped/duplicated — fcastOk32 rejects short texts); **B33·D19 S2 page-decided** (the page itself closes open 🎯 from her sentences about OTHER forecasts — against C90/C91; she said her own verdicts must come from her words); B31·D37 reopened (nB3 «چیزی ثبت نشده بود»); B33·D3, B33·D7 S3. New-field arm (f) FAILED (B31·D45: «… گذشت — انجام شد؟» after she said done).
   - Ruling: B33·D19 goes to the fcast family of the next cycle — the page's own 🎯 auto-verdict path is quarantined behind a flag; only `fcast_verdict` from the model (verified vs her words) settles. B33·D12: fcastOk32 must verify a % update against her sentence, not reject by length.
   - Runner B tokens: 0.62M (801 tool calls, ~3.1 h). Report: reports/round33B_handback.md. Waiting: A, C, D.
+- 2026-12-22 16:15Z — round-33 hourly checkpoint. A 16, B 34 (handed back), C 16, D 36 ended. Findings and kits checkpointed.
