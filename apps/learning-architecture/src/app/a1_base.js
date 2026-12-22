@@ -1,5 +1,8 @@
 /* ===== پایه: ابزارها، ذخیره‌سازی، هوش مصنوعی، مرور فاصله‌دار، آمار ===== */
 var APP = window.APP = {};
+/* دورِ ۳۳ (A33-2، S1 — گمشدنِ داده): عددِ BigInt ِ حساب (a46) اگر به رکورد راه یابد JSON.stringify را می‌شکند و هر ذخیره ناموفق می‌شود.
+   نگهبان: BigInt در JSON به رشتهٔ رقمی نوشته می‌شود — ذخیره هرگز به این دلیل نمی‌افتد. ریشه در a46 (C.arithRe ناشمارا). */
+if (typeof BigInt === "function" && !BigInt.prototype.toJSON) Object.defineProperty(BigInt.prototype, "toJSON", { value: function () { return this.toString(); }, configurable: true, writable: true });
 (function (A) {
   var C = window.CORE;
   var T = (window.T || []).slice().sort(function (a, b) { return a.id - b.id; });

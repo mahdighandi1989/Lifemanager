@@ -1558,7 +1558,8 @@
     try { if (A.EVLOG && A.EVLOG.add) A.EVLOG.add(Object.assign(G.pid ? { pid: G.pid } : { sess: s.id }, { id: "ar26_" + key.replace(/[^\w]/g, "_"), k: (ST.EV_K && ST.EV_K.prior) || "cprior", at: at, title: "بازسنجیِ حسابِ صفحه (اعتراضِ خودت)",
       lines: out.cleared.map(function (o) { return who(o) + ": بازسنجی شد ⇒ درست («✗» ِ پیشین از خوانشِ صفحه بود)"; }).concat(out.kept.map(function (o) { return who(o) + ": بازسنجی شد ⇒ حکم ماند — " + o.bad.map(bothT).join("؛ ").replace(/نوشتهٔ خودش/g, "نوشتهٔ تو"); })).concat((out.open || []).map(function (o) { return who(o) + ": دوباره خوانده نشد ⇒ نسنجیده"; })),
       out: "", src: um ? { sess: s.id, mid: AS.msgId ? AS.msgId(um) : "", text: um.text, at: um.at || "", title: s.title || "" } : null, by: "page" })); } catch (e4) { }
-    C.arithRe = { key: key, out: out, said: false };
+    /* دورِ ۳۳ (A33-2): حافظهٔ همین نوبت — ناشمارا تا با جلسه ذخیره نشود (درونش BigInt است؛ پس از بارگذاری به کار نمی‌آید چون کلیدش نوبت است) */
+    Object.defineProperty(C, "arithRe", { value: { key: key, out: out, said: false }, enumerable: false, configurable: true, writable: true });
     return out;
   };
   /* ---------- جوابِ او به «؟» ِ صفحه (C26، دورِ ۲۶) ----------
