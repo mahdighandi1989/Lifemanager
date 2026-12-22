@@ -149,8 +149,26 @@
     var P = s && s.coach && s.coach.corrAsk31; if (!P || P.state !== "open") return []; var pk = c.prev && AS.msgId ? AS.msgId(c.prev) : "";
     if (c.um && AS.msgId && AS.msgId(c.um) === P.cur) return [];   // خودِ پیامی که پرسش از آن آمد جوابِ آن نیست
     var N = []; (P.items || []).forEach(function (y) { N = N.concat(NUMS(y.q && y.q.old), NUMS(y.q && y.q.fix)); });
-    return [{ kind: "corr", id: "corrAsk31", last: !!pk && P.cur === pk, text: "❓ " + clip(P.q, 80),
-      named: function (t) { if (/اصلاح/.test(t)) return true; var n = NUMS(t); return N.length > 0 && n.some(function (x) { return N.indexOf(x) >= 0; }); } }];
+    /* دورِ ۳۲ (ask32، A32-10 A pA2 p11 «۹۸۰ + ۴۰ + ۲۰۰ = یک میلیون و ۲۲۰ هزار» به «اصلاحِ «۲۰۰ جفت» به «۱۸۰ جفت»؟»): عددی که درونِ حساب آمده نامِ این پرسش نیست — هم‌عددیِ
+       تصادفی پاسخِ «نه» شد و اصلاح گم شد. نامِ پرسش = واژهٔ «اصلاح»، یا یکی از دو مقدار با یکایِ خودش («۱۸۰ جفت»)، یا عددِ تنها در پاسخِ کوتاهِ بی‌حساب («۱۸۰.»، «نه، ۲۰۰»). */
+    var U = []; (P.items || []).forEach(function (y) { [y.q && y.q.old, y.q && y.q.fix].forEach(function (v) { var m = /([0-9۰-۹]+(?:[.٫][0-9۰-۹]+)?)[\s‌]*([آ-ی]{2,})/.exec(String(v || "")); if (m) U.push({ n: NUMS(m[1])[0], u: m[2] }); }); });
+    var OPS = /[+\-−×÷*\/=]|ضرب|تقسیم|منها|به[\s‌]*علاوه|جمع/;
+    return [{ kind: "corr", id: "corrAsk31", last: !!pk && P.cur === pk && !P.parked, text: "❓ " + clip(P.q, 80),
+      named: function (t) { if (/اصلاح/.test(t)) return true; var n = NUMS(t); if (!(N.length > 0 && n.some(function (x) { return N.indexOf(x) >= 0; }))) return false;
+        var tn = String(t).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); });
+        if (U.some(function (z) { return new RegExp("(?:^|[^0-9.])" + z.n.replace(".", "\\.") + "[\\s‌]*" + z.u).test(tn); })) return true;
+        /* … یا عددِ همان پرسش با واژهٔ همان چیز، بیرون از حساب (A s01 p62 «ببخشید، درآمد همون ۶۰ بود …» به «اصلاحِ «درآمدمون ۶۰ میلیونه» به …؟») */
+        var W = []; (P.items || []).forEach(function (y) { String((y.q && y.q.old) || "") .concat(" ", (y.q && y.q.fix) || "").split(/[\s،,.:؛]+/).forEach(function (w) { if (w.length >= 4 && !/[0-9۰-۹]/.test(w)) W.push(w.slice(0, 4)); }); });
+        if (!OPS.test(t) && String(t).split(/[\s،,.:؛!؟?]+/).some(function (w) { return w.length >= 4 && W.indexOf(w.slice(0, 4)) >= 0; })) return true;
+        return !OPS.test(t) && String(t).trim().split(/\s+/).length <= 6; } }];
+  });
+
+  /* دورِ ۳۲ (ask32، R32-D-13): پرسشِ بستهٔ «داوریِ ⟨…⟩ را به ⟨شد/نشد⟩ عوض کنم؟» (a41 rjAsk32 ⇒ coach.rj32): موضوع = «داوری»، «پیش‌بینی»، یا واژهٔ چهارحرفیِ نامِ همان 🎯 */
+  ARB.provide("rejudge", function (s, c) {
+    var Q = s && s.coach && s.coach.rj32, pv = c.prev ? String(c.prev.at || "") : ""; if (!Q || Q.state !== "open") return [];
+    if (c.um && String(c.um.at || "") === String(Q.msg || "")) return [];
+    return [{ kind: "rejudge", id: "rj32", last: !!pv && String(Q.msg || "") === pv && !Q.parked, text: "🎯 " + clip(Q.lab, 60) + " — «" + Q.was + "» را به «" + Q.want + "» عوض کنم؟",
+      named: function (t) { if (/داوری|پیش[‌\s]?بینی|🎯/.test(t)) return true; var W = String(Q.lab || "").replace(/[«»()٪0-9۰-۹]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 4; }); return W.some(function (w) { return t.indexOf(w) >= 0; }); } }];
   });
 
   /* ---------- تصمیم ---------- */

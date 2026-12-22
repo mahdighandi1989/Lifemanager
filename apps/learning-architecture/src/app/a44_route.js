@@ -18,6 +18,8 @@
      L2: نامزدهای ناپرسیده (extCands) فقط در سنجشِ گزارشِ مدل (opt.ext === true)، نه در خواندنِ پیامِ خامِ او. L3: pickOther31 (گزینش/ردِ نامزدِ ناپرسیده از پیامِ خام) خاموش. */
   var Q31 = A.Q31 = A.Q31 || Object.assign({}, (typeof window !== "undefined" && window.__llaQ31) || {});   /* window.__llaQ31: فقط برای آزمون‌ها (پرچم پیش از بارگذاری)؛ پیش‌فرض همه خاموش */
   ["L2", "L3"].forEach(function (k) { if (!(k in Q31)) Q31[k] = false; });
+  /* دورِ ۳۲ (ask32): ASK32_HYPO روشن ⇒ وتوی بندِ شرطی گزارشِ «همان نیست» (fit:false) ِ مدل را هم کنار می‌گذارد (رفتارِ پیشین؛ C32-3 باز) */
+  if (!("ASK32_HYPO" in Q31)) Q31.ASK32_HYPO = false;
   function nowIso() { return A.nowISO(); }
   function txt(t) { return String(t == null ? "" : t).replace(/\s+/g, " ").trim(); }
   /* دورِ ۳۰ (B30·D1 s12): بریدنِ متنی که «…» ِ درونی دارد («جدول امروز: «پایتخت کشوری که رودخانه‌ی …») گیومهٔ باز را بی‌جفت می‌گذاشت؛ گیومهٔ بیرونیِ سطر
@@ -1904,7 +1906,9 @@
     var um = lastUser(s), d = a && a.sys_fit; if (!um || !d || typeof d !== "object" || typeof d.fit !== "boolean") return;
     var q = txt(d.quote), n = String(d.sheet || d.number || "").replace(/[^0-9۰-۹]/g, "").replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 1776); }); if (!q || !quoteIn(q, um.text)) return;
     /* دورِ ۳۱ (C208 (c)): نقلی که فقط در بندِ شرطی/فرضی است («اگه این به کارم نمیاد، صبر می‌کنم») پاسخ نیست — صفحه نه «رسید» می‌نشاند نه «همان نیست» */
-    try { if (A.STORY && A.STORY.hypoCut && !quoteIn(q, A.STORY.hypoCut(um.text))) return; } catch (eH) { }
+    /* دورِ ۳۲ (ask32، C32-3 C tC1t p16 «اگه این به کارم نمیاد، صبر می‌کنم تا ابزارِ درستش بیاد» + fit:false ِ مدل): وتوی بندِ شرطی فقط جلوی «رسید» (fit:true) را می‌گیرد — گزارشِ
+       «همان نیست» ِ مدل با نقلِ وارسی‌شده وتو نمی‌شود (§10.2: الگو گزارشِ وارسی‌شدهٔ مدل را وتو نمی‌کند)؛ پیامدش برگشت‌پذیر است: گام دوباره منتظر و برگه دوباره باز */
+    try { if ((d.fit === true || Q31.ASK32_HYPO) && A.STORY && A.STORY.hypoCut && !quoteIn(q, A.STORY.hypoCut(um.text))) return; } catch (eH) { }
     var sc = sysScope(s), R = sc && store(sc); if (!R) return; var Y = R.X.sys || [], by = function (f) { return Y.filter(function (x) { return (!n || String(x.number) === n) && f(x); }); };
     var span = herSpan(q, um.text), e = by(function (x) { return x.state === "wait" && x.ask && (x.ask.key || shownNamed(x, um)); })[0];   // دورِ ۲۷ (C54): ❓ ِ نشان‌داده‌شده هم، اگر نام برد
     /* دورِ ۳۱ (answer، C208 (b)): گزارشِ مدل هم فقط وقتی پاسخِ ❓ ِ همین ابزار است که داورِ پاسخ بگوید — C tC1t «دو تا ابزار اومده. اون «کارگاهی» همونیه …»

@@ -3049,9 +3049,33 @@
     if (toks(t).length <= 6) return true;
     return /(?:^|[\s،])(?:مالِ?|منظورم|رو\s*میگم|را\s*می[‌\s]?گویم|همون\s*که|اون\s*که|پیش[‌\s]?بینیِ)(?![آ-ی])/.test(d) && !FUT28.test(d.replace(/پیش[‌\s]?بینی[^\s]*/g, " ")); }
   PR.ansWhich28 = ansWhich28;
+  /* دورِ ۳۲ (ask32، R32-D-13 D tD2 p39 «اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.»): داوریِ تازه را خودش در همان پیام گفت — پرسشِ «پس شد یا نشد؟» همان را دوباره
+     می‌پرسید (نویز). الگو هنوز ثبت نمی‌کند (قرنطینهٔ F10)، پس صفحه پرسشِ بسته را با حرفِ خودِ او می‌پرسد: «… را به «نشد» عوض کنم؟» — «بله» (داورِ پاسخ، گونهٔ rejudge) ⇒ همان
+     داوری با تاریخچه؛ «نه» ⇒ همان می‌ماند؛ پاسخی که به آن نخورد ⇒ پرسش باز و کنار گذاشته (parked، C202)، هرگز «نه». */
+  function rjAsk32(s0, ref, lab, was, want, t, at) { var C = s0.coach = s0.coach || {};
+    C.rj32 = { at: nowISO(), msg: at, ref: ref, lab: lab, was: was, want: want, quote: clip(t, 160), state: "open" };
+    sysLine25(s0, "❓ 🎯 " + lab + " — داوریِ «" + was + "» را به «" + want + "» عوض کنم؟ (بله / نه — تا نگویی همان «" + was + "» می‌ماند.)"); }
+  function rjAnswer32(s0, t, at, all) {
+    var C = (s0 && s0.coach) || {}, Q = C.rj32; if (!Q || Q.state !== "open" || Q.msg === at || /^\s*\[/.test(t) || !A.ARB) return null;
+    var mine = false; try { mine = A.ARB.answers(s0, t, "rejudge"); } catch (e) { mine = false; }
+    if (!mine) { if (!Q.parked) Q.parked = { at: nowISO(), by: at }; return null; }
+    var d = A.ARB.decide(s0, t), pol = d.bare || d.lead || "", dt = dg(t);
+    if (pol !== "yes" && pol !== "no" && pol !== "ok") { var hw = /(?:^|[\s،«؛:])نشد(?![آ-ی])/.test(dt) ? "نشد" : /(?:^|[\s،«؛:])شد(?![آ-ی])/.test(dt) ? "شد" : ""; pol = hw === Q.want ? "yes" : hw === Q.was ? "no" : ""; }
+    /* «نه، … همون درسته، شد.» — «نه» و داوریِ پیشین هم‌سو؛ «آره» با داوریِ دیگر ناروشن ⇒ چیزی ثبت نمی‌شود */
+    if (!pol) { Q.state = "unclear"; Q.ans = { at: nowISO(), t: clip(t, 160) }; return null; }
+    var yes = pol !== "no"; Q.state = yes ? "yes" : "no"; Q.ans = { at: nowISO(), t: clip(t, 160), pol: pol };
+    if (!yes) { sysLine25(s0, "باشه — 🎯 " + Q.lab + " همان «" + Q.was + "» ماند — به گفتهٔ خودت: «" + clip(t, 60) + "»."); return { rj32: Q }; }
+    var tg = null; if (Q.ref.fc) { var f = S.get(Q.ref.fc); if (f && f.outcome === Q.was && PR.reverdict26(f, Q.want, Q.quote, s0)) tg = f; }
+    else { var y = all.filter(function (z) { return z && z.out && String(z.at || "") === Q.ref.pat && String(z.key || "") === Q.ref.pkey; })[0];
+      if (y && y.out.res === Q.was) { var f2 = fcOf27(y); if (f2) PR.reverdict26(f2, Q.want, Q.quote, s0); else { (y.outHist = y.outHist || []).push(y.out); y.out = { res: Q.want, at: nowISO(), quote: Q.quote, sess: s0.id }; } tg = y; } }
+    sysLine25(s0, tg ? "↩ داوریِ 🎯 " + Q.lab + " به گفتهٔ خودت عوض شد: «" + Q.was + "» ⇒ «" + Q.want + "» (داوریِ پیشین در تاریخچه می‌ماند) — «" + clip(Q.quote, 60) + "»." : "🎯 " + Q.lab + " دیگر همان داوری را ندارد — چیزی عوض نشد.");
+    return tg || { rj32: Q };
+  }
+  PR.rjAnswer32 = rjAnswer32;
   PR.predVerdict = function (s0) {
     var U = userMsgs(s0), m = U[U.length - 1]; if (!m) return null; var t = String(m.text || ""), at = String(m.at || ""), C = (s0 && s0.coach) || {};
     var all = (C.preds || []).filter(function (y) { return y && y.text && String(y.at || "") !== at; }), Q = s0.predAsk, did = null;
+    { var rj = rjAnswer32(s0, t, at, all); if (rj) return rj; }
     var pick = function (said, pc) { var keep = C.preds; C.preds = all; var r = null; try { r = PR.predFor(s0, said, pc, false); } catch (e) { } C.preds = keep; return r; };
     /* پاسخ به پرسشِ پیشینِ صفحه */
     /* دورِ ۳۱ (forecast، C208 — داورِ پرسش‌های صفحه، a47 A.ARB): پاسخِ او به پرسشِ داوریِ 🎯 (s.predAsk، فراهم‌کنندهٔ «settle») فقط وقتی پاسخ است که داور بگوید؛ وگرنه
@@ -3108,10 +3132,12 @@
         if (Q31.F10 && F31.length === 1 && want31) { var fx31 = F31[0], wf31 = fx31.outcome, lb31 = "«" + clip(fx31.q, 50) + "»" + (fx31.p != null ? " (" + fa(fx31.p) + "٪)" : "");
           if (wf31 === want31) { sysLine25(s0, "🎯 " + lb31 + " همان «" + wf31 + "» بود — چیزی عوض نشد."); return fx31; }
           if (PR.reverdict26(fx31, want31, t, s0)) { (s0.coach = s0.coach || {}).re31 = { fc: fx31.id, at: at }; sysLine25(s0, "↩ داوریِ 🎯 " + lb31 + " به گفتهٔ خودت عوض شد: «" + wf31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return fx31; } }
+        if (F31.length === 1 && want31 && want31 !== F31[0].outcome) { rjAsk32(s0, { fc: F31[0].id }, "«" + clip(F31[0].q, 50) + "»", F31[0].outcome, want31, t, at); return F31[0]; }
         if (F31.length === 1) { sysLine25(s0, "🎯 «" + clip(F31[0].q, 50) + "» — داوریِ «" + F31[0].outcome + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return F31[0]; } }
       if (Q31.F10 && J31.length === 1 && want31) { var y31 = J31[0], was31 = y31.out.res, f31 = fcOf27(y31); if (want31 === was31) { sysLine25(s0, "🎯 " + predLab26(y31) + " همان «" + was31 + "» بود — چیزی عوض نشد."); return y31; }
         if (f31) PR.reverdict26(f31, want31, t, s0); else { (y31.outHist = y31.outHist || []).push(y31.out); y31.out = { res: want31, at: nowISO(), quote: clip(t, 200), sess: s0.id }; }
         sysLine25(s0, "↩ داوریِ 🎯 " + predLab26(y31) + " به گفتهٔ خودت عوض شد: «" + was31 + "» ⇒ «" + want31 + "» (داوریِ پیشین در تاریخچه می‌ماند)."); return y31; }
+      if (J31.length === 1 && want31 && want31 !== J31[0].out.res) { rjAsk32(s0, { pat: String(J31[0].at || ""), pkey: String(J31[0].key || "") }, predLab26(J31[0]), J31[0].out.res, want31, t, at); return J31[0]; }
       if (J31.length === 1) { sysLine25(s0, "🎯 " + predLab26(J31[0]) + " — داوریِ «" + J31[0].out.res + "» را قبول نداری؛ پس «شد» یا «نشد»؟ تا نگویی همان می‌ماند."); return J31[0]; }
       if (J31.length > 1) { sysLine25(s0, "🎯 داوریِ کدام پیش‌بینی؟ — " + J31.slice(0, 4).map(predLab26).join(" · ") + ". درصدش یا چند واژه‌اش را بگو — تا نگویی چیزی عوض نمی‌شود."); return J31[0]; } }
     var v = PR.predVerdictIn(t), ref = v ? null : PR.predRefIn(t);
@@ -3169,6 +3195,7 @@
     var fc = L.filter(function (f) { return f.id === String((a && a.id) || ""); })[0]; if (!fc && a && a.pct != null) { var byP = L.filter(function (f) { return f.p === +a.pct; }); if (byP.length === 1) fc = byP[0]; }
     if (!fc) return "این 🎯 در پیش‌بینی‌های این گفت‌وگو نیست — شناسه‌اش را از بلوکِ «🎯 داوری‌های این گفت‌وگو» بده؛ داوری عوض نشد";
     var was = fc.outcome || "", lab = "«" + clip(fc.q, 50) + "»" + (fc.p != null ? " (" + fa(fc.p) + "٪)" : "");
+    try { var rq32 = s0.coach && s0.coach.rj32; if (rq32 && rq32.state === "open" && rq32.ref && rq32.ref.fc === fc.id) { rq32.state = "model"; rq32.ans = { at: nowISO(), t: clip(q, 160), model: true }; } } catch (e32) { }   // دورِ ۳۲ (ask32): گزارشِ مدل (با نقل) همان پرسشِ بسته را می‌بندد
     if (!PR.reverdict26(fc, out, q, s0)) return { info: "🎯 " + lab + " همان «" + (was || "هنوز باز") + "» بود — چیزی عوض نشد." };
     S.put(s0);
     /* دورِ ۳۲ (dates32، §10.2): نخستین داوریِ 🎯 ِ باز از گزارشِ سنجیدهٔ مدل (نقلِ عینی + شناسهٔ موجود) — سطرِ خودش، نه «برگشت» */
@@ -3682,6 +3709,17 @@
       return c.length === 1 && ((R.bareS && R.bareS[c[0]] && ovD27(R.bareS[c[0]], it.what) >= 1) || forAct29(R.posC[c[0]] || "", it.what)); };
     var nFr32 = 0; L.forEach(function (P) { (P.items || []).forEach(function (it) { if (fr32(it)) nFr32++; }); });
     var P0cur30 = null;
+    /* دورِ ۳۲ (ask32، یک پاسخ ⇒ حداکثر یک پرسش): گزینه‌های پرسش‌های دوپهلوی بازِ همین لحظه (پیش از خواندن) — روزی که گزینهٔ پرسشِ دوپهلوی دیگری است جابه‌جاییِ این قلم نیست */
+    var ambOpt32 = {}; L.forEach(function (P) { (P.items || []).forEach(function (z) { if (z && z.amb && !z.free) (ambO26(z, P.d0) || []).forEach(function (d) { ambOpt32[d] = 1; }); }); });
+    /* … و روزی که پاسخ برای کارِ دیگری می‌گوید: پیامی که جز روزها چیزی دارد، روزهای نام‌برده‌اش همه بیرون از گزینه‌های این پرسش‌اند و هیچ جمله‌اش کارِ همین قلم را نام نمی‌برد ⇒
+       گزینه‌ای انتخاب نمی‌شود (B32·D25 dB3 p13 «امروز پنجشنبه‌ست … شنبه ۱۶ آبان …» ⇏ پنجشنبه ۱۴ آبان ِ جلسه؛ B32·D23 dB2 c18 «… آزمایشیِ شنبه‌ی بعد …» ⇏ «بعدی») — وتو، نه ثبت */
+    var elsewhere32 = function (it, P) { if (bare27) return false; var O = ambO26(it, P.d0) || []; if (!R.pos.length && !R.amb.length) return false;
+      if (R.pos.some(function (d) { return O.indexOf(d) >= 0; }) || R.amb.some(function (I) { return (I.opts || [I.date]).some(function (d) { return O.indexOf(d) >= 0; }); })) return false;
+      if (/(?:^|[ ،])(?:اولی|دومی)(?![آ-ی])/.test(x0)) return false;
+      /* جملهٔ تنهای روز («پنجشنبه.» — A s01 p45 به «پنجشنبه ۱۹ آذر یا جمعه ۲۰ آذر؟») با روزِ هفتهٔ یکی از دو گزینه پاسخِ همین است؛ «امروز پنجشنبه‌ست» گزارشِ امروز است، نه گزینه */
+      var dw = O.map(function (d) { return dowOf(d); });
+      if (sentsOf25(t).some(function (c) { var xc = nrm26(c); return bare29(c) && !/(?:^| )(?:امروز|دیروز|فردا|پس ?فردا|امشب|دیشب)(?![آ-ی])/.test(xc) && wdToks26(xc).some(function (w) { return dw.indexOf(w.dow) >= 0; }); })) return false;
+      return !sentsOf25(t).some(function (c) { return forAct29(c, it.what); }); };
     /* دورِ ۳۰ (B30·D16): متنِ 🎯 خودِ پیش‌بینی است — جملهٔ تأییدِ روز («پنجشنبه درسته») هرگز جایش نمی‌نشیند */
     var whatFor = function (it, d) { if (it.pred) return it.what; var q = planOf(it); if (q) return q.text; var c = R.posC[d] || ""; return toks(c).length >= 2 && !bare29(c) ? clip(c.replace(/[.!\s]+$/, ""), 120) : it.what; };   /* دورِ ۲۹ (بانکِ R29 #173): «سه‌شنبه» ِ تنها نامِ کار نیست */
     L.forEach(function (P0) { P0cur30 = P0;
@@ -3719,10 +3757,14 @@
         if (it.amb) {
           /* دورِ ۲۷ (C49): نامِ روز («جمعهٔ بعد»، «همین امروز») فقط تازه‌ترین پرسش را جواب می‌دهد — پرسشِ باز، یا اگر پرسشِ بازی نیست تنها/تازه‌ترینِ مانده‌ها */
           if (!first && !(isNew && !open)) { var mw = it.opts ? mine.filter(function (o) { return it.opts.indexOf(o.date) >= 0 && ovD27(o.what, it.what) >= 1; })[0] : null;
+            /* دورِ ۳۲ (ask32، B32·D23 dB2 c19 «همون سه‌شنبه ۱۰ آذر.»؛ B32·D25 dB3 p14 «جلسه با همکارم همون سه‌شنبه ۱۲ آبانه.»): پاسخی که جز روز چیزی ندارد (یا جمله‌اش کارِ همین قلم را نام می‌برد) و دقیقاً یکی از دو گزینهٔ همین پرسشِ دوپهلو را نام می‌برد، و آن روز روزِ پرسیدهٔ قلمِ بازِ دیگری نیست ⇒ پاسخِ همین است */
+            if (!mw && it.opts && (bare27 || sentsOf25(t).some(function (c) { return forAct29(c, it.what); }))) { var bo32 = R.pos.filter(function (d) { return it.opts.indexOf(d) >= 0; });
+              if (bo32.length === 1 && !L.some(function (P) { return (P.items || []).some(function (z) { return z !== it && !z.amb && !z.free && z.date === bo32[0]; }); })) mw = { date: bo32[0] }; }
             if (mw) { it.date = mw.date; it.amb = false; delete it.opts; var lw = bookItem26(s0, P0, it); if (lw) done.push(lw); said = true; } else left.push(it); return; }
           /* دورِ ۲۸ (C134 ← C92/C49؛ بانکِ R22 #80 در یک سه‌شنبه): پرسشِ دوپهلویی که دیگر زیرِ آخرین پاسخِ صفحه باز نیست («بی‌جواب ماند») فقط با پیامی جواب می‌گیرد
              که جز روز چیزی نمی‌گوید یا همان کار را نام می‌برد — «امروز وقت ندارم» سه پیام بعد، «نه امروز» ِ آن موعد نیست و «سه‌شنبهٔ بعد» را ثبت نمی‌کند */
           if (!first && !bare27 && !(isNew && R.bareD.length) && !sentsOf25(t).some(function (c) { return forAct29(c, it.what); })) { left.push(it); return; }   /* دورِ ۲۹ (C147): جملهٔ همان کار، نه هر جای پیام */
+          if (elsewhere32(it, P0)) { left.push(it); return; }
           var k26 = ambPick26(it, P0.d0, xA, same, next, R.pos), od = k26 >= 0 ? ambO26(it, P0.d0)[k26] : "";
           if (od && od < td) { left.push(it); return; }   /* دورِ ۲۸ (F6، B28·D7 dB1 p11): گزینهٔ «همان روز» ِ پرسشی که روزش گذشته ثبت نمی‌شود (۲ آذر در ۶ آذر) */
           if (od && R.neg.indexOf(od) < 0) { it.date = od; it.amb = false; delete it.opts; var l1 = bookItem26(s0, P0, it); if (l1) done.push(l1); said = true; }
@@ -3747,7 +3789,7 @@
         /* دورِ ۲۹ (A28-1 p24 STILL، بانکِ R29 #153 «بانک پنجشنبه نه، شنبه»): نفیِ کارِ دیگری اصلاحِ این کار نیست */
         /* دورِ ۳۰ (C181/C92، A30-3 ریشه در s01 p24 «نه، زنگِ بنگاه همون پنجشنبه‌ست؛ فقط بانک شنبه‌ست» ردیفِ بانک را به پنجشنبه برد): روزِ جایگزین باید روزِ همین کار باشد —
            بندی که آن روز را برای کارِ دیگری می‌گوید (چیزِ تازه‌ای جز روز و قاب و پاره‌های روز، مثلِ «بنگاه») جابه‌جایی نیست */
-        else if (first && altFor(it) && !otherAct30(R.posC[altFor(it)], it.what) && !(R.neg.length && !R.neg.some(function (d) { return negBound28(R, d, it.what, bare27); })) && (R.corr || NO25b.test(t) || (AS.CORR_RE && AS.CORR_RE.test(t)) || (short && (bare27 || forAct29(R.posC[altFor(it)] || "", it.what))))) { var a2 = altFor(it); said = true; quiet = true; (s0.dateNo = s0.dateNo || []).push(it.date); re27.push(Object.assign({}, it, { date: a2, what: whatFor(it, a2), was: it.date })); }
+        else if (first && altFor(it) && !ambOpt32[altFor(it)] && (P0.items || []).filter(function (z) { return z !== it && !z.amb && !z.free && altFor(z) === altFor(it); }).length === 0 && !otherAct30(R.posC[altFor(it)], it.what) && !(R.neg.length && !R.neg.some(function (d) { return negBound28(R, d, it.what, bare27); })) && (R.corr || NO25b.test(t) || (AS.CORR_RE && AS.CORR_RE.test(t)) || (short && (bare27 || forAct29(R.posC[altFor(it)] || "", it.what))))) { var a2 = altFor(it); said = true; quiet = true; (s0.dateNo = s0.dateNo || []).push(it.date); re27.push(Object.assign({}, it, { date: a2, what: whatFor(it, a2), was: it.date })); }
         else if (isNew && (first ? (NO25b.test(t) || exNo) : exNo)) { said = true; (s0.dateNo = s0.dateNo || []).push(it.date); unpend(it); }   /* دورِ ۳۱ (C211 منفی): «تاریخ نه» در نخستین پاسخ هم */
         else left.push(it);
       });

@@ -881,7 +881,9 @@
         if (o._files && o._files.length) { s.msgs.push({ role: "sys", at: now(), text: manifestNote(o._files) }); }
         // نامِ سشن: اگر پیامِ اول نامربوط بود (مثلاً «دستورِ پخت»)، با نخستین خواستهٔ مربوط دوباره ساخته می‌شود (کارزارِ آزمون)
         if (o.title && (!s.title || (s.titleUnrelated && o.status !== "unrelated"))) { s.title = clip(o.title, 80); s.titleUnrelated = o.status === "unrelated"; }
-        if (o.pinned && (!s.pinned || o.pinned !== s.pinned)) s.pinned = clip(o.pinned, 300);
+        /* دورِ ۳۲ (ask32، B32·D11 s19 p17): خواسته‌ای که خودش با «بله» عوض کرد (fixHist ِ «pinned») با بازگوییِ متنِ کهنه در پاسخِ مدل برنمی‌گردد — وارسی با رکوردِ صفحه */
+        var pinOld32 = function (v) { var n = function (x) { return String(x || "").replace(/\s+/g, " ").trim(); }; return (s.fixHist || []).some(function (e) { return e && e.field === "pinned" && n(e.old) === n(v); }); };
+        if (o.pinned && (!s.pinned || o.pinned !== s.pinned) && !pinOld32(o.pinned)) s.pinned = clip(o.pinned, 300);
         if (o.memory) s.memory = clip(o.memory, 6000);
         if (Array.isArray(o.steps) && o.steps.length) s.steps = o.steps.slice(0, 20).map(function (x) { return { t: clip(x.t, 140), s: /^(done|now|todo)$/.test(x.s) ? x.s : "todo", view: A.V[x.view] ? x.view : "" }; });
         s.status = o.status || "related";
