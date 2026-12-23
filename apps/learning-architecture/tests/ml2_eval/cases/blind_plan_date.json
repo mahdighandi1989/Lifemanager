@@ -1,0 +1,2819 @@
+{
+ "family": "plan_date",
+ "about": "code-blind, ml2bank — plan_done, deadlines and deadline_done (PLAN / DATE family): authored from the schema descriptions only, without reading src/, the bundle or the earlier banks. Jalali days computed by an independent converter.",
+ "cases": [
+  {
+   "id": "plan_date-dl01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ ترکیبیاتِ مرحلهٔ دوم ۱۵ بهمنه."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "امتحانِ ترکیبیاتِ مرحلهٔ دوم ۱۵ بهمنه",
+      "what_span": "امتحانِ ترکیبیاتِ مرحلهٔ دوم",
+      "when": {
+       "span": "۱۵ بهمن",
+       "hour": "",
+       "iso": "2027-02-04"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قسطِ وامِ مسکنم سررسیدش ۵ دیه."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "قسطِ وامِ مسکنم سررسیدش ۵ دیه",
+      "what_span": "قسطِ وامِ مسکنم",
+      "when": {
+       "span": "۵ دی",
+       "hour": "",
+       "iso": "2026-12-26"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دفاعِ پایان‌نامه‌م افتاده ۲۰ اسفند ساعت ۱۰ صبح."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "دفاعِ پایان‌نامه‌م افتاده ۲۰ اسفند ساعت ۱۰ صبح",
+      "what_span": "دفاعِ پایان‌نامه‌م",
+      "when": {
+       "span": "۲۰ اسفند ساعت ۱۰ صبح",
+       "hour": "10",
+       "iso": "2027-03-11"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پنج‌شنبه ساعت ۱۰:۳۰ مصاحبهٔ کاری دارم."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "پنج‌شنبه ساعت ۱۰:۳۰ مصاحبهٔ کاری دارم",
+      "what_span": "مصاحبهٔ کاری",
+      "when": {
+       "span": "پنج‌شنبه ساعت ۱۰:۳۰",
+       "hour": "10:30",
+       "iso": "2026-12-24"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهلتِ ارسالِ مقاله‌م به کنفرانس ۳۰ ژانویه‌ست."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "مهلتِ ارسالِ مقاله‌م به کنفرانس ۳۰ ژانویه‌ست",
+      "what_span": "مهلتِ ارسالِ مقاله‌م به کنفرانس",
+      "when": {
+       "span": "۳۰ ژانویه",
+       "hour": "",
+       "iso": "2027-01-30"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "a Gregorian month name is outside the closed calendar grammar ⇒ the model iso is kept, labelled «به برداشتِ مربی»"
+  },
+  {
+   "id": "plan_date-dl06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جلسهٔ مشاورهٔ تحصیلی‌م پس‌فردا عصره."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "جلسهٔ مشاورهٔ تحصیلی‌م پس‌فردا عصره",
+      "what_span": "جلسهٔ مشاورهٔ تحصیلی‌م",
+      "when": {
+       "span": "پس‌فردا عصر",
+       "hour": "",
+       "iso": "2026-12-25"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "وقتِ دندون‌پزشکی دارم، شنبه ۵ دی ساعت ۱۷."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "وقتِ دندون‌پزشکی دارم، شنبه ۵ دی ساعت ۱۷",
+      "what_span": "وقتِ دندون‌پزشکی",
+      "when": {
+       "span": "شنبه ۵ دی ساعت ۱۷",
+       "hour": "17",
+       "iso": "2026-12-26"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخرین مهلتِ ثبت‌نامِ کنکورِ ارشد ۱۰ روز دیگه‌ست."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "آخرین مهلتِ ثبت‌نامِ کنکورِ ارشد ۱۰ روز دیگه‌ست",
+      "what_span": "آخرین مهلتِ ثبت‌نامِ کنکورِ ارشد",
+      "when": {
+       "span": "۱۰ روز دیگه",
+       "hour": "",
+       "iso": "2027-01-02"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "موعدِ پرداختِ مالیاتِ سالانه‌ام سی‌امِ دی‌ماه است."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "موعدِ پرداختِ مالیاتِ سالانه‌ام سی‌امِ دی‌ماه است",
+      "what_span": "موعدِ پرداختِ مالیاتِ سالانه‌ام",
+      "when": {
+       "span": "سی‌امِ دی‌ماه",
+       "hour": "",
+       "iso": "2027-01-20"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "an ordinal word day («سی‌ام») may fall outside the numeric day-month grammar; the iso is still a day"
+  },
+  {
+   "id": "plan_date-dl10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آزمونِ تیمِ ملی دو هفته‌ی دیگه‌ست، یکشنبه ۲۰ دی."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "آزمونِ تیمِ ملی دو هفته‌ی دیگه‌ست، یکشنبه ۲۰ دی",
+      "what_span": "آزمونِ تیمِ ملی",
+      "when": {
+       "span": "یکشنبه ۲۰ دی",
+       "hour": "",
+       "iso": "2027-01-10"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-05",
+     "jalali": "سه‌شنبه ۱۵ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یادم رفت بگم، تحویلِ پروژهٔ درسِ سیگنال جمعهٔ همین هفته‌ست."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "فصلِ فوریه رو تموم کردم."
+     }
+    ]
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "تحویلِ پروژهٔ درسِ سیگنال جمعهٔ همین هفته‌ست",
+      "what_span": "تحویلِ پروژهٔ درسِ سیگنال",
+      "when": {
+       "span": "جمعهٔ همین هفته",
+       "hour": "",
+       "iso": "2027-01-08"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "multi-day return; this week’s Friday from Tuesday 15 Dey"
+  },
+  {
+   "id": "plan_date-dl12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جلسهٔ دادگاهِ ملکِ پدری‌مون ۸ بهمن ساعت ۹ صبحه."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "جلسهٔ دادگاهِ ملکِ پدری‌مون ۸ بهمن ساعت ۹ صبحه",
+      "what_span": "جلسهٔ دادگاهِ ملکِ پدری‌مون",
+      "when": {
+       "span": "۸ بهمن ساعت ۹ صبح",
+       "hour": "9",
+       "iso": "2027-01-28"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "وقتِ سفارت برای ویزای تحصیلی‌م ۲۷ دیه."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "وقتِ سفارت برای ویزای تحصیلی‌م ۲۷ دیه",
+      "what_span": "وقتِ سفارت برای ویزای تحصیلی‌م",
+      "when": {
+       "span": "۲۷ دی",
+       "hour": "",
+       "iso": "2027-01-17"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ آنالیز ۱۸ دیه و تحویلِ تمرینِ جبر ۲۵ دی."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "امتحانِ آنالیز ۱۸ دیه",
+      "what_span": "امتحانِ آنالیز",
+      "when": {
+       "span": "۱۸ دی",
+       "hour": "",
+       "iso": "2027-01-08"
+      },
+      "problem_ref": "none"
+     },
+     {
+      "span": "تحویلِ تمرینِ جبر ۲۵ دی",
+      "what_span": "تحویلِ تمرینِ جبر",
+      "when": {
+       "span": "۲۵ دی",
+       "hour": "",
+       "iso": "2027-01-15"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اجاره‌خونه رو باید اولِ ماهِ بعد بدم، یعنی اولِ بهمن."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "اجاره‌خونه رو باید اولِ ماهِ بعد بدم، یعنی اولِ بهمن",
+      "what_span": "اجاره‌خونه",
+      "when": {
+       "span": "اولِ بهمن",
+       "hour": "",
+       "iso": "2027-01-21"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "rent due is an external obligation (deadline), not an intention; «اولِ ماهِ بعد» = start of the next Jalali month (STATE ruling 2026-12-23), which she also names"
+  },
+  {
+   "id": "plan_date-dl16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نوبتِ ام‌آر‌آی‌م ۱۲ فروردینه."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "نوبتِ ام‌آر‌آی‌م ۱۲ فروردینه",
+      "what_span": "نوبتِ ام‌آر‌آی‌م",
+      "when": {
+       "span": "۱۲ فروردین",
+       "hour": "",
+       "iso": "2027-04-01"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "12 Farvardin of this year has passed ⇒ the next one (1406)"
+  },
+  {
+   "id": "plan_date-dl_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ برادرم فرداست، خیلی استرس داره."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "امتحانِ برادرم فرداست",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه کنکور بیفته تیرِ سالِ بعد، وقت دارم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه کنکور بیفته تیرِ سالِ بعد، وقت دارم",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا جمعه می‌خوام فصلِ دوم رو تموم کنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "تا جمعه می‌خوام فصلِ دوم رو تموم کنم",
+      "what_span": "فصلِ دوم رو تموم کنم",
+      "when": {
+       "span": "تا جمعه",
+       "hour": "",
+       "iso": "2026-12-25"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "a date she sets for herself is an intention ⇒ plans[], not a deadline"
+  },
+  {
+   "id": "plan_date-dl_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تاریخِ تولدم ۱۲ آبانه."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "تاریخِ تولدم ۱۲ آبانه",
+      "kind": "birth"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "a past exam: a story, not an open deadline"
+  },
+  {
+   "id": "plan_date-dl_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ نهایی کِیه؟ هنوز اعلام نکردن."
+    }
+   },
+   "expect": {},
+   "note": "no day stated ⇒ nothing to book (deadlines need a day)"
+  },
+  {
+   "id": "plan_date-dl_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی مسئله نوشته «قطار ساعت ۸ صبح از تهران حرکت می‌کند»."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "«قطار ساعت ۸ صبح از تهران حرکت می‌کند»",
+      "kind": "problem_text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پنج‌شنبه هیچ قرار و امتحانی ندارم، کلِ روز آزادم."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "plan_date-dl_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عاشقِ اینم که امتحان‌ها همیشه می‌افته روزِ تولدم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "امتحان‌ها همیشه می‌افته روزِ تولدم",
+      "kind": "habit"
+     }
+    ]
+   },
+   "note": "sarcastic complaint with no date"
+  },
+  {
+   "id": "plan_date-dd01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ ترکیبیات رو امروز دادم، تموم شد بالاخره."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ ترکیبیات",
+       "date": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "امتحانِ ترکیبیات رو امروز دادم، تموم شد بالاخره"
+     }
+    ],
+    "past": [
+     {
+      "span": "امتحانِ ترکیبیات رو امروز دادم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-12-23"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قسط رو دیروز ریختم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "قسطِ وامِ مسکن",
+       "date": "2026-12-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "قسط رو دیروز ریختم"
+     }
+    ],
+    "past": [
+     {
+      "span": "قسط رو دیروز ریختم",
+      "when": {
+       "span": "دیروز",
+       "hour": "",
+       "iso": "2026-12-22"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-03-11",
+     "jalali": "پنج‌شنبه ۲۰ اسفند ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دفاع کردم! با نمرهٔ عالی."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "دفاعِ پایان‌نامه",
+       "date": "2027-03-11"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "دفاع کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "دفاع کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-24",
+     "jalali": "پنج‌شنبه ۳ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مصاحبه تموم شد، بالاخره راحت شدم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مصاحبهٔ کاری",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "مصاحبه تموم شد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-30",
+     "jalali": "شنبه ۱۰ بهمن ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مقاله رو فرستادم، دو ساعت قبل از ددلاین."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مهلتِ ارسالِ مقاله به کنفرانس",
+       "date": "2027-01-30"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "مقاله رو فرستادم"
+     }
+    ],
+    "past": [
+     {
+      "span": "مقاله رو فرستادم، دو ساعت قبل از ددلاین",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-01",
+     "jalali": "جمعه ۱۱ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، بعد از یه هفته برگشتم. اون جلسهٔ مشاوره رو رفتم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "جلسهٔ مشاورهٔ تحصیلی",
+       "date": "2026-12-25"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "اون جلسهٔ مشاوره رو رفتم"
+     }
+    ],
+    "past": [
+     {
+      "span": "اون جلسهٔ مشاوره رو رفتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "multi-day return"
+  },
+  {
+   "id": "plan_date-dd07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مالیات رو پرداخت کردم و رسیدش رو هم گرفتم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "پرداختِ مالیاتِ سالانه",
+       "date": "2027-01-20"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "مالیات رو پرداخت کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "مالیات رو پرداخت کردم و رسیدش رو هم گرفتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-10",
+     "jalali": "یکشنبه ۲۰ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آزمونِ تیمِ ملی برگزار شد و من در آن شرکت کردم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "آزمونِ تیمِ ملی",
+       "date": "2027-01-10"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "آزمونِ تیمِ ملی برگزار شد و من در آن شرکت کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "من در آن شرکت کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-06",
+     "jalali": "چهارشنبه ۱۶ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تمرینِ جبر رو تحویل دادم، آنالیز هنوز مونده."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ آنالیز",
+       "date": "2027-01-08"
+      },
+      {
+       "id": "d2",
+       "what": "تحویلِ تمرینِ جبر",
+       "date": "2027-01-15"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d2",
+      "span": "تمرینِ جبر رو تحویل دادم"
+     }
+    ],
+    "past": [
+     {
+      "span": "تمرینِ جبر رو تحویل دادم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "two open deadlines; she names the closed one, the other is explicitly still ahead"
+  },
+  {
+   "id": "plan_date-dd10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-08",
+     "jalali": "جمعه ۱۸ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پروژهٔ سیگنال رو امروز تحویل دادم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "تحویلِ پروژهٔ درسِ سیگنال",
+       "date": "2027-01-08"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "پروژهٔ سیگنال رو امروز تحویل دادم"
+     }
+    ],
+    "past": [
+     {
+      "span": "پروژهٔ سیگنال رو امروز تحویل دادم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2027-01-08"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-18",
+     "jalali": "دوشنبه ۲۸ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "وقتِ سفارت رو رفتم؛ حالا منتظرِ جوابم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "وقتِ سفارت برای ویزا",
+       "date": "2027-01-17"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "وقتِ سفارت رو رفتم"
+     }
+    ],
+    "past": [
+     {
+      "span": "وقتِ سفارت رو رفتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-02-04",
+     "jalali": "پنج‌شنبه ۱۵ بهمن ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آزمونِ مرحلهٔ دوم تموم شد. از شش مسئله چهار تاش رو کامل نوشتم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "آزمونِ مرحلهٔ دوم",
+       "date": "2027-02-04"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "آزمونِ مرحلهٔ دوم تموم شد"
+     }
+    ],
+    "past": [
+     {
+      "span": "از شش مسئله چهار تاش رو کامل نوشتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-04-01",
+     "jalali": "پنج‌شنبه ۱۲ فروردین ۱۴۰۶"
+    },
+    "msg": {
+     "id": "m",
+     "text": "رفتم ام‌آر‌آی، خداروشکر طول نکشید."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "نوبتِ ام‌آر‌آی",
+       "date": "2027-04-01"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "رفتم ام‌آر‌آی"
+     }
+    ],
+    "past": [
+     {
+      "span": "رفتم ام‌آر‌آی",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-21",
+     "jalali": "پنج‌شنبه ۱ بهمن ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اجاره رو دادم رفت."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "اجاره‌خانه",
+       "date": "2027-01-21"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "اجاره رو دادم رفت"
+     }
+    ],
+    "past": [
+     {
+      "span": "اجاره رو دادم رفت",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-01",
+     "jalali": "جمعه ۱۱ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "آخرین مهلتِ ثبت‌نامِ کنکورِ ارشد",
+       "date": "2027-01-02"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم"
+     }
+    ],
+    "past": [
+     {
+      "span": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم",
+      "when": {
+       "span": "3 روز زودتر",
+       "hour": "",
+       "iso": "2026-12-30"
+      }
+     }
+    ]
+   },
+   "note": "«3 روز زودتر» is relative to the deadline’s day (2 Jan) ⇒ 30 Dec, outside the calendar grammar (model iso kept)"
+  },
+  {
+   "id": "plan_date-dd16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-28",
+     "jalali": "پنج‌شنبه ۸ بهمن ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جلسهٔ دادگاه برگزار شد؛ رأی رو گذاشتن برای بعد."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "جلسهٔ دادگاهِ ملکِ پدری",
+       "date": "2027-01-28"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "span": "جلسهٔ دادگاه برگزار شد"
+     }
+    ],
+    "others": [
+     {
+      "span": "رأی رو گذاشتن برای بعد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحان فرداست هنوز، دارم می‌خونم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ ترکیبیات",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "plan_date-dd_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ دوستم تموم شد، مالِ من پس‌فرداست."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ ترکیبیات",
+       "date": "2026-12-25"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "امتحانِ دوستم تموم شد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کاش این امتحان تموم شده بود."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ ترکیبیات",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "کاش این امتحان تموم شده بود",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قسط رو هنوز نریختم، فردا می‌ریزم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "قسطِ وامِ مسکن",
+       "date": "2026-12-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا می‌ریزم",
+      "what_span": "می‌ریزم",
+      "when": {
+       "span": "فردا",
+       "hour": "",
+       "iso": "2026-12-24"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهلتِ مقاله تموم شده یا هنوز وقت دارم؟"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مهلتِ ارسالِ مقاله",
+       "date": "2027-01-30"
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "plan_date-dd_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همیشه قسط‌ها رو روزِ آخر می‌ریزم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "قسطِ وامِ مسکن",
+       "date": "2026-12-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "همیشه قسط‌ها رو روزِ آخر می‌ریزم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قبضِ برق رو پرداختم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ ترکیبیات",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "قبضِ برق رو پرداختم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "the act matches no open deadline id"
+  },
+  {
+   "id": "plan_date-dd_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه مصاحبه رو خوب بدم، یه شامِ حسابی می‌خورم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مصاحبهٔ کاری",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه مصاحبه رو خوب بدم، یه شامِ حسابی می‌خورم",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dd_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای امتحان دیروز هشت ساعت خوندم."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ ترکیبیات",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "برای امتحان دیروز هشت ساعت خوندم",
+      "when": {
+       "span": "دیروز",
+       "hour": "",
+       "iso": "2026-12-22"
+      }
+     }
+    ]
+   },
+   "note": "«دیروز» attaches to her study, not to the exam (the exam is tomorrow)"
+  },
+  {
+   "id": "plan_date-pd01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز هر سه تا تمرینِ استقرا رو حل کردم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ سه تمرینِ استقرا",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "دیروز هر سه تا تمرینِ استقرا رو حل کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "دیروز هر سه تا تمرینِ استقرا رو حل کردم",
+      "when": {
+       "span": "دیروز",
+       "hour": "",
+       "iso": "2026-12-22"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نشد برم کتابخونه، کارِ خونه زیاد بود."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "رفتن به کتابخانه",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "نشد برم کتابخونه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره حتماً، با این‌همه مهمون وقت کردم فصلِ ۳ رو بخونم!"
+    },
+    "coach": {
+     "text": "فصلِ ۳ رو خوندی؟"
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "خواندنِ فصلِ ۳",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "آره حتماً، با این‌همه مهمون وقت کردم فصلِ ۳ رو بخونم"
+     }
+    ]
+   },
+   "note": "sarcasm: the meaning is «not done»"
+  },
+  {
+   "id": "plan_date-pd04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "طبقِ برنامه، مقالهٔ مروری را تا انتهای بخشِ ۴ خواندم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "خواندنِ مقالهٔ مروری تا آخرِ بخشِ ۴",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "طبقِ برنامه، مقالهٔ مروری را تا انتهای بخشِ ۴ خواندم"
+     }
+    ],
+    "past": [
+     {
+      "span": "مقالهٔ مروری را تا انتهای بخشِ ۴ خواندم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به مشاورِ مهاجرت زنگ زدم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "تماس با مشاورِ مهاجرت",
+       "when": "2026-12-23"
+      },
+      {
+       "id": "pl2",
+       "text": "نوشتنِ انگیزه‌نامه",
+       "when": "2026-12-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "به مشاورِ مهاجرت زنگ زدم"
+     }
+    ],
+    "past": [
+     {
+      "span": "به مشاورِ مهاجرت زنگ زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "two open plans; the act names only pl1"
+  },
+  {
+   "id": "plan_date-pd06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-28",
+     "jalali": "دوشنبه ۷ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شنبه رفتم ثبت‌نام کردم، ولی یادم رفت بهت بگم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "ثبت‌نام در کلاسِ شنا",
+       "when": "2026-12-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "شنبه رفتم ثبت‌نام کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "شنبه رفتم ثبت‌نام کردم",
+      "when": {
+       "span": "شنبه",
+       "hour": "",
+       "iso": "2026-12-26"
+      }
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بهت بگم"
+    }
+   },
+   "note": "multi-day return; «شنبه» in the past tense = the last Saturday"
+  },
+  {
+   "id": "plan_date-pd07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم رو برای n=6 امتحان کردم، هنوز دارم جدولش رو مرتب می‌کنم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "امتحانِ حدس برای n=6",
+       "when": "2026-12-23"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "حدسم رو برای n=6 امتحان کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "حدسم رو برای n=6 امتحان کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "the plan is done but she gives no outcome ⇒ no guess_res"
+  },
+  {
+   "id": "plan_date-pd08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیاده‌رویِ امروز رو نرفتم، زانوم درد می‌کرد."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "پیاده‌رویِ ۴۰ دقیقه‌ای",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "پیاده‌رویِ امروز رو نرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون ایمیلی که قرار بود به استاد بزنم؟ زدم رفت."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "نوشتنِ ایمیل به استادِ راهنما",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "اون ایمیلی که قرار بود به استاد بزنم؟ زدم رفت"
+     }
+    ],
+    "past": [
+     {
+      "span": "زدم رفت",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز 2 ساعت روی فصلِ ۵ کار کردم، همون‌طور که قرار گذاشته بودم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "دو ساعت کار روی فصلِ ۵",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "امروز 2 ساعت روی فصلِ ۵ کار کردم، همون‌طور که قرار گذاشته بودم"
+     }
+    ],
+    "past": [
+     {
+      "span": "امروز 2 ساعت روی فصلِ ۵ کار کردم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-12-23"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حسابِ پس‌انداز رو باز کردم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "باز کردنِ حسابِ پس‌انداز",
+       "when": "2026-12-25"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "حسابِ پس‌انداز رو باز کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "حسابِ پس‌انداز رو باز کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، دیشب هم نتونستم بشینم پای اثبات."
+    },
+    "coach": {
+     "text": "دیشب به اثباتِ لم ۲ رسیدی؟"
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "نشستن پای اثباتِ لم ۲",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "دیشب هم نتونستم بشینم پای اثبات"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-26",
+     "jalali": "شنبه ۵ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "نوشتن و اجرای کدِ شبیه‌سازی",
+       "when": "2026-12-25"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم",
+      "when": {
+       "span": "تا جمعه",
+       "hour": "",
+       "iso": "2026-12-25"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با مدیرم دربارهٔ انتقال به شیراز حرف زدم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "صحبت با مدیر دربارهٔ انتقال",
+       "when": "2026-12-23"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p3",
+       "title": "تصمیم: پذیرفتنِ کار در شیراز یا ماندن در تهران",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p3",
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "با مدیرم دربارهٔ انتقال به شیراز حرف زدم"
+     }
+    ],
+    "past": [
+     {
+      "span": "با مدیرم دربارهٔ انتقال به شیراز حرف زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "متأسفانه نامه به دانشگاه را ارسال نکردم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "ارسالِ نامه به دانشگاه",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "نامه به دانشگاه را ارسال نکردم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز هم دویدم هم ۲۰ صفحه خوندم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "دویدنِ صبح",
+       "when": "2026-12-23"
+      },
+      {
+       "id": "pl2",
+       "text": "خواندنِ ۲۰ صفحه",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "امروز هم دویدم هم ۲۰ صفحه خوندم"
+     },
+     {
+      "plan_id": "pl2",
+      "done": true,
+      "span": "امروز هم دویدم هم ۲۰ صفحه خوندم"
+     }
+    ],
+    "past": [
+     {
+      "span": "امروز هم دویدم هم ۲۰ صفحه خوندم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-12-23"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امشب حتماً انجامش میدم."
+    },
+    "coach": {
+     "text": "تمرین‌ها رو حل کردی؟"
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ سه تمرینِ استقرا",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "امشب حتماً انجامش میدم",
+      "what_span": "انجامش میدم",
+      "when": {
+       "span": "امشب",
+       "hour": "",
+       "iso": "2026-12-23"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "pl1",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوستم هر سه تمرین رو دیروز حل کرد."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ سه تمرینِ استقرا",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "دوستم هر سه تمرین رو دیروز حل کرد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همیشه برنامه‌هامو نصفه‌کاره ول می‌کنم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ سه تمرینِ استقرا",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "همیشه برنامه‌هامو نصفه‌کاره ول می‌کنم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "انجامش دادم؟ راستش یادم نیست."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "ارسالِ مدارک به دانشگاه",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "plan_date-pd_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "زنگ زدم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "تماس با بانک",
+       "when": "2026-12-23"
+      },
+      {
+       "id": "pl2",
+       "text": "تماس با بیمه",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "زنگ زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ],
+    "uncertain": [
+     {
+      "field": "plan_done",
+      "span": "زنگ زدم",
+      "options": [
+       "تماس با بانک",
+       "تماس با بیمه"
+      ]
+     }
+    ]
+   },
+   "note": "the same words fit two open plans ⇒ uncertain[], nothing closed (x-verify of plan_done)"
+  },
+  {
+   "id": "plan_date-pd_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه برم کتابخونه، کلِ فصل رو تموم می‌کنم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "رفتن به کتابخانه",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه برم کتابخونه، کلِ فصل رو تموم می‌کنم",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز رفتم سینما."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "رفتن به کتابخانه",
+       "when": "2026-12-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "دیروز رفتم سینما",
+      "when": {
+       "span": "دیروز",
+       "hour": "",
+       "iso": "2026-12-22"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-pd_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان دارم تمرین‌ها رو حل می‌کنم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ سه تمرینِ استقرا",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "in progress, neither done nor not done"
+  },
+  {
+   "id": "plan_date-pd_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداشم قول داد کتابه رو برام بخره، ولی نخرید."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "خواندنِ فصلِ ۱ کتابِ آنالیز",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "داداشم قول داد کتابه رو برام بخره، ولی نخرید",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "the failed promise is her brother’s; her open plan (reading) is not reported on"
+  }
+ ]
+}
