@@ -1,0 +1,1679 @@
+{
+ "family": "goal_taste",
+ "about": "code-blind, ml2bank — goal_update and best_q (GOAL / TASTE family): authored from the schema descriptions only, without reading src/, the bundle or the earlier banks.",
+ "cases": [
+  {
+   "id": "goal_taste-go01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفم رو عوض می‌کنم: به جای مدالِ طلا، فقط می‌خوام به مرحلهٔ دوم برسم."
+    },
+    "open": {
+     "goal": {
+      "text": "گرفتنِ مدالِ طلای المپیاد"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "فقط می‌خوام به مرحلهٔ دوم برسم",
+     "span": "هدفم رو عوض می‌کنم: به جای مدالِ طلا، فقط می‌خوام به مرحلهٔ دوم برسم"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفِ پس‌انداز رو از ۲۰۰ میلیون کردم ۱۵۰ میلیون، تا آخرِ سال."
+    },
+    "open": {
+     "goal": {
+      "text": "پس‌اندازِ ۲۰۰ میلیون تا آخرِ سال"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "هدفِ پس‌انداز ۱۵۰ میلیون تا آخرِ سال",
+     "span": "هدفِ پس‌انداز رو از ۲۰۰ میلیون کردم ۱۵۰ میلیون، تا آخرِ سال"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدف رو کوچیک‌تر می‌کنم: اثباتِ حدس فقط برای nهای اول."
+    },
+    "open": {
+     "goal": {
+      "text": "اثباتِ حدس برای همهٔ n"
+     },
+     "problems": [
+      {
+       "id": "p31",
+       "title": "حدسِ چندضلعی‌های منتظم (مسئلهٔ تحقیقاتیِ باز)",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "اثباتِ حدس فقط برای nهای اول",
+     "span": "هدف رو کوچیک‌تر می‌کنم: اثباتِ حدس فقط برای nهای اول"
+    },
+    "problem_ref": "p31"
+   }
+  },
+  {
+   "id": "goal_taste-go04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیگه نمی‌خوام همین الان تصمیم بگیرم برم شیراز یا نه؛ هدفم شد: فقط جمع‌کردنِ اطلاعات تا عید."
+    },
+    "open": {
+     "goal": {
+      "text": "تصمیمِ نهایی دربارهٔ رفتن به شیراز"
+     },
+     "problems": [
+      {
+       "id": "p3",
+       "title": "تصمیم: پذیرفتنِ کار در شیراز یا ماندن در تهران",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "فقط جمع‌کردنِ اطلاعات تا عید",
+     "span": "هدفم شد: فقط جمع‌کردنِ اطلاعات تا عید"
+    },
+    "problem_ref": "p3"
+   }
+  },
+  {
+   "id": "goal_taste-go05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به جای ۵ کیلو، هدفم کم کردنِ ۳ کیلو تا خرداده."
+    },
+    "open": {
+     "goal": {
+      "text": "کم کردنِ ۵ کیلو تا خرداد"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "کم کردنِ ۳ کیلو تا خرداد",
+     "span": "به جای ۵ کیلو، هدفم کم کردنِ ۳ کیلو تا خرداده"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفِ جلسه رو عوض کنیم: به جای حلِ کلِ مسئله، می‌خوام فقط بفهمم چرا روشِ اولم شکست خورد."
+    },
+    "open": {
+     "goal": {
+      "text": "حلِ کاملِ مسئلهٔ ۳ المپیاد"
+     },
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "فقط بفهمم چرا روشِ اولم شکست خورد",
+     "span": "هدفِ جلسه رو عوض کنیم: به جای حلِ کلِ مسئله، می‌خوام فقط بفهمم چرا روشِ اولم شکست خورد"
+    },
+    "problem_ref": "p4"
+   }
+  },
+  {
+   "id": "goal_taste-go07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفِ اصلیِ این جلسه را از «نوشتنِ کلِ فصل» به «نوشتنِ طرحِ کلیِ فصل» تغییر می‌دهم."
+    },
+    "open": {
+     "goal": {
+      "text": "نوشتنِ کلِ فصلِ ۳"
+     },
+     "problems": [
+      {
+       "id": "p2",
+       "title": "فصل ۳ پایان‌نامه: اثباتِ همگراییِ الگوریتمِ گرادیان",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "نوشتنِ طرحِ کلیِ فصل",
+     "span": "هدفِ اصلیِ این جلسه را از «نوشتنِ کلِ فصل» به «نوشتنِ طرحِ کلیِ فصل» تغییر می‌دهم"
+    },
+    "problem_ref": "p2"
+   }
+  },
+  {
+   "id": "goal_taste-go08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰، زیرِ ۱۰۰ واقع‌بینانه نیست."
+    },
+    "open": {
+     "goal": {
+      "text": "رتبهٔ زیرِ ۱۰۰ در کنکورِ ارشد"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "رتبهٔ زیرِ ۵۰۰",
+     "span": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-30",
+     "jalali": "چهارشنبه ۹ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعد از این یه هفته فکر کردن، هدفم عوض شد: رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم."
+    },
+    "open": {
+     "goal": {
+      "text": "تغییرِ رشته به روان‌شناسی"
+     },
+     "problems": [
+      {
+       "id": "p10",
+       "title": "تغییرِ رشته از مهندسی به روان‌شناسی",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم",
+     "span": "هدفم عوض شد: رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم"
+    },
+    "problem_ref": "p10"
+   },
+   "note": "multi-day return"
+  },
+  {
+   "id": "goal_taste-go10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه."
+    },
+    "open": {
+     "goal": {
+      "text": "فروشِ 40 تابلو در ماه"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "هدفِ فروش 25 تا در ماه",
+     "span": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدف رو بالاتر می‌برم: نه فقط قبولی، مدالِ نقره."
+    },
+    "open": {
+     "goal": {
+      "text": "قبولی در مرحلهٔ دوم"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "مدالِ نقره",
+     "span": "هدف رو بالاتر می‌برم: نه فقط قبولی، مدالِ نقره"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بی‌خیالِ اثباتِ کامل؛ هدف شد یه مثالِ نقض پیدا کنم."
+    },
+    "open": {
+     "goal": {
+      "text": "اثباتِ کاملِ تحدب"
+     },
+     "problems": [
+      {
+       "id": "p30",
+       "title": "تحدبِ تابعِ f روی کلِ خطِ حقیقی",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "یه مثالِ نقض پیدا کنم",
+     "span": "هدف شد یه مثالِ نقض پیدا کنم"
+    },
+    "problem_ref": "p30"
+   }
+  },
+  {
+   "id": "goal_taste-go13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن."
+    },
+    "open": {
+     "goal": {
+      "text": "تمام‌کردنِ پایان‌نامه تا آخرِ دی"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "مهلتِ هدفم آخرِ بهمن",
+     "span": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفم الان فقط اینه که با دخترم سرِ این تصمیم دعوا نکنیم."
+    },
+    "open": {
+     "goal": {
+      "text": "قانع‌کردنِ دخترم به رشتهٔ پزشکی"
+     },
+     "problems": [
+      {
+       "id": "p34",
+       "title": "انتخابِ رشتهٔ دانشگاهیِ دخترم",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "با دخترم سرِ این تصمیم دعوا نکنیم",
+     "span": "هدفم الان فقط اینه که با دخترم سرِ این تصمیم دعوا نکنیم"
+    },
+    "problem_ref": "p34"
+   }
+  },
+  {
+   "id": "goal_taste-go15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سقفِ خرجِ ماهانه رو ۳۰ میلیون می‌ذارم، نه ۲۵."
+    },
+    "open": {
+     "goal": {
+      "text": "سقفِ خرجِ ماهانهٔ ۲۵ میلیون"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "سقفِ خرجِ ماهانه ۳۰ میلیون",
+     "span": "سقفِ خرجِ ماهانه رو ۳۰ میلیون می‌ذارم"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفِ این جلسه دیگه حلِ مسئلهٔ ۴ نیست، می‌خوام مسئلهٔ ۵ رو کار کنیم."
+    },
+    "open": {
+     "goal": {
+      "text": "حلِ مسئلهٔ ۴ از آزمونِ پارسال"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "مسئلهٔ ۵ رو کار کنیم",
+     "span": "هدفِ این جلسه دیگه حلِ مسئلهٔ ۴ نیست، می‌خوام مسئلهٔ ۵ رو کار کنیم"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شاید هدفم رو کمتر کنم، هنوز نمی‌دونم."
+    },
+    "open": {
+     "goal": {
+      "text": "گرفتنِ مدالِ طلای المپیاد"
+     }
+    }
+   },
+   "expect": {},
+   "note": "a possible change she has not made"
+  },
+  {
+   "id": "goal_taste-go_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفِ دوستم اینه که مدالِ طلا بگیره."
+    },
+    "open": {
+     "goal": {
+      "text": "قبولی در مرحلهٔ دوم"
+     }
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هدفِ دوستم اینه که مدالِ طلا بگیره",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-go_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه مرحلهٔ اول خراب بشه، هدف رو می‌ذارم سالِ بعد."
+    },
+    "open": {
+     "goal": {
+      "text": "گرفتنِ مدالِ طلای المپیاد"
+     }
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه مرحلهٔ اول خراب بشه، هدف رو می‌ذارم سالِ بعد",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-go_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفم همونه: مدالِ طلا."
+    },
+    "open": {
+     "goal": {
+      "text": "گرفتنِ مدالِ طلای المپیاد"
+     }
+    }
+   },
+   "expect": {},
+   "note": "she restates the open goal, nothing changes"
+  },
+  {
+   "id": "goal_taste-go_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به نظرت هدفم زیادی بلندپروازانه‌ست؟"
+    },
+    "open": {
+     "goal": {
+      "text": "گرفتنِ مدالِ طلای المپیاد"
+     }
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "به نظرت"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-go_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای فردا یه کارِ کوچیک دارم: مرورِ لم ۲."
+    },
+    "open": {
+     "goal": {
+      "text": "اثباتِ قضیهٔ اصلیِ فصل ۳"
+     }
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "برای فردا یه کارِ کوچیک دارم: مرورِ لم ۲",
+      "what_span": "مرورِ لم ۲",
+      "when": {
+       "span": "برای فردا",
+       "hour": "",
+       "iso": "2026-12-24"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-go_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال هدفم فقط قبولی بود."
+    },
+    "open": {
+     "goal": {
+      "text": "گرفتنِ مدالِ طلای المپیاد"
+     }
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "پارسال هدفم فقط قبولی بود",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-go_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همیشه هدف‌هامو وسطِ راه عوض می‌کنم."
+    },
+    "open": {
+     "goal": {
+      "text": "پس‌اندازِ ۲۰۰ میلیون تا آخرِ سال"
+     }
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "همیشه هدف‌هامو وسطِ راه عوض می‌کنم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-go_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۲۰۰ میلیون رو با حقوقِ فعلیم چطور جمع کنم؟"
+    },
+    "open": {
+     "goal": {
+      "text": "پس‌اندازِ ۲۰۰ میلیون تا آخرِ سال"
+     }
+    }
+   },
+   "expect": {},
+   "note": "a question about the open goal; its number is unchanged"
+  },
+  {
+   "id": "goal_taste-bq01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همون که پرسیدی «مجهول چیه؟». تا اون موقع اصلاً نمی‌دونستم دنبالِ چی‌ام."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«مجهول چیه؟»"
+    },
+    "problem_ref": "p17",
+    "register": {
+     "value": "to",
+     "span": "پرسیدی"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-bq02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «یه مسئلهٔ مشابه دیدی؟» از همه بیشتر کمکم کرد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p8",
+       "title": "مسئلهٔ گرافِ مرحلهٔ دوم",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«یه مسئلهٔ مشابه دیدی؟»"
+    },
+    "problem_ref": "p8"
+   }
+  },
+  {
+   "id": "goal_taste-bq03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون سؤالی که پرسیدی «اگه n کوچیک باشه چی میشه؟» گره رو باز کرد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«اگه n کوچیک باشه چی میشه؟»"
+    },
+    "problem_ref": "p17",
+    "register": {
+     "value": "to",
+     "span": "پرسیدی"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-bq04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پرسشِ «آیا می‌توانی بخشی از شرط را کنار بگذاری؟» بیشترین کمک را کرد."
+    },
+    "coach": {
+     "text": "کدام پرسش بیشترین کمک را کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p19",
+       "title": "قضیهٔ فصل ۲ مقاله: کرانِ خطا",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«آیا می‌توانی بخشی از شرط را کنار بگذاری؟»"
+    },
+    "problem_ref": "p19"
+   }
+  },
+  {
+   "id": "goal_taste-bq05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «اگه بدونی شکست نمی‌خوری، کدوم رو انتخاب می‌کنی؟» واقعاً تکونم داد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p3",
+       "title": "تصمیم: پذیرفتنِ کار در شیراز یا ماندن در تهران",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«اگه بدونی شکست نمی‌خوری، کدوم رو انتخاب می‌کنی؟»"
+    },
+    "problem_ref": "p3"
+   },
+   "note": "the «اگه …» is inside the quoted question, not a hypothetical of hers"
+  },
+  {
+   "id": "goal_taste-bq06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این‌که پرسیدی دقیقاً از چی می‌ترسم، بیشتر از همه کمک کرد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p26",
+       "title": "تصمیمِ مهاجرت برای دکترا",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "دقیقاً از چی می‌ترسم"
+    },
+    "problem_ref": "p26",
+    "register": {
+     "value": "to",
+     "span": "پرسیدی"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-bq07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستش سؤالی که خودم از خودم پرسیدم کمک کرد: «آخرش چی می‌خوام؟»"
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p10",
+       "title": "تغییرِ رشته از مهندسی به روان‌شناسی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«آخرش چی می‌خوام؟»"
+    },
+    "problem_ref": "p10"
+   },
+   "note": "the helpful question was her own; the field asks for the question in her words, not whose it was"
+  },
+  {
+   "id": "goal_taste-bq08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «کدوم فرض رو هنوز استفاده نکردی؟» کلید بود؛ فرضِ پیوستگی رو یادم رفته بود."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p30",
+       "title": "تحدبِ تابعِ f روی کلِ خطِ حقیقی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«کدوم فرض رو هنوز استفاده نکردی؟»"
+    },
+    "problem_ref": "p30"
+   }
+  },
+  {
+   "id": "goal_taste-bq09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همون که گفتی «می‌تونی یه شکل بکشی؟»"
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«می‌تونی یه شکل بکشی؟»"
+    },
+    "problem_ref": "p4",
+    "register": {
+     "value": "to",
+     "span": "گفتی"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-bq10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-29",
+     "jalali": "سه‌شنبه ۸ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چند روز گذشته و هنوز یادمه: «از جواب شروع کنیم ببینیم به کجا می‌رسیم؟» بهترینش بود."
+    },
+    "coach": {
+     "text": "برگشتی! از اون مسئلهٔ هندسه، کدوم سؤال بیشتر کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«از جواب شروع کنیم ببینیم به کجا می‌رسیم؟»"
+    },
+    "problem_ref": "p4"
+   },
+   "note": "multi-day look-back"
+  },
+  {
+   "id": "goal_taste-bq11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ سوم، همون «جوابت برای n=3 چند میشه؟»، از همه مفیدتر بود."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«جوابت برای n=3 چند میشه؟»"
+    },
+    "problem_ref": "p17"
+   }
+  },
+  {
+   "id": "goal_taste-bq12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بهترین سؤال این بود که «داده‌ها رو همه استفاده کردی؟»"
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p18",
+       "title": "سرعتِ نهاییِ جسم روی سطحِ شیب‌دار",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«داده‌ها رو همه استفاده کردی؟»"
+    },
+    "problem_ref": "p18"
+   }
+  },
+  {
+   "id": "goal_taste-bq13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم «چی رو باید پیدا کنیم؟»، چون تازه فهمیدم مجهولم اشتباه بود."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p18",
+       "title": "سرعتِ نهاییِ جسم روی سطحِ شیب‌دار",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«چی رو باید پیدا کنیم؟»"
+    },
+    "problem_ref": "p18"
+   }
+  },
+  {
+   "id": "goal_taste-bq14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون سؤال که «اگه درآمدت نصف بشه چی؟» خیلی به دردم خورد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p5",
+       "title": "بستنِ بودجهٔ ماهانهٔ خانواده",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«اگه درآمدت نصف بشه چی؟»"
+    },
+    "problem_ref": "p5"
+   }
+  },
+  {
+   "id": "goal_taste-bq15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «این شبیهِ کدوم مسئله‌ایه که قبلاً حل کردی؟» نجاتم داد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«این شبیهِ کدوم مسئله‌ایه که قبلاً حل کردی؟»"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "goal_taste-bq16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «what is the unknown?» که از کتابِ پولیا گفتی، بهترینش بود."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "«what is the unknown?»"
+    },
+    "problem_ref": "p12",
+    "register": {
+     "value": "to",
+     "span": "گفتی"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-bq_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «شکل کشیدی؟» اصلاً کمکی نکرد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4"
+   },
+   "note": "she names a question that did NOT help"
+  },
+  {
+   "id": "goal_taste-bq_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه سؤال دارم: چرا n باید فرد باشه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p31",
+       "title": "حدسِ چندضلعی‌های منتظم",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p31"
+   }
+  },
+  {
+   "id": "goal_taste-bq_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هیچ‌کدوم خاص نبود، همه‌ش با هم کمک کرد."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   }
+  },
+  {
+   "id": "goal_taste-bq_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوستم می‌گفت بهترین سؤال براش «مجهول چیه؟» بوده."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "others": [
+     {
+      "span": "دوستم می‌گفت بهترین سؤال براش «مجهول چیه؟» بوده",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-bq_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ بعدیم اینه که «کی دوباره تمرین کنیم؟»"
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   }
+  },
+  {
+   "id": "goal_taste-bq_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌دونم، یادم نمیاد کدوم سؤال بود."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   }
+  },
+  {
+   "id": "goal_taste-bq_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسش این بود که اول شکل بکشم."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "lesson": {
+     "span": "درسش این بود که اول شکل بکشم"
+    }
+   }
+  },
+  {
+   "id": "goal_taste-bq_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ اصلیِ کتاب اینه: «چند راه برای رسیدن از A به B هست؟»"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p33",
+       "title": "تعدادِ مسیرهای شبکهٔ ۲×۲",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p33",
+    "others": [
+     {
+      "span": "«چند راه برای رسیدن از A به B هست؟»",
+      "kind": "problem_text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "goal_taste-bq_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «مجهول چیه؟» رو همه‌ی معلم‌ها می‌پرسن، کلیشه‌ست."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   },
+   "note": "a remark about a question, not her pick of the one that helped"
+  }
+ ]
+}

@@ -21,7 +21,8 @@ Files `apps/learning-architecture/tests/ml2_eval/cases/blind_<family>.json`; uns
 - `past[]` is filled whenever she reports a concrete act she already did, even when a more specific field (steps, check, plan_done, deadline_done, guess_res, sys) also types it — literal reading of «Something she says she ALREADY did … Never closes a future plan by itself». Mental states (understood / learned) are not acts.
 
 ## Where we are
-- [ ] 1 … (nothing written yet)
+- [x] 1 blind_stage (100 cases) · [x] 2 blind_plan_date (75) · [x] 3 blind_fc_guess (50) · [x] 4 blind_goal_taste (50)
+- generators live in the scratchpad (`S/ml2bank/*.py`); the committed JSON is the durable artifact — a resume edits the JSON directly if the scratchpad is gone.
 
 ## Next step
-Write blind_stage.
+Write blind_prereq (prereq, cause, learned).
