@@ -1,0 +1,1107 @@
+{
+ "family": "uncertain",
+ "about": "code-blind, ml2bank — uncertain[] (ASK family): two readings stay possible ⇒ one closed question and nothing booked for that field; with look-alikes where the context decides. Authored from the schema descriptions and design §3.2–3.4 only, without reading src/, the bundle or the earlier banks.",
+ "cases": [
+  {
+   "id": "uncertain-un01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ۶۰ درصدِ مهمون‌ها تا ساعتِ ۸ برسن."
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "۶۰ درصدِ مهمون‌ها تا ساعتِ ۸ برسن",
+      "options": [
+       "۶۰٪ از مهمان‌ها تا ساعتِ ۸ (سهم)",
+       "۶۰٪ اطمینان که مهمان‌ها تا ساعتِ ۸ برسند"
+      ]
+     }
+    ]
+   },
+   "note": "a share inside the outcome next to «فکر کنم»: confidence or share is not decidable ⇒ one closed ask (fcast contract; STATE ruling on R29 #184)"
+  },
+  {
+   "id": "uncertain-un02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "انجامش دادم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "خواندنِ فصلِ ۲",
+       "when": "2026-12-23"
+      },
+      {
+       "id": "pl2",
+       "text": "حلِ تمرین‌های فصلِ ۲",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "plan_done",
+      "span": "انجامش دادم",
+      "options": [
+       "خواندنِ فصلِ ۲",
+       "حلِ تمرین‌های فصلِ ۲"
+      ]
+     }
+    ],
+    "past": [
+     {
+      "span": "انجامش دادم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "two open plans, no naming, no coach question that picks one"
+  },
+  {
+   "id": "uncertain-un03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "date",
+       "text": "«پنج‌شنبه» یعنی ۴ دی؟",
+       "options": [
+        "بله",
+        "نه"
+       ]
+      },
+      {
+       "id": "q2",
+       "kind": "settle",
+       "text": "پیش‌بینیِ «قبولی در مرحلهٔ دوم» درست درآمد؟",
+       "options": [
+        "بله",
+        "نه"
+       ]
+      }
+     ],
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "answers",
+      "span": "آره",
+      "options": [
+       "«پنج‌شنبه» یعنی ۴ دی؟",
+       "پیش‌بینیِ «قبولی در مرحلهٔ دوم» درست درآمد؟"
+      ]
+     }
+    ]
+   },
+   "note": "a bare «آره» while two closed questions are open (design §3.4 «کدام؟»)"
+  },
+  {
+   "id": "uncertain-un04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون ۴ اشتباه بود، ۵ ـه."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "عرضِ اتاق ۴ متره و ۴ تا پنجره داره."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p45",
+       "title": "کاغذ‌دیواریِ اتاق: چند رول لازم است",
+       "focused": true
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_1",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p45"
+      },
+      {
+       "id": "dt_2",
+       "name": "تعدادِ پنجره‌ها",
+       "value": "4",
+       "unit": "",
+       "problem_id": "p45"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "retract",
+      "span": "اون ۴ اشتباه بود، ۵ ـه",
+      "options": [
+       "عرضِ اتاق ۴ متر",
+       "تعدادِ پنجره‌ها ۴"
+      ]
+     }
+    ],
+    "problem_ref": "p45"
+   },
+   "note": "«کدام ۴؟»: two open data with the value 4; rewriting her line is irreversible"
+  },
+  {
+   "id": "uncertain-un05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون عدد رو کن ۴."
+    },
+    "open": {
+     "goal": {
+      "text": "حلِ ۳ مسئله در هفته و ۲ آزمونِ آزمایشی در ماه"
+     }
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "goal_update",
+      "span": "اون عدد رو کن ۴",
+      "options": [
+       "۴ مسئله در هفته",
+       "۴ آزمونِ آزمایشی در ماه"
+      ]
+     }
+    ]
+   },
+   "note": "the goal holds two numbers; «اون عدد» does not pick one"
+  },
+  {
+   "id": "uncertain-un06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قبول شدم!"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      },
+      {
+       "id": "fc_2",
+       "text": "قبول‌شدن در کنکورِ ارشد",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast_verdict",
+      "span": "قبول شدم",
+      "options": [
+       "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "قبول‌شدن در کنکورِ ارشد"
+      ]
+     }
+    ]
+   },
+   "note": "two open forecasts fit; settling is irreversible"
+  },
+  {
+   "id": "uncertain-un07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان ۸۰ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      },
+      {
+       "id": "fc_2",
+       "text": "قبول‌شدن در کنکورِ ارشد",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast_update",
+      "span": "الان ۸۰ درصد",
+      "options": [
+       "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "قبول‌شدن در کنکورِ ارشد"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uncertain-un08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید، شما گفتی اول شکل بکشم؟"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "register",
+      "span": "شما گفتی",
+      "options": [
+       "تو",
+       "شما"
+      ]
+     }
+    ]
+   },
+   "note": "plural pronoun with a singular verb: no single register sign"
+  },
+  {
+   "id": "uncertain-un09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ام رفتم ثبت‌نام کردم."
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "past",
+      "span": "۱۲ام رفتم ثبت‌نام کردم",
+      "options": [
+       "۱۲ آذر",
+       "۱۲ دسامبر"
+      ]
+     }
+    ]
+   },
+   "note": "a bare day number in the past; Jalali 12 Azar and Gregorian 12 December are both before today (2 Dey = 23 Dec)"
+  },
+  {
+   "id": "uncertain-un10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضش ۴ و نیم یا ۵ بود، یادم نیست دقیق."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p45",
+       "title": "کاغذ‌دیواریِ اتاق: چند رول لازم است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "data",
+      "span": "عرضش ۴ و نیم یا ۵ بود",
+      "options": [
+       "4.5",
+       "5"
+      ]
+     }
+    ],
+    "problem_ref": "p45"
+   },
+   "note": "she gives two values for one datum"
+  },
+  {
+   "id": "uncertain-un11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چهارشنبه می‌رم کتابخونه."
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "plans",
+      "span": "چهارشنبه می‌رم کتابخونه",
+      "options": [
+       "امروز، چهارشنبه ۲ دی",
+       "چهارشنبهٔ بعد، ۹ دی"
+      ]
+     }
+    ]
+   },
+   "note": "today is Wednesday: today or next week"
+  },
+  {
+   "id": "uncertain-un12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ تا ۵ تا میشه ۶۰."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p46",
+       "title": "تعدادِ کاشی‌های دیوار",
+       "focused": true
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_3",
+       "name": "طولِ دیوار",
+       "value": "12",
+       "unit": "کاشی",
+       "problem_id": "p46"
+      },
+      {
+       "id": "dt_4",
+       "name": "تعدادِ ردیف‌ها",
+       "value": "12",
+       "unit": "",
+       "problem_id": "p46"
+      },
+      {
+       "id": "dt_5",
+       "name": "ارتفاعِ دیوار",
+       "value": "5",
+       "unit": "کاشی",
+       "problem_id": "p46"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "calc",
+      "span": "۱۲ تا ۵ تا میشه ۶۰",
+      "options": [
+       "طولِ دیوار ۱۲ × ارتفاع ۵",
+       "تعدادِ ردیف‌ها ۱۲ × ارتفاع ۵"
+      ]
+     }
+    ],
+    "problem_ref": "p46"
+   },
+   "note": "which open datum «۱۲» is decides the derivation edges (staleness later)"
+  },
+  {
+   "id": "uncertain-un13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصفش درست درومد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_3",
+       "text": "هر دو مسئلهٔ تمرینِ این هفته را حل می‌کنم",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast_verdict",
+      "span": "نصفش درست درومد",
+      "options": [
+       "درست (hit)",
+       "نادرست (miss)"
+      ]
+     }
+    ]
+   },
+   "note": "a half-true outcome of a two-part forecast; hit/miss is binary in the schema"
+  },
+  {
+   "id": "uncertain-un14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تقریباً."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q2",
+       "kind": "settle",
+       "text": "پیش‌بینیِ «قبولی در مرحلهٔ دوم» درست درآمد؟",
+       "options": [
+        "بله",
+        "نه"
+       ]
+      }
+     ],
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "answers",
+      "span": "تقریباً",
+      "options": [
+       "بله",
+       "نه"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uncertain-un15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، همون قبلی درست بود."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "عرض ۵ ـه نه ۴."
+     },
+     {
+      "id": "m2",
+      "text": "طول هم ۶ ـه نه ۵."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p45",
+       "title": "کاغذ‌دیواریِ اتاق: چند رول لازم است",
+       "focused": true
+      }
+     ],
+     "corrections": [
+      {
+       "id": "corr1",
+       "target": "dt_1",
+       "old": "4",
+       "fix": "5",
+       "msg_id": "m1"
+      },
+      {
+       "id": "corr2",
+       "target": "dt_6",
+       "old": "5",
+       "fix": "6",
+       "msg_id": "m2"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "retract",
+      "span": "نه، همون قبلی درست بود",
+      "options": [
+       "پس‌گرفتنِ اصلاحِ «عرضِ اتاق ۵»",
+       "پس‌گرفتنِ اصلاحِ «طولِ اتاق ۶»"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uncertain-un16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۹۰ درصدِ نمونه‌ها تا هفتهٔ بعد جواب میدن، فکر کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p47",
+       "title": "آزمایشِ پاسخِ نمونه‌های بافت به دارو",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "۹۰ درصدِ نمونه‌ها تا هفتهٔ بعد جواب میدن",
+      "options": [
+       "۹۰٪ از نمونه‌ها (سهم)",
+       "۹۰٪ اطمینان"
+      ]
+     }
+    ],
+    "problem_ref": "p47"
+   }
+  },
+  {
+   "id": "uncertain-un_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "date",
+       "text": "«پنج‌شنبه» یعنی ۴ دی؟",
+       "options": [
+        "بله",
+        "نه"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q1",
+      "value": "yes",
+      "value_span": "",
+      "span": "آره"
+     }
+    ]
+   },
+   "note": "one open question ⇒ no «کدام؟»"
+  },
+  {
+   "id": "uncertain-un_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۷۰ درصدِ سؤال‌ها رو جواب دادم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "۷۰ درصدِ سؤال‌ها رو جواب دادم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "a share of a past act, no forecast at all"
+  },
+  {
+   "id": "uncertain-un_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۷۰ درصد مطمئنم تا جمعه تموم میشه."
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تا جمعه تموم میشه",
+      "p": 70,
+      "p_span": "۷۰ درصد",
+      "due": {
+       "span": "تا جمعه",
+       "hour": "",
+       "iso": "2026-12-25"
+      }
+     }
+    ]
+   },
+   "note": "«مطمئنم» marks the percent as her confidence"
+  },
+  {
+   "id": "uncertain-un_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به بانک زنگ زدم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "تماس با بانک",
+       "when": "2026-12-23"
+      },
+      {
+       "id": "pl2",
+       "text": "تماس با بیمه",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "به بانک زنگ زدم"
+     }
+    ],
+    "past": [
+     {
+      "span": "به بانک زنگ زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "uncertain-un_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قبول شدم!"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_1",
+      "outcome": "hit",
+      "span": "قبول شدم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "uncertain-un_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضِ اتاق ۴ نبود، ۴ و نیم بود."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "عرضِ اتاق ۴ متره و ۴ تا پنجره داره."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p45",
+       "title": "کاغذ‌دیواریِ اتاق: چند رول لازم است",
+       "focused": true
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_1",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p45"
+      },
+      {
+       "id": "dt_2",
+       "name": "تعدادِ پنجره‌ها",
+       "value": "4",
+       "unit": "",
+       "problem_id": "p45"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p45",
+    "parts": {
+     "unknown": [],
+     "data": [
+      {
+       "id": "n1",
+       "span": "۴ و نیم بود",
+       "name": "عرضِ اتاق",
+       "value": "4.5",
+       "value_span": "۴ و نیم",
+       "unit": "",
+       "problem_ref": "p45",
+       "replaces": "dt_1"
+      }
+     ],
+     "conditions": [],
+     "whole": ""
+    },
+    "retract": [
+     {
+      "span": "عرضِ اتاق ۴ نبود، ۴ و نیم بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_1",
+       "msg_id": "m1",
+       "old_span": "۴ متره"
+      },
+      "fix_span": "۴ و نیم",
+      "fix_value": "4.5",
+      "rests": []
+     }
+    ]
+   },
+   "note": "she names the datum ⇒ no «کدام ۴؟»; the corrected datum restates dt_1 (replaces) and is also a retract (schema: datum.replaces)"
+  },
+  {
+   "id": "uncertain-un_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شما گفتید اول شکل بکشم؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "shoma",
+     "span": "شما گفتید"
+    }
+   }
+  },
+  {
+   "id": "uncertain-un_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چهارشنبهٔ بعد می‌رم کتابخونه."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "چهارشنبهٔ بعد می‌رم کتابخونه",
+      "what_span": "می‌رم کتابخونه",
+      "when": {
+       "span": "چهارشنبهٔ بعد",
+       "hour": "",
+       "iso": "2026-12-30"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "uncertain-un_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، پنج‌شنبه همون ۴ دیه."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q1",
+       "kind": "date",
+       "text": "«پنج‌شنبه» یعنی ۴ دی؟",
+       "options": [
+        "بله",
+        "نه"
+       ]
+      },
+      {
+       "id": "q2",
+       "kind": "settle",
+       "text": "پیش‌بینیِ «قبولی در مرحلهٔ دوم» درست درآمد؟",
+       "options": [
+        "بله",
+        "نه"
+       ]
+      }
+     ],
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q1",
+      "value": "yes",
+      "value_span": "",
+      "span": "آره، پنج‌شنبه همون ۴ دیه"
+     }
+    ]
+   },
+   "note": "two open questions, but she names the date one"
+  }
+ ]
+}
