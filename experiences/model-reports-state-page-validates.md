@@ -790,3 +790,26 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Before porting old questions, ask of each: does it exist only because the system guessed the user's meaning? If so, delete it in the new path rather than port it.
 4. Define rounding by the user's own last digit (half a unit), never by a conventional tolerance; report exact and rounded apart.
 5. When removing a duplicate record, carry its unique information onto the survivor and measure the before/after counts on the whole eval set.
+
+## Update 2026-12-23 — measuring the model before switching: a per-field scorer that follows the page's own pipeline, a real-model arm that cannot fail a gate, and id-based links in the contract (Pólya pre-R34 «ml2-s6», step S6)
+- **Challenge.** The rebuilt meaning layer moves meaning to a model, and whether the production model fills a 37-field strict schema is unknown. The switch gates need per-field numbers, and above all the count of wrong items that would be APPLIED — not just precision and recall. The real model needs a key the environment does not have, and the test gate must never touch the network. Two contract gaps were also left by the previous step: «this wrong line feeds a result» was decided by comparing numbers, and an exam's outcome had no slot once its duplicate past item was removed.
+- **Solution.**
+  - Score each output item through the page's own pipeline (the store's verified conversion with every verifier check), so every wrong item gets a fate: dropped by the verifier, caught by a closed question, held (not booked), or let through. «Verified-and-wrong» and, for irreversible fields, «harmful» are the numbers the gates read; malformed outputs book nothing, so their labels count as misses.
+  - Two levels of agreement: an anchor (the same referenced id, or overlapping spans after the verifier's normalisation) for precision/recall, and exact fill on top — so «found the right thing» and «filled it right» are reported apart.
+  - Self-test the scorer on the labels themselves (100 % everywhere) and on seeded corruptions in disjoint cases whose expected numbers are computed, including one per fate (verifier catch, ask-queue catch, harmful).
+  - The arm reuses the page's prompt, schema and retry (no second copy), reads the key only from the environment into a header (or a dummy for a proxy to replace), scrubs every printed or stored text, probes schema acceptance with one synthetic request first, and treats «no key» and an unreachable host as a clean, explicit non-run. It is rate-limited, resumable (transport failures are not recorded, so the next run retries them) and stratified by field; its test injects fetch and a virtual clock.
+  - Replace a value comparison with an id in the contract (`results[].calc_id`), keep the old comparison only for outputs of the old shape behind a named flag marked for removal, and confirm on the whole eval set that the decisions do not change (27/27, the same list).
+  - Give a removed duplicate's unique information a slot on the surviving record (`deadline_done.outcome`), verified like every span.
+- **Pitfalls met.**
+  - The model API validated the key before the schema: a «no key» run says nothing about schema acceptance — report that as unmeasured, not as accepted.
+  - Node's built-in fetch ignores HTTPS_PROXY unless `NODE_USE_ENV_PROXY=1` is set at startup; the script re-runs itself once with it.
+  - A scorer that takes pre-parsed records silently skips raw ones; normalise every record inside the scoring function, not only in the file reader.
+  - API error messages printed as JSON escape quotes; print the message itself verbatim, then the full object.
+  - A coach-facing renderer that re-reads raw text will not show what the store holds; check where each prompt block reads from before a family switch turns the old reader off.
+
+### How to Apply Elsewhere
+1. Score model extractions through the same verifier/store path production uses, and report per field where each wrong item ends up; gate on «applied and wrong», not only on P/R.
+2. Self-test the scorer with perfect inputs and seeded corruptions whose expected numbers you compute.
+3. Keep real-model runs out of the test gate: inject the transport in tests, read keys only from the environment, scrub outputs, and make «no key» an explicit, successful non-run.
+4. Prefer ids over value matching in model contracts; keep any legacy matcher only for the old shape, behind a flag marked for removal, and measure that decisions are unchanged.
+5. Before switching an old reader off, trace every consumer (including the prompt) to the record store it must read instead.
