@@ -386,7 +386,7 @@
       .map(function (x) { if (!x || x.lab || typeof x.old !== "string" || typeof x["new"] !== "string" || nq(x.old, x["new"]) || !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || ""))) return x;
         try { var w = AS0.winDiff23(x.old.replace(/\s+/g, " ").trim(), x["new"].replace(/\s+/g, " ").trim()); return Object.assign({}, x, { old: w.o, "new": w.n }); } catch (er) { return x; } })   // دو مقدارِ ناهم که بریده یکسان دیده می‌شدند ⇒ پنجرهٔ تفاوت
       .filter(function (x) { if (!x || x.lab) return !!x; try { return !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || "")); } catch (er) { return true; } });
-    if (AS0.ds34) { e.lines = (e.lines || []).map(function (l) { return typeof l === "string" ? AS0.ds34(l) : l; }); if (typeof e.out === "string") e.out = AS0.ds34(e.out); } }
+    if (AS0.ds34) { e.lines = (e.lines || []).map(function (l) { return typeof l === "string" ? AS0.ds34(l) : l; }).filter(function (l, k) { return k === 0 || typeof l !== "string" || l.trim(); }); if (typeof e.out === "string") e.out = AS0.ds34(e.out); } }
   A.dossierClean = clean;
   function sortEv(ev) {
     ev.forEach(function (e) { e.at = String(e.at || ""); });

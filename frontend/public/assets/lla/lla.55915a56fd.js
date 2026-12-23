@@ -39050,12 +39050,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   function ds34(t) { var x = String(t == null ? "" : t); if (!x) return x;
     if (!Q31.DS34_NOOP) {
       if (/««[^«»]*»»/.test(x)) x = x.replace(/««([^«»]*)»»/g, "«$1»");
-      if (/⇐/.test(x)) { var pre = "", m0 = /^(\s*✓\s*اصلاح شد:\s*)/.exec(x); if (m0) { pre = m0[1]; x = x.slice(pre.length); }
-        var segs = x.split(" · "), out = [];
-        segs.forEach(function (sg) { var nP = 0, nNo = 0; PAIR34.lastIndex = 0; var m; while ((m = PAIR34.exec(sg))) { nP++; if (noop34(m[2], m[1])) nNo++; }
-          if (!nP || !nNo) { out.push(sg); return; } if (nNo === nP) return;
-          out.push(sg.replace(PAIR34, function (all, nw, od) { return noop34(od, nw) ? "\u0000" : all; }).replace(/\u0000(?:،\s*)?|،\s*\u0000/g, "").replace(/:\s*،\s*/g, ": ")); });
-        x = out.length ? pre + out.join(" · ") : (pre ? pre.replace(/:\s*$/, "") : ""); }
+      if (/⇐/.test(x)) { PAIR34.lastIndex = 0;
+        /* جفتِ بی‌تغییر: سوی پیشین («(اصلاح شد ⇐ «…»)») نمی‌آید و فقط مقدارِ کنونی می‌ماند؛ سوی کنونیِ تهی ⇒ همهٔ جفت نه. بندِ تهی‌شده کنار می‌رود — سطرِ تهی هرگز */
+        x = x.replace(PAIR34, function (all, nw, od) { if (!noop34(od, nw)) return all; return nz34(nw) ? "«" + nw + "»" : "\u0000"; }).replace(/\u0000(?:،\s*)?|،\s*\u0000/g, "").replace(/:\s*،\s*/g, ": ");
+        var pre = "", m0 = /^(\s*✓\s*اصلاح شد:\s*)/.exec(x); if (m0) { pre = m0[1]; x = x.slice(pre.length); }
+        var segs = x.split(" · ").filter(function (sg) { var t = sg.trim(); return t && !/^[^«»]*:$/.test(t); });
+        x = segs.length ? pre + segs.join(" · ") : pre ? pre.replace(/:\s*$/, "") : x.trim(); PAIR34.lastIndex = 0; }
       if (/ · |؛ /.test(x)) { var seen = {}; x = x.split(" · ").filter(function (sg) { var k = sg.trim(); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (sg) { var s2 = {}; return sg.split("؛ ").filter(function (y) { var k = y.trim(); if (k.length < 8) return true; if (s2[k]) return false; s2[k] = 1; return true; }).join("؛ "); }).join(" · "); } }
     if (!Q31.DS34_TECH && /«[A-Za-z_][A-Za-z0-9_]{1,24}»/.test(x)) {
       x = x.replace(/ثبت نشد:\s*«([A-Za-z_][A-Za-z0-9_]{1,24})»[^·]*/g, function (all, f) { return "ثبت نشد — گزارشِ مربی نگفت مالِ کدام " + (/^(?:pid|pk|prob)$/i.test(f) ? "مسئله" : "رکورد") + " است" + (/\s$/.test(all) ? " " : ""); }); }
@@ -55449,7 +55449,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       .map(function (x) { if (!x || x.lab || typeof x.old !== "string" || typeof x["new"] !== "string" || nq(x.old, x["new"]) || !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || ""))) return x;
         try { var w = AS0.winDiff23(x.old.replace(/\s+/g, " ").trim(), x["new"].replace(/\s+/g, " ").trim()); return Object.assign({}, x, { old: w.o, "new": w.n }); } catch (er) { return x; } })   // دو مقدارِ ناهم که بریده یکسان دیده می‌شدند ⇒ پنجرهٔ تفاوت
       .filter(function (x) { if (!x || x.lab) return !!x; try { return !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || "")); } catch (er) { return true; } });
-    if (AS0.ds34) { e.lines = (e.lines || []).map(function (l) { return typeof l === "string" ? AS0.ds34(l) : l; }); if (typeof e.out === "string") e.out = AS0.ds34(e.out); } }
+    if (AS0.ds34) { e.lines = (e.lines || []).map(function (l) { return typeof l === "string" ? AS0.ds34(l) : l; }).filter(function (l, k) { return k === 0 || typeof l !== "string" || l.trim(); }); if (typeof e.out === "string") e.out = AS0.ds34(e.out); } }
   A.dossierClean = clean;
   function sortEv(ev) {
     ev.forEach(function (e) { e.at = String(e.at || ""); });
