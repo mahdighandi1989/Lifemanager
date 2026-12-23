@@ -705,3 +705,23 @@ Three runs showed «solved — look back» after messages that were not answers:
 4. Verify only what needs no word lexicon: exact containment after character normalization, closed-class number/date grammars that return every reading, id existence, arithmetic.
 5. Store provenance and derivation on every record; then staleness, undo and "which entity" are graph operations, not text matching.
 6. Build the eval set from existing independent banks, expand every case to a complete output, validate it in the merge gate, and report per-field coverage honestly, including where it is short.
+
+## Update 2026-12-23 — building the verifier: closed tables, every reading, the page's own calendar (Pólya pre-R34 «ml2-s1», step S1)
+- **What was built.** One pure module (`a50_verify.js`) holds every check the page may still run on her words after the rebuild: exact containment after a character-level `norm`, numeral readings, her rounding step, a calc evaluator, a unit table, id existence and a closed calendar grammar. Nothing calls it yet; the eval-set runner imports it back, so the labels and the page share one implementation.
+- **What bit us.**
+  - A numeral has several honest readings: «۱/۵» is 0.2 or 1.5, «4,170» is 4 170 or 4.17, «۱۵ میلیون و ۶۰۰» is 15 000 600 or 15 600 000, «دو سه» is 2 or 3. A verifier that picks one reading is deciding meaning; returning all of them and checking membership is not. The thousands separator U+066C is the exception — it has no decimal reading, and its pieces («۴۲» of «۴۲٬۰۰۰») are not readings either.
+  - "Her rounding step" depends on the reading: the step of 600 in the units reading is 1, in the thousand reading 1 000. Take the step from the reading that produces her value.
+  - Fused number words need a segmenter, and a naive one invents numbers: «سینه» is not 30 + 9 and «سهو» is not 3 and. Join only on the joiner letter, or a unit word directly followed by a scale word.
+  - Weekday words read three ways (the last one, today's, the next one). A weekday next to a date is a filter, not a second date; a contradiction is reported as a conflict and asked, never resolved by the page.
+  - "N days later/earlier" is relative to today only when no «از» (from) follows; «سه روز بعد از امتحان» is relative to an event and stays the model's reading.
+  - The ezafe on a final heh comes in two encodings: heh + hamza-above (U+0647 U+0654; NFC leaves it, and the mark-stripping removes the hamza) and the precomposed U+06C0 (which NFC keeps and the stripping does not touch). The span check is unaffected (both sides are normalised alike), but a table lookup misses the second form; the calendar folds it explicitly.
+  - Comments in the table language make it impossible to test "no lexicon outside the tables". Keep every Arabic-script character in one marked block and test the rest of the file for none.
+- **How it was proved harmless.** The bundle after the build is byte-for-byte the previous bundle followed by the new file; the eval runner's output is identical before and after; deliberate mutations of the module turn the runner red, so it really runs the imported code.
+
+### How to Apply Elsewhere
+1. Put every natural-language literal a checker needs into a few named, closed tables in one marked block; test that the rest of the file has none and count the tables.
+2. Return every reading of an ambiguous token and check membership; never choose a reading in the checker.
+3. Derive tolerances from the person's own writing (last written digit × scale word) and from the reading that produces the value — never from a convention.
+4. Reuse the system's existing converters (calendar, units) instead of shipping a second one, and test the tables against what that converter renders.
+5. Test dates against an independent oracle (e.g. ICU's calendar) over every day of the current week, derived from the real today, and replay every labelled example through the checker.
+6. Prove "no behaviour change" mechanically: bundle = old bundle + new file; runner output byte-identical; mutation of the new code turns the runner red.

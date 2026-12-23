@@ -206,6 +206,7 @@ for (let k = 0; k < 7; k++) {
 }
 ok(eq(CAL('سه شنبه').isos, CAL('سه‌شنبه').isos) && eq(CAL('پنجشنبه').isos, CAL('پنج‌شنبه').isos), 'weekday with space / ZWNJ / fused');
 ok(eq(CAL('جمعهٔ همین هفته').isos, CAL('جمعه').isos), '«جمعهٔ همین هفته» = the weekday readings');
+ok(eq(CAL('جمع\u06C0 بعد').isos, CAL('جمعه\u0654 بعد').isos) && CAL('جمع\u06C0 بعد').inGrammar, 'ezafe as precomposed U+06C0 or heh + hamza-above');
 // N days
 [3, 10, 25].forEach(n => ok(eq(CAL(FA(n) + ' روز دیگه').isos, [addD(TODAY, n)]), '«' + FA(n) + ' روز دیگه»'));
 ok(eq(CAL('سه روز بعد').isos, [addD(TODAY, 3)]) && eq(CAL('دو هفته دیگه').isos, [addD(TODAY, 14)]) && eq(CAL('۵ روز پیش').isos, [addD(TODAY, -5)]), 'N روز بعد / N هفته دیگه / N روز پیش');
