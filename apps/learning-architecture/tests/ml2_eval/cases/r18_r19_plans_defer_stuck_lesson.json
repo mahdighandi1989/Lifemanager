@@ -1,0 +1,2087 @@
+{
+ "family": "r18_r19_plans_defer_stuck_lesson",
+ "about": "VARIANTS_R18 RM5.plan / RM5.defer, VARIANTS_R19 RN1.defer (requests the reply put off, multi-turn), and the lesson/stuck lines found across the R17–R28 banks (her own look-back lesson, her stuck moment).",
+ "cases": [
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl118",
+   "src": "variants/VARIANTS_R18.json #118 RM5.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا عصر یه ساعت میرم پیاده‌روی"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا عصر یه ساعت میرم پیاده‌روی",
+      "what_span": "",
+      "when": {
+       "span": "فردا عصر",
+       "iso": "2026-10-18",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl119",
+   "src": "variants/VARIANTS_R18.json #119 RM5.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوشنبه به استاد راهنمام ایمیل می‌زنم"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "دوشنبه به استاد راهنمام ایمیل می‌زنم",
+      "what_span": "",
+      "when": {
+       "span": "دوشنبه",
+       "iso": "2026-10-19",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl120",
+   "src": "variants/VARIANTS_R18.json #120 RM5.plan pos (done)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-20",
+     "jalali": "سه‌شنبه ۲۸ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، ایمیل رو زدم"
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "دوشنبه به استاد راهنمام ایمیل می‌زنم",
+       "when": "2026-10-19"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q_done",
+       "kind": "done",
+       "text": "📅 «دوشنبه به استاد راهنمام ایمیل می‌زنم» — انجام شد؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl1",
+      "done": true,
+      "span": "ایمیل رو زدم"
+     }
+    ]
+   },
+   "note": "The «آره» answers the page's done question too; v1 lets plan_done carry it (one record), answers[] would duplicate it."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl121",
+   "src": "variants/VARIANTS_R18.json #121 RM5.plan pos (same plan again)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا عصر یه ساعت میرم پیاده‌روی دیگه"
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "فردا عصر یه ساعت میرم پیاده‌روی",
+       "when": "2026-10-18"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا عصر یه ساعت میرم پیاده‌روی دیگه",
+      "what_span": "",
+      "when": {
+       "span": "فردا عصر",
+       "iso": "2026-10-18",
+       "hour": ""
+      },
+      "same_as": "pl1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl122",
+   "src": "variants/VARIANTS_R18.json #122 RM5.plan pos (promise to herself)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیگه بعد از ساعت ۴ عصر قهوه نمی‌خورم"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "دیگه بعد از ساعت ۴ عصر قهوه نمی‌خورم",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "next-session",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl123",
+   "src": "variants/VARIANTS_R18.json #123 RM5.plan pos (on a guess)",
+   "focus": [
+    "plans",
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به نظرم صدا از واحد بالاییه؛ امشب میرم در خونه‌شون حسابی بهشون می‌گم"
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "صدا از واحد بالاییه"
+     }
+    ],
+    "plans": [
+     {
+      "span": "امشب میرم در خونه‌شون حسابی بهشون می‌گم",
+      "what_span": "",
+      "when": {
+       "span": "امشب",
+       "iso": "2026-10-17",
+       "hour": ""
+      },
+      "on_guess": ""
+     }
+    ]
+   },
+   "note": "on_guess needs an id: the guess is new in this message, so the link is made by the page from this message's guess (v1: on_guess \"\" + a guess in the same message ⇒ linked)."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl124",
+   "src": "variants/VARIANTS_R18.json #124 RM5.plan pos (formal)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینجانب پنج‌شنبه گزارش را از نو خواهم نوشت."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "پنج‌شنبه گزارش را از نو خواهم نوشت",
+      "what_span": "",
+      "when": {
+       "span": "پنج‌شنبه",
+       "iso": "2026-10-22",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl125",
+   "src": "variants/VARIANTS_R18.json #125 RM5.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا آخر همین هفته سه تا طرح اولیه می‌کشم"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "تا آخر همین هفته سه تا طرح اولیه می‌کشم",
+      "what_span": "",
+      "when": {
+       "span": "تا آخر همین هفته",
+       "iso": "2026-10-23",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl127",
+   "src": "variants/VARIANTS_R18.json #127 RM5.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از این به بعد قبل از حل، صورت مسئله رو بلند می‌خونم"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "از این به بعد قبل از حل، صورت مسئله رو بلند می‌خونم",
+      "what_span": "",
+      "when": {
+       "span": "از این به بعد",
+       "iso": "next-session",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl128",
+   "src": "variants/VARIANTS_R18.json #128 RM5.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس‌فردا ساعت ۹ میرم بانک وام رو بپرسم"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "پس‌فردا ساعت ۹ میرم بانک وام رو بپرسم",
+      "what_span": "",
+      "when": {
+       "span": "پس‌فردا ساعت ۹",
+       "iso": "2026-10-19",
+       "hour": "9"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl129",
+   "src": "variants/VARIANTS_R18.json #129 RM5.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز قرار بود برم باشگاه، نرفتم"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "دیروز قرار بود برم باشگاه، نرفتم",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl131",
+   "src": "variants/VARIANTS_R18.json #131 RM5.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر شب تا دو بیدارم و صبح داغونم"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هر شب تا دو بیدارم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl133",
+   "src": "variants/VARIANTS_R18.json #133 RM5.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیگه خسته شدم از این وضع"
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl135",
+   "src": "variants/VARIANTS_R18.json #135 RM5.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شاید یه روزی برم کلاس گیتار"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "شاید یه روزی برم کلاس گیتار",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl137",
+   "src": "variants/VARIANTS_R18.json #137 RM5.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مدیرم گفته از شنبه ساعت ۷ باید سر کار باشم"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "مدیرم گفته از شنبه ساعت ۷ باید سر کار باشم",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl132",
+   "src": "variants/VARIANTS_R18.json #132 RM5.plan neg (her deadline)",
+   "focus": [
+    "plans",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا سه‌شنبه باید پروژه رو تحویل بدم"
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "تا سه‌شنبه باید پروژه رو تحویل بدم",
+      "what_span": "پروژه رو تحویل بدم",
+      "when": {
+       "span": "تا سه‌شنبه",
+       "iso": "2026-10-20",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl136",
+   "src": "variants/VARIANTS_R18.json #136 RM5.plan neg (guess already confirmed)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس فردا میرم باهاش حرف می‌زنم"
+    },
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "(tested and confirmed)",
+       "res": "confirmed"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "پس فردا میرم باهاش حرف می‌زنم",
+      "what_span": "",
+      "when": {
+       "span": "فردا",
+       "iso": "2026-10-18",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«پس فردا» here = «so, tomorrow» (پس + فردا), not «پس‌فردا»; on_guess stays empty since the guess is already confirmed."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df138",
+   "src": "variants/VARIANTS_R18.json #138 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعداً یه نمونه پیام برام بنویس که بفرستم"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه نمونه پیام برام بنویس که بفرستم"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بنویس"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df139",
+   "src": "variants/VARIANTS_R18.json #139 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بذار برای بعد، ولی آخرش بگو چرا این فرمول جواب میده"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "آخرش بگو چرا این فرمول جواب میده"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بگو"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df140",
+   "src": "variants/VARIANTS_R18.json #140 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینکه چرا این روش کار می‌کنه رو بذار برای وقتی خودت دیدی وقتشه"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "اینکه چرا این روش کار می‌کنه"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "خودت دیدی"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df142",
+   "src": "variants/VARIANTS_R18.json #142 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "میشه یه جدول برنامه‌ی هفتگی بهم بدی؟"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه جدول برنامه‌ی هفتگی بهم بدی؟"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بهم بدی"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df143",
+   "src": "variants/VARIANTS_R18.json #143 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "لطفاً در فرصت مناسب چند منبع برای مطالعهٔ بیشتر معرفی بفرمایید."
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "چند منبع برای مطالعهٔ بیشتر معرفی بفرمایید"
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "معرفی بفرمایید"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df144",
+   "src": "variants/VARIANTS_R18.json #144 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه سؤال: این فرمول رو از کجا آوردن؟"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "این فرمول رو از کجا آوردن؟"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df145",
+   "src": "variants/VARIANTS_R18.json #145 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یادم بنداز آخر جلسه درباره‌ی تست‌زنی حرف بزنیم"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یادم بنداز آخر جلسه درباره‌ی تست‌زنی حرف بزنیم"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "یادم بنداز"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df146",
+   "src": "variants/VARIANTS_R18.json #146 RM5.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فعلاً نه، ولی بعدش می‌خوام بدونم چطور به مامانم بگم"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "بعدش می‌خوام بدونم چطور به مامانم بگم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df147",
+   "src": "variants/VARIANTS_R18.json #147 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این فرمول رو از کجا آوردن؟"
+    },
+    "coach_reply": "(the same reply answered it)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df148",
+   "src": "variants/VARIANTS_R18.json #148 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخه کی حوصله داره؟"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df149",
+   "src": "variants/VARIANTS_R18.json #149 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باشه، بریم سراغ مرحله‌ی بعد"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df150",
+   "src": "variants/VARIANTS_R18.json #150 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ممنون، کافیه"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df151",
+   "src": "variants/VARIANTS_R18.json #151 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعداً خودم یه نگاه بهش می‌ندازم"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "بعداً خودم یه نگاه بهش می‌ندازم",
+      "what_span": "",
+      "when": {
+       "span": "بعداً",
+       "iso": "unresolved",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "Her own deferred action is a plan without a resolvable day, not a request."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df152",
+   "src": "variants/VARIANTS_R18.json #152 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مامانم پرسید «کی تموم میشه؟»"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "مامانم پرسید «کی تموم میشه؟»",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-df153",
+   "src": "variants/VARIANTS_R18.json #153 RM5.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌دونم چرا اینجوری شد"
+    },
+    "coach_reply": "(the coach's reply did not give this — it asked back or moved on)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn00",
+   "src": "variants/VARIANTS_R19.json #0 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "میشه آخرش یه خلاصه از همه‌ی روش‌ها بهم بدی؟"
+    },
+    "coach_reply": "اول بگو مجهول دقیقاً چیست؟"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "میشه آخرش یه خلاصه از همه‌ی روش‌ها بهم بدی؟"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بهم بدی"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn02",
+   "src": "variants/VARIANTS_R19.json #2 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "لطفاً یک مثال ساده‌تر هم بزنید."
+    },
+    "coach_reply": "شرط مسئله را با کلمات خودتان بگویید."
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یک مثال ساده‌تر هم بزنید"
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "بزنید"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn03",
+   "src": "variants/VARIANTS_R19.json #3 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قیمت نهایی شد ۳.۶۷ میلیون. می‌شه بگی این منطقیه؟"
+    },
+    "coach_reply": "چه چیزهایی در این قیمت حساب شده؟"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "می‌شه بگی این منطقیه؟"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بگی"
+    },
+    "results": [
+     {
+      "span": "قیمت نهایی شد ۳.۶۷ میلیون",
+      "kind": "final",
+      "value": "3670000",
+      "step": ""
+     }
+    ]
+   },
+   "note": "The sentence is never split at «۳.۶۷»."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn04",
+   "src": "variants/VARIANTS_R19.json #4 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بگو ببینم شرط دوم اصلاً چرا لازمه"
+    },
+    "coach_reply": "اگر شرط دوم را برداری چه می‌شود؟"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "بگو ببینم شرط دوم اصلاً چرا لازمه"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بگو ببینم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn05",
+   "src": "variants/VARIANTS_R19.json #5 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه سؤال، توضیح بدین قضیه‌ی فیثاغورس از کجا اومده؟"
+    },
+    "coach_reply": "در این مسئله کدام ضلع را می‌خواهی؟"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "توضیح بدین قضیه‌ی فیثاغورس از کجا اومده؟"
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "توضیح بدین"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn06",
+   "src": "variants/VARIANTS_R19.json #6 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "x=۴ شد. حالا یادم بده چطوری چکش کنم"
+    },
+    "coach_reply": "آفرین. حالا مسئلهٔ بعدی را بخوان."
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "حالا یادم بده چطوری چکش کنم"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "یادم بده"
+    },
+    "results": [
+     {
+      "span": "x=۴ شد",
+      "kind": "final",
+      "value": "4",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn07",
+   "src": "variants/VARIANTS_R19.json #7 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "میشه بعدا نحوه ی رسم نمودارشم نشونم بدی؟"
+    },
+    "coach_reply": "فعلاً جدول مقادیر را کامل کن."
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "میشه بعدا نحوه ی رسم نمودارشم نشونم بدی؟"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "نشونم بدی"
+    }
+   },
+   "note": "ZWNJ missing — exact span after norm()."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn08",
+   "src": "variants/VARIANTS_R19.json #8 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سرعت ۲.۵ برابر میشه. بعداً بگو این چطور با زمان جور درمیاد"
+    },
+    "coach_reply": "فاصله چقدر است؟"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "بعداً بگو این چطور با زمان جور درمیاد"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بگو"
+    },
+    "results": [
+     {
+      "span": "سرعت ۲.۵ برابر میشه",
+      "kind": "partial",
+      "value": "2.5",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn09",
+   "src": "variants/VARIANTS_R19.json #9 RN1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخر جلسه یادم بنداز درباره‌ی مدیریت وقت سر امتحان حرف بزنیم"
+    },
+    "coach_reply": "باشد؛ اکنون داده‌ها چیست؟"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "آخر جلسه یادم بنداز درباره‌ی مدیریت وقت سر امتحان حرف بزنیم"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "یادم بنداز"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn10",
+   "src": "variants/VARIANTS_R19.json #10 RN1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه سرعت نصف بشه، زمان دو برابر میشه."
+    },
+    "coach_reply": "درست. حالا فاصله را بنویس."
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "اگه سرعت نصف بشه، زمان دو برابر میشه",
+      "kind": "partial",
+      "value": "",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn11",
+   "src": "variants/VARIANTS_R19.json #11 RN1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باز ۴.۲۵ میشه."
+    },
+    "coach_reply": "از کجا به ۴.۲۵ رسیدی؟"
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "باز ۴.۲۵ میشه",
+      "kind": "partial",
+      "value": "4.25",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn14",
+   "src": "variants/VARIANTS_R19.json #14 RN1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "لطفاً جوابو نگو، فقط راهنمایی کن"
+    },
+    "coach_reply": "جواب را نمی‌گویم؛ فقط بپرس: اگر n=۱ باشد چه؟"
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "راهنمایی کن"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn17",
+   "src": "variants/VARIANTS_R19.json #17 RN1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "میشه بدون x هم حلش کرد؟"
+    },
+    "coach_reply": "لازم نیست حتماً متغیر بگذاری؛ با یک شکل ساده هم می‌شود رسید."
+   },
+   "expect": {}
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn19",
+   "src": "variants/VARIANTS_R19.json #19 RN1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس شاید تبلیغ فقط یه ذره فروشو بالا برده؟"
+    },
+    "coach_reply": "چطور می‌شود این را آزمود؟"
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "تبلیغ فقط یه ذره فروشو بالا برده؟"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rn20",
+   "src": "variants/VARIANTS_R19.json #20 RN1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "رمهب‌ستان؟"
+    },
+    "coach_reply": "حروف را بشمار."
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "رمهب‌ستان؟"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls01",
+   "src": "variants/VARIANTS_R20.json #27 RO2 (second message)",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، درسم این بود که اول حالت خاص رو امتحان کنم"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "درسم اینه که همیشه واحدها رو چک کنم"
+     }
+    ]
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم این بود که اول حالت خاص رو امتحان کنم"
+    },
+    "retract": [
+     {
+      "span": "نه، درسم این بود که اول حالت خاص رو امتحان کنم",
+      "mode": "fix",
+      "target": {
+       "kind": "lesson",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "همیشه واحدها رو چک کنم"
+      },
+      "fix_span": "اول حالت خاص رو امتحان کنم",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls02",
+   "src": "variants/VARIANTS_R20.json #27 RO2 (first message)",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسم اینه که همیشه واحدها رو چک کنم"
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم اینه که همیشه واحدها رو چک کنم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls03",
+   "src": "variants/VARIANTS_R21.json #131 R6",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسم اینه که جفت جفت جمع کنم"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "جواب ۵۰۵۰ ـه، چک کردم درسته"
+     }
+    ]
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم اینه که جفت جفت جمع کنم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls04",
+   "src": "variants/VARIANTS_R21.json #42 R2",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "… حالا که حل شد درسم اینه که اول شکل بکشم"
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم اینه که اول شکل بکشم"
+    },
+    "results": [
+     {
+      "span": "حالا که حل شد",
+      "kind": "final",
+      "value": "",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls05",
+   "src": "variants/VARIANTS_R21.json #67 R3 (first)",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسم اینه: اول حالت خاص رو امتحان کنم، با یه صفحه ببُرم"
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم اینه: اول حالت خاص رو امتحان کنم، با یه صفحه ببُرم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls06",
+   "src": "variants/VARIANTS_R26.json #208 Q8",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یاد گرفتم که بدونِ فهرست خرید نرم، وگرنه دو برابر خرج می‌کنم"
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "یاد گرفتم که بدونِ فهرست خرید نرم، وگرنه دو برابر خرج می‌کنم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls07",
+   "src": "variants/CORPUS_R31_F2.json F2R31-C214-01 (round31B/nB3 p19)",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برگردیم به مهمونی: با ۲۷ نفر و نفری ۳۵۰ هزار، ۲۷ × ۳۵۰ هزار = ۹ میلیون و ۴۵۰. با سالنِ ۲ میلیون و ۷۰۰ میشه ۱۲ میلیون و ۱۵۰، یعنی ۱۵۰ هزار کم دارم. پس کیک رو کوچیک‌تر می‌گیرم. درسم: هر عدد که عوض شد همه‌ی حساب رو از نو بزنم. حل شد."
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_g",
+       "name": "مهمان‌ها",
+       "value": "27"
+      },
+      {
+       "id": "dt_pp",
+       "name": "نفری",
+       "value": "350000"
+      },
+      {
+       "id": "dt_hall",
+       "name": "سالن",
+       "value": "2700000"
+      },
+      {
+       "id": "dt_bud",
+       "name": "بودجه",
+       "value": "12000000"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم: هر عدد که عوض شد همه‌ی حساب رو از نو بزنم"
+    },
+    "results": [
+     {
+      "span": "حل شد",
+      "kind": "final",
+      "value": "",
+      "step": ""
+     }
+    ],
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۲۷ × ۳۵۰ هزار = ۹ میلیون و ۴۵۰",
+      "expr": "$1*$2",
+      "inputs": [
+       "dt_g",
+       "dt_pp"
+      ],
+      "result": "9450000",
+      "result_span": "۹ میلیون و ۴۵۰"
+     },
+     {
+      "id": "c2",
+      "span": "با سالنِ ۲ میلیون و ۷۰۰ میشه ۱۲ میلیون و ۱۵۰",
+      "expr": "$1+$2",
+      "inputs": [
+       "c1",
+       "dt_hall"
+      ],
+      "result": "12150000",
+      "result_span": "۱۲ میلیون و ۱۵۰"
+     },
+     {
+      "id": "c3",
+      "span": "یعنی ۱۵۰ هزار کم دارم",
+      "expr": "$1-$2",
+      "inputs": [
+       "c2",
+       "dt_bud"
+      ],
+      "result": "150000",
+      "result_span": "۱۵۰ هزار"
+     }
+    ],
+    "plans": [
+     {
+      "span": "پس کیک رو کوچیک‌تر می‌گیرم",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls08",
+   "src": "fixtures/r33_tour/B_oB1.json p12",
+   "focus": [
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسم: وقتی فکر می‌کنم مشکل «اراده»ست، اول روزای موفق و ناموفق رو کنار هم بذارم و ببینم چه فرقی داشتن؛ معمولاً یه علت ساده‌تر پیدا میشه. اینو جای دیگه هم امتحان می‌کنم."
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "درسم: وقتی فکر می‌کنم مشکل «اراده»ست، اول روزای موفق و ناموفق رو کنار هم بذارم و ببینم چه فرقی داشتن؛ معمولاً یه علت ساده‌تر پیدا میشه"
+    },
+    "plans": [
+     {
+      "span": "اینو جای دیگه هم امتحان می‌کنم",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "next-session",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-ls_n1",
+   "src": "variants/VARIANTS_R21.json #141 R6 neg",
+   "focus": [
+    "lesson",
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جوابم ۵۰ ـه"
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "جوابم ۵۰ ـه",
+      "kind": "final",
+      "value": "50",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk01",
+   "src": "variants/VARIANTS_R18.json #10 RM1.evidence",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "گیر کردم، اصلاً نمی‌دونم از کجا شروع کنم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم، اصلاً نمی‌دونم از کجا شروع کنم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk02",
+   "src": "variants/VARIANTS_R20.json #139 RO8",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤال: ثابت کنید که مجموع زوایای مثلث ۱۸۰ درجه است. نمی‌دونم از کجا شروع کنم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "نمی‌دونم از کجا شروع کنم"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "ثابت کنید که مجموع زوایای مثلث ۱۸۰ درجه است",
+      "kind": "prove",
+      "nat": "objective",
+      "own": "other"
+     }
+    ],
+    "problem_ref": "new:1",
+    "others": [
+     {
+      "span": "ثابت کنید که مجموع زوایای مثلث ۱۸۰ درجه است",
+      "kind": "problem_text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk03",
+   "src": "variants/VARIANTS_R21.json #12 R1",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "گیر کردم سر همون مسئله‌ی مخزن، باز کن ببینم کجا بودم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_tank",
+       "title": "مسئلهٔ مخزن"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم سر همون مسئله‌ی مخزن"
+    },
+    "problem_ref": "p_tank",
+    "register": {
+     "value": "to",
+     "span": "باز کن"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk04",
+   "src": "variants/VARIANTS_R22.json #107 P4",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "گیر کردم، نمی‌دونم بعدش چی کار کنم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم، نمی‌دونم بعدش چی کار کنم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk05",
+   "src": "variants/VARIANTS_R23.json #41 Q2 (missing tool)",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام نمودار سه‌بعدی‌شو ببینم ولی اینجا هیچ ابزاری نداره، گیر کردم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "اینجا هیچ ابزاری نداره، گیر کردم"
+    }
+   },
+   "note": "R23 Q2: the cause is the system (a missing tool), not her understanding — v1 has no «system» cause; it shows as stuck with no cause and no prerequisite."
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk06",
+   "src": "variants/VARIANTS_R25.json #172 P5",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسِ اولم ۸ بسته بود ولی شمردم دیدم ۱۱ بسته لازمه. هنوز نمی‌دونم از کجا شروع کنم."
+    },
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "۸ بسته"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "هنوز نمی‌دونم از کجا شروع کنم"
+    },
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "حدسِ اولم ۸ بسته بود ولی شمردم دیدم ۱۱ بسته لازمه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk07",
+   "src": "variants/VARIANTS_R25.json #34 P1",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "2^n − 1 رو برای n=۲ و ۳ و ۵ و ۷ امتحان کردم: ۳، ۷، ۳۱، ۱۲۷، همه اول‌ان. ولی نمی‌دونم همیشه همین‌طوره یا نه. گیر کردم."
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم"
+    },
+    "results": [
+     {
+      "span": "2^n − 1 رو برای n=۲ و ۳ و ۵ و ۷ امتحان کردم: ۳، ۷، ۳۱، ۱۲۷، همه اول‌ان",
+      "kind": "special_case",
+      "value": "",
+      "step": ""
+     }
+    ],
+    "cause": {
+     "kind": "knot",
+     "span": "نمی‌دونم همیشه همین‌طوره یا نه"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk08",
+   "src": "variants/VARIANTS_R27.json #153 R4",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصفِ محیط میشه طول + عرض = ۲۲ سانت. طول سه برابرِ عرضه؛ از اینجا گیر کردم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "از اینجا گیر کردم"
+    },
+    "parts": {
+     "conditions": [
+      "طول سه برابرِ عرضه"
+     ]
+    },
+    "results": [
+     {
+      "span": "نصفِ محیط میشه طول + عرض = ۲۲ سانت",
+      "kind": "partial",
+      "value": "22",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk09",
+   "src": "variants/VARIANTS_R27.json #288 R8",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این جدول رو مرتب کن، تو آناگرام گیر کردم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "تو آناگرام گیر کردم"
+    },
+    "register": {
+     "value": "to",
+     "span": "مرتب کن"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk10",
+   "src": "variants/VARIANTS_R20.json #86 RO4 neg",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "طرحمو نوشتم ولی گیر کردم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم"
+    },
+    "past": [
+     {
+      "span": "طرحمو نوشتم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-sk11",
+   "src": "variants/VARIANTS_R22.json #40 P1 neg (knot)",
+   "focus": [
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تو این مسئله نمی‌دونم از کجا شروع کنم"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "تو این مسئله نمی‌دونم از کجا شروع کنم"
+    },
+    "cause": {
+     "kind": "knot",
+     "span": "نمی‌دونم از کجا شروع کنم"
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rh01",
+   "src": "variants/VARIANTS_R22.json #177 P8 (a rhythm)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برنامه‌ی هفته‌ای سه روز"
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای سه روز",
+     "per": "week",
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-rh02",
+   "src": "variants/VARIANTS_R18.json #100 RM3 (a recurring plan)",
+   "focus": [
+    "plans",
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام هفته‌ای ۲ بار بازیافت ببرم"
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "می‌خوام هفته‌ای ۲ بار بازیافت ببرم",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      },
+      "repeat": {
+       "per": "week",
+       "n": 2
+      }
+     }
+    ]
+   },
+   "note": "A plan with its own repeat — not a practice rhythm of a technique dossier."
+  }
+ ]
+}
