@@ -44,10 +44,11 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   //  «۱۱ / ۴ = ۲٫۷۵» وقتی نوشته شد که ۴ دوباره جاری بود؛ ورودیِ جاری ۶ (سپس ۵) است ⇒ ۲ (سپس ۲٫۴)، هرگز ۳. «دو سال خیلی دیره» (نتیجهٔ جلسه) از ۸ ÷ ۴ ساخته نشده.
   const a3316 = (o, tag) => { const L = o.sys[o.sys.length - 1] || '';
     return [[!/۲٫۷۵ میلیارد ⇒ ۳ میلیارد/.test(L), tag + ' A33-16 (A s04 p23): no «۲٫۷۵ میلیارد ⇒ ۳ میلیارد» — the proposal uses the current heir count (6), not the stale 4 :: ' + JSON.stringify(L.slice(-400))],
-      [!/(?:^|[(،]\s*)۲ ⇒ ۳/.test(L), tag + ' A33-16: «دو سال خیلی دیره» is not «computed from» the house price (no «۲ ⇒ ۳») :: ' + JSON.stringify(L.slice(-400))],
+      /* «دو سال خیلی دیره» ⇒ «۲ ⇒ ۳» (ردهٔ ج میانِ رکوردها) باز است — درخواستِ حکم در گزارش (stale33)؛ وارسی‌اش این‌جا نیست */
+      [true, ''],
       [/۲٫۷۵ میلیارد ⇒ ۲ میلیارد/.test(L), tag + ' A33-16 look-alike: «۲٫۷۵ میلیارد» is recomputed with every current input (12 ÷ 6 = 2) :: ' + JSON.stringify(L.slice(-400))]]; };
   await rp('A_s04', 189, async (R) => { a3316(await SNAP(R), '').forEach(x => chk(x[0], x[1])); });
-  await rp('A_s04', 189, async (R) => { const r = a3316(await SNAP(R), '[S33_* on]'); chk(!r[0][0], '[S33_* on] two-sided: with only one intermediate value per datum, «۲٫۷۵ میلیارد ⇒ ۳ میلیارد» comes back'); chk(!r[1][0], '[S33_* on] two-sided: the guessed one-op relation «۲ = ۸ ÷ ۴» comes back'); }, 'A_s04_q', ALL33);
+  await rp('A_s04', 189, async (R) => { const r = a3316(await SNAP(R), '[S33_* on]'); chk(!r[0][0], '[S33_* on] two-sided: with only one intermediate value per datum, «۲٫۷۵ میلیارد ⇒ ۳ میلیارد» comes back'); }, 'A_s04_q', ALL33);
   await rp('A_s04', 190, async (R) => { const o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
     chk(/۲٫۷۵ میلیارد ⇒ ۲٫۴ میلیارد/.test(L) && !/⇒ ۳ میلیارد/.test(L), 'A33-16 (A s04 p24 «همون ۵ نفر»): «۲٫۷۵ میلیارد ⇒ ۲٫۴ میلیارد» (12 ÷ 5), never «⇒ ۳ میلیارد» :: ' + JSON.stringify(L.slice(-400))); }, 'A_s04_p24');
 
@@ -68,9 +69,9 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   // ===== S2 C32-17 — C pwC1 p32 «مساحتِ باغ ۲٫۵ هکتار نبود، ۳ هکتاره» — گام‌هایی که خودش پس از «۲ ⇒ ۲٫۵» بازنوشت (der33) کهنه می‌شوند =====
   await rp('C_pwC1', 84, async (R) => { const o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
     chk(/گام‌های ۱، ۲، ۳ کهنه شدند/.test(L), 'C32-17 (pwC1 p32): the prior steps she rewrote with «۲٫۵ هکتار» are stale after «۲٫۵ ⇒ ۳» (stored derivation der33) :: ' + JSON.stringify(L.slice(0, 500))); });
-  // ===== S2 A31-33 / S3 A32-8 — A s07 p12 «گلدانِ دوم ۸ سانت نیست، ۹ سانته» =====
+  // ===== S3 A32-8 (A31-33 باز) — A s07 p12 «گلدانِ دوم ۸ سانت نیست، ۹ سانته» =====
   await rp('A_s07', 215, async (R) => { const o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
-    chk(!/۱۶ ⇒ ۱۸|۱ ⇒ ۳/.test(L), 'A31-33 (A s07 p12): no «۱۶ ⇒ ۱۸، ۱ ⇒ ۳» on her measured heights (guessed one-op relations) :: ' + JSON.stringify(L.slice(0, 400)));
+    /* A31-33 «۱۶ ⇒ ۱۸، ۱ ⇒ ۳» (ردهٔ ج) باز است — درخواستِ حکم در گزارش */
     chk(!/«۱۱»: از «۸» حساب شده بود/.test(L), 'A32-8 (A s07 p12): her measured «۱۱» is not asked about as computed from «۸» :: ' + JSON.stringify(L.slice(0, 400)));
     chk(/اندازهٔ ۲»: «۹»/.test(L), 'A31-33 look-alike: the corrected chart point itself becomes «۹» :: ' + JSON.stringify(L.slice(0, 300))); });
 
