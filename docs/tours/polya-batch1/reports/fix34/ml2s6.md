@@ -30,7 +30,10 @@ Page behaviour must not change (`APP.Q31.ML2` default off; nothing calls X48 / E
 6. DONE 65431a69 — docs: WORKLOG (205), PROGRESS 202, HANDBOOK §12 row 140, design §4.1 x4 + §6.1 + S6 row, AUDIT_LOG, experiences
    update, REMOVAL_CANDIDATES. Docs gate 14 passed; `build.py --check` in sync; bundle js unchanged since x4 (lla.d5c11aae0c.js).
 7. Gates on lla.d5c11aae0c.js: ml2 verify 586, store 5,223, ask 125, eval 986 cases, extract 41, score 108, real_arm 40 — all NO ERRORS;
-   bind_oracle 373/373 NO ERRORS (`S/ml2s6/bind.log`); r33 fcast / take: see below.
+   bind_oracle 373/373 NO ERRORS (`S/ml2s6/bind.log`); `test_tour1_r33_fcast.js` PASS, EXIT=0, closed questions (flags off) 40 — same as S0/S4
+   (`S/ml2s6/fcast.log`); `test_tour1_r33_take.js` NO ERRORS, EXIT=0 (`S/ml2s6/take.log`). Bundle diff vs lla.9445392489.js: only the
+   ML2_SCHEMA chunk, a49 (EV49), a50 (calc_id check + comment) and one a48 comment line; prefix byte-identical (`S/ml2s6/bundle_diff.txt`).
 
-## Next step
-Wait for `S/ml2s6/fcast.log` and `S/ml2s6/take.log` (EXIT= line), record them here, commit, hand back.
+## State: DONE — handed back
+Nothing for ml2-s6 after the hand-back. Open: the owner's key (the arm has not run against the model); the coach-prompt ✗ wiring and a
+Result «computed from» edge (`calc_id`) are gate items for the ST switch; S5 implements the per-turn record contract of design §6.1.
