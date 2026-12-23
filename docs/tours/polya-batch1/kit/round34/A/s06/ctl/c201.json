@@ -1,0 +1,1 @@
+{"eval": "APP.S.all(\"achat\",x=>x&&x.msgs).map(s=>s.id+\":\"+(s.title||\"\")).join(\" | \")"}

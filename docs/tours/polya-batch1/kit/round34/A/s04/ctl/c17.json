@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify(APP.liveClosure(__ID(0)).aux)+JSON.stringify((APP.liveAll().find(r=>r.p.id==__ID(0)).live||{}).aux||null).slice(0,400)"}

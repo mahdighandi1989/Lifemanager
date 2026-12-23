@@ -19,7 +19,7 @@ if cs is not None:
     base={"do":"coach_state","ph":"u","said":[],"ans":[],"stuck":False,"fail":False,"role":"self","nat":"?"}; base.update(cs); acts.append(base)
 d={"reply":p.pop('r'),"title":M['title'] or 'گفت‌وگو',"pinned":M['pinned'] or M['title'],"memory":' / '.join(M['mem']),"status":"related","next":False,"outside":"","know":[],"steps":[],"actions":acts}
 d.update(p)
-F=['fcast','fcast_verdict','past','plan','plan_done','deadline','deadline_done','goal_update','retract','register','guess','guess_res','step','prereq','check','result','sys_done','defer','taste','chat_lookback','prior','pinned']
+F=['fcast','fcast_verdict','past','plan','plan_done','deadline','deadline_done','goal_update','retract','register','guess','guess_res','step','prereq','check','result','sys_done','defer','taste','chat_lookback','prior','pinned','sys_fit','practice_log','prereq_res']
 sent=[]
 for a in acts:
     if a.get('do') in F: sent.append(a['do'])

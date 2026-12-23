@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"mind\");document.querySelectorAll(\"details\").forEach(d=>d.open=true);const t=document.getElementById(\"main\").innerText;const m=t.match(/.{0,200}(Brier|کالیبراسیون|پیش‌بینی).{0,300}/g)||[];return m.slice(0,5).join(\"\\n##\\n\")})()"}

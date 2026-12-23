@@ -1,0 +1,1 @@
+{"eval": "(()=>{const s=APP.ASSIST.cur();const t=s.msgs.filter(m=>m.role===\"sys\").slice(-1)[0].text;APP.go(\"mind\");const m=document.getElementById(\"main\").innerText;const i=m.indexOf(\"تقسیم بر ۵ نفر\");return t.slice(200)+\" ### MIND: \"+(i>=0?m.slice(i-200,i+200):\"no 5-nafar line\")})()"}
