@@ -19,8 +19,10 @@ flag on ⇒ her visible page unchanged). ml2-s4 (a51 ask queue, a47 providers) r
 4. ml2 node tests: verify, store, eval_schema, extract NO ERRORS; `build.py --check` in sync; docs gate 14 passed.
 5. Docs (4c436c90): WORKLOG (204), PROGRESS 201, HANDBOOK §12 row 139, AUDIT_LOG, experiences update.
 
-## Running
-- bind_oracle (`S/ml2s3/bind.log`, pid file `bind.pid`), then r33 fcast + take (`fcast.log`, `take.log`, `r33.pid`).
+6. Gates on bundle `lla.be587459b1.js`: bind_oracle 373/373 NO ERRORS (`S/ml2s3/bind.log`); `test_tour1_r33_fcast.js` PASS, EXIT=0, closed
+   questions (flags off) 40 — same as ml2-s0 (`fcast.log`); `test_tour1_r33_take.js` NO ERRORS, EXIT=0 (`take.log`); bundle diff = old bundle + a52
+   verbatim, nothing else (`S/ml2s3/bundle_diff.txt`).
 
-## Next step
-- When the three are green: refresh this card (DONE) and hand back. If one is red: rerun it alone (load) before reading it as a regression.
+## State: DONE — handed back
+Nothing for ml2-s3 after the hand-back. Open items: HANDBOOK §12 row 139 (a)–(d). S5 (recording harness) writes the `LLA_ML2_REC` files this
+step reads; S4 (ml2-s4) gives questions ids so `answers` can be matched.
