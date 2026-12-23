@@ -1,5 +1,3 @@
 merge34 9902cc0c bundled
-ml2-int 26f9eca3 bundled
-ml2-stprep bf90d327 bundled
-ml2-s5 f49a0bd1 bundled
-# 2026-12-23 ~15:50Z: ml2-stprep 94660ff9 ⊂ ml2-int (bundle dropped).
+ml2-int b9c8dd43 bundled
+ml2-s5 58f33628 bundled
