@@ -1611,6 +1611,70 @@
     "problem_ref": "p17"
    },
    "note": "a remark about a question, not her pick of the one that helped"
+  },
+  {
+   "id": "goal_taste-go13",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن."
+    },
+    "open": {
+     "goal": {
+      "text": "تمام‌کردنِ پایان‌نامه تا آخرِ دی"
+     }
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "تمام‌کردنِ پایان‌نامه تا آخرِ بهمن",
+     "span": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن"
+    }
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): a parameter-only change: text = the open goal's words with the changed part replaced by hers; numbers may come from her span or the open goal (goal_update text and x-verify, ml2.x2); the bank's partial text is relabelled. Gap was: parameter-only goal change: text «مهلتِ هدفم آخرِ بهمن» is not the whole new goal — bank side: goal_update with that text"
+  },
+  {
+   "id": "goal_taste-bq_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ اصلیِ کتاب اینه: «چند راه برای رسیدن از A به B هست؟»"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p33",
+       "title": "تعدادِ مسیرهای شبکهٔ ۲×۲",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p33",
+    "parts": {
+     "unknown": [
+      "چند راه برای رسیدن از A به B هست؟"
+     ]
+    }
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): the wording of the problem being worked (p33 in context) IS its statement ⇒ parts (the unknown), not others: problem_text (parts text, ml2.x2); never best_q. Gap was: problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only"
   }
  ]
 }

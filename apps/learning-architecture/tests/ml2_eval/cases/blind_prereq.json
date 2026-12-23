@@ -3045,6 +3045,67 @@
     "problem_ref": "p37"
    },
    "note": "in progress, not learned yet"
+  },
+  {
+   "id": "prereq-pq06",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حالا که داریم استقرا رو می‌خونیم، فهمیدم «اصلِ خوش‌ترتیبی» رو هم بلد نیستم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pr1",
+       "concept": "استقرای ریاضی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "prereq": [
+     {
+      "concept": "اصلِ خوش‌ترتیبی",
+      "step_id": "",
+      "span": "فهمیدم «اصلِ خوش‌ترتیبی» رو هم بلد نیستم",
+      "parent": "pr1"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): prereq.step_id only when her words or the context tie the lack to that step — never inferred ⇒ \"\"; her words tie it to the induction prereq pr1 ⇒ parent pr1 (prereq text, ml2.x2). Gap was: prereq.step_id not supported by her words (s3 vs \"\") — bank side: step_id s3, parent pr1"
   }
  ]
 }

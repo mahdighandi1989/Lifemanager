@@ -3938,6 +3938,197 @@
     "problem_ref": "p1"
    },
    "note": "her tutoring job is mentioned, but this message is about her own problem"
+  },
+  {
+   "id": "stage-role_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "role"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی کتاب نوشته «فرض کنید شما معلم هستید و باید به دانش‌آموزی توضیح دهید چرا قطرهای لوزی عمودند»؛ این قسمتی از صورتِ مسئله‌ست."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "«فرض کنید شما معلم هستید و باید به دانش‌آموزی توضیح دهید چرا قطرهای لوزی عمودند»",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): no worked problem in context ⇒ others: problem_text — bank side kept; the quoted «شما» is not her register. Gap was: problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only"
+  },
+  {
+   "id": "stage-role_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "role"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "استادِ راهنمام همیشه نقشِ داور رو بازی می‌کنه و منِ دانشجو باید دفاع کنم؛ فردا هم همینه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p2",
+       "title": "فصل ۳ پایان‌نامه: اثباتِ همگراییِ الگوریتمِ گرادیان",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p2",
+    "others": [
+     {
+      "span": "استادِ راهنمام همیشه نقشِ داور رو بازی می‌کنه",
+      "kind": "other_person"
+     }
+    ],
+    "deadlines": [
+     {
+      "span": "منِ دانشجو باید دفاع کنم؛ فردا هم همینه",
+      "what_span": "منِ دانشجو باید دفاع کنم",
+      "when": {
+       "span": "فردا",
+       "hour": "",
+       "iso": "2026-12-24"
+      },
+      "problem_ref": "p2"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): her words place an appointment of hers (the defence session) on a day, elliptically («فردا هم همینه») ⇒ deadline tomorrow; the bank's empty side is relabelled (deadlines text, ml2.x2). Gap was: implied appointment of hers («فردا هم همینه») — bank side: nothing booked (no deadline)"
+  },
+  {
+   "id": "stage-steps15",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پایه و فرضِ استقرا هر دو آماده‌ن، گامِ استقرا مونده."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "پایه و فرضِ استقرا هر دو آماده‌ن"
+     },
+     {
+      "step_id": "s2",
+      "done": "yes",
+      "span": "پایه و فرضِ استقرا هر دو آماده‌ن"
+     },
+     {
+      "step_id": "s3",
+      "done": "no",
+      "span": "گامِ استقرا مونده"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): a stative present («آماده‌ن», «مونده») reports the step's state ⇒ steps (steps text, ml2.x2) — bank side kept. Gap was: stative completion («آماده‌ن», «مونده») vs «past tense only» — bank side: steps s1/s2 yes, s3 no"
+  },
+  {
+   "id": "stage-steps_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال یه مسئلهٔ مشابه داشتم و گامِ استقراش رو یه‌روزه نوشتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "others": [
+     {
+      "span": "پارسال یه مسئلهٔ مشابه داشتم و گامِ استقراش رو یه‌روزه نوشتم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): a similar problem of last year told for comparison ⇒ others: narration (past text, ml2.x2) — bank side kept. Gap was: past vs others(narration) for an older story of hers with a time — bank side: narration, past empty"
   }
  ]
 }

@@ -1092,6 +1092,199 @@
      }
     ]
    }
+  },
+  {
+   "id": "uncertain-un08",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید، شما گفتی اول شکل بکشم؟"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "register",
+      "span": "شما گفتی",
+      "options": [
+       "تو",
+       "شما"
+      ]
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): uncertain on register: the schema text and enum now agree (ml2.x2) — nothing is booked for an uncertain field; a reversible field is a quiet hold: no page question, the coach may ask — bank side kept. Gap was: reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty"
+  },
+  {
+   "id": "uncertain-un09",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ام رفتم ثبت‌نام کردم."
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "past",
+      "span": "۱۲ام رفتم ثبت‌نام کردم",
+      "options": [
+       "۱۲ آذر",
+       "۱۲ دسامبر"
+      ]
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): uncertain on past: the schema text and enum now agree (ml2.x2) — nothing is booked for an uncertain field; a reversible field is a quiet hold: no page question, the coach may ask — bank side kept. Gap was: reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty"
+  },
+  {
+   "id": "uncertain-un10",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضش ۴ و نیم یا ۵ بود، یادم نیست دقیق."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p45",
+       "title": "کاغذ‌دیواریِ اتاق: چند رول لازم است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "data",
+      "span": "عرضش ۴ و نیم یا ۵ بود",
+      "options": [
+       "4.5",
+       "5"
+      ]
+     }
+    ],
+    "problem_ref": "p45"
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): uncertain on data: the schema text and enum now agree (ml2.x2) — nothing is booked for an uncertain field; a reversible field is a quiet hold: no page question, the coach may ask — bank side kept. Gap was: reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty"
+  },
+  {
+   "id": "uncertain-un11",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چهارشنبه می‌رم کتابخونه."
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "plans",
+      "span": "چهارشنبه می‌رم کتابخونه",
+      "options": [
+       "امروز، چهارشنبه ۲ دی",
+       "چهارشنبهٔ بعد، ۹ دی"
+      ]
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): uncertain on plans: the schema text and enum now agree (ml2.x2) — nothing is booked for an uncertain field; a reversible field is a quiet hold: no page question, the coach may ask — bank side kept. Gap was: reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty"
+  },
+  {
+   "id": "uncertain-un12",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ تا ۵ تا میشه ۶۰."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p46",
+       "title": "تعدادِ کاشی‌های دیوار",
+       "focused": true
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_3",
+       "name": "طولِ دیوار",
+       "value": "12",
+       "unit": "کاشی",
+       "problem_id": "p46"
+      },
+      {
+       "id": "dt_4",
+       "name": "تعدادِ ردیف‌ها",
+       "value": "12",
+       "unit": "",
+       "problem_id": "p46"
+      },
+      {
+       "id": "dt_5",
+       "name": "ارتفاعِ دیوار",
+       "value": "5",
+       "unit": "کاشی",
+       "problem_id": "p46"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "calc",
+      "span": "۱۲ تا ۵ تا میشه ۶۰",
+      "options": [
+       "طولِ دیوار ۱۲ × ارتفاع ۵",
+       "تعدادِ ردیف‌ها ۱۲ × ارتفاع ۵"
+      ]
+     }
+    ],
+    "problem_ref": "p46"
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): uncertain on calc: the schema text and enum now agree (ml2.x2) — nothing is booked for an uncertain field; calc asks one closed question (edges drive rewrites) — bank side kept. Gap was: reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty"
   }
  ]
 }

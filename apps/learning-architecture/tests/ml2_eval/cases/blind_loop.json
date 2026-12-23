@@ -1445,6 +1445,32 @@
    },
    "expect": {},
    "note": "a payment frequency, not a practice rhythm"
+  },
+  {
+   "id": "loop-rh_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه شیر هر ساعت ۳ لیتر آب می‌ریزه؛ این صورتِ مسئله‌ست."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "یه شیر هر ساعت ۳ لیتر آب می‌ریزه",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): no worked problem in context ⇒ others: problem_text (parts text, ml2.x2) — bank side kept; never rhythm. Gap was: problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only"
   }
  ]
 }

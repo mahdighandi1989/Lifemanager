@@ -2066,6 +2066,129 @@
     ]
    },
    "note": "counts inside a condition, not a confidence"
+  },
+  {
+   "id": "fc_guess-fu14",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با این مثالِ نقض‌مانند، اعتمادم به این‌که لم برای همهٔ n برقراره اومد پایین، حدودِ ۳۵ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
+       "p": 70
+      }
+     ],
+     "problems": [
+      {
+       "id": "p29",
+       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p29",
+    "fcast": [
+     {
+      "span": "لم برای همهٔ n برقراره",
+      "p": 35,
+      "p_span": "۳۵ درصد",
+      "due": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): a confidence on a different proposition — even a related one — is a NEW forecast in her words, never a re-number of fc_4 (fcast_update text, ml2.x2); the bank side (fcast_update fc_4) is relabelled. Gap was: confidence on a related but different proposition («لم برای همهٔ n برقراره» vs open fc_4 «لم ۲ با استقرا درمی‌آید») — bank side: fcast_update fc_4 35"
+  },
+  {
+   "id": "fc_guess-fu_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): past: a completed act of hers she reports as news (a mock exam taken); narration is a story told as background (past text, ml2.x2) — bank side kept. Gap was: conflicts with the narration pair: a past act of hers given as a share («۸۰ درصدِ سؤال‌ها … درست زدم») — bank side: past[] booked, no fcast_update; whether an exam act inside the forecast topic is past or narration is the same open line"
+  },
+  {
+   "id": "fc_guess-fu_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده؛ این صورتِ مسئله‌ست."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): no worked problem in context and no whole statement ⇒ others: problem_text (parts text, ml2.x2) — bank side kept. Gap was: problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only"
   }
  ]
 }

@@ -1,0 +1,1021 @@
+{
+ "family": "s0_ruled",
+ "about": "code-blind ml2bank cases from tests/ml2_eval/ambiguous.json, ruled at ml2 S0 (contract ml2.x2) from the recorded rulings and the owner's axioms; each note names the ruling and the old gap. Contexts and messages are the bank's, unchanged.",
+ "cases": [
+  {
+   "id": "s0_past-overlap",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "steps",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مرحلهٔ اول رو دیروز تموم کردم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "استقرا",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "مرحلهٔ اول رو دیروز تموم کردم"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-past-overlap): coordinator ruling 2026-12-23 on past: an in-solution step report books steps only, no past. Gap was: RESOLVED by the coordinator ruling of 2026-12-23 (design §10 «Code-blind bank»): past[] holds only acts in her life or work timeline; in-solution step, check and guess-test reports book no past. Kept as the record of the gap; schema.json past text is tightened at S0."
+  },
+  {
+   "id": "s0_role-question",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "role"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌تونم یه وقت نقشِ معلم رو بازی کنم و تو شاگرد باشی؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "تو شاگرد باشی"
+    },
+    "others": [
+     {
+      "span": "می‌تونم یه وقت نقشِ معلم رو بازی کنم و تو شاگرد باشی؟",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-role-question): role: a question whether a game is possible sets nothing up (role text, ml2.x2); the setup is the message that starts it. Gap was: role=roleplay is «a practice game she sets up»; the contract does not say whether proposing it as a question sets it up."
+  },
+  {
+   "id": "s0_role-lookback-taught",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "role",
+    "lesson"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسی که از درس دادن به خواهرم گرفتم: باید بذارم خودش اشتباه کنه."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    }
+   },
+   "expect": {
+    "role": {
+     "value": "teacher",
+     "span": "درس دادن به خواهرم"
+    },
+    "lesson": {
+     "span": "باید بذارم خودش اشتباه کنه"
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-role-lookback-taught): role = the mode of the work the message is about; a look-back on teaching carries teacher (role text, ml2.x2). Gap was: role is per message; for a look-back on a problem she taught, the contract does not say whether the message carries the teacher role."
+  },
+  {
+   "id": "s0_steps-counterfactual",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه گامِ استقرا رو تموم کرده بودم، الان می‌رفتم سراغِ مسئلهٔ بعد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "استقرا",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "others": [
+     {
+      "span": "اگه گامِ استقرا رو تموم کرده بودم",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-steps-counterfactual): steps: a report is stated, never implied; a counterfactual is others: hypothetical (steps text, ml2.x2). Gap was: A counterfactual implies «not done» without stating it; steps is «past tense only» and others has hypothetical, but neither says which wins."
+  },
+  {
+   "id": "s0_check-others-result",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "check",
+    "role"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جوابِ پسرم رو با جایگذاری چک کردم، غلط بود."
+    }
+   },
+   "expect": {
+    "role": {
+     "value": "teacher",
+     "span": "جوابِ پسرم"
+    },
+    "check": [
+     {
+      "span": "جوابِ پسرم رو با جایگذاری چک کردم",
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-check-others-result): check: the result of the problem being worked — in the teacher role the learner's (check text, ml2.x2). Gap was: check is «where she checked HER result»; in the teacher role the result being checked is the learner’s."
+  },
+  {
+   "id": "s0_lesson-vs-plan",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "lesson",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از این به بعد هر مسئله‌ای رو اول با حالت‌های کوچیک شروع می‌کنم."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "زیرمجموعه‌ها",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "lesson": {
+     "span": "از این به بعد هر مسئله‌ای رو اول با حالت‌های کوچیک شروع می‌کنم"
+    },
+    "plans": [
+     {
+      "span": "از این به بعد هر مسئله‌ای رو اول با حالت‌های کوچیک شروع می‌کنم",
+      "what_span": "هر مسئله‌ای رو اول با حالت‌های کوچیک شروع می‌کنم",
+      "when": {
+       "span": "از این به بعد",
+       "hour": "",
+       "iso": "next-session"
+      },
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-lesson-vs-plan): both: the lesson is the dossier record of the look-back, the next-session plan is the follow-up — two records with two jobs, no question. Gap was: In a look-back, a lesson phrased as a promise fits both lesson and plans («از این به بعد» is the schema’s own next-session example); the contract gives no precedence."
+  },
+  {
+   "id": "s0_lesson-vs-learned",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "lesson",
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یاد گرفتم وقتی گیر می‌کنم از آخر به اول برم."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    }
+   },
+   "expect": {
+    "lesson": {
+     "span": "یاد گرفتم وقتی گیر می‌کنم از آخر به اول برم"
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-lesson-vs-learned): learned = a nameable concept a prerequisite could name; a rule of conduct she drew is a lesson (learned text, ml2.x2; the bank's own line). Gap was: learned is «a concept», lesson is «her own lesson»; a heuristic/method sits between. The bank uses: «یاد گرفتم که <proposition>» = lesson, «<concept> رو یاد گرفتم» = learned."
+  },
+  {
+   "id": "s0_deadline-or-plan",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadlines",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باید تا جمعه گزارش رو تحویل بدم."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "باید تا جمعه گزارش رو تحویل بدم",
+      "what_span": "گزارش رو تحویل بدم",
+      "when": {
+       "span": "تا جمعه",
+       "hour": "",
+       "iso": "2026-12-25"
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-deadline-or-plan): a «must by» is a deadline whoever set it; an intention is a plan (deadlines text, ml2.x2). Booking is reversible ⇒ no question. Gap was: «باید تا …» does not say who set the date; uncertain[] is reserved for IRREVERSIBLE effects, and booking either is reversible, so the contract leaves the model no route."
+  },
+  {
+   "id": "s0_deadline-no-day",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعد از عید امتحان دارم."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "بعد از عید امتحان دارم",
+      "what_span": "امتحان",
+      "when": {
+       "span": "بعد از عید",
+       "hour": "",
+       "iso": "unresolved"
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-deadline-no-day): a deadline whose day the calendar cannot fix is booked with iso unresolved and her span, never on a guessed day (deadlines x-verify, ml2.x2). Gap was: when allows iso=\"unresolved\", but deadlines x-verify says «iso must be a day»."
+  },
+  {
+   "id": "s0_deadline-others-announce",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadlines",
+    "others"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شرکت گفته نتیجهٔ مصاحبه رو ۲۰ دی اعلام می‌کنه."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "نتیجهٔ مصاحبه رو ۲۰ دی اعلام می‌کنه",
+      "what_span": "نتیجهٔ مصاحبه",
+      "when": {
+       "span": "۲۰ دی",
+       "hour": "",
+       "iso": "2027-01-10"
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-deadline-others-announce): the announcement of her own result is an appointment of hers; «not other people's schedule» means their own dates (deadlines text, ml2.x2). Gap was: «not other people’s schedule» vs an external date that concerns her."
+  },
+  {
+   "id": "s0_deadline-moved",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadlines",
+    "retract",
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحان افتاد ۱۰ بهمن."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ آنالیز",
+       "date": "2027-01-08"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "امتحان افتاد ۱۰ بهمن",
+      "what_span": "امتحان",
+      "when": {
+       "span": "۱۰ بهمن",
+       "hour": "",
+       "iso": "2027-01-30"
+      },
+      "replaces": "d1"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-deadline-moved): a change in the world moves the open deadline: deadlines.replaces (new in ml2.x2); the old row stays, marked moved. retract stays for her own wrong words. Gap was: No operation moves an open deadline: retract.kind has «deadline» but retract is for correcting something SHE said, and the move is a change in the world."
+  },
+  {
+   "id": "s0_deadline-cancelled",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مصاحبه کنسل شد."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مصاحبهٔ کاری",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d1",
+      "how": "cancelled",
+      "span": "مصاحبه کنسل شد"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-deadline-cancelled): a cancellation closes the deadline as no longer pending, kept apart from «done»: deadline_done.how = cancelled (new in ml2.x2). Gap was: «over/done by her words» does not say whether a cancellation closes the deadline."
+  },
+  {
+   "id": "s0_deadline-done-two",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadline_done",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تموم شد بالاخره!"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ آنالیز",
+       "date": "2026-12-23"
+      },
+      {
+       "id": "d2",
+       "what": "تحویلِ تمرینِ جبر",
+       "date": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "deadline_done",
+      "span": "تموم شد بالاخره",
+      "options": [
+       "امتحانِ آنالیز",
+       "تحویلِ تمرینِ جبر"
+      ]
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-deadline-done-two): uncertain.field gains deadline_done (ml2.x2); closing is irreversible ⇒ one closed question, nothing closed. Gap was: Two open deadlines fit, but uncertain.field has no «deadline_done» value, although closing is irreversible (design §3.1)."
+  },
+  {
+   "id": "s0_plan-partly",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصفش رو انجام دادم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ ده تمرینِ فصلِ ۳",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "نصفش رو انجام دادم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-plan-partly): plan_done is a closing report; partial progress closes nothing; the reported partial work is an act in her timeline ⇒ past (plan_done text, ml2.x2). Gap was: plan_done.done is boolean; a half-done plan has no value (steps has «part», plans do not)."
+  },
+  {
+   "id": "s0_plan-not-yet",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "انگیزه‌نامه هنوز مونده."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "نوشتنِ انگیزه‌نامه",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "RULED at S0 (was ambiguous.json amb-plan-not-yet): «not yet» closes nothing and is no act ⇒ nothing booked (plan_done text, ml2.x2). Gap was: The contract does not say whether done=false closes a plan as failed or only reports it not done yet."
+  },
+  {
+   "id": "s0_plan-repeating",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "plan_done",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-28",
+     "jalali": "دوشنبه ۷ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این چند روز هر شب مرور کردم، حتی جمعه."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "هر شب ۳۰ دقیقه مرورِ لغت",
+       "when": "2026-12-23",
+       "repeat": {
+        "per": "day",
+        "n": 1
+       }
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "این چند روز هر شب مرور کردم، حتی جمعه",
+      "when": {
+       "span": "این چند روز",
+       "hour": "",
+       "iso": "unresolved"
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-plan-repeating): a repeating plan is closed only when she ends it; reported occurrences are past (plan_done text, ml2.x2). Gap was: For a plan with repeat {per,n}, plan_done does not say whether a report closes it or counts one occurrence."
+  },
+  {
+   "id": "s0_plan-counterfactual",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه انجامش داده بودم الان راحت بودم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "ارسالِ مدارک",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه انجامش داده بودم الان راحت بودم",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-plan-counterfactual): a counterfactual implies, never states ⇒ others: hypothetical; an irreversible close is never inferred (plan_done text, ml2.x2). Gap was: A counterfactual implies «not done»; same gap as steps-counterfactual."
+  },
+  {
+   "id": "s0_fcast-fraction",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالش رو ۰٫۷ می‌دونم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبولی در مرحلهٔ دوم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 70,
+      "p_span": "۰٫۷"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-fcast-fraction): a probability written as a fraction in (0,1) is the same number ×100 by the definition of percent — no convention; the verifier accepts p when p/100 is a reading (V50.pIn, ml2.x2). Gap was: p is an integer percent and x-verify needs grammar(p_span)=p; a probability written as a fraction (0.7) reads 0.7, never 70."
+  },
+  {
+   "id": "s0_fcast-same",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، همون ۶۰ می‌مونه."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبولی در مرحلهٔ دوم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "RULED at S0 (was ambiguous.json amb-fcast-same): restating the same confidence is not an update; nothing booked, no re-dating (fcast_update text, ml2.x2). Gap was: «A new confidence» does not say whether restating the same value is an update (it would re-date it)."
+  },
+  {
+   "id": "s0_guess-same-message",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "guess",
+    "guess_res",
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم جوابش ۱۲ باشه، و الان با جایگذاری دیدم درسته."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "فکر کنم جوابش ۱۲ باشه",
+      "problem_ref": "none"
+     }
+    ],
+    "check": [
+     {
+      "span": "با جایگذاری دیدم درسته",
+      "problem_ref": "none"
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-guess-same-message): guess + check: check covers a claim of the problem being worked, also a guess she checks in the same message; guess_res stays for an EARLIER guess (check text, ml2.x2). Gap was: A guess put forward and tested in the same message: guess_res is excluded by x-verify, and check is defined for her RESULT, not a guess."
+  },
+  {
+   "id": "s0_goal-today",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "goal_update",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز فقط می‌خوام لم ۲ رو ثابت کنم."
+    },
+    "open": {
+     "goal": {
+      "text": "اثباتِ قضیهٔ اصلیِ فصل ۳"
+     }
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "امروز فقط می‌خوام لم ۲ رو ثابت کنم",
+      "what_span": "لم ۲ رو ثابت کنم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-12-23"
+      }
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-goal-today): narrowing today's work is a plan for today, not a change of the session's goal (goal_update text, ml2.x2) — no irreversible effect, no question. Gap was: «the session’s main goal» vs an intention for today; no rule says when narrowing today’s work changes the goal."
+  },
+  {
+   "id": "s0_bestq-hint",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بهترین چیز اون راهنمایی بود که گفتی از قوتِ نقطه استفاده کنم."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "گفتی"
+    },
+    "best_q": {
+     "span": "اون راهنمایی بود که گفتی از قوتِ نقطه استفاده کنم"
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-bestq-hint): best_q = the coach move that helped her most, a question or a hint (best_q text, ml2.x2). Gap was: best_q is «the question that helped her most»; when what helped was a hint, the contract does not say."
+  },
+  {
+   "id": "s0_cause-unstated-concept",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "cause",
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چرا هیچ راهی به ذهنم نمی‌رسه؟"
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "چرا هیچ راهی به ذهنم نمی‌رسه؟"
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-cause-unstated-concept): cause only when her words state the kind; «sees no way» alone is stuck (cause text, ml2.x2). Gap was: knot = «has the concept, sees no way»; she says the second half only."
+  },
+  {
+   "id": "s0_learned-tentative",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ضربِ داخلی رو فهمیدم، ولی مطمئن نیستم."
+    }
+   },
+   "expect": {},
+   "note": "RULED at S0 (was ambiguous.json amb-learned-tentative): honesty: a hedged claim books no learned (it would close a prerequisite she does not claim) (learned text, ml2.x2). Gap was: «She says she learned» does not say whether a hedged claim counts."
+  },
+  {
+   "id": "s0_prereq-wish",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "prereq",
+    "others"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کاش برهانِ خلف رو یاد گرفته بودم."
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "برهانِ خلف",
+      "step_id": "",
+      "span": "کاش برهانِ خلف رو یاد گرفته بودم",
+      "parent": ""
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-prereq-wish): a wish that she had learned it states that she lacks it ⇒ prereq (prereq text, ml2.x2); it is not a hypothetical about the world. Gap was: A wish implies lacking the concept; prereq is «her words SHOW she lacks», hypothetical is excluded elsewhere but not here."
+  },
+  {
+   "id": "s0_rhythm-every-day",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر روز تمرین می‌کنم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هر روز",
+     "per": "day",
+     "n": 0
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-rhythm-every-day): n = 0 = the period stated without a count of sessions (rhythm text, ml2.x2); n is checked only when ≠ 0 — no conventional «1». Gap was: grammar(span) must give n, and «هر روز» has no numeral, so n=1 cannot be verified."
+  },
+  {
+   "id": "s0_rhythm-items",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روزی دو مسئله حل می‌کنم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "روزی دو مسئله",
+     "per": "day",
+     "n": 0
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-rhythm-items): n counts practice sessions; a number of items is not a count of sessions ⇒ per day, n 0 (rhythm text, ml2.x2). Gap was: n counts what — sessions or items? The contract’s example «هفته‌ای سه بار» counts sessions."
+  },
+  {
+   "id": "s0_rhythm-duration",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روزی یک ساعت وقت می‌ذارم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "روزی یک ساعت",
+     "per": "day",
+     "n": 0
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-rhythm-duration): a duration per day is not a count of sessions ⇒ per day, n 0 (rhythm text, ml2.x2). Gap was: A duration per day has no count of practices."
+  },
+  {
+   "id": "s0_rhythm-vs-plan",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "rhythm",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از این به بعد هفته‌ای سه بار تمرین می‌کنم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای سه بار",
+     "per": "week",
+     "n": 3
+    }
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-rhythm-vs-plan): one record per meaning: when the repeated thing is her practice itself, rhythm alone — not also plans.repeat (rhythm text, ml2.x2). Gap was: plans.repeat and rhythm express the same thing; no precedence rule."
+  },
+  {
+   "id": "s0_problem-ref-uncertain-results",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "problem_ref",
+    "results",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این یکی رو حل کردم، جوابش ۱۲ شد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "استقرا",
+       "focused": false
+      },
+      {
+       "id": "p17",
+       "title": "زیرمجموعه‌ها",
+       "focused": false
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "problem_ref",
+      "span": "این یکی رو حل کردم",
+      "options": [
+       "استقرا",
+       "زیرمجموعه‌ها"
+      ]
+     }
+    ],
+    "results": [
+     {
+      "span": "جوابش ۱۲ شد",
+      "kind": "final",
+      "value": "12",
+      "step": ""
+     }
+    ]
+   },
+   "note": "RULED at S0 (was ambiguous.json amb-problem-ref-uncertain-results): the dependent result is reported without a problem of its own and is HELD by the page until her answer to the one «which problem» question (problem_ref text, ml2.x2; EV49 held items). Gap was: When problem_ref is uncertain, the contract does not say what problem_ref the dependent results/steps items carry or whether they are held back."
+  }
+ ]
+}

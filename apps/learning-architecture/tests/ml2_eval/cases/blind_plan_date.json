@@ -2813,6 +2813,58 @@
      }
     ]
    }
+  },
+  {
+   "id": "plan_date-dl_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): an older story told as background ⇒ others: narration, not past (past text, ml2.x2) — bank side kept. Gap was: past vs others(narration) for an older story of hers with a time — bank side: narration, past empty"
+  },
+  {
+   "id": "plan_date-dl_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract); ruled at ml2 S0 (contract ml2.x2)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی مسئله نوشته «قطار ساعت ۸ صبح از تهران حرکت می‌کند»."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "«قطار ساعت ۸ صبح از تهران حرکت می‌کند»",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "note": "RULED at S0 (moved back from ambiguous.json): no worked problem in context ⇒ others: problem_text — bank side kept; never a deadline. Gap was: problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only"
   }
  ]
 }
