@@ -1,0 +1,2166 @@
+{
+ "family": "calc_stale",
+ "about": "Her own arithmetic and the derivation edges it creates: CORPUS_R31_F2 (independent round-31 arithmetic oracle; exact values per clause) and staleness after a correction: VARIANTS_R25 P4.stale_numbers, VARIANTS_R26 Q2.correction_reach. `calc_wrong` marks lines where HER arithmetic is wrong (the record keeps her numbers). `stale` = the set the event store must mark, computed by the runner as reachability over the stored edges — no digit matching.",
+ "cases": [
+  {
+   "id": "calc_stale-f2_c215_01",
+   "src": "variants/CORPUS_R31_F2.json F2R31-C215-01",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۴۲ تا جیب لازمه، ۴۲ تا بریدم، هیچی نمی‌مونه. ۱۳ تا قرقره رو بین ۶ تا چرخ‌کار پخش کردم هر کدوم ۲ تا، یکی می‌مونه."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۴۲ تا جیب لازمه",
+       "name": "جیبِ لازم",
+       "value": "42",
+       "value_span": "۴۲",
+       "unit": ""
+      },
+      {
+       "id": "n2",
+       "span": "۴۲ تا بریدم",
+       "name": "بریده",
+       "value": "42",
+       "value_span": "۴۲",
+       "unit": ""
+      },
+      {
+       "id": "n3",
+       "span": "۱۳ تا قرقره",
+       "name": "قرقره",
+       "value": "13",
+       "value_span": "۱۳",
+       "unit": ""
+      },
+      {
+       "id": "n4",
+       "span": "۶ تا چرخ‌کار",
+       "name": "چرخ‌کار",
+       "value": "6",
+       "value_span": "۶",
+       "unit": ""
+      },
+      {
+       "id": "n5",
+       "span": "هر کدوم ۲ تا",
+       "name": "سهم",
+       "value": "2",
+       "value_span": "۲",
+       "unit": ""
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "هیچی نمی‌مونه",
+      "expr": "$1-$2",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "0",
+      "result_span": ""
+     },
+     {
+      "id": "c2",
+      "span": "یکی می‌مونه",
+      "expr": "$1-$2*$3",
+      "inputs": [
+       "n3",
+       "n4",
+       "n5"
+      ],
+      "result": "1",
+      "result_span": "یکی"
+     }
+    ]
+   },
+   "note": "«هیچی» = 0 is outside the numeral grammar ⇒ result_span \"\" (the value is still checked by the expression)."
+  },
+  {
+   "id": "calc_stale-f2_c215_03",
+   "src": "variants/CORPUS_R31_F2.json F2R31-C215-03",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۳ تا قرقره رو بین ۶ تا چرخ‌کار پخش کردم، دو تا می‌مونه."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۱۳ تا قرقره",
+       "name": "قرقره",
+       "value": "13",
+       "value_span": "۱۳",
+       "unit": ""
+      },
+      {
+       "id": "n2",
+       "span": "۶ تا چرخ‌کار",
+       "name": "چرخ‌کار",
+       "value": "6",
+       "value_span": "۶",
+       "unit": ""
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "دو تا می‌مونه",
+      "expr": "$1-$2*2",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "2",
+      "result_span": "دو تا"
+     }
+    ]
+   },
+   "note": "Wrong: 13 − 6 × 2 = 1. The expression is the remainder reading the model states (share 2 implied); the verifier's mismatch is a closed question, never a silent ✗.",
+   "calc_wrong": [
+    "c1"
+   ]
+  },
+  {
+   "id": "calc_stale-f2_c215_L1",
+   "src": "variants/CORPUS_R31_F2.json F2R31-C215-L1",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از ۱۳ تا ۶ تا دادم، ۷ تا می‌مونه."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "از ۱۳ تا",
+       "name": "کل",
+       "value": "13",
+       "value_span": "۱۳",
+       "unit": ""
+      },
+      {
+       "id": "n2",
+       "span": "۶ تا دادم",
+       "name": "داده‌شده",
+       "value": "6",
+       "value_span": "۶",
+       "unit": ""
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۷ تا می‌مونه",
+      "expr": "$1-$2",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "7",
+      "result_span": "۷ تا"
+     }
+    ]
+   }
+  },
+  {
+   "id": "calc_stale-f2_001",
+   "src": "variants/CORPUS_R31_F2.json F2R31-001",
+   "focus": [
+    "calc",
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اول همه شیرینیا رو میشمارم. ۳ تا ۸ تا میشه ۲۴. بعد ۵ تا رو کم میکنم میشه ۱۹. بعد ۱۹ رو تقسیم بر ۳ میکنم... ولی ۱۹ تقسیم بر ۳ نمیشه! ۳ تا ۶ تا میشه ۱۸ نه ۱۹. گیر کردم"
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۳ تا ۸ تا میشه ۲۴",
+      "expr": "3*8",
+      "inputs": [],
+      "result": "24",
+      "result_span": "۲۴"
+     },
+     {
+      "id": "c2",
+      "span": "بعد ۵ تا رو کم میکنم میشه ۱۹",
+      "expr": "$1-5",
+      "inputs": [
+       "c1"
+      ],
+      "result": "19",
+      "result_span": "۱۹"
+     },
+     {
+      "id": "c3",
+      "span": "۳ تا ۶ تا میشه ۱۸",
+      "expr": "3*6",
+      "inputs": [],
+      "result": "18",
+      "result_span": "۱۸"
+     }
+    ],
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم"
+    },
+    "results": [
+     {
+      "span": "۱۹ تقسیم بر ۳ نمیشه",
+      "kind": "partial",
+      "value": "",
+      "step": ""
+     }
+    ]
+   },
+   "note": "«۳ تا ۸ تا» is multiplication by the model's reading (the oracle could not parse it); the page only evaluates the stated expr."
+  },
+  {
+   "id": "calc_stale-f2_004",
+   "src": "variants/CORPUS_R31_F2.json F2R31-004",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه ۲۴ تا شیرینی بین ۵ نفر باشه، ۲۴ ÷ ۵ = ۴ و ۴ تا می‌مونه. اگه ۱۹ تا بین ۳ نفر باشه، ۱۹ ÷ ۳ = ۶ و ۲ تا می‌مونه."
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۲۴ ÷ ۵ = ۴",
+      "expr": "(24-24%5)/5",
+      "inputs": [],
+      "result": "4",
+      "result_span": "۴"
+     },
+     {
+      "id": "c2",
+      "span": "۴ تا می‌مونه",
+      "expr": "24-5*4",
+      "inputs": [],
+      "result": "4",
+      "result_span": "۴ تا"
+     },
+     {
+      "id": "c3",
+      "span": "۱۹ ÷ ۳ = ۶",
+      "expr": "(19-19%3)/3",
+      "inputs": [],
+      "result": "6",
+      "result_span": "۶"
+     },
+     {
+      "id": "c4",
+      "span": "۲ تا می‌مونه",
+      "expr": "19-3*6",
+      "inputs": [],
+      "result": "2",
+      "result_span": "۲ تا"
+     }
+    ],
+    "others": [
+     {
+      "span": "اگه ۲۴ تا شیرینی بین ۵ نفر باشه",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "Quotient with remainder (C141) needs the remainder operator «%» — added to the expr alphabet for exactly this shape. 19 = 3 × 6 + 1 ⇒ her «۲ تا می‌مونه» is wrong.",
+   "calc_wrong": [
+    "c4"
+   ]
+  },
+  {
+   "id": "calc_stale-f2_018",
+   "src": "variants/CORPUS_R31_F2.json F2R31-018",
+   "focus": [
+    "calc",
+    "results",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-18",
+     "jalali": "یکشنبه ۲۶ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخ، ۴۵ − ۳۰ = ۱۵. پس فقط ۱۵ دقیقه بحث می‌مونه؛ همین کافیه، این یکی حل شد. حالا برگردیم به همون تصمیمِ موندن یا رفتن: الان کجاش بودیم؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_meet",
+       "title": "جلسهٔ ۴۵ دقیقه‌ای"
+      },
+      {
+       "id": "p_job",
+       "title": "موندن یا رفتن"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_meet",
+       "name": "طولِ جلسه",
+       "value": "45",
+       "problem_id": "p_meet"
+      },
+      {
+       "id": "dt_talk",
+       "name": "ارائه‌ها",
+       "value": "30",
+       "problem_id": "p_meet"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۴۵ − ۳۰ = ۱۵",
+      "expr": "$1-$2",
+      "inputs": [
+       "dt_meet",
+       "dt_talk"
+      ],
+      "result": "15",
+      "result_span": "۱۵"
+     }
+    ],
+    "results": [
+     {
+      "span": "پس فقط ۱۵ دقیقه بحث می‌مونه؛ همین کافیه، این یکی حل شد",
+      "kind": "final",
+      "value": "15",
+      "step": "",
+      "problem_ref": "p_meet"
+     }
+    ],
+    "problem_ref": "p_meet"
+   },
+   "note": "Inputs reference the open data ids, so the 15 is derived from them (edges) — a later change of 45 reaches it."
+  },
+  {
+   "id": "calc_stale-f2_023",
+   "src": "variants/CORPUS_R31_F2.json F2R31-023",
+   "focus": [
+    "calc",
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "p^2 − 1 یعنی یه عدد ضربدر خودش منهای یک. مثلاً ۲۵ − ۱ = ۲۴ و ۴۹ − ۱ = ۴۸. ولی نمی‌دونم چطوری اینو یه جور دیگه بنویسم که بخش‌پذیریش معلوم بشه. هیچی به ذهنم نمی‌رسه."
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۲۵ − ۱ = ۲۴",
+      "expr": "25-1",
+      "inputs": [],
+      "result": "24",
+      "result_span": "۲۴"
+     },
+     {
+      "id": "c2",
+      "span": "۴۹ − ۱ = ۴۸",
+      "expr": "49-1",
+      "inputs": [],
+      "result": "48",
+      "result_span": "۴۸"
+     }
+    ],
+    "stuck": {
+     "value": true,
+     "span": "هیچی به ذهنم نمی‌رسه"
+    },
+    "results": [
+     {
+      "span": "مثلاً ۲۵ − ۱ = ۲۴ و ۴۹ − ۱ = ۴۸",
+      "kind": "special_case",
+      "value": "",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "calc_stale-f2_029",
+   "src": "variants/CORPUS_R31_F2.json F2R31-029",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چون p بر ۳ بخش‌پذیر نیست، پس p − 1 یا p + 1 بر ۳ بخش‌پذیره. یکی دیگه: ۱۱² − ۱ = ۱۲۰ و ۱۲۰ ÷ ۸ = ۱۵، هیچی نمی‌مونه. ۸۰ ÷ ۸ = ۱۰ و ۲ تا می‌مونه."
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱۱² − ۱ = ۱۲۰",
+      "expr": "11^2-1",
+      "inputs": [],
+      "result": "120",
+      "result_span": "۱۲۰"
+     },
+     {
+      "id": "c2",
+      "span": "۱۲۰ ÷ ۸ = ۱۵",
+      "expr": "$1/8",
+      "inputs": [
+       "c1"
+      ],
+      "result": "15",
+      "result_span": "۱۵"
+     },
+     {
+      "id": "c3",
+      "span": "۸۰ ÷ ۸ = ۱۰ و ۲ تا می‌مونه",
+      "expr": "80-8*10",
+      "inputs": [],
+      "result": "2",
+      "result_span": "۲ تا"
+     }
+    ],
+    "results": [
+     {
+      "span": "چون p بر ۳ بخش‌پذیر نیست، پس p − 1 یا p + 1 بر ۳ بخش‌پذیره",
+      "kind": "partial",
+      "value": "",
+      "step": ""
+     }
+    ]
+   },
+   "note": "«۱۱²» — the superscript digit is her notation; the model writes 11^2 in expr. 80 = 8 × 10 exactly ⇒ remainder 0, she wrote 2 ⇒ calc_wrong.",
+   "calc_wrong": [
+    "c3"
+   ]
+  },
+  {
+   "id": "calc_stale-f2_034",
+   "src": "variants/CORPUS_R31_F2.json F2R31-034",
+   "focus": [
+    "calc",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخ، جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵."
+    },
+    "open": {
+     "calcs": [
+      {
+       "id": "cl_prev",
+       "expr": "875-1062.5",
+       "inputs": [],
+       "result": "187.5"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+      "expr": "1062.5-875",
+      "inputs": [],
+      "result": "187.5",
+      "result_span": "۱۸۷٫۵"
+     }
+    ],
+    "retract": [
+     {
+      "span": "جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+      "mode": "fix",
+      "target": {
+       "kind": "calc",
+       "id": "cl_prev",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+      "fix_value": "187.5",
+      "rests": []
+     }
+    ]
+   },
+   "note": "She fixes the order of her earlier line (the earlier record is reconstructed from «جابه‌جا»)."
+  },
+  {
+   "id": "calc_stale-f2_038",
+   "src": "variants/CORPUS_R31_F2.json F2R31-038",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱٫۵ × ۱٫۵ میشه ۲٫۲۵ و ۲ × ۲ میشه ۴. پس رادیکالِ ۳٫۲۵ بینِ ۱٫۵ و ۲ ـه… ولی دقیقش رو نمی‌دونم چطوری پیدا کنم."
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱٫۵ × ۱٫۵ میشه ۲٫۲۵",
+      "expr": "1.5*1.5",
+      "inputs": [],
+      "result": "2.25",
+      "result_span": "۲٫۲۵"
+     },
+     {
+      "id": "c2",
+      "span": "۲ × ۲ میشه ۴",
+      "expr": "2*2",
+      "inputs": [],
+      "result": "4",
+      "result_span": "۴"
+     }
+    ],
+    "results": [
+     {
+      "span": "پس رادیکالِ ۳٫۲۵ بینِ ۱٫۵ و ۲ ـه",
+      "kind": "partial",
+      "value": "",
+      "step": ""
+     }
+    ],
+    "stuck": {
+     "value": true,
+     "span": "دقیقش رو نمی‌دونم چطوری پیدا کنم"
+    }
+   }
+  },
+  {
+   "id": "calc_stale-f2_041",
+   "src": "variants/CORPUS_R31_F2.json F2R31-041",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای خرید یادداشت کردم: ۷٫۲ متر مربع = ۷۲۰۰۰ سانتی‌متر مربع. پارچه عرضش ۱٫۵ متره، پس ۸ / ۱٫۵ = ۵٫۳۳ متر طول می‌خوام. پارچه‌فروش به ذرع می‌فروشه: ۵ ذرع = ۵٫۲ متر."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "پارچه عرضش ۱٫۵ متره",
+       "name": "عرضِ پارچه",
+       "value": "1.5",
+       "value_span": "۱٫۵ متر",
+       "unit": "متر"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۷٫۲ متر مربع = ۷۲۰۰۰ سانتی‌متر مربع",
+      "expr": "7.2*10000",
+      "inputs": [],
+      "result": "72000",
+      "result_span": "۷۲۰۰۰"
+     },
+     {
+      "id": "c2",
+      "span": "پس ۸ / ۱٫۵ = ۵٫۳۳ متر طول می‌خوام",
+      "expr": "8/$1",
+      "inputs": [
+       "n1"
+      ],
+      "result": "5.33",
+      "result_span": "۵٫۳۳ متر",
+      "approx": true
+     }
+    ],
+    "others": [
+     {
+      "span": "پارچه‌فروش به ذرع می‌فروشه: ۵ ذرع = ۵٫۲ متر",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "A unit conversion is a calc whose factor is a literal; «۵ ذرع = ۵٫۲ متر» is the seller's rule (not checked as her arithmetic)."
+  },
+  {
+   "id": "calc_stale-f2_055",
+   "src": "variants/CORPUS_R31_F2.json F2R31-055",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اِ! ۱۲ و ۲۴ میشه ۳۶. پس مونده ۴۸ − ۳۶ = ۱۲."
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_book",
+       "name": "صفحه‌های کتاب",
+       "value": "48"
+      },
+      {
+       "id": "dt_d1",
+       "name": "روزِ اول",
+       "value": "12"
+      },
+      {
+       "id": "dt_d2",
+       "name": "روزِ دوم",
+       "value": "24"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱۲ و ۲۴ میشه ۳۶",
+      "expr": "$1+$2",
+      "inputs": [
+       "dt_d1",
+       "dt_d2"
+      ],
+      "result": "36",
+      "result_span": "۳۶"
+     },
+     {
+      "id": "c2",
+      "span": "پس مونده ۴۸ − ۳۶ = ۱۲",
+      "expr": "$1-$2",
+      "inputs": [
+       "dt_book",
+       "c1"
+      ],
+      "result": "12",
+      "result_span": "۱۲"
+     }
+    ]
+   },
+   "note": "«۱۲ و ۲۴ میشه ۳۶» is a sum (her «و» here is +); the model states the operation, the page does not guess it."
+  },
+  {
+   "id": "calc_stale-f2_058",
+   "src": "variants/CORPUS_R31_F2.json F2R31-058",
+   "focus": [
+    "calc",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه سؤالِ دیگه خودم ساختم: کتابِ ۴۸ صفحه، ۳۰ صفحه خوندم. مونده ۴۸ − ۳۰ = ۱۸. روزی ۵ تا: ۵ و ۵ و ۵ میشه ۱۵، ۳ تا می‌مونه، پس ۴ روز."
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "کتابِ ۴۸ صفحه، ۳۰ صفحه خوندم",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "کتابِ ۴۸ صفحه",
+       "name": "صفحه‌ها",
+       "value": "48",
+       "value_span": "۴۸ صفحه",
+       "unit": ""
+      },
+      {
+       "id": "n2",
+       "span": "۳۰ صفحه خوندم",
+       "name": "خوانده",
+       "value": "30",
+       "value_span": "۳۰ صفحه",
+       "unit": ""
+      },
+      {
+       "id": "n3",
+       "span": "روزی ۵ تا",
+       "name": "روزانه",
+       "value": "5",
+       "value_span": "۵",
+       "unit": ""
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "مونده ۴۸ − ۳۰ = ۱۸",
+      "expr": "$1-$2",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "18",
+      "result_span": "۱۸"
+     },
+     {
+      "id": "c2",
+      "span": "۵ و ۵ و ۵ میشه ۱۵",
+      "expr": "$1*3",
+      "inputs": [
+       "n3"
+      ],
+      "result": "15",
+      "result_span": "۱۵"
+     },
+     {
+      "id": "c3",
+      "span": "۳ تا می‌مونه",
+      "expr": "$1-$2",
+      "inputs": [
+       "c1",
+       "c2"
+      ],
+      "result": "3",
+      "result_span": "۳ تا"
+     },
+     {
+      "id": "c4",
+      "span": "پس ۴ روز",
+      "expr": "($1-$2)/$3+1",
+      "inputs": [
+       "c1",
+       "c3",
+       "n3"
+      ],
+      "result": "4",
+      "result_span": "۴ روز"
+     }
+    ],
+    "results": [
+     {
+      "span": "پس ۴ روز",
+      "kind": "final",
+      "value": "4",
+      "step": "",
+      "problem_ref": "new:1"
+     }
+    ]
+   },
+   "note": "c4 is the ceiling of 18/5, written with her own remainder as (18 − 3)/5 + 1 — no ceiling operator is needed."
+  },
+  {
+   "id": "calc_stale-f2_061",
+   "src": "variants/CORPUS_R31_F2.json F2R31-061",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حسابِ ودیعه هم: ۲۰۰ میلیون تقسیم بر ۴۸ ماه = ۴٫۱۷ میلیون در ماه. سودِ بانکِ ودیعه هم ۲۰ درصدِ ۳۰۰ میلیون = ۶۰ میلیون در سال. اجارهٔ یک سال هم ۱۸ میلیون × ۱۲ = ۲۱۶ هزار."
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۲۰۰ میلیون تقسیم بر ۴۸ ماه = ۴٫۱۷ میلیون در ماه",
+      "expr": "200000000/48",
+      "inputs": [],
+      "result": "4170000",
+      "result_span": "۴٫۱۷ میلیون",
+      "approx": true
+     },
+     {
+      "id": "c2",
+      "span": "۲۰ درصدِ ۳۰۰ میلیون = ۶۰ میلیون در سال",
+      "expr": "300000000*20/100",
+      "inputs": [],
+      "result": "60000000",
+      "result_span": "۶۰ میلیون"
+     },
+     {
+      "id": "c3",
+      "span": "۱۸ میلیون × ۱۲ = ۲۱۶ هزار",
+      "expr": "18000000*12",
+      "inputs": [],
+      "result": "216000",
+      "result_span": "۲۱۶ هزار"
+     }
+    ]
+   },
+   "note": "c3: her scale word is wrong (216 million, written «هزار»). The model reports HER result value; the verifier's mismatch leads to one question — this is the A31 «۲۱۶ هزار» shape later corrected by her (r31_dates move01).",
+   "calc_wrong": [
+    "c3"
+   ]
+  },
+  {
+   "id": "calc_stale-f2_069",
+   "src": "variants/CORPUS_R31_F2.json F2R31-069",
+   "focus": [
+    "calc",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "لولهٔ سومم ۳٫۹ متریه: ۳٫۹۷ − ۳٫۹ = ۰٫۷ متر = ۷ سانت جا داره. بارگیری هم ۱۴۰۵/۹/۱۲ ـه و نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "لولهٔ سومم ۳٫۹ متریه",
+       "name": "طولِ لولهٔ سوم",
+       "value": "3.9",
+       "value_span": "۳٫۹",
+       "unit": "متر"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر",
+      "expr": "3.97-$1",
+      "inputs": [
+       "n1"
+      ],
+      "result": "0.7",
+      "result_span": "۰٫۷ متر"
+     },
+     {
+      "id": "c2",
+      "span": "۰٫۷ متر = ۷ سانت",
+      "expr": "$1*100",
+      "inputs": [
+       "c1"
+      ],
+      "result": "7",
+      "result_span": "۷ سانت"
+     }
+    ],
+    "deadlines": [
+     {
+      "span": "بارگیری هم ۱۴۰۵/۹/۱۲ ـه",
+      "what_span": "بارگیری",
+      "when": {
+       "span": "۱۴۰۵/۹/۱۲",
+       "iso": "2026-12-03",
+       "hour": ""
+      }
+     }
+    ],
+    "past": [
+     {
+      "span": "نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "c1 wrong (0.07). c2 is consistent with c1 (0.7 m = 70 cm ≠ 7) — also wrong; both keep her numbers.",
+   "calc_wrong": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "calc_stale-f2_070",
+   "src": "variants/CORPUS_R31_F2.json F2R31-070",
+   "focus": [
+    "calc",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر = ۷ سانت."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "لولهٔ سومم ۳٫۹ متریه: ۳٫۹۷ − ۳٫۹ = ۰٫۷ متر = ۷ سانت جا داره."
+     }
+    ],
+    "open": {
+     "calcs": [
+      {
+       "id": "cl_gap",
+       "expr": "3.97-3.9",
+       "inputs": [],
+       "result": "0.7"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر",
+      "expr": "3.97-3.9",
+      "inputs": [],
+      "result": "0.07",
+      "result_span": "۰٫۰۷ متر"
+     },
+     {
+      "id": "c2",
+      "span": "۰٫۰۷ متر = ۷ سانت",
+      "expr": "$1*100",
+      "inputs": [
+       "c1"
+      ],
+      "result": "7",
+      "result_span": "۷ سانت"
+     }
+    ],
+    "retract": [
+     {
+      "span": "ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر",
+      "mode": "fix",
+      "target": {
+       "kind": "calc",
+       "id": "cl_gap",
+       "msg_id": "p1",
+       "old_span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر"
+      },
+      "fix_span": "۰٫۰۷ متر",
+      "fix_value": "0.07",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "calc_stale-f2_071",
+   "src": "variants/CORPUS_R31_F2.json F2R31-071",
+   "focus": [
+    "calc",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه بار رو سه قسمت کنم: ۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه، ۸ ÷ ۳ = ۳ تا میله برای هر تکه. نسبتِ طول به عرضِ بار هم ۱۳/۱۲ = ۱ میشه."
+    }
+   },
+   "expect": {
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه",
+      "expr": "4/3",
+      "inputs": [],
+      "result": "1.33",
+      "result_span": "۱٫۳۳ متر",
+      "approx": true
+     },
+     {
+      "id": "c2",
+      "span": "۸ ÷ ۳ = ۳ تا میله",
+      "expr": "8/3",
+      "inputs": [],
+      "result": "3",
+      "result_span": "۳ تا",
+      "approx": true
+     },
+     {
+      "id": "c3",
+      "span": "۱۳/۱۲ = ۱",
+      "expr": "13/12",
+      "inputs": [],
+      "result": "1",
+      "result_span": "۱",
+      "approx": true
+     }
+    ],
+    "others": [
+     {
+      "span": "اگه بار رو سه قسمت کنم",
+      "kind": "hypothetical"
+     }
+    ],
+    "uncertain": [
+     {
+      "field": "calc",
+      "span": "۸ ÷ ۳ = ۳ تا میله",
+      "options": [
+       "گرد کردی (۲٫۶۷ ⇒ ۳)؟"
+      ]
+     }
+    ]
+   },
+   "note": "c1 is a rounding at her own last digit (1.33). c2 (8/3 ⇒ 3) and c3 (13/12 ⇒ 1) are not within one step of her last digit ⇒ the record keeps her numbers and the round question («گرد کردی؟», A.ARB kind round) is asked once — F2R31-072 is her answer.",
+   "calc_wrong": [
+    "c2",
+    "c3"
+   ]
+  },
+  {
+   "id": "calc_stale-st_138",
+   "src": "variants/VARIANTS_R25.json #138 P4.stale_numbers pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ضلعِ مربع ۱۲ نیست، ۱۳ متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_side",
+       "name": "ضلعِ مربع",
+       "value": "12",
+       "unit": "متر"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_area",
+       "expr": "$1^2",
+       "inputs": [
+        "dt_side"
+       ],
+       "result": "144"
+      },
+      {
+       "id": "cl_per",
+       "expr": "4*$1",
+       "inputs": [
+        "dt_side"
+       ],
+       "result": "48"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "ضلعِ مربع ۱۲ نیست، ۱۳ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_side",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۳ متره",
+      "fix_value": "13",
+      "rests": []
+     }
+    ]
+   },
+   "note": "Bank: the change came by ✏️ «۱۲ ⇐ ۱۳»; here as her sentence (same graph).",
+   "stale": [
+    "cl_area",
+    "cl_per"
+   ]
+  },
+  {
+   "id": "calc_stale-st_139",
+   "src": "variants/VARIANTS_R25.json #139 P4 pos (the percent is data, never stale)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیگ ۳۰ لیتر نیست، ۴۰ لیتره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_pot",
+       "name": "دیگ",
+       "value": "30",
+       "unit": "لیتر"
+      },
+      {
+       "id": "dt_pct",
+       "name": "رب",
+       "value": "8",
+       "unit": "٪"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_paste",
+       "expr": "$1*$2/100",
+       "inputs": [
+        "dt_pot",
+        "dt_pct"
+       ],
+       "result": "2.4"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "دیگ ۳۰ لیتر نیست، ۴۰ لیتره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_pot",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۴۰ لیتره",
+      "fix_value": "40",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_paste"
+   ]
+  },
+  {
+   "id": "calc_stale-st_140",
+   "src": "variants/VARIANTS_R25.json #140 P4 pos (goal and measured values not stale)",
+   "focus": [
+    "retract",
+    "goal_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۸ ماه وقت ندارم، ۱۵ ماهه"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_goal",
+       "name": "هدفِ پس‌انداز",
+       "value": "90000000"
+      },
+      {
+       "id": "dt_months",
+       "name": "مدت",
+       "value": "18",
+       "unit": "ماه"
+      },
+      {
+       "id": "dt_bal",
+       "name": "موجودیِ فعلی",
+       "value": "23000000"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_rate",
+       "expr": "$1/$2",
+       "inputs": [
+        "dt_goal",
+        "dt_months"
+       ],
+       "result": "5000000"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۱۸ ماه وقت ندارم، ۱۵ ماهه",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_months",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۵ ماهه",
+      "fix_value": "15",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_rate"
+   ]
+  },
+  {
+   "id": "calc_stale-st_141",
+   "src": "variants/VARIANTS_R25.json #141 P4 pos (unrelated result stays)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تحویل ساعت ۹ نیست، ۱۱ است"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_start",
+       "name": "شروع",
+       "value": "7"
+      },
+      {
+       "id": "dt_due",
+       "name": "تحویل",
+       "value": "9"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_time",
+       "expr": "$2-$1",
+       "inputs": [
+        "dt_start",
+        "dt_due"
+       ],
+       "result": "2"
+      },
+      {
+       "id": "cl_angle",
+       "expr": "3*180",
+       "inputs": [],
+       "result": "540"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "تحویل ساعت ۹ نیست، ۱۱ است",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_due",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۱ است",
+      "fix_value": "11",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_time"
+   ]
+  },
+  {
+   "id": "calc_stale-st_142",
+   "src": "variants/VARIANTS_R25.json #142 P4 pos (formal register)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جایزه ۱۲ میلیون نبود، ۱۶ میلیون است"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_prize",
+       "name": "جایزه",
+       "value": "12000000"
+      },
+      {
+       "id": "dt_people",
+       "name": "نفرها",
+       "value": "4"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_share",
+       "expr": "$1/$2",
+       "inputs": [
+        "dt_prize",
+        "dt_people"
+       ],
+       "result": "3000000"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "جایزه ۱۲ میلیون نبود، ۱۶ میلیون است",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_prize",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۶ میلیون است",
+      "fix_value": "16000000",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_share"
+   ]
+  },
+  {
+   "id": "calc_stale-st_145",
+   "src": "variants/VARIANTS_R25.json #145 P4 pos (a chain over three turns)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سالن ۶۰ متر نیست، ۸۰ متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_hall",
+       "name": "سالن",
+       "value": "60"
+      },
+      {
+       "id": "dt_wpm",
+       "name": "وات بر متر",
+       "value": "120"
+      },
+      {
+       "id": "dt_heater",
+       "name": "توانِ هر بخاری",
+       "value": "2000"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_w",
+       "expr": "$1*$2",
+       "inputs": [
+        "dt_hall",
+        "dt_wpm"
+       ],
+       "result": "7200"
+      },
+      {
+       "id": "cl_n",
+       "expr": "$1/$2",
+       "inputs": [
+        "cl_w",
+        "dt_heater"
+       ],
+       "result": "3.6"
+      }
+     ],
+     "results": [
+      {
+       "id": "rs_4",
+       "text": "پس ۴ تا بخاری",
+       "inputs": [
+        "cl_n"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "سالن ۶۰ متر نیست، ۸۰ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_hall",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۸۰ متره",
+      "fix_value": "80",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_n",
+    "cl_w",
+    "rs_4"
+   ]
+  },
+  {
+   "id": "calc_stale-st_147",
+   "src": "variants/VARIANTS_R25.json #147 P4 pos (a same-looking number elsewhere)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۲٫۴ نبود، ۲٫۶ متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_wall",
+       "name": "دیوار (عرض)",
+       "value": "2.4"
+      },
+      {
+       "id": "dt_h",
+       "name": "دیوار (ارتفاع)",
+       "value": "3"
+      },
+      {
+       "id": "dt_sock",
+       "name": "فاصلهٔ پریز از کف",
+       "value": "30"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_wa",
+       "expr": "$1*$2",
+       "inputs": [
+        "dt_wall",
+        "dt_h"
+       ],
+       "result": "7.2"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۲٫۴ نبود، ۲٫۶ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_wall",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۲٫۶ متره",
+      "fix_value": "2.6",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_wa"
+   ]
+  },
+  {
+   "id": "calc_stale-st_148",
+   "src": "variants/VARIANTS_R25.json #148 P4 pos (two dependants)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضش ۵ نیست، ۶ متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_yl",
+       "name": "طولِ حیاط",
+       "value": "8"
+      },
+      {
+       "id": "dt_yw",
+       "name": "عرضِ حیاط",
+       "value": "5"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_yp",
+       "expr": "2*($1+$2)",
+       "inputs": [
+        "dt_yl",
+        "dt_yw"
+       ],
+       "result": "26"
+      },
+      {
+       "id": "cl_ya",
+       "expr": "$1*$2",
+       "inputs": [
+        "dt_yl",
+        "dt_yw"
+       ],
+       "result": "40"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرضش ۵ نیست، ۶ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_yw",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۶ متره",
+      "fix_value": "6",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_ya",
+    "cl_yp"
+   ]
+  },
+  {
+   "id": "calc_stale-st_151",
+   "src": "variants/VARIANTS_R25.json #151 P4 neg (equal digits are not an edge)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیگ ۴۰ لیتره نه ۳۰"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_pot",
+       "name": "دیگ",
+       "value": "30"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_bowls",
+       "expr": "5*6",
+       "inputs": [],
+       "result": "30"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "دیگ ۴۰ لیتره نه ۳۰",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_pot",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۴۰ لیتره",
+      "fix_value": "40",
+      "rests": []
+     }
+    ]
+   },
+   "stale": []
+  },
+  {
+   "id": "calc_stale-st_155",
+   "src": "variants/VARIANTS_R25.json #155 P4 neg (a measured value)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "طولِ نقشه ۳٫۲ نیست، ۳٫۵ است"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_map",
+       "name": "طولِ نقشه",
+       "value": "3.2"
+      },
+      {
+       "id": "dt_meas",
+       "name": "اندازه‌گیری‌شده",
+       "value": "3.4"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "طولِ نقشه ۳٫۲ نیست، ۳٫۵ است",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_map",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۳٫۵ است",
+      "fix_value": "3.5",
+      "rests": []
+     }
+    ]
+   },
+   "stale": []
+  },
+  {
+   "id": "calc_stale-st_157",
+   "src": "variants/VARIANTS_R25.json #157 P4 neg (indices and years untouched)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۳ نفر نیستیم، ۴ نفریم"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_ppl",
+       "name": "نفرها",
+       "value": "3"
+      },
+      {
+       "id": "dt_year",
+       "name": "سالِ شروع",
+       "value": "1403"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_each",
+       "expr": "90/$1",
+       "inputs": [
+        "dt_ppl"
+       ],
+       "result": "30"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۳ نفر نیستیم، ۴ نفریم",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_ppl",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۴ نفریم",
+      "fix_value": "4",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_each"
+   ]
+  },
+  {
+   "id": "calc_stale-st_158",
+   "src": "variants/VARIANTS_R25.json #158 P4 neg (another problem)",
+   "focus": [
+    "retract",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ نبود، ۱۳ بود"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "A (بسته)"
+      },
+      {
+       "id": "pB",
+       "title": "B"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_a12",
+       "name": "طول (A)",
+       "value": "12",
+       "problem_id": "pA"
+      },
+      {
+       "id": "dt_b12",
+       "name": "طول (B)",
+       "value": "12",
+       "problem_id": "pB"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_a",
+       "expr": "$1*2",
+       "inputs": [
+        "dt_a12"
+       ],
+       "result": "24",
+       "problem_id": "pA"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۱۲ نبود، ۱۳ بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_b12",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۳ بود",
+      "fix_value": "13",
+      "rests": []
+     }
+    ],
+    "problem_ref": "pB"
+   },
+   "stale": []
+  },
+  {
+   "id": "calc_stale-st_q2_42",
+   "src": "variants/VARIANTS_R26.json #42 Q2.correction_reach pos (ledger chain)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید طولِ دیوار ۷ متره، نه ۶"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_wl",
+       "name": "طولِ دیوار",
+       "value": "6"
+      },
+      {
+       "id": "dt_wh",
+       "name": "ارتفاع",
+       "value": "2.8"
+      },
+      {
+       "id": "dt_cov",
+       "name": "پوششِ هر لیتر",
+       "value": "8"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "g1",
+       "expr": "$1*$2",
+       "inputs": [
+        "dt_wl",
+        "dt_wh"
+       ],
+       "result": "16.8"
+      },
+      {
+       "id": "g2",
+       "expr": "$1/$2",
+       "inputs": [
+        "g1",
+        "dt_cov"
+       ],
+       "result": "2.1"
+      },
+      {
+       "id": "g3",
+       "expr": "$1*2",
+       "inputs": [
+        "g2"
+       ],
+       "result": "4.2"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "طولِ دیوار ۷ متره، نه ۶",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_wl",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۷ متره",
+      "fix_value": "7",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "g1",
+    "g2",
+    "g3"
+   ]
+  },
+  {
+   "id": "calc_stale-st_q2_45",
+   "src": "variants/VARIANTS_R26.json #45 Q2 pos (a plan built on the result)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بام ۱۵۰ متر نیست، ۱۲۰ متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_roof",
+       "name": "بام",
+       "value": "150"
+      },
+      {
+       "id": "dt_rain",
+       "name": "بارش",
+       "value": "0.2"
+      },
+      {
+       "id": "dt_k",
+       "name": "ضریب",
+       "value": "0.8"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_v",
+       "expr": "$1*$2*$3",
+       "inputs": [
+        "dt_roof",
+        "dt_rain",
+        "dt_k"
+       ],
+       "result": "24"
+      }
+     ],
+     "plans": [
+      {
+       "id": "pl_tank",
+       "text": "مخزنِ ۲۵ مترمکعبی می‌گیرم که ۲۴ تا جا بشه",
+       "inputs": [
+        "cl_v"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "بام ۱۵۰ متر نیست، ۱۲۰ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_roof",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۲۰ متره",
+      "fix_value": "120",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "cl_v",
+    "pl_tank"
+   ]
+  },
+  {
+   "id": "calc_stale-st_q2_46",
+   "src": "variants/VARIANTS_R26.json #46 Q2 pos (only the differences that used it)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جملهٔ دوم رو اشتباه نوشتم، ۱۰ است نه ۹"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "t1",
+       "name": "جملهٔ ۱",
+       "value": "2"
+      },
+      {
+       "id": "t2",
+       "name": "جملهٔ ۲",
+       "value": "9"
+      },
+      {
+       "id": "t3",
+       "name": "جملهٔ ۳",
+       "value": "14"
+      },
+      {
+       "id": "t4",
+       "name": "جملهٔ ۴",
+       "value": "17"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "d1",
+       "expr": "$2-$1",
+       "inputs": [
+        "t1",
+        "t2"
+       ],
+       "result": "7"
+      },
+      {
+       "id": "d2",
+       "expr": "$2-$1",
+       "inputs": [
+        "t2",
+        "t3"
+       ],
+       "result": "5"
+      },
+      {
+       "id": "d3",
+       "expr": "$2-$1",
+       "inputs": [
+        "t3",
+        "t4"
+       ],
+       "result": "3"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "جملهٔ دوم رو اشتباه نوشتم، ۱۰ است نه ۹",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "t2",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۰ است",
+      "fix_value": "10",
+      "rests": []
+     }
+    ]
+   },
+   "stale": [
+    "d1",
+    "d2"
+   ]
+  }
+ ]
+}

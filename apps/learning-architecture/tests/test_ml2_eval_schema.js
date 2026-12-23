@@ -133,9 +133,15 @@ function readings(t) {
 const numEq = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
 const hasReading = (span, v) => [...readings(span)].some(r => numEq(r, v));
 
+// her rounding unit = one step of her last written digit, times her scale word («۴٫۱۷ میلیون» ⇒ 0.01 × 10^6) — no conventional tolerance (C9)
+function herUnit(span) {
+  const tk = numTokens(span); let unit = 1;
+  for (let i = 0; i < tk.length; i++) if (/^\d/.test(tk[i])) { const d = (tk[i].split('.')[1] || '').length; unit = Math.pow(10, -d) * (i + 1 < tk.length && tk[i + 1] in SCALE ? SCALE[tk[i + 1]] : 1); }
+  return unit;
+}
 function evalExpr(expr, vals) {
   const e = String(expr).replace(/\$(\d+)/g, (_, k) => { const v = vals[Number(k) - 1]; if (v === undefined || v === null || isNaN(v)) throw new Error('input $' + k + ' has no value'); return '(' + v + ')'; }).replace(/\^/g, '**');
-  if (!/^[0-9+\-*/(). e]*$/.test(e)) throw new Error('expr not arithmetic: ' + expr);
+  if (!/^[0-9+\-*/%(). e]*$/.test(e)) throw new Error('expr not arithmetic: ' + expr);
   return Function('"use strict"; return (' + e + ');')();
 }
 
@@ -206,7 +212,7 @@ function checkCase(file, c, seen) {
     const vals = x.inputs.map(id => { if (/^lit:/.test(id)) return Number(id.slice(4)); if (id in calcVal) return calcVal[id]; if (id in dataVal) return dataVal[id]; err(W, 'calc[' + i + '] input unknown: ' + id); return NaN; });
     try { const r = evalExpr(x.expr, vals); calcVal[x.id] = Number(x.result);
       if (c.calc_wrong && c.calc_wrong.indexOf(x.id) >= 0) { if (numEq(r, Number(x.result))) err(W, 'calc[' + i + '] marked calc_wrong but expr gives her result'); }
-      else if (!(x.approx ? Math.abs(r - Number(x.result)) <= Math.max(1, Math.abs(r)) * 0.05 : numEq(r, Number(x.result)))) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
+      else if (!(x.approx ? Math.abs(r - Number(x.result)) < herUnit(x.result_span) * (1 + 1e-9) : numEq(r, Number(x.result)))) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
     } catch (e) { err(W, 'calc[' + i + '] ' + e.message); }
   });
   (out.results || []).forEach((r, i) => { if (r.value !== '' && r.span && !hasReading(r.span, Number(r.value))) err(W, 'results[' + i + '] value not a reading of its span'); });
@@ -222,6 +228,16 @@ function checkCase(file, c, seen) {
   });
   (out.plans || []).forEach((p, i) => { ['same_as', 'on_guess'].forEach(k => { const L = k === 'same_as' ? ids.plans : ids.guesses; if (p[k] && !(L && L.has(p[k]))) err(W, 'plans[' + i + '].' + k + ' unknown ' + p[k]); }); });
   (out.sys || []).forEach((x, i) => { if (!(ids.sheets && ids.sheets.has(String(x.sheet)))) err(W, 'sys[' + i + '].sheet not in context.open.sheets'); });
+  // staleness = reachability over the stored derivation edges (open records carrying `inputs`, plus this message's calc), seeded by the
+  // ids her retract[] targets — the property the design asks the event store to satisfy; a case states the expected set in `stale`
+  if (c.stale) {
+    const nodes = []; for (const L of Object.values(O)) if (Array.isArray(L)) L.forEach(x => { if (x && Array.isArray(x.inputs)) nodes.push({ id: String(x.id), inputs: x.inputs.map(String) }); });
+    (out.calc || []).forEach(x => nodes.push({ id: x.id, inputs: x.inputs }));
+    const seen2 = new Set((out.retract || []).filter(r => r.mode === 'fix' && r.target.id).map(r => r.target.id)); const seeds = new Set(seen2);
+    let grew = true; while (grew) { grew = false; for (const n of nodes) if (!seen2.has(n.id) && n.inputs.some(i => seen2.has(i))) { seen2.add(n.id); grew = true; } }
+    const got = [...seen2].filter(x => !seeds.has(x)).sort(), want = c.stale.slice().sort();
+    if (JSON.stringify(got) !== JSON.stringify(want)) err(W, 'stale set by reachability ' + JSON.stringify(got) + ' ≠ expected ' + JSON.stringify(want));
+  }
   const focus = c.focus || []; for (const f of focus) if (FIELDS.indexOf(f) < 0) err(W, 'focus names unknown field ' + f);
   if (!focus.length) err(W, 'no focus field');
   return out;
