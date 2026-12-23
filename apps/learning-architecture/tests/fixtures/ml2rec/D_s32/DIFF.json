@@ -1,0 +1,94 @@
+{
+ "v": "ml2.replaydiff.v1",
+ "run": "D_s32",
+ "note": "the classified shadow diff log of this recorded run (normalized ids and times); rewritten only with BLESS=1 after reading every difference",
+ "tally": {
+  "families": {
+   "ST": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STORY": {
+    "agree": 1,
+    "only_old": 3,
+    "only_ml2": 1,
+    "changed": 0,
+    "paired": 0
+   },
+   "TK": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "DATE": {
+    "agree": 0,
+    "only_old": 3,
+    "only_ml2": 3,
+    "changed": 0,
+    "paired": 4
+   },
+   "LOOP": {
+    "agree": 0,
+    "only_old": 9,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STAGE": {
+    "agree": 3,
+    "only_old": 2,
+    "only_ml2": 4,
+    "changed": 0,
+    "paired": 0
+   },
+   "FC": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   }
+  },
+  "classes": {
+   "intended": 15,
+   "side-effect": 10,
+   "environment": 0,
+   "unexplained": 0,
+   "unclassified": 0
+  },
+  "harm": 0,
+  "harmBy": {}
+ },
+ "entries": [
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"DATE\",\"k\":\"only_ml2\",\"key\":\"deadline|به مدیرعامل گزارش بدم\",\"old\":null,\"ml2\":{\"date\":\"2026-12-10\",\"done\":false},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-ML2\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"DATE\",\"k\":\"only_old\",\"key\":\"plan|تا پنجشنبه باید بفرستم\",\"old\":{\"when\":\"\",\"state\":\"open\"},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-READ-OTHER\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"ask#1\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ASK-DATE\",\"harm\":\"\"}",
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|c\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":3,\"msg\":\"u3\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|chat\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-NOEVENT\",\"harm\":\"\"}",
+  "{\"turn\":3,\"msg\":\"u3\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|date\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ARB-NARROWED\",\"harm\":\"\"}",
+  "{\"turn\":3,\"msg\":\"u3\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|d\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":4,\"msg\":\"u4\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|chat\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-NOEVENT\",\"harm\":\"\"}",
+  "{\"turn\":4,\"msg\":\"u4\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":4,\"msg\":\"u4\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|date\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ARB-NARROWED\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|chat\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-NOEVENT\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|date\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ARB-NARROWED\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"DATE\",\"k\":\"only_ml2\",\"key\":\"plan|دوباره بسنجمش\",\"old\":null,\"ml2\":{\"when\":\"\",\"state\":\"open\"},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"DATE\",\"k\":\"only_old\",\"key\":\"plan|ماه دیگه که داده آذر اومد دوباره بسنجمش\",\"old\":{\"when\":\"\",\"state\":\"open\"},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|date\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ARB-NARROWED\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"ask#1\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ASK-DATE\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|u\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|w\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"DATE\",\"k\":\"only_ml2\",\"key\":\"plan|دوباره بسنجمش\",\"old\":null,\"ml2\":{\"when\":\"\",\"state\":\"done\"},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"DATE\",\"k\":\"only_old\",\"key\":\"plan|ماه دیگه که داده آذر اومد دوباره بسنجمش\",\"old\":{\"when\":\"\",\"state\":\"done\"},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|date\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ARB-NARROWED\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}"
+ ]
+}

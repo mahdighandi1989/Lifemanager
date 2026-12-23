@@ -1,0 +1,529 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvuqyrq8rvia8",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-30T09:06:51.778Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "۷ تا سرور داریم، هر کدوم ۶ تا worker، ۶ × ۷ = ۴۲ worker، از ۵۰ تا لایسنسی که داریم ۷ تا می‌مونه. هر worker دقیقه‌ای ۳ × ۸۰۰ = ۲۴۰۰ پیام می‌گیره، نصفش میشه ۱۲۰۰. تو کانفیگ m = 10 گذاشتم و پیکِ شب یعنی ۳۷٪ ترافیکِ روز."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "یه سؤالِ تازه: سرورِ صف‌مون شب‌ها کند میشه. خودم یه گام رفتم: ۲۰۰ پیام در ثانیه × ۳۶۰۰ = ۷۲۰۰۰۰ پیام در ساعت. حالا نمی‌دونم گلوگاه کجاست."
+   },
+   {
+    "id": "u2",
+    "text": "ظرفیتِ صف ۵ میلیون و ۴۰۰ پیامه، پس ۵ میلیون و ۴۰۰ − ۲ میلیون و ۸۸۰ = ۲ میلیون و ۵۲۰ جا می‌مونه، نصفش هم میشه ۱ میلیون و ۳۰۰."
+   }
+  ],
+  "reply": "سه حساب با صفحه می‌خواند؛ لایسنس‌های باقی‌مانده («۷ تا») نمی‌خواند — دوباره بشمار. حالا یک مقایسه: ۴۲ worker × ۲۴۰۰ پیام در دقیقه، در ساعت چقدر است و با ۷۲۰ هزار ورودی چه نسبتی دارد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqma72uuc",
+     "title": "پرداختِ دوباره ثبت‌شده",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سرورِ صف‌مون شب‌ها کند میشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ورودی صف",
+     "value": "200",
+     "unit": "",
+     "problem_id": "t1#new:1"
+    },
+    {
+     "id": "t2#n1",
+     "name": "ظرفیت صف",
+     "value": "5400000",
+     "unit": "",
+     "problem_id": "t1#new:1"
+    },
+    {
+     "id": "t2#n2",
+     "name": "پیام‌های در صف",
+     "value": "2880000",
+     "unit": "",
+     "problem_id": "t1#new:1"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*3600",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "720000"
+    },
+    {
+     "id": "t2#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n1",
+      "t2#n2"
+     ],
+     "result": "2520000"
+    },
+    {
+     "id": "t2#c2",
+     "expr": "$1/2",
+     "inputs": [
+      "t2#c1"
+     ],
+     "result": "1300000"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۷ تا سرور داریم\",\"name\":\"سرورها\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"هر کدوم ۶ تا worker\",\"name\":\"worker هر سرور\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۵۰ تا لایسنسی که داریم\",\"name\":\"لایسنس‌ها\",\"value\":\"50\",\"value_span\":\"۵۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"m = 10\",\"name\":\"m در کانفیگ\",\"value\":\"10\",\"value_span\":\"10\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"پیکِ شب یعنی ۳۷٪ ترافیکِ روز\",\"name\":\"پیک شب نسبت به روز\",\"value\":\"37\",\"value_span\":\"۳۷\",\"unit\":\"٪\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۶ × ۷ = ۴۲ worker\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"42\",\"result_span\":\"۴۲\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"از ۵۰ تا لایسنسی که داریم ۷ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"هر worker دقیقه‌ای ۳ × ۸۰۰ = ۲۴۰۰ پیام می‌گیره\",\"expr\":\"3*800\",\"inputs\":[],\"result\":\"2400\",\"result_span\":\"۲۴۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"نصفش میشه ۱۲۰۰\",\"expr\":\"$1/2\",\"inputs\":[\"c3\"],\"result\":\"1200\",\"result_span\":\"۱۲۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۷ تا سرور داریم",
+     "name": "سرورها",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "هر کدوم ۶ تا worker",
+     "name": "worker هر سرور",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۵۰ تا لایسنسی که داریم",
+     "name": "لایسنس‌ها",
+     "value": "50",
+     "value_span": "۵۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "m = 10",
+     "name": "m در کانفیگ",
+     "value": "10",
+     "value_span": "10",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "پیکِ شب یعنی ۳۷٪ ترافیکِ روز",
+     "name": "پیک شب نسبت به روز",
+     "value": "37",
+     "value_span": "۳۷",
+     "unit": "٪",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۶ × ۷ = ۴۲ worker",
+    "expr": "$1*$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "42",
+    "result_span": "۴۲",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "از ۵۰ تا لایسنسی که داریم ۷ تا می‌مونه",
+    "expr": "$1-$2",
+    "inputs": [
+     "n3",
+     "c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "هر worker دقیقه‌ای ۳ × ۸۰۰ = ۲۴۰۰ پیام می‌گیره",
+    "expr": "3*800",
+    "inputs": [],
+    "result": "2400",
+    "result_span": "۲۴۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "نصفش میشه ۱۲۰۰",
+    "expr": "$1/2",
+    "inputs": [
+     "c3"
+    ],
+    "result": "1200",
+    "result_span": "۱۲۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "۷ تا سرور داریم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n1",
+    "name": "سرورها",
+    "value": "7",
+    "unit": "",
+    "value_span": "۷",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "هر کدوم ۶ تا worker",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n2",
+    "name": "worker هر سرور",
+    "value": "6",
+    "unit": "",
+    "value_span": "۶",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_3",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "۵۰ تا لایسنسی که داریم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n3",
+    "name": "لایسنس‌ها",
+    "value": "50",
+    "unit": "",
+    "value_span": "۵۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_4",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "m = 10",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n4",
+    "name": "m در کانفیگ",
+    "value": "10",
+    "unit": "",
+    "value_span": "10",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_5",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "پیکِ شب یعنی ۳۷٪ ترافیکِ روز",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n5",
+    "name": "پیک شب نسبت به روز",
+    "value": "37",
+    "unit": "٪",
+    "value_span": "۳۷",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_6",
+   "kind": "Calc",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "۶ × ۷ = ۴۲ worker",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t3#n2",
+     "t3#n1"
+    ],
+    "result": "42",
+    "result_span": "۴۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t3#n2",
+     "t3#n1"
+    ],
+    "result": "42",
+    "expr": "$1*$2"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_7",
+   "kind": "Calc",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "از ۵۰ تا لایسنسی که داریم ۷ تا می‌مونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c2",
+    "expr": "$1-$2",
+    "inputs": [
+     "t3#n3",
+     "t3#c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t3#n3",
+     "t3#c1"
+    ],
+    "result": "7",
+    "expr": "$1-$2"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_8",
+   "kind": "Calc",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "هر worker دقیقه‌ای ۳ × ۸۰۰ = ۲۴۰۰ پیام می‌گیره",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c3",
+    "expr": "3*800",
+    "inputs": [],
+    "result": "2400",
+    "result_span": "۲۴۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "2400",
+    "expr": "3*800"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_9",
+   "kind": "Calc",
+   "at": "2026-10-30T09:06:51.778Z",
+   "src_msg": "u3",
+   "span": "نصفش میشه ۱۲۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c4",
+    "expr": "$1/2",
+    "inputs": [
+     "t3#c3"
+    ],
+    "result": "1200",
+    "result_span": "۱۲۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t3#c3"
+    ],
+    "result": "1200",
+    "expr": "$1/2"
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c2",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1-$2 = 8 ≠ 7 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

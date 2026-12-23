@@ -1,0 +1,88 @@
+{
+ "v": "ml2.replaydiff.v1",
+ "run": "D_s31",
+ "note": "the classified shadow diff log of this recorded run (normalized ids and times); rewritten only with BLESS=1 after reading every difference",
+ "tally": {
+  "families": {
+   "ST": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STORY": {
+    "agree": 6,
+    "only_old": 2,
+    "only_ml2": 3,
+    "changed": 0,
+    "paired": 0
+   },
+   "TK": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "DATE": {
+    "agree": 0,
+    "only_old": 1,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "LOOP": {
+    "agree": 0,
+    "only_old": 4,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STAGE": {
+    "agree": 4,
+    "only_old": 5,
+    "only_ml2": 3,
+    "changed": 0,
+    "paired": 0
+   },
+   "FC": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 1,
+    "changed": 0,
+    "paired": 0
+   }
+  },
+  "classes": {
+   "intended": 6,
+   "side-effect": 13,
+   "environment": 0,
+   "unexplained": 0,
+   "unclassified": 0
+  },
+  "harm": 0,
+  "harmBy": {}
+ },
+ "entries": [
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"check\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{\"gone\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":9,\"msg\":\"u9\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":9,\"msg\":\"u9\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"check\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
+  "{\"turn\":9,\"msg\":\"u9\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|chat\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-SPLIT\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|P1\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"STORY-BYID-OLD\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":11,\"msg\":\"u11\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":11,\"msg\":\"u11\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":13,\"msg\":\"u13\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|chat\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-NOEVENT\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"DATE\",\"k\":\"only_old\",\"key\":\"past|امروز حساب کردم، درست بود\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-READ-OTHER\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"check\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"FC\",\"k\":\"only_ml2\",\"key\":\"fcast|برای جمع 30 بهترین تعداد جزء 11 است\",\"old\":null,\"ml2\":{\"p\":70,\"settled\":false},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-ML2\",\"harm\":\"\"}"
+ ]
+}

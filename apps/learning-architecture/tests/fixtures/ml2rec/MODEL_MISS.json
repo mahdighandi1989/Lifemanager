@@ -1,0 +1,6 @@
+{"v": "ml2.modelmiss.v1",
+ "note": "Recorded outputs (by runner-opus) that, read again against her message and the X48 context, MISS something her words say. The outputs stay as recorded (they are the model-side evidence); the replay's classifier marks the diff entries they cause as environment with harm «model-miss». Found while classifying the round-33 replays (ml2-s5).",
+ "entries": [
+  {"run": "A_s09", "msg": "دیروز به کافهٔ اول زنگ زدم و قیمتِ ۹۵۰ هزار رو گفتم، گفت فکر می‌کنه. من ۷۰ درصد مطمئنم هر سه تا کافه تا ۲۰ آذر قیمتِ ۹۵۰ هزار رو قبول می‌کنن.", "family": "STORY", "why": "the call to the first café tests the price of the focused problem «قیمتِ کیکِ ماهِ بعد»; the output left problem_ref «none»"},
+  {"run": "A_s09", "msg": "امروز ۲۰ آذره. دو تا کافه ۹۵۰ هزار رو قبول کردن ولی کافهٔ سوم قبول نکرد؛ پس اون پیش‌بینیم که هر سه قبول می‌کنن نشد.", "family": "STORY", "why": "the cafés' answer is the outcome of the same price problem; the output left problem_ref «none»"}
+ ]}

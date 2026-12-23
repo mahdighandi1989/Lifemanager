@@ -1,0 +1,104 @@
+{
+ "v": "ml2.replaydiff.v1",
+ "run": "B_s17",
+ "note": "the classified shadow diff log of this recorded run (normalized ids and times); rewritten only with BLESS=1 after reading every difference",
+ "tally": {
+  "families": {
+   "ST": {
+    "agree": 0,
+    "only_old": 4,
+    "only_ml2": 6,
+    "changed": 0,
+    "paired": 0
+   },
+   "STORY": {
+    "agree": 6,
+    "only_old": 1,
+    "only_ml2": 4,
+    "changed": 0,
+    "paired": 0
+   },
+   "TK": {
+    "agree": 0,
+    "only_old": 3,
+    "only_ml2": 5,
+    "changed": 0,
+    "paired": 6
+   },
+   "DATE": {
+    "agree": 1,
+    "only_old": 0,
+    "only_ml2": 1,
+    "changed": 0,
+    "paired": 0
+   },
+   "LOOP": {
+    "agree": 0,
+    "only_old": 1,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STAGE": {
+    "agree": 3,
+    "only_old": 7,
+    "only_ml2": 3,
+    "changed": 0,
+    "paired": 0
+   },
+   "FC": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   }
+  },
+  "classes": {
+   "intended": 20,
+   "side-effect": 15,
+   "environment": 0,
+   "unexplained": 0,
+   "unclassified": 0
+  },
+  "harm": 0,
+  "harmBy": {}
+ },
+ "entries": [
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|P1\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-NOEVENT\",\"harm\":\"\"}",
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|u\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":4,\"msg\":\"u4\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|حساب نهایی 24 × 0.7 = 16.8 مترمکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|حساب نهایی 24 × 0.8 = 19.2 مترمکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|0.8=>0.7\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"TK-ML2\",\"harm\":\"\"}",
+  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|20=>17\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"TK-ML2\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"ST\",\"k\":\"only_old\",\"key\":\"stale|200 m^2\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-OLD-VALUE\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|V = 200 m^2 × 0.12 m = 24 m^3\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"TK\",\"k\":\"only_old\",\"key\":\"corr|200 m^2=>180 مترمربعه\",\"old\":{\"active\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|200=>180\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"DATE\",\"k\":\"only_ml2\",\"key\":\"past|امروز دوباره متر کردم\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-FIX\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|d\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":9,\"msg\":\"u9\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"result\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"ST\",\"k\":\"only_old\",\"key\":\"stale|0.7\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-OLD-VALUE\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"ST\",\"k\":\"only_old\",\"key\":\"stale|200 m^2\",\"old\":{\"active\":false},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-OLD-VALUE\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"TK\",\"k\":\"only_old\",\"key\":\"corr|0.7=>0٫75\",\"old\":{\"active\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|0٫7=>0٫75\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":10,\"msg\":\"u10\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|d\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":11,\"msg\":\"u11\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
+  "{\"turn\":11,\"msg\":\"u11\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|12 × 1٫5 = 18 متر مکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"ST\",\"k\":\"only_old\",\"key\":\"stale|1٫5 متر\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-OLD-VALUE\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|20 درصد 18 مترمکعب = 3٫6 مترمکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"TK\",\"k\":\"only_old\",\"key\":\"corr|1٫5 متر=>120 سانت\",\"old\":{\"active\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|1٫5=>120 سانت\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":12,\"msg\":\"u12\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|d\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":13,\"msg\":\"u13\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|12 × 1٫5 = 18 متر مکعب\",\"old\":null,\"ml2\":{\"active\":false},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":13,\"msg\":\"u13\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}"
+ ]
+}

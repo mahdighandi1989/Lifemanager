@@ -1,0 +1,342 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlofgl95q3",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2026-10-25T09:05:11.930Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "آره ۷ لیتر اضافه میاد."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "یه حساب دیگه: اگه هر دو رو پشت سرِ هم بذارم ۷ + ۱۱ = ۱۷ دقیقه میشه. یه فیلمِ ۲۹۴۳۰۰ فریمی با ۴۸ فریم در ثانیه هم ۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه، حدودِ ۱۰۲ دقیقه‌ست."
+   },
+   {
+    "id": "u11",
+    "text": "برای ۱۵ لیتر یه راهِ دیگه هم امتحان کردم: ۷ × ۲ = ۱۴، پس ۱ لیتر کم میاد. با پارچِ ۱۱، ۱۱ + ۱۱ = ۲۲، پس ۸ لیتر اضافه میاد."
+   }
+  ],
+  "reply": "درست است: ۲۲ − ۱۵ = ۷، پس ۷ لیتر اضافه. حالا آن جمعِ ۷ + ۱۱ ِ ساعت‌ها هم مانده — دوباره می‌شماری؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdlhnkvuwz",
+     "title": "ساعت‌های شنی ۵ و ۹ برای ۱۳ دقیقه",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvc61rcemh9",
+     "title": "ساعت‌های شنی ۷ و ۱۱ برای ۱۵ دقیقه",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟",
+     "focused": false
+    },
+    {
+     "id": "t8#new:1",
+     "title": "ساعت‌های ۵ و ۹ دقیقه، چطوری ۱۳ دقیقه؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ساعت شنی کوچک",
+     "value": "7",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1"
+    },
+    {
+     "id": "t1#n2",
+     "name": "ساعت شنی بزرگ",
+     "value": "11",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1"
+    },
+    {
+     "id": "t1#n3",
+     "name": "زمان پخت",
+     "value": "15",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1+$1",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "14"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "18"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1+$1",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "22"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "4"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#n2",
+      "t4#c1"
+     ],
+     "result": "15"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1+$2",
+     "inputs": [
+      "t4#c1",
+      "t1#n2"
+     ],
+     "result": "15"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "9-5",
+     "inputs": [],
+     "result": "4"
+    },
+    {
+     "id": "t8#c2",
+     "expr": "9+$1",
+     "inputs": [
+      "t8#c1"
+     ],
+     "result": "13"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "7+11",
+     "inputs": [],
+     "result": "17"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "294300/48",
+     "inputs": [],
+     "result": "6131"
+    },
+    {
+     "id": "t10#c3",
+     "expr": "$1/60",
+     "inputs": [
+      "t10#c2"
+     ],
+     "result": "102"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "7*2",
+     "inputs": [],
+     "result": "14"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "15-$1",
+     "inputs": [
+      "t11#c1"
+     ],
+     "result": "1"
+    },
+    {
+     "id": "t11#c3",
+     "expr": "11+11",
+     "inputs": [],
+     "result": "22"
+    },
+    {
+     "id": "t11#c4",
+     "expr": "$1-15",
+     "inputs": [
+      "t11#c3"
+     ],
+     "result": "8"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "goal": "اندازه گرفتنِ دقیقاً ۱۵ دقیقه با ساعت‌های شنیِ ۷ و ۱۱ دقیقه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"آره ۷ لیتر اضافه میاد\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t11#c4\",\"msg_id\":\"u11\",\"old_span\":\"۸ لیتر اضافه میاد\"},\"fix_span\":\"۷ لیتر\",\"fix_value\":\"7\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "آره ۷ لیتر اضافه میاد",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t11#c4",
+     "msg_id": "u11",
+     "old_span": "۸ لیتر اضافه میاد"
+    },
+    "fix_span": "۷ لیتر",
+    "fix_value": "7",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t12_1",
+   "kind": "Correction",
+   "at": "2026-10-25T09:05:11.930Z",
+   "src_msg": "u12",
+   "span": "آره ۷ لیتر اضافه میاد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "corr_id": "t12#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t11#c4",
+     "msg_id": "u11",
+     "old_span": "۸ لیتر اضافه میاد"
+    },
+    "fix_span": "۷ لیتر",
+    "fix_value": "7",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}
