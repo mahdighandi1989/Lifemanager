@@ -1,7 +1,8 @@
 # Round 33 fixer «stale33» — staleness engine at its root (FIX33)
 
 ## ▶ RESUME
-- **State: DONE — handed back.** Worktree `/tmp/claude-0/s/967059300564/scratchpad/wt_stale33`, branch `fix33-stale33` (not pushed). Code final at cdd429b1 (bundle lla.573ccf5b7c.js); later commits are tests/docs only.
+- **State: second pass (coordinator: 0 unexplained).** a45 restores the stale mark on a prior step written after the datum in its source message (A_s01) — commit e05c9554. Running: NEW2 dump (`stale33/NEW2`, `dumpbase.sh <worktree dist> NEW2`), batch `stale33/g8/RESULTS`. Done: base-vs-base dump `stale33/BASE2` (6 runs) + `stale33/seteq2.js` / `stale33/tokdiff.js` checks. Next: diff BASE vs NEW2, classify with tokdiff, hand back.
+- **Earlier state: DONE — handed back.** Worktree `/tmp/claude-0/s/967059300564/scratchpad/wt_stale33`, branch `fix33-stale33` (not pushed). Code final at cdd429b1 (bundle lla.573ccf5b7c.js); later commits are tests/docs only.
 - Evidence (scratch): base/new dumps `/tmp/claude-0/s/967059300564/scratchpad/stale33/BASE`, `/tmp/claude-0/s/967059300564/scratchpad/stale33/NEW`, diff `/tmp/claude-0/s/967059300564/scratchpad/stale33/diff.md`, test batches `stale33/g6/RESULTS`, `stale33/g7/RESULTS`, red-first log `stale33/t_stale_base_final.log`.
 - If resumed: nothing pending in this card; the coordinator verifies and merges. Open items below.
 
