@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "ml2.extract.v2",
+ "$id": "ml2.extract.v3",
  "title": "ML2 extractor output — the meaning of ONE message of hers, stated by the model, verified by the page",
  "description": "Every field is required. Empty means: the model looked and found none ([] / \"\" / null as declared). A missing or malformed object ⇒ one retry ⇒ otherwise nothing is booked and nothing is guessed for this turn (the page shows her message as-is).",
  "type": "object",
@@ -56,8 +56,8 @@
  "properties": {
   "v": {
    "type": "string",
-   "const": "ml2.x2",
-   "description": "Contract version (ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
+   "const": "ml2.x3",
+   "description": "Contract version (ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
   },
   "msg_id": {
    "type": "string",
@@ -329,11 +329,11 @@
      },
      "approx": {
       "type": "boolean",
-      "description": "She rounded / estimated AND said so: true only with a non-empty approx_span. Rounding is accepted ONLY when she signals approximation (≈, «حدود», «تقریباً», «گرد کردم», …) or the problem asks for a whole number; with «=» and no such sign: approx false — the verifier then keeps her numbers with exact:false and the item goes to the ask queue (never silently ok)"
+      "description": "She SIGNALLED approximation (≈, «حدود», «تقریباً», «گرد کردم», …) or the problem asks for a whole number: true only with a non-empty approx_span. It is evidence, not a condition: the verifier accepts her number when it is the exact value or its CORRECT ROUNDING at her own last written digit (|exact − hers| ≤ half a unit of that digit) — then the record keeps exact:false and shows «≈», with no question; a number outside half a unit is her wrong line (kept with her numbers, ✗; one closed question only when it feeds a result or a verdict). With «=» and no sign: approx false"
      },
      "approx_span": {
       "$ref": "#/$defs/span",
-      "description": "Her exact words that signal the approximation (in her message), or the problem's own words that ask for a whole number (in the statement of this calc's problem in context.problems); \"\" = no signal ⇒ no rounding accepted"
+      "description": "Her exact words that signal the approximation (in her message), or the problem's own words that ask for a whole number (in the statement of this calc's problem in context.problems); \"\" = no sign (the rounding is still checked by arithmetic at her last digit)"
      },
      "problem_ref": {
       "$ref": "#/$defs/problem_ref"
@@ -548,7 +548,8 @@
     "required": [
      "plan_id",
      "done",
-     "span"
+     "span",
+     "when"
     ],
     "properties": {
      "plan_id": {
@@ -559,11 +560,14 @@
      },
      "span": {
       "$ref": "#/$defs/span"
+     },
+     "when": {
+      "$ref": "#/$defs/when"
      }
     }
    },
-   "description": "A CLOSING report on an OPEN plan of hers: done=true she did it; done=false she says it did not / will not happen. Partial progress («نصفش رو انجام دادم») or «not yet» («هنوز مونده») closes nothing (a reported act of partial work is past[]). A repeating plan (repeat.per ≠ \"\") is closed only when she ends it; each occurrence she reports is past[]. A counterfactual is others: hypothetical.",
-   "x-verify": "plan_id open; span ⊂ message; closing is irreversible-ish ⇒ when the same message also matches another open plan id the extractor must list it in uncertain[] ⇒ one closed question",
+   "description": "A CLOSING report on an OPEN plan of hers: done=true she did it; done=false she says it did not / will not happen. Partial progress («نصفش رو انجام دادم») or «not yet» («هنوز مونده») closes nothing (a reported act of partial work is past[]). A repeating plan (repeat.per ≠ \"\") is closed only when she ends it; each occurrence she reports is past[]. A counterfactual is others: hypothetical. when = the day she did it / it fell through, if she gives one («دیروز», «شنبه»; else empty): the closed row is the timeline record, so no past[] item is added for the same act.",
+   "x-verify": "plan_id open; span ⊂ message; closing is irreversible-ish ⇒ when the same message also matches another open plan id the extractor must list it in uncertain[] ⇒ one closed question; when as $defs/when (the page calendar); iso ≤ today",
    "x-family": "PLAN"
   },
   "deadlines": {
@@ -612,7 +616,8 @@
     "required": [
      "deadline_id",
      "span",
-     "how"
+     "how",
+     "when"
     ],
     "properties": {
      "deadline_id": {
@@ -628,11 +633,14 @@
      },
      "span": {
       "$ref": "#/$defs/span"
+     },
+     "when": {
+      "$ref": "#/$defs/when"
      }
     }
    },
-   "description": "An open deadline is over by her words: done, or cancelled. Two open deadlines that fit and no naming ⇒ uncertain[] field deadline_done (closing is irreversible).",
-   "x-verify": "id open; span ⊂ message",
+   "description": "An open deadline is over by her words: done, or cancelled. Two open deadlines that fit and no naming ⇒ uncertain[] field deadline_done (closing is irreversible). when = the day it happened, if she gives one (else empty); no past[] item for the same act (the closed row is the record).",
+   "x-verify": "id open; span ⊂ message; when as $defs/when (the page calendar); iso ≤ today",
    "x-family": "DATE"
   },
   "past": {
@@ -654,7 +662,7 @@
      }
     }
    },
-   "description": "An act in HER life or work timeline, outside the current solution exchange, that she reports as done (with its time if she gave one): a reading at a time, a call, a payment, an exam or mock exam taken, a plan or deadline closed, a reality check such as a drive or asking agencies, progress or expenses recorded elsewhere. NOT past: her moves, slips or checks inside the solution being discussed («جا انداختم», «اشتباه نوشتم», «شمردم», «جایگذاری کردم», «شکل رو دقیق‌تر کشیدم») — those are steps/check/cause; NOT mental states or learning reports («فهمیدم», «یاد گرفتم») — those are learned/lesson/prereq; NOT an act she did not do («نرفتم»). A story she TELLS as background, comparison or regret (an older story, a habitual or ongoing past «درس می‌دادم», a similar problem of last year) is others: narration, not past. Never closes a future plan by itself.",
+   "description": "An act in HER life or work timeline, outside the current solution exchange, that she reports as done (with its time if she gave one): a reading at a time, a call, a payment, an exam or mock exam taken, a reality check such as a drive or asking agencies, progress or expenses recorded elsewhere. NOT past: her moves, slips or checks inside the solution being discussed («جا انداختم», «اشتباه نوشتم», «شمردم», «جایگذاری کردم», «شکل رو دقیق‌تر کشیدم») — those are steps/check/cause; NOT mental states or learning reports («فهمیدم», «یاد گرفتم») — those are learned/lesson/prereq; NOT an act she did not do («نرفتم»). A story she TELLS as background, comparison or regret (an older story, a habitual or ongoing past «درس می‌دادم», a similar problem of last year) is others: narration, not past. Never closes a future plan by itself. NOT past: the close of an OPEN plan or deadline of hers — that is plan_done / deadline_done, whose when carries the day; one record, never two (a past item beside a close is a duplicate row).",
    "x-verify": "span ⊂ message; when.span ⊂ span when non-empty; iso ≤ today (or unresolved / a month-granular span ⇒ iso unresolved)",
    "x-family": "DATE"
   },

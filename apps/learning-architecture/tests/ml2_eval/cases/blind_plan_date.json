@@ -725,12 +725,7 @@
     "deadline_done": [
      {
       "deadline_id": "d1",
-      "span": "امتحانِ ترکیبیات رو امروز دادم، تموم شد بالاخره"
-     }
-    ],
-    "past": [
-     {
-      "span": "امتحانِ ترکیبیات رو امروز دادم",
+      "span": "امتحانِ ترکیبیات رو امروز دادم، تموم شد بالاخره",
       "when": {
        "span": "امروز",
        "hour": "",
@@ -738,7 +733,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «امتحانِ ترکیبیات رو امروز دادم» is removed, its day «امروز» moves onto the close (when)."
   },
   {
    "id": "plan_date-dd02",
@@ -769,11 +765,6 @@
     "deadline_done": [
      {
       "deadline_id": "d1",
-      "span": "قسط رو دیروز ریختم"
-     }
-    ],
-    "past": [
-     {
       "span": "قسط رو دیروز ریختم",
       "when": {
        "span": "دیروز",
@@ -782,7 +773,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «قسط رو دیروز ریختم» is removed, its day «دیروز» moves onto the close (when)."
   },
   {
    "id": "plan_date-dd03",
@@ -815,18 +807,9 @@
       "deadline_id": "d1",
       "span": "دفاع کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "دفاع کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «دفاع کردم» is removed."
   },
   {
    "id": "plan_date-dd04",
@@ -891,12 +874,7 @@
     "deadline_done": [
      {
       "deadline_id": "d1",
-      "span": "مقاله رو فرستادم"
-     }
-    ],
-    "past": [
-     {
-      "span": "مقاله رو فرستادم، دو ساعت قبل از ددلاین",
+      "span": "مقاله رو فرستادم",
       "when": {
        "span": "دو ساعت قبل از ددلاین",
        "hour": "",
@@ -904,7 +882,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «مقاله رو فرستادم، دو ساعت قبل از ددلاین» is removed, its day «دو ساعت قبل از ددلاین» moves onto the close (when)."
   },
   {
    "id": "plan_date-dd06",
@@ -937,19 +916,9 @@
       "deadline_id": "d1",
       "span": "اون جلسهٔ مشاوره رو رفتم"
      }
-    ],
-    "past": [
-     {
-      "span": "اون جلسهٔ مشاوره رو رفتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
-   "note": "multi-day return"
+   "note": "multi-day return | S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «اون جلسهٔ مشاوره رو رفتم» is removed."
   },
   {
    "id": "plan_date-dd07",
@@ -982,18 +951,9 @@
       "deadline_id": "d1",
       "span": "مالیات رو پرداخت کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "مالیات رو پرداخت کردم و رسیدش رو هم گرفتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «مالیات رو پرداخت کردم و رسیدش رو هم گرفتم» is removed."
   },
   {
    "id": "plan_date-dd08",
@@ -1026,18 +986,9 @@
       "deadline_id": "d1",
       "span": "آزمونِ تیمِ ملی برگزار شد و من در آن شرکت کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "من در آن شرکت کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «من در آن شرکت کردم» is removed."
   },
   {
    "id": "plan_date-dd09",
@@ -1075,19 +1026,9 @@
       "deadline_id": "d2",
       "span": "تمرینِ جبر رو تحویل دادم"
      }
-    ],
-    "past": [
-     {
-      "span": "تمرینِ جبر رو تحویل دادم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
-   "note": "two open deadlines; she names the closed one, the other is explicitly still ahead"
+   "note": "two open deadlines; she names the closed one, the other is explicitly still ahead | S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «تمرینِ جبر رو تحویل دادم» is removed."
   },
   {
    "id": "plan_date-dd10",
@@ -1118,11 +1059,6 @@
     "deadline_done": [
      {
       "deadline_id": "d1",
-      "span": "پروژهٔ سیگنال رو امروز تحویل دادم"
-     }
-    ],
-    "past": [
-     {
       "span": "پروژهٔ سیگنال رو امروز تحویل دادم",
       "when": {
        "span": "امروز",
@@ -1131,7 +1067,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «پروژهٔ سیگنال رو امروز تحویل دادم» is removed, its day «امروز» moves onto the close (when)."
   },
   {
    "id": "plan_date-dd11",
@@ -1164,18 +1101,9 @@
       "deadline_id": "d1",
       "span": "وقتِ سفارت رو رفتم"
      }
-    ],
-    "past": [
-     {
-      "span": "وقتِ سفارت رو رفتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «وقتِ سفارت رو رفتم» is removed."
   },
   {
    "id": "plan_date-dd12",
@@ -1208,18 +1136,9 @@
       "deadline_id": "d1",
       "span": "آزمونِ مرحلهٔ دوم تموم شد"
      }
-    ],
-    "past": [
-     {
-      "span": "از شش مسئله چهار تاش رو کامل نوشتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «از شش مسئله چهار تاش رو کامل نوشتم» is removed."
   },
   {
    "id": "plan_date-dd13",
@@ -1252,18 +1171,9 @@
       "deadline_id": "d1",
       "span": "رفتم ام‌آر‌آی"
      }
-    ],
-    "past": [
-     {
-      "span": "رفتم ام‌آر‌آی",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «رفتم ام‌آر‌آی» is removed."
   },
   {
    "id": "plan_date-dd14",
@@ -1296,18 +1206,9 @@
       "deadline_id": "d1",
       "span": "اجاره رو دادم رفت"
      }
-    ],
-    "past": [
-     {
-      "span": "اجاره رو دادم رفت",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «اجاره رو دادم رفت» is removed."
   },
   {
    "id": "plan_date-dd15",
@@ -1338,11 +1239,6 @@
     "deadline_done": [
      {
       "deadline_id": "d1",
-      "span": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم"
-     }
-    ],
-    "past": [
-     {
       "span": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم",
       "when": {
        "span": "3 روز زودتر",
@@ -1352,7 +1248,7 @@
      }
     ]
    },
-   "note": "«3 روز زودتر» is relative to the deadline’s day (2 Jan) ⇒ 30 Dec, outside the calendar grammar (model iso kept)"
+   "note": "«3 روز زودتر» is relative to the deadline’s day (2 Jan) ⇒ 30 Dec, outside the calendar grammar (model iso kept) | S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم» is removed, its day «3 روز زودتر» moves onto the close (when)."
   },
   {
    "id": "plan_date-dd16",
@@ -1739,11 +1635,6 @@
      {
       "plan_id": "pl1",
       "done": true,
-      "span": "دیروز هر سه تا تمرینِ استقرا رو حل کردم"
-     }
-    ],
-    "past": [
-     {
       "span": "دیروز هر سه تا تمرینِ استقرا رو حل کردم",
       "when": {
        "span": "دیروز",
@@ -1752,7 +1643,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «دیروز هر سه تا تمرینِ استقرا رو حل کردم» is removed, its day «دیروز» moves onto the close (when)."
   },
   {
    "id": "plan_date-pd02",
@@ -1860,18 +1752,9 @@
       "done": true,
       "span": "طبقِ برنامه، مقالهٔ مروری را تا انتهای بخشِ ۴ خواندم"
      }
-    ],
-    "past": [
-     {
-      "span": "مقالهٔ مروری را تا انتهای بخشِ ۴ خواندم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «مقالهٔ مروری را تا انتهای بخشِ ۴ خواندم» is removed."
   },
   {
    "id": "plan_date-pd05",
@@ -1910,19 +1793,9 @@
       "done": true,
       "span": "به مشاورِ مهاجرت زنگ زدم"
      }
-    ],
-    "past": [
-     {
-      "span": "به مشاورِ مهاجرت زنگ زدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
-   "note": "two open plans; the act names only pl1"
+   "note": "two open plans; the act names only pl1 | S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «به مشاورِ مهاجرت زنگ زدم» is removed."
   },
   {
    "id": "plan_date-pd06",
@@ -1954,11 +1827,6 @@
      {
       "plan_id": "pl1",
       "done": true,
-      "span": "شنبه رفتم ثبت‌نام کردم"
-     }
-    ],
-    "past": [
-     {
       "span": "شنبه رفتم ثبت‌نام کردم",
       "when": {
        "span": "شنبه",
@@ -1972,7 +1840,7 @@
      "span": "بهت بگم"
     }
    },
-   "note": "multi-day return; «شنبه» in the past tense = the last Saturday"
+   "note": "multi-day return; «شنبه» in the past tense = the last Saturday | S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «شنبه رفتم ثبت‌نام کردم» is removed, its day «شنبه» moves onto the close (when)."
   },
   {
    "id": "plan_date-pd07",
@@ -2020,19 +1888,9 @@
       "done": true,
       "span": "حدسم رو برای n=6 امتحان کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "حدسم رو برای n=6 امتحان کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
-   "note": "the plan is done but she gives no outcome ⇒ no guess_res"
+   "note": "the plan is done but she gives no outcome ⇒ no guess_res | S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «حدسم رو برای n=6 امتحان کردم» is removed."
   },
   {
    "id": "plan_date-pd08",
@@ -2101,18 +1959,9 @@
       "done": true,
       "span": "اون ایمیلی که قرار بود به استاد بزنم؟ زدم رفت"
      }
-    ],
-    "past": [
-     {
-      "span": "زدم رفت",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «زدم رفت» is removed."
   },
   {
    "id": "plan_date-pd10",
@@ -2144,12 +1993,7 @@
      {
       "plan_id": "pl1",
       "done": true,
-      "span": "امروز 2 ساعت روی فصلِ ۵ کار کردم، همون‌طور که قرار گذاشته بودم"
-     }
-    ],
-    "past": [
-     {
-      "span": "امروز 2 ساعت روی فصلِ ۵ کار کردم",
+      "span": "امروز 2 ساعت روی فصلِ ۵ کار کردم، همون‌طور که قرار گذاشته بودم",
       "when": {
        "span": "امروز",
        "hour": "",
@@ -2157,7 +2001,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «امروز 2 ساعت روی فصلِ ۵ کار کردم» is removed, its day «امروز» moves onto the close (when)."
   },
   {
    "id": "plan_date-pd11",
@@ -2191,18 +2036,9 @@
       "done": true,
       "span": "حسابِ پس‌انداز رو باز کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "حسابِ پس‌انداز رو باز کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «حسابِ پس‌انداز رو باز کردم» is removed."
   },
   {
    "id": "plan_date-pd12",
@@ -2272,11 +2108,6 @@
      {
       "plan_id": "pl1",
       "done": true,
-      "span": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم"
-     }
-    ],
-    "past": [
-     {
       "span": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم",
       "when": {
        "span": "تا جمعه",
@@ -2285,7 +2116,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم» is removed, its day «تا جمعه» moves onto the close (when)."
   },
   {
    "id": "plan_date-pd14",
@@ -2327,18 +2159,9 @@
       "done": true,
       "span": "با مدیرم دربارهٔ انتقال به شیراز حرف زدم"
      }
-    ],
-    "past": [
-     {
-      "span": "با مدیرم دربارهٔ انتقال به شیراز حرف زدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «با مدیرم دربارهٔ انتقال به شیراز حرف زدم» is removed."
   },
   {
    "id": "plan_date-pd15",
@@ -2410,16 +2233,16 @@
      {
       "plan_id": "pl1",
       "done": true,
-      "span": "امروز هم دویدم هم ۲۰ صفحه خوندم"
+      "span": "امروز هم دویدم هم ۲۰ صفحه خوندم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-12-23"
+      }
      },
      {
       "plan_id": "pl2",
       "done": true,
-      "span": "امروز هم دویدم هم ۲۰ صفحه خوندم"
-     }
-    ],
-    "past": [
-     {
       "span": "امروز هم دویدم هم ۲۰ صفحه خوندم",
       "when": {
        "span": "امروز",
@@ -2428,7 +2251,8 @@
       }
      }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «امروز هم دویدم هم ۲۰ صفحه خوندم» is removed, its day «امروز» moves onto the close (when)."
   },
   {
    "id": "plan_date-pd_n01",

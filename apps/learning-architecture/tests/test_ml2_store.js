@@ -350,7 +350,7 @@ for (const c of STALE_CASES.concat(RETRACT_CASES).filter(c => c.context.open && 
 }
 console.log('properties: seed ' + SEED + ', ' + N_RANDOM + ' random graphs — P1 take-back ' + P.P1 + ', P2a one-correction reachability ' + P.P2a + ', P2b oracle ' + P.P2b + ', P3 fold twice ' + P.P3 + ', P4 no-op ' + P.P4 + ', P5 digit-blind ' + P.P5 + '; eval-graph runs ' + nEvalProp);
 
-/* ================= 5b. contract ml2.x2 (S0): Part, uncertain tiers, held items, rounding signal, calc re-derivation, derivation and day fixes, moved / cancelled deadlines ================= */
+/* ================= 5b. contract ml2.x2 (S0; rounding item 4 revised by R1 at S4): Part, uncertain tiers, held items, rounding signal, calc re-derivation, derivation and day fixes, moved / cancelled deadlines ================= */
 section('s0');
 {
   const T0 = TODAY;
@@ -434,6 +434,32 @@ section('s0');
   ok(r.st.coach.goal === 'تمام‌کردنِ ۳ فصلِ پایان‌نامه تا آخرِ بهمن' && !r.x.dropped.length, 'goal_update: a number of the open goal (۳) may stay in the new goal');
   r = run(mk('مهلتِ هدفم رو بردم آخرِ بهمن.', { goal: { text: 'تمام‌کردنِ پایان‌نامه تا آخرِ دی' } }, { goal_update: { text: 'تمام‌کردنِ ۵ فصلِ پایان‌نامه تا آخرِ بهمن', span: 'مهلتِ هدفم رو بردم آخرِ بهمن' } }));
   ok(r.x.dropped.length === 1 && r.x.asks.length === 1, 'goal_update: a number in neither her span nor the open goal ⇒ dropped, ONE closed question');
+}
+
+/* ================= 5c. contract ml2.x3 (S4): ruling R2 — a plan / deadline close is ONE record, carrying its day; no past beside it ================= */
+section('s4');
+{
+  const T0 = TODAY, y = addDays(T0, -1);
+  const mk = (text, open, expect) => ({ id: 's4', context: { today: { iso: T0 }, msg: { id: 'm', text: text }, open: open || {} }, expect: expect });
+  const run = c => { const base = EV.fromOpen(c.context.open || {}, { at: atOf(-60), run: 'open' }); const x = EV.fromExtract(expand(c), c.context, { at: atOf(0), run: 'r1', G: G, log: base }); return { x, st: EV.state(base.concat(x.events)) }; };
+  const P1 = { plans: [{ id: 'pl1', text: 'حلِ سه تمرین', when: y }] };
+  let r = run(mk('دیروز هر سه تا تمرین رو حل کردم.', P1, { plan_done: [{ plan_id: 'pl1', done: true, span: 'دیروز هر سه تا تمرین رو حل کردم', when: { span: 'دیروز', hour: '', iso: y } }] }));
+  ok(r.st.plans[0].done && r.st.plans[0].doneDay === y && r.st.plans[0].doneBy === 'page' && r.st.past.length === 0, 'R2: the close carries her day (' + y + ', checked by the page calendar); no past row');
+  r = run(mk('دیروز هر سه تا تمرین رو حل کردم.', P1, { plan_done: [{ plan_id: 'pl1', done: true, span: 'دیروز هر سه تا تمرین رو حل کردم', when: { span: 'دیروز', hour: '', iso: y } }], past: [{ span: 'هر سه تا تمرین رو حل کردم', when: { span: 'دیروز', hour: '', iso: y } }] }));
+  ok(r.st.past.length === 0 && r.x.dropped.some(d => d.field === 'past' && /R2/.test(d.reason)) && !r.x.asks.length, 'R2: a past item for the words of a verified close is dropped (a second row), and asks nothing (reversible)');
+  r = run(mk('دیروز هر سه تا تمرین رو حل کردم. امروز هم به بانک زنگ زدم.', P1, { plan_done: [{ plan_id: 'pl1', done: true, span: 'دیروز هر سه تا تمرین رو حل کردم', when: { span: 'دیروز', hour: '', iso: y } }], past: [{ span: 'امروز هم به بانک زنگ زدم', when: { span: 'امروز', hour: '', iso: T0 } }] }));
+  ok(r.st.past.length === 1 && r.st.plans[0].done, 'R2: another act of the same message is still past');
+  r = run(mk('فردا تمرین رو حل کردم.', P1, { plan_done: [{ plan_id: 'pl1', done: true, span: 'تمرین رو حل کردم', when: { span: 'فردا', hour: '', iso: addDays(T0, 1) } }] }));
+  ok(!r.st.plans[0].done && r.x.dropped.some(d => d.field === 'plan_done' && /after today/.test(d.reason)) && r.x.asks.length === 1, 'a close dated after today is dropped; closing is irreversible ⇒ ONE closed question');
+  r = run(mk('دیروز تمرین رو حل کردم.', P1, { plan_done: [{ plan_id: 'pl1', done: true, span: 'تمرین رو حل کردم', when: { span: 'دیروز', hour: '', iso: T0 } }] }));
+  ok(!r.st.plans[0].done && r.x.asks.length === 1, 'a close whose day disagrees with the page calendar: dropped, ONE closed question');
+  r = run(mk('قسط رو دیروز ریختم.', { deadlines: [{ id: 'd1', what: 'قسط', date: addDays(T0, 3) }] }, { deadline_done: [{ deadline_id: 'd1', span: 'قسط رو دیروز ریختم', how: 'done', when: { span: 'دیروز', hour: '', iso: y } }] }));
+  ok(r.st.deadlines[0].done && r.st.deadlines[0].doneDay === y && r.st.past.length === 0, 'R2: a deadline close carries her day; no past row');
+  r = run(mk('مقاله رو فرستادم.', { deadlines: [{ id: 'd1', what: 'مقاله', date: T0 }] }, { deadline_done: [{ deadline_id: 'd1', span: 'مقاله رو فرستادم', how: 'done' }] }));
+  ok(r.st.deadlines[0].done && !('doneDay' in r.st.deadlines[0]), 'a close without a day: done, no invented day (doneAt is the message time)');
+  // the R2 relabels: no eval case books a close and a past for the same message any more
+  let both = 0; for (const f of fs.readdirSync(path.join(DIR, 'cases')).filter(x => /\.json$/.test(x))) for (const c of loadCases(f)) { const e = c.expect || {}; if (((e.plan_done || []).length || (e.deadline_done || []).length) && (e.past || []).length) both++; }
+  ok(both === 0, 'R2: no eval case books both a close and past (' + both + ')');
 }
 
 /* ================= 6. purity ================= */

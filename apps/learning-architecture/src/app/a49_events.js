@@ -215,13 +215,22 @@
       push("Plan", { span: p.span, payload: { rid: run + "#pl" + (i + 1), text: str(p.what_span || p.span), when: whenOf(p.when), repeat: copy(p.repeat || { per: "", n: 0 }), same_as: str(p.same_as), on_guess: str(p.on_guess), step_id: str(p.step_id) } }, p.problem_ref);
       return "";
     });
-    each("plan_done", out.plan_done, function (p) { push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false } }); return ""; });
+    var closed = [];   // R2: the spans of this message's verified closes (a past item for the same words would be a second row)
+    function closeWhen(w) { var r = whenOk(w); if (r) return r; var iso = str(w && w.iso); return iso && !/^[a-z]/.test(iso) && today && iso > today ? "a close dated after today" : ""; }
+    each("plan_done", out.plan_done, function (p) {
+      var w = closeWhen(p.when); if (w) return w;
+      push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false, when: whenOf(p.when) } }); closed.push(str(p.span)); return "";
+    });
     each("deadlines", out.deadlines, function (d, i) {
       var w = whenOk(d.when); if (w) return w;
       push("Deadline", { span: d.span, payload: { rid: run + "#dl" + (i + 1), what: str(d.what_span || d.span), when: whenOf(d.when), replaces: str(d.replaces) } }, d.problem_ref); return "";
     });
-    each("deadline_done", out.deadline_done, function (d) { push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done" } }); return ""; });
+    each("deadline_done", out.deadline_done, function (d) {
+      var w = closeWhen(d.when); if (w) return w;
+      push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done", when: whenOf(d.when) } }); closed.push(str(d.span)); return "";
+    });
     each("past", out.past, function (p) {
+      if (p.span && closed.some(function (c) { return c && (V.spanIn(p.span, c) || V.spanIn(c, p.span)); })) return "R2: the close of an open plan / deadline in this message is the record; a past item for the same words would be a second row";
       var w = whenOk(p.when); if (w) return w;
       var piso = str(p.when && p.when.iso); if (piso && !/^[a-z]/.test(piso) && today && piso > today) return "a past act after today";
       push("Past", { span: p.span, payload: { when: whenOf(p.when) } }); return "";
@@ -457,14 +466,14 @@
           put("plans", p.rid, x); if (e.derive) node(p.rid, e.derive.inputs, i); break;
         case "PlanDone":
           x = rec("plans", p.plan_id); if (!x || x.state !== "open") { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open plan " + p.plan_id, target: p.plan_id }); return; }
-          x.done = true; x.state = p.done === false ? "notdone" : "done"; x.doneAt = e.at; break;
+          x.done = true; x.state = p.done === false ? "notdone" : "done"; x.doneAt = e.at; if (p.when && p.when.iso) { x.doneDay = str(p.when.iso); if (p.when.by && p.when.by !== "none") x.doneBy = p.when.by; } break;
         case "Deadline":
           var wd = p.when || {}; x = { id: p.rid, type: "deadline", what: str(p.what), date: str(wd.iso), done: false, problem_id: e.problem_id, src_msg: e.src_msg, corr: [] }; if (wd.hour) x.time = str(wd.hour);
           if (p.replaces) { var od2 = rec("deadlines", p.replaces); if (od2 && !od2.done && !od2.moved) { od2.moved = { to: p.rid, date: x.date, at: e.at, by: e.id }; x.movedFrom = p.replaces; } }   // a moved deadline: the old row stays, marked moved
           put("deadlines", p.rid, x); break;
         case "DeadlineDone":
           x = rec("deadlines", p.deadline_id); if (!x || x.done) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open deadline " + p.deadline_id, target: p.deadline_id }); return; }
-          x.done = true; x.doneAt = e.at; x.how = p.how === "cancelled" ? "cancelled" : "done"; break;
+          x.done = true; x.doneAt = e.at; x.how = p.how === "cancelled" ? "cancelled" : "done"; if (p.when && p.when.iso) { x.doneDay = str(p.when.iso); if (p.when.by && p.when.by !== "none") x.doneBy = p.when.by; } break;
         case "Past": st.past.push({ id: e.id, k: "pastact", at: e.at, day: str((p.when || {}).iso), quote: e.span, src: { mid: e.src_msg }, by: "her" }); break;
         case "Forecast":
           put("fcasts", p.rid, { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] }); break;

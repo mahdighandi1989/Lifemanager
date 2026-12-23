@@ -665,18 +665,9 @@
       "done": true,
       "span": "به بانک زنگ زدم"
      }
-    ],
-    "past": [
-     {
-      "span": "به بانک زنگ زدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
-   }
+   },
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «به بانک زنگ زدم» is removed."
   },
   {
    "id": "uncertain-un_n05",
