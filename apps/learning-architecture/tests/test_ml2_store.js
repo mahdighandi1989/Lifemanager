@@ -490,6 +490,74 @@ section('s6');
   ok(withId === 6, 'x4: six eval results name the calc they rest on (' + withId + ')');
 }
 
+/* ================= 5e. ST prep (builder ml2-stprep; STATE ruling Q3 of «ml2-s6 DONE»): a Result whose calc_id names a calc is DERIVED from
+   it — derive {inputs:[calc_id], result} — so her stated result built on a calc goes stale when an input of that calc is corrected, by
+   reachability over the graph (never by digits), and a take-back restores it exactly ================= */
+section('stprep');
+{
+  const T0 = TODAY;
+  const mk = (text, open, expect, mid) => ({ id: 'stp', context: { today: { iso: T0 }, msg: { id: mid || 'm1', text: text }, open: open || {} }, expect: expect });
+  const xt = (c, run, at, log) => EV.fromExtract(expand(c), c.context, { at: atOf(at || 0), run: run, G: G, log: log || [] });
+  const corrOf = (id, d, v, k) => EV.event('Correction', { id: id, at: atOf(k), src_msg: 'mk', span: String(v), problem_id: '', by: 'extractor@t', run: 't', payload: { corr_id: 'k_' + id, mode: 'fix', target: { kind: 'datum', id: d, msg_id: '', old_span: '' }, fix_span: String(v), fix_value: String(v), rests: [] } });
+  // 1. one message: her data, her line, her result on that line (calc_id) ⇒ the Result event carries the edge
+  const TX = 'طول ۸ و عرض ۵ ـه، ۸ × ۵ = ۴۰، پس جواب ۴۰ متر مربع';
+  const M1 = mk(TX, {}, { parts: { data: [{ id: 'd1', span: 'طول ۸', name: 'طول', value: '8', value_span: '۸', unit: '', replaces: '' }, { id: 'd2', span: 'عرض ۵', name: 'عرض', value: '5', value_span: '۵', unit: '', replaces: '' }, { id: 'd3', span: 'جواب ۴۰', name: 'جواب', value: '40', value_span: '۴۰', unit: '', replaces: '' }] },
+    calc: [{ id: 'c1', span: '۸ × ۵ = ۴۰', expr: '$1*$2', inputs: ['d1', 'd2'], result: '40', result_span: '۴۰', approx: false, approx_span: '' }],
+    results: [{ span: 'جواب ۴۰ متر مربع', kind: 'final', value: '40', step: '', problem_ref: 'none', calc_id: 'c1' }] });
+  const x1 = xt(M1, 'r1'), L1 = x1.events, re = L1.find(e => e.kind === 'Result');
+  ok(!x1.dropped.length && re && re.derive && eq(re.derive.inputs, ['r1#c1']) && re.derive.result === '40' && re.derive.expr === '' && eq(EV.check(re), []), 'Q3: a Result with calc_id gets derive {inputs:[that calc], result} (' + J(re && re.derive) + ')');
+  const s1 = EV.state(L1), rs = s1.results[0];
+  ok(rs && eq(rs.inputs, ['r1#c1']) && rs.calc_id === 'r1#c1' && eq(EV.staleIds(s1), []), 'Q3: the result record carries the edge; nothing is stale before any correction');
+  ok(EV.graph(s1).some(n => n.id === rs.id && eq(n.inputs, ['r1#c1'])), 'Q3: the edge is in the store graph');
+  // 2. an input of her line is corrected ⇒ her line AND her result are stale; the result's mark names the correction, proposes no number
+  const L2 = L1.concat([corrOf('ev_k1', 'r1#d1', 9, 5)]), s2 = EV.state(L2);
+  ok(eq(EV.staleIds(s2), ['r1#c1', 'r1#r1']), 'Q3: correcting an input of the calc ⇒ the calc and her result on it are stale (' + J(EV.staleIds(s2)) + ')');
+  ok(eq(EV.staleIds(s2), runnerReach(EV.graph(s1), ['r1#d1'])), 'Q3: the stale set = reachability from the corrected datum over the graph');
+  const r2 = s2.results[0]; ok(r2.stale && r2.stale.by === 'ev_k1' && eq(r2.stale.nums, []) && r2.value === '40', 'Q3: the stale mark on the result names the correction, proposes no number, keeps her value');
+  // 3. digit-blind: a datum of the same message holding the result's digits (40) is corrected ⇒ nothing reached, nothing stale
+  ok(eq(EV.staleIds(EV.state(L1.concat([corrOf('ev_k2', 'r1#d3', 41, 5)]))), []), 'Q3: correcting a datum that only shares her result\'s digits (40) stales nothing — the graph decides, not the digits');
+  // 4. take-back: the correction undone ⇒ the fold equals the log without it, nothing stale
+  const L3 = EV.takeBack(L2, 'ev_k1', { at: atOf(6), run: 'tb' }), s3 = EV.state(L3);
+  ok(eq(s3, s1) && eq(EV.staleIds(s3), []), 'Q3: take-back of the correction restores her result exactly (not stale)');
+  ok(eq(EV.staleIds(EV.state(EV.takeBack(L3, L3[L3.length - 1].id, { at: atOf(7), run: 'tb2' }))), ['r1#c1', 'r1#r1']), 'Q3: an undo of the undo brings the staleness back');
+  // 5. calc_id "" ⇒ no edge, never stale (the page never guesses which line a result rests on)
+  const M0 = clone(M1); M0.expect.results[0].calc_id = '';
+  const x0 = xt(M0, 'r1'), s0 = EV.state(x0.events.concat([corrOf('ev_k3', 'r1#d1', 9, 5)]));
+  ok(x0.events.find(e => e.kind === 'Result').derive === null && eq(EV.staleIds(s0), ['r1#c1']), 'Q3: a result with calc_id "" has no edge; only her line goes stale');
+  // 6. a result on an OPEN calc of an earlier message (context.calcs) ⇒ edge to it, stale through its own inputs
+  const OPEN = { data: [{ id: 'dt_a', value: '8' }, { id: 'dt_b', value: '9' }, { id: 'dt_z', value: '17' }], calcs: [{ id: 'c_s', expr: '$1+$2', inputs: ['dt_a', 'dt_b'], result: '17' }] };
+  const M6 = mk('پس جوابم ۱۷ ـه', OPEN, { results: [{ span: 'جوابم ۱۷', kind: 'final', value: '17', step: '', problem_ref: 'none', calc_id: 'c_s' }] }, 'm6');
+  const b6 = EV.fromOpen(OPEN, { at: atOf(-60), run: 'open' }), x6 = xt(M6, 'r6', 1, b6), L6 = b6.concat(x6.events);
+  ok(eq((x6.events.find(e => e.kind === 'Result').derive || {}).inputs, ['c_s']), 'Q3: a result naming an open calc gets the edge to that calc id');
+  ok(eq(EV.staleIds(EV.state(L6.concat([corrOf('ev_k6', 'dt_b', 10, 5)]))), ['c_s', 'r6#r1']), 'Q3: correcting an input of the open calc ⇒ the calc and the later result on it are stale');
+  ok(eq(EV.staleIds(EV.state(L6.concat([corrOf('ev_k7', 'dt_z', 18, 5)]))), []), 'Q3: correcting an unrelated datum (same digits 17) ⇒ nothing stale');
+  // 7. the context's open records: an open result with calc_id and no inputs list gets the same edge (fromOpen)
+  const b7 = EV.fromOpen({ data: OPEN.data, calcs: OPEN.calcs, results: [{ id: 'rs_o', value: '17', text: 'x', calc_id: 'c_s' }] }, { at: atOf(-60), run: 'open' });
+  ok(eq(EV.staleIds(EV.state(b7.concat([corrOf('ev_k8', 'dt_a', 2, 5)]))), ['c_s', 'rs_o']), 'Q3: an open result with calc_id (no inputs list) is derived from that calc too');
+  // 8. property over random graphs: results booked through fromExtract on random calcs; random corrections and take-backs
+  const N_RES = Number(process.env.LLA_ML2_N_RES || 200); let nP6 = 0, nP7 = 0, nP8 = 0;
+  for (let t = 0; t < N_RES; t++) {
+    const seq = { k: 0 }, g = randGraph(2 + ri(5), 1 + ri(6), 0, seq); let log = g.ev.slice();
+    const openC = { calcs: g.calcs.map(id => ({ id: id })) }, resCalc = {};
+    for (let i = 0, nR = 1 + ri(3); i < nR; i++) { const cid = pick(g.calcs), run = 'rq' + t + '_' + i;
+      const x = xt(mk('جوابم همینه', openC, { results: [{ span: 'جوابم همینه', kind: 'final', value: '', step: '', problem_ref: 'none', calc_id: cid }] }, 'mr' + i), run, seq.k++);
+      log = log.concat(x.events); resCalc[run + '#r1'] = cid; }
+    const cur = Object.assign({}, g.vals);
+    for (let k = 0, nK = 1 + ri(4); k < nK; k++) { const c = randCorr(g, cur, seq); log.push(c.e); const tr = EV.fold(log).trail.find(y => y.ev === c.e.id); if (tr && tr.status === 'applied') cur[c.d] = c.nv; }
+    let f = EV.fold(log), sids = EV.staleIds(f.state);
+    // P6: her result on a calc is stale exactly when that calc is stale (calcs here change only through their inputs) — and = the oracle
+    ok(Object.keys(resCalc).every(r => (sids.indexOf(r) >= 0) === (sids.indexOf(resCalc[r]) >= 0)), 'P6 #' + t + ': a result on a calc is stale iff the calc is (' + J(sids) + ')'); nP6++;
+    ok(eq(sids, oracleStale(log, f)), 'P6 #' + t + ': stale with result edges = the independent oracle'); nP6++;
+    // P7: take back every correction ⇒ nothing stale; the fold = the log without the corrections, exactly
+    let tb = log.slice(); log.filter(e => e.kind === 'Correction').forEach((e, j) => { tb = EV.takeBack(tb, e.id, { at: atOf(seq.k++), by: 'her', run: 'tq' + j }); });   // every correction (a refused one may apply once an earlier one is gone)
+    const sb = EV.state(tb); ok(eq(EV.staleIds(sb), []) && eq(sb, EV.state(log.filter(e => e.kind !== 'Correction'))), 'P7 #' + t + ': taking back every correction restores every result (nothing stale; = the log without them)'); nP7++;
+    // P8: one random take-back ⇒ replay-without, and staleness still = the oracle
+    const ts = log.filter(e => e.kind === 'Correction'); if (ts.length) { const L = EV.takeBack(log, pick(ts).id, { at: atOf(seq.k++), by: 'her', run: 'tr' }), fL = EV.fold(L);
+      ok(eq(fL.state, EV.state(effective(L))) && eq(EV.staleIds(fL.state), oracleStale(L, fL)), 'P8 #' + t + ': one take-back = replay without; staleness = oracle'); nP8++; }
+  }
+  console.log('stprep properties: ' + N_RES + ' random graphs with results on calcs — P6 ' + nP6 + ', P7 ' + nP7 + ', P8 ' + nP8);
+}
+
 /* ================= 6. purity ================= */
 section('purity');
 const srcText = fs.readFileSync(path.join(SRC, 'a49_events.js'), 'utf8');
