@@ -725,3 +725,24 @@ Three runs showed «solved — look back» after messages that were not answers:
 4. Reuse the system's existing converters (calendar, units) instead of shipping a second one, and test the tables against what that converter renders.
 5. Test dates against an independent oracle (e.g. ICU's calendar) over every day of the current week, derived from the real today, and replay every labelled example through the checker.
 6. Prove "no behaviour change" mechanically: bundle = old bundle + new file; runner output byte-identical; mutation of the new code turns the runner red.
+
+## Update 2026-12-23 — the event store: staleness as reachability, take-back as replay, no no-op rows, exact units only (Pólya pre-R34 «ml2-s2», step S2)
+- **Challenge.** The page's staleness engine found "what depends on the corrected number" by matching digits, so a second «۱۲» in another problem went stale too, and take-backs had to reconstruct the old state by hand from each record's history — with no-op rows («(اصلاح شد ⇐ «»)») and rows like «۵ میلیون ریال ⇐ ۵۰۰ هزار تومان» that change nothing.
+- **Solution.** An append-only log of typed events (provenance = message id + her exact span; derivation = `derive {inputs, result, expr}` on every calc and every record citing one; `problem_id` on every event) and one pure fold into the record views the page already renders.
+  - Staleness: a record is stale when one of its `derive.inputs` changed after the record was derived, or is itself stale. No value is ever compared to find what is stale; a property test relabels every value ×7 and demands the same stale set.
+  - Take-back: an `Undo` event that names the event it supersedes; the fold replays the log without it (an Undo of an Undo brings it back). "Restores exactly" is then true by construction, and the property test compares against an independent oracle of which events are active.
+  - No no-op rows: the fold, not the renderer, refuses a correction whose new value equals the current one after an exact unit conversion, or is empty; a first value is booked without a row. The trail keeps every refusal with its reason, so nothing disappears silently.
+  - Units: only ratios that are definitions (10 rial per toman, 7 days per week, 12 months per year, 0.0254 m per inch) live in the closed unit table; day ⇄ month and any market-rate currency are incommensurable and produce one closed question.
+- **Pitfalls met.**
+  - A labelled message often books several things at once (a plan and a correction); "the take-back restores the fold before the message" is wrong there — the right oracle is "the fold of everything else".
+  - The same quantity can arrive twice in one output (`parts.data[].replaces` and `retract[]`); applying the first and refusing the second as a no-op gives exactly one row.
+  - Under approx, «۸ ÷ ۳ = ۳» is within one step of her last digit; "wrong" vs "rounded" is the ask queue's question, so the store keeps her number and records `exact: false` beside the verifier's `ok`.
+  - Floating conversion (0.4 m ⇒ 40.000000000000006 cm) must be cleaned before the no-op comparison and compared with the verifier's tolerance-free `numEq`.
+- **How it was proved harmless.** The new bundle equals the previous bundle with the verifier's text replaced by store + verifier, byte for byte; nothing calls either module; the bind oracle and the R33 suites stay green; six deliberate mutations of the store each turn its property test red.
+
+### How to Apply Elsewhere
+1. Give every derived record its input ids at write time; compute "stale" as graph reachability from the changed node, never by matching values.
+2. Make undo an event and the view a pure fold, so restore = replay without the event; test it against an independent activeness oracle with undo-of-undo.
+3. Refuse no-op corrections in the fold (after unit conversion), not in the renderer, and keep the refusal in an audit trail.
+4. Convert units only by exact definitional ratios from a closed table; when no exact ratio exists, ask once instead of assuming a convention.
+5. Seed random property tests reproducibly (print the seed, allow an override) and replay every labelled case through the store, too.
