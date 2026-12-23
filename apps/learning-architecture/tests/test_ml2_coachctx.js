@@ -108,7 +108,13 @@ async function flagOffPrompts(b, run) {
         ev('Calc', { span: '۱۲ × ۵ = ۶۰', payload: { rid: 'cs', expr: '$1*$2', inputs: ['d12', 'd5'], result: '60', approx: false }, derive: { inputs: ['d12', 'd5'], result: '60', expr: '$1*$2' } }),
         ev('Result', { span: 'جوابم ۶۰ تا', payload: { rid: 'rs', kind: 'final', value: '60', step: '', text: 'جوابم ۶۰ تا', calc_id: 'cs' }, derive: { inputs: ['cs'], result: '60', expr: '' } }),
         ev('Calc', { span: '۲ + ۲ = ۴', payload: { rid: 'ck', expr: '$1+$2', inputs: ['lit:2', 'lit:2'], result: '4', approx: false }, derive: { inputs: ['lit:2', 'lit:2'], result: '4', expr: '$1+$2' } }),
-        ev('Correction', { span: '۱۳ بود نه ۱۲', payload: { corr_id: 'k1', mode: 'fix', target: { kind: 'datum', id: 'd12', msg_id: '', old_span: '' }, fix_span: '۱۳', fix_value: '13', rests: [] } })];
+        ev('Correction', { span: '۱۳ بود نه ۱۲', payload: { corr_id: 'k1', mode: 'fix', target: { kind: 'datum', id: 'd12', msg_id: '', old_span: '' }, fix_span: '۱۳', fix_value: '13', rests: [] } }),
+        // ml2-gaps (ruling 3b): her bare «۶۰۰» stored under the thousand carried from her operands (3 100 000 − 2 500 000)
+        ev('Datum', { payload: { rid: 'dm', name: 'e', value: '3100000', unit: '', value_span: '۳ میلیون و ۱۰۰' } }), ev('Datum', { payload: { rid: 'db', name: 'f', value: '2500000', unit: '', value_span: '۲ میلیون و ۵۰۰' } }),
+        ev('Calc', { span: '۶۰۰ کم دارم', payload: { rid: 'cc', expr: '$1-$2', inputs: ['dm', 'db'], result: '600000', result_span: '۶۰۰', said: '600', carried: 1000, approx: false }, derive: { inputs: ['dm', 'db'], result: '600000', expr: '$1-$2' } }),
+        // ml2-gaps (ruling 4): a line she redid keeps its own record, marked replaced
+        ev('Calc', { span: '۱۰ − ۳ = ۸', payload: { rid: 'co', expr: '$1-$2', inputs: ['lit:10', 'lit:3'], result: '8', approx: false }, derive: { inputs: ['lit:10', 'lit:3'], result: '8', expr: '$1-$2' } }),
+        ev('Calc', { span: '۱۰ − ۳ = ۷', payload: { rid: 'cn', expr: '$1-$2', inputs: ['lit:10', 'lit:3'], result: '7', approx: false, replaces: 'co' }, derive: { inputs: ['lit:10', 'lit:3'], result: '7', expr: '$1-$2' } })];
       const st = EV.state(log); window.__ml2st = st;
       APP.ML2_STORE = () => window.__ml2st;
       return { flag: !!APP.Q31.ML2, mOld, stale: EV.staleIds(st), ok: st.calcs.map(c => [c.id, c.ok, c.exact, !!c.rounded, !!c.stale]) };
@@ -135,6 +141,9 @@ async function flagOffPrompts(b, run) {
     const lsr = L[L.indexOf(ls) + 1] || '';
     ok(/↳ نتیجهٔ اعلام‌شدهٔ او «جوابم ۶۰ تا» — ⟳ کهنه/.test(lsr), 'B: her result built on the stale line is listed stale under it (derive edge, ruling Q3) :: ' + lsr);
     ok(L.some(l => /✓ «۲ \+ ۲ = ۴» — نتیجهٔ او ۴ دقیق می‌خواند/.test(l)), 'B: an exact line is ✓');
+    ok(L.some(l => /✓ «۶۰۰ کم دارم» — نتیجهٔ او ۶۰۰ \(یعنی ۶۰۰۰۰۰، مقیاس از عددهای خودش\) دقیق می‌خواند/.test(l)), 'B (ml2-gaps 3b): a line stored under the carried scale shows HER number and the reading it was checked under, ✓');
+    const lrp = L.find(l => /«۱۰ − ۳ = ۸»/.test(l)) || '';
+    ok(/↺ جایگزین‌شده «۱۰ − ۳ = ۸» — نتیجهٔ او ۸ — خودش بعداً همین را دوباره حساب کرد/.test(lrp) && !/✗/.test(lrp) && L.some(l => /✓ «۱۰ − ۳ = ۷»/.test(l)), 'B (ml2-gaps 4): the replaced line keeps her own number (8), marked replaced — not a ✗ to discuss; the new line ✓ :: ' + lrp);
     ok(L.every(l => /^# |^- زمینه \(نه پرسشِ دوم\): /.test(l)), 'B: every line of the block is context, never a page question');
     ok(!/\$\d|lit:|expr|ev_t_|\bcw\b|\bd12\b/.test(blk), 'B: her span only — no expr ($k), no ids');
     ok(!/[؟?]/.test(blk), 'B: the block holds no question mark (it can never become the turn\'s page question)');

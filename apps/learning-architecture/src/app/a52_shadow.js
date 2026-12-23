@@ -114,6 +114,9 @@
     });
     (s.retracts || []).forEach(function (r, i) { if (!r || r.dup) return; F(out.TK, "sret:" + str(r.mid) + ":" + i, "corr|" + key(r.frag) + "=>" + key(r.fix), { active: !r.undone33 }, { src: "session.retracts[" + i + "]", msg: str(r.mid), span: str(r.fix) }); });
     /* ST */
+    /* ml2-gaps (ruling 3c): the ✗ of her lines — the old engine's verdict table (coach.arithBad: her line read as not computing; another
+       person's line excluded) — so a ✗ of either side shows in the ST diff (a line ✓ on one side and ✗ on the other is an entry) */
+    (C.arithBad || []).forEach(function (b) { if (!b || b.other) return; F(out.ST, "bad:" + str(b.seq) + ":" + key(b.expr), "wrong|" + key(str(b.expr) + " = " + str(b.saidT || b.said)), {}, { src: "coach.arithBad#" + str(b.seq), msg: "", span: str(b.expr) + " = " + str(b.saidT || b.said) }); });
     (s.stale26 || []).forEach(function (x, i) { var t = txt(x); F(out.ST, "s26:" + i + ":" + key(t), "stale|" + key(t), {}, { src: "session.stale26[" + i + "]", msg: str(x && (x.mid || x.src)), span: str(t) }); });
     var T = C.story || {}; Object.keys(T).forEach(function (pk) { ((T[pk] && T[pk].items) || []).forEach(function (x) { if (x && x.stale31) F(out.ST, "s31:" + pk + ":" + x.n, "stale|" + key(x.t), {}, { src: "coach.story[" + pk + "]#" + x.n, msg: str(x.mid), span: str(x.t) }); }); });
     try { (AP.liveAll ? AP.liveAll() : []).forEach(function (r) { var pg = S.get("eprog_" + r.p.id), L = ((pg && pg.solve) || {}).live || {}; (L.stale24 || []).forEach(function (x, i) { ((x && x.items && x.items.length) ? x.items : [x]).forEach(function (it, j) { var t = txt(it) || txt(x); F(out.ST, "s24:" + r.p.id + ":" + i + ":" + j + ":" + key(t), "stale|" + key(t), {}, { src: "eprog_" + r.p.id + ".live.stale24[" + i + "]" + (x && x.items ? ".items[" + j + "]" : ""), msg: str(x && (x.mid || x.src)), span: str(t) }); }); }); }); } catch (e) { }
@@ -138,7 +141,8 @@
     var out = {}; SH.FAMILIES.forEach(function (f) {
       var B = {}, Aa = {}; ((before && before[f]) || []).forEach(function (x) { B[x.id] = x; }); ((after && after[f]) || []).forEach(function (x) { Aa[x.id] = x; });
       var L = []; Object.keys(Aa).forEach(function (id) { var a = Aa[id], b = B[id]; if (!b || J(b.val) !== J(a.val)) L.push(a); });
-      Object.keys(B).forEach(function (id) { if (!own(Aa, id)) { var b = B[id]; L.push({ id: id, key: b.key, val: b.key.indexOf("corr|") === 0 || b.key.indexOf("stale|") === 0 ? { active: false } : { gone: true }, prov: b.prov }); } });
+      Object.keys(B).forEach(function (id) { if (!own(Aa, id)) { var b = B[id]; if (b.key.indexOf("wrong|") === 0) return;   /* a ✗ is the verdict at booking: the old table keeping only its last 12 drops nothing she said */
+        L.push({ id: id, key: b.key, val: b.key.indexOf("corr|") === 0 || b.key.indexOf("stale|") === 0 ? { active: false } : { gone: true }, prov: b.prov }); } });
       out[f] = L;
     });
     return out;
@@ -168,12 +172,16 @@
     var live = []; try { live = AP.liveAll ? AP.liveAll() : []; } catch (e) { }
     o.problems = live.map(function (r) { return { id: str(r.p.id), title: str(r.p.title), focused: str(r.p.id) === cur }; });
     (st.problems || []).forEach(function (p) { if (!live.some(function (r) { return str(r.p.id) === p.id; })) o.problems.push({ id: p.id, title: str(p.statement), focused: false }); });
-    o.plans = (st.plans || []).filter(function (p) { return p.state === "open"; }).map(function (p) { return { id: p.id, text: p.text, when: p.when }; });
-    o.deadlines = (st.deadlines || []).filter(function (d) { return !d.done && !d.moved; }).map(function (d) { return { id: d.id, what: d.what, date: d.date }; });
+    /* ml2-gaps (contract ml2.x5): a time is day + hour (plans.hour, deadlines.time when set); a datum's / a line's own written span
+       (value_span, result_span: the carried scale is read from them), a range-valued datum's pair, a replaced line's replacement, and the
+       open held items (her quiet holds with their own words) */
+    o.plans = (st.plans || []).filter(function (p) { return p.state === "open"; }).map(function (p) { var x = { id: p.id, text: p.text, when: p.when }; if (p.hour) x.hour = p.hour; return x; });
+    o.deadlines = (st.deadlines || []).filter(function (d) { return !d.done && !d.moved; }).map(function (d) { var x = { id: d.id, what: d.what, date: d.date }; if (d.time) x.time = d.time; return x; });
     o.fcasts = (st.fcasts || []).filter(function (f) { return !f.outcome; }).map(function (f) { return { id: f.id, text: f.q, p: f.p }; });
     o.guesses = (st.guesses || []).map(function (g) { return { id: g.id, text: g.text }; });
-    o.data = (st.data || []).map(function (d) { return { id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id }; });
-    o.calcs = (st.calcs || []).map(function (c) { return { id: c.id, expr: c.expr, inputs: c.inputs, result: c.result }; });
+    o.data = (st.data || []).map(function (d) { var x = { id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id }; if (d.value_span) x.value_span = d.value_span; if (d.range) x.range = copy(d.range); return x; });
+    o.calcs = (st.calcs || []).map(function (c) { var x = { id: c.id, expr: c.expr, inputs: c.inputs, result: c.result }; if (c.result_span) x.result_span = c.result_span; if (c.replacedBy) x.replaced_by = c.replacedBy; return x; });
+    o.held = (st.held || []).filter(function (h) { return !h.resolved; }).map(function (h) { return { id: h.id, field: h.field, span: h.span, options: (h.options || []).slice(), msg_id: h.src_msg }; });
     o.corrections = (st.corrections || []).map(function (c) { return { id: c.id, target: c.target && c.target.id, old: c.old, fix: c["new"], msg_id: c.src_msg }; });
     o.steps = [];
     try { live.forEach(function (r) { var pg = AP.S.get("eprog_" + r.p.id), L = ((pg && pg.solve) || {}).live || {}; (L.steps || []).forEach(function (x, i) { var id = str(x.id || x.eid || ("st" + (i + 1))); o.steps.push({ id: id, problem_id: str(r.p.id), text: str(x.t || x.text || x.title) }); }); }); } catch (e) { }
@@ -228,7 +236,7 @@
   /* S5: a recorded output names the ids of the context it was written for (page ids are time-based, so a replay gives other ones). Each
      recorded id is mapped to the id of the SAME record in this context: the same list, the same text after norm() (else the same place in
      the list); her message ids by her text. Only string values equal to a mapped id change; nothing else of the output is touched. */
-  var TEXTK = ["title", "text", "what", "name", "concept", "expr"];
+  var TEXTK = ["title", "text", "what", "name", "concept", "expr", "span"];   // span: a held item (ml2.x5)
   function itemText(x) { for (var i = 0; i < TEXTK.length; i++) if (x && x[TEXTK[i]] != null && str(x[TEXTK[i]])) return key(x[TEXTK[i]]); return ""; }
   SH.idMap = function (recCtx, ctx) {
     var m = {}, ro = (recCtx && recCtx.open) || {}, co = (ctx && ctx.open) || {};
@@ -284,6 +292,8 @@
       if (e.kind === "Undo" && stOf[e.id] === "applied") { var c = byId[e.supersedes] || {}; F(out.TK, "undo:" + e.id, "undo|" + key(((c.payload || {}).fix_span) || ((c.payload || {}).fix_value)), {}, { src: "shadow.log", ev: e.id, msg: e.src_msg, span: e.span }); }
     });
     ["calcs", "plans", "results", "steps"].forEach(function (v) { (state[v] || []).forEach(function (r) { if (r.stale) F(out.ST, "stale:" + v + ":" + r.id, "stale|" + key(r.span || r.text || r.quote), {}, pv(r, "shadow." + v + "#" + r.id)); }); });
+    /* ml2-gaps (ruling 3c): the ✗ of her lines in the store (a line with her result that does not compute, ok:false) */
+    (state.calcs || []).forEach(function (c) { if (c.result !== "" && c.result != null && !c.ok) F(out.ST, "wrong:" + c.id, "wrong|" + key(c.span), {}, pv(c, "shadow.calcs#" + c.id)); });
     return out;
   };
   /* the turn's own events (STORY, STAGE, LOOP) */

@@ -1713,11 +1713,14 @@
     var G = EVm && EVm.graph ? EVm.graph(st) : [], rid = {}; R.forEach(function (r) { rid[r.id] = r; });
     C.forEach(function (c, i) {
       if (!c || !c.span) return;
-      var her = c.result !== "" && c.result != null ? fa(String(c.result)).replace(".", "٫") : "", when = curMid && c.src_msg === curMid ? "همین پیام" : "پیامِ پیشین";
+      /* ml2-gaps (ruling 3b): a line stored under the scale carried from her operands shows HER number and the reading it was checked under */
+      var her = c.said ? fa(String(c.said)).replace(".", "٫") + " (یعنی " + ml2Num(c.result) + "، مقیاس از عددهای خودش)" : c.result !== "" && c.result != null ? fa(String(c.result)).replace(".", "٫") : "", when = curMid && c.src_msg === curMid ? "همین پیام" : "پیامِ پیشین";
       var on = R.filter(function (r) { return (r.inputs || []).indexOf(c.id) >= 0 || r.calc_id === c.id; });
       var down = EVm && EVm.reach ? EVm.reach(G, [c.id]).filter(function (x) { return rid[x]; }) : [];
       var mark, txt, coach = "", good = false;
-      if (c.stale) {
+      if (c.replacedBy) {   // ml2-gaps (ruling 4): a line she redid keeps its own record; the coach reads it as replaced, not as a verdict to discuss
+        mark = "↺ جایگزین‌شده"; txt = "«" + c.span + "»" + (her ? " — نتیجهٔ او " + her : "") + " — خودش بعداً همین را دوباره حساب کرد (سطرِ تازه جای آن است)"; good = true;
+      } else if (c.stale) {
         var re = (c.stale.nums || [])[0] || {};
         mark = "⟳ کهنه"; txt = "«" + c.span + "»" + (her ? " — نتیجهٔ او " + her : "") + " — یکی از ورودی‌هایش بعداً اصلاح شد" + (c.stale.frag || c.stale.fix ? " («" + fa(c.stale.frag) + "» شد «" + fa(c.stale.fix) + "»)" : "") + "؛ این سطر دیگر با داده‌اش نمی‌خواند";
         if (ml2Num(re.re)) coach = "با ورودیِ تازه " + ml2Num(re.re) + " می‌شود";

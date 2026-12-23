@@ -74,8 +74,10 @@ const RULES = [
       ? R_('side-effect', 'the old side projects the practice record\'s urhythm (written when the coach opens a practice file, whatever she said this turn); the new path projects only a rhythm she states in the message') : null },
 
   /* ---------- STAGE ---------- */
+  /* ml2-gaps (STATE ruling 6 of «ml2-s5 DONE»): the STAGE gate compares ROUTING (the 🧭 stage), never the coach's progress event — such an
+     entry is outside the gate's count (gate: 'outside'; tally.outside), still listed and classified */
   { id: 'COACHEV-STAGE', test: (e) => e.family === 'STAGE' && e.kind === 'only_old' && e.key === 'result' && /coachEv/.test(str(P(e, 'old').src))
-      ? R_('side-effect', 'session.coachEv «chatok» is the coach\'s report that the message advanced a stage — a stage-progress event, not her stated result; the new path books those lines as calcs / checks and derives the stage from the records (design §5.2 A.ROUTE.model). The STAGE switch gate must compare routing (🧭), not this projection') : null },
+      ? Object.assign(R_('side-effect', 'session.coachEv «chatok» is the coach\'s report that the message advanced a stage — a stage-progress event, not her stated result and not a routing decision; the new path books those lines as calcs / checks and derives the stage from the records (design §5.2 A.ROUTE.model). Outside the STAGE gate (§7.4: the gate compares routing — the 🧭 stage — not this projection)'), { gate: 'outside' }) : null },
   { id: 'OWNLOG-PART', test: (e) => e.family === 'STAGE' && e.kind === 'only_old' && /^part\|/.test(e.key) && /ownLog/.test(str(P(e, 'old').src))
       ? R_('intended', 'coach.ownLog: the part of the problem the COACH reported she stated; the new path books a part only from her own span (parts / data, every span checked) — the coach\'s reading is no longer the record (design §3, STMT)') : null },
   { id: 'ML2-PART', test: (e, c) => e.family === 'STAGE' && e.kind === 'only_ml2' && /^part\|/.test(e.key) && c.spanOk(e)
@@ -114,8 +116,17 @@ const RULES = [
       ? R_('intended', 'the old engine moves the record when she answers its date / done question (a word-matched «آره»); the new path asked nothing (the day inside the grammar was booked when she said it)') : null },
   { id: 'PLAN-REPEAT', test: (e, c) => e.family === 'DATE' && e.kind === 'only_old' && /^plan\|/.test(e.key) && c.repeatPlan(e)
       ? R_('intended', 'one occurrence of a repeating plan («هفته‌ای سه بار») closes nothing (contract x3 plan_done ruling); the old engine changed the plan on her report of one session') : null },
+  /* ml2-gaps (ruling 2, contract ml2.x5): a quiet hold is kept with its own words; the completing plan of a later message names it by held_id */
   { id: 'UNCERTAIN-HOLD', test: (e, c) => e.family === 'DATE' && e.kind === 'only_old' && c.heldUncertain(e)
-      ? R_('side-effect', 'the extractor held the plan as uncertain (two readings of its day) — nothing booked, no page question; when her next message gives the day, the plan\'s own words are in the previous message, so the new path has no slot to book it then', 'gap: an uncertain plan resolved by her next message is never booked') : null },
+      ? (c.heldResolved(e) ? R_('intended', 'the extractor held the plan as uncertain (two readings of its day): nothing guessed, no page question (a quiet hold, contract ml2.x2); the hold kept her own words, and her later message ' + c.heldResolved(e) + ' gave the day — the plan was booked then from the held item (held_id, ml2.x5); the old engine booked it at once with no day')
+        : R_('side-effect', 'the extractor held the plan as uncertain (two readings of its day) — nothing booked, no page question; no later message completes the held item (held_id), so the new path never books it', 'gap: an uncertain plan resolved by her next message is never booked')) : null },
+  /* ml2-gaps (ruling 3c): the ✗ of her lines is projected into the ST diff on both sides (old: coach.arithBad; new: calcs with ok:false) */
+  { id: 'ST-WRONG-BOTH', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && (e.kind === 'only_old' || e.kind === 'only_ml2') && c.sameTurn(e, x => x.family === 'ST' && /^wrong\|/.test(x.key) && x.kind !== e.kind && nums(rest(x.key)).some(n => nums(rest(e.key)).indexOf(n) >= 0))
+      ? R_('side-effect', 'the same ✗ of her line on both sides: the old engine keys it by its own reading of the expression, the new path by her span (the numbers agree)') : null },
+  { id: 'ST-WRONG-ML2', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && e.kind === 'only_ml2' && c.calcRec(e) && !c.calcRec(e).ok
+      ? R_('intended', 'her line «' + str(P(e, 'ml2').span).slice(0, 70) + '» does not compute: the page\'s exact arithmetic over its inputs as her message stands there gives ' + c.calcRec(e).value + ', her number is ' + (c.calcRec(e).said || c.calcRec(e).result) + ' (no reading of it, the carried scale of her operands included, is that value, nor its rounding at her last digit) — kept with her numbers (✗); the old engine marked no ✗ on it') : null },
+  { id: 'ST-WRONG-OLD', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && e.kind === 'only_old' && c.okLineOf(e)
+      ? R_('intended', 'the old engine\'s ✗ on «' + rest(e.key).slice(0, 60) + '»; the new path checks the same line ✓ — ' + c.okLineOf(e)) : null },
   { id: 'CHANGED', test: (e) => e.kind === 'changed' ? R_('side-effect', 'the same key on both sides with another value (the record exists on both)') : null },
 ];
 
@@ -125,8 +136,9 @@ function ev49() {
   for (const f of ['a50_verify.js', 'a49_events.js']) vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), c, { filename: f });
   return c.APP.EV49;
 }
+let EVC = null; function ev49c() { return EVC || (EVC = ev49()); }
 function trails(recs) {
-  const EV = ev49(), by = {}, out = {}; (recs || []).forEach(r => { (by[r.sid] = by[r.sid] || []).push(r); });
+  const EV = ev49c(), by = {}, out = {}; (recs || []).forEach(r => { (by[r.sid] = by[r.sid] || []).push(r); });
   Object.keys(by).forEach(sid => { const L = by[sid].sort((a, b) => a.turn - b.turn), log = [];
     L.forEach(r => { (r.events || []).forEach(e => log.push(e)); const f = EV.fold(log.slice(), {}); out[sid + '|' + r.turn] = { trail: f.trail, log: log.slice() }; }); });
   return out;
@@ -175,6 +187,16 @@ function ctxFor(entries, recs) {
     repeatPlan: (e) => { const t = tr(e); return (t.log || []).some(v => v.kind === 'Plan' && v.payload && v.payload.repeat && +v.payload.repeat.n > 1 && overlap(str(v.payload.text), rest(e.key))); },
     heldUncertain: (e) => { const recsS = (recs || []).filter(r => r.sid === e.sid && r.turn <= e.turn);
       return recsS.some(r => ((r.out || {}).uncertain || []).some(u => u.field === 'plans' && overlap(u.span, rest(e.key)))); },
+    /* ml2-gaps: a later record of the session books a Plan / Deadline that completes the held item (held_id) whose span is this plan's words */
+    heldResolved: (e) => { const recsS = (recs || []).filter(r => r.sid === e.sid && r.turn >= e.turn); let hit = '';
+      recsS.forEach(r => { if (hit) return; (r.events || []).forEach(v => { if (!hit && (v.kind === 'Plan' || v.kind === 'Deadline') && v.payload && v.payload.held_id && overlap(str(v.span), rest(e.key))) hit = r.msg_id + ' «' + normT(r.ctx.msg.text).slice(0, 40) + '»'; }); });
+      return hit; },
+    /* the store's record of the ✗ line (the fold up to this turn) */
+    calcRec: (e) => { const t = tr(e), id = str(P(e, 'ml2').src).replace(/^shadow\.calcs#/, ''); if (!id) return null; const f = ev49c().fold((t.log || []).slice(), {}); return (f.state.calcs || []).filter(x => x.id === id)[0] || null; },
+    /* a line of this turn the store checks ✓ whose numbers are the old ✗ line's (her result among them) */
+    okLineOf: (e) => { const t = tr(e), N = nums(rest(e.key)); if (!N.length) return ''; const f = ev49c().fold((t.log || []).slice(), {}); const r = rec(e); const mid = r ? r.msg_id : '';
+      const L = (f.state.calcs || []).filter(x => x.src_msg === mid && x.ok && x.result !== '' && (N.indexOf(Number(x.said || x.result)) >= 0 || N.indexOf(Number(x.result)) >= 0))[0];
+      return L ? 'the store\'s line «' + str(L.span).slice(0, 60) + '» = ' + L.value + (L.said ? ' (her «' + L.said + '» under the scale ' + L.carried + ' carried from her operands)' : '') + (L.exact ? ', exact' : ', her correct rounding') : ''; },
     /* the recorded output left problem_ref none on a message the old engine filed under a live problem that her words continue */
     modelMiss: (e) => { const r = rec(e); return !!(r && MODEL_MISS[(normT(r.ctx.msg.text).slice(0, 40)) + '|' + e.family]); },
   };
@@ -209,11 +231,11 @@ function manualTable(run) { const f = path.join(__dirname, 'fixtures', 'ml2rec',
 /* classifyLog(diff, {run, recs}) — fills class / rule / why (and harm) on every entry, in place; returns the diff */
 function classifyLog(diff, opt) {
   opt = opt || {}; const E = (diff && diff.entries) || [], c = ctxFor(E, opt.recs), M = (manualTable(opt.run) || {}).entries || {};
-  E.forEach(e => { delete e.pair; delete e.pairSame; delete e.pairProj; delete e.pairDiff; delete e.harm; }); pairUp(E);
+  E.forEach(e => { delete e.pair; delete e.pairSame; delete e.pairProj; delete e.pairDiff; delete e.harm; delete e.gate; }); pairUp(E);
   E.forEach(e => {
     const r = c.rec(e), mk = (r ? keyText(r.ctx.msg.text) : '?') + '|' + e.family + '|' + e.kind + '|' + e.key;
     if (M[mk]) { e.class = M[mk].class; e.rule = 'MANUAL'; e.why = M[mk].why; if (M[mk].harm) e.harm = M[mk].harm; return; }
-    for (const R of RULES) { let x = null; try { x = R.test(e, c); } catch (er) { x = null; } if (x) { e.class = x.class; e.rule = R.id; e.why = x.why; if (x.harm) e.harm = x.harm; return; } }
+    for (const R of RULES) { let x = null; try { x = R.test(e, c); } catch (er) { x = null; } if (x) { e.class = x.class; e.rule = R.id; e.why = x.why; if (x.harm) e.harm = x.harm; if (x.gate) e.gate = x.gate; return; } }
     e.class = 'unexplained'; e.rule = ''; e.why = 'no rule found the cause';
   });
   diff.classified = { v: 'ml2.classify.v1', rules: RULES.map(r => r.id), manual: Object.keys(M).length };
@@ -227,7 +249,7 @@ function tally(diff) {
   const C = {}; CLASSES.forEach(k => { C[k] = 0; }); C.unclassified = 0; const H = {}; let harm = 0;
   ((diff && diff.entries) || []).forEach(e => { if (e.class && C[e.class] != null) C[e.class]++; else C.unclassified++;
     if (e.harm) { harm++; const k = e.harm.split(':')[0]; H[k] = (H[k] || 0) + 1; }
-    if (e.sup || e.family === '*') return; const t = T[e.family]; if (!t) return; t[e.kind] = (t[e.kind] || 0) + 1; if (e.pair) t.paired++; });
+    if (e.sup || e.family === '*') return; const t = T[e.family]; if (!t) return; t[e.kind] = (t[e.kind] || 0) + 1; if (e.pair) t.paired++; if (e.gate === 'outside') t.outside = (t.outside || 0) + 1; });
   return { families: T, classes: C, harm, harmBy: H };
 }
 module.exports = { classifyLog, tally, CLASSES, RULES, normT, similar };
