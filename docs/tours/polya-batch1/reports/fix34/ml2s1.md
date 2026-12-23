@@ -9,7 +9,7 @@ Mandate: design `docs/decisions/2026-12-23-ml2-design.md` §3.2, §8.2, §9 row 
 3. Eval runner `tests/test_ml2_eval_schema.js` imports norm / spanIn / readings / numEq / hasReading / evalExpr / calcCheck / checkSpans / checkIds from the module. Output before = after (diff empty, 938 cases, NO ERRORS). Mutations of a50 turn it red.
 4. Bundle = previous bundle + a50 text, byte for byte. `build.py --check` in sync.
 5. `tests/test_ml2_verify.js`: 529 checks, NO ERRORS.
-6. bind_oracle 373/373 (`S/ml2s1_bind.log`); fcast (`S/ml2s1_fcast.log`); take (`S/ml2s1_take.log`) — see the hand-back for their final lines.
+6. bind_oracle green 373/373, NO ERRORS (`S/ml2s1_bind.log`); `test_tour1_r33_fcast.js` PASS, exit 0 (`S/ml2s1_fcast.log`); `test_tour1_r33_take.js` NO ERRORS, exit 0 (`S/ml2s1_take.log`).
 7. Docs: WORKLOG (201), PROGRESS 198, HANDBOOK §12 row 136 — the asked numbers (203 / 200 / 138) were refused by the gate (no gaps), next free used; AUDIT_LOG line; experiences `## Update 2026-12-23 … «ml2-s1»`. Docs gate 14 passed.
 
 ## Next step
