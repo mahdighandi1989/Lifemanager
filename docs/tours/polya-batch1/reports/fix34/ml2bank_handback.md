@@ -26,5 +26,11 @@ Files `apps/learning-architecture/tests/ml2_eval/cases/blind_<family>.json`; uns
 - Docs: design §10 «Code-blind bank (ml2bank)», AUDIT_LOG line; docs gate 14 passed; build --check in sync.
 - Independent label pass: NOT run. There is no fresh-reviewer tool in this subagent, and a cloud session can neither see the unpushed branch nor report back. The dispute rate is unmeasured.
 
-## Next step (coordinator)
-Launch a fresh reviewer that gets ONLY schema.json, design §3–4/§10 and the blind_*.json files (no ml2bank reasoning). Have it dispute labels per case, then move each disputed case to ambiguous.json or fix it, and report the dispute rate.
+## Label check applied (2026-12-23)
+- Verdicts are in `S/ml2bankcheck/verdicts.json`: 381 AGREE, 15 DISPUTE, 27 AMBIGUOUS.
+- The past ruling is applied in all files; 38 cases relabelled. Also fixed: dd05, un05, un15.
+- 18 cases moved to ambiguous.json, which now holds 51. 10 fresh cases added; 415 scored. All fields are at ≥ 15 positives and ≥ 8 look-alikes.
+- Runner: NO ERRORS. Docs gate: 14 passed.
+
+## Next step
+Nothing for ml2bank. At S0, tighten `schema.json`'s past description and rule on the 51 ambiguous entries.
