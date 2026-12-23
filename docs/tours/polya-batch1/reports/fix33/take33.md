@@ -28,3 +28,15 @@
 | c55d6ef5 | bundle |
 | 329c4ff5 | R27 #111/#112, R29 #140/#149/#160 two-sided (TK33_DONE) |
 | dd141752 | her report answering the page's own «… گذشت — انجام شد؟» still closes (R3) |
+
+## The family and its root (§10.2)
+The page decided what a take-back means. Root paths (now behind `APP.Q31.TK33_*`, REMOVAL_CANDIDATES):
+1. **Take-back of a correction** was applied as a NEW correction of the correction message (which had no records) ⇒ «nothing recorded», stale marks kept, «حل شد»/verdict/title not restored. Now (`TK33_UNDO`): the model `retract` (msg in an accepted correction message, fix = that correction's old value, checked by value with magnitude) ⇒ every history row stamped while that correction was applied (`t0`..`at`, new on each accepted correction) is restored if the record still holds what the correction wrote: live records (statement, title, understanding, steps, guess), verdict (`verdictHist`/`chkSup`), «حل شد» (`stateHist`/`reopened`), suff, chat statement, unknowns, plans, promises, coachEv (withdrawn ones back, rebooked ones withdrawn, stale notes off), story items (`was`). Its stale marks go to their history through a small entry point next to the stale engine (`A.liveStaleWithdraw33`).
+2. **Second correction** reached only records built from the targeted message (`TK33_CHAIN`): now also the rows the first correction's journal wrote (`A.liveChain33`).
+3. **Scope** (`TK33_SCOPE`): a chat-level «نتیجه» event counted for every problem closed from that chat; now only by record link (problem id, recorded solution, or the story of the problem's source message).
+4. **Kind fallback** (`TK33_KINDFALL`): an `ans` correction with no answer record rewrote statement/title/understanding (C88) — off.
+5. **Rebook** (`TK33_REBOOK`): an answer take-back rebooked the new, unchecked answer as «the same work with the correct value» (+) — off.
+6. **🧭** (`TK33_CHK`): checks and «back» before the take-back counted for the new answer — now only after it.
+7. **Pinned goal** (`TK33_PIN`, `TK33_XPROB`): the page asked «این‌جا هم عوض شود؟» for the pin (and for another problem's records) and any `pinned` echo rewrote it. Now the pin changes only by the new **`coach_state.goal_update {text}`** (prompt contract in `AS.COACH_STATE_X`) or a `pinned` echo, verified (every new number of the text is in her own message), else ONE closed question (`A.ARB` kind `goal`).
+8. **Done** (`TK33_DONE`): `doneFromHer28` and `dlDoneFromHer` closed a plan/deadline from a verb/object match. Now only the model's `plan_done`/`deadline_done` closes; a pattern candidate (or a verified model `past` with exactly one due open plan sharing a word) ⇒ ONE closed question «… همان ⟨کار⟩ بود؟ انجام شد؟» (`A.ARB` kind `done`; «آره» closes, «نه» keeps). Her report that answers the page's OWN standing question («روزش گذشت — انجام شد؟», past-due deadline) still closes (RULINGS R3).
+9. **C33-7** (new ask, `TK33_NOSTMTASK` turns it off): a live statement built from ANOTHER message with the corrected datum is asked once («این‌جا هم عوض شود؟», same `numCopy` meaning test), never rewritten; never for an `ans` correction.
