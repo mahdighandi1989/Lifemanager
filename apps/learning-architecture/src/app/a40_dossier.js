@@ -36,7 +36,7 @@
   var PH_FA = { u: "۱) فهمِ مسئله", p: "۲) طرحِ نقشه", c: "۳) اجرای طرح", b: "۴) بازنگری" };
   function sessionsOf(pid, r) { return S.all("achat", function (x) { return x && !isTest(x) && (x.lprob === pid || (r && r.sess === x.id) || (x.lprobLog || []).some(function (e) { return e && e.p === pid; })); }); }
   function srcOf(pid, obj) { try { return A.liveSrcMsg ? A.liveSrcMsg(pid, "", obj) : null; } catch (e) { return null; } }
-  function histOf(owner, field) { return ((owner && owner.fixHist) || []).filter(function (x) { return !field || x.field === field; }).map(function (x) { return { at: x.at, old: x.old, new: x.new, why: x.why || "", by: x.by || "", src: x.src || "", sess: x.sess || "" }; }); }
+  function histOf(owner, field) { return ((owner && owner.fixHist) || []).filter(function (x) { return !field || x.field === field; }).map(function (x) { return { at: x.at, old: x.old, new: x.new, why: x.why || "", by: x.by || "", src: x.src || "", sess: x.sess || "", field: x.field || "" }; }); }
 
   /* ---------- دورِ ۲۰ (RO6، DECISIONS_R20): یک دفترِ رویداد که پرونده از آن می‌خواند ----------
      هر کنش با زمانِ **رخ‌دادنش** (نه زمانِ ذخیره): زمانِ پیامی که از آن آمد (src.at)، وگرنه زمانِ ساختِ خودِ رکورد. منبع‌ها: رکوردهای مسئله (a38)، برنامه‌ها و
@@ -379,12 +379,18 @@
   /* دورِ ۳۴ (disp34، B33·D6 s19/nB1، B32·D19 oB1، B28·D15 s18): سطرِ تاریخچهٔ 📜 همیشه «تازه» (اصلاح شد ⇐ «پیشین») است. (۱) ردیفِ داوریِ 🎯 (predEv27: {was, why}) old/new
      ندارد و «باز» (اصلاح شد ⇐ «») نشان می‌داد — همان داوریِ پیشین با برچسبِ خودش («داوریِ پیشین: …»)؛ (۲) ردیفی که یک سویش تهی است یا دو سویش یکی است (حکمِ «وارسی شد» ⇐ همان)
      نشان داده نمی‌شود؛ (۳) سطرهای رویداد از همان گذرگاهِ سطرِ سامانه (AS.ds34) می‌گذرند. فقط نمایش؛ رکورد دست نمی‌خورد. راهِ پیشین: Q31.DS34_NOOP */
+  function nz0(t) { return String(t == null ? "" : t).replace(/[«»…"'.,،؛:!?؟()\-—–\s\u200c]+/g, ""); }
   function shown34(x, side) { var v = side === "new" ? x["new"] : x.old; if (side === "new") return typeof v === "string" || v == null ? hv(v, true) : v && v.done ? (DONE_FA[v.done] || v.done) : A.dossierVal(v);
     return typeof v === "string" ? hv(v) : v && v.done ? (DONE_FA[v.done] || v.done) : A.dossierVal(v); }
   function noop34(e) { var AS0 = A.ASSIST || {}, nq = AS0.noop34; if (!nq) return;
     e.hist = (e.hist || []).map(function (x) { if (x && !x.lab && x.was !== undefined && x.old === undefined && x["new"] === undefined) return { at: x.at, lab: "داوریِ پیشین: «" + clean(String(x.was || "هنوز باز")) + "»" + (x.why ? " — " + clean(String(x.why)) : "") }; return x; })
       .map(function (x) { if (!x || x.lab || typeof x.old !== "string" || typeof x["new"] !== "string" || nq(x.old, x["new"]) || !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || ""))) return x;
         try { var w = AS0.winDiff23(x.old.replace(/\s+/g, " ").trim(), x["new"].replace(/\s+/g, " ").trim()); return Object.assign({}, x, { old: w.o, "new": w.n }); } catch (er) { return x; } })   // دو مقدارِ ناهم که بریده یکسان دیده می‌شدند ⇒ پنجرهٔ تفاوت
+      /* برداشتنِ واقعی (پیامِ هماهنگ‌کننده ۲۰۲۶-۱۲-۲۳): ردیفِ تاریخچهٔ خودِ رکورد (رویدادِ اعمال‌شده) که فیلدش مقدار داشت و حالا ندارد ⇒ سطرِ برچسب‌دار، نه پنهان؛ از رکورد
+         (old پُر، new تهی/null در دفترِ همان رکورد)، نه از متنِ نشان‌داده */
+      .map(function (x) { if (!x || x.lab || x["new"] === undefined) return x; var nv = x["new"], ov = x.old, emptyN = nv === null || (typeof nv === "string" && !nz0(nv)), fullO = ov != null && (typeof ov !== "string" || nz0(ov));
+        if (!emptyN || !fullO || nz0(String(shown34(x, "new") || ""))) return x; var o2 = String(shown34(x, "old") || "").trim(); if (!nz0(o2)) return x;
+        return { at: x.at, lab: (/^(?:deadline|due|date|when|day)$/.test(String(x.field || "")) ? "روزِ برنامه برداشته شد" : "«" + o2 + "» برداشته شد") + (/^(?:deadline|due|date|when|day)$/.test(String(x.field || "")) ? " (پیش‌تر: " + o2 + ")" : "") + (x.why ? " — " + clean(String(x.why)) : "") }; })
       .filter(function (x) { if (!x || x.lab) return !!x; try { return !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || "")); } catch (er) { return true; } });
     if (AS0.ds34) { e.lines = (e.lines || []).map(function (l) { return typeof l === "string" ? AS0.ds34(l) : l; }).filter(function (l, k) { return k === 0 || typeof l !== "string" || l.trim(); }); if (typeof e.out === "string") e.out = AS0.ds34(e.out); } }
   A.dossierClean = clean;
@@ -400,7 +406,7 @@
     if (first) add({ k: "stmt", at: first.at || "", title: "آغازِ گفت‌وگو", lines: [clip(first.text, 400)] });
     addSessEvents(add, se, {});
     S.all("deadline", function (x) { return x && x.src && x.src.sess === sid && !(x.plan && x.plan.id && (!x.plan.sess || x.plan.sess === sid) && chatPlans(se).some(function (q) { return q.id === x.plan.id; })); }).forEach(function (x) { var sm = msgRef(sid, x.src.mid); add({ k: "deadline", at: (sm && sm.at) || x.src.at || "", title: "موعد/یادآور", lines: [x.what, "موعد: " + val(x.date) + (x.time ? "، ساعت " + fa(x.time) : "")], out: x.done ? "انجام شد" : "", src: sm && sm.text ? sm : null,
-      hist: (x.fixHist || []).map(function (y) { return { at: y.at, old: y.old, new: y.new, why: y.why }; }) }); });
+      hist: (x.fixHist || []).map(function (y) { return { at: y.at, old: y.old, new: y.new, why: y.why, field: y.field || "" }; }) }); });
     /* دورِ ۲۱ (R4، D·11/C21-13، bank #93/#107/#108): رویدادِ کارنامه با برچسبِ فارسی و پیامِ منبعش — هرگز کلیدِ خام («chat|»، «chatok|»، «rebook:»، «more») */
     var ROW = { u: "فهم", p: "طرح‌ریزی", c: "اجرا", b: "بازنگری" }, HOW = { selfcorr: "خود-اصلاح", plan: "برنامه", own: "به حرفِ خودت", guess: "حدس", check: "وارسی", result: "نتیجه", stuck: "گیر", restate: "بیانِ تازه" };
     /* دورِ ۲۷b (history، D27-9 arD1 «کارنامه درست، 📜 نه» — دو صدا): رویدادِ گفت‌وگویی که کارنامهٔ ذهن (A.MIND.phases — یک منبع) نشمرد، در 📜 «+» نمی‌گیرد؛

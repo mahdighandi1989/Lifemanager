@@ -3239,8 +3239,8 @@
     if (!Q31.DS34_NOOP) {
       if (/««[^«»]*»»/.test(x)) x = x.replace(/««([^«»]*)»»/g, "«$1»");
       if (/⇐/.test(x)) { PAIR34.lastIndex = 0;
-        /* جفتِ بی‌تغییر: سوی پیشین («(اصلاح شد ⇐ «…»)») نمی‌آید و فقط مقدارِ کنونی می‌ماند؛ سوی کنونیِ تهی ⇒ همهٔ جفت نه. بندِ تهی‌شده کنار می‌رود — سطرِ تهی هرگز */
-        x = x.replace(PAIR34, function (all, nw, od) { if (!noop34(od, nw)) return all; return nz34(nw) ? "«" + nw + "»" : "\u0000"; }).replace(/\u0000(?:،\s*)?|،\s*\u0000/g, "").replace(/:\s*،\s*/g, ": ");
+        /* جفتِ بی‌تغییر: سوی پیشین («(اصلاح شد ⇐ «…»)») نمی‌آید و فقط مقدارِ کنونی می‌ماند؛ هر دو سو تهی ⇒ همهٔ جفت نه. سوی کنونیِ تهی با پیشینِ پُر دست نمی‌خورد: از متن نمی‌شود دانست برداشتنِ واقعی بود یا نه (رکورد می‌داند — a40). بندِ تهی‌شده کنار می‌رود — سطرِ تهی هرگز */
+        x = x.replace(PAIR34, function (all, nw, od) { var a = nz34(od), b = nz34(nw); if (a && !b) return all; if (!noop34(od, nw)) return all; return b ? "«" + nw + "»" : "\u0000"; }).replace(/\u0000(?:،\s*)?|،\s*\u0000/g, "").replace(/:\s*،\s*/g, ": ");
         var pre = "", m0 = /^(\s*✓\s*اصلاح شد:\s*)/.exec(x); if (m0) { pre = m0[1]; x = x.slice(pre.length); }
         var segs = x.split(" · ").filter(function (sg) { var t = sg.trim(); return t && !/^[^«»]*:$/.test(t); });
         x = segs.length ? pre + segs.join(" · ") : pre ? pre.replace(/:\s*$/, "") : x.trim(); PAIR34.lastIndex = 0; }

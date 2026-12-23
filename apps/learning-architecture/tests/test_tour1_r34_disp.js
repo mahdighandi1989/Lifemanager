@@ -77,6 +77,12 @@ if (!process.env.NO_KIT && want('kit21')) try { kit21(); } catch (e) { errors.pu
   // ===== B28·D15 (B s18 post) — ردیفِ حکمِ «وارسی شد — با پیام‌های خودت» (اصلاح شد ⇐ همان) =====
   await rp('B_s18', 0, async (R) => { const o = await DOS(R);
     chk(o.n > 0 && !o.bad.length && !o.dom.length, 'B28·D15 (s18 post): no verdict history row «وارسی شد …» (اصلاح شد ⇐ «وارسی شد …») :: ' + JSON.stringify(o.bad.concat(o.dom).slice(0, 3))); }, 'B_s18_noop');
+  // ===== هماهنگ‌کننده ۲۰۲۶-۱۲-۲۳ (A s01 c373 📜 ِ سشن): برداشتنِ واقعیِ روزِ یک موعد (fixHist: old = روز، new = تهی) پنهان نمی‌شود — سطرِ برچسب‌دار =====
+  const SDOS = (R) => R.page.evaluate(async () => { const s = APP.ASSIST.cur(); APP.go('dossier', s.id); await new Promise(z => setTimeout(z, 300)); const t = (document.getElementById('main') || {}).innerText || ''; return t.split('\n').filter(l => /برداشته شد|«—» \(اصلاح شد ⇐/.test(l)); });
+  await rp('A_s01', 374, async (R) => { const L = await SDOS(R);
+    chk(L.some(l => /روزِ برنامه برداشته شد \(پیش‌تر: [۰-۹]{1,2} [آ-ی]+ [۰-۹]{4}\)/.test(l)), 'A_s01 c373: a real removal from the record (the deadline\'s day cleared by her ✏️) is shown as a labelled row «روزِ برنامه برداشته شد (پیش‌تر: …)» :: ' + JSON.stringify(L));
+    chk(!L.some(l => /«—» \(اصلاح شد ⇐/.test(l)), 'A_s01 c373: never the bare pair «—» (اصلاح شد ⇐ «…») :: ' + JSON.stringify(L)); }, 'A_s01_removal');
+  await rp('A_s01', 374, async (R) => { const L = await SDOS(R); chk(L.some(l => /«—» \(اصلاح شد ⇐/.test(l)), 'DS34_NOOP on: the old bare pair returns (A_s01) :: ' + JSON.stringify(L)); }, 'A_s01_removal_DS34_NOOP', ['DS34_NOOP']);
   // ===== D30-9 (D tD3 p22) — «داده: «تا ۹۰» (اصلاح شد ⇐ «تا ۹۰»)» برای «از ۸۰ تا ۹۰ ⇐ از ۹۰ تا ۱۰۰» =====
   await rp('D_tD3', 34, async (R) => { const L = (await SYS(R, 2)).filter(t => /۱۰۰/.test(t) && /اصلاح شد/.test(t)).pop() || '';
     const bad = await R.page.evaluate(([N, t]) => eval(N)(t), [NOOP, L]);

@@ -10,9 +10,9 @@ export const LLA_BUNDLE = {
     "PROGRESS": "docs/PROGRESS.fef8f748f3.md",
     "TERRITORY": "docs/TERRITORY.e2969bcfdc.md",
     "VERIFIED_BOOKLET": "docs/VERIFIED_BOOKLET.4770f3083f.md",
-    "WORKLOG": "docs/WORKLOG.cd344ec86c.md",
-    "progress": "docs/progress.ee31f0b0ee.json"
+    "WORKLOG": "docs/WORKLOG.c4149e92d1.md",
+    "progress": "docs/progress.f1476a3699.json"
   },
   "github": "https://github.com/mahdighandi1989/Lifemanager/blob/main/apps/learning-architecture/docs/",
-  "js": "lla.37c913e42c.js"
+  "js": "lla.a2e9113305.js"
 };

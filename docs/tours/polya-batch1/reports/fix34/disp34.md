@@ -49,7 +49,7 @@ Kept on purpose (not word guesses): the elder age rule («سالمند «شما�
 Most changed turns are carry-over: once a stored line changes, every later turn's message list / 📜 log differs.
 | Run | Turns | Class | Why |
 |---|---|---|---|
-| A_s01 | 35 | intended + environment + side effect | A31-3: no pronoun rewrite request ⇒ the coach's first (all-«تو») reply is shown; model `reg` stored. Environment: 🎯 list order, card order at equal due, a `past32_<time>` id. Side effect: a 📜 plan-history row «—» (⇐ «۱۳ آذر») is hidden by the empty-side rule (the day was cleared) |
+| A_s01 | 35 | intended + environment | A31-3: no pronoun rewrite request ⇒ the coach's first (all-«تو») reply is shown; model `reg` stored. c373 (after the coordinator ruling): the real removal of a deadline's day (record `fixHist` old = day, new = empty) is shown as «روزِ برنامه برداشته شد (پیش‌تر: ۱۳ آذر ۱۴۰۵) — …» instead of the bare «—» (⇐ «۱۳ آذر ۱۴۰۵»). Environment: 🎯 list order, card order at equal due, a `past32_<time>` id (the same two also differ between two dumps of one build) |
 | B_s15, B_bp2 | 5, 37 | intended | B32·D1: the model reported «شما» ⇒ the page's lines and views are in «شما» |
 | B_s18, B_oB1, C_s23 | 34, 51, 114 | intended | statement pair whose two clipped sides are identical ⇒ only the current value is shown (no fake «اصلاح شد ⇐ same») |
 | B_nB2, C_aC2 | 3, 23 | intended | «ثبت نشد: «pid» …» ⇒ plain line |
@@ -81,5 +81,10 @@ Not run here (left to the merged-tree gate): the other correction/story/today/pr
 
 ## Open ruling requests
 1. **Reply pronoun guard.** Following the review (§4.A.2 «reads only the model's register and is off at its default»), the word-pattern reply guard is off except the elder age rule. True mixed-pronoun replies of a non-elder coach are no longer bounced by the page; they become model-quality defects for the round-34 judges. Confirm, or name a non-pattern check.
-2. **Empty-side rows.** By the brief, a row with an empty side is never shown; one real case is hidden by it (A_s01 📜: a plan's day cleared, «—» ⇐ «۱۳ آذر»). Confirm, or allow «(روز برداشته شد)» as a labelled row.
-3. **s21 kit.** «Key = 1.Qd7» could not be kept in the old position (Kf6 gave mate in one by Ra8#/Qd8#, and seven keys). I moved the white king to f5, which makes 1.Qd7 the unique key; her story lines were rewritten to match. Confirm the new position.
+2. ~~Empty-side rows~~ — ruled: real removals are shown as labelled rows (done, see below).
+3. ~~s21 kit~~ (confirmed). «Key = 1.Qd7» could not be kept in the old position (Kf6 gave mate in one by Ra8#/Qd8#, and seven keys). I moved the white king to f5, which makes 1.Qd7 the unique key; her story lines were rewritten to match. Confirm the new position.
+
+## Coordinator rulings 2026-12-23 (after the first hand-back)
+- Pronoun guard off except the elder rule: accepted. s21 position (Kf5) confirmed; FEN in c1 fixed by the coordinator (750f079a/758e479c).
+- **Empty side ≠ no-op.** Only equal sides, both sides empty, or an empty new side where nothing was removed are hidden. A real removal is decided from the record: a 📜 history row taken from the record's own applied history (`fixHist`/`corr`) whose old value is set and whose new value is empty ⇒ a labelled row («روزِ برنامه برداشته شد (پیش‌تر: …)» for a day field, ««…» برداشته شد» otherwise, with the reason of that history row). The text gateway (`AS.ds34`) no longer touches pairs with an empty new side at all (text cannot tell). Proof: test blocks [A_s01_removal] (green on the new build, red on 69b0a3f7's build) and [A_s01_removal_DS34_NOOP] (flag on ⇒ the bare pair returns).
+- A_s01 re-dumped on the new build: vs BASE 35 changed turns (as before); vs the previous NEW only c373 (intended: the labelled row) + c108/c314 (environment). The other 23 runs are untouched by this change (scan: the only «—»-style empty-new pair in all BASE dumps is A_s01 c373). Unexplained: 0.
