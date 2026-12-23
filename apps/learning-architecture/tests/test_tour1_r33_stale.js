@@ -75,6 +75,17 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(!/«۱۱»: از «۸» حساب شده بود/.test(L), 'A32-8 (A s07 p12): her measured «۱۱» is not asked about as computed from «۸» :: ' + JSON.stringify(L.slice(0, 400)));
     chk(/اندازهٔ ۲»: «۹»/.test(L), 'A31-33 look-alike: the corrected chart point itself becomes «۹» :: ' + JSON.stringify(L.slice(0, 300))); });
 
+  // ===== replay side effects (round-31 whole-tour fixtures) — judged by records, not digits =====
+  //  A_s01 c361 «اجاره‌ی الان ۱۸ میلیون نیست، ۱۸ میلیون و ۵۰۰»: گامِ ۱ ِ کارِ پیشین «۱۸ × ۱٫۲۲ = ۲۱٫۹۶» در **همان پیامِ منبع، پس از** «اجاره الان ۱۸ میلیونه» نوشته شد ⇒ به داده وابسته است و باید کهنه شود (بازنویسی نه).
+  const PSTEPS = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), o = []; Object.values((s.coach || {}).story || {}).forEach(T => ((T.prior && T.prior.steps) || []).forEach(x => o.push([x.n, !!x.stale, String(x.fixed ? x.fixed.t : x.quote)]))); return o; });
+  await rp('../r31_tour/A_s01', 361, async (R) => { const P = await PSTEPS(R), o = await SNAP(R), L = o.sys[o.sys.length - 1] || '';
+    chk(P.some(x => x[0] === 1 && x[1] && /۱۸ × ۱٫۲۲ = ۲۱٫۹۶/.test(x[2])), 'A_s01 c361: prior step 1 «۱۸ × ۱٫۲۲ = ۲۱٫۹۶» (written after the datum in its source message) is stale and NOT rewritten :: ' + JSON.stringify(P));
+    chk(/گامِ ۱ کهنه شد/.test(L), 'A_s01 c361: her line names step 1 as stale :: ' + JSON.stringify(L.slice(-300))); }, 'A_s01_r31');
+  //  D_pwD1 c17 «میانگینِ هر مرور ۸ ثانیه بود نه ۱۰ … گامِ تازه‌م …»: گامِ ۴ را **در همین پیام** با ۸ بازنوشت («۲۲۱ ضربدر ۸ میشه ۱۷۶۸») ⇒ نشانِ «کهنه — با ۸ دوباره حساب شود» (۱۷۶۸ ⇒ ۱۸۷۰) نادرست است.
+  const pw17 = (o) => !/گامِ ۴ کهنه شد — با «میانگینِ هر مرور ۸ ثانیه بود»/.test(o.sys[o.sys.length - 1] || '');
+  await rp('../r31_tour/D_pwD1', 17, async (R) => { const o = await SNAP(R); chk(pw17(o), 'D_pwD1 c17: no stale mark on step 4 that she rewrote with the new value in the correcting message :: ' + JSON.stringify((o.sys[o.sys.length - 1] || '').slice(-300))); }, 'D_pwD1_r31');
+  await rp('../r31_tour/D_pwD1', 17, async (R) => { const o = await SNAP(R); chk(!pw17(o), '[S33_RX on] two-sided: the digit+word step choice marks her rewritten step 4 again'); }, 'D_pwD1_r31_q', ['S33_RX']);
+
   await b.close();
   console.log('ran: ' + ran.join(', '));
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n- ' + errors.join('\n- ')); process.exit(1); }

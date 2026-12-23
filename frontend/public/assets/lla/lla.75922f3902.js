@@ -63656,7 +63656,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
            فقط **خانهٔ خودِ داده** است — متنِ گام نقلِ مدل (retract.msg، وارسی‌شده در پیامِ او) را دارد یا تکه‌ای از همان نقل است؛ «همهٔ رقم‌های تکه + یک واژهٔ مشترک» هم‌رقمی است، نه
            شاهدِ همان داده. گامِ دیگر را فقط موتورِ کهنگی (EN26، وابستگیِ ثبت‌شده) نشان می‌زند و هرگز بی «آره» ِ او بازنویسی نمی‌شود. قرنطینهٔ راهِ پیشین: Q31.S33_RX. */
         if (!Q31.S33_RX) { var inStep0 = inStep, Q33 = nz(r.frag2 || r.frag).replace(/[\s‌]+/g, " ").trim(), home33 = function (x) { return [curText(x), x.quote].some(function (t) { var T = nz(t).replace(/[\s‌]+/g, " ").trim(); return T.length >= 4 && Q33.length >= 4 && (T.indexOf(Q33) >= 0 || Q33.indexOf(T) >= 0 || quoteIn(r.frag2 || r.frag, t)); }); };
-          inStep = function (x) { return inStep0(x) && home33(x); }; }
+          /* … و گامی که **در همان پیامِ منبع، پس از جملهٔ داده** نوشته شده (نقلش تکه‌ای از همان پیام است) با همان داده حساب شده — منبع + ترتیبِ نوشتن (A s01 «اجاره الان ۱۸ میلیونه، … ۱۸ × ۱٫۲۲ = ۲۱٫۹۶»).
+             چنین گامی فقط «کهنه» می‌شود، هرگز بازنویسی (آن کار فقط در خانهٔ داده). */
+          var U33 = (s.msgs || []).filter(function (m) { return m && m.role === "user" && String(m.at || "") < String(at); }), src33 = U33.filter(function (m) { return quoteIn(r.frag2 || r.frag, m.text); })[0] || null;
+          var after33 = function (x) { if (!src33) return false; var T = String(src33.text || ""), q = String(x.quote || ""), i0 = T.indexOf(String(r.frag2 || r.frag)), i1 = q.length >= 6 ? T.indexOf(q.slice(0, Math.min(40, q.length))) : -1; return i0 >= 0 && i1 > i0; };
+          inStep = function (x) { return inStep0(x) && (home33(x) || after33(x)); }; }
         var cand = old.steps.filter(inStep); if (!fw.length && cand.length !== 1) cand = [];
         /* دورِ ۲۶ (Q2، U4/U5 pwB1 «ارتفاع ۱۵ ⇐ ۱۸ متر»: گامِ کابلِ «۱۵ متری» کهنه شد و گام‌های ۲ تا ۵ و ۱۰ تا ۱۲ نه؛ C25-15): گامِ درستی که کهنه می‌شود را موتورِ اصلاحِ صفحه می‌گوید
            (a38 A.livePriorStale — وابستگیِ نوشتهٔ خودش، زنجیره‌ای)، نه «عددِ تکه در متنِ گام هست». null ⇒ اصلاحِ غیرِ عددی: همان سنجهٔ پیشین. */
@@ -63669,6 +63673,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           cand = cand.filter(function (x) { return !okNow(x); }); }
         cand.forEach(function (x) { if (ch.some(function (c) { return c.n === x.n && (c.k === "fix" || c.k === "stale"); }) || (x.depWrong || []).length || (x.depStale || []).length) return;   // گامِ وابسته با تکهٔ گامِ دیگر بازنویسی نمی‌شود — باید با عددِ تازه دوباره حساب شود
           var nt = subFrag(curText(x), r.frag, r.fix, ut) || (fn.length === 1 && numsOf(r.fix).length === 1 ? subNum(curText(x), fn[0], numsOf(r.fix)[0]) : "");
+          if (!Q31.S33_RX && typeof home33 === "function" && !home33(x)) nt = "";   // دورِ ۳۳: گامِ وابسته (نه خانهٔ داده) بازنویسی نمی‌شود — فقط کهنه
           /* دورِ ۲۹ (D29-7): nt را صفحه از تکهٔ اصلاح ساخت — اگر نخواند، «متنِ تازه‌ات» نیست (او ننوشته): گام با همان اصلاح «کهنه» می‌شود، نه retry */
           if (!okNow(x)) { if (nt) { var w = x.verdict, k29 = fixK(x, nt, at, true); if (k29) ch.push({ n: x.n, k: k29, was: w });
               else if (r.ok && !x.stale && x.verdict === "ok") { x.stale = { frag: clip(r.frag, 60), fix: clip(r.fix, 60), at: at }; x.her = ""; ch.push({ n: x.n, k: "stale" }); } } }
