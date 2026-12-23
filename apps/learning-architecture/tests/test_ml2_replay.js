@@ -12,7 +12,8 @@
 //   twice     one run replayed twice gives the same diff log (determinism of the replay with the new path)
 //   gaps      (ml2-gaps) the recorded set folded as the page booked it: the six false ✗ of S5 are ✓ with their exact stored value, the
 //             carried scale changes exactly those three lines, the range / hour fixes apply, the held plan is booked from its own message,
-//             every replaced line keeps its own result, the forecast told with its outcome is settled
+//             every replaced line keeps its own result, the forecast told with its outcome is settled; (ml2-gaps2) A_s04 «۱۱ / ۵ = ۲٫۲ میلیارد» is
+//             ✓ at write time and stale after her take-back, A_s06 «نصفش هم میشه ۱ میلیون و ۳۰۰» is ✓ ≈ (stored 1 300 000), and nothing else moves
 //   norm      the replay tool's `diff` normalizes the short time-derived ids (corr29 «c1_…», «past30/32_<ms>_0»): two flag-OFF dumps of one
 //             run (round-31 A_s01, 330 steps — the only fixture whose rich dump holds such ids) diff to 0 changed turns (NONREPRO excluded by
 //             name, C206), and the normalizer maps every such id of the dump to its «#» form (LLA_DIFF_NO_TIMEIDS switches it off: the ids stay)
@@ -141,6 +142,27 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       /* (5) D_s31: the forecast told with its outcome is settled at once */
       X = stateAt('D_s31', 'یه پیش‌بینیِ تازه هم کرده بودم'); const fc = X && X.st.fcasts.find(f => /جمع ۳۰/.test(f.q));
       ok(fc && fc.outcome === 'hit' && fc.judgedBy && /درست بود/.test(fc.judgedBy.quote), '(5) D_s31: «… با ۷۰٪ اطمینان — امروز حساب کردم، درست بود» is booked settled (hit) :: ' + J(fc));
+      /* ml2-gaps2 (STATE rulings Q1 / Q2 of «ml2-gaps DONE») */
+      const A4L = '۱۱ / ۵ = ۲٫۲ میلیارد';
+      let c = lineOf(stateAt('A_s04', 'خودم حساب می‌کنم: ۱۱ / ۵ = ۲٫۲ میلیارد'), A4L);
+      ok(c && c.ok && c.exact && !c.stale, '(Q1) A_s04 t14: «' + A4L + '» written on the 5 heirs she had then ⇒ ✓ exact :: ' + J(c));
+      c = lineOf(stateAt('A_s04', 'مادرم وارث نیست'), A4L);
+      ok(c && c.ok && c.exact && c.result === '2200000000' && c.stale && c.stale.frag === '5' && c.stale.fix === '4', '(Q1) A_s04 t16: after her take-back of «۵ نفریم» the line is ✓ at write time and STALE now (5 ⇒ 4), never ✗ :: ' + J(c));
+      /* every take-back of the set: the lines whose input value then ≠ now (stale by the write-time rule) are exactly this one line */
+      const wroteStale = [];
+      fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => { const R0 = loadRecs(path.join(REC, run));
+        [...new Set(R0.map(r => r.sid))].forEach(sid => { const log = []; R0.filter(r => r.sid === sid).forEach(r => { (r.events || []).forEach(e => log.push(e));
+          if (!(r.events || []).some(e => e.kind === 'Undo')) return; const st = EV.fold(log.slice(), {}).state;
+          (st.calcs || []).forEach(x => { if (x.stale && x.stale.by === '' && !wroteStale.some(w => w.indexOf(run + ' «' + x.span) === 0)) wroteStale.push(run + ' «' + x.span + '» ' + (x.ok ? '✓' : '✗')); }); }); }); });
+      ok(J(wroteStale) === J(['A_s04 «' + A4L + '» ✓']), '(Q1) the 3 take-backs of the recorded set make exactly one line stale by its write-time values, and it keeps ✓ :: ' + J(wroteStale));
+      c = lineOf(stateAt('A_s06', 'نصفش هم میشه ۱ میلیون و ۳۰۰'), 'نصفش هم میشه ۱ میلیون و ۳۰۰');
+      ok(c && c.ok && !c.exact && c.rounded && c.result === '1300000' && c.value === '1260000', '(Q2) A_s06 t2: 2 520 000 / 2 = 1 260 000 written «۱ میلیون و ۳۰۰» — its rounding at her last written digit (100 000, the step of «یک میلیون و سیصد هزار») ⇒ ✓ ≈, stored 1 300 000 :: ' + J(c));
+      /* no new false ✓: the rounded lines of the whole set are the four of before plus this one; her wrong lines of A_s06 stay ✗ (checked above) */
+      const rounded = []; fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => { const R0 = loadRecs(path.join(REC, run));
+        [...new Set(R0.map(r => r.sid))].forEach(sid => { const log = []; R0.filter(r => r.sid === sid).forEach(r => (r.events || []).forEach(e => log.push(e)));
+          (EV.fold(log, {}).state.calcs || []).forEach(x => { if (x.ok && !x.exact && x.result !== '') rounded.push(run + ' «' + x.span + '»'); }); }); });
+      ok(J(rounded.sort()) === J(['A_s06 «نصفش هم میشه ۱ میلیون و ۳۰۰»', 'A_s08 «حدودِ ۱۰۲ دقیقه»', 'A_s08 «۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه»', 'D_s31 «(۱۰/۳)^۳ حدود ۳۷»', 'D_s31 «۲.۵^۴ حدود ۳۹»'].sort()),
+        '(Q2) the trailing-zero step adds exactly that one ≈ line to the whole recorded set :: ' + J(rounded));
     }
     /* ---------- norm ---------- */
     if (want('norm')) {

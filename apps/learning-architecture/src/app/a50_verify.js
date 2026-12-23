@@ -97,6 +97,9 @@
       if (!it) continue;
       var r = w.slice(L);
       if (r === "") return [it];
+      /* ml2-gaps2 (ruling Q2): a scale word with a suffix of the unit table's own suffix section (the copula -e, the adjective -i: «12 billion-is»)
+         reads with that scale — the same closed class the units already take (infoOfJoined) */
+      if (it.k === "s" && USUF.indexOf(r) >= 0) return [it];
       if (r.charAt(0) === JOIN && r.length > 1) { var a = seg(r.slice(1)); if (a) return [it, { k: "j" }].concat(a); }
       if (it.k === "n") { var b = seg(r); if (b && b[0].k === "s") return [it].concat(b); }
     }
@@ -117,13 +120,16 @@
   // a numeric literal: every value its separators allow; pieces = the integers in it (a list reading), when a list is possible
   function lit(raw) {
     var parts = raw.split(/[^0-9]/), seps = raw.replace(/[0-9]/g, ""), alts = [], pieces = [];
-    if (!seps) return { alts: [{ v: Number(raw), st: 1 }], pieces: [] };
+    /* ml2-gaps2 (ruling Q2): an integer written in digits gets the step a number word of the same value has (wstep: the place of its last
+       non-zero digit — 1200 like the words «one thousand two hundred», 100; 300 like «three hundred», 100); decimals keep the step of their last
+       written decimal */
+    if (!seps) return { alts: [{ v: Number(raw), st: wstep(Number(raw)) }], pieces: [] };
     var c0 = seps.charAt(0), same = seps.split("").every(function (x) { return x === c0; });
     var tail3 = parts.slice(1).every(function (p) { return p.length === 3; });
     var dec1 = function (a, b) { return { v: Number(a + "." + b), st: Math.pow(10, -b.length) }; };
     if (same) {
       if (seps.length === 1 && (c0 === "." || c0 === C_DEC || c0 === "," || c0 === C_COMMA || c0 === "/")) alts.push(dec1(parts[0], parts[1]));
-      if (((c0 === "," || c0 === C_THOU) && tail3) || ((c0 === "." || c0 === C_DEC) && seps.length >= 2 && tail3)) alts.unshift({ v: Number(parts.join("")), st: 1 });
+      if (((c0 === "," || c0 === C_THOU) && tail3) || ((c0 === "." || c0 === C_DEC) && seps.length >= 2 && tail3)) alts.unshift({ v: Number(parts.join("")), st: wstep(Number(parts.join(""))) });
       if (c0 === "/" && seps.length === 1 && Number(parts[1])) alts.push({ v: Number(parts[0]) / Number(parts[1]), st: 1 / Number(parts[1]) });
       if (c0 === "/" || c0 === ":" || c0 === "-" || c0 === "," || c0 === C_COMMA) pieces = parts.map(Number);
     } else {

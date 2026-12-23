@@ -172,7 +172,8 @@ ok(thr('$1/0', [3]) && thr('5%0'), 'division / remainder by zero is an error, ne
 ok(thr('$2+1', [3]) && thr('$1+1', [NaN]), 'missing or non-numeric input');
 ok(thr('alert(1)') && thr('2**3') && thr('2+') && thr('(2+3') && thr('2 3') && thr('Math.PI'), 'outside the expr alphabet / malformed');
 ok(V.herUnit('۴٫۱۷ میلیون') === 10000, 'step of «۴٫۱۷ میلیون» = 0.01 × 10^6');
-ok(V.herUnit('۵٫۳۳ متر') === 0.01 && V.herUnit('۱٫۳') === 0.1 && V.herUnit('۳ تا') === 1 && V.herUnit('۱۲۰۰') === 1, 'steps of decimals and integers (her last WRITTEN digit)');
+ok(V.herUnit('۵٫۳۳ متر') === 0.01 && V.herUnit('۱٫۳') === 0.1 && V.herUnit('۳ تا') === 1 && V.herUnit('۱۲۰۱') === 1, 'steps of decimals and integers (her last WRITTEN digit)');
+ok(V.herUnit('۱۲۰۰') === 100 && V.herUnit('۱۲۰۰') === V.herUnit('هزار و دویست'), 'ml2-gaps2 (ruling Q2): «۱۲۰۰» has the step of «هزار و دویست» (100: the place of its last non-zero digit), no longer 1');
 ok(V.herUnit('دو میلیون') === 1e6 && V.herUnit('بیست') === 10 && V.herUnit('یازده') === 1 && V.herUnit('سیصد و بیست هزار') === 10000, 'steps of number words × scale');
 ok(V.herUnit('هزار') === 1000 && V.herUnit('هیچی') === 1, 'bare scale; no numeral ⇒ 1');
 // edges: exactly one step passes, a hair beyond fails; no conventional tolerance anywhere
@@ -369,6 +370,27 @@ section('gaps');
   const fctx = { msg: { id: 'm', text: 'پیش‌بینی کرده بودم «برای جمع ۳۰ بهترین تعداد جزء ۱۱ است» با ۷۰٪ اطمینان — امروز حساب کردم، درست بود.' }, open: {} };
   ok(eq(V.checkSpans({ fcast: [{ span: 'برای جمع ۳۰ بهترین تعداد جزء ۱۱ است', p_span: '۷۰٪', outcome: { span: 'امروز حساب کردم، درست بود', verdict: 'hit' } }] }, fctx), [])
     && V.checkSpans({ fcast: [{ span: 'برای جمع ۳۰ بهترین تعداد جزء ۱۱ است', p_span: '۷۰٪', outcome: { span: 'غلط بود', verdict: 'miss' } }] }, fctx).length === 1, 'fcast.outcome.span (x5) must be her exact words');
+}
+
+/* ================= 6c. ml2-gaps2 (STATE ruling Q2 of «ml2-gaps DONE»): numeral grammar — closed-class rules over V50's own tables, no word list ================= */
+section('gaps2');
+{
+  /* (a) a mixed number has both readings, and its thousand reading carries the thousand: «۱ میلیون و ۳۰۰» = 1 000 300 or 1 300 000 */
+  ok(has(V.readings('۱ میلیون و ۳۰۰'), 1000300) && has(V.readings('۱ میلیون و ۳۰۰'), 1300000), 'mixed: «۱ میلیون و ۳۰۰» reads 1 000 300 and 1 300 000');
+  ok(eq(V.carried('۱ میلیون و ۳۰۰', 1300000), [1000]) && eq(V.carried('۱ میلیون و ۳۰۰', 1000300), []), 'mixed: its thousand reading carries the thousand; its units reading nothing');
+  /* (b) digits with trailing zeros get the step of the number word of the same value (wstep: the place of the last non-zero digit) */
+  ok(V.herUnit('۳۰۰') === 100 && V.herUnit('۳۰۰') === V.herUnit('سیصد') && V.herUnit('۷۰') === V.herUnit('هفتاد') && V.herUnit('۵۰۰۰') === V.herUnit('پنج هزار'), 'step: «۳۰۰» = «سیصد» (100), «۷۰» = «هفتاد» (10), «۵۰۰۰» = «پنج هزار» (1000)');
+  ok(V.herUnit('۱ میلیون و ۳۰۰', 1300000) === 100000 && V.herUnit('۱ میلیون و ۳۰۰', 1300000) === V.herUnit('یک میلیون و سیصد هزار'), 'step: the thousand reading of «۱ میلیون و ۳۰۰» = that of «یک میلیون و سیصد هزار» (100 000)');
+  ok(V.herUnit('۱,۲۰۰') === 100 && V.herUnit('۲٫۵۰') === 0.01 && V.herUnit('۱۲۰۱') === 1 && V.herUnit('۰') === 1, 'step: a thousands separator changes nothing; a written decimal zero is a written digit (0.01); no trailing zero ⇒ 1');
+  /* R1 still holds: half a unit of that step, never more */
+  ok(V.withinStep(1260000, 1300000, '۱ میلیون و ۳۰۰') && V.withinStep(1250000, 1300000, '۱ میلیون و ۳۰۰') && !V.withinStep(1249999, 1300000, '۱ میلیون و ۳۰۰'),
+    'R1: 2 520 000 / 2 = 1 260 000 written «۱ میلیون و ۳۰۰» is its rounding at her last written digit (|40 000| ≤ 50 000); a tie rounds either way; one more is wrong');
+  ok(!V.withinStep(400000, 500000, '۵۰۰ هزار') && !V.withinStep(200000, 300000, '۳۰۰ هزار') && !V.withinStep(25600000, 24000000, '۲۴ میلیون'), 'R1: her wrong lines stay wrong (400 000 vs «۵۰۰ هزار», 200 000 vs «۳۰۰ هزار», 25.6e6 vs «۲۴ میلیون»)');
+  ok(!V.withinStep(2.67, 2, '۲') && !V.withinStep(42, 41, '۴۱') && V.withinStep(72, 70, '۷۰') && V.withinStep(72, 70, 'هفتاد') && !V.withinStep(75.1, 70, '۷۰'), 'R1: «۷۰» for 72 is a rounding exactly as «هفتاد» is; 75.1 is not');
+  /* (c) a copula (or the adjective -i) on a scale word reads with that scale: the unit table's own suffix section, the class the units already take */
+  ok(V.hasReading('۱۲ میلیارده', 12e9) && V.hasReading('۱۲ میلیاردی', 12e9) && V.hasReading('دو میلیونه', 2e6) && V.hasReading('۳۰۰ هزاره', 300000), 'copula: «۱۲ میلیارده», «۱۲ میلیاردی», «دو میلیونه», «۳۰۰ هزاره» read with their scale');
+  ok(eq(V.carried('۱۲ میلیارده', 12e9), [1e9]) && V.hasReading('۱۲ میلیارده', 12), 'copula: «۱۲ میلیارده» carries the billion (its own number 12 stays a reading, as for «۱۲ میلیارد»)');
+  ok(eq(V.readings('۱۲ متره'), [12]) && eq(V.readings('سه تاه'), [3]) && !V.hasReading('میلیاردها', 1e9), 'copula: only a scale word takes it (a unit or count word is unchanged; the plural «ها» is not in the suffix class)');
 }
 
 /* ================= 7. the closed-class literal budget ================= */

@@ -81,7 +81,8 @@
     if (!e.at) errs.push("no at");
     if (!e.payload || typeof e.payload !== "object" || Array.isArray(e.payload)) errs.push("payload must be an object");
     var d = e.derive;
-    if (d != null) { if (typeof d !== "object" || !Array.isArray(d.inputs) || typeof d.expr !== "string" || typeof d.result !== "string") errs.push("derive must be {inputs[], result, expr}"); }
+    if (d != null) { if (typeof d !== "object" || !Array.isArray(d.inputs) || typeof d.expr !== "string" || typeof d.result !== "string") errs.push("derive must be {inputs[], result, expr}");
+      else if (d.vals !== undefined && !(Array.isArray(d.vals) && d.vals.length === d.inputs.length && d.vals.every(function (x) { return typeof x === "string"; }))) errs.push("derive.vals must be one string per input"); }
     if (e.kind === "Calc" && d == null) errs.push("a Calc carries derive");
     if (e.kind === "Undo" && !e.supersedes) errs.push("an Undo supersedes an event");
     if (e.supersedes != null && e.kind !== "Undo" && e.kind !== "Correction") errs.push("only a Correction or an Undo supersedes");
@@ -256,7 +257,9 @@
       vals[c.id] = res !== "" ? num(res) : cc.value; spans[c.id] = str(c.result_span);
       var pl = { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: res, result_span: str(c.result_span), approx: ap, approx_span: ap ? str(c.approx_span) : "", replaces: str(c.replaces) };
       if (said) { pl.said = said; pl.carried = carried; }
-      push("Calc", { span: c.span, payload: pl, derive: { inputs: ins, result: res, expr: c.expr } }, c.problem_ref); evPos[events[events.length - 1].id] = pc;
+      /* ml2-gaps2 (STATE ruling Q1 of «ml2-gaps DONE»): the line is judged on the input values she HAD when she wrote it — derive.vals keeps
+         them (one per input, "" = no value then); the fold judges the line on these, and a later change of an input makes it stale, never ✗ */
+      push("Calc", { span: c.span, payload: pl, derive: { inputs: ins, result: res, expr: c.expr, vals: v.map(function (x) { return isFinite(x) ? fmt(clean(x)) : ""; }) } }, c.problem_ref); evPos[events[events.length - 1].id] = pc;
       // R1: a correct rounding at her last digit is ok (exact:false, no question). A wrong line keeps her numbers (ok:false); it asks ONE
       // closed question only when it feeds a result or a verdict of this message — otherwise the ✗ stays on her line and nothing is asked
       if (c.result !== "" && !cc.ok && v.every(function (x) { return isFinite(x); })) {
@@ -416,7 +419,8 @@
     var M = {}, ORDER = {}; VIEW_KEYS.forEach(function (k) { M[k] = {}; ORDER[k] = []; });
     var st = { promises: [], past: [], said: [], rejected: [], corrections: [], asks: [], story: {},
       coach: { register: "", age: null, role: "", goal: "", taste: "", best_q: "", lesson: "", stuck: false, cause: "", rhythm: null, prereqs: [], learned: [], sys: [], answers: [], checks: [] } };
-    var ver = {}, der = {}, cause = {}, inputsOf = {};   // ver: when the record's value last changed (what its dependents compare); der: when it was (re)derived
+    var ver = {}, der = {}, cause = {}, inputsOf = {}, wrote = {};   // wrote: a line's input values when she wrote it (derive.vals, ruling Q1)
+    function writeVals(e) { var w = e.derive && e.derive.vals; return Array.isArray(w) && w.length === (e.derive.inputs || []).length ? w.map(str) : null; }   // ver: when the record's value last changed (what its dependents compare); der: when it was (re)derived
     function rec(view, id) { return own(M[view], id) ? M[view][id] : null; }
     function put(view, id, r) { if (!own(M[view], id)) ORDER[view].push(id); M[view][id] = r; }
     function node(id, inputs, i) { inputsOf[id] = (inputs || []).slice(); ver[id] = i; der[id] = i; }
@@ -557,7 +561,9 @@
           if (p.replaces) M.data[p.rid].replaces = str(p.replaces);
           break;
         case "Calc":
-          var ins = (e.derive.inputs || []).map(str), cc = V.calcCheck({ expr: e.derive.expr, result: str(p.result), result_span: str(p.result_span), approx: !!p.approx }, ins.map(valOf));
+          /* ruling Q1 (ml2-gaps2): judged on the values she HAD (derive.vals); an input with no value then, or an event without vals (an open
+             record, an older recording), is judged on its value now */
+          var ins = (e.derive.inputs || []).map(str), wv = writeVals(e), cc = V.calcCheck({ expr: e.derive.expr, result: str(p.result), result_span: str(p.result_span), approx: !!p.approx }, ins.map(function (I, k) { return wv && wv[k] !== "" ? num(wv[k]) : valOf(I); }));
           if (p.replaces) {   // she re-derives an open calc (ml2.x2): what was computed from the old line is stale
             /* ruling 4 (ml2-gaps): the replaced line is NOT rewritten — it keeps its own expr, inputs, result and verdict, marked replacedBy;
                its dependents go stale (its value changed for them: ver, not der) and their re-value follows the live line */
@@ -568,7 +574,7 @@
           }
           x = { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), rounded: !!cc.rounded, approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] };
           if (p.result_span) x.result_span = str(p.result_span); if (p.said) { x.said = str(p.said); x.carried = Number(p.carried); }   // 3b: her written number and the scale carried from her operands
-          put("calcs", p.rid, x); node(p.rid, ins, i); break;
+          put("calcs", p.rid, x); node(p.rid, ins, i); if (wv) wrote[p.rid] = { vals: wv, i: i, at: e.at }; break;
         case "Plan":
           if (p.same_as && rec("plans", p.same_as)) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "the same plan said again (" + p.same_as + ")", target: p.same_as }); return; }
           var w = p.when || {}; x = { id: p.rid, text: str(p.text), when: str(w.iso), at: e.at, d: str(e.at).slice(0, 10), done: false, state: "open", problem_id: e.problem_id, src_msg: e.src_msg, corr: [] };
@@ -641,14 +647,21 @@
     function staleOf(id) {
       if (own(memo, id)) return memo[id];
       if (!own(inputsOf, id) || busy[id]) return null;
-      busy[id] = true; var best = null;
-      inputsOf[id].forEach(function (I) {
+      busy[id] = true; var best = null, W = own(wrote, id) && der[id] === wrote[id].i ? wrote[id] : null;
+      inputsOf[id].forEach(function (I, k) {
         if (I.indexOf("lit:") === 0 || !own(ver, I)) return;
         var c = ver[I] > (own(der, id) ? der[id] : ver[id]) ? (cause[I] || { seq: ver[I], at: "", frag: "", fix: "", by: "" }) : null, s = staleOf(I);
+        /* ruling Q1 (ml2-gaps2): the value she had for this input when she wrote the line is not its value now (a take-back of the correction
+           she wrote it under) ⇒ stale: its inputs changed. Compared on the same record only — never a digit relation between records */
+        if (!c && W && W.vals[k] !== "") { var now = valOf(I), then = num(W.vals[k]);
+          if (!(isFinite(now) && V.numEq(now, then))) c = changedBy(I, then, now, W); }
         [c, s].forEach(function (z) { if (z && (!best || z.seq > best.seq)) best = z; });
       });
       busy[id] = false; memo[id] = best; return best;
     }
+    /* the mark of a write-time change: her value then ⇒ the value now, at the line's own time. It names no event: in the log WITHOUT a
+       taken-back correction there is none, and «take-back = fold without it» (P1) must hold exactly — the same fold over the same events */
+    function changedBy(I, then, now, W) { return { seq: W.i, at: W.at, frag: fmt(then), fix: isFinite(now) ? fmt(now) : "", by: "" }; }
     var reMemo = {};
     function cur(I, depth) { if (I.indexOf("lit:") === 0) return Number(I.slice(4)); var c = rec("calcs", I);
       if (c && c.replacedBy && rec("calcs", c.replacedBy) && (depth || 0) < 16) return cur(c.replacedBy, (depth || 0) + 1);   // ruling 4: the live line

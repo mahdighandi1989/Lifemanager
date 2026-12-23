@@ -423,8 +423,14 @@ section('s0');
   ok(eq(EV.state(EV.takeBack(r.log, fe.id, { at: atOf(3), run: 'tb' })), EV.state(r.base)), 'retract.fix_expr: take-back exact');
   r = run(mk('همون جمع درست بود', openC, { retract: [{ span: 'همون جمع درست بود', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '', fix_value: '', fix_expr: '$1+$2', rests: [] }] }));
   ok(EV.fold(r.log).trail.some(t => t.status === 'refused' && /no-op/.test(t.reason)) && noNoop(r.st), 'retract.fix_expr: the same derivation is a refused no-op, no row');
+  r = run(mk('ضرب بود، ۷۵ میشه', openC, { retract: [{ span: 'ضرب بود، ۷۵ میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '۷۵', fix_value: '75', fix_expr: '$1*$2', rests: [] }] }));
+  ok(r.st.calcs.find(x => x.id === 'c_s').result === '17' && r.st.asks.length === 1, 'retract.fix_expr with a value that does not follow (8×9 = 72, «۷۵»): refused with ONE closed question, her line untouched');
+  /* ml2-gaps2 (STATE ruling Q2): digits with trailing zeros get the step a number word of the same value has — «۷۰» like «هفتاد» (step 10), so
+     72 written as «۷۰» is its correct rounding at her last written digit (R1, half a unit = 5): booked ≈, no question — exactly as «هفتاد» was */
   r = run(mk('ضرب بود، ۷۰ میشه', openC, { retract: [{ span: 'ضرب بود، ۷۰ میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '۷۰', fix_value: '70', fix_expr: '$1*$2', rests: [] }] }));
-  ok(r.st.calcs.find(x => x.id === 'c_s').result === '17' && r.st.asks.length === 1, 'retract.fix_expr with a value that does not follow: refused with ONE closed question, her line untouched');
+  { const c = r.st.calcs.find(x => x.id === 'c_s'); ok(c.result === '70' && c.ok && !c.exact && c.rounded && !r.st.asks.length, 'Q2: «۷۰» for 8×9 = 72 is the rounding at her last written digit (as «هفتاد»): ≈, no question :: ' + J(c)); }
+  r = run(mk('ضرب بود، هفتاد میشه', openC, { retract: [{ span: 'ضرب بود، هفتاد میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: 'هفتاد', fix_value: '70', fix_expr: '$1*$2', rests: [] }] }));
+  { const c = r.st.calcs.find(x => x.id === 'c_s'); ok(c.result === '70' && c.rounded && !r.st.asks.length, 'Q2: … the same verdict as the number word «هفتاد» had before (one rule for digits and words)'); }
   // 7. retract.when: a day fix of a plan; the text stays
   const d1 = addDays(T0, 1), d2 = addDays(T0, 2);
   r = run(mk('نه، پس‌فردا می‌رم', { plans: [{ id: 'pl1', text: 'رفتن به کتابخانه', when: d1 }] }, { retract: [{ span: 'نه، پس‌فردا می‌رم', mode: 'fix', target: { kind: 'plan', id: 'pl1', msg_id: '', old_span: '' }, fix_span: 'پس‌فردا', fix_value: '', fix_expr: '', when: { span: 'پس‌فردا', hour: '', iso: d2 }, rests: [] }] }));
@@ -697,6 +703,85 @@ section('gaps');
   ok(r.st.fcasts[0] && !r.st.fcasts[0].outcome, '(5) no outcome told ⇒ an open forecast, as before');
   r = run(F31({ span: 'امروز حساب کردم، درست بود', verdict: '' }));
   ok(!r.st.fcasts.length && r.x.dropped.some(d => d.field === 'fcast'), '(5) an outcome span without a verdict is malformed ⇒ dropped');
+}
+
+/* ================= 5g. ml2-gaps2 (STATE ruling Q1 of «ml2-gaps DONE»): a line is judged on the input values she HAD when she wrote it —
+   derive.vals keeps them; a later correction, or a take-back of one, makes the line STALE (its inputs changed), never ✗ after the fact.
+   P1 refined: «take-back = fold without it» still holds exactly (the Calc event carries its write-time values in both logs); what a
+   take-back no longer means is «nothing stale»: the lines written while the taken-back value stood are stale, with their write-time verdict ================= */
+section('gaps2');
+{
+  const T0 = TODAY;
+  const mk = (text, open, expect, mid) => ({ id: 'g2', context: { today: { iso: T0 }, msg: { id: mid || 'm1', text: text }, prev: [], open: open || {} }, expect: expect });
+  const C = (id, span, expr, inputs, result, rspan, o) => Object.assign({ id: id, span: span, expr: expr, inputs: inputs, result: result, result_span: rspan, approx: false, approx_span: '', problem_ref: 'none', replaces: '' }, o || {});
+  const RX = (span, id, old, fix, val) => ({ span: span, mode: 'fix', target: { kind: 'datum', id: id, msg_id: '', old_span: old }, fix_span: fix, fix_value: val, rests: [], fix_expr: '', when: { span: '', hour: '', iso: '' }, fix_range: { lo: '', hi: '' } });
+  const xt = (c, log, run, k) => EV.fromExtract(expand(c), c.context, { at: atOf(k), run: run, G: G, log: log });
+  const ctxOf = (st, noUnit) => ({ data: st.data.map(d => ({ id: d.id, name: d.name, value: d.value, unit: noUnit ? '' : d.unit, problem_id: d.problem_id, value_span: d.value_span })),
+    calcs: st.calcs.map(c => ({ id: c.id, expr: c.expr, inputs: c.inputs, result: c.result, result_span: c.result_span, replaced_by: c.replacedBy || '' })), corrections: [] });
+  /* A_s04, as she wrote it: 4 heirs, the house 11 billion; «۵ نفریم نه ۴» (t13); «۱۱ / ۵ = ۲٫۲ میلیارد» (t14); «۴ نفریم نه ۵» = the take-back of t13 (t16) */
+  const O = { data: [{ id: 't1#n1', name: 'شمار وارث‌ها', value: '4', unit: '', problem_id: '', value_span: 'چهار' }, { id: 't3#n1', name: 'ارزش خانه', value: '11000000000', unit: '', problem_id: '', value_span: '۱۱ میلیارد' }] };
+  const L0 = EV.fromOpen(O, { at: atOf(-60), run: 'open' });
+  const x13 = xt(mk('اشتباه گفتم: ما ۵ نفر وارثیم نه ۴ نفر — مادرم هم سهم داره.', O, { retract: [RX('ما ۵ نفر وارثیم نه ۴ نفر', 't1#n1', '۴ نفر', '۵ نفر', '5')] }, 'u13'), L0, 't13', 1), L13 = L0.concat(x13.events);
+  const k13 = x13.events.find(e => e.kind === 'Correction');
+  const T14 = 'خب حالا سهمِ هر نفر چقدر میشه؟ خودم حساب می‌کنم: ۱۱ / ۵ = ۲٫۲ میلیارد.';
+  const x14 = xt(mk(T14, ctxOf(EV.state(L13)), { calc: [C('c1', '۱۱ / ۵ = ۲٫۲ میلیارد', '$1/$2', ['t3#n1', 't1#n1'], '2200000000', '۲٫۲ میلیارد')] }, 'u14'), L13, 't14', 2), L14 = L13.concat(x14.events);
+  const c14 = x14.events.find(e => e.kind === 'Calc');
+  ok(c14 && eq(c14.derive.vals, ['11000000000', '5']) && eq(EV.check(c14), []), 'Q1: the Calc event keeps the value each input had when she wrote the line (derive.vals 11e9, 5) :: ' + J(c14 && c14.derive));
+  let s = EV.state(L14), ln = s.calcs.find(c => c.id === 't14#c1');
+  ok(ln && ln.ok && ln.exact && !ln.stale, 'Q1: written on 5 heirs, 11e9 / 5 = 2.2e9 ⇒ ✓ exact, fresh');
+  const L16 = EV.takeBack(L14, k13.id, { at: atOf(3), by: 'her', run: 't16', src_msg: 'u16' }), f16 = EV.fold(L16), u16 = L16[L16.length - 1];
+  ln = f16.state.calcs.find(c => c.id === 't14#c1');
+  ok(ln && ln.ok && ln.exact && ln.result === '2200000000' && ln.value === '2200000000', 'Q1: after her take-back the line keeps its write-time verdict ✓ (2.2e9 computed on the 5 she had), never ✗ :: ' + J(ln));
+  ok(ln && ln.stale && ln.stale.by === '' && ln.stale.frag === '5' && ln.stale.fix === '4' && ln.stale.at === c14.at && ln.stale.nums[0].re === 2750000000,
+    'Q1: … and STALE: its input changed (the 5 she had ⇒ 4 now; the mark names no event — the log without the correction has none, P1), the re-value on the inputs now is 2.75e9 :: ' + J(ln && ln.stale));
+  ok(eq(f16.state, EV.state(EV.without(L16, [k13.id, u16.id]))), 'P1 (refined): the take-back folds exactly like the log without the taken-back correction — the line carries its write-time values in both');
+  ok(eq(EV.staleIds(f16.state), ['t14#c1']), 'Q1: only the line written under the taken-back value is stale (' + J(EV.staleIds(f16.state)) + ')');
+  const L17 = EV.takeBack(L16, u16.id, { at: atOf(4), by: 'her', run: 't17' }), s17 = EV.state(L17), l17 = s17.calcs.find(c => c.id === 't14#c1');
+  ok(l17 && l17.ok && l17.exact && !l17.stale && eq(EV.staleIds(s17), []) && eq(s17, s), 'Q1: an undo of the undo brings 5 back ⇒ her line is fresh ✓ again, the fold = before the take-back');
+  /* a line written BEFORE the correction (on 4), then the correction, then its take-back ⇒ fresh ✓ (the restore is exact) */
+  const x12 = xt(mk('۱۱ میلیارد تقسیم بر ۴ نفر میشه ۲٫۷۵ میلیارد', O, { calc: [C('c1', '۱۱ میلیارد تقسیم بر ۴ نفر میشه ۲٫۷۵ میلیارد', '$1/$2', ['t3#n1', 't1#n1'], '2750000000', '۲٫۷۵ میلیارد')] }, 'u12'), L0, 't12', 0);
+  const La = L0.concat(x12.events), xb = xt(mk('اشتباه گفتم: ما ۵ نفر وارثیم نه ۴ نفر — مادرم هم سهم داره.', ctxOf(EV.state(La)), { retract: [RX('ما ۵ نفر وارثیم نه ۴ نفر', 't1#n1', '۴ نفر', '۵ نفر', '5')] }, 'u13'), La, 't13', 1), Lb = La.concat(xb.events);
+  let l12 = EV.state(Lb).calcs.find(c => c.id === 't12#c1'); ok(l12.ok && l12.stale, 'a line written before a correction: ✓ and stale after it (as before)');
+  const Lc = EV.takeBack(Lb, xb.events.find(e => e.kind === 'Correction').id, { at: atOf(5), run: 'tc' }); l12 = EV.state(Lc).calcs.find(c => c.id === 't12#c1');
+  ok(l12.ok && l12.exact && !l12.stale && eq(EV.state(Lc), EV.state(La)), '… and its take-back restores it exactly: ✓ and fresh (the value she had is the value now)');
+  /* a wrong line stays ✗ through every take-back: written on 5, 11e9 / 5 ≠ 2.5e9 */
+  const xw = xt(mk('۱۱ / ۵ = ۲٫۵ میلیارد', ctxOf(EV.state(L13)), { calc: [C('c1', '۱۱ / ۵ = ۲٫۵ میلیارد', '$1/$2', ['t3#n1', 't1#n1'], '2500000000', '۲٫۵ میلیارد')] }, 'u14'), L13, 't14', 2);
+  const Lw = EV.takeBack(L13.concat(xw.events), k13.id, { at: atOf(3), run: 'tw' }), lw = EV.state(Lw).calcs.find(c => c.id === 't14#c1');
+  ok(lw && !lw.ok && lw.stale && !EV.state(L13.concat(xw.events)).calcs.find(c => c.id === 't14#c1').ok, 'Q1: her genuinely wrong line (11e9 / 5 ≠ 2.5e9) is ✗ when written and stays ✗ (and stale) after the take-back');
+  /* a later correction (not a take-back) of an input: the line keeps its verdict and goes stale (unchanged rule) */
+  const xk = xt(mk('نه، ۶ نفریم نه ۵', ctxOf(EV.state(L14)), { retract: [RX('۶ نفریم نه ۵', 't1#n1', '۵', '۶ نفریم', '6')] }, 'u20'), L14, 't20', 5), lk = EV.state(L14.concat(xk.events)).calcs.find(c => c.id === 't14#c1');
+  ok(lk.ok && lk.exact && lk.stale && lk.stale.frag === '5' && lk.stale.fix === '6', 'a later correction: the line keeps its write-time ✓ and goes stale (5 ⇒ 6) :: ' + J([lk, xk.dropped]));
+  /* an event without write-time values (an open record, an older recording) is judged on the values now, as before */
+  const cOld = clone(c14); delete cOld.derive.vals; const Lo = EV.takeBack(L13.concat([cOld]), k13.id, { at: atOf(3), run: 'to' }), lo = EV.state(Lo).calcs.find(c => c.id === 't14#c1');
+  ok(eq(EV.check(cOld), []) && lo && !lo.ok && !lo.stale, 'an older Calc event (no derive.vals) keeps the earlier rule: judged on the values now');
+  /* derive.vals shape */
+  ok(EV.check(Object.assign(clone(c14), { derive: Object.assign({}, c14.derive, { vals: ['1'] }) })).length === 1 && EV.check(Object.assign(clone(c14), { derive: Object.assign({}, c14.derive, { vals: [1, 2] }) })).length === 1, 'check(): derive.vals is one string per input');
+  /* properties: random lines written through fromExtract (with their write-time values) between random corrections, then random take-backs */
+  const N_G2 = Number(process.env.LLA_ML2_N_G2 || 200); let nV = 0, nS = 0, nT = 0;
+  const oracleW = (log, f) => {   // the independent oracle with the write-time rule: N stale iff an input changed after N, or (N has vals) an input's value now ≠ its value then, or an input is stale
+    const base = oracleStale(log, f), cur = {}; f.state.data.forEach(d => { cur[d.id] = Number(d.value); }); f.state.calcs.forEach(c => { cur[c.id] = c.result !== '' ? Number(c.result) : Number(c.value); });
+    const eff = effective(log), seqOf = {}; log.forEach((e, i) => { seqOf[e.id] = i; });
+    const redone = {}; f.trail.filter(t => t.status === 'applied' && t.kind === 'Correction').forEach(t => { redone[t.target] = true; });
+    const direct = eff.filter(e => e.kind === 'Calc' && e.derive && Array.isArray(e.derive.vals) && !redone[e.payload.rid] && e.derive.inputs.some((I, k) => e.derive.vals[k] !== '' && !(I in cur ? V.numEq(cur[I], Number(e.derive.vals[k])) : true))).map(e => e.payload.rid);
+    return [...new Set(base.concat(direct, runnerReach(EV.graph(f.state), direct)))].sort(); };
+  for (let t = 0; t < N_G2; t++) {
+    const seq = { k: 0 }, g = randGraph(2 + ri(5), 0, 0, seq); let log = g.ev.slice(); const lines = [];
+    for (let k = 0, n = 2 + ri(6); k < n; k++) {
+      if (R() < 0.5) { const c = randCorr(g, Object.assign({}, g.vals, ...EV.state(log).data.map(d => ({ [d.id]: Number(d.value) }))), seq, 'change'); log.push(c.e); continue; }
+      const st = EV.state(log), ids = st.data.map(d => d.id), a = pick(ids), b = pick(ids), va = Number(st.data.find(d => d.id === a).value), vb = Number(st.data.find(d => d.id === b).value);
+      const right = R() < 0.7, res = right ? va + vb : va + vb + 1 + ri(9), run = 'w' + t + '_' + k;
+      const x = xt(mk('خط', ctxOf(st, true), { calc: [C('c1', '', '$1+$2', [a, b], String(res), '')] }, 'mw' + k), log, run, seq.k++);
+      log = log.concat(x.events); lines.push({ id: run + '#c1', ok: right, vals: [va, vb] });
+    }
+    for (let k = 0, n = ri(4); k < n; k++) { const ts = log.filter(e => e.kind === 'Correction' || e.kind === 'Undo'); if (!ts.length) break; log = EV.takeBack(log, pick(ts).id, { at: atOf(seq.k++), by: 'her', run: 'gu' + k }); }
+    const f = EV.fold(log);
+    // P9: every line's verdict is the verdict on the values she had when she wrote it — whatever was corrected or taken back since
+    ok(lines.every(l => { const c = f.state.calcs.find(x => x.id === l.id); return c && c.ok === l.ok && V.numEq(Number(c.value), l.vals[0] + l.vals[1]); }), 'P9 #' + t + ': every line keeps its write-time verdict through corrections and take-backs'); nV++;
+    // P1 (refined) and the oracle: take-back = fold without; stale = the write-time oracle
+    ok(eq(f.state, EV.state(effective(log))), 'P1 #' + t + ' (write-time values): fold with take-backs = fold without the taken-back events'); nT++;
+    ok(eq(EV.staleIds(f.state), oracleW(log, f)), 'P10 #' + t + ': stale ' + J(EV.staleIds(f.state)) + ' = the write-time oracle ' + J(oracleW(log, f))); nS++;
+  }
+  console.log('gaps2 properties: ' + N_G2 + ' random logs of lines with write-time values — P9 verdict ' + nV + ', P1 take-back ' + nT + ', P10 stale oracle ' + nS);
 }
 
 /* ================= 6. purity ================= */

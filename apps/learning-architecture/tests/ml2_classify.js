@@ -100,6 +100,10 @@ const RULES = [
       ? R_('intended', 'retract[] by target id, spans verified (design §3.3: retractCheck / retractApply replaced); the old engine read this correction differently or not at all this turn') : null },
 
   /* ---------- ST ---------- */
+  /* ml2-gaps2 (STATE ruling Q1 of «ml2-gaps DONE»): a line keeps the verdict of the values she had when she wrote it (derive.vals); when an
+     input's value now is not that value (her take-back of the correction she wrote it under), the line is stale — not ✗ */
+  { id: 'ST-STALE-WROTE', test: (e, c) => e.family === 'ST' && e.kind === 'only_ml2' && /^stale\|/.test(e.key) && c.wroteStale(e)
+      ? R_('intended', 'her line was written on ' + c.wroteStale(e) + '; a take-back since changed that input, so the line keeps its write-time verdict and is stale (inputs changed), never re-judged ✗ (ruling Q1, derive.vals)') : null },
   { id: 'ST-REACH', test: (e) => e.family === 'ST' && e.kind === 'only_ml2' && /^stale\|/.test(e.key)
       ? R_('intended', 'staleness is reachability over derive.inputs from the corrected value (design §3.3); the old engine finds dependents by digit relations (staleCore25) and has no mark under this key') : null },
   { id: 'ST-OLD-VALUE', test: (e, c) => e.family === 'ST' && e.kind === 'only_old' && /^stale\|/.test(e.key) && c.oldValueLine(e)
@@ -197,6 +201,10 @@ function ctxFor(entries, recs) {
       return hit; },
     /* the store's record of the ✗ line (the fold up to this turn) */
     calcRec: (e) => { const t = tr(e), id = str(P(e, 'ml2').src).replace(/^shadow\.calcs#/, ''); if (!id) return null; const f = ev49c().fold((t.log || []).slice(), {}); return (f.state.calcs || []).filter(x => x.id === id)[0] || null; },
+    /* ml2-gaps2: the stale line's write-time input values (derive.vals) differ from the values now — «input = then ⇒ now» */
+    wroteStale: (e) => { const t = tr(e), L = t.log || [], id = str(P(e, 'ml2').src).replace(/^shadow\.calcs#/, ''); const ce = L.filter(v => v.kind === 'Calc' && v.payload && v.payload.rid === id)[0];
+      if (!ce || !ce.derive || !Array.isArray(ce.derive.vals)) return ''; const f = ev49c().fold(L.slice(), {}), x = (f.state.calcs || []).filter(y => y.id === id)[0];
+      if (!x || !x.stale || x.stale.by !== '') return ''; return x.stale.frag + ' (now ' + x.stale.fix + ')'; },
     /* an Undo of this turn takes back a Correction of an input of the ✗ line, and that Correction came before the line in the log */
     undoRejudged: (e) => { const t = tr(e), L = t.log || [], id = str(P(e, 'ml2').src).replace(/^shadow\.calcs#/, ''); const ci = L.findIndex(v => v.kind === 'Calc' && v.payload && v.payload.rid === id); if (ci < 0) return '';
       const ins = (L[ci].derive || {}).inputs || []; let hit = '';
