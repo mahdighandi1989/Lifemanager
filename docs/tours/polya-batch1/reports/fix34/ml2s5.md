@@ -37,7 +37,7 @@ check/step/sys, answers by question_id), «ml2-s6 DONE» Q4 (FEEDS_NUMBER_FALLBA
 6. Gates (bundle lla.c875b2ea5e.js): ml2 node tests verify 587, store 5,224, ask 126, eval_schema 986 cases, extract 42, score 108,
    real_arm 40 — all NO ERRORS; `ml2_rec.js check` 198 / 0 bad; `test_ml2_replay.js` 64 checks NO ERRORS (S/ml2s5/replay_final.log;
    red-first on S/ml2s5/base_dist.html: 10 errors on B_s20 + D_s32); `test_ml2_shadow.js` full run 68 passed + 2 «same» failures (the
-   new follow-up turn records have no `ok`) ⇒ fixed (4b… commit) ⇒ ONLY=same 58 NO ERRORS, s5 9 checks (red-first: exception on base),
+   new follow-up turn records have no `ok`) ⇒ fixed (7bc26b01) ⇒ ONLY=same 58 NO ERRORS, s5 9 checks (red-first: exception on base),
    final full re-run S/ml2s5/shadow_final2.log; bind_oracle 373/373 NO ERRORS (S/ml2s5/bind.log); `test_tour1_r33_fcast.js` PASS, closed
    questions (flags off) 40 (unchanged); `test_tour1_r33_take.js` NO ERRORS; `build.py --check` in sync; docs gate 14 passed.
    Bundle diff vs base (S/ml2s5/bundle_diff.txt): a26 else-branch (afterSysTurnHooks), schema chunk (problem_ref `#`), a49 default false,
