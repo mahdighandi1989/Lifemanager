@@ -27,8 +27,10 @@ Page behaviour must not change: nothing calls `APP.Q51`; the ARB adapter is behi
 5. Docs: WORKLOG (204), PROGRESS 201, HANDBOOK §12 row 139, design §4.1 + S4 row, AUDIT_LOG, experiences update. Docs gate 14 passed;
    `build.py --check` in sync. Bundle `lla.9445392489.js`: prefix byte-identical; changed only ML2_SCHEMA chunk, a48 (one comment line),
    a49, a50; a51 added.
-6. Gates on `lla.9445392489.js` (snapshot `S/ml2s4/dist_snap`): bind_oracle, r33 fcast, r33 take — RUNNING (`S/ml2s4/bind.log`,
-   `fcast.log`, `take.log`; pids 2794, 2795).
+6. Gates on `lla.9445392489.js` (snapshot `S/ml2s4/dist_snap`, = the committed bundle): bind_oracle 373/373 NO ERRORS
+   (`S/ml2s4/bind.log`); `test_tour1_r33_fcast.js` PASS, EXIT=0, closed questions (flags off) 40 — same as S0/S2 (`fcast.log`);
+   `test_tour1_r33_take.js` NO ERRORS, EXIT=0 (`take.log`). ml2 tests: ask 125, verify 579 ⇒ 584, store 5,199 ⇒ 5,214, eval 986 cases,
+   extract 41 ⇒ 41 — all NO ERRORS. Docs gate 14 passed; `build.py --check` in sync.
 
-## Next step
-Wait for the three browser gates; record them here; hand back.
+## State: DONE — handed back
+Nothing for ml2-s4 after the hand-back. S3 / S5 are the first callers of `APP.Q51`. Docs renumber at merge if S3 lands first.
