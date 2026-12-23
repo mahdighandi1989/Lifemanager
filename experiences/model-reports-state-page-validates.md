@@ -821,15 +821,16 @@ Three runs showed «solved — look back» after messages that were not answers:
   - Prove it with properties on random graphs whose results are booked through the same verified conversion production uses: a result is stale exactly when its calc is, the stale set equals an independent oracle, taking back every correction leaves nothing stale, one take-back equals replay-without.
   - Measure the relabel cost on the whole eval set by folding every case with the old and the new store side by side; here it was zero, and that is reported as zero rather than padded.
   - Render the coach block from the store, not from her raw text: her own span (never the internal expression with placeholders) and her result, a verdict per line (✓ exact / ≈ correct rounding / ✗ / ⟳ stale, with the result built on the line), and the page's value only in a coach-only part under the existing «do not reveal the correct number» rule. Cap it at the size the page already keeps on the table, and drop the oldest correct lines first, so a ✗ or a stale line is the last to go.
-  - Put the block behind the family's off flag with the flag check as its first statement; prove «off ⇒ unchanged» by replaying frozen runs on the base build and the new build and comparing every prompt byte for byte.
+  - Put the block behind the family's off flag with the flag check as its first statement; prove «off ⇒ unchanged» by replaying frozen runs on the base build and the new build and comparing every prompt token by token: the only allowed difference is the wall-clock part of a record id (same prefix), and two replays of the base build must show the same noise.
 - **Pitfalls met.**
   - A base build made from an archive of only the app folder was missing a file the build reads from elsewhere in the repo, so its prompts differed for a reason unrelated to the change. Build the base from the whole tree at the base commit.
   - A property «taking back the applied corrections restores the log without them» is false: a correction refused as a no-op can apply once an earlier one is gone. Take back every correction, or compare with replay-without of the same log.
   - The test harness reads the page path once per process; compare two builds by replaying the base side in a child process.
+  - Record ids carry Math.random digits and the replay's wall-clock millisecond, so «byte-identical across two replays» is impossible even for one build. Seed Math.random in both, then allow only id tokens to differ — never mask more than that.
   - Lines of a prompt block that carry a question mark or a «ask» verb can be picked up by the turn's one-question filter; a context block must hold neither.
 
 ### How to Apply Elsewhere
 1. When a contract adds a reference from one record to another, add the derivation edge in the store at booking time, and test staleness and undo over it with random graphs and an independent oracle.
 2. Measure label changes from a store change by folding the whole eval set with the old and the new store; list every change, or state that there is none.
-3. Before a family switch turns an old reader off, give each consumer (the prompt included) a renderer that reads the store, behind the same off flag, and prove «flag off ⇒ byte-identical output» against the base build.
+3. Before a family switch turns an old reader off, give each consumer (the prompt included) a renderer that reads the store, behind the same off flag, and prove «flag off ⇒ unchanged output» against the base build, allowing only nondeterministic id tokens (measured as the base-vs-base noise).
 4. Keep the true value in a coach-only part under the existing no-reveal rule; never show internal expressions or ids.
