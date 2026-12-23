@@ -1,0 +1,1 @@
+{"eval": "(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));APP.go('dossier',window.__PID);await W(1200);const els=[...document.querySelectorAll('#main *')].filter(e=>e.children.length<3&&/۶۴ میلیون و/.test(e.textContent));const e=els.pop();if(!e)return 'none';e.scrollIntoView({block:'center'});await W(400);return 'scrolled '+e.tagName+' '+e.textContent.slice(0,200)})()"}

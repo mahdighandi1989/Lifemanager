@@ -1,0 +1,1 @@
+{"eval": "APP.PR&&APP.PR.all?JSON.stringify(APP.PR.all().map(c=>[c.state||c.status,(c.sessions||c.log||[]).length])):\"none\""}
