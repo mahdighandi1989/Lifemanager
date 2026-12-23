@@ -4550,7 +4550,10 @@
       if (ansCh || datCh) setAsideDeps(pid, D, { at: at, mid: mid, by: by, key: o.key || "", rests: o.rests, declared: ch.slice(n0).some(function (c) { return c.kind === "u" || c.kind === "draft"; }) }).forEach(function (c) { ch.push(c); });
       return ch.length > n0;
     }
-    if (!run(pick) && want) run(slots.filter(function (x) { return pick.indexOf(x) < 0; }));
+    /* دورِ ۳۳ (take33، A33-11 A s08 p14 «… نمیشه ۱۳، میشه ۱۴ دقیقه»؛ C88 «درست کردنِ یک نتیجه هرگز داده را عوض نمی‌کند»): وقتی گزارشِ مدل می‌گوید آنچه اصلاح شد جوابِ اوست
+       (what = ans) و رکوردِ جواب پیدا نشد، صفحه دیگر خودش «پس لابد داده بود» نمی‌گیرد و صورت/عنوان/فهم را بازنویسی نمی‌کند («… چطوری ۱۳ دقیقه؟» ⇒ «۱۴» — ۱۳ هدفِ معما بود، نه جواب).
+       این بازگشت تصمیمِ معنا بود؛ قرنطینه: Q31.TK33_KINDFALL ⇒ راهِ پیشین. گونه‌های دیگر (حدس، گام، …) مثلِ پیش. */
+    if (!run(pick) && want && (o.what !== "ans" || (A.Q31 || {}).TK33_KINDFALL)) run(slots.filter(function (x) { return pick.indexOf(x) < 0; }));
     /* دورِ ۲۴ (R3، C24-11 oC1 «مقصد هنوز نوشته «با ۱۵ ساعت در هفته…» و فرمِ فهم هم «از گفت‌وگو: … ۱۵ ساعت» رو می‌پرسه»، بانکِ R24 #62): پیشنهادهای «از گفت‌وگو: … درست است؟»
        که هنوز تأیید نشده‌اند پیشنهادِ صفحه از حرف‌های او هستند، نه نوشتهٔ خودش — همان واقعیت (به معنا و نقش، حتی اگر از پیامِ دیگری آمده باشد) با مقدارِ درست نشان داده می‌شود؛
        مقدارِ پیشین در fixHist می‌ماند. مقصدِ 🧭 (A.STORY.dest) از همین پیش‌نویس‌ها و مجهولِ گفت‌وگو (chatUnk) خوانده می‌شود، پس همراه می‌آید. */
@@ -5573,7 +5576,7 @@
     /* ADDENDUM R3+ (A21-19): ✏️ ِ تکراری روی پیامی که اصلاحِ پیشینش چیزی را عوض کرده بود ⇒ «پیش‌تر اصلاح شده بود»، نه «هیچ رکوردی ساخته نشده بود» */
     var earlierFix = (m.corr || []).some(function (x) { return x.n > 0; });
     var asks = [];
-    pidsOf(se).forEach(function (pid) { var ch = retractOne(pid, se, m, D, Object.assign({}, o, { by: ev.by, curText: o.cur || "" })); if (ch.length) { ev.pids.push(pid); ch.forEach(function (c) { c.pid = pid; ev.changed.push(c); }); } asks = asks.concat(ch.asks || []).concat(copyCands(pid, D, fragClause(o.full ? o.full.old : m.text, D), o.key, { sent: fragSent(o.full ? o.full.old : m.text, D), rests: o.rests, mid: mid, sid: se.id })); });
+    pidsOf(se).forEach(function (pid) { var ch = retractOne(pid, se, m, D, Object.assign({}, o, { by: ev.by, curText: o.cur || "" })); if (ch.length) { ev.pids.push(pid); ch.forEach(function (c) { c.pid = pid; ev.changed.push(c); }); } asks = asks.concat(ch.asks || []).concat(copyCands(pid, D, fragClause(o.full ? o.full.old : m.text, D), o.key, { sent: fragSent(o.full ? o.full.old : m.text, D), rests: o.rests, mid: mid, sid: se.id, what: o.what || "" })); });
     retractSess(se, m, D, Object.assign({}, o, { by: ev.by })).forEach(function (c) { ev.changed.push(c); });
     try { asks = asks.concat(sessCands(se, D, o.full ? o.full.old : m.text, { mid: mid, rests: o.rests })); } catch (e) { console.warn(e); }   // دورِ ۲۳ (Q4، A23-30): خواستهٔ سنجاق‌شده و حدس‌های گفت‌وگو
     asks = askCopies(se, asks, { mid: mid, frag: o.frag, fix: o.fix, key: o.key, rests: o.rests }); ev.ask = asks;
@@ -5644,7 +5647,7 @@
     if (D && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 2) D = Object.assign({}, D, { ctx31: String(frag).trim() });   // دورِ ۳۱: کمیتِ کاملِ تکهٔ نقل‌شده («۱۵۰ میلیون») همان کمیت است   // دورِ ۳۱ (bind، B31·D8)
     var o2 = Object.assign({}, o, { edit31: /^\s*\[اصلاحِ?[\s‌]*پیامِ?[\s‌]*قبلی\]/.test(String(cur || "")) || !!o.edit, by: "model", corrId: o.by || "", frag: frag, fix: o.fix, corr: o.corr || (cm ? clip(cm.text, 120) : ""), curText: cur });
     var ch1 = retractOne(pid, se, m, D, o2), ch = ch1.concat(retractSess(se, m, D, o2));
-    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
+    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
     try { if (ch1.length || asks.length || msgInWin26(se, pid, m) || HELD31.length) { var sc24 = staleMark(pid, D, { at: nowISO(), src: msgId(m), sess: se.id, cur30: cur || "", fix31: o.fix || "", cm: cm ? msgId(cm) : "", mAt: m.at || "", cAt: (cm && cm.at) || "", clause: fragClause(m.text, D), ord27: ord27Of(se, m, D, { cur: cm && cm !== m ? cm : null }) }); if (sc24) ch.push(sc24); } } catch (e) { console.warn(e); }   // دورِ ۲۴ (R3، B24·D17)؛ دورِ ۲۶ (Q2): پیامِ اصلاح‌شده در پنجرهٔ همین مسئله
     try { fill31(pid); } catch (e31) { console.warn(e31); }
     /* دورِ ۲۱ (R3h، B·D13 s19): اصلاحِ گفت‌وگو هم حبابِ منبع را نشان می‌زند (همان m.corr ِ ✏️) — یک بار برای هر تکه */
@@ -5653,6 +5656,86 @@
     S.put(se);
     return asResult({ ok: true, changed: ch, ask: asks, parts: PT, note: retractNote(ch, o, asks) });
   };
+  /* ---- دورِ ۳۳ (take33 — خانوادهٔ «پس‌گرفتن»، §10.2): پس‌گرفتنِ یک اصلاح همهٔ آنچه همان اصلاح نوشت را دقیقاً به پیش از آن برمی‌گرداند ----
+     ریشه (C30-16 aC3 p45 / pwC1 p40، A33-12 A s08 p15): «همون ۴ میلیون و ۲۰۰ درست بود» گزارشِ مدل است (retract با msg = جملهٔ اصلاحِ پیشین، fix = مقدارِ پیش از آن)؛ صفحه آن را
+     اصلاحِ تازه‌ای روی پیامِ اصلاح می‌خواند که رکوردی از خودش ندارد ⇒ «چیزی ثبت نشده بود»، نشانِ کهنه ماند، و «حل شد»/«وارسی شد» ِ کنارگذاشته و صورتِ بازنویسی‌شده برنگشت.
+     حالا (a27 undo33 تصمیمِ «پس‌گرفتنِ همان اصلاح» را فقط از گزارشِ مدل + دفترِ اصلاح‌ها می‌گیرد) این‌جا فقط دفترها خوانده می‌شوند: هر سطرِ تاریخچه‌ای که در بازهٔ زمانیِ
+     همان اصلاح (w0..w1 ِ همان اجرای همگامِ اعمال) نوشته شد برگردانده می‌شود — مقدارِ کنونی هنوز همان «تازه» ِ آن سطر باشد (وگرنه دست نمی‌خورد: کارِ بعدیِ خودش است).
+     هیچ واژه‌ای خوانده نمی‌شود. برمی‌گرداند [{label, old, new}] (old = آنچه بود، new = آنچه برگشت). */
+  function inW33(t, w0, w1) { t = String(t || ""); return !!t && t >= String(w0) && t <= String(w1); }
+  function undoHist33(owner, targets, w0, w1, sid, label, out) {
+    (owner && owner.fixHist || []).forEach(function (e) { if (!e || e.undo33 || !inW33(e.at, w0, w1) || (e.sess && sid && e.sess !== sid) || typeof e.old !== "string") return;
+      var T = targets.filter(function (x) { return x && (!e.item || x.id === e.item || x === owner) && typeof x[e.field] === "string" && nz(x[e.field]) === nz(e["new"]); });
+      if (e.item) { var Ti = T.filter(function (x) { return x.id === e.item; }); if (Ti.length) T = Ti; }
+      var x = T[0]; if (!x) return; var cur = x[e.field]; x[e.field] = e.old; e.undo33 = { at: nowISO() };
+      (owner.fixHist = owner.fixHist || []).push({ at: nowISO(), field: e.field, item: e.item || undefined, old: cur, "new": e.old, why: "اصلاح پس گرفته شد — به پیش از آن برگشت", by: "undo33", sess: sid || e.sess || "" });
+      out.push({ label: label(e), old: cur, "new": e.old }); }); }
+  A.liveUndo33 = function (sid, w0, w1) {
+    var out = []; try {
+      lives().forEach(function (r) { var pid = r.p.id, pg = pgOf(pid), s = solOf(pg), L = live(s), n0 = out.length, ttl = clip(r.p.title || "", 40);
+        var LB = { statement: "صورتِ مسئله", title: "عنوانِ مسئله", one: "کلِ مسئله", u: "مجهول/حکم", c: "شرط", t: "داده", guess: "حدس", solution: "جوابِ گفته‌شده در گفت‌وگو", what: "گام" };
+        var lab = function (e) { return (LB[e.field] || e.field) + " ِ «" + ttl + "»"; };
+        undoHist33(r, [r.p, r], w0, w1, sid, lab, out);
+        var u1 = s.u && s.u[1]; if (u1) undoHist33(u1, [u1].concat(u1.dl || []), w0, w1, sid, lab, out);
+        if (L.uDraft) undoHist33(L.uDraft, [L.uDraft].concat(L.uDraft.dl || []), w0, w1, sid, lab, out);
+        var g = s.g && s.g[1]; if (g) undoHist33(g, [g], w0, w1, sid, lab, out);
+        (L.steps || []).forEach(function (st) { undoHist33(st, [st, st.out, st.chatRep].filter(Boolean), w0, w1, sid, lab, out); });
+        var b = s.b && s.b[1];
+        if (b) { var vh = (b.verdictHist || []).filter(function (h) { return h && !h.undo33 && inW33(h.at, w0, w1); })[0];
+          if (vh && b.verdict === "unverified") { var was = b.verdict; b.verdict = vh.verdict; if (vh.chkRes != null) b.chkRes = vh.chkRes; b.chkBy = vh.chkBy || b.chkBy; vh.undo33 = { at: nowISO() }; if (b.superseded && inW33(b.superseded.at, w0, w1)) { (b.supHist33 = b.supHist33 || []).push(b.superseded); delete b.superseded; }
+            out.push({ label: "حکمِ وارسیِ «" + ttl + "»", old: was === "unverified" ? "وارسی نشده" : was, "new": vh.verdict === "verified" ? "وارسی شد" : vh.verdict }); }
+          else if (b.chkSup && inW33(b.chkSup.at, w0, w1) && b.verdict === "unverified") { var cs = b.chkSup; b.verdict = cs.verdictPrev || "verified"; b.chkBy = cs.chkByPrev || "msgs"; (b.supHist33 = b.supHist33 || []).push(cs); delete b.chkSup;
+            out.push({ label: "حکمِ وارسیِ «" + ttl + "»", old: "وارسی نشده", "new": b.verdict === "verified" ? "وارسی شد" : b.verdict }); } }
+        var sh = (L.stateHist || []).filter(function (h) { return h && !h.undo33 && h.state === "solved" && inW33(h.at, w0, w1); })[0];
+        if (sh && L.state === "open" && L.reopened && inW33(L.reopened.at, w0, w1)) { L.state = "solved"; if (sh.was) L.stateAt = sh.was; sh.undo33 = { at: nowISO() }; (L.reopenHist33 = L.reopenHist33 || []).push(L.reopened); delete L.reopened;
+          out.push({ label: "وضعِ «" + ttl + "»", old: "دوباره باز", "new": "حل شد" }); }
+        if (g && g.outSup && inW33(g.outSup.at, w0, w1)) { ["hit", "refuted", "proved"].forEach(function (k) { if (g.outSup[k]) g[k] = g.outSup[k]; }); (g.outSupHist33 = g.outSupHist33 || []).push(g.outSup); delete g.outSup; out.push({ label: "سرانجامِ حدسِ «" + ttl + "»", old: "کنار رفته", "new": "برگشت" }); }
+        (L.steps || []).forEach(function (st) { if (st.out && st.out.guessSup && inW33(st.out.guessSup.at, w0, w1)) { var gs = st.out.guessSup; delete st.out.guessSup; st.out.guess = Object.assign({}, gs); delete st.out.guess.at; delete st.out.guess.why; } });
+        var sl = (L.suffLog || []), sl1 = sl.filter(function (x) { return x && inW33(x.at, w0, w1) && x.where === "fix"; })[0];
+        if (sl1) { var prev = sl.filter(function (x) { return x && String(x.at || "") < String(w0); }).pop(); if (prev) { sl.push({ at: nowISO(), d: A.today(), ans: prev.ans, why: "اصلاح پس گرفته شد — داوریِ پیشین برگشت", where: "undo33" }); out.push({ label: "داوریِ «با همین داده‌ها معین می‌شود؟»", old: sl1.ans, "new": prev.ans }); } }
+        if (out.length > n0) S.put(pg); if (out.length > n0) S.put(r); });
+      var se = S.get(sid);
+      if (se) { var T = (se.coach || {}).story || {}, ns = 0;
+        Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (!it || !Array.isArray(it.was) || !it.was.length) return; var w = it.was[it.was.length - 1];
+          if (w && typeof w === "object" && !w.undo33 && inW33(w.at, w0, w1) && typeof w.t === "string") { var cur = it.t; it.t = w.t; w.undo33 = { at: nowISO() }; ns++; out.push({ label: ({ whole: "کل در یک جمله", u: "مجهول", c: "شرط", d: "داده", plan: "طرح", step: "گام", res: "نتیجه", calc: "حسابِ تو" }[it.k] || "ثبت") + " (از گفت‌وگو)", old: cur, "new": w.t }); } }); });
+        if (ns) S.put(se); }
+    } catch (e) { console.warn(e); }
+    return out;
+  };
+  /* ---- دورِ ۳۳ (take33، A32-2 A s09 p20 «۴۰۰ هم دقیق نبود … ۳۹۰» پس از «۳۸۰ ⇐ ۴۰۰»): اصلاحِ دومِ همان داده به رکوردهایی می‌رسد که اصلاحِ نخست نوشت ----
+     ریشه: رکوردها فقط با پیامِ منشأشان انتخاب می‌شدند؛ گزارشِ مدل (retract.msg = جملهٔ پیامِ اصلاحِ نخست) پیامی را نشانه می‌گرفت که خودش رکوردی نساخته بود، پس صورتِ مسئله و
+     دادهٔ فرم «۴۰۰» ماندند. حالا (a27: پیامِ نشانه‌گرفته خودش اصلاحِ پذیرفته‌شده است و پس‌گرفتن نیست) رکوردهایی که دفترِ همان اصلاح (بازهٔ w0..w1) نوشت و هنوز مقدارِ «تازه» ِ آن را
+     دارند همان داده‌اند — زنجیرهٔ رکورد، نه واژه — و با همان موتورِ جایگزینی (fixVal) اصلاح می‌شوند، با تاریخچه. o = {old, fix, frag, cur, curId}. برمی‌گرداند [{label, old, new, pid}]. */
+  A.liveChain33 = function (sid, w0, w1, o) {
+    var out = []; try { o = o || {}; var D = txt(o.old) && txt(o.fix) ? (rolePair(o.old, o.fix, o.cur || "") || { o: txt(o.old), n: txt(o.fix) }) : coreDiff(o.frag || "", o.fix || "", o.cur || ""); if (!D) return out;
+      lives().forEach(function (r) { var pid = r.p.id, pg = pgOf(pid), s = solOf(pg), L = live(s), n0 = out.length, ttl = clip(r.p.title || "", 40);
+        var LB = { statement: "صورتِ مسئله", title: "عنوانِ مسئله", one: "کلِ مسئله", u: "مجهول/حکم", c: "شرط", t: "داده" };
+        var walk = function (owner, targets) { (owner && owner.fixHist || []).slice().forEach(function (e) { if (!e || e.undo33 || e.chain33 || !inW33(e.at, w0, w1) || (e.sess && sid && e.sess !== sid) || typeof e["new"] !== "string") return;
+          var x = targets.filter(function (y) { return y && (!e.item || y.id === e.item || y === owner) && typeof y[e.field] === "string" && nz(y[e.field]) === nz(e["new"]); }); if (e.item) { var xi = x.filter(function (y) { return y.id === e.item; }); if (xi.length) x = xi; } x = x[0]; if (!x) return;
+          var cur = x[e.field], nv = null; try { nv = fixVal(cur, D); } catch (er) { nv = null; } if (nv == null || nz(nv) === nz(cur)) return;
+          x[e.field] = nv; (owner.fixHist = owner.fixHist || []).push({ at: nowISO(), src: e.src || "", sess: sid || e.sess || "", by: "model", corr: clip(o.cur || "", 120), d: nz(D.o) + "⇒" + nz(D.n), field: e.field, item: e.item || undefined, old: cur, "new": nv, why: "اصلاحِ دومِ همان داده (رکوردی که اصلاحِ پیشین نوشته بود)", chain33: o.curId || true });
+          out.push({ label: (LB[e.field] || e.field) + " ِ «" + ttl + "»", old: cur, "new": nv, pid: pid }); }); };
+        walk(r, [r.p, r]); var u1 = s.u && s.u[1]; if (u1) walk(u1, [u1].concat(u1.dl || [])); if (L.uDraft) walk(L.uDraft, [L.uDraft].concat(L.uDraft.dl || []));
+        if (out.length > n0) { S.put(pg); S.put(r); } });
+    } catch (e) { console.warn(e); }
+    return out;
+  };
+  /* ---- دورِ ۳۳ (take33): نقطهٔ ورودِ کوچک کنارِ موتورِ کهنگی (قلمروِ stale33؛ در تحویل نام برده شد) — نشان‌های «⟳ کهنه»/«عددهای حساب‌شده از …» که **همان** اصلاح
+     (بازهٔ w0..w1) گذاشت، وقتی آن اصلاح پس گرفته شد، به تاریخچهٔ خودشان می‌روند (همان قراردادِ stale26h/stale24h/staleHist ِ زنجیرهٔ C160؛ پاک نمی‌شوند). منطقِ کهنگی را
+     دوباره نمی‌سازد: نه رابطه‌ای می‌سنجد، نه نشانی می‌سازد. برمی‌گرداند شمارِ نشان‌های برداشته. */
+  A.liveStaleWithdraw33 = function (sid, w0, w1, why) { var n = 0, how = why || "withdrawn: the correction was taken back (take33)"; try {
+      var se = S.get(sid);
+      if (se) { var keep = []; (se.stale26 || []).forEach(function (x) { if (x && inW33(x.at, w0, w1)) { (se.stale26h = se.stale26h || []).push(Object.assign({ supAt: nowISO(), how: how }, x)); n++; } else keep.push(x); }); se.stale26 = keep;
+        var T = (se.coach || {}).story || {}; Object.keys(T).forEach(function (key) { ((T[key] && T[key].items) || []).forEach(function (it) { if (it && it.stale31 && inW33(it.stale31.at, w0, w1)) { (it.staleHist31 = it.staleHist31 || []).push(Object.assign({ done: nowISO(), how: how }, it.stale31)); delete it.stale31; n++; } }); });
+        var evW = function (EV) { var hit = false; (EV || []).forEach(function (e) { if (e && e.stale31 && inW33(e.stale31.at, w0, w1)) { e.lines = (e.lines || []).filter(function (l) { return !STALE31.test(String(l || "")); }); (e.staleHist31 = e.staleHist31 || []).push(Object.assign({ done: nowISO(), how: how }, e.stale31)); delete e.stale31; n++; hit = true; } }); return hit; };
+        evW(se.evlog); S.put(se); }
+      lives().forEach(function (r) { var pid = r.p.id, pg = pgOf(pid), L = live(solOf(pg)), n0 = n, keep = [];
+        (L.stale24 || []).forEach(function (x) { if (x && inW33(x.at, w0, w1) && (!x.sess || !sid || x.sess === sid)) { (L.stale24h = L.stale24h || []).push(Object.assign({ supAt: nowISO(), how: how }, x)); n++; } else keep.push(x); }); L.stale24 = keep;
+        if (L.prior && Array.isArray(L.prior.steps)) L.prior.steps.forEach(function (x) { ["stale", "stale25"].forEach(function (k) { if (x[k] && inW33(x[k].at, w0, w1)) { (x.staleHist = x.staleHist || []).push(Object.assign({ done: nowISO(), how: how }, x[k])); delete x[k]; n++; } }); });
+        (L.evlog || []).forEach(function (e) { if (e && e.stale31 && inW33(e.stale31.at, w0, w1)) { e.lines = (e.lines || []).filter(function (l) { return !STALE31.test(String(l || "")); }); (e.staleHist31 = e.staleHist31 || []).push(Object.assign({ done: nowISO(), how: how }, e.stale31)); delete e.stale31; n++; } });
+        if (n > n0) S.put(pg); });
+    } catch (e) { console.warn(e); }
+    return n; };
   /* ---- دورِ ۲۰ (RO2): رکوردهای سطحِ سشن (موعد/یادآور، کارت) که از همان پیام ساخته شدند ---- */
   function hmFa(t) { return t ? fa(String(t)) : ""; }
   function wdFa(iso) { try { return new Date(String(iso).slice(0, 10) + "T12:00:00Z").toLocaleDateString("fa-IR", { weekday: "long", timeZone: "UTC" }); } catch (e) { return ""; } }
@@ -6106,7 +6189,11 @@
       if (nv == null || nz(nv) === nz(v)) return;
       out.push({ pid: pid, path: path, field: path, sig: sig || "", label: label, old: v, new: nv, named: named, d: { o: D.o, n: D.n, parts: D.parts || null } }); };
     var pageSrc = function (sr) { return !sr || !!sr.edited; };
-    cand("stmt", "صورتِ مسئله", r.p, "statement", r.src ? !!r.src.edited : !(r.sess && (r.srcMid || r.by === "assistant")), "lpNewS");
+    /* دورِ ۳۳ (take33، C33-7 C oC1 p8 «هفته‌ای ۱۵ ساعت … واقعیش ۱۲»): صورتِ 🔭 که از پیامِ **دیگری** ساخته شد و همان واقعیت را دارد («با ۱۵ ساعت در هفته») نه عوض می‌شد، نه پرسیده —
+       صورتِ ساخته از گفت‌وگو فقط از راهِ «رکوردِ همان پیام» دنبال می‌شد. یکی بودنِ دو داده معناست، پس صفحه بازنویسی نمی‌کند و فقط همان پرسشِ بستهٔ «این‌جا هم عوض شود؟» را می‌پرسد
+       (همان سنجهٔ «همان واقعیت به معنا»، numCopy). اصلاحِ جواب (what = ans) هرگز صورت را نمی‌پرسد (C88). پرچم: Q31.TK33_NOSTMTASK ⇒ رفتارِ پیشین (نپرسیدن). */
+    var stOther33 = !(A.Q31 || {}).TK33_NOSTMTASK && !!r.src && !r.src.edited && !!cx.mid && String(r.src.mid || r.srcMid || "") !== String(cx.mid) && !(r.src.parts || []).some(function (p0) { return p0 && p0.mid === cx.mid; }) && cx.what !== "ans";
+    cand("stmt", "صورتِ مسئله", r.p, "statement", stOther33 || (r.src ? !!r.src.edited : !(r.sess && (r.srcMid || r.by === "assistant"))), "lpNewS");
     if (u1) {
       ["one", "u", "c"].forEach(function (k) { var sr = u1.src && u1.src[k]; cand("u." + k, "فهمِ مسئله — «" + CAND_FA[k] + "»", u1, k, sr ? !!sr.edited : !(u1.from === "chat" && !u1.srcSet && k !== "c"), CAND_SIG["u." + k]); });
       (u1.dl || []).forEach(function (x, i) { cand("dl:" + (x.id || ""), "داده‌ها — «دادهٔ " + fa(i + 1) + "»", x, "t", pageSrc(x.src), "lpD_" + (x.id || "")); });
@@ -6257,12 +6344,17 @@
       if (numD) nv = fullCopy26(v, nv, D, oc0, function (V) { var x = numCopy(V, D, oc0, st0); if (x == null && alsoRests && restsHas(R.rests, "guess")) x = restNum(V, D); return x; });   // دورِ ۲۶ (Q2، C11؛ C26-35)
       if (nv == null || nz(nv) === nz(v)) return;
       out.push({ pid: "", sid: sid, path: path, field: path, sig: "", label: label, old: v, new: nv, named: false, d: { o: D.o, n: D.n, parts: D.parts || null } }); };
-    if (txt(se.pinned)) mk("sess.pinned", "خواستهٔ سنجاق‌شدهٔ سشن", se.pinned, false);
+    /* دورِ ۳۳ (take33، B32·D18): خواستهٔ سنجاق‌شده مالِ گزارشِ مدل است (coach_state.goal_update) — صفحه دیگر خودش «این‌جا هم عوض شود؟» برایش نمی‌پرسد (هم‌عددیِ «۵ روز» ِ خواسته با
+       «۵ روز از ۷» ِ شمارش معنا بود، نه رکورد). قرنطینه: Q31.TK33_PIN ⇒ راهِ پیشین. */
+    if (txt(se.pinned) && (A.Q31 || {}).TK33_PIN) mk("sess.pinned", "خواستهٔ سنجاق‌شدهٔ سشن", se.pinned, false);
     /* دورِ ۲۶ (Q2، U16 oB1 «دو روز ⇒ سه روز»: «چیزی برای عوض کردن نبود» در حالی که «مجهول (از گفت‌وگو): … دو روز …» مانده؛ بانکِ R26 #49): ثبتِ «از گفت‌وگو» که از پیامِ **دیگری** آمده و همان
        واقعیت را دارد پرسیده می‌شود (ثبتِ همان پیام را storyFollow26 خودش تازه می‌کند) */
     var ST26 = (se.coach || {}).story || {}, LB26 = { whole: "کل در یک جمله (از گفت‌وگو)", u: "مجهول (از گفت‌وگو)", c: "شرط (از گفت‌وگو)", d: "داده (از گفت‌وگو)", plan: "طرح (از گفت‌وگو)", step: "گام (از گفت‌وگو)", res: "نتیجه (از گفت‌وگو)" };
     var CX26 = umsgs(se).map(function (m) { return String(m.text || ""); });
-    Object.keys(ST26).forEach(function (key) { ((ST26[key] && ST26[key].items) || []).forEach(function (it) { if (!it || !LB26[it.k] || !txt(it.t) || (R.mid && it.mid === R.mid) || chain32(it, srcT)) return; if (numD && !sameDatum26(it.t, D, oc0, CX26)) return; mk("st:" + key + ":" + it.k + ":" + it.n, LB26[it.k], it.t, false); }); });
+    /* دورِ ۳۳ (take33، B32·D18 oB1 p27 «… ۴ روز از ۷ بوده، نه ۵» ⇒ «این‌جا هم عوض شود؟» برای مجهولِ مسئلهٔ **شام**): نامزدِ ثبتِ «از گفت‌وگو» فقط از داستانِ همان مسئله‌ای است که پیامِ
+       اصلاح‌شده در آن ثبت شد (کلیدِ داستانِ رکوردهای همان پیام) — وارسیِ رکورد، نه واژه. پیامی که در هیچ داستانی رکورد ندارد ⇒ مثلِ پیش. قرنطینه: Q31.TK33_XPROB. */
+    var K33 = Object.keys(ST26).filter(function (key) { return R.mid && ((ST26[key] && ST26[key].items) || []).some(function (it) { return it && it.mid === R.mid; }); });
+    Object.keys(ST26).forEach(function (key) { if (K33.length && K33.indexOf(key) < 0 && !(A.Q31 || {}).TK33_XPROB) return; ((ST26[key] && ST26[key].items) || []).forEach(function (it) { if (!it || !LB26[it.k] || !txt(it.t) || (R.mid && it.mid === R.mid) || chain32(it, srcT)) return; if (numD && !sameDatum26(it.t, D, oc0, CX26)) return; mk("st:" + key + ":" + it.k + ":" + it.n, LB26[it.k], it.t, false); }); });
     ((se.coach || {}).guesses || []).forEach(function (g) { if (!g || !txt(g.text) || g.res === "refuted" || g.withdrawn || (R.mid && (g.src === R.mid || (g.src20 && g.src20.msg === R.mid)))) return; mk("cg:" + g.id, "حدسِ «" + clip(g.text, 40) + "»", g.text, true); });
     return out;
   }

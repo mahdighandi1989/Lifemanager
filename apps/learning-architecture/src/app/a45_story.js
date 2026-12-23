@@ -2250,11 +2250,13 @@
       else if (rid && rid.sess) { var se = S.get(rid.sess), C = (se && se.coach) || {}; if (se) pairs.push({ se: se, items: storyOf(se, String(C.pk || "c:0")).items, pk: String(C.pk || "c:0") }); } } catch (e) { return null; }
     var hit = null;
     /* وارسی پس از نخستین نتیجهٔ کلِ همین مسئله (A aA3: وارسیِ p12 پیش از بازگوییِ «پس برنامه همان است که چیدم» در p19) — نتیجه‌ای که بعد با اصلاحِ داده کهنه شد را cs26 ِ a44 جدا می‌گوید */
-    pairs.forEach(function (P) { var RR = (P.items || []).filter(function (x) { return x && x.k === "res" && x.fin !== false && !x.mv27; }), R = RR[0]; if (!R || hit) return;
+    /* دورِ ۳۳ (take33، B33·D1 B s14): rid.since = زمانِ آخرین پس‌گرفتنِ جوابِ همین مسئله (رکورد: حکمِ کنارگذاشته / دفترِ اصلاح‌ها، a44 tb33) — وارسیِ جوابِ پس‌گرفته وارسیِ جوابِ تازه نیست */
+    var since33 = String((rid && rid.since) || "");
+    pairs.forEach(function (P) { var RR = (P.items || []).filter(function (x) { return x && x.k === "res" && x.fin !== false && !x.mv27 && (!since33 || String(x.at || "") > since33); }), R = RR[0]; if (!R || hit) return;
       if (RR.some(function (x) { return arithOk209(x.t); })) { hit = { by: "page", quote: clip(R.t, 160) }; return; }
       /* هر پیامِ خودش در همین مسئله (pk ِ گفت‌وگو / مالکِ مسئلهٔ زنده) — وارسی گاهی پیش از جملهٔ نتیجه می‌آید (A aA3: «شرط به شرط نگاه کردم … همه درست درآمد» پیش از «پس برنامه همان است») */
       var M = ((P.se && P.se.msgs) || []).filter(function (m) { return isUser(m); });
-      M.forEach(function (m) { if (hit) return; var t = String(m.text || ""), o = unq209(t);
+      M.forEach(function (m) { if (hit || (since33 && String(m.at || "") <= since33)) return; var t = String(m.text || ""), o = unq209(t);
         if (P.pk && ST.pkAt && (P.se.coach || {}).pkLog && (P.se.coach.pkLog || []).length && ST.pkAt(P.se, m.at) !== P.pk) return;
         if (P.pid && ST.owns && !ST.owns(P.se, P.pid, m.at)) return;
         if ((Q31.T13 && ST.chkText209(t)) || (m.id !== R.mid && String(m.at || "") >= String(R.at || "").slice(0, 19) && arithOk209(t))) hit = { by: "her", quote: clip(t, 160) }; });

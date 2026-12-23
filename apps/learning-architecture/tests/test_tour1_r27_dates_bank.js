@@ -46,9 +46,17 @@ const HELPERS = () => {
   const day = async (n) => { await p.clock.setSystemTime(new Date(T0 + n * 864e5)); };
   const fresh = async (n) => { await day(n || 0); await E(() => __wipe()); };
   const CS = (o) => Object.assign({ do: 'coach_state', ph: 'e', said: [], ans: [], stuck: false, fail: false, role: 'self', nat: 'practical' }, o);
-  const B = (n, ok, x) => { const e = BANK[n]; if (!e || !/^R3/.test(e.rc)) { errors.push('bank #' + n + ' is not R3'); return; } res[n] = !!ok; if (!ok) errors.push('bank #' + n + ' «' + e.text.slice(0, 80) + '» :: ' + JSON.stringify(x).slice(0, 1200)); };
+  let MODE33 = null, BAD33 = 0;
+  /* دورِ ۳۳ (take33، §10.2 — B31·D45/C33-17): قلم‌هایی که بستنِ خاموشِ صفحه را می‌خواستند (کار از هم‌فعلیِ جمله «انجام شد») حالا دوسویه‌اند: با APP.Q31.TK33_DONE (راهِ قرنطینه)
+     همان انتظار می‌گذرد؛ بی آن، همان وارسی باید بشکند و صفحه به جای بستن یک پرسشِ بستهٔ «… همان ⟨کار⟩ بود؟ انجام شد؟» دارد (s._done33 باز). */
+  const B = (n, ok, x) => { if (MODE33 === 'new') { if (ok) BAD33++; return; } if (MODE33 === 'old' && !ok) { errors.push('bank #' + n + ' TK33_DONE on (old path) :: ' + JSON.stringify(x).slice(0, 600)); return; } const e = BANK[n]; if (!e || !/^R3/.test(e.rc)) { errors.push('bank #' + n + ' is not R3'); return; } res[n] = !!ok; if (!ok) errors.push('bank #' + n + ' «' + e.text.slice(0, 80) + '» :: ' + JSON.stringify(x).slice(0, 1200)); };
   const on = (n) => !process.env.ONLY || process.env.ONLY.split(',').includes(String(n));
-  const run = async (n, fn) => { if (!on(n)) return; try { await fn(); } catch (e) { errors.push('bank #' + n + ' exception: ' + String(e && e.message || e).split('\n')[0]); res[n] = false; } };
+  const run0 = async (n, fn) => { if (!on(n)) return; try { await fn(); } catch (e) { errors.push('bank #' + n + ' exception: ' + String(e && e.message || e).split('\n')[0]); res[n] = false; } };
+  const REOPEN33 = { 111: 1, 112: 1 };
+  const run = async (n, fn) => { if (!REOPEN33[n]) return run0(n, fn); if (!on(n)) return;
+    MODE33 = 'old'; await run0(n, async () => { await p.evaluate(() => { APP.Q31.TK33_DONE = true; }); await fn(); await p.evaluate(() => { APP.Q31.TK33_DONE = false; }); });
+    MODE33 = 'new'; BAD33 = 0; await run0(n, async () => { await fn(); const q = await p.evaluate(() => { APP.Q31.TK33_DONE = false; const s = __cur(); return s && s._done33 ? s._done33.state : ''; }); if (BAD33 || q !== 'open') errors.push('bank #' + n + ' new path (TK33_DONE off): the old silent close must not happen and one closed question must be open :: bad=' + BAD33 + ' q=' + q); });
+    MODE33 = null; res[n] = !errors.some(e => e.indexOf('bank #' + n + ' ') === 0); };
   /* یک جمله، هیچ پرسش و هیچ سطرِ 📅 */
   const none = async (n, d0, text, acts) => run(n, async () => { await fresh(d0); const r = await E(async (a) => { const n0 = __sys().length; await __say(a.text, 'خب.', a.acts); return { l: __sys().slice(n0), pend: __pend(), dq: __dq(), dl: __dl(), rows: __rows() }; }, { text, acts });
     B(n, !r.l.some(x => /^📅/.test(x)) && r.pend.length === 0 && r.dq.length === 0 && r.dl.length === 0 && !r.rows.some(x => /برنامهٔ خودت/.test(x)), r); });

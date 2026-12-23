@@ -883,7 +883,10 @@
         if (o.title && (!s.title || (s.titleUnrelated && o.status !== "unrelated"))) { s.title = clip(o.title, 80); s.titleUnrelated = o.status === "unrelated"; }
         /* دورِ ۳۲ (ask32، B32·D11 s19 p17): خواسته‌ای که خودش با «بله» عوض کرد (fixHist ِ «pinned») با بازگوییِ متنِ کهنه در پاسخِ مدل برنمی‌گردد — وارسی با رکوردِ صفحه */
         var pinOld32 = function (v) { var n = function (x) { return String(x || "").replace(/\s+/g, " ").trim(); }; return (s.fixHist || []).some(function (e) { return e && e.field === "pinned" && n(e.old) === n(v); }); };
-        if (o.pinned && (!s.pinned || o.pinned !== s.pinned) && !pinOld32(o.pinned)) s.pinned = clip(o.pinned, 300);
+        /* دورِ ۳۳ (take33، B32·D18): پس از نخستین ثبت، خواستهٔ سنجاق‌شده فقط با گزارشِ وارسی‌شدهٔ coach_state.goal_update عوض می‌شود (a27 goalUpd33) — بازگوییِ آزادِ pinned در پاسخِ مدل
+           سنجاق را بی‌صدا بازنویسی نمی‌کند — مگر همان وارسیِ goal_update را بگذراند (هر عددِ تازه‌اش در همین پیامِ خودش). سشنی که نامش از پیامِ نامربوط ساخته شده بود (titleUnrelated) هنوز سنجاقش را از نخستین خواستهٔ مربوط می‌گیرد. قرنطینه: Q31.TK33_PIN ⇒ راهِ پیشین. */
+        var pin33 = !s.pinned || s.titleUnrelated || (A.Q31 || {}).TK33_PIN || (!!o.pinned && typeof AS.goalOk33 === "function" && AS.goalOk33(s, o.pinned));
+        if (o.pinned && pin33 && (!s.pinned || o.pinned !== s.pinned) && !pinOld32(o.pinned)) s.pinned = clip(o.pinned, 300);
         if (o.memory) s.memory = clip(o.memory, 6000);
         if (Array.isArray(o.steps) && o.steps.length) s.steps = o.steps.slice(0, 20).map(function (x) { return { t: clip(x.t, 140), s: /^(done|now|todo)$/.test(x.s) ? x.s : "todo", view: A.V[x.view] ? x.view : "" }; });
         s.status = o.status || "related";
