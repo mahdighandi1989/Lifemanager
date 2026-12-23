@@ -922,12 +922,12 @@ Three runs showed «solved — look back» after messages that were not answers:
 **Pitfalls.**
 - "Exact restore" and "a stable verdict" only conflict when the verdict is recomputed from current values. Keep the verdict's inputs with the event and both hold.
 - A stale mark that names the take-back event breaks the exact-restore property (the log without the correction has no such event). Mark the change by value (then ⇒ now), at the line's own time.
-- One step rule for digits and words has a consequence the ruling must own: 8 × 9 written «۷۰» becomes a correct rounding (as «هفتاد» already was). State it, test it both ways («۷۵» stays ✗), and report it rather than hiding it behind a narrower test.
+- Unifying digits and words is right, but unify them on the STRICT side. Giving «۷۰» the step of «هفتاد» (10) turned 8 × 9 = 70 into a correct rounding — a false ✓ that would pass a real error silently; the ruling reverted it: a bare whole number is exact to the unit (both notations), and trailing zeros count only under a scale word (written or carried) or with the user's own sign of approximation. Surface such consequences as open questions instead of absorbing them into a changed test.
 - A recorded-set refresh that rewrites only the events leaves derived notes (`skipped`) stale; refresh every derived field of the same function, and refuse to write the ones that change what the page did (drops, asks) — those need a re-capture.
 
 ### How to Apply Elsewhere
 1. When a derived record can outlive changes to its inputs, store the input values it was computed on with it; judge it on those, and call it stale when they differ from now.
 2. Keep "undo = replay without" exact: no mark in the replayed state may reference the undo itself.
-3. Give equivalent notations (digits / words, with or without a suffix) one grammar; list the consequences of unifying them, including the uncomfortable ones, and test both sides.
+3. Give equivalent notations (digits / words, with or without a suffix) one grammar, on the strict side; a looser rounding step needs evidence the user gave (a scale word, a carried scale, a sign of approximation). Test both sides.
 4. Before claiming "no new false positive", diff every verdict of the whole recorded and labelled sets between the old and the new code.
 
