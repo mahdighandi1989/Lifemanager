@@ -47,7 +47,13 @@ const BANKF = process.env.LLA_VARIANTS || [path.join(__dirname, 'variants', 'VAR
   const RT = (o) => [cs({ retract: o })];
   const GARBLE = /عروسی ۱۵ اسفنده برادرم|۱\.۵\.۵|یه تا اسکیس|«۲۵» ⇐ «۳»|«۳» ⇐ «۲۵»/;
   const res = {};
-  const T = async (name, fn) => { let r; try { r = await fn(); } catch (ex) { r = { ok: false, got: 'exception ' + String(ex && ex.stack || ex).split('\n').slice(0, 3).join(' | ') }; } res[name] = !!r.ok; info.runners[name] = !!r.ok; if (!r.ok) errors.push(name + ' got ' + J(r.got).slice(0, +process.env.GOTN || 1200)); return r.ok; };
+  /* دورِ ۳۳ (take33، B32·D18 — §10.2): خواستهٔ سنجاق‌شده دیگر با پرسشِ «این‌جا هم عوض شود؟» ِ صفحه عوض نمی‌شود (فقط coach_state.goal_update ِ وارسی‌شده). قلم‌هایی که آن پرسش را
+     می‌خواستند دوسویه‌اند: با APP.Q31.TK33_PIN همان انتظار می‌گذرد؛ بی آن، همان وارسی باید بشکند و هیچ پرسشی دربارهٔ سنجاق نباشد. */
+  const PIN33 = /^A23-30 oA1/;
+  const T = async (name, fn) => { if (PIN33.test(name) && !T.in33) { T.in33 = true; await ev(() => { APP.Q31.TK33_PIN = true; }); const ok1 = await T(name + ' [TK33_PIN on: old path]', fn); await ev(() => { APP.Q31.TK33_PIN = false; });
+      let r2; try { r2 = await fn(); } catch (ex) { r2 = { ok: false, got: 'exception ' + String(ex && ex.stack || ex).split('\n')[0] }; } T.in33 = false;
+      const q2 = (r2 && r2.got && r2.got.x && r2.got.x.q) || [], ok2 = !r2.ok && !q2.some(a => a.path === 'sess.pinned'); const n2 = name + ' [TK33_PIN off: no pin ask]'; res[n2] = ok2; info.runners[n2] = ok2; if (!ok2) errors.push(n2 + ' got ' + J(r2 && r2.got).slice(0, 600)); return ok1 && ok2; }
+    let r; try { r = await fn(); } catch (ex) { r = { ok: false, got: 'exception ' + String(ex && ex.stack || ex).split('\n').slice(0, 3).join(' | ') }; } res[name] = !!r.ok; info.runners[name] = !!r.ok; if (!r.ok) errors.push(name + ' got ' + J(r.got).slice(0, +process.env.GOTN || 1200)); return r.ok; };
 
   /* ================= (۱) جمله‌های دونده‌ها ================= */
   // A23-21 s02 (S2، پسرفت): «دادهٔ فرمِ خودش «ارتفاع بار ۱.۶ متر (c)» نه عوض شد و نه «این‌جا هم عوض شود؟» پرسید»
@@ -269,10 +275,15 @@ const BANKF = process.env.LLA_VARIANTS || [path.join(__dirname, 'variants', 'VAR
     const Q4 = bank.filter((e) => /^Q4\b/.test(String(e.rc || e.mech || '')));
     info.bank.n = bank.length; info.bank.q4 = Q4.length;
     const BH = require('./tour1_r23_correction_bank.js');
-    const out = await BH.run({ p, ev, turn, blockOf, head, bank, Q4, atDay: async (d) => { await p.clock.setSystemTime(d ? new Date(d + 'T10:00:00') : new Date()); },
+    const runBank = () => BH.run({ p, ev, turn, blockOf, head, bank, Q4, atDay: async (d) => { await p.clock.setSystemTime(d ? new Date(d + 'T10:00:00') : new Date()); },
       days: [0, 1, 2, 3, 4, 5, 6].map(k => { const t = new Date(); t.setDate(t.getDate() + k); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }) });   // C134: هفت روزِ پیاپی = هر هفت روزِ هفته
+    /* دورِ ۳۳ (take33): بانک دو بار — با TK33_PIN (راهِ پیشین، همه سبز) و بی آن (فقط قلم‌های پرسشِ سنجاق — #91، #112 — می‌شکنند، و در آن‌ها پرسشی دربارهٔ سنجاق نیست) */
+    await ev(() => { APP.Q31.TK33_PIN = true; }); const out = await runBank(); await ev(() => { APP.Q31.TK33_PIN = false; });
     Object.assign(info.bank, out.summary); Object.assign(info.nc, out.nc);
-    out.fail.forEach(f => errors.push('bank ' + f));
+    out.fail.forEach(f => errors.push('bank [TK33_PIN on] ' + f));
+    const out2 = await runBank(), PINB = /^#(91|112)\b/; info.bank.tk33_off_fail = out2.fail.map(f => String(f).slice(0, 8));
+    out2.fail.forEach(f => { if (!PINB.test(String(f)) || /sess\.pinned/.test(String(f))) errors.push('bank [TK33_PIN off] ' + f); });
+    ['91', '112'].forEach(n => { if (!out2.fail.some(f => new RegExp('^#' + n + '\\b').test(String(f)))) errors.push('bank [TK33_PIN off] #' + n + ': the old pin-ask expectation should fail without the flag'); });
   }
 
   console.log(J({ runners: info.runners, bank: info.bank, nc: info.nc }, null, 1));
