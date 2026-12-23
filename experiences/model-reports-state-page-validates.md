@@ -883,3 +883,27 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Seed the new engine's store from the old engine's records before comparing, so both sides speak one id space.
 4. Classify every diff entry with a named, record-based rule. Leave no blanket rule for one-sided differences, keep a manual table with reasons, and require 0 unexplained.
 5. Tag harm separately from class, and measure the verdicts your diff projection does not cover from the store itself.
+
+## Update 2026-12-23 — closing measured gaps without lowering the bar: compare the whole value, keep a hold's own words, check in writing order (Pólya pre-R34 «ml2-gaps»)
+
+**Context.** The first replay of the new meaning path (S5) found eight gaps, three of them harmful (a fix silently refused as «no-op», a held plan never booked) and six false ✗ on her correct lines that the diff did not even show. Each was ruled; this update records what made the fixes hold.
+
+**What worked.**
+- **Compare the whole value, never a projection of it.** A range is its pair; a time is day + hour. "No-op" is decided on the full value, so a fix that changes any component is applied with a row.
+- **A hold keeps its own provenance.** An uncertain item is booked as a `Hold` with its own message and span; the later message that completes it names it by id. Each span is checked against ITS OWN message, so the two-message plan needs no fuzzy match.
+- **Judge a line on the values she had when she wrote it.** Same-message corrections that precede the line (span position) apply first; one written after it makes the line stale, not wrong. The event log itself carries the writing order.
+- **An implicit scale is grammar, not vocabulary.** The scale her operands carry (the last written group of «۳ میلیون و ۱۰۰») gives a bare result its extra readings; only an EXACT match counts, and the stored value is that reading. An operand without her written span carries nothing.
+- **Project the verdict before you claim it is fixed.** Adding ✓/✗ to the diff exposed the old engine's ✗ too (it had been hidden by hook order: the old engine writes during prompt building, before the shadow's turn snapshot) and one more false ✗ the earlier measurement could not see.
+- **Stamp recorded derived data with the code that derived it.** A merge that changed the store made a recording "differ" for no page reason; a content stamp (`evv`) and a refresh that recomputes only the derived events turn that into a named, one-command fix.
+
+**Pitfalls.**
+- Fixing a reading rule can create false ✓; prove "no new false ✓" over the whole recorded set (list every line whose verdict changed), not on the cases you fixed.
+- "Take-back = replay without the correction" re-judges lines written while the correction stood. Exact restore and a correct verdict pull apart there; decide which the verdict rests on.
+- A replay classifier that loads the store code from the working tree classifies a base run with the NEW rules. Reclassify base runs with the base code.
+
+### How to Apply Elsewhere
+1. When a store refuses a change as a no-op, compare the full value (all components), and list the refusals in the measurement.
+2. Give every held or deferred item its own id, source and span; complete it by id later, checking each span against its own source.
+3. Order derived checks by the user's writing order, not by field order in the extractor's output.
+4. Put verdicts (✓/✗) in the diff projection on both sides before declaring false verdicts gone; check the hook order of the snapshot.
+5. Stamp recorded derived data with a content hash of the code that derived it, and provide a refresh that recomputes only that data.
