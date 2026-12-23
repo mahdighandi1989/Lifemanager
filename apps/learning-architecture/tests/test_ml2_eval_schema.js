@@ -1,12 +1,14 @@
 // ml2 (round-34 cycle, design only — the page is not touched): the per-field eval set of the ML2 extractor.
-// Contract ml2.x2 since S0 (rounding only with her signal approx_span; p as a written fraction; retract.fix_expr; the v const read from the schema).
+// Contract ml2.x3 since S4 (R1: her number is accepted when it is the correct rounding at her last written digit, approx_span is evidence only;
+// R2: a plan / deadline close carries its day and books no past beside it). ml2.x2 since S0 (p as a written fraction; retract.fix_expr; the v const read from the schema).
 // Since S1 the checks themselves (norm, span containment, readings, rounding step, calc, ids) are the page's src/app/a50_verify.js, imported here.
 // Plain node, no browser, no model. Checks that every case of tests/ml2_eval/cases/*.json
 //   1. expands to a COMPLETE extractor output (every field present; empties explicit) and validates against tests/ml2_eval/schema.json;
 //   2. holds only exact spans: every non-empty span is a substring of the message it names, after norm() only (the verifier's rule);
 //   3. references only ids the case's context lists (plans, forecasts, questions, data, problems, …) or local ids (n1, c1, new:1);
 //   4. is arithmetically consistent: every datum/result/age/percent value is one of the readings of its span under the closed numeral
-//      grammar, and every calc's expr over its inputs gives its result (exactly, or within her rounding when approx);
+//      grammar, and every calc's expr over its inputs gives its result (exactly, or as its correct rounding at her last digit; a calc_wrong
+//      label is neither);
 // then prints per-field counts (positives = field non-empty; look-alikes = the field is in the case's focus and must stay empty).
 // The counts are reported, never gated on: the target is ≥ 15 per field; fields below it are printed as bank-limited.
 // Design: docs/decisions/2026-12-23-ml2-design.md. Exit code 1 on any violation; prints «NO ERRORS» otherwise.
@@ -151,8 +153,9 @@ function checkCase(file, c, seen) {
     if (x.result !== '' && x.result_span && !hasReading(x.result_span, Number(x.result))) err(W, 'calc[' + i + '] result ' + x.result + ' not a reading of «' + x.result_span + '»: ' + [...readings(x.result_span)].join('|'));
     const vals = x.inputs.map(id => { if (/^lit:/.test(id)) return Number(id.slice(4)); if (id in calcVal) return calcVal[id]; if (id in dataVal) return dataVal[id]; return NaN; });   // an unknown input is reported by V.checkIds
     try { const r = evalExpr(x.expr, vals); calcVal[x.id] = Number(x.result);
-      if (c.calc_wrong && c.calc_wrong.indexOf(x.id) >= 0) { if (numEq(r, Number(x.result))) err(W, 'calc[' + i + '] marked calc_wrong but expr gives her result'); }
-      else if (!V.calcCheck(Object.assign({}, x, { approx: V.approxOk(x, out, X) }), vals).ok) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
+      if (c.calc_wrong && c.calc_wrong.indexOf(x.id) >= 0) { if (numEq(r, Number(x.result))) err(W, 'calc[' + i + '] marked calc_wrong but expr gives her result');
+        else if (V.withinStep(r, Number(x.result), x.result_span)) err(W, 'calc[' + i + '] marked calc_wrong but ' + x.result + ' is the correct rounding of ' + r + ' at her last digit (ruling R1: not wrong)'); }
+      else if (!V.calcCheck(x, vals).ok) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
     } catch (e) { err(W, 'calc[' + i + '] ' + e.message); }
   });
   (out.results || []).forEach((r, i) => { if (r.value !== '' && r.span && !hasReading(r.span, Number(r.value))) err(W, 'results[' + i + '] value not a reading of its span'); });

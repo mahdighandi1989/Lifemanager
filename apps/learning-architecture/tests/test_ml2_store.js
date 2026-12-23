@@ -181,8 +181,9 @@ for (const c of RETRACT_CASES.concat(STALE_CASES)) {
   for (const c of STALE_CASES.filter(c => c.calc_wrong)) (() => {
     const rr = replayCase(c), st = EV.state(rr.log);
     if ((c.expect.uncertain || []).some(u => u.field === 'calc')) { ok(!st.calcs.some(x => /^r1#/.test(x.id)) && rr.x.asks.some(a => a.field === 'calc'), c.id + ': calc marked uncertain ⇒ no calc booked, one closed question'); return; }
-    c.calc_wrong.forEach(id => { const lab = c.expect.calc.find(y => y.id === id), x = st.calcs.find(y => y.id === 'r1#' + id), want = !!lab.approx && V.withinStep(Number(x && x.value), Number(lab.result), lab.result_span);
-      ok(x && x.exact === false && x.result === lab.result && x.ok === want, c.id + ': her wrong calc ' + id + ' keeps her result, exact:false, ok = the verifier\'s rounding verdict (' + (x && x.ok) + ')'); });
+    c.calc_wrong.forEach(id => { const lab = c.expect.calc.find(y => y.id === id), x = st.calcs.find(y => y.id === 'r1#' + id), want = V.withinStep(Number(x && x.value), Number(lab.result), lab.result_span);
+      ok(x && x.exact === false && x.result === lab.result && x.ok === want && want === false, c.id + ': her wrong calc ' + id + ' keeps her result, exact:false, ok:false (R1: a calc_wrong label is never a correct rounding) (' + (x && x.ok) + ')');
+      const fed = EV.feeds(expand(c), id); ok(fed === rr.x.asks.some(a => a.kind === 'round' && a.i === id), c.id + ': her wrong calc ' + id + ' asks one closed question iff it feeds a result or a verdict (' + fed + ')'); });
   })();
 }
 console.log('eval-restore: ' + nApplied + ' applied corrections, ' + nRestore + ' exact restores, ' + nNone + ' cases with no retract (' + nAsk + ' asks)');
@@ -379,10 +380,17 @@ section('s0');
   r = run(mk('این یکی رو حل کردم، جوابش ۱۲ شد.', { problems: [{ id: 'p1', title: 'الف' }, { id: 'p17', title: 'ب' }] },
     { uncertain: [{ field: 'problem_ref', span: 'این یکی رو حل کردم', options: ['الف', 'ب'] }], results: [{ span: 'جوابش ۱۲ شد', kind: 'final', value: '12', step: '', problem_ref: 'p17' }] }));
   ok(r.st.results.length === 1 && r.st.results[0].problem_id === 'p17', 'an item that names its own problem is booked there');
-  // 4. rounding only with her signal (ruling 4)
-  const cr = (text, span, rs, res, ap, aps) => run(mk(text, {}, { calc: [{ id: 'c1', span: span, expr: '8/3', inputs: [], result: res, result_span: rs, approx: ap, approx_span: aps }] }));
-  r = cr('۸ ÷ ۳ = ۳ تا میله', '۸ ÷ ۳ = ۳ تا میله', '۳ تا', '3', true, '');
-  ok(r.st.calcs[0].exact === false && r.st.calcs[0].ok === false && r.x.asks.some(a => a.kind === 'round' && a.field === 'calc'), '«=» and no sign: approx is not accepted ⇒ exact:false, ok:false, one item in the ask queue');
+  // 4. rounding (ruling R1, S4: the correct rounding at her last digit; her sign is evidence, not a requirement)
+  const cr = (text, span, rs, res, ap, aps, more) => run(mk(text, {}, Object.assign({ calc: [{ id: 'c1', span: span, expr: '8/3', inputs: [], result: res, result_span: rs, approx: ap, approx_span: aps }] }, more || {})));
+  r = cr('۸ ÷ ۳ = ۳ تا میله', '۸ ÷ ۳ = ۳ تا میله', '۳ تا', '3', false, '');
+  ok(r.st.calcs[0].exact === false && r.st.calcs[0].ok === true && r.st.calcs[0].rounded === true && !r.x.asks.length, 'R1: «=» and no sign, a correct rounding (2.67 ⇒ 3) ⇒ ok, exact:false, rounded, NO question');
+  r = cr('۸ ÷ ۳ = ۲ تا میله', '۸ ÷ ۳ = ۲ تا میله', '۲ تا', '2', false, '');
+  ok(r.st.calcs[0].ok === false && r.st.calcs[0].exact === false && !r.x.asks.length && r.x.skipped.some(k => k.field === 'calc' && /feeds no result/.test(k.reason)), 'R1: a wrong rounding (2.67 ⇒ 2) that feeds nothing ⇒ her numbers kept, ok:false, no question (the reason is logged)');
+  r = cr('۸ ÷ ۳ = ۲ تا میله، پس جوابم ۲ ـه', '۸ ÷ ۳ = ۲ تا میله', '۲ تا', '2', false, '', { results: [{ span: 'جوابم ۲', kind: 'final', value: '2', step: '', problem_ref: 'none' }] });
+  ok(r.st.calcs[0].ok === false && r.x.asks.length === 1 && r.x.asks[0].kind === 'round' && r.x.asks[0].i === 'c1', 'R1: a wrong rounding that her stated result rests on ⇒ ONE closed question');
+  r = run(mk('۸ ÷ ۳ = ۲، دو برابرش ۴، پس جوابم ۴', {}, { calc: [{ id: 'c1', span: '۸ ÷ ۳ = ۲', expr: '8/3', inputs: [], result: '2', result_span: '۲', approx: false, approx_span: '' }, { id: 'c2', span: 'دو برابرش ۴', expr: '$1*2', inputs: ['c1'], result: '4', result_span: '۴', approx: false, approx_span: '' }], results: [{ span: 'جوابم ۴', kind: 'final', value: '4', step: '', problem_ref: 'none' }] }));
+  ok(r.x.asks.length === 1 && r.x.asks[0].i === 'c1' && r.st.calcs.find(x => x.id === 'r1#c2').ok === true, 'R1: the result rests on the wrong line through a calc computed from it (reachability) ⇒ one question for the wrong line');
+  ok(EV.feeds({ calc: [{ id: 'c1', inputs: [], result: '2' }], fcast_verdict: [{ fc_id: 'f', outcome: 'hit', span: 'x' }] }, 'c1') && !EV.feeds({ calc: [{ id: 'c1', inputs: [], result: '2' }], results: [{ value: '3' }] }, 'c1'), 'feeds(): a verdict in the same message; a result with another value does not');
   r = cr('۸ ÷ ۳ حدوداً ۳ تا میله', '۸ ÷ ۳ حدوداً ۳ تا میله', '۳ تا', '3', true, 'حدوداً');
   ok(r.st.calcs[0].ok === true && r.st.calcs[0].approx === true && !r.x.asks.length, 'with her «حدوداً»: the rounding at her last digit is accepted, no question');
   r = run(mk('۸ ÷ ۳ = ۳ تا میله', { problems: [{ id: 'p5', title: 'برای هر تکه چند تا میله لازم است؟' }] }, { problem_ref: 'p5', calc: [{ id: 'c1', span: '۸ ÷ ۳ = ۳ تا میله', expr: '8/3', inputs: [], result: '3', result_span: '۳ تا', approx: true, approx_span: 'چند تا میله' }] }));

@@ -5,11 +5,13 @@
      - numerals    the value is one of the READINGS of its span (every reading is returned; the model picks, the verifier checks membership);
      - units       unit ⊂ span; a dimension check only when a calc adds or subtracts units the closed unit table classifies;
      - ids         every referenced id is in the context's open lists or is a local id of the same output;
-     - calc        expr is evaluated by its own small parser over + - * / % ^ ( ) (no eval); approx = within ONE step of her own last
-                   written digit times her scale word (C9) — no conventional tolerance;
+     - calc        expr is evaluated by its own small parser over + - * / % ^ ( ) (no eval); her number is accepted when it is the exact
+                   value, or the CORRECT ROUNDING of it at her own last written digit times her scale word (C9): |exact − hers| ≤ half a
+                   unit of that digit (ruling R1 of 2026-12-23) — then exact:false; no conventional tolerance;
      - calendar    a when.span inside the closed calendar grammar is resolved with a43's own converter (APP.AGE.j2g / g2j) and must agree
                    with when.iso; outside the grammar the model's iso is kept and labelled as the coach's reading.
-   Contract ml2.x2 (S0): rounding only with a signal she wrote (approxOk: approx_span ⊂ her message or the problem's statement); a confidence
+   Contract ml2.x3 (S4, ruling R1): a correct rounding at her last digit is accepted whether or not she wrote a sign of approximation; the
+   sign (approxOk: approx_span ⊂ her message or the problem's statement) is kept as evidence, never required. Contract ml2.x2 (S0): a confidence
    written as a fraction in (0,1) is p/100 (pIn); calc.replaces / deadlines.replaces are open ids; retract.fix_expr targets a calc and
    retract.when a plan, deadline or forecast; the calendar also reads Gregorian month names and the next / last Jalali month (a month span
    names no day: its iso is «unresolved»).
@@ -212,7 +214,7 @@
   V.readingsDetailed = detailed;
   V.readings = function (span) { return detailed(span).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; }); };
   V.hasReading = function (span, v) { var n = Number(v); return detailed(span).some(function (r) { return NUMEQ(r.v, n); }); };
-  /* her rounding step: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
+  /* her unit: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
   V.herUnit = function (span, her) {
     var R = detailed(span); if (!R.length) return 1;
     if (her !== undefined && her !== null && her !== "") { for (var i = 0; i < R.length; i++) if (NUMEQ(R[i].v, Number(her))) return R[i].st; }
@@ -225,7 +227,10 @@
     var i = j; while (i > 0 && (tk[i - 1].k === "num" || (tk[i - 1].k === "w" && wordItems(tk[i - 1].v)))) i--;
     return tk.slice(i, j + 1).map(function (t) { return t.v; }).join(" ");
   }
-  V.withinStep = function (computed, her, span) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her) * (1 + 1e-9); };
+  /* ruling R1 (2026-12-23): her number is the CORRECT rounding of the computed value at her last written digit — within half a unit of
+     that digit (a tie, exactly half, rounds either way). One full unit (S1) accepted 2.67 written as 2; half a unit does not. */
+  V.withinStep = function (computed, her, span) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her) / 2 * (1 + 1e-9); };
+  V.roundOk = V.withinStep;
 
   /* ---------- calc: a small parser over the expr alphabet ($k, digits, + - * / % ^ ( ), spaces); no eval ---------- */
   function parseExpr(src) {
@@ -257,13 +262,15 @@
     return Math.pow(a, b);
   }
   V.evalExpr = function (expr, vals) { var r = evalNode(parseExpr(expr), vals || []); if (!isFinite(r)) throw new Error("expr not finite: " + expr); return r; };
-  /* one calc item {expr, result, result_span, approx} over its inputs' values ⇒ {ok, value, reason}; never throws */
+  /* one calc item {expr, result, result_span} over its inputs' values ⇒ {ok, value, exact, rounded, reason}; never throws.
+     ok = her number is the exact value, or its correct rounding at her last written digit (R1; x.approx is not consulted: her sign of
+     approximation is evidence, not a requirement). exact:false + rounded:true is shown with «≈» and asks nothing. */
   V.calcCheck = function (x, vals) {
     var r;
-    try { r = V.evalExpr(x.expr, vals); } catch (e) { return { ok: false, value: null, reason: e.message }; }
-    if (x.result === "" || x.result == null) return { ok: true, value: r, reason: "" };
-    var her = Number(x.result), ok = x.approx ? V.withinStep(r, her, x.result_span) : NUMEQ(r, her);
-    return { ok: ok, value: r, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + (x.approx ? " (beyond one step of her last digit: " + V.herUnit(x.result_span, her) + ")" : "") };
+    try { r = V.evalExpr(x.expr, vals); } catch (e) { return { ok: false, value: null, exact: false, rounded: false, reason: e.message }; }
+    if (x.result === "" || x.result == null) return { ok: true, value: r, exact: true, rounded: false, reason: "" };
+    var her = Number(x.result), exact = NUMEQ(r, her), rounded = !exact && V.withinStep(r, her, x.result_span), ok = exact || rounded;
+    return { ok: ok, value: r, exact: exact, rounded: rounded, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + " (not its rounding at her last digit: half of " + V.herUnit(x.result_span, her) + ")" };
   };
 
   /* ---------- units ---------- */
@@ -505,8 +512,8 @@
     var o = ""; (((ctx && ctx.open) || {}).problems || []).forEach(function (p) { if (String(p.id) === String(pid)) o = [p.title, p.statement, p.text].filter(Boolean).join(" \n "); });
     return o;
   }
-  /* the rounding contract (ml2.x2, ruling 4 of 2026-12-23): her rounding is accepted only with a signal she wrote (approx_span), checked by
-     containment in her message or in the statement of the calc's problem; approx without a verified signal counts as exact */
+  /* her sign of approximation (approx_span), checked by containment in her message or in the statement of the calc's problem. Since
+     ruling R1 (contract ml2.x3) it is evidence kept with the record, not a condition: calcCheck accepts a correct rounding without it */
   V.approxOk = function (x, out, ctx) {
     if (!x || !x.approx || !x.approx_span) return false;
     var me = ((ctx && ctx.msg) || {}).text || "", pid = x.problem_ref && x.problem_ref !== "none" ? x.problem_ref : (out || {}).problem_ref;

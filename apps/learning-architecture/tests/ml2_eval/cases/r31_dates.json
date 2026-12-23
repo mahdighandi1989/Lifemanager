@@ -432,10 +432,7 @@
      }
     ]
    },
-   "note": "«۴۰٪» is a condition, not a forecast (corpus). c2 is rounded (36.6 ⇒ ۳۷٪) ⇒ approx. | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
-   "calc_wrong": [
-    "c2"
-   ]
+   "note": "«۴۰٪» is a condition, not a forecast (corpus). c2 is rounded (36.6 ⇒ ۳۷٪) ⇒ approx. | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue. | S4 (contract ml2.x3, STATE ruling R1 of 2026-12-23, revising ruling 4): c2 (21.96 / 60 × 100 = 36.6 ⇒ ۳۷٪): her number is the correct rounding of the exact value at her own last written digit (|exact − hers| ≤ half a unit of that digit) ⇒ accepted, booked exact:false and shown with «≈», no question; approx stays false (she wrote no sign: approx_span is evidence, not a requirement)."
   },
   {
    "id": "r31_dates-ask07",

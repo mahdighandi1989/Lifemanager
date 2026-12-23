@@ -177,8 +177,10 @@ ok(V.herUnit('دو میلیون') === 1e6 && V.herUnit('بیست') === 10 && V.h
 ok(V.herUnit('هزار') === 1000 && V.herUnit('هیچی') === 1, 'bare scale; no numeral ⇒ 1');
 // edges: exactly one step passes, a hair beyond fails; no conventional tolerance anywhere
 ok(V.withinStep(4166666.67, 4170000, '۴٫۱۷ میلیون'), '200 000 000 / 48 ≈ «۴٫۱۷ میلیون»');
-ok(V.withinStep(4180000, 4170000, '۴٫۱۷ میلیون'), 'exactly one step (10 000) away passes');
-ok(!V.withinStep(4180001, 4170000, '۴٫۱۷ میلیون'), 'one step + 1 fails');
+ok(V.withinStep(4175000, 4170000, '۴٫۱۷ میلیون') && V.withinStep(4165000, 4170000, '۴٫۱۷ میلیون'), 'R1: exactly half a unit (5 000) away is a correct rounding (a tie rounds either way)');
+ok(!V.withinStep(4175001, 4170000, '۴٫۱۷ میلیون') && !V.withinStep(4180000, 4170000, '۴٫۱۷ میلیون'), 'R1: half a unit + 1 fails; one full unit (the S1 rule) fails now');
+ok(!V.withinStep(2.67, 2, '۲') && V.withinStep(2.67, 3, '۳') && V.withinStep(1.3333, 1.33, '۱٫۳۳') && !V.withinStep(1.3333, 1.34, '۱٫۳۴'), 'R1: 2.67 written as 2 is a wrong rounding; as 3 a correct one; 4/3 = 1.33 correct, 1.34 wrong');
+ok(V.roundOk === V.withinStep, 'roundOk is the same rule (one implementation)');
 ok(V.withinStep(5.3333, 5.33, '۵٫۳۳ متر') && !V.withinStep(5.35, 5.33, '۵٫۳۳ متر'), '8/1.5 ≈ «۵٫۳۳» passes; 5.35 fails');
 ok(!V.withinStep(1.5, 1.33, '۱٫۳۳ متر'), 'a conventional ±15 % would pass this; her own step does not');
 ok(V.withinStep(2.667, 3, '۳ تا') && !V.withinStep(1.9, 3, '۳ تا'), 'integer step 1');
@@ -186,8 +188,10 @@ const cx = (x, vals) => V.calcCheck(x, vals);
 ok(cx({ expr: '$1*$2', result: '72', result_span: '۷۲', approx: false }, [8, 9]).ok, 'calcCheck exact');
 ok(!cx({ expr: '$1*$2', result: '71', result_span: '۷۱', approx: false }, [8, 9]).ok, 'calcCheck: her wrong product is reported, with the computed value');
 ok(cx({ expr: '$1*$2', result: '71', result_span: '۷۱', approx: false }, [8, 9]).value === 72, 'calcCheck returns the page\'s value');
-ok(cx({ expr: '200000000/48', result: '4170000', result_span: '۴٫۱۷ میلیون', approx: true }, []).ok, 'calcCheck approx at her digit');
-ok(!cx({ expr: '200000000/48', result: '4170000', result_span: '۴٫۱۷ میلیون', approx: false }, []).ok, 'without approx the same line is not exact');
+ok(cx({ expr: '200000000/48', result: '4170000', result_span: '۴٫۱۷ میلیون', approx: true }, []).ok, 'calcCheck: a correct rounding at her digit');
+{ const r = cx({ expr: '200000000/48', result: '4170000', result_span: '۴٫۱۷ میلیون', approx: false }, []); ok(r.ok && r.exact === false && r.rounded === true, 'R1: the same line without a sign of approximation is accepted too: ok, exact:false, rounded (approx is evidence, not a requirement)'); }
+{ const r = cx({ expr: '8/3', result: '2', result_span: '۲', approx: true }, []); ok(!r.ok && !r.rounded && /not its rounding/.test(r.reason), 'R1: 8/3 written as 2 is wrong even with a sign of approximation'); }
+{ const r = cx({ expr: '$1*$2', result: '72', result_span: '۷۲', approx: false }, [8, 9]); ok(r.ok && r.exact === true && r.rounded === false, 'calcCheck: exact ⇒ exact:true, rounded:false'); }
 ok(!cx({ expr: '$1/0', result: '1', result_span: '۱', approx: false }, [1]).ok, 'calcCheck: an eval error is a failed check, not a throw');
 
 /* ================= 5. calendar ================= */

@@ -68035,9 +68035,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      - units        commensurable units only through APP.V50.unitRatio (toman/rial, day/week, month/year, metre/centimetre …); an
                     incommensurable pair (day/month, dollar/toman) is refused with one closed question, never converted by convention.
    Contract ml2.x2 (S0): a Part event per stated unknown / condition / whole; uncertain[] asks only for EV.ASK_FIELDS (else a quiet hold),
-   and while problem_ref is uncertain the problem-bound items without a problem of their own are held; a calc's rounding needs her signal
-   (V50.approxOk) and an inexact line goes to the ask queue with her numbers kept; calc.replaces re-derives an open calc; retract.fix_expr
+   and while problem_ref is uncertain the problem-bound items without a problem of their own are held; calc.replaces re-derives an open calc; retract.fix_expr
    fixes a derivation and retract.when a day; deadlines.replaces marks the old deadline moved; deadline_done.how = done | cancelled.
+   Contract ml2.x3 (S4): ruling R1 — her number that is the correct rounding at her last written digit is booked exact:false, rounded:true,
+   with no question (her sign of approximation is kept as evidence, approx_span); a wrong line keeps her numbers (ok:false) and goes to the
+   ask queue ONLY when it feeds a result or a verdict of the same message (EV.feeds). Ruling R2 — a plan or deadline close is ONE record:
+   the closed row carries the day she gives (plan_done.when / deadline_done.when, checked by the page calendar) and no Past is booked
+   beside it (the extractor's contract says so; EV.fromExtract refuses a Past whose span is the span of a close of the same message).
    Display words (the outcome of a forecast, the «corrected ⇐» note) are not in this file: a caller passes them in opts.display, so the
    module holds no Persian text at all (tests/test_ml2_store.js enforces it). */
 (function (A) {
@@ -68133,6 +68137,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var f = m[2] || m[1] === "data" ? "parts.data" : m[1];
     return f + "#" + (m[3] || "");
   }
+  /* feeds(out, calcId): does a (wrong) calc line of this message feed a result or a verdict of the same message? (ruling R1)
+     — a verdict: the message settles a forecast or a guess (fcast_verdict / guess_res), which is irreversible and may rest on her arithmetic;
+     — a result: a results[] item states, as her result, the value of this calc or of a calc computed from it in this message (reachability
+       over this output's inputs; the two values are both her own numbers, read from her spans). */
+  EV.feeds = function (out, calcId) {
+    out = out || {}; if ((out.fcast_verdict || []).length || (out.guess_res || []).length) return true;
+    var C = out.calc || [], down = {}, grew = true; down[str(calcId)] = true;
+    while (grew) { grew = false; C.forEach(function (c) { if (!own(down, c.id) && (c.inputs || []).some(function (i) { return own(down, i); })) { down[c.id] = true; grew = true; } }); }
+    var V = V5(), vs = C.filter(function (c) { return own(down, c.id) && c.result !== "" && c.result != null; }).map(function (c) { return num(c.result); });
+    return (out.results || []).some(function (r) { return r.value !== "" && r.value != null && vs.some(function (x) { return V.numEq(x, num(r.value)); }); });
+  };
+
   /* fromExtract(out, ctx, meta) ⇒ {events, dropped:[{field, i, reason}], asks:[…], skipped:[…]}.
      meta = {at, by, run, G (a43's calendar; default APP.AGE), log (the current log: an undo is checked against its replay)} */
   EV.fromExtract = function (out, ctx, meta) {
@@ -68195,10 +68211,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       try { V.evalExpr(c.expr, v.map(function (x) { return isFinite(x) ? x : 0; })); } catch (e) { return "expr: " + e.message; }
       var dc = V.dimCheck(c.expr, (c.inputs || []).map(function (id) { return dims[id] || ""; })); if (!dc.ok) return "units mixed in a sum: " + dc.conflicts.join(", ");
       if (c.result !== "" && c.result_span && !V.hasReading(c.result_span, c.result)) return "result " + c.result + " is not a reading of «" + c.result_span + "»";
-      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(Object.assign({}, c, { approx: ap }), v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
+      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(c, v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
       push("Calc", { span: c.span, payload: { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: str(c.result), result_span: str(c.result_span), approx: ap, approx_span: ap ? str(c.approx_span) : "", replaces: str(c.replaces) }, derive: { inputs: ins, result: str(c.result), expr: c.expr } }, c.problem_ref);
-      // her line is not exact and she gave no sign of rounding (ruling 4): her numbers are kept (exact:false) and the item goes to the ask queue
-      if (c.result !== "" && !cc.ok && v.every(function (x) { return isFinite(x); })) asks.push({ kind: "round", field: "calc", i: String(c.id), span: str(c.span), src_msg: mid, why: cc.reason });
+      // R1: a correct rounding at her last digit is ok (exact:false, no question). A wrong line keeps her numbers (ok:false); it asks ONE
+      // closed question only when it feeds a result or a verdict of this message — otherwise the ✗ stays on her line and nothing is asked
+      if (c.result !== "" && !cc.ok && v.every(function (x) { return isFinite(x); })) {
+        if (EV.feeds(out, c.id)) asks.push({ kind: "round", field: "calc", i: String(c.id), span: str(c.span), src_msg: mid, why: cc.reason });
+        else skipped.push({ field: "calc", i: String(c.id), reason: "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: " + cc.reason });
+      }
       return "";
     });
     each("results", out.results, function (r, i) {
@@ -68380,7 +68400,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         var ck = V.calcCheck({ expr: p.fix_expr, result: res, result_span: str(p.fix_span), approx: false }, vx);
         if (!ck.ok) return refuse(e, "the new derivation does not give her value: " + ck.reason, true, t.id);
         if (p.fix_expr.replace(/ /g, "") === str(r.expr).replace(/ /g, "") && r.result !== "" && V.numEq(num(r.result), num(res))) return refuse(e, "no-op: the same derivation", false, t.id);
-        var oldE = r.expr, oldR = r.result; r.expr = p.fix_expr; r.result = res; r.value = fmt(cx); r.ok = true; r.exact = true;
+        var oldE = r.expr, oldR = r.result; r.expr = p.fix_expr; r.result = res; r.value = fmt(cx); r.ok = true; r.exact = V.numEq(cx, num(res)); r.rounded = !r.exact;
         r.corr.push(row(e, oldR, res, { span: str(p.fix_span), expr: { old: oldE, "new": p.fix_expr } })); corrList(e, p, t, oldR, res); bump(t.id, i, e, oldR, res); return applied(e, t.id);
       }
       if (k === "calc") {
@@ -68389,7 +68409,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         var nv = num(p.fix_value); if (r.result !== "" && V.numEq(num(r.result), nv)) return refuse(e, "no-op: the fix equals the current result", false, t.id);
         var cc = V.calcCheck({ expr: r.expr, result: fmt(nv), result_span: str(p.fix_span), approx: r.approx }, r.inputs.map(valOf));
         if (!cc.ok) return refuse(e, "the fix does not follow from its inputs: " + cc.reason, true, t.id);
-        var old = r.result; r.result = fmt(nv); r.value = fmt(cc.value); r.ok = true; r.exact = V.numEq(cc.value, nv);
+        var old = r.result; r.result = fmt(nv); r.value = fmt(cc.value); r.ok = true; r.exact = V.numEq(cc.value, nv); r.rounded = !r.exact;
         if (old === "") { bump(t.id, i, e, old, r.result); return applied(e, t.id, "first value (no row)"); }
         r.corr.push(row(e, old, r.result, { span: str(p.fix_span) })); corrList(e, p, t, old, r.result); bump(t.id, i, e, old, r.result); return applied(e, t.id);
       }
@@ -68439,12 +68459,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
             var oc = rec("calcs", p.replaces);
             if (oc && !(str(oc.expr).replace(/ /g, "") === str(e.derive.expr).replace(/ /g, "") && J(oc.inputs) === J(ins) && oc.result !== "" && V.numEq(num(oc.result), num(p.result)))) {
               var or0 = oc.result; oc.corr.push(row(e, or0, str(p.result), { span: e.span, expr: { old: oc.expr, "new": e.derive.expr }, rederived: p.rid }));
-              oc.expr = e.derive.expr; oc.inputs = ins.slice(); oc.result = str(p.result); oc.value = cc.value == null ? "" : fmt(cc.value); oc.ok = !!cc.ok;
+              oc.expr = e.derive.expr; oc.inputs = ins.slice(); oc.result = str(p.result); oc.value = cc.value == null ? "" : fmt(cc.value); oc.ok = !!cc.ok; oc.rounded = !!cc.rounded;
               oc.exact = str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)); oc.replacedBy = p.rid;
               inputsOf[p.replaces] = ins.slice(); bump(p.replaces, i, e, or0, oc.result);
             }
           }
-          put("calcs", p.rid, { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] });
+          put("calcs", p.rid, { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), rounded: !!cc.rounded, approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] });
           node(p.rid, ins, i); break;
         case "Plan":
           if (p.same_as && rec("plans", p.same_as)) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "the same plan said again (" + p.same_as + ")", target: p.same_as }); return; }
@@ -68570,11 +68590,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      - numerals    the value is one of the READINGS of its span (every reading is returned; the model picks, the verifier checks membership);
      - units       unit ⊂ span; a dimension check only when a calc adds or subtracts units the closed unit table classifies;
      - ids         every referenced id is in the context's open lists or is a local id of the same output;
-     - calc        expr is evaluated by its own small parser over + - * / % ^ ( ) (no eval); approx = within ONE step of her own last
-                   written digit times her scale word (C9) — no conventional tolerance;
+     - calc        expr is evaluated by its own small parser over + - * / % ^ ( ) (no eval); her number is accepted when it is the exact
+                   value, or the CORRECT ROUNDING of it at her own last written digit times her scale word (C9): |exact − hers| ≤ half a
+                   unit of that digit (ruling R1 of 2026-12-23) — then exact:false; no conventional tolerance;
      - calendar    a when.span inside the closed calendar grammar is resolved with a43's own converter (APP.AGE.j2g / g2j) and must agree
                    with when.iso; outside the grammar the model's iso is kept and labelled as the coach's reading.
-   Contract ml2.x2 (S0): rounding only with a signal she wrote (approxOk: approx_span ⊂ her message or the problem's statement); a confidence
+   Contract ml2.x3 (S4, ruling R1): a correct rounding at her last digit is accepted whether or not she wrote a sign of approximation; the
+   sign (approxOk: approx_span ⊂ her message or the problem's statement) is kept as evidence, never required. Contract ml2.x2 (S0): a confidence
    written as a fraction in (0,1) is p/100 (pIn); calc.replaces / deadlines.replaces are open ids; retract.fix_expr targets a calc and
    retract.when a plan, deadline or forecast; the calendar also reads Gregorian month names and the next / last Jalali month (a month span
    names no day: its iso is «unresolved»).
@@ -68777,7 +68799,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   V.readingsDetailed = detailed;
   V.readings = function (span) { return detailed(span).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; }); };
   V.hasReading = function (span, v) { var n = Number(v); return detailed(span).some(function (r) { return NUMEQ(r.v, n); }); };
-  /* her rounding step: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
+  /* her unit: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
   V.herUnit = function (span, her) {
     var R = detailed(span); if (!R.length) return 1;
     if (her !== undefined && her !== null && her !== "") { for (var i = 0; i < R.length; i++) if (NUMEQ(R[i].v, Number(her))) return R[i].st; }
@@ -68790,7 +68812,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var i = j; while (i > 0 && (tk[i - 1].k === "num" || (tk[i - 1].k === "w" && wordItems(tk[i - 1].v)))) i--;
     return tk.slice(i, j + 1).map(function (t) { return t.v; }).join(" ");
   }
-  V.withinStep = function (computed, her, span) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her) * (1 + 1e-9); };
+  /* ruling R1 (2026-12-23): her number is the CORRECT rounding of the computed value at her last written digit — within half a unit of
+     that digit (a tie, exactly half, rounds either way). One full unit (S1) accepted 2.67 written as 2; half a unit does not. */
+  V.withinStep = function (computed, her, span) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her) / 2 * (1 + 1e-9); };
+  V.roundOk = V.withinStep;
 
   /* ---------- calc: a small parser over the expr alphabet ($k, digits, + - * / % ^ ( ), spaces); no eval ---------- */
   function parseExpr(src) {
@@ -68822,13 +68847,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return Math.pow(a, b);
   }
   V.evalExpr = function (expr, vals) { var r = evalNode(parseExpr(expr), vals || []); if (!isFinite(r)) throw new Error("expr not finite: " + expr); return r; };
-  /* one calc item {expr, result, result_span, approx} over its inputs' values ⇒ {ok, value, reason}; never throws */
+  /* one calc item {expr, result, result_span} over its inputs' values ⇒ {ok, value, exact, rounded, reason}; never throws.
+     ok = her number is the exact value, or its correct rounding at her last written digit (R1; x.approx is not consulted: her sign of
+     approximation is evidence, not a requirement). exact:false + rounded:true is shown with «≈» and asks nothing. */
   V.calcCheck = function (x, vals) {
     var r;
-    try { r = V.evalExpr(x.expr, vals); } catch (e) { return { ok: false, value: null, reason: e.message }; }
-    if (x.result === "" || x.result == null) return { ok: true, value: r, reason: "" };
-    var her = Number(x.result), ok = x.approx ? V.withinStep(r, her, x.result_span) : NUMEQ(r, her);
-    return { ok: ok, value: r, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + (x.approx ? " (beyond one step of her last digit: " + V.herUnit(x.result_span, her) + ")" : "") };
+    try { r = V.evalExpr(x.expr, vals); } catch (e) { return { ok: false, value: null, exact: false, rounded: false, reason: e.message }; }
+    if (x.result === "" || x.result == null) return { ok: true, value: r, exact: true, rounded: false, reason: "" };
+    var her = Number(x.result), exact = NUMEQ(r, her), rounded = !exact && V.withinStep(r, her, x.result_span), ok = exact || rounded;
+    return { ok: ok, value: r, exact: exact, rounded: rounded, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + " (not its rounding at her last digit: half of " + V.herUnit(x.result_span, her) + ")" };
   };
 
   /* ---------- units ---------- */
@@ -69070,8 +69097,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var o = ""; (((ctx && ctx.open) || {}).problems || []).forEach(function (p) { if (String(p.id) === String(pid)) o = [p.title, p.statement, p.text].filter(Boolean).join(" \n "); });
     return o;
   }
-  /* the rounding contract (ml2.x2, ruling 4 of 2026-12-23): her rounding is accepted only with a signal she wrote (approx_span), checked by
-     containment in her message or in the statement of the calc's problem; approx without a verified signal counts as exact */
+  /* her sign of approximation (approx_span), checked by containment in her message or in the statement of the calc's problem. Since
+     ruling R1 (contract ml2.x3) it is evidence kept with the record, not a condition: calcCheck accepts a correct rounding without it */
   V.approxOk = function (x, out, ctx) {
     if (!x || !x.approx || !x.approx_span) return false;
     var me = ((ctx && ctx.msg) || {}).text || "", pid = x.problem_ref && x.problem_ref !== "none" ? x.problem_ref : (out || {}).problem_ref;

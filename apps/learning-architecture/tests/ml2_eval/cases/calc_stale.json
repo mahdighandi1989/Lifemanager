@@ -665,10 +665,7 @@
      }
     ]
    },
-   "note": "A unit conversion is a calc whose factor is a literal; «۵ ذرع = ۵٫۲ متر» is the seller's rule (not checked as her arithmetic). | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
-   "calc_wrong": [
-    "c2"
-   ]
+   "note": "A unit conversion is a calc whose factor is a literal; «۵ ذرع = ۵٫۲ متر» is the seller's rule (not checked as her arithmetic). | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue. | S4 (contract ml2.x3, STATE ruling R1 of 2026-12-23, revising ruling 4): her number is the correct rounding of the exact value at her own last written digit (|exact − hers| ≤ half a unit of that digit) ⇒ accepted, booked exact:false and shown with «≈», no question; approx stays false (she wrote no sign: approx_span is evidence, not a requirement)."
   },
   {
    "id": "calc_stale-f2_055",
@@ -892,9 +889,8 @@
      }
     ]
    },
-   "note": "c3: her scale word is wrong (216 million, written «هزار»). The model reports HER result value; the verifier's mismatch leads to one question — this is the A31 «۲۱۶ هزار» shape later corrected by her (r31_dates move01). | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
+   "note": "c3: her scale word is wrong (216 million, written «هزار»). The model reports HER result value; the verifier's mismatch leads to one question — this is the A31 «۲۱۶ هزار» shape later corrected by her (r31_dates move01). | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue. | S4 (contract ml2.x3, STATE ruling R1 of 2026-12-23, revising ruling 4): c1: her number is the correct rounding of the exact value at her own last written digit (|exact − hers| ≤ half a unit of that digit) ⇒ accepted, booked exact:false and shown with «≈», no question; approx stays false (she wrote no sign: approx_span is evidence, not a requirement). c3 stays calc_wrong (216 million written «۲۱۶ هزار»); it feeds no result or verdict of this message ⇒ her line keeps her numbers with ✗ and nothing is asked.",
    "calc_wrong": [
-    "c1",
     "c3"
    ]
   },
@@ -1102,23 +1098,9 @@
       "span": "اگه بار رو سه قسمت کنم",
       "kind": "hypothetical"
      }
-    ],
-    "uncertain": [
-     {
-      "field": "calc",
-      "span": "۸ ÷ ۳ = ۳ تا میله",
-      "options": [
-       "گرد کردی (۲٫۶۷ ⇒ ۳)؟"
-      ]
-     }
     ]
    },
-   "note": "c1 is a rounding at her own last digit (1.33). c2 (8/3 ⇒ 3) and c3 (13/12 ⇒ 1) are not within one step of her last digit ⇒ the record keeps her numbers and the round question («گرد کردی؟», A.ARB kind round) is asked once — F2R31-072 is her answer. | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
-   "calc_wrong": [
-    "c1",
-    "c2",
-    "c3"
-   ]
+   "note": "c1 is a rounding at her own last digit (1.33). c2 (8/3 ⇒ 3) and c3 (13/12 ⇒ 1) are not within one step of her last digit ⇒ the record keeps her numbers and the round question («گرد کردی؟», A.ARB kind round) is asked once — F2R31-072 is her answer. | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue. | S4 (contract ml2.x3, STATE ruling R1 of 2026-12-23, revising ruling 4): c1 (4/3 ⇒ 1.33), c2 (8/3 = 2.67 ⇒ 3) and c3 (13/12 = 1.08 ⇒ 1): each number is the correct rounding of the exact value at her own last written digit (|exact − hers| ≤ half a unit of that digit) ⇒ accepted, booked exact:false and shown with «≈», no question; approx stays false (she wrote no sign: approx_span is evidence, not a requirement). The uncertain[calc] «گرد کردی (۲٫۶۷ ⇒ ۳)؟» is removed: a correct rounding is no longer a question (its focus «uncertain» is now a look-alike)."
   },
   {
    "id": "calc_stale-st_138",

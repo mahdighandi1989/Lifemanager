@@ -17,9 +17,13 @@
      - units        commensurable units only through APP.V50.unitRatio (toman/rial, day/week, month/year, metre/centimetre …); an
                     incommensurable pair (day/month, dollar/toman) is refused with one closed question, never converted by convention.
    Contract ml2.x2 (S0): a Part event per stated unknown / condition / whole; uncertain[] asks only for EV.ASK_FIELDS (else a quiet hold),
-   and while problem_ref is uncertain the problem-bound items without a problem of their own are held; a calc's rounding needs her signal
-   (V50.approxOk) and an inexact line goes to the ask queue with her numbers kept; calc.replaces re-derives an open calc; retract.fix_expr
+   and while problem_ref is uncertain the problem-bound items without a problem of their own are held; calc.replaces re-derives an open calc; retract.fix_expr
    fixes a derivation and retract.when a day; deadlines.replaces marks the old deadline moved; deadline_done.how = done | cancelled.
+   Contract ml2.x3 (S4): ruling R1 — her number that is the correct rounding at her last written digit is booked exact:false, rounded:true,
+   with no question (her sign of approximation is kept as evidence, approx_span); a wrong line keeps her numbers (ok:false) and goes to the
+   ask queue ONLY when it feeds a result or a verdict of the same message (EV.feeds). Ruling R2 — a plan or deadline close is ONE record:
+   the closed row carries the day she gives (plan_done.when / deadline_done.when, checked by the page calendar) and no Past is booked
+   beside it (the extractor's contract says so; EV.fromExtract refuses a Past whose span is the span of a close of the same message).
    Display words (the outcome of a forecast, the «corrected ⇐» note) are not in this file: a caller passes them in opts.display, so the
    module holds no Persian text at all (tests/test_ml2_store.js enforces it). */
 (function (A) {
@@ -115,6 +119,18 @@
     var f = m[2] || m[1] === "data" ? "parts.data" : m[1];
     return f + "#" + (m[3] || "");
   }
+  /* feeds(out, calcId): does a (wrong) calc line of this message feed a result or a verdict of the same message? (ruling R1)
+     — a verdict: the message settles a forecast or a guess (fcast_verdict / guess_res), which is irreversible and may rest on her arithmetic;
+     — a result: a results[] item states, as her result, the value of this calc or of a calc computed from it in this message (reachability
+       over this output's inputs; the two values are both her own numbers, read from her spans). */
+  EV.feeds = function (out, calcId) {
+    out = out || {}; if ((out.fcast_verdict || []).length || (out.guess_res || []).length) return true;
+    var C = out.calc || [], down = {}, grew = true; down[str(calcId)] = true;
+    while (grew) { grew = false; C.forEach(function (c) { if (!own(down, c.id) && (c.inputs || []).some(function (i) { return own(down, i); })) { down[c.id] = true; grew = true; } }); }
+    var V = V5(), vs = C.filter(function (c) { return own(down, c.id) && c.result !== "" && c.result != null; }).map(function (c) { return num(c.result); });
+    return (out.results || []).some(function (r) { return r.value !== "" && r.value != null && vs.some(function (x) { return V.numEq(x, num(r.value)); }); });
+  };
+
   /* fromExtract(out, ctx, meta) ⇒ {events, dropped:[{field, i, reason}], asks:[…], skipped:[…]}.
      meta = {at, by, run, G (a43's calendar; default APP.AGE), log (the current log: an undo is checked against its replay)} */
   EV.fromExtract = function (out, ctx, meta) {
@@ -177,10 +193,14 @@
       try { V.evalExpr(c.expr, v.map(function (x) { return isFinite(x) ? x : 0; })); } catch (e) { return "expr: " + e.message; }
       var dc = V.dimCheck(c.expr, (c.inputs || []).map(function (id) { return dims[id] || ""; })); if (!dc.ok) return "units mixed in a sum: " + dc.conflicts.join(", ");
       if (c.result !== "" && c.result_span && !V.hasReading(c.result_span, c.result)) return "result " + c.result + " is not a reading of «" + c.result_span + "»";
-      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(Object.assign({}, c, { approx: ap }), v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
+      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(c, v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
       push("Calc", { span: c.span, payload: { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: str(c.result), result_span: str(c.result_span), approx: ap, approx_span: ap ? str(c.approx_span) : "", replaces: str(c.replaces) }, derive: { inputs: ins, result: str(c.result), expr: c.expr } }, c.problem_ref);
-      // her line is not exact and she gave no sign of rounding (ruling 4): her numbers are kept (exact:false) and the item goes to the ask queue
-      if (c.result !== "" && !cc.ok && v.every(function (x) { return isFinite(x); })) asks.push({ kind: "round", field: "calc", i: String(c.id), span: str(c.span), src_msg: mid, why: cc.reason });
+      // R1: a correct rounding at her last digit is ok (exact:false, no question). A wrong line keeps her numbers (ok:false); it asks ONE
+      // closed question only when it feeds a result or a verdict of this message — otherwise the ✗ stays on her line and nothing is asked
+      if (c.result !== "" && !cc.ok && v.every(function (x) { return isFinite(x); })) {
+        if (EV.feeds(out, c.id)) asks.push({ kind: "round", field: "calc", i: String(c.id), span: str(c.span), src_msg: mid, why: cc.reason });
+        else skipped.push({ field: "calc", i: String(c.id), reason: "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: " + cc.reason });
+      }
       return "";
     });
     each("results", out.results, function (r, i) {
@@ -362,7 +382,7 @@
         var ck = V.calcCheck({ expr: p.fix_expr, result: res, result_span: str(p.fix_span), approx: false }, vx);
         if (!ck.ok) return refuse(e, "the new derivation does not give her value: " + ck.reason, true, t.id);
         if (p.fix_expr.replace(/ /g, "") === str(r.expr).replace(/ /g, "") && r.result !== "" && V.numEq(num(r.result), num(res))) return refuse(e, "no-op: the same derivation", false, t.id);
-        var oldE = r.expr, oldR = r.result; r.expr = p.fix_expr; r.result = res; r.value = fmt(cx); r.ok = true; r.exact = true;
+        var oldE = r.expr, oldR = r.result; r.expr = p.fix_expr; r.result = res; r.value = fmt(cx); r.ok = true; r.exact = V.numEq(cx, num(res)); r.rounded = !r.exact;
         r.corr.push(row(e, oldR, res, { span: str(p.fix_span), expr: { old: oldE, "new": p.fix_expr } })); corrList(e, p, t, oldR, res); bump(t.id, i, e, oldR, res); return applied(e, t.id);
       }
       if (k === "calc") {
@@ -371,7 +391,7 @@
         var nv = num(p.fix_value); if (r.result !== "" && V.numEq(num(r.result), nv)) return refuse(e, "no-op: the fix equals the current result", false, t.id);
         var cc = V.calcCheck({ expr: r.expr, result: fmt(nv), result_span: str(p.fix_span), approx: r.approx }, r.inputs.map(valOf));
         if (!cc.ok) return refuse(e, "the fix does not follow from its inputs: " + cc.reason, true, t.id);
-        var old = r.result; r.result = fmt(nv); r.value = fmt(cc.value); r.ok = true; r.exact = V.numEq(cc.value, nv);
+        var old = r.result; r.result = fmt(nv); r.value = fmt(cc.value); r.ok = true; r.exact = V.numEq(cc.value, nv); r.rounded = !r.exact;
         if (old === "") { bump(t.id, i, e, old, r.result); return applied(e, t.id, "first value (no row)"); }
         r.corr.push(row(e, old, r.result, { span: str(p.fix_span) })); corrList(e, p, t, old, r.result); bump(t.id, i, e, old, r.result); return applied(e, t.id);
       }
@@ -421,12 +441,12 @@
             var oc = rec("calcs", p.replaces);
             if (oc && !(str(oc.expr).replace(/ /g, "") === str(e.derive.expr).replace(/ /g, "") && J(oc.inputs) === J(ins) && oc.result !== "" && V.numEq(num(oc.result), num(p.result)))) {
               var or0 = oc.result; oc.corr.push(row(e, or0, str(p.result), { span: e.span, expr: { old: oc.expr, "new": e.derive.expr }, rederived: p.rid }));
-              oc.expr = e.derive.expr; oc.inputs = ins.slice(); oc.result = str(p.result); oc.value = cc.value == null ? "" : fmt(cc.value); oc.ok = !!cc.ok;
+              oc.expr = e.derive.expr; oc.inputs = ins.slice(); oc.result = str(p.result); oc.value = cc.value == null ? "" : fmt(cc.value); oc.ok = !!cc.ok; oc.rounded = !!cc.rounded;
               oc.exact = str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)); oc.replacedBy = p.rid;
               inputsOf[p.replaces] = ins.slice(); bump(p.replaces, i, e, or0, oc.result);
             }
           }
-          put("calcs", p.rid, { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] });
+          put("calcs", p.rid, { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), rounded: !!cc.rounded, approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] });
           node(p.rid, ins, i); break;
         case "Plan":
           if (p.same_as && rec("plans", p.same_as)) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "the same plan said again (" + p.same_as + ")", target: p.same_as }); return; }
