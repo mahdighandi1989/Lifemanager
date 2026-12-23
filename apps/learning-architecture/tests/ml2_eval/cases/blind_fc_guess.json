@@ -1,0 +1,2200 @@
+{
+ "family": "fc_guess",
+ "about": "code-blind, ml2bank — fcast_update and guess_res (FC / GUESS family): authored from the schema descriptions only, without reading src/, the bundle or the earlier banks.",
+ "cases": [
+  {
+   "id": "fc_guess-fu01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعد از آزمونِ آزمایشی، الان دیگه ۸۰ درصد مطمئنم قبول میشم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 80,
+      "p_span": "۸۰ درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با این اوضاع احتمالش رو می‌ذارم ۳۰٪."
+    },
+    "coach": {
+     "text": "فصلِ ۳ تا آخرِ دی چی شد؟ هنوز ۵۰ درصد؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_2",
+       "text": "تمام‌شدنِ فصلِ ۳ پایان‌نامه تا آخرِ دی",
+       "p": 50
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_2",
+      "p": 30,
+      "p_span": "۳۰٪"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، دیگه فکر می‌کنم شانسش حدودِ بیست درصده."
+    },
+    "coach": {
+     "text": "هنوز ۳۰ درصد فکر می‌کنی پیشنهادت قبول بشه؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_3",
+       "text": "پذیرفته‌شدنِ پیشنهادِ حقوقِ من",
+       "p": 30
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_3",
+      "p": 20,
+      "p_span": "بیست درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اعتمادم به این‌که لم با استقرا درمیاد رو می‌کنم 65%."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
+       "p": 70
+      }
+     ],
+     "problems": [
+      {
+       "id": "p29",
+       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p29",
+    "fcast_update": [
+     {
+      "fc_id": "fc_4",
+      "p": 65,
+      "p_span": "65%"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-26",
+     "jalali": "شنبه ۵ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعد از سه روز کار روی حالت‌های خاص، الان ۹۰ درصد مطمئنم استقرا جواب میده."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
+       "p": 70
+      }
+     ],
+     "problems": [
+      {
+       "id": "p29",
+       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p29",
+    "fcast_update": [
+     {
+      "fc_id": "fc_4",
+      "p": 90,
+      "p_span": "۹۰ درصد"
+     }
+    ]
+   },
+   "note": "multi-day return; «سه روز کار» is not a dated act she reports as done today"
+  },
+  {
+   "id": "fc_guess-fu06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با این جوابِ سردی که دادن، احتمالِ قبولِ پیشنهادم شده ۵ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_3",
+       "text": "پذیرفته‌شدنِ پیشنهادِ حقوقِ من",
+       "p": 30
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_3",
+      "p": 5,
+      "p_span": "۵ درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از ۶۰ به ۷۵ درصد رسوندمش."
+    },
+    "coach": {
+     "text": "به قبولیِ مرحلهٔ دوم الان چند درصد مطمئنی؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 75,
+      "p_span": "۷۵ درصد"
+     }
+    ]
+   },
+   "note": "«۶۰» is her old value, the new one is 75"
+  },
+  {
+   "id": "fc_guess-fu08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس از گفت‌وگو با استاد، احتمالِ اتمامِ فصلِ ۳ تا پایانِ دی را ۴۰ درصد برآورد می‌کنم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_2",
+       "text": "تمام‌شدنِ فصلِ ۳ پایان‌نامه تا آخرِ دی",
+       "p": 50
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_2",
+      "p": 40,
+      "p_span": "۴۰ درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان دیگه پنجاه درصد، نه بیشتر."
+    },
+    "coach": {
+     "text": "خونهٔ شیراز تا بهمن اجاره میره؟ هنوز ۶۰ درصد؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_5",
+       "text": "خانهٔ شیراز تا بهمن اجاره می‌رود",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_5",
+      "p": 50,
+      "p_span": "پنجاه درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مرحلهٔ دوم رو می‌کنم ۷۰ و فصلِ ۳ رو ۲۵ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      },
+      {
+       "id": "fc_2",
+       "text": "تمام‌شدنِ فصلِ ۳ پایان‌نامه تا آخرِ دی",
+       "p": 50
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 70,
+      "p_span": "۷۰"
+     },
+     {
+      "fc_id": "fc_2",
+      "p": 25,
+      "p_span": "۲۵ درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۹۵٪ مطمئنم خونه تا بهمن اجاره میره، دو نفر امروز اومدن دیدن."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_5",
+       "text": "خانهٔ شیراز تا بهمن اجاره می‌رود",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_5",
+      "p": 95,
+      "p_span": "۹۵٪"
+     }
+    ],
+    "others": [
+     {
+      "span": "دو نفر امروز اومدن دیدن",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "the outcome restates the open forecast fc_5 ⇒ an update, not a new fcast"
+  },
+  {
+   "id": "fc_guess-fu12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعد از دیدنِ سؤال‌های پارسال، شانسم رو ۵۵ درصد می‌بینم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 55,
+      "p_span": "۵۵ درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه راستش رو بخوای، کمترش می‌کنم: ۴۵ درصد."
+    },
+    "coach": {
+     "text": "فصلِ ۳ تا آخرِ دی هنوز ۵۰ درصده؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_2",
+       "text": "تمام‌شدنِ فصلِ ۳ پایان‌نامه تا آخرِ دی",
+       "p": 50
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_2",
+      "p": 45,
+      "p_span": "۴۵ درصد"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بخوای"
+    }
+   }
+  },
+  {
+   "id": "fc_guess-fu14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با این مثالِ نقض‌مانند، اعتمادم به این‌که لم برای همهٔ n برقراره اومد پایین، حدودِ ۳۵ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
+       "p": 70
+      }
+     ],
+     "problems": [
+      {
+       "id": "p29",
+       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p29",
+    "fcast_update": [
+     {
+      "fc_id": "fc_4",
+      "p": 35,
+      "p_span": "۳۵ درصد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالِ قبولی رو ۸۵ درصد کن."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 85,
+      "p_span": "۸۵ درصد"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "کن"
+    }
+   }
+  },
+  {
+   "id": "fc_guess-fu16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان؟ هفتاد درصد."
+    },
+    "coach": {
+     "text": "الان به قبول‌شدنت در مرحلهٔ دوم چند درصد مطمئنی؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_1",
+      "p": 70,
+      "p_span": "هفتاد درصد"
+     }
+    ]
+   },
+   "note": "a coach question in the reply, not a page question (no context.questions) ⇒ an update, not answers[]"
+  },
+  {
+   "id": "fc_guess-fu_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "a share of questions, not a confidence; clearly a share ⇒ no uncertain[]"
+  },
+  {
+   "id": "fc_guess-fu_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان خیلی مطمئن‌ترم که قبول میشم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "no number ⇒ not booked, and the page asks nothing (STATE ruling 2026-12-23 on numberless forecasts, applied to updates)"
+  },
+  {
+   "id": "fc_guess-fu_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مامانم میگه ۹۰ درصد قبول میشی."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "مامانم میگه ۹۰ درصد قبول میشی",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه حالتِ n=7 هم درست دربیاد، احتمالش رو می‌برم بالای ۸۰."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
+       "p": 70
+      }
+     ],
+     "problems": [
+      {
+       "id": "p29",
+       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p29",
+    "others": [
+     {
+      "span": "اگه حالتِ n=7 هم درست دربیاد، احتمالش رو می‌برم بالای ۸۰",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به نظرت الان احتمالش چنده؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "به نظرت"
+    }
+   }
+  },
+  {
+   "id": "fc_guess-fu_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قبول شدم!"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_1",
+      "outcome": "hit",
+      "span": "قبول شدم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه پیش‌بینیِ جدید: ۶۰ درصد مطمئنم تا ۳۱ خرداد مقاله پذیرفته میشه."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تا ۳۱ خرداد مقاله پذیرفته میشه",
+      "p": 60,
+      "p_span": "۶۰ درصد",
+      "due": {
+       "span": "تا ۳۱ خرداد",
+       "hour": "",
+       "iso": "2027-06-21"
+      }
+     }
+    ]
+   },
+   "note": "a different outcome than every open forecast ⇒ a new fcast"
+  },
+  {
+   "id": "fc_guess-fu_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده؛ این صورتِ مسئله‌ست."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده",
+      "kind": "problem_text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-fu_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز گفته بودم ۶۰ درصد، یادته؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "یادته"
+    },
+    "others": [
+     {
+      "span": "دیروز گفته بودم ۶۰ درصد",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "her old value restated, not a new confidence"
+  },
+  {
+   "id": "fc_guess-gr01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم رو برای n=5 هم امتحان کردم، درست درومد."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدسم اینه که جوابش 2^n−1 ـه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "حدسم رو برای n=5 هم امتحان کردم، درست درومد"
+     }
+    ],
+    "past": [
+     {
+      "span": "حدسم رو برای n=5 هم امتحان کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای n=6 جواب نمیده؛ پس حدسم غلطه."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "شاید جوابش n^2 باشه؟"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ n^2 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "برای n=6 جواب نمیده؛ پس حدسم غلطه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون حدس که تابع محدب می‌مونه، با یه مثالِ نقض رد شد: f(x)=x^3 روی بازهٔ منفی."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدس می‌زنم f همیشه محدب بمونه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p30",
+       "title": "تحدب تابعِ f روی کلِ خطِ حقیقی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "f همیشه محدب می‌ماند"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p30",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "اون حدس که تابع محدب می‌مونه، با یه مثالِ نقض رد شد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم برای همهٔ nها تا ۲۰ با برنامه چک شد و همه درست بودن."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدسم اینه که جوابش 2^n−1 ـه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "حدسم برای همهٔ nها تا ۲۰ با برنامه چک شد و همه درست بودن"
+     }
+    ]
+   },
+   "note": "a test up to n=20 confirms the guess as tested, it is not a proof; res=confirmed reports her test"
+  },
+  {
+   "id": "fc_guess-gr05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با بنگاه حرف زدم؛ حدسم درست بود، تقریباً نصفه."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "فکر کنم اجاره اون‌جا نصفِ تهرانه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p3",
+       "title": "تصمیم: پذیرفتنِ کار در شیراز یا ماندن در تهران",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "اجاره در شیراز حدودِ نصفِ تهران است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p3",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "حدسم درست بود، تقریباً نصفه"
+     }
+    ],
+    "past": [
+     {
+      "span": "با بنگاه حرف زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-30",
+     "jalali": "چهارشنبه ۹ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برگشتم سراغِ حدسِ هفتهٔ پیش؛ برای ۱۲ ضلعی نقضش پیدا کردم."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدسم: برای هر n زوج این خاصیت برقراره."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p31",
+       "title": "چندضلعیِ منتظمی که قطرهایش ... (مسئلهٔ تحقیقاتیِ باز)",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "برای هر n زوج خاصیت برقرار است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p31",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "برای ۱۲ ضلعی نقضش پیدا کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "برای ۱۲ ضلعی نقضش پیدا کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "multi-day return (the guess is a week old)"
+  },
+  {
+   "id": "fc_guess-gr07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فرضیه‌ام را با داده‌های آزمایش سنجیدم و تأیید شد."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "گمان می‌کنم خطا با 1/n^2 کم می‌شود."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p19",
+       "title": "قضیهٔ فصل ۲ مقاله: کرانِ خطا",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "خطا با 1/n^2 کم می‌شود"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p19",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "فرضیه‌ام را با داده‌های آزمایش سنجیدم و تأیید شد"
+     }
+    ],
+    "past": [
+     {
+      "span": "فرضیه‌ام را با داده‌های آزمایش سنجیدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آقا حدسم گرفت! ۱۲ درومد."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "فکر کنم جوابش ۱۲ باشه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p33",
+       "title": "تعدادِ مسیرهای شبکهٔ ۲×۲",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "جواب ۱۲ است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p33",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "حدسم گرفت"
+     }
+    ],
+    "results": [
+     {
+      "span": "۱۲ درومد",
+      "kind": "final",
+      "value": "12",
+      "problem_ref": "p33",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسِ دوم (این‌که n باید فرد باشه) غلط بود؛ برای n=4 هم کار می‌کنه."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "دو تا حدس دارم: n بزرگ‌تر از ۵ و n فرد."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p31",
+       "title": "چندضلعیِ منتظمی که قطرهایش ... (مسئلهٔ تحقیقاتیِ باز)",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "n باید بزرگ‌تر از ۵ باشد"
+      },
+      {
+       "id": "g2",
+       "text": "n باید فرد باشد"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p31",
+    "guess_res": [
+     {
+      "guess_id": "g2",
+      "res": "refuted",
+      "span": "حدسِ دوم (این‌که n باید فرد باشه) غلط بود؛ برای n=4 هم کار می‌کنه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون حدسم دربارهٔ تقارن رو امتحان کردم، جواب داد."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "شاید کمینه وقتی باشه که a و b برابرن، به خاطرِ تقارن."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p25",
+       "title": "نامساویِ a²+b² ≥ 2ab",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "کمینه وقتی است که a=b"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p25",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "اون حدسم دربارهٔ تقارن رو امتحان کردم، جواب داد"
+     }
+    ],
+    "past": [
+     {
+      "span": "اون حدسم دربارهٔ تقارن رو امتحان کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با 1000 تا نمونهٔ تصادفی تست کردم، حدسم رد شد."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدس می‌زنم f همیشه محدب بمونه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p30",
+       "title": "تحدب تابعِ f روی کلِ خطِ حقیقی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "f همیشه محدب می‌ماند"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p30",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "با 1000 تا نمونهٔ تصادفی تست کردم، حدسم رد شد"
+     }
+    ],
+    "past": [
+     {
+      "span": "با 1000 تا نمونهٔ تصادفی تست کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، حدسم اشتباه بود. شکل رو دقیق‌تر کشیدم و دیدم زاویه‌ها برابر نیستن."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "به نظرم زاویهٔ MNP با MQP برابره، درسته؟"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "زاویهٔ MNP با MQP برابر است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "نه، حدسم اشتباه بود. شکل رو دقیق‌تر کشیدم و دیدم زاویه‌ها برابر نیستن"
+     }
+    ],
+    "past": [
+     {
+      "span": "شکل رو دقیق‌تر کشیدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیشنهاد اومد، حدسم درست بود."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدسم اینه که حدودِ ۴۰ میلیون پیشنهاد بدن."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p9",
+       "title": "مذاکرهٔ حقوق برای پیشنهادِ کارِ جدید",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "پیشنهاد حدودِ ۴۰ میلیون خواهد بود"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p9",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "حدسم درست بود"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم رو با جایگذاری تو معادله امتحان کردم: برقرار نیست."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "شاید x=1 یه ریشه‌ش باشه؟"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "x=1 یک ریشه است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "حدسم رو با جایگذاری تو معادله امتحان کردم: برقرار نیست"
+     }
+    ],
+    "past": [
+     {
+      "span": "حدسم رو با جایگذاری تو معادله امتحان کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم که گفتم شاید دوره‌ش ۶ باشه، درسته؛ تا ۳۰ جمله نوشتم و تکرار شد."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "شاید دوره‌ش ۶ باشه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p32",
+       "title": "دنبالهٔ a(n+1)=a(n)^2 mod 7",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "دورهٔ دنباله ۶ است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p32",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "حدسم که گفتم شاید دوره‌ش ۶ باشه، درسته؛ تا ۳۰ جمله نوشتم و تکرار شد"
+     }
+    ],
+    "past": [
+     {
+      "span": "تا ۳۰ جمله نوشتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معلوم شد حدسم درست بوده."
+    },
+    "prev": [
+     {
+      "id": "m1",
+      "text": "حدسم اینه که جوابش 2^n−1 ـه."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "معلوم شد حدسم درست بوده"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدس می‌زنم جواب 2^n باشه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ n^2 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "guess": [
+     {
+      "span": "حدس می‌زنم جواب 2^n باشه",
+      "problem_ref": "p17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسِ هم‌کلاسیم غلط درومد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "others": [
+     {
+      "span": "حدسِ هم‌کلاسیم غلط درومد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام حدسم رو برای n=7 امتحان کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "plans": [
+     {
+      "span": "می‌خوام حدسم رو برای n=7 امتحان کنم",
+      "what_span": "حدسم رو برای n=7 امتحان کنم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "g1",
+      "step_id": "",
+      "problem_ref": "p17"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه برای n=7 هم درست باشه، احتمالاً درسته."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "others": [
+     {
+      "span": "اگه برای n=7 هم درست باشه، احتمالاً درسته",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم درسته یا نه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   }
+  },
+  {
+   "id": "fc_guess-gr_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هنوز حدسم رو امتحان نکردم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   }
+  },
+  {
+   "id": "fc_guess-gr_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دارم به حدسم شک می‌کنم، یه جوری زیادی قشنگه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهیِ یک مجموعهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "تعداد برابرِ 2^n−1 است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17"
+   },
+   "note": "doubt without a test is not a result of testing"
+  },
+  {
+   "id": "fc_guess-gr_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیش‌بینیم درست درومد، قبول شدم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "سؤالِ ۳ از ترکیبیات است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_1",
+      "outcome": "hit",
+      "span": "پیش‌بینیم درست درومد، قبول شدم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fc_guess-gr_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسِ تو درست بود."
+    },
+    "coach": {
+     "text": "من حدس می‌زنم مثلثِ MNP متساوی‌الساقین باشد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "زاویهٔ MNP با MQP برابر است"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "register": {
+     "value": "to",
+     "span": "حدسِ تو"
+    }
+   },
+   "note": "the coach’s guess, not one of hers"
+  }
+ ]
+}
