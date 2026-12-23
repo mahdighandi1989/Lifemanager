@@ -73,7 +73,7 @@ const allText = dir => fs.existsSync(dir) ? fs.readdirSync(dir).map(f => fs.read
       ok(/probe/.test(b.contents[0].parts[0].text) && !CASES.some(c => b.contents[0].parts[0].text.indexOf(c.context.msg.text) >= 0), 'the probe message is synthetic (no eval text)'); }
     { const h = harness(b => answer(J(emptyFor(ctxOfUser(b)))), { LLA_GEMINI_KEY: KEY });
       const code = await ARM.main(['--probe-only'], h.io);
-      ok(code === 0 && h.calls.length === 1 && h.logs.some(l => /^SCHEMA ACCEPTED/.test(l) && /validates against ml2\.x4/.test(l)), 'accepted: reported with the answer validating'); }
+      ok(code === 0 && h.calls.length === 1 && h.logs.some(l => /^SCHEMA ACCEPTED/.test(l) && /validates against ml2\.x5/.test(l)), 'accepted: reported with the answer validating'); }
     { const h = harness(() => answer('{"v":"ml2.x1"}'), { LLA_GEMINI_KEY: KEY });
       await ARM.main(['--probe-only'], h.io);
       ok(h.logs.some(l => /^SCHEMA ACCEPTED/.test(l) && /MALFORMED/.test(l)), 'accepted but a malformed answer: said so'); }
@@ -96,13 +96,13 @@ const allText = dir => fs.existsSync(dir) ? fs.readdirSync(dir).map(f => fs.read
     const rep = JSON.parse(fs.readFileSync(path.join(out, '_score.json'), 'utf8'));
     ok(dupCtx.length === 0, 'no two eval cases share a context with different labels (' + dupCtx.length + ')');
     ok(rep.scored === 24 && rep.malformed === 0 && rep.totals.p === 1 && rep.totals.r === 1 && rep.totals.harmful === 0, 'a perfect model scores P = R = 1, nothing harmful');
-    ok(h.logs.some(l => /ml2 scorer — contract ml2\.x4/.test(l)), 'the table is printed');
+    ok(h.logs.some(l => /ml2 scorer — contract ml2\.x5/.test(l)), 'the table is printed');
     ok(h.calls.every(c => c.headers['x-goog-api-key'] === KEY && !/key=/.test(c.url) && c.url === ARM.HOST + 'gemini-2.5-flash:generateContent'), 'every request: the key in the header only, the production model');
     ok(allText(out).indexOf(KEY) < 0 && h.logs.every(l => l.indexOf(KEY) < 0), 'the key is in no file and no log line');
     const gaps = h.calls.slice(1).map((c, i) => c.at - h.calls[i].at);
     ok(gaps.every(g => g >= 60000 / 6), 'rate limit: every request at least ' + (60000 / 6) + ' ms after the previous one (min ' + Math.min(...gaps) + ')');
     const r1 = JSON.parse(fs.readFileSync(path.join(out, recs[0]), 'utf8'));
-    ok(r1.ok === true && r1.out && r1.v === 'ml2.x4' && r1.model === 'gemini-2.5-flash' && /^```json/.test(r1.raw) && r1.tries.length === 1 && r1.usage, 'a record: ok, out, raw as sent, one try, usage');
+    ok(r1.ok === true && r1.out && r1.v === 'ml2.x5' && r1.model === 'gemini-2.5-flash' && /^```json/.test(r1.raw) && r1.tries.length === 1 && r1.usage, 'a record: ok, out, raw as sent, one try, usage');
     h = harness(perfectModel, { GOOGLE_API_KEY: KEY });
     code = await ARM.main(['--n', '24', '--out', out], h.io);
     ok(code === 0 && h.calls.length === 1 && h.logs.some(l => /already there 24/.test(l)), 'resumable: a second run sends only the probe and skips the 24 recorded ids');

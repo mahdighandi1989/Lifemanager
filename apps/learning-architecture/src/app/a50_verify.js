@@ -144,10 +144,12 @@
         if (it.v >= 1000) { total += c; groups.push({ v: c, st: step }); big = it.v; cur = null; } else cur = c; }
     }
     if (cur == null && !groups.length) return null;
-    var tail = cur, out = { v: total + (tail || 0), st: step == null ? 1 : step, alt: [], groups: groups };
+    /* sc (ml2-gaps, ruling 3b): the CARRIED scale of the reading — the scale of its last written group (a number that ends on a scale word
+       carries that scale; the thousand reading of «15 million and 600» carries the thousand; a units reading carries nothing, sc 1) */
+    var tail = cur, out = { v: total + (tail || 0), st: step == null ? 1 : step, sc: tail == null && big >= 1000 ? big : 1, alt: [], groups: groups };
     if (tail != null && big >= 1000) {
-      out.alt.push({ v: total + tail * big / 1000, st: step * big / 1000 });                 // the thousand reading (15 million and 600 read as 15 600 000)
-      if (tail === 0.5) out.alt.push({ v: total + 0.5 * big, st: 0.5 * big });               // one million and a half
+      out.alt.push({ v: total + tail * big / 1000, st: step * big / 1000, sc: big / 1000 });  // the thousand reading (15 million and 600 read as 15 600 000)
+      if (tail === 0.5) out.alt.push({ v: total + 0.5 * big, st: 0.5 * big, sc: big / 1000 }); // one million and a half
     }
     if (tail != null && groups.length) out.groups = groups.concat([{ v: tail, st: step }]);
     return out;
@@ -160,8 +162,8 @@
     });
     return seqs;
   }
-  function detailed(span) {
-    var tk = tokens(norm(span)), R = [], add = function (v, st) { if (isFinite(v)) R.push({ v: v, st: st == null ? 1 : st }); };
+  function detailed(span, all) {
+    var tk = tokens(norm(span)), R = [], add = function (v, st, sc, bare) { if (isFinite(v)) R.push({ v: v, st: st == null ? 1 : st, sc: sc || 1, bare: !!bare }); };
     // atoms
     var atoms = tk.map(function (t) {
       if (t.k === "num") return { k: "d", lit: lit(t.v) };
@@ -194,19 +196,20 @@
       curP = null; neg = false;
     }
     ph.forEach(function (p) {
-      var local = [];
-      var put = function (v, st) { local.push({ v: v, st: st }); };
+      var local = [], bare = !p.atoms.some(function (x) { return x.k === "s"; });   // bare: a phrase without a scale word of its own
+      var put = function (v, st, sc) { local.push({ v: v, st: st, sc: sc || 1 }); };
       combos(p.atoms).forEach(function (seq) {
         var std = phraseStd(seq); if (!std) return;
-        put(std.v, std.st); std.alt.forEach(function (x) { put(x.v, x.st); });
+        put(std.v, std.st, std.sc); std.alt.forEach(function (x) { put(x.v, x.st, x.sc); });
         if (std.groups.length > 1) std.groups.forEach(function (g) { put(g.v, g.st); });
         if (p.ord && p.ord >= 2) put(std.v / p.ord, std.st / p.ord);
       });
       // every single number of the phrase is also a reading (a list: two-or-three; 8 and 9 make 72)
       p.atoms.forEach(function (x) { if (x.k === "n") put(x.v, x.st); if (x.k === "d") { x.lit.alts.forEach(function (y) { put(y.v, y.st); }); x.lit.pieces.forEach(function (y) { put(y, 1); }); } });
       if (p.ord) put(p.ord, 1);
-      local.forEach(function (r) { add(r.v, r.st); if (p.neg) add(-r.v, r.st); if (p.pct) add(r.v / 100, r.st / 100); });
+      local.forEach(function (r) { add(r.v, r.st, r.sc, bare && !p.pct); if (p.neg) add(-r.v, r.st, r.sc, bare); if (p.pct) add(r.v / 100, r.st / 100, 1, false); });
     });
+    if (all) return R;
     // dedupe (first occurrence keeps its step: the phrase's standard reading comes first)
     var seen = [], out = [];
     R.forEach(function (r) { if (!seen.some(function (s) { return NUMEQ(s, r.v); })) { seen.push(r.v); out.push(r); } });
@@ -215,6 +218,41 @@
   V.readingsDetailed = detailed;
   V.readings = function (span) { return detailed(span).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; }); };
   V.hasReading = function (span, v) { var n = Number(v); return detailed(span).some(function (r) { return NUMEQ(r.v, n); }); };
+  /* ---------- the carried scale (ml2-gaps, STATE ruling 3b of «ml2-s5 DONE»): a closed-class grammar rule, never a word list ----------
+     A number of hers that ends on a scale word carries that scale to the bare numbers that follow it in her reasoning: a budget of
+     «2 million and 500», a server of «3 million and 100», «600 short» ⇒ the 600 stands for 600 thousand. The scales are the table's own
+     scale words (SCALE).
+     carried(span, value): the scales the value carries AS SHE WROTE IT — the carried scale of the reading of span that equals value (sc > 1);
+       a value no reading gives directly but a bare reading times a scale word gives (a line already stored under a carried scale: her «600» kept
+       as 600 000) carries that scale on; plain digits and a units reading carry nothing.
+     carryReadings(span, scales): the readings of a bare number (her span has no scale word of its own) under each carried scale. They are
+       readings ONLY with the scales of a line's operands; the readings of the span alone are unchanged. */
+  var SCALES = Object.keys(SCALE).map(function (k) { return SCALE[k]; }).filter(function (v, i, a) { return v >= 1000 && a.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+  V.SCALES = SCALES.slice();
+  V.carried = function (span, value) {
+    var n = Number(value), R = detailed(span, true), out = []; if (value === "" || value == null || !isFinite(n)) return out;
+    var put = function (s) { if (s > 1 && out.indexOf(s) < 0) out.push(s); };
+    var hit = R.filter(function (r) { return NUMEQ(r.v, n); });
+    if (hit.length) hit.forEach(function (r) { put(r.sc); });
+    else R.forEach(function (r) { if (r.bare && r.v) SCALES.forEach(function (S) { if (NUMEQ(r.v * S, n)) put(S); }); });
+    return out.sort(function (a, b) { return a - b; });
+  };
+  function bareOf(span) { return detailed(span, true).filter(function (r) { return r.bare && r.v; }); }
+  V.carryReadings = function (span, scales) {
+    var R = detailed(span, true); if (!R.length || R.some(function (r) { return !r.bare && r.sc > 1; }) || !(scales || []).length) return [];
+    var out = []; bareOf(span).forEach(function (r) { scales.forEach(function (S) { var v = r.v * S; if (S > 1 && !out.some(function (x) { return NUMEQ(x, v); })) out.push(v); }); });
+    return out.sort(function (a, b) { return a - b; });
+  };
+  /* a range (ruling 1: a range is its pair): lo < hi, each a reading of her span; when the other end carries a scale, a bare end is read
+     ONLY under that scale («from 11.5 to 12.5 billion»: the scale written once after the range carries to its first end — 11.5 alone is
+     not her first end) */
+  V.rangeOk = function (span, lo, hi) {
+    var a = Number(lo), b = Number(hi); if (lo === "" || hi === "" || lo == null || hi == null || !isFinite(a) || !isFinite(b) || !(a < b)) return false;
+    var R = detailed(span, true), B = bareOf(span);
+    var end = function (x, other) { var sc = V.carried(span, other);
+      return R.some(function (r) { return NUMEQ(r.v, x) && (!r.bare || !sc.length); }) || sc.some(function (S) { return B.some(function (r) { return NUMEQ(r.v * S, x); }); }); };
+    return end(a, b) && end(b, a);
+  };
   /* her unit: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
   V.herUnit = function (span, her) {
     var R = detailed(span); if (!R.length) return 1;
@@ -504,7 +542,7 @@
   };
 
   /* ---------- spans and ids of one extractor output against its context {msg, prev, open} ---------- */
-  V.IDLIST = { plan_id: "plans", fc_id: "fcasts", guess_id: "guesses", deadline_id: "deadlines", question_id: "questions", step_id: "steps" };
+  V.IDLIST = { plan_id: "plans", fc_id: "fcasts", guess_id: "guesses", deadline_id: "deadlines", question_id: "questions", step_id: "steps", held_id: "held" };
   var TARGET = { datum: "data", plan: "plans", guess: "guesses", fcast: "fcasts", deadline: "deadlines", correction: "corrections", step: "steps" };
   function msgsOf(ctx) { var o = {}, m = (ctx && ctx.msg) || {}; o[m.id] = m.text; ((ctx && ctx.prev) || []).forEach(function (x) { o[x.id] = x.text; }); return o; }
   function idsOf(ctx) { var o = {}, O = (ctx && ctx.open) || {}; Object.keys(O).forEach(function (k) { if (Array.isArray(O[k])) { o[k] = {}; O[k].forEach(function (x) { o[k][String(x.id != null ? x.id : x.n)] = true; }); } }); return o; }
@@ -520,12 +558,16 @@
     var me = ((ctx && ctx.msg) || {}).text || "", pid = x.problem_ref && x.problem_ref !== "none" ? x.problem_ref : (out || {}).problem_ref;
     return V.spanIn(x.approx_span, me) || (!!probText(ctx, pid) && V.spanIn(x.approx_span, probText(ctx, pid)));
   };
+  /* a held item (contract ml2.x5, ruling 2): an item that names a held item of the context by held_id completes it — its own spans (span,
+     what_span) are the HELD item's words (inside the span the hold kept, verified against its own message when it was held); everything nested
+     in it (its when) is her new message's */
+  function heldOf(ctx, id) { var o = null; (((ctx && ctx.open) || {}).held || []).forEach(function (h) { if (h && String(h.id) === String(id)) o = h; }); return o; }
   V.checkSpans = function (out, ctx) {
     var msgs = msgsOf(ctx), me = ((ctx && ctx.msg) || {}).id, errs = [];
     (function walk(v, at, mid0) {
       if (Array.isArray(v)) { v.forEach(function (x, i) { walk(x, at + "[" + i + "]", mid0); }); return; }
       if (!v || typeof v !== "object") return;
-      var mid = v.msg_id && msgs[v.msg_id] !== undefined ? v.msg_id : mid0;
+      var mid = v.msg_id && msgs[v.msg_id] !== undefined ? v.msg_id : mid0, hd = v.held_id ? heldOf(ctx, v.held_id) : null;
       Object.keys(v).forEach(function (k) {
         var x = v[k];
         if (k === "approx_span" && typeof x === "string" && x) {   // her signal in her message, or the problem's own words asking for a whole number
@@ -534,6 +576,7 @@
           return;
         }
         if ((k === "span" || /_span$/.test(k)) && typeof x === "string" && x) {
+          if (hd && (k === "span" || k === "what_span")) { if (!V.spanIn(x, String(hd.span || ""))) errs.push(at + "." + k + " not inside the held item " + hd.id + " («" + hd.span + "»): «" + x + "»"); return; }
           var inMsg = k === "old_span" || k === "ask_span" ? mid : me;
           if (!V.spanIn(x, msgs[inMsg] || "")) errs.push(at + "." + k + " not an exact span of " + inMsg + ": «" + x + "»");
         }

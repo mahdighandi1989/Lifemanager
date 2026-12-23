@@ -46,7 +46,7 @@ function sandbox(extra) {
 section('flat');
 ok(!!chunk, 'the bundle carries the generated ML2_SCHEMA chunk');
 const S0 = sandbox(), FLAT = S0.APP.ML2_SCHEMA;
-ok(FLAT && FLAT.v === SCHEMA.properties.v.const && FLAT.v === 'ml2.x4' && FLAT.id === SCHEMA.$id, 'the chunk names the contract version ' + (FLAT && FLAT.v));
+ok(FLAT && FLAT.v === SCHEMA.properties.v.const && FLAT.v === 'ml2.x5' && FLAT.id === SCHEMA.$id, 'the chunk names the contract version ' + (FLAT && FLAT.v));
 const GEMINI_OK = new Set(['type', 'format', 'description', 'nullable', 'enum', 'items', 'properties', 'required', 'minimum', 'maximum', 'maxItems', 'maxLength', 'propertyOrdering']);
 const GTYPES = new Set(['STRING', 'INTEGER', 'NUMBER', 'BOOLEAN', 'ARRAY', 'OBJECT']);
 const deref = s => { while (s && s.$ref) { const d = SCHEMA.$defs[s.$ref.replace('#/$defs/', '')]; s = Object.assign({}, d, s); delete s.$ref; } return s; };
@@ -108,7 +108,12 @@ section('eval');
   ok(n >= 938 && bad.length === 0, 'every eval case (' + n + ') passes a48\'s validator over the inlined schema' + (bad.length ? '\n    ' + bad.slice(0, 10).join('\n    ') : ''));
   const good = fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, { v: SCHEMA.properties.v.const, msg_id: 'm' }, '', 'none');
   ok(S0.X.validate(Object.assign({}, good, { extra: 1 }), { msg: { id: 'm' } }).length === 1, 'validate: an extra key is malformed');
-  ok(S0.X.validate(Object.assign({}, good, { v: 'ml2.x1' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x2' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x3' }), { msg: { id: 'm' } }).length === 1, 'validate: an old contract version (x1, x2, x3) is malformed');
+  ok(S0.X.validate(Object.assign({}, good, { v: 'ml2.x1' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x2' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x3' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x4' }), { msg: { id: 'm' } }).length === 1, 'validate: an old contract version (x1, x2, x3, x4) is malformed');
+  /* ml2.x5 (ml2-gaps): the new nested slots are required with explicit empties */
+  const g5 = good, slot = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k);
+  ok(slot(SCHEMA.properties.retract.items.properties, 'fix_range') && slot(SCHEMA.properties.plans.items.properties, 'held_id') && slot(SCHEMA.properties.deadlines.items.properties, 'held_id') && slot(SCHEMA.properties.fcast.items.properties, 'outcome')
+    && SCHEMA.properties.fcast.items.required.indexOf('outcome') >= 0 && SCHEMA.properties.retract.items.required.indexOf('fix_range') >= 0 && g5.v === 'ml2.x5', 'x5: retract.fix_range, plans / deadlines .held_id, fcast.outcome are required slots');
+  ok(S0.X.validate(Object.assign({}, good, { fcast: [{ span: 'x', p: 70, p_span: '', due: { span: '', hour: '', iso: '' } }] }), { msg: { id: 'm' } }).length === 1, 'x5: a forecast without its outcome slot is malformed (empty must be explicit)');
   const miss = Object.assign({}, good); delete miss.past; ok(S0.X.validate(miss, { msg: { id: 'm' } }).length === 1, 'validate: a missing field is malformed (empty must be explicit)');
   ok(S0.X.validate(good, { msg: { id: 'other' } }).length === 1, 'validate: msg_id must be the message read');
   ok(S0.X.validate(Object.assign({}, good, { register: { value: 'you', span: '' } }), { msg: { id: 'm' } }).length === 1, 'validate: an enum outside the contract is malformed');
@@ -143,7 +148,7 @@ const PR = S0.X.prompt(CTX);
 const fieldsAll = Object.keys(SCHEMA.properties).filter(k => k !== 'v' && k !== 'msg_id');
 ok(fieldsAll.every(k => PR.system.indexOf('\n- ' + k + ': ') >= 0), 'prompt: every one of the ' + fieldsAll.length + ' meaning fields is listed with its definition');
 ok(['p12', 'pl1', 'fc_1', 'dt_a', 'q_round_1'].every(id => PR.system.indexOf(id) >= 0) && PR.system.indexOf('p1,') < 0, 'prompt: the open ids are listed (only those in the context)');
-ok(PR.system.indexOf('ml2.x4') >= 0 && PR.user.indexOf('"m9"') >= 0 && JSON.parse(PR.user.replace(/^CONTEXT:\n/, '')).msg.id === 'm9', 'prompt: the contract version and the context as JSON');
+ok(PR.system.indexOf('ml2.x5') >= 0 && PR.user.indexOf('"m9"') >= 0 && JSON.parse(PR.user.replace(/^CONTEXT:\n/, '')).msg.id === 'm9', 'prompt: the contract version and the context as JSON');
 ok(PR.system.length < 9000, 'prompt: compact — the system part is ' + PR.system.length + ' characters');
 ok(S0.X.prompt(CTX, { error: 'bad' }).user.indexOf('REJECTED: bad') >= 0, 'prompt: the retry carries the parse error');
 const req = S0.X.request(); ok(req.responseMimeType === 'application/json' && req.responseSchema === FLAT.gemini && req.jsonSchema === FLAT.json, 'request: JSON mime type + the flattened responseSchema (Gemini) + the inlined schema (forced tool / host)');

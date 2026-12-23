@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "ml2.extract.v4",
+ "$id": "ml2.extract.v5",
  "title": "ML2 extractor output — the meaning of ONE message of hers, stated by the model, verified by the page",
  "description": "Every field is required. Empty means: the model looked and found none ([] / \"\" / null as declared). A missing or malformed object ⇒ one retry ⇒ otherwise nothing is booked and nothing is guessed for this turn (the page shows her message as-is).",
  "type": "object",
@@ -56,8 +56,8 @@
  "properties": {
   "v": {
    "type": "string",
-   "const": "ml2.x4",
-   "description": "Contract version (ml2.x4 since S6, ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
+   "const": "ml2.x5",
+   "description": "Contract version (ml2.x5 since ml2-gaps, ml2.x4 since S6, ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
   },
   "msg_id": {
    "type": "string",
@@ -486,7 +486,8 @@
      "same_as",
      "on_guess",
      "step_id",
-     "problem_ref"
+     "problem_ref",
+     "held_id"
     ],
     "properties": {
      "span": {
@@ -539,11 +540,16 @@
      },
      "problem_ref": {
       "$ref": "#/$defs/problem_ref"
+     },
+     "held_id": {
+      "type": "string",
+      "description": "Id of a HELD item (context.held: an earlier plans item of hers held as uncertain) that THIS item completes — e.g. her next message gives the day the held one lacked. With held_id, span and what_span are the held item's own words (inside its held span, from ITS message), and when is from THIS message; \"\" otherwise",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
      }
     }
    },
    "description": "Something SHE intends to do from now on (not a complaint about a habit, not a deadline set by others, not someone else's plan, not a hypothetical).",
-   "x-verify": "span ⊂ message; when rule; ids exist",
+   "x-verify": "span ⊂ message; when rule; ids exist; held_id ∈ context.held ⇒ span, what_span ⊂ the held item's span (its own message), when.span ⊂ this message; the hold is resolved by this item",
    "x-family": "PLAN/DATE"
   },
   "plan_done": {
@@ -588,7 +594,8 @@
      "what_span",
      "when",
      "problem_ref",
-     "replaces"
+     "replaces",
+     "held_id"
     ],
     "properties": {
      "span": {
@@ -607,11 +614,16 @@
       "type": "string",
       "description": "Id of an OPEN deadline (context.deadlines) that this one MOVES (the world changed: «امتحان افتاد ۱۰ بهمن»): the old one keeps its row, marked moved; \"\" otherwise. A deadline SHE stated wrongly is retract, not a move",
       "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+     },
+     "held_id": {
+      "type": "string",
+      "description": "Id of a HELD item (context.held: an earlier deadlines item of hers held as uncertain) that THIS item completes — e.g. her next message gives the day the held one lacked. With held_id, span and what_span are the held item's own words (inside its held span, from ITS message), and when is from THIS message; \"\" otherwise",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
      }
     }
    },
    "description": "An external deadline or appointment of HERS: an exam, a payment due, a meeting, an announcement of her own result, an obligation «باید تا … » (a «must by» is a deadline whoever set it; an intention «می‌خوام / می‌کنم» is a plan). Not other people's own schedule. A deadline whose day the calendar cannot fix («بعد از عید») is still booked, with iso unresolved and her span — never placed on a guessed day.",
-   "x-verify": "span ⊂ message; what_span ⊂ span; when rule (iso is a day, or unresolved outside the calendar grammar); replaces ∈ context.deadlines",
+   "x-verify": "span ⊂ message; what_span ⊂ span; when rule (iso is a day, or unresolved outside the calendar grammar); replaces ∈ context.deadlines; held_id ∈ context.held ⇒ span, what_span ⊂ the held item's span (its own message), when.span ⊂ this message; the hold is resolved by this item",
    "x-family": "DATE"
   },
   "deadline_done": {
@@ -698,7 +710,8 @@
      "span",
      "p",
      "p_span",
-     "due"
+     "due",
+     "outcome"
     ],
     "properties": {
      "span": {
@@ -715,11 +728,34 @@
      },
      "due": {
       "$ref": "#/$defs/when"
+     },
+     "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "span",
+       "verdict"
+      ],
+      "properties": {
+       "span": {
+        "$ref": "#/$defs/span",
+        "description": "Her exact words telling how THIS forecast came out, in the same message («امروز حساب کردم، درست بود»); \"\" = she tells no outcome (an open forecast)"
+       },
+       "verdict": {
+        "type": "string",
+        "enum": [
+         "",
+         "hit",
+         "miss"
+        ]
+       }
+      },
+      "description": "A forecast told TOGETHER WITH its outcome in one message: booked settled at once (no open forecast, no fcast_verdict). {span:\"\", verdict:\"\"} for an open forecast; a verdict needs her words and her words need a verdict"
      }
     }
    },
    "description": "A NEW forecast with HER numeric confidence. A share inside the outcome («۷۰ درصدِ کارتن‌ها») is not a confidence ⇒ no item (uncertain[] if unsure). p is her confidence in percent; a probability she writes as a fraction in (0,1) («۰٫۷», «0.7», «نیم») is the same number ×100 by the definition of percent (p = 70); the verifier accepts p when p, or p/100 written as such a fraction, is a reading of p_span.",
-   "x-verify": "span ⊂ message; p_span ⊂ message and numeral/percent grammar(p_span) = p; p_span not inside span; due rule",
+   "x-verify": "span ⊂ message; p_span ⊂ message and numeral/percent grammar(p_span) = p; p_span not inside span; due rule; outcome.span ⊂ message and outcome.verdict ∈ hit|miss together (a verdict is irreversible: a failed outcome span drops the item ⇒ one closed question)",
    "x-family": "FC"
   },
   "fcast_update": {
@@ -778,7 +814,7 @@
      }
     }
    },
-   "description": "She tells how an OPEN forecast came out.",
+   "description": "She tells how an OPEN forecast came out (a forecast she states and settles in the SAME message is fcast[].outcome, contract ml2.x5).",
    "x-verify": "fc_id open; span ⊂ message; settling is irreversible ⇒ needs span non-empty",
    "x-family": "FC"
   },
@@ -850,7 +886,8 @@
      "fix_value",
      "rests",
      "fix_expr",
-     "when"
+     "when",
+     "fix_range"
     ],
     "properties": {
      "span": {
@@ -936,11 +973,28 @@
         "suff"
        ]
       }
+     },
+     "fix_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "lo",
+       "hi"
+      ],
+      "properties": {
+       "lo": {
+        "$ref": "#/$defs/num"
+       },
+       "hi": {
+        "$ref": "#/$defs/num"
+       }
+      },
+      "description": "Her new value is a RANGE («از ۱۱٫۵ تا ۱۲٫۵ میلیارد»): its two ends lo < hi, each a reading of fix_span (a scale word written once after the range belongs to both ends: lo = 11500000000); fix_value is then \"\". {lo:\"\", hi:\"\"} for a single value or no value. The store keeps the pair: a range is a new value, never a no-op of the single value it replaces"
      }
     }
    },
    "description": "She corrects something SHE said before (mode=fix) or takes back an earlier correction (mode=undo, target.kind=correction). Not a new idea, not someone else's mistake, not the coach's.",
-   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line; fix_expr ⇒ target.kind = calc and eval(fix_expr over the target's inputs) agrees with fix_value (exact, or her rounding with a signal); when ⇒ target.kind ∈ plan|deadline|fcast and the calendar rule",
+   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line; fix_expr ⇒ target.kind = calc and eval(fix_expr over the target's inputs) agrees with fix_value (exact, or her rounding with a signal); when ⇒ target.kind ∈ plan|deadline|fcast and the calendar rule; fix_range ⇒ lo < hi, each end her number (V50.rangeOk: a bare end under the scale the other end carries), fix_value \"\"",
    "x-family": "TK"
   },
   "goal_update": {
@@ -1312,7 +1366,7 @@
      }
     }
    },
-   "description": "Two readings stay possible for a field ⇒ nothing is booked for that field (the page never picks a reading). The page asks ONE closed question built from options only when the uncertain reading feeds an IRREVERSIBLE effect: the irreversible fields themselves (retract, plan_done, deadline_done, fcast_verdict, goal_update, answers) and the fields whose reading is the input of one — problem_ref (which problem's lines a later fix rewrites), calc (derivation edges drive rewrites of her lines), fcast with two readings of a number she wrote (share vs confidence: the confidence is later settled and scored). For every other listed field (register, past, plans, deadlines, data, parts, results, guess, fcast_update, and fcast with a single option such as a missing number) it is a quiet hold: nothing booked, no page question — the coach may ask in its reply.",
+   "description": "Two readings stay possible for a field ⇒ nothing is booked for that field (the page never picks a reading). The page asks ONE closed question built from options only when the uncertain reading feeds an IRREVERSIBLE effect: the irreversible fields themselves (retract, plan_done, deadline_done, fcast_verdict, goal_update, answers) and the fields whose reading is the input of one — problem_ref (which problem's lines a later fix rewrites), calc (derivation edges drive rewrites of her lines), fcast with two readings of a number she wrote (share vs confidence: the confidence is later settled and scored). For every other listed field (register, past, plans, deadlines, data, parts, results, guess, fcast_update, and fcast with a single option such as a missing number) it is a quiet hold: nothing booked, no page question — the coach may ask in its reply. A quiet hold of plans or deadlines is KEPT as a held item (context.held: its id, its span, its message) — when a later message gives what it lacked, that plan / deadline names it by held_id (contract ml2.x5).",
    "x-verify": "span ⊂ message; options = the readings (≥ 2), or one option naming a value she did not give; ≤ 1 question per turn (queue); asking fields only",
    "x-family": "ASK"
   }

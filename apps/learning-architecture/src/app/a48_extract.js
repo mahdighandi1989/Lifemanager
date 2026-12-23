@@ -1,6 +1,6 @@
 /* ===== ML2 extractor (step S0 of docs/decisions/2026-12-23-ml2-design.md §3.1, §9 row S0) — a48_extract.js =====
    What it is: the skeleton of the second, small model call that reads the meaning of HER latest message into the strict extractor schema
-   (contract ml2.x4 since S6, ml2.x3 since S4, tests/ml2_eval/schema.json; build.py inlines it as APP.ML2_SCHEMA = {v, json, gemini}). Behind APP.Q31.ML2, default OFF:
+   (contract ml2.x5 since ml2-gaps, ml2.x4 since S6, ml2.x3 since S4, tests/ml2_eval/schema.json; build.py inlines it as APP.ML2_SCHEMA = {v, json, gemini}). Behind APP.Q31.ML2, default OFF:
    with the flag off nothing here runs — the module only defines functions, X.run() returns null without calling anything, and no caller
    exists yet (shadow mode is S3). So the page behaves exactly as before.
      - context(input)   pure: the extractor's context (today, her message and two previous ones, the coach reply, the open records with ids)
@@ -21,8 +21,9 @@
   var str = function (x) { return x == null ? "" : String(x); };
   var own = function (o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); };
   var copy = function (x) { return x == null ? x : JSON.parse(JSON.stringify(x)); };
-  X.LIMIT = { problems: 8, plans: 8, deadlines: 8, fcasts: 8, guesses: 6, data: 24, calcs: 16, corrections: 8, steps: 12, prereqs: 8, sheets: 6, questions: 4 };
-  X.OPEN_KEYS = ["problems", "plans", "deadlines", "fcasts", "guesses", "data", "calcs", "corrections", "steps", "prereqs", "sheets", "questions"];
+  X.LIMIT = { problems: 8, plans: 8, deadlines: 8, fcasts: 8, guesses: 6, data: 24, calcs: 16, corrections: 8, steps: 12, prereqs: 8, sheets: 6, questions: 4, held: 4 };
+  /* held (contract ml2.x5, ml2-gaps ruling 2): her quiet holds kept with their own words — {id, field, span, options, msg_id} */
+  X.OPEN_KEYS = ["problems", "plans", "deadlines", "fcasts", "guesses", "data", "calcs", "corrections", "steps", "prereqs", "sheets", "questions", "held"];
 
   function schema() {
     var S = (A && A.ML2_SCHEMA) || X.SCHEMA;   // X.SCHEMA: set by a caller outside the page (node tests load the generated chunk instead)

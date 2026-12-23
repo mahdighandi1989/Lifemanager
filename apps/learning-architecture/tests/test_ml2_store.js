@@ -83,7 +83,7 @@ function runnerReach(nodes, seeds) {
 
 /* ================= 1. shape ================= */
 section('shape');
-const DESIGN_KINDS = 'Datum|Calc|Plan|PlanDone|Deadline|DeadlineDone|Past|Forecast|ForecastUpdate|Verdict|Guess|GuessRes|Correction|Undo|GoalUpdate|Register|Age|Role|Defer|Taste|BestQ|Lesson|Answer|Prereq|Cause|Learned|Sys|Rhythm|Step|Check|Stuck|Result|NewProblem|Part'.split('|');   // Part: S0 (contract ml2.x2, EV49 open item 1)
+const DESIGN_KINDS = 'Datum|Calc|Plan|PlanDone|Deadline|DeadlineDone|Past|Forecast|ForecastUpdate|Verdict|Guess|GuessRes|Correction|Undo|GoalUpdate|Register|Age|Role|Defer|Taste|BestQ|Lesson|Answer|Prereq|Cause|Learned|Sys|Rhythm|Step|Check|Stuck|Result|NewProblem|Part|Hold'.split('|');   // Part: S0 (contract ml2.x2, EV49 open item 1); Hold: ml2.x5 (ml2-gaps ruling 2)
 ok(eq(EV.KINDS.slice().sort(), DESIGN_KINDS.slice().sort()), 'the kinds are exactly the design list (' + EV.KINDS.length + ')');
 const FIELDS_EV = ['id', 'kind', 'at', 'src_msg', 'span', 'problem_id', 'by', 'run', 'payload', 'derive', 'supersedes'];
 const e0 = EV.event('Calc', { id: 'ev_t_1', at: atOf(0), src_msg: 'm1', span: 'x', problem_id: 'p1', by: 'extractor@t', run: 't', payload: { rid: 't#c1', expr: '$1+$2', inputs: ['a', 'b'], result: '3' }, derive: { inputs: ['a', 'b'], result: '3', expr: '$1+$2' } });
@@ -406,11 +406,12 @@ section('s0');
   ok(r.st.calcs[0].ok === true && r.st.calcs[0].approx === true && !r.x.asks.length, 'with her «حدوداً»: the rounding at her last digit is accepted, no question');
   r = run(mk('۸ ÷ ۳ = ۳ تا میله', { problems: [{ id: 'p5', title: 'برای هر تکه چند تا میله لازم است؟' }] }, { problem_ref: 'p5', calc: [{ id: 'c1', span: '۸ ÷ ۳ = ۳ تا میله', expr: '8/3', inputs: [], result: '3', result_span: '۳ تا', approx: true, approx_span: 'چند تا میله' }] }));
   ok(r.st.calcs[0].ok === true && !r.x.asks.length, 'the problem asks for a whole number (its own words): rounding accepted');
-  // 5. calc.replaces: she re-derives an open calc ⇒ the old record takes the new derivation; what was computed from it is stale; take-back exact
+  // 5. calc.replaces: she re-derives an open calc ⇒ what was computed from it is stale; take-back exact. ml2-gaps ruling 4: the old record is NOT
+  //    rewritten (it keeps its own derivation and result, marked replacedBy) — this check said «takes the new derivation» before the ruling
   const openC = { data: [{ id: 'dt_a', value: '8' }, { id: 'dt_b', value: '9' }], calcs: [{ id: 'c_s', expr: '$1+$2', inputs: ['dt_a', 'dt_b'], result: '17' }, { id: 'c_t', expr: '$1*2', inputs: ['c_s'], result: '34' }] };
   r = run(mk('نه، باید ضرب می‌کردم: ۸ × ۹ = ۷۲', openC, { calc: [{ id: 'c1', span: '۸ × ۹ = ۷۲', expr: '$1*$2', inputs: ['dt_a', 'dt_b'], result: '72', result_span: '۷۲', approx: false, approx_span: '', replaces: 'c_s' }] }));
   const cs = r.st.calcs.find(x => x.id === 'c_s');
-  ok(cs && cs.expr === '$1*$2' && cs.result === '72' && cs.corr.length === 1 && cs.replacedBy === 'r1#c1', 'calc.replaces: the open calc takes the new derivation and keeps one history row');
+  ok(cs && cs.expr === '$1+$2' && cs.result === '17' && cs.corr.length === 0 && cs.replacedBy === 'r1#c1' && r.st.calcs.find(x => x.id === 'r1#c1').result === '72', 'calc.replaces (ruling 4): the open calc keeps its own derivation and result (17), marked replaced by the new line (72); no row rewrites it');
   ok(eq(EV.staleIds(r.st), ['c_t']), 'calc.replaces: what was computed from it (c_t) is stale by reachability');
   const ce = r.x.events.find(e => e.kind === 'Calc');
   ok(eq(EV.state(EV.takeBack(r.log, ce.id, { at: atOf(3), run: 'tb' })), EV.state(r.base)), 'calc.replaces: taking it back = the fold before it, exactly');
@@ -560,6 +561,137 @@ section('stprep');
       ok(eq(fL.state, EV.state(effective(L))) && eq(EV.staleIds(fL.state), oracleStale(L, fL)), 'P8 #' + t + ': one take-back = replay without; staleness = oracle'); nP8++; }
   }
   console.log('stprep properties: ' + N_RES + ' random graphs with results on calcs — P6 ' + nP6 + ', P7 ' + nP7 + ', P8 ' + nP8);
+}
+
+/* ================= 5f. ml2-gaps (STATE «Rulings on the gaps» of «ml2-s5 DONE»), contract ml2.x5 — each case is the S5 turn that showed the gap
+   (her words as she wrote them; contexts as the shadow built them) ================= */
+section('gaps');
+{
+  const T0 = TODAY;
+  const mk = (text, open, expect, mid, prev) => ({ id: 'gap', context: { today: { iso: T0 }, msg: { id: mid || 'm1', text: text }, prev: prev || [], open: open || {} }, expect: expect });
+  const run = (c, log0, run) => { const base = log0 || EV.fromOpen(c.context.open || {}, { at: atOf(-60), run: 'open' }); const x = EV.fromExtract(expand(c), c.context, { at: atOf(log0 ? 10 : 0), run: run || 'r1', G: G, log: base }); const log = base.concat(x.events); const f = EV.fold(log, {}); return { base, x, log, st: f.state, trail: f.trail }; };
+  const W = (span, iso, hour) => ({ span: span || '', hour: hour || '', iso: iso || '' });
+  const R = (span, kind, id, old, fix, val, o) => Object.assign({ span: span, mode: 'fix', target: { kind: kind, id: id, msg_id: '', old_span: old }, fix_span: fix, fix_value: val || '', rests: [], fix_expr: '', when: W(), fix_range: { lo: '', hi: '' } }, o || {});
+  const C = (id, span, expr, inputs, result, rspan, o) => Object.assign({ id: id, span: span, expr: expr, inputs: inputs, result: result, result_span: rspan, approx: false, approx_span: '', problem_ref: 'none', replaces: '' }, o || {});
+  const D = (id, span, name, value, vspan) => ({ id: id, span: span, name: name, value: value, value_span: vspan, unit: '', problem_ref: 'none', replaces: '' });
+  const refused = (r, why) => r.trail.filter(t => t.status === 'refused' && (!why || why.test(t.reason)));
+
+  /* (1) TK/DATE — the fold compares the FULL value. A_s04 t27: «۱۲ میلیارد نه، از ۱۱٫۵ تا ۱۲٫۵ میلیارد» */
+  const A4 = '۱۲ تقسیم بر ۵ میشه ۲٫۴. ولی کارشناس دقیق‌ترش رو گفت: ۱۲ میلیارد نه، از ۱۱٫۵ تا ۱۲٫۵ میلیارد.';
+  const O4 = { data: [{ id: 't3#n1', name: 'ارزش خانه', value: '12000000000', unit: '', problem_id: '', value_span: '۱۲ میلیارد' }, { id: 't1#n1', name: 'شمار وارث‌ها', value: '5', unit: '', problem_id: '', value_span: '۵' }],
+    calcs: [{ id: 't24#c1', expr: '$1/$2', inputs: ['t3#n1', 't1#n1'], result: '2400000000', result_span: '۲٫۴ میلیارد' }] };
+  const fx4 = (lo, hi, val) => mk(A4, O4, { retract: [R('۱۲ میلیارد نه، از ۱۱٫۵ تا ۱۲٫۵ میلیارد', 'datum', 't3#n1', '۱۲ میلیارد', 'از ۱۱٫۵ تا ۱۲٫۵ میلیارد', val, { fix_range: { lo: lo, hi: hi } })] }, 'u27');
+  let r = run(fx4('11500000000', '12500000000'));
+  const d4 = r.st.data.find(x => x.id === 't3#n1');
+  ok(!r.x.dropped.length && !refused(r).length && d4 && d4.range && d4.range.lo === '11500000000' && d4.range.hi === '12500000000' && d4.value === '' && d4.corr.length === 1 && d4.corr[0].old === '12000000000' && d4.corr[0]['new'] === '11500000000..12500000000',
+    '(1) a range fix is its pair: applied (the datum holds the range, one row 12e9 ⇒ 11.5e9..12.5e9), never a no-op :: ' + J({ d: r.x.dropped, t: refused(r), d4 }));
+  ok(r.st.calcs.find(x => x.id === 't24#c1').stale, '(1) the line computed from the old single value is stale (reachability; the range is a new value)');
+  r = run(fx4('11500000000', '12500000000'), run(fx4('11500000000', '12500000000')).log, 'r2');
+  ok(refused(r, /no-op/).length === 1 && r.st.data.find(x => x.id === 't3#n1').corr.length === 1, '(1) the SAME range again is the no-op (pair = pair), refused without a row');
+  r = run(fx4('11000000000', '12500000000'));
+  ok(r.x.dropped.length === 1 && /fix_range/.test(r.x.dropped[0].reason) && r.x.asks.length === 1, '(1) an end she did not write ⇒ dropped (irreversible rewrite ⇒ one closed question)');
+  /* D_s38 t12: «تحویل ساعت ۱۰ صبحه، نه ۸» — the same day, another hour */
+  const D38 = 'راستی اولش هم اشتباه گفتم: تحویل ساعت ۱۰ صبحه، نه ۸. حالا برم بخوابم.', T1 = addDays(T0, 1);
+  const O38 = { deadlines: [{ id: 't1#dl1', what: 'تحویل بدم', date: T1, time: '8' }] };
+  const fx38 = (hour, iso) => mk(D38, O38, { retract: [R('تحویل ساعت ۱۰ صبحه، نه ۸', 'deadline', 't1#dl1', '۸', 'ساعت ۱۰ صبحه', '', { when: W('ساعت ۱۰ صبح', iso || T1, hour) })] }, 'u12');
+  r = run(fx38('10'));
+  const dl = r.st.deadlines[0];
+  ok(!refused(r).length && dl.date === T1 && dl.time === '10' && dl.corr.length === 1 && dl.corr[0].field === 'time' && dl.corr[0].old === '8' && dl.corr[0]['new'] === '10',
+    '(1) a time is day + hour: the same day with another hour is applied (row on the time 8 ⇒ 10) :: ' + J({ t: r.trail.slice(-1), dl }));
+  r = run(mk('ساعتش همون ۸ صبحه.', O38, { retract: [R('ساعتش همون ۸ صبحه', 'deadline', 't1#dl1', '۸', '۸ صبحه', '', { when: W('۸ صبح', T1, '8') })] }));
+  ok(refused(r, /no-op/).length === 1 && !r.st.deadlines[0].corr.length, '(1) the same day AND the same hour stays the no-op');
+  r = run(mk('نه، پس‌فردا ساعت ۸ صبحه.', O38, { retract: [R('پس‌فردا ساعت ۸ صبحه', 'deadline', 't1#dl1', 'فردا', 'پس‌فردا ساعت ۸ صبحه', '', { when: W('پس‌فردا', addDays(T0, 2), '8') })] }));
+  ok(!refused(r).length && r.st.deadlines[0].date === addDays(T0, 2) && r.st.deadlines[0].time === '8' && r.st.deadlines[0].corr[0].field === 'date', '(1) another day with the same hour: the day fix as before');
+
+  /* (2) DATE — a quiet hold keeps its own src_msg + span; the completing field of a later message names it. A_s10 t10 / t11 */
+  const M10 = 'با میزهای چهارنفره شمردم و چیدمان درومد. تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم.', HS = 'تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم';
+  const fri = V.calReadings('تا جمعه', T0, G).isos;
+  r = run(mk(M10, {}, { uncertain: [{ field: 'plans', span: HS, options: fri.slice(0, 2) }] }, 'u10'), [], 't10');
+  const H = (r.st.held || [])[0];
+  ok(!r.st.plans.length && !r.x.asks.length && H && H.id === 't10#h1' && H.field === 'plans' && H.span === HS && H.src_msg === 'u10' && !H.resolved,
+    '(2) a quiet hold books nothing, asks nothing, and keeps the held item with its own src_msg and span :: ' + J(r.st.held));
+  const log10 = r.log, nextFri = V.calReadings('جمعهٔ بعد', T0, G).isos.slice(-1)[0];
+  const ctx11 = { held: [{ id: 't10#h1', field: 'plans', span: HS, options: H ? H.options : [], msg_id: 'u10' }] };
+  const P11 = (o) => mk('جمعهٔ بعد.', ctx11, { plans: [Object.assign({ span: HS, what_span: 'چیدمانِ نهایی رو برای خواهرم می‌فرستم', when: W('جمعهٔ بعد', nextFri), repeat: { per: '', n: 0 }, same_as: '', on_guess: '', step_id: '', problem_ref: 'none', held_id: 't10#h1' }, o || {})] }, 'u11', [{ id: 'u10', text: M10 }]);
+  r = run(P11(), log10, 't11');
+  const pl = r.st.plans[0], H2 = (r.st.held || [])[0];
+  ok(!r.x.dropped.length && pl && pl.when === nextFri && pl.text === 'چیدمانِ نهایی رو برای خواهرم می‌فرستم' && pl.src_msg === 'u10' && pl.held === 't10#h1' && H2 && H2.resolved && H2.resolved.by === pl.id,
+    '(2) her next message gives the day: the plan is booked from the HELD item\'s words (src_msg u10) with the day of her new message, and the hold is resolved :: ' + J({ d: r.x.dropped, pl, H2 }));
+  const pe = r.x.events.find(e => e.kind === 'Plan');
+  ok(pe && pe.src_msg === 'u10' && pe.span === HS && pe.payload.when.span === 'جمعهٔ بعد' && pe.payload.when_msg === 'u11', '(2) each span keeps its own message: the plan\'s words are u10\'s, its day is u11\'s');
+  r = run(P11({ what_span: 'چیدمانِ اولیه رو برای خواهرم می‌فرستم' }), log10, 't11');
+  ok(r.x.dropped.length === 1 && !r.st.plans.length, '(2) a span that is not the held item\'s own words is dropped');
+  r = run(P11({ held_id: 't9#h1' }), log10, 't11');
+  ok(r.x.dropped.length === 1 && !r.st.plans.length, '(2) a held_id that is not an open held item is dropped');
+  r = run(mk('جمعهٔ بعد.', {}, { plans: [{ span: 'جمعهٔ بعد', what_span: 'جمعهٔ بعد', when: W('جمعهٔ بعد', nextFri), repeat: { per: '', n: 0 }, same_as: '', on_guess: '', step_id: '', problem_ref: 'none', held_id: '' }] }, 'u11'), log10, 't11');
+  ok((r.st.held || [])[0] && !(r.st.held || [])[0].resolved, '(2) a plan without held_id resolves no hold');
+
+  /* (3a) ST — a calc is verified after the same-message corrections that precede it in writing order. B_s19 t5 */
+  const B19 = 'ببخشید، وزن آخر رو اشتباه نوشتم: ۷۴٫۵ بود نه ۷۴. پس ۳٫۵ کیلو کم کردم نه ۴.';
+  const O19 = { data: [{ id: 't4#n1', name: 'وزن اول', value: '78', unit: 'کیلو', problem_id: '' }, { id: 't4#n5', name: 'وزن آخر', value: '74', unit: 'کیلو', problem_id: '' }],
+    calcs: [{ id: 't4#c1', expr: '$1-$2', inputs: ['t4#n1', 't4#n5'], result: '4' }] };
+  const X19 = { retract: [R('وزن آخر رو اشتباه نوشتم: ۷۴٫۵ بود نه ۷۴', 'datum', 't4#n5', '۷۴', '۷۴٫۵', '74.5')], calc: [C('c1', 'پس ۳٫۵ کیلو کم کردم نه ۴', '$1-$2', ['t4#n1', 't4#n5'], '3.5', '۳٫۵', { replaces: 't4#c1' })] };
+  r = run(mk(B19, O19, X19, 'u5'));
+  const c19 = r.st.calcs.find(x => x.id === 'r1#c1');
+  ok(c19 && c19.ok && c19.exact && !c19.stale && !r.x.skipped.some(k => k.field === 'calc'), '(3a) B_s19 t5: «۷۴٫۵ بود نه ۷۴. پس ۳٫۵ کیلو کم کردم» — the line is checked AFTER the fix written before it: ✓, not stale, no «wrong line» :: ' + J({ c19, sk: r.x.skipped }));
+  const ix = (k) => r.x.events.findIndex(e => e.kind === k);
+  ok(ix('Correction') >= 0 && ix('Correction') < ix('Calc'), '(3a) the event log follows her writing order: the Correction before the Calc it precedes');
+  r = run(mk('پس ۳٫۵ کیلو کم کردم. راستی وزن آخر ۷۴٫۵ بود نه ۷۴.', O19, { retract: [R('وزن آخر ۷۴٫۵ بود نه ۷۴', 'datum', 't4#n5', '۷۴', '۷۴٫۵', '74.5')], calc: [C('c1', 'پس ۳٫۵ کیلو کم کردم', '$1-$2', ['t4#n1', 't4#n5'], '3.5', '۳٫۵')] }, 'u5'));
+  const c19b = r.st.calcs.find(x => x.id === 'r1#c1');
+  ok(c19b && !c19b.ok && c19b.stale, '(3a) a fix written AFTER the line: the line is checked on the old value (✗) and then goes stale — the order is hers, never re-sorted');
+  /* B_s17 t6 (a system-format fix message) and A_s09 t16 (a fix in thousands, then her new line) */
+  const B17 = '[اصلاحِ پیامِ قبلی] «۰.۸» ⇐ «۰.۷»، «۱۹.۲» ⇐ «۱۶.۸»، «۲۰» ⇐ «۱۷» — متنِ درستِ پیامم: «تصمیمم: حساب نهایی ۲۴ × ۰.۷ = ۱۶.۸ مترمکعب، پس یه مخزن بتنی ۱۷ مترمکعبی کنار دیوار شمالی انبار می‌سازم.»';
+  r = run(mk(B17, { data: [{ id: 't5#n1', name: 'ضریب', value: '0.8', unit: '', problem_id: '' }], calcs: [{ id: 't4#c1', expr: '$1*$2', inputs: [], result: '24' }, { id: 't5#c1', expr: '$1*$2', inputs: ['t4#c1', 't5#n1'], result: '19.2' }] },
+    { retract: [R('«۰.۸» ⇐ «۰.۷»', 'datum', 't5#n1', '۰.۸', '۰.۷', '0.7')], calc: [C('c1', 'حساب نهایی ۲۴ × ۰.۷ = ۱۶.۸ مترمکعب', '$1*$2', ['t4#c1', 't5#n1'], '16.8', '۱۶.۸', { replaces: 't5#c1' })] }, 'u6'));
+  ok(r.st.calcs.find(x => x.id === 'r1#c1').ok && !r.st.calcs.find(x => x.id === 'r1#c1').stale, '(3a) B_s17 t6: «۰.۸» ⇐ «۰.۷» written before «۲۴ × ۰.۷ = ۱۶.۸» ⇒ ✓');
+  const A9 = 'ببخشید، ۴۰۰ هم دقیق نبود؛ فاکتورها رو جمع زدم، هر کیک ۳۹۰ هزار تموم میشه. پس با ۹۰۰ هزار و ۳۲ تا: (۹۰۰ − ۳۹۰) × ۳۲ = ۱۶ میلیون و ۳۲۰.';
+  r = run(mk(A9, { data: [{ id: 't7#n1', name: 'قیمت', value: '900000', unit: '', problem_id: '' }, { id: 't3#n1', name: 'هزینه', value: '400000', unit: '', problem_id: '' }, { id: 't2#n2', name: 'فروش', value: '32', unit: '', problem_id: '' }] },
+    { retract: [R('۴۰۰ هم دقیق نبود؛ فاکتورها رو جمع زدم، هر کیک ۳۹۰ هزار تموم میشه', 'datum', 't3#n1', '۴۰۰ هم', '۳۹۰ هزار', '390000')], calc: [C('c1', '(۹۰۰ − ۳۹۰) × ۳۲ = ۱۶ میلیون و ۳۲۰', '($1-$2)*$3', ['t7#n1', 't3#n1', 't2#n2'], '16320000', '۱۶ میلیون و ۳۲۰')] }, 'u16'));
+  ok(r.st.calcs[0].ok && r.st.calcs[0].exact && !r.st.calcs[0].stale, '(3a) A_s09 t16: the fix «۳۹۰ هزار» written before her line ⇒ (900 − 390) × 32 thousand = 16 320 000 ✓');
+
+  /* (3b) ST — the carried scale of the operands. A_s06 t4: «سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم» */
+  const A6 = 'بودجه‌مون ۲ میلیون و ۵۰۰ هست، سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم. ۴ میلیون داشتم، ۲ تا لپ‌تاپِ ۱ میلیون و ۸۰۰ خریدم، ۵۰۰ می‌مونه.';
+  const X6 = { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'بودجه‌مون ۲ میلیون و ۵۰۰ هست', 'بودجه', '2500000', '۲ میلیون و ۵۰۰'), D('n2', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه', 'سرور', '3100000', '۳ میلیون و ۱۰۰'), D('n3', '۴ میلیون داشتم', 'پول', '4000000', '۴ میلیون'), D('n4', '۲ تا لپ‌تاپِ ۱ میلیون و ۸۰۰', 'لپ‌تاپ', '1800000', '۱ میلیون و ۸۰۰')] },
+    calc: [C('c1', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم', '$2-$1', ['n1', 'n2'], '600', '۶۰۰'), C('c2', '۲ تا لپ‌تاپِ ۱ میلیون و ۸۰۰ خریدم، ۵۰۰ می‌مونه', '$1-2*$2', ['n3', 'n4'], '500', '۵۰۰')] };
+  r = run(mk(A6, {}, X6, 'u4'), [], 't4');
+  const k1 = r.st.calcs.find(x => x.id === 't4#c1'), k2 = r.st.calcs.find(x => x.id === 't4#c2');
+  ok(k1 && k1.ok && k1.exact && k1.result === '600000' && k1.said === '600' && !r.x.skipped.some(k => k.i === 'c1'), '(3b) «۳ میلیون و ۱۰۰ … ۶۰۰ کم دارم»: the reading 600 000 (the thousand carried from her operands) is exact ⇒ ✓, and the STORED value is that reading :: ' + J(k1));
+  ok(k2 && !k2.ok && k2.result === '500', '(3b) «۴ میلیون … ۲ تا ۱ میلیون و ۸۰۰ … ۵۰۰ می‌مونه»: 400 000 ≠ 500 000 under every reading ⇒ her wrong line stays ✗ with her number (no false ✓)');
+  const log4 = r.log, ctx5 = { data: r.st.data.map(d => ({ id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id, value_span: d.value_span })), calcs: r.st.calcs.map(c => ({ id: c.id, expr: c.expr, inputs: c.inputs, result: c.result, result_span: c.result_span })) };
+  r = run(mk('لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد، پس ۴۰۰ می‌مونه.', ctx5, { calc: [C('c1', 'لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد', '2*$1', ['t4#n4'], '3600000', '۳ میلیون و ۶۰۰'), C('c2', 'پس ۴۰۰ می‌مونه', '$1-$2', ['t4#n3', 'c1'], '400', '۴۰۰', { replaces: 't4#c2' })] }, 'u5'), log4, 't5');
+  const k3 = r.st.calcs.find(x => x.id === 't5#c2');
+  ok(k3 && k3.ok && k3.exact && k3.result === '400000', '(3b) A_s06 t5: «۴ میلیون» − «۳ میلیون و ۶۰۰» … «۴۰۰ می‌مونه» ⇒ 400 000 ✓ (carried from the operands of both messages)');
+  r = run(mk(A4, O4, { calc: [C('c1', '۱۲ تقسیم بر ۵ میشه ۲٫۴', '$1/$2', ['t3#n1', 't1#n1'], '2.4', '۲٫۴')] }, 'u27'));
+  ok(r.st.calcs.find(x => x.id === 'r1#c1').ok && r.st.calcs.find(x => x.id === 'r1#c1').result === '2400000000', '(3b) A_s04 t27: «۱۲ میلیارد» ÷ ۵ … «۲٫۴» ⇒ 2.4e9 ✓');
+  const O4n = clone(O4); O4n.data.forEach(d => { delete d.value_span; });
+  r = run(mk(A4, O4n, { calc: [C('c1', '۱۲ تقسیم بر ۵ میشه ۲٫۴', '$1/$2', ['t3#n1', 't1#n1'], '2.4', '۲٫۴')] }, 'u27'));
+  ok(!r.st.calcs.find(x => x.id === 'r1#c1').ok && r.st.calcs.find(x => x.id === 'r1#c1').result === '2.4', '(3b) an operand without her written span carries no scale (the page never infers a scale from digits) ⇒ ✗ stays');
+  r = run(mk('سرورِ تازه ۳ میلیون و ۱۰۰ میشه، بودجه ۲ میلیون و ۵۰۰، ۵۹۹ کم دارم.', {}, { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'بودجه ۲ میلیون و ۵۰۰', 'بودجه', '2500000', '۲ میلیون و ۵۰۰'), D('n2', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه', 'سرور', '3100000', '۳ میلیون و ۱۰۰')] }, calc: [C('c1', '۵۹۹ کم دارم', '$2-$1', ['n1', 'n2'], '599', '۵۹۹')] }, 'u4'));
+  ok(!r.st.calcs[0].ok, '(3b) the carried reading must be EXACT (599 000 ≠ 600 000 ⇒ ✗; no tolerance)');
+
+  /* (4) calc.replaces must not rewrite the replaced line: the old line keeps its own record, marked replaced */
+  r = run(mk('لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد، پس ۴۰۰ می‌مونه.', ctx5, { calc: [C('c1', 'لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد', '2*$1', ['t4#n4'], '3600000', '۳ میلیون و ۶۰۰'), C('c2', 'پس ۴۰۰ می‌مونه', '$1-$2', ['t4#n3', 'c1'], '400', '۴۰۰', { replaces: 't4#c2' })] }, 'u5'), log4, 't5');
+  const old = r.st.calcs.find(x => x.id === 't4#c2');
+  ok(old && old.result === '500' && old.expr === '$1-2*$2' && eq(old.inputs, ['t4#n3', 't4#n4']) && !old.ok && old.replacedBy === 't5#c2' && !old.corr.length,
+    '(4) the replaced line keeps its own expr, inputs, result and verdict (500 ✗), marked replaced by the new line :: ' + J(old));
+  const O4r = { data: [{ id: 'n7', name: 'x', value: '10', unit: '', problem_id: '' }], calcs: [{ id: 'ca', expr: '$1*2', inputs: ['n7'], result: '20' }, { id: 'cb', expr: '$1+1', inputs: ['ca'], result: '21' }] };
+  r = run(mk('اشتباه کردم: ۱۰ × ۳ = ۳۰', O4r, { calc: [C('c1', '۱۰ × ۳ = ۳۰', '$1*3', ['n7'], '30', '۳۰', { replaces: 'ca' })] }));
+  const ca = r.st.calcs.find(x => x.id === 'ca'), cb = r.st.calcs.find(x => x.id === 'cb');
+  ok(ca.result === '20' && ca.replacedBy === 'r1#c1' && !ca.stale && cb.stale && cb.stale.nums[0] && cb.stale.nums[0].re === 31, '(4) what was computed from the replaced line is stale, and its re-value follows the live line (30 + 1 = 31) :: ' + J({ ca, cb }));
+
+  /* (5) FC — a forecast told together with its outcome. D_s31: «… با ۷۰٪ اطمینان — امروز حساب کردم، درست بود» */
+  const D31 = 'یه پیش‌بینیِ تازه هم کرده بودم: «برای جمع ۳۰ بهترین تعداد جزء ۱۱ است» با ۷۰٪ اطمینان — امروز حساب کردم، درست بود.';
+  const F31 = (out) => mk(D31, {}, { fcast: [{ span: 'برای جمع ۳۰ بهترین تعداد جزء ۱۱ است', p: 70, p_span: '۷۰٪', due: W(), outcome: out }] }, 'u7');
+  r = run(F31({ span: 'امروز حساب کردم، درست بود', verdict: 'hit' }));
+  const fc = r.st.fcasts[0];
+  ok(fc && fc.p === 70 && fc.outcome === 'hit' && fc.judgedBy && fc.judgedBy.quote === 'امروز حساب کردم، درست بود' && fc.judgedBy.mid === 'u7' && !r.x.asks.length,
+    '(5) x5 fcast.outcome: booked settled at once, the verdict on her words, no question :: ' + J(fc));
+  r = run(F31({ span: 'امروز حساب کردم، غلط بود', verdict: 'miss' }));
+  ok(!r.st.fcasts.length && r.x.dropped.some(d => d.field === 'fcast') && r.x.asks.length === 1, '(5) an outcome that is not her exact words drops the forecast (a verdict is irreversible) ⇒ ONE closed question');
+  r = run(F31({ span: '', verdict: '' }));
+  ok(r.st.fcasts[0] && !r.st.fcasts[0].outcome, '(5) no outcome told ⇒ an open forecast, as before');
+  r = run(F31({ span: 'امروز حساب کردم، درست بود', verdict: '' }));
+  ok(!r.st.fcasts.length && r.x.dropped.some(d => d.field === 'fcast'), '(5) an outcome span without a verdict is malformed ⇒ dropped');
 }
 
 /* ================= 6. purity ================= */

@@ -334,6 +334,43 @@ ok(P({ calc: [{ id: 'c1', inputs: [], replaces: 'cx' }] }).length === 1 && P({ d
 ok(P({ retract: [{ mode: 'fix', fix_expr: '$1*$2', target: { kind: 'datum', id: 'd1', msg_id: '', old_span: '' } }] }).length === 1 && P({ retract: [{ mode: 'fix', when: { span: 'فردا' }, target: { kind: 'datum', id: 'd1', msg_id: '', old_span: '' } }] }).length === 1, 'retract.fix_expr only on a calc; retract.when only on a plan/deadline/forecast');
 ok(V.pOk(70, '۷۰ درصد', 'تا جمعه تموم میشه') && !V.pOk(70, '۷۰ درصد', '۷۰ درصد کارتن‌ها بسته میشن') && !V.pOk(60, '۷۰ درصد', 'x'), 'percent: a reading, and outside the outcome span');
 
+/* ================= 6b. ml2-gaps (STATE «Rulings on the gaps» of «ml2-s5 DONE»): the carried scale of the operands, ranges, held items ================= */
+section('gaps');
+{
+  /* (3b) a closed-class grammar rule, never a word list: a bare number of a calc's result carries the SCALE of its operands' last written
+     group («۳ میلیون و ۱۰۰» read as 3 100 000: its last group «۱۰۰» stands for hundreds of thousands ⇒ the scale 1000). V.carried(span, value)
+     gives the scales a value carries as written; V.carryReadings(span, scales) the readings of a bare number under them. */
+  const S = (sp, v) => (typeof V.carried === 'function' ? V.carried(sp, v) : null);
+  ok(eq(S('۳ میلیون و ۱۰۰', 3100000), [1000]) && eq(S('۲ میلیون و ۵۰۰', 2500000), [1000]), 'carried: «۳ میلیون و ۱۰۰» read as 3 100 000 carries the thousand (its last group is thousands)');
+  ok(eq(S('۱۲ میلیارد', 12e9), [1e9]) && eq(S('۴ میلیون', 4e6), [1e6]) && eq(S('۳۰۰ هزار تومن', 300000), [1000]), 'carried: a number with its own scale word carries that scale');
+  ok(eq(S('۳ میلیون و ۱۰۰', 3000100), []) && eq(S('۵۰۰۰', 5000), []) && eq(S('۱۲۰۰ تراکنش', 1200), []), 'carried: the units reading (3 000 100) and plain digits carry nothing');
+  ok(eq(S('۶۰۰', 600000), [1000]), 'carried: a bare number stored with a carried scale (600 ⇒ 600 000) carries it on to the next line');
+  const CR = (sp, sc) => (typeof V.carryReadings === 'function' ? V.carryReadings(sp, sc) : []);
+  ok(has(CR('۶۰۰', [1000]), 600000) && has(CR('۲٫۴', [1e9]), 2.4e9) && has(CR('۴۰۰', [1000, 1e6]), 400000) && has(CR('۴۰۰', [1000, 1e6]), 4e8), 'carryReadings: the bare number under each carried scale');
+  ok(eq(CR('۲۴ میلیون', [1000]), []) && eq(CR('۶۰۰', []), []) && eq(CR('', [1000]), []), 'carryReadings: a result with its own scale word, no scale, or no number ⇒ nothing added');
+  ok(!V.hasReading('۶۰۰', 600000), 'readings of the span alone stay as they were (the carried scale needs the operands)');
+  /* (1) a range is its pair: both ends are readings of her span; a scale written once after the range carries to its first end */
+  const RG = (sp, lo, hi) => (typeof V.rangeOk === 'function' ? V.rangeOk(sp, lo, hi) : false);
+  ok(RG('از ۱۱٫۵ تا ۱۲٫۵ میلیارد', 11.5e9, 12.5e9), 'rangeOk: «از ۱۱٫۵ تا ۱۲٫۵ میلیارد» = 11.5e9 … 12.5e9 (the scale carries to the first end)');
+  ok(RG('بین ۴ تا ۶ متر', 4, 6) && RG('۸۰۰ هزار تا ۱ میلیون', 800000, 1e6), 'rangeOk: plain ends, and ends with their own scale words');
+  ok(!RG('از ۱۱٫۵ تا ۱۲٫۵ میلیارد', 11.5, 12.5e9) && !RG('از ۱۱٫۵ تا ۱۲٫۵ میلیارد', 11e9, 12.5e9) && !RG('از ۱۱٫۵ تا ۱۲٫۵ میلیارد', 12.5e9, 11.5e9) && !RG('۱۲ میلیارد', 12e9, 12e9),
+    'rangeOk: a first end without the carried scale, a number she did not write, a reversed pair, or one number ⇒ not her range');
+  /* (2) a held item: the completing plan of a later message names it by held_id; its spans are checked against the held item's own words,
+     its when against her new message */
+  const hctx = { msg: { id: 'u11', text: 'جمعهٔ بعد.' }, prev: [{ id: 'u10', text: 'تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم.' }],
+    open: { held: [{ id: 't10#h1', field: 'plans', span: 'تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم', options: ['a', 'b'], msg_id: 'u10' }] } };
+  const hp = (o) => Object.assign({ span: 'تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم', what_span: 'چیدمانِ نهایی رو برای خواهرم می‌فرستم', when: { span: 'جمعهٔ بعد', hour: '', iso: '' }, held_id: 't10#h1' }, o || {});
+  ok(eq(V.checkSpans({ plans: [hp()] }, hctx), []), 'held_id: the plan\'s spans are the held item\'s words, its when is in her new message');
+  ok(V.checkSpans({ plans: [hp({ held_id: '' })] }, hctx).length === 2, 'without held_id the same spans are not in her new message');
+  ok(V.checkSpans({ plans: [hp({ what_span: 'چیدمانِ اولیه' })] }, hctx).length === 1 && V.checkSpans({ plans: [hp({ when: { span: 'جمعه', hour: '', iso: '' }, span: 'جمعه' })] }, Object.assign({}, hctx, { msg: { id: 'u11', text: 'بعد.' } })).length === 1,
+    'held_id: a span that is not in the held item\'s words, or a when that is not in her new message, fails');
+  ok(eq(V.checkIds({ plans: [hp()] }, hctx), []) && V.checkIds({ plans: [hp({ held_id: 't9#h1' })] }, hctx).length === 1, 'held_id must be an open held item of the context');
+  /* (5) a forecast told with its outcome: the outcome span is her exact words */
+  const fctx = { msg: { id: 'm', text: 'پیش‌بینی کرده بودم «برای جمع ۳۰ بهترین تعداد جزء ۱۱ است» با ۷۰٪ اطمینان — امروز حساب کردم، درست بود.' }, open: {} };
+  ok(eq(V.checkSpans({ fcast: [{ span: 'برای جمع ۳۰ بهترین تعداد جزء ۱۱ است', p_span: '۷۰٪', outcome: { span: 'امروز حساب کردم، درست بود', verdict: 'hit' } }] }, fctx), [])
+    && V.checkSpans({ fcast: [{ span: 'برای جمع ۳۰ بهترین تعداد جزء ۱۱ است', p_span: '۷۰٪', outcome: { span: 'غلط بود', verdict: 'miss' } }] }, fctx).length === 1, 'fcast.outcome.span (x5) must be her exact words');
+}
+
 /* ================= 7. the closed-class literal budget ================= */
 section('literals');
 const srcText = fs.readFileSync(path.join(SRC, 'a50_verify.js'), 'utf8');
