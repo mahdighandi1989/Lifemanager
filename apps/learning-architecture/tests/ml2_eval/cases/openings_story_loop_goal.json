@@ -393,11 +393,12 @@
       "span": "جوابم ۸",
       "kind": "final",
       "value": "8",
-      "step": ""
+      "step": "",
+      "calc_id": "c2"
      }
     ]
    },
-   "note": "c2 is wrong (12 − 3 = 9): her line is kept, the verifier asks once.",
+   "note": "c2 is wrong (12 − 3 = 9): her line is kept, the verifier asks once. | S6 (contract ml2.x4, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»): results[].calc_id names the calc whose result she states as this result (c2).",
    "calc_wrong": [
     "c2"
    ]
@@ -908,10 +909,12 @@
       "span": "۳ × ۴ = ۱۲ حالت، درست درومد",
       "kind": "final",
       "value": "12",
-      "step": ""
+      "step": "",
+      "calc_id": "c1"
      }
     ]
-   }
+   },
+   "note": "S6 (contract ml2.x4, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»): results[].calc_id names the calc whose result she states as this result (c1)."
   },
   {
    "id": "openings_story_loop_goal-story03",

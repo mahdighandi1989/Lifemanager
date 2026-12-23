@@ -10,7 +10,8 @@
                    unit of that digit (ruling R1 of 2026-12-23) — then exact:false; no conventional tolerance;
      - calendar    a when.span inside the closed calendar grammar is resolved with a43's own converter (APP.AGE.j2g / g2j) and must agree
                    with when.iso; outside the grammar the model's iso is kept and labelled as the coach's reading.
-   Contract ml2.x3 (S4, ruling R1): a correct rounding at her last digit is accepted whether or not she wrote a sign of approximation; the
+   Contract ml2.x4 (S6): results[].calc_id names a calc of this output or an open calc (checkIds); deadline_done.outcome.span is a span of
+   her message (checkSpans walks every span key). Contract ml2.x3 (S4, ruling R1): a correct rounding at her last digit is accepted whether or not she wrote a sign of approximation; the
    sign (approxOk: approx_span ⊂ her message or the problem's statement) is kept as evidence, never required. Contract ml2.x2 (S0): a confidence
    written as a fraction in (0,1) is p/100 (pIn); calc.replaces / deadlines.replaces are open ids; retract.fix_expr targets a calc and
    retract.when a plan, deadline or forecast; the calendar also reads Gregorian month names and the next / last Jalali month (a month span
@@ -565,6 +566,8 @@
       if (r.mode === "undo" && t.kind !== "correction") errs.push("retract[" + i + "] undo must target a correction");
     });
     (out.calc || []).forEach(function (x, i) { if (x.replaces && !has(ids.calcs, x.replaces)) errs.push("calc[" + i + "].replaces unknown id " + x.replaces); });
+    var cIds = {}; (out.calc || []).forEach(function (x) { cIds[x.id] = true; });   // results[].calc_id (contract ml2.x4): a calc of this output or an open calc
+    (out.results || []).forEach(function (r, i) { if (r.calc_id && !has(cIds, r.calc_id) && !has(ids.calcs, r.calc_id)) errs.push("results[" + i + "].calc_id unknown id " + r.calc_id); });
     (out.deadlines || []).forEach(function (d, i) { if (d.replaces && !has(ids.deadlines, d.replaces)) errs.push("deadlines[" + i + "].replaces unknown id " + d.replaces); });
     (out.retract || []).forEach(function (r, i) {
       var t = r.target || {};

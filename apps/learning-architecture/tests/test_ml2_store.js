@@ -386,10 +386,17 @@ section('s0');
   ok(r.st.calcs[0].exact === false && r.st.calcs[0].ok === true && r.st.calcs[0].rounded === true && !r.x.asks.length, 'R1: «=» and no sign, a correct rounding (2.67 ⇒ 3) ⇒ ok, exact:false, rounded, NO question');
   r = cr('۸ ÷ ۳ = ۲ تا میله', '۸ ÷ ۳ = ۲ تا میله', '۲ تا', '2', false, '');
   ok(r.st.calcs[0].ok === false && r.st.calcs[0].exact === false && !r.x.asks.length && r.x.skipped.some(k => k.field === 'calc' && /feeds no result/.test(k.reason)), 'R1: a wrong rounding (2.67 ⇒ 2) that feeds nothing ⇒ her numbers kept, ok:false, no question (the reason is logged)');
-  r = cr('۸ ÷ ۳ = ۲ تا میله، پس جوابم ۲ ـه', '۸ ÷ ۳ = ۲ تا میله', '۲ تا', '2', false, '', { results: [{ span: 'جوابم ۲', kind: 'final', value: '2', step: '', problem_ref: 'none' }] });
-  ok(r.st.calcs[0].ok === false && r.x.asks.length === 1 && r.x.asks[0].kind === 'round' && r.x.asks[0].i === 'c1', 'R1: a wrong rounding that her stated result rests on ⇒ ONE closed question');
-  r = run(mk('۸ ÷ ۳ = ۲، دو برابرش ۴، پس جوابم ۴', {}, { calc: [{ id: 'c1', span: '۸ ÷ ۳ = ۲', expr: '8/3', inputs: [], result: '2', result_span: '۲', approx: false, approx_span: '' }, { id: 'c2', span: 'دو برابرش ۴', expr: '$1*2', inputs: ['c1'], result: '4', result_span: '۴', approx: false, approx_span: '' }], results: [{ span: 'جوابم ۴', kind: 'final', value: '4', step: '', problem_ref: 'none' }] }));
-  ok(r.x.asks.length === 1 && r.x.asks[0].i === 'c1' && r.st.calcs.find(x => x.id === 'r1#c2').ok === true, 'R1: the result rests on the wrong line through a calc computed from it (reachability) ⇒ one question for the wrong line');
+  r = cr('۸ ÷ ۳ = ۲ تا میله، پس جوابم ۲ ـه', '۸ ÷ ۳ = ۲ تا میله', '۲ تا', '2', false, '', { results: [{ span: 'جوابم ۲', kind: 'final', value: '2', step: '', problem_ref: 'none', calc_id: 'c1' }] });
+  ok(r.st.calcs[0].ok === false && r.x.asks.length === 1 && r.x.asks[0].kind === 'round' && r.x.asks[0].i === 'c1', 'R1: a wrong rounding that her stated result rests on (results[].calc_id, ml2.x4) ⇒ ONE closed question');
+  r = cr('۸ ÷ ۳ = ۲ تا میله، پس جوابم ۲ ـه', '۸ ÷ ۳ = ۲ تا میله', '۲ تا', '2', false, '', { results: [{ span: 'جوابم ۲', kind: 'final', value: '2', step: '', problem_ref: 'none', calc_id: '' }] });
+  ok(r.st.calcs[0].ok === false && !r.x.asks.length && r.st.results[0].calc_id === undefined, 'ml2.x4: the same value but calc_id "" ⇒ the result does not rest on the line, no question (the page never compares the numbers)');
+  r = run(mk('۸ ÷ ۳ = ۲، دو برابرش ۴، پس جوابم ۴', {}, { calc: [{ id: 'c1', span: '۸ ÷ ۳ = ۲', expr: '8/3', inputs: [], result: '2', result_span: '۲', approx: false, approx_span: '' }, { id: 'c2', span: 'دو برابرش ۴', expr: '$1*2', inputs: ['c1'], result: '4', result_span: '۴', approx: false, approx_span: '' }], results: [{ span: 'جوابم ۴', kind: 'final', value: '4', step: '', problem_ref: 'none', calc_id: 'c2' }] }));
+  ok(r.x.asks.length === 1 && r.x.asks[0].i === 'c1' && r.st.calcs.find(x => x.id === 'r1#c2').ok === true && r.st.results[0].calc_id === 'r1#c2', 'R1: the result rests on the wrong line through a calc computed from it (calc_id c2, reachability) ⇒ one question for the wrong line; the Result keeps calc_id');
+  { const C2 = [{ id: 'c1', inputs: [], result: '2' }, { id: 'c2', inputs: ['c1'], result: '4' }];
+    ok(EV.feeds({ calc: C2, results: [{ value: '4', calc_id: 'c2' }] }, 'c1') && !EV.feeds({ calc: C2, results: [{ value: '4', calc_id: 'c1' }] }, 'c2') && !EV.feeds({ calc: C2, results: [{ value: '9', calc_id: 'cx_open' }] }, 'c1'),
+      'feeds() by id (ml2.x4): downstream only, never upstream; an open calc of an earlier message is not this line');
+    ok(EV.feeds({ calc: C2, results: [{ value: '4' }] }, 'c1') && !EV.feeds({ calc: C2, results: [{ value: '4', calc_id: '' }] }, 'c1'), 'feeds(): the number fallback applies ONLY to the old shape (no calc_id key); a ml2.x4 item with calc_id "" feeds nothing');
+    EV.FEEDS_NUMBER_FALLBACK = false; ok(!EV.feeds({ calc: C2, results: [{ value: '4' }] }, 'c1'), 'feeds(): with the fallback switched off (its removal) the old shape feeds nothing'); EV.FEEDS_NUMBER_FALLBACK = true; }
   ok(EV.feeds({ calc: [{ id: 'c1', inputs: [], result: '2' }], fcast_verdict: [{ fc_id: 'f', outcome: 'hit', span: 'x' }] }, 'c1') && !EV.feeds({ calc: [{ id: 'c1', inputs: [], result: '2' }], results: [{ value: '3' }] }, 'c1'), 'feeds(): a verdict in the same message; a result with another value does not');
   r = cr('۸ ÷ ۳ حدوداً ۳ تا میله', '۸ ÷ ۳ حدوداً ۳ تا میله', '۳ تا', '3', true, 'حدوداً');
   ok(r.st.calcs[0].ok === true && r.st.calcs[0].approx === true && !r.x.asks.length, 'with her «حدوداً»: the rounding at her last digit is accepted, no question');
@@ -460,6 +467,27 @@ section('s4');
   // the R2 relabels: no eval case books a close and a past for the same message any more
   let both = 0; for (const f of fs.readdirSync(path.join(DIR, 'cases')).filter(x => /\.json$/.test(x))) for (const c of loadCases(f)) { const e = c.expect || {}; if (((e.plan_done || []).length || (e.deadline_done || []).length) && (e.past || []).length) both++; }
   ok(both === 0, 'R2: no eval case books both a close and past (' + both + ')');
+}
+
+/* ================= 5d. contract ml2.x4 (S6): deadline_done.outcome — how a closed exam / deadline went, booked on the close ================= */
+section('s6');
+{
+  const T0 = TODAY;
+  const mk = (text, open, expect) => ({ id: 's6', context: { today: { iso: T0 }, msg: { id: 'm', text: text }, open: open || {} }, expect: expect });
+  const run = c => { const base = EV.fromOpen(c.context.open || {}, { at: atOf(-60), run: 'open' }); const x = EV.fromExtract(expand(c), c.context, { at: atOf(0), run: 'r1', G: G, log: base }); return { x, st: EV.state(base.concat(x.events)) }; };
+  const D1 = { deadlines: [{ id: 'd1', what: 'آزمونِ مرحلهٔ دوم', date: T0 }] }, TX = 'آزمونِ مرحلهٔ دوم تموم شد. از شش مسئله چهار تاش رو کامل نوشتم.';
+  let r = run(mk(TX, D1, { deadline_done: [{ deadline_id: 'd1', span: 'آزمونِ مرحلهٔ دوم تموم شد', how: 'done', outcome: { span: 'از شش مسئله چهار تاش رو کامل نوشتم' } }] }));
+  ok(r.st.deadlines[0].done && r.st.deadlines[0].outcome === 'از شش مسئله چهار تاش رو کامل نوشتم' && r.st.past.length === 0 && (r.st.results || []).length === 0 && !r.x.asks.length,
+    'x4: the outcome of the closed exam is on the closed row, in her words; no past, no result, no question');
+  r = run(mk(TX, D1, { deadline_done: [{ deadline_id: 'd1', span: 'آزمونِ مرحلهٔ دوم تموم شد', how: 'done', outcome: { span: 'از شش مسئله پنج تاش رو کامل نوشتم' } }] }));
+  ok(!r.st.deadlines[0].done && r.x.dropped.some(d => d.field === 'deadline_done' && /outcome\.span/.test(d.reason)) && r.x.asks.length === 1,
+    'x4: an outcome that is not her exact words drops the close (irreversible) ⇒ ONE closed question, nothing booked');
+  r = run(mk('آزمون تموم شد.', D1, { deadline_done: [{ deadline_id: 'd1', span: 'آزمون تموم شد', how: 'done' }] }));
+  ok(r.st.deadlines[0].done && !('outcome' in r.st.deadlines[0]), 'x4: no outcome said ⇒ none invented');
+  const dd12 = loadCases('blind_plan_date.json').find(c => c.id === 'plan_date-dd12');
+  ok(dd12 && dd12.expect.deadline_done[0].outcome.span === 'از شش مسئله چهار تاش رو کامل نوشتم', 'x4: dd12 is labelled with its outcome');
+  let withId = 0; for (const f of fs.readdirSync(path.join(DIR, 'cases')).filter(x => /\.json$/.test(x))) for (const c of loadCases(f)) (c.expect.results || []).forEach(x => { if (x.calc_id) withId++; });
+  ok(withId === 6, 'x4: six eval results name the calc they rest on (' + withId + ')');
 }
 
 /* ================= 6. purity ================= */

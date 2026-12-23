@@ -1134,11 +1134,14 @@
     "deadline_done": [
      {
       "deadline_id": "d1",
-      "span": "آزمونِ مرحلهٔ دوم تموم شد"
+      "span": "آزمونِ مرحلهٔ دوم تموم شد",
+      "outcome": {
+       "span": "از شش مسئله چهار تاش رو کامل نوشتم"
+      }
      }
     ]
    },
-   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «از شش مسئله چهار تاش رو کامل نوشتم» is removed."
+   "note": "S4 (contract ml2.x3, STATE ruling R2 of 2026-12-23): a plan / deadline close does NOT also book past — the closed row is the timeline record; the past item «از شش مسئله چهار تاش رو کامل نوشتم» is removed. | S6 (contract ml2.x4, STATE ruling (4) of 2026-12-23 «ml2-s4 DONE»): the exam outcome is booked on the close as deadline_done.outcome."
   },
   {
    "id": "plan_date-dd13",

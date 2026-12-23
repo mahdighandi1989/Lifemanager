@@ -387,12 +387,13 @@
       "kind": "final",
       "value": "15",
       "step": "",
-      "problem_ref": "p_meet"
+      "problem_ref": "p_meet",
+      "calc_id": "c1"
      }
     ],
     "problem_ref": "p_meet"
    },
-   "note": "Inputs reference the open data ids, so the 15 is derived from them (edges) — a later change of 45 reaches it."
+   "note": "Inputs reference the open data ids, so the 15 is derived from them (edges) — a later change of 45 reaches it. | S6 (contract ml2.x4, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»): results[].calc_id names the calc whose result she states as this result (c1)."
   },
   {
    "id": "calc_stale-f2_023",
@@ -838,11 +839,12 @@
       "kind": "final",
       "value": "4",
       "step": "",
-      "problem_ref": "new:1"
+      "problem_ref": "new:1",
+      "calc_id": "c4"
      }
     ]
    },
-   "note": "c4 is the ceiling of 18/5, written with her own remainder as (18 − 3)/5 + 1 — no ceiling operator is needed."
+   "note": "c4 is the ceiling of 18/5, written with her own remainder as (18 − 3)/5 + 1 — no ceiling operator is needed. | S6 (contract ml2.x4, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»): results[].calc_id names the calc whose result she states as this result (c4)."
   },
   {
    "id": "calc_stale-f2_061",

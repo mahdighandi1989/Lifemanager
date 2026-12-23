@@ -657,3 +657,10 @@ Context: design `docs/decisions/2026-12-23-ml2-design.md` §7.1 (migration). The
 |---|---|---|---|
 | `Q31.ML2` | a48 `X48.run` (and every later ML2 caller) | `run()` returns null: no context is built, no model is called, nothing is booked; the page behaves exactly as before | the extractor runs after the coach reply (S3: shadow only — events folded into a shadow store, never applied) |
 Status: new path, flag false. Delete only with the owner's approval.
+
+### ML2 step S6 (builder «ml2-s6») — `EV49.FEEDS_NUMBER_FALLBACK` (apps/learning-architecture/src/app/a49_events.js `EV.feeds`) — 2026-12-23
+Context: contract ml2.x4 (design §4.1) makes «a wrong calc line feeds a result of the same message» id-based (`results[].calc_id`, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»). The S4 value comparison is kept only for an output of the OLD shape (a results item with no `calc_id` key — a recorded ml2.x3 output), so nothing recorded earlier changes verdict.
+| Flag | Function | true (default, kept) | false (the removal) |
+|---|---|---|---|
+| `EV49.FEEDS_NUMBER_FALLBACK` | a49 `EV.feeds` | an old-shape result whose value equals the line's (or a downstream line's) result counts as fed — the S4 behaviour | only `calc_id` decides; an old-shape result feeds nothing (tested in `tests/test_ml2_store.js` s0) |
+Status: marked for removal once no ml2.x3 recorded output is replayed (after S5 re-records under ml2.x4). Delete only with the owner's approval.

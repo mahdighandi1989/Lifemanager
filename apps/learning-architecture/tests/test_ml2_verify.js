@@ -312,6 +312,10 @@ ok(P({ problem_ref: 'p9' }).length === 1 && eq(P({ problem_ref: 'new:1', new_pro
 ok(eq(P({ parts: { unknown: [], data: [{ id: 'n1', replaces: 'd1' }], conditions: [], whole: '' }, calc: [{ id: 'c1', inputs: ['n1', 'd1', 'lit:3'] }, { id: 'c2', inputs: ['c1'] }] }), []), 'calc inputs: local n-id, listed datum, literal, chain');
 ok(P({ calc: [{ id: 'c1', inputs: ['n7'] }] }).length === 1 && P({ calc: [{ id: 'c1', inputs: ['c2'] }, { id: 'c2', inputs: [] }] }).length === 1, 'unknown input / forward reference fails');
 ok(P({ parts: { unknown: [], data: [{ id: 'n1', replaces: 'd9' }], conditions: [], whole: '' } }).length === 1, 'datum.replaces unknown');
+ok(eq(P({ calc: [{ id: 'c1', inputs: [] }], results: [{ calc_id: 'c1' }, { calc_id: '' }] }), []) && P({ calc: [{ id: 'c1', inputs: [] }], results: [{ calc_id: 'c2' }] }).length === 1
+  && eq(V.checkIds(Object.assign(base(), { results: [{ calc_id: 'cs1' }] }), { msg: ctx.msg, open: { calcs: [{ id: 'cs1' }] } }), []), 'results[].calc_id (ml2.x4): a calc of this output or an open calc; any other id fails');
+ok(eq(V.checkSpans({ deadline_done: [{ span: 'گامِ ۲', outcome: { span: 'پلن ۳ هم شد' } }] }, ctx), []) && V.checkSpans({ deadline_done: [{ span: 'گامِ ۲', outcome: { span: 'چهار تاش' } }] }, ctx).length === 1,
+  'deadline_done.outcome.span (ml2.x4) must be her exact words');
 ok(eq(P({ retract: [{ mode: 'undo', target: { kind: 'correction', id: 'corr1', msg_id: 'm8', old_span: '' } }] }), []), 'retract target listed');
 ok(P({ retract: [{ mode: 'fix', target: { kind: 'plan', id: 'pl9', msg_id: '', old_span: '' } }] }).length === 1, 'retract target unlisted');
 ok(P({ retract: [{ mode: 'fix', target: { kind: 'datum', id: 'd1', msg_id: 'm5', old_span: '' } }] }).length === 1, 'retract target.msg_id not in the context');

@@ -1,6 +1,6 @@
 /* ===== ML2 extractor (step S0 of docs/decisions/2026-12-23-ml2-design.md §3.1, §9 row S0) — a48_extract.js =====
    What it is: the skeleton of the second, small model call that reads the meaning of HER latest message into the strict extractor schema
-   (contract ml2.x3 since S4, tests/ml2_eval/schema.json; build.py inlines it as APP.ML2_SCHEMA = {v, json, gemini}). Behind APP.Q31.ML2, default OFF:
+   (contract ml2.x4 since S6, ml2.x3 since S4, tests/ml2_eval/schema.json; build.py inlines it as APP.ML2_SCHEMA = {v, json, gemini}). Behind APP.Q31.ML2, default OFF:
    with the flag off nothing here runs — the module only defines functions, X.run() returns null without calling anything, and no caller
    exists yet (shadow mode is S3). So the page behaves exactly as before.
      - context(input)   pure: the extractor's context (today, her message and two previous ones, the coach reply, the open records with ids)

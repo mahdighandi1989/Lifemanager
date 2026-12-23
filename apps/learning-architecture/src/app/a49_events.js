@@ -19,6 +19,8 @@
    Contract ml2.x2 (S0): a Part event per stated unknown / condition / whole; uncertain[] asks only for EV.ASK_FIELDS (else a quiet hold),
    and while problem_ref is uncertain the problem-bound items without a problem of their own are held; calc.replaces re-derives an open calc; retract.fix_expr
    fixes a derivation and retract.when a day; deadlines.replaces marks the old deadline moved; deadline_done.how = done | cancelled.
+   Contract ml2.x4 (S6): «feeds a result» is id-based (results[].calc_id; the value comparison survives only for the old shape, marked for
+   removal); a Result carries calc_id; a DeadlineDone carries outcome (her words on how the exam / deadline went) onto the closed row.
    Contract ml2.x3 (S4): ruling R1 — her number that is the correct rounding at her last written digit is booked exact:false, rounded:true,
    with no question (her sign of approximation is kept as evidence, approx_span); a wrong line keeps her numbers (ok:false) and goes to the
    ask queue ONLY when it feeds a result or a verdict of the same message (EV.feeds). Ruling R2 — a plan or deadline close is ONE record:
@@ -121,14 +123,20 @@
   }
   /* feeds(out, calcId): does a (wrong) calc line of this message feed a result or a verdict of the same message? (ruling R1)
      — a verdict: the message settles a forecast or a guess (fcast_verdict / guess_res), which is irreversible and may rest on her arithmetic;
-     — a result: a results[] item states, as her result, the value of this calc or of a calc computed from it in this message (reachability
-       over this output's inputs; the two values are both her own numbers, read from her spans). */
+     — a result: a results[] item names, by results[].calc_id (contract ml2.x4, STATE ruling (2) of 2026-12-23), this calc or a calc computed
+       from it in this message (reachability over this output's inputs). The page never compares numbers to decide it.
+     FALLBACK, MARKED FOR REMOVAL (REMOVAL_CANDIDATES «EV49.feeds number fallback»): an item of the OLD shape (ml2.x3 and before: no calc_id
+     key at all) is still matched by value, as at S4, so an old recorded output keeps its verdict. A ml2.x4 item with calc_id "" feeds nothing. */
+  EV.FEEDS_NUMBER_FALLBACK = true;
   EV.feeds = function (out, calcId) {
     out = out || {}; if ((out.fcast_verdict || []).length || (out.guess_res || []).length) return true;
     var C = out.calc || [], down = {}, grew = true; down[str(calcId)] = true;
     while (grew) { grew = false; C.forEach(function (c) { if (!own(down, c.id) && (c.inputs || []).some(function (i) { return own(down, i); })) { down[c.id] = true; grew = true; } }); }
+    var R = out.results || [];
+    if (R.some(function (r) { return own(r, "calc_id") && own(down, str(r.calc_id)) && str(r.calc_id) !== ""; })) return true;
+    if (!EV.FEEDS_NUMBER_FALLBACK) return false;
     var V = V5(), vs = C.filter(function (c) { return own(down, c.id) && c.result !== "" && c.result != null; }).map(function (c) { return num(c.result); });
-    return (out.results || []).some(function (r) { return r.value !== "" && r.value != null && vs.some(function (x) { return V.numEq(x, num(r.value)); }); });
+    return R.some(function (r) { return !own(r, "calc_id") && r.value !== "" && r.value != null && vs.some(function (x) { return V.numEq(x, num(r.value)); }); });
   };
 
   /* fromExtract(out, ctx, meta) ⇒ {events, dropped:[{field, i, reason}], asks:[…], skipped:[…]}.
@@ -205,7 +213,7 @@
     });
     each("results", out.results, function (r, i) {
       if (r.value !== "" && !V.hasReading(r.span, r.value)) return "result value is not a reading of its span";
-      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span) } }, r.problem_ref); return "";
+      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span), calc_id: r.calc_id ? lid(r.calc_id) : "" } }, r.problem_ref); return "";
     });
     each("steps", out.steps, function (s) { push("Step", { span: s.span, payload: { step_id: s.step_id, done: s.done, text: "" } }); return ""; });
     each("check", out.check, function (c) { push("Check", { span: c.span, payload: {} }, c.problem_ref); return ""; });
@@ -227,7 +235,7 @@
     });
     each("deadline_done", out.deadline_done, function (d) {
       var w = closeWhen(d.when); if (w) return w;
-      push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done", when: whenOf(d.when) } }); closed.push(str(d.span)); return "";
+      push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done", when: whenOf(d.when), outcome: str(d.outcome && d.outcome.span) } }); closed.push(str(d.span)); return "";
     });
     each("past", out.past, function (p) {
       if (p.span && closed.some(function (c) { return c && (V.spanIn(p.span, c) || V.spanIn(c, p.span)); })) return "R2: the close of an open plan / deadline in this message is the record; a past item for the same words would be a second row";
@@ -473,7 +481,7 @@
           put("deadlines", p.rid, x); break;
         case "DeadlineDone":
           x = rec("deadlines", p.deadline_id); if (!x || x.done) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open deadline " + p.deadline_id, target: p.deadline_id }); return; }
-          x.done = true; x.doneAt = e.at; x.how = p.how === "cancelled" ? "cancelled" : "done"; if (p.when && p.when.iso) { x.doneDay = str(p.when.iso); if (p.when.by && p.when.by !== "none") x.doneBy = p.when.by; } break;
+          x.done = true; x.doneAt = e.at; x.how = p.how === "cancelled" ? "cancelled" : "done"; if (p.outcome) x.outcome = str(p.outcome); if (p.when && p.when.iso) { x.doneDay = str(p.when.iso); if (p.when.by && p.when.by !== "none") x.doneBy = p.when.by; } break;
         case "Past": st.past.push({ id: e.id, k: "pastact", at: e.at, day: str((p.when || {}).iso), quote: e.span, src: { mid: e.src_msg }, by: "her" }); break;
         case "Forecast":
           put("fcasts", p.rid, { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] }); break;
@@ -495,6 +503,7 @@
           break;
         case "Result":
           x = { id: p.rid, kind: str(p.kind), value: str(p.value), text: str(p.text), step: str(p.step), problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] };
+          if (p.calc_id) x.calc_id = str(p.calc_id);
           if (e.derive) x.inputs = e.derive.inputs.slice(); put("results", p.rid, x); if (e.derive) node(p.rid, e.derive.inputs, i); break;
         case "Correction": correction(e, i); return;
         case "GoalUpdate": st.coach.goal = str(p.text); break;

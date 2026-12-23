@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "ml2.extract.v3",
+ "$id": "ml2.extract.v4",
  "title": "ML2 extractor output — the meaning of ONE message of hers, stated by the model, verified by the page",
  "description": "Every field is required. Empty means: the model looked and found none ([] / \"\" / null as declared). A missing or malformed object ⇒ one retry ⇒ otherwise nothing is booked and nothing is guessed for this turn (the page shows her message as-is).",
  "type": "object",
@@ -56,8 +56,8 @@
  "properties": {
   "v": {
    "type": "string",
-   "const": "ml2.x3",
-   "description": "Contract version (ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
+   "const": "ml2.x4",
+   "description": "Contract version (ml2.x4 since S6, ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
   },
   "msg_id": {
    "type": "string",
@@ -360,7 +360,8 @@
      "kind",
      "value",
      "problem_ref",
-     "step"
+     "step",
+     "calc_id"
     ],
     "properties": {
      "span": {
@@ -384,11 +385,17 @@
       "type": "string",
       "description": "step id of the live problem, or \"\"",
       "maxLength": 40
+     },
+     "calc_id": {
+      "type": "string",
+      "description": "Id of the calc whose result IS this result: a local c-id of this message's calc[] (c1, c2, …) or an open calc (context.calcs). \"\" = this result is not the value of one of her calc lines (a result she only states, or one without a number). The page decides «this result rests on that line» from this id, never by comparing numbers.",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$",
+      "maxLength": 40
      }
     }
    },
    "description": "A result SHE states as hers (not a claim to test — that is guess[]; not someone else's — others[]).",
-   "x-verify": "span ⊂ message; value ⇒ numeral grammar; result replaces the page's resultNow/SOLVED_RE/weakOk readings",
+   "x-verify": "span ⊂ message; value ⇒ numeral grammar; calc_id ∈ this output's calc ids or context.calcs; result replaces the page's resultNow/SOLVED_RE/weakOk readings",
    "x-family": "STAGE"
   },
   "steps": {
@@ -617,7 +624,8 @@
      "deadline_id",
      "span",
      "how",
-     "when"
+     "when",
+     "outcome"
     ],
     "properties": {
      "deadline_id": {
@@ -636,11 +644,25 @@
      },
      "when": {
       "$ref": "#/$defs/when"
+     },
+     "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "span"
+      ],
+      "properties": {
+       "span": {
+        "$ref": "#/$defs/span",
+        "description": "Her exact words saying how the closed exam / deadline went for her («از شش مسئله چهار تاش رو کامل نوشتم», «قبول شدم»); \"\" = she says nothing about how it went"
+       }
+      },
+      "description": "The outcome of the closed exam or deadline, in her words; booked on the close (no past[], result or other record of its own)."
      }
     }
    },
-   "description": "An open deadline is over by her words: done, or cancelled. Two open deadlines that fit and no naming ⇒ uncertain[] field deadline_done (closing is irreversible). when = the day it happened, if she gives one (else empty); no past[] item for the same act (the closed row is the record).",
-   "x-verify": "id open; span ⊂ message; when as $defs/when (the page calendar); iso ≤ today",
+   "description": "An open deadline is over by her words: done, or cancelled. Two open deadlines that fit and no naming ⇒ uncertain[] field deadline_done (closing is irreversible). when = the day it happened, if she gives one (else empty); no past[] item for the same act (the closed row is the record). outcome = how it went, in her words, booked on the same close.",
+   "x-verify": "id open; span ⊂ message; when as $defs/when (the page calendar); iso ≤ today; outcome.span ⊂ message",
    "x-family": "DATE"
   },
   "past": {

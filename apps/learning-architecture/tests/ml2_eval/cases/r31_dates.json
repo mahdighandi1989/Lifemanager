@@ -250,12 +250,13 @@
       "kind": "special_case",
       "value": "66",
       "step": "",
-      "problem_ref": "p_hand"
+      "problem_ref": "p_hand",
+      "calc_id": "c1"
      }
     ],
     "problem_ref": "p_job"
    },
-   "note": "One message, two problems: the decision line belongs to p_job, the handshake arithmetic to p_hand — problem_ref per event, no token overlap. «۱۱» is n−1, written as $1−1 over the one datum."
+   "note": "One message, two problems: the decision line belongs to p_job, the handshake arithmetic to p_hand — problem_ref per event, no token overlap. «۱۱» is n−1, written as $1−1 over the one datum. | S6 (contract ml2.x4, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»): results[].calc_id names the calc whose result she states as this result (c1)."
   },
   {
    "id": "r31_dates-ask05",

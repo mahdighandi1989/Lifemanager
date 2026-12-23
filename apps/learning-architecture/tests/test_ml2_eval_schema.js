@@ -1,4 +1,5 @@
 // ml2 (round-34 cycle, design only — the page is not touched): the per-field eval set of the ML2 extractor.
+// Contract ml2.x4 since S6 (results[].calc_id: «feeds a result» by id; deadline_done.outcome {span} on the close).
 // Contract ml2.x3 since S4 (R1: her number is accepted when it is the correct rounding at her last written digit, approx_span is evidence only;
 // R2: a plan / deadline close carries its day and books no past beside it). ml2.x2 since S0 (p as a written fraction; retract.fix_expr; the v const read from the schema).
 // Since S1 the checks themselves (norm, span containment, readings, rounding step, calc, ids) are the page's src/app/a50_verify.js, imported here.

@@ -255,7 +255,8 @@
       "span": "پس قطرش ۵ سانته",
       "kind": "final",
       "value": "5",
-      "step": ""
+      "step": "",
+      "calc_id": "c1"
      }
     ],
     "calc": [
@@ -269,7 +270,8 @@
      }
     ],
     "problem_ref": "p1"
-   }
+   },
+   "note": "S6 (contract ml2.x4, STATE ruling (2) of 2026-12-23 «ml2-s4 DONE»): results[].calc_id names the calc whose result she states as this result (c1)."
   },
   {
    "id": "stage_prereq-res_197",
