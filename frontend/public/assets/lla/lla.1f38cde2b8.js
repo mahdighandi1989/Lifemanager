@@ -40696,7 +40696,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* شاهدِ پاسخ (ans/said): پاسخ‌دادن می‌ماند، محتوایش اصلاح می‌شود */
     if (/^(?:ans|said|fact)$/.test(R.what)) { var nA = 0; (C.ansLog || []).forEach(function (e) { if (!fromMsg(e, R) || !aff("ans", null, [])) return; corrPush(e, R.frag, R.fix, ctx); nA++; }); var nO = 0, PN = { u: "مجهول", d: "داده", c: "شرط" }, pn = []; (C.ownLog || []).forEach(function (e) { if (!fromMsg(e, R) || !aff("said:" + (e.p || []).join(""), null, [])) return; corrPush(e, R.frag, R.fix, ctx); nO++; (e.p || []).forEach(function (k) { if (PN[k] && pn.indexOf(PN[k]) < 0) pn.push(PN[k]); }); });
       var dO = D21 && D21.o && D21.n ? D21.o : R.frag, dN = D21 && D21.o && D21.n ? D21.n : R.fix;
-      if (!Q31.DS34_NOOP && noop34(dO, dN) && !noop34(R.frag, R.fix)) { dO = R.frag; dN = R.fix; }   // دورِ ۳۴ (disp34، D30-9): تکهٔ کمینهٔ بی‌تغییر ⇒ همان جفتِ گزارش‌شده
+      if (!Q31.DS34_NOOP && noop34(dO, dN) && !noop34(R.old || R.frag, R.fix)) { dO = R.old && !noop34(R.old, R.fix) ? R.old : R.frag; dN = R.fix; }   // دورِ ۳۴ (disp34، D30-9): تکهٔ کمینهٔ بی‌تغییر ⇒ همان جفتِ گزارش‌شده
       if (nO) put((pn.join("/") || "آنچه از مسئله گفتی") + " به حرفِ خودت", dO, dN);
       if (nA) put("پاسخ به " + fa(nA) + " پرسش", dO, dN); }
     /* درسِ بازنگری (b.use، lessons[]، کارتِ «بازسازی») و حکمِ وارسی — حکم فقط وقتی داده‌ای که به کارش برد عوض شد */
@@ -41449,8 +41449,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* ضمیر: فقط وقتی شاهدِ خودش روشن است (دست‌کم دو پیامِ خودش با همان ضمیر و هیچ پیامی با ضمیرِ دیگر) و پاسخ فقط ضمیرِ دیگر را دارد */
     /* دورِ ۳۴ (disp34، §10.2؛ بازبینیِ ۲۰۲۶-۱۲-۲۳ §4.A.2؛ A31-3 s01 p65 «دو ضمیر … همه را «تو» بنویس» روی پاسخِ تمام‌«تو» («صفحه نسنجید» = سوم‌شخص)، C31-15 pwC1 p17 «مسیرِ شما» = باغِ
        خانوادگی): نگهبانِ ضمیرِ پاسخ ضمیرِ او را از شمارشِ واژه‌هایش حدس می‌زد و ضمیرِ پاسخ را با الگوی واژه می‌خواند — هر دو تصمیمِ معنا در صفحه. ضمیر را مدل گزارش می‌دهد
-       (coach_state.register ⇒ s.coach.reg، که سطرهای صفحه با آن نوشته می‌شوند) و پاسخِ خودش را با همان می‌نویسد؛ صفحه پاسخ را برای ضمیر بازنویسی نمی‌خواهد. راهِ پیشین: Q31.DS34_REG */
-    if (Q31.DS34_REG) try { var regN = { shoma: 0, to: 0 }; (s.msgs || []).forEach(function (m) { if (isUser(m) && !EDIT20.test(String(m.text || "").trim())) { var g = fbSigns(m.text); if (g) regN[g]++; } });
+       (coach_state.register ⇒ s.coach.reg، که سطرهای صفحه با آن نوشته می‌شوند) و پاسخِ خودش را با همان می‌نویسد؛ صفحه از شمارشِ واژه‌های او ضمیر نمی‌سازد و پاسخ را برای ضمیر
+       بازنویسی نمی‌خواهد — جز قاعدهٔ سن (سالمند «شما» می‌گیرد، دورِ ۲۴ R5) که از واژه‌های او نیست و می‌ماند. راهِ پیشین: Q31.DS34_REG */
+    try { var regN = { shoma: 0, to: 0 }; if (Q31.DS34_REG) (s.msgs || []).forEach(function (m) { if (isUser(m) && !EDIT20.test(String(m.text || "").trim())) { var g = fbSigns(m.text); if (g) regN[g]++; } });
       var reg = regN.to >= 2 && !regN.shoma ? "to" : regN.shoma >= 2 && !regN.to ? "shoma" : "";
       var hers26p = (s.msgs || []).filter(isUser).slice(-4).map(function (m) { return String(m.text || ""); }).join(" \n ");
       if (reg === "to" && elder24() && regOf(s, "", []) === "shoma") reg = "";   // دورِ ۲۴ (R5، B24·D11): به سالمند هرگز «تو» تحمیل نمی‌شود
