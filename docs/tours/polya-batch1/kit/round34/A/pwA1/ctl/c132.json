@@ -1,0 +1,1 @@
+{"eval":"(()=>{[...document.querySelectorAll(\"#main button\")].find(x=>/همه با هم/.test(x.textContent)).click();return new Promise(r=>setTimeout(()=>{const id=APP.ASSIST.cur().id;APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;r(TT()+\" || \"+(t.match(/.{0,80}(جابه‌جا شد|رفت به|برگردان|پایه‌اش).{0,120}/g)||[]).slice(0,6).join(\" ## \"))},800))})()"}

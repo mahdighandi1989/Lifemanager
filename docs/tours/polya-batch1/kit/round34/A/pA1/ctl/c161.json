@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify({sys:APP.ASSIST.cur().msgs.filter(m=>m.role===\"sys\").slice(-2).map(m=>m.text.slice(0,200)),st:APP.liveAll().map(r=>{const c=APP.liveClosure(r.p.id);return r.p.title+\"|\"+(c&&c.state)+\"|\"+(c&&c.verdict)})})"}

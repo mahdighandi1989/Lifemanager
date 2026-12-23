@@ -1,0 +1,1 @@
+{"eval":"(()=>{const b=[...document.querySelectorAll(\"#main button\")].find(x=>/همه با هم/.test(x.textContent));let p=b.parentElement;for(let i=0;i<2;i++)p=p.parentElement;return p.innerText.replace(/\\n+/g,\" \").slice(-700)})()"}

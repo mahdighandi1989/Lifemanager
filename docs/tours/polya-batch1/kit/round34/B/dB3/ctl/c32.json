@@ -1,0 +1,1 @@
+{"eval": "(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const S=APP.ASSIST.cur().id;APP.go('dossier',S+'|c:0');await w(1500);APP.ASSIST.toggle(true);await w(500);return 'ok '+APP.state.view})()"}

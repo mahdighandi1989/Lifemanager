@@ -1,0 +1,1 @@
+{"eval": "APP.ASSIST.cur().msgs.filter(m=>m.role===\"sys\").slice(-1).map(m=>m.text.slice(0,400)).join(\"\")"}

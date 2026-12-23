@@ -1,0 +1,1 @@
+{"eval":"(()=>{const bs=[...document.querySelectorAll(\"#main button\")].filter(x=>/↩|برگردان|undo/.test(x.textContent));return bs.length+\" :: \"+bs.slice(0,6).map(x=>x.className+\"|\"+x.textContent.trim().slice(0,60)).join(\" ## \")})()"}

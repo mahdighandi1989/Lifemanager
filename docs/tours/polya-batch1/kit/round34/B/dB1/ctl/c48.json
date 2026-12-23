@@ -1,0 +1,1 @@
+{"eval": "(()=>{const R=JSON.parse(localStorage.getItem('mla.records.v1')||'{}');return JSON.stringify(Object.values(R).filter(r=>r&&r.type==='fcast').map(p=>{const o={};for(const k in p){if(!/^(id|type|src|prob|dim|created|updated|by)$/.test(k))o[k]=p[k]}return o}))})()"}

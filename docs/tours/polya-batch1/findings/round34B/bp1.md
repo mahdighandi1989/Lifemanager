@@ -26,7 +26,7 @@ c1–c26 «from r33 kit». فراخوانِ مدل ۱۲؛ تازه ۱۲/۱۲. پ
 | id | شدت | p | حکم | ریشه | تابعِ صفحه |
 |---|---|---|---|---|---|
 | B29·D15 | S3 | post | STILL — نوارِ مسئلهٔ دیگر روی پروندهٔ n²−1 | display | dossier 🧭 bar = session newest problem |
-| B27·D7 | S3 | post | STILL (شکلِ B32·D13: برچسبِ «↪ مالِ x²−9» زیرِ سطرهای خودش) | page-decided | 📜 cross-problem attribution |
+| ~~B27·D7~~ ⇒ B32·D13 (display؛ اصلاحیه) | S3 | post | STILL (شکلِ B32·D13: برچسبِ «↪ مالِ x²−9» زیرِ سطرهای خودش) | page-decided | 📜 cross-problem attribution |
 | B32·D7 | S3 | p12 | STILL | page-decided | arith reader (clause after «و» unchecked) |
 | B24·D15 | S3 | p11 | STILL (به او نرسید) | page-decided | stage proposal ignores her own check |
 | B25·D24 | S3 | post | STILL | page-decided | 📜 «داده» = proposition |
@@ -46,4 +46,7 @@ p3 prereq ✓؛ p5 prereq.learned (قالبِ نادرستِ مدل، model-miss
 ## C204 (c)
 S3-only (B29·D15، B27·D7، B32·D7، B24·D15، B25·D24).
 
-RESULT: FAIL (S3 ×5: B29·D15, B27·D7, B32·D7, B24·D15, B25·D24)
+## اصلاحیهٔ پایانِ دور — دکمه‌های «↪»
+سطرهای «↪ این سطر/گامِ n مالِ مسئلهٔ «…» است» در 📜 دکمه‌های جابه‌جایی‌اند (a40_dossier.js، dossierMove27/lp-dmv؛ همان نتیجهٔ round31D D31-23)، نه ادعای صفحه. یک‌دست در همهٔ سناریوهای این گروه: دیگر «نسبت دادنِ نادرست» (B27·D7/B31·D41) شمرده نمی‌شوند؛ ولی چون برچسبِ دکمه جملهٔ خبری است و زیرِ سطرهای خودِ مسئله تکرار می‌شود (17 بار)، همان B32·D13 (S3، display) می‌ماند.
+
+RESULT: FAIL (S3 ×5: B29·D15, B32·D13, B32·D7, B24·D15, B25·D24)
