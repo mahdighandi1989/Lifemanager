@@ -388,34 +388,6 @@
    }
   },
   {
-   "id": "goal_taste-go13",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "goal_update"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن."
-    },
-    "open": {
-     "goal": {
-      "text": "تمام‌کردنِ پایان‌نامه تا آخرِ دی"
-     }
-    }
-   },
-   "expect": {
-    "goal_update": {
-     "text": "مهلتِ هدفم آخرِ بهمن",
-     "span": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن"
-    }
-   }
-  },
-  {
    "id": "goal_taste-go14",
    "src": "ml2bank blind (authored code-blind from the schema contract)",
    "focus": [
@@ -1604,41 +1576,6 @@
     "lesson": {
      "span": "درسش این بود که اول شکل بکشم"
     }
-   }
-  },
-  {
-   "id": "goal_taste-bq_n08",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "best_q"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "سؤالِ اصلیِ کتاب اینه: «چند راه برای رسیدن از A به B هست؟»"
-    },
-    "open": {
-     "problems": [
-      {
-       "id": "p33",
-       "title": "تعدادِ مسیرهای شبکهٔ ۲×۲",
-       "focused": true
-      }
-     ]
-    }
-   },
-   "expect": {
-    "problem_ref": "p33",
-    "others": [
-     {
-      "span": "«چند راه برای رسیدن از A به B هست؟»",
-      "kind": "problem_text"
-     }
-    ]
    }
   },
   {

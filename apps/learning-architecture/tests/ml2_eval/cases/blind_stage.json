@@ -792,32 +792,6 @@
    "note": "sarcasm: «استادِ بزرگ» is self-mockery, not a teacher role"
   },
   {
-   "id": "stage-role_n07",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "role"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "توی کتاب نوشته «فرض کنید شما معلم هستید و باید به دانش‌آموزی توضیح دهید چرا قطرهای لوزی عمودند»؛ این قسمتی از صورتِ مسئله‌ست."
-    }
-   },
-   "expect": {
-    "others": [
-     {
-      "span": "«فرض کنید شما معلم هستید و باید به دانش‌آموزی توضیح دهید چرا قطرهای لوزی عمودند»",
-      "kind": "problem_text"
-     }
-    ]
-   },
-   "note": "«شما» belongs to the book wording, not to her register; problem_ref none (no open problem)"
-  },
-  {
    "id": "stage-role_n08",
    "src": "ml2bank blind (authored code-blind from the schema contract)",
    "focus": [
@@ -845,42 +819,6 @@
    "expect": {
     "problem_ref": "p1"
    }
-  },
-  {
-   "id": "stage-role_n09",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "role"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "استادِ راهنمام همیشه نقشِ داور رو بازی می‌کنه و منِ دانشجو باید دفاع کنم؛ فردا هم همینه."
-    },
-    "open": {
-     "problems": [
-      {
-       "id": "p2",
-       "title": "فصل ۳ پایان‌نامه: اثباتِ همگراییِ الگوریتمِ گرادیان",
-       "focused": true
-      }
-     ]
-    }
-   },
-   "expect": {
-    "problem_ref": "p2",
-    "others": [
-     {
-      "span": "استادِ راهنمام همیشه نقشِ داور رو بازی می‌کنه",
-      "kind": "other_person"
-     }
-    ]
-   },
-   "note": "a real defence routine run by her supervisor, not a game she sets up; «فردا هم همینه» is not a dated item of hers with a what"
   },
   {
    "id": "stage-steps01",
@@ -931,16 +869,6 @@
       "step_id": "s1",
       "done": "yes",
       "span": "پایهٔ استقرا رو دیشب نوشتم"
-     }
-    ],
-    "past": [
-     {
-      "span": "پایهٔ استقرا رو دیشب نوشتم",
-      "when": {
-       "span": "دیشب",
-       "hour": "",
-       "iso": "2026-12-22"
-      }
      }
     ]
    }
@@ -994,16 +922,6 @@
       "step_id": "s3",
       "done": "part",
       "span": "گامِ استقرا رو نصفه نوشتم"
-     }
-    ],
-    "past": [
-     {
-      "span": "گامِ استقرا رو نصفه نوشتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1115,16 +1033,6 @@
       "done": "yes",
       "span": "تابعِ لیاپانوف را تعریف کردم و نشان دادم مثبت معین است"
      }
-    ],
-    "past": [
-     {
-      "span": "تابعِ لیاپانوف را تعریف کردم و نشان دادم مثبت معین است",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -1177,16 +1085,6 @@
       "step_id": "t2",
       "done": "part",
       "span": "اثباتِ نزولی بودن رو فقط برای حالتِ گامِ ثابت درآوردم، حالتِ گامِ متغیر مونده"
-     }
-    ],
-    "past": [
-     {
-      "span": "اثباتِ نزولی بودن رو فقط برای حالتِ گامِ ثابت درآوردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1300,16 +1198,6 @@
       "step_id": "k2",
       "done": "yes",
       "span": "هزینهٔ اجاره و رفت‌وآمد توی شیراز رو درآوردم و توی یه جدول نوشتم"
-     }
-    ],
-    "past": [
-     {
-      "span": "هزینهٔ اجاره و رفت‌وآمد توی شیراز رو درآوردم و توی یه جدول نوشتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1480,16 +1368,6 @@
       "done": "yes",
       "span": "شکل رو با پرگار و خط‌کش دقیق کشیدم"
      }
-    ],
-    "past": [
-     {
-      "span": "شکل رو با پرگار و خط‌کش دقیق کشیدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -1542,16 +1420,6 @@
       "step_id": "a2",
       "done": "part",
       "span": "از زاویه‌های برابر دوتاشو پیدا کردم، سومی نه"
-     }
-    ],
-    "past": [
-     {
-      "span": "از زاویه‌های برابر دوتاشو پیدا کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1654,16 +1522,6 @@
       "done": "yes",
       "span": "درآمدهای دی‌ماه رو امروز صبح جمع زدم"
      }
-    ],
-    "past": [
-     {
-      "span": "درآمدهای دی‌ماه رو امروز صبح جمع زدم",
-      "when": {
-       "span": "امروز صبح",
-       "hour": "",
-       "iso": "2026-12-23"
-      }
-     }
     ]
    }
   },
@@ -1712,83 +1570,9 @@
       "done": "part",
       "span": "هزینه‌ها رو تا نیمه دسته‌بندی کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "هزینه‌ها رو تا نیمه دسته‌بندی کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
    "note": "«۱۲ قلم از ۳۰ قلم مونده» is progress, not a given value of the budget problem: no datum"
-  },
-  {
-   "id": "stage-steps15",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "steps"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "پایه و فرضِ استقرا هر دو آماده‌ن، گامِ استقرا مونده."
-    },
-    "open": {
-     "problems": [
-      {
-       "id": "p1",
-       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
-       "focused": true
-      }
-     ],
-     "steps": [
-      {
-       "id": "s1",
-       "problem_id": "p1",
-       "text": "پایهٔ استقرا"
-      },
-      {
-       "id": "s2",
-       "problem_id": "p1",
-       "text": "فرضِ استقرا"
-      },
-      {
-       "id": "s3",
-       "problem_id": "p1",
-       "text": "گامِ استقرا"
-      }
-     ]
-    }
-   },
-   "expect": {
-    "problem_ref": "p1",
-    "steps": [
-     {
-      "step_id": "s1",
-      "done": "yes",
-      "span": "پایه و فرضِ استقرا هر دو آماده‌ن"
-     },
-     {
-      "step_id": "s2",
-      "done": "yes",
-      "span": "پایه و فرضِ استقرا هر دو آماده‌ن"
-     },
-     {
-      "step_id": "s3",
-      "done": "no",
-      "span": "گامِ استقرا مونده"
-     }
-    ]
-   },
-   "note": "a state report («آماده‌ن»), not an act: no past[]"
   },
   {
    "id": "stage-steps16",
@@ -1839,16 +1623,6 @@
       "step_id": "s3",
       "done": "yes",
       "span": "گامِ استقرا رو کامل کردم"
-     }
-    ],
-    "past": [
-     {
-      "span": "گامِ استقرا رو کامل کردم و تمیز نوشتمش",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    },
@@ -2225,59 +1999,6 @@
    "note": "present progressive: the step report is past tense only, so no done/part/no yet"
   },
   {
-   "id": "stage-steps_n08",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "steps"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "پارسال یه مسئلهٔ مشابه داشتم و گامِ استقراش رو یه‌روزه نوشتم."
-    },
-    "open": {
-     "problems": [
-      {
-       "id": "p1",
-       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
-       "focused": true
-      }
-     ],
-     "steps": [
-      {
-       "id": "s1",
-       "problem_id": "p1",
-       "text": "پایهٔ استقرا"
-      },
-      {
-       "id": "s2",
-       "problem_id": "p1",
-       "text": "فرضِ استقرا"
-      },
-      {
-       "id": "s3",
-       "problem_id": "p1",
-       "text": "گامِ استقرا"
-      }
-     ]
-    }
-   },
-   "expect": {
-    "problem_ref": "p1",
-    "others": [
-     {
-      "span": "پارسال یه مسئلهٔ مشابه داشتم و گامِ استقراش رو یه‌روزه نوشتم",
-      "kind": "narration"
-     }
-    ]
-   },
-   "note": "a different, older problem: a past story, not a report on the open step s3"
-  },
-  {
    "id": "stage-steps_n09",
    "src": "ml2bank blind (authored code-blind from the schema contract)",
    "focus": [
@@ -2365,16 +2086,6 @@
       "span": "جواب رو گذاشتم توی هر دو معادله، هر دوتاش برقرار بود",
       "problem_ref": "p16"
      }
-    ],
-    "past": [
-     {
-      "span": "جواب رو گذاشتم توی هر دو معادله",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2410,16 +2121,6 @@
       "span": "با یه روشِ دیگه هم حلش کردم، با ماتریس، همون جواب درومد",
       "problem_ref": "p16"
      }
-    ],
-    "past": [
-     {
-      "span": "با یه روشِ دیگه هم حلش کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2454,16 +2155,6 @@
      {
       "span": "جمعِ بودجه رو با صورت‌حسابِ بانک مقایسه کردم، می‌خونه",
       "problem_ref": "p5"
-     }
-    ],
-    "past": [
-     {
-      "span": "جمعِ بودجه رو با صورت‌حسابِ بانک مقایسه کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -2506,16 +2197,6 @@
       "span": "فرمولم رو برای n=1، 2 و 3 امتحان کردم، با شمردنِ دستی جور درمیاد",
       "problem_ref": "p17"
      }
-    ],
-    "past": [
-     {
-      "span": "فرمولم رو برای n=1، 2 و 3 امتحان کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
    "note": "the formula was stated as her result in m1 (not as a guess), so this is a check, not guess_res"
@@ -2552,16 +2233,6 @@
       "span": "واحدِ جوابم رو چک کردم: متر بر ثانیه درمیاد، پس دست‌کم از نظرِ بُعد درسته",
       "problem_ref": "p18"
      }
-    ],
-    "past": [
-     {
-      "span": "واحدِ جوابم رو چک کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2597,16 +2268,6 @@
       "span": "نتیجهٔ قضیه رو روی همون مثالِ نقضِ معروفِ مقالهٔ قبلی امتحان کردم و اون‌جا هم کران برقرار بود",
       "problem_ref": "p19"
      }
-    ],
-    "past": [
-     {
-      "span": "نتیجهٔ قضیه رو روی همون مثالِ نقضِ معروفِ مقالهٔ قبلی امتحان کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2641,16 +2302,6 @@
      {
       "span": "یه شبیه‌سازیِ ۱۰٬۰۰۰ باره توی پایتون زدم و با جوابم می‌خونه",
       "problem_ref": "p20"
-     }
-    ],
-    "past": [
-     {
-      "span": "یه شبیه‌سازیِ ۱۰٬۰۰۰ باره توی پایتون زدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -2732,16 +2383,6 @@
       "span": "پاسخ را با مشتق‌گیری وارسی کردم؛ مشتقِ آن دقیقاً x·e^x شد",
       "problem_ref": "p21"
      }
-    ],
-    "past": [
-     {
-      "span": "پاسخ را با مشتق‌گیری وارسی کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2783,16 +2424,6 @@
       "span": "با مختصات هم رفتم جلو و دیدم واقعاً هر چهار نقطه روی یه دایره‌ان",
       "problem_ref": "p4"
      }
-    ],
-    "past": [
-     {
-      "span": "با مختصات هم رفتم جلو",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2827,16 +2458,6 @@
      {
       "span": "فقط شرطِ اول رو با جایگذاری چک کردم",
       "problem_ref": "p16"
-     }
-    ],
-    "past": [
-     {
-      "span": "فقط شرطِ اول رو با جایگذاری چک کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -2873,16 +2494,6 @@
       "span": "جمع‌ها رو توی اکسل دوباره زدم، عدد همونه",
       "problem_ref": "p5"
      }
-    ],
-    "past": [
-     {
-      "span": "جمع‌ها رو توی اکسل دوباره زدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -2917,16 +2528,6 @@
      {
       "span": "جواب رو جایگذاری کردم و معادلهٔ دوم برقرار نشد",
       "problem_ref": "p16"
-     }
-    ],
-    "past": [
-     {
-      "span": "جواب رو جایگذاری کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    },
@@ -2963,16 +2564,6 @@
      {
       "span": "حالتِ حدی رو هم نگاه کردم: وقتی زاویه صفر میشه، فرمولم صفر میده که منطقیه",
       "problem_ref": "p22"
-     }
-    ],
-    "past": [
-     {
-      "span": "حالتِ حدی رو هم نگاه کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -3053,16 +2644,6 @@
      {
       "span": "با یه مثالِ عددی امتحانش کردم: a=2 و b=3. جور درومد",
       "problem_ref": "p25"
-     }
-    ],
-    "past": [
-     {
-      "span": "با یه مثالِ عددی امتحانش کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    },
@@ -4292,6 +3873,71 @@
      }
     ]
    }
+  },
+  {
+   "id": "stage-role_n10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "role"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معلم‌ها همیشه می‌گن «اول شکل بکش»."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "others": [
+     {
+      "span": "معلم‌ها همیشه می‌گن «اول شکل بکش»",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stage-role_n11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "role"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کلاسِ تدریسِ خصوصیم کنسل شد، امروز وقت دارم روی مسئلهٔ خودم کار کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   },
+   "note": "her tutoring job is mentioned, but this message is about her own problem"
   }
  ]
 }

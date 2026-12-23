@@ -31,10 +31,10 @@
     }
    },
    "readings": [
-    "steps s1 yes + past[] (dated act)",
-    "steps only"
+    "steps s1 yes only (ruling)",
+    "steps + past (the bank before the ruling)"
    ],
-   "gap": "The contract does not say whether a report typed by a more specific field (step done, check, plan or deadline closed, guess tested, sheet done another way) also books past[]. The bank labels BOTH, by the literal text of past («Something she says she ALREADY did … Never closes a future plan by itself», which presupposes co-occurrence with plan_done); slips and mental states («فهمیدم», «یاد گرفتم») are not acts. A builder must confirm or the bank’s 79 past[] items flip."
+   "gap": "RESOLVED by the coordinator ruling of 2026-12-23 (design §10 «Code-blind bank»): past[] holds only acts in her life or work timeline; in-solution step, check and guess-test reports book no past. Kept as the record of the gap; schema.json past text is tightened at S0."
   },
   {
    "id": "amb-past-vs-narration",
@@ -811,6 +811,664 @@
     "nothing"
    ],
    "gap": "uncertain[] is described for IRREVERSIBLE effects, yet its field enum lists reversible fields (register, past, plans, fcast_update, data). The bank uses uncertain for them whenever two readings are open (cases un07–un11); the description should be widened or the enum narrowed."
+  },
+  {
+   "id": "moved-fc_guess-fu14",
+   "field": "fcast_update",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با این مثالِ نقض‌مانند، اعتمادم به این‌که لم برای همهٔ n برقراره اومد پایین، حدودِ ۳۵ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
+       "p": 70
+      }
+     ],
+     "problems": [
+      {
+       "id": "p29",
+       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "problem_ref": "p29",
+    "fcast_update": [
+     {
+      "fc_id": "fc_4",
+      "p": 35,
+      "p_span": "۳۵ درصد"
+     }
+    ]
+   },
+   "gap": "confidence on a related but different proposition («لم برای همهٔ n برقراره» vs open fc_4 «لم ۲ با استقرا درمی‌آید») — bank side: fcast_update fc_4 35",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-fc_guess-fu_n01",
+   "field": "fcast_update",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "past": [
+     {
+      "span": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "gap": "conflicts with the narration pair: a past act of hers given as a share («۸۰ درصدِ سؤال‌ها … درست زدم») — bank side: past[] booked, no fcast_update; whether an exam act inside the forecast topic is past or narration is the same open line",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-fc_guess-fu_n08",
+   "field": "fcast_update",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده؛ این صورتِ مسئله‌ست."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "others": [
+     {
+      "span": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "gap": "problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-goal_taste-go13",
+   "field": "goal_update",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن."
+    },
+    "open": {
+     "goal": {
+      "text": "تمام‌کردنِ پایان‌نامه تا آخرِ دی"
+     }
+    }
+   },
+   "bank_side": {
+    "goal_update": {
+     "text": "مهلتِ هدفم آخرِ بهمن",
+     "span": "مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن"
+    }
+   },
+   "gap": "parameter-only goal change: text «مهلتِ هدفم آخرِ بهمن» is not the whole new goal — bank side: goal_update with that text",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-goal_taste-bq_n08",
+   "field": "best_q",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ اصلیِ کتاب اینه: «چند راه برای رسیدن از A به B هست؟»"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p33",
+       "title": "تعدادِ مسیرهای شبکهٔ ۲×۲",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "problem_ref": "p33",
+    "others": [
+     {
+      "span": "«چند راه برای رسیدن از A به B هست؟»",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "gap": "problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-loop-rh_n05",
+   "field": "rhythm",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه شیر هر ساعت ۳ لیتر آب می‌ریزه؛ این صورتِ مسئله‌ست."
+    }
+   },
+   "bank_side": {
+    "others": [
+     {
+      "span": "یه شیر هر ساعت ۳ لیتر آب می‌ریزه",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "gap": "problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-plan_date-dl_n05",
+   "field": "deadlines",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم."
+    }
+   },
+   "bank_side": {
+    "others": [
+     {
+      "span": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "gap": "past vs others(narration) for an older story of hers with a time — bank side: narration, past empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-plan_date-dl_n07",
+   "field": "deadlines",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی مسئله نوشته «قطار ساعت ۸ صبح از تهران حرکت می‌کند»."
+    }
+   },
+   "bank_side": {
+    "others": [
+     {
+      "span": "«قطار ساعت ۸ صبح از تهران حرکت می‌کند»",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "gap": "problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-prereq-pq06",
+   "field": "prereq",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حالا که داریم استقرا رو می‌خونیم، فهمیدم «اصلِ خوش‌ترتیبی» رو هم بلد نیستم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pr1",
+       "concept": "استقرای ریاضی"
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "problem_ref": "p1",
+    "prereq": [
+     {
+      "concept": "اصلِ خوش‌ترتیبی",
+      "step_id": "s3",
+      "span": "فهمیدم «اصلِ خوش‌ترتیبی» رو هم بلد نیستم",
+      "parent": "pr1"
+     }
+    ]
+   },
+   "gap": "prereq.step_id not supported by her words (s3 vs \"\") — bank side: step_id s3, parent pr1",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-stage-role_n07",
+   "field": "role",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی کتاب نوشته «فرض کنید شما معلم هستید و باید به دانش‌آموزی توضیح دهید چرا قطرهای لوزی عمودند»؛ این قسمتی از صورتِ مسئله‌ست."
+    }
+   },
+   "bank_side": {
+    "others": [
+     {
+      "span": "«فرض کنید شما معلم هستید و باید به دانش‌آموزی توضیح دهید چرا قطرهای لوزی عمودند»",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "gap": "problem wording quoted while she works on it: others(problem_text) vs parts/new_problems — bank side: others problem_text only",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-stage-role_n09",
+   "field": "role",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "استادِ راهنمام همیشه نقشِ داور رو بازی می‌کنه و منِ دانشجو باید دفاع کنم؛ فردا هم همینه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p2",
+       "title": "فصل ۳ پایان‌نامه: اثباتِ همگراییِ الگوریتمِ گرادیان",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "problem_ref": "p2",
+    "others": [
+     {
+      "span": "استادِ راهنمام همیشه نقشِ داور رو بازی می‌کنه",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "gap": "implied appointment of hers («فردا هم همینه») — bank side: nothing booked (no deadline)",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-stage-steps15",
+   "field": "steps",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پایه و فرضِ استقرا هر دو آماده‌ن، گامِ استقرا مونده."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "problem_ref": "p1",
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "پایه و فرضِ استقرا هر دو آماده‌ن"
+     },
+     {
+      "step_id": "s2",
+      "done": "yes",
+      "span": "پایه و فرضِ استقرا هر دو آماده‌ن"
+     },
+     {
+      "step_id": "s3",
+      "done": "no",
+      "span": "گامِ استقرا مونده"
+     }
+    ]
+   },
+   "gap": "stative completion («آماده‌ن», «مونده») vs «past tense only» — bank side: steps s1/s2 yes, s3 no",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-stage-steps_n08",
+   "field": "steps",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال یه مسئلهٔ مشابه داشتم و گامِ استقراش رو یه‌روزه نوشتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "problem_ref": "p1",
+    "others": [
+     {
+      "span": "پارسال یه مسئلهٔ مشابه داشتم و گامِ استقراش رو یه‌روزه نوشتم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "gap": "past vs others(narration) for an older story of hers with a time — bank side: narration, past empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-uncertain-un08",
+   "field": "uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید، شما گفتی اول شکل بکشم؟"
+    }
+   },
+   "bank_side": {
+    "uncertain": [
+     {
+      "field": "register",
+      "span": "شما گفتی",
+      "options": [
+       "تو",
+       "شما"
+      ]
+     }
+    ]
+   },
+   "gap": "reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-uncertain-un09",
+   "field": "uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ام رفتم ثبت‌نام کردم."
+    }
+   },
+   "bank_side": {
+    "uncertain": [
+     {
+      "field": "past",
+      "span": "۱۲ام رفتم ثبت‌نام کردم",
+      "options": [
+       "۱۲ آذر",
+       "۱۲ دسامبر"
+      ]
+     }
+    ]
+   },
+   "gap": "reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-uncertain-un10",
+   "field": "uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضش ۴ و نیم یا ۵ بود، یادم نیست دقیق."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p45",
+       "title": "کاغذ‌دیواریِ اتاق: چند رول لازم است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "uncertain": [
+     {
+      "field": "data",
+      "span": "عرضش ۴ و نیم یا ۵ بود",
+      "options": [
+       "4.5",
+       "5"
+      ]
+     }
+    ],
+    "problem_ref": "p45"
+   },
+   "gap": "reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-uncertain-un11",
+   "field": "uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چهارشنبه می‌رم کتابخونه."
+    }
+   },
+   "bank_side": {
+    "uncertain": [
+     {
+      "field": "plans",
+      "span": "چهارشنبه می‌رم کتابخونه",
+      "options": [
+       "امروز، چهارشنبه ۲ دی",
+       "چهارشنبهٔ بعد، ۹ دی"
+      ]
+     }
+    ]
+   },
+   "gap": "reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
+  },
+  {
+   "id": "moved-uncertain-un12",
+   "field": "uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ تا ۵ تا میشه ۶۰."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p46",
+       "title": "تعدادِ کاشی‌های دیوار",
+       "focused": true
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_3",
+       "name": "طولِ دیوار",
+       "value": "12",
+       "unit": "کاشی",
+       "problem_id": "p46"
+      },
+      {
+       "id": "dt_4",
+       "name": "تعدادِ ردیف‌ها",
+       "value": "12",
+       "unit": "",
+       "problem_id": "p46"
+      },
+      {
+       "id": "dt_5",
+       "name": "ارتفاعِ دیوار",
+       "value": "5",
+       "unit": "کاشی",
+       "problem_id": "p46"
+      }
+     ]
+    }
+   },
+   "bank_side": {
+    "uncertain": [
+     {
+      "field": "calc",
+      "span": "۱۲ تا ۵ تا میشه ۶۰",
+      "options": [
+       "طولِ دیوار ۱۲ × ارتفاع ۵",
+       "تعدادِ ردیف‌ها ۱۲ × ارتفاع ۵"
+      ]
+     }
+    ],
+    "problem_ref": "p46"
+   },
+   "gap": "reversible-field uncertain[] (uncertain is described for IRREVERSIBLE effects; the enum lists reversible fields) — bank side: uncertain[] booked, field empty",
+   "from": "blind bank, moved after the independent label check 2026-12-23 (for S0 contract revision)"
   }
  ]
 }

@@ -512,49 +512,6 @@
    }
   },
   {
-   "id": "fc_guess-fu14",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "fcast_update"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "با این مثالِ نقض‌مانند، اعتمادم به این‌که لم برای همهٔ n برقراره اومد پایین، حدودِ ۳۵ درصد."
-    },
-    "open": {
-     "fcasts": [
-      {
-       "id": "fc_4",
-       "text": "اثباتِ لم ۲ با استقرا درمی‌آید",
-       "p": 70
-      }
-     ],
-     "problems": [
-      {
-       "id": "p29",
-       "title": "لم ۲ مقاله: کرانِ پایین برای همهٔ n",
-       "focused": true
-      }
-     ]
-    }
-   },
-   "expect": {
-    "problem_ref": "p29",
-    "fcast_update": [
-     {
-      "fc_id": "fc_4",
-      "p": 35,
-      "p_span": "۳۵ درصد"
-     }
-    ]
-   }
-  },
-  {
    "id": "fc_guess-fu15",
    "src": "ml2bank blind (authored code-blind from the schema contract)",
    "focus": [
@@ -631,45 +588,6 @@
     ]
    },
    "note": "a coach question in the reply, not a page question (no context.questions) ⇒ an update, not answers[]"
-  },
-  {
-   "id": "fc_guess-fu_n01",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "fcast_update"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم."
-    },
-    "open": {
-     "fcasts": [
-      {
-       "id": "fc_1",
-       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
-       "p": 60
-      }
-     ]
-    }
-   },
-   "expect": {
-    "past": [
-     {
-      "span": "۸۰ درصدِ سؤال‌های آزمونِ آزمایشی رو درست زدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
-    ]
-   },
-   "note": "a share of questions, not a confidence; clearly a share ⇒ no uncertain[]"
   },
   {
    "id": "fc_guess-fu_n02",
@@ -884,40 +802,6 @@
    "note": "a different outcome than every open forecast ⇒ a new fcast"
   },
   {
-   "id": "fc_guess-fu_n08",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "fcast_update"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده؛ این صورتِ مسئله‌ست."
-    },
-    "open": {
-     "fcasts": [
-      {
-       "id": "fc_1",
-       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
-       "p": 60
-      }
-     ]
-    }
-   },
-   "expect": {
-    "others": [
-     {
-      "span": "احتمالِ این‌که مهره‌ای که برمی‌داریم قرمز باشه ۳۰ درصده",
-      "kind": "problem_text"
-     }
-    ]
-   }
-  },
-  {
    "id": "fc_guess-fu_n09",
    "src": "ml2bank blind (authored code-blind from the schema contract)",
    "focus": [
@@ -1000,16 +884,6 @@
       "guess_id": "g1",
       "res": "confirmed",
       "span": "حدسم رو برای n=5 هم امتحان کردم، درست درومد"
-     }
-    ],
-    "past": [
-     {
-      "span": "حدسم رو برای n=5 هم امتحان کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1262,16 +1136,6 @@
       "res": "refuted",
       "span": "برای ۱۲ ضلعی نقضش پیدا کردم"
      }
-    ],
-    "past": [
-     {
-      "span": "برای ۱۲ ضلعی نقضش پیدا کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    },
    "note": "multi-day return (the guess is a week old)"
@@ -1320,16 +1184,6 @@
       "guess_id": "g1",
       "res": "confirmed",
       "span": "فرضیه‌ام را با داده‌های آزمایش سنجیدم و تأیید شد"
-     }
-    ],
-    "past": [
-     {
-      "span": "فرضیه‌ام را با داده‌های آزمایش سنجیدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1488,16 +1342,6 @@
       "res": "confirmed",
       "span": "اون حدسم دربارهٔ تقارن رو امتحان کردم، جواب داد"
      }
-    ],
-    "past": [
-     {
-      "span": "اون حدسم دربارهٔ تقارن رو امتحان کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -1546,16 +1390,6 @@
       "res": "refuted",
       "span": "با 1000 تا نمونهٔ تصادفی تست کردم، حدسم رد شد"
      }
-    ],
-    "past": [
-     {
-      "span": "با 1000 تا نمونهٔ تصادفی تست کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -1603,16 +1437,6 @@
       "guess_id": "g1",
       "res": "refuted",
       "span": "نه، حدسم اشتباه بود. شکل رو دقیق‌تر کشیدم و دیدم زاویه‌ها برابر نیستن"
-     }
-    ],
-    "past": [
-     {
-      "span": "شکل رو دقیق‌تر کشیدم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -1710,16 +1534,6 @@
       "res": "refuted",
       "span": "حدسم رو با جایگذاری تو معادله امتحان کردم: برقرار نیست"
      }
-    ],
-    "past": [
-     {
-      "span": "حدسم رو با جایگذاری تو معادله امتحان کردم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
-     }
     ]
    }
   },
@@ -1767,16 +1581,6 @@
       "guess_id": "g1",
       "res": "confirmed",
       "span": "حدسم که گفتم شاید دوره‌ش ۶ باشه، درسته؛ تا ۳۰ جمله نوشتم و تکرار شد"
-     }
-    ],
-    "past": [
-     {
-      "span": "تا ۳۰ جمله نوشتم",
-      "when": {
-       "span": "",
-       "hour": "",
-       "iso": ""
-      }
      }
     ]
    }
@@ -2195,6 +1999,73 @@
     }
    },
    "note": "the coach’s guess, not one of hers"
+  },
+  {
+   "id": "fc_guess-fu_n10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالش رو خودت بگو، من نمی‌دونم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "خودت بگو"
+    }
+   }
+  },
+  {
+   "id": "fc_guess-fu_n11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه از ده تا سؤال هفت تا رو بزنم، قبولم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبول‌شدن در مرحلهٔ دومِ المپیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه از ده تا سؤال هفت تا رو بزنم، قبولم",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "counts inside a condition, not a confidence"
   }
  ]
 }

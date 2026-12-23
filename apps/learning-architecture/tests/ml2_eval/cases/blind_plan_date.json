@@ -634,32 +634,6 @@
    }
   },
   {
-   "id": "plan_date-dl_n05",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "deadlines"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم."
-    }
-   },
-   "expect": {
-    "others": [
-     {
-      "span": "امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم",
-      "kind": "narration"
-     }
-    ]
-   },
-   "note": "a past exam: a story, not an open deadline"
-  },
-  {
    "id": "plan_date-dl_n06",
    "src": "ml2bank blind (authored code-blind from the schema contract)",
    "focus": [
@@ -677,31 +651,6 @@
    },
    "expect": {},
    "note": "no day stated ⇒ nothing to book (deadlines need a day)"
-  },
-  {
-   "id": "plan_date-dl_n07",
-   "src": "ml2bank blind (authored code-blind from the schema contract)",
-   "focus": [
-    "deadlines"
-   ],
-   "context": {
-    "today": {
-     "iso": "2026-12-23",
-     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
-    },
-    "msg": {
-     "id": "m",
-     "text": "توی مسئله نوشته «قطار ساعت ۸ صبح از تهران حرکت می‌کند»."
-    }
-   },
-   "expect": {
-    "others": [
-     {
-      "span": "«قطار ساعت ۸ صبح از تهران حرکت می‌کند»",
-      "kind": "problem_text"
-     }
-    ]
-   }
   },
   {
    "id": "plan_date-dl_n08",
@@ -949,9 +898,9 @@
      {
       "span": "مقاله رو فرستادم، دو ساعت قبل از ددلاین",
       "when": {
-       "span": "",
+       "span": "دو ساعت قبل از ددلاین",
        "hour": "",
-       "iso": ""
+       "iso": "2027-01-30"
       }
      }
     ]
@@ -2814,6 +2763,56 @@
     ]
    },
    "note": "the failed promise is her brother’s; her open plan (reading) is not reported on"
+  },
+  {
+   "id": "plan_date-dl_n10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "خواهرم ۱۰ بهمن کنکور داره."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "خواهرم ۱۰ بهمن کنکور داره",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan_date-dl_n11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه دفاعم بیفته اسفند، وقتم خیلی کم میشه."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه دفاعم بیفته اسفند، وقتم خیلی کم میشه",
+      "kind": "hypothetical"
+     }
+    ]
+   }
   }
  ]
 }
