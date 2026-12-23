@@ -84,7 +84,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   //  D_pwD1 c17 «میانگینِ هر مرور ۸ ثانیه بود نه ۱۰ … گامِ تازه‌م …»: گامِ ۴ را **در همین پیام** با ۸ بازنوشت («۲۲۱ ضربدر ۸ میشه ۱۷۶۸») ⇒ نشانِ «کهنه — با ۸ دوباره حساب شود» (۱۷۶۸ ⇒ ۱۸۷۰) نادرست است.
   const pw17 = (o) => !/گامِ ۴ کهنه شد — با «میانگینِ هر مرور ۸ ثانیه بود»/.test(o.sys[o.sys.length - 1] || '');
   await rp('../r31_tour/D_pwD1', 17, async (R) => { const o = await SNAP(R); chk(pw17(o), 'D_pwD1 c17: no stale mark on step 4 that she rewrote with the new value in the correcting message :: ' + JSON.stringify((o.sys[o.sys.length - 1] || '').slice(-300))); }, 'D_pwD1_r31');
-  await rp('../r31_tour/D_pwD1', 17, async (R) => { const o = await SNAP(R); chk(!pw17(o), '[S33_RX on] two-sided: the digit+word step choice marks her rewritten step 4 again'); }, 'D_pwD1_r31_q', ['S33_RX']);
+  await rp('../r31_tour/D_pwD1', 17, async (R) => { const o = await SNAP(R); chk(!pw17(o), '[S33_* on] two-sided: the old path marks her rewritten step 4 again'); }, 'D_pwD1_r31_q', ALL33);
 
   await b.close();
   console.log('ran: ' + ran.join(', '));
