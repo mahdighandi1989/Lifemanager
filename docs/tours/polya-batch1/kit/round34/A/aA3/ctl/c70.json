@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify({g:(APP.ASSIST.cur().coach||{}).guesses,reg:(APP.ASSIST.cur().coach||{}).reg,plans:(APP.ASSIST.cur().plans||[]).map(p=>[p.id,p.text,p.done,p.when])}).slice(0,1500)"}

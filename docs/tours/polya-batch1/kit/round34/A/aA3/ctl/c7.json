@@ -1,0 +1,1 @@
+{"eval": "'card='+document.querySelectorAll('.age-ask').length+' AGE='+APP.AGE.birth()"}
