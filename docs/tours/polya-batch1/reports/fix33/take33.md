@@ -11,7 +11,7 @@
 - **Gate C (2 parallel halves):** C2 on the main-worktree build c55d6ef5 (correction tests r22–r30, r18/r19b, r32_corr, r31_propagate, bigint, oracle, r17, f8, r32_fcast); C3 on a detached build of dd141752 in `<scratch>/take33/newtree` (`LLA_FILE=…/newtree/apps/learning-architecture/dist/learning-architecture.html`): dates banks r27/r28/r29 (two-sided now), r31_dates (C211 «فرستادم» answers the page's own gone31 question — kept, dd141752), r32_ask, r32_dates, r33_take, r31_answer.
 - **Gate C/D results (final code 0278dc25, bundle c586597c):** green — bigint, bind_oracle 373/373, r17_coach, f8_pilot, r32_corr (17 runs), r32_ask 14/14 (B32·D11 two-sided), r32_dates, r32_fcast, r31_answer, r31_propagate, r31_dates (C211 kept), dates banks r27/r28/r29 (two-sided items), correction tests r22–r30 + banks (r23 two-sided for TK33_PIN), r18/r19b coach. `test_tour1_r33_take` full run on dd141752: all green but C33-17 ⇒ fixed in 0278dc25 (sub-run `ONLY=C_aC3,B_dB1` on the final build owed / running).
 - **Final code** f2844d12 (C33-17: a dated model `past` report never closes through R3; single-candidate suggestion only). On it: `test_tour1_r33_take` ONLY=C_aC3,B_dB1 green; r31_dates, R27/R28/R29 dates banks green. Earlier full gate (C/D) green on 0278dc25; the later a41 commits touch only the done-family branch, re-run above.
-- **NEW dump** running on the final build copy `<scratch>/take33/newdist` (`--jobs 2`), BASE complete.
+- **NEW dump** running on the f2844d12 build copy `<scratch>/take33/newdist` (`--jobs 2`), BASE complete. The partial diff found one unintended undo effect (B_nB3: restoring the chat statement from an older row reverted a later «۳۵۰»); fixed in ad93485f (statement/unknown restored only when that row is the latest). After the dump: rebuild, re-dump every run whose NEW dump shows «↩ اصلاحِ» (the only runs the fix can reach), then diff and classify (`sysdiff.js`, `count_q.js` in `<scratch>/take33`).
 - **Step now:** 3 — proof (sub-run + NEW dump + diff + question count), then hand-back. Owed, in order: (a) re-run `test_tour1_r33_take.js` on the new build (`ONLY=A_s08,B_oB1,A_s09,A_s09_TK33_CHAIN` first); (b) red-first: same test with `LLA_FILE=<base build>` (base build = `git archive 7d3d9e05 apps/learning-architecture frontend/public/assets/lla | tar -x -C <S>/basetree` + `build.py` there, or the copy in `<scratch>/take33/basedist`); (c) gate list (bigint, bind_oracle 373/373, r17_coach, f8_pilot, r32 corr/ask/dates/fcast, r31 answer/propagate); (d) whole-tour dump BASE (7d3d9e05) and NEW, `--jobs 1` each (≈2 browser jobs total), diff, classify, count closed questions; (e) docs (WORKLOG next number, PROGRESS, HANDBOOK §12, AUDIT_LOG, experience update); (f) hand-back.
 - **If resumed:** `python apps/learning-architecture/build.py`; compare `git log 7d3d9e05..` with the «Commits» table; continue at the first owed item. Scratch (dumps, logs) may be gone: re-run, nothing is decided there.
 
@@ -34,7 +34,8 @@
 | 7a173350…340cd011 | two-sided bank/test updates (r32_ask, R27/R28/R29 dates banks, r23 correction) |
 | 394e2261, 0278dc25 | R3 exception also for a plan's own gone31 row; model-past suggestion never closes and never names a plan made after that day (C33-17) |
 | c586597c | bundle |
-| 2d6d…/f2844d12 | dated model `past` ⇒ no R3 close, single suggestion only (C33-17); bundle |
+| ad93485f | undo33: statement/unknown restored only if that row is the latest |
+| d46a02ca, f2844d12 | dated model `past` ⇒ no R3 close, single suggestion only (C33-17); bundle |
 
 ## The family and its root (§10.2)
 The page decided what a take-back means. Root paths (now behind `APP.Q31.TK33_*`, REMOVAL_CANDIDATES):
