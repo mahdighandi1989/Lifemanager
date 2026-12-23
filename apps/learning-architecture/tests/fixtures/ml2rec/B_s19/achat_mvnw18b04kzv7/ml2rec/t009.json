@@ -1,0 +1,337 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvnw18b04kzv7",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2026-12-23T13:56:58.929Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-23",
+   "jalali": "1405-10-02",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "فکر می‌کنم جلسه‌ی اول خسته می‌شم ولی می‌رم، هفتاد درصد مطمئنم. امروز هم ۴۰ دقیقه پیاده‌روی رفتم."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "فاصله؟ فکر می‌کردم هفته‌ی چهارم شکست می‌خورم ولی نخوردم. راستی دیروز اشتباه کردم و تو تولد همکارم کیک خوردم، ولی فقط یه تیکه."
+   },
+   {
+    "id": "u8",
+    "text": "اندازه، نه هیچ شیرینی. مربی باشگاه هم گفته «اشتباه می‌کنی که هر روز خودتو وزن می‌کنی». من که دو هفته یه بار وزن می‌کنم."
+   }
+  ],
+  "reply": "پیش‌بینیِ روشنی است، با درصدِ خودت — بعد از جلسه با واقعیت می‌سنجیمش. و ۴۰ دقیقه پیاده‌رویِ امروز هم همان زنجیره را نگه می‌دارد. برای این‌که آن ۳۰ درصدِ «نمی‌روم» کوچک بماند، شنبه ساعت ۶ چه چیزی را از پیش آماده می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvnw1qo4tfg",
+     "title": "۸ کیلو تا عروسیِ برادرم",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "هفته‌ای سه بار باشگاه می‌رم",
+     "when": "2026-12-26",
+     "hour": "18"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "عروسی برادرم",
+     "date": "2027-02-14"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "هفته‌های مانده تا عروسی",
+     "value": "16",
+     "unit": "هفته",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "کاهش وزنِ هدف",
+     "value": "8",
+     "unit": "کیلو",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t3#n1",
+     "name": "وزنِ اضافه‌شده در مهمانی",
+     "value": "1",
+     "unit": "کیلو",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "value_span": "یه"
+    },
+    {
+     "id": "t4#n1",
+     "name": "وزن هفتهٔ ۰",
+     "value": "78",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "value_span": "۷۸"
+    },
+    {
+     "id": "t4#n2",
+     "name": "وزن هفتهٔ ۲",
+     "value": "77.2",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "value_span": "۷۷٫۲"
+    },
+    {
+     "id": "t4#n3",
+     "name": "وزن هفتهٔ ۴",
+     "value": "76.5",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "value_span": "۷۶٫۵"
+    },
+    {
+     "id": "t4#n4",
+     "name": "وزن هفتهٔ ۶",
+     "value": "75.1",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "value_span": "۷۵٫۱"
+    },
+    {
+     "id": "t4#n5",
+     "name": "وزن هفتهٔ ۸",
+     "value": "74.5",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "value_span": "۷۴٫۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t4#n1",
+      "t4#n5"
+     ],
+     "result": "4",
+     "result_span": "۴",
+     "replaced_by": "t5#c1"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t4#n1",
+      "t4#n5"
+     ],
+     "result": "3.5",
+     "result_span": "۳٫۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t5#k1",
+     "target": "t4#n5",
+     "old": "74",
+     "fix": "74.5",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "text": "این هفته و هفتهٔ بعد سه شب در هفته شامِ سبک تا ساعتِ ۸، و در مهمانیِ هفتهٔ دوم یک بشقابِ کوچک"
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvnw1qo4tfg",
+     "text": "هر عصر نیم ساعت پیاده‌روی"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "۱۶ هفته تا عروسی برادرم، ۸ کیلو کم کردن"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز هم ۴۰ دقیقه پیاده‌روی رفتم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-12-23\"}}],\"fcast\":[{\"span\":\"جلسه‌ی اول خسته می‌شم ولی می‌رم\",\"p\":70,\"p_span\":\"هفتاد درصد\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز هم ۴۰ دقیقه پیاده‌روی رفتم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-12-23"
+    }
+   }
+  ],
+  "fcast": [
+   {
+    "span": "جلسه‌ی اول خسته می‌شم ولی می‌رم",
+    "p": 70,
+    "p_span": "هفتاد درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "Past",
+   "at": "2026-12-23T13:56:58.929Z",
+   "src_msg": "u9",
+   "span": "امروز هم ۴۰ دقیقه پیاده‌روی رفتم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-12-23",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Forecast",
+   "at": "2026-12-23T13:56:58.929Z",
+   "src_msg": "u9",
+   "span": "جلسه‌ی اول خسته می‌شم ولی می‌رم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#fc1",
+    "q": "جلسه‌ی اول خسته می‌شم ولی می‌رم",
+    "p": 70,
+    "p_span": "هفتاد درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

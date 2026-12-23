@@ -1,0 +1,323 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvuqyrm448oy6",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-10-30T09:06:40.547Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "ظرفیتِ صف ۵ میلیون و ۴۰۰ پیامه، پس ۵ میلیون و ۴۰۰ − ۲ میلیون و ۸۸۰ = ۲ میلیون و ۵۲۰ جا می‌مونه، نصفش هم میشه ۱ میلیون و ۳۰۰."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "یه سؤالِ تازه: سرورِ صف‌مون شب‌ها کند میشه. خودم یه گام رفتم: ۲۰۰ پیام در ثانیه × ۳۶۰۰ = ۷۲۰۰۰۰ پیام در ساعت. حالا نمی‌دونم گلوگاه کجاست."
+   }
+  ],
+  "reply": "تفریق با صفحه می‌خواند؛ نصفِ ۲ میلیون و ۵۲۰ نمی‌خواند — آن را دوباره بزن. و این ۲ میلیون و ۸۸۰ پیام چیست — چند ساعت پیامِ پرنشده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqma6omqx",
+     "title": "پرداختِ دوباره ثبت‌شده",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سرورِ صف‌مون شب‌ها کند میشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ورودی صف",
+     "value": "200",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*3600",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "720000",
+     "result_span": "۷۲۰۰۰۰"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u2\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"ظرفیتِ صف ۵ میلیون و ۴۰۰ پیامه\",\"name\":\"ظرفیت صف\",\"value\":\"5400000\",\"value_span\":\"۵ میلیون و ۴۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۲ میلیون و ۸۸۰\",\"name\":\"پیام‌های در صف\",\"value\":\"2880000\",\"value_span\":\"۲ میلیون و ۸۸۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۵ میلیون و ۴۰۰ − ۲ میلیون و ۸۸۰ = ۲ میلیون و ۵۲۰ جا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"2520000\",\"result_span\":\"۲ میلیون و ۵۲۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"نصفش هم میشه ۱ میلیون و ۳۰۰\",\"expr\":\"$1/2\",\"inputs\":[\"c1\"],\"result\":\"1300000\",\"result_span\":\"۱ میلیون و ۳۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "ظرفیتِ صف ۵ میلیون و ۴۰۰ پیامه",
+     "name": "ظرفیت صف",
+     "value": "5400000",
+     "value_span": "۵ میلیون و ۴۰۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۲ میلیون و ۸۸۰",
+     "name": "پیام‌های در صف",
+     "value": "2880000",
+     "value_span": "۲ میلیون و ۸۸۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۵ میلیون و ۴۰۰ − ۲ میلیون و ۸۸۰ = ۲ میلیون و ۵۲۰ جا می‌مونه",
+    "expr": "$1-$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "2520000",
+    "result_span": "۲ میلیون و ۵۲۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "نصفش هم میشه ۱ میلیون و ۳۰۰",
+    "expr": "$1/2",
+    "inputs": [
+     "c1"
+    ],
+    "result": "1300000",
+    "result_span": "۱ میلیون و ۳۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:40.547Z",
+   "src_msg": "u2",
+   "span": "ظرفیتِ صف ۵ میلیون و ۴۰۰ پیامه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#n1",
+    "name": "ظرفیت صف",
+    "value": "5400000",
+    "unit": "",
+    "value_span": "۵ میلیون و ۴۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Datum",
+   "at": "2026-10-30T09:06:40.547Z",
+   "src_msg": "u2",
+   "span": "۲ میلیون و ۸۸۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#n2",
+    "name": "پیام‌های در صف",
+    "value": "2880000",
+    "unit": "",
+    "value_span": "۲ میلیون و ۸۸۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t2_3",
+   "kind": "Calc",
+   "at": "2026-10-30T09:06:40.547Z",
+   "src_msg": "u2",
+   "span": "۵ میلیون و ۴۰۰ − ۲ میلیون و ۸۸۰ = ۲ میلیون و ۵۲۰ جا می‌مونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#c1",
+    "expr": "$1-$2",
+    "inputs": [
+     "t2#n1",
+     "t2#n2"
+    ],
+    "result": "2520000",
+    "result_span": "۲ میلیون و ۵۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t2#n1",
+     "t2#n2"
+    ],
+    "result": "2520000",
+    "expr": "$1-$2"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t2_4",
+   "kind": "Calc",
+   "at": "2026-10-30T09:06:40.547Z",
+   "src_msg": "u2",
+   "span": "نصفش هم میشه ۱ میلیون و ۳۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#c2",
+    "expr": "$1/2",
+    "inputs": [
+     "t2#c1"
+    ],
+    "result": "1300000",
+    "result_span": "۱ میلیون و ۳۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t2#c1"
+    ],
+    "result": "1300000",
+    "expr": "$1/2"
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c2",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1/2 = 1260000 ≠ 1300000 (not its rounding at her last digit: half of 1000)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

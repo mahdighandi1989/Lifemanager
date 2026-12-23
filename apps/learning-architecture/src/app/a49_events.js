@@ -454,7 +454,7 @@
       if (isR) {
         var lo = clean(num(fr.lo) * ratio), hi = clean(num(fr.hi) * ratio); if (!isFinite(lo) || !isFinite(hi)) return refuse(e, "the range is not a pair of numbers", true, t.id);
         if (d.range && V.numEq(num(d.range.lo), lo) && V.numEq(num(d.range.hi), hi)) return refuse(e, "no-op: the fix equals the current range", false, t.id);
-        var oldR = valStr(d); d.value = ""; d.range = { lo: fmt(lo), hi: fmt(hi) }; d.unit = unit;
+        var oldR = valStr(d); d.value = ""; d.range = { lo: fmt(lo), hi: fmt(hi) }; d.unit = unit; if (p.fix_span) d.value_span = str(p.fix_span);
         if (oldR === "") { bump(t.id, i, e, oldR, valStr(d)); return applied(e, t.id, "first value (no row)"); }
         d.corr.push(row(e, oldR, valStr(d), { span: str(p.fix_span) })); corrList(e, p, t, oldR, valStr(d)); bump(t.id, i, e, oldR, valStr(d)); return applied(e, t.id);
       }
@@ -462,7 +462,8 @@
       if (!isFinite(nv)) return refuse(e, "the fix is not a number", true, t.id);
       var cur = d.range ? NaN : num(d.value);
       if (isFinite(cur) && V.numEq(cur, nv)) return refuse(e, "no-op: the fix equals the current value", false, t.id);
-      var old = valStr(d); d.value = fmt(nv); d.unit = unit; delete d.range;
+      /* the record's written span follows her fix (3b: the carried scale of the value is read from the words she wrote for it) */
+      var old = valStr(d); d.value = fmt(nv); d.unit = unit; delete d.range; if (p.fix_span) d.value_span = str(p.fix_span);
       if (old === "") { bump(t.id, i, e, old, d.value); return applied(e, t.id, "first value (no row)"); }
       d.corr.push(row(e, old, d.value, { span: str(p.fix_span) })); corrList(e, p, t, old, d.value); bump(t.id, i, e, old, d.value); applied(e, t.id);
     }

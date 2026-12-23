@@ -1,0 +1,333 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvnvl96jmhoce",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-11-02T13:42:34.568Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-02",
+   "jalali": "1405-08-11",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "تصمیمم: حساب نهایی ۲۴ × ۰.۸ = ۱۹.۲ مترمکعب، پس یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "راستی اون کارت تاریخ تولد رو زدم «بعداً»، چون شمسی‌ش رو بلدم. تولدم ۱۴ فروردین ۱۳۵۳ـه."
+   },
+   {
+    "id": "u4",
+    "text": "روز سوم. واحدها رو درست کردم: V = 200 m^2 × 0.12 m = 24 m^3، یعنی ۲۴ مترمکعب شد. ولی تازه فکر کردم باید دقیق‌تر بشه: داده‌ی تبخیر ماهانه، شیب بام، کیفیت آب بارون، و قیمت سیمان تا ۵ سال آینده رو هم دربیارم. از کجا پیدا کنم؟"
+   }
+  ],
+  "reply": "حسابت درست است: ۲۴ × ۰٫۸ = ۱۹٫۲، و ۲۰ مترمکعب کمی بالاتر از آن می‌ایستد. تصمیم با خودت است؛ فقط پیش از ریختنِ بتن، یک دادهٔ حساس را بسنج: ضریبِ ۰٫۸ را از کجا آوردی، و اگر کمتر باشد، تصمیمت عوض می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvnvlwlxedr",
+     "title": "اندازهٔ مخزنِ آبِ باران برای باغ پسته",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "مخزن چقدر بزرگ بسازم؟ بتنی بسازم یا پلاستیکی بخرم؟ کجا بذارم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "مساحت بام",
+     "value": "200",
+     "unit": "m^2",
+     "problem_id": "pb_l_mvnvlwlxedr",
+     "value_span": "200"
+    },
+    {
+     "id": "t4#n2",
+     "name": "بارش",
+     "value": "0.12",
+     "unit": "m",
+     "problem_id": "pb_l_mvnvlwlxedr",
+     "value_span": "0.12"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t4#n1",
+      "t4#n2"
+     ],
+     "result": "24",
+     "result_span": "24"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvnvlwlxedr\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۰.۸\",\"name\":\"ضریب جمع‌آوری\",\"value\":\"0.8\",\"value_span\":\"۰.۸\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvnvlwlxedr\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"حساب نهایی ۲۴ × ۰.۸ = ۱۹.۲ مترمکعب\",\"expr\":\"$1*$2\",\"inputs\":[\"t4#c1\",\"n1\"],\"result\":\"19.2\",\"result_span\":\"۱۹.۲\",\"approx\":false,\"problem_ref\":\"pb_l_mvnvlwlxedr\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"یه مخزن بتنی ۲۰ مترمکعبی\",\"kind\":\"final\",\"value\":\"20\",\"problem_ref\":\"pb_l_mvnvlwlxedr\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم\",\"what_span\":\"یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvnvlwlxedr\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvnvlwlxedr",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۰.۸",
+     "name": "ضریب جمع‌آوری",
+     "value": "0.8",
+     "value_span": "۰.۸",
+     "unit": "",
+     "problem_ref": "pb_l_mvnvlwlxedr",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "حساب نهایی ۲۴ × ۰.۸ = ۱۹.۲ مترمکعب",
+    "expr": "$1*$2",
+    "inputs": [
+     "t4#c1",
+     "n1"
+    ],
+    "result": "19.2",
+    "result_span": "۱۹.۲",
+    "approx": false,
+    "problem_ref": "pb_l_mvnvlwlxedr",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "یه مخزن بتنی ۲۰ مترمکعبی",
+    "kind": "final",
+    "value": "20",
+    "problem_ref": "pb_l_mvnvlwlxedr",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم",
+    "what_span": "یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvnvlwlxedr",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Datum",
+   "at": "2026-11-02T13:42:34.568Z",
+   "src_msg": "u5",
+   "span": "۰.۸",
+   "problem_id": "pb_l_mvnvlwlxedr",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#n1",
+    "name": "ضریب جمع‌آوری",
+    "value": "0.8",
+    "unit": "",
+    "value_span": "۰.۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "Calc",
+   "at": "2026-11-02T13:42:34.568Z",
+   "src_msg": "u5",
+   "span": "حساب نهایی ۲۴ × ۰.۸ = ۱۹.۲ مترمکعب",
+   "problem_id": "pb_l_mvnvlwlxedr",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t4#c1",
+     "t5#n1"
+    ],
+    "result": "19.2",
+    "result_span": "۱۹.۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t4#c1",
+     "t5#n1"
+    ],
+    "result": "19.2",
+    "expr": "$1*$2"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t5_3",
+   "kind": "Result",
+   "at": "2026-11-02T13:42:34.568Z",
+   "src_msg": "u5",
+   "span": "یه مخزن بتنی ۲۰ مترمکعبی",
+   "problem_id": "pb_l_mvnvlwlxedr",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#r1",
+    "kind": "final",
+    "value": "20",
+    "step": "",
+    "text": "یه مخزن بتنی ۲۰ مترمکعبی",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t5_4",
+   "kind": "Plan",
+   "at": "2026-11-02T13:42:34.568Z",
+   "src_msg": "u5",
+   "span": "یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم",
+   "problem_id": "pb_l_mvnvlwlxedr",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#pl1",
+    "text": "یه مخزن بتنی ۲۰ مترمکعبی کنار دیوار شمالی انبار می‌سازم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

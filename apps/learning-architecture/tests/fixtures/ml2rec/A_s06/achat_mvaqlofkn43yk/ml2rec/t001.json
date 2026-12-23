@@ -1,0 +1,172 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlofkn43yk",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-16T09:00:05.746Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه. سه روزه لاگ اضافه می‌کنم، کد رو عوض می‌کنم، deploy می‌کنم، منتظر می‌مونم. هیچی. دیگه نمی‌دونم چی رو امتحان کنم. ۹ تا تغییر دادم: timeout، retry، قفل دیتابیس، ... تغییر دهم چی باشه؟"
+  },
+  "prev": [],
+  "reply": "سه روز آزمون‌وخطا بی نتیجه خسته‌کننده است؛ پیش از تغییرِ دهم یک قدم عقب برویم و این را در «🔭 مسئلهٔ حل‌نشدهٔ خودم» ثبت کنیم. کلِ مسئله را در یک جمله و به زبانِ خودت می‌گویی — دقیقاً چه چیزی دو بار رخ می‌دهد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "پیدا کردنِ علتِ ثبتِ دوبارهٔ پرداخت"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":true,\"span\":\"دیگه نمی‌دونم چی رو امتحان کنم\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": true,
+   "span": "دیگه نمی‌دونم چی رو امتحان کنم"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-10-16T09:00:05.746Z",
+   "src_msg": "u1",
+   "span": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Stuck",
+   "at": "2026-10-16T09:00:05.746Z",
+   "src_msg": "u1",
+   "span": "دیگه نمی‌دونم چی رو امتحان کنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": true
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

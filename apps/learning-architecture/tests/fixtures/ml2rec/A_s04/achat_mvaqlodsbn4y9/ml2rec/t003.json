@@ -1,0 +1,323 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlodsbn4y9",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-16T09:00:34.291Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "داده‌ها: خونه حدود ۸ میلیارد می‌ارزه. خواهرم پس‌انداز نداره. برادرم امسال پول لازم داره. شرطامون اینه: ۱. خونه فروخته نشه. ۲. سهم هر کدوم مساوی باشه. ۳. خواهرم توش زندگی کنه. ۴. برادرم امسال پول نقدشو بگیره. باید یه تصمیم بگیرم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "چهار تا خواهر و برادریم. خونه‌ی پدری رو هیچ‌کس نمی‌خواد بفروشه، هر کدوم سهم مساوی می‌خوایم، خواهرم می‌خواد خودش توش زندگی کنه، برادرم پول نقد می‌خواد همین امسال. یه راه‌حل بده که همه راضی باشن."
+   },
+   {
+    "id": "u2",
+    "text": "آره، ثبتش کن."
+   }
+  ],
+  "reply": "داده‌ها و چهار شرط را جدا نوشتی. حالا بسنج این شرط‌ها با هم برآوردنی‌اند یا نه: اگر خانه فروخته نشود و خواهرت پس‌انداز نداشته باشد، پولِ نقدِ برادرت امسال از کجا می‌آید؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm6vr20f",
+     "title": "خانهٔ پدری و چهار وارث",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "خونه‌ی پدری رو هیچ‌کس نمی‌خواد بفروشه، هر کدوم سهم مساوی می‌خوایم، خواهرم می‌خواد خودش توش زندگی کنه، برادرم پول نقد می‌خواد همین امسال. یه راه‌حل بده که همه راضی باشن",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شمار وارث‌ها",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "چهار"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "راهی برای خانهٔ پدری که خواسته‌های چهار وارث را با هم برآورد"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm6vr20f\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"خونه حدود ۸ میلیارد می‌ارزه\",\"name\":\"ارزش خانه\",\"value\":\"8000000000\",\"value_span\":\"۸ میلیارد\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm6vr20f\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"خواهرم پس‌انداز نداره\",\"name\":\"پس‌انداز خواهر\",\"value\":\"\",\"value_span\":\"\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm6vr20f\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"برادرم امسال پول لازم داره\",\"name\":\"نیاز برادر\",\"value\":\"\",\"value_span\":\"\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm6vr20f\",\"replaces\":\"\"}],\"conditions\":[\"خونه فروخته نشه\",\"سهم هر کدوم مساوی باشه\",\"خواهرم توش زندگی کنه\",\"برادرم امسال پول نقدشو بگیره\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm6vr20f",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "خونه حدود ۸ میلیارد می‌ارزه",
+     "name": "ارزش خانه",
+     "value": "8000000000",
+     "value_span": "۸ میلیارد",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm6vr20f",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "خواهرم پس‌انداز نداره",
+     "name": "پس‌انداز خواهر",
+     "value": "",
+     "value_span": "",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm6vr20f",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "برادرم امسال پول لازم داره",
+     "name": "نیاز برادر",
+     "value": "",
+     "value_span": "",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm6vr20f",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    "خونه فروخته نشه",
+    "سهم هر کدوم مساوی باشه",
+    "خواهرم توش زندگی کنه",
+    "برادرم امسال پول نقدشو بگیره"
+   ],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Datum",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "خونه حدود ۸ میلیارد می‌ارزه",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n1",
+    "name": "ارزش خانه",
+    "value": "8000000000",
+    "unit": "",
+    "value_span": "۸ میلیارد",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Datum",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "خواهرم پس‌انداز نداره",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n2",
+    "name": "پس‌انداز خواهر",
+    "value": "",
+    "unit": "",
+    "value_span": "",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_3",
+   "kind": "Datum",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "برادرم امسال پول لازم داره",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n3",
+    "name": "نیاز برادر",
+    "value": "",
+    "unit": "",
+    "value_span": "",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_4",
+   "kind": "Part",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "خونه فروخته نشه",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt1",
+    "role": "condition",
+    "text": "خونه فروخته نشه"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_5",
+   "kind": "Part",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "سهم هر کدوم مساوی باشه",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt2",
+    "role": "condition",
+    "text": "سهم هر کدوم مساوی باشه"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_6",
+   "kind": "Part",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "خواهرم توش زندگی کنه",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt3",
+    "role": "condition",
+    "text": "خواهرم توش زندگی کنه"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t3_7",
+   "kind": "Part",
+   "at": "2026-10-16T09:00:34.291Z",
+   "src_msg": "u3",
+   "span": "برادرم امسال پول نقدشو بگیره",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt4",
+    "role": "condition",
+    "text": "برادرم امسال پول نقدشو بگیره"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

@@ -665,6 +665,11 @@ section('gaps');
   ok(r.st.calcs.find(x => x.id === 'r1#c1').ok && r.st.calcs.find(x => x.id === 'r1#c1').result === '2400000000', '(3b) A_s04 t27: «۱۲ میلیارد» ÷ ۵ … «۲٫۴» ⇒ 2.4e9 ✓');
   const O4n = clone(O4); O4n.data.forEach(d => { delete d.value_span; });
   r = run(mk(A4, O4n, { calc: [C('c1', '۱۲ تقسیم بر ۵ میشه ۲٫۴', '$1/$2', ['t3#n1', 't1#n1'], '2.4', '۲٫۴')] }, 'u27'));
+  { const c0 = mk('قیمت ۸ میلیارد بود، پنج نفریم.', {}, { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'قیمت ۸ میلیارد', 'قیمت', '8000000000', '۸ میلیارد'), D('n2', 'پنج نفریم', 'نفر', '5', 'پنج')] } }, 'u3'), r0 = run(c0, [], 't3');
+    const c1 = mk('۱۱ میلیارد نیست، ۱۲ میلیارده', { data: r0.st.data }, { retract: [R('۱۱ میلیارد نیست، ۱۲ میلیارده', 'datum', 't3#n1', '۱۱ میلیارد', '۱۲ میلیارد', '12000000000')] }, 'u24'), r1 = run(c1, r0.log, 't24');
+    const ctx27 = { data: r1.st.data.map(d => ({ id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id, value_span: d.value_span })) };
+    const r2 = run(mk('۱۲ تقسیم بر ۵ میشه ۲٫۴', ctx27, { calc: [C('c1', '۱۲ تقسیم بر ۵ میشه ۲٫۴', '$1/$2', ['t3#n1', 't3#n2'], '2.4', '۲٫۴')] }, 'u27'), r1.log, 't27');
+    ok(r1.st.data[0].value_span === '۱۲ میلیارد' && (r2.st.calcs.find(x => x.id === 't27#c1') || {}).ok, '(3b) a corrected datum\'s written span is her fix («۱۲ میلیارد», not the first «۸ میلیارد»), so its carried scale is that of the value it holds :: ' + J(r1.st.data[0])); }
   ok(!r.st.calcs.find(x => x.id === 'r1#c1').ok && r.st.calcs.find(x => x.id === 'r1#c1').result === '2.4', '(3b) an operand without her written span carries no scale (the page never infers a scale from digits) ⇒ ✗ stays');
   r = run(mk('سرورِ تازه ۳ میلیون و ۱۰۰ میشه، بودجه ۲ میلیون و ۵۰۰، ۵۹۹ کم دارم.', {}, { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'بودجه ۲ میلیون و ۵۰۰', 'بودجه', '2500000', '۲ میلیون و ۵۰۰'), D('n2', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه', 'سرور', '3100000', '۳ میلیون و ۱۰۰')] }, calc: [C('c1', '۵۹۹ کم دارم', '$2-$1', ['n1', 'n2'], '599', '۵۹۹')] }, 'u4'));
   ok(!r.st.calcs[0].ok, '(3b) the carried reading must be EXACT (599 000 ≠ 600 000 ⇒ ✗; no tolerance)');

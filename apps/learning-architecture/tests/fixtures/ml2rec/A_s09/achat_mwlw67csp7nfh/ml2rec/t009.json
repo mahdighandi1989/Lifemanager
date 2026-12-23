@@ -1,0 +1,296 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwlw67csp7nfh",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2026-11-18T09:03:06.629Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-18",
+   "jalali": "1405-08-27",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "یه اصلاحِ دیگه: گفتم این ماه ۳۵ تا فروختم — اشتباه بود، ۳۲ تا فروختم."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "پارتو رو هم نوشتم. برگردیم سرِ قیمت: فکر کنم با ۹۰۰ هزار، اگه ۳۲ تا بفروشم، سودم (۹۰۰ − ۳۸۰) × ۳۲ = ۱۶ میلیون و ۶۴۰ میشه. هنوز به ۲۰ نمی‌رسه."
+   },
+   {
+    "id": "u8",
+    "text": "یه اصلاح: اولش گفتم «تا ۱۵ آذر» باید قیمت رو اعلام کنم — اشتباه گفتم، تا ۲۰ آذره."
+   }
+  ],
+  "reply": "برنامهٔ موعد را صفحه نوبتِ پیش به ۲۰ آذر برد. اصلاحِ تعدادِ فروشِ این ماه (۳۵ ⇒ ۳۲) را هم فرستادم و صفحه نتیجه‌اش را می‌گوید. حالا با ۳۲ تا: اگر قیمت همان ۸۰۰ هزار بماند، سودِ ماه چند درمی‌آید؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwlw74n1g1c",
+     "title": "قیمتِ کیکِ ماهِ بعد",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvaqmv1nqgc",
+     "title": "قیمتِ کیک برای سودِ ماهی ۲۰ میلیون",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwlw4w0gn2z",
+     "title": "قیمتِ کیکِ سفارشیِ تولد چند باشد که سود ماهانه ۲۰ میلیون شود؟",
+     "focused": false
+    },
+    {
+     "id": "t2#new:1",
+     "title": "قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "قیمتِ ماهِ بعد رو به سه تا کافه‌ای که ازم کیک می‌گیرن اعلام کنم",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "اگه گرون کنم همون تعداد رو می‌خرن"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "قیمت فعلی",
+     "value": "800000",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t2#n2",
+     "name": "فروش این ماه",
+     "value": "35",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۳۵"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ هر کیک",
+     "value": "380000",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۳۸۰ هزار"
+    },
+    {
+     "id": "t6#n1",
+     "name": "سهم کره و شکلات از هزینه",
+     "value": "70",
+     "unit": "درصد",
+     "problem_id": "pb_l_mwlw74n1g1c",
+     "value_span": "۷۰"
+    },
+    {
+     "id": "t7#n1",
+     "name": "قیمت آزمایشی",
+     "value": "900000",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74n1g1c",
+     "value_span": "۹۰۰ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "فروش فرضی",
+     "value": "32",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74n1g1c",
+     "value_span": "۳۲"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t7#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t7#n2"
+     ],
+     "result": "16640000",
+     "result_span": "۱۶ میلیون و ۶۴۰"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#dl1",
+     "old": "2026-12-06",
+     "fix": "2026-12-11",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqmv1nqgc",
+     "text": "یک ماه کیک را ۸۰۰ هزار تومن می‌فروشم و تعداد را می‌شمارم"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwlw74n1g1c\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"گفتم این ماه ۳۵ تا فروختم — اشتباه بود، ۳۲ تا فروختم\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t2#n2\",\"msg_id\":\"\",\"old_span\":\"۳۵\"},\"fix_span\":\"۳۲ تا\",\"fix_value\":\"32\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwlw74n1g1c",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "گفتم این ماه ۳۵ تا فروختم — اشتباه بود، ۳۲ تا فروختم",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t2#n2",
+     "msg_id": "",
+     "old_span": "۳۵"
+    },
+    "fix_span": "۳۲ تا",
+    "fix_value": "32",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "Correction",
+   "at": "2026-11-18T09:03:06.629Z",
+   "src_msg": "u9",
+   "span": "گفتم این ماه ۳۵ تا فروختم — اشتباه بود، ۳۲ تا فروختم",
+   "problem_id": "pb_l_mwlw74n1g1c",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "corr_id": "t9#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t2#n2",
+     "msg_id": "",
+     "old_span": "۳۵"
+    },
+    "fix_span": "۳۲ تا",
+    "fix_value": "32",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

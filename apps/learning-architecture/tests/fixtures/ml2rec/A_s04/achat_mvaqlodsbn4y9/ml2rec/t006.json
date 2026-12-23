@@ -1,0 +1,238 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlodsbn4y9",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-10-25T09:00:28.573Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "یه اصلاح: تو پیامِ داده‌ها گفتم «خونه حدود ۸ میلیارد می‌ارزه» — اشتباه گفتم، قیمتِ کارشناسی ۱۱ میلیارد بود؛ ۱۱ میلیارد درسته."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "دیشب نشستم حساب کردم. خونه فروخته نشه ولی برادرم امسال نقد بخواد، خواهرم هم پولی نداره که سهمشو بخره... پس راهی نیست. ولش کنم دیگه، هیچ کاری نمیشه کرد."
+   },
+   {
+    "id": "u5",
+    "text": "جلسه خراب شد، دعوامون شد. عصبانیم، وقتم هدر رفت. فکر کنم باید خود مسئله رو یه جور دیگه بگم."
+   }
+  ],
+  "reply": "اصلاحِ قیمتِ خانه (۸ ⇒ ۱۱ میلیارد، کارشناسی) را فرستادم؛ صفحه نتیجه‌اش را می‌گوید. با این عدد، سهمِ هر کدام از چهار نفر چقدر می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm6vr20f",
+     "title": "خانهٔ پدری و چهار وارث",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "خونه‌ی پدری رو هیچ‌کس نمی‌خواد بفروشه، هر کدوم سهم مساوی می‌خوایم، خواهرم می‌خواد خودش توش زندگی کنه، برادرم پول نقد می‌خواد همین امسال. یه راه‌حل بده که همه راضی باشن",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شمار وارث‌ها",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "چهار"
+    },
+    {
+     "id": "t3#n1",
+     "name": "ارزش خانه",
+     "value": "8000000000",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm6vr20f",
+     "value_span": "۸ میلیارد"
+    },
+    {
+     "id": "t3#n2",
+     "name": "پس‌انداز خواهر",
+     "value": "",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm6vr20f"
+    },
+    {
+     "id": "t3#n3",
+     "name": "نیاز برادر",
+     "value": "",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm6vr20f"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqm6vr20f",
+     "text": "جلسهٔ خانوادگی جمعه: دو راه را می‌گویم و می‌پرسم برادر با پرداختِ دوساله کنار می‌آید"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "راهی برای خانهٔ پدری که خواسته‌های چهار وارث را با هم برآورد"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm6vr20f\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"گفتم «خونه حدود ۸ میلیارد می‌ارزه» — اشتباه گفتم، قیمتِ کارشناسی ۱۱ میلیارد بود\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t3#n1\",\"msg_id\":\"\",\"old_span\":\"۸ میلیارد\"},\"fix_span\":\"۱۱ میلیارد\",\"fix_value\":\"11000000000\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm6vr20f",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "گفتم «خونه حدود ۸ میلیارد می‌ارزه» — اشتباه گفتم، قیمتِ کارشناسی ۱۱ میلیارد بود",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t3#n1",
+     "msg_id": "",
+     "old_span": "۸ میلیارد"
+    },
+    "fix_span": "۱۱ میلیارد",
+    "fix_value": "11000000000",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Correction",
+   "at": "2026-10-25T09:00:28.573Z",
+   "src_msg": "u6",
+   "span": "گفتم «خونه حدود ۸ میلیارد می‌ارزه» — اشتباه گفتم، قیمتِ کارشناسی ۱۱ میلیارد بود",
+   "problem_id": "pb_l_mvaqm6vr20f",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "corr_id": "t6#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t3#n1",
+     "msg_id": "",
+     "old_span": "۸ میلیارد"
+    },
+    "fix_span": "۱۱ میلیارد",
+    "fix_value": "11000000000",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

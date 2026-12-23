@@ -1,0 +1,304 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mxa8re5dxz3cw",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2027-02-09T10:01:49.458Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2027-02-09",
+   "jalali": "1405-11-20",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "دادهٔ آذر اومد: آذر هیچ کمپینی نداشتیم و فروش نسبت به آذرِ پارسال ۴٪ رشد کرد، همون روندِ همیشگی. پس اون ۵ واحدِ آبان احتمالاً سیگنال بوده نه نویز، ولی با یه ماه داده هنوز مطمئن نیستم."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "مقایسه کردم: شیراز تبلیغ نداشت (فیلتر جغرافیایی کمپین)، فروش آبانش ۲۶٪ رشد کرد؛ شهرهای دارای تبلیغ میانگین ۳۱٪. پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد. داوری قطعی هم گفت سقف ۶۶.۷٪ و من ۷۵٪ بیش‌اطمینان بودم. پرونده رو بستم. حالا متن کوتاه گزارش به مدیرعامل رو کمکم کن، صادق باشه."
+   },
+   {
+    "id": "u6",
+    "text": "یه جا می‌خوام این ادعا رو نگه دارم که «اثرِ خالصِ تبلیغ حدودِ ۵ واحد درصده» و ماهِ دیگه که دادهٔ آذر اومد دوباره بسنجمش. فرض‌هایی هم که پشتشه (شیراز شبیهِ بقیهٔ شهرهاست؛ رشدِ آبان فصلیه) یه جا بمونه، و این‌که فروش بیشتر از کجا میاد."
+   }
+  ],
+  "reply": "آذرِ بی‌کمپین با ۴٪ همان روندِ همیشگی است، پس آذر خط‌مبنا را تأیید می‌کند و آن ۵ واحدِ آبان را بیشتر شبیهِ اثر نشان می‌دهد — و درست می‌گویی که یک ماه هنوز کم است. پیش از قدمِ بعد، یک نگاه به عقب: از «معلومه که از تبلیغه» تا این‌جا، چه پیشرفتی کردی و دربارهٔ خودت چه آموختی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mxbo90ywrhx",
+     "title": "اثرِ خالصِ تبلیغِ آبان",
+     "focused": true
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "دوباره بسنجمش",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "به مدیرعامل گزارش بدم",
+     "date": "2026-12-10"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "شاید بلک فرایدی؟"
+    },
+    {
+     "id": "t4#g1",
+     "text": "شاید تبلیغ فقط یه کم اضافه کرده؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "فروش مهرِ پارسال",
+     "value": "520",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۵۲۰"
+    },
+    {
+     "id": "t4#n2",
+     "name": "فروش آبانِ پارسال",
+     "value": "650",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۶۵۰"
+    },
+    {
+     "id": "t5#n1",
+     "name": "رشد شیرازِ بی‌تبلیغ",
+     "value": "26",
+     "unit": "٪",
+     "problem_id": "",
+     "value_span": "۲۶"
+    },
+    {
+     "id": "t5#n2",
+     "name": "رشد شهرهای با تبلیغ",
+     "value": "31",
+     "unit": "٪",
+     "problem_id": "",
+     "value_span": "۳۱"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "($2-$1)/$1*100",
+     "inputs": [
+      "t4#n1",
+      "t4#n2"
+     ],
+     "result": "25",
+     "result_span": "۲۵"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$2-$1",
+     "inputs": [
+      "t5#n1",
+      "t5#n2"
+     ],
+     "result": "5",
+     "result_span": "۵"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mxbo90ywrhx\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"فروش نسبت به آذرِ پارسال ۴٪ رشد کرد\",\"name\":\"رشد آذرِ بی‌کمپین\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"٪\",\"problem_ref\":\"pb_l_mxbo90ywrhx\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"دادهٔ آذر اومد\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"اون ۵ واحدِ آبان احتمالاً سیگنال بوده نه نویز\",\"problem_ref\":\"pb_l_mxbo90ywrhx\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mxbo90ywrhx",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "فروش نسبت به آذرِ پارسال ۴٪ رشد کرد",
+     "name": "رشد آذرِ بی‌کمپین",
+     "value": "4",
+     "value_span": "۴",
+     "unit": "٪",
+     "problem_ref": "pb_l_mxbo90ywrhx",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "span": "دادهٔ آذر اومد",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "اون ۵ واحدِ آبان احتمالاً سیگنال بوده نه نویز",
+    "problem_ref": "pb_l_mxbo90ywrhx"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Datum",
+   "at": "2027-02-09T10:01:49.458Z",
+   "src_msg": "u7",
+   "span": "فروش نسبت به آذرِ پارسال ۴٪ رشد کرد",
+   "problem_id": "pb_l_mxbo90ywrhx",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#n1",
+    "name": "رشد آذرِ بی‌کمپین",
+    "value": "4",
+    "unit": "٪",
+    "value_span": "۴",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t7_2",
+   "kind": "PlanDone",
+   "at": "2027-02-09T10:01:49.458Z",
+   "src_msg": "u7",
+   "span": "دادهٔ آذر اومد",
+   "problem_id": "pb_l_mxbo90ywrhx",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t7_3",
+   "kind": "Guess",
+   "at": "2027-02-09T10:01:49.458Z",
+   "src_msg": "u7",
+   "span": "اون ۵ واحدِ آبان احتمالاً سیگنال بوده نه نویز",
+   "problem_id": "pb_l_mxbo90ywrhx",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#g1",
+    "text": "اون ۵ واحدِ آبان احتمالاً سیگنال بوده نه نویز"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:c3db4d16de"
+}

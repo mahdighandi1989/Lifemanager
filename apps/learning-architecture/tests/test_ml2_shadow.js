@@ -15,6 +15,8 @@
 //   same      flag on ⇒ her VISIBLE page is unchanged: per turn the chat lines, the main view text, marks, overlay and tour text, the final
 //             records, the prompts sent to the coach and the closed questions to her are identical (after the replay's own normalizer)
 //             to flag off, on four round-33 runs with corrections, take-backs and plans (C_aC3, B_s14, B_oB1, B_dB1)
+//   gaps      (ml2-gaps, contract ml2.x5) the held item in the context and its completion by held_id; her written spans in the context;
+//             the ✗ of her lines in the ST diff on both sides (old coach.arithBad, the store's ok:false)
 //   purity    a52 holds no Arabic-script character; the bundle carries a52 last; the shadow never writes (S.put / S.del / localStorage)
 //   s5        (ml2 S5, STATE rulings Q2/Q3) on a live page with synthetic records: ONE id space (the shadow is seeded with EV49.fromOpen of the
 //             page's own records at the session's first turn — the context lists the page ids, an output that names them is accepted); the
@@ -273,6 +275,54 @@ function sameVisible(a, b, tag) {
       ok(o.recKeys && ['sid', 'turn', 'msg_id', 'at', 'model', 'v', 'ctx', 'tries', 'ok', 'out', 'events', 'dropped', 'asks', 'skipped', 'ms', 'usage'].every(k => o.recKeys.indexOf(k) >= 0), 'the ml2rec record of design §6.1 is handed to window.__llaML2Record :: ' + J(o.recKeys));
       ok(o.fu.sup === o.fu.before && o.fu.fu.some(x => x[0] === 'DATE' && x[1] === 'only_old' && /خرید کاغذ/.test(x[2])) && J(o.fu.turns) === J([0, 1]), 'a follow-up «[سامانه…]» turn compares the chain again: the turn\'s earlier entries are superseded (sup), the plan the old engine wrote in the follow-up is a new entry :: ' + J(o.fu));
       ok(o.old.stage.indexOf('step') >= 0 && o.old.stage.indexOf('check') >= 0 && o.old.loop.some(x => x[0] === 'sys|104' && x[1].kind === 'done_other_way'), 'old-side projection: a live step closed from the chat, coach.checkRep and a tool-fit reply (pre22 sys «other» ⇒ done_other_way) :: ' + J(o.old));
+      await R.close();
+    }
+    /* ================= gaps (ml2-gaps, STATE «Rulings on the gaps» of «ml2-s5 DONE», contract ml2.x5) ================= */
+    if (want('gaps')) {
+      cur = 'gaps';
+      const R = await run('B_s14', 2);
+      const o = await R.page.evaluate(async ([SCH]) => {
+        const SH = APP.SH52, o = {}; APP.Q31 = APP.Q31 || {}; const was = APP.Q31.ML2_SHADOW; APP.Q31.ML2_SHADOW = true; SH.reset();
+        const at = new Date().toISOString(), HS = 'تا جمعه پیش‌نویس رو برای استادم می‌فرستم';
+        const s = { id: 's_tgaaaaaa', msgs: [{ role: 'user', text: 'بودجه ۲ میلیون و ۵۰۰ و سرور ۳ میلیون و ۱۰۰ میشه، ۵۰۰ کم دارم. ' + HS + '.', at: at, seq: 1 }], plans: [], coach: {} };
+        const fill = (ctx, f) => { const deref = (x) => { while (x && x.$ref) { const d = SCH.$defs[x.$ref.replace('#/$defs/', '')]; x = Object.assign({}, d, x); delete x.$ref; } return x; };
+          const emp = (x0, n) => { const x = deref(x0), t = [].concat(x.type || []); if (n === 'problem_ref') return 'none'; if (t.includes('array')) return []; if (t.includes('null')) return null; if (t.includes('boolean')) return false;
+            if (t.includes('integer')) return x.minimum > 0 ? null : 0; if (t.includes('object')) { const r = {}; (x.required || []).forEach(k => { r[k] = emp(x.properties[k], k); }); return r; }
+            if (t.includes('string')) { if ('const' in x) return x.const; if (x.enum) return x.enum.includes('') ? '' : x.enum.includes('none') ? 'none' : x.enum[0]; return ''; } return null; };
+          const fl = (x0, v, n) => { const x = deref(x0), t = [].concat(x.type || []); if (v === undefined) return emp(x0, n); if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && x.properties) { const r = {}; (x.required || []).forEach(k => { r[k] = fl(x.properties[k], v[k], k); }); return r; }
+            if (t.includes('array') && Array.isArray(v) && x.items) return v.map(y => fl(x.items, y, n)); return v; };
+          return fl(SCH, Object.assign({ v: SCH.properties.v.const, msg_id: ctx.msg.id }, f), ''); };
+        const D = (id, span, value, vs) => ({ id: id, span: span, name: id, value: value, value_span: vs, unit: '', problem_ref: 'none', replaces: '' });
+        const ctxs = [];
+        SH.transport = (ctx) => { ctxs.push(JSON.parse(JSON.stringify(ctx)));
+          if (ctxs.length === 1) return Promise.resolve(JSON.stringify(fill(ctx, { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'بودجه ۲ میلیون و ۵۰۰', '2500000', '۲ میلیون و ۵۰۰'), D('n2', 'سرور ۳ میلیون و ۱۰۰ میشه', '3100000', '۳ میلیون و ۱۰۰')] },
+            calc: [{ id: 'c1', span: '۵۰۰ کم دارم', expr: '$2-$1', inputs: ['n1', 'n2'], result: '500', result_span: '۵۰۰', approx: false, approx_span: '', problem_ref: 'none', replaces: '' }],
+            uncertain: [{ field: 'plans', span: HS, options: ['این جمعه', 'جمعهٔ بعد'] }] })));
+          const h = (ctx.open.held || [])[0] || {};
+          return Promise.resolve(JSON.stringify(fill(ctx, { plans: [{ span: HS, what_span: 'پیش‌نویس رو برای استادم می‌فرستم', when: { span: 'جمعهٔ بعد', hour: '', iso: APP.V50.calReadings('جمعهٔ بعد', ctx.today.iso).isos.slice(-1)[0] }, held_id: h.id || 'none_held', repeat: { per: '', n: 0 }, same_as: '', on_guess: '', step_id: '', problem_ref: 'none' }] }))); };
+        try {
+          SH.beforeTurn(s, s.msgs[0].text); SH.afterTurn(s, { reply: 'باشه.' }); await SH.idle();
+          s.msgs.push({ role: 'ai', text: 'کدام جمعه؟', at: at }); s.msgs.push({ role: 'user', text: 'جمعهٔ بعد.', at: at, seq: 2 });
+          SH.beforeTurn(s, 'جمعهٔ بعد.'); SH.afterTurn(s, { reply: 'باشه.' }); await SH.idle();
+          const st = SH.state(s.id) || {};
+          o.held2 = ctxs[1] && ctxs[1].open.held; o.data2 = ctxs[1] && ctxs[1].open.data.map(d => [d.id, d.value_span || '']); o.calc2 = ctxs[1] && ctxs[1].open.calcs.map(c => [c.id, c.result, c.result_span || '']);
+          o.plans = (st.plans || []).map(p => [p.id, p.text, p.src_msg, p.held || '']); o.held = (st.held || []).map(h => [h.id, h.src_msg, !!h.resolved]);
+          o.ctx3held = SH.open(s, st).held;
+          const DD = SH.diff(); o.st1 = DD.entries.filter(e => e.turn === 1 && e.family === 'ST').map(e => [e.kind, e.key]);
+          /* the old side: the ✗ table coach.arithBad is projected as «wrong|»; leaving the table (its last-12 window) is no entry */
+          s.coach.arithBad = [{ seq: 1, text: 'x', expr: '۷ − ۲', said: '۴' }, { seq: 1, text: 'x', expr: '۱ + ۱', said: '۳', other: 'نوه' }];
+          const F1 = SH.oldFacts(s); o.oldST = F1.ST.map(x => x.key);
+          const F0 = JSON.parse(JSON.stringify(F1)); s.coach.arithBad = []; const d0 = SH.delta(F0, SH.oldFacts(s)); o.gone = d0.ST.length;
+        } finally { APP.Q31.ML2_SHADOW = was; SH.transport = null; }
+        return o;
+      }, [SCHEMA]);
+      ok(o.held2 && o.held2.length === 1 && o.held2[0].id === 't1#h1' && o.held2[0].msg_id === 'u1' && /پیش‌نویس رو برای استادم/.test(o.held2[0].span) && o.held2[0].field === 'plans',
+        '(2) the next context lists the quiet hold as a held item with its id, its own message and its words :: ' + J(o.held2));
+      ok(o.plans && o.plans.length === 1 && o.plans[0][2] === 'u1' && o.plans[0][3] === 't1#h1' && J(o.held) === J([['t1#h1', 'u1', true]]) && Array.isArray(o.ctx3held) && o.ctx3held.length === 0,
+        '(2) her next message completes it by held_id: the plan is booked from the held message (src u1), the hold resolved, no longer in the context :: ' + J([o.plans, o.held, o.ctx3held]));
+      ok(o.data2 && o.data2.some(d => d[1] === '۳ میلیون و ۱۰۰') && o.calc2 && o.calc2.some(c => c[1] === '500' && c[2] === '۵۰۰'), '(3b) the context lists her written spans (value_span / result_span) — what the carried scale is read from :: ' + J([o.data2, o.calc2]));
+      ok(o.st1 && o.st1.some(x => x[0] === 'only_ml2' && x[1] === 'wrong|500 کم دارم'), '(3c) the store\'s ✗ (500 ≠ 600 000 under every reading) is a «wrong|» fact of the ST diff :: ' + J(o.st1));
+      ok(o.oldST && o.oldST.filter(k => /^wrong\|/.test(k)).length === 1 && o.gone === 0, '(3c) old side: coach.arithBad (her line; another person\'s line excluded) is a «wrong|» fact; dropping out of the table is no entry :: ' + J([o.oldST, o.gone]));
       await R.close();
     }
     /* ================= purity ================= */
