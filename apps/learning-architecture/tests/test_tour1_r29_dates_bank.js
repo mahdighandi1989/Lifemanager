@@ -47,16 +47,25 @@ const HELPERS = () => {
   let ctx = null, p = null;
   const open = async (ms) => { if (ctx) await ctx.close().catch(() => { }); if (!b.isConnected()) b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Tehran' }); p = await ctx.newPage();
     p.on('pageerror', e => errors.push('pageerror: ' + e.message)); p.on('dialog', d => { d.dismiss(); }); await p.route('**/fonts.googleapis.com/**', r => r.abort());
-    await p.clock.install({ time: new Date(ms) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS); };
+    await p.clock.install({ time: new Date(ms) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS); await p.evaluate((o) => { APP.Q31.TK33_DONE = o; }, OLD33); };
   const E = (fn, arg) => p.evaluate(fn, arg);
   let K = 0;   // روزِ هفتهٔ این اجرا
   const fresh = async (n) => { await open(T0 + (K + (n || 0)) * 864e5); };
   const day = async (n) => { await p.clock.setSystemTime(new Date(T0 + (K + n) * 864e5)); };
   const WDS = (process.env.WD ? process.env.WD.split(',').map(Number) : [0, 1, 2, 3, 4, 5, 6]);
-  const B = (n, ok, x) => { const e = ALL[BASE + n - 1]; if (!e) { errors.push('bank #' + n + ' missing'); return; } const key = n; res[key] = (res[key] === undefined ? true : res[key]) && !!ok;
+  let MODE33 = null, BAD33 = 0, OLD33 = false;
+  /* دورِ ۳۳ (take33، §10.2 — B31·D45/C33-17): قلم‌هایی که بستنِ خاموشِ صفحه را می‌خواستند (کار از هم‌فعلیِ جمله «انجام شد») حالا دوسویه‌اند: با APP.Q31.TK33_DONE (راهِ قرنطینه)
+     همان انتظار می‌گذرد؛ بی آن، همان وارسی باید بشکند و صفحه به جای بستن یک پرسشِ بستهٔ «… همان ⟨کار⟩ بود؟ انجام شد؟» دارد (s._done33 باز). */
+  const B = (n, ok, x) => { if (MODE33 === 'new') { if (ok) BAD33++; return; } if (MODE33 === 'old' && !ok) { errors.push('bank R4 #' + n + ' TK33_DONE on (old path), k=' + K + ' :: ' + JSON.stringify(x).slice(0, 600)); return; }
+    const e = ALL[BASE + n - 1]; if (!e) { errors.push('bank #' + n + ' missing'); return; } const key = n; res[key] = (res[key] === undefined ? true : res[key]) && !!ok;
     if (!ok) errors.push('bank R4 #' + n + ' (file #' + (BASE + n - 1) + ', k=' + K + ') «' + e.text.slice(0, 80) + '» :: ' + JSON.stringify(x).slice(0, 1400)); };
   const on = (n) => !process.env.ONLY || process.env.ONLY.split(',').includes(String(n));
-  const run = async (n, fn, ks) => { if (!on(n)) return; for (const k of (ks || WDS)) { K = k; for (let t = 0; t < 2; t++) { try { await fn(k); break; } catch (e) { const m = String(e && e.message || e).split('\n')[0]; if (t === 0 && /crashed|ERR_ABORTED|ERR_FAILED|closed/i.test(m)) { try { await b.close(); } catch (e2) { } b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = null; continue; } errors.push('bank R4 #' + n + ' k=' + k + ' exception: ' + m); res[n] = false; break; } } } };
+  const REOPEN33 = { 3: 1, 12: 1, 23: 1 };
+  const run = async (n, fn, ks) => { if (!REOPEN33[n]) return run0(n, fn, ks); if (!on(n)) return;
+    MODE33 = 'old'; OLD33 = true; await run0(n, fn, ks);
+    MODE33 = 'new'; OLD33 = false; await run0(n, async (k) => { BAD33 = 0; await fn(k); const q = await p.evaluate(() => { const s = __cur(); return s && s._done33 ? s._done33.state : ''; }); if (BAD33 || q !== 'open') errors.push('bank R4 #' + n + ' k=' + k + ' new path (TK33_DONE off): the old silent close must not happen and one closed question must be open :: bad=' + BAD33 + ' q=' + q); }, ks);
+    MODE33 = null; res[n] = !errors.some(e => e.indexOf('bank R4 #' + n + ' ') === 0); };
+  const run0 = async (n, fn, ks) => { if (!on(n)) return; for (const k of (ks || WDS)) { K = k; for (let t = 0; t < 2; t++) { try { await fn(k); break; } catch (e) { const m = String(e && e.message || e).split('\n')[0]; if (t === 0 && /crashed|ERR_ABORTED|ERR_FAILED|closed/i.test(m)) { try { await b.close(); } catch (e2) { } b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); ctx = null; continue; } errors.push('bank R4 #' + n + ' k=' + k + ' exception: ' + m); res[n] = false; break; } } } };
   const NOAMB = (l) => !l.some(x => /امروز خودش|همین امروز یا/.test(x));
 
   /* دو تماسِ ثبت‌شده (📌 با گزارشِ برنامهٔ مدل، و ⏰ ِ حرفِ خودش) — #138–#140، #160 */
