@@ -746,3 +746,25 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Refuse no-op corrections in the fold (after unit conversion), not in the renderer, and keep the refusal in an audit trail.
 4. Convert units only by exact definitional ratios from a closed table; when no exact ratio exists, ask once instead of assuming a convention.
 5. Seed random property tests reproducibly (print the seed, allow an override) and replay every labelled case through the store, too.
+
+## Update 2026-12-23 — revising the contract before anything calls it: rule every label gap, flatten the schema at build time, keep the caller behind an off flag (Pólya pre-R34 «ml2-s0», step S0)
+- **Challenge.** A strict extractor schema, a verifier and a store existed, but the contract still had gaps a code-blind label bank had found (51 cases nobody could score), a description that contradicted its own enum (`uncertain` "irreversible only" vs reversible fields listed), and no way to say "she rounded" except a boolean the model sets by itself. The model call also needs the schema in a form the provider accepts.
+- **Solution.**
+  - Rule each gap from the recorded rulings and the owner's axioms, write the rule into the schema text the model reads, and move the case back into a scored file with its label — or keep it with an explicit reason (here: 48 moved, 2 were duplicates of scored cases, 1 kept).
+  - Make text and enum agree by splitting the effect, not the field list: an uncertain field is never booked; the page asks only when the reading feeds an irreversible effect (or its input: story, derivation edges, a confidence that will be settled); every other uncertain field is a quiet hold.
+  - Turn a self-declared flag into evidence the verifier can check: `approx` counts only with `approx_span` — her own words of approximation (or the problem's words asking for a whole number) found by containment. No word list on the page.
+  - Flatten at build time (inline `$ref`, drop `x-*`/`pattern`/`additionalProperties`, `const` ⇒ one-value enum, type unions ⇒ `nullable`, keep `propertyOrdering`), embed it in the bundle as inert data, and test the copy against the source node by node (required, enums, types, bounds) with mutations that must turn the test red.
+  - Ship the caller as a skeleton behind an off flag with an injectable transport; prove "off ⇒ nothing runs" (no transport call, no new globals but its own names, no page file references it) and diff the bundle (prefix byte-identical; only the new chunk + the uncalled modules changed).
+- **Pitfalls met.**
+  - Inlining `$ref` copies the shared definition's long description into every use (95 kB); say it once at the root instead.
+  - `json.dumps(sort_keys=True)` reorders properties; a structural comparison then fails and the model loses the field order — keep the source order and emit `propertyOrdering`.
+  - A rounding rule tightened by ruling relabels old cases (approx without a signal ⇒ `calc_wrong`); counts stay, labels change — report them.
+  - Relaxing one verifier check (a goal number may come from the open goal) changes an existing case's page verdict without changing its label; record that in the case note.
+  - Async checks counted after the section pointer moved land in the wrong section; pin the section inside the callback.
+
+### How to Apply Elsewhere
+1. Before the first caller exists, rule every open label gap into the contract text and re-score the cases; never leave "ambiguous" as a silent bucket.
+2. When a description and an enum disagree, decide from the design's stated purpose and record why; prefer splitting by effect (ask vs quiet hold) over shrinking the field list.
+3. Replace a model's self-declared boolean with a span the verifier can find in the source text.
+4. Generate provider-specific schemas at build time from one source and test equivalence structurally, with mutation checks.
+5. Land the caller behind an off flag with an injectable transport, and prove inertness by test and by a byte-level bundle diff.

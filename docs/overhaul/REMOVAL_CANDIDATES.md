@@ -650,3 +650,10 @@ Context (round-33 fixer cycle, «fix the family at its root»; roadmap §10.2): 
 | `Q31.TK33_XPROB` | a38 `sessCands` story candidates | copy asks for «از گفت‌وگو» records of another problem's story | B32·D18 (dinner goal) |
 | `Q31.TK33_DONE` | a41 `PR.doneFromHer28` | the page closed a plan/deadline/day-ask from its own verb/object match; now it closes only on the model's `plan_done`/`deadline_done`, else one closed question «… همان ⟨کار⟩ بود؟ انجام شد؟» (A.ARB kind `done`) | B31·D45, C33-17 |
 Status: code kept, flags false. Delete only with the owner's approval.
+
+### ML2 extractor, step S0 (builder «ml2-s0») — `APP.Q31.ML2` (apps/learning-architecture/src/app/a48_extract.js) — 2026-12-23
+Context: design `docs/decisions/2026-12-23-ml2-design.md` §7.1 (migration). The extractor skeleton (`APP.X48`: context, prompt, validate, parse, call with one retry, extract through `APP.EV49`) and the build-time flattened schema (`APP.ML2_SCHEMA`) are in the bundle but inert. Nothing calls `APP.X48` yet; shadow mode (S3) will be the first caller, and the family switches (S7–S13) will add their own `Q31.ML2_*` / `Q31.OLD_*` rows here.
+| Flag | Function | Off (default) | On |
+|---|---|---|---|
+| `Q31.ML2` | a48 `X48.run` (and every later ML2 caller) | `run()` returns null: no context is built, no model is called, nothing is booked; the page behaves exactly as before | the extractor runs after the coach reply (S3: shadow only — events folded into a shadow store, never applied) |
+Status: new path, flag false. Delete only with the owner's approval.
