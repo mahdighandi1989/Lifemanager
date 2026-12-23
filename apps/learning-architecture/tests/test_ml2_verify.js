@@ -172,9 +172,9 @@ ok(thr('$1/0', [3]) && thr('5%0'), 'division / remainder by zero is an error, ne
 ok(thr('$2+1', [3]) && thr('$1+1', [NaN]), 'missing or non-numeric input');
 ok(thr('alert(1)') && thr('2**3') && thr('2+') && thr('(2+3') && thr('2 3') && thr('Math.PI'), 'outside the expr alphabet / malformed');
 ok(V.herUnit('۴٫۱۷ میلیون') === 10000, 'step of «۴٫۱۷ میلیون» = 0.01 × 10^6');
-ok(V.herUnit('۵٫۳۳ متر') === 0.01 && V.herUnit('۱٫۳') === 0.1 && V.herUnit('۳ تا') === 1 && V.herUnit('۱۲۰۱') === 1, 'steps of decimals and integers (her last WRITTEN digit)');
-ok(V.herUnit('۱۲۰۰') === 100 && V.herUnit('۱۲۰۰') === V.herUnit('هزار و دویست'), 'ml2-gaps2 (ruling Q2): «۱۲۰۰» has the step of «هزار و دویست» (100: the place of its last non-zero digit), no longer 1');
-ok(V.herUnit('دو میلیون') === 1e6 && V.herUnit('بیست') === 10 && V.herUnit('یازده') === 1 && V.herUnit('سیصد و بیست هزار') === 10000, 'steps of number words × scale');
+ok(V.herUnit('۵٫۳۳ متر') === 0.01 && V.herUnit('۱٫۳') === 0.1 && V.herUnit('۳ تا') === 1 && V.herUnit('۱۲۰۰') === 1, 'steps of decimals and integers (her last WRITTEN digit; a bare whole number is exact to the unit)');
+ok(V.herUnit('۱۲۰۰', undefined, true) === 100 && V.herUnit('۱۲۰۰', undefined, true) === V.herUnit('هزار و دویست', undefined, true), 'ml2-gaps2: with her sign of approximation «۱۲۰۰» has the step of «هزار و دویست» (100: the place of its last non-zero digit)');
+ok(V.herUnit('دو میلیون') === 1e6 && V.herUnit('بیست') === 1 && V.herUnit('بیست', undefined, true) === 10 && V.herUnit('یازده') === 1 && V.herUnit('سیصد و بیست هزار') === 10000, 'steps of number words × scale');
 ok(V.herUnit('هزار') === 1000 && V.herUnit('هیچی') === 1, 'bare scale; no numeral ⇒ 1');
 // edges: exactly one step passes, a hair beyond fails; no conventional tolerance anywhere
 ok(V.withinStep(4166666.67, 4170000, '۴٫۱۷ میلیون'), '200 000 000 / 48 ≈ «۴٫۱۷ میلیون»');
@@ -379,14 +379,26 @@ section('gaps2');
   ok(has(V.readings('۱ میلیون و ۳۰۰'), 1000300) && has(V.readings('۱ میلیون و ۳۰۰'), 1300000), 'mixed: «۱ میلیون و ۳۰۰» reads 1 000 300 and 1 300 000');
   ok(eq(V.carried('۱ میلیون و ۳۰۰', 1300000), [1000]) && eq(V.carried('۱ میلیون و ۳۰۰', 1000300), []), 'mixed: its thousand reading carries the thousand; its units reading nothing');
   /* (b) digits with trailing zeros get the step of the number word of the same value (wstep: the place of the last non-zero digit) */
-  ok(V.herUnit('۳۰۰') === 100 && V.herUnit('۳۰۰') === V.herUnit('سیصد') && V.herUnit('۷۰') === V.herUnit('هفتاد') && V.herUnit('۵۰۰۰') === V.herUnit('پنج هزار'), 'step: «۳۰۰» = «سیصد» (100), «۷۰» = «هفتاد» (10), «۵۰۰۰» = «پنج هزار» (1000)');
+  /* coordinator ruling on Q1: a bare whole number (no scale word, no approx_span) is exact to the unit — digits and words alike; trailing zeros
+     count only under a scale word (written or carried) or with her sign of approximation */
+  ok(V.herUnit('۳۰۰') === 1 && V.herUnit('سیصد') === 1 && V.herUnit('۷۰') === 1 && V.herUnit('هفتاد') === 1, 'step: bare «۳۰۰», «سیصد», «۷۰», «هفتاد» ⇒ 1');
+  ok(V.herUnit('۳۰۰', undefined, true) === 100 && V.herUnit('۳۰۰', undefined, true) === V.herUnit('سیصد', undefined, true) && V.herUnit('۷۰', undefined, true) === 10 && V.herUnit('۵۰۰۰', undefined, true) === V.herUnit('پنج هزار'),
+    'step with approx_span: «۳۰۰» = «سیصد» (100), «۷۰» (10); «پنج هزار» (scale word) = «۵۰۰۰» with approx (1000)');
+  ok(V.herUnit('۳۰۰ هزار') === 100000 && V.herUnit('پنج هزار') === 1000, 'step under a written scale word: the place of the last non-zero digit × the scale');
   ok(V.herUnit('۱ میلیون و ۳۰۰', 1300000) === 100000 && V.herUnit('۱ میلیون و ۳۰۰', 1300000) === V.herUnit('یک میلیون و سیصد هزار'), 'step: the thousand reading of «۱ میلیون و ۳۰۰» = that of «یک میلیون و سیصد هزار» (100 000)');
-  ok(V.herUnit('۱,۲۰۰') === 100 && V.herUnit('۲٫۵۰') === 0.01 && V.herUnit('۱۲۰۱') === 1 && V.herUnit('۰') === 1, 'step: a thousands separator changes nothing; a written decimal zero is a written digit (0.01); no trailing zero ⇒ 1');
+  ok(V.herUnit('۱,۲۰۰') === 1 && V.herUnit('۱,۲۰۰', undefined, true) === 100 && V.herUnit('۲٫۵۰') === 0.01 && V.herUnit('۱۲۰۱') === 1 && V.herUnit('۰') === 1, 'step: a thousands separator changes nothing; a written decimal zero is a written digit (0.01); no trailing zero ⇒ 1');
   /* R1 still holds: half a unit of that step, never more */
   ok(V.withinStep(1260000, 1300000, '۱ میلیون و ۳۰۰') && V.withinStep(1250000, 1300000, '۱ میلیون و ۳۰۰') && !V.withinStep(1249999, 1300000, '۱ میلیون و ۳۰۰'),
     'R1: 2 520 000 / 2 = 1 260 000 written «۱ میلیون و ۳۰۰» is its rounding at her last written digit (|40 000| ≤ 50 000); a tie rounds either way; one more is wrong');
   ok(!V.withinStep(400000, 500000, '۵۰۰ هزار') && !V.withinStep(200000, 300000, '۳۰۰ هزار') && !V.withinStep(25600000, 24000000, '۲۴ میلیون'), 'R1: her wrong lines stay wrong (400 000 vs «۵۰۰ هزار», 200 000 vs «۳۰۰ هزار», 25.6e6 vs «۲۴ میلیون»)');
-  ok(!V.withinStep(2.67, 2, '۲') && !V.withinStep(42, 41, '۴۱') && V.withinStep(72, 70, '۷۰') && V.withinStep(72, 70, 'هفتاد') && !V.withinStep(75.1, 70, '۷۰'), 'R1: «۷۰» for 72 is a rounding exactly as «هفتاد» is; 75.1 is not');
+  ok(!V.withinStep(72, 70, '۷۰') && !V.withinStep(72, 70, 'هفتاد') && V.withinStep(72, 70, '۷۰', true) && V.withinStep(72, 70, 'هفتاد', true) && !V.withinStep(75.1, 70, '۷۰', true), 'Q1 ruling: «۷۰» / «هفتاد» for 72 is ✗; with her approx_span it is a rounding; 75.1 never');
+  const C9 = (res, rs, ap) => V.calcCheck({ expr: '8*9', result: res, result_span: rs, approx: ap }, []);
+  ok(!C9('70', '۷۰', false).ok && !C9('70', 'هفتاد', false).ok && C9('70', '۷۰', true).ok && C9('70', '۷۰', true).rounded, 'calcCheck: «۸ × ۹ = ۷۰» ✗, «۸ × ۹ = هفتاد» ✗, «۸ × ۹ = ۷۰» with approx ≈');
+  /* coordinator ruling on Q2: under a carried scale R1 applies, step = the place of her last non-zero digit × the scale */
+  ok(V.carryRound('۶۰۰', [1000], 590000) === 600000 && V.carryRound('۶۰۰', [1000], 549999) === null && V.carryRound('۶۰۰', [1000], 550000) === 600000 && V.carryRound('۶۰۱', [1000], 590000) === null,
+    'carryRound: «۶۰۰» under the carried thousand for 590 000 ⇒ 600 000 (half of 100 × 1000); 549 999 ⇒ none; «۶۰۱» (step 1000) for 590 000 ⇒ none');
+  ok(V.carryRound('۵۰۰', [1000], 400000) === null && V.carryRound('۳۰۰', [1000], 200000) === null && V.carryRound('۲۴ میلیون', [1000], 24e6) === null, 'carryRound: her wrong A_s06 lines stay wrong; a span with its own scale word is not carried');
+  ok(V.herUnit('۶۰۰', 600000) === 100000 && V.herUnit('۶۰۱', 601000) === 1000, 'herUnit of a stored carried value: last non-zero digit × the carried scale');
   /* (c) a copula (or the adjective -i) on a scale word reads with that scale: the unit table's own suffix section, the class the units already take */
   ok(V.hasReading('۱۲ میلیارده', 12e9) && V.hasReading('۱۲ میلیاردی', 12e9) && V.hasReading('دو میلیونه', 2e6) && V.hasReading('۳۰۰ هزاره', 300000), 'copula: «۱۲ میلیارده», «۱۲ میلیاردی», «دو میلیونه», «۳۰۰ هزاره» read with their scale');
   ok(eq(V.carried('۱۲ میلیارده', 12e9), [1e9]) && V.hasReading('۱۲ میلیارده', 12), 'copula: «۱۲ میلیارده» carries the billion (its own number 12 stays a reading, as for «۱۲ میلیارد»)');

@@ -68328,10 +68328,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var dc = V.dimCheck(c.expr, (c.inputs || []).map(function (id) { return dims[id] || ""; })); if (!dc.ok) return "units mixed in a sum: " + dc.conflicts.join(", ");
       var CR = c.result !== "" && c.result_span ? V.carryReadings(c.result_span, scalesOf(c.inputs)) : [];
       if (c.result !== "" && c.result_span && !V.hasReading(c.result_span, c.result) && !CR.some(function (x) { return V.numEq(x, num(c.result)); })) return "result " + c.result + " is not a reading of «" + c.result_span + "»";
-      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(c, v), res = str(c.result), said = "", carried = 0;
+      /* the rounding step reads her VERIFIED sign of approximation (ap), never the model's flag alone (ml2-gaps2, coordinator ruling on Q1) */
+      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(Object.assign({}, c, { approx: ap }), v), res = str(c.result), said = "", carried = 0;
       // 3b: her bare number is ✓ when its reading under a scale her operands carry is EXACT; the STORED value is that reading
       if (c.result !== "" && isFinite(cc.value) && !(cc.ok && cc.exact)) { var hit = CR.filter(function (x) { return V.numEq(x, cc.value); })[0];
-        if (hit != null && !V.numEq(hit, num(c.result))) { said = res; res = fmt(clean(hit)); carried = clean(hit / num(c.result)); cc = V.calcCheck({ expr: c.expr, result: res, result_span: "", approx: false }, v); } }
+        /* ruling Q2 (ml2-gaps2): or its correct rounding under that carried scale (R1: half of her last non-zero digit's place × the scale) */
+        if (hit == null && !cc.ok) hit = V.carryRound(c.result_span, scalesOf(c.inputs), cc.value);
+        if (hit != null && !V.numEq(hit, num(c.result))) { said = res; res = fmt(clean(hit)); carried = clean(hit / num(c.result)); cc = V.calcCheck({ expr: c.expr, result: res, result_span: str(c.result_span), approx: ap }, v); } }
       vals[c.id] = res !== "" ? num(res) : cc.value; spans[c.id] = str(c.result_span);
       var pl = { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: res, result_span: str(c.result_span), approx: ap, approx_span: ap ? str(c.approx_span) : "", replaces: str(c.replaces) };
       if (said) { pl.said = said; pl.carried = carried; }
@@ -68956,7 +68959,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return seqs;
   }
   function detailed(span, all) {
-    var tk = tokens(norm(span)), R = [], add = function (v, st, sc, bare) { if (isFinite(v)) R.push({ v: v, st: st == null ? 1 : st, sc: sc || 1, bare: !!bare }); };
+    var tk = tokens(norm(span)), R = [], add = function (v, st, sc, bare, st1) { if (isFinite(v)) { st = st == null ? 1 : st; R.push({ v: v, st: st, sc: sc || 1, bare: !!bare, st1: st1 == null ? st : st1 }); } };
     // atoms
     var atoms = tk.map(function (t) {
       if (t.k === "num") return { k: "d", lit: lit(t.v) };
@@ -69000,7 +69003,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       // every single number of the phrase is also a reading (a list: two-or-three; 8 and 9 make 72)
       p.atoms.forEach(function (x) { if (x.k === "n") put(x.v, x.st); if (x.k === "d") { x.lit.alts.forEach(function (y) { put(y.v, y.st); }); x.lit.pieces.forEach(function (y) { put(y, 1); }); } });
       if (p.ord) put(p.ord, 1);
-      local.forEach(function (r) { add(r.v, r.st, r.sc, bare && !p.pct); if (p.neg) add(-r.v, r.st, r.sc, bare); if (p.pct) add(r.v / 100, r.st / 100, 1, false); });
+      /* st1 (ml2-gaps2, coordinator ruling on Q1): the step of her number with NO scale word and no sign of approximation — a whole number
+         is exact to the unit (step 1, digits and number words alike: 70 and «seventy»); a decimal keeps its last written decimal. Trailing
+         zeros count toward the step (st) only under a scale word, written (the phrase has one) or carried (herUnit), or with her approx_span */
+      local.forEach(function (r) { var s1 = bare ? (r.st >= 1 ? 1 : r.st) : r.st;
+        add(r.v, r.st, r.sc, bare && !p.pct, s1); if (p.neg) add(-r.v, r.st, r.sc, bare, s1); if (p.pct) add(r.v / 100, r.st / 100, 1, false, s1 / 100); });
     });
     if (all) return R;
     // dedupe (first occurrence keeps its step: the phrase's standard reading comes first)
@@ -69046,14 +69053,19 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       return R.some(function (r) { return NUMEQ(r.v, x) && (!r.bare || !sc.length); }) || sc.some(function (S) { return B.some(function (r) { return NUMEQ(r.v * S, x); }); }); };
     return end(a, b) && end(b, a);
   };
-  /* her unit: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
-  V.herUnit = function (span, her) {
-    var R = detailed(span); if (!R.length) return 1;
-    if (her !== undefined && her !== null && her !== "") { for (var i = 0; i < R.length; i++) if (NUMEQ(R[i].v, Number(her))) return R[i].st; }
+  /* her unit: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it.
+     approx (ml2-gaps2): her verified sign of approximation (approx_span). Without it, a number with no scale word has the strict step (st1:
+     a whole number is exact to the unit); with it, or under a scale word, the place of her last non-zero digit (st). Under a CARRIED scale
+     (her bare number stored as reading × S, ruling Q2): the place of her last non-zero digit × S. */
+  V.herUnit = function (span, her, approx) {
+    var R = detailed(span); if (!R.length) return 1; var pick = function (r) { return approx ? r.st : r.st1; };
+    if (her !== undefined && her !== null && her !== "") { var h = Number(her);
+      for (var i = 0; i < R.length; i++) if (NUMEQ(R[i].v, h)) return pick(R[i]);
+      for (var k = 0; k < R.length; k++) if (R[k].bare && R[k].v) for (var q = 0; q < SCALES.length; q++) if (NUMEQ(R[k].v * SCALES[q], h)) return R[k].st * SCALES[q]; }
     var tk = tokens(norm(span)), lastSpan = "";
     // the last phrase of the span is her last written number
     for (var j = tk.length - 1; j >= 0; j--) { if (tk[j].k === "num" || (tk[j].k === "w" && wordItems(tk[j].v))) { lastSpan = tokSpan(tk, j); break; } }
-    var L = lastSpan ? detailed(lastSpan) : R; return L.length ? L[0].st : 1;
+    var L = lastSpan ? detailed(lastSpan) : R; return L.length ? pick(L[0]) : 1;
   };
   function tokSpan(tk, j) {   // the maximal run of numeral tokens that ends at j
     var i = j; while (i > 0 && (tk[i - 1].k === "num" || (tk[i - 1].k === "w" && wordItems(tk[i - 1].v)))) i--;
@@ -69061,7 +69073,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
   /* ruling R1 (2026-12-23): her number is the CORRECT rounding of the computed value at her last written digit — within half a unit of
      that digit (a tie, exactly half, rounds either way). One full unit (S1) accepted 2.67 written as 2; half a unit does not. */
-  V.withinStep = function (computed, her, span) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her) / 2 * (1 + 1e-9); };
+  V.withinStep = function (computed, her, span, approx) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her, approx) / 2 * (1 + 1e-9); };
+  /* ruling Q2 (coordinator, ml2-gaps2): under a carried scale R1 applies — the reading bare × S nearest the computed value, when it is within
+     half of (the place of her last non-zero digit × S); null when none is. Only with the scales of a line's operands (carryReadings' rule) */
+  V.carryRound = function (span, scales, computed) {
+    var R = detailed(span, true), c = Number(computed), best = null; if (!R.length || R.some(function (r) { return !r.bare && r.sc > 1; }) || !isFinite(c)) return null;
+    R.forEach(function (r) { if (!r.bare || !r.v) return; (scales || []).forEach(function (S) { if (!(S > 1)) return; var v = r.v * S;
+      if (Math.abs(c - v) <= r.st * S / 2 * (1 + 1e-9) && (best == null || Math.abs(c - v) < Math.abs(c - best))) best = v; }); });
+    return best;
+  };
   V.roundOk = V.withinStep;
 
   /* ---------- calc: a small parser over the expr alphabet ($k, digits, + - * / % ^ ( ), spaces); no eval ---------- */
@@ -69101,8 +69121,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var r;
     try { r = V.evalExpr(x.expr, vals); } catch (e) { return { ok: false, value: null, exact: false, rounded: false, reason: e.message }; }
     if (x.result === "" || x.result == null) return { ok: true, value: r, exact: true, rounded: false, reason: "" };
-    var her = Number(x.result), exact = NUMEQ(r, her), rounded = !exact && V.withinStep(r, her, x.result_span), ok = exact || rounded;
-    return { ok: ok, value: r, exact: exact, rounded: rounded, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + " (not its rounding at her last digit: half of " + V.herUnit(x.result_span, her) + ")" };
+    var her = Number(x.result), exact = NUMEQ(r, her), rounded = !exact && V.withinStep(r, her, x.result_span, !!x.approx), ok = exact || rounded;
+    return { ok: ok, value: r, exact: exact, rounded: rounded, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + " (not its rounding at her last digit: half of " + V.herUnit(x.result_span, her, !!x.approx) + ")" };
   };
 
   /* ---------- units ---------- */

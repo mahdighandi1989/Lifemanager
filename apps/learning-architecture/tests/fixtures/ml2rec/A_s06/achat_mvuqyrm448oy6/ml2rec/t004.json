@@ -667,7 +667,7 @@
   {
    "field": "calc",
    "i": "c3",
-   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1-2*$2 = 400000 ≠ 500 (not its rounding at her last digit: half of 100)"
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1-2*$2 = 400000 ≠ 500 (not its rounding at her last digit: half of 1)"
   }
  ],
  "ask": null,
@@ -675,5 +675,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:ac5440624c"
+ "evv": "a49:2ed90f1d19"
 }

@@ -423,14 +423,11 @@ section('s0');
   ok(eq(EV.state(EV.takeBack(r.log, fe.id, { at: atOf(3), run: 'tb' })), EV.state(r.base)), 'retract.fix_expr: take-back exact');
   r = run(mk('همون جمع درست بود', openC, { retract: [{ span: 'همون جمع درست بود', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '', fix_value: '', fix_expr: '$1+$2', rests: [] }] }));
   ok(EV.fold(r.log).trail.some(t => t.status === 'refused' && /no-op/.test(t.reason)) && noNoop(r.st), 'retract.fix_expr: the same derivation is a refused no-op, no row');
-  r = run(mk('ضرب بود، ۷۵ میشه', openC, { retract: [{ span: 'ضرب بود، ۷۵ میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '۷۵', fix_value: '75', fix_expr: '$1*$2', rests: [] }] }));
-  ok(r.st.calcs.find(x => x.id === 'c_s').result === '17' && r.st.asks.length === 1, 'retract.fix_expr with a value that does not follow (8×9 = 72, «۷۵»): refused with ONE closed question, her line untouched');
-  /* ml2-gaps2 (STATE ruling Q2): digits with trailing zeros get the step a number word of the same value has — «۷۰» like «هفتاد» (step 10), so
-     72 written as «۷۰» is its correct rounding at her last written digit (R1, half a unit = 5): booked ≈, no question — exactly as «هفتاد» was */
   r = run(mk('ضرب بود، ۷۰ میشه', openC, { retract: [{ span: 'ضرب بود، ۷۰ میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '۷۰', fix_value: '70', fix_expr: '$1*$2', rests: [] }] }));
-  { const c = r.st.calcs.find(x => x.id === 'c_s'); ok(c.result === '70' && c.ok && !c.exact && c.rounded && !r.st.asks.length, 'Q2: «۷۰» for 8×9 = 72 is the rounding at her last written digit (as «هفتاد»): ≈, no question :: ' + J(c)); }
+  ok(r.st.calcs.find(x => x.id === 'c_s').result === '17' && r.st.asks.length === 1, 'retract.fix_expr with a value that does not follow: refused with ONE closed question, her line untouched');
+  /* ml2-gaps2 (coordinator ruling on Q1): a bare whole number is exact to the unit, digits and number words alike — «هفتاد» for 72 is refused too */
   r = run(mk('ضرب بود، هفتاد میشه', openC, { retract: [{ span: 'ضرب بود، هفتاد میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: 'هفتاد', fix_value: '70', fix_expr: '$1*$2', rests: [] }] }));
-  { const c = r.st.calcs.find(x => x.id === 'c_s'); ok(c.result === '70' && c.rounded && !r.st.asks.length, 'Q2: … the same verdict as the number word «هفتاد» had before (one rule for digits and words)'); }
+  ok(r.st.calcs.find(x => x.id === 'c_s').result === '17' && r.st.asks.length === 1, 'Q1 ruling: «هفتاد» for 8×9 = 72 is refused exactly as «۷۰» (step 1 for a bare whole number)');
   // 7. retract.when: a day fix of a plan; the text stays
   const d1 = addDays(T0, 1), d2 = addDays(T0, 2);
   r = run(mk('نه، پس‌فردا می‌رم', { plans: [{ id: 'pl1', text: 'رفتن به کتابخانه', when: d1 }] }, { retract: [{ span: 'نه، پس‌فردا می‌رم', mode: 'fix', target: { kind: 'plan', id: 'pl1', msg_id: '', old_span: '' }, fix_span: 'پس‌فردا', fix_value: '', fix_expr: '', when: { span: 'پس‌فردا', hour: '', iso: d2 }, rests: [] }] }));
@@ -756,6 +753,17 @@ section('gaps2');
   ok(eq(EV.check(cOld), []) && lo && !lo.ok && !lo.stale, 'an older Calc event (no derive.vals) keeps the earlier rule: judged on the values now');
   /* derive.vals shape */
   ok(EV.check(Object.assign(clone(c14), { derive: Object.assign({}, c14.derive, { vals: ['1'] }) })).length === 1 && EV.check(Object.assign(clone(c14), { derive: Object.assign({}, c14.derive, { vals: [1, 2] }) })).length === 1, 'check(): derive.vals is one string per input');
+  /* coordinator ruling on Q2: under a carried scale R1 applies — «۶۰۰ کم دارم» for 3 100 000 − 2 510 000 = 590 000 is ≈, stored 600 000 */
+  { const D2 = (id, span, value, vs) => ({ id: id, span: span, name: id, value: value, value_span: vs, unit: '', problem_ref: 'none', replaces: '' });
+    const T6 = 'بودجه‌مون ۲ میلیون و ۵۱۰ هست، سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم.';
+    const mk6 = (res, rs) => mk(T6, {}, { parts: { unknown: [], conditions: [], whole: '', data: [D2('n1', 'بودجه‌مون ۲ میلیون و ۵۱۰ هست', '2510000', '۲ میلیون و ۵۱۰'), D2('n2', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه', '3100000', '۳ میلیون و ۱۰۰')] },
+      calc: [C('c1', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم', '$2-$1', ['n1', 'n2'], res, rs)] }, 'u6');
+    const x6 = xt(mk6('600', '۶۰۰'), [], 't6', 0), k6 = EV.state(x6.events).calcs.find(c => c.id === 't6#c1');
+    ok(k6 && k6.ok && !k6.exact && k6.rounded && k6.result === '600000' && k6.said === '600' && k6.carried === 1000 && k6.value === '590000', 'Q2 ruling: «۶۰۰ کم دارم» for 590 000 under the carried thousand ⇒ ≈, stored 600 000 :: ' + J(k6));
+    const T7 = T6.replace('۲ میلیون و ۵۱۰', '۲ میلیون و ۵۶۰');
+    const x7 = xt(mk(T7, {}, { parts: { unknown: [], conditions: [], whole: '', data: [D2('n1', 'بودجه‌مون ۲ میلیون و ۵۶۰ هست', '2560000', '۲ میلیون و ۵۶۰'), D2('n2', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه', '3100000', '۳ میلیون و ۱۰۰')] },
+      calc: [C('c1', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم', '$2-$1', ['n1', 'n2'], '600', '۶۰۰')] }, 'u7'), [], 't7', 0), k7 = EV.state(x7.events).calcs.find(c => c.id === 't7#c1');
+    ok(k7 && !k7.ok && k7.result === '600', 'Q2 ruling: 540 000 written «۶۰۰» under the carried thousand is beyond half of 100 000 ⇒ ✗, her number kept :: ' + J(k7)); }
   /* properties: random lines written through fromExtract (with their write-time values) between random corrections, then random take-backs */
   const N_G2 = Number(process.env.LLA_ML2_N_G2 || 200); let nV = 0, nS = 0, nT = 0;
   const oracleW = (log, f) => {   // the independent oracle with the write-time rule: N stale iff an input changed after N, or (N has vals) an input's value now ≠ its value then, or an input is stale

@@ -250,10 +250,13 @@
       var dc = V.dimCheck(c.expr, (c.inputs || []).map(function (id) { return dims[id] || ""; })); if (!dc.ok) return "units mixed in a sum: " + dc.conflicts.join(", ");
       var CR = c.result !== "" && c.result_span ? V.carryReadings(c.result_span, scalesOf(c.inputs)) : [];
       if (c.result !== "" && c.result_span && !V.hasReading(c.result_span, c.result) && !CR.some(function (x) { return V.numEq(x, num(c.result)); })) return "result " + c.result + " is not a reading of «" + c.result_span + "»";
-      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(c, v), res = str(c.result), said = "", carried = 0;
+      /* the rounding step reads her VERIFIED sign of approximation (ap), never the model's flag alone (ml2-gaps2, coordinator ruling on Q1) */
+      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(Object.assign({}, c, { approx: ap }), v), res = str(c.result), said = "", carried = 0;
       // 3b: her bare number is ✓ when its reading under a scale her operands carry is EXACT; the STORED value is that reading
       if (c.result !== "" && isFinite(cc.value) && !(cc.ok && cc.exact)) { var hit = CR.filter(function (x) { return V.numEq(x, cc.value); })[0];
-        if (hit != null && !V.numEq(hit, num(c.result))) { said = res; res = fmt(clean(hit)); carried = clean(hit / num(c.result)); cc = V.calcCheck({ expr: c.expr, result: res, result_span: "", approx: false }, v); } }
+        /* ruling Q2 (ml2-gaps2): or its correct rounding under that carried scale (R1: half of her last non-zero digit's place × the scale) */
+        if (hit == null && !cc.ok) hit = V.carryRound(c.result_span, scalesOf(c.inputs), cc.value);
+        if (hit != null && !V.numEq(hit, num(c.result))) { said = res; res = fmt(clean(hit)); carried = clean(hit / num(c.result)); cc = V.calcCheck({ expr: c.expr, result: res, result_span: str(c.result_span), approx: ap }, v); } }
       vals[c.id] = res !== "" ? num(res) : cc.value; spans[c.id] = str(c.result_span);
       var pl = { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: res, result_span: str(c.result_span), approx: ap, approx_span: ap ? str(c.approx_span) : "", replaces: str(c.replaces) };
       if (said) { pl.said = said; pl.carried = carried; }
