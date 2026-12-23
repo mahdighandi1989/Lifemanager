@@ -74,7 +74,13 @@ async function flagOffPrompts(b, run) {
     // raw bytes first; a record id carries the wall-clock millisecond of its creation (the replay paces real time), so a raw difference is
     // allowed ONLY inside such tokens: after the replay's own normaliser (ids ⇒ #, ISO times ⇒ ISO, HH:MM) the prompts must be identical
     for (const run of RUNS) { if (!base || !mine[run]) continue; const A0 = base[run] || [], B0 = mine[run], nA = normalizer(), nB = normalizer();
-      let raw = 0, first = -1; for (let i = 0; i < Math.max(A0.length, B0.length); i++) { if (A0[i] === B0[i]) { raw++; continue; } if (first < 0 && nA(String(A0[i] || '')) !== nB(String(B0[i] || ''))) first = i; }
+      // and, stricter than the normaliser: split both prompts into tokens; every differing token must be a record id (prefix_<base36>)
+      const SPL = /(\s+|["«»,،:;()\[\]{}=])/, IDT = /^[a-z]{1,6}(?:_[a-z])?_[a-z0-9]{8,}$/; let badTok = '';
+      let raw = 0, first = -1; for (let i = 0; i < Math.max(A0.length, B0.length); i++) { if (A0[i] === B0[i]) { raw++; continue; } if (first < 0 && nA(String(A0[i] || '')) !== nB(String(B0[i] || ''))) first = i;
+        const ta = String(A0[i] || '').split(SPL), tb = String(B0[i] || '').split(SPL);
+        if (ta.length !== tb.length) { if (!badTok) badTok = 'call ' + i + ': token count ' + ta.length + ' ≠ ' + tb.length; }
+        else for (let k = 0; k < ta.length; k++) if (ta[k] !== tb[k] && !(IDT.test(ta[k]) && IDT.test(tb[k]) && ta[k].split('_')[0] === tb[k].split('_')[0]) && !badTok) badTok = 'call ' + i + ': «' + ta[k].slice(0, 80) + '» ≠ «' + tb[k].slice(0, 80) + '»'; }
+      ok(!badTok, 'A2 ' + run + ': every raw difference is a record-id token (same prefix; the wall-clock part of the id)' + (badTok ? ' — ' + badTok : ''));
       let ex = ''; if (first >= 0) { const a = nA(String(A0[first] || '')), c = nB(String(B0[first] || '')); let k = 0; while (k < a.length && a[k] === c[k]) k++; ex = ' first difference at call ' + first + ', char ' + k + ': base «' + a.slice(Math.max(0, k - 60), k + 80) + '» ≠ new «' + c.slice(Math.max(0, k - 60), k + 80) + '»'; }
       ok(first < 0 && A0.length === B0.length, 'A2 ' + run + ': flag off ⇒ all ' + B0.length + ' prompts identical to the base build (' + A0.length + '); differences only inside record ids / clock tokens' + ex);
       if (first < 0) console.log('A2 ' + run + ': ' + B0.length + ' prompts identical to the base build (' + B0.reduce((n, u) => n + u.length, 0) + ' chars): ' + raw + ' byte-for-byte, ' + (B0.length - raw) + ' differing only inside record ids / clock tokens'); }
