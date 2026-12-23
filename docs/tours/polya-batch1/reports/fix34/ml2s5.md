@@ -18,7 +18,25 @@ check/step/sys, answers by question_id), «ml2-s6 DONE» Q4 (FEEDS_NUMBER_FALLBA
 6. Tests: test_ml2_shadow update, new test_ml2_replay.js (red-first); gates; docs.
 
 ## Where we are
-- started; base built (`S/ml2s5/base_dist.html`, bundle lla.cc7158f1b4.js).
+1. DONE c2a9eab8 — a52 (seed from fromOpen = one id space; Q51 in the shadow; follow-up turns via `AS.afterSysTurnHooks` (a26 else-branch);
+   old-side step/check/sys + a47 ARB; ml2rec record ⇒ `window.__llaML2Record`; per-family agree count), V50 open calcs as calc inputs
+   (finding, red-first in test_ml2_verify), schema problem_ref admits `#` (x4 errata), `FEEDS_NUMBER_FALLBACK` false; bundle lla.c875b2ea5e.js.
+   ml2 node tests verify 587 / store / ask / eval_schema / extract / score / real_arm: NO ERRORS.
+2. DONE 2e9817ee — replay: `LLA_ML2_RECORD` sink, `LLA_ML2_REC` run dirs + id rebase, diff normalizer (c1_…, past30/32_<ms>_0;
+   `LLA_DIFF_NO_TIMEIDS` for the proof), classifier `tests/ml2_classify.js`, `tests/ml2_rec.js` (capture/fix/check),
+   `tests/test_ml2_replay.js`, test_ml2_shadow «s5» (9 checks NO ERRORS) and the AGREE check updated for the ARB projection.
+3. DONE 936defd6 — recorded set `tests/fixtures/ml2rec/` (14 runs: deep A_s04 A_s06 A_s10 B_s17 B_s20 C_s24 D_s31 D_s38; not A_s08 A_s09
+   B_s19 C_s28 D_s32 D_s34), 198 turns, by runner-opus; `ml2_rec.js check` 198 / 0 bad; 11 r33 fixtures packed. DIFF.json for B_s20 B_s17
+   D_s31 D_s32 (blessed after reading every entry).
+4. DONE — measurement: official replay (`tour1_r31_fullreplay.js dump` with LLA_ML2_REC/LLA_ML2_DIFF, S/ml2s5/rp1) = capture (S/ml2s5/cap5):
+   129 agree; 449 entries — intended 249, side-effect 198 (3 harm: TK refusals ×2, uncertain-hold ×1), environment 2 (model-miss), unexplained 0.
+   Per family (agree|only_old|only_ml2|changed): ST 0|20|22|0, STORY 73|35|52|0, TK 13|19|26|0, DATE 7|28|28|0, LOOP 0|84|0|1,
+   STAGE 34|76|54|1, FC 2|0|3|0. False ✗ from the store: 6 lines (3 same-message ordering, 3 implicit scale).
+5. DONE fb9c9c11 — docs: WORKLOG (207), PROGRESS 204, HANDBOOK row 142, design §4.1/§6.1/§9, AUDIT_LOG, REMOVAL_CANDIDATES, experiences;
+   docs gate 14 passed; build --check in sync.
+6. test_ml2_replay first full run: 62 checks, only «norm» red (C_aC3 dump has no such ids) ⇒ norm moved to r31 A_s01 (330 steps, NONREPRO
+   excluded by name); re-running (S/ml2s5/replay_norm.log).
 
 ## Next step
-- step 1 (a52).
+- norm green ⇒ gates: bind_oracle (detached, LLA_BROWSER_TIMEOUT=3600), r33 fcast + take, test_ml2_shadow full, test_ml2_replay full,
+  red-first of test_ml2_replay + shadow s5 on S/ml2s5/base_dist.html; then hand-back.
