@@ -13,5 +13,5 @@ ml2-s3 9e1150cd bundled
 ml2-s4 660ff074 bundled
 ml2-s6 a961d8d3 bundled
 # 2026-12-23 ~13:50Z: bundles of branches fully contained in a newer tip were dropped to stop the repo history growing ~100 MB per checkpoint.
-# Contained (verified with git merge-base --is-ancestor): fix33-fcast33 8b… / fix33-stale33 8b283787 / fix33-take33 9a50b12c / merge33 f032374f / fix34-disp34 f56ab4b0 ⊂ merge34;
+# Contained (verified with git merge-base --is-ancestor): fix33-fcast33 433956b2 / fix33-stale33 8b283787 / fix33-take33 9a50b12c / merge33 f032374f / fix34-disp34 f56ab4b0 ⊂ merge34;
 # ml2-design 73091d38 / ml2-bank c9ade330 / ml2-s1 01a1e01c / ml2-s2 ecf19778 / ml2-s0 ccc350d0 ⊂ ml2-s4. Recreate any of them with `git branch <name> <sha>` after fetching the tip bundle.
