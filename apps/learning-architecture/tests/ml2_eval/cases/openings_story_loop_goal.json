@@ -2086,7 +2086,7 @@
      }
     ]
    },
-   "note": "GOAL TEXT FROM TWO MESSAGES: «۸ کیلو» is not in THIS message, so the verifier rule «every number of goal_update.text is in span» FAILS by design ⇒ one closed question «خواستهٔ اصلی «…» شود؟». The label states the model's correct report; the page's answer is the ask. This is exactly the take33 behaviour (B32·D18)."
+   "note": "GOAL TEXT FROM TWO MESSAGES: «۸ کیلو» is not in THIS message, so the verifier rule «every number of goal_update.text is in span» FAILS by design ⇒ one closed question «خواستهٔ اصلی «…» شود؟». The label states the model's correct report; the page's answer is the ask. This is exactly the take33 behaviour (B32·D18). | S0 (contract ml2.x2, ruling on the parameter-only goal change): a number of the OPEN goal («۸ کیلو») may stay in the new goal text, so the verifier now accepts this report without a question (the second opinion still runs: goal_update is irreversible); the label is unchanged."
   },
   {
    "id": "openings_story_loop_goal-goal03",

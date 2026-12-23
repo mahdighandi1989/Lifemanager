@@ -42,6 +42,7 @@ function loadA43() {
 }
 const G = loadA43();
 const NOW = Date.now();
+const addDays = (iso, n) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return isoOf(d); };
 const atOf = k => new Date(NOW + k * 60000).toISOString();   // event times from the real clock, never a frozen date
 
 /* ---------- eval cases: expansion to a complete extractor output (the runner's rule: every field, empties explicit) ---------- */
@@ -82,7 +83,7 @@ function runnerReach(nodes, seeds) {
 
 /* ================= 1. shape ================= */
 section('shape');
-const DESIGN_KINDS = 'Datum|Calc|Plan|PlanDone|Deadline|DeadlineDone|Past|Forecast|ForecastUpdate|Verdict|Guess|GuessRes|Correction|Undo|GoalUpdate|Register|Age|Role|Defer|Taste|BestQ|Lesson|Answer|Prereq|Cause|Learned|Sys|Rhythm|Step|Check|Stuck|Result|NewProblem'.split('|');
+const DESIGN_KINDS = 'Datum|Calc|Plan|PlanDone|Deadline|DeadlineDone|Past|Forecast|ForecastUpdate|Verdict|Guess|GuessRes|Correction|Undo|GoalUpdate|Register|Age|Role|Defer|Taste|BestQ|Lesson|Answer|Prereq|Cause|Learned|Sys|Rhythm|Step|Check|Stuck|Result|NewProblem|Part'.split('|');   // Part: S0 (contract ml2.x2, EV49 open item 1)
 ok(eq(EV.KINDS.slice().sort(), DESIGN_KINDS.slice().sort()), 'the kinds are exactly the design list (' + EV.KINDS.length + ')');
 const FIELDS_EV = ['id', 'kind', 'at', 'src_msg', 'span', 'problem_id', 'by', 'run', 'payload', 'derive', 'supersedes'];
 const e0 = EV.event('Calc', { id: 'ev_t_1', at: atOf(0), src_msg: 'm1', span: 'x', problem_id: 'p1', by: 'extractor@t', run: 't', payload: { rid: 't#c1', expr: '$1+$2', inputs: ['a', 'b'], result: '3' }, derive: { inputs: ['a', 'b'], result: '3', expr: '$1+$2' } });
@@ -348,6 +349,85 @@ for (const c of STALE_CASES.concat(RETRACT_CASES).filter(c => c.context.open && 
 }
 console.log('properties: seed ' + SEED + ', ' + N_RANDOM + ' random graphs — P1 take-back ' + P.P1 + ', P2a one-correction reachability ' + P.P2a + ', P2b oracle ' + P.P2b + ', P3 fold twice ' + P.P3 + ', P4 no-op ' + P.P4 + ', P5 digit-blind ' + P.P5 + '; eval-graph runs ' + nEvalProp);
 
+/* ================= 5b. contract ml2.x2 (S0): Part, uncertain tiers, held items, rounding signal, calc re-derivation, derivation and day fixes, moved / cancelled deadlines ================= */
+section('s0');
+{
+  const T0 = TODAY;
+  const mk = (text, open, expect, extra) => Object.assign({ id: 's0', context: Object.assign({ today: { iso: T0 }, msg: { id: 'm', text: text }, open: open || {} }, extra || {}), expect: expect });
+  const run = (c, log0) => { const base = log0 || EV.fromOpen(c.context.open || {}, { at: atOf(-60), run: 'open' }); const x = EV.fromExtract(expand(c), c.context, { at: atOf(0), run: 'r1', G: G, log: base }); return { base, x, log: base.concat(x.events), st: EV.state(base.concat(x.events)) }; };
+  // 1. Part: the stated unknown / conditions / whole become Part events on the message's problem
+  let r = run(mk('مجهول: تعدادِ مسیرها؛ شرط: فقط راست و بالا. کلش اینه: از A به B چند راه هست؟', { problems: [{ id: 'p1', title: 'مسیرها' }] },
+    { problem_ref: 'p1', parts: { unknown: ['تعدادِ مسیرها'], conditions: ['فقط راست و بالا'], whole: 'از A به B چند راه هست؟', data: [] } }));
+  ok(r.x.events.filter(e => e.kind === 'Part').length === 3 && eq(r.st.parts.map(x => x.role), ['unknown', 'condition', 'whole']) && r.st.parts.every(x => x.problem_id === 'p1'), 'Part: three parts booked on p1 (unknown, condition, whole)');
+  ok(!r.x.skipped.some(s => /no event kind/.test(s.reason)), 'Part: nothing is skipped for want of an event kind any more');
+  // 2. uncertain tiers: irreversible / asking fields ask; reversible fields are a quiet hold
+  const two = { fcasts: [{ id: 'fc_1', text: 'الف', p: 60 }, { id: 'fc_2', text: 'ب', p: 40 }] };
+  r = run(mk('الان ۸۰ درصد.', two, { uncertain: [{ field: 'fcast_update', span: 'الان ۸۰ درصد', options: ['الف', 'ب'] }] }));
+  ok(r.x.asks.length === 0 && r.x.skipped.some(s => /quiet hold/.test(s.reason)) && r.st.fcasts.every(f => f.pHist.length === 0), 'uncertain fcast_update (reversible): nothing booked, no page question');
+  r = run(mk('انجامش دادم.', { plans: [{ id: 'pl1', text: 'الف' }, { id: 'pl2', text: 'ب' }] }, { uncertain: [{ field: 'plan_done', span: 'انجامش دادم', options: ['الف', 'ب'] }] }));
+  ok(r.x.asks.length === 1 && r.x.asks[0].kind === 'which', 'uncertain plan_done (irreversible): ONE closed question');
+  r = run(mk('فکر کنم ۷۰ درصد کارتن‌ها تا جمعه بسته میشن', {}, { uncertain: [{ field: 'fcast', span: '۷۰ درصد کارتن‌ها تا جمعه بسته میشن', options: ['سهم', 'اطمینان'] }] }));
+  ok(r.x.asks.length === 1, 'uncertain fcast with two readings of her number (share vs confidence): ONE closed question (ruling R29 #184)');
+  r = run(mk('پیش‌بینی می‌کنم تا جمعه تموم شه', {}, { uncertain: [{ field: 'fcast', span: 'پیش‌بینی می‌کنم تا جمعه تموم شه', options: ['چند درصد؟'] }] }));
+  ok(r.x.asks.length === 0 && r.st.fcasts.length === 0, 'a numberless forecast: not booked and the page asks nothing (ruling R23 #179)');
+  r = run(mk('تموم شد بالاخره!', { deadlines: [{ id: 'd1', what: 'الف', date: T0 }, { id: 'd2', what: 'ب', date: T0 }] }, { uncertain: [{ field: 'deadline_done', span: 'تموم شد بالاخره', options: ['الف', 'ب'] }] }));
+  ok(r.x.asks.length === 1 && r.st.deadlines.every(d => !d.done), 'uncertain deadline_done (new enum value): ONE closed question, nothing closed');
+  // 3. problem_ref uncertain: problem-bound items without a problem of their own are held
+  r = run(mk('این یکی رو حل کردم، جوابش ۱۲ شد.', { problems: [{ id: 'p1', title: 'الف' }, { id: 'p17', title: 'ب' }] },
+    { uncertain: [{ field: 'problem_ref', span: 'این یکی رو حل کردم', options: ['الف', 'ب'] }], results: [{ span: 'جوابش ۱۲ شد', kind: 'final', value: '12', step: '' }] }));
+  ok(r.st.results.length === 0 && r.x.skipped.some(s => s.field === 'results' && /held/.test(s.reason)) && r.x.asks.length === 1, 'problem_ref uncertain: the result is held (not booked on a guess) and one «which problem» question');
+  r = run(mk('این یکی رو حل کردم، جوابش ۱۲ شد.', { problems: [{ id: 'p1', title: 'الف' }, { id: 'p17', title: 'ب' }] },
+    { uncertain: [{ field: 'problem_ref', span: 'این یکی رو حل کردم', options: ['الف', 'ب'] }], results: [{ span: 'جوابش ۱۲ شد', kind: 'final', value: '12', step: '', problem_ref: 'p17' }] }));
+  ok(r.st.results.length === 1 && r.st.results[0].problem_id === 'p17', 'an item that names its own problem is booked there');
+  // 4. rounding only with her signal (ruling 4)
+  const cr = (text, span, rs, res, ap, aps) => run(mk(text, {}, { calc: [{ id: 'c1', span: span, expr: '8/3', inputs: [], result: res, result_span: rs, approx: ap, approx_span: aps }] }));
+  r = cr('۸ ÷ ۳ = ۳ تا میله', '۸ ÷ ۳ = ۳ تا میله', '۳ تا', '3', true, '');
+  ok(r.st.calcs[0].exact === false && r.st.calcs[0].ok === false && r.x.asks.some(a => a.kind === 'round' && a.field === 'calc'), '«=» and no sign: approx is not accepted ⇒ exact:false, ok:false, one item in the ask queue');
+  r = cr('۸ ÷ ۳ حدوداً ۳ تا میله', '۸ ÷ ۳ حدوداً ۳ تا میله', '۳ تا', '3', true, 'حدوداً');
+  ok(r.st.calcs[0].ok === true && r.st.calcs[0].approx === true && !r.x.asks.length, 'with her «حدوداً»: the rounding at her last digit is accepted, no question');
+  r = run(mk('۸ ÷ ۳ = ۳ تا میله', { problems: [{ id: 'p5', title: 'برای هر تکه چند تا میله لازم است؟' }] }, { problem_ref: 'p5', calc: [{ id: 'c1', span: '۸ ÷ ۳ = ۳ تا میله', expr: '8/3', inputs: [], result: '3', result_span: '۳ تا', approx: true, approx_span: 'چند تا میله' }] }));
+  ok(r.st.calcs[0].ok === true && !r.x.asks.length, 'the problem asks for a whole number (its own words): rounding accepted');
+  // 5. calc.replaces: she re-derives an open calc ⇒ the old record takes the new derivation; what was computed from it is stale; take-back exact
+  const openC = { data: [{ id: 'dt_a', value: '8' }, { id: 'dt_b', value: '9' }], calcs: [{ id: 'c_s', expr: '$1+$2', inputs: ['dt_a', 'dt_b'], result: '17' }, { id: 'c_t', expr: '$1*2', inputs: ['c_s'], result: '34' }] };
+  r = run(mk('نه، باید ضرب می‌کردم: ۸ × ۹ = ۷۲', openC, { calc: [{ id: 'c1', span: '۸ × ۹ = ۷۲', expr: '$1*$2', inputs: ['dt_a', 'dt_b'], result: '72', result_span: '۷۲', approx: false, approx_span: '', replaces: 'c_s' }] }));
+  const cs = r.st.calcs.find(x => x.id === 'c_s');
+  ok(cs && cs.expr === '$1*$2' && cs.result === '72' && cs.corr.length === 1 && cs.replacedBy === 'r1#c1', 'calc.replaces: the open calc takes the new derivation and keeps one history row');
+  ok(eq(EV.staleIds(r.st), ['c_t']), 'calc.replaces: what was computed from it (c_t) is stale by reachability');
+  const ce = r.x.events.find(e => e.kind === 'Calc');
+  ok(eq(EV.state(EV.takeBack(r.log, ce.id, { at: atOf(3), run: 'tb' })), EV.state(r.base)), 'calc.replaces: taking it back = the fold before it, exactly');
+  // 6. retract.fix_expr: a derivation fix of an open calc
+  r = run(mk('اونجا باید ضرب می‌کردم نه جمع', openC, { retract: [{ span: 'اونجا باید ضرب می‌کردم نه جمع', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '', fix_value: '', fix_expr: '$1*$2', rests: [] }] }));
+  const cs2 = r.st.calcs.find(x => x.id === 'c_s');
+  ok(cs2.expr === '$1*$2' && cs2.result === '72' && eq(EV.staleIds(r.st), ['c_t']) && cs2.corr.length === 1, 'retract.fix_expr: the calc is re-derived (8×9 = 72), c_t stale, one row');
+  const fe = r.x.events.find(e => e.kind === 'Correction');
+  ok(eq(EV.state(EV.takeBack(r.log, fe.id, { at: atOf(3), run: 'tb' })), EV.state(r.base)), 'retract.fix_expr: take-back exact');
+  r = run(mk('همون جمع درست بود', openC, { retract: [{ span: 'همون جمع درست بود', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '', fix_value: '', fix_expr: '$1+$2', rests: [] }] }));
+  ok(EV.fold(r.log).trail.some(t => t.status === 'refused' && /no-op/.test(t.reason)) && noNoop(r.st), 'retract.fix_expr: the same derivation is a refused no-op, no row');
+  r = run(mk('ضرب بود، ۷۰ میشه', openC, { retract: [{ span: 'ضرب بود، ۷۰ میشه', mode: 'fix', target: { kind: 'calc', id: 'c_s', msg_id: '', old_span: '' }, fix_span: '۷۰', fix_value: '70', fix_expr: '$1*$2', rests: [] }] }));
+  ok(r.st.calcs.find(x => x.id === 'c_s').result === '17' && r.st.asks.length === 1, 'retract.fix_expr with a value that does not follow: refused with ONE closed question, her line untouched');
+  // 7. retract.when: a day fix of a plan; the text stays
+  const d1 = addDays(T0, 1), d2 = addDays(T0, 2);
+  r = run(mk('نه، پس‌فردا می‌رم', { plans: [{ id: 'pl1', text: 'رفتن به کتابخانه', when: d1 }] }, { retract: [{ span: 'نه، پس‌فردا می‌رم', mode: 'fix', target: { kind: 'plan', id: 'pl1', msg_id: '', old_span: '' }, fix_span: 'پس‌فردا', fix_value: '', fix_expr: '', when: { span: 'پس‌فردا', hour: '', iso: d2 }, rests: [] }] }));
+  const pl = r.st.plans.find(x => x.id === 'pl1');
+  ok(pl.when === d2 && pl.text === 'رفتن به کتابخانه' && pl.corr.length === 1 && pl.whenBy === 'page', 'retract.when: the plan moves to ' + d2 + ' (checked by the page calendar), its text stays, one row');
+  ok(eq(EV.state(EV.takeBack(r.log, r.x.events.find(e => e.kind === 'Correction').id, { at: atOf(3), run: 'tb' })), EV.state(r.base)), 'retract.when: take-back exact');
+  r = run(mk('نه، پس‌فردا می‌رم', { plans: [{ id: 'pl1', text: 'x', when: d1 }] }, { retract: [{ span: 'نه، پس‌فردا می‌رم', mode: 'fix', target: { kind: 'plan', id: 'pl1', msg_id: '', old_span: '' }, fix_span: 'پس‌فردا', fix_value: '', fix_expr: '', when: { span: 'پس‌فردا', hour: '', iso: d1 }, rests: [] }] }));
+  ok(r.x.dropped.length === 1 && r.x.asks.length === 1, 'retract.when whose day disagrees with the page calendar: dropped, ONE closed question (irreversible)');
+  // 8. a moved and a cancelled deadline
+  r = run(mk('امتحان افتاد پس‌فردا.', { deadlines: [{ id: 'dl1', what: 'امتحان', date: d1 }] }, { deadlines: [{ span: 'امتحان افتاد پس‌فردا', what_span: 'امتحان', when: { span: 'پس‌فردا', hour: '', iso: d2 }, replaces: 'dl1' }] }));
+  const o1 = r.st.deadlines.find(x => x.id === 'dl1'), n1 = r.st.deadlines.find(x => x.id !== 'dl1');
+  ok(o1.moved && o1.moved.date === d2 && !o1.done && n1.date === d2 && n1.movedFrom === 'dl1', 'deadlines.replaces: the old row stays, marked moved; the new day is booked');
+  r = run(mk('مصاحبه کنسل شد.', { deadlines: [{ id: 'dl1', what: 'مصاحبه', date: d1 }] }, { deadline_done: [{ deadline_id: 'dl1', how: 'cancelled', span: 'مصاحبه کنسل شد' }] }));
+  ok(r.st.deadlines[0].done && r.st.deadlines[0].how === 'cancelled', 'deadline_done.how = cancelled: no longer pending, not «done by her»');
+  // 9. a confidence written as a fraction; a goal number from the open goal
+  r = run(mk('احتمالش رو ۰٫۷ می‌دونم.', { fcasts: [{ id: 'fc_1', text: 'الف', p: 60 }] }, { fcast_update: [{ fc_id: 'fc_1', p: 70, p_span: '۰٫۷' }] }));
+  ok(r.st.fcasts[0].p === 70 && r.st.fcasts[0].pHist.length === 1, 'fcast_update «۰٫۷» ⇒ p 70 (by the definition of percent)');
+  r = run(mk('مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن.', { goal: { text: 'تمام‌کردنِ ۳ فصلِ پایان‌نامه تا آخرِ دی' } }, { goal_update: { text: 'تمام‌کردنِ ۳ فصلِ پایان‌نامه تا آخرِ بهمن', span: 'مهلتِ هدفم رو از آخرِ دی بردم آخرِ بهمن' } }));
+  ok(r.st.coach.goal === 'تمام‌کردنِ ۳ فصلِ پایان‌نامه تا آخرِ بهمن' && !r.x.dropped.length, 'goal_update: a number of the open goal (۳) may stay in the new goal');
+  r = run(mk('مهلتِ هدفم رو بردم آخرِ بهمن.', { goal: { text: 'تمام‌کردنِ پایان‌نامه تا آخرِ دی' } }, { goal_update: { text: 'تمام‌کردنِ ۵ فصلِ پایان‌نامه تا آخرِ بهمن', span: 'مهلتِ هدفم رو بردم آخرِ بهمن' } }));
+  ok(r.x.dropped.length === 1 && r.x.asks.length === 1, 'goal_update: a number in neither her span nor the open goal ⇒ dropped, ONE closed question');
+}
+
 /* ================= 6. purity ================= */
 section('purity');
 const srcText = fs.readFileSync(path.join(SRC, 'a49_events.js'), 'utf8');
@@ -357,7 +437,7 @@ ok(!/\\d|0-9|\\u06F0|\\u0660/.test(code), 'no digit pattern in a49 (staleness is
 ok(!/\bdocument\b|\bwindow\.|localStorage|sessionStorage|\bA\.S\b|Date\.now|new Date\(/.test(code), 'pure: no DOM, no storage, no clock');
 ok(!/\bFunction\(|\beval\(/.test(code), 'no eval / Function');
 ok(/a49_events\.js/.test(fs.readFileSync(path.join(path.dirname(SRC), '..', 'build.py'), 'utf8')), 'a49 is in build.py');
-{ const b = fs.readFileSync(path.join(path.dirname(SRC), '..', 'build.py'), 'utf8'); ok(b.indexOf('"a47_answer.js", "a49_events.js", "a50_verify.js"') >= 0, 'build order: a47, a49, a50'); }
+{ const b = fs.readFileSync(path.join(path.dirname(SRC), '..', 'build.py'), 'utf8'); ok(b.indexOf('"a47_answer.js", "a48_extract.js", "a49_events.js", "a50_verify.js"') >= 0, 'build order: a47, a48, a49, a50'); }
 
 /* ---------- report ---------- */
 for (const [n, s] of Object.entries(sect)) console.log(n.padEnd(14) + String(s.pass).padStart(6) + ' passed' + (s.fail ? '  ' + s.fail + ' FAILED' : ''));

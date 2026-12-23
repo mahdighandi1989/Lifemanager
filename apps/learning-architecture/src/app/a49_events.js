@@ -16,6 +16,10 @@
                     refused at fold time and produces no row; a first value (no old one) is booked without a row.
      - units        commensurable units only through APP.V50.unitRatio (toman/rial, day/week, month/year, metre/centimetre …); an
                     incommensurable pair (day/month, dollar/toman) is refused with one closed question, never converted by convention.
+   Contract ml2.x2 (S0): a Part event per stated unknown / condition / whole; uncertain[] asks only for EV.ASK_FIELDS (else a quiet hold),
+   and while problem_ref is uncertain the problem-bound items without a problem of their own are held; a calc's rounding needs her signal
+   (V50.approxOk) and an inexact line goes to the ask queue with her numbers kept; calc.replaces re-derives an open calc; retract.fix_expr
+   fixes a derivation and retract.when a day; deadlines.replaces marks the old deadline moved; deadline_done.how = done | cancelled.
    Display words (the outcome of a forecast, the «corrected ⇐» note) are not in this file: a caller passes them in opts.display, so the
    module holds no Persian text at all (tests/test_ml2_store.js enforces it). */
 (function (A) {
@@ -24,11 +28,18 @@
 
   var KINDS = ["Datum", "Calc", "Plan", "PlanDone", "Deadline", "DeadlineDone", "Past", "Forecast", "ForecastUpdate", "Verdict", "Guess", "GuessRes",
     "Correction", "Undo", "GoalUpdate", "Register", "Age", "Role", "Defer", "Taste", "BestQ", "Lesson", "Answer", "Prereq", "Cause", "Learned", "Sys",
-    "Rhythm", "Step", "Check", "Stuck", "Result", "NewProblem"];
+    "Rhythm", "Step", "Check", "Stuck", "Result", "NewProblem", "Part"];   // Part: a stated unknown / condition / whole (S0, contract ml2.x2)
   var KSET = {}; KINDS.forEach(function (k) { KSET[k] = true; });
   EV.KINDS = KINDS.slice();
   /* irreversible effects (design §3.1): a dropped item of these fields asks one closed question */
   EV.IRREVERSIBLE = ["retract", "plan_done", "deadline_done", "fcast_verdict", "goal_update", "answers"];
+  /* uncertain[] (contract ml2.x2): nothing is booked for an uncertain field; the page asks ONE closed question only when the reading feeds an
+     irreversible effect — the irreversible fields, problem_ref (which problem's lines a later fix rewrites), calc (edges drive rewrites) and a
+     forecast with two readings of a number she wrote (share vs confidence). Every other field is a quiet hold (the coach may ask in its reply). */
+  EV.ASK_FIELDS = EV.IRREVERSIBLE.concat(["problem_ref", "calc"]);
+  EV.asks = function (u) { return !!u && (EV.ASK_FIELDS.indexOf(u.field) >= 0 || (u.field === "fcast" && (u.options || []).length >= 2)); };
+  /* problem-bound fields: when problem_ref is uncertain, their items without a problem of their own wait for her answer */
+  EV.PROBLEM_BOUND = ["parts.data", "parts", "calc", "results", "check", "guess"];
 
   var ID_RE = /^[A-Za-z][\w:.#-]*$/;
   var own = function (o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); };
@@ -37,6 +48,7 @@
   var clean = function (v) { return isFinite(v) ? Number(Number(v).toPrecision(12)) : v; };
   var fmt = function (v) { return typeof v === "number" && isFinite(v) ? String(clean(v)) : ""; };
   var copy = function (x) { return x == null ? x : JSON.parse(JSON.stringify(x)); };
+  var J = function (x) { return JSON.stringify(x); };
   function V5() {
     if (A && A.V50) return A.V50;
     if (typeof require === "function") { try { return require("./a50_verify.js"); } catch (e) { /* not under node */ } }
@@ -112,8 +124,9 @@
     var events = [], dropped = [], asks = [], skipped = [], n = 0, bad = {};
     V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e); if (k && !own(bad, k)) bad[k] = e; });
     var unc = {}; (out.uncertain || []).forEach(function (u) {
-      var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true;
-      asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
+      var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true; if (f === "parts") unc["parts.data"] = true;
+      if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
+      else skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" });
     });
     var defPid = unc.problem_ref ? "" : pref(out.problem_ref);
     function pref(x) { x = str(x); return !x || x === "none" ? "" : x.indexOf("new:") === 0 ? run + "#" + x : x; }
@@ -127,9 +140,13 @@
       if (EV.IRREVERSIBLE.indexOf(field) >= 0) asks.push({ kind: "recheck", field: field, i: i, span: "", src_msg: mid, why: reason });
     }
     /* each(field, list, fn): skip a field the extractor marked uncertain; drop an item a V50 check failed; fn returns a reason to drop, or "" */
+    function held(field, x) { return !!unc.problem_ref && EV.PROBLEM_BOUND.indexOf(field) >= 0 && pref(x && x.problem_ref) === ""; }
     function each(field, list, fn) {
-      if (unc[field]) { if ((list || []).length) skipped.push({ field: field, reason: "uncertain: one closed question, nothing booked" }); return; }
-      (list || []).forEach(function (x, i) { var b = bad[field + "#" + i] || bad[field + "#"]; if (b) { drop(field, i, b); return; } var r = fn(x, i); if (r) drop(field, i, r); });
+      if (unc[field]) { if ((list || []).length) skipped.push({ field: field, reason: "uncertain: nothing booked" }); return; }
+      (list || []).forEach(function (x, i) {
+        if (held(field, x)) { skipped.push({ field: field, i: i, reason: "held: waits for the «which problem» answer" }); return; }
+        var b = bad[field + "#" + i] || bad[field + "#"]; if (b) { drop(field, i, b); return; } var r = fn(x, i); if (r) drop(field, i, r);
+      });
     }
     function one(field, x, nonEmpty, fn) { if (!nonEmpty) return; if (unc[field]) { skipped.push({ field: field, reason: "uncertain" }); return; } var b = bad[field + "#"]; if (b) { drop(field, "", b); return; } var r = fn(x); if (r) drop(field, "", r); }
     function whenOk(w) {
@@ -160,8 +177,10 @@
       try { V.evalExpr(c.expr, v.map(function (x) { return isFinite(x) ? x : 0; })); } catch (e) { return "expr: " + e.message; }
       var dc = V.dimCheck(c.expr, (c.inputs || []).map(function (id) { return dims[id] || ""; })); if (!dc.ok) return "units mixed in a sum: " + dc.conflicts.join(", ");
       if (c.result !== "" && c.result_span && !V.hasReading(c.result_span, c.result)) return "result " + c.result + " is not a reading of «" + c.result_span + "»";
-      var cc = V.calcCheck(c, v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
-      push("Calc", { span: c.span, payload: { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: str(c.result), result_span: str(c.result_span), approx: !!c.approx }, derive: { inputs: ins, result: str(c.result), expr: c.expr } }, c.problem_ref);
+      var ap = V.approxOk(c, out, ctx), cc = V.calcCheck(Object.assign({}, c, { approx: ap }), v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
+      push("Calc", { span: c.span, payload: { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: str(c.result), result_span: str(c.result_span), approx: ap, approx_span: ap ? str(c.approx_span) : "", replaces: str(c.replaces) }, derive: { inputs: ins, result: str(c.result), expr: c.expr } }, c.problem_ref);
+      // her line is not exact and she gave no sign of rounding (ruling 4): her numbers are kept (exact:false) and the item goes to the ask queue
+      if (c.result !== "" && !cc.ok && v.every(function (x) { return isFinite(x); })) asks.push({ kind: "round", field: "calc", i: String(c.id), span: str(c.span), src_msg: mid, why: cc.reason });
       return "";
     });
     each("results", out.results, function (r, i) {
@@ -179,9 +198,9 @@
     each("plan_done", out.plan_done, function (p) { push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false } }); return ""; });
     each("deadlines", out.deadlines, function (d, i) {
       var w = whenOk(d.when); if (w) return w;
-      push("Deadline", { span: d.span, payload: { rid: run + "#dl" + (i + 1), what: str(d.what_span || d.span), when: whenOf(d.when) } }, d.problem_ref); return "";
+      push("Deadline", { span: d.span, payload: { rid: run + "#dl" + (i + 1), what: str(d.what_span || d.span), when: whenOf(d.when), replaces: str(d.replaces) } }, d.problem_ref); return "";
     });
-    each("deadline_done", out.deadline_done, function (d) { push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id } }); return ""; });
+    each("deadline_done", out.deadline_done, function (d) { push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done" } }); return ""; });
     each("past", out.past, function (p) {
       var w = whenOk(p.when); if (w) return w;
       var piso = str(p.when && p.when.iso); if (piso && !/^[a-z]/.test(piso) && today && piso > today) return "a past act after today";
@@ -192,7 +211,7 @@
       var w = whenOk(f.due); if (w) return w;
       push("Forecast", { span: f.span, payload: { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) } }); return "";
     });
-    each("fcast_update", out.fcast_update, function (f) { if (!V.hasReading(f.p_span, f.p)) return "p is not a reading of p_span"; push("ForecastUpdate", { span: f.p_span, payload: { fc_id: f.fc_id, p: f.p, p_span: str(f.p_span) } }); return ""; });
+    each("fcast_update", out.fcast_update, function (f) { if (!V.pIn(f.p, f.p_span)) return "p is not a reading of p_span"; push("ForecastUpdate", { span: f.p_span, payload: { fc_id: f.fc_id, p: f.p, p_span: str(f.p_span) } }); return ""; });
     each("fcast_verdict", out.fcast_verdict, function (f) { if (!f.span) return "a settle needs her words"; push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome } }); return ""; });
     each("guess", out.guess, function (g, i) { push("Guess", { span: g.span, payload: { rid: run + "#g" + (i + 1), text: str(g.span) } }, g.problem_ref); return ""; });
     each("guess_res", out.guess_res, function (g) { push("GuessRes", { span: g.span, payload: { guess_id: g.guess_id, res: g.res } }); return ""; });
@@ -212,11 +231,15 @@
         push("Undo", { span: r.span, supersedes: hit.id, payload: { corr_id: str(r.target.id), fix_span: str(r.fix_span), fix_value: str(r.fix_value) } });
         return "";
       }
-      push("Correction", { span: r.span, payload: { corr_id: run + "#k" + (i + 1), mode: "fix", target: copy(r.target), fix_span: str(r.fix_span), fix_value: str(r.fix_value), rests: (r.rests || []).slice() } });
+      if (r.when && r.when.span) { var ww = whenOk(r.when); if (ww) return ww; }
+      if (r.fix_expr) { try { V.evalExpr(r.fix_expr, []); } catch (e2) { if (!/has no value/.test(e2.message)) return "fix_expr: " + e2.message; } }
+      push("Correction", { span: r.span, payload: { corr_id: run + "#k" + (i + 1), mode: "fix", target: copy(r.target), fix_span: str(r.fix_span), fix_value: str(r.fix_value), fix_expr: str(r.fix_expr),
+        when: r.when && r.when.span ? whenOf(r.when) : null, rests: (r.rests || []).slice() } });
       return "";
     });
     one("goal_update", out.goal_update, out.goal_update && out.goal_update.text, function (g) {
-      var bad2 = V.readings(g.text).filter(function (x) { return !V.hasReading(g.span, x); }); if (bad2.length) return "a number of the goal is not in her span: " + bad2.join(",");
+      var og = (ctx.open || {}).goal, ogt = og ? str(og.text || og) : "";
+      var bad2 = V.readings(g.text).filter(function (x) { return !V.hasReading(g.span, x) && !(ogt && V.hasReading(ogt, x)); }); if (bad2.length) return "a number of the goal is neither in her span nor in the open goal: " + bad2.join(",");
       push("GoalUpdate", { span: g.span, payload: { text: g.text } }); return "";
     });
     each("defer", out.defer, function (d) { push("Defer", { span: d.ask_span, src_msg: d.msg_id, payload: { msg_id: d.msg_id, ask: str(d.ask_span) } }); return ""; });
@@ -229,14 +252,17 @@
     each("learned", out.learned, function (l) { push("Learned", { span: l.span, payload: { concept: l.concept } }); return ""; });
     each("sys", out.sys, function (s) { push("Sys", { span: s.span, payload: { sheet: s.sheet, kind: s.kind } }); return ""; });
     one("rhythm", out.rhythm, out.rhythm && out.rhythm.per, function (x) { if (x.n && !V.hasReading(x.span, x.n)) return "n is not a reading of the span"; push("Rhythm", { span: x.span, payload: { per: x.per, n: x.n } }); return ""; });
-    // fields with no event kind in the design list: kept visible, never silently lost
-    var P0 = out.parts || {};
-    if ((P0.unknown || []).length || (P0.conditions || []).length || P0.whole) skipped.push({ field: "parts.unknown/conditions/whole", reason: "no event kind for stated parts in the design list (open question)" });
+    // the stated parts of her problem (S0: the Part kind) — the message's problem; held with the rest while problem_ref is uncertain
+    var P0 = out.parts || {}, partItems = [];
+    (P0.unknown || []).forEach(function (x) { partItems.push({ role: "unknown", span: x }); });
+    (P0.conditions || []).forEach(function (x) { partItems.push({ role: "condition", span: x }); });
+    if (P0.whole) partItems.push({ role: "whole", span: P0.whole });
+    each("parts", partItems, function (x, i) { if (!x.span) return "an empty part"; push("Part", { span: x.span, payload: { rid: run + "#pt" + (i + 1), role: x.role, text: x.span } }); return ""; });
     return { events: events, dropped: dropped, asks: asks, skipped: skipped };
   };
 
   /* ---------- take-back ---------- */
-  function takeable(e) { return !!e && (e.kind === "Correction" || e.kind === "Undo" || (e.kind === "Datum" && e.payload && e.payload.replaces)); }
+  function takeable(e) { return !!e && (e.kind === "Correction" || e.kind === "Undo" || ((e.kind === "Datum" || e.kind === "Calc") && e.payload && e.payload.replaces)); }
   EV.takeBack = function (log, evId, meta) {
     meta = meta || {}; var t = null; (log || []).forEach(function (e) { if (e.id === evId) t = e; });
     if (!takeable(t)) throw new Error("a49: nothing to take back: " + evId);
@@ -261,7 +287,7 @@
   };
 
   /* ---------- the fold ---------- */
-  var VIEW_KEYS = ["problems", "data", "calcs", "results", "steps", "plans", "deadlines", "fcasts", "guesses"];
+  var VIEW_KEYS = ["problems", "parts", "data", "calcs", "results", "steps", "plans", "deadlines", "fcasts", "guesses"];
   EV.fold = function (log, opts) {
     var V = V5(); log = log || []; opts = opts || {};
     var disp = opts.display || {}, outWord = function (o) { return disp.outcome && own(disp.outcome, o) ? disp.outcome[o] : o; };
@@ -328,6 +354,17 @@
       if (p.mode !== "fix") return refuse(e, "mode " + p.mode + " is not a fix", true, t.id);
       var k = t.kind, r;
       if (k === "datum") { r = rec("data", t.id); if (!r) return refuse(e, "unknown datum " + t.id, true, t.id); return fixDatum(e, i, p, t, r); }
+      if (k === "calc" && p.fix_expr) {   // a fix of the derivation (ml2.x2): the new expr over the calc's own inputs; her new result, or the computed one
+        r = rec("calcs", t.id); if (!r) return refuse(e, "unknown calc " + t.id, true, t.id);
+        var vx = r.inputs.map(valOf), cx;
+        try { cx = clean(V.evalExpr(p.fix_expr, vx)); } catch (er) { return refuse(e, "fix_expr: " + er.message, true, t.id); }
+        var res = p.fix_value === "" || p.fix_value == null ? fmt(cx) : fmt(num(p.fix_value));
+        var ck = V.calcCheck({ expr: p.fix_expr, result: res, result_span: str(p.fix_span), approx: false }, vx);
+        if (!ck.ok) return refuse(e, "the new derivation does not give her value: " + ck.reason, true, t.id);
+        if (p.fix_expr.replace(/ /g, "") === str(r.expr).replace(/ /g, "") && r.result !== "" && V.numEq(num(r.result), num(res))) return refuse(e, "no-op: the same derivation", false, t.id);
+        var oldE = r.expr, oldR = r.result; r.expr = p.fix_expr; r.result = res; r.value = fmt(cx); r.ok = true; r.exact = true;
+        r.corr.push(row(e, oldR, res, { span: str(p.fix_span), expr: { old: oldE, "new": p.fix_expr } })); corrList(e, p, t, oldR, res); bump(t.id, i, e, oldR, res); return applied(e, t.id);
+      }
       if (k === "calc") {
         r = rec("calcs", t.id); if (!r) return refuse(e, "unknown calc " + t.id, true, t.id);
         if (p.fix_value === "" || p.fix_value == null) return refuse(e, "no-op: the fix has no value", false, t.id);
@@ -337,6 +374,13 @@
         var old = r.result; r.result = fmt(nv); r.value = fmt(cc.value); r.ok = true; r.exact = V.numEq(cc.value, nv);
         if (old === "") { bump(t.id, i, e, old, r.result); return applied(e, t.id, "first value (no row)"); }
         r.corr.push(row(e, old, r.result, { span: str(p.fix_span) })); corrList(e, p, t, old, r.result); bump(t.id, i, e, old, r.result); return applied(e, t.id);
+      }
+      var TD = { plan: ["plans", "when"], deadline: ["deadlines", "date"], fcast: ["fcasts", "due"] };
+      if (p.when && p.when.iso && own(TD, k)) {   // a fix of the day (ml2.x2 retract.when); the text stays
+        r = rec(TD[k][0], t.id); if (!r) return refuse(e, "unknown " + k + " " + t.id, true, t.id);
+        var od = str(r[TD[k][1]]); if (od === str(p.when.iso)) return refuse(e, "no-op: the same day", false, t.id);
+        r[TD[k][1]] = str(p.when.iso); if (p.when.hour) r[k === "deadline" ? "time" : "hour"] = str(p.when.hour); if (p.when.by && p.when.by !== "none") r.whenBy = p.when.by;
+        r.corr.push(row(e, od, p.when.iso, { span: str(p.when.span), field: TD[k][1] })); corrList(e, p, t, od, p.when.iso); bump(t.id, i, e, od, p.when.iso); return applied(e, t.id);
       }
       var TV = { plan: ["plans", "text"], guess: ["guesses", "text"], step: ["steps", "text"], deadline: ["deadlines", "what"], fcast: ["fcasts", "q"] };
       if (own(TV, k)) { r = rec(TV[k][0], t.id); if (!r) return refuse(e, "unknown " + k + " " + t.id, true, t.id); return fixText(e, i, p, t, r, TV[k][1]); }
@@ -373,6 +417,15 @@
           break;
         case "Calc":
           var ins = (e.derive.inputs || []).map(str), cc = V.calcCheck({ expr: e.derive.expr, result: str(p.result), result_span: str(p.result_span), approx: !!p.approx }, ins.map(valOf));
+          if (p.replaces) {   // she re-derives an open calc (ml2.x2): the old record takes the new derivation, keeps a history row, and what was computed from it is stale
+            var oc = rec("calcs", p.replaces);
+            if (oc && !(str(oc.expr).replace(/ /g, "") === str(e.derive.expr).replace(/ /g, "") && J(oc.inputs) === J(ins) && oc.result !== "" && V.numEq(num(oc.result), num(p.result)))) {
+              var or0 = oc.result; oc.corr.push(row(e, or0, str(p.result), { span: e.span, expr: { old: oc.expr, "new": e.derive.expr }, rederived: p.rid }));
+              oc.expr = e.derive.expr; oc.inputs = ins.slice(); oc.result = str(p.result); oc.value = cc.value == null ? "" : fmt(cc.value); oc.ok = !!cc.ok;
+              oc.exact = str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)); oc.replacedBy = p.rid;
+              inputsOf[p.replaces] = ins.slice(); bump(p.replaces, i, e, or0, oc.result);
+            }
+          }
           put("calcs", p.rid, { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] });
           node(p.rid, ins, i); break;
         case "Plan":
@@ -387,10 +440,11 @@
           x.done = true; x.state = p.done === false ? "notdone" : "done"; x.doneAt = e.at; break;
         case "Deadline":
           var wd = p.when || {}; x = { id: p.rid, type: "deadline", what: str(p.what), date: str(wd.iso), done: false, problem_id: e.problem_id, src_msg: e.src_msg, corr: [] }; if (wd.hour) x.time = str(wd.hour);
+          if (p.replaces) { var od2 = rec("deadlines", p.replaces); if (od2 && !od2.done && !od2.moved) { od2.moved = { to: p.rid, date: x.date, at: e.at, by: e.id }; x.movedFrom = p.replaces; } }   // a moved deadline: the old row stays, marked moved
           put("deadlines", p.rid, x); break;
         case "DeadlineDone":
           x = rec("deadlines", p.deadline_id); if (!x || x.done) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open deadline " + p.deadline_id, target: p.deadline_id }); return; }
-          x.done = true; x.doneAt = e.at; break;
+          x.done = true; x.doneAt = e.at; x.how = p.how === "cancelled" ? "cancelled" : "done"; break;
         case "Past": st.past.push({ id: e.id, k: "pastact", at: e.at, day: str((p.when || {}).iso), quote: e.span, src: { mid: e.src_msg }, by: "her" }); break;
         case "Forecast":
           put("fcasts", p.rid, { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] }); break;
@@ -430,6 +484,7 @@
         case "Learned": st.coach.learned.push({ concept: str(p.concept), span: e.span, at: e.at }); break;
         case "Sys": st.coach.sys.push({ sheet: p.sheet, kind: str(p.kind), span: e.span, at: e.at }); break;
         case "Check": st.coach.checks.push({ span: e.span, problem_id: e.problem_id, at: e.at }); break;
+        case "Part": put("parts", p.rid, { id: p.rid, role: str(p.role), text: str(p.text), problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at }); break;
       }
       applied(e, p.rid || p.plan_id || p.deadline_id || p.fc_id || p.guess_id || p.step_id || "");
     });
