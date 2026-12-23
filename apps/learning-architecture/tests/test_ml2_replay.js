@@ -11,8 +11,8 @@
 //             «unclassified»; unexplained = 0 on these runs; an entry with harm is never «intended»
 //   twice     one run replayed twice gives the same diff log (determinism of the replay with the new path)
 //   norm      the replay tool's `diff` normalizes the short time-derived ids (corr29 «c1_…», «past30/32_<ms>_0»): two flag-OFF dumps of one
-//             run (round-31 A_s01, 330 steps — the only fixture whose rich dump holds such ids) diff to 0 changed turns; with that normalization switched off (LLA_DIFF_NO_TIMEIDS) the same two dumps differ (the proof
-//             that the normalizer is what makes them equal)
+//             run (round-31 A_s01, 330 steps — the only fixture whose rich dump holds such ids) diff to 0 changed turns (NONREPRO excluded by
+//             name, C206), and the normalizer maps every such id of the dump to its «#» form (LLA_DIFF_NO_TIMEIDS switches it off: the ids stay)
 // BLESS=1 rewrites the expected DIFF.json files from this build (only after the differences were read and classified). ONLY=rec,… runs some
 // sections. LLA_FILE = another build (red-first: the build before S5 fails rec / events / stable / classes).
 // No expectation is tied to a calendar date (the clock is the fixture's). Exit code 1 on any failure; prints «NO ERRORS» otherwise.
@@ -113,8 +113,12 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       const exclude = path.join(__dirname, 'fixtures', 'r31_tour', 'NONREPRO.json');
       const on = quiet(() => RP.cmdDiff({ _: dirs, only: base, exclude }));
       ok(on.sum.turns > 0 && on.sum.changed === 0, 'two flag-off dumps of ' + run + ' diff to 0 changed turns with the replay\'s normalizer, NONREPRO excluded by name (' + J(on.sum) + ')' + (on.out[0] ? ' :: ' + J(on.out[0]).slice(0, 300) : ''));
-      process.env.LLA_DIFF_NO_TIMEIDS = '1'; let off; try { off = quiet(() => RP.cmdDiff({ _: dirs, only: base, exclude })); } finally { delete process.env.LLA_DIFF_NO_TIMEIDS; }
-      ok(off.sum.changed > 0, 'without the time-id normalization the same two dumps differ (' + J(off.sum) + ') — the normalizer is what makes them equal');
+      /* the normalizer maps every time-derived id of the dump to its «#» form (the same text without it keeps them) */
+      const found = [...new Set(txt.match(/\bc\d_m[0-9a-z]{5,8}\b|\bpast3\d_\d{17}_\d+\b/g) || [])].slice(0, 20), nz = RP.normalizer();
+      process.env.LLA_DIFF_NO_TIMEIDS = '1'; let off, raw0; try { off = quiet(() => RP.cmdDiff({ _: dirs, only: base, exclude })); raw0 = RP.normalizer()(found.join(' ')); } finally { delete process.env.LLA_DIFF_NO_TIMEIDS; }
+      const mapped = nz(found.join(' '));
+      ok(found.length > 0 && !/\bc\d_m[0-9a-z]{5,8}\b|\bpast3\d_\d{17}_\d+\b/.test(mapped) && /#/.test(mapped) && raw0 === found.join(' '),
+        'the normalizer maps the dump\'s ' + found.length + ' time-derived ids to «#» (' + found.slice(0, 3).join(', ') + ' ⇒ ' + mapped.split(' ').slice(0, 3).join(', ') + '); without it they stay — in this pair of dumps the Playwright clock gave both the same ids, so the flag-off diff without it is ' + J(off.sum) + ' (the ids differ between two replays when a step\'s wall time differs, S3 finding)');
     }
   } catch (e) { fails.push('[' + cur + '] exception: ' + String(e && e.stack || e).split('\n').slice(0, 4).join(' | ')); }
   await b.close(); try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) { }

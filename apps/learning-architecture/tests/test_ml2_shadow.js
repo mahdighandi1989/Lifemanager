@@ -96,9 +96,9 @@ function nodeEV() {
 const QRE = /(?:درست است\?|درست است؟|کدام[^«»]{0,30}؟|انجام شد؟|حساب می‌شود؟|عوض شود؟|رد کردی؟|شد یا نشد؟|چند درصد مطمئنی؟)/;
 /* the replay's own normalizer, plus the short time-derived ids it does not cover (corr29 «c1_mvpauoq5»: base-36 milliseconds, 8 characters).
    They differ between two flag-OFF replays of the same run (wall time inside a step), so they cannot show a shadow effect. */
-const TID = /\b([a-z]{1,6}\d{0,3}_)m[0-9a-z]{5,8}\b/g, TMS = /\b([a-z]+\d*_)\d{17}(_\d+)\b/g;   // and «past32_20261026170939872_0» (a stamp to the millisecond)
+/* S5 (ruling Q3): the replay's own normalizer now covers them (one implementation; tour1_r31_fullreplay.js normalizer) */
 async function visible(R) {
-  const nz0 = normalizer(), nz = (v) => { const t = nz0(v); return t == null ? t : t.replace(TID, '$1#').replace(TMS, '$1#$2'); }, V = {};
+  const nz = normalizer(), V = {};
   V.turns = R.turns.map(t => { const r = Object.assign({}, t.r); delete r.pe; return nz(J(r)); });
   const fin = await R.page.evaluate(() => { const recs = Object.keys(APP.S.recs || {}).map(k => JSON.stringify([k, APP.S.recs[k]]));
     const ls = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); ls[k] = k === 'mla.records.v1' ? '(records)' : localStorage.getItem(k); }
