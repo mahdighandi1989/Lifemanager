@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"today\");const d=(APP.dueList()||[]).map(x=>x.txt).join(\"\\n\");const P=APP.S.all(\"achat\",x=>x&&x.coach).flatMap(s=>((s.coach.plans28||s.coach.plans||[]))).map(p=>JSON.stringify(p).slice(0,160));return d.slice(0,2500)+\"\\n##\\n\"+P.join(\"\\n\").slice(0,2500)})()"}

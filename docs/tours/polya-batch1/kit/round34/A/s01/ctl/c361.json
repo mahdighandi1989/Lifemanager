@@ -1,0 +1,1 @@
+{"eval": "(()=>{const s=APP.ASSIST.cur();const c=s.coach||{};return JSON.stringify({stale:(c.stale||c.stale33||null),res:(c.results||c.res||[]).slice(-6)}).slice(0,2500)})()"}
