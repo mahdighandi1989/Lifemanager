@@ -69975,7 +69975,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!SH.on() || !s || SYSMSG.test(str(msg).trim())) return;
     try { var bx = box(s.id), M = s.msgs || [], um = lastHer(s); if (bx.before && bx.before.um === um) return;   // a rebuilt prompt of the same turn keeps the turn's start
       openSeed(s, bx);
-      bx.before = { facts: SH.oldFacts(s), last: M.length ? M[M.length - 1] : null, um: um }; } catch (e) { if (typeof console !== "undefined") console.error(e); }
+      /* ml2-gaps (3c): a46's own prompt hook runs BEFORE this one and has already written this turn's ✗ (coach.arithBad, seq = this turn);
+         the turn's start must not hold them, or the old engine's ✗ of her line never shows in the diff */
+      var F0 = SH.oldFacts(s), sq = "bad:" + str(s.seq || 0) + ":"; F0.ST = (F0.ST || []).filter(function (x) { return str(x.id).indexOf(sq) !== 0; });
+      bx.before = { facts: F0, last: M.length ? M[M.length - 1] : null, um: um }; } catch (e) { if (typeof console !== "undefined") console.error(e); }
   };
   /* page problems the shadow has not seen yet ⇒ NewProblem events by the page (problem ids are page structure, not her meaning) */
   function seed(bx, at) {

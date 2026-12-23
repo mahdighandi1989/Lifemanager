@@ -313,6 +313,9 @@ function sameVisible(a, b, tag) {
           s.coach.arithBad = [{ seq: 1, text: 'x', expr: '۷ − ۲', said: '۴' }, { seq: 1, text: 'x', expr: '۱ + ۱', said: '۳', other: 'نوه' }];
           const F1 = SH.oldFacts(s); o.oldST = F1.ST.map(x => x.key);
           const F0 = JSON.parse(JSON.stringify(F1)); s.coach.arithBad = []; const d0 = SH.delta(F0, SH.oldFacts(s)); o.gone = d0.ST.length;
+          /* the turn's start: a46's prompt hook (it runs before a52's) has already written THIS turn's ✗ — the snapshot must not hold it */
+          const s2 = { id: 's_tgbbbbbb', seq: 4, msgs: [{ role: 'user', text: '۷ − ۲ = ۴', at: at, seq: 4 }], plans: [], coach: { arithBad: [{ seq: 3, text: 'y', expr: '۹ − ۱', said: '۷' }, { seq: 4, text: 'x', expr: '۷ − ۲', said: '۴' }] } };
+          SH.beforeTurn(s2, s2.msgs[0].text); o.before4 = (SH.S[s2.id].before.facts.ST || []).map(x => x.id);
         } finally { APP.Q31.ML2_SHADOW = was; SH.transport = null; }
         return o;
       }, [SCHEMA]);
@@ -322,6 +325,7 @@ function sameVisible(a, b, tag) {
         '(2) her next message completes it by held_id: the plan is booked from the held message (src u1), the hold resolved, no longer in the context :: ' + J([o.plans, o.held, o.ctx3held]));
       ok(o.data2 && o.data2.some(d => d[1] === '۳ میلیون و ۱۰۰') && o.calc2 && o.calc2.some(c => c[1] === '500' && c[2] === '۵۰۰'), '(3b) the context lists her written spans (value_span / result_span) — what the carried scale is read from :: ' + J([o.data2, o.calc2]));
       ok(o.st1 && o.st1.some(x => x[0] === 'only_ml2' && x[1] === 'wrong|500 کم دارم'), '(3c) the store\'s ✗ (500 ≠ 600 000 under every reading) is a «wrong|» fact of the ST diff :: ' + J(o.st1));
+      ok(o.before4 && o.before4.length === 1 && /^bad:3:/.test(o.before4[0]), '(3c) the turn\'s start leaves out the ✗ a46 wrote in THIS turn (its hook runs first), keeps the earlier one :: ' + J(o.before4));
       ok(o.oldST && o.oldST.filter(k => /^wrong\|/.test(k)).length === 1 && o.gone === 0, '(3c) old side: coach.arithBad (her line; another person\'s line excluded) is a «wrong|» fact; dropping out of the table is no entry :: ' + J([o.oldST, o.gone]));
       await R.close();
     }

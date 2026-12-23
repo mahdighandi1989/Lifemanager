@@ -123,6 +123,10 @@ const RULES = [
   /* ml2-gaps (ruling 3c): the ✗ of her lines is projected into the ST diff on both sides (old: coach.arithBad; new: calcs with ok:false) */
   { id: 'ST-WRONG-BOTH', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && (e.kind === 'only_old' || e.kind === 'only_ml2') && c.sameTurn(e, x => x.family === 'ST' && /^wrong\|/.test(x.key) && x.kind !== e.kind && nums(rest(x.key)).some(n => nums(rest(e.key)).indexOf(n) >= 0))
       ? R_('side-effect', 'the same ✗ of her line on both sides: the old engine keys it by its own reading of the expression, the new path by her span (the numbers agree)') : null },
+  /* found by the ✗ projection (ml2-gaps): a take-back folds the log WITHOUT the correction (design §3.3, exact restore by construction), so a
+     line she wrote WHILE the corrected value stood is re-judged on the old value — ✗ although her arithmetic was right when written */
+  { id: 'ST-WRONG-UNDO', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && e.kind === 'only_ml2' && c.undoRejudged(e)
+      ? R_('side-effect', 'her line «' + str(P(e, 'ml2').span).slice(0, 70) + '» was written while the correction ' + c.undoRejudged(e) + ' stood (it computes on that value); her take-back folds the log without it, so the line is now judged on the old value (✗) instead of going stale', 'gap: a take-back re-judges the lines written while the corrected value stood (✗ instead of stale)') : null },
   { id: 'ST-WRONG-ML2', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && e.kind === 'only_ml2' && c.calcRec(e) && !c.calcRec(e).ok
       ? R_('intended', 'her line «' + str(P(e, 'ml2').span).slice(0, 70) + '» does not compute: the page\'s exact arithmetic over its inputs as her message stands there gives ' + c.calcRec(e).value + ', her number is ' + (c.calcRec(e).said || c.calcRec(e).result) + ' (no reading of it, the carried scale of her operands included, is that value, nor its rounding at her last digit) — kept with her numbers (✗); the old engine marked no ✗ on it') : null },
   { id: 'ST-WRONG-OLD', test: (e, c) => e.family === 'ST' && /^wrong\|/.test(e.key) && e.kind === 'only_old' && c.okLineOf(e)
@@ -193,6 +197,11 @@ function ctxFor(entries, recs) {
       return hit; },
     /* the store's record of the ✗ line (the fold up to this turn) */
     calcRec: (e) => { const t = tr(e), id = str(P(e, 'ml2').src).replace(/^shadow\.calcs#/, ''); if (!id) return null; const f = ev49c().fold((t.log || []).slice(), {}); return (f.state.calcs || []).filter(x => x.id === id)[0] || null; },
+    /* an Undo of this turn takes back a Correction of an input of the ✗ line, and that Correction came before the line in the log */
+    undoRejudged: (e) => { const t = tr(e), L = t.log || [], id = str(P(e, 'ml2').src).replace(/^shadow\.calcs#/, ''); const ci = L.findIndex(v => v.kind === 'Calc' && v.payload && v.payload.rid === id); if (ci < 0) return '';
+      const ins = (L[ci].derive || {}).inputs || []; let hit = '';
+      C.events(e).forEach(u => { if (hit || u.kind !== 'Undo') return; const k = L.findIndex(v => v.id === u.supersedes); const kc = L[k]; if (k >= 0 && k < ci && kc.kind === 'Correction' && ins.indexOf(((kc.payload || {}).target || {}).id) >= 0) hit = str((kc.payload || {}).corr_id); });
+      return hit; },
     /* a line of this turn the store checks ✓ whose numbers are the old ✗ line's (her result among them) */
     okLineOf: (e) => { const t = tr(e), N = nums(rest(e.key)); if (!N.length) return ''; const f = ev49c().fold((t.log || []).slice(), {}); const r = rec(e); const mid = r ? r.msg_id : '';
       const L = (f.state.calcs || []).filter(x => x.src_msg === mid && x.ok && x.result !== '' && (N.indexOf(Number(x.said || x.result)) >= 0 || N.indexOf(Number(x.result)) >= 0))[0];
