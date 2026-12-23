@@ -768,3 +768,25 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Replace a model's self-declared boolean with a span the verifier can find in the source text.
 4. Generate provider-specific schemas at build time from one source and test equivalence structurally, with mutation checks.
 5. Land the caller behind an off flag with an injectable transport, and prove inertness by test and by a byte-level bundle diff.
+
+## Update 2026-12-23 — the ask queue: one closed question per turn, bound by id, and fewer questions by construction (Pólya pre-R34 «ml2-s4», step S4)
+- **Challenge.** The page asked her closed questions from eleven separate providers, each binding her short reply by its own word match (`named(t)`), and several of those questions existed only because the page had guessed what her words meant. Under the model-reports design the queue must ask at most one question per turn, bind answers only by id, never read silence as «no», and ask less — without lowering any check. Two rulings arrived at the same time: rounding (her number is right when it is the correct rounding at her last digit, no question) and «a close is one record» (no `past` beside a plan/deadline close).
+- **Solution.**
+  - A pure queue (state in ⇒ new state out): bind answers[] by `question_id` ⇒ park the open question she ignored ⇒ add this turn's candidates (deduplicated by the producer's key, never dropped) ⇒ ask the first by priority (irreversible effect, then age), at most one per turn. The module takes no text at all, so no word of hers can ever be read as an answer; the Persian question text comes from a renderer table the caller passes.
+  - One reply answers at most one question: if the extractor names two ids, only the one asked last binds; the other stays parked and answerable later by its id.
+  - Map every old provider to a producer description with the same kind and closed options, and sort them by one question: «does this question exist only because the page guessed her meaning?» — those disappear (6 of 11), the rest are narrowed to what a verifier cannot decide (5).
+  - Rounding as arithmetic: accept |exact − hers| ≤ half a unit of her last written digit, report `exact`/`rounded` separately, keep her sign of approximation as evidence. A wrong line keeps her numbers (✗) and asks only when it feeds a result or a verdict of the same message (reachability over the output's own calc inputs).
+  - «One record» without losing information: when a ruling removes a duplicate field, move what only the duplicate carried (the day) onto the surviving record (`when` on the close), and guard the store against the duplicate by span.
+  - Measure the noise effect on the whole eval set through the real store, before ⇒ after (here 38 ⇒ 27 candidate questions), and separate "new code on old labels" from "new code on new labels".
+- **Pitfalls met.**
+  - A tolerance of one full unit silently accepts wrong roundings (2.67 written as 2); half a unit is the definition of a correct rounding.
+  - A relabel ruling can make an existing `uncertain` label obsolete (the «did you round?» option) — the runner must flag a `calc_wrong` that is a correct rounding, or stale labels survive.
+  - Property tests with reused random keys produce false alarms when two candidates share a key; compare on the field too.
+  - Commit trailers copied from earlier commits can carry model identifiers the repo forbids; check the message, not only the diff.
+
+### How to Apply Elsewhere
+1. Make the question queue a pure function of (state, answers-by-id, candidates); never let it see the user's raw text.
+2. Enforce «one question per turn» and «one answer per reply» structurally and test them as properties over random sessions, with mutations that must turn the test red.
+3. Before porting old questions, ask of each: does it exist only because the system guessed the user's meaning? If so, delete it in the new path rather than port it.
+4. Define rounding by the user's own last digit (half a unit), never by a conventional tolerance; report exact and rounded apart.
+5. When removing a duplicate record, carry its unique information onto the survivor and measure the before/after counts on the whole eval set.
