@@ -837,3 +837,29 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Diff per turn on projected facts with explicit identities and match keys, and log provenance for both sides.
 4. Publish a coverage table with the diff so asymmetric projections are not mistaken for regressions.
 5. Prove "no visible change" against a measured determinism floor (an off/off control), normalizing only nondeterministic ids.
+
+## Update 2026-12-23 — recording the model side and replaying the new path: the first honest measurement of where two meaning engines disagree (Pólya pre-R34 «ml2-s5», step S5)
+
+**Context.** The shadow engine (S3) could only run on hand-made or empty extractor outputs. S5 recorded an extractor output for every turn of 14 round-33 replays (198 turns), written from the extractor's own prompt only, and replayed them through the real page so each turn's old-engine records and new-path records could be diffed and classified.
+
+**What worked.**
+- **One record per turn, written by the page whatever the transport.** The record holds the context exactly as sent, the raw tries, the output, the events, the drops, the asks and the question asked. The same file feeds the replay, the scorer and a later real-model run.
+- **Author compactly, store fully.** Each turn's output was written as only its non-empty fields. A tool filled the explicit empties from the schema itself, then the page's own validator checked every record. Errors were caught on the first pass: a missing `#` in one id pattern made the only correct reference to an earlier problem invalid, and the verifier rejected open calcs as inputs.
+- **Iterate on the replay's prompts, not on the code.** Contexts depend on earlier outputs, so capture went in passes: write from pass-1 prompts, replay, read the drop reasons and the pass-2 prompts, fix the references, repeat until the drops were zero. Time-based page ids get placeholders (`@P1`) in the authored file and are rebased per replay. A recorded output is mapped to the replay's ids by list, text and message text.
+- **Seed the new store from the old records ("one id space").** Without the seed, the context lists only ids the new path made itself, so a recorded output could never name an existing plan or deadline.
+- **Classify every difference by a named rule that reads records, never the user's words.** Pair only records that are really the same: a shared number pairs corrections, but stale marks never pair, because the two engines mark different lines. Write no blanket rule for "only the old engine did it". Those entries are read one by one and given a rule or a manual entry with its reason.
+- **Keep harm apart from class.** Of 449 differences, 249 were intended and 198 side effects, 0 unexplained. The class list alone would hide the three gaps in the new path and the two misses in the recorded outputs. Those carry a `harm` tag and block their family's switch.
+
+**Pitfalls.**
+- A diff projection can miss the very thing that matters. False ✗ verdicts on her correct lines (a value corrected in the same message; an implicit scale word like «۶۰۰» after «۳ میلیون و ۱۰۰») never showed in the diff, because the projection did not include ✓/✗. Count them from the store separately.
+- "Refused as no-op" is not harmless. A range fix and an hour-only fix were dropped silently, because the store compared only a single value or the day.
+- A quiet hold (uncertain, nothing booked) needs a route to booking. When her next message resolves it, the original words are in the previous message, and spans must be in the current one.
+- Two flag-off dumps were only equal after normalizing short time-derived ids, and only with the known nondeterministic turns excluded by name. The test proves both directions: equal with the normalizer, different without it.
+- Rebuilding the page while a replay is running changes the page under it. Build first, then replay.
+
+### How to Apply Elsewhere
+1. Have the system under test write one complete per-turn record (input context as sent, raw tries, output, derived events, rejects) on every path, so recordings, replays and scoring share one file.
+2. Author model-side evidence from the model's prompt only, label it as non-model data, fill the empties from the schema, and validate with the production validator.
+3. Seed the new engine's store from the old engine's records before comparing, so both sides speak one id space.
+4. Classify every diff entry with a named, record-based rule. Leave no blanket rule for one-sided differences, keep a manual table with reasons, and require 0 unexplained.
+5. Tag harm separately from class, and measure the verdicts your diff projection does not cover from the store itself.
