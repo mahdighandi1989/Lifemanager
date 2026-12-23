@@ -23,9 +23,16 @@ design §3.3, §4.1, §6.1, §7. No shadow / diff-log code (ml2-s3). a46 `arithC
    Base page for A2 built from the WHOLE tree at 0a8d828e (`S/stprep/base/…/dist/learning-architecture.html`; an app-only archive lacked
    docs/supervisor/ownership.json and differed for that reason).
 3. DONE f6abe429 — docs WL206 / PR203 / §12 141, design §3.3 + §7.4 + §9 «ST prep», AUDIT_LOG, experiences update; --check in sync; docs 14.
-4. Gates: ml2 verify 586, store 6,037, ask 125, eval 986, extract 41, score 108, real_arm 40 — NO ERRORS; bind_oracle 373/373 NO ERRORS
-   (`S/stprep/bind.log`); bundle diff = 54 added a46 lines + EV49 (`S/stprep/bundle_diff.txt`). RUNNING: coachctx A2 (`S/stprep/coachctx_A2.log`),
-   r33 fcast (`S/stprep/fcast.log`), r33 take (`S/stprep/take.log`).
+4. DONE d528adde / 44d60eb6 — A2 tightened: every raw differing prompt token must be a record id with the same prefix (the wall-clock
+   part); final run `S/stprep/coachctx_final.log` 46 passed NO ERRORS (flag-off 25, flag-on 21): B_s14 13 prompts (0 raw-equal), C_aC3 57 (0),
+   A_s09 33 (2) — all differing only in record-id clock tokens. Noise floor: two replays of the BASE build differ the same way (B_s14 7/13
+   raw-equal, the rest only `achat_`/`pb_l_`/`prc_` clock parts).
+5. Gates (all on lla.a2d1af5bf4.js): ml2 verify 586, store 6,037, ask 125, eval 986, extract 41, score 108, real_arm 40 — NO ERRORS;
+   bind_oracle 373/373 NO ERRORS (`S/stprep/bind.log`); `test_tour1_r33_fcast.js` PASS, closed questions (flags off) 40 — same as S0/S4/S6
+   (`S/stprep/fcast.log`); `test_tour1_r33_take.js` NO ERRORS, EXIT=0 (`S/stprep/take2.log`; a first run died without output while
+   build.py rewrote dist/ under it — re-run clean); `build.py --check` in sync; docs gate 14 passed. Bundle diff vs lla.d5c11aae0c.js:
+   54 added lines (the a46 block, behind the flag) + EV49 (two Result lines, one comment) (`S/stprep/bundle_diff.txt`).
 
-## Next step
-Read the three logs; if all green ⇒ final card + hand-back. If A2 shows a difference outside id/clock tokens ⇒ find it before anything else.
+## State: DONE — handed back
+Open (for the coordinator): the page's only store is the shadow store (ml2-s3, not on this branch) — the block reads `APP.SH52.state(s.id)`
+once both are merged; a46 `arithChk` off and `STATE_X` ST part removal belong to the ST switch itself.
