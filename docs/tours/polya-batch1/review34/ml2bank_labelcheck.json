@@ -1,0 +1,345 @@
+{
+ "total_cases": 423,
+ "AGREE": 381,
+ "DISPUTE": 15,
+ "AMBIGUOUS": 27,
+ "dispute_rate": 0.0355,
+ "verdicts": [
+  {
+   "id": "uncertain-un05",
+   "file": "blind_uncertain.json",
+   "verdict": "DISPUTE",
+   "field": "register",
+   "note": "«اون عدد رو کن ۴» is an imperative in the تو form addressed to the coach. Schema register: 'The pronoun/verb form SHE uses toward the coach'. The bank itself labels the parallel fu15 «...۸۵ درصد کن» as register {to,'کن'}. Expected: register {value:'to', span:'کن'}.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "uncertain-un15",
+   "file": "blind_uncertain.json",
+   "verdict": "DISPUTE",
+   "field": "problem_ref",
+   "note": "The context has one focused problem, p45, and the message takes back corrections to p45's data (corr1/corr2 target the room's width and length). The label leaves the top-level problem_ref empty. The sibling cases un04, un10 and un_n06 on the same problem all set p45. Expected: problem_ref 'p45'.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "prereq-pq_n08",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "«دیروز ضربِ داخلی رو یاد گرفتم» is a dated act of hers. Schema past: 'Something she says she ALREADY did (with its time if she gave one)'. Expected: past=[{span:'دیروز ضربِ داخلی رو یاد گرفتم', when:{span:'دیروز', iso:'2026-12-22'}}].",
+   "focus": "prereq"
+  },
+  {
+   "id": "prereq-ln01",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "«امروز بالاخره استقرای قوی رو یاد گرفتم» is a dated act of hers. Expected: past also holds {span:'امروز بالاخره استقرای قوی رو یاد گرفتم', when:{span:'امروز', iso:'2026-12-23'}}. The bank books the typed report and past together elsewhere (e.g. dd01, pd10).",
+   "focus": "learned"
+  },
+  {
+   "id": "prereq-ln11",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "«امروز هم اصلِ لانهٔ کبوتری رو یاد گرفتم هم ترکیب رو» is a dated act. Expected: past=[{span:<that clause>, when:{span:'امروز', iso:'2026-12-23'}}].",
+   "focus": "learned"
+  },
+  {
+   "id": "plan_date-dd05",
+   "file": "blind_plan_date.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "The past span includes «دو ساعت قبل از ددلاین», but when is left empty. Schema past: 'with its time if she gave one'. The time is outside the calendar grammar, so the model's iso is kept, which is today 2027-01-30. The bank does exactly this in dd15 («3 روز زودتر» ⇒ iso 2026-12-30). Expected: when {span:'دو ساعت قبل از ددلاین', iso:'2027-01-30'}.",
+   "focus": "deadline_done"
+  },
+  {
+   "id": "prereq-pq_n02",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('جا انداختم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'فقط یه منفی رو جا انداختم', when:empty}].",
+   "focus": "prereq"
+  },
+  {
+   "id": "prereq-ca02",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('جا انداختم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'فقط موقعِ ضرب یه علامتِ منفی رو جا انداختم', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "prereq-ca04",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('اشتباه نوشتم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'توی گامِ k+1 اندیس رو اشتباه نوشتم', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "prereq-ca06",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('جابه‌جا نوشتم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'خطا در انتخابِ u و dv بود که جابه‌جا نوشتم', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "prereq-ca08",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('اشتباه زدم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'یه جا ضرب رو اشتباه زدم', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "prereq-ca11",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('عجله کردم و واحدها رو قاطی کردم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'عجله کردم و واحدها رو قاطی کردم', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "prereq-ca14",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('نوشتم n+1'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'به جای n-1 نوشتم n+1', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "prereq-ca16",
+   "file": "blind_prereq.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('شمردم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'ماه‌ها رو ۱۱ تا شمردم به جای ۱۲', when:empty}].",
+   "focus": "cause"
+  },
+  {
+   "id": "stage-lesson14",
+   "file": "blind_stage.json",
+   "verdict": "DISPUTE",
+   "field": "past",
+   "note": "past[] left empty, but she reports a past act of her own ('تند رفتم'). Schema past: 'Something she says she ALREADY did'. The bank books comparable in-solution acts as past elsewhere (gr12 «شکل رو دقیق‌تر کشیدم», gr15 «تا ۳۰ جمله نوشتم», check13 «جواب رو جایگذاری کردم»), and §10 says the bank books typed reports and past 'by past's literal text'. Expected: past=[{span:'اولش خیلی تند رفتم', when:empty}].",
+   "focus": "lesson"
+  },
+  {
+   "id": "loop-rh_n05",
+   "file": "blind_loop.json",
+   "verdict": "AMBIGUOUS",
+   "field": "others/parts",
+   "note": "Gap: she quotes the wording of the problem she is working on. others(problem_text) 'the book problem's wording' and parts / new_problems ('What she STATED of her problem'; datum excludes only 'the problem book's EXAMPLE') both fit. The schema does not say whether the statement of HER problem, read from a book, is problem_text or parts.data / new_problems. Here «یه شیر هر ساعت ۳ لیتر آب می‌ریزه؛ این صورتِ مسئله‌ست» has no open problem, so parts.data (3 لیتر per hour) or new_problems are possible.",
+   "focus": "rhythm"
+  },
+  {
+   "id": "fc_guess-fu_n08",
+   "file": "blind_fc_guess.json",
+   "verdict": "AMBIGUOUS",
+   "field": "others/parts",
+   "note": "Gap: she quotes the wording of the problem she is working on. others(problem_text) 'the book problem's wording' and parts / new_problems ('What she STATED of her problem'; datum excludes only 'the problem book's EXAMPLE') both fit. The schema does not say whether the statement of HER problem, read from a book, is problem_text or parts.data / new_problems. Here «...۳۰ درصده؛ این صورتِ مسئله‌ست» has no open problem; 30% is a given of her problem.",
+   "focus": "fcast_update"
+  },
+  {
+   "id": "plan_date-dl_n07",
+   "file": "blind_plan_date.json",
+   "verdict": "AMBIGUOUS",
+   "field": "others/parts",
+   "note": "Gap: she quotes the wording of the problem she is working on. others(problem_text) 'the book problem's wording' and parts / new_problems ('What she STATED of her problem'; datum excludes only 'the problem book's EXAMPLE') both fit. The schema does not say whether the statement of HER problem, read from a book, is problem_text or parts.data / new_problems. Here «توی مسئله نوشته «قطار ساعت ۸ صبح ...»» gives a datum (8 a.m.).",
+   "focus": "deadlines"
+  },
+  {
+   "id": "stage-role_n07",
+   "file": "blind_stage.json",
+   "verdict": "AMBIGUOUS",
+   "field": "others/new_problems",
+   "note": "Gap: she quotes the wording of the problem she is working on. others(problem_text) 'the book problem's wording' and parts / new_problems ('What she STATED of her problem'; datum excludes only 'the problem book's EXAMPLE') both fit. The schema does not say whether the statement of HER problem, read from a book, is problem_text or parts.data / new_problems. Here there is no open problem, and she states a prove-problem (rhombus diagonals perpendicular).",
+   "focus": "role"
+  },
+  {
+   "id": "goal_taste-bq_n08",
+   "file": "blind_goal_taste.json",
+   "verdict": "AMBIGUOUS",
+   "field": "others/parts.unknown",
+   "note": "Gap: she quotes the wording of the problem she is working on. others(problem_text) 'the book problem's wording' and parts / new_problems ('What she STATED of her problem'; datum excludes only 'the problem book's EXAMPLE') both fit. The schema does not say whether the statement of HER problem, read from a book, is problem_text or parts.data / new_problems. Here the book's main question «چند راه برای رسیدن از A به B هست؟» is exactly the unknown of the open p33; parts.unknown is possible.",
+   "focus": "best_q"
+  },
+  {
+   "id": "fc_guess-fu14",
+   "file": "blind_fc_guess.json",
+   "verdict": "AMBIGUOUS",
+   "field": "fcast_update",
+   "note": "The open fc_4 is «اثباتِ لم ۲ با استقرا درمی‌آید». Her new confidence is about a different proposition, «لم برای همهٔ n برقراره». The schema has no rule for whether a confidence on a related but different outcome updates the open forecast, opens a new fcast or belongs in uncertain[].",
+   "focus": "fcast_update"
+  },
+  {
+   "id": "goal_taste-go13",
+   "file": "blind_goal_taste.json",
+   "verdict": "AMBIGUOUS",
+   "field": "goal_update",
+   "note": "text «مهلتِ هدفم آخرِ بهمن» is not 'The new main goal in one sentence'. It is only the changed parameter, and her words do not restate the goal (پایان‌نامه). There is no rule for a parameter-only change ('or a number of the goal itself'). Compare go02 and go10, which compose a full goal from her words. Separately, «بردم» raises the same performative-past question as go02.",
+   "focus": "goal_update"
+  },
+  {
+   "id": "goal_taste-go02",
+   "file": "blind_goal_taste.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "«هدفِ پس‌انداز رو ... کردم ۱۵۰ میلیون» is in the past tense. Gap: does a performative past (changing the goal now, phrased as done) also book past[]? §10 says the bank books typed reports and past by literal text, and sys, steps, check and plan_done all book it, but goal_update cases do not.",
+   "focus": "goal_update"
+  },
+  {
+   "id": "goal_taste-go10",
+   "file": "blind_goal_taste.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "«هدفِ فروش رو از 40 تا کردم 25 تا»: the same performative-past gap as go02.",
+   "focus": "goal_update"
+  },
+  {
+   "id": "loop-rh07",
+   "file": "blind_loop.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "«ریتمم رو گذاشتم روزی دو جلسه»: the same performative-past gap (does setting a rhythm phrased in the past book past[]?).",
+   "focus": "rhythm"
+  },
+  {
+   "id": "plan_date-dl_n05",
+   "file": "blind_plan_date.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past/others",
+   "note": "«امتحانِ قبلی‌م ۱۰ آذر بود و خرابش کردم» is labelled others(narration) with past empty. Schema past is 'Something she says she ALREADY did (with its time if she gave one)'; this would give when '۱۰ آذر' ⇒ 2026-12-01. others also lists 'a past story'. The schema does not draw the line. The bank also books the similar fu_n01 «۸۰ درصدِ سؤال‌ها ... رو درست زدم» as past.",
+   "focus": "deadlines"
+  },
+  {
+   "id": "stage-steps_n08",
+   "file": "blind_stage.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past/others",
+   "note": "«پارسال ... گامِ استقراش رو یه‌روزه نوشتم» is labelled narration only. It is a perfective act of hers with a time (پارسال), so it falls on the same past/narration line as dl_n05.",
+   "focus": "steps"
+  },
+  {
+   "id": "prereq-pq06",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "prereq.step_id",
+   "note": "step_id 's3' is not supported by her words. She says only that, while reading induction, she found she lacks well-ordering; nothing ties it to the induction step rather than \"\". The schema allows \"\" ('step that needs it, or \"\"').",
+   "focus": "prereq"
+  },
+  {
+   "id": "stage-role_n09",
+   "file": "blind_stage.json",
+   "verdict": "AMBIGUOUS",
+   "field": "deadlines",
+   "note": "«... منِ دانشجو باید دفاع کنم؛ فردا هم همینه» implies a session of hers tomorrow (an appointment ⇒ deadlines, iso 2026-12-24). The label books nothing. The schema does not say whether an implied appointment of hers counts.",
+   "focus": "role"
+  },
+  {
+   "id": "stage-steps15",
+   "file": "blind_stage.json",
+   "verdict": "AMBIGUOUS",
+   "field": "steps",
+   "note": "Schema steps: 'past tense only'. «پایه و فرضِ استقرا هر دو آماده‌ن» and «گامِ استقرا مونده» are present-state forms, not past tense. It is unclear whether 'past tense only' excludes stative completion reports or only future and in-progress ones.",
+   "focus": "steps"
+  },
+  {
+   "id": "uncertain-un08",
+   "file": "blind_uncertain.json",
+   "verdict": "AMBIGUOUS",
+   "field": "uncertain/register",
+   "note": "Gap: uncertain[] is defined as 'Two readings stay possible for an IRREVERSIBLE effect', but its field enum also lists reversible fields (plans, past, data, calc, register), and 'nothing is booked for that field'. register is reversible ('the page keeps the last verified value'). «شما گفتی» mixes شما with a تو verb. Whether this is an uncertain item or a plain register value (or none) is not decided.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "uncertain-un09",
+   "file": "blind_uncertain.json",
+   "verdict": "AMBIGUOUS",
+   "field": "uncertain/past",
+   "note": "Gap: uncertain[] is defined as 'Two readings stay possible for an IRREVERSIBLE effect', but its field enum also lists reversible fields (plans, past, data, calc, register), and 'nothing is booked for that field'. past is reversible, and the act «رفتم ثبت‌نام کردم» is certain; only the day «۱۲ام» is unclear. The when rule ('outside the grammar the model's iso is kept'; 'unresolved') offers an alternative to dropping the past item.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "uncertain-un10",
+   "file": "blind_uncertain.json",
+   "verdict": "AMBIGUOUS",
+   "field": "uncertain/data",
+   "note": "Gap: uncertain[] is defined as 'Two readings stay possible for an IRREVERSIBLE effect', but its field enum also lists reversible fields (plans, past, data, calc, register), and 'nothing is booked for that field'. Here SHE is unsure («یادم نیست دقیق»). It is not the model choosing between two readings. A datum is reversible.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "uncertain-un11",
+   "file": "blind_uncertain.json",
+   "verdict": "AMBIGUOUS",
+   "field": "uncertain/plans",
+   "note": "Gap: uncertain[] is defined as 'Two readings stay possible for an IRREVERSIBLE effect', but its field enum also lists reversible fields (plans, past, data, calc, register), and 'nothing is booked for that field'. The when rule already prescribes the closed question «<span> یعنی <day>؟» for a calendar-grammar span. The plan itself is certain, but uncertain[] drops it.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "uncertain-un12",
+   "file": "blind_uncertain.json",
+   "verdict": "AMBIGUOUS",
+   "field": "uncertain/calc",
+   "note": "Gap: uncertain[] is defined as 'Two readings stay possible for an IRREVERSIBLE effect', but its field enum also lists reversible fields (plans, past, data, calc, register), and 'nothing is booked for that field'. The input ambiguity (dt_3 vs dt_4, both 12) is a referent choice on a reversible calc. The calc x-verify reserves questions for 'when the line is used downstream'.",
+   "focus": "uncertain"
+  },
+  {
+   "id": "prereq-ln07",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "Gap: is a 'learned' report also a past[] act? The schema defines past as 'Something she says she ALREADY did'. The bank books other typed reports with past (plan_done, deadline_done, steps, check, sys, guess_res) and, in ln09, books «رفتم ... خوندم» but not «یاد گرفتم». It leaves past empty here.",
+   "focus": "learned"
+  },
+  {
+   "id": "prereq-ln10",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "Gap: is a 'learned' report also a past[] act? The schema defines past as 'Something she says she ALREADY did'. The bank books other typed reports with past (plan_done, deadline_done, steps, check, sys, guess_res) and, in ln09, books «رفتم ... خوندم» but not «یاد گرفتم». It leaves past empty here.",
+   "focus": "learned"
+  },
+  {
+   "id": "prereq-ln13",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "Gap: is a 'learned' report also a past[] act? The schema defines past as 'Something she says she ALREADY did'. The bank books other typed reports with past (plan_done, deadline_done, steps, check, sys, guess_res) and, in ln09, books «رفتم ... خوندم» but not «یاد گرفتم». It leaves past empty here.",
+   "focus": "learned"
+  },
+  {
+   "id": "prereq-ln14",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "Gap: is a 'learned' report also a past[] act? The schema defines past as 'Something she says she ALREADY did'. The bank books other typed reports with past (plan_done, deadline_done, steps, check, sys, guess_res) and, in ln09, books «رفتم ... خوندم» but not «یاد گرفتم». It leaves past empty here.",
+   "focus": "learned"
+  },
+  {
+   "id": "prereq-ln15",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "Gap: is a 'learned' report also a past[] act? The schema defines past as 'Something she says she ALREADY did'. The bank books other typed reports with past (plan_done, deadline_done, steps, check, sys, guess_res) and, in ln09, books «رفتم ... خوندم» but not «یاد گرفتم». It leaves past empty here.",
+   "focus": "learned"
+  },
+  {
+   "id": "prereq-ln16",
+   "file": "blind_prereq.json",
+   "verdict": "AMBIGUOUS",
+   "field": "past",
+   "note": "Gap: is a 'learned' report also a past[] act? The schema defines past as 'Something she says she ALREADY did'. The bank books other typed reports with past (plan_done, deadline_done, steps, check, sys, guess_res) and, in ln09, books «رفتم ... خوندم» but not «یاد گرفتم». It leaves past empty here.",
+   "focus": "learned"
+  },
+  {
+   "id": "stage-lesson_n06",
+   "file": "blind_stage.json",
+   "verdict": "AMBIGUOUS",
+   "field": "lesson/learned",
+   "note": "The coach asked for her lesson, and she answers «تو این مسئله قضیهٔ منلائوس رو یاد گرفتم». It is labelled learned only. Nothing in the schema makes lesson and learned exclusive, and the past[] question for «یاد گرفتم» is open, as for ln07.",
+   "focus": "lesson"
+  }
+ ]
+}
