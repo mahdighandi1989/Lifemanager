@@ -178,6 +178,8 @@ function checkCase(file, c, seen) {
   if (c.stale) {
     const nodes = []; for (const L of Object.values(O)) if (Array.isArray(L)) L.forEach(x => { if (x && Array.isArray(x.inputs)) nodes.push({ id: String(x.id), inputs: x.inputs.map(String) }); });
     (out.calc || []).forEach(x => nodes.push({ id: x.id, inputs: x.inputs }));
+    // ST prep (ruling Q3): her result of this message that names a calc (results[].calc_id) is derived from it; named r<k> (k = its 1-based index)
+    (out.results || []).forEach((x, i) => { if (x.calc_id) nodes.push({ id: 'r' + (i + 1), inputs: [x.calc_id] }); });
     const seen2 = new Set((out.retract || []).filter(r => r.mode === 'fix' && r.target.id).map(r => r.target.id)); const seeds = new Set(seen2);
     let grew = true; while (grew) { grew = false; for (const n of nodes) if (!seen2.has(n.id) && n.inputs.some(i => seen2.has(i))) { seen2.add(n.id); grew = true; } }
     const got = [...seen2].filter(x => !seeds.has(x)).sort(), want = c.stale.slice().sort();

@@ -21,6 +21,8 @@
    fixes a derivation and retract.when a day; deadlines.replaces marks the old deadline moved; deadline_done.how = done | cancelled.
    Contract ml2.x4 (S6): «feeds a result» is id-based (results[].calc_id; the value comparison survives only for the old shape, marked for
    removal); a Result carries calc_id; a DeadlineDone carries outcome (her words on how the exam / deadline went) onto the closed row.
+   ST prep (ml2-stprep, STATE ruling Q3): a Result whose calc_id names a calc carries derive {inputs:[calc_id], result}, so her stated result
+   built on a calc goes stale with that calc (reachability) and comes back on a take-back.
    Contract ml2.x3 (S4): ruling R1 — her number that is the correct rounding at her last written digit is booked exact:false, rounded:true,
    with no question (her sign of approximation is kept as evidence, approx_span); a wrong line keeps her numbers (ok:false) and goes to the
    ask queue ONLY when it feeds a result or a verdict of the same message (EV.feeds). Ruling R2 — a plan or deadline close is ONE record:
@@ -104,7 +106,9 @@
     });
     var dv = function (x) { return Array.isArray(x.inputs) ? { inputs: x.inputs.map(str), result: "", expr: "" } : null; };
     L("plans").forEach(function (p) { push("Plan", { problem_id: str(p.problem_id), payload: { rid: str(p.id), text: str(p.text), when: { span: "", hour: "", iso: str(p.when) }, repeat: { per: "", n: 0 }, same_as: "", on_guess: "", step_id: "" }, derive: dv(p) }); });
-    L("results").forEach(function (r) { push("Result", { problem_id: str(r.problem_id), payload: { rid: str(r.id), kind: "final", value: str(r.value), step: "", text: str(r.text) }, derive: dv(r) }); });
+    // an open result: its own inputs list, else (ST prep, ruling Q3) the calc it names by calc_id
+    L("results").forEach(function (r) { var d = dv(r) || (r.calc_id ? { inputs: [str(r.calc_id)], result: str(r.value), expr: "" } : null);
+      push("Result", { problem_id: str(r.problem_id), payload: { rid: str(r.id), kind: "final", value: str(r.value), step: "", text: str(r.text), calc_id: str(r.calc_id || "") }, derive: d }); });
     L("steps").forEach(function (s) { push("Step", { problem_id: str(s.problem_id), payload: { step_id: str(s.id), text: str(s.text), done: "" }, derive: dv(s) }); });
     L("guesses").forEach(function (g) { push("Guess", { problem_id: str(g.problem_id), payload: { rid: str(g.id), text: str(g.text) } }); });
     L("fcasts").forEach(function (f) { push("Forecast", { payload: { rid: str(f.id), q: str(f.text || f.q), p: f.p == null ? null : Number(f.p), due: { span: "", hour: "", iso: str(f.due) } } }); });
@@ -213,7 +217,11 @@
     });
     each("results", out.results, function (r, i) {
       if (r.value !== "" && !V.hasReading(r.span, r.value)) return "result value is not a reading of its span";
-      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span), calc_id: r.calc_id ? lid(r.calc_id) : "" } }, r.problem_ref); return "";
+      // ST prep (STATE ruling Q3 of «ml2-s6 DONE»): a result that IS the value of one of her calcs is derived from it — her stated result goes
+      // stale when an input of that calc is corrected, by reachability over this edge (never by digits); a take-back restores it
+      var cid = r.calc_id ? lid(r.calc_id) : "";
+      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span), calc_id: cid },
+        derive: cid ? { inputs: [cid], result: str(r.value), expr: "" } : null }, r.problem_ref); return "";
     });
     each("steps", out.steps, function (s) { push("Step", { span: s.span, payload: { step_id: s.step_id, done: s.done, text: "" } }); return ""; });
     each("check", out.check, function (c) { push("Check", { span: c.span, payload: {} }, c.problem_ref); return ""; });

@@ -1692,4 +1692,58 @@
       } catch (e) { }
     });
   }
+  /* ---------- ML2 ST prep (builder ml2-stprep؛ حکمِ Q2 ِ STATE «ml2-s6 DONE»، بندِ دروازهٔ کلیدِ ST): «# حساب‌های ثبت‌شده» از دفترِ ML2 ----------
+     چرا: حکمِ ✗ ِ ذخیره‌شده (EV49 calcs[].ok:false) هرگز به مربی نمی‌رسید — قلابِ بالا فقط همین پیام را با arithChk دوباره می‌خواند (یافتهٔ ml2-s6).
+     این بلوک از دفتر (store) ساخته می‌شود، نه از متنِ خام: برای سطرهای حسابِ خودِ او در این پیام و پیام‌های پیشین، «تکهٔ خودِ او» (span، هرگز expr که
+     جای‌گیرِ $k دارد) و نتیجهٔ او، با حکم: ✓ دقیق / ≈ گردِ درست / ✗ / ⟳ کهنه (ورودی‌اش بعداً اصلاح شد)، و نتیجهٔ اعلام‌شده‌ای که روی همان سطر بنا شده
+     (results[].calc_id، یالِ derive ِ همین گام). مقدارِ صفحه فقط در بخشِ «فقط برای مربی» و زیرِ همان قاعدهٔ «عددِ درست را لو نده».
+     کوتاه: حداکثر ST.ML2_CTX_MAX سطر (همان ۱۲ سطری که a46 از حسابِ او روی میز نگه می‌دارد: arithBad/arithAsk .slice(-12))؛ اول کهنه‌ترین سطرهای درست می‌افتند.
+     پشتِ APP.Q31.ML2 (پیش‌فرض خاموش): خاموش ⇒ نخستین دستور "" برمی‌گرداند و به هیچ چیز دست نمی‌زند ⇒ پرامپت بایت‌به‌بایت همان (tests/test_ml2_coachctx.js).
+     دفتر از ST.ml2Store(s): APP.ML2_STORE(s) (آزمون / کلیدِ ST) وگرنه دفترِ سایه (APP.SH52.state(s.id)، گامِ S3). arithChk ِ a46 هنوز روشن است (خاموشی‌اش در خودِ کلیدِ ST). */
+  ST.ML2_CTX_MAX = 12;
+  ST.ml2Store = function (s) {
+    if (!(A.Q31 && A.Q31.ML2)) return null;
+    try { if (typeof A.ML2_STORE === "function") return A.ML2_STORE(s) || null; if (A.SH52 && typeof A.SH52.state === "function" && s) return A.SH52.state(s.id) || null; } catch (e) { }
+    return null;
+  };
+  function ml2Num(v) { var x = Number(v); if (v === "" || v == null || !isFinite(x)) return ""; var r = Number(x.toPrecision(6)); return fa(String(r)).replace(".", "٫"); }
+  /* ST.ml2CalcLines(state, curMid, max?) ⇒ { lines: [..], dropped: n } — بی پرچم هم صدا زده می‌شود (آزمون)؛ فقط خواندنی */
+  ST.ml2CalcLines = function (st, curMid, max) {
+    var C = (st && st.calcs) || [], R = (st && st.results) || [], EVm = A.EV49, cap = max || ST.ML2_CTX_MAX, items = [];
+    var G = EVm && EVm.graph ? EVm.graph(st) : [], rid = {}; R.forEach(function (r) { rid[r.id] = r; });
+    C.forEach(function (c, i) {
+      if (!c || !c.span) return;
+      var her = c.result !== "" && c.result != null ? fa(String(c.result)).replace(".", "٫") : "", when = curMid && c.src_msg === curMid ? "همین پیام" : "پیامِ پیشین";
+      var on = R.filter(function (r) { return (r.inputs || []).indexOf(c.id) >= 0 || r.calc_id === c.id; });
+      var down = EVm && EVm.reach ? EVm.reach(G, [c.id]).filter(function (x) { return rid[x]; }) : [];
+      var mark, txt, coach = "", good = false;
+      if (c.stale) {
+        var re = (c.stale.nums || [])[0] || {};
+        mark = "⟳ کهنه"; txt = "«" + c.span + "»" + (her ? " — نتیجهٔ او " + her : "") + " — یکی از ورودی‌هایش بعداً اصلاح شد" + (c.stale.frag || c.stale.fix ? " («" + fa(c.stale.frag) + "» شد «" + fa(c.stale.fix) + "»)" : "") + "؛ این سطر دیگر با داده‌اش نمی‌خواند";
+        if (ml2Num(re.re)) coach = "با ورودیِ تازه " + ml2Num(re.re) + " می‌شود";
+      } else if (her === "") { mark = "·"; txt = "«" + c.span + "» — نتیجه‌ای ننوشته"; good = true; if (ml2Num(c.value)) coach = "مقدارِ صفحه " + ml2Num(c.value); }
+      else if (!c.ok) { mark = "✗"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " نمی‌خواند" + (down.length ? "" : "؛ به نتیجهٔ اعلام‌شده‌ای نرسیده و صفحه دربارهٔ آن چیزی نپرسیده"); if (ml2Num(c.value)) coach = "مقدارِ درست " + ml2Num(c.value); }
+      else if (c.exact === false || c.rounded) { mark = "≈"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " گردِ درست است (صفحه آن را پذیرفته؛ غلط نخوان و دوباره نپرس)"; good = true; if (ml2Num(c.value)) coach = "مقدارِ دقیق " + ml2Num(c.value); }
+      else { mark = "✓"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " دقیق می‌خواند"; good = true; }
+      var L = [mark + " " + txt + " (" + when + ")" + (coach ? " — فقط برای مربی: " + coach + " (عددِ درست را لو نده" + (mark === "✓" || mark === "≈" || mark === "·" ? ")" : "؛ بگذار خودش همین تکه را دوباره حساب کند)") : "")];
+      on.forEach(function (r) { var sr = r.stale ? "⟳ کهنه — سطری که رویش بنا شده عوض شده" : !c.ok && her !== "" ? "روی همین ✗ بنا شده" : "روی همین سطر بنا شده"; if (r.stale || (!c.ok && her !== "")) good = false;
+        L.push("  ↳ نتیجهٔ اعلام‌شدهٔ او «" + (r.span || r.text || fa(r.value)) + "» — " + sr); });
+      items.push({ i: i, good: good, lines: L });
+    });
+    var dropped = 0;
+    while (items.length > cap) { var k = -1; for (var j = 0; j < items.length; j++) if (items[j].good) { k = j; break; } if (k < 0) k = 0; items.splice(k, 1); dropped++; }
+    var out = []; items.forEach(function (it) { it.lines.forEach(function (l) { out.push(l); }); });
+    return { lines: out, dropped: dropped };
+  };
+  ST.ml2CoachBlock = function (s) {
+    if (!(A.Q31 && A.Q31.ML2)) return "";
+    var st = ST.ml2Store(s); if (!st || !(st.calcs || []).length) return "";
+    var um = lastUser(s), mid = um && AS && AS.msgId ? AS.msgId(um) : "", r = ST.ml2CalcLines(st, mid); if (!r.lines.length) return "";
+    var out = ["# حساب‌های ثبت‌شده (از دفترِ صفحه، نه از متنِ خام: سطرهای حسابِ خودِ او در همین پیام و پیام‌های پیشین، با حکمِ ذخیره‌شده)"];
+    r.lines.forEach(function (l) { out.push("- زمینه (نه پرسشِ دوم): " + l); });
+    if (r.dropped) out.push("- زمینه (نه پرسشِ دوم): (" + fa(String(r.dropped)) + " سطرِ قدیمی‌ترِ دیگر برای کوتاهی نیامد)");
+    out.push("- زمینه (نه پرسشِ دوم): «فقط برای مربی» را به او نگو — عددِ درست را لو نده؛ دربارهٔ ✗ بگذار خودش همان تکه را دوباره حساب کند و جای لغزش را بیابد؛ «≈» گردِ درست است، آن را غلط نخوان؛ «⟳ کهنه» یعنی داده‌اش بعداً عوض شد — بگذار خودش با عددِ تازه دوباره حساب کند. این فهرست فقط حساب است، نه داوریِ خودِ گام.");
+    return out.join("\n");
+  };
+  if (AS && AS.promptHooks) AS.promptHooks.push(function (s) { try { return ST.ml2CoachBlock(s); } catch (e) { return ""; } });
 })(APP);
