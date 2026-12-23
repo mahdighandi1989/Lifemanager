@@ -44,7 +44,8 @@
     "only_old": 5,
     "only_ml2": 3,
     "changed": 0,
-    "paired": 0
+    "paired": 0,
+    "outside": 5
    },
    "FC": {
     "agree": 0,
@@ -83,6 +84,6 @@
   "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STORY\",\"k\":\"only_old\",\"key\":\"touch|chat\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-NOEVENT\",\"harm\":\"\"}",
   "{\"turn\":1,\"msg\":\"u1\",\"f\":\"DATE\",\"k\":\"only_old\",\"key\":\"past|امروز حساب کردم، درست بود\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-READ-OTHER\",\"harm\":\"\"}",
   "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"check\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
-  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"FC\",\"k\":\"only_ml2\",\"key\":\"fcast|برای جمع 30 بهترین تعداد جزء 11 است\",\"old\":null,\"ml2\":{\"p\":70,\"settled\":false},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-ML2\",\"harm\":\"\"}"
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"FC\",\"k\":\"only_ml2\",\"key\":\"fcast|برای جمع 30 بهترین تعداد جزء 11 است\",\"old\":null,\"ml2\":{\"p\":70,\"settled\":true},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"DATE-ML2\",\"harm\":\"\"}"
  ]
 }

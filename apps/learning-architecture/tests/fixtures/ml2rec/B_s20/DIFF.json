@@ -44,7 +44,8 @@
     "only_old": 1,
     "only_ml2": 4,
     "changed": 0,
-    "paired": 0
+    "paired": 0,
+    "outside": 1
    },
    "FC": {
     "agree": 0,

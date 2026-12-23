@@ -6,10 +6,10 @@
   "families": {
    "ST": {
     "agree": 0,
-    "only_old": 4,
+    "only_old": 5,
     "only_ml2": 6,
     "changed": 0,
-    "paired": 0
+    "paired": 2
    },
    "STORY": {
     "agree": 6,
@@ -44,7 +44,8 @@
     "only_old": 7,
     "only_ml2": 3,
     "changed": 0,
-    "paired": 0
+    "paired": 0,
+    "outside": 3
    },
    "FC": {
     "agree": 0,
@@ -55,8 +56,8 @@
    }
   },
   "classes": {
-   "intended": 20,
-   "side-effect": 15,
+   "intended": 19,
+   "side-effect": 17,
    "environment": 0,
    "unexplained": 0,
    "unclassified": 0
@@ -70,13 +71,13 @@
   "{\"turn\":2,\"msg\":\"u2\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|u\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
   "{\"turn\":4,\"msg\":\"u4\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
   "{\"turn\":5,\"msg\":\"u5\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
-  "{\"turn\":6,\"msg\":\"u6\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|حساب نهایی 24 × 0.7 = 16.8 مترمکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
   "{\"turn\":6,\"msg\":\"u6\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|حساب نهایی 24 × 0.8 = 19.2 مترمکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
   "{\"turn\":6,\"msg\":\"u6\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
   "{\"turn\":6,\"msg\":\"u6\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|0.8=>0.7\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"TK-ML2\",\"harm\":\"\"}",
   "{\"turn\":6,\"msg\":\"u6\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|20=>17\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"TK-ML2\",\"harm\":\"\"}",
   "{\"turn\":7,\"msg\":\"u7\",\"f\":\"ST\",\"k\":\"only_old\",\"key\":\"stale|200 m^2\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-OLD-VALUE\",\"harm\":\"\"}",
   "{\"turn\":7,\"msg\":\"u7\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|V = 200 m^2 × 0.12 m = 24 m^3\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
+  "{\"turn\":7,\"msg\":\"u7\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|حساب نهایی 24 × 0.7 = 16.8 مترمکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
   "{\"turn\":7,\"msg\":\"u7\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|P1\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-COVER\",\"harm\":\"\"}",
   "{\"turn\":7,\"msg\":\"u7\",\"f\":\"TK\",\"k\":\"only_old\",\"key\":\"corr|200 m^2=>180 مترمربعه\",\"old\":{\"active\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
   "{\"turn\":7,\"msg\":\"u7\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|200=>180\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
@@ -89,6 +90,8 @@
   "{\"turn\":10,\"msg\":\"u10\",\"f\":\"TK\",\"k\":\"only_old\",\"key\":\"corr|0.7=>0٫75\",\"old\":{\"active\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
   "{\"turn\":10,\"msg\":\"u10\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|0٫7=>0٫75\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
   "{\"turn\":10,\"msg\":\"u10\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|d\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
+  "{\"turn\":11,\"msg\":\"u11\",\"f\":\"ST\",\"k\":\"only_old\",\"key\":\"wrong|2.5 متر × 4 = 12\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
+  "{\"turn\":11,\"msg\":\"u11\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"wrong|کف رو 2٫5 متر در 4 متر بگیرم = 12 مترمربع\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
   "{\"turn\":11,\"msg\":\"u11\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
   "{\"turn\":11,\"msg\":\"u11\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
   "{\"turn\":12,\"msg\":\"u12\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|12 × 1٫5 = 18 متر مکعب\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
@@ -98,7 +101,6 @@
   "{\"turn\":12,\"msg\":\"u12\",\"f\":\"TK\",\"k\":\"only_old\",\"key\":\"corr|1٫5 متر=>120 سانت\",\"old\":{\"active\":true},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
   "{\"turn\":12,\"msg\":\"u12\",\"f\":\"TK\",\"k\":\"only_ml2\",\"key\":\"corr|1٫5=>120 سانت\",\"old\":null,\"ml2\":{\"active\":true},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"PAIR\",\"harm\":\"\"}",
   "{\"turn\":12,\"msg\":\"u12\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"part|d\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"OWNLOG-PART\",\"harm\":\"\"}",
-  "{\"turn\":13,\"msg\":\"u13\",\"f\":\"ST\",\"k\":\"only_ml2\",\"key\":\"stale|12 × 1٫5 = 18 متر مکعب\",\"old\":null,\"ml2\":{\"active\":false},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ST-REACH\",\"harm\":\"\"}",
   "{\"turn\":13,\"msg\":\"u13\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}"
  ]
 }
