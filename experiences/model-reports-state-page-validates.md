@@ -813,3 +813,23 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Keep real-model runs out of the test gate: inject the transport in tests, read keys only from the environment, scrub outputs, and make «no key» an explicit, successful non-run.
 4. Prefer ids over value matching in model contracts; keep any legacy matcher only for the old shape, behind a flag marked for removal, and measure that decisions are unchanged.
 5. Before switching an old reader off, trace every consumer (including the prompt) to the record store it must read instead.
+
+## Update 2026-12-23 — before switching a reader off: make the record derive what rests on it, and give the coach a block rendered from the store behind an off flag (Pólya pre-R34 «ml2-stprep», ST-switch prep)
+- **Challenge.** Two gaps stood between the event store and switching the staleness family on. (1) Her stated result named the calc it is the value of (`results[].calc_id`), but the store kept no edge from that result to the calc, so correcting an input of the calc left her result fresh. (2) The coach's prompt saw her arithmetic only through the old re-reader of the current message; a ✗ stored on an earlier line never reached it, and switching the old reader off would have left the coach blind.
+- **Solution.**
+  - Give the record that cites another record a derivation edge at the moment it is booked (`derive {inputs:[calc_id], result}`), and let staleness keep being plain reachability over those edges. Nothing compares digits; a datum that merely shares the result's digits stales nothing.
+  - Prove it with properties on random graphs whose results are booked through the same verified conversion production uses: a result is stale exactly when its calc is, the stale set equals an independent oracle, taking back every correction leaves nothing stale, one take-back equals replay-without.
+  - Measure the relabel cost on the whole eval set by folding every case with the old and the new store side by side; here it was zero, and that is reported as zero rather than padded.
+  - Render the coach block from the store, not from her raw text: her own span (never the internal expression with placeholders) and her result, a verdict per line (✓ exact / ≈ correct rounding / ✗ / ⟳ stale, with the result built on the line), and the page's value only in a coach-only part under the existing «do not reveal the correct number» rule. Cap it at the size the page already keeps on the table, and drop the oldest correct lines first, so a ✗ or a stale line is the last to go.
+  - Put the block behind the family's off flag with the flag check as its first statement; prove «off ⇒ unchanged» by replaying frozen runs on the base build and the new build and comparing every prompt byte for byte.
+- **Pitfalls met.**
+  - A base build made from an archive of only the app folder was missing a file the build reads from elsewhere in the repo, so its prompts differed for a reason unrelated to the change. Build the base from the whole tree at the base commit.
+  - A property «taking back the applied corrections restores the log without them» is false: a correction refused as a no-op can apply once an earlier one is gone. Take back every correction, or compare with replay-without of the same log.
+  - The test harness reads the page path once per process; compare two builds by replaying the base side in a child process.
+  - Lines of a prompt block that carry a question mark or a «ask» verb can be picked up by the turn's one-question filter; a context block must hold neither.
+
+### How to Apply Elsewhere
+1. When a contract adds a reference from one record to another, add the derivation edge in the store at booking time, and test staleness and undo over it with random graphs and an independent oracle.
+2. Measure label changes from a store change by folding the whole eval set with the old and the new store; list every change, or state that there is none.
+3. Before a family switch turns an old reader off, give each consumer (the prompt included) a renderer that reads the store, behind the same off flag, and prove «flag off ⇒ byte-identical output» against the base build.
+4. Keep the true value in a coach-only part under the existing no-reveal rule; never show internal expressions or ids.
