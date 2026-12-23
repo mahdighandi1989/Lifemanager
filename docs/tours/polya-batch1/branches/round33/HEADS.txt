@@ -1,3 +1,4 @@
 merge34 9902cc0c bundled
 ml2-int ae6247f9 bundled
 ml2-gaps cd376c70 bundled
+# 2026-12-23 ~18:05Z: merge34 9902cc0c ⊂ work branch a94f8a8b (bundle dropped). Bundles from now: branches/round34/ (ml2-int, ml2-gaps).
