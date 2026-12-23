@@ -774,3 +774,4 @@
   **merge34 merged into the work branch = a94f8a8b (pushed).** build --check in sync, docs gate 14.
   **ROUND 34 LAUNCH:** RUNNER34.md FINAL (head a94f8a8b; disp34 merged; s21 from `kit/latest/C/s21` FEN 5k2/8/8/5K2/8/8/8/R2Q4; D runs the 9 INCOMPLETE to the end: s32 s33 s34 s35 oD1e oD1e2 oD1t oD1t2 oD1x), copied to T/RUNNER34.md; LAUNCH34.md head filled. Four runners A–D launched (Opus, fresh replies, field audit). Stop rule: PASS must be > 20 (round 33 = 20/112). Resume: re-launch a group with the LAUNCH34 line; it continues from scenarios without DONE.
 - 2026-12-23 18:22Z round-34 checkpoint — DONE/dirs: A:1/3 B:6/35 C:0/6 D:0/8; D END lines 2; hand-backs 0/4. ml2-gaps: 76c66ef6 docs(tour): ml2-gaps resume card — measured, docu. Bundles: branches/round34 (ml2-int, ml2-gaps).
+  (18:25Z check: B's 6 fast DONE are genuine — same ctl/ai counts as round 33, fresh replies (s20 5/5), full findings incl. field audit; they are short scenarios.)
