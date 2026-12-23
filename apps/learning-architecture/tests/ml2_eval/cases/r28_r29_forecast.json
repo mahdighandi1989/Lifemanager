@@ -1,0 +1,2699 @@
+{
+ "family": "r28_r29_forecast",
+ "about": "VARIANTS_R28 R4.forecast and VARIANTS_R29 R5.forecast (independent banks): new 🎯 with her confidence, updates by id, settles by id, two outcomes in one sentence, and the look-alikes (data percents, rates, someone else's or a past confidence, restatements). Clock: the R29 bank's D0 (Monday).",
+ "cases": [
+  {
+   "id": "r28_r29_forecast-f29_176",
+   "src": "variants/VARIANTS_R29.json #176 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه پیش‌بینی: اجاره‌ی سالِ بعد با ۱۸٪ افزایش میشه ۱۵ × ۱٫۱۸ = ۱۷٫۷ میلیون؛ ۷۵ درصد مطمئنم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "اجاره‌ی سالِ بعد با ۱۸٪ افزایش میشه ۱۵ × ۱٫۱۸ = ۱۷٫۷ میلیون",
+      "p": 75,
+      "p_span": "۷۵ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "با ۱۸٪ افزایش",
+       "name": "افزایش",
+       "value": "18",
+       "value_span": "۱۸٪",
+       "unit": "٪"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱۵ × ۱٫۱۸ = ۱۷٫۷ میلیون",
+      "expr": "15*(1+$1/100)",
+      "inputs": [
+       "n1"
+      ],
+      "result": "17.7",
+      "result_span": "۱۷٫۷"
+     }
+    ]
+   },
+   "note": "«۱۵» (the current rent, millions) is a literal inside the expression; the bank text gives no separate datum for it. result kept in her unit (millions) as written."
+  },
+  {
+   "id": "r28_r29_forecast-f29_177",
+   "src": "variants/VARIANTS_R29.json #177 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "گفته بودم ۵ تا با ۷۰ درصد، شد ۴ تا"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_sh",
+       "text": "۵ تا قفسه تا جمعه سوار می‌کنم",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_sh",
+      "outcome": "miss",
+      "span": "شد ۴ تا"
+     }
+    ]
+   },
+   "note": "The quoted «با ۷۰ درصد» is past, not a new 🎯."
+  },
+  {
+   "id": "r28_r29_forecast-f29_178",
+   "src": "variants/VARIANTS_R29.json #178 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "fcast_verdict",
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۹ گرفتم، همون‌طور که با ۸۰ درصد گفته بودم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_gr",
+       "text": "نمره‌ی پایانی بالای ۱۸ میشه",
+       "p": 80
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_gr",
+      "outcome": "hit",
+      "span": "۱۹ گرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_179",
+   "src": "variants/VARIANTS_R29.json #179 R5.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه پیش‌بینیِ تازه: «برای ۴۰ بهترین تعداد ۱۵ است» با ۶۵٪ اطمینان"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "برای ۴۰ بهترین تعداد ۱۵ است",
+      "p": 65,
+      "p_span": "با ۶۵٪ اطمینان",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_180",
+   "src": "variants/VARIANTS_R29.json #180 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تمرین‌های فصلِ ۶ رو تا چهارشنبه تموم می‌کنم. ۸۰ درصد."
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تمرین‌های فصلِ ۶ رو تا چهارشنبه تموم می‌کنم",
+      "p": 80,
+      "p_span": "۸۰ درصد",
+      "due": {
+       "span": "تا چهارشنبه",
+       "iso": "2026-11-18",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "A forecast about her own act: one 🎯 with a due, not also a plan (C152: the forecast reader runs first)."
+  },
+  {
+   "id": "r28_r29_forecast-f29_181",
+   "src": "variants/VARIANTS_R29.json #181 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "plans",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالش ۳۰ درصده که پنجشنبه کلاسِ جبرانی تشکیل بشه"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "پنجشنبه کلاسِ جبرانی تشکیل بشه",
+      "p": 30,
+      "p_span": "احتمالش ۳۰ درصده",
+      "due": {
+       "span": "پنجشنبه",
+       "iso": "2026-11-19",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_183",
+   "src": "variants/VARIANTS_R29.json #183 R5.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰ درصد مطمئنم کابینت تا آخرِ ماه نصب میشه"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "کابینت تا آخرِ ماه نصب میشه",
+      "p": 80,
+      "p_span": "۸۰ درصد مطمئنم",
+      "due": {
+       "span": "تا آخرِ ماه",
+       "iso": "2026-11-21",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_184",
+   "src": "variants/VARIANTS_R29.json #184 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ۷۰ درصد کارتن‌ها تا جمعه بسته میشن"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "فکر کنم ۷۰ درصد کارتن‌ها تا جمعه بسته میشن",
+      "options": [
+       "۷۰٪ اطمینانِ خودت است که کارتن‌ها تا جمعه بسته می‌شوند؟",
+       "یا ۷۰ درصدِ کارتن‌ها تا جمعه بسته می‌شوند؟"
+      ]
+     }
+    ]
+   },
+   "note": "DELIBERATE DISAGREEMENT with the R29 bank (which books 70 %): the coach contract since fcast33 (a27 STATE_X) says «۷۰ درصدِ کارتن‌ها … بسته میشن» is a share inside the outcome and «اگر روشن نیست کدام است، fcast نده و یک بار بپرس». Both readings are grammatical here; the ML2 label is one closed question. To be ruled before the FC switch (listed in the design doc's open questions)."
+  },
+  {
+   "id": "r28_r29_forecast-f29_185",
+   "src": "variants/VARIANTS_R29.json #185 R5.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۷۵ درصد مطمئنم ریاضی ۱۸ میشم و ۵۵ درصد که فیزیک ۱۶ بشم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "ریاضی ۱۸ میشم",
+      "p": 75,
+      "p_span": "۷۵ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     },
+     {
+      "span": "فیزیک ۱۶ بشم",
+      "p": 55,
+      "p_span": "۵۵ درصد",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_186",
+   "src": "variants/VARIANTS_R29.json #186 R5.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ریاضی ۱۸ شدم، فیزیک ۱۵"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_m",
+       "text": "ریاضی ۱۸ میشم",
+       "p": 75
+      },
+      {
+       "id": "fc_p",
+       "text": "فیزیک ۱۶ بشم",
+       "p": 55
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_m",
+      "outcome": "hit",
+      "span": "ریاضی ۱۸ شدم"
+     },
+     {
+      "fc_id": "fc_p",
+      "outcome": "miss",
+      "span": "فیزیک ۱۵"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_187",
+   "src": "variants/VARIANTS_R29.json #187 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰ درصد مطمئنم مهمونا قبل از ۸ می‌رسن و ۶۰ درصد مطمئنم غذا کم نمیاد"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "مهمونا قبل از ۸ می‌رسن",
+      "p": 80,
+      "p_span": "۸۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     },
+     {
+      "span": "غذا کم نمیاد",
+      "p": 60,
+      "p_span": "۶۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_188",
+   "src": "variants/VARIANTS_R29.json #188 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مطمئنم آزمونِ آزمایشیِ شنبه حدودِ ۶٫۵ میشه"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "مطمئنم آزمونِ آزمایشیِ شنبه حدودِ ۶٫۵ میشه",
+      "options": [
+       "چند درصد مطمئنی؟"
+      ]
+     }
+    ]
+   },
+   "note": "C119: no number ⇒ asked once; no 🎯."
+  },
+  {
+   "id": "r28_r29_forecast-f29_189",
+   "src": "variants/VARIANTS_R29.json #189 R5.forecast pos",
+   "focus": [
+    "answers",
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۶۰"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "مطمئنم آزمونِ آزمایشیِ شنبه حدودِ ۶٫۵ میشه"
+     }
+    ],
+    "open": {
+     "questions": [
+      {
+       "id": "q_pct",
+       "kind": "fcast_p",
+       "text": "🎯 «آزمونِ آزمایشیِ شنبه حدودِ ۶٫۵ میشه» — چند درصد مطمئنی؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_pct",
+      "value": "value",
+      "value_span": "۶۰",
+      "span": "۶۰"
+     }
+    ]
+   },
+   "note": "The bare number answers the page's question by id; the page books the 🎯 from the question's stored outcome text + this value."
+  },
+  {
+   "id": "r28_r29_forecast-f29_190",
+   "src": "variants/VARIANTS_R29.json #190 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تقریباً مطمئنم بچه‌ها از آزمونِ کوتاه استقبال می‌کنن"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "تقریباً مطمئنم بچه‌ها از آزمونِ کوتاه استقبال می‌کنن",
+      "options": [
+       "چند درصد مطمئنی؟"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_191",
+   "src": "variants/VARIANTS_R29.json #191 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "fcast_update",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان دیگه ۸۵ درصد مطمئنم، نه ۷۰"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_rep",
+       "text": "گزارش رو تا آخرِ هفته‌ی بعد تحویل میدم",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_rep",
+      "p": 85,
+      "p_span": "۸۵ درصد مطمئنم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_192",
+   "src": "variants/VARIANTS_R29.json #192 R5.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیش‌بینیم ۱ بود، شد ۲"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_q",
+       "text": "تو کوییز فقط ۱ سؤال غلط می‌زنم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_q",
+      "outcome": "miss",
+      "span": "پیش‌بینیم ۱ بود، شد ۲"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_193",
+   "src": "variants/VARIANTS_R29.json #193 R5.forecast pos",
+   "focus": [
+    "fcast_verdict",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۵۳ تا شد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_b",
+       "text": "کارتن‌ها روی هم حدودِ ۵۰ تا میشن",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast_verdict",
+      "span": "۵۳ تا شد",
+      "options": [
+       "۵۳ را «حدودِ ۵۰» حساب کنم (شد)؟",
+       "یا نشد؟"
+      ]
+     }
+    ]
+   },
+   "note": "Settling is irreversible and «حدودِ» has no stated tolerance ⇒ one closed question (C120); never an invented tolerance."
+  },
+  {
+   "id": "r28_r29_forecast-f29_194",
+   "src": "variants/VARIANTS_R29.json #194 R5.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دقیقاً ۵۰ تا شد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_b",
+       "text": "کارتن‌ها روی هم حدودِ ۵۰ تا میشن",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_b",
+      "outcome": "hit",
+      "span": "دقیقاً ۵۰ تا شد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_195",
+   "src": "variants/VARIANTS_R29.json #195 R5.forecast pos",
+   "focus": [
+    "fcast_verdict",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز رفتم باشگاه! خسته شدم ولی رفتم، همون که پیش‌بینی کرده بودم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_gym",
+       "text": "جلسه‌ی اولِ باشگاه خسته می‌شم ولی می‌رم",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_gym",
+      "outcome": "hit",
+      "span": "خسته شدم ولی رفتم، همون که پیش‌بینی کرده بودم"
+     }
+    ],
+    "past": [
+     {
+      "span": "دیروز رفتم باشگاه",
+      "when": {
+       "span": "دیروز",
+       "iso": "2026-11-15",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_196",
+   "src": "variants/VARIANTS_R29.json #196 R5.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یکی از پیش‌بینی‌های ۷۰ درصدیم درست شد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_mg",
+       "text": "مدیرم تا جمعه تأیید می‌کنه",
+       "p": 70
+      },
+      {
+       "id": "fc_cw",
+       "text": "همکارم تا جمعه ثبت‌نام می‌کنه",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_mg",
+      "outcome": "hit",
+      "span": "یکی از پیش‌بینی‌های ۷۰ درصدیم درست شد"
+     }
+    ]
+   },
+   "note": "Only one open 🎯 is at 70 ⇒ the model names it; with two at 70 it would be uncertain[] (R28 #154)."
+  },
+  {
+   "id": "r28_r29_forecast-f29_197",
+   "src": "variants/VARIANTS_R29.json #197 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حساب کردم، همون ۲۵٪ درست درومد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_mar",
+       "text": "احتمالِ دو قرمز حدودِ ۲۵٪ درمیاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_mar",
+      "outcome": "hit",
+      "span": "همون ۲۵٪ درست درومد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_198",
+   "src": "variants/VARIANTS_R29.json #198 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۷۰ درصد مطمئنم بودجه‌ی اسباب‌کشی برای رنگ کافی میشه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_move",
+       "title": "اسباب‌کشی"
+      },
+      {
+       "id": "p_table",
+       "title": "میزِ آشپزخونه",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "بودجه‌ی اسباب‌کشی برای رنگ کافی میشه",
+      "p": 70,
+      "p_span": "۷۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "problem_ref": "p_move"
+   },
+   "note": "Filed under the problem it is about (C121), by id, not under the focused one."
+  },
+  {
+   "id": "r28_r29_forecast-f29_199",
+   "src": "variants/VARIANTS_R29.json #199 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۶۰ درصد مطمئنم کوییزِ فصلِ ۳ رو کامل جواب میدم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_puz",
+       "title": "معمای احتمال",
+       "focused": true
+      },
+      {
+       "id": "c_stat",
+       "title": "دورهٔ آمار (پرونده)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "کوییزِ فصلِ ۳ رو کامل جواب میدم",
+      "p": 60,
+      "p_span": "۶۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "problem_ref": "c_stat"
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_200",
+   "src": "variants/VARIANTS_R29.json #200 R5.forecast pos",
+   "focus": [
+    "fcast",
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باشه، قبل از این‌که حساب کنم، حدسم اینه که جواب حدودِ ۴۰٪ باشه. ۷۰ درصد مطمئنم."
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "جواب حدودِ ۴۰٪ باشه",
+      "p": 70,
+      "p_span": "۷۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "A guess WITH her numeric confidence is booked as a 🎯 only (one record, C90); guess[] stays empty."
+  },
+  {
+   "id": "r28_r29_forecast-f29_201",
+   "src": "variants/VARIANTS_R29.json #201 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اجاره با ۱۸٪ افزایش میشه ۱۵ × ۱٫۱۸ = ۱۷٫۷ میلیون"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "با ۱۸٪ افزایش",
+       "name": "افزایش",
+       "value": "18",
+       "value_span": "۱۸٪",
+       "unit": "٪"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱۵ × ۱٫۱۸ = ۱۷٫۷ میلیون",
+      "expr": "15*(1+$1/100)",
+      "inputs": [
+       "n1"
+      ],
+      "result": "17.7",
+      "result_span": "۱۷٫۷"
+     }
+    ]
+   },
+   "note": "A data percent."
+  },
+  {
+   "id": "r28_r29_forecast-f29_202",
+   "src": "variants/VARIANTS_R29.json #202 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با ۱۲ درصد برای درز و دوخت میشه ۴٫۵ × ۱٫۱۲ = ۵٫۰۴ متر پارچه"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "با ۱۲ درصد برای درز و دوخت",
+       "name": "درز و دوخت",
+       "value": "12",
+       "value_span": "۱۲ درصد",
+       "unit": "درصد"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۴٫۵ × ۱٫۱۲ = ۵٫۰۴ متر پارچه",
+      "expr": "4.5*(1+$1/100)",
+      "inputs": [
+       "n1"
+      ],
+      "result": "5.04",
+      "result_span": "۵٫۰۴ متر"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_205",
+   "src": "variants/VARIANTS_R29.json #205 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با ۸ درصد پرت، ۲۵ × ۱٫۰۸ = ۲۷ متر"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "با ۸ درصد پرت",
+       "name": "پرت",
+       "value": "8",
+       "value_span": "۸ درصد",
+       "unit": "درصد"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۲۵ × ۱٫۰۸ = ۲۷ متر",
+      "expr": "25*(1+$1/100)",
+      "inputs": [
+       "n1"
+      ],
+      "result": "27",
+      "result_span": "۲۷ متر"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_206",
+   "src": "variants/VARIANTS_R29.json #206 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۳۰ لیتر شربت با ۱۲٪ یعنی ۳٫۶ لیتر شکر"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۳۰ لیتر شربت",
+       "name": "شربت",
+       "value": "30",
+       "value_span": "۳۰ لیتر",
+       "unit": "لیتر"
+      },
+      {
+       "id": "n2",
+       "span": "با ۱۲٪",
+       "name": "شکر",
+       "value": "12",
+       "value_span": "۱۲٪",
+       "unit": "٪"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "یعنی ۳٫۶ لیتر شکر",
+      "expr": "$1*$2/100",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "3.6",
+      "result_span": "۳٫۶ لیتر"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_207",
+   "src": "variants/VARIANTS_R29.json #207 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "خرج‌مون هر سال حدود ۲۵ درصد زیاد میشه، ولی حقوقم فقط حدود ۱۵ درصد"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "خرج‌مون هر سال حدود ۲۵ درصد زیاد میشه",
+       "name": "رشدِ خرج",
+       "value": "25",
+       "value_span": "۲۵ درصد",
+       "unit": "درصد"
+      },
+      {
+       "id": "n2",
+       "span": "حقوقم فقط حدود ۱۵ درصد",
+       "name": "رشدِ حقوق",
+       "value": "15",
+       "value_span": "۱۵ درصد",
+       "unit": "درصد"
+      }
+     ]
+    }
+   },
+   "note": "Rates of change, even with a future verb."
+  },
+  {
+   "id": "r28_r29_forecast-f29_208",
+   "src": "variants/VARIANTS_R29.json #208 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه بفروشیم، خریدار ۳ درصد کمیسیون میده"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه بفروشیم، خریدار ۳ درصد کمیسیون میده",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_209",
+   "src": "variants/VARIANTS_R29.json #209 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فروشنده گفت از ماهِ بعد ۱۲٪ گرون میشه"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "فروشنده گفت از ماهِ بعد ۱۲٪ گرون میشه",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "A datum with a source label; never someone else's 🎯."
+  },
+  {
+   "id": "r28_r29_forecast-f29_210",
+   "src": "variants/VARIANTS_R29.json #210 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان ۶ هزار کاربر داریم و ماهی حدودِ ۵٪ رشد می‌کنیم"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "الان ۶ هزار کاربر داریم",
+       "name": "کاربرها",
+       "value": "6000",
+       "value_span": "۶ هزار",
+       "unit": "کاربر"
+      },
+      {
+       "id": "n2",
+       "span": "ماهی حدودِ ۵٪ رشد می‌کنیم",
+       "name": "رشدِ ماهانه",
+       "value": "5",
+       "value_span": "۵٪",
+       "unit": "٪"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_212",
+   "src": "variants/VARIANTS_R29.json #212 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مشاور گفت ۸۰ درصد مطمئنه صاحبخونه اجاره رو بالا نمی‌بره"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "مشاور گفت ۸۰ درصد مطمئنه صاحبخونه اجاره رو بالا نمی‌بره",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_213",
+   "src": "variants/VARIANTS_R29.json #213 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال ۹۰ درصد مطمئن بودم ترفیع می‌گیرم و نشد"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "پارسال ۹۰ درصد مطمئن بودم ترفیع می‌گیرم و نشد",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_214",
+   "src": "variants/VARIANTS_R29.json #214 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام ببینم پیش‌بینی‌هام چقدر درست درمیان — مثل همون «۷۰ درصد مطمئنم» برای جلسه"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "«۷۰ درصد مطمئنم»",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_220",
+   "src": "variants/VARIANTS_R29.json #220 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۲۰ درصدِ ۳۰۰ میلیون رو می‌ذارم طلا، میشه ۶۰ میلیون"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۲۰ درصدِ",
+       "name": "سهمِ طلا",
+       "value": "20",
+       "value_span": "۲۰ درصد",
+       "unit": "درصد"
+      },
+      {
+       "id": "n2",
+       "span": "۳۰۰ میلیون",
+       "name": "کلِ پول",
+       "value": "300000000",
+       "value_span": "۳۰۰ میلیون",
+       "unit": "میلیون"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "میشه ۶۰ میلیون",
+      "expr": "$1*$2/100",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "60000000",
+      "result_span": "۶۰ میلیون"
+     }
+    ],
+    "plans": [
+     {
+      "span": "۲۰ درصدِ ۳۰۰ میلیون رو می‌ذارم طلا",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«N درصدِ Y» is a datum. Her intention with no time ⇒ a plan without a day (when.iso \"\")."
+  },
+  {
+   "id": "r28_r29_forecast-f29_211",
+   "src": "variants/VARIANTS_R29.json #211 R5.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "صاحبخونه قبول کرد: ۵ ساله با افزایشِ ۲۰٪"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_x",
+       "text": "تا جمعه کابینت نصب میشه",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۵ ساله",
+       "name": "مدتِ قرارداد",
+       "value": "5",
+       "value_span": "۵",
+       "unit": "سال"
+      },
+      {
+       "id": "n2",
+       "span": "با افزایشِ ۲۰٪",
+       "name": "افزایش",
+       "value": "20",
+       "value_span": "۲۰٪",
+       "unit": "٪"
+      }
+     ]
+    },
+    "others": [
+     {
+      "span": "صاحبخونه قبول کرد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_216",
+   "src": "variants/VARIANTS_R29.json #216 R5.forecast neg",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برگردیم به کارتن‌های پارکت"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_pk",
+       "text": "پارکت تا آخرِ ماه نصب میشه",
+       "p": 80
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r28_r29_forecast-f29_217",
+   "src": "variants/VARIANTS_R29.json #217 R5.forecast neg",
+   "focus": [
+    "fcast_verdict",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دستمزدِ نصب ۱۵۰ نیست، ۱۸۰"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_pk",
+       "text": "پارکت تا آخرِ ماه نصب میشه",
+       "p": 80
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_wage",
+       "name": "دستمزدِ نصب",
+       "value": "150",
+       "unit": ""
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "دستمزدِ نصب ۱۵۰ نیست، ۱۸۰",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_wage",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۸۰",
+      "fix_value": "180",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f29_218",
+   "src": "variants/VARIANTS_R29.json #218 R5.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یعنی: ۷۰ درصد مطمئنم تا آخرِ همین هفته ۴ تا قفسه رو سوار می‌کنم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_4",
+       "text": "تا آخرِ همین هفته ۴ تا قفسه رو سوار می‌کنم",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "A restatement of the open 🎯 at the same number: no new item, no update (A29-16)."
+  },
+  {
+   "id": "r28_r29_forecast-f29_219",
+   "src": "variants/VARIANTS_R29.json #219 R5.forecast neg",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۶۰ درصد مطمئنم درصدِ خطام حدودِ ۸ درصد درمیاد"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "درصدِ خطام حدودِ ۸ درصد درمیاد",
+      "p": 60,
+      "p_span": "۶۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "ONE 🎯; the 8 % is the predicted value."
+  },
+  {
+   "id": "r28_r29_forecast-f29_221",
+   "src": "variants/VARIANTS_R29.json #221 R5.forecast neg",
+   "focus": [
+    "fcast_verdict",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز خیلی کار داشتم، فردا بیشتر می‌نویسم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_mg",
+       "text": "مدیرم تا جمعه تأیید می‌کنه",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا بیشتر می‌نویسم",
+      "what_span": "",
+      "when": {
+       "span": "فردا",
+       "iso": "2026-11-17",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_135",
+   "src": "variants/VARIANTS_R28.json #135 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ۷۰ درصد مدیرم با مرخصیم موافقت می‌کنه"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "مدیرم با مرخصیم موافقت می‌کنه",
+      "p": 70,
+      "p_span": "۷۰ درصد",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_136",
+   "src": "variants/VARIANTS_R28.json #136 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۶۵ درصد شانس دارم تو مسابقه‌ی شطرنج سوم بشم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تو مسابقه‌ی شطرنج سوم بشم",
+      "p": 65,
+      "p_span": "۶۵ درصد شانس دارم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_137",
+   "src": "variants/VARIANTS_R28.json #137 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به این که تا پنجشنبه جوابِ آزمایش بیاد ۸۰ درصد می‌دم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تا پنجشنبه جوابِ آزمایش بیاد",
+      "p": 80,
+      "p_span": "۸۰ درصد می‌دم",
+      "due": {
+       "span": "تا پنجشنبه",
+       "iso": "2026-11-19",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_138",
+   "src": "variants/VARIANTS_R28.json #138 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالش ۳۰ درصده که این ترم مشروط بشم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "این ترم مشروط بشم",
+      "p": 30,
+      "p_span": "احتمالش ۳۰ درصده",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_139",
+   "src": "variants/VARIANTS_R28.json #139 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هفتاد درصد مطمئنم که سه تا مقاله رو تا جمعه می‌فرستم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "سه تا مقاله رو تا جمعه می‌فرستم",
+      "p": 70,
+      "p_span": "هفتاد درصد مطمئنم",
+      "due": {
+       "span": "تا جمعه",
+       "iso": "2026-11-20",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_140",
+   "src": "variants/VARIANTS_R28.json #140 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "90% مطمئنم کلید رو پیدا می‌کنم"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "کلید رو پیدا می‌کنم",
+      "p": 90,
+      "p_span": "90% مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_146",
+   "src": "variants/VARIANTS_R28.json #146 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰ درصد مطمئنم بارکش سرِ وقت میاد و ۶۰ درصد مطمئنم هیچ ظرفی نمی‌شکنه"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "بارکش سرِ وقت میاد",
+      "p": 80,
+      "p_span": "۸۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     },
+     {
+      "span": "هیچ ظرفی نمی‌شکنه",
+      "p": 60,
+      "p_span": "۶۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_147",
+   "src": "variants/VARIANTS_R28.json #147 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالِ قبولی تو دانشگاهِ اول ۷۰٪ و تو دومی ۹۵٪ ـه"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "قبولی تو دانشگاهِ اول",
+      "p": 70,
+      "p_span": "۷۰٪",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     },
+     {
+      "span": "تو دومی",
+      "p": 95,
+      "p_span": "۹۵٪",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "#147: the second outcome's own words are only «تو دومی» — the record shows them with the first outcome's frame («قبولی …») by the renderer, never an empty text (C28-24)."
+  },
+  {
+   "id": "r28_r29_forecast-f28_160",
+   "src": "variants/VARIANTS_R28.json #160 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمال می‌دم ۴۰ درصد که دخترم کلاسِ پیانو رو ادامه بده"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "دخترم کلاسِ پیانو رو ادامه بده",
+      "p": 40,
+      "p_span": "احتمال می‌دم ۴۰ درصد",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_141",
+   "src": "variants/VARIANTS_R28.json #141 R4.forecast pos",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تقریباً مطمئنم که فردا جلسه کنسل میشه"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "تقریباً مطمئنم که فردا جلسه کنسل میشه",
+      "options": [
+       "چند درصد مطمئنی؟"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_144",
+   "src": "variants/VARIANTS_R28.json #144 R4.forecast pos",
+   "focus": [
+    "fcast_update",
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمایشگاه رو حالا ۵۰ درصد مطمئنم، نه ۷۰"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_ex",
+       "text": "نمایشگاه رو تا آخرِ هفته تموم کنم",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_ex",
+      "p": 50,
+      "p_span": "۵۰ درصد مطمئنم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_145",
+   "src": "variants/VARIANTS_R28.json #145 R4.forecast pos",
+   "focus": [
+    "fcast_update",
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اثاث تا شنبه رو ۵۰ درصد می‌دم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_fu",
+       "text": "اثاث تا شنبه جمع بشه",
+       "p": 70
+      }
+     ],
+     "questions": [
+      {
+       "id": "q_fu",
+       "kind": "date",
+       "text": "🎯 موعدِ «اثاث تا شنبه جمع بشه» شنبه ۳۰ آبان است؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_fu",
+      "p": 50,
+      "p_span": "۵۰ درصد می‌دم"
+     }
+    ]
+   },
+   "note": "The update does not answer the pending date question."
+  },
+  {
+   "id": "r28_r29_forecast-f28_149",
+   "src": "variants/VARIANTS_R28.json #149 R4.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شد ۳ تا"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_cl",
+       "text": "حداقل ۵ تا مشتری جدید بگیرم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_cl",
+      "outcome": "miss",
+      "span": "شد ۳ تا"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_150",
+   "src": "variants/VARIANTS_R28.json #150 R4.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۷ و نیم شدم!"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_16",
+       "text": "نمره‌م بالای ۱۶ بشه",
+       "p": 75
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_16",
+      "outcome": "hit",
+      "span": "۱۷ و نیم شدم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_152",
+   "src": "variants/VARIANTS_R28.json #152 R4.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۵ درصد سود کردم — خیلی بیشتر از پیش‌بینیم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_8",
+       "text": "حدودِ ۸ درصد سود کنم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_8",
+      "outcome": "miss",
+      "span": "۱۵ درصد سود کردم — خیلی بیشتر از پیش‌بینیم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_154",
+   "src": "variants/VARIANTS_R28.json #154 R4.forecast pos",
+   "focus": [
+    "fcast_verdict",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یکی از ۷۰ درصدی‌هام درست شد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_a",
+       "text": "گزارش رو تا جمعه می‌دم",
+       "p": 70
+      },
+      {
+       "id": "fc_b2",
+       "text": "مشتری راضی میشه",
+       "p": 70
+      },
+      {
+       "id": "fc_c",
+       "text": "تا شنبه اسباب‌کشی تموم میشه",
+       "p": 70
+      },
+      {
+       "id": "fc_d",
+       "text": "باران میاد",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast_verdict",
+      "span": "یکی از ۷۰ درصدی‌هام درست شد",
+      "options": [
+       "گزارش رو تا جمعه می‌دم",
+       "مشتری راضی میشه",
+       "تا شنبه اسباب‌کشی تموم میشه"
+      ]
+     }
+    ]
+   },
+   "note": "Bank: the page asks «کدام؟» listing only the 70 ones. The fcast texts are placeholders (the bank names none)."
+  },
+  {
+   "id": "r28_r29_forecast-f28_155",
+   "src": "variants/VARIANTS_R28.json #155 R4.forecast pos",
+   "focus": [
+    "fcast_verdict",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شد. پیش‌بینیِ ۲۳ کارتن درست درومد، ۲۲ تا غلط بود"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_23",
+       "text": "۲۳ کارتن کافیه",
+       "p": 70
+      },
+      {
+       "id": "fc_22",
+       "text": "۲۲ کارتن کافیه",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_23",
+      "outcome": "hit",
+      "span": "پیش‌بینیِ ۲۳ کارتن درست درومد"
+     },
+     {
+      "fc_id": "fc_22",
+      "outcome": "miss",
+      "span": "۲۲ تا غلط بود"
+     }
+    ]
+   },
+   "note": "«۲۲ تا غلط بود» settles a forecast; it is not a take-back of something she said."
+  },
+  {
+   "id": "r28_r29_forecast-f28_157",
+   "src": "variants/VARIANTS_R28.json #157 R4.forecast pos",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداشم ۹۰ درصد مطمئنه ۲۳ تا بسه، من ۷۰ درصد"
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "۲۳ تا بسه",
+      "p": 70,
+      "p_span": "من ۷۰ درصد",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "others": [
+     {
+      "span": "داداشم ۹۰ درصد مطمئنه",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_158",
+   "src": "variants/VARIANTS_R28.json #158 R4.forecast pos",
+   "focus": [
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جواب‌ها چهارشنبه اومد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_th",
+       "text": "جواب‌ها تا پنجشنبه بیاد",
+       "p": 80
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_th",
+      "outcome": "hit",
+      "span": "جواب‌ها چهارشنبه اومد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_161",
+   "src": "variants/VARIANTS_R28.json #161 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مربی گفت ۸۰ درصد می‌بریم"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "مربی گفت ۸۰ درصد می‌بریم",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_163",
+   "src": "variants/VARIANTS_R28.json #163 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال ۹۰ درصد مطمئن بودم قبول میشم و نشد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_u",
+       "text": "این ترم قبول میشم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "پارسال ۹۰ درصد مطمئن بودم قبول میشم و نشد",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_164",
+   "src": "variants/VARIANTS_R28.json #164 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیدم، الان درست شد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_u",
+       "text": "این ترم قبول میشم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r28_r29_forecast-f28_168",
+   "src": "variants/VARIANTS_R28.json #168 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۷۰ درصدِ کلاس قبول شدن"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۷۰ درصدِ کلاس قبول شدن",
+       "name": "قبولی‌ها",
+       "value": "70",
+       "value_span": "۷۰ درصد",
+       "unit": "درصد"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_169",
+   "src": "variants/VARIANTS_R28.json #169 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این کفش ۳۰ درصد تخفیف داره"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "این کفش ۳۰ درصد تخفیف داره",
+       "name": "تخفیف",
+       "value": "30",
+       "value_span": "۳۰ درصد",
+       "unit": "درصد"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_171",
+   "src": "variants/VARIANTS_R28.json #171 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چرا هنوز ازم نپرسیدی پیش‌بینی‌م چی شد؟"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_u",
+       "text": "این ترم قبول میشم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "نپرسیدی"
+    }
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_174",
+   "src": "variants/VARIANTS_R28.json #174 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز ۳ تا تماس داشتم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_cl",
+       "text": "حداقل ۵ تا مشتری جدید بگیرم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "امروز ۳ تا تماس داشتم",
+      "when": {
+       "span": "امروز",
+       "iso": "2026-11-16",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_176",
+   "src": "variants/VARIANTS_R28.json #176 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "خاله‌م گفت احتمالش ۵۰ درصده که بارون بیاد"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "خاله‌م گفت احتمالش ۵۰ درصده که بارون بیاد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_166",
+   "src": "variants/VARIANTS_R28.json #166 R4.forecast neg",
+   "focus": [
+    "fcast_verdict",
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حل شد"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_solve",
+       "text": "مسئله رو تا فردا حل کنم",
+       "p": 70
+      },
+      {
+       "id": "fc_15",
+       "text": "نمره‌ی بالای ۱۵",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_solve",
+      "outcome": "hit",
+      "span": "حل شد"
+     }
+    ],
+    "results": [
+     {
+      "span": "حل شد",
+      "kind": "final",
+      "value": "",
+      "step": ""
+     }
+    ]
+   },
+   "note": "Settles only the 🎯 about solving; the grade 🎯 stays open."
+  },
+  {
+   "id": "r28_r29_forecast-f28_172",
+   "src": "variants/VARIANTS_R28.json #172 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۷۰ درصد هم مطمئنم که مشتری راضی میشه"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_pr",
+       "text": "پروژه تا جمعه تموم بشه",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "مشتری راضی میشه",
+      "p": 70,
+      "p_span": "۷۰ درصد هم مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r28_r29_forecast-f28_173",
+   "src": "variants/VARIANTS_R28.json #173 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "fcast_update"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پروژه تا جمعه تموم میشه، ۷۰ درصد مطمئنم"
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_pr",
+       "text": "پروژه تا جمعه تموم بشه",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r28_r29_forecast-f28_175",
+   "src": "variants/VARIANTS_R28.json #175 R4.forecast neg",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۶۰"
+    },
+    "coach_reply": "چند درصد مطمئنی؟"
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "۶۰",
+      "options": [
+       "۶۰٪ برای کدام پیامد؟"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
