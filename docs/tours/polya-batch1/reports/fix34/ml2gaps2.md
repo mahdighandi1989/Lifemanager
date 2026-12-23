@@ -35,7 +35,8 @@ Branch `ml2-gaps2` (from `ml2-int` cae6c27c), worktree `S/wt_ml2gaps2`. Local co
   `skipped` of A_s06 t4/t5 changed. Docs WL211 / PR208 / §12 146.
 - Measured base ⇒ new: the same two lines only; no other verdict / drop / ask in 198 turns + 986 cases; take-back probe identical to round 1.
 - Replay `S/ml2gaps2/rp2` (reclassified `rp2/ml2diff_c`) = rp1 entry for entry: 465 entries, unexplained 0, harmful 2.
-- Gates: ml2 node tests NO ERRORS; bind_oracle 373/373; test_ml2_replay 88 NO ERRORS; docs gate 14; build --check in sync. Running: shadow,
-  coachctx, fcast, take (`S/ml2gaps2/gates.sh`).
+- Gates: ml2 node tests NO ERRORS; bind_oracle 373/373; test_ml2_replay 88 NO ERRORS; docs gate 14; build --check in sync; test_ml2_shadow
+  76; test_ml2_coachctx 48 (flag off: 103 prompts = base build); test_tour1_r33_fcast PASS (40 questions); test_tour1_r33_take NO ERRORS;
+  bundle diff vs base = a49 / a50 lines only.
 
-## State: round 2 — gates running
+## State: DONE (round 2) — handed back
