@@ -60,7 +60,7 @@ const HELPERS = () => {
     const e = ALL[BASE + n - 1]; if (!e) { errors.push('bank #' + n + ' missing'); return; } const key = n; res[key] = (res[key] === undefined ? true : res[key]) && !!ok;
     if (!ok) errors.push('bank R4 #' + n + ' (file #' + (BASE + n - 1) + ', k=' + K + ') «' + e.text.slice(0, 80) + '» :: ' + JSON.stringify(x).slice(0, 1400)); };
   const on = (n) => !process.env.ONLY || process.env.ONLY.split(',').includes(String(n));
-  const REOPEN33 = { 3: 1, 12: 1, 23: 1 };
+  const REOPEN33 = { 3: 1, 23: 1 };   /* #12 (روزِ برنامه گذشته بود): پاسخِ او به پرسشِ «روزش گذشت — انجام شد؟» ِ خودِ صفحه ⇒ همان بستن (R3) */
   const run = async (n, fn, ks) => { if (!REOPEN33[n]) return run0(n, fn, ks); if (!on(n)) return;
     MODE33 = 'old'; OLD33 = true; await run0(n, fn, ks);
     MODE33 = 'new'; OLD33 = false; await run0(n, async (k) => { BAD33 = 0; await fn(k); const q = await p.evaluate(() => { const s = __cur(); return s && s._done33 ? s._done33.state : ''; }); if (BAD33 || q !== 'open') errors.push('bank R4 #' + n + ' k=' + k + ' new path (TK33_DONE off): the old silent close must not happen and one closed question must be open :: bad=' + BAD33 + ' q=' + q); }, ks);
