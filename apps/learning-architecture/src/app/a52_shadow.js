@@ -1,0 +1,338 @@
+/* ===== ML2 shadow mode (step S3 of docs/decisions/2026-12-23-ml2-design.md §7.2, §9 row S3) — a52_shadow.js =====
+   What it is: the first caller of APP.X48 (extractor), APP.V50 (verifier, through EV49) and APP.EV49 (event log and store). Behind
+   APP.Q31.ML2_SHADOW, default OFF. With the flag off every entry here returns at once: no snapshot, no context, no transport, no state —
+   the page behaves exactly as before.
+   With the flag on, after each coach turn of hers (a26 AS.afterTurnHooks; system turns «[…» are skipped by a26 itself):
+     1. the OLD engine's records are projected into per-family facts (read only; nothing is written) and compared with the projection
+        taken when the turn started (a26 AS.promptHooks, which returns nothing, so the prompt is unchanged) ⇒ what the old engine wrote
+        in this turn;
+     2. the X48 context is built (her message with its id, her two previous messages, the coach reply, the open records with ids, today);
+     3. an extractor output is obtained from a TRANSPORT (below) and goes through X48.call (one retry) and EV49.fromExtract (every V50
+        check); a failed extraction is an ExtractFailed record: nothing is booked, the message id is listed as unread in the next context;
+     4. the verified events are appended to a SEPARATE shadow log per session and folded with EV49.fold into a shadow state. The shadow
+        log and state live in memory only (SH.S); they are never rendered, never written to APP.S, the session, localStorage or a host;
+     5. the shadow state's facts of this turn are compared with the old engine's facts of this turn, family by family (ST, STORY, TK,
+        DATE, LOOP, STAGE, FC — the switch order of design §7.3), and every difference is appended to APP.ML2_DIFF with its turn,
+        family, key, old value, new value and the provenance of each side. The log is bounded (SH.LIMIT) and exported with SH.export().
+   Transports, in this order (the first that exists is used):
+     SH.transport(ctx, system, user, req)      set by a test in the page
+     window.__llaML2Transport(ctx)              exposed by a harness (tour1_r31_fullreplay.js with LLA_ML2_REC): resolves to the recorded
+                                                output text, or null/"" for a missing recording (⇒ ExtractFailed)
+     window.__llaML2Rec = {outputs:[…]}         an in-page recording (same entry format as the harness file, see SH.recPick)
+     the live model (X48.transport)             ONLY with APP.Q31.ML2_LIVE on (default off): the configured model or the host's AI route
+   With none of them the extraction fails (ExtractFailed) — nothing is guessed, no network is touched.
+   Display words are not needed here (the diff compares values, not Persian labels); the punctuation trimmed by key() is written as
+   escapes, so this file holds no Arabic-script character (tests/test_ml2_shadow.js enforces it). */
+(function (A) {
+  "use strict";
+  var SH = {};
+  var str = function (x) { return x == null ? "" : String(x); };
+  var own = function (o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); };
+  var copy = function (x) { return x == null ? x : JSON.parse(JSON.stringify(x)); };
+  var J = function (x) { return JSON.stringify(x); };
+  SH.V = "ml2.shadow.v1";
+  SH.FAMILIES = ["ST", "STORY", "TK", "DATE", "LOOP", "STAGE", "FC"];   // design §7.3 order: staleness, story, take-back, dates and plans, loop and asks, stage, forecasts
+  SH.LIMIT = { entries: 2000, turns: 1000, val: 300, log: 4000, failed: 200 };
+  /* which facts each side projects (exported with the log, so a reader knows an ml2-only entry may be a fact the old side does not project) */
+  SH.COVER = {
+    ST: { old: "stale marks: session stale26, story items stale31, live problems stale24", ml2: "records with a stale mark (reachability over derive.inputs)" },
+    STORY: { old: "coach.story items of her message, by problem", ml2: "problem_id of this turn's events" },
+    TK: { old: "coach.retracts (ok) and session retracts; a take-back = undone33 on the target + an undo fact", ml2: "applied Correction events (old_span ⇒ fix_span); an Undo marks its target inactive + an undo fact" },
+    DATE: { old: "session plans, deadline records, past acts (evlog pastact)", ml2: "plans, deadlines, past acts of the shadow state" },
+    LOOP: { old: "closed questions in the page's new lines (the r33 QRE), practice rhythm (urhythm), coach.ansLog", ml2: "asks of the turn (extract + fold), Rhythm, Sys, Answer events" },
+    STAGE: { old: "coachEv result/solved/stuck events, coach.ownLog parts, coach.teach", ml2: "Result, Stuck, Part, Datum, Role, Check, Step events of the turn" },
+    FC: { old: "fcast records (q, p, settled)", ml2: "forecasts of the shadow state (q, p, settled)" }
+  };
+  /* the closed-question shape the r33 replays count (tests/test_tour1_r33_fcast.js QRE), written with escapes */
+  var QRE = new RegExp("(?:\u062f\u0631\u0633\u062a \u0627\u0633\u062a[?\u061f]|\u06a9\u062f\u0627\u0645[^\u00ab\u00bb]{0,30}\u061f|\u0627\u0646\u062c\u0627\u0645 \u0634\u062f\u061f|\u062d\u0633\u0627\u0628 \u0645\u06cc\u200c\u0634\u0648\u062f\u061f|\u0639\u0648\u0636 \u0634\u0648\u062f\u061f|\u0631\u062f \u06a9\u0631\u062f\u06cc\u061f|\u0634\u062f \u06cc\u0627 \u0646\u0634\u062f\u061f|\u0686\u0646\u062f \u062f\u0631\u0635\u062f \u0645\u0637\u0645\u0626\u0646\u06cc\u061f)");
+  var QUNANS = new RegExp("\u0628\u06cc\u200c\u062c\u0648\u0627\u0628 \u0645\u0627\u0646\u062f");
+  var SYSMSG = new RegExp("^\\[\u0633\u0627\u0645\u0627\u0646\u0647");
+  var TRIM = /^[\s\u00ab\u00bb"'.,!?\u061f\u060c\u061b:;()\[\]\u2026-]+|[\s\u00ab\u00bb"'.,!?\u061f\u060c\u061b:;()\[\]\u2026-]+$/g;
+
+  SH.on = function () { return !!(A && A.Q31 && A.Q31.ML2_SHADOW); };
+  function V5() { return (A && A.V50) || null; }
+  function EV() { return (A && A.EV49) || null; }
+  function X() { return (A && A.X48) || null; }
+  function key(t) { var V = V5(), x = str(t); x = V ? V.norm(x) : x.replace(/\s+/g, " ").trim(); return x.replace(TRIM, ""); }
+  function txt(x) { if (!x || typeof x !== "object") return str(x); return str(x.t || x.text || x.line || x.label || x.q || x.title || x.frag || x.quote || (x.from && x.from.o) || ""); }
+  function isoOf(x) { x = str(x); return /^\d{4}-\d\d-\d\d$/.test(x) ? x : ""; }
+  function clipV(v) { if (v == null) return v; var s = J(v); return s.length > SH.LIMIT.val ? s.slice(0, SH.LIMIT.val) + "\u2026" : v; }
+  function herMsgs(s) { return ((s && s.msgs) || []).filter(function (m) { return m && m.role === "user" && !SYSMSG.test(str(m.text).trim()); }); }
+  function msgId(m) { var AS = A && A.ASSIST; return AS && AS.msgId ? AS.msgId(m) : (m && m.seq != null ? "u" + m.seq : ""); }
+
+  /* ---------- the diff log (bounded) ---------- */
+  var DIFF = { v: "ml2.diff.v1", cover: SH.COVER, entries: [], turns: [], dropped: 0, droppedTurns: 0, seq: 0 };
+  if (A) A.ML2_DIFF = DIFF;
+  SH.diff = function () { return DIFF; };
+  function pushEntry(e) { e.n = ++DIFF.seq; DIFF.entries.push(e); if (DIFF.entries.length > SH.LIMIT.entries) { DIFF.dropped += DIFF.entries.length - SH.LIMIT.entries; DIFF.entries.splice(0, DIFF.entries.length - SH.LIMIT.entries); } }
+  function pushTurn(t) { DIFF.turns.push(t); if (DIFF.turns.length > SH.LIMIT.turns) { DIFF.droppedTurns += DIFF.turns.length - SH.LIMIT.turns; DIFF.turns.splice(0, DIFF.turns.length - SH.LIMIT.turns); } }
+
+  /* ---------- the shadow store: per session, memory only ---------- */
+  SH.S = {};
+  function box(sid) { return SH.S[sid] || (SH.S[sid] = { sid: sid, log: [], trail: [], state: null, turn: 0, failed: [], unread: [], seeded: {}, q: null, before: null }); }
+  SH.state = function (sid) { var b = SH.S[sid]; return b ? b.state : null; };
+  SH.log = function (sid) { var b = SH.S[sid]; return b ? b.log : null; };
+
+  /* ---------- OLD engine ⇒ facts (read only) ---------- */
+  /* a fact: {id (side-local identity, for the turn delta), key (the cross-engine match key), val (compared), prov} */
+  function F(L, id, k, val, prov) { L.push({ id: id, key: k, val: val, prov: prov || {} }); }
+  function src20(x) { var z = (x && x.src20) || {}; return { msg: str(z.msg || (x && (x.src || x.mid)) || ""), span: str(z.span || "") }; }
+  function pidOf(pk) { pk = str(pk); var m = /^[lL]:(.+)$/.exec(pk); return m ? m[1] : "chat"; }
+  SH.oldFacts = function (s) {
+    var out = {}, AP = A || {}; SH.FAMILIES.forEach(function (f) { out[f] = []; });
+    if (!s) return out;
+    var C = s.coach || {}, S = AP.S, all = function (t) { try { return S && S.all ? S.all(t, function () { return 1; }) : []; } catch (e) { return []; } };
+    /* DATE */
+    (s.plans || []).forEach(function (p) { if (!p) return; var w = isoOf(p.when) || isoOf(p.date0) || ""; F(out.DATE, "plan:" + p.id, "plan|" + key(p.text), { when: w, state: str(p.state || (p.done ? "done" : "open")) }, { src: "session.plans#" + p.id, msg: src20(p).msg, span: src20(p).span || str(p.text) }); });
+    all("deadline").forEach(function (d) { F(out.DATE, "dl:" + d.id, "deadline|" + key(d.what), { date: isoOf(d.date), done: !!d.done }, { src: "deadline#" + d.id, msg: src20(d).msg, span: src20(d).span || str(d.quote || d.what) }); });
+    (s.evlog || []).forEach(function (e) { if (!e || e.k !== "pastact") return; (e.lines || []).forEach(function (l, i) { F(out.DATE, "past:" + e.id + ":" + i, "past|" + key(l), {}, { src: "session.evlog#" + e.id, msg: str(e.src && e.src.mid), span: str(l) }); }); });
+    /* FC */
+    all("fcast").forEach(function (r) { var q = r.q || r.claim || r.text; F(out.FC, "fc:" + r.id, "fcast|" + key(q), { p: r.p == null ? null : Number(r.p), settled: !!r.outcome }, { src: "fcast#" + r.id, msg: str((r.src && (r.src.mid || r.src.msg)) || ""), span: str((r.src && r.src.quote) || q) }); });
+    /* TK */
+    var RL = C.retracts || [], undoneBy = {};
+    RL.forEach(function (r) { if (r && r.undone33 && r.undone33.by) undoneBy[str(r.undone33.by)] = r; });
+    RL.forEach(function (r, i) {
+      if (!r || !r.ok) return; var tgt = undoneBy[str(r.cur)];
+      if (tgt) F(out.TK, "undo:" + str(r.cur) + ":" + i, "undo|" + key(tgt.fix), {}, { src: "coach.retracts[" + i + "]", msg: str(r.cur), span: str(r.key) });
+      else F(out.TK, "cret:" + str(r.cur) + ":" + i, "corr|" + key(r.old || r.frag) + "=>" + key(r.fix), { active: !r.undone33 }, { src: "coach.retracts[" + i + "]", msg: str(r.cur), span: str(r.fix) });
+    });
+    (s.retracts || []).forEach(function (r, i) { if (!r || r.dup) return; F(out.TK, "sret:" + str(r.mid) + ":" + i, "corr|" + key(r.frag) + "=>" + key(r.fix), { active: !r.undone33 }, { src: "session.retracts[" + i + "]", msg: str(r.mid), span: str(r.fix) }); });
+    /* ST */
+    (s.stale26 || []).forEach(function (x, i) { var t = txt(x); F(out.ST, "s26:" + i + ":" + key(t), "stale|" + key(t), {}, { src: "session.stale26[" + i + "]", msg: str(x && (x.mid || x.src)), span: str(t) }); });
+    var T = C.story || {}; Object.keys(T).forEach(function (pk) { ((T[pk] && T[pk].items) || []).forEach(function (x) { if (x && x.stale31) F(out.ST, "s31:" + pk + ":" + x.n, "stale|" + key(x.t), {}, { src: "coach.story[" + pk + "]#" + x.n, msg: str(x.mid), span: str(x.t) }); }); });
+    try { (AP.liveAll ? AP.liveAll() : []).forEach(function (r) { var pg = S.get("eprog_" + r.p.id), L = ((pg && pg.solve) || {}).live || {}; (L.stale24 || []).forEach(function (x, i) { ((x && x.items && x.items.length) ? x.items : [x]).forEach(function (it, j) { var t = txt(it) || txt(x); F(out.ST, "s24:" + r.p.id + ":" + i + ":" + j + ":" + key(t), "stale|" + key(t), {}, { src: "eprog_" + r.p.id + ".live.stale24[" + i + "]" + (x && x.items ? ".items[" + j + "]" : ""), msg: str(x && (x.mid || x.src)), span: str(t) }); }); }); }); } catch (e) { }
+    /* STORY: the facts are taken per message (oldTurn) */
+    /* STAGE (identities only; the turn's facts are taken in oldTurn) */
+    (s.coachEv || []).forEach(function (e, i) { if (!e || e.wd) return; var k = (e.res || e.how === "res" || e.how === "solved") && e.ok ? "result" : (/stuck|fail/.test(str(e.src) + str(e.how)) || e.stuck) ? "stuck" : ""; if (k) F(out.STAGE, "cev:" + str(e.key), k, {}, { src: "session.coachEv[" + str(e.key).slice(0, 60) + "]", msg: str(e.msg), span: str(e.src20 && e.src20.span) }); });
+    (C.ownLog || []).forEach(function (e) { ((e && e.p) || []).forEach(function (p) { F(out.STAGE, "own:" + str(e.key) + ":" + p, "part|" + p, {}, { src: "coach.ownLog", msg: str(e.src), span: "" }); }); });
+    if (C.teach) F(out.STAGE, "teach", "role|teacher", {}, { src: "coach.teach", msg: "", span: "" });
+    /* LOOP: rhythm on practice records; answers (ansLog); asks are taken from the new page lines (oldTurn) */
+    try { Object.keys((S && S.recs) || {}).forEach(function (k) { var r = S.recs[k]; if (r && r.urhythm) F(out.LOOP, "rh:" + k, "rhythm", { every: Number(r.urhythm.every) }, { src: k + ".urhythm", msg: "", span: str(r.urhythm.quote) }); }); } catch (e) { }
+    (C.ansLog || []).forEach(function (e, i) { if (e) F(out.LOOP, "ans:" + str(e.key) + ":" + str(e.q), "answer", {}, { src: "coach.ansLog", msg: "", span: str(e.q).slice(0, 120) }); });
+    return out;
+  };
+  /* the old engine's facts of ONE turn: the delta of the projection, plus the facts read straight from her message */
+  function delta(before, after) {
+    var out = {}; SH.FAMILIES.forEach(function (f) {
+      var B = {}, Aa = {}; ((before && before[f]) || []).forEach(function (x) { B[x.id] = x; }); ((after && after[f]) || []).forEach(function (x) { Aa[x.id] = x; });
+      var L = []; Object.keys(Aa).forEach(function (id) { var a = Aa[id], b = B[id]; if (!b || J(b.val) !== J(a.val)) L.push(a); });
+      Object.keys(B).forEach(function (id) { if (!own(Aa, id)) { var b = B[id]; L.push({ id: id, key: b.key, val: b.key.indexOf("corr|") === 0 || b.key.indexOf("stale|") === 0 ? { active: false } : { gone: true }, prov: b.prov }); } });
+      out[f] = L;
+    });
+    return out;
+  }
+  SH.delta = delta;
+  function oldTurn(s, bx, um) {
+    var after = SH.oldFacts(s), d = delta(bx.before ? bx.before.facts : null, after), mid = msgId(um), C = s.coach || {}, T = C.story || {};
+    /* STORY: which problems her message's story items went to */
+    d.STORY = []; Object.keys(T).forEach(function (pk) { ((T[pk] && T[pk].items) || []).forEach(function (x) { if (x && str(x.mid) === mid) F(d.STORY, "st:" + pk + ":" + x.n, "touch|" + pidOf(pk), {}, { src: "coach.story[" + pk + "]#" + x.n, msg: mid, span: str(x.t) }); }); });
+    /* LOOP: the page's closed questions in its new lines of this turn */
+    var M = s.msgs || [], i0 = bx.before && bx.before.last ? M.indexOf(bx.before.last) : -1, n = 0;
+    M.slice(i0 + 1).forEach(function (m) { if (m && m.role === "sys" && QRE.test(str(m.text)) && !QUNANS.test(str(m.text))) F(d.LOOP, "ask:" + (++n), "ask#" + n, {}, { src: "session.msgs (sys)", msg: mid, span: str(m.text).slice(0, 200) }); });
+    return { facts: d, after: after };
+  }
+
+  /* ---------- the X48 context from the page (problems, steps, sheets) and the shadow state (her meaning records) ---------- */
+  var WD = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+  SH.today = function () {
+    var iso = A && A.today ? A.today() : new Date().toISOString().slice(0, 10), G = A && A.AGE, j = G && G.g2j ? G.g2j(iso) : null;
+    var d = new Date(iso + "T12:00:00Z");
+    return { iso: iso, jalali: j ? j[0] + "-" + String(j[1]).padStart(2, "0") + "-" + String(j[2]).padStart(2, "0") : "", weekday: isNaN(d) ? "" : WD[d.getUTCDay()] };
+  };
+  SH.open = function (s, st) {
+    st = st || {}; var AP = A || {}, o = {}, cur = str(s && s.lprob);
+    var live = []; try { live = AP.liveAll ? AP.liveAll() : []; } catch (e) { }
+    o.problems = live.map(function (r) { return { id: str(r.p.id), title: str(r.p.title), focused: str(r.p.id) === cur }; });
+    (st.problems || []).forEach(function (p) { if (!live.some(function (r) { return str(r.p.id) === p.id; })) o.problems.push({ id: p.id, title: str(p.statement), focused: false }); });
+    o.plans = (st.plans || []).filter(function (p) { return p.state === "open"; }).map(function (p) { return { id: p.id, text: p.text, when: p.when }; });
+    o.deadlines = (st.deadlines || []).filter(function (d) { return !d.done && !d.moved; }).map(function (d) { return { id: d.id, what: d.what, date: d.date }; });
+    o.fcasts = (st.fcasts || []).filter(function (f) { return !f.outcome; }).map(function (f) { return { id: f.id, text: f.q, p: f.p }; });
+    o.guesses = (st.guesses || []).map(function (g) { return { id: g.id, text: g.text }; });
+    o.data = (st.data || []).map(function (d) { return { id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id }; });
+    o.calcs = (st.calcs || []).map(function (c) { return { id: c.id, expr: c.expr, inputs: c.inputs, result: c.result }; });
+    o.corrections = (st.corrections || []).map(function (c) { return { id: c.id, target: c.target && c.target.id, old: c.old, fix: c["new"], msg_id: c.src_msg }; });
+    o.steps = [];
+    try { live.forEach(function (r) { var pg = AP.S.get("eprog_" + r.p.id), L = ((pg && pg.solve) || {}).live || {}; (L.steps || []).forEach(function (x, i) { var id = str(x.id || x.eid || ("st" + (i + 1))); o.steps.push({ id: id, problem_id: str(r.p.id), text: str(x.t || x.text || x.title) }); }); }); } catch (e) { }
+    (st.steps || []).forEach(function (x) { if (!o.steps.some(function (y) { return y.id === x.id; })) o.steps.push({ id: x.id, problem_id: x.problem_id, text: x.text }); });
+    o.prereqs = []; try { (AP.S && AP.S.all ? AP.S.all("prereq", function () { return 1; }) : []).forEach(function (r) { (r.items || []).forEach(function (x) { o.prereqs.push({ id: str(x.eid || r.id), concept: str(x.concept) }); }); }); } catch (e) { }
+    var AS = AP.ASSIST; o.sheets = ((AS && AS._sheets) || []).map(function (x) { return { n: x.number, title: str(x.title) }; });
+    o.questions = [];   // the ask queue (S4) gives questions ids; none in S3
+    var g = (st.coach && st.coach.goal) || str(s && s.pinned); if (g) o.goal = g;
+    return o;
+  };
+  SH.context = function (s, um, reply, bx) {
+    var XX = X(), H = herMsgs(s), i = H.indexOf(um), prev = (i > 0 ? H.slice(Math.max(0, i - 2), i) : []).map(function (m) { return { id: msgId(m), text: str(m.text) }; });
+    return XX.context({ today: SH.today(), msg: { id: msgId(um), text: str(um.text) }, prev: prev, reply: str(reply), open: SH.open(s, bx.state || {}), unread: bx.unread.slice() });
+  };
+
+  /* ---------- transports ---------- */
+  /* a recording entry: {msg_id?, text?, out?: <extractor JSON>, raw?: <model text>, fail?: true}; matched by her text (first unused), else by msg id.
+     A matched entry's msg_id is rebased on the context's (her ids may shift by one in a replay); the rest of the output is as recorded. */
+  SH.recPick = function (rec, used, ctx) {
+    var L = (rec && rec.outputs) || [], t = key(ctx.msg.text), hit = -1;
+    for (var i = 0; i < L.length && hit < 0; i++) if (!used[i] && L[i] && L[i].text != null && key(L[i].text) === t) hit = i;
+    for (var j = 0; j < L.length && hit < 0; j++) if (!used[j] && L[j] && L[j].text == null && str(L[j].msg_id) === ctx.msg.id) hit = j;
+    if (hit < 0) return null; used[hit] = true; var e = L[hit];
+    if (e.fail) return { fail: true, i: hit };
+    if (e.raw != null) return { text: str(e.raw), i: hit };
+    var out = copy(e.out); if (out && typeof out === "object") out.msg_id = ctx.msg.id;
+    return { text: J(out), i: hit };
+  };
+  var recUsed = {};
+  SH.transportFor = function (ctx) {
+    var W = typeof window !== "undefined" ? window : {};
+    if (typeof SH.transport === "function") return { name: "test", fn: function (sy, us, rq) { return SH.transport(ctx, sy, us, rq); } };
+    if (typeof W.__llaML2Transport === "function") {
+      var got = null;   // the harness answers once per extraction; the retry gets the same answer (a recording does not change)
+      return { name: "harness", fn: function () { if (!got) got = Promise.resolve(W.__llaML2Transport(copy(ctx))); return got.then(function (t) { if (t == null || t === "") throw new Error("no recorded extractor output for " + ctx.msg.id); return str(t); }); } };
+    }
+    if (W.__llaML2Rec && typeof W.__llaML2Rec === "object") {
+      var pick = SH.recPick(W.__llaML2Rec, recUsed, ctx);
+      return { name: "recording", fn: function () { if (!pick) return Promise.reject(new Error("no recorded extractor output for " + ctx.msg.id)); if (pick.fail) return Promise.reject(new Error("recorded failure")); return Promise.resolve(pick.text); } };
+    }
+    if (A && A.Q31 && A.Q31.ML2_LIVE && X()) return { name: "live", fn: X().transport() };
+    return { name: "none", fn: function () { return Promise.reject(new Error("no extractor transport (shadow: recording or test transport, or Q31.ML2_LIVE)")); } };
+  };
+
+  /* ---------- ML2 facts of the shadow state ---------- */
+  SH.ml2Facts = function (state, trail, log) {
+    var out = {}; SH.FAMILIES.forEach(function (f) { out[f] = []; });
+    if (!state) return out;
+    var evOf = {}; (log || []).forEach(function (e) { var p = e.payload || {}; var r = p.rid || p.corr_id; if (r && !own(evOf, r)) evOf[r] = e.id; });
+    var pv = function (r, src) { return { src: src, ev: str(evOf[r.id] || r.by || ""), msg: str(r.src_msg || (r.src && r.src.mid) || ""), span: str(r.span || (r.src && r.src.quote) || r.text || r.q || r.what || "") }; };
+    (state.plans || []).forEach(function (p) { F(out.DATE, "plan:" + p.id, "plan|" + key(p.text), { when: isoOf(p.when), state: str(p.state) }, pv(p, "shadow.plans#" + p.id)); });
+    (state.deadlines || []).forEach(function (d) { F(out.DATE, "dl:" + d.id, "deadline|" + key(d.what), { date: isoOf(d.date), done: !!d.done }, pv(d, "shadow.deadlines#" + d.id)); });
+    (state.past || []).forEach(function (p) { F(out.DATE, "past:" + p.id, "past|" + key(p.quote), {}, { src: "shadow.past#" + p.id, ev: p.id, msg: str(p.src && p.src.mid), span: str(p.quote) }); });
+    (state.fcasts || []).forEach(function (f) { F(out.FC, "fc:" + f.id, "fcast|" + key(f.q), { p: f.p == null ? null : Number(f.p), settled: !!f.outcome }, pv(f, "shadow.fcasts#" + f.id)); });
+    var stOf = {}; (trail || []).forEach(function (t) { stOf[t.ev] = t.status; });
+    var byId = {}; (log || []).forEach(function (e) { byId[e.id] = e; });
+    (log || []).forEach(function (e) {
+      var p = e.payload || {}, t = p.target || {};
+      if (e.kind === "Correction" && (stOf[e.id] === "applied" || stOf[e.id] === "undone")) F(out.TK, "corr:" + e.id, "corr|" + key(t.old_span || "") + "=>" + key(p.fix_span || p.fix_value), { active: stOf[e.id] === "applied" }, { src: "shadow.log", ev: e.id, msg: e.src_msg, span: e.span });
+      if (e.kind === "Undo" && stOf[e.id] === "applied") { var c = byId[e.supersedes] || {}; F(out.TK, "undo:" + e.id, "undo|" + key(((c.payload || {}).fix_span) || ((c.payload || {}).fix_value)), {}, { src: "shadow.log", ev: e.id, msg: e.src_msg, span: e.span }); }
+    });
+    ["calcs", "plans", "results", "steps"].forEach(function (v) { (state[v] || []).forEach(function (r) { if (r.stale) F(out.ST, "stale:" + v + ":" + r.id, "stale|" + key(r.span || r.text || r.quote), {}, pv(r, "shadow." + v + "#" + r.id)); }); });
+    return out;
+  };
+  /* the turn's own events (STORY, STAGE, LOOP) */
+  var ROLE = { unknown: "u", condition: "c", whole: "w" };
+  function turnFacts(evs, asks, pids) {
+    var out = { STORY: [], STAGE: [], LOOP: [] }, nQ = 0; pids = pids || {};
+    (evs || []).forEach(function (e) {
+      var pv = { src: "shadow.log", ev: e.id, msg: e.src_msg, span: e.span };
+      if (e.problem_id && e.by !== "page") F(out.STORY, "st:" + e.id, "touch|" + (pids[e.problem_id] ? e.problem_id : "chat"), {}, pv);
+      if (e.kind === "Result") F(out.STAGE, "r:" + e.id, "result", {}, pv);
+      if (e.kind === "Stuck") F(out.STAGE, "s:" + e.id, "stuck", {}, pv);
+      if (e.kind === "Part") F(out.STAGE, "p:" + e.id, "part|" + (ROLE[(e.payload || {}).role] || "?"), {}, pv);
+      if (e.kind === "Datum") F(out.STAGE, "d:" + e.id, "part|d", {}, pv);
+      if (e.kind === "Role" && (e.payload || {}).value === "teacher") F(out.STAGE, "ro:" + e.id, "role|teacher", {}, pv);
+      if (e.kind === "Check") F(out.STAGE, "c:" + e.id, "check", {}, pv);
+      if (e.kind === "Step") F(out.STAGE, "sp:" + e.id, "step", {}, pv);
+      if (e.kind === "Rhythm") F(out.LOOP, "rh:" + e.id, "rhythm", { per: str((e.payload || {}).per), n: Number((e.payload || {}).n || 0) }, pv);
+      if (e.kind === "Sys") F(out.LOOP, "sy:" + e.id, "sys|" + str((e.payload || {}).sheet), { kind: str((e.payload || {}).kind) }, pv);
+      if (e.kind === "Answer") F(out.LOOP, "an:" + e.id, "answer", {}, pv);
+    });
+    (asks || []).forEach(function (a) { F(out.LOOP, "ask:" + (++nQ), "ask#" + nQ, {}, { src: "shadow.asks", ev: str(a.ev || ""), msg: str(a.src_msg), span: str(a.span), kind: str(a.kind), field: str(a.field), why: str(a.why).slice(0, 160) }); });
+    return out;
+  }
+
+  /* ---------- the per-family comparison ---------- */
+  /* facts with the same key collapse (the last value counts; every provenance is kept, up to 4) */
+  function byKey(L) { var o = {}; (L || []).forEach(function (x) { var c = o[x.key]; if (!c) o[x.key] = { key: x.key, val: x.val, prov: [x.prov] }; else { c.val = x.val; if (c.prov.length < 4) c.prov.push(x.prov); } }); return o; }
+  SH.compare = function (oldF, ml2F) {
+    var out = [];
+    SH.FAMILIES.forEach(function (f) {
+      var O = byKey(oldF[f]), M = byKey(ml2F[f]), ks = Object.keys(O); Object.keys(M).forEach(function (k) { if (!own(O, k)) ks.push(k); });
+      ks.sort().forEach(function (k) {
+        var o = O[k], m = M[k];
+        if (o && m && J(o.val) === J(m.val)) return;
+        out.push({ family: f, key: k, kind: o && m ? "changed" : o ? "only_old" : "only_ml2", old: o ? clipV(o.val) : null, ml2: m ? clipV(m.val) : null,
+          prov: { old: o ? o.prov : null, ml2: m ? m.prov : null }, "class": "unclassified" });
+      });
+    });
+    return out;
+  };
+  function counts(F0) { var o = {}; SH.FAMILIES.forEach(function (f) { o[f] = (F0[f] || []).length; }); return o; }
+
+  /* ---------- the turn ---------- */
+  function lastHer(s) { var H = herMsgs(s); return H.length ? H[H.length - 1] : null; }
+  /* a26 AS.promptHooks: the old engine's projection when her turn starts (returns nothing ⇒ the prompt is unchanged) */
+  SH.beforeTurn = function (s, msg) {
+    if (!SH.on() || !s || SYSMSG.test(str(msg).trim())) return;
+    try { var bx = box(s.id), M = s.msgs || [], um = lastHer(s); if (bx.before && bx.before.um === um) return;   // a rebuilt prompt of the same turn keeps the turn's start
+      bx.before = { facts: SH.oldFacts(s), last: M.length ? M[M.length - 1] : null, um: um }; } catch (e) { if (typeof console !== "undefined") console.error(e); }
+  };
+  /* page problems the shadow has not seen yet ⇒ NewProblem events by the page (problem ids are page structure, not her meaning) */
+  function seed(bx, at) {
+    var EVm = EV(), live = []; try { live = A.liveAll ? A.liveAll() : []; } catch (e) { }
+    live.forEach(function (r) { var id = str(r.p.id); if (bx.seeded[id]) return; bx.seeded[id] = true;
+      bx.log.push(EVm.event("NewProblem", { id: "ev_pg_" + (bx.log.length + 1), at: at, by: "page", run: "page", payload: { rid: id, statement: str(r.p.title), kind: "", nat: "", own: "her" } })); });
+  }
+  function fold(bx) { var r = EV().fold(bx.log, {}); bx.state = r.state; bx.trail = r.trail; return r; }
+  /* a26 AS.afterTurnHooks: after all of this turn's actions ran */
+  SH.afterTurn = function (s, o) {
+    if (!SH.on() || !s || !X() || !EV()) return;
+    var bx, um, old, ctx, turn, at, mid;
+    try {
+      bx = box(s.id); um = lastHer(s); if (!um) return;
+      old = oldTurn(s, bx, um); bx.before = null;
+      turn = ++bx.turn; at = str(um.at || (A.nowISO ? A.nowISO() : new Date().toISOString())); mid = msgId(um);
+      if (!bx.state) fold(bx);
+      ctx = SH.context(s, um, o && o.reply, bx);
+    } catch (e) { if (typeof console !== "undefined") console.error(e); return; }
+    var tr = SH.transportFor(ctx), run = "t" + turn;
+    var job = function () {
+      var before = SH.ml2Facts(bx.state, bx.trail, bx.log);
+      return X().call(ctx, { transport: tr.fn }).then(function (r) {
+        var rec = { sid: s.id, turn: turn, msg_id: mid, at: at, transport: tr.name, ok: !!r.ok, tries: (r.tries || []).length };
+        if (!r.ok) {
+          bx.failed.push({ kind: "ExtractFailed", msg_id: mid, turn: turn, at: at, reason: str(r.error).slice(0, 300) }); if (bx.failed.length > SH.LIMIT.failed) bx.failed.shift();
+          if (bx.unread.indexOf(mid) < 0) bx.unread.push(mid); if (bx.unread.length > 8) bx.unread.shift();
+          rec.failed = str(r.error).slice(0, 300); rec.old = counts(old.facts); rec.ml2 = null; pushTurn(rec);
+          pushEntry({ sid: s.id, turn: turn, msg_id: mid, at: at, family: "*", key: "ExtractFailed", kind: "extract_failed", old: rec.old, ml2: null, prov: { old: null, ml2: { reason: rec.failed, transport: tr.name } }, "class": "unclassified" });
+          return;
+        }
+        seed(bx, at);
+        var x = EV().fromExtract(r.out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log });
+        x.events.forEach(function (e) { bx.log.push(e); });
+        if (bx.log.length > SH.LIMIT.log) rec.logFull = true;
+        var n0 = (bx.state && bx.state.asks || []).length, fr = fold(bx);
+        bx.unread = bx.unread.filter(function (u) { return u !== mid; });
+        var after = SH.ml2Facts(fr.state, fr.trail, bx.log), d = delta(before, after), tf = turnFacts(x.events, x.asks.concat((fr.state.asks || []).slice(n0)), bx.seeded);
+        d.STORY = tf.STORY; d.STAGE = tf.STAGE; d.LOOP = tf.LOOP;
+        var diffs = SH.compare(old.facts, d);
+        diffs.forEach(function (e) { e.sid = s.id; e.turn = turn; e.msg_id = mid; e.at = at; pushEntry(e); });
+        rec.events = x.events.length; rec.dropped = x.dropped.length; rec.skipped = x.skipped.length; rec.asks = x.asks.length;
+        rec.old = counts(old.facts); rec.ml2 = counts(d); rec.diff = {}; SH.FAMILIES.forEach(function (f) { rec.diff[f] = diffs.filter(function (e) { return e.family === f; }).length; });
+        rec.drops = x.dropped.slice(0, 6).map(function (q) { return q.field + ": " + str(q.reason).slice(0, 120); });
+        pushTurn(rec);
+      });
+    };
+    bx.q = (bx.q || Promise.resolve()).then(job).catch(function (e) { if (typeof console !== "undefined") console.error(e); });
+  };
+  /* every pending shadow job is done (tests and harnesses wait on this; the page never does) */
+  SH.idle = function () { return Promise.all(Object.keys(SH.S).map(function (k) { return SH.S[k].q || Promise.resolve(); })).then(function () { return true; }); };
+
+  /* ---------- export / import (the harness keeps the shadow across page reloads; nothing is persisted by the page) ---------- */
+  SH.exportDiff = function () { return copy({ v: DIFF.v, cover: DIFF.cover, entries: DIFF.entries, turns: DIFF.turns, dropped: DIFF.dropped, droppedTurns: DIFF.droppedTurns, seq: DIFF.seq, limit: SH.LIMIT }); };
+  SH.export = function () {
+    var ss = {}; Object.keys(SH.S).forEach(function (k) { var b = SH.S[k]; ss[k] = { log: b.log, turn: b.turn, failed: b.failed, unread: b.unread, seeded: b.seeded }; });
+    return copy({ v: SH.V, sessions: ss, diff: SH.exportDiff(), recUsed: recUsed });
+  };
+  SH.import = function (x) {
+    if (!x || x.v !== SH.V) return false;
+    Object.keys(x.sessions || {}).forEach(function (k) { var b = box(k), y = x.sessions[k]; b.log = copy(y.log || []); b.turn = +y.turn || 0; b.failed = copy(y.failed || []); b.unread = copy(y.unread || []); b.seeded = copy(y.seeded || {}); b.state = null; if (EV()) fold(b); });
+    var d = x.diff || {}; DIFF.entries = copy(d.entries || []); DIFF.turns = copy(d.turns || []); DIFF.dropped = +d.dropped || 0; DIFF.droppedTurns = +d.droppedTurns || 0; DIFF.seq = +d.seq || 0;
+    recUsed = copy(x.recUsed || {}); return true;
+  };
+  SH.reset = function () { SH.S = {}; DIFF.entries = []; DIFF.turns = []; DIFF.dropped = 0; DIFF.droppedTurns = 0; DIFF.seq = 0; recUsed = {}; };
+
+  /* ---------- wiring: two hooks a26 already calls; both return at once with the flag off ---------- */
+  var AS = A && A.ASSIST;
+  if (AS) {
+    AS.promptHooks = AS.promptHooks || []; AS.promptHooks.push(function (s, msg) { SH.beforeTurn(s, msg); });
+    AS.afterTurnHooks = AS.afterTurnHooks || []; AS.afterTurnHooks.push(function (s, o) { SH.afterTurn(s, o); });
+  }
+  if (A) A.SH52 = SH;
+  if (typeof module === "object" && module && module.exports) module.exports = SH;
+})(typeof APP !== "undefined" ? APP : null);
