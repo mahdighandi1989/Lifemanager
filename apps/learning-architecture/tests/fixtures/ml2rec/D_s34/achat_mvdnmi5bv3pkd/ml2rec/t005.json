@@ -1,0 +1,183 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi5bv3pkd",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-10-22T10:00:45.709Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-22",
+   "jalali": "1405-07-30",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "دو تا اسکیس زدم ولی اینا خیلی ناچیزن، پروژه هنوز سر جاشه."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "نه ببخشید، اشتباه گفتم: فردا صبح کلاس دارم. منظورم پس‌فردا صبح بود، همون ۲۰ دقیقه."
+   },
+   {
+    "id": "u4",
+    "text": "ثبتش کردم. پس‌فردا صبح انجامش میدم."
+   }
+  ],
+  "reply": "ناچیز نیست: بعد از سه ماه، این نخستین کارِ واقعی روی خودِ پروژه است — دو اسکیس به‌جای یکی، و حالا زمین روی کاغذ است، نه فقط در ذهنت. پروژه سرِ جایش است، ولی دیگر از صفر شروع نمی‌شود: در این دو اسکیس چه چیزی از زمین دیدی که پیش از کشیدن نمی‌دیدی؟",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "یه اسکیس دستی از زمین پروژه",
+     "when": "2026-10-20"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t3#k1",
+     "target": "t2#pl1",
+     "old": "2026-10-19",
+     "fix": "2026-10-20",
+     "msg_id": "u3"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t2#pl1\",\"done\":true,\"span\":\"دو تا اسکیس زدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t2#pl1",
+    "done": true,
+    "span": "دو تا اسکیس زدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "PlanDone",
+   "at": "2026-10-22T10:00:45.709Z",
+   "src_msg": "u5",
+   "span": "دو تا اسکیس زدم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "plan_id": "t2#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

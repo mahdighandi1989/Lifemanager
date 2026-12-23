@@ -1,0 +1,379 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwlw67e7p7fc7",
+ "turn": 18,
+ "msg_id": "u18",
+ "at": "2026-11-18T09:11:35.570Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-18",
+   "jalali": "1405-08-27",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u18",
+   "text": "دیروز به کافهٔ اول زنگ زدم و قیمتِ ۹۵۰ هزار رو گفتم، گفت فکر می‌کنه. من ۷۰ درصد مطمئنم هر سه تا کافه تا ۲۰ آذر قیمتِ ۹۵۰ هزار رو قبول می‌کنن."
+  },
+  "prev": [
+   {
+    "id": "u16",
+    "text": "ببخشید، ۴۰۰ هم دقیق نبود؛ فاکتورها رو جمع زدم، هر کیک ۳۹۰ هزار تموم میشه. پس با ۹۰۰ هزار و ۳۲ تا: (۹۰۰ − ۳۹۰) × ۳۲ = ۱۶ میلیون و ۳۲۰."
+   },
+   {
+    "id": "u17",
+    "text": "یه سؤال: اگه قیمت رو ۱۰ درصد ببرم بالا، یعنی حدودِ ۹۹۰ هزار، به نظرت کافه‌ها چند درصد سفارششون رو کم می‌کنن؟"
+   }
+  ],
+  "reply": "زنگ به کافهٔ اول گامِ واقعیِ آزمونِ فرضت بود. پیش‌بینی‌ات با ۷۰ درصد و موعدِ ۲۰ آذر را صفحه خودش می‌سنجد و در «🎯 دفترِ پیش‌بینی» نگه می‌دارد. اگر یکی از سه کافه نپذیرد، برنامهٔ دومت برای قیمت چیست؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwlw74o13su",
+     "title": "قیمتِ کیکِ ماهِ بعد",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvaqmv4q0fv",
+     "title": "قیمتِ کیک برای سودِ ماهی ۲۰ میلیون",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwlw4w0yq3l",
+     "title": "قیمتِ کیکِ سفارشیِ تولد چند باشد که سود ماهانه ۲۰ میلیون شود؟",
+     "focused": false
+    },
+    {
+     "id": "t2#new:1",
+     "title": "قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "قیمتِ ماهِ بعد رو به سه تا کافه‌ای که ازم کیک می‌گیرن اعلام کنم",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "اگه گرون کنم همون تعداد رو می‌خرن"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "قیمت فعلی",
+     "value": "800000",
+     "unit": "",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t2#n2",
+     "name": "فروش این ماه",
+     "value": "32",
+     "unit": "تا",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ هر کیک",
+     "value": "390000",
+     "unit": "",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t6#n1",
+     "name": "سهم کره و شکلات از هزینه",
+     "value": "70",
+     "unit": "درصد",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t7#n1",
+     "name": "قیمت آزمایشی",
+     "value": "900000",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t7#n2",
+     "name": "فروش فرضی",
+     "value": "32",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t7#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t2#n2"
+     ],
+     "result": "16320000"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "24000000"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "25600000"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "24000000+1600000",
+     "inputs": [],
+     "result": "25600000"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "($1-$2)*36",
+     "inputs": [
+      "t7#n1",
+      "t3#n1"
+     ],
+     "result": "18720000"
+    },
+    {
+     "id": "t16#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t2#n2"
+     ],
+     "result": "16320000"
+    },
+    {
+     "id": "t17#c1",
+     "expr": "$1*(100+10)/100",
+     "inputs": [
+      "t7#n1"
+     ],
+     "result": "990000"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#dl1",
+     "old": "2026-12-06",
+     "fix": "2026-12-11",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t9#k1",
+     "target": "t2#n2",
+     "old": "35",
+     "fix": "32",
+     "msg_id": "u9"
+    },
+    {
+     "id": "t12#k1",
+     "target": "t11#c1",
+     "old": "24000000",
+     "fix": "25600000",
+     "msg_id": "u12"
+    },
+    {
+     "id": "t14#k1",
+     "target": "t3#n1",
+     "old": "380000",
+     "fix": "400000",
+     "msg_id": "u14"
+    },
+    {
+     "id": "t16#k1",
+     "target": "t3#n1",
+     "old": "400000",
+     "fix": "390000",
+     "msg_id": "u16"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqmv4q0fv",
+     "text": "یک ماه کیک را ۸۰۰ هزار تومن می‌فروشم و تعداد را می‌شمارم"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u18\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"دیروز به کافهٔ اول زنگ زدم و قیمتِ ۹۵۰ هزار رو گفتم\",\"when\":{\"span\":\"دیروز\",\"hour\":\"\",\"iso\":\"2026-11-17\"}}],\"fcast\":[{\"span\":\"هر سه تا کافه تا ۲۰ آذر قیمتِ ۹۵۰ هزار رو قبول می‌کنن\",\"p\":70,\"p_span\":\"۷۰ درصد\",\"due\":{\"span\":\"۲۰ آذر\",\"hour\":\"\",\"iso\":\"2026-12-11\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u18",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "دیروز به کافهٔ اول زنگ زدم و قیمتِ ۹۵۰ هزار رو گفتم",
+    "when": {
+     "span": "دیروز",
+     "hour": "",
+     "iso": "2026-11-17"
+    }
+   }
+  ],
+  "fcast": [
+   {
+    "span": "هر سه تا کافه تا ۲۰ آذر قیمتِ ۹۵۰ هزار رو قبول می‌کنن",
+    "p": 70,
+    "p_span": "۷۰ درصد",
+    "due": {
+     "span": "۲۰ آذر",
+     "hour": "",
+     "iso": "2026-12-11"
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t18_1",
+   "kind": "Past",
+   "at": "2026-11-18T09:11:35.570Z",
+   "src_msg": "u18",
+   "span": "دیروز به کافهٔ اول زنگ زدم و قیمتِ ۹۵۰ هزار رو گفتم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t18",
+   "payload": {
+    "when": {
+     "span": "دیروز",
+     "hour": "",
+     "iso": "2026-11-17",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t18_2",
+   "kind": "Forecast",
+   "at": "2026-11-18T09:11:35.570Z",
+   "src_msg": "u18",
+   "span": "هر سه تا کافه تا ۲۰ آذر قیمتِ ۹۵۰ هزار رو قبول می‌کنن",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t18",
+   "payload": {
+    "rid": "t18#fc1",
+    "q": "هر سه تا کافه تا ۲۰ آذر قیمتِ ۹۵۰ هزار رو قبول می‌کنن",
+    "p": 70,
+    "p_span": "۷۰ درصد",
+    "due": {
+     "span": "۲۰ آذر",
+     "hour": "",
+     "iso": "2026-12-11",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

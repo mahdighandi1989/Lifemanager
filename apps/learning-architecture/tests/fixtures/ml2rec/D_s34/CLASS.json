@@ -1,0 +1,11 @@
+{
+ "v": "ml2.class.v1",
+ "run": "D_s34",
+ "note": "entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "سلام چند روز نبودم. دیروز تو مترو یهو یه|DATE|only_old|past|دیروز تو مترو یهو یه ایده برای پلان به ذهنم رسید": {
+   "class": "intended",
+   "why": "an idea that came to her mind is a mental event, not an act she did (contract x2 «past»: not mental states or learning reports); the extractor booked the idea itself as a guess"
+  }
+ }
+}

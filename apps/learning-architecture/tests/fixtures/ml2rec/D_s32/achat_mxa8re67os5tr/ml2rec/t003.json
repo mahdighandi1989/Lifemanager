@@ -1,0 +1,163 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mxa8re67os5tr",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-05T10:00:26.537Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-05",
+   "jalali": "1405-09-14",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "شاید بلک فرایدی؟ ولی ما تو آبان تخفیف خاصی نداشتیم. نمی‌دونم واقعاً. این فایل فروش ۲۴ ماه اخیره، اگه به درد می‌خوره."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "بعد از کمپین تبلیغاتی آبان، فروش ۳۰٪ رفت بالا. می‌خوام به مدیرعامل گزارش بدم که تبلیغات جواب داده و بودجه رو دو برابر کنیم. یه متن قانع‌کننده می‌خوام، تا پنجشنبه باید بفرستم."
+   },
+   {
+    "id": "u2",
+    "text": "خب معلومه که از تبلیغه دیگه! قبلش این‌جوری نبود. ولی باشه، می‌خوام مطمئن باشم چون اگه بودجه دو برابر بشه و جواب نده، پای منه."
+   }
+  ],
+  "reply": "به درد می‌خورد — ۲۴ ماه یعنی هر ماه را دو بار داری. بلک‌فرایدی یک تبیینِ رقیب است، و تبیینِ رقیبِ دیگر خودِ فصل. یک حالتِ خاص هر دو را می‌آزماید: در همین فایل، آبانِ پارسال — که کمپینی نداشتید — فروش نسبت به مهرش چقدر تغییر کرد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "به مدیرعامل گزارش بدم",
+     "date": "2026-12-10"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"شاید بلک فرایدی؟\",\"problem_ref\":\"none\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "شاید بلک فرایدی؟",
+    "problem_ref": "none"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Guess",
+   "at": "2026-12-05T10:00:26.537Z",
+   "src_msg": "u3",
+   "span": "شاید بلک فرایدی؟",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#g1",
+    "text": "شاید بلک فرایدی؟"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

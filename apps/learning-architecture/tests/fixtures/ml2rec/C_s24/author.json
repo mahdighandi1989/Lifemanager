@@ -1,0 +1,64 @@
+{
+ "run": "C_s24",
+ "by": "runner-opus",
+ "model": "runner-opus",
+ "deep": true,
+ "note": "written code-blind from the X48 prompt of each turn (her message, the context, the schema); ids of earlier turns as the context lists them",
+ "turns": [
+  {
+   "t": "سؤال مصاحبه: به چند روش می‌شه ۳۰ پله رو بالا رفت اگه هر بار ۱ یا ۲ یا ۳ پله برداریم؟ نوشتم همه‌ی حالت‌ها رو تولید کنه، برنامه تموم نمیشه. می‌خوام بهینه‌ترش کنم ولی کد نده، خودم می‌خوام بفهمم. ثبتش کن.",
+   "fields": {
+    "register": {
+     "value": "to",
+     "span": "کد نده"
+    },
+    "problem_ref": "@P1",
+    "parts": {
+     "unknown": [
+      "به چند روش می‌شه ۳۰ پله رو بالا رفت"
+     ],
+     "conditions": [
+      "هر بار ۱ یا ۲ یا ۳ پله برداریم"
+     ],
+     "whole": "",
+     "data": [
+      {
+       "id": "n1",
+       "span": "۳۰ پله",
+       "name": "شمار پله‌ها",
+       "value": "30",
+       "value_span": "۳۰",
+       "unit": "",
+       "problem_ref": "@P1",
+       "replaces": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "t": "جلسه دوم. این مسئله‌ی کاشی‌کاری دقیقاً همون مسئله‌ی پله‌هاست! هر پله یه خونه‌ی نوار، هر گام یه کاشی. پس جوابش همون رابطه‌ست: a_n = a_(n−1) + a_(n−2) + a_(n−3) با a_1 = 1، a_2 = 2، a_3 = 4.",
+   "fields": {
+    "problem_ref": "@P2",
+    "results": [
+     {
+      "span": "این مسئله‌ی کاشی‌کاری دقیقاً همون مسئله‌ی پله‌هاست",
+      "kind": "partial",
+      "value": "",
+      "problem_ref": "@P2",
+      "step": "",
+      "calc_id": ""
+     },
+     {
+      "span": "پس جوابش همون رابطه‌ست: a_n = a_(n−1) + a_(n−2) + a_(n−3) با a_1 = 1، a_2 = 2، a_3 = 4",
+      "kind": "final",
+      "value": "",
+      "problem_ref": "@P2",
+      "step": "",
+      "calc_id": ""
+     }
+    ]
+   }
+  }
+ ]
+}

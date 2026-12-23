@@ -931,6 +931,8 @@
           if (AS.tourAfterTurn) { try { AS.tourAfterTurn(s); S.put(s); paint(); } catch (e) { console.error(e); } }
           /* دورِ ۲۱ (R6): پس از اجرای همهٔ کنش‌های پاسخ — صفحه وضع را می‌سنجد (بستنِ جاافتاده، گزارشِ گامِ بی‌شماره)؛ AS.afterTurnHooks.push(fn(s, o, acts, msg)) */
           if (!/^\[سامانه/.test(String(msg || "").trim())) (AS.afterTurnHooks || []).forEach(function (fn) { try { fn(s, o, acts, msg); } catch (e) { console.error(e); } });
+          /* ml2 S5 (shadow): پس از نوبتِ خودکارِ «[سامانه…]» هم — AS.afterSysTurnHooks (فقط a52، که با پرچمِ خاموش همان دم برمی‌گردد) */
+          else (AS.afterSysTurnHooks || []).forEach(function (fn) { try { fn(s, o, acts, msg); } catch (e) { console.error(e); } });
           if ((res.infos || []).length) { s.msgs.push({ role: "sys", at: now(), text: res.infos.join(" · ") }); S.put(s); paint(); }
           var herN28 = res.notes.filter(function (n) { return !(res.quiet || []).some(function (q) { return n === q || n.indexOf(q + " (×") === 0; }); });   // دورِ ۲۸ (C100)
           if (herN28.length) { s.msgs.push({ role: "sys", at: now(), text: herN28.join(" · ") }); S.put(s); paint(); }

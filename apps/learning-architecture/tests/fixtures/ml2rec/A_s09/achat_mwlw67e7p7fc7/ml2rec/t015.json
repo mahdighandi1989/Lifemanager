@@ -1,0 +1,289 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwlw67e7p7fc7",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-11-18T09:10:00.532Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-18",
+   "jalali": "1405-08-27",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "آره"
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "یه حساب فرضی: اگه با ۹۰۰ هزار به‌جای ۳۲ تا، ۳۶ تا بفروشم، سودم (۹۰۰ − ۳۸۰) × ۳۶ = ۱۸ میلیون و ۷۲۰ میشه. ولی فعلاً همون ۳۲ تا رو حساب می‌کنم."
+   },
+   {
+    "id": "u14",
+    "text": "راستی اون ۳۸۰ هزار رو سرسری گفته بودم؛ با گاز و جعبه که حساب کنم، هر کیک ۴۰۰ هزار درمیاد."
+   }
+  ],
+  "reply": "صفحه هزینه را به ۴۰۰ هزار برد — در داده، پیش‌نویسِ فرمِ فهم و صورتِ مسئله — ولی جمله‌اش آن‌جا تکراری شده («هر کیک الان هر کیک ۴۰۰ هزار درمیاد»)؛ با «✏️ ویرایش» می‌توانی به قلمِ خودت درستش کنی. حسابِ سودِ قبلی با ۳۸۰ بود؛ با ۴۰۰ هزار، سودِ ۳۲ کیک با ۹۰۰ هزار چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwlw74o13su",
+     "title": "قیمتِ کیکِ ماهِ بعد",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvaqmv4q0fv",
+     "title": "قیمتِ کیک برای سودِ ماهی ۲۰ میلیون",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwlw4w0yq3l",
+     "title": "قیمتِ کیکِ سفارشیِ تولد چند باشد که سود ماهانه ۲۰ میلیون شود؟",
+     "focused": false
+    },
+    {
+     "id": "t2#new:1",
+     "title": "قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "قیمتِ ماهِ بعد رو به سه تا کافه‌ای که ازم کیک می‌گیرن اعلام کنم",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "اگه گرون کنم همون تعداد رو می‌خرن"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "قیمت فعلی",
+     "value": "800000",
+     "unit": "",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t2#n2",
+     "name": "فروش این ماه",
+     "value": "32",
+     "unit": "تا",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ هر کیک",
+     "value": "400000",
+     "unit": "",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t6#n1",
+     "name": "سهم کره و شکلات از هزینه",
+     "value": "70",
+     "unit": "درصد",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t7#n1",
+     "name": "قیمت آزمایشی",
+     "value": "900000",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t7#n2",
+     "name": "فروش فرضی",
+     "value": "32",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t7#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t7#n2"
+     ],
+     "result": "16640000"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "24000000"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "25600000"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "24000000+1600000",
+     "inputs": [],
+     "result": "25600000"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "($1-$2)*36",
+     "inputs": [
+      "t7#n1",
+      "t3#n1"
+     ],
+     "result": "18720000"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#dl1",
+     "old": "2026-12-06",
+     "fix": "2026-12-11",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t9#k1",
+     "target": "t2#n2",
+     "old": "35",
+     "fix": "32",
+     "msg_id": "u9"
+    },
+    {
+     "id": "t12#k1",
+     "target": "t11#c1",
+     "old": "24000000",
+     "fix": "25600000",
+     "msg_id": "u12"
+    },
+    {
+     "id": "t14#k1",
+     "target": "t3#n1",
+     "old": "380000",
+     "fix": "400000",
+     "msg_id": "u14"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqmv4q0fv",
+     "text": "یک ماه کیک را ۸۰۰ هزار تومن می‌فروشم و تعداد را می‌شمارم"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

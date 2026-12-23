@@ -310,6 +310,8 @@ ok(P({ plan_done: [{ plan_id: 'pl4', done: 'yes', span: '' }] }).length === 1, '
 ok(P({ fcast_update: [{ fc_id: 'fc_2', p: 1, p_span: '' }] }).length === 1 && P({ answers: [{ question_id: 'q_x', value: 'yes', value_span: '', span: '' }] }).length === 1, 'unlisted fc / question ids fail');
 ok(P({ problem_ref: 'p9' }).length === 1 && eq(P({ problem_ref: 'new:1', new_problems: [{ key: 'new:1' }] }), []) && P({ problem_ref: 'new:2', new_problems: [{ key: 'new:1' }] }).length === 1, 'problem_ref: listed, local new:k, unknown');
 ok(eq(P({ parts: { unknown: [], data: [{ id: 'n1', replaces: 'd1' }], conditions: [], whole: '' }, calc: [{ id: 'c1', inputs: ['n1', 'd1', 'lit:3'] }, { id: 'c2', inputs: ['c1'] }] }), []), 'calc inputs: local n-id, listed datum, literal, chain');
+/* ml2-s5 finding: a later line computed from an OPEN calc (her sum of an earlier message) is the staleness edge across messages — it was dropped */
+ok(eq(V.checkIds(Object.assign(base(), { calc: [{ id: 'c1', inputs: ['cs1', 'd1'] }] }), { msg: ctx.msg, open: { data: [{ id: 'd1' }], calcs: [{ id: 'cs1' }] } }), []), 'calc inputs: an open calc of the context (a chain across messages)');
 ok(P({ calc: [{ id: 'c1', inputs: ['n7'] }] }).length === 1 && P({ calc: [{ id: 'c1', inputs: ['c2'] }, { id: 'c2', inputs: [] }] }).length === 1, 'unknown input / forward reference fails');
 ok(P({ parts: { unknown: [], data: [{ id: 'n1', replaces: 'd9' }], conditions: [], whole: '' } }).length === 1, 'datum.replaces unknown');
 ok(eq(P({ calc: [{ id: 'c1', inputs: [] }], results: [{ calc_id: 'c1' }, { calc_id: '' }] }), []) && P({ calc: [{ id: 'c1', inputs: [] }], results: [{ calc_id: 'c2' }] }).length === 1

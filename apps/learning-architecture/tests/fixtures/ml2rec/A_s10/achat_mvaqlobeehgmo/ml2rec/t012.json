@@ -1,0 +1,390 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlobeehgmo",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2026-10-30T09:02:00.071Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "یه حسابِ کناری: ۳ × ۴ = ۱۲ صندلی داریم. اگه ۲ مهمونِ دیگه بیان ۱۴ نفریم، ۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه، پس ۴ تا میز لازمه؛ یعنی ۱۴ − ۱۲ = ۳ نفر اضافه داریم."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "با میزهای چهارنفره شمردم و چیدمان درومد. تا جمعه چیدمانِ نهایی رو برای خواهرم می‌فرستم."
+   },
+   {
+    "id": "u11",
+    "text": "جمعهٔ بعد."
+   }
+  ],
+  "reply": "دو حسابِ اول با صفحه می‌خواند و ۴ میز درست است؛ «۱۴ − ۱۲ = ۳» نمی‌خواند — دوباره بشمار، با باقی‌ماندهٔ تقسیمت هم جور درمی‌آید؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm8jzo82",
+     "title": "چیدمانِ ۹ مهمان",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvc61x9v4z2",
+     "title": "کدام قانون را با کمترین هزینه شل کنیم تا چیدمان شدنی شود؟",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "۹ نفر، سه تا میز سه‌نفره. قوانین: هر کدوم از سه تا عمه باید کنار دقیقاً یکی از سه تا پسرعمو باشن، هیچ دو پسرعمویی سر یه میز نباشن",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "شاید اصلاً ممکن نیست؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شمار مهمان‌ها",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1"
+    },
+    {
+     "id": "t1#n2",
+     "name": "شمار میزها",
+     "value": "3",
+     "unit": "",
+     "problem_id": "t1#new:1"
+    },
+    {
+     "id": "t1#n3",
+     "name": "صندلی هر میز",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t5#k1",
+     "target": "t1#n3",
+     "old": "3",
+     "fix": "4",
+     "msg_id": "u5"
+    },
+    {
+     "id": "t7#k1",
+     "target": "t6#pl1",
+     "old": "2026-10-30",
+     "fix": "2026-10-29",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqm8jzo82",
+     "text": "فرض: چیدمانی هست که همهٔ قوانین را برمی‌آورد"
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvaqm8jzo82",
+     "text": "سه عمه هر کدام یک جفتِ کناری با پسرعمو لازم دارند: ۳ جفت"
+    },
+    {
+     "id": "ls3",
+     "problem_id": "pb_l_mvaqm8jzo82",
+     "text": "چون دو پسرعمو سر یک میز نیستند و قانون‌های دیگر، هر میز حداکثر یک جفت دارد؛ ولی عمه‌ها باید سر دو میز جمع شوند، پس حداکثر ۲ جفت: p_1 + p_2 + p_3 ≤ 2 < 3، تناقض"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "goal": "یافتنِ چیدمانی که همهٔ قانون‌های نشستنِ ۹ نفر را برآورد"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm8jzo82\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳ × ۴ = ۱۲ صندلی\",\"expr\":\"$1*$2\",\"inputs\":[\"t1#n2\",\"t1#n3\"],\"result\":\"12\",\"result_span\":\"۱۲\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm8jzo82\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه\",\"expr\":\"(14-14%4)/4\",\"inputs\":[],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm8jzo82\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه\",\"expr\":\"14%4\",\"inputs\":[],\"result\":\"2\",\"result_span\":\"۲\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm8jzo82\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۱۴ − ۱۲ = ۳ نفر اضافه\",\"expr\":\"14-$1\",\"inputs\":[\"c1\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm8jzo82\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"اگه ۲ مهمونِ دیگه بیان ۱۴ نفریم\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm8jzo82",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳ × ۴ = ۱۲ صندلی",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n3"
+    ],
+    "result": "12",
+    "result_span": "۱۲",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm8jzo82",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه",
+    "expr": "(14-14%4)/4",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm8jzo82",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه",
+    "expr": "14%4",
+    "inputs": [],
+    "result": "2",
+    "result_span": "۲",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm8jzo82",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۱۴ − ۱۲ = ۳ نفر اضافه",
+    "expr": "14-$1",
+    "inputs": [
+     "c1"
+    ],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm8jzo82",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه ۲ مهمونِ دیگه بیان ۱۴ نفریم",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t12_1",
+   "kind": "Calc",
+   "at": "2026-10-30T09:02:00.071Z",
+   "src_msg": "u12",
+   "span": "۳ × ۴ = ۱۲ صندلی",
+   "problem_id": "pb_l_mvaqm8jzo82",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "rid": "t12#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n3"
+    ],
+    "result": "12",
+    "result_span": "۱۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2",
+     "t1#n3"
+    ],
+    "result": "12",
+    "expr": "$1*$2"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t12_2",
+   "kind": "Calc",
+   "at": "2026-10-30T09:02:00.071Z",
+   "src_msg": "u12",
+   "span": "۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه",
+   "problem_id": "pb_l_mvaqm8jzo82",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "rid": "t12#c2",
+    "expr": "(14-14%4)/4",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "3",
+    "expr": "(14-14%4)/4"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t12_3",
+   "kind": "Calc",
+   "at": "2026-10-30T09:02:00.071Z",
+   "src_msg": "u12",
+   "span": "۱۴ ÷ ۴ = ۳ و ۲ تا می‌مونه",
+   "problem_id": "pb_l_mvaqm8jzo82",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "rid": "t12#c3",
+    "expr": "14%4",
+    "inputs": [],
+    "result": "2",
+    "result_span": "۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "2",
+    "expr": "14%4"
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t12_4",
+   "kind": "Calc",
+   "at": "2026-10-30T09:02:00.071Z",
+   "src_msg": "u12",
+   "span": "۱۴ − ۱۲ = ۳ نفر اضافه",
+   "problem_id": "pb_l_mvaqm8jzo82",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "rid": "t12#c4",
+    "expr": "14-$1",
+    "inputs": [
+     "t12#c1"
+    ],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t12#c1"
+    ],
+    "result": "3",
+    "expr": "14-$1"
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c4",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: 14-$1 = 2 ≠ 3 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

@@ -1,0 +1,399 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwlw67e7p7fc7",
+ "turn": 25,
+ "msg_id": "u25",
+ "at": "2026-12-11T09:04:10.757Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-11",
+   "jalali": "1405-09-20",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u25",
+   "text": "۷ میلیون و ۶۸۰ تقسیم بر ۵۶۰ هزار = ۱۲ تا کیکِ دیگه لازمه."
+  },
+  "prev": [
+   {
+    "id": "u23",
+    "text": "تا ۲۰ میلیون، ۲۰ − ۱۲ میلیون و ۳۲۰ = ۸ میلیون و ۶۸۰ مونده."
+   },
+   {
+    "id": "u24",
+    "text": "آهان، اشتباه کردم: ۲۰ − ۱۲ میلیون و ۳۲۰ = ۷ میلیون و ۶۸۰ مونده."
+   }
+  ],
+  "reply": "این تقسیم با صفحه نمی‌خواند. یک وارسی: ۱۲ × ۵۶۰ هزار چند می‌شود — به ۷ میلیون و ۶۸۰ می‌رسد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwlw74o13su",
+     "title": "قیمتِ کیکِ ماهِ بعد",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvaqmv4q0fv",
+     "title": "قیمتِ کیک برای سودِ ماهی ۲۰ میلیون",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwlw4w0yq3l",
+     "title": "قیمتِ کیکِ سفارشیِ تولد چند باشد که سود ماهانه ۲۰ میلیون شود؟",
+     "focused": false
+    },
+    {
+     "id": "t2#new:1",
+     "title": "قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "اگه گرون کنم همون تعداد رو می‌خرن"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "قیمت فعلی",
+     "value": "800000",
+     "unit": "",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t2#n2",
+     "name": "فروش این ماه",
+     "value": "33",
+     "unit": "تا",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ هر کیک",
+     "value": "390000",
+     "unit": "",
+     "problem_id": "t2#new:1"
+    },
+    {
+     "id": "t6#n1",
+     "name": "سهم کره و شکلات از هزینه",
+     "value": "70",
+     "unit": "درصد",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t7#n1",
+     "name": "قیمت آزمایشی",
+     "value": "900000",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t7#n2",
+     "name": "فروش فرضی",
+     "value": "32",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    },
+    {
+     "id": "t22#n1",
+     "name": "سفارش ماهانهٔ دو کافه",
+     "value": "22",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74o13su"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t7#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t2#n2"
+     ],
+     "result": "16320000"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "24000000"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "25600000"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "24000000+1600000",
+     "inputs": [],
+     "result": "25600000"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "($1-$2)*36",
+     "inputs": [
+      "t7#n1",
+      "t3#n1"
+     ],
+     "result": "18720000"
+    },
+    {
+     "id": "t16#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t2#n2"
+     ],
+     "result": "16320000"
+    },
+    {
+     "id": "t17#c1",
+     "expr": "$1*(100+10)/100",
+     "inputs": [
+      "t7#n1"
+     ],
+     "result": "990000"
+    },
+    {
+     "id": "t22#c1",
+     "expr": "(950000-$1)*$2",
+     "inputs": [
+      "t3#n1",
+      "t22#n1"
+     ],
+     "result": "12320000"
+    },
+    {
+     "id": "t23#c1",
+     "expr": "20000000-$1",
+     "inputs": [
+      "t22#c1"
+     ],
+     "result": "7680000"
+    },
+    {
+     "id": "t24#c1",
+     "expr": "20000000-$1",
+     "inputs": [
+      "t22#c1"
+     ],
+     "result": "7680000"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#dl1",
+     "old": "2026-12-06",
+     "fix": "2026-12-11",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t9#k1",
+     "target": "t2#n2",
+     "old": "35",
+     "fix": "32",
+     "msg_id": "u9"
+    },
+    {
+     "id": "t12#k1",
+     "target": "t11#c1",
+     "old": "24000000",
+     "fix": "25600000",
+     "msg_id": "u12"
+    },
+    {
+     "id": "t14#k1",
+     "target": "t3#n1",
+     "old": "380000",
+     "fix": "400000",
+     "msg_id": "u14"
+    },
+    {
+     "id": "t16#k1",
+     "target": "t3#n1",
+     "old": "400000",
+     "fix": "390000",
+     "msg_id": "u16"
+    },
+    {
+     "id": "t21#k1",
+     "target": "t2#n2",
+     "old": "32",
+     "fix": "33",
+     "msg_id": "u21"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqmv4q0fv",
+     "text": "یک ماه کیک را ۸۰۰ هزار تومن می‌فروشم و تعداد را می‌شمارم"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u25\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwlw74o13su\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۷ میلیون و ۶۸۰ تقسیم بر ۵۶۰ هزار = ۱۲ تا\",\"expr\":\"$1/560000\",\"inputs\":[\"t24#c1\"],\"result\":\"12\",\"result_span\":\"۱۲\",\"approx\":false,\"problem_ref\":\"pb_l_mwlw74o13su\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u25",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwlw74o13su",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۷ میلیون و ۶۸۰ تقسیم بر ۵۶۰ هزار = ۱۲ تا",
+    "expr": "$1/560000",
+    "inputs": [
+     "t24#c1"
+    ],
+    "result": "12",
+    "result_span": "۱۲",
+    "approx": false,
+    "problem_ref": "pb_l_mwlw74o13su",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t25_1",
+   "kind": "Calc",
+   "at": "2026-12-11T09:04:10.757Z",
+   "src_msg": "u25",
+   "span": "۷ میلیون و ۶۸۰ تقسیم بر ۵۶۰ هزار = ۱۲ تا",
+   "problem_id": "pb_l_mwlw74o13su",
+   "by": "extractor@shadow",
+   "run": "t25",
+   "payload": {
+    "rid": "t25#c1",
+    "expr": "$1/560000",
+    "inputs": [
+     "t24#c1"
+    ],
+    "result": "12",
+    "result_span": "۱۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t24#c1"
+    ],
+    "result": "12",
+    "expr": "$1/560000"
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c1",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1/560000 = 13.714285714285714 ≠ 12 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

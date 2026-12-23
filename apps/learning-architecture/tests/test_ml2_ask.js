@@ -305,7 +305,9 @@ ok(!/\bFunction\(|\beval\(/.test(code), 'no eval / Function');
 ok(!/\.test\(|\.match\(|\.exec\(/.test(code.replace(/\/\^\[A-Za-z\][^/]*\//g, '')), 'no pattern is run over any text (binding is by question_id only)');
 { const b = fs.readFileSync(path.join(path.dirname(SRC), '..', 'build.py'), 'utf8'); ok(b.indexOf('"a49_events.js", "a50_verify.js", "a51_ask.js"') >= 0, 'build order: a49, a50, a51'); }
 { const page = fs.readdirSync(SRC).filter(f => /\.js$/.test(f) && f !== 'a51_ask.js').filter(f => /\bQ51\b/.test(fs.readFileSync(path.join(SRC, f), 'utf8')));
-  ok(page.length === 0, 'no page file calls APP.Q51 yet' + (page.length ? ': ' + page.join(', ') : '')); }
+  /* ml2 S5: the shadow (a52, behind APP.Q31.ML2_SHADOW, default off) is the ONE page caller of APP.Q51 — tested in the page by tests/test_ml2_shadow.js «off» */
+  ok(page.length === 1 && page[0] === 'a52_shadow.js', 'the only page file that calls APP.Q51 is the shadow (a52_shadow.js)' + (page.length ? ': ' + page.join(', ') : ''));
+  const a52 = fs.readFileSync(path.join(SRC, 'a52_shadow.js'), 'utf8'); ok(/SH\.on = function \(\) \{ return !!\(A && A\.Q31 && A\.Q31\.ML2_SHADOW\); \}/.test(a52) && /if \(!SH\.on\(\)/.test(a52), 'a52 reaches Q51 only behind APP.Q31.ML2_SHADOW'); }
 
 /* ---------- report ---------- */
 for (const [n, s] of Object.entries(sect)) console.log(n.padEnd(12) + String(s.pass).padStart(6) + ' passed' + (s.fail ? '  ' + s.fail + ' FAILED' : ''));

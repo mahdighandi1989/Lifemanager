@@ -1,0 +1,256 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvnw18b55i1b5",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-25T13:53:09.715Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x4",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم. سه بار تا حالا رژیم گرفتم و هفته‌ی دوم ول کردم. این بار یه برنامه‌ی دقیق می‌خوام."
+  },
+  "prev": [],
+  "reply": "هدفِ روشنی است و این‌که می‌دانی سه بار کجا ول شد، دادهٔ ارزشمندی است. اگر بخواهی، می‌توانیم آن را در «🔭 مسئله‌های من» بسازیم تا برنامه، گام‌ها و وزن‌ها بماند. پیش از هر برنامه‌ای: آن سه بار، هفتهٔ دوم دقیقاً چه چیزی باعث شد ول کنی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "goal": "۱۶ هفته تا عروسی برادرم، ۸ کیلو کم کردن"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x4\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم\",\"kind\":\"find\",\"nat\":\"life\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۶ هفته تا عروسی برادرم مونده\",\"name\":\"هفته‌های مانده تا عروسی\",\"value\":\"16\",\"value_span\":\"۱۶\",\"unit\":\"هفته\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸ کیلو کم کنم\",\"name\":\"کاهش وزنِ هدف\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"کیلو\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"۱۶ هفته تا عروسی برادرم مونده\",\"what_span\":\"عروسی برادرم\",\"when\":{\"span\":\"۱۶ هفته\",\"hour\":\"\",\"iso\":\"2027-02-14\"},\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"سه بار تا حالا رژیم گرفتم و هفته‌ی دوم ول کردم\",\"kind\":\"narration\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x4",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+    "kind": "find",
+    "nat": "life",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۶ هفته تا عروسی برادرم مونده",
+     "name": "هفته‌های مانده تا عروسی",
+     "value": "16",
+     "value_span": "۱۶",
+     "unit": "هفته",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۸ کیلو کم کنم",
+     "name": "کاهش وزنِ هدف",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "کیلو",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "۱۶ هفته تا عروسی برادرم مونده",
+    "what_span": "عروسی برادرم",
+    "when": {
+     "span": "۱۶ هفته",
+     "hour": "",
+     "iso": "2027-02-14"
+    },
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "سه بار تا حالا رژیم گرفتم و هفته‌ی دوم ول کردم",
+    "kind": "narration"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-10-25T13:53:09.715Z",
+   "src_msg": "u1",
+   "span": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+    "kind": "find",
+    "nat": "life",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-10-25T13:53:09.715Z",
+   "src_msg": "u1",
+   "span": "۱۶ هفته تا عروسی برادرم مونده",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "هفته‌های مانده تا عروسی",
+    "value": "16",
+    "unit": "هفته",
+    "value_span": "۱۶",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-25T13:53:09.715Z",
+   "src_msg": "u1",
+   "span": "۸ کیلو کم کنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "کاهش وزنِ هدف",
+    "value": "8",
+    "unit": "کیلو",
+    "value_span": "۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Deadline",
+   "at": "2026-10-25T13:53:09.715Z",
+   "src_msg": "u1",
+   "span": "۱۶ هفته تا عروسی برادرم مونده",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#dl1",
+    "what": "عروسی برادرم",
+    "when": {
+     "span": "۱۶ هفته",
+     "hour": "",
+     "iso": "2027-02-14",
+     "by": "coach"
+    },
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null
+}

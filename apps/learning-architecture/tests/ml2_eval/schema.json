@@ -39,8 +39,8 @@
   },
   "problem_ref": {
    "type": "string",
-   "description": "Which problem this belongs to: an id from context.problems, \"new:k\" (k-th item of new_problems), or \"none\" (not about any problem).",
-   "pattern": "^(none|new:[1-9][0-9]*|[A-Za-z][A-Za-z0-9_:.-]*)$"
+   "description": "Which problem this belongs to: an id from context.problems (as listed, e.g. t3#new:1 for a problem she introduced earlier), \"new:k\" (k-th item of new_problems), or \"none\" (not about any problem).",
+   "pattern": "^(none|new:[1-9][0-9]*|[A-Za-z][A-Za-z0-9_:.#-]*)$"
   },
   "id": {
    "type": "string",

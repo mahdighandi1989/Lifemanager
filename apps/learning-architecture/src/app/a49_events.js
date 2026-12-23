@@ -130,8 +130,10 @@
      — a result: a results[] item names, by results[].calc_id (contract ml2.x4, STATE ruling (2) of 2026-12-23), this calc or a calc computed
        from it in this message (reachability over this output's inputs). The page never compares numbers to decide it.
      FALLBACK, MARKED FOR REMOVAL (REMOVAL_CANDIDATES «EV49.feeds number fallback»): an item of the OLD shape (ml2.x3 and before: no calc_id
-     key at all) is still matched by value, as at S4, so an old recorded output keeps its verdict. A ml2.x4 item with calc_id "" feeds nothing. */
-  EV.FEEDS_NUMBER_FALLBACK = true;
+     key at all) is still matched by value, as at S4, so an old recorded output keeps its verdict. A ml2.x4 item with calc_id "" feeds nothing.
+     SWITCHED OFF by default since S5 (STATE ruling Q4 of «ml2-s6 DONE»): the recorded set is ml2.x4 (tests/fixtures/ml2rec, every output
+     validated); the code stays, true brings the S4 behaviour back for an old recording. */
+  EV.FEEDS_NUMBER_FALLBACK = false;
   EV.feeds = function (out, calcId) {
     out = out || {}; if ((out.fcast_verdict || []).length || (out.guess_res || []).length) return true;
     var C = out.calc || [], down = {}, grew = true; down[str(calcId)] = true;

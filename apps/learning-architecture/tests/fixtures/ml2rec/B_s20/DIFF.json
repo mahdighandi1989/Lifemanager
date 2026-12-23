@@ -1,0 +1,77 @@
+{
+ "v": "ml2.replaydiff.v1",
+ "run": "B_s20",
+ "note": "the classified shadow diff log of this recorded run (normalized ids and times); rewritten only with BLESS=1 after reading every difference",
+ "tally": {
+  "families": {
+   "ST": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STORY": {
+    "agree": 3,
+    "only_old": 0,
+    "only_ml2": 2,
+    "changed": 0,
+    "paired": 0
+   },
+   "TK": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "DATE": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "LOOP": {
+    "agree": 0,
+    "only_old": 1,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   },
+   "STAGE": {
+    "agree": 1,
+    "only_old": 1,
+    "only_ml2": 4,
+    "changed": 0,
+    "paired": 0
+   },
+   "FC": {
+    "agree": 0,
+    "only_old": 0,
+    "only_ml2": 0,
+    "changed": 0,
+    "paired": 0
+   }
+  },
+  "classes": {
+   "intended": 4,
+   "side-effect": 4,
+   "environment": 0,
+   "unexplained": 0,
+   "unclassified": 0
+  },
+  "harm": 0,
+  "harmBy": {}
+ },
+ "entries": [
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|chat\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-SPLIT\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"part|d\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-PART\",\"harm\":\"\"}",
+  "{\"turn\":1,\"msg\":\"u1\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"stuck\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
+  "{\"turn\":2,\"msg\":\"u2\",\"f\":\"LOOP\",\"k\":\"only_old\",\"key\":\"answer|coach\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACH-Q\",\"harm\":\"\"}",
+  "{\"turn\":3,\"msg\":\"u3\",\"f\":\"STORY\",\"k\":\"only_ml2\",\"key\":\"touch|chat\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"STORY-SPLIT\",\"harm\":\"\"}",
+  "{\"turn\":4,\"msg\":\"u4\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"check\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}",
+  "{\"turn\":4,\"msg\":\"u4\",\"f\":\"STAGE\",\"k\":\"only_old\",\"key\":\"result\",\"old\":{},\"ml2\":null,\"sup\":0,\"fu\":0,\"class\":\"side-effect\",\"rule\":\"COACHEV-STAGE\",\"harm\":\"\"}",
+  "{\"turn\":5,\"msg\":\"u5\",\"f\":\"STAGE\",\"k\":\"only_ml2\",\"key\":\"result\",\"old\":null,\"ml2\":{},\"sup\":0,\"fu\":0,\"class\":\"intended\",\"rule\":\"ML2-STAGE-REC\",\"harm\":\"\"}"
+ ]
+}
