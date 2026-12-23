@@ -67849,6 +67849,498 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     } catch (e) { return ""; }
   });
 })(APP);
+/* ===== ML2 event log and store (step S2 of docs/decisions/2026-12-23-ml2-design.md §3.3) — a49_events.js =====
+   What it is: pure functions (no DOM, no storage, no clock, no state of its own) attached as APP.EV49. Nothing calls them yet (shadow mode
+   is S3), so the page behaves exactly as before.
+     - event shape  every verified item of the extractor becomes ONE event {id, kind, at, src_msg, span, problem_id, by, run, payload,
+                    derive, supersedes}: provenance = the message and her exact span; derivation = derive {inputs, result, expr} on a Calc
+                    and on every record that cites one, and problem_id on every event (the story).
+     - fromExtract  verified extractor output -> events, using APP.V50 (spans, ids, numeral readings, units, calc, calendar); a failed check
+                    drops the item with its reason, and asks ONE closed question only when the item carried an irreversible effect.
+     - fold         the log -> the record views the page has today (data with corr rows, calcs, steps, plans, deadlines, forecasts, guesses,
+                    promises, past acts, problems, the coach's singletons, the story), plus a trail that keeps every correction and take-back.
+     - staleness    reachability over derive.inputs: a record is stale when an input changed after the record was derived, or an input is
+                    stale. No digit is ever compared to find what is stale.
+     - take-back    an Undo event; the fold replays the log WITHOUT the event it supersedes (an Undo of an Undo brings it back), so the
+                    restore is exact by construction.
+     - no no-op row a correction whose new value equals the old one (after an exact unit conversion), or whose new value is empty, is
+                    refused at fold time and produces no row; a first value (no old one) is booked without a row.
+     - units        commensurable units only through APP.V50.unitRatio (toman/rial, day/week, month/year, metre/centimetre …); an
+                    incommensurable pair (day/month, dollar/toman) is refused with one closed question, never converted by convention.
+   Display words (the outcome of a forecast, the «corrected ⇐» note) are not in this file: a caller passes them in opts.display, so the
+   module holds no Persian text at all (tests/test_ml2_store.js enforces it). */
+(function (A) {
+  "use strict";
+  var EV = {};
+
+  var KINDS = ["Datum", "Calc", "Plan", "PlanDone", "Deadline", "DeadlineDone", "Past", "Forecast", "ForecastUpdate", "Verdict", "Guess", "GuessRes",
+    "Correction", "Undo", "GoalUpdate", "Register", "Age", "Role", "Defer", "Taste", "BestQ", "Lesson", "Answer", "Prereq", "Cause", "Learned", "Sys",
+    "Rhythm", "Step", "Check", "Stuck", "Result", "NewProblem"];
+  var KSET = {}; KINDS.forEach(function (k) { KSET[k] = true; });
+  EV.KINDS = KINDS.slice();
+  /* irreversible effects (design §3.1): a dropped item of these fields asks one closed question */
+  EV.IRREVERSIBLE = ["retract", "plan_done", "deadline_done", "fcast_verdict", "goal_update", "answers"];
+
+  var ID_RE = /^[A-Za-z][\w:.#-]*$/;
+  var own = function (o, k) { return !!o && Object.prototype.hasOwnProperty.call(o, k); };
+  var str = function (x) { return x == null ? "" : String(x); };
+  var num = function (x) { return x === "" || x == null ? NaN : Number(x); };
+  var clean = function (v) { return isFinite(v) ? Number(Number(v).toPrecision(12)) : v; };
+  var fmt = function (v) { return typeof v === "number" && isFinite(v) ? String(clean(v)) : ""; };
+  var copy = function (x) { return x == null ? x : JSON.parse(JSON.stringify(x)); };
+  function V5() {
+    if (A && A.V50) return A.V50;
+    if (typeof require === "function") { try { return require("./a50_verify.js"); } catch (e) { /* not under node */ } }
+    throw new Error("a49: the store needs the verifier (APP.V50)");
+  }
+
+  /* ---------- the event ---------- */
+  EV.event = function (kind, o) {
+    if (!KSET[kind]) throw new Error("a49: unknown event kind " + kind);
+    o = o || {};
+    return { id: str(o.id), kind: kind, at: str(o.at), src_msg: str(o.src_msg), span: str(o.span), problem_id: str(o.problem_id), by: str(o.by), run: str(o.run),
+      payload: copy(o.payload || {}), derive: o.derive ? copy(o.derive) : null, supersedes: o.supersedes ? str(o.supersedes) : null };
+  };
+  EV.check = function (e) {
+    var errs = [];
+    if (!e || typeof e !== "object") return ["not an object"];
+    if (!KSET[e.kind]) errs.push("unknown kind " + e.kind);
+    if (!ID_RE.test(str(e.id))) errs.push("bad id " + e.id);
+    if (!e.at) errs.push("no at");
+    if (!e.payload || typeof e.payload !== "object" || Array.isArray(e.payload)) errs.push("payload must be an object");
+    var d = e.derive;
+    if (d != null) { if (typeof d !== "object" || !Array.isArray(d.inputs) || typeof d.expr !== "string" || typeof d.result !== "string") errs.push("derive must be {inputs[], result, expr}"); }
+    if (e.kind === "Calc" && d == null) errs.push("a Calc carries derive");
+    if (e.kind === "Undo" && !e.supersedes) errs.push("an Undo supersedes an event");
+    if (e.supersedes != null && e.kind !== "Undo" && e.kind !== "Correction") errs.push("only a Correction or an Undo supersedes");
+    return errs;
+  };
+
+  /* ---------- the context's open records -> baseline events (the page's records as they stand; used by the eval replay and S3) ---------- */
+  EV.fromOpen = function (open, meta) {
+    open = open || {}; meta = meta || {};
+    var out = [], n = 0, run = str(meta.run || "open");
+    function push(kind, o) { out.push(EV.event(kind, Object.assign({ id: "ev_" + run + "_" + (++n), at: meta.at, by: meta.by || "page", run: run }, o))); }
+    var L = function (k) { return Array.isArray(open[k]) ? open[k] : []; };
+    L("problems").forEach(function (p) { push("NewProblem", { payload: { rid: str(p.id), statement: str(p.title), kind: "", nat: "", own: "her" } }); });
+    var corrOf = {}; L("corrections").forEach(function (c) { if (c && c.datum) (corrOf[c.datum] = corrOf[c.datum] || []).push(c); });
+    L("data").forEach(function (d) {
+      var cs = corrOf[d.id] || [], base = cs.length ? str(cs[0].old) : str(d.value);
+      push("Datum", { problem_id: str(d.problem_id), payload: { rid: str(d.id), name: str(d.name), value: base, unit: str(d.unit), value_span: "", replaces: "" } });
+    });
+    L("corrections").forEach(function (c) {
+      push("Correction", { src_msg: str(c.msg_id), payload: { corr_id: str(c.id), mode: "fix", target: { kind: "datum", id: str(c.datum), msg_id: "", old_span: "" }, fix_span: "", fix_value: str(c.fix), rests: [] } });
+    });
+    L("calcs").forEach(function (c) {
+      var ins = (c.inputs || []).map(str);
+      push("Calc", { problem_id: str(c.problem_id), payload: { rid: str(c.id), expr: str(c.expr), inputs: ins, result: str(c.result), result_span: "", approx: !!c.approx }, derive: { inputs: ins, result: str(c.result), expr: str(c.expr) } });
+    });
+    var dv = function (x) { return Array.isArray(x.inputs) ? { inputs: x.inputs.map(str), result: "", expr: "" } : null; };
+    L("plans").forEach(function (p) { push("Plan", { problem_id: str(p.problem_id), payload: { rid: str(p.id), text: str(p.text), when: { span: "", hour: "", iso: str(p.when) }, repeat: { per: "", n: 0 }, same_as: "", on_guess: "", step_id: "" }, derive: dv(p) }); });
+    L("results").forEach(function (r) { push("Result", { problem_id: str(r.problem_id), payload: { rid: str(r.id), kind: "final", value: str(r.value), step: "", text: str(r.text) }, derive: dv(r) }); });
+    L("steps").forEach(function (s) { push("Step", { problem_id: str(s.problem_id), payload: { step_id: str(s.id), text: str(s.text), done: "" }, derive: dv(s) }); });
+    L("guesses").forEach(function (g) { push("Guess", { problem_id: str(g.problem_id), payload: { rid: str(g.id), text: str(g.text) } }); });
+    L("fcasts").forEach(function (f) { push("Forecast", { payload: { rid: str(f.id), q: str(f.text || f.q), p: f.p == null ? null : Number(f.p), due: { span: "", hour: "", iso: str(f.due) } } }); });
+    L("deadlines").forEach(function (d) { push("Deadline", { problem_id: str(d.problem_id), payload: { rid: str(d.id), what: str(d.what), when: { span: "", hour: str(d.time), iso: str(d.date) } } }); });
+    if (open.goal && (typeof open.goal === "string" || open.goal.text)) push("GoalUpdate", { payload: { text: str(open.goal.text || open.goal) } });
+    return out;
+  };
+
+  /* ---------- verified extractor output -> events ---------- */
+  /* where a V50 error points: "$.plans[0].span …", "data[1].replaces …", "$.register.span …" ⇒ field#index (index "" for an object field) */
+  function errKey(e) {
+    var s = str(e).replace(/^\$\.?/, ""), m = /^([a-z_]+)(\.data)?(?:\[([^\]]+)\])?/.exec(s);
+    if (!m) return "";
+    var f = m[2] || m[1] === "data" ? "parts.data" : m[1];
+    return f + "#" + (m[3] || "");
+  }
+  /* fromExtract(out, ctx, meta) ⇒ {events, dropped:[{field, i, reason}], asks:[…], skipped:[…]}.
+     meta = {at, by, run, G (a43's calendar; default APP.AGE), log (the current log: an undo is checked against its replay)} */
+  EV.fromExtract = function (out, ctx, meta) {
+    var V = V5(); out = out || {}; ctx = ctx || {}; meta = meta || {};
+    var run = str(meta.run || "x"), at = str(meta.at), by = str(meta.by || "extractor"), msg = (ctx.msg || {}), mid = str(msg.id || out.msg_id), text = str(msg.text);
+    var today = (ctx.today && ctx.today.iso) || "", G = meta.G || (A && A.AGE) || null;
+    var events = [], dropped = [], asks = [], skipped = [], n = 0, bad = {};
+    V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e); if (k && !own(bad, k)) bad[k] = e; });
+    var unc = {}; (out.uncertain || []).forEach(function (u) {
+      var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true;
+      asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
+    });
+    var defPid = unc.problem_ref ? "" : pref(out.problem_ref);
+    function pref(x) { x = str(x); return !x || x === "none" ? "" : x.indexOf("new:") === 0 ? run + "#" + x : x; }
+    function lid(x) { x = str(x); return own(localIds, x) ? run + "#" + x : x; }
+    var localIds = {}; ((out.parts || {}).data || []).forEach(function (d) { localIds[d.id] = true; }); (out.calc || []).forEach(function (c) { localIds[c.id] = true; });
+    function push(kind, o, pr) {
+      events.push(EV.event(kind, Object.assign({ id: "ev_" + run + "_" + (++n), at: at, src_msg: mid, by: by, run: run, problem_id: pr === undefined ? defPid : pref(pr) || defPid }, o)));
+    }
+    function drop(field, i, reason) {
+      dropped.push({ field: field, i: i, reason: reason });
+      if (EV.IRREVERSIBLE.indexOf(field) >= 0) asks.push({ kind: "recheck", field: field, i: i, span: "", src_msg: mid, why: reason });
+    }
+    /* each(field, list, fn): skip a field the extractor marked uncertain; drop an item a V50 check failed; fn returns a reason to drop, or "" */
+    function each(field, list, fn) {
+      if (unc[field]) { if ((list || []).length) skipped.push({ field: field, reason: "uncertain: one closed question, nothing booked" }); return; }
+      (list || []).forEach(function (x, i) { var b = bad[field + "#" + i] || bad[field + "#"]; if (b) { drop(field, i, b); return; } var r = fn(x, i); if (r) drop(field, i, r); });
+    }
+    function one(field, x, nonEmpty, fn) { if (!nonEmpty) return; if (unc[field]) { skipped.push({ field: field, reason: "uncertain" }); return; } var b = bad[field + "#"]; if (b) { drop(field, "", b); return; } var r = fn(x); if (r) drop(field, "", r); }
+    function whenOk(w) {
+      if (!w || !w.span) return "";
+      if (!G) return "no calendar (a43) to check «when»";
+      var r = V.whenCheck(w, today, G); if (!r.ok) return "when «" + w.span + "» is " + (r.isos || []).join("|") + " by the page's calendar, not " + w.iso;
+      if (w.hour && !V.hourIn(w.hour, text)) return "hour " + w.hour + " is not in her message";
+      return "";
+    }
+    function whenOf(w) { w = w || {}; var r = w.span && G ? V.whenCheck(w, today, G) : { by: "none" }; return { span: str(w.span), hour: str(w.hour), iso: str(w.iso), by: r.by || "none" }; }
+
+    one("register", out.register, out.register && out.register.value !== "none", function (x) { push("Register", { span: x.span, payload: { value: x.value } }); return ""; });
+    one("age", out.age, out.age && out.age.years !== null && out.age.years !== undefined, function (x) { if (!V.hasReading(x.span, x.years)) return "age " + x.years + " is not a reading of its span"; push("Age", { span: x.span, payload: { years: x.years } }); return ""; });
+    one("role", out.role, out.role && out.role.value, function (x) { push("Role", { span: x.span, payload: { value: x.value } }); return ""; });
+    each("new_problems", out.new_problems, function (p) { push("NewProblem", { span: p.statement_span, payload: { rid: run + "#" + p.key, statement: p.statement_span, kind: p.kind, nat: p.nat, own: p.own } }, p.key); return ""; });
+    var dims = {}; ((ctx.open || {}).data || []).forEach(function (d) { dims[d.id] = V.unitDim(d.unit || ""); });
+    var vals = {}; ((ctx.open || {}).data || []).forEach(function (d) { vals[d.id] = num(d.value); }); ((ctx.open || {}).calcs || []).forEach(function (c) { vals[c.id] = num(c.result); });
+    each("parts.data", (out.parts || {}).data, function (d) {
+      if (d.value !== "" && !V.hasReading(d.value_span, d.value)) return "value " + d.value + " is not a reading of «" + d.value_span + "»";
+      if (d.value_span && !V.spanIn(d.value_span, d.span)) return "value_span is not inside span";
+      if (!V.unitIn(d.unit, d.span)) return "unit «" + d.unit + "» is not in her span";
+      dims[d.id] = V.unitDim(d.unit || ""); vals[d.id] = num(d.value);
+      push("Datum", { span: d.span, payload: { rid: run + "#" + d.id, name: str(d.name), value: str(d.value), unit: str(d.unit), value_span: str(d.value_span), replaces: str(d.replaces) } }, d.problem_ref);
+      return "";
+    });
+    each("calc", out.calc, function (c) {
+      var ins = (c.inputs || []).map(lid), v = (c.inputs || []).map(function (id) { return id.indexOf("lit:") === 0 ? Number(id.slice(4)) : vals[id]; });
+      try { V.evalExpr(c.expr, v.map(function (x) { return isFinite(x) ? x : 0; })); } catch (e) { return "expr: " + e.message; }
+      var dc = V.dimCheck(c.expr, (c.inputs || []).map(function (id) { return dims[id] || ""; })); if (!dc.ok) return "units mixed in a sum: " + dc.conflicts.join(", ");
+      if (c.result !== "" && c.result_span && !V.hasReading(c.result_span, c.result)) return "result " + c.result + " is not a reading of «" + c.result_span + "»";
+      var cc = V.calcCheck(c, v); vals[c.id] = c.result !== "" ? num(c.result) : cc.value;
+      push("Calc", { span: c.span, payload: { rid: run + "#" + c.id, expr: c.expr, inputs: ins, result: str(c.result), result_span: str(c.result_span), approx: !!c.approx }, derive: { inputs: ins, result: str(c.result), expr: c.expr } }, c.problem_ref);
+      return "";
+    });
+    each("results", out.results, function (r, i) {
+      if (r.value !== "" && !V.hasReading(r.span, r.value)) return "result value is not a reading of its span";
+      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span) } }, r.problem_ref); return "";
+    });
+    each("steps", out.steps, function (s) { push("Step", { span: s.span, payload: { step_id: s.step_id, done: s.done, text: "" } }); return ""; });
+    each("check", out.check, function (c) { push("Check", { span: c.span, payload: {} }, c.problem_ref); return ""; });
+    one("stuck", out.stuck, out.stuck && out.stuck.value === true, function (x) { push("Stuck", { span: x.span, payload: { value: true } }); return ""; });
+    each("plans", out.plans, function (p, i) {
+      var w = whenOk(p.when); if (w) return w;
+      push("Plan", { span: p.span, payload: { rid: run + "#pl" + (i + 1), text: str(p.what_span || p.span), when: whenOf(p.when), repeat: copy(p.repeat || { per: "", n: 0 }), same_as: str(p.same_as), on_guess: str(p.on_guess), step_id: str(p.step_id) } }, p.problem_ref);
+      return "";
+    });
+    each("plan_done", out.plan_done, function (p) { push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false } }); return ""; });
+    each("deadlines", out.deadlines, function (d, i) {
+      var w = whenOk(d.when); if (w) return w;
+      push("Deadline", { span: d.span, payload: { rid: run + "#dl" + (i + 1), what: str(d.what_span || d.span), when: whenOf(d.when) } }, d.problem_ref); return "";
+    });
+    each("deadline_done", out.deadline_done, function (d) { push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id } }); return ""; });
+    each("past", out.past, function (p) {
+      var w = whenOk(p.when); if (w) return w;
+      var piso = str(p.when && p.when.iso); if (piso && !/^[a-z]/.test(piso) && today && piso > today) return "a past act after today";
+      push("Past", { span: p.span, payload: { when: whenOf(p.when) } }); return "";
+    });
+    each("fcast", out.fcast, function (f, i) {
+      if (!V.pOk(f.p, f.p_span, f.span)) return "p " + f.p + " is not a confidence reading outside the outcome";
+      var w = whenOk(f.due); if (w) return w;
+      push("Forecast", { span: f.span, payload: { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) } }); return "";
+    });
+    each("fcast_update", out.fcast_update, function (f) { if (!V.hasReading(f.p_span, f.p)) return "p is not a reading of p_span"; push("ForecastUpdate", { span: f.p_span, payload: { fc_id: f.fc_id, p: f.p, p_span: str(f.p_span) } }); return ""; });
+    each("fcast_verdict", out.fcast_verdict, function (f) { if (!f.span) return "a settle needs her words"; push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome } }); return ""; });
+    each("guess", out.guess, function (g, i) { push("Guess", { span: g.span, payload: { rid: run + "#g" + (i + 1), text: str(g.span) } }, g.problem_ref); return ""; });
+    each("guess_res", out.guess_res, function (g) { push("GuessRes", { span: g.span, payload: { guess_id: g.guess_id, res: g.res } }); return ""; });
+    var st0 = null; function stateNow() { if (!st0) st0 = meta.log ? EV.fold(meta.log, {}) : null; return st0; }
+    each("retract", out.retract, function (r, i) {
+      if (r.fix_value !== "" && !V.hasReading(r.fix_span, r.fix_value)) return "fix_value " + r.fix_value + " is not a reading of «" + r.fix_span + "»";
+      if (r.mode === "undo") {
+        var f = stateNow(); if (!f) return "an undo needs the current log";
+        var hit = null; (meta.log || []).forEach(function (e) { if (e.kind === "Correction" && e.payload && e.payload.corr_id === r.target.id) hit = e; });
+        if (!hit || !f.trail.some(function (t) { return t.ev === hit.id && t.status === "applied"; })) return "no applied correction " + r.target.id + " to take back";
+        if (r.fix_value !== "") {
+          var tgt = hit.payload.target || {}, back = EV.fold(meta.log.filter(function (e) { return e.id !== hit.id; }), {}).state, rec = null;
+          (back.data || []).concat(back.calcs || []).forEach(function (x) { if (x.id === tgt.id) rec = x; });
+          var got = rec ? num(rec.value !== undefined && tgt.kind === "datum" ? rec.value : rec.result) : NaN;
+          if (!isFinite(got) || !V.numEq(got, num(r.fix_value))) return "the take-back gives " + (rec ? (tgt.kind === "datum" ? rec.value : rec.result) : "nothing") + ", she says " + r.fix_value;
+        }
+        push("Undo", { span: r.span, supersedes: hit.id, payload: { corr_id: str(r.target.id), fix_span: str(r.fix_span), fix_value: str(r.fix_value) } });
+        return "";
+      }
+      push("Correction", { span: r.span, payload: { corr_id: run + "#k" + (i + 1), mode: "fix", target: copy(r.target), fix_span: str(r.fix_span), fix_value: str(r.fix_value), rests: (r.rests || []).slice() } });
+      return "";
+    });
+    one("goal_update", out.goal_update, out.goal_update && out.goal_update.text, function (g) {
+      var bad2 = V.readings(g.text).filter(function (x) { return !V.hasReading(g.span, x); }); if (bad2.length) return "a number of the goal is not in her span: " + bad2.join(",");
+      push("GoalUpdate", { span: g.span, payload: { text: g.text } }); return "";
+    });
+    each("defer", out.defer, function (d) { push("Defer", { span: d.ask_span, src_msg: d.msg_id, payload: { msg_id: d.msg_id, ask: str(d.ask_span) } }); return ""; });
+    one("taste", out.taste, out.taste && out.taste.value, function (x) { push("Taste", { span: x.span, payload: { value: x.value } }); return ""; });
+    one("best_q", out.best_q, out.best_q && out.best_q.span, function (x) { push("BestQ", { span: x.span, payload: {} }); return ""; });
+    one("lesson", out.lesson, out.lesson && out.lesson.span, function (x) { push("Lesson", { span: x.span, payload: {} }); return ""; });
+    each("answers", out.answers, function (a) { if (a.value === "value" && a.value_span && !V.spanIn(a.value_span, a.span)) return "value_span is not inside span"; push("Answer", { span: a.span, payload: { question_id: a.question_id, value: a.value, value_span: str(a.value_span) } }); return ""; });
+    each("prereq", out.prereq, function (p) { push("Prereq", { span: p.span, payload: { concept: p.concept, step_id: str(p.step_id), parent: str(p.parent) } }); return ""; });
+    one("cause", out.cause, out.cause && out.cause.kind, function (x) { push("Cause", { span: x.span, payload: { kind: x.kind } }); return ""; });
+    each("learned", out.learned, function (l) { push("Learned", { span: l.span, payload: { concept: l.concept } }); return ""; });
+    each("sys", out.sys, function (s) { push("Sys", { span: s.span, payload: { sheet: s.sheet, kind: s.kind } }); return ""; });
+    one("rhythm", out.rhythm, out.rhythm && out.rhythm.per, function (x) { if (x.n && !V.hasReading(x.span, x.n)) return "n is not a reading of the span"; push("Rhythm", { span: x.span, payload: { per: x.per, n: x.n } }); return ""; });
+    // fields with no event kind in the design list: kept visible, never silently lost
+    var P0 = out.parts || {};
+    if ((P0.unknown || []).length || (P0.conditions || []).length || P0.whole) skipped.push({ field: "parts.unknown/conditions/whole", reason: "no event kind for stated parts in the design list (open question)" });
+    return { events: events, dropped: dropped, asks: asks, skipped: skipped };
+  };
+
+  /* ---------- take-back ---------- */
+  function takeable(e) { return !!e && (e.kind === "Correction" || e.kind === "Undo" || (e.kind === "Datum" && e.payload && e.payload.replaces)); }
+  EV.takeBack = function (log, evId, meta) {
+    meta = meta || {}; var t = null; (log || []).forEach(function (e) { if (e.id === evId) t = e; });
+    if (!takeable(t)) throw new Error("a49: nothing to take back: " + evId);
+    var run = str(meta.run || "tb");
+    return log.concat([EV.event("Undo", { id: "ev_" + run + "_u" + log.length, at: meta.at, src_msg: meta.src_msg, span: meta.span, by: meta.by || "her", run: run, problem_id: t.problem_id,
+      supersedes: evId, payload: { corr_id: str(t.payload && t.payload.corr_id), fix_span: "", fix_value: "" } })]);
+  };
+  EV.without = function (log, ids) { var o = {}; (ids || []).forEach(function (x) { o[x] = true; }); return (log || []).filter(function (e) { return !o[e.id]; }); };
+  /* which events count: an Undo is active unless an active later Undo supersedes it; what an active Undo supersedes is not replayed */
+  function undoneSet(log, idx, trail) {
+    var undone = {};
+    for (var i = log.length - 1; i >= 0; i--) {
+      var e = log[i]; if (!e || e.kind !== "Undo" || undone[e.id]) continue;
+      var t = e.supersedes, j = own(idx, t) ? idx[t] : -1;
+      if (j >= 0 && j < i && takeable(log[j])) undone[t] = true;
+    }
+    return undone;
+  }
+  EV.active = function (log) {
+    var idx = {}; (log || []).forEach(function (e, i) { if (!own(idx, e.id)) idx[e.id] = i; });
+    var u = undoneSet(log || [], idx), o = {}; (log || []).forEach(function (e) { if (e.kind !== "Undo" && !u[e.id]) o[e.id] = true; }); return o;
+  };
+
+  /* ---------- the fold ---------- */
+  var VIEW_KEYS = ["problems", "data", "calcs", "results", "steps", "plans", "deadlines", "fcasts", "guesses"];
+  EV.fold = function (log, opts) {
+    var V = V5(); log = log || []; opts = opts || {};
+    var disp = opts.display || {}, outWord = function (o) { return disp.outcome && own(disp.outcome, o) ? disp.outcome[o] : o; };
+    var noteOf = typeof disp.corrNote === "function" ? disp.corrNote : null;
+    var trail = [], idx = {};
+    log.forEach(function (e, i) { if (own(idx, e.id)) trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "duplicate id" }); else idx[e.id] = i; });
+    var undone = undoneSet(log, idx);
+    var M = {}, ORDER = {}; VIEW_KEYS.forEach(function (k) { M[k] = {}; ORDER[k] = []; });
+    var st = { promises: [], past: [], said: [], rejected: [], corrections: [], asks: [], story: {},
+      coach: { register: "", age: null, role: "", goal: "", taste: "", best_q: "", lesson: "", stuck: false, cause: "", rhythm: null, prereqs: [], learned: [], sys: [], answers: [], checks: [] } };
+    var ver = {}, cause = {}, inputsOf = {};
+    function rec(view, id) { return own(M[view], id) ? M[view][id] : null; }
+    function put(view, id, r) { if (!own(M[view], id)) ORDER[view].push(id); M[view][id] = r; }
+    function node(id, inputs, i) { inputsOf[id] = (inputs || []).slice(); ver[id] = i; }
+    function bump(id, i, e, old, nw) { if (own(ver, id) && i > ver[id]) { ver[id] = i; cause[id] = { seq: i, at: e.at, frag: str(old), fix: str(nw), by: e.id }; } }
+    function story(e) { if (e.problem_id) (st.story[e.problem_id] = st.story[e.problem_id] || []).push(e.id); }
+    function valOf(id) {
+      if (id.indexOf("lit:") === 0) return Number(id.slice(4));
+      var d = rec("data", id); if (d) return num(d.value);
+      var c = rec("calcs", id); if (c) return c.result !== "" ? num(c.result) : num(c.value);
+      return NaN;
+    }
+    function row(e, old, nw, extra) { var r = Object.assign({ at: e.at, old: str(old), "new": str(nw), by: e.id, src_msg: e.src_msg }, extra || {}); if (noteOf) r.note = noteOf(str(old)); return r; }
+    function refuse(e, why, ask, target) {
+      trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: why, target: str(target) });
+      if (ask) st.asks.push({ kind: "corr", ev: e.id, target: str(target), span: e.span, src_msg: e.src_msg, why: why });
+    }
+    function applied(e, target, note) { trail.push({ ev: e.id, kind: e.kind, status: "applied", target: str(target), reason: note || "" }); story(e); }
+    function corrList(e, p, t, old, nw) { st.corrections.push({ id: str(p.corr_id), target: { kind: str(t.kind), id: str(t.id), msg_id: str(t.msg_id) }, old: str(old), "new": str(nw), at: e.at, by: e.id, src_msg: e.src_msg }); }
+
+    /* a value fix of a datum (also a datum that `replaces` another): units through V50, no-op refused, a first value booked without a row */
+    function fixDatum(e, i, p, t, d) {
+      if (p.fix_value === "" || p.fix_value == null) return refuse(e, "no-op: the fix has no value", false, t.id);
+      var us = [], seen = {}; V.unitsIn(p.fix_span || "").forEach(function (u) { if (!seen[u.key]) { seen[u.key] = true; us.push(u); } });
+      if (us.length > 1) return refuse(e, "several units in the fix: " + us.map(function (u) { return u.key; }).join(", "), true, t.id);
+      var nv = num(p.fix_value), unit = d.unit;
+      if (us.length && d.unit) { var r = V.unitRatio(us[0].key, d.unit); if (r == null) return refuse(e, "incommensurable units: " + us[0].key + " / " + d.unit, true, t.id); nv = clean(nv * r); }
+      else if (us.length) unit = us[0].key;
+      if (!isFinite(nv)) return refuse(e, "the fix is not a number", true, t.id);
+      var cur = num(d.value);
+      if (isFinite(cur) && V.numEq(cur, nv)) return refuse(e, "no-op: the fix equals the current value", false, t.id);
+      var old = d.value; d.value = fmt(nv); d.unit = unit;
+      if (old === "") { bump(t.id, i, e, old, d.value); return applied(e, t.id, "first value (no row)"); }
+      d.corr.push(row(e, old, d.value, { span: str(p.fix_span) })); corrList(e, p, t, old, d.value); bump(t.id, i, e, old, d.value); applied(e, t.id);
+    }
+    /* a text fix of a record: her old span ⇒ her new span (whole spans; the record's text is rewritten only where the old span stands in it) */
+    function fixText(e, i, p, t, r, key) {
+      var nw = str(p.fix_span);
+      if (!nw) {
+        if ((p.rests || []).length) { r.rejected = { at: e.at, by: e.id, span: e.span, rests: p.rests.slice() }; st.rejected.push({ kind: str(t.kind), id: str(t.id), msg_id: str(t.msg_id), old: str(t.old_span), at: e.at, by: e.id, rests: p.rests.slice() }); bump(t.id, i, e, t.old_span, ""); return applied(e, t.id, "rejected by her words"); }
+        return refuse(e, "no-op: the fix is empty", false, t.id);
+      }
+      var old = str(t.old_span) || str(r[key]);
+      if (!old) return refuse(e, "no old text to correct", true, t.id);
+      if (V.norm(old) === V.norm(nw)) return refuse(e, "no-op: the fix equals the old text", false, t.id);
+      var txt = str(r[key]);
+      if (t.old_span && txt.indexOf(t.old_span) >= 0) r[key] = txt.replace(t.old_span, nw);
+      else if (t.old_span && V.norm(txt).indexOf(V.norm(t.old_span)) >= 0) r[key] = V.norm(txt).replace(V.norm(t.old_span), nw);
+      if (key === "text" && r.kind_ === "step") r.fixed = { t: nw, was: old, at: e.at, by: "her", kind: "corr" };
+      r.corr.push(row(e, old, nw, { span: str(p.fix_span) })); corrList(e, p, t, old, nw); bump(t.id, i, e, old, nw); applied(e, t.id);
+    }
+    function correction(e, i) {
+      var p = e.payload || {}, t = p.target || {};
+      if (p.mode !== "fix") return refuse(e, "mode " + p.mode + " is not a fix", true, t.id);
+      var k = t.kind, r;
+      if (k === "datum") { r = rec("data", t.id); if (!r) return refuse(e, "unknown datum " + t.id, true, t.id); return fixDatum(e, i, p, t, r); }
+      if (k === "calc") {
+        r = rec("calcs", t.id); if (!r) return refuse(e, "unknown calc " + t.id, true, t.id);
+        if (p.fix_value === "" || p.fix_value == null) return refuse(e, "no-op: the fix has no value", false, t.id);
+        var nv = num(p.fix_value); if (r.result !== "" && V.numEq(num(r.result), nv)) return refuse(e, "no-op: the fix equals the current result", false, t.id);
+        var cc = V.calcCheck({ expr: r.expr, result: fmt(nv), result_span: str(p.fix_span), approx: r.approx }, r.inputs.map(valOf));
+        if (!cc.ok) return refuse(e, "the fix does not follow from its inputs: " + cc.reason, true, t.id);
+        var old = r.result; r.result = fmt(nv); r.value = fmt(cc.value); r.ok = true; r.exact = V.numEq(cc.value, nv);
+        if (old === "") { bump(t.id, i, e, old, r.result); return applied(e, t.id, "first value (no row)"); }
+        r.corr.push(row(e, old, r.result, { span: str(p.fix_span) })); corrList(e, p, t, old, r.result); bump(t.id, i, e, old, r.result); return applied(e, t.id);
+      }
+      var TV = { plan: ["plans", "text"], guess: ["guesses", "text"], step: ["steps", "text"], deadline: ["deadlines", "what"], fcast: ["fcasts", "q"] };
+      if (own(TV, k)) { r = rec(TV[k][0], t.id); if (!r) return refuse(e, "unknown " + k + " " + t.id, true, t.id); return fixText(e, i, p, t, r, TV[k][1]); }
+      if ((k === "goal" || k === "lesson") && st.coach[k]) {
+        var box = { text: st.coach[k], corr: [] }, n0 = trail.length; fixText(e, i, p, t, box, "text");
+        if (trail.length > n0 && trail[trail.length - 1].status === "applied") st.coach[k] = box.text; return;
+      }
+      if (k === "said" || k === "ans" || k === "field" || ((k === "goal" || k === "lesson") && t.msg_id)) {   // a fix of her words in a message (a goal or lesson not yet booked lives there)
+        var nw = str(p.fix_span), old2 = str(t.old_span);
+        if (!nw) { if ((p.rests || []).length) { st.rejected.push({ kind: k, id: str(t.id), msg_id: str(t.msg_id), old: old2, at: e.at, by: e.id, rests: p.rests.slice() }); return applied(e, t.msg_id, "rejected by her words"); } return refuse(e, "no-op: the fix is empty", false, t.msg_id); }
+        if (!old2) return refuse(e, "no old span to correct", true, t.msg_id);
+        if (V.norm(old2) === V.norm(nw)) return refuse(e, "no-op: the fix equals the old span", false, t.msg_id);
+        st.said.push({ kind: k, id: str(t.id), msg_id: str(t.msg_id), old: old2, "new": nw, at: e.at, by: e.id, rests: (p.rests || []).slice() });
+        corrList(e, p, t, old2, nw); return applied(e, t.msg_id);
+      }
+      return refuse(e, "unsupported target kind " + k, true, t.id);
+    }
+
+    log.forEach(function (e, i) {
+      if (idx[e.id] !== i) return;
+      if (e.kind === "Undo") { var j = own(idx, e.supersedes) ? idx[e.supersedes] : -1, okU = j >= 0 && j < i && takeable(log[j]);
+        trail.push({ ev: e.id, kind: "Undo", status: !okU ? "refused" : undone[e.id] ? "undone" : "applied", target: str(e.supersedes), reason: okU ? "" : "nothing to take back" }); return; }
+      if (undone[e.id]) { trail.push({ ev: e.id, kind: e.kind, status: "undone", target: str((e.payload && (e.payload.target || {}).id) || (e.payload && e.payload.rid) || "") }); return; }
+      var errs = EV.check(e); if (errs.length) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "malformed: " + errs.join("; ") }); return; }
+      var p = e.payload, x;
+      switch (e.kind) {
+        case "NewProblem": put("problems", p.rid, { id: p.rid, statement: str(p.statement), kind: str(p.kind), nat: str(p.nat), own: str(p.own || "her"), at: e.at, src_msg: e.src_msg }); break;
+        case "Datum":
+          if (p.replaces && rec("data", p.replaces)) { fixDatum(e, i, { fix_value: p.value, fix_span: p.value_span || e.span, corr_id: p.rid, rests: [] }, { kind: "datum", id: p.replaces, msg_id: "", old_span: "" }, rec("data", p.replaces)); }
+          x = rec("data", p.rid);
+          if (x) { var o0 = x.value; x.value = str(p.value); x.unit = str(p.unit); bump(p.rid, i, e, o0, x.value); }
+          else { put("data", p.rid, { id: p.rid, name: str(p.name), value: str(p.value), unit: str(p.unit), problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] }); node(p.rid, [], i); }
+          if (p.replaces) M.data[p.rid].replaces = str(p.replaces);
+          break;
+        case "Calc":
+          var ins = (e.derive.inputs || []).map(str), cc = V.calcCheck({ expr: e.derive.expr, result: str(p.result), result_span: str(p.result_span), approx: !!p.approx }, ins.map(valOf));
+          put("calcs", p.rid, { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] });
+          node(p.rid, ins, i); break;
+        case "Plan":
+          if (p.same_as && rec("plans", p.same_as)) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "the same plan said again (" + p.same_as + ")", target: p.same_as }); return; }
+          var w = p.when || {}; x = { id: p.rid, text: str(p.text), when: str(w.iso), at: e.at, d: str(e.at).slice(0, 10), done: false, state: "open", problem_id: e.problem_id, src_msg: e.src_msg, corr: [] };
+          if (w.hour) x.hour = str(w.hour); if (w.by && w.by !== "none") x.whenBy = w.by;
+          if (p.on_guess) x.onGuess = str(p.on_guess); if (p.step_id) x.step = { id: str(p.step_id) }; if (p.repeat && p.repeat.per) x.repeat = copy(p.repeat);
+          if (e.derive) x.inputs = e.derive.inputs.slice();
+          put("plans", p.rid, x); if (e.derive) node(p.rid, e.derive.inputs, i); break;
+        case "PlanDone":
+          x = rec("plans", p.plan_id); if (!x || x.state !== "open") { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open plan " + p.plan_id, target: p.plan_id }); return; }
+          x.done = true; x.state = p.done === false ? "notdone" : "done"; x.doneAt = e.at; break;
+        case "Deadline":
+          var wd = p.when || {}; x = { id: p.rid, type: "deadline", what: str(p.what), date: str(wd.iso), done: false, problem_id: e.problem_id, src_msg: e.src_msg, corr: [] }; if (wd.hour) x.time = str(wd.hour);
+          put("deadlines", p.rid, x); break;
+        case "DeadlineDone":
+          x = rec("deadlines", p.deadline_id); if (!x || x.done) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open deadline " + p.deadline_id, target: p.deadline_id }); return; }
+          x.done = true; x.doneAt = e.at; break;
+        case "Past": st.past.push({ id: e.id, k: "pastact", at: e.at, day: str((p.when || {}).iso), quote: e.span, src: { mid: e.src_msg }, by: "her" }); break;
+        case "Forecast":
+          put("fcasts", p.rid, { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] }); break;
+        case "ForecastUpdate":
+          x = rec("fcasts", p.fc_id); if (!x || x.outcome) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open forecast " + p.fc_id, target: p.fc_id }); return; }
+          if (x.p === Number(p.p)) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no-op: the same confidence", target: p.fc_id }); return; }
+          x.pHist.push({ p: x.p, at: e.at, by: e.id }); x.p = Number(p.p); break;
+        case "Verdict":
+          x = rec("fcasts", p.fc_id); if (!x || x.outcome) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open forecast " + p.fc_id, target: p.fc_id }); return; }
+          x.outcome = outWord(p.outcome); x.outcomeAt = e.at; x.judgedBy = { kind: "chat", mid: e.src_msg, quote: e.span }; break;
+        case "Guess": put("guesses", p.rid, { id: p.rid, text: str(p.text), at: e.at, problem_id: e.problem_id, src_msg: e.src_msg, corr: [] }); break;
+        case "GuessRes":
+          x = rec("guesses", p.guess_id); if (!x) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no guess " + p.guess_id, target: p.guess_id }); return; }
+          x.res = str(p.res); x.resAt = e.at; break;
+        case "Step":
+          x = rec("steps", p.step_id);
+          if (!x) { x = { id: str(p.step_id), problem_id: e.problem_id, text: str(p.text), done: str(p.done), quote: p.text ? "" : e.span, at: e.at, src_msg: e.src_msg, corr: [], kind_: "step" }; if (e.derive) x.dep = e.derive.inputs.slice(); put("steps", x.id, x); if (e.derive) node(x.id, e.derive.inputs, i); }
+          else { x.done = str(p.done); x.quote = e.span; x.reportAt = e.at; }
+          break;
+        case "Result":
+          x = { id: p.rid, kind: str(p.kind), value: str(p.value), text: str(p.text), step: str(p.step), problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] };
+          if (e.derive) x.inputs = e.derive.inputs.slice(); put("results", p.rid, x); if (e.derive) node(p.rid, e.derive.inputs, i); break;
+        case "Correction": correction(e, i); return;
+        case "GoalUpdate": st.coach.goal = str(p.text); break;
+        case "Register": st.coach.register = str(p.value); break;
+        case "Age": st.coach.age = p.years == null ? null : Number(p.years); break;
+        case "Role": st.coach.role = str(p.value); break;
+        case "Taste": st.coach.taste = p.value === "text" ? e.span : str(p.value); break;
+        case "BestQ": st.coach.best_q = e.span; break;
+        case "Lesson": st.coach.lesson = e.span; break;
+        case "Stuck": st.coach.stuck = !!p.value; break;
+        case "Cause": st.coach.cause = str(p.kind); break;
+        case "Rhythm": st.coach.rhythm = { per: str(p.per), n: Number(p.n || 0), span: e.span }; break;
+        case "Defer": st.promises.push({ id: e.id, ask: str(p.ask), at: e.at, done: false, by: "model", mid: str(p.msg_id) }); break;
+        case "Answer": st.coach.answers.push({ question_id: str(p.question_id), value: str(p.value), value_span: str(p.value_span), at: e.at, mid: e.src_msg }); break;
+        case "Prereq": st.coach.prereqs.push({ concept: str(p.concept), step_id: str(p.step_id), parent: str(p.parent), span: e.span, at: e.at }); break;
+        case "Learned": st.coach.learned.push({ concept: str(p.concept), span: e.span, at: e.at }); break;
+        case "Sys": st.coach.sys.push({ sheet: p.sheet, kind: str(p.kind), span: e.span, at: e.at }); break;
+        case "Check": st.coach.checks.push({ span: e.span, problem_id: e.problem_id, at: e.at }); break;
+      }
+      applied(e, p.rid || p.plan_id || p.deadline_id || p.fc_id || p.guess_id || p.step_id || "");
+    });
+
+    /* staleness: an input changed after the record was (re)derived, or an input is stale — reachability over derive.inputs */
+    var memo = {}, busy = {};
+    function staleOf(id) {
+      if (own(memo, id)) return memo[id];
+      if (!own(inputsOf, id) || busy[id]) return null;
+      busy[id] = true; var best = null;
+      inputsOf[id].forEach(function (I) {
+        if (I.indexOf("lit:") === 0 || !own(ver, I)) return;
+        var c = ver[I] > ver[id] ? (cause[I] || { seq: ver[I], at: "", frag: "", fix: "", by: "" }) : null, s = staleOf(I);
+        [c, s].forEach(function (z) { if (z && (!best || z.seq > best.seq)) best = z; });
+      });
+      busy[id] = false; memo[id] = best; return best;
+    }
+    var reMemo = {};
+    function cur(I) { if (I.indexOf("lit:") === 0) return Number(I.slice(4)); var c = rec("calcs", I); if (c && staleOf(I)) return reOf(I); return valOf(I); }
+    function reOf(id) {
+      if (own(reMemo, id)) return reMemo[id]; reMemo[id] = null;
+      var c = rec("calcs", id); if (!c) return null;
+      try { reMemo[id] = clean(V.evalExpr(c.expr, c.inputs.map(cur))); } catch (er) { reMemo[id] = null; }
+      return reMemo[id];
+    }
+    ["calcs", "plans", "results", "steps"].forEach(function (view) {
+      ORDER[view].forEach(function (id) {
+        var s = staleOf(id); if (!s) return; var r = M[view][id];
+        var nums = []; if (view === "calcs") { var v0 = r.result !== "" ? num(r.result) : num(r.value); nums.push({ v: isFinite(v0) ? v0 : null, re: reOf(id) }); }
+        r.stale = { frag: s.frag, fix: s.fix, at: s.at, nums: nums, by: s.by };
+      });
+    });
+
+    var state = {};
+    VIEW_KEYS.forEach(function (k) { state[k] = ORDER[k].map(function (id) { var r = copy(M[k][id]); delete r.kind_; return r; }); });
+    ["promises", "past", "said", "rejected", "corrections", "asks", "story", "coach"].forEach(function (k) { state[k] = copy(st[k]); });
+    return { state: state, trail: trail };
+  };
+  EV.state = function (log, opts) { return EV.fold(log, opts).state; };
+
+  /* ---------- the derivation graph and reachability ---------- */
+  EV.graph = function (state) {
+    var out = [];
+    ["calcs", "plans", "results", "steps"].forEach(function (k) { ((state && state[k]) || []).forEach(function (r) { var ins = r.inputs || r.dep; if (Array.isArray(ins)) out.push({ id: r.id, inputs: ins.filter(function (x) { return str(x).indexOf("lit:") !== 0; }) }); }); });
+    return out;
+  };
+  /* the ids reachable from the seeds over the edges input -> record (the seeds themselves excluded), sorted */
+  EV.reach = function (nodes, seeds) {
+    var seen = {}, S0 = {}; (seeds || []).forEach(function (s) { seen[s] = true; S0[s] = true; });
+    var grew = true; while (grew) { grew = false; (nodes || []).forEach(function (n) { if (!seen[n.id] && n.inputs.some(function (i) { return seen[i]; })) { seen[n.id] = true; grew = true; } }); }
+    return Object.keys(seen).filter(function (k) { return !S0[k]; }).sort();
+  };
+  EV.staleIds = function (state) {
+    var o = []; ["calcs", "plans", "results", "steps"].forEach(function (k) { ((state && state[k]) || []).forEach(function (r) { if (r.stale) o.push(r.id); }); });
+    return o.sort();
+  };
+
+  if (A) A.EV49 = EV;
+  if (typeof module === "object" && module && module.exports) module.exports = EV;
+})(typeof APP !== "undefined" ? APP : null);
 /* ===== ML2 verifier: meaning-blind checks of the extractor's report (step S1 of docs/decisions/2026-12-23-ml2-design.md §3.2) — a50_verify.js =====
    What it is: pure functions (no DOM, no storage, no clock, no state) attached as APP.V50. They never decide what her words MEAN; they
    check what the extractor says about them:
@@ -67870,14 +68362,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
 
   /* V50:TABLES:BEGIN — closed-class tables, no meaning. Entries are separated by spaces, sections by a bar; a vertical bar inside an
      entry marks where the written word may break (space or zero-width non-joiner); a slash separates variants of one entry. In UNITS the sections
-     are dim=entry,entry and a space inside an entry is such a break. */
+     are dim=entry,entry and a space inside an entry is such a break; «*f» after an entry is its EXACT ratio to the first unit of its group
+     (definitions: 1 toman = 10 rial, 1 inch = 0.0254 m, 1 year = 12 months, 1 week = 7 days …), «~g» names a group inside the dimension
+     (months and years have no exact ratio to days, so they are their own group), and an entry without «*f» (a currency with a market
+     rate) is commensurable only with itself. */
   var T = {
     LETTERS: "\u064A\u06CC \u0649\u06CC \u0643\u06A9",
     DIGITS: "\u06F0\u06F9\u0660\u0669",
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
     TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF",
     NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
-    UNITS: "length=متر,سانتیمتر,سانتی متر,سانت,میلیمتر,میلی متر,کیلومتر,اینچ,km,m,cm,mm|area=مترمربع,متر مربع,هکتار,m2,km2,cm2|volume=لیتر,میلیلیتر,میلی لیتر,سیسی,مترمکعب,متر مکعب,l,ml,cc|mass=گرم,کیلوگرم,کیلو,تن,میلیگرم,g,kg,mg|time=ثانیه,دقیقه,ساعت,روز,هفته,ماه,سال,min,h,s|money=تومان,تومن,ریال,دلار,یورو,درهم|percent=درصد,٪,%|count=تا,عدد,نفر|suffix=ی",
+    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند",
     RELDAYS: "امروز=0 امشب=0 فردا=1 فرداشب=1 پس|فردا=2 پس|فرداشب=2 دیروز=-1 دیشب=-1 پریروز=-2 پریشب=-2",
@@ -68111,31 +68606,48 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   };
 
   /* ---------- units ---------- */
-  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [];
+  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UNIT_INFO = {};
   T.UNITS.split("|").forEach(function (sec) {
     var i = sec.indexOf("="), dim = sec.slice(0, i), list = sec.slice(i + 1).split(",");
     if (dim === "suffix") { USUF = list.map(norm); return; }
-    list.forEach(function (e) { var k = norm(e.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true; });
+    list.forEach(function (e) {
+      var star = e.indexOf("*"), name = star >= 0 ? e.slice(0, star) : e, fx = star >= 0 ? e.slice(star + 1).split("~") : null;
+      var k = norm(name.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true;
+      UNIT_INFO[k] = { key: k, dim: dim, cls: fx ? dim + (fx[1] ? "~" + fx[1] : "") : "u:" + k, f: fx ? Number(fx[0]) : null };
+    });
   });
   V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); return Object.prototype.hasOwnProperty.call(UNIT_KEYS, k) ? UNIT_KEYS[k] : ""; };
   V.unitIn = function (unit, span) { return !unit || V.spanIn(unit, span); };
-  function unitOfJoined(j) {
+  function infoOfJoined(j) {   // a table unit, also fused to a scale word or followed by a suffix (the adjective -i, the copula -e)
     var cands = [j]; USUF.forEach(function (f) { if (j.length > f.length && j.slice(-f.length) === f) cands.push(j.slice(0, -f.length)); });
     for (var i = 0; i < cands.length; i++) {
-      if (Object.prototype.hasOwnProperty.call(UNIT_KEYS, cands[i])) return UNIT_KEYS[cands[i]];
-      for (var s in SCALE) if (cands[i].indexOf(s) === 0 && Object.prototype.hasOwnProperty.call(UNIT_KEYS, cands[i].slice(s.length))) return UNIT_KEYS[cands[i].slice(s.length)];
+      if (Object.prototype.hasOwnProperty.call(UNIT_INFO, cands[i])) return UNIT_INFO[cands[i]];
+      for (var s in SCALE) if (cands[i].indexOf(s) === 0 && Object.prototype.hasOwnProperty.call(UNIT_INFO, cands[i].slice(s.length))) return UNIT_INFO[cands[i].slice(s.length)];
     }
-    return "";
+    return null;
   }
-  /* the classified units written in a span, in her order (a unit may sit before or after the number, fused or with a suffix) */
-  V.unitsOf = function (span) {
+  function unitOfJoined(j) { var x = infoOfJoined(j); return x ? x.dim : ""; }
+  /* the classified units written in a span, in her order, with their table entry {key, dim, cls, f} (a unit may sit before or after the
+     number, fused or with a suffix) */
+  V.unitsIn = function (span) {
     var tk = tokens(norm(span)).filter(function (t) { return t.k !== "num" && t.k !== "minus"; }), out = [];
     for (var i = 0; i < tk.length;) {
       var hit = 0;
-      for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = unitOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
+      for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = infoOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
       i += hit || 1;
     }
     return out;
+  };
+  V.unitsOf = function (span) { return V.unitsIn(span).map(function (x) { return x.dim; }); };
+  /* one unit word ⇒ its table entry, or null when the table does not classify it */
+  V.unitInfo = function (u) { var k = norm(u).replace(/ /g, ""); return k ? infoOfJoined(k) : null; };
+  /* commensurable units: the EXACT factor r with 1 a = r b, or null (unclassified, another dimension, another group, or a unit without a
+     fixed ratio). Same unit ⇒ 1. No conventional conversion (a month is not 30 days). */
+  V.unitRatio = function (a, b) {
+    var x = V.unitInfo(a), y = V.unitInfo(b); if (!x || !y) return null;
+    if (x.key === y.key) return 1;
+    if (x.cls !== y.cls || x.f == null || y.f == null) return null;
+    return x.f / y.f;
   };
   /* additive mixing only: a + or - whose two sides carry different table dimensions; products, ratios, powers have no table dimension */
   V.dimCheck = function (expr, dims) {
