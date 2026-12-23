@@ -37,5 +37,8 @@ Evidence of S5: `S/ml2s5/` (rp1 = the official replay; measure.txt = S5's table)
   reading every difference (S/ml2gaps/viewcmp.js). Gates so far: ml2 node tests NO ERRORS; bind_oracle 373/373; coachctx 48 NO ERRORS
   (flag off: 103 prompts = base build); docs gate 14; build --check in sync. Running: S/ml2gaps/gates.sh (replay, shadow, fcast, take).
 
-## Next step
-- gates.txt DONE ⇒ stale-recording demonstration (temporary, restored), hand back.
+- DONE — gates: test_ml2_replay 83 NO ERRORS; test_ml2_shadow 76 NO ERRORS; test_ml2_coachctx 48 NO ERRORS; bind_oracle 373/373;
+  test_tour1_r33_fcast PASS (closed questions, flags off: 40, unchanged); test_tour1_r33_take NO ERRORS; ml2 node tests NO ERRORS;
+  docs gate 14; build --check in sync. Stale-recording message demonstrated on D_s32 (fixture restored).
+
+## State: DONE — handed back
