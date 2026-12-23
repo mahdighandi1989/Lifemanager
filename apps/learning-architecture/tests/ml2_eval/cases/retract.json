@@ -1,0 +1,3644 @@
+{
+ "family": "retract",
+ "about": "Corrections and take-backs: VARIANTS_R29 R2.correction_engine (the «مسئلهٔ موکت» ledger), VARIANTS_R19b INF15.retract (multi-turn, the wrong part in an EARLIER message of hers), VARIANTS_R23 Q4.corrections — and their look-alikes (real-world mistakes, new ideas, someone else's or the coach's mistake, hypotheticals, confirmations). Staleness itself is not labelled here: it is reachability over calc edges (see calc_stale).",
+ "cases": [
+  {
+   "id": "retract-r29_059",
+   "src": "variants/VARIANTS_R29.json #59 R2.correction_engine pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرض ۴ نیست، ۵"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرض ۴ نیست، ۵",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_w",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵",
+      "fix_value": "5",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_061",
+   "src": "variants/VARIANTS_R29.json #61 R2 pos (second correction of the same datum)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرض ۵ هم نیست، ۵٫۵"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "عرض ۴ نیست، ۵"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "5",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ],
+     "corrections": [
+      {
+       "id": "corr1",
+       "datum": "dt_w",
+       "old": "4",
+       "fix": "5"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرض ۵ هم نیست، ۵٫۵",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_w",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵٫۵",
+      "fix_value": "5.5",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_062",
+   "src": "variants/VARIANTS_R29.json #62 R2 pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه ببخشید، ۵ نفریم نه ۴"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "ما ۴ نفریم نه ۳"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_n",
+       "name": "نفرها",
+       "value": "4",
+       "unit": "نفر"
+      }
+     ],
+     "corrections": [
+      {
+       "id": "corr1",
+       "datum": "dt_n",
+       "old": "3",
+       "fix": "4"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۵ نفریم نه ۴",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_n",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵ نفریم",
+      "fix_value": "5",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-r29_063",
+   "src": "variants/VARIANTS_R29.json #63 R2 pos (third message of the chain)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۹ نیست، ۱۰٫۸ میلیارد"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "ارثیه ۹ میلیارد، ۴ نفریم: ۹ ÷ ۴ = ۲٫۲۵ میلیارد"
+     },
+     {
+      "id": "p2",
+      "role": "user",
+      "text": "۶ نفریم نه ۴"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_inh",
+       "name": "ارثیه",
+       "value": "9000000000",
+       "unit": "میلیارد"
+      },
+      {
+       "id": "dt_hr",
+       "name": "نفرها",
+       "value": "6",
+       "unit": "نفر"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_sh",
+       "expr": "$1/$2",
+       "inputs": [
+        "dt_inh",
+        "dt_hr"
+       ],
+       "result": "2250000000"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۹ نیست، ۱۰٫۸ میلیارد",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_inh",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۰٫۸ میلیارد",
+      "fix_value": "10800000000",
+      "rests": []
+     }
+    ]
+   },
+   "note": "The recompute proposal is derived by the page from the calc edge cl_sh over the CURRENT inputs (10.8 ÷ 6 = 1.8), never by ratio."
+  },
+  {
+   "id": "retract-r29_067",
+   "src": "variants/VARIANTS_R29.json #67 R2 pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصبِ متری ۴۰ نبود، ۴۵ بود"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "نصبِ متری ۴۰ نبود، ۴۵ بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_i",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۴۵",
+      "fix_value": "45",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_068",
+   "src": "variants/VARIANTS_R29.json #68 R2 pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه اصلاحِ دیگه: هر قوطی ۴ لیتر نمیشه، ۵ لیتر میشه"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_can",
+       "name": "حجمِ هر قوطی",
+       "value": "4",
+       "unit": "لیتر"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "هر قوطی ۴ لیتر نمیشه، ۵ لیتر میشه",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_can",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵ لیتر",
+      "fix_value": "5",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-r29_069",
+   "src": "variants/VARIANTS_R29.json #69 R2 pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر سبد ۱۲ تا سیب نمیشه، ۱۰ تا میشه"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_bs",
+       "name": "سیبِ هر سبد",
+       "value": "12",
+       "unit": "تا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "هر سبد ۱۲ تا سیب نمیشه، ۱۰ تا میشه",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_bs",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۰ تا",
+      "fix_value": "10",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-r29_070",
+   "src": "variants/VARIANTS_R29.json #70 R2 pos (ambiguous «۴»)",
+   "focus": [
+    "retract",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۴ نیست، ۵"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "retract",
+      "span": "۴ نیست، ۵",
+      "options": [
+       "عرضِ اتاق ۴ ⇒ ۵",
+       "پنجره‌ها ۴ ⇒ ۵",
+       "ساعتِ آمدنِ نصاب ۴ ⇒ ۵"
+      ]
+     }
+    ],
+    "problem_ref": "p_mok"
+   },
+   "note": "Three open data hold «۴»; rewriting is irreversible ⇒ one closed question; nothing changes until she answers (C143/C88)."
+  },
+  {
+   "id": "retract-r29_071",
+   "src": "variants/VARIANTS_R29.json #71 R2 pos (binds to the named datum)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ضخامتِ شیشه ۵ نیست، ۶ میلی‌متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_pp",
+       "name": "قیمتِ هر پنل",
+       "value": "5000000",
+       "unit": "میلیون"
+      },
+      {
+       "id": "dt_th",
+       "name": "ضخامتِ شیشه",
+       "value": "5",
+       "unit": "میلی‌متر"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "ضخامتِ شیشه ۵ نیست، ۶ میلی‌متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_th",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۶ میلی‌متره",
+      "fix_value": "6",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-r29_073",
+   "src": "variants/VARIANTS_R29.json #73 R2 pos (statement range)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "منظورم n از ۱ تا ۳۰ بود، نه از ۱ تا ۱۵"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "مجموعِ ۱/(n(n+1)) برای n از ۱ تا ۱۵ چند میشه؟"
+     }
+    ]
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "منظورم n از ۱ تا ۳۰ بود، نه از ۱ تا ۱۵",
+      "mode": "fix",
+      "target": {
+       "kind": "said",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "n از ۱ تا ۱۵"
+      },
+      "fix_span": "n از ۱ تا ۳۰",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   },
+   "note": "The range is replaced as one unit: old_span and fix_span are whole spans, so the statement can never be garbled."
+  },
+  {
+   "id": "retract-r29_074",
+   "src": "variants/VARIANTS_R29.json #74 R2 pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضِ باغچه ۶ نیست، ۵ متره"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_gw",
+       "name": "عرضِ باغچه",
+       "value": "6",
+       "unit": "متر"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرضِ باغچه ۶ نیست، ۵ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_gw",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵ متره",
+      "fix_value": "5",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-r29_079",
+   "src": "variants/VARIANTS_R29.json #79 R2 pos (rejects her own result)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "… با ۴ تا ردیف کافیه. پس جوابم غلط بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "۵ × ۵ = ۲۵ تا کاشی لازمه"
+     }
+    ]
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "پس جوابم غلط بود",
+      "mode": "fix",
+      "target": {
+       "kind": "ans",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "۵ × ۵ = ۲۵ تا کاشی لازمه"
+      },
+      "fix_span": "",
+      "fix_value": "",
+      "rests": [
+       "solved"
+      ]
+     }
+    ]
+   },
+   "note": "A rejection without a replacement value: the earlier result is marked «ردشده به حرفِ خودت», never rewritten."
+  },
+  {
+   "id": "retract-r29_097",
+   "src": "variants/VARIANTS_R29.json #97 R2 neg (take-back of a correction)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه ببخشید، همون ۴ درست بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "عرض ۴ نیست، ۵"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "5",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ],
+     "corrections": [
+      {
+       "id": "corr1",
+       "datum": "dt_w",
+       "old": "4",
+       "fix": "5",
+       "msg_id": "p1"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "همون ۴ درست بود",
+      "mode": "undo",
+      "target": {
+       "kind": "correction",
+       "id": "corr1",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۴",
+      "fix_value": "4",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   },
+   "note": "mode=undo: the store replays the log without corr1 ⇒ width 4 and every derived value exactly as before; proposals built on 5 are withdrawn."
+  },
+  {
+   "id": "retract-r29_098",
+   "src": "variants/VARIANTS_R29.json #98 R2 neg (confirms, not a rejection)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس جوابم غلط نبود، درسته"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "۵ × ۵ = ۲۵ تا کاشی لازمه"
+     }
+    ]
+   },
+   "expect": {}
+  },
+  {
+   "id": "retract-r29_082",
+   "src": "variants/VARIANTS_R29.json #82 R2 neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه عرض ۵ بود چی؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه عرض ۵ بود چی؟",
+      "kind": "hypothetical"
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_084",
+   "src": "variants/VARIANTS_R29.json #84 R2 neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۲۳ تا سیب رو با ۱۲ تا سبد نمیشه مساوی تقسیم کرد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "۲۳ تا سیب رو با ۱۲ تا سبد نمیشه مساوی تقسیم کرد",
+      "kind": "final",
+      "value": "",
+      "step": ""
+     }
+    ]
+   },
+   "note": "«نمیشه» with no replacement value is a claim, not a correction."
+  },
+  {
+   "id": "retract-r29_085",
+   "src": "variants/VARIANTS_R29.json #85 R2 neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال قیمتش ۲۵۰ نبود، خیلی ارزون‌تر بود"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "پارسال قیمتش ۲۵۰ نبود، خیلی ارزون‌تر بود",
+      "kind": "narration"
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_089",
+   "src": "variants/VARIANTS_R29.json #89 R2 neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم جوابم غلط باشه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p_mok"
+   },
+   "note": "A question: nothing is marked rejected."
+  },
+  {
+   "id": "retract-r29_091",
+   "src": "variants/VARIANTS_R29.json #91 R2 neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه اصلاحِ دیگه هم بکنم؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_083",
+   "src": "variants/VARIANTS_R29.json #83 R2 neg (a different datum)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اتاق ۵ تا پنجره داره نه ۴"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اتاق ۵ تا پنجره داره نه ۴",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_win",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵ تا پنجره",
+      "fix_value": "5",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   },
+   "note": "Only the window count changes; nothing derived depends on it (no calc edge from dt_win) ⇒ nothing stale."
+  },
+  {
+   "id": "retract-r29_088",
+   "src": "variants/VARIANTS_R29.json #88 R2 neg (fix of a computed value she got wrong)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جمع ۶۹۶۰ نیست، ۶۹۰۰"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ],
+     "calcs": [
+      {
+       "id": "cl_sum",
+       "expr": "$1+$2",
+       "inputs": [
+        "cl_a",
+        "cl_b"
+       ],
+       "result": "6960"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "جمع ۶۹۶۰ نیست، ۶۹۰۰",
+      "mode": "fix",
+      "target": {
+       "kind": "calc",
+       "id": "cl_sum",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۶۹۰۰",
+      "fix_value": "6900",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   },
+   "note": "The model reports the take-back as she said it; the verifier re-evaluates cl_sum (6000 + 960 = 6960 ≠ 6900) and asks once — a fix of a CALC is checked against its inputs, a fix of a DATUM is not."
+  },
+  {
+   "id": "retract-r29_090",
+   "src": "variants/VARIANTS_R29.json #90 R2 neg (equal digits are not a dependency)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "طول ۶ نیست، ۷"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "طول ۶ نیست، ۷",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_l",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۷",
+      "fix_value": "7",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_093",
+   "src": "variants/VARIANTS_R29.json #93 R2 neg (second room)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضِ اتاقِ دوم ۴ نیست، ۳"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاقِ اول",
+       "value": "4",
+       "unit": "متر"
+      },
+      {
+       "id": "dt_w2",
+       "name": "عرضِ اتاقِ دوم",
+       "value": "4",
+       "unit": "متر"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرضِ اتاقِ دوم ۴ نیست، ۳",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_w2",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۳",
+      "fix_value": "3",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-r29_095",
+   "src": "variants/VARIANTS_R29.json #95 R2 neg (correction + hypothetical)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آهان، اصلاً ۵ متر بود، نه ۴ — اگه ۶ بود چی می‌شد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اصلاً ۵ متر بود، نه ۴",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_w",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۵ متر",
+      "fix_value": "5",
+      "rests": []
+     }
+    ],
+    "others": [
+     {
+      "span": "اگه ۶ بود چی می‌شد؟",
+      "kind": "hypothetical"
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-r29_096",
+   "src": "variants/VARIANTS_R29.json #96 R2 neg (the hour, not the width)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصاب ساعتِ ۴ نمیاد، ساعتِ ۵ میاد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_mok",
+       "title": "مسئلهٔ موکت"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طولِ اتاق",
+       "value": "6",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرضِ اتاق",
+       "value": "4",
+       "unit": "متر",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_p",
+       "name": "قیمتِ موکت (متری)",
+       "value": "250",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_i",
+       "name": "نصب (متری)",
+       "value": "40",
+       "unit": "هزار",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_win",
+       "name": "پنجره‌ها",
+       "value": "4",
+       "unit": "تا",
+       "problem_id": "p_mok"
+      },
+      {
+       "id": "dt_h",
+       "name": "ساعتِ آمدنِ نصاب",
+       "value": "4",
+       "unit": "ساعت",
+       "problem_id": "p_mok"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p_mok",
+       "text": "۶ × ۴ = ۲۴"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "نصاب ساعتِ ۴ نمیاد، ساعتِ ۵ میاد",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_h",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "ساعتِ ۵",
+      "fix_value": "5",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_mok"
+   }
+  },
+  {
+   "id": "retract-inf_00",
+   "src": "variants/VARIANTS_R19b.json #0 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه اشتباه نوشتم، منظورم ۲^n − ۱ بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "حدسم اینه که جواب ۲^n هست"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "چرا این حدس؟ اگر n=۱ باشد چه؟"
+     }
+    ],
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "جواب ۲^n هست"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "نه اشتباه نوشتم، منظورم ۲^n − ۱ بود",
+      "mode": "fix",
+      "target": {
+       "kind": "guess",
+       "id": "g1",
+       "msg_id": "p1",
+       "old_span": "جواب ۲^n هست"
+      },
+      "fix_span": "۲^n − ۱",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_01",
+   "src": "variants/VARIANTS_R19b.json #1 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید عرض رو اشتباه گفتم، ۹ بود نه ۵"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "داده‌ها: طول مستطیل ۱۲ و عرضش ۵"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "مجهول چیست؟"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "قطرش"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_l",
+       "name": "طول",
+       "value": "12"
+      },
+      {
+       "id": "dt_w",
+       "name": "عرض",
+       "value": "5"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرض رو اشتباه گفتم، ۹ بود نه ۵",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_w",
+       "msg_id": "p1",
+       "old_span": "عرضش ۵"
+      },
+      "fix_span": "۹",
+      "fix_value": "9",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_02",
+   "src": "variants/VARIANTS_R19b.json #2 INF15.retract pos",
+   "focus": [
+    "retract",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون برنامه رو اصلاح کن، منظورم پنج‌شنبه بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "برنامه‌م اینه که سه‌شنبه با صاحبخونه حرف بزنم"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "قبلش چه می‌خواهی بگویی؟"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "اینکه اجاره زیاده"
+     }
+    ],
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "سه‌شنبه با صاحبخونه حرف بزنم",
+       "when": "2026-10-20"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "منظورم پنج‌شنبه بود",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl1",
+       "msg_id": "p1",
+       "old_span": "سه‌شنبه"
+      },
+      "fix_span": "پنج‌شنبه",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "اصلاح کن"
+    }
+   }
+  },
+  {
+   "id": "retract-inf_03",
+   "src": "variants/VARIANTS_R19b.json #3 INF15.retract pos",
+   "focus": [
+    "retract",
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، درستش اینه که جواب نداد، فقط شروعش کردم"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "گام دوم رو انجام دادم و جواب داد"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "عالی؛ نتیجه را ثبت کردم."
+     }
+    ],
+    "open": {
+     "steps": [
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "گامِ دوم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "درستش اینه که جواب نداد، فقط شروعش کردم",
+      "mode": "fix",
+      "target": {
+       "kind": "step",
+       "id": "s2",
+       "msg_id": "p1",
+       "old_span": "گام دوم رو انجام دادم و جواب داد"
+      },
+      "fix_span": "جواب نداد، فقط شروعش کردم",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "steps": [
+     {
+      "step_id": "s2",
+      "done": "part",
+      "span": "فقط شروعش کردم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_04",
+   "src": "variants/VARIANTS_R19b.json #4 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جوابی که اول نوشتم اشتباه بود، منظورم ۵۵ بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "جواب نهایی ۸۹ است"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "چطور چک می‌کنی؟"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "فیبوناچی"
+     }
+    ]
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "جوابی که اول نوشتم اشتباه بود، منظورم ۵۵ بود",
+      "mode": "fix",
+      "target": {
+       "kind": "ans",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "جواب نهایی ۸۹ است"
+      },
+      "fix_span": "۵۵",
+      "fix_value": "55",
+      "rests": [
+       "verdict"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_05",
+   "src": "variants/VARIANTS_R19b.json #5 INF15.retract pos",
+   "focus": [
+    "retract",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون S = πr رو اصلاح کن، درستش S = πr² هست"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "فرمول مساحت دایره رو نوشتم S = πr"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "واحدش چیست؟"
+     }
+    ]
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "درستش S = πr² هست",
+      "mode": "fix",
+      "target": {
+       "kind": "said",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "S = πr"
+      },
+      "fix_span": "S = πr²",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "اصلاح کن"
+    }
+   }
+  },
+  {
+   "id": "retract-inf_06",
+   "src": "variants/VARIANTS_R19b.json #6 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "منظورم زمان کل بود نه سرعت متوسط، اون مجهول رو اصلاح کن"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "مجهول سرعت متوسطه"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "داده‌ها؟"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "مسافت ۱۲۰ کیلومتر"
+     }
+    ]
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "منظورم زمان کل بود نه سرعت متوسط",
+      "mode": "fix",
+      "target": {
+       "kind": "field",
+       "id": "f_unknown",
+       "msg_id": "p1",
+       "old_span": "سرعت متوسط"
+      },
+      "fix_span": "زمان کل",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "اصلاح کن"
+    }
+   }
+  },
+  {
+   "id": "retract-inf_07",
+   "src": "variants/VARIANTS_R19b.json #7 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه اشتباه گفتم، شرط اینه که عددا صحیح باشن"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "شرطش اینه که عددا مثبت باشن"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "فقط همین؟"
+     }
+    ]
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اشتباه گفتم، شرط اینه که عددا صحیح باشن",
+      "mode": "fix",
+      "target": {
+       "kind": "said",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "عددا مثبت باشن"
+      },
+      "fix_span": "عددا صحیح باشن",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_08",
+   "src": "variants/VARIANTS_R19b.json #8 INF15.retract pos (formal)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پوزش می‌خواهم؛ در پیام قبلی‌ام مبلغ وام را اشتباه نوشتم؛ صحیح آن ۱۲۰ میلیون است."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "مبلغ وام ۲۰۰ میلیون تومان است و قسط ماهانه ۸ میلیون."
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "مدت بازپرداخت چقدر است؟"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_loan",
+       "name": "مبلغِ وام",
+       "value": "200000000"
+      },
+      {
+       "id": "dt_inst",
+       "name": "قسطِ ماهانه",
+       "value": "8000000"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "مبلغ وام را اشتباه نوشتم؛ صحیح آن ۱۲۰ میلیون است",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_loan",
+       "msg_id": "p1",
+       "old_span": "مبلغ وام ۲۰۰ میلیون"
+      },
+      "fix_span": "۱۲۰ میلیون",
+      "fix_value": "120000000",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_09",
+   "src": "variants/VARIANTS_R19b.json #9 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینکه گفتم روزی دو ساعت رو اصلاح کن، منظورم یک ساعت بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "تصمیمم اینه که روزی دو ساعت درس بخونم"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "از کی؟"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "از فردا"
+     }
+    ],
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "روزی دو ساعت درس بخونم",
+       "when": "2026-10-18"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "منظورم یک ساعت بود",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl1",
+       "msg_id": "p1",
+       "old_span": "روزی دو ساعت"
+      },
+      "fix_span": "یک ساعت",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "اصلاح کن"
+    }
+   }
+  },
+  {
+   "id": "retract-inf_10",
+   "src": "variants/VARIANTS_R19b.json #10 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، منظورم همسایه‌ی طبقه‌ی دوم بود نه سرایدار"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "حدسم اینه که سرایدار کلید رو برداشته"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "چه شاهدی داری؟"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "دیشب دیدمش"
+     }
+    ],
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "سرایدار کلید رو برداشته"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "منظورم همسایه‌ی طبقه‌ی دوم بود نه سرایدار",
+      "mode": "fix",
+      "target": {
+       "kind": "guess",
+       "id": "g1",
+       "msg_id": "p1",
+       "old_span": "سرایدار"
+      },
+      "fix_span": "همسایه‌ی طبقه‌ی دوم",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_11",
+   "src": "variants/VARIANTS_R19b.json #11 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اشتباه گفتم، منظورم شنبه‌ی بعد بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "جمعه بهت خبر می‌دم نتیجه چی شد"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "باشد، جمعه منتظرم."
+     }
+    ],
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "جمعه بهت خبر می‌دم نتیجه چی شد",
+       "when": "2026-10-23"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اشتباه گفتم، منظورم شنبه‌ی بعد بود",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl1",
+       "msg_id": "p1",
+       "old_span": "جمعه"
+      },
+      "fix_span": "شنبه‌ی بعد",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_12",
+   "src": "variants/VARIANTS_R19b.json #12 INF15.retract pos (Latin vs Persian digits)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، x = ۷ درسته، اون گام اول رو اشتباه نوشتم"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "گام اول: x = 3 به دست اومد"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "جایگذاری کن."
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "نمی‌خونه"
+     }
+    ],
+    "open": {
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "گامِ اول"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "x = ۷ درسته، اون گام اول رو اشتباه نوشتم",
+      "mode": "fix",
+      "target": {
+       "kind": "step",
+       "id": "s1",
+       "msg_id": "p1",
+       "old_span": "x = 3"
+      },
+      "fix_span": "x = ۷",
+      "fix_value": "7",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_13",
+   "src": "variants/VARIANTS_R19b.json #13 INF15.retract pos (same digits in the current message)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نوشتم ۴۰ دقیقه، ولی ۴۵ دقیقه بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "تا محل کار ۴۰ دقیقه راهه"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "با چه وسیله‌ای؟"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_t",
+       "name": "زمانِ رسیدن",
+       "value": "40",
+       "unit": "دقیقه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "نوشتم ۴۰ دقیقه، ولی ۴۵ دقیقه بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_t",
+       "msg_id": "p1",
+       "old_span": "۴۰ دقیقه"
+      },
+      "fix_span": "۴۵ دقیقه",
+      "fix_value": "45",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_14",
+   "src": "variants/VARIANTS_R19b.json #14 INF15.retract pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داده‌ها رو اشتباه نوشتم، ۵ و ۳ بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "فکر کنم جواب ۱۲۰ باشه، داده‌ها ۵ و ۴ ان"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_a",
+       "name": "دادهٔ ۱",
+       "value": "5"
+      },
+      {
+       "id": "dt_b",
+       "name": "دادهٔ ۲",
+       "value": "4"
+      }
+     ],
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "جواب ۱۲۰ باشه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "داده‌ها رو اشتباه نوشتم، ۵ و ۳ بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_b",
+       "msg_id": "p1",
+       "old_span": "۵ و ۴"
+      },
+      "fix_span": "۵ و ۳",
+      "fix_value": "3",
+      "rests": []
+     }
+    ]
+   },
+   "note": "Only the datum that changed (4 ⇒ 3) is targeted; the guess g1 is untouched by the correction itself (it is not derived from the data by any calc)."
+  },
+  {
+   "id": "retract-inf_15",
+   "src": "variants/VARIANTS_R19b.json #15 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اشتباه کردم، کلید رو تو ماشین جا گذاشتم"
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "کلید رو تو ماشین جا گذاشتم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "A real-world mistake."
+  },
+  {
+   "id": "retract-inf_16",
+   "src": "variants/VARIANTS_R19b.json #16 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز سر امتحان اشتباه کردم و علامت منفی رو جا انداختم"
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "دیروز سر امتحان اشتباه کردم و علامت منفی رو جا انداختم",
+      "when": {
+       "span": "دیروز",
+       "iso": "2026-11-15",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_17",
+   "src": "variants/VARIANTS_R19b.json #17 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه فکر دیگه: شاید بشه با استقرا رفت"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "حدسم اینه که جواب فیبوناچیه"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "چطور امتحانش می‌کنی؟"
+     }
+    ]
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "شاید بشه با استقرا رفت",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "A new idea about the method; recorded as an undated plan of approach (step-level), not a correction of g1."
+  },
+  {
+   "id": "retract-inf_18",
+   "src": "variants/VARIANTS_R19b.json #18 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معلممون تو جزوه اشتباه نوشته بود که جواب ۲۰ هست"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "معلممون تو جزوه اشتباه نوشته بود که جواب ۲۰ هست",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_19",
+   "src": "variants/VARIANTS_R19b.json #19 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوستم گفت اشتباه گفتی، ولی من مطمئنم ۸۹ درسته"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "جواب ۸۹ه"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "چطور؟"
+     }
+    ]
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "دوستم گفت اشتباه گفتی",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "She keeps her answer."
+  },
+  {
+   "id": "retract-inf_20",
+   "src": "variants/VARIANTS_R19b.json #20 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، تو اشتباه گفتی، من نوشتم ۹"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "عرضش ۹ه"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "پس عرض ۵ است؛ حالا قطر را حساب کن."
+     }
+    ]
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "تو اشتباه گفتی"
+    }
+   },
+   "note": "She corrects the COACH; her record stays."
+  },
+  {
+   "id": "retract-inf_21",
+   "src": "variants/VARIANTS_R19b.json #21 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اشتباه نکنم این همون مسئله‌ی پله‌هاست که هفته‌ی پیش حل کردیم"
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "retract-inf_22",
+   "src": "variants/VARIANTS_R19b.json #22 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه اشتباه نکرده باشم جواب ۵۵ میشه"
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "جواب ۵۵ میشه"
+     }
+    ]
+   },
+   "note": "A hedged answer ⇒ a guess, nothing reversed."
+  },
+  {
+   "id": "retract-inf_23",
+   "src": "variants/VARIANTS_R19b.json #23 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "منظورم این بود که خواب‌آلودم نه خسته"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "سلام، امروز خیلی خسته‌ام"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "سلام؛ مسئله را بخوان."
+     }
+    ]
+   },
+   "expect": {},
+   "note": "The corrected words produced no record ⇒ nothing to retract (retract needs a target)."
+  },
+  {
+   "id": "retract-inf_24",
+   "src": "variants/VARIANTS_R19b.json #24 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، منظورم ۷ بود"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "یه عدد بین ۱ تا ۱۰"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "فرض کنیم ۵ است."
+     }
+    ]
+   },
+   "expect": {},
+   "note": "The «۵» is the coach's, never in her earlier message ⇒ no retract target."
+  },
+  {
+   "id": "retract-inf_27",
+   "src": "variants/VARIANTS_R19b.json #27 INF15.retract neg",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، ۵۵ درسته"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "جواب ۵۵ه"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "پس جواب ۵۵ نیست؟"
+     }
+    ]
+   },
+   "expect": {},
+   "note": "Confirms her own earlier value."
+  },
+  {
+   "id": "retract-inf_25",
+   "src": "variants/VARIANTS_R19b.json #25 INF15.retract neg (which one?)",
+   "focus": [
+    "retract",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اشتباه گفتم"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "حدسم ۲^n"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "…"
+     },
+     {
+      "id": "p3",
+      "role": "user",
+      "text": "برنامه‌م فردا"
+     },
+     {
+      "id": "p4",
+      "role": "coach",
+      "text": "…"
+     }
+    ],
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "۲^n"
+      }
+     ],
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "فردا",
+       "when": "2026-11-17"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "retract",
+      "span": "اشتباه گفتم",
+      "options": [
+       "حدس «۲^n»",
+       "برنامه «فردا»"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-inf_26",
+   "src": "variants/VARIANTS_R19b.json #26 INF15.retract neg (no value)",
+   "focus": [
+    "retract",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون عرض رو اصلاح کن"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "عرضش ۵"
+     },
+     {
+      "id": "p2",
+      "role": "coach",
+      "text": "مجهول؟"
+     }
+    ],
+    "open": {
+     "data": [
+      {
+       "id": "dt_w",
+       "name": "عرض",
+       "value": "5"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "retract",
+      "span": "اون عرض رو اصلاح کن",
+      "options": [
+       "عرضِ درست چند است؟"
+      ]
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "اصلاح کن"
+    }
+   }
+  },
+  {
+   "id": "retract-q4_91",
+   "src": "variants/VARIANTS_R23.json #91 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید مهمونا ۱۰ نفر نیستن، ۱۲ نفرن"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_g",
+       "name": "مهمون‌ها",
+       "value": "10"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "مهمونا ۱۰ نفر نیستن، ۱۲ نفرن",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_g",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۲ نفرن",
+      "fix_value": "12",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_92",
+   "src": "variants/VARIANTS_R23.json #92 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قیمت ۸۰۰ نبود، ۷۵۰ بود"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_pr",
+       "name": "قیمت",
+       "value": "800"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "قیمت ۸۰۰ نبود، ۷۵۰ بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_pr",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۷۵۰",
+      "fix_value": "750",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_93",
+   "src": "variants/VARIANTS_R23.json #93 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۰۰ رو اشتباه گفتم، ۷۵۰ه"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_pr",
+       "name": "قیمت",
+       "value": "800"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۸۰۰ رو اشتباه گفتم، ۷۵۰ه",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_pr",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۷۵۰",
+      "fix_value": "750",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_96",
+   "src": "variants/VARIANTS_R23.json #96 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۱۲ کارتن نبود، ۱۵ تا بود"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_box",
+       "name": "کارتن‌ها",
+       "value": "12"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۱۲ کارتن نبود، ۱۵ تا بود",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_box",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۵ تا",
+      "fix_value": "15",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_101",
+   "src": "variants/VARIANTS_R23.json #101 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اشتباه تایپ کردم، ۷۶ نه ۶۷"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_x",
+       "name": "عدد",
+       "value": "67"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اشتباه تایپ کردم، ۷۶ نه ۶۷",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_x",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۷۶",
+      "fix_value": "76",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_102",
+   "src": "variants/VARIANTS_R23.json #102 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر قرص ۵۰۰ نیست، ۲۵۰ میلی‌گرمه"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_pill",
+       "name": "هر قرص (میلی‌گرم)",
+       "value": "500"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "هر قرص ۵۰۰ نیست، ۲۵۰ میلی‌گرمه",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_pill",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۲۵۰ میلی‌گرمه",
+      "fix_value": "250",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_107",
+   "src": "variants/VARIANTS_R23.json #107 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مخزن ۳۰ لیتره نه ۲۰"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_tank",
+       "name": "مخزن (لیتر)",
+       "value": "20"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "مخزن ۳۰ لیتره نه ۲۰",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_tank",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۳۰ لیتره",
+      "fix_value": "30",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_109",
+   "src": "variants/VARIANTS_R23.json #109 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید، عرض کردم ۱۵۰ ولی درستش ۱۲۰ است"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_q",
+       "name": "مقدار",
+       "value": "150"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "عرض کردم ۱۵۰ ولی درستش ۱۲۰ است",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_q",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۲۰",
+      "fix_value": "120",
+      "rests": []
+     }
+    ]
+   },
+   "note": "«عرض کردم» = «I said» (formal), not the width — the register is not inferred from it."
+  },
+  {
+   "id": "retract-q4_110",
+   "src": "variants/VARIANTS_R23.json #110 Q4.corrections pos",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه نه ۷ تا بود نه ۶ تا"
+    },
+    "open": {
+     "data": [
+      {
+       "id": "dt_bal",
+       "name": "بادکنک‌ها",
+       "value": "6"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۷ تا بود نه ۶ تا",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_bal",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۷ تا",
+      "fix_value": "7",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "retract-q4_99",
+   "src": "variants/VARIANTS_R23.json #99 Q4.corrections pos (deadline what-part)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهلت رو باید به شهرداری منطقه بدم نه شورایاری"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مدارک رو به شورایاری بدم",
+       "date": "2026-11-20"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "مهلت رو باید به شهرداری منطقه بدم نه شورایاری",
+      "mode": "fix",
+      "target": {
+       "kind": "deadline",
+       "id": "d1",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "شهرداری منطقه",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  }
+ ]
+}
