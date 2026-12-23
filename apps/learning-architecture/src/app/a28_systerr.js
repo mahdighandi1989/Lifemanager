@@ -34,6 +34,18 @@
     if (k === "view") { return A.V[id] ? { fa: "نما · " + (A.ASSIST && A.ASSIST.labelOf ? A.ASSIST.labelOf(id) : id), go: [id] } : null; }
     return null;
   };
+  /* کاربرگ‌ها (`view:`): کاربست فقط وقتی شمرده می‌شود که نتیجه‌اش ثبت شده باشد (ناظرِ عمومی ۲۰۲۶-۱۲-۲۳). پیش از این هیچ `view:` شمرده نمی‌شد، پس گامِ ۵
+     برای حوزه‌هایی که ابزارشان کاربرگ است از داده نمی‌آمد و کارنامه می‌گفت «ابزار دارد ولی هنوز به کارش نبرده‌ای» — حتی پس از چند کاربرگِ بسته.
+     نمای بی‌نتیجه (home، review، mind، …) این‌جا نیست و شمرده نمی‌شود. کاربرگِ تازه ⇒ یک سطر این‌جا (tests/test_ptime.js می‌سنجد). */
+  function recs(t, ok) { return function () { return S.all(t, function (x) { return !x.sample && ok(x); }).length; }; }
+  function said(v) { return String(v == null ? "" : v).trim() !== ""; }
+  SYS.VIEW_USES = {
+    chain: recs("wchain", function (x) { return said(x.outcome); }), fcast: recs("fcast", function (x) { return said(x.outcome); }),
+    vals: recs("meaning", function (x) { return x.presence != null && x.search != null; }), negot: recs("negot", function (x) { return said(x.outcome); }),
+    fresh: recs("fresh", function (x) { return said(x.chose) && said(x.lesson); }), dtree: recs("dtree", function (x) { return said(x.happened); }),
+    pmort: recs("pmort", function (x) { return said(x.happened); }), affect: recs("aforec", function (x) { return A.afCalc(x).closed; }), ptime: recs("ptime", function (x) { return A.ptClosed(x); }),
+    ifthen: function () { return S.all("ifthen", function (x) { return !x.sample; }).reduce(function (n, x) { return n + (x.log || []).length; }, 0); }   // هر «لحظه رسید: انجام دادم/ندادم» یک کاربستِ با نتیجه است
+  };
   /* کاربست‌های کاربر با نتیجهٔ ثبت‌شده، برای هر ابزار */
   SYS.uses = function (a) {
     var n = 0, det = [];
@@ -44,6 +56,7 @@
       else if (k === "kfam") c = S.all("knot", function (x) { return x.fam === id && (x.status === "practised" || x.status === "returned"); }).length;
       else if (k === "move") c = A.moveAcc ? A.moveAcc(id).n : 0;
       else if (k === "station") c = S.all("case", function (cs) { return cs.st && cs.st[id] && cs.st[id].done && !cs.sample; }).length;
+      else if (k === "view" && SYS.VIEW_USES[id]) c = SYS.VIEW_USES[id]();
       if (c) { n += c; det.push(ref + "×" + c); }
     });
     return { n: n, det: det };

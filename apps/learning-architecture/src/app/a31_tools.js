@@ -703,6 +703,107 @@
     return root;
   };
 
+  /* ---------- ⏱ پیش‌بینیِ زمان (کمبودِ dc_planning_fallacy، ناظرِ عمومی ۲۰۲۶-۱۲-۲۳) ----------
+     Buehler، Griffin و Ross (۱۹۹۴)؛ Flyvbjerg (۲۰۰۶): مردم زمانِ کارِ خود را دست‌کم می‌گیرند چون به سناریوی همین‌بار نگاه می‌کنند، نه به نتیجهٔ
+     کارهای مشابه. سه پرسشِ کلیدیِ حوزه سه بخشِ کاربرگ‌اند: «کارهای مشابه واقعاً چقدر طول کشیدند؟» (زمان‌هایی که یادت است؛ خالی ⇒ هشدار)،
+     «برآوردم از سناریوی بهترین حالت است یا از کلاسِ مرجع؟» (برآورد در برابرِ همان زمان‌ها)، «به چند گامِ مستقل وابسته است؟» (حاصل‌ضرب — قضیه).
+     حلقهٔ بازخورد: برآورد پیش از شروع «قفل» می‌شود، زمانِ واقعی بعداً ثبت می‌شود. نسبت = واقعی ÷ برآورد؛ کلاسِ مرجعِ شخصی = کارهای بستهٔ همان نوع
+     (بی خودِ همین کار). ضریبِ تصحیح = میانهٔ نسبت‌ها. کران: اگر کارِ بعدی با n کارِ گذشته هم‌جنس باشد، هیچ رتبه‌ای میانِ n+۱ نسبت مرجح نیست (A4)،
+     پس احتمالِ این‌که از بزرگ‌ترین نسبتِ گذشته بیشتر نشود دست‌کم n/(n+1) است. نرخِ به‌موقع: (k+1)/(n+2) (A4) — بی داده ½. بی آستانهٔ قراردادی. */
+  A.ptNum = function (v) { if (v === "" || v == null) return null; var n = Number(v); return isFinite(n) && n > 0 ? n : null; };
+  A.ptClosed = function (c) { return !!c.locked && A.ptNum(c.est) !== null && A.ptNum(c.actual) !== null; };
+  function ptMed(a) { var s = a.slice().sort(function (x, y) { return x - y; }), m = Math.floor(s.length / 2); return !s.length ? null : s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function ptKind(c) { return String(c.kind || "").trim().replace(/\s+/g, " "); }
+  A.ptRef = function (list) {
+    var r = (list || []).filter(A.ptClosed).map(function (x) { return A.ptNum(x.actual) / A.ptNum(x.est); }), n = r.length, k = r.filter(function (x) { return x <= 1; }).length;
+    return { n: n, k: k, onTime: Math.round(1000 * (k + 1) / (n + 2)) / 10, med: n ? ptMed(r) : null, max: n ? Math.max.apply(null, r) : null, cover: n ? Math.round(1000 * n / (n + 1)) / 10 : null };
+  };
+  A.ptCalc = function (c, all) {
+    var out = { miss: [], warn: [] }, est = A.ptNum(c.est), act = A.ptNum(c.actual), kd = ptKind(c);
+    if (est === null) out.miss.push("برآوردِ زمان");
+    if (!kd) out.miss.push("نوعِ کار");
+    if (!c.check) out.miss.push("تاریخِ پایان");
+    out.ready = !out.miss.length;
+    var past = (c.past || []).map(A.ptNum).filter(function (x) { return x !== null; });
+    out.pastN = past.length; out.pastMed = ptMed(past);
+    if (!past.length) out.warn.push("هنوز ننوشته‌ای کارهای مشابهِ قبلی واقعاً چقدر طول کشیدند — برآوردی که فقط از تصورِ همین‌بار بیاید معمولاً کوتاه‌تر از واقع است (خطای برنامه‌ریزی).");
+    else if (est !== null && past.every(function (x) { return est < x; })) out.warn.push("برآوردت (" + fa(est) + ") از همهٔ " + fa(past.length) + " کارِ مشابهی که نوشتی کوتاه‌تر است؛ کوتاه‌ترینشان " + fa(Math.min.apply(null, past)) + " بود. چه چیزی این‌بار واقعاً فرق دارد؟");
+    var ps = (c.steps || []).filter(function (s) { return String(s.t || "").trim() && s.p !== "" && s.p != null && isFinite(Number(s.p)); }).map(function (s) { return Math.max(0, Math.min(100, Number(s.p))); });
+    if (ps.length) { out.steps = ps.length; out.prod = Math.round(ps.reduce(function (t, p) { return t * p / 100; }, 1) * 1000) / 10; out.min = Math.min.apply(null, ps); }
+    var others = (all || []).filter(function (x) { return x.id !== c.id && x.type === "ptime"; });
+    out.ref = A.ptRef(others.filter(function (x) { return kd && ptKind(x) === kd; }));
+    out.wide = false;
+    if (!out.ref.n) { var w = A.ptRef(others); if (w.n) { out.ref = w; out.wide = true; } }
+    if (est !== null && out.ref.n) { out.corr = r2(est * out.ref.med); out.upper = r2(est * out.ref.max); }
+    out.closed = A.ptClosed(c);
+    if (out.closed) { out.ratio = r2(act / est); out.onTime = act <= est; }
+    return out;
+  };
+  A.ptDue = function (c, t) { return !!(c.locked && c.check && c.check <= t && A.ptNum(c.actual) === null); };
+  A.V.ptime = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "⏱ پیش‌بینیِ زمان: چقدر طول می‌کشد، و واقعاً چقدر کشید؟", "پیش از شروعِ هر کار برآوردت را بنویس و قفل کن؛ وقتی تمام شد زمانِ واقعی را ثبت کن. بعد از چند کار، صفحه از سابقهٔ خودت می‌گوید برآوردِ تازه‌ات را در چه عددی ضرب کنی."));
+    var all = S.all("ptime"), c = arg && S.get(arg);
+    if (!c) {
+      var list = all.slice().sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "ptT", placeholder: "مثلاً «نوشتنِ گزارشِ فصل»، «رنگ‌کردنِ اتاق»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "کارِ تازه"), h("label", { for: "ptT" }, "چه کاری؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس چه کاری است.", "bad"); return; }
+          var x = S.put({ id: A.uid("pt"), type: "ptime", title: t.value.trim(), kind: "", unit: "ساعت", est: "", past: ["", "", ""], steps: [{ t: "", p: "" }, { t: "", p: "" }], check: "", actual: "" });
+          A.go("ptime", x.id);
+        } }, "ساختنِ برآوردِ زمان")));
+      var sm = A.ptRef(all), kinds = {}; all.filter(A.ptClosed).forEach(function (x) { (kinds[ptKind(x)] = kinds[ptKind(x)] || []).push(x); });
+      root.appendChild(h("section", { class: "card pt-sum", "aria-live": "polite" }, h("h2", {}, "سابقهٔ برآوردهای خودت"),
+        sm.n ? h("div", {}, h("p", {}, fa(sm.n) + " کارِ بسته: " + fa(sm.k) + " بار در زمانِ برآوردشده یا زودتر تمام شد. برآوردِ این‌که کارِ بعدی به‌موقع تمام شود: " + fa(sm.onTime) + "٪."),
+          h("ul", {}, Object.keys(kinds).map(function (kd) { var r = A.ptRef(kinds[kd]); return h("li", {}, "«" + kd + "»: " + fa(r.n) + " کار، ضریبِ تصحیح ×" + fa(r2(r.med)) + "، بدترین ×" + fa(r2(r.max))); })))
+          : h("p", { class: "small muted" }, "هنوز کارِ بسته‌ای نیست — بی داده برآوردِ به‌موقع‌بودن ۵۰٪ است، نه صفر و نه یک. پژوهش‌ها (Buehler و همکاران ۱۹۹۴) دست‌کم‌گرفتنِ زمان را رایج یافته‌اند؛ این‌که برای تو هم چنین است را فقط ثبتِ خودت نشان می‌دهد.")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "همهٔ کارها (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.ptCalc(x, all); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("ptime", x.id); } }, x.title), h("span", { class: "small muted" }, k.closed ? " — تمام شد (×" + fa(k.ratio) + ")" : x.locked ? " — قفل شد؛ پایان " + A.fdate(x.check) : " — هنوز قفل نشده")); })) : h("p", { class: "small muted" }, "هنوز کاری ننوشته‌ای.")));
+      return root;
+    }
+    c.past = c.past || []; c.steps = c.steps || []; c.unit = c.unit || "ساعت";
+    function save() { S.put(c); A.render(); }
+    var k = A.ptCalc(c, all), lk = !!c.locked, dis = lk ? true : null;
+    function posIn(id, label, get, set, off) { var v = get(); return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "number", id: id, min: "0", step: "any", value: v === "" || v == null ? "" : String(v), disabled: off, onchange: function (e) { var n = A.ptNum(e.target.value); set(n === null ? "" : n); save(); } })); }
+    var known = {}; all.forEach(function (x) { if (ptKind(x)) known[ptKind(x)] = 1; });
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) برآوردِ تو"),
+      h("div", { class: "row gap wrap" },
+        h("div", { class: "col" }, h("label", { for: "pt_kind" }, "نوعِ کار (کارهای هم‌نوع با هم سنجیده می‌شوند)"), h("input", { type: "text", id: "pt_kind", list: "pt_kinds", placeholder: "مثلاً «نوشتن»، «کارِ خانه»، «برنامه‌نویسی»", value: c.kind || "", disabled: dis, onchange: function (e) { c.kind = e.target.value.trim(); save(); } }), h("datalist", { id: "pt_kinds" }, Object.keys(known).map(function (x) { return h("option", { value: x }); }))),
+        posIn("pt_est", "چقدر طول می‌کشد؟", function () { return c.est; }, function (n) { c.est = n; }, dis),
+        h("div", { class: "col" }, h("label", { for: "pt_unit" }, "واحد"), h("select", { id: "pt_unit", disabled: dis, onchange: function (e) { c.unit = e.target.value; save(); } }, ["دقیقه", "ساعت", "روز", "هفته"].map(function (u) { return h("option", { value: u, selected: c.unit === u ? true : null }, u); }))),
+        h("div", { class: "col" }, h("label", { for: "pt_check" }, "تا چه تاریخی باید تمام شود؟"), h("input", { type: "date", id: "pt_check", value: c.check || "", disabled: dis, onchange: function (e) { c.check = e.target.value; save(); } })))));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) کارهای مشابهِ قبلی واقعاً چقدر طول کشیدند؟"),
+      h("p", { class: "small muted" }, "زمانِ واقعی‌شان را به " + c.unit + " بنویس، نه زمانی که قرار بود بکشند."),
+      h("div", { class: "row gap wrap" }, c.past.map(function (v, j) { return h("input", { type: "number", min: "0", step: "any", "aria-label": "زمانِ واقعیِ کارِ مشابهِ " + fa(j + 1), placeholder: "کارِ مشابهِ " + fa(j + 1) + " (" + c.unit + ")", value: v === "" || v == null ? "" : String(v), disabled: dis, onchange: function (e) { var n = A.ptNum(e.target.value); c.past[j] = n === null ? "" : n; save(); } }); })),
+      lk ? null : h("button", { class: "btn sm", type: "button", onclick: function () { c.past.push(""); save(); } }, "+ یکی دیگر"),
+      k.pastN ? h("p", { class: "pt-past" }, "میانهٔ آن‌ها: " + fa(r2(k.pastMed)) + " " + c.unit + (k.ready || A.ptNum(c.est) !== null ? "؛ برآوردِ تو: " + fa(c.est) + " " + c.unit : "") + ".") : null,
+      k.warn.map(function (w) { return h("p", { class: "warnline pt-warn" }, w); })));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۳) به چند گامِ مستقل وابسته است؟ (اختیاری)"),
+      h("p", { class: "small muted" }, "گام‌هایی که اگر یکی دیر شود کلِ کار دیر می‌شود، با احتمالِ به‌موقع‌بودنِ هر کدام (٪)."),
+      c.steps.map(function (s, j) { return h("div", { class: "row gap wrap" },
+        h("input", { type: "text", "aria-label": "گامِ " + fa(j + 1), placeholder: "مثلاً «رسیدنِ مصالح»", value: s.t || "", disabled: dis, onchange: function (e) { s.t = e.target.value; save(); } }),
+        h("input", { type: "number", min: "0", max: "100", "aria-label": "احتمالِ به‌موقع‌بودنِ گامِ " + fa(j + 1), placeholder: "احتمالِ به‌موقع‌بودن (٪)", value: s.p === "" || s.p == null ? "" : String(s.p), disabled: dis, onchange: function (e) { s.p = e.target.value === "" ? "" : Math.max(0, Math.min(100, Number(e.target.value) || 0)); save(); } })); }),
+      lk ? null : h("button", { class: "btn sm", type: "button", onclick: function () { c.steps.push({ t: "", p: "" }); save(); } }, "+ گام"),
+      k.steps ? h("p", { class: "pt-prod" }, "احتمالِ به‌موقع‌بودنِ کلِ کار: از کمترین گام (" + fa(k.min) + "٪) بیشتر نیست؛ اگر گام‌ها مستقل باشند " + fa(k.prod) + "٪ است.") : null));
+    root.appendChild(h("section", { class: "card pt-ref", "aria-live": "polite" }, h("h2", {}, "۴) سابقهٔ خودت چه می‌گوید؟"),
+      k.ref.n ? h("div", {}, k.wide ? h("p", { class: "small muted" }, "از این نوع هنوز کارِ بسته‌ای نداری؛ این عددها از همهٔ کارهای دیگرت است و شباهتشان کمتر.") : null,
+        h("p", {}, "در " + fa(k.ref.n) + " کارِ بسته، " + fa(k.ref.k) + " بار به‌موقع تمام شد؛ برآوردِ به‌موقع‌بودنِ این یکی: " + fa(k.ref.onTime) + "٪."),
+        k.corr != null ? h("p", { class: "pt-corr" }, "برآوردِ تصحیح‌شده: ", h("b", {}, fa(k.corr) + " " + c.unit), " (×" + fa(r2(k.ref.med)) + "، میانهٔ نسبتِ واقعی به برآورد). اگر این کار با آن‌ها هم‌جنس باشد، دست‌کم با احتمالِ " + fa(k.ref.cover) + "٪ از " + fa(k.upper) + " " + c.unit + " بیشتر نمی‌کشد.") : null)
+        : h("p", { class: "small muted" }, "هنوز کارِ بستهٔ دیگری نداری؛ برآوردِ به‌موقع‌بودن بی داده ۵۰٪ است. با ثبتِ همین کار، سابقه‌ات شروع می‌شود.")));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۵) قفلِ برآورد"),
+      lk ? h("p", { class: "pt-locked" }, "برآورد در " + A.fdate(c.locked) + " قفل شد و دیگر عوض نمی‌شود — مقایسه فقط همین‌طور معنا دارد.")
+        : h("div", {}, h("p", { class: "small muted" }, "پیش از شروعِ کار قفلش کن؛ پس از قفل، بخش‌های ۱ تا ۳ ویرایش نمی‌شوند."),
+          k.ready ? null : h("p", { class: "warnline pt-miss" }, "هنوز کامل نیست — مانده: " + k.miss.join("، ") + "."),
+          h("button", { class: "btn", type: "button", id: "pt_lock", disabled: k.ready ? null : true, onclick: function () { c.locked = A.today(); save(); } }, "قفل کن"))));
+    if (lk) root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۶) تمام شد — واقعاً چقدر طول کشید؟"),
+      posIn("pt_act", "زمانِ واقعی (" + c.unit + ")", function () { return c.actual; }, function (n) { c.actual = n; c.actualAt = n === "" ? "" : A.nowISO(); }, null),
+      k.closed ? h("p", { class: "pt-res" }, "برآورد " + fa(c.est) + "، واقعیت " + fa(c.actual) + " " + c.unit + " ⇒ ×" + fa(k.ratio) + (k.onTime ? " (به‌موقع)." : " (بیشتر از برآورد).")) : null,
+      h("div", { class: "col" }, h("label", { for: "pt_lesson" }, "چه چیزی را در برآورد ندیده بودی؟"), h("input", { type: "text", id: "pt_lesson", placeholder: "مثلاً «دو بار منتظرِ جوابِ دیگران ماندم»", value: c.lesson || "", onchange: function (e) { c.lesson = e.target.value; save(); } }))));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("ptime"); } }, "← همهٔ پیش‌بینی‌های زمان"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -717,6 +818,7 @@
       if ((S.all("value").length || lm) && (!lm || A.daysBetween(lm, t) >= 30)) items.push({ k: "p", txt: "🧭 وارسیِ ماهانهٔ معنا", sub: lm ? "آخرین بار " + A.fdate(lm) : "نخستین وارسی", go: function () { A.go("vals"); } });
       S.all("ifthen", function (x) { return A.itDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "🔁 بازبینیِ اگر–آنگاهِ «" + x.title + "» — لحظه‌اش رسید؟ انجام دادی؟", sub: "از تاریخِ بازبینی هنوز ثبتی نیست", go: function () { A.go("ifthen", x.id); } }); });
       S.all("aforec", function (x) { return A.afDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "💭 سنجشِ پیش‌بینیِ احساسِ «" + x.title + "» — واقعاً چه حالی داری؟", sub: "تاریخِ سنجش رسیده و حالِ واقعی هنوز ثبت نشده", go: function () { A.go("affect", x.id); } }); });
+      S.all("ptime", function (x) { return A.ptDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "⏱ «" + x.title + "» تمام شد؟ زمانِ واقعی را ثبت کن", sub: "برآوردت " + fa(x.est) + " " + (x.unit || "") + " بود", go: function () { A.go("ptime", x.id); } }); });
       S.all("pmort", function (x) { return x.rev && x.rev <= t && !x.happened; }).forEach(function (x) { items.push({ k: "p", txt: "🧯 بازبینیِ پیش‌مرگِ «" + x.title + "» — چه شد؟", sub: "کدام دلیلِ نوشته‌شده رخ داد، یا موفق شد؟", go: function () { A.go("pmort", x.id); } }); });
       return items;
     };
@@ -731,6 +833,7 @@
   A.VIEW_META.pmort = { j: "judge", what: "پیش‌مرگ: فرض کن طرح شکست خورده؛ دلیل‌های شکست با احتمال، اقدامِ پیشگیرانه و احتمالِ پس از اقدام؛ صدای مخالف (تیمِ قرمز)؛ احتمالِ «دست‌کم یک دلیل» با فرضِ استقلال و کران‌هایش بی آن فرض؛ ناسازگاریِ حسِ کلی با دلیل‌ها؛ پیوند به جدولِ تصمیم، تاریخِ بازبینی و این‌که کدام دلیل رخ داد.", why: "تا خطرهایی که خوش‌بینی پنهان می‌کند پیش از اجرا دیده شوند و ببینی خطرهای کوچک روی‌هم چقدر می‌شوند — و بعداً بسنجی کدام را درست دیده بودی." };
   A.VIEW_META.ifthen = { j: "judge", what: "اگر–آنگاه (نیتِ اجرایی): هدف، نشانهٔ «کی + کجا» و کارِ دقیق در یک جمله؛ مانع‌های محتمل با پاسخِ آماده؛ مرورِ برنامه؛ ثبتِ هر بار که لحظه رسید (انجام دادم/ندادم) با برآوردِ نرخِ اجرای (k+1)/(n+2) برای هر برنامه؛ تاریخِ بازبینی در «امروز».", why: "تا هدف به جای «باید» به یک لحظهٔ دیدنی بسته شود، مانع‌ها از پیش جواب داشته باشند، و از ثبتِ خودت ببینی برنامه واقعاً اجرا می‌شود یا نشانه‌اش باید عوض شود." };
   A.VIEW_META.affect = { j: "judge", what: "پیش‌بینیِ احساس: حالِ امروز و حالِ پیش‌بینی‌شده در تاریخِ سنجش (−۵ تا +۵) و هفته‌های تا بازگشت به حالِ معمول؛ چیزهای دیگری که هم‌زمان ادامه دارند (هشدارِ تمرکزگرایی اگر خالی)؛ گزارشِ تجربه‌کنندگان؛ قفلِ پیش‌بینی پیش از رخداد؛ حالِ واقعی در تاریخِ سنجش با خطای اثر (|تغییرِ پیش‌بینی| − |تغییرِ واقعی|) و دوام؛ جمع‌بندیِ نرخِ بیش‌برآوردیِ تو با (k+1)/(n+2)؛ سنجشِ رسیده در «امروز».", why: "تا تصمیم‌هایی که روی «حالم بهتر/بدتر می‌شود» بنا شده‌اند با پیش‌بینیِ ثبت‌شده و سنجشِ بعدی‌اش روبه‌رو شوند و از دادهٔ خودت ببینی پیش‌بینی‌های احساسی‌ات چقدر درست‌اند." };
+  A.VIEW_META.ptime = { j: "judge", what: "پیش‌بینیِ زمان: برآوردِ زمانِ یک کار با نوع و تاریخِ پایان؛ زمانِ واقعیِ کارهای مشابهِ قبلی (هشدار اگر خالی یا اگر برآورد از همه کوتاه‌تر است)؛ گام‌های مستقل و حاصل‌ضربشان؛ قفلِ برآورد پیش از شروع؛ ثبتِ زمانِ واقعی؛ کلاسِ مرجعِ شخصی برای هر نوع کار: ضریبِ تصحیح (میانهٔ واقعی ÷ برآورد)، کرانِ n/(n+1) و نرخِ به‌موقع (k+1)/(n+2)؛ کارِ به‌تاریخ‌رسیده در «امروز».", why: "تا زمانِ کارها را از سابقهٔ واقعیِ خودت برآورد کنی، نه از تصورِ خوش‌بینانهٔ همین‌بار، و برنامه‌هایت سرِ وقت برسند." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -745,6 +848,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"], ["ptime", "⏱ پیش‌بینیِ زمان", "برآوردِ زمانِ کار، زمانِ واقعی و ضریبِ تصحیحِ شخصی"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);

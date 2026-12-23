@@ -13,7 +13,7 @@ source:
   origin: claude-code
   imported_at: "2026-08-01T00:00:00Z"
 created_at: "2026-08-01"
-updated_at: "2026-08-01"
+updated_at: "2026-12-23"
 merged_from: []
 ---
 
@@ -205,3 +205,14 @@ loaded the base artefact — check out the base in a separate worktree and build
 there, or make the test honour the switch and print which file it loaded. A test
 that cannot be pointed at another build cannot testify about another build.
 Count such a slip as a merge-introduced defect, not as baseline noise.
+
+## Update 2026-12-23 — the same digit bug returned in every new form
+
+The 2026-10-15 note said to type the user's script into numeric fields. Later forms used
+`type=number` again and their tests used `page.fill('4')`, so all passed while «۱۲٫۵» typed on
+a Persian keyboard left the field empty.
+**Apply elsewhere:** when a lesson depends on every future author remembering it, move the fix to
+one shared place: a document-level `beforeinput` listener that normalises digits for every
+`input[type=number]` (cancel, then `execCommand('insertText')`). Test it with real key events
+(`keyboard.type`), not `fill()`. Composition events are not cancelable, so touch IMEs need a
+separate check.
