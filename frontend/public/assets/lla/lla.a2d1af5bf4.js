@@ -67604,6 +67604,60 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       } catch (e) { }
     });
   }
+  /* ---------- ML2 ST prep (builder ml2-stprep؛ حکمِ Q2 ِ STATE «ml2-s6 DONE»، بندِ دروازهٔ کلیدِ ST): «# حساب‌های ثبت‌شده» از دفترِ ML2 ----------
+     چرا: حکمِ ✗ ِ ذخیره‌شده (EV49 calcs[].ok:false) هرگز به مربی نمی‌رسید — قلابِ بالا فقط همین پیام را با arithChk دوباره می‌خواند (یافتهٔ ml2-s6).
+     این بلوک از دفتر (store) ساخته می‌شود، نه از متنِ خام: برای سطرهای حسابِ خودِ او در این پیام و پیام‌های پیشین، «تکهٔ خودِ او» (span، هرگز expr که
+     جای‌گیرِ $k دارد) و نتیجهٔ او، با حکم: ✓ دقیق / ≈ گردِ درست / ✗ / ⟳ کهنه (ورودی‌اش بعداً اصلاح شد)، و نتیجهٔ اعلام‌شده‌ای که روی همان سطر بنا شده
+     (results[].calc_id، یالِ derive ِ همین گام). مقدارِ صفحه فقط در بخشِ «فقط برای مربی» و زیرِ همان قاعدهٔ «عددِ درست را لو نده».
+     کوتاه: حداکثر ST.ML2_CTX_MAX سطر (همان ۱۲ سطری که a46 از حسابِ او روی میز نگه می‌دارد: arithBad/arithAsk .slice(-12))؛ اول کهنه‌ترین سطرهای درست می‌افتند.
+     پشتِ APP.Q31.ML2 (پیش‌فرض خاموش): خاموش ⇒ نخستین دستور "" برمی‌گرداند و به هیچ چیز دست نمی‌زند ⇒ پرامپت بایت‌به‌بایت همان (tests/test_ml2_coachctx.js).
+     دفتر از ST.ml2Store(s): APP.ML2_STORE(s) (آزمون / کلیدِ ST) وگرنه دفترِ سایه (APP.SH52.state(s.id)، گامِ S3). arithChk ِ a46 هنوز روشن است (خاموشی‌اش در خودِ کلیدِ ST). */
+  ST.ML2_CTX_MAX = 12;
+  ST.ml2Store = function (s) {
+    if (!(A.Q31 && A.Q31.ML2)) return null;
+    try { if (typeof A.ML2_STORE === "function") return A.ML2_STORE(s) || null; if (A.SH52 && typeof A.SH52.state === "function" && s) return A.SH52.state(s.id) || null; } catch (e) { }
+    return null;
+  };
+  function ml2Num(v) { var x = Number(v); if (v === "" || v == null || !isFinite(x)) return ""; var r = Number(x.toPrecision(6)); return fa(String(r)).replace(".", "٫"); }
+  /* ST.ml2CalcLines(state, curMid, max?) ⇒ { lines: [..], dropped: n } — بی پرچم هم صدا زده می‌شود (آزمون)؛ فقط خواندنی */
+  ST.ml2CalcLines = function (st, curMid, max) {
+    var C = (st && st.calcs) || [], R = (st && st.results) || [], EVm = A.EV49, cap = max || ST.ML2_CTX_MAX, items = [];
+    var G = EVm && EVm.graph ? EVm.graph(st) : [], rid = {}; R.forEach(function (r) { rid[r.id] = r; });
+    C.forEach(function (c, i) {
+      if (!c || !c.span) return;
+      var her = c.result !== "" && c.result != null ? fa(String(c.result)).replace(".", "٫") : "", when = curMid && c.src_msg === curMid ? "همین پیام" : "پیامِ پیشین";
+      var on = R.filter(function (r) { return (r.inputs || []).indexOf(c.id) >= 0 || r.calc_id === c.id; });
+      var down = EVm && EVm.reach ? EVm.reach(G, [c.id]).filter(function (x) { return rid[x]; }) : [];
+      var mark, txt, coach = "", good = false;
+      if (c.stale) {
+        var re = (c.stale.nums || [])[0] || {};
+        mark = "⟳ کهنه"; txt = "«" + c.span + "»" + (her ? " — نتیجهٔ او " + her : "") + " — یکی از ورودی‌هایش بعداً اصلاح شد" + (c.stale.frag || c.stale.fix ? " («" + fa(c.stale.frag) + "» شد «" + fa(c.stale.fix) + "»)" : "") + "؛ این سطر دیگر با داده‌اش نمی‌خواند";
+        if (ml2Num(re.re)) coach = "با ورودیِ تازه " + ml2Num(re.re) + " می‌شود";
+      } else if (her === "") { mark = "·"; txt = "«" + c.span + "» — نتیجه‌ای ننوشته"; good = true; if (ml2Num(c.value)) coach = "مقدارِ صفحه " + ml2Num(c.value); }
+      else if (!c.ok) { mark = "✗"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " نمی‌خواند" + (down.length ? "" : "؛ به نتیجهٔ اعلام‌شده‌ای نرسیده و صفحه دربارهٔ آن چیزی نپرسیده"); if (ml2Num(c.value)) coach = "مقدارِ درست " + ml2Num(c.value); }
+      else if (c.exact === false || c.rounded) { mark = "≈"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " گردِ درست است (صفحه آن را پذیرفته؛ غلط نخوان و دوباره نپرس)"; good = true; if (ml2Num(c.value)) coach = "مقدارِ دقیق " + ml2Num(c.value); }
+      else { mark = "✓"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " دقیق می‌خواند"; good = true; }
+      var L = [mark + " " + txt + " (" + when + ")" + (coach ? " — فقط برای مربی: " + coach + " (عددِ درست را لو نده" + (mark === "✓" || mark === "≈" || mark === "·" ? ")" : "؛ بگذار خودش همین تکه را دوباره حساب کند)") : "")];
+      on.forEach(function (r) { var sr = r.stale ? "⟳ کهنه — سطری که رویش بنا شده عوض شده" : !c.ok && her !== "" ? "روی همین ✗ بنا شده" : "روی همین سطر بنا شده"; if (r.stale || (!c.ok && her !== "")) good = false;
+        L.push("  ↳ نتیجهٔ اعلام‌شدهٔ او «" + (r.span || r.text || fa(r.value)) + "» — " + sr); });
+      items.push({ i: i, good: good, lines: L });
+    });
+    var dropped = 0;
+    while (items.length > cap) { var k = -1; for (var j = 0; j < items.length; j++) if (items[j].good) { k = j; break; } if (k < 0) k = 0; items.splice(k, 1); dropped++; }
+    var out = []; items.forEach(function (it) { it.lines.forEach(function (l) { out.push(l); }); });
+    return { lines: out, dropped: dropped };
+  };
+  ST.ml2CoachBlock = function (s) {
+    if (!(A.Q31 && A.Q31.ML2)) return "";
+    var st = ST.ml2Store(s); if (!st || !(st.calcs || []).length) return "";
+    var um = lastUser(s), mid = um && AS && AS.msgId ? AS.msgId(um) : "", r = ST.ml2CalcLines(st, mid); if (!r.lines.length) return "";
+    var out = ["# حساب‌های ثبت‌شده (از دفترِ صفحه، نه از متنِ خام: سطرهای حسابِ خودِ او در همین پیام و پیام‌های پیشین، با حکمِ ذخیره‌شده)"];
+    r.lines.forEach(function (l) { out.push("- زمینه (نه پرسشِ دوم): " + l); });
+    if (r.dropped) out.push("- زمینه (نه پرسشِ دوم): (" + fa(String(r.dropped)) + " سطرِ قدیمی‌ترِ دیگر برای کوتاهی نیامد)");
+    out.push("- زمینه (نه پرسشِ دوم): «فقط برای مربی» را به او نگو — عددِ درست را لو نده؛ دربارهٔ ✗ بگذار خودش همان تکه را دوباره حساب کند و جای لغزش را بیابد؛ «≈» گردِ درست است، آن را غلط نخوان؛ «⟳ کهنه» یعنی داده‌اش بعداً عوض شد — بگذار خودش با عددِ تازه دوباره حساب کند. این فهرست فقط حساب است، نه داوریِ خودِ گام.");
+    return out.join("\n");
+  };
+  if (AS && AS.promptHooks) AS.promptHooks.push(function (s) { try { return ST.ml2CoachBlock(s); } catch (e) { return ""; } });
 })(APP);
 /* ===== «داورِ پاسخ» — یک خواننده برای همهٔ پرسش‌های بازِ صفحه — دورِ ۳۱ ِ تورِ پولیا (DECISIONS_R31 C208، F23؛ C221، C222) — a47_answer.js =====
    ریشه (F23): هر زیرسامانه پاسخِ کوتاهِ او را به پرسشِ بازِ خودش می‌بست، بی‌خبر از پرسش‌های دیگر و از آنچه پاسخ نام می‌برد:
@@ -68039,6 +68093,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
    fixes a derivation and retract.when a day; deadlines.replaces marks the old deadline moved; deadline_done.how = done | cancelled.
    Contract ml2.x4 (S6): «feeds a result» is id-based (results[].calc_id; the value comparison survives only for the old shape, marked for
    removal); a Result carries calc_id; a DeadlineDone carries outcome (her words on how the exam / deadline went) onto the closed row.
+   ST prep (ml2-stprep, STATE ruling Q3): a Result whose calc_id names a calc carries derive {inputs:[calc_id], result}, so her stated result
+   built on a calc goes stale with that calc (reachability) and comes back on a take-back.
    Contract ml2.x3 (S4): ruling R1 — her number that is the correct rounding at her last written digit is booked exact:false, rounded:true,
    with no question (her sign of approximation is kept as evidence, approx_span); a wrong line keeps her numbers (ok:false) and goes to the
    ask queue ONLY when it feeds a result or a verdict of the same message (EV.feeds). Ruling R2 — a plan or deadline close is ONE record:
@@ -68122,7 +68178,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     });
     var dv = function (x) { return Array.isArray(x.inputs) ? { inputs: x.inputs.map(str), result: "", expr: "" } : null; };
     L("plans").forEach(function (p) { push("Plan", { problem_id: str(p.problem_id), payload: { rid: str(p.id), text: str(p.text), when: { span: "", hour: "", iso: str(p.when) }, repeat: { per: "", n: 0 }, same_as: "", on_guess: "", step_id: "" }, derive: dv(p) }); });
-    L("results").forEach(function (r) { push("Result", { problem_id: str(r.problem_id), payload: { rid: str(r.id), kind: "final", value: str(r.value), step: "", text: str(r.text) }, derive: dv(r) }); });
+    // an open result: its own inputs list, else (ST prep, ruling Q3) the calc it names by calc_id
+    L("results").forEach(function (r) { var d = dv(r) || (r.calc_id ? { inputs: [str(r.calc_id)], result: str(r.value), expr: "" } : null);
+      push("Result", { problem_id: str(r.problem_id), payload: { rid: str(r.id), kind: "final", value: str(r.value), step: "", text: str(r.text), calc_id: str(r.calc_id || "") }, derive: d }); });
     L("steps").forEach(function (s) { push("Step", { problem_id: str(s.problem_id), payload: { step_id: str(s.id), text: str(s.text), done: "" }, derive: dv(s) }); });
     L("guesses").forEach(function (g) { push("Guess", { problem_id: str(g.problem_id), payload: { rid: str(g.id), text: str(g.text) } }); });
     L("fcasts").forEach(function (f) { push("Forecast", { payload: { rid: str(f.id), q: str(f.text || f.q), p: f.p == null ? null : Number(f.p), due: { span: "", hour: "", iso: str(f.due) } } }); });
@@ -68231,7 +68289,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     });
     each("results", out.results, function (r, i) {
       if (r.value !== "" && !V.hasReading(r.span, r.value)) return "result value is not a reading of its span";
-      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span), calc_id: r.calc_id ? lid(r.calc_id) : "" } }, r.problem_ref); return "";
+      // ST prep (STATE ruling Q3 of «ml2-s6 DONE»): a result that IS the value of one of her calcs is derived from it — her stated result goes
+      // stale when an input of that calc is corrected, by reachability over this edge (never by digits); a take-back restores it
+      var cid = r.calc_id ? lid(r.calc_id) : "";
+      push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span), calc_id: cid },
+        derive: cid ? { inputs: [cid], result: str(r.value), expr: "" } : null }, r.problem_ref); return "";
     });
     each("steps", out.steps, function (s) { push("Step", { span: s.span, payload: { step_id: s.step_id, done: s.done, text: "" } }); return ""; });
     each("check", out.check, function (c) { push("Check", { span: c.span, payload: {} }, c.problem_ref); return ""; });
