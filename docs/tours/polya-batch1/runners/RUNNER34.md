@@ -2,7 +2,7 @@
 
 Read RUNNER.md … RUNNER33.md, including all ADDENDA, then this file. This file overrides them.
 
-**Status: DRAFT** until the coordinator fills in the head in LAUNCH34.md.
+**Status: FINAL** (2026-12-23). Page = work branch head **a94f8a8b** (merge34 = fcast33 + take33 + stale33 + disp34; merged-tree filter clean: 0 unexplained, closed questions 297 ⇒ 259 on the frozen r31 replies — `reports/fix34/merge34_filter.md`).
 
 ## Why this round
 This round is both checkpoints:
@@ -38,7 +38,7 @@ Read these reports, each in full:
 - `reports/fix33/stale33_handback*.md`
   - The datum is bound by provenance, never by equal digits.
   - Steps she rewrote carry `der33`.
-- `reports/fix34/disp34.md`, if merged: display fixes, and the s21 kit key 1.Qd7.
+- `reports/fix34/disp34_handback.md` (MERGED): display fixes — no-op correction rows hidden, a REAL removal shown as a labelled row, technical text in plain Persian, «تو/شما» taken only from the model's `coach_state.register` (elder rule kept), Persian days in 🔭.
 - The STATE.md rulings of 2026-12-23.
 
 ## Runner model and LIVE rule
@@ -60,8 +60,8 @@ Act as a strong model doing its job, not as a tester trying to make the page pas
 
 ## Kit
 Your group's round-33 kit is in `T/round33X/<sid>/`. Copy her side (ctl) into `T/round34X/<sid>/` and re-run it LIVE.
-- **Group D also re-runs the 9 scenarios that were INCOMPLETE in round 33**, from their round-32 kit if round 33 has none. Run each to its end.
-- **s21:** the kit key move is 1.Qd7. The round-33 kit solution was illegal (C33-1).
+- **Group D also runs to its END every arm of the 9 scenarios that were INCOMPLETE in round 33: s32, s33, s34, s35, oD1e, oD1e2, oD1t, oD1t2, oD1x.** A required arm that still cannot run is «NOT RUN: <why>» and the scenario cannot be PASS.
+- **s21 (group C):** use the corrected kit in `docs/tours/polya-batch1/kit/latest/C/s21/ctl/`, NOT `T/round33C/s21`. The position is now FEN `5k2/8/8/5K2/8/8/8/R2Q4 w` (white king f5); 1.Qd7 is the unique quiet key, then 2.Ra8#. The round-33 position had a mate in one (C33-1).
 - Mark copied steps «from r33 kit» and new steps «new».
 
 ## REQUIRED THIS ROUND
