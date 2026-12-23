@@ -12,6 +12,7 @@ Mandate: design `docs/decisions/2026-12-23-ml2-design.md` §3.3, §8.1, §9 row 
 6. bind_oracle 373/373 NO ERRORS, exit 0 (`S/ml2s2/bind.log`, `bind2.log`).
 7. Docs: WORKLOG (202), PROGRESS 199, HANDBOOK §12 row 137; AUDIT_LOG line; experiences `## Update 2026-12-23 … «ml2-s2»`. Docs gate 14 passed.
 
-## Running / next
-- `test_tour1_r33_fcast.js` then `test_tour1_r33_take.js` (logs `S/ml2s2/fcast.log`, `take.log`) — result to be recorded here.
-- Then hand-back. S3 (shadow mode) is the first caller of `APP.EV49` and `APP.V50`.
+8. On the final head (bundle `lla.dc6bb2c884.js`): bind_oracle 373/373 NO ERRORS exit 0 (`S/ml2s2/bind3.log`); `test_tour1_r33_fcast.js` PASS exit 0 (closed questions 40, `fcast2.log`); `test_tour1_r33_take.js` NO ERRORS exit 0 (`take2.log`). Earlier head gave the same (`bind.log`, `fcast.log`, `take.log`). In-page smoke: `APP.EV49`/`APP.V50` present, fold + take-back work in the browser, 0 page errors.
+
+## State: DONE — handed back
+Nothing for ml2-s2 after the hand-back. The coordinator renumbers docs at merge if S0 lands first. S3 (shadow mode) is the first caller of `APP.EV49` and `APP.V50`.
