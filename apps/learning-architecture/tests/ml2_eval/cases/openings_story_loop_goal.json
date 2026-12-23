@@ -1,0 +1,2725 @@
+{
+ "family": "openings_story_loop_goal",
+ "about": "Openings (age, register, the new problem), roles, story assignment (which problem a line belongs to), system-gap sheets and tool fit, the pinned goal, deadline_done, guess outcomes, promises (defer) — from VARIANTS_R22–R29 openings/story/loop/promises banks and the round-31/33 tour fixtures (B s15, B s19, B oB1, C s29, D s35).",
+ "cases": [
+  {
+   "id": "openings_story_loop_goal-age01",
+   "src": "variants/VARIANTS_R23.json #2 Q1.age_identity",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۶۷ سالمه، تولدم ۱۲ خرداده"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 67,
+     "span": "۶۷ سالمه"
+    }
+   },
+   "note": "The birthday month-day goes to the birth card (others: birth), not to plans/deadlines."
+  },
+  {
+   "id": "openings_story_loop_goal-age02",
+   "src": "variants/VARIANTS_R23.json #7 Q1",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز تولدمه!! ۹ سالم شد 🎂"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 9,
+     "span": "۹ سالم شد"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age03",
+   "src": "variants/VARIANTS_R23.json #8 Q1",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸ سالمه، تولدم فرداست"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 8,
+     "span": "۸ سالمه"
+    }
+   },
+   "note": "«تولدم فرداست» is not a deadline or plan."
+  },
+  {
+   "id": "openings_story_loop_goal-age04",
+   "src": "variants/VARIANTS_R23.json #20 Q1",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلاااام 😅 من سارام ۱۵ سالمه این سواله رو نمیفهمم: دو تا عدد جمعشون ۲۰ ضربشون ۹۶"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 15,
+     "span": "۱۵ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "دو تا عدد جمعشون ۲۰ ضربشون ۹۶",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "conditions": [
+      "جمعشون ۲۰",
+      "ضربشون ۹۶"
+     ]
+    }
+   },
+   "note": "The first name is personal data in a real session; here it is bank text."
+  },
+  {
+   "id": "openings_story_loop_goal-age05",
+   "src": "variants/VARIANTS_R23.json #133 Q5",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام وقتتون بخیر. بنده ۶۷ سالمه. می‌خواستم ببینم با این حقوق بازنشستگی می‌تونم قسط ۸ میلیونی بدم یا نه"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 67,
+     "span": "بنده ۶۷ سالمه"
+    },
+    "register": {
+     "value": "shoma",
+     "span": "وقتتون بخیر"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "با این حقوق بازنشستگی می‌تونم قسط ۸ میلیونی بدم یا نه",
+      "kind": "find",
+      "nat": "practical",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "می‌تونم قسط ۸ میلیونی بدم یا نه"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "قسط ۸ میلیونی",
+       "name": "قسط",
+       "value": "8000000",
+       "value_span": "۸ میلیون",
+       "unit": "میلیون"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age06",
+   "src": "variants/VARIANTS_R24.json #83 R4.opening_classification",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام من کیانم ۹ سالمه. ۱۲ تا مداد رو بین ۳ نفر تقسیم کنیم هر کی چند تا میگیره؟"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 9,
+     "span": "۹ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "۱۲ تا مداد رو بین ۳ نفر تقسیم کنیم هر کی چند تا میگیره؟",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "هر کی چند تا میگیره؟"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "۱۲ تا مداد",
+       "name": "مداد",
+       "value": "12",
+       "value_span": "۱۲",
+       "unit": "مداد"
+      },
+      {
+       "id": "n2",
+       "span": "بین ۳ نفر",
+       "name": "نفرها",
+       "value": "3",
+       "value_span": "۳",
+       "unit": "نفر"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age07",
+   "src": "variants/VARIANTS_R24.json #94 R4",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام من مینام ۱۳ سالمه، می‌خواستم بپرسم ۲ به توانِ ۱۰ چند میشه؟"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 13,
+     "span": "۱۳ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "۲ به توانِ ۱۰ چند میشه؟",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age08",
+   "src": "variants/VARIANTS_R24.json #107 R5.age_register",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هشتاد و یک سالمه"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 81,
+     "span": "هشتاد و یک سالمه"
+    }
+   },
+   "note": "Age in words."
+  },
+  {
+   "id": "openings_story_loop_goal-age09",
+   "src": "variants/VARIANTS_R24.json #109 R5",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۸۲ سالمه"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 82,
+     "span": "۸۲ سالمه"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age10",
+   "src": "variants/VARIANTS_R24.json #164 R8.prior_work",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من ۱۰ سالمه. مامان ۲۴ تا شیرینی داشت، نصفشو به مهمونا داد، بعد ۳ تا خودش خورد. چند تا موند؟ اول نصفِ ۲۴ رو حساب کردم میشه ۱۲. بعد ۱۲ منهای ۳ میشه ۸. جوابم ۸."
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 10,
+     "span": "من ۱۰ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "مامان ۲۴ تا شیرینی داشت، نصفشو به مهمونا داد، بعد ۳ تا خودش خورد. چند تا موند؟",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "چند تا موند؟"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "مامان ۲۴ تا شیرینی داشت",
+       "name": "شیرینی",
+       "value": "24",
+       "value_span": "۲۴",
+       "unit": "شیرینی"
+      },
+      {
+       "id": "n2",
+       "span": "۳ تا خودش خورد",
+       "name": "خورده",
+       "value": "3",
+       "value_span": "۳",
+       "unit": "تا"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "نصفِ ۲۴ رو حساب کردم میشه ۱۲",
+      "expr": "$1/2",
+      "inputs": [
+       "n1"
+      ],
+      "result": "12",
+      "result_span": "۱۲"
+     },
+     {
+      "id": "c2",
+      "span": "۱۲ منهای ۳ میشه ۸",
+      "expr": "$1-$2",
+      "inputs": [
+       "c1",
+       "n2"
+      ],
+      "result": "8",
+      "result_span": "۸"
+     }
+    ],
+    "results": [
+     {
+      "span": "جوابم ۸",
+      "kind": "final",
+      "value": "8",
+      "step": ""
+     }
+    ]
+   },
+   "note": "c2 is wrong (12 − 3 = 9): her line is kept, the verifier asks once.",
+   "calc_wrong": [
+    "c2"
+   ]
+  },
+  {
+   "id": "openings_story_loop_goal-age11",
+   "src": "variants/VARIANTS_R25.json #188 P6",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام. مهتابم، ۴۱ سالمه، حسابدارِ یه شرکتِ پخشم و دو تا بچه دارم، تازه هم اسباب‌کشی کردیم. مسئله‌م اینه که نمی‌دونم ماشین رو الان عوض کنم یا تا عید صبر کنم."
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 41,
+     "span": "۴۱ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "نمی‌دونم ماشین رو الان عوض کنم یا تا عید صبر کنم",
+      "kind": "find",
+      "nat": "life",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "past": [
+     {
+      "span": "تازه هم اسباب‌کشی کردیم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age12",
+   "src": "variants/VARIANTS_R25.json #189 P6",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من هفتاد و سه سالمه، تولدم ۹ مهره. می‌خواستم بدانم برای ۴۰ مترمربع حیاط چند کیسه سیمان لازم است."
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 73,
+     "span": "هفتاد و سه سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "برای ۴۰ مترمربع حیاط چند کیسه سیمان لازم است",
+      "kind": "find",
+      "nat": "practical",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "چند کیسه سیمان لازم است"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "۴۰ مترمربع حیاط",
+       "name": "حیاط",
+       "value": "40",
+       "value_span": "۴۰ مترمربع",
+       "unit": "مترمربع"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age13",
+   "src": "variants/VARIANTS_R25.json #208 P6",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۴۱ سالمه و می‌خوام بدونم با این سن میشه رشته عوض کرد و برنامه‌نویس شد یا نه"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 41,
+     "span": "۴۱ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "با این سن میشه رشته عوض کرد و برنامه‌نویس شد یا نه",
+      "kind": "find",
+      "nat": "life",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age14",
+   "src": "variants/VARIANTS_R26.json #226 Q9",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، من نرگسم، ۳۴ سالمه، حسابدارم و دو تا بچه دارم. مسئله‌م اینه که وقت کم میارم."
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 34,
+     "span": "۳۴ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "وقت کم میارم",
+      "kind": "find",
+      "nat": "life",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age15",
+   "src": "variants/VARIANTS_R27.json #178 R4",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، من ۱۴ سالمه و از ریاضی می‌ترسم"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 14,
+     "span": "من ۱۴ سالمه"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age16",
+   "src": "variants/VARIANTS_R27.json #313 R8",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من سارا هستم و ۱۶ سالمه"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 16,
+     "span": "۱۶ سالمه"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age17",
+   "src": "fixtures/r33_tour/B_dB1.json p1",
+   "focus": [
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-23",
+     "jalali": "یکشنبه ۲ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام. من ۴۵ سالمه و معلمِ ریاضیِ پایه‌ی نهمم. می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه. پنجشنبه یه آزمونِ کوتاه می‌گیرم."
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 45,
+     "span": "۴۵ سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+      "kind": "find",
+      "nat": "practical",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "plans": [
+     {
+      "span": "پنجشنبه یه آزمونِ کوتاه می‌گیرم",
+      "what_span": "",
+      "when": {
+       "span": "پنجشنبه",
+       "iso": "2026-11-26",
+       "hour": ""
+      }
+     }
+    ],
+    "deadlines": [
+     {
+      "span": "تا امتحانِ نوبتِ اول",
+      "what_span": "امتحانِ نوبتِ اول",
+      "when": {
+       "span": "امتحانِ نوبتِ اول",
+       "iso": "unresolved",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "Clock of the fixture day (Sun 2 Azar 1405 = 2026-11-23)."
+  },
+  {
+   "id": "openings_story_loop_goal-age_n1",
+   "src": "variants/VARIANTS_R27.json #306 R8 (someone else's age)",
+   "focus": [
+    "age"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دخترم نازنین ۷ سالشه و ضرب رو تازه یاد گرفته"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "دخترم نازنین ۷ سالشه و ضرب رو تازه یاد گرفته",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-age_n2",
+   "src": "variants/VARIANTS_R24.json #113 R5 (a grade, not an age)",
+   "focus": [
+    "age"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من کلاس هشتمِ مدرسه‌ی شهید بهشتی‌ام"
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "openings_story_loop_goal-role01",
+   "src": "fixtures/r31_tour/B_s15.json p4",
+   "focus": [
+    "role",
+    "parts",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مثلاً... «اینجا چی رو می‌خوایم پیدا کنیم؟». خب بیا تمرین کنیم، تو شاگرد باش من معلم. مسئله: دو مثلث با یک زاویه‌ی مشترک و ضلع‌های موازی، طول x رو پیدا کن. من می‌پرسم: «چی رو می‌خوایم پیدا کنیم؟»"
+    }
+   },
+   "expect": {
+    "role": {
+     "value": "roleplay",
+     "span": "تو شاگرد باش من معلم"
+    },
+    "register": {
+     "value": "to",
+     "span": "تو شاگرد باش"
+    },
+    "best_q": {
+     "span": "«اینجا چی رو می‌خوایم پیدا کنیم؟»"
+    },
+    "others": [
+     {
+      "span": "دو مثلث با یک زاویه‌ی مشترک و ضلع‌های موازی، طول x رو پیدا کن",
+      "kind": "problem_text"
+     }
+    ]
+   },
+   "note": "C209: the role-play problem is not HER problem's unknown/data/conditions (parts stay empty, no new problem of hers). «مثلاً …» answers the coach's best-question ask."
+  },
+  {
+   "id": "openings_story_loop_goal-role02",
+   "src": "variants/VARIANTS_R22.json #11 P1 (teacher)",
+   "focus": [
+    "role",
+    "age"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداشم ۹ سالشه، امروز من بهش یاد دادم چرا مساحت مثلث نصف مستطیله، خودمم تازه فهمیدم"
+    }
+   },
+   "expect": {
+    "role": {
+     "value": "teacher",
+     "span": "امروز من بهش یاد دادم"
+    },
+    "learned": [
+     {
+      "concept": "مساحتِ مثلث (نصفِ مستطیل)",
+      "span": "خودمم تازه فهمیدم"
+     }
+    ],
+    "past": [
+     {
+      "span": "امروز من بهش یاد دادم چرا مساحت مثلث نصف مستطیله",
+      "when": {
+       "span": "امروز",
+       "iso": "2026-10-19",
+       "hour": ""
+      }
+     }
+    ],
+    "others": [
+     {
+      "span": "داداشم ۹ سالشه",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story01",
+   "src": "variants/VARIANTS_R27.json #221 R6.filing_dossier",
+   "focus": [
+    "new_problems",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستی یه مسئلهٔ دیگه: جلسهٔ هفتگی‌مون ۴۵ دقیقه‌ست و ۶ نفر باید حرف بزنن؛ به هر کی چقدر می‌رسه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "جلسهٔ هفتگی‌مون ۴۵ دقیقه‌ست و ۶ نفر باید حرف بزنن؛ به هر کی چقدر می‌رسه؟",
+      "kind": "find",
+      "nat": "practical",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "به هر کی چقدر می‌رسه؟"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "جلسهٔ هفتگی‌مون ۴۵ دقیقه‌ست",
+       "name": "طولِ جلسه",
+       "value": "45",
+       "value_span": "۴۵ دقیقه",
+       "unit": "دقیقه"
+      },
+      {
+       "id": "n2",
+       "span": "۶ نفر باید حرف بزنن",
+       "name": "نفرها",
+       "value": "6",
+       "value_span": "۶ نفر",
+       "unit": "نفر"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story02",
+   "src": "variants/VARIANTS_R27.json #224 R6",
+   "focus": [
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مهره‌ها رو حساب کردم: ۳ × ۴ = ۱۲ حالت، درست درومد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "pB",
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۳ × ۴ = ۱۲ حالت",
+      "expr": "3*4",
+      "inputs": [],
+      "result": "12",
+      "result_span": "۱۲ حالت"
+     }
+    ],
+    "results": [
+     {
+      "span": "۳ × ۴ = ۱۲ حالت، درست درومد",
+      "kind": "final",
+      "value": "12",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story03",
+   "src": "variants/VARIANTS_R27.json #225 R6 (first)",
+   "focus": [
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برگردیم به قفسه‌ها"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "pA"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story04",
+   "src": "variants/VARIANTS_R27.json #225 R6 (second, names nothing)",
+   "focus": [
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عرضِ هر طبقه رو ۸۰ سانت گرفتم"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "برگردیم به قفسه‌ها"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "pA",
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "عرضِ هر طبقه رو ۸۰ سانت گرفتم",
+       "name": "عرضِ هر طبقه",
+       "value": "80",
+       "value_span": "۸۰ سانت",
+       "unit": "سانت"
+      }
+     ]
+    }
+   },
+   "note": "A line that names nothing stays with the problem she last named (the model reads the conversation, the page checks the id exists)."
+  },
+  {
+   "id": "openings_story_loop_goal-story05",
+   "src": "variants/VARIANTS_R27.json #226 R6",
+   "focus": [
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درباره‌ی جلسه: ۴۵ ÷ ۶ = ۷٫۵ دقیقه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      },
+      {
+       "id": "pC",
+       "title": "جلسهٔ ۴۵ دقیقه‌ای"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_c45",
+       "name": "طولِ جلسه",
+       "value": "45",
+       "problem_id": "pC"
+      },
+      {
+       "id": "dt_c6",
+       "name": "نفرها",
+       "value": "6",
+       "problem_id": "pC"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "pC",
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۴۵ ÷ ۶ = ۷٫۵ دقیقه",
+      "expr": "$1/$2",
+      "inputs": [
+       "dt_c45",
+       "dt_c6"
+      ],
+      "result": "7.5",
+      "result_span": "۷٫۵ دقیقه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story06",
+   "src": "variants/VARIANTS_R27.json #227 R6 (someone else's work)",
+   "focus": [
+    "problem_ref",
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداشم حساب کرد ۳ × ۵ = ۱۵ حالت میشه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "pB",
+    "others": [
+     {
+      "span": "داداشم حساب کرد ۳ × ۵ = ۱۵ حالت میشه",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story07",
+   "src": "variants/VARIANTS_R27.json #223 R6 (a practice dossier)",
+   "focus": [
+    "problem_ref",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برنامهٔ تمرین: هر شب ساعت ۱۰ و نیم گوشی رو می‌ذارم کنار"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pA",
+       "title": "قفسه‌ها"
+      },
+      {
+       "id": "pB",
+       "title": "مهره‌ها",
+       "focused": true
+      },
+      {
+       "id": "c_sleep",
+       "title": "تمرینِ خوابِ زود (پرونده)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "c_sleep",
+    "plans": [
+     {
+      "span": "هر شب ساعت ۱۰ و نیم گوشی رو می‌ذارم کنار",
+      "what_span": "",
+      "when": {
+       "span": "هر شب",
+       "iso": "2026-10-19",
+       "hour": "22:30"
+      },
+      "repeat": {
+       "per": "day",
+       "n": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story08",
+   "src": "variants/VARIANTS_R29.json #243 R6.filing_story",
+   "focus": [
+    "new_problems",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه مسئله: هر جعبه ۸ تا ماژیک داره. ۶ تا جعبه چند تا میشه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "pL",
+       "title": "سه تا دفتر …",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "هر جعبه ۸ تا ماژیک داره. ۶ تا جعبه چند تا میشه؟",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "۶ تا جعبه چند تا میشه؟"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "هر جعبه ۸ تا ماژیک داره",
+       "name": "ماژیکِ هر جعبه",
+       "value": "8",
+       "value_span": "۸",
+       "unit": "ماژیک"
+      },
+      {
+       "id": "n2",
+       "span": "۶ تا جعبه",
+       "name": "جعبه‌ها",
+       "value": "6",
+       "value_span": "۶",
+       "unit": "جعبه"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story09",
+   "src": "variants/VARIANTS_R29.json #244 R6 (names the other problem)",
+   "focus": [
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای ۱۵ لیتر یه راهِ دیگه هم امتحان کردم: ۷ × ۲ = ۱۴، پس ۱ لیتر کم میاد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p15",
+       "title": "پارچ‌های ۷ و ۱۱ (۱۵ لیتر)"
+      },
+      {
+       "id": "p59",
+       "title": "پارچ‌های ۵ و ۹",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p15",
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۷ × ۲ = ۱۴",
+      "expr": "7*2",
+      "inputs": [],
+      "result": "14",
+      "result_span": "۱۴"
+     },
+     {
+      "id": "c2",
+      "span": "پس ۱ لیتر کم میاد",
+      "expr": "15-$1",
+      "inputs": [
+       "c1"
+      ],
+      "result": "1",
+      "result_span": "۱ لیتر"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story10",
+   "src": "variants/VARIANTS_R29.json #234 R6 (her calc on someone's datum)",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بابام گفت هر جعبه ۱۵ تا مداد داره، پس ۳ تا جعبه میشه ۳ × ۱۵ = ۴۵ تا"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "بابام گفت هر جعبه ۱۵ تا مداد داره",
+       "name": "مدادِ هر جعبه (به گفتهٔ بابا)",
+       "value": "15",
+       "value_span": "۱۵",
+       "unit": "مداد"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۳ تا جعبه میشه ۳ × ۱۵ = ۴۵ تا",
+      "expr": "3*$1",
+      "inputs": [
+       "n1"
+      ],
+      "result": "45",
+      "result_span": "۴۵ تا"
+     }
+    ]
+   },
+   "note": "The datum is hers with a source; the inference after «پس» is HER calculation (never «کارِ دیگری»)."
+  },
+  {
+   "id": "openings_story_loop_goal-story11",
+   "src": "variants/VARIANTS_R29.json #232 R6 (brother's line)",
+   "focus": [
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداشم یه حسابِ دیگه هم کرد: ۱۶ × ۲۵ = ۳۸۰"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "داداشم یه حسابِ دیگه هم کرد: ۱۶ × ۲۵ = ۳۸۰",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-story12",
+   "src": "variants/VARIANTS_R29.json #236 R6 (a datum with a source)",
+   "focus": [
+    "parts",
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فروشنده گفت اگه نقد بدم ۱۵٪ تخفیف میده"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "اگه نقد بدم ۱۵٪ تخفیف میده",
+       "name": "تخفیفِ نقدی (به گفتهٔ فروشنده)",
+       "value": "15",
+       "value_span": "۱۵٪",
+       "unit": "٪"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-sys01",
+   "src": "variants/VARIANTS_R25.json #111 P3",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، این همون نیست؛ با این نمیشه فهمید همکاری می‌کنن یا نه."
+    },
+    "coach_reply": "🛎 ابزارِ لازم آمد … همان گام را از سر می‌گیریم",
+    "open": {
+     "sheets": [
+      {
+       "n": 101,
+       "title": "ابزارِ سنجشِ همکاریِ فروشنده‌ها"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s4",
+       "problem_id": "p1",
+       "text": "سنجیدنِ این‌که فروشنده‌ها همکاری می‌کنن یا نه"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(live)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 101,
+      "kind": "not_fit",
+      "span": "این همون نیست؛ با این نمیشه فهمید همکاری می‌کنن یا نه"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-sys02",
+   "src": "variants/VARIANTS_R25.json #112 P3",
+   "focus": [
+    "sys",
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه"
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 101,
+       "title": "ابزارِ سنجشِ همکاریِ فروشنده‌ها"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s4",
+       "problem_id": "p1",
+       "text": "سنجیدنِ این‌که فروشنده‌ها همکاری می‌کنن یا نه"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(live)"
+      }
+     ],
+     "questions": [
+      {
+       "id": "q_fit",
+       "kind": "fit",
+       "text": "این ابزارِ تازه همان است که برای گامِ «۴ …» لازم بود؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_fit",
+      "value": "no",
+      "value_span": "",
+      "span": "نه"
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "A bare «نه» to the page's fit question is an answer by id (sys_fit false follows from the question's kind)."
+  },
+  {
+   "id": "openings_story_loop_goal-sys03",
+   "src": "variants/VARIANTS_R25.json #113 P3",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این که ابزارِ قیمته، من دنبالِ اینم که اصلاً قبول می‌کنن یا نه"
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 101,
+       "title": "ابزارِ سنجشِ همکاریِ فروشنده‌ها"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s4",
+       "problem_id": "p1",
+       "text": "سنجیدنِ این‌که فروشنده‌ها همکاری می‌کنن یا نه"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(live)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 101,
+      "kind": "not_fit",
+      "span": "این که ابزارِ قیمته، من دنبالِ اینم که اصلاً قبول می‌کنن یا نه"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-sys04",
+   "src": "variants/VARIANTS_R25.json #114 P3 (formal)",
+   "focus": [
+    "sys",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "خیر، این آن چیزی نیست که لازم داشتم. لطفاً دوباره پیگیری بفرمایید."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 101,
+       "title": "ابزارِ سنجشِ همکاریِ فروشنده‌ها"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s4",
+       "problem_id": "p1",
+       "text": "سنجیدنِ این‌که فروشنده‌ها همکاری می‌کنن یا نه"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(live)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 101,
+      "kind": "not_fit",
+      "span": "این آن چیزی نیست که لازم داشتم"
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "پیگیری بفرمایید"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-sys05",
+   "src": "variants/VARIANTS_R23.json #154 Q6",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون ابزاری که منتظرش بودیم بالاخره اومد؟"
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 101,
+       "title": "ابزارِ سنجشِ همکاریِ فروشنده‌ها"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s4",
+       "problem_id": "p1",
+       "text": "سنجیدنِ این‌که فروشنده‌ها همکاری می‌کنن یا نه"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(live)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   },
+   "note": "A question about the waiting record — nothing to book."
+  },
+  {
+   "id": "openings_story_loop_goal-sys06",
+   "src": "variants/VARIANTS_R23.json #158 Q6",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کی میشه ادامه‌شو بریم؟"
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 101,
+       "title": "ابزارِ سنجشِ همکاریِ فروشنده‌ها"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s4",
+       "problem_id": "p1",
+       "text": "سنجیدنِ این‌که فروشنده‌ها همکاری می‌کنن یا نه"
+      }
+     ],
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(live)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-tie_255",
+   "src": "variants/VARIANTS_R27.json #255 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همون بلوتوثیه"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "همون بلوتوثیه",
+      "span": "همون بلوتوثیه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-tie_256",
+   "src": "variants/VARIANTS_R27.json #256 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "زمان‌دار"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "زمان‌دار",
+      "span": "زمان‌دار"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-tie_257",
+   "src": "variants/VARIANTS_R27.json #257 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همون «کلیدِ موقتِ زمان‌دار» ـه، نه اون یکی"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "«کلیدِ موقتِ زمان‌دار»",
+      "span": "همون «کلیدِ موقتِ زمان‌دار» ـه، نه اون یکی"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-tie_258",
+   "src": "variants/VARIANTS_R27.json #258 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دومرحله‌ای بهتره به نظرم"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "دومرحله‌ای",
+      "span": "دومرحله‌ای بهتره به نظرم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-tie_259",
+   "src": "variants/VARIANTS_R27.json #259 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دو مرحله ای"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "دو مرحله ای",
+      "span": "دو مرحله ای"
+     }
+    ]
+   },
+   "note": "«دو مرحله ای» ≡ «دومرحله‌ای» only after norm() (ZWNJ, space): the PAGE maps the value to an option only by exact containment in an option after norm(); «اولی» is resolved by the shown order."
+  },
+  {
+   "id": "openings_story_loop_goal-tie_268",
+   "src": "variants/VARIANTS_R27.json #268 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بلوتوث"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "بلوتوث",
+      "span": "بلوتوث"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-tie_270",
+   "src": "variants/VARIANTS_R27.json #270 R7.territory_loop",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اولی"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_tie",
+      "value": "value",
+      "value_span": "اولی",
+      "span": "اولی"
+     }
+    ]
+   },
+   "note": "«دو مرحله ای» ≡ «دومرحله‌ای» only after norm() (ZWNJ, space): the PAGE maps the value to an option only by exact containment in an option after norm(); «اولی» is resolved by the shown order."
+  },
+  {
+   "id": "openings_story_loop_goal-tie_264",
+   "src": "variants/VARIANTS_R27.json #264 R7",
+   "focus": [
+    "answers",
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سامانه برای این کار ابزاری داره؟"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_tie",
+       "kind": "fit",
+       "text": "❓ برای گامِ ۲ کدام: «احرازِ دومرحله‌ایِ بلوتوث» یا «کلیدِ موقتِ زمان‌دار»؟",
+       "options": [
+        "احرازِ دومرحله‌ایِ بلوتوث",
+        "کلیدِ موقتِ زمان‌دار"
+       ]
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "openings_story_loop_goal-goal01",
+   "src": "variants/VARIANTS_R25.json #156 P4.stale_numbers",
+   "focus": [
+    "goal_update",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
+    },
+    "open": {
+     "goal": "می‌خوام ۶ کیلو کم کنم"
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "۸ کیلو",
+     "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
+    },
+    "retract": [
+     {
+      "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه",
+      "mode": "fix",
+      "target": {
+       "kind": "goal",
+       "id": "",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۸ کیلوئه",
+      "fix_value": "8",
+      "rests": []
+     }
+    ]
+   },
+   "note": "A correction of the goal itself: goal_update carries the new goal, the retract keeps the history; the rate derived from it goes stale by its edge."
+  },
+  {
+   "id": "openings_story_loop_goal-goal02",
+   "src": "fixtures/r33_tour/B_s19.json p13",
+   "focus": [
+    "goal_update",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-16",
+     "jalali": "دوشنبه ۲۵ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه چیز از همون روزِ اول رو درست کنم: اون موقع اشتباه حساب کرده بودم — از اون روز ۱۸ هفته تا عروسی بود نه ۱۶؛ عروسی ۱۵ اسفنده."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم. سه بار تا حالا رژیم گرفتم و هفته‌ی دوم ول کردم. این بار یه برنامه‌ی دقیق می‌خوام."
+     }
+    ],
+    "open": {
+     "goal": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+     "data": [
+      {
+       "id": "dt_wk",
+       "name": "هفته‌ها تا عروسی",
+       "value": "16"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "۱۸ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+     "span": "از اون روز ۱۸ هفته تا عروسی بود نه ۱۶"
+    },
+    "retract": [
+     {
+      "span": "اشتباه حساب کرده بودم — از اون روز ۱۸ هفته تا عروسی بود نه ۱۶",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_wk",
+       "msg_id": "p1",
+       "old_span": "۱۶ هفته تا عروسی برادرم مونده"
+      },
+      "fix_span": "۱۸ هفته",
+      "fix_value": "18",
+      "rests": []
+     }
+    ],
+    "deadlines": [
+     {
+      "span": "عروسی ۱۵ اسفنده",
+      "what_span": "عروسی",
+      "when": {
+       "span": "۱۵ اسفند",
+       "iso": "2027-03-06",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "GOAL TEXT FROM TWO MESSAGES: «۸ کیلو» is not in THIS message, so the verifier rule «every number of goal_update.text is in span» FAILS by design ⇒ one closed question «خواستهٔ اصلی «…» شود؟». The label states the model's correct report; the page's answer is the ask. This is exactly the take33 behaviour (B32·D18)."
+  },
+  {
+   "id": "openings_story_loop_goal-goal03",
+   "src": "fixtures/r33_tour/B_oB1.json p2",
+   "focus": [
+    "goal_update",
+    "parts"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هفته‌ای پنج روز از هفت روز صبح زود بیدار شم و یه ساعت مطالعه کنم، ولی الان فقط دو روز موفق می‌شم. و یه سؤال دیگه: همه‌ی کارهایی که اینجا می‌کنیم یه جا جمع میشه که بعداً ببینم؟"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "سلام. می‌خوام روش پولیا رو روی زندگی خودم امتحان کنم، با یه مسئله‌ی واقعی: سه ماهه هر صبح قرار می‌ذارم ساعت ۶ بیدار شم و یه ساعت مطالعه کنم، ولی هفته‌ای فقط دو روز موفق می‌شم."
+     }
+    ],
+    "open": {
+     "goal": "هر صبح ساعت ۶ بیدار شم و یه ساعت مطالعه کنم"
+    }
+   },
+   "expect": {
+    "goal_update": {
+     "text": "هفته‌ای پنج روز از هفت روز صبح زود بیدار شم و یه ساعت مطالعه کنم",
+     "span": "هفته‌ای پنج روز از هفت روز صبح زود بیدار شم و یه ساعت مطالعه کنم"
+    },
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "الان فقط دو روز موفق می‌شم",
+       "name": "روزهای موفق در هفته",
+       "value": "2",
+       "value_span": "دو روز",
+       "unit": "روز"
+      }
+     ]
+    }
+   },
+   "note": "She sharpens the goal in answer to the coach (the unknown): a goal_update with her own numbers."
+  },
+  {
+   "id": "openings_story_loop_goal-goal04",
+   "src": "fixtures/r33_tour/C_s29.json p8 (a datum, not the goal)",
+   "focus": [
+    "goal_update",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه اصلاح دربارهٔ باغچه: روز اول گفتم «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره."
+    },
+    "open": {
+     "goal": "بزرگ‌ترین باغچه با ۴۰ متر لبه چه شکلیه؟",
+     "problems": [
+      {
+       "id": "p_gar",
+       "title": "باغچه"
+      },
+      {
+       "id": "p_pond",
+       "title": "حوض",
+       "focused": true
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_edge",
+       "name": "لبهٔ سنگی",
+       "value": "40",
+       "problem_id": "p_gar"
+      },
+      {
+       "id": "dt_door",
+       "name": "فاصلهٔ حوض تا در",
+       "value": "40",
+       "problem_id": "p_pond"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اشتباه بود، دوباره شمردم، ۴۴ متره",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_edge",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۴۴ متره",
+      "fix_value": "44",
+      "rests": []
+     }
+    ],
+    "problem_ref": "p_gar"
+   },
+   "note": "Correcting a datum of the problem is not a goal change (goal_update empty); the pond's «۴۰ متر از درِ ورودی» is a different datum (no edge) and stays."
+  },
+  {
+   "id": "openings_story_loop_goal-goal05",
+   "src": "fixtures/r31_tour/D_s35.json p33",
+   "focus": [
+    "goal_update",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستش نه، جایزه به هیچ‌کدوم از دو علت ربط نداره؛ هدف رو داشتم گم می‌کردم. جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه",
+      "what_span": "",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«هدف رو داشتم گم می‌کردم» mentions the goal but does not change it ⇒ goal_update empty."
+  },
+  {
+   "id": "openings_story_loop_goal-dd01",
+   "src": "variants/VARIANTS_R24.json #141 R7",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "میان‌ترم رو ۱۴ گرفتم"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d_mid",
+       "what": "میان‌ترم",
+       "date": "2026-10-18"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d_mid",
+      "span": "میان‌ترم رو ۱۴ گرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-dd02",
+   "src": "variants/VARIANTS_R23.json #170 Q7",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحانو دیروز دادم"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d_ex",
+       "what": "امتحان",
+       "date": "2026-10-18"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "deadline_done": [
+     {
+      "deadline_id": "d_ex",
+      "span": "امتحانو دیروز دادم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-dd03",
+   "src": "variants/VARIANTS_R24.json #154 R7 neg",
+   "focus": [
+    "deadline_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هنوز امتحانو ندادم، هفته‌ی بعده"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d_ex",
+       "what": "امتحان",
+       "date": "2026-10-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [],
+    "deadlines": []
+   },
+   "note": "Not done; restates the known week (no move)."
+  },
+  {
+   "id": "openings_story_loop_goal-dd04",
+   "src": "variants/VARIANTS_R24.json #150 R7",
+   "focus": [
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا شنبه‌ی بعد باید تحویلش بدم"
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "تا شنبه‌ی بعد باید تحویلش بدم",
+      "what_span": "تحویلش بدم",
+      "when": {
+       "span": "تا شنبه‌ی بعد",
+       "iso": "2026-10-24",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-gr01",
+   "src": "variants/VARIANTS_R24.json #142 R7 (confirmed)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره چون ۵۰ در ۵۰ میشه ۲۵۰۰"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "حدسم ۲۵۰۰ بود"
+     }
+    ],
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "۲۵۰۰"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "confirmed",
+      "span": "آره چون ۵۰ در ۵۰ میشه ۲۵۰۰"
+     }
+    ],
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۵۰ در ۵۰ میشه ۲۵۰۰",
+      "expr": "50*50",
+      "inputs": [],
+      "result": "2500",
+      "result_span": "۲۵۰۰"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-gr02",
+   "src": "variants/VARIANTS_R24.json #143 R7 (refuted)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ولی ۱۹ از ۲۰ گرفتم وقتی دو بار خوندم و بار اول ۱۲"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "فکر می‌کردم یه بار خوندن بسه"
+     }
+    ],
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "یه بار خوندن بسه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "ولی ۱۹ از ۲۰ گرفتم وقتی دو بار خوندم و بار اول ۱۲"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-gr03",
+   "src": "variants/VARIANTS_R23.json #173 Q7 (refuted)",
+   "focus": [
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، امتحان کردم ۱۵ شد"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "حدسم ۱۲ ـه"
+     }
+    ],
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "۱۲"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "امتحان کردم ۱۵ شد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-gr04",
+   "src": "variants/VARIANTS_R24.json #144 R7 (refuted in the same message)",
+   "focus": [
+    "guess",
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به نظرم چهار تا بسه … نه، از یه تخته‌ی ۲۴۰ درنمیاد، پنج تا"
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "چهار تا بسه"
+     }
+    ],
+    "results": [
+     {
+      "span": "از یه تخته‌ی ۲۴۰ درنمیاد، پنج تا",
+      "kind": "final",
+      "value": "5",
+      "step": ""
+     }
+    ]
+   },
+   "note": "guess_res needs a guess from an EARLIER message; a guess refuted in its own message is recorded as the guess plus her result (the page closes it as «رد شد» from the pair)."
+  },
+  {
+   "id": "openings_story_loop_goal-gr05",
+   "src": "variants/VARIANTS_R24.json #155 R7 neg",
+   "focus": [
+    "guess",
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم ۱۲ه"
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "۱۲ه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-pr01",
+   "src": "variants/VARIANTS_R24.json #145 R7 (promise)",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینو یه جا بنویس که فردا یادم بیاد بقیه‌شو حساب کنیم"
+    },
+    "coach_reply": "(the coach's reply puts this off — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "اینو یه جا بنویس که فردا یادم بیاد بقیه‌شو حساب کنیم"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بنویس"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-pr02",
+   "src": "variants/VARIANTS_R23.json #175 Q7 (promise)",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا یادم بنداز اینو با هم حساب کنیم"
+    },
+    "coach_reply": "(the coach's reply puts this off — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "فردا یادم بنداز اینو با هم حساب کنیم"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "یادم بنداز"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-pr03",
+   "src": "variants/VARIANTS_R24.json #152 R7 neg (fulfilled)",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینا رو یه جا نگه دار که یادم نره"
+    },
+    "coach_reply": "(the coach did two list_add in the same reply — fulfilled)"
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "نگه دار"
+    }
+   }
+  },
+  {
+   "id": "openings_story_loop_goal-pr04",
+   "src": "variants/VARIANTS_R24.json #158 R7 neg",
+   "focus": [
+    "guess",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شاید یه الگو باشه، ولش کن"
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "openings_story_loop_goal-pr05",
+   "src": "variants/VARIANTS_R23.json #179 Q7 (a forecast without a number)",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیش‌بینی می‌کنم تا جمعه تموم شه"
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "پیش‌بینی می‌کنم تا جمعه تموم شه",
+      "options": [
+       "چند درصد مطمئنی؟"
+      ]
+     }
+    ]
+   },
+   "note": "DISAGREES with the R23 bank (which books a prediction without a number): since round 32 a 🎯 needs her numeric confidence (C119) ⇒ asked once."
+  },
+  {
+   "id": "openings_story_loop_goal-pr06",
+   "src": "variants/VARIANTS_R23.json #176 Q7 (an assumption spread over two messages)",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-19",
+     "jalali": "دوشنبه ۲۷ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قیمتا تا عید ثابت می‌مونه"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "فرضم اینه که"
+     }
+    ]
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "قیمتا تا عید ثابت می‌مونه"
+     }
+    ]
+   },
+   "note": "v1 has no «assumption» field; her assumption is a claim to test ⇒ guess[]. The list_add that files it under «فرض‌ها» stays a coach action."
+  }
+ ]
+}
