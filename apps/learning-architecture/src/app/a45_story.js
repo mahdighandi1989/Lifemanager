@@ -729,6 +729,15 @@
       (C.retracts || []).forEach(function (r) { if (r.cur !== mid(um) || !r.ok) return; var hitR = RX.filter(function (x) { return nz(x.fix) === nz(r.fix); })[0]; if (hitR) { hitR.ok = true; if (r.frag) hitR.frag2 = r.frag; } else RX.push({ frag: r.frag, fix: r.fix, ok: true }); });
       RX.forEach(function (r) { if (!r.frag || !r.fix || !quoteIn(r.fix, ut) && numsOf(r.fix).some(function (n) { return !numRe(n).test(digs(ut)); })) return;
         var fn = numsOf(r.frag), fw = toks(String(r.frag).replace(/[0-9۰-۹.٫]/g, " ")), inStep = function (x) { var T = curText(x), d = digs(T); return fn.length > 0 && fn.every(function (n) { return numRe(n).test(d); }) && (fw.length ? fw.some(function (w) { return hit(w, toks(T)); }) : true); };
+        /* دورِ ۳۳ (stale33، C33-15 S1 pwC1 p36 «پمپش ۱۲ نیست، ۹ متر مکعب در ساعته» ⇒ گامِ ۳ «… ⇒ ۱۲ پنل» به «۹ پنل» بازنویسی و «به دستِ خودش» شد): گامی که این راه بازنویسی می‌کند
+           فقط **خانهٔ خودِ داده** است — متنِ گام نقلِ مدل (retract.msg، وارسی‌شده در پیامِ او) را دارد یا تکه‌ای از همان نقل است؛ «همهٔ رقم‌های تکه + یک واژهٔ مشترک» هم‌رقمی است، نه
+           شاهدِ همان داده. گامِ دیگر را فقط موتورِ کهنگی (EN26، وابستگیِ ثبت‌شده) نشان می‌زند و هرگز بی «آره» ِ او بازنویسی نمی‌شود. قرنطینهٔ راهِ پیشین: Q31.S33_RX. */
+        if (!Q31.S33_RX) { var inStep0 = inStep, Q33 = nz(r.frag2 || r.frag).replace(/[\s‌]+/g, " ").trim(), home33 = function (x) { return [curText(x), x.quote].some(function (t) { var T = nz(t).replace(/[\s‌]+/g, " ").trim(); return T.length >= 4 && Q33.length >= 4 && (T.indexOf(Q33) >= 0 || Q33.indexOf(T) >= 0 || quoteIn(r.frag2 || r.frag, t)); }); };
+          /* … و گامی که **در همان پیامِ منبع، پس از جملهٔ داده** نوشته شده (نقلش تکه‌ای از همان پیام است) با همان داده حساب شده — منبع + ترتیبِ نوشتن (A s01 «اجاره الان ۱۸ میلیونه، … ۱۸ × ۱٫۲۲ = ۲۱٫۹۶»).
+             چنین گامی فقط «کهنه» می‌شود، هرگز بازنویسی (آن کار فقط در خانهٔ داده). */
+          var U33 = (s.msgs || []).filter(function (m) { return m && m.role === "user" && String(m.at || "") < String(at); }), src33 = U33.filter(function (m) { return quoteIn(r.frag2 || r.frag, m.text); })[0] || null;
+          var after33 = function (x) { if (!src33) return false; var T = String(src33.text || ""), q = String(x.quote || ""), i0 = T.indexOf(String(r.frag2 || r.frag)), i1 = q.length >= 6 ? T.indexOf(q.slice(0, Math.min(40, q.length))) : -1; return i0 >= 0 && i1 > i0; };
+          inStep = function (x) { return inStep0(x) && (home33(x) || after33(x)); }; }
         var cand = old.steps.filter(inStep); if (!fw.length && cand.length !== 1) cand = [];
         /* دورِ ۲۶ (Q2، U4/U5 pwB1 «ارتفاع ۱۵ ⇐ ۱۸ متر»: گامِ کابلِ «۱۵ متری» کهنه شد و گام‌های ۲ تا ۵ و ۱۰ تا ۱۲ نه؛ C25-15): گامِ درستی که کهنه می‌شود را موتورِ اصلاحِ صفحه می‌گوید
            (a38 A.livePriorStale — وابستگیِ نوشتهٔ خودش، زنجیره‌ای)، نه «عددِ تکه در متنِ گام هست». null ⇒ اصلاحِ غیرِ عددی: همان سنجهٔ پیشین. */
@@ -741,6 +750,7 @@
           cand = cand.filter(function (x) { return !okNow(x); }); }
         cand.forEach(function (x) { if (ch.some(function (c) { return c.n === x.n && (c.k === "fix" || c.k === "stale"); }) || (x.depWrong || []).length || (x.depStale || []).length) return;   // گامِ وابسته با تکهٔ گامِ دیگر بازنویسی نمی‌شود — باید با عددِ تازه دوباره حساب شود
           var nt = subFrag(curText(x), r.frag, r.fix, ut) || (fn.length === 1 && numsOf(r.fix).length === 1 ? subNum(curText(x), fn[0], numsOf(r.fix)[0]) : "");
+          if (!Q31.S33_RX && typeof home33 === "function" && !home33(x)) nt = "";   // دورِ ۳۳: گامِ وابسته (نه خانهٔ داده) بازنویسی نمی‌شود — فقط کهنه
           /* دورِ ۲۹ (D29-7): nt را صفحه از تکهٔ اصلاح ساخت — اگر نخواند، «متنِ تازه‌ات» نیست (او ننوشته): گام با همان اصلاح «کهنه» می‌شود، نه retry */
           if (!okNow(x)) { if (nt) { var w = x.verdict, k29 = fixK(x, nt, at, true); if (k29) ch.push({ n: x.n, k: k29, was: w });
               else if (r.ok && !x.stale && x.verdict === "ok") { x.stale = { frag: clip(r.frag, 60), fix: clip(r.fix, 60), at: at }; x.her = ""; ch.push({ n: x.n, k: "stale" }); } } }
@@ -748,7 +758,16 @@
           else if (r.ok && nt && nz(nt) !== nz(curText(x)) && !(ST.arithChk(curText(x)) || []).length && !(ST.arithChk(nt) || []).length) { var w28 = x.verdict; applyFix(x, nt, at, "her", x.verdict, "corr"); ch.push({ n: x.n, k: "fix", was: w28 }); }
           else if (r.ok) { x.stale = { frag: clip(r.frag, 60), fix: clip(r.fix, 60), at: at }; x.her = ""; ch.push({ n: x.n, k: "stale" });
             /* هر گامِ بعدی که عددِ نتیجهٔ این گام را به کار برده وابستهٔ آن است */
-            old.steps.forEach(function (y) { if (y.n > x.n && y.dep.indexOf(x.n) < 0 && (x.said || []).concat(resNums(curText(x))).some(function (n) { return n && numRe(n).test(digs(curText(y))); })) y.dep.push(x.n); }); } }); });
+            old.steps.forEach(function (y) { if (y.n > x.n && y.dep.indexOf(x.n) < 0 && (x.said || []).concat(resNums(curText(x))).some(function (n) { return n && numRe(n).test(digs(curText(y))); })) y.dep.push(x.n); }); } });
+        /* دورِ ۳۳ (stale33، C32-17): وابستگیِ ثبت‌شده (der33) — گامی که خودش با مقدارِ «X» ِ همین داده بازنوشته بود، با اصلاحِ «X ⇒ Y» کهنه می‌شود (بی عددِ پیشنهادی: صفحه رابطهٔ
+           نانوشته را حساب نمی‌کند)؛ پیوند = مقدار و یکای نوشته‌شده در خودِ ثبت (همان «X» ِ پیوند و تکهٔ کهنهٔ این اصلاح)، نه هم‌رقمیِ متنِ گام. وابسته‌هایش با dep ِ دفتر. */
+        if (r.ok && !Q31.S33_DER) { var oV33 = numsOf(r.old || r.frag2 || r.frag), uw33 = function (t) { return toks(String(t || "").replace(/[0-9۰-۹.٫]/g, " ")).filter(function (w) { return w.length >= 3; }); };
+          old.steps.forEach(function (x) { if (x.stale || !(x.der33 || []).length || ch.some(function (c) { return c.n === x.n; })) return;
+            var L33 = x.der33[x.der33.length - 1], fv = numsOf(L33.fix); if (String(L33.at || "") >= String(at)) return;
+            if (!fv.length || !oV33.length || !fv.some(function (n) { return oV33.indexOf(n) >= 0; })) return;
+            var W1 = uw33(L33.fix), W2 = uw33((r.old || "") + " " + (r.frag2 || r.frag) + " " + r.fix); if (W1.length && W2.length && !W1.some(function (w) { return hit(w, W2); })) return;   // یکا/نامِ همان داده
+            x.stale = { frag: clip(r.old || r.frag, 60), fix: clip(r.fix, 60), at: at, nums: [], by: "der33" }; x.her = ""; ch.push({ n: x.n, k: "stale" }); }); }
+      });
       relink(old);
       /* گام/نتیجهٔ سنجیدهٔ مدل در پاسخ به پرسشِ ازسرگیریِ همان گام (یا با نامِ خودِ گام) ⇒ اصلاحِ خودش — فقط اگر حسابِ صفحه بخواند (C8) */
       var its = I.filter(function (x) { return x.k === "step" || (x.k === "res" && !/[؟?]\s*$/.test(x.t)); });
@@ -1102,6 +1121,10 @@
   function applyFix(x, t, at, by, v, kind) {
     var was = curText(x), ck = ST.arithChk(t), bad = [], nw = numsOf(t), t30 = calcSpan30(t);
     x.v0 = x.v0 || x.verdict; x.oldNums = (x.oldNums || []).concat((x.bad || []).concat(x.said || []).map(String)).filter(function (m, i, X) { return m && X.indexOf(m) === i && nw.indexOf(String(m)) < 0; });
+    /* دورِ ۳۳ (stale33، C32-17 pwC1 p32 «۲٫۵ ⇒ ۳ هکتار»: گامِ ۱ که خودش پس از «۲ ⇒ ۲٫۵» به «پمپ باید ۱۲۵ …» بازنوشته بود کهنه نشد، و گام‌های ۵ و ۸ ِ وابسته هم نه): بازنوشتنِ گامِ
+       «کهنه» به دستِ خودش یعنی متنِ تازه با همان داده حساب شده — صفحه این پیوند را **ثبت** می‌کند (der33: کدام داده، با کدام مقدار) تا اصلاحِ بعدیِ همان داده از راهِ وابستگیِ
+       ثبت‌شده به این گام برسد (نه از هم‌رقمی). قرنطینه: Q31.S33_DER. */
+    if (x.stale && by === "her" && !Q31.S33_DER && txt(x.stale.frag) && txt(x.stale.fix)) { x.der33 = (x.der33 || []).concat([{ frag: clip(x.stale.frag, 60), fix: clip(x.stale.fix, 60), at: at }]).slice(-5); }
     x.fixed = { t: clip(t30, 300), was: clip(was, 300), at: at, by: by }; if (nz(t30) !== nz(t)) x.fixed.full = clip(t, 300); if (kind) x.fixed.kind = kind; delete x.stale; delete x.say; delete x.drop;
     /* دورِ ۲۶ (U44، A26-33): متنِ تازه دلیلِ ردِ کهنه و «دوباره سنجیده شد — حکم ماند» ِ متنِ پیشین را با خود نمی‌برد — به تاریخچه می‌رود */
     if (x.re) { (x.reHist = x.reHist || []).push(Object.assign({ of: clip(was, 80) }, x.re)); delete x.re; delete x.reAt; } delete x.herWhy;
