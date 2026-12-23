@@ -30,5 +30,12 @@ Evidence of S5: `S/ml2s5/` (rp1 = the official replay; measure.txt = S5's table)
   S/base_full (git archive of ae6247f9 + refreshed fixtures) running ⇒ S/ml2gaps/base_full_replay.log.
 - a49: a corrected datum's value_span follows her fix (A_s04 t27 carried scale needs «۱۲ میلیارد»); re-capture cap2 running.
 
+- DONE ce5eee11 / 8f2030ec — recorded set re-captured (S/ml2gaps/cap2; 198 turns, 0 drops; event changes only in the 6 gap turns, asks
+  unchanged — S/ml2gaps/cmpfx.txt); a52: the turn's start leaves out the ✗ a46 writes in the same turn (old ✗ now visible); classifier
+  ST-WRONG-UNDO (harm). Replay S/ml2gaps/rp2 (reclassified rp2/ml2diff_c): 467 entries, unexplained 0, harmful 5 ⇒ 3.
+- DONE 4683d7a8 / fffe4f9f — docs (WL209, PR206, §12 144, design §4.1/§3.3/§7.4, AUDIT_LOG, experiences); DIFF.json re-blessed after
+  reading every difference (S/ml2gaps/viewcmp.js). Gates so far: ml2 node tests NO ERRORS; bind_oracle 373/373; coachctx 48 NO ERRORS
+  (flag off: 103 prompts = base build); docs gate 14; build --check in sync. Running: S/ml2gaps/gates.sh (replay, shadow, fcast, take).
+
 ## Next step
-- cap2 done ⇒ `ml2_rec.js fix` (restore DIFF.json, then BLESS after reading), check, replay rp1 + measure; per-case proof; gates; docs.
+- gates.txt DONE ⇒ stale-recording demonstration (temporary, restored), hand back.
