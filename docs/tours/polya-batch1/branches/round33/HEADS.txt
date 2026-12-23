@@ -2,11 +2,12 @@ fix33-fcast33 433956b2 bundled
 fix33-stale33 8b283787 bundled
 fix33-take33 9a50b12c bundled
 merge33 f032374f bundled
-fix34-disp34 758e479c bundled
+fix34-disp34 f96bb1ca bundled
 ml2-design 73091d38 bundled
 ml2-bank c9ade330 bundled
 ml2-s1 01a1e01c bundled
 ml2-s2 ecf19778 bundled
 ml2-s0 ccc350d0 bundled
-ml2-s3 ccc350d0 bundled
-ml2-s4 c77b0e5e bundled
+ml2-s3 4c436c90 bundled
+ml2-s4 660ff074 bundled
+ml2-s6 660ff074 bundled
