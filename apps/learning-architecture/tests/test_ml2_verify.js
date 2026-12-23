@@ -6,7 +6,7 @@
 //   2. numeral readings (every reading of ambiguous numerals: separators, words, scale, thousand reading, fractions, ordinals)
 //   3. units (unit ⊂ span, the unit table's dimensions, additive mixing in a calc)
 //   4. calc arithmetic (+ − × ÷ % ^ ( ), decimals, division, errors) and rounding at her own last digit (edges)
-//   5. calendar (Jalali day-month, numeric, relative days, weekdays over a whole week, month/year edges; outside the grammar)
+//   5. calendar (Jalali and Gregorian day-month, numeric, relative days, weekdays over a whole week, month/year edges, next/last month; outside the grammar)
 //   6. ids (existence in the context's open lists and local ids; unknown ids fail)
 //   7. the closed-class literal budget of a50 (Arabic-script characters only inside its TABLES block; the literal count)
 //   8. the labelled eval set: every `when` inside the grammar agrees with the label, every hour is in her message
@@ -253,6 +253,24 @@ ok(CAL('اول ماه', curStart).isos.indexOf(curStart) >= 0 && CAL('اول م�
 ok(eq(CAL('تا آخرِ ماه').isos, [monthEnd]), '«آخرِ ماه» = the last day of this Jalali month ' + monthEnd);
 ok(eq(CAL('آخرِ سال').isos, [yearEnd]), '«آخرِ سال» = the last day of this Jalali year ' + yearEnd);
 ok(eq(CAL('تا آخرِ ماه', monthEnd).isos, [monthEnd]), '«آخرِ ماه» on its last day');
+// S0 (STATE ruling Q1 of 2026-12-23, required before the DATE switch): next / last month, start and end of next / last month, Gregorian month names
+const pmJ = tj[1] === 1 ? [tj[0] - 1, 12] : [tj[0], tj[1] - 1], prevStart = isoOfJ(pmJ[0], pmJ[1], 1), prevEnd = addD(curStart, -1);
+const nnJ = nm[1] === 12 ? [nm[0] + 1, 1] : [nm[0], nm[1] + 1], nextEnd = addD(isoOfJ(nnJ[0], nnJ[1], 1), -1);
+['ماهِ بعد', 'ماه آینده', 'ماهِ دیگه', 'برجِ بعد'].forEach(w => { const r = CAL(w); ok(r.inGrammar && r.granular === 'month' && r.month.from === nextStart && r.month.to === nextEnd, '«' + w + '» = the next Jalali month ' + nextStart + '…' + nextEnd + ' (a month, no day)'); });
+['ماهِ پیش', 'ماه قبل', 'ماهِ گذشته'].forEach(w => { const r = CAL(w); ok(r.inGrammar && r.granular === 'month' && r.month.from === prevStart && r.month.to === prevEnd, '«' + w + '» = the previous Jalali month ' + prevStart + '…' + prevEnd); });
+ok(V.whenCheck({ span: 'ماهِ پیش', hour: '', iso: 'unresolved' }, TODAY, G).ok && !V.whenCheck({ span: 'ماهِ پیش', hour: '', iso: prevStart }, TODAY, G).ok, 'a month-granular span: iso «unresolved» passes, a day picked for her fails');
+ok(eq(CAL('اولِ ماهِ پیش').isos, [prevStart]) && eq(CAL('آخرِ ماهِ پیش').isos, [prevEnd]), '«اول/آخرِ ماهِ پیش» = ' + prevStart + ' / ' + prevEnd);
+ok(eq(CAL('آخرِ ماهِ بعد').isos, [nextEnd]) && CAL('اولِ ماهِ بعد').isos.indexOf(nextStart) >= 0, '«آخرِ ماهِ بعد» = ' + nextEnd + ', «اولِ ماهِ بعد» = ' + nextStart);
+const GMN = ['ژانویه', 'فوریه', 'مارس', 'آوریل', 'مه', 'ژوئن', 'ژوئیه', 'اوت', 'سپتامبر', 'اکتبر', 'نوامبر', 'دسامبر'];   // the test's own spelling
+ok(V.MONTHS_GREGORIAN.length === 12 && V.MONTHS_GREGORIAN.every((m, i) => m === V.norm(GMN[i])), 'a50 holds the twelve Gregorian month names');
+const gNear = (m, d) => { const y = Number(TODAY.slice(0, 4)), c = [y - 1, y, y + 1].map(yy => { const x = new Date(Date.UTC(yy, m - 1, d)); return x.getUTCMonth() === m - 1 ? isoOf(x) : null; }).filter(Boolean);
+  const pa = c.filter(x => x <= TODAY).pop(), fu = c.filter(x => x >= TODAY)[0]; return [pa, fu].filter((x, i, a) => x && a.indexOf(x) === i).sort(); };
+for (let m = 1; m <= 12; m++) ok(eq(CAL(FA(28) + ' ' + GMN[m - 1]).isos, gNear(m, 28)), '«۲۸ ' + GMN[m - 1] + '» = the nearest 28th of Gregorian month ' + m + ' ' + gNear(m, 28).join('|'));
+ok(eq(CAL('۳۰ ' + GMN[1]).isos, []) && CAL('۳۰ ' + GMN[1]).inGrammar, '«۳۰ فوریه» is not a day ⇒ in the grammar, no reading ⇒ ask');
+const g9 = addD(TODAY, 100).split('-').map(Number);
+ok(eq(CAL(FA(g9[2]) + ' ' + GMN[g9[1] - 1] + ' ' + FA(g9[0])).isos, [addD(TODAY, 100)]), 'Gregorian day month year');
+ok(eq(CAL('اولِ ' + GMN[2]).isos, gNear(3, 1)), '«اولِ مارس» = the nearest 1 March');
+ok(V.whenCheck({ span: FA(28) + ' ' + GMN[0], hour: '', iso: gNear(1, 28).slice(-1)[0] }, TODAY, G).by === 'page', 'a Gregorian date is now checked by the page, not kept as the coach\'s reading');
 // combined anchors: a weekday filters a date; conflicts are reported, never resolved by the page
 let sun = addD(TODAY, 20); while (wd(sun) !== 0) sun = addD(sun, 1);
 const js = jOf(sun);
@@ -261,7 +279,7 @@ const wrong = CAL(WDN[1] + ' ' + FA(js[2]) + ' ' + JMN[js[1] - 1]);
 ok(wrong.inGrammar && wrong.conflict && eq(wrong.isos, []), 'a weekday that contradicts the date ⇒ conflict ⇒ ask');
 ok(CAL('فردا ' + WDN[wd(addD(TODAY, 1))]).isos[0] === addD(TODAY, 1) && CAL('فردا ' + WDN[wd(addD(TODAY, 3))]).conflict, '«فردا <weekday>»');
 // outside the grammar (design §3.2): the model's iso is kept «به برداشتِ مربی»
-['آخر هفته', 'تا آخر همین هفته', 'بعد از عید', 'ماهِ پیش', 'هر شب', 'بعداً', 'از این به بعد', 'امتحانِ نوبتِ اول', '۳۰ ژانویه', 'ساعت ۱۰'].forEach(w =>
+['آخر هفته', 'تا آخر همین هفته', 'بعد از عید', 'هر شب', 'بعداً', 'از این به بعد', 'امتحانِ نوبتِ اول', 'ساعت ۱۰', '۵ ماهِ بعد', 'این چند روز'].forEach(w =>
   ok(!CAL(w).inGrammar, 'outside the grammar: «' + w + '»'));
 // whenCheck
 ok(V.whenCheck({ span: 'فردا', hour: '', iso: addD(TODAY, 1) }, TODAY, G).ok, 'whenCheck agrees');
@@ -298,6 +316,12 @@ ok(eq(P({ sys: [{ sheet: 7, kind: 'fit', span: '' }] }), []) && P({ sys: [{ shee
 ok(eq(P({ plans: [{ same_as: 'pl3', on_guess: 'g1' }] }), []) && P({ plans: [{ same_as: 'pl8', on_guess: '' }] }).length === 1, 'plans.same_as / on_guess');
 ok(eq(V.checkSpans({ plans: [{ span: 'پلن ۳ هم شد' }], retract: [{ target: { msg_id: 'm8', old_span: 'قبلی' } }] }, ctx), []), 'checkSpans: her message, and old_span in the named message');
 ok(V.checkSpans({ plans: [{ span: 'پلن ۴' }] }, ctx).length === 1 && V.checkSpans({ retract: [{ target: { msg_id: 'm8', old_span: 'گامِ ۲' } }] }, ctx).length === 1, 'checkSpans: look-alike spans fail');
+ok(V.pIn(70, '۰٫۷') && V.pIn(70, '0.7') && V.pIn(50, 'نیم') && !V.pIn(70, '۷') && !V.pIn(100, '۱') && V.pIn(35, '۳۵ درصد'), 'a confidence written as a fraction in (0,1) is p/100; an integer is never scaled');
+ok(V.approxOk({ approx: true, approx_span: 'حدود' }, {}, { msg: { text: 'حدود ۵ متر میشه' } }) && !V.approxOk({ approx: true, approx_span: '' }, {}, { msg: { text: 'x = ۵' } }) && !V.approxOk({ approx: false, approx_span: 'حدود' }, {}, { msg: { text: 'حدود' } }), 'approxOk: rounding only with a signal she wrote');
+ok(V.approxOk({ approx: true, approx_span: 'چند تا', problem_ref: 'p1' }, {}, { msg: { text: '۸ ÷ ۳ = ۳' }, open: { problems: [{ id: 'p1', title: 'چند تا میله لازم است؟' }] } }), 'approxOk: the problem asking for a whole number');
+ok(V.checkSpans({ calc: [{ approx_span: 'نیست', problem_ref: 'none' }] }, ctx).length === 1 && eq(V.checkSpans({ calc: [{ approx_span: 'پلن', problem_ref: 'none' }] }, ctx), []), 'checkSpans: approx_span by containment');
+ok(P({ calc: [{ id: 'c1', inputs: [], replaces: 'cx' }] }).length === 1 && P({ deadlines: [{ replaces: 'dl9' }] }).length === 1 && eq(P({ deadlines: [{ replaces: 'dl1' }] }), []), 'calc.replaces / deadlines.replaces must be open ids');
+ok(P({ retract: [{ mode: 'fix', fix_expr: '$1*$2', target: { kind: 'datum', id: 'd1', msg_id: '', old_span: '' } }] }).length === 1 && P({ retract: [{ mode: 'fix', when: { span: 'فردا' }, target: { kind: 'datum', id: 'd1', msg_id: '', old_span: '' } }] }).length === 1, 'retract.fix_expr only on a calc; retract.when only on a plan/deadline/forecast');
 ok(V.pOk(70, '۷۰ درصد', 'تا جمعه تموم میشه') && !V.pOk(70, '۷۰ درصد', '۷۰ درصد کارتن‌ها بسته میشن') && !V.pOk(60, '۷۰ درصد', 'x'), 'percent: a reading, and outside the outcome span');
 
 /* ================= 7. the closed-class literal budget ================= */

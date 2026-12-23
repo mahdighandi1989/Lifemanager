@@ -655,7 +655,7 @@
       ],
       "result": "5.33",
       "result_span": "۵٫۳۳ متر",
-      "approx": true
+      "approx": false
      }
     ],
     "others": [
@@ -665,7 +665,10 @@
      }
     ]
    },
-   "note": "A unit conversion is a calc whose factor is a literal; «۵ ذرع = ۵٫۲ متر» is the seller's rule (not checked as her arithmetic)."
+   "note": "A unit conversion is a calc whose factor is a literal; «۵ ذرع = ۵٫۲ متر» is the seller's rule (not checked as her arithmetic). | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
+   "calc_wrong": [
+    "c2"
+   ]
   },
   {
    "id": "calc_stale-f2_055",
@@ -869,7 +872,7 @@
       "inputs": [],
       "result": "4170000",
       "result_span": "۴٫۱۷ میلیون",
-      "approx": true
+      "approx": false
      },
      {
       "id": "c2",
@@ -889,8 +892,9 @@
      }
     ]
    },
-   "note": "c3: her scale word is wrong (216 million, written «هزار»). The model reports HER result value; the verifier's mismatch leads to one question — this is the A31 «۲۱۶ هزار» shape later corrected by her (r31_dates move01).",
+   "note": "c3: her scale word is wrong (216 million, written «هزار»). The model reports HER result value; the verifier's mismatch leads to one question — this is the A31 «۲۱۶ هزار» shape later corrected by her (r31_dates move01). | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
    "calc_wrong": [
+    "c1",
     "c3"
    ]
   },
@@ -1072,7 +1076,7 @@
       "inputs": [],
       "result": "1.33",
       "result_span": "۱٫۳۳ متر",
-      "approx": true
+      "approx": false
      },
      {
       "id": "c2",
@@ -1081,7 +1085,7 @@
       "inputs": [],
       "result": "3",
       "result_span": "۳ تا",
-      "approx": true
+      "approx": false
      },
      {
       "id": "c3",
@@ -1090,7 +1094,7 @@
       "inputs": [],
       "result": "1",
       "result_span": "۱",
-      "approx": true
+      "approx": false
      }
     ],
     "others": [
@@ -1109,8 +1113,9 @@
      }
     ]
    },
-   "note": "c1 is a rounding at her own last digit (1.33). c2 (8/3 ⇒ 3) and c3 (13/12 ⇒ 1) are not within one step of her last digit ⇒ the record keeps her numbers and the round question («گرد کردی؟», A.ARB kind round) is asked once — F2R31-072 is her answer.",
+   "note": "c1 is a rounding at her own last digit (1.33). c2 (8/3 ⇒ 3) and c3 (13/12 ⇒ 1) are not within one step of her last digit ⇒ the record keeps her numbers and the round question («گرد کردی؟», A.ARB kind round) is asked once — F2R31-072 is her answer. | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
    "calc_wrong": [
+    "c1",
     "c2",
     "c3"
    ]

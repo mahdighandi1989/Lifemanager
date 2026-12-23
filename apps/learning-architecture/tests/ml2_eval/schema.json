@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "ml2.extract.v1",
+ "$id": "ml2.extract.v2",
  "title": "ML2 extractor output — the meaning of ONE message of hers, stated by the model, verified by the page",
  "description": "Every field is required. Empty means: the model looked and found none ([] / \"\" / null as declared). A missing or malformed object ⇒ one retry ⇒ otherwise nothing is booked and nothing is guessed for this turn (the page shows her message as-is).",
  "type": "object",
@@ -56,7 +56,8 @@
  "properties": {
   "v": {
    "type": "string",
-   "const": "ml2.x1"
+   "const": "ml2.x2",
+   "description": "Contract version (ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
   },
   "msg_id": {
    "type": "string",
@@ -131,13 +132,13 @@
      "$ref": "#/$defs/span"
     }
    },
-   "description": "\"\" = she works on her own problem; teacher = she teaches/helps someone else with it; roleplay = a practice game she sets up («تو شاگرد باش من معلم»).",
+   "description": "The mode of the work this message is about: \"\" = she works on her own problem; teacher = she teaches/helps someone else with it (also a look-back on such teaching); roleplay = a practice game she sets up («تو شاگرد باش من معلم») — a question whether such a game is possible sets nothing up.",
    "x-verify": "value ≠ \"\" ⇒ span ⊂ message",
    "x-family": "STAGE/ROLE"
   },
   "problem_ref": {
    "$ref": "#/$defs/problem_ref",
-   "description": "Default problem of this message (every event below may override). Replaces sameProblem/storyFollow/priorPid token overlap.",
+   "description": "Default problem of this message (every event below may override). Replaces sameProblem/storyFollow/priorPid token overlap. When it is uncertain (uncertain[] field problem_ref), problem_ref is \"none\" and every problem-bound item (parts, calc, results, check, guess) whose own problem_ref is not stated is HELD — not booked — until her answer.",
    "x-verify": "id exists in context.problems or new:k exists; never a page token-overlap guess",
    "x-family": "STORY"
   },
@@ -274,7 +275,7 @@
      "$ref": "#/$defs/span"
     }
    },
-   "description": "What she STATED of her problem in this message: the unknown, the data, the conditions, and «the whole» in one line («کلش اینه: …»).",
+   "description": "What she STATED of the problem being worked in this message: the unknown, the data, the conditions, and «the whole» in one line («کلش اینه: …»). The problem's own wording she quotes for the problem being worked (an open problem in context) IS its statement ⇒ parts of that problem. With no worked problem in context and no whole statement, a quoted fragment is others: problem_text (nothing to attach it to). Each unknown / condition / whole becomes one Part event {role, span} on the message's problem; each datum a Datum event.",
    "x-verify": "every span ⊂ message; data per datum rule",
    "x-family": "STAGE/STMT"
   },
@@ -292,7 +293,9 @@
      "result",
      "result_span",
      "approx",
-     "problem_ref"
+     "problem_ref",
+     "approx_span",
+     "replaces"
     ],
     "properties": {
      "id": {
@@ -326,14 +329,23 @@
      },
      "approx": {
       "type": "boolean",
-      "description": "She rounded / estimated («حدوداً», «تقریباً») — the verifier compares with the rounding of her result's last digit"
+      "description": "She rounded / estimated AND said so: true only with a non-empty approx_span. Rounding is accepted ONLY when she signals approximation (≈, «حدود», «تقریباً», «گرد کردم», …) or the problem asks for a whole number; with «=» and no such sign: approx false — the verifier then keeps her numbers with exact:false and the item goes to the ask queue (never silently ok)"
+     },
+     "approx_span": {
+      "$ref": "#/$defs/span",
+      "description": "Her exact words that signal the approximation (in her message), or the problem's own words that ask for a whole number (in the statement of this calc's problem in context.problems); \"\" = no signal ⇒ no rounding accepted"
      },
      "problem_ref": {
       "$ref": "#/$defs/problem_ref"
+     },
+     "replaces": {
+      "type": "string",
+      "description": "Id of an OPEN calc (context.calcs) that this line re-derives for the same quantity with a new expression, inputs or result (she redoes it): the old calc keeps its history row and everything computed from it becomes stale by reachability; \"\" otherwise",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
      }
     },
     "description": "A value she COMPUTED (her own line), with its derivation. This is the only source of «computed from» edges.",
-    "x-verify": "span ⊂ message; result_span ⊂ span; every input id exists; eval(expr, input values) == result (exact, or within her rounding when approx); mismatch is NOT a ✗ by itself: the record keeps her numbers and the verifier asks ONE closed question only when the line is used downstream (irreversible = a rewrite of her line). Stores edges input→c-id."
+    "x-verify": "span ⊂ message; result_span ⊂ span; every input id exists; replaces ∈ context.calcs; approx_span ⊂ message or ⊂ the statement of the calc's problem; eval(expr, input values) == result exactly, or — only when approx and approx_span verified — within one step of her result's last written digit; otherwise the record keeps her numbers with exact:false and the item goes to the ask queue (one closed question, never silently ok). Stores edges input→c-id."
    },
    "x-family": "ST/ARITH"
   },
@@ -407,7 +419,7 @@
      }
     }
    },
-   "description": "Report on an OPEN step of her live problem (done / partly / not), past tense only.",
+   "description": "Report on an OPEN step of her live problem: done / partly / not, stated as a fact now — past tense or a stative present («آماده‌ن», «مونده»). Not an intention, not a hypothetical or counterfactual («اگه … تموم کرده بودم» ⇒ others: hypothetical).",
    "x-verify": "step_id open in context.steps; span ⊂ message",
    "x-family": "STAGE"
   },
@@ -430,7 +442,7 @@
      }
     }
    },
-   "description": "Where she checked her result (substitution, another route, reality).",
+   "description": "Where a result or claim of the problem being worked was checked (substitution, another route, reality): hers — also a guess she checks in the same message — or, in the teacher role, the learner's.",
    "x-verify": "span ⊂ message",
    "x-family": "STAGE"
   },
@@ -550,7 +562,7 @@
      }
     }
    },
-   "description": "She says an OPEN plan of hers was done / not done.",
+   "description": "A CLOSING report on an OPEN plan of hers: done=true she did it; done=false she says it did not / will not happen. Partial progress («نصفش رو انجام دادم») or «not yet» («هنوز مونده») closes nothing (a reported act of partial work is past[]). A repeating plan (repeat.per ≠ \"\") is closed only when she ends it; each occurrence she reports is past[]. A counterfactual is others: hypothetical.",
    "x-verify": "plan_id open; span ⊂ message; closing is irreversible-ish ⇒ when the same message also matches another open plan id the extractor must list it in uncertain[] ⇒ one closed question",
    "x-family": "PLAN"
   },
@@ -564,7 +576,8 @@
      "span",
      "what_span",
      "when",
-     "problem_ref"
+     "problem_ref",
+     "replaces"
     ],
     "properties": {
      "span": {
@@ -578,11 +591,16 @@
      },
      "problem_ref": {
       "$ref": "#/$defs/problem_ref"
+     },
+     "replaces": {
+      "type": "string",
+      "description": "Id of an OPEN deadline (context.deadlines) that this one MOVES (the world changed: «امتحان افتاد ۱۰ بهمن»): the old one keeps its row, marked moved; \"\" otherwise. A deadline SHE stated wrongly is retract, not a move",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
      }
     }
    },
-   "description": "An external deadline/appointment of HERS (exam, payment due, meeting) — not her intention (plans[]), not other people's schedule.",
-   "x-verify": "span ⊂ message; what_span ⊂ span; when rule (iso must be a day)",
+   "description": "An external deadline or appointment of HERS: an exam, a payment due, a meeting, an announcement of her own result, an obligation «باید تا … » (a «must by» is a deadline whoever set it; an intention «می‌خوام / می‌کنم» is a plan). Not other people's own schedule. A deadline whose day the calendar cannot fix («بعد از عید») is still booked, with iso unresolved and her span — never placed on a guessed day.",
+   "x-verify": "span ⊂ message; what_span ⊂ span; when rule (iso is a day, or unresolved outside the calendar grammar); replaces ∈ context.deadlines",
    "x-family": "DATE"
   },
   "deadline_done": {
@@ -593,18 +611,27 @@
     "additionalProperties": false,
     "required": [
      "deadline_id",
-     "span"
+     "span",
+     "how"
     ],
     "properties": {
      "deadline_id": {
       "$ref": "#/$defs/id"
+     },
+     "how": {
+      "type": "string",
+      "enum": [
+       "done",
+       "cancelled"
+      ],
+      "description": "done = it happened / she did it; cancelled = it will not happen («کنسل شد»): either way it is no longer pending"
      },
      "span": {
       "$ref": "#/$defs/span"
      }
     }
    },
-   "description": "An open deadline is over/done by her words.",
+   "description": "An open deadline is over by her words: done, or cancelled. Two open deadlines that fit and no naming ⇒ uncertain[] field deadline_done (closing is irreversible).",
    "x-verify": "id open; span ⊂ message",
    "x-family": "DATE"
   },
@@ -627,8 +654,8 @@
      }
     }
    },
-   "description": "Something she says she ALREADY did (with its time if she gave one). Never closes a future plan by itself.",
-   "x-verify": "span ⊂ message; when.span ⊂ span when non-empty; iso ≤ today",
+   "description": "An act in HER life or work timeline, outside the current solution exchange, that she reports as done (with its time if she gave one): a reading at a time, a call, a payment, an exam or mock exam taken, a plan or deadline closed, a reality check such as a drive or asking agencies, progress or expenses recorded elsewhere. NOT past: her moves, slips or checks inside the solution being discussed («جا انداختم», «اشتباه نوشتم», «شمردم», «جایگذاری کردم», «شکل رو دقیق‌تر کشیدم») — those are steps/check/cause; NOT mental states or learning reports («فهمیدم», «یاد گرفتم») — those are learned/lesson/prereq; NOT an act she did not do («نرفتم»). A story she TELLS as background, comparison or regret (an older story, a habitual or ongoing past «درس می‌دادم», a similar problem of last year) is others: narration, not past. Never closes a future plan by itself.",
+   "x-verify": "span ⊂ message; when.span ⊂ span when non-empty; iso ≤ today (or unresolved / a month-granular span ⇒ iso unresolved)",
    "x-family": "DATE"
   },
   "fcast": {
@@ -661,7 +688,7 @@
      }
     }
    },
-   "description": "A NEW forecast with HER numeric confidence. A share inside the outcome («۷۰ درصدِ کارتن‌ها») is not a confidence ⇒ no item (uncertain[] if unsure).",
+   "description": "A NEW forecast with HER numeric confidence. A share inside the outcome («۷۰ درصدِ کارتن‌ها») is not a confidence ⇒ no item (uncertain[] if unsure). p is her confidence in percent; a probability she writes as a fraction in (0,1) («۰٫۷», «0.7», «نیم») is the same number ×100 by the definition of percent (p = 70); the verifier accepts p when p, or p/100 written as such a fraction, is a reading of p_span.",
    "x-verify": "span ⊂ message; p_span ⊂ message and numeral/percent grammar(p_span) = p; p_span not inside span; due rule",
    "x-family": "FC"
   },
@@ -690,8 +717,8 @@
      }
     }
    },
-   "description": "A new confidence for an OPEN forecast (by id).",
-   "x-verify": "fc_id open; p_span ⊂ message; grammar(p_span)=p",
+   "description": "A NEW confidence for an OPEN forecast (by id), on the same proposition. Restating the same number is not an update (nothing booked). A confidence on a different proposition — even a related one — is a new fcast, never a re-number of another forecast. p is her confidence in percent; a probability she writes as a fraction in (0,1) («۰٫۷», «0.7», «نیم») is the same number ×100 by the definition of percent (p = 70); the verifier accepts p when p, or p/100 written as such a fraction, is a reading of p_span.",
+   "x-verify": "fc_id open; p_span ⊂ message; p (or p/100 as a written fraction) is a reading of p_span; p ≠ the open p",
    "x-family": "FC"
   },
   "fcast_verdict": {
@@ -791,7 +818,9 @@
      "target",
      "fix_span",
      "fix_value",
-     "rests"
+     "rests",
+     "fix_expr",
+     "when"
     ],
     "properties": {
      "span": {
@@ -855,6 +884,16 @@
      "fix_value": {
       "$ref": "#/$defs/num"
      },
+     "fix_expr": {
+      "type": "string",
+      "description": "A fix of a calc's DERIVATION (she corrects the operation, not only the number): the new expr over the target calc's own inputs ($1..$k, same alphabet as calc.expr); \"\" otherwise. fix_value is then her new result, or \"\" when she gave none",
+      "pattern": "^[$0-9+\\-*/%().^ ]*$",
+      "maxLength": 200
+     },
+     "when": {
+      "$ref": "#/$defs/when",
+      "description": "A fix of a DAY or time (target plan / deadline / fcast): her new time expression and its resolution; empty {span:\"\",hour:\"\",iso:\"\"} otherwise"
+     },
      "rests": {
       "type": "array",
       "maxItems": 4,
@@ -871,7 +910,7 @@
     }
    },
    "description": "She corrects something SHE said before (mode=fix) or takes back an earlier correction (mode=undo, target.kind=correction). Not a new idea, not someone else's mistake, not the coach's.",
-   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line",
+   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line; fix_expr ⇒ target.kind = calc and eval(fix_expr over the target's inputs) agrees with fix_value (exact, or her rounding with a signal); when ⇒ target.kind ∈ plan|deadline|fcast and the calendar rule",
    "x-family": "TK"
   },
   "goal_update": {
@@ -884,15 +923,15 @@
    "properties": {
     "text": {
      "type": "string",
-     "description": "The new main goal in one sentence of HER words and numbers, or \"\"",
+     "description": "The whole new main goal in one sentence: her words and numbers; for a parameter-only change, the open goal's words with the part she changed replaced by her words; or \"\"",
      "maxLength": 300
     },
     "span": {
      "$ref": "#/$defs/span"
     }
    },
-   "description": "She changes the session's main goal (or a number of the goal itself).",
-   "x-verify": "text ≠ \"\" ⇒ span ⊂ message and every number of text is in span; otherwise ONE closed question",
+   "description": "She changes the session's main goal (or a parameter of it: a number, a deadline). Narrowing today's work («امروز فقط …») is a plan for today, not a goal change.",
+   "x-verify": "text ≠ \"\" ⇒ span ⊂ message and every number of text is in her span or in the open goal; otherwise ONE closed question",
    "x-family": "GOAL"
   },
   "defer": {
@@ -955,7 +994,7 @@
      "$ref": "#/$defs/span"
     }
    },
-   "description": "The question that helped her most, in her words (look-back).",
+   "description": "The coach move that helped her most — a question or a hint — in her words (look-back).",
    "x-verify": "span ⊂ message",
    "x-family": "TASTE"
   },
@@ -1031,7 +1070,7 @@
      },
      "step_id": {
       "type": "string",
-      "description": "step that needs it, or \"\"",
+      "description": "step that needs it when her words or the context tie the lack to that step, or \"\" (never inferred)",
       "maxLength": 60
      },
      "span": {
@@ -1039,12 +1078,12 @@
      },
      "parent": {
       "type": "string",
-      "description": "prereq id it was found under, or \"\"",
+      "description": "prereq id it was found under (her words tie it to that open prereq), or \"\"",
       "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
      }
     }
    },
-   "description": "A concept her words show she lacks for the current step (a prerequisite, not a knot, not low ability).",
+   "description": "A concept her words show she lacks for the current work (a prerequisite, not a knot, not low ability) — also as a wish «کاش … یاد گرفته بودم».",
    "x-verify": "span ⊂ message",
    "x-family": "PREREQ"
   },
@@ -1068,7 +1107,7 @@
      "$ref": "#/$defs/span"
     }
    },
-   "description": "Stuck without a prerequisite: knot = has the concept, sees no way; skill = knows the method, slipped.",
+   "description": "Stuck without a prerequisite: knot = has the concept, sees no way; skill = knows the method, slipped. kind ≠ \"\" only when her words state the kind (for knot: that she has the concept); «چرا هیچ راهی به ذهنم نمی‌رسه؟» alone is stuck, cause \"\".",
    "x-verify": "kind ≠ \"\" ⇒ span ⊂ message",
    "x-family": "PREREQ"
   },
@@ -1093,7 +1132,7 @@
      }
     }
    },
-   "description": "She says she learned a concept (also while teaching).",
+   "description": "She says, without hedging, that she learned a concept (also while teaching). A hedged claim («فکر کنم فهمیدم، ولی مطمئن نیستم») books nothing. A concept is a nameable item a prerequisite could name; a rule of conduct she drew («یاد گرفتم وقتی گیر می‌کنم از آخر به اول برم») is a lesson.",
    "x-verify": "span ⊂ message",
    "x-family": "PREREQ"
   },
@@ -1157,8 +1196,8 @@
      "maximum": 50
     }
    },
-   "description": "A practice rhythm she states («هفته‌ای سه بار»).",
-   "x-verify": "per ≠ \"\" ⇒ span ⊂ message and grammar(span) gives n",
+   "description": "A practice rhythm she states: per = the period, n = practice sessions per period («هفته‌ای سه بار» = week 3). n = 0 when she states the period without a count of sessions («هر روز», «روزی یک ساعت», «روزی دو مسئله»: a duration or a number of items is not a count of sessions). When the repeated thing is her practice itself, rhythm alone — not also plans.repeat.",
+   "x-verify": "per ≠ \"\" ⇒ span ⊂ message; n ≠ 0 ⇒ grammar(span) gives n",
    "x-family": "LOOP"
   },
   "others": {
@@ -1190,7 +1229,7 @@
      }
     }
    },
-   "description": "Look-alikes the model SAW and deliberately did not book (someone else's plan/date/number, a hypothetical, the book problem's wording, a quote, a birth date, a past story, a habit complaint). Audit evidence that empty means 'looked'.",
+   "description": "Look-alikes the model SAW and deliberately did not book (someone else's plan/date/number, a hypothetical or counterfactual, the wording of a problem not being worked, a quote, a birth date, a story told as background (narration), a habit complaint). Audit evidence that empty means 'looked'.",
    "x-verify": "span ⊂ message",
    "x-family": "ALL"
   },
@@ -1224,7 +1263,9 @@
        "problem_ref",
        "guess",
        "register",
-       "data"
+       "data",
+       "deadline_done",
+       "parts"
       ]
      },
      "span": {
@@ -1241,8 +1282,8 @@
      }
     }
    },
-   "description": "Two readings stay possible for an IRREVERSIBLE effect ⇒ the page asks ONE closed question built from options; nothing is booked for that field.",
-   "x-verify": "span ⊂ message; ≤ 1 question per turn (queue)",
+   "description": "Two readings stay possible for a field ⇒ nothing is booked for that field (the page never picks a reading). The page asks ONE closed question built from options only when the uncertain reading feeds an IRREVERSIBLE effect: the irreversible fields themselves (retract, plan_done, deadline_done, fcast_verdict, goal_update, answers) and the fields whose reading is the input of one — problem_ref (which problem's lines a later fix rewrites), calc (derivation edges drive rewrites of her lines), fcast with two readings of a number she wrote (share vs confidence: the confidence is later settled and scored). For every other listed field (register, past, plans, deadlines, data, parts, results, guess, fcast_update, and fcast with a single option such as a missing number) it is a quiet hold: nothing booked, no page question — the coach may ask in its reply.",
+   "x-verify": "span ⊂ message; options = the readings (≥ 2), or one option naming a value she did not give; ≤ 1 question per turn (queue); asking fields only",
    "x-family": "ASK"
   }
  },

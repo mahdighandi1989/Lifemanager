@@ -1,4 +1,5 @@
 // ml2 (round-34 cycle, design only — the page is not touched): the per-field eval set of the ML2 extractor.
+// Contract ml2.x2 since S0 (rounding only with her signal approx_span; p as a written fraction; retract.fix_expr; the v const read from the schema).
 // Since S1 the checks themselves (norm, span containment, readings, rounding step, calc, ids) are the page's src/app/a50_verify.js, imported here.
 // Plain node, no browser, no model. Checks that every case of tests/ml2_eval/cases/*.json
 //   1. expands to a COMPLETE extractor output (every field present; empties explicit) and validates against tests/ml2_eval/schema.json;
@@ -124,7 +125,7 @@ function checkCase(file, c, seen) {
   const O = X.open || {};
   const exp = c.expect || {};
   for (const k of Object.keys(exp)) if (!(k in SCHEMA.properties)) err(W, 'expect has unknown field ' + k);
-  const out = fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: 'ml2.x1', msg_id: msg.id }, exp), '', { problem_ref: exp.problem_ref });
+  const out = fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: SCHEMA.properties.v.const, msg_id: msg.id }, exp), '', { problem_ref: exp.problem_ref });
   const VE = []; validate(SCHEMA, out, '$', VE); VE.forEach(v => err(W, v));
   // spans and ids: the verifier's own checks (exact containment after norm; every referenced id listed in the context or local)
   V.checkSpans(out, X).forEach(e => err(W, e));
@@ -146,20 +147,27 @@ function checkCase(file, c, seen) {
   const calcVal = {};
   (out.calc || []).forEach((x, i) => {
     if (x.result_span && !contains(x.span, x.result_span)) err(W, 'calc[' + i + '].result_span not inside span');
+    if (x.approx && !V.approxOk(x, out, X)) err(W, 'calc[' + i + '].approx without a verified signal of hers (approx_span) — ml2.x2 rounding rule: mark approx false and calc_wrong');
     if (x.result !== '' && x.result_span && !hasReading(x.result_span, Number(x.result))) err(W, 'calc[' + i + '] result ' + x.result + ' not a reading of «' + x.result_span + '»: ' + [...readings(x.result_span)].join('|'));
     const vals = x.inputs.map(id => { if (/^lit:/.test(id)) return Number(id.slice(4)); if (id in calcVal) return calcVal[id]; if (id in dataVal) return dataVal[id]; return NaN; });   // an unknown input is reported by V.checkIds
     try { const r = evalExpr(x.expr, vals); calcVal[x.id] = Number(x.result);
       if (c.calc_wrong && c.calc_wrong.indexOf(x.id) >= 0) { if (numEq(r, Number(x.result))) err(W, 'calc[' + i + '] marked calc_wrong but expr gives her result'); }
-      else if (!V.calcCheck(x, vals).ok) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
+      else if (!V.calcCheck(Object.assign({}, x, { approx: V.approxOk(x, out, X) }), vals).ok) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
     } catch (e) { err(W, 'calc[' + i + '] ' + e.message); }
   });
   (out.results || []).forEach((r, i) => { if (r.value !== '' && r.span && !hasReading(r.span, Number(r.value))) err(W, 'results[' + i + '] value not a reading of its span'); });
-  (out.fcast || []).forEach((f, i) => { if (f.p_span && !hasReading(f.p_span, f.p)) err(W, 'fcast[' + i + '].p not a reading of «' + f.p_span + '»'); if (f.p_span && f.span && contains(f.span, f.p_span)) err(W, 'fcast[' + i + '].p_span inside the outcome span (confidence must be outside the outcome)'); });
-  (out.fcast_update || []).forEach((f, i) => { if (f.p_span && !hasReading(f.p_span, f.p)) err(W, 'fcast_update[' + i + '].p not a reading of its span'); });
+  (out.fcast || []).forEach((f, i) => { if (f.p_span && !V.pIn(f.p, f.p_span)) err(W, 'fcast[' + i + '].p not a reading of «' + f.p_span + '»'); if (f.p_span && f.span && contains(f.span, f.p_span)) err(W, 'fcast[' + i + '].p_span inside the outcome span (confidence must be outside the outcome)'); });
+  (out.fcast_update || []).forEach((f, i) => { if (f.p_span && !V.pIn(f.p, f.p_span)) err(W, 'fcast_update[' + i + '].p not a reading of its span'); });
   if (out.age.years !== null && !hasReading(out.age.span, out.age.years)) err(W, 'age.years not a reading of age.span');
   (out.retract || []).forEach((r, i) => {
     if (r.target.old_span && !r.target.msg_id) err(W, 'retract[' + i + '].target.old_span without msg_id');
     if (r.fix_value !== '' && r.fix_span && !hasReading(r.fix_span, Number(r.fix_value))) err(W, 'retract[' + i + '].fix_value not a reading of fix_span');
+    if (r.fix_expr) {   // a derivation fix: the new expr over the target calc's own inputs gives her new result
+      const t = (O.calcs || []).find(y => String(y.id) === r.target.id);
+      if (!t) err(W, 'retract[' + i + '].fix_expr: no open calc ' + r.target.id);
+      else { const vals = (t.inputs || []).map(id => /^lit:/.test(id) ? Number(id.slice(4)) : id in dataVal ? dataVal[id] : NaN);
+        try { const v = evalExpr(r.fix_expr, vals); if (r.fix_value !== '' && !numEq(v, Number(r.fix_value))) err(W, 'retract[' + i + '].fix_expr gives ' + v + ' ≠ fix_value ' + r.fix_value); } catch (e) { err(W, 'retract[' + i + '].fix_expr ' + e.message); } }
+    }
   });
   // staleness = reachability over the stored derivation edges (open records carrying `inputs`, plus this message's calc), seeded by the
   // ids her retract[] targets — the property the design asks the event store to satisfy; a case states the expected set in `stale`

@@ -417,7 +417,7 @@
       ],
       "result": "37",
       "result_span": "۳۷٪",
-      "approx": true
+      "approx": false
      }
     ],
     "plans": [
@@ -432,7 +432,10 @@
      }
     ]
    },
-   "note": "«۴۰٪» is a condition, not a forecast (corpus). c2 is rounded (36.6 ⇒ ۳۷٪) ⇒ approx."
+   "note": "«۴۰٪» is a condition, not a forecast (corpus). c2 is rounded (36.6 ⇒ ۳۷٪) ⇒ approx. | S0 (contract ml2.x2, STATE ruling 4 of 2026-12-23): she wrote «=» with no sign of approximation, so her rounding is not accepted: approx false, the line is calc_wrong (exact:false) and goes to the ask queue.",
+   "calc_wrong": [
+    "c2"
+   ]
   },
   {
    "id": "r31_dates-ask07",

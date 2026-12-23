@@ -65,7 +65,7 @@ function fill(s0, v, name, dflt) {
   if (t.indexOf('array') >= 0 && Array.isArray(v) && s.items) return v.map(x => fill(s.items, x, name, dflt));
   return v;
 }
-const expand = c => fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: 'ml2.x1', msg_id: c.context.msg.id }, c.expect || {}), '', (c.expect || {}).problem_ref);
+const expand = c => fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: SCHEMA.properties.v.const, msg_id: c.context.msg.id }, c.expect || {}), '', (c.expect || {}).problem_ref);
 const loadCases = f => JSON.parse(fs.readFileSync(path.join(DIR, 'cases', f), 'utf8')).cases;
 const STALE_CASES = loadCases('calc_stale.json'), RETRACT_CASES = loadCases('retract.json');
 function replayCase(c, run) {
