@@ -95,7 +95,7 @@ function fill(s0, v, name, ctx) {
 }
 
 /* ---------- closed numeral grammar (Persian number words + digits), the verifier's number check — returns every reading ---------- */
-const UNITW = { 'صفر': 0, 'یک': 1, 'یه': 1, 'دو': 2, 'سه': 3, 'چهار': 4, 'پنج': 5, 'شش': 6, 'شیش': 6, 'هفت': 7, 'هشت': 8, 'نه': 9, 'ده': 10, 'یازده': 11, 'دوازده': 12, 'سیزده': 13,
+const UNITW = { 'صفر': 0, 'یک': 1, 'یه': 1, 'یکی': 1, 'دو': 2, 'سه': 3, 'چهار': 4, 'پنج': 5, 'شش': 6, 'شیش': 6, 'هفت': 7, 'هشت': 8, 'نه': 9, 'ده': 10, 'یازده': 11, 'دوازده': 12, 'سیزده': 13,
   'چهارده': 14, 'پانزده': 15, 'پونزده': 15, 'شانزده': 16, 'شونزده': 16, 'هفده': 17, 'هجده': 18, 'هیجده': 18, 'نوزده': 19, 'بیست': 20, 'سی': 30, 'چهل': 40, 'پنجاه': 50, 'شصت': 60,
   'هفتاد': 70, 'هشتاد': 80, 'نود': 90, 'صد': 100, 'یکصد': 100, 'دویست': 200, 'سیصد': 300, 'چهارصد': 400, 'پانصد': 500, 'پونصد': 500, 'ششصد': 600, 'هفتصد': 700, 'هشتصد': 800, 'نهصد': 900,
   'نیم': 0.5 };
@@ -115,7 +115,7 @@ function readings(t) {
   const groups = [];
   while (i < tk.length) {
     let g = 0, any = false;
-    while (i < tk.length && (/^\d/.test(tk[i]) || tk[i] in UNITW)) { g += /^\d/.test(tk[i]) ? Number(tk[i]) : UNITW[tk[i]]; any = true; i++; }
+    while (i < tk.length && (/^\d/.test(tk[i]) || tk[i] in UNITW)) { if (any && /^\d/.test(tk[i])) break; g += /^\d/.test(tk[i]) ? Number(tk[i]) : UNITW[tk[i]]; any = true; i++; if (/^\d/.test(tk[i - 1]) && i < tk.length && !(tk[i] in SCALE)) break; }
     let sc = 1; if (i < tk.length && tk[i] in SCALE) { sc = SCALE[tk[i]]; if (!any) { g = 1; any = true; } i++; }
     if (any) groups.push({ g, sc }); else i++;
     if (i < tk.length && tk[i] === '%') { groups.push({ pct: true }); i++; }
@@ -166,7 +166,7 @@ function checkCase(file, c, seen) {
   if (/@[A-Za-z0-9.-]+\.[a-z]{2,}/.test(JSON.stringify(c))) err(W, 'an e-mail address in the case');
   const msgs = {}; msgs[msg.id] = msg.text; (X.prev || []).forEach(m => { msgs[m.id] = m.text; });
   const O = X.open || {};
-  const ids = {}; for (const [k, L] of Object.entries(O)) ids[k] = new Set((L || []).map(x => String(x.id != null ? x.id : x.n)));
+  const ids = {}; for (const [k, L] of Object.entries(O)) if (Array.isArray(L)) ids[k] = new Set(L.map(x => String(x.id != null ? x.id : x.n)));
   const exp = c.expect || {};
   for (const k of Object.keys(exp)) if (!(k in SCHEMA.properties)) err(W, 'expect has unknown field ' + k);
   const out = fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: 'ml2.x1', msg_id: msg.id }, exp), '', { problem_ref: exp.problem_ref });

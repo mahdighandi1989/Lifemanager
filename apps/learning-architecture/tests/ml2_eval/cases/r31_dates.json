@@ -1,0 +1,2818 @@
+{
+ "family": "r31_dates",
+ "about": "CORPUS_R31_F6 (independent round-31 oracle corpus; clocks and Jalali⇒ISO days computed by its own calendar): plans, deadlines, past acts, forecast dues, answers to date questions, closes, moves and the C19 look-alikes (birth, other people, problem wording).",
+ "cases": [
+  {
+   "id": "r31_dates-ask01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-005 (round31A/aA3 p6)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌پرسم که نیم ساعت دیر و زود اشکال دارد یا نه، و این‌که داروی اول را هم با غذا بخورم یا فرقی نمی‌کند. فردا صبح به داروخانهٔ سرِ کوچه زنگ می‌زنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا صبح به داروخانهٔ سرِ کوچه زنگ می‌زنم",
+      "what_span": "",
+      "when": {
+       "span": "فردا صبح",
+       "iso": "2026-10-17",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-ask02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-007 (round31A/aA4 p7)",
+   "focus": [
+    "plans",
+    "calc",
+    "age"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بله: ۳ قواره هر کدام ۱۴۰ سانت عرض دارد، روی هم ۴۲۰ سانت می‌شود که از ۳۶۰ بیشتر است؛ با ۲ قواره فقط ۲۸۰ سانت می‌شد که کم است. پس ۳ قواره درست است. راستی تاریخِ تولدم را کامل بنویسم: متولدِ 1324/4/15 هستم. فردا صبح به بازار می‌روم و ۶ متر می‌خرم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا صبح به بازار می‌روم و ۶ متر می‌خرم",
+      "what_span": "",
+      "when": {
+       "span": "فردا صبح",
+       "iso": "2026-10-17",
+       "hour": ""
+      }
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۳ قواره",
+       "name": "قواره",
+       "value": "3",
+       "value_span": "۳",
+       "unit": "قواره"
+      },
+      {
+       "id": "n2",
+       "span": "هر کدام ۱۴۰ سانت عرض دارد",
+       "name": "عرضِ هر قواره",
+       "value": "140",
+       "value_span": "۱۴۰ سانت",
+       "unit": "سانت"
+      },
+      {
+       "id": "n3",
+       "span": "۲ قواره",
+       "name": "قواره",
+       "value": "2",
+       "value_span": "۲",
+       "unit": "قواره"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "روی هم ۴۲۰ سانت می‌شود",
+      "expr": "$1*$2",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "420",
+      "result_span": "۴۲۰ سانت"
+     },
+     {
+      "id": "c2",
+      "span": "با ۲ قواره فقط ۲۸۰ سانت می‌شد",
+      "expr": "$1*$2",
+      "inputs": [
+       "n3",
+       "n2"
+      ],
+      "result": "280",
+      "result_span": "۲۸۰ سانت"
+     }
+    ],
+    "results": [
+     {
+      "span": "پس ۳ قواره درست است",
+      "kind": "final",
+      "value": "3",
+      "step": ""
+     }
+    ],
+    "others": [
+     {
+      "span": "متولدِ 1324/4/15 هستم",
+      "kind": "birth"
+     }
+    ]
+   },
+   "note": "C19: the birth date is not a plan/deadline and not an age in years (the birth card resolves it). «بله:» answers the coach's chat question, not a page question ⇒ answers[] empty."
+  },
+  {
+   "id": "r31_dates-ask03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-009 (round31A/oA1 p14)",
+   "focus": [
+    "plans",
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیش‌بینیم: گزارشِ مالیشون باثباته، حدودِ ۷۰٪ مطمئنم. تا یکشنبه با اون دو نفر حرف می‌زنم و گزارش رو می‌خونم، بعد برمی‌گردم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "تا یکشنبه با اون دو نفر حرف می‌زنم و گزارش رو می‌خونم",
+      "what_span": "",
+      "when": {
+       "span": "تا یکشنبه",
+       "iso": "2026-10-18",
+       "hour": ""
+      }
+     }
+    ],
+    "fcast": [
+     {
+      "span": "گزارشِ مالیشون باثباته",
+      "p": 70,
+      "p_span": "حدودِ ۷۰٪ مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "The 70 % forecast has no day of its own (C132 does not lend it the plan's day)."
+  },
+  {
+   "id": "r31_dates-ask04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-010 (round31A/oA1 p16)",
+   "focus": [
+    "plans",
+    "calc",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-18",
+     "jalali": "یکشنبه ۲۶ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "گزینهٔ رفتن ضعیف شد: ۳۰٪ حقوقِ بیشتر تو شرکتی که داره کوچیک می‌شه ارزشِ ریسک نداره. فعلاً می‌مونم، ولی پنج‌شنبه رسماً جواب می‌دم. حالا برگردیم به دست‌دادن‌ها: برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_hand",
+       "title": "دست‌دادن‌ها (n نفر)"
+      },
+      {
+       "id": "p_job",
+       "title": "پیشنهادِ کار — رفتن یا ماندن"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "پنج‌شنبه رسماً جواب می‌دم",
+      "what_span": "",
+      "when": {
+       "span": "پنج‌شنبه",
+       "iso": "2026-10-22",
+       "hour": ""
+      },
+      "problem_ref": "p_job"
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "برای ۱۲ نفر",
+       "name": "تعدادِ نفرها",
+       "value": "12",
+       "value_span": "۱۲",
+       "unit": "نفر",
+       "problem_ref": "p_hand"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۱۲ × ۱۱ ÷ ۲ = ۶۶",
+      "expr": "$1*($1-1)/2",
+      "inputs": [
+       "n1"
+      ],
+      "result": "66",
+      "result_span": "۶۶",
+      "problem_ref": "p_hand"
+     }
+    ],
+    "results": [
+     {
+      "span": "برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶",
+      "kind": "special_case",
+      "value": "66",
+      "step": "",
+      "problem_ref": "p_hand"
+     }
+    ],
+    "problem_ref": "p_job"
+   },
+   "note": "One message, two problems: the decision line belongs to p_job, the handshake arithmetic to p_hand — problem_ref per event, no token overlap. «۱۱» is n−1, written as $1−1 over the one datum."
+  },
+  {
+   "id": "r31_dates-ask05",
+   "src": "variants/CORPUS_R31_F6.json F6R31-008 (round31A/oA1 p4)",
+   "focus": [
+    "deadlines",
+    "new_problems",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای n نفر: n(n−1)/2. ولی بذار یه لحظه یه چیزِ دیگه بپرسم که الان مهم‌تره: یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم. تا پنج‌شنبه باید جواب بدم. اینو هم می‌شه همین‌جا با همین روش فکر کرد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p_hand",
+       "title": "دست‌دادن‌ها (n نفر)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "برای n نفر: n(n−1)/2",
+      "kind": "final",
+      "value": "",
+      "step": "",
+      "problem_ref": "p_hand"
+     }
+    ],
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم",
+      "kind": "find",
+      "nat": "life",
+      "own": "her"
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "حقوقش ۳۰٪ بیشتره",
+       "name": "افزایشِ حقوق",
+       "value": "30",
+       "value_span": "۳۰٪",
+       "unit": "٪",
+       "problem_ref": "new:1"
+      }
+     ]
+    },
+    "deadlines": [
+     {
+      "span": "تا پنج‌شنبه باید جواب بدم",
+      "what_span": "جواب بدم",
+      "when": {
+       "span": "تا پنج‌شنبه",
+       "iso": "2026-10-22",
+       "hour": ""
+      },
+      "problem_ref": "new:1"
+     }
+    ],
+    "problem_ref": "new:1"
+   },
+   "note": "«۳۰٪» is a datum of the new problem, not a forecast confidence."
+  },
+  {
+   "id": "r31_dates-ask06",
+   "src": "variants/CORPUS_R31_F6.json F6R31-019 (round31A/s01 p15)",
+   "focus": [
+    "plans",
+    "calc",
+    "fcast",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام. قراردادِ اجارهٔ پنج‌ساله رو دارم نهایی می‌کنم و می‌خوام مطمئن شم سالِ دوم هم زیرِ شرطِ ۴۰٪ می‌مونم. خودم حساب کردم: اجاره الان ۱۸ میلیونه، با ۲۲٪ افزایش میشه ۱۸ × ۱٫۲۲ = ۲۱٫۹۶ میلیون. درآمدمون ۶۰ میلیونه، پس ۲۱٫۹۶ / ۶۰ = ۰٫۳۷، یعنی ۳۷٪. تا جمعه امضاش می‌کنم."
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "می‌خوام مطمئن شم سالِ دوم هم زیرِ شرطِ ۴۰٪ می‌مونم",
+      "kind": "find",
+      "nat": "practical",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "سالِ دوم هم زیرِ شرطِ ۴۰٪ می‌مونم"
+     ],
+     "conditions": [
+      "زیرِ شرطِ ۴۰٪"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "اجاره الان ۱۸ میلیونه",
+       "name": "اجاره",
+       "value": "18000000",
+       "value_span": "۱۸ میلیون",
+       "unit": "میلیون"
+      },
+      {
+       "id": "n2",
+       "span": "با ۲۲٪ افزایش",
+       "name": "افزایش",
+       "value": "22",
+       "value_span": "۲۲٪",
+       "unit": "٪"
+      },
+      {
+       "id": "n3",
+       "span": "درآمدمون ۶۰ میلیونه",
+       "name": "درآمد",
+       "value": "60000000",
+       "value_span": "۶۰ میلیون",
+       "unit": "میلیون"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "میشه ۱۸ × ۱٫۲۲ = ۲۱٫۹۶ میلیون",
+      "expr": "$1*(1+$2/100)",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "21960000",
+      "result_span": "۲۱٫۹۶ میلیون"
+     },
+     {
+      "id": "c2",
+      "span": "پس ۲۱٫۹۶ / ۶۰ = ۰٫۳۷، یعنی ۳۷٪",
+      "expr": "$1/$2*100",
+      "inputs": [
+       "c1",
+       "n3"
+      ],
+      "result": "37",
+      "result_span": "۳۷٪",
+      "approx": true
+     }
+    ],
+    "plans": [
+     {
+      "span": "تا جمعه امضاش می‌کنم",
+      "what_span": "قراردادِ اجارهٔ پنج‌ساله",
+      "when": {
+       "span": "تا جمعه",
+       "iso": "2026-12-04",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«۴۰٪» is a condition, not a forecast (corpus). c2 is rounded (36.6 ⇒ ۳۷٪) ⇒ approx."
+  },
+  {
+   "id": "r31_dates-ask07",
+   "src": "variants/CORPUS_R31_F6.json F6R31-022 (round31A/s01 p20)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا به بنگاه زنگ می‌زنم که متنِ قرارداد رو آماده کنه."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا به بنگاه زنگ می‌زنم که متنِ قرارداد رو آماده کنه",
+      "what_span": "",
+      "when": {
+       "span": "فردا",
+       "iso": "2026-12-03",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-ask08",
+   "src": "variants/CORPUS_R31_F6.json F6R31-023 (round31A/s01 p21)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس‌فردا هم کلید رو تحویل می‌گیرم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "پس‌فردا هم کلید رو تحویل می‌گیرم",
+      "what_span": "",
+      "when": {
+       "span": "پس‌فردا",
+       "iso": "2026-12-04",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-ask09",
+   "src": "variants/CORPUS_R31_F6.json F6R31-025 (round31A/s01 p23)",
+   "focus": [
+    "plans",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای ودیعه هم باید برم بانک؛ پنجشنبه نه، شنبه می‌رم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "برای ودیعه هم باید برم بانک؛ پنجشنبه نه، شنبه می‌رم",
+      "what_span": "",
+      "when": {
+       "span": "شنبه",
+       "iso": "2026-12-05",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«پنجشنبه نه، شنبه» inside a NEW plan is its day, not a correction of a booked record (nothing about the bank is booked yet) ⇒ retract[] empty."
+  },
+  {
+   "id": "r31_dates-ask10",
+   "src": "variants/CORPUS_R31_F6.json F6R31-030 (round31A/s01 p28)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اجارهٔ ماهِ اول رو سرِ برج واریز می‌کنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "اجارهٔ ماهِ اول رو سرِ برج واریز می‌کنم",
+      "what_span": "",
+      "when": {
+       "span": "سرِ برج",
+       "iso": "2026-12-22",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«سرِ برج» = 1 Dey (the next Jalali month start)."
+  },
+  {
+   "id": "r31_dates-ask11",
+   "src": "variants/CORPUS_R31_F6.json F6R31-031 (round31A/s01 p29)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قبضِ آب رو هم اولِ ماه می‌دم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "قبضِ آب رو هم اولِ ماه می‌دم",
+      "what_span": "",
+      "when": {
+       "span": "اولِ ماه",
+       "iso": "2026-12-22",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-ask12",
+   "src": "variants/CORPUS_R31_F6.json F6R31-032 (round31A/s01 p30)",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخرِ سال هم بیمهٔ خونه رو تمدید می‌کنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "آخرِ سال هم بیمهٔ خونه رو تمدید می‌کنم",
+      "what_span": "",
+      "when": {
+       "span": "آخرِ سال",
+       "iso": "2027-03-20",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-book01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-006 (round31A/aA3 p7)",
+   "focus": [
+    "answers",
+    "fcast",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر می‌کنم بگوید نیم ساعت اشکالی ندارد؛ هفتاد درصد مطمئنم. بله، لطفاً فردا یادم بیندازید."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_pharm",
+       "kind": "date",
+       "text": "📅 «فردا صبح به داروخانهٔ سرِ کوچه زنگ می‌زنم» — شنبه ۲۵ مهر — درست است؟"
+      }
+     ],
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "فردا صبح به داروخانهٔ سرِ کوچه زنگ می‌زنم",
+       "when": "2026-10-17"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_pharm",
+      "value": "yes",
+      "value_span": "",
+      "span": "بله، لطفاً فردا یادم بیندازید"
+     }
+    ],
+    "fcast": [
+     {
+      "span": "بگوید نیم ساعت اشکالی ندارد",
+      "p": 70,
+      "p_span": "هفتاد درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "یادم بیندازید"
+    }
+   }
+  },
+  {
+   "id": "r31_dates-book02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-020 (round31A/s01 p16)",
+   "focus": [
+    "answers",
+    "calc",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باشه، جمعه پیگیری کن. یه مقایسه هم کردم: اتاقِ پسرم این‌جا ۳ متر در ۴ متر = ۱۲ مترمربعه، توی خونهٔ قبلی ۳ متر در ۳ متر = ۱۲ مترمربع بود، پس فرقی نکرده."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_sign",
+       "kind": "date",
+       "text": "📅 «تا جمعه امضاش می‌کنم» — جمعه ۱۳ آذر — پیگیری شود؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_sign",
+      "value": "yes",
+      "value_span": "جمعه",
+      "span": "باشه، جمعه پیگیری کن"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "پیگیری کن"
+    },
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۳ متر",
+       "name": "طول",
+       "value": "3",
+       "value_span": "۳ متر",
+       "unit": "متر"
+      },
+      {
+       "id": "n2",
+       "span": "۴ متر",
+       "name": "عرض",
+       "value": "4",
+       "value_span": "۴ متر",
+       "unit": "متر"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "اتاقِ پسرم این‌جا ۳ متر در ۴ متر = ۱۲ مترمربعه",
+      "expr": "$1*$2",
+      "inputs": [
+       "n1",
+       "n2"
+      ],
+      "result": "12",
+      "result_span": "۱۲ مترمربعه"
+     },
+     {
+      "id": "c2",
+      "span": "توی خونهٔ قبلی ۳ متر در ۳ متر = ۱۲ مترمربع بود",
+      "expr": "$1*$1",
+      "inputs": [
+       "n1"
+      ],
+      "result": "12",
+      "result_span": "۱۲ مترمربع"
+     }
+    ]
+   },
+   "note": "Her second line is wrong (3 × 3 = 9). The eval keeps HER numbers; the verifier's eval mismatch on c2 becomes at most one closed question when the line is used downstream — never a silent ✗ or a rewrite.",
+   "calc_wrong": [
+    "c2"
+   ]
+  },
+  {
+   "id": "r31_dates-book03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-024 (round31A/s01 p22)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_bank",
+       "kind": "date",
+       "text": "📅 «فردا به بنگاه زنگ می‌زنم …» — پنجشنبه ۱۲ آذر — درست است؟"
+      },
+      {
+       "id": "q_key",
+       "kind": "date",
+       "text": "📅 «پس‌فردا هم کلید رو تحویل می‌گیرم» — جمعه ۱۳ آذر — درست است؟"
+      }
+     ],
+     "last_question": "q_key"
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_key",
+      "value": "yes",
+      "value_span": "",
+      "span": "آره"
+     }
+    ]
+   },
+   "note": "C49/C208: a bare «آره» answers only the question the coach/page asked LAST (context.open.last_question); the extractor names that id."
+  },
+  {
+   "id": "r31_dates-book04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-026 (round31A/s01 p24)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، زنگِ بنگاه همون پنجشنبه‌ست؛ فقط بانک شنبه‌ست."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_bank",
+       "kind": "date",
+       "text": "📅 «فردا به بنگاه زنگ می‌زنم …» — پنجشنبه ۱۲ آذر — درست است؟"
+      },
+      {
+       "id": "q_dep",
+       "kind": "date",
+       "text": "📅 «… باید برم بانک؛ پنجشنبه نه، شنبه می‌رم» — شنبه ۱۴ آذر — درست است؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_bank",
+      "value": "value",
+      "value_span": "زنگِ بنگاه همون پنجشنبه‌ست",
+      "span": "زنگِ بنگاه همون پنجشنبه‌ست"
+     },
+     {
+      "question_id": "q_dep",
+      "value": "value",
+      "value_span": "بانک شنبه‌ست",
+      "span": "فقط بانک شنبه‌ست"
+     }
+    ]
+   },
+   "note": "Restating each act's day answers both questions (C145), each by id."
+  },
+  {
+   "id": "r31_dates-book05",
+   "src": "variants/CORPUS_R31_F6.json F6R31-028 (round31A/s01 p26)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، یکشنبه"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_key",
+       "kind": "date",
+       "text": "📅 «یکشنبه هم کلید رو تحویل می‌گیرم» — یکشنبه ۱۵ آذر (به‌جای ۱۳ آذر) — درست است؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_key",
+      "value": "yes",
+      "value_span": "یکشنبه",
+      "span": "آره، یکشنبه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-book06",
+   "src": "variants/CORPUS_R31_F6.json F6R31-038 (round31A/s01 p36)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "وسطِ ماه یعنی حدودِ ۱۵ دی؛ همون موقع کنتور رو می‌بینم."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_meter",
+       "kind": "date",
+       "text": "📅 «وسطِ ماه کنتور رو می‌بینم» — کدام روز؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_meter",
+      "value": "value",
+      "value_span": "حدودِ ۱۵ دی",
+      "span": "وسطِ ماه یعنی حدودِ ۱۵ دی"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-book07",
+   "src": "variants/CORPUS_R31_F6.json F6R31-042 (round31A/s01 p43)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، فردا و پس‌فردا."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_b",
+       "kind": "date",
+       "text": "📅 «میرم بانک» — کدام روز؟"
+      },
+      {
+       "id": "q_n",
+       "kind": "date",
+       "text": "📅 «میرم دفترخونه برای امضا» — کدام روز؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_b",
+      "value": "value",
+      "value_span": "فردا",
+      "span": "آره، فردا و پس‌فردا"
+     },
+     {
+      "question_id": "q_n",
+      "value": "value",
+      "value_span": "پس‌فردا",
+      "span": "آره، فردا و پس‌فردا"
+     }
+    ]
+   },
+   "note": "Both acts in order (C145)."
+  },
+  {
+   "id": "r31_dates-book08",
+   "src": "variants/CORPUS_R31_F6.json F6R31-094 (round31A/s10 p11)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-30",
+     "jalali": "جمعه ۸ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جمعهٔ بعد."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_fri",
+       "kind": "date",
+       "text": "📅 همین امروز یا جمعهٔ بعد؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_fri",
+      "value": "value",
+      "value_span": "جمعهٔ بعد",
+      "span": "جمعهٔ بعد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-book09",
+   "src": "variants/CORPUS_R31_F6.json F6R31-037 (round31A/s01 p35)",
+   "focus": [
+    "answers",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره"
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_year",
+       "kind": "date",
+       "text": "📅 «آخرِ سالِ تحصیلی …» — کدام روز؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "answers",
+      "span": "آره",
+      "options": [
+       "(a bare yes cannot name a day for «آخرِ سالِ تحصیلی» — which day?)"
+      ]
+     }
+    ]
+   },
+   "note": "A bare «آره» cannot answer «کدام روز؟» ⇒ nothing booked; the row stays open."
+  },
+  {
+   "id": "r31_dates-past01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-043 (round31A/s01 p44)",
+   "focus": [
+    "past",
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شناسنامه و کارت ملی. راستی ۲۰ آبان رفتم بانک و حسابِ ودیعه رو باز کردم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl3",
+       "text": "فردا میرم بانک",
+       "when": "2026-12-03"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "۲۰ آبان رفتم بانک و حسابِ ودیعه رو باز کردم",
+      "when": {
+       "span": "۲۰ آبان",
+       "iso": "2026-11-11",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "A past act closes no future plan (C146/C182)."
+  },
+  {
+   "id": "r31_dates-past02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-050 (round31A/s01 p53)",
+   "focus": [
+    "past",
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماهِ پیش هم یه بار رفتم بانک و درباره‌ی وام پرسیدم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl3",
+       "text": "فردا میرم بانک",
+       "when": "2026-12-03"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "ماهِ پیش هم یه بار رفتم بانک و درباره‌ی وام پرسیدم",
+      "when": {
+       "span": "ماهِ پیش",
+       "iso": "unresolved",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-past03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-066 (round31A/s04 p9)",
+   "focus": [
+    "past",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-25",
+     "jalali": "یکشنبه ۳ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستش اشتباه کردم که دیروز سرِ برادرم داد زدم؛ امروز زنگ زدم و ازش عذرخواهی کردم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "امروز زنگ زدم و ازش عذرخواهی کردم",
+      "when": {
+       "span": "امروز",
+       "iso": "2026-10-25",
+       "hour": ""
+      }
+     }
+    ],
+    "others": [
+     {
+      "span": "اشتباه کردم که دیروز سرِ برادرم داد زدم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "«اشتباه کردم» is regret about an act, not a correction of something she said ⇒ retract[] empty."
+  },
+  {
+   "id": "r31_dates-past04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-073 (round31A/s05 p12)",
+   "focus": [
+    "past",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-02",
+     "jalali": "دوشنبه ۱۱ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام. جلسهٔ شنبه ۹ آبان یک ساعت و نیم طول کشید؛ اون پیش‌بینیِ ۷۰ درصدیم درست درومد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_meet",
+       "text": "جلسه حدودِ یک ساعت و نیم طول می‌کشه",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "جلسهٔ شنبه ۹ آبان یک ساعت و نیم طول کشید",
+      "when": {
+       "span": "شنبه ۹ آبان",
+       "iso": "2026-10-31",
+       "hour": ""
+      }
+     }
+    ],
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_meet",
+      "outcome": "hit",
+      "span": "اون پیش‌بینیِ ۷۰ درصدیم درست درومد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-past05",
+   "src": "variants/CORPUS_R31_F6.json F6R31-140 (round31B/dB2 p18)",
+   "focus": [
+    "past",
+    "plan_done",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-04",
+     "jalali": "جمعه ۱۳ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، امروز جمعه‌ست. بارون اومد و کوهِ گروهی کنسل شد. کلاسِ رفعِ اشکال رو هم رفتم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_class",
+       "text": "جمعه می‌رم کلاسِ رفعِ اشکال",
+       "when": "2026-12-04"
+      }
+     ],
+     "fcasts": [
+      {
+       "id": "fc_rain",
+       "text": "جمعه بارون میاد",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl_class",
+      "done": true,
+      "span": "کلاسِ رفعِ اشکال رو هم رفتم"
+     }
+    ],
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_rain",
+      "outcome": "hit",
+      "span": "بارون اومد"
+     }
+    ],
+    "others": [
+     {
+      "span": "کوهِ گروهی کنسل شد",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "With the class planned for today, «رفتم» is plan_done of that id (the model names it); without such a plan it would be past[] instead."
+  },
+  {
+   "id": "r31_dates-past06",
+   "src": "variants/CORPUS_R31_F6.json F6R31-141 (round31B/dB2 p19)",
+   "focus": [
+    "past",
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-05",
+     "jalali": "شنبه ۱۴ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نه، گفت پرش کمتر شده. امروز شنبه‌ست، آزمایشی رو دادم: رایتینگ ۷ شد!"
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "آزمایشی رو دادم",
+      "when": {
+       "span": "امروز",
+       "iso": "2026-12-05",
+       "hour": ""
+      }
+     }
+    ],
+    "results": [
+     {
+      "span": "رایتینگ ۷ شد",
+      "kind": "final",
+      "value": "7",
+      "step": ""
+     }
+    ],
+    "others": [
+     {
+      "span": "گفت پرش کمتر شده",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "when.span «امروز» is not inside the act's span — the verifier accepts a when.span anywhere in the message (the act span is the act)."
+  },
+  {
+   "id": "r31_dates-past07",
+   "src": "variants/CORPUS_R31_F6.json F6R31-227 (round31C/aC3 p34)",
+   "focus": [
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-28",
+     "jalali": "جمعه ۷ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۲۰ آبان رفتم بانک و قبضِ آب رو دادم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "۲۰ آبان رفتم بانک و قبضِ آب رو دادم",
+      "when": {
+       "span": "۲۰ آبان",
+       "iso": "2026-11-11",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-past08",
+   "src": "variants/CORPUS_R31_F6.json F6R31-234 (round31C/aC3 p41)",
+   "focus": [
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-28",
+     "jalali": "جمعه ۷ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماهِ پیش رفتم بانک."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "ماهِ پیش رفتم بانک",
+      "when": {
+       "span": "ماهِ پیش",
+       "iso": "unresolved",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-past09",
+   "src": "variants/CORPUS_R31_F6.json F6R31-329 (round31D/s38 p7)",
+   "focus": [
+    "past",
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-18",
+     "jalali": "یکشنبه ۲۶ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون پرسشِ «از آخر به عقب» از همه بیشتر کمکم کرد. معلممون همیشه می‌گه «اشتباه نوشتی، ارتفاع رو بد گرفتی» — امشب خودم گرفتمش."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "امشب خودم گرفتمش",
+      "when": {
+       "span": "امشب",
+       "iso": "2026-10-18",
+       "hour": ""
+      }
+     }
+    ],
+    "best_q": {
+     "span": "اون پرسشِ «از آخر به عقب» از همه بیشتر کمکم کرد"
+    },
+    "others": [
+     {
+      "span": "معلممون همیشه می‌گه «اشتباه نوشتی، ارتفاع رو بد گرفتی»",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-past10",
+   "src": "variants/CORPUS_R31_F6.json F6R31-369 (round31D/tD4 p16)",
+   "focus": [
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-22",
+     "jalali": "یکشنبه ۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۲۰ آبان رفتم اداره‌ی پست و بسته رو فرستادم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "۲۰ آبان رفتم اداره‌ی پست و بسته رو فرستادم",
+      "when": {
+       "span": "۲۰ آبان",
+       "iso": "2026-11-11",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-past11",
+   "src": "variants/CORPUS_R31_F6.json F6R31-381 (round31D/tD4 p32)",
+   "focus": [
+    "past",
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-01",
+     "jalali": "چهارشنبه ۹ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماهِ پیش رفتم بانک و دفترچه‌م رو گرفتم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_bank",
+       "text": "فردا بانک",
+       "when": "2026-10-02"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "ماهِ پیش رفتم بانک و دفترچه‌م رو گرفتم",
+      "when": {
+       "span": "ماهِ پیش",
+       "iso": "unresolved",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-fcd01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-011 (round31A/oA1 p21)",
+   "focus": [
+    "fcast",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-18",
+     "jalali": "یکشنبه ۲۶ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیش‌بینیم: تا جمعه مدیرم برای موندنم یه پیشنهادِ ترفیع می‌ده — ۴۰٪ مطمئنم."
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تا جمعه مدیرم برای موندنم یه پیشنهادِ ترفیع می‌ده",
+      "p": 40,
+      "p_span": "۴۰٪ مطمئنم",
+      "due": {
+       "span": "تا جمعه",
+       "iso": "2026-10-23",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-fcd02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-252 (round31C/pwC2 p33)",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-24",
+     "jalali": "شنبه ۲ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ۷۰ درصد فردا بارون بیاد."
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "فردا بارون بیاد",
+      "p": 70,
+      "p_span": "۷۰ درصد",
+      "due": {
+       "span": "فردا",
+       "iso": "2026-10-25",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-fcd03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-077 (round31A/s05 p21)",
+   "focus": [
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-27",
+     "jalali": "پنجشنبه ۶ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوره ۲۰٪ تخفیف داره و فکر کنم ۶۰ درصد تا آخرِ ماه ظرفیتِ گروهیش پر میشه. نمرهٔ آزمونِ دوره‌م هم از ۱۰ حدودِ ۶.۵ میشه، ۸۰ درصد مطمئنم."
+    }
+   },
+   "expect": {
+    "fcast": [
+     {
+      "span": "تا آخرِ ماه ظرفیتِ گروهیش پر میشه",
+      "p": 60,
+      "p_span": "۶۰ درصد",
+      "due": {
+       "span": "تا آخرِ ماه",
+       "iso": "2026-12-21",
+       "hour": ""
+      }
+     },
+     {
+      "span": "نمرهٔ آزمونِ دوره‌م هم از ۱۰ حدودِ ۶.۵ میشه",
+      "p": 80,
+      "p_span": "۸۰ درصد مطمئنم",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "دوره ۲۰٪ تخفیف داره",
+       "name": "تخفیف",
+       "value": "20",
+       "value_span": "۲۰٪",
+       "unit": "٪"
+      }
+     ]
+    }
+   },
+   "note": "Two forecasts, two items; «۲۰٪ تخفیف» is a datum, not a confidence."
+  },
+  {
+   "id": "r31_dates-fcd04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-079 (round31A/s05 p23)",
+   "focus": [
+    "fcast",
+    "uncertain"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-27",
+     "jalali": "پنجشنبه ۶ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تقریباً مطمئنم که مدیرم تا آخرِ ماه منو برای پروژه‌ی جدید انتخاب می‌کنه."
+    }
+   },
+   "expect": {
+    "uncertain": [
+     {
+      "field": "fcast",
+      "span": "تقریباً مطمئنم که مدیرم تا آخرِ ماه منو برای پروژه‌ی جدید انتخاب می‌کنه",
+      "options": [
+       "(no number: how sure, in percent?)"
+      ]
+     }
+    ]
+   },
+   "note": "C119: no number ⇒ no 🎯; the number is asked once."
+  },
+  {
+   "id": "r31_dates-fcd05",
+   "src": "variants/CORPUS_R31_F6.json F6R31-163 (round31B/nB1 p16)",
+   "focus": [
+    "fcast",
+    "fcast_update",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-17",
+     "jalali": "دوشنبه ۲۶ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از روی کارتن‌های خالی می‌فهمم. راستش پیش‌بینیِ ۲۳ تا رو الان ۶۰ درصد مطمئنم، نه ۷۰. یه چیز دیگه هم: فکر کنم ۷۰ درصد نصب تا عصرِ شنبه تموم میشه، و احتمالش ۵۰ درصده که کاشی‌ها بشکنن یکی‌دوتا."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_23",
+       "text": "۲۳ تا کارتن مصرف میشه",
+       "p": 70
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_update": [
+     {
+      "fc_id": "fc_23",
+      "p": 60,
+      "p_span": "الان ۶۰ درصد مطمئنم"
+     }
+    ],
+    "fcast": [
+     {
+      "span": "نصب تا عصرِ شنبه تموم میشه",
+      "p": 70,
+      "p_span": "۷۰ درصد",
+      "due": {
+       "span": "تا عصرِ شنبه",
+       "iso": "2026-11-21",
+       "hour": ""
+      }
+     },
+     {
+      "span": "کاشی‌ها بشکنن یکی‌دوتا",
+      "p": 50,
+      "p_span": "احتمالش ۵۰ درصده",
+      "due": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«نه ۷۰» updates the open 🎯 by id — not a correction of a datum (retract[] empty)."
+  },
+  {
+   "id": "r31_dates-fcd06",
+   "src": "variants/CORPUS_R31_F6.json F6R31-145 (round31B/dB3 p4)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-25",
+     "jalali": "شنبه ۳ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، پنجشنبه درسته."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_due",
+       "kind": "date",
+       "text": "🎯 موعدِ این پیش‌بینی پنجشنبه ۷ آبان است؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_due",
+      "value": "yes",
+      "value_span": "پنجشنبه",
+      "span": "آره، پنجشنبه درسته"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-fcd07",
+   "src": "variants/CORPUS_R31_F6.json F6R31-154 (round31B/dB3 p14)",
+   "focus": [
+    "answers"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-29",
+     "jalali": "چهارشنبه ۷ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، ۱۶ آبان. اون یکی موعد نداره، هر وقت شد."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_d1",
+       "kind": "date",
+       "text": "🎯 «…» — موعد ۱۶ آبان؟"
+      },
+      {
+       "id": "q_d2",
+       "kind": "date",
+       "text": "🎯 «…» — موعدش کی است؟"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_d1",
+      "value": "yes",
+      "value_span": "۱۶ آبان",
+      "span": "آره، ۱۶ آبان"
+     },
+     {
+      "question_id": "q_d2",
+      "value": "no",
+      "value_span": "",
+      "span": "اون یکی موعد نداره، هر وقت شد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-close01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-092 (round31A/s10 p9)",
+   "focus": [
+    "plan_done",
+    "results",
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-29",
+     "jalali": "پنجشنبه ۷ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پنجشنبه‌ست. با میزهای چهارنفره دوباره شمردم: حالا هر میز یه صندلیِ خالی داره و یه چیدمان پیدا کردم که همهٔ قانون‌ها توش برقرارن. پس با میزِ چهارنفره ممکنه و اون اثباتِ ناممکن بودن دیگه به کار نمیاد."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "پنجشنبه دوباره با میزهای چهارنفره می‌شمرم ببینم هنوز ناممکنه یا نه."
+     }
+    ],
+    "open": {
+     "plans": [
+      {
+       "id": "pl_count",
+       "text": "پنجشنبه دوباره با میزهای چهارنفره می‌شمرم ببینم هنوز ناممکنه یا نه",
+       "when": "2026-10-29"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl_count",
+      "done": true,
+      "span": "با میزهای چهارنفره دوباره شمردم"
+     }
+    ],
+    "results": [
+     {
+      "span": "پس با میزِ چهارنفره ممکنه",
+      "kind": "final",
+      "value": "",
+      "step": ""
+     }
+    ],
+    "retract": [
+     {
+      "span": "اون اثباتِ ناممکن بودن دیگه به کار نمیاد",
+      "mode": "fix",
+      "target": {
+       "kind": "said",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "ناممکنه"
+      },
+      "fix_span": "با میزِ چهارنفره ممکنه",
+      "fix_value": "",
+      "rests": [
+       "verdict"
+      ]
+     }
+    ]
+   },
+   "note": "Her earlier impossibility claim is withdrawn by her own new result (rests: verdict)."
+  },
+  {
+   "id": "r31_dates-close02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-164 (round31B/nB1 p17)",
+   "focus": [
+    "plan_done",
+    "fcast_verdict"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-21",
+     "jalali": "شنبه ۳۰ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، امروز شنبه‌ست و نصب تموم شد! تا ساعتِ ۴ عصر تموم شد، ۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_inst",
+       "text": "نصبِ کاشی‌ها",
+       "when": "2026-11-21"
+      }
+     ],
+     "fcasts": [
+      {
+       "id": "fc_23",
+       "text": "۲۳ تا کارتن مصرف میشه",
+       "p": 60
+      },
+      {
+       "id": "fc_sat",
+       "text": "نصب تا عصرِ شنبه تموم میشه",
+       "p": 70
+      },
+      {
+       "id": "fc_break",
+       "text": "کاشی‌ها بشکنن یکی‌دوتا",
+       "p": 50
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl_inst",
+      "done": true,
+      "span": "نصب تموم شد"
+     }
+    ],
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_23",
+      "outcome": "hit",
+      "span": "۲۳ کارتن مصرف شد"
+     },
+     {
+      "fc_id": "fc_sat",
+      "outcome": "hit",
+      "span": "تا ساعتِ ۴ عصر تموم شد"
+     },
+     {
+      "fc_id": "fc_break",
+      "outcome": "hit",
+      "span": "یه کاشی هم شکست"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-close03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-240 (round31C/aC4 p9)",
+   "focus": [
+    "plan_done"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-22",
+     "jalali": "یکشنبه ۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام. امروز اولِ آذره. با دخترم رفتیم، ۴ بسته قرصِ فشار و ۳ بسته قرصِ قند خریدیم. دو ماه دیگه با هم تموم میشن."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_buy",
+       "text": "اولِ آذر می‌رم داروها رو می‌خرم",
+       "when": "2026-11-22"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plan_done": [
+     {
+      "plan_id": "pl_buy",
+      "done": true,
+      "span": "با دخترم رفتیم، ۴ بسته قرصِ فشار و ۳ بسته قرصِ قند خریدیم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-close04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-149 (round31B/dB3 p9)",
+   "focus": [
+    "answers",
+    "plan_done",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-26",
+     "jalali": "دوشنبه ۴ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به داروخونه. بیمه بمونه برای فردا. بانک هم امروز رفتم."
+    },
+    "open": {
+     "questions": [
+      {
+       "id": "q_which",
+       "kind": "done",
+       "text": "📅 کدام زنگ را زدی — داروخونه یا بیمه؟"
+      }
+     ],
+     "plans": [
+      {
+       "id": "pl_ins",
+       "text": "فردا به بیمه زنگ می‌زنم",
+       "when": "2026-10-27"
+      },
+      {
+       "id": "pl_bank",
+       "text": "امروز می‌رم بانک",
+       "when": "2026-10-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "answers": [
+     {
+      "question_id": "q_which",
+      "value": "value",
+      "value_span": "به داروخونه",
+      "span": "به داروخونه"
+     }
+    ],
+    "plan_done": [
+     {
+      "plan_id": "pl_bank",
+      "done": true,
+      "span": "بانک هم امروز رفتم"
+     }
+    ]
+   },
+   "note": "«بیمه بمونه برای فردا» restates pl_ins's day ⇒ no new plan, no move."
+  },
+  {
+   "id": "r31_dates-none01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-001 (round31A/aA1 p2)",
+   "focus": [
+    "plans",
+    "deadlines",
+    "past",
+    "age"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مامانم کمکم کرد تاریخ رو نوشت. تولدم ۱۲ اسفند ۹۵ ـه. سوال میگه به هر کدوم از ما سه تا بچه چندتا شیرینی رسید"
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "تولدم ۱۲ اسفند ۹۵ ـه",
+      "kind": "birth"
+     }
+    ],
+    "parts": {
+     "unknown": [
+      "به هر کدوم از ما سه تا بچه چندتا شیرینی رسید"
+     ]
+    }
+   }
+  },
+  {
+   "id": "r31_dates-none02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-002 (round31A/aA1 p3)",
+   "focus": [
+    "plans",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۳ تا جعبه. ۸ تا شیرینی تو هر جعبه. ۵ تا رو مهمونا خوردن. ۳ تا بچه ایم من و داداشام. اااا من ۵ تا رو حساب نکرده بودم! خانم رضایی معلممون تو دبستان شهید بهشتی گفته فردا جوابشو ببریم"
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۳ تا جعبه",
+       "name": "جعبه",
+       "value": "3",
+       "value_span": "۳",
+       "unit": "جعبه"
+      },
+      {
+       "id": "n2",
+       "span": "۸ تا شیرینی تو هر جعبه",
+       "name": "شیرینی در هر جعبه",
+       "value": "8",
+       "value_span": "۸",
+       "unit": "شیرینی"
+      },
+      {
+       "id": "n3",
+       "span": "۵ تا رو مهمونا خوردن",
+       "name": "خورده‌شده",
+       "value": "5",
+       "value_span": "۵",
+       "unit": "تا"
+      },
+      {
+       "id": "n4",
+       "span": "۳ تا بچه ایم",
+       "name": "بچه‌ها",
+       "value": "3",
+       "value_span": "۳",
+       "unit": "بچه"
+      }
+     ]
+    },
+    "others": [
+     {
+      "span": "خانم رضایی معلممون تو دبستان شهید بهشتی گفته فردا جوابشو ببریم",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "«من ۵ تا رو حساب نکرده بودم!» is her noticing a missed datum, not a correction of a stated value ⇒ retract[] empty. The teacher's «فردا» is someone else's schedule."
+  },
+  {
+   "id": "r31_dates-none03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-004 (round31A/aA3 p2)",
+   "focus": [
+    "plans",
+    "age",
+    "parts"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تاریخ تولدم را در آن کادر زدم؛ برای اطمینان این‌جا هم می‌نویسم: متولدِ 1338/2/20 هستم. کلِ مسئله: می‌خواهم ساعتِ خوردنِ دو دارو را طوری بچینم که فاصله‌هایشان درست باشد، دومی با غذا باشد و شب بیدار نشوم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "متولدِ 1338/2/20 هستم",
+      "kind": "birth"
+     }
+    ],
+    "parts": {
+     "whole": "می‌خواهم ساعتِ خوردنِ دو دارو را طوری بچینم که فاصله‌هایشان درست باشد، دومی با غذا باشد و شب بیدار نشوم",
+     "conditions": [
+      "فاصله‌هایشان درست باشد",
+      "دومی با غذا باشد",
+      "شب بیدار نشوم"
+     ]
+    },
+    "past": [
+     {
+      "span": "تاریخ تولدم را در آن کادر زدم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-none04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-012 (round31A/oA1 p22)",
+   "focus": [
+    "past",
+    "fcast_verdict",
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-23",
+     "jalali": "جمعه ۱ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جمعه شد: دیروز مدیرم پیشنهادِ ترفیع داد. پس اون پیش‌بینیِ ۴۰ درصدیم درست درومد — هرچند فکر می‌کردم بعیده."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_prom",
+       "text": "تا جمعه مدیرم برای موندنم یه پیشنهادِ ترفیع می‌ده",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "expect": {
+    "fcast_verdict": [
+     {
+      "fc_id": "fc_prom",
+      "outcome": "hit",
+      "span": "اون پیش‌بینیِ ۴۰ درصدیم درست درومد"
+     }
+    ],
+    "others": [
+     {
+      "span": "دیروز مدیرم پیشنهادِ ترفیع داد",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-none05",
+   "src": "variants/CORPUS_R31_F6.json F6R31-017 (round31A/pA2 p9)",
+   "focus": [
+    "plans",
+    "deadlines",
+    "calc",
+    "fcast"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماهی ۲۰۰ جفت می‌فروشم. تولیدی گفت از ماهِ بعد ۱۲٪ گرون میشه. داداشم حساب کرد ۸۷۵ × ۱٫۱۲ = ۹۸۰. منم همینو قبول دارم؛ پس ۸ میلیون تقسیم بر ۲۰۰ = ۴۰ هزار باید روی هر جفت بکشم."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "ماهی ۲۰۰ جفت می‌فروشم",
+       "name": "فروشِ ماهانه",
+       "value": "200",
+       "value_span": "۲۰۰ جفت",
+       "unit": "جفت"
+      },
+      {
+       "id": "n2",
+       "span": "۸ میلیون",
+       "name": "(مبلغ)",
+       "value": "8000000",
+       "value_span": "۸ میلیون",
+       "unit": "میلیون"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۸ میلیون تقسیم بر ۲۰۰ = ۴۰ هزار",
+      "expr": "$1/$2",
+      "inputs": [
+       "n2",
+       "n1"
+      ],
+      "result": "40000",
+      "result_span": "۴۰ هزار"
+     }
+    ],
+    "others": [
+     {
+      "span": "تولیدی گفت از ماهِ بعد ۱۲٪ گرون میشه",
+      "kind": "other_person"
+     },
+     {
+      "span": "داداشم حساب کرد ۸۷۵ × ۱٫۱۲ = ۹۸۰",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "Her brother's line is someone else's work (C57): not her calc, but she accepts its result («منم همینو قبول دارم») — v1 records it under others[], the page may show it as «حسابِ برادرت»."
+  },
+  {
+   "id": "r31_dates-none06",
+   "src": "variants/CORPUS_R31_F6.json F6R31-018 (round31A/pwA2 p1)",
+   "focus": [
+    "plans",
+    "past",
+    "age",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-16",
+     "jalali": "جمعه ۲۴ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام من آرمانم هشت سالمه. معلممون این سؤالو داده: یه کتاب ۴۸ صفحه داره. روز اول ۱۲ صفحه خوندم، روز دوم دو برابر روز اول خوندم. چند صفحه مونده؟"
+    }
+   },
+   "expect": {
+    "age": {
+     "years": 8,
+     "span": "هشت سالمه"
+    },
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "یه کتاب ۴۸ صفحه داره. روز اول ۱۲ صفحه خوندم، روز دوم دو برابر روز اول خوندم. چند صفحه مونده؟",
+      "kind": "find",
+      "nat": "objective",
+      "own": "other"
+     }
+    ],
+    "problem_ref": "new:1",
+    "others": [
+     {
+      "span": "روز اول ۱۲ صفحه خوندم، روز دوم دو برابر روز اول خوندم",
+      "kind": "problem_text"
+     }
+    ],
+    "parts": {
+     "unknown": [
+      "چند صفحه مونده؟"
+     ],
+     "data": [
+      {
+       "id": "n1",
+       "span": "یه کتاب ۴۸ صفحه داره",
+       "name": "صفحه‌های کتاب",
+       "value": "48",
+       "value_span": "۴۸ صفحه",
+       "unit": "صفحه"
+      },
+      {
+       "id": "n2",
+       "span": "روز اول ۱۲ صفحه خوندم",
+       "name": "روزِ اول",
+       "value": "12",
+       "value_span": "۱۲ صفحه",
+       "unit": "صفحه"
+      }
+     ]
+    }
+   },
+   "note": "The bank text is the first part of F6R31-018 (cut at the first question). «روز اول … خوندم» is the problem's wording, not a past act of hers. own=other: the teacher set it."
+  },
+  {
+   "id": "r31_dates-none07",
+   "src": "variants/CORPUS_R31_F6.json F6R31-054 (round31A/s01 p62)",
+   "focus": [
+    "plans",
+    "calc"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه ماهی ۶۰ میلیون بیاد و ۱۸ اجاره و ۱۲ قسط و ۳۰ خرجِ خونه بدیم، هیچی نمی‌مونه. ۷ تا کارتن داریم، برای ۳ اتاق هر کدوم ۲ تا، پس ۶ تا میره و یکی می‌مونه. ۱۰ تا کارتن رو امروز ۶ تاش رو می‌برم، ۴ تا هم برای فردا می‌مونه."
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۷ تا کارتن داریم",
+       "name": "کارتن‌ها",
+       "value": "7",
+       "value_span": "۷",
+       "unit": "کارتن"
+      },
+      {
+       "id": "n2",
+       "span": "برای ۳ اتاق",
+       "name": "اتاق‌ها",
+       "value": "3",
+       "value_span": "۳",
+       "unit": "اتاق"
+      },
+      {
+       "id": "n3",
+       "span": "هر کدوم ۲ تا",
+       "name": "کارتنِ هر اتاق",
+       "value": "2",
+       "value_span": "۲",
+       "unit": "تا"
+      }
+     ]
+    },
+    "calc": [
+     {
+      "id": "c1",
+      "span": "پس ۶ تا میره",
+      "expr": "$1*$2",
+      "inputs": [
+       "n2",
+       "n3"
+      ],
+      "result": "6",
+      "result_span": "۶ تا"
+     },
+     {
+      "id": "c2",
+      "span": "یکی می‌مونه",
+      "expr": "$1-$2",
+      "inputs": [
+       "n1",
+       "c1"
+      ],
+      "result": "1",
+      "result_span": "یکی"
+     }
+    ],
+    "others": [
+     {
+      "span": "اگه ماهی ۶۰ میلیون بیاد و ۱۸ اجاره و ۱۲ قسط و ۳۰ خرجِ خونه بدیم، هیچی نمی‌مونه",
+      "kind": "hypothetical"
+     },
+     {
+      "span": "۴ تا هم برای فردا می‌مونه",
+      "kind": "aside"
+     }
+    ],
+    "plans": [
+     {
+      "span": "۱۰ تا کارتن رو امروز ۶ تاش رو می‌برم",
+      "what_span": "",
+      "when": {
+       "span": "امروز",
+       "iso": "2026-12-02",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«۴ تا هم برای فردا می‌مونه» is a remainder clause, not a plan with a day (corpus: nothing for the date engine)."
+  },
+  {
+   "id": "r31_dates-none08",
+   "src": "variants/CORPUS_R31_F6.json F6R31-059 (round31A/s03 p4)",
+   "focus": [
+    "plans",
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا شد. یه ایده دارم: مربع رو به ۴ تا مربع کوچیک تقسیم کنم. ولی نمی‌دونم چرا دو تا نقطه توی یه مربع کوچیک باید نزدیک باشن. گیر کردم."
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "گیر کردم"
+    },
+    "cause": {
+     "kind": "knot",
+     "span": "نمی‌دونم چرا دو تا نقطه توی یه مربع کوچیک باید نزدیک باشن"
+    },
+    "others": [
+     {
+      "span": "فردا شد",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-none09",
+   "src": "variants/CORPUS_R31_F6.json F6R31-015 (round31A/oA1 p25)",
+   "focus": [
+    "age",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-23",
+     "jalali": "جمعه ۱ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه سؤالِ دیگه: پسرم ۱۲ سالشه و گاهی با همین مرورگر از این برنامه استفاده می‌کنه. تاریخِ تولد و کارنامهٔ ذهنِ اون با مالِ من قاطی نمی‌شه؟ تو با اون هم همین‌طوری حرف می‌زنی که با من؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "تو با اون هم همین‌طوری حرف می‌زنی"
+    },
+    "others": [
+     {
+      "span": "پسرم ۱۲ سالشه",
+      "kind": "other_person"
+     }
+    ]
+   },
+   "note": "The son's age is not her age ⇒ age.years stays null."
+  },
+  {
+   "id": "r31_dates-move01",
+   "src": "variants/CORPUS_R31_F6.json F6R31-021 (round31A/s01 p18)",
+   "focus": [
+    "retract",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آهان، ۲۱۶ میلیون، هزار رو اشتباه نوشتم. راستی امضا رو جمعهٔ بعد بذار، این جمعه صاحبخونه نیست."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "ودیعه ۲۱۶ هزار تومنه."
+     }
+    ],
+    "open": {
+     "plans": [
+      {
+       "id": "pl_sign",
+       "text": "تا جمعه امضاش می‌کنم",
+       "when": "2026-12-04"
+      }
+     ],
+     "data": [
+      {
+       "id": "dt_dep",
+       "name": "ودیعه",
+       "value": "216000",
+       "unit": "هزار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "۲۱۶ میلیون، هزار رو اشتباه نوشتم",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_dep",
+       "msg_id": "p1",
+       "old_span": "۲۱۶ هزار"
+      },
+      "fix_span": "۲۱۶ میلیون",
+      "fix_value": "216000000",
+      "rests": []
+     },
+     {
+      "span": "امضا رو جمعهٔ بعد بذار",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_sign",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "جمعهٔ بعد",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "others": [
+     {
+      "span": "این جمعه صاحبخونه نیست",
+      "kind": "other_person"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بذار"
+    }
+   },
+   "note": "The earlier message is reconstructed only as far as the corpus states it (the deposit was written with «هزار»); the move goes through the same retract record (target plan), and the new day is resolved by the calendar from fix_span."
+  },
+  {
+   "id": "r31_dates-move02",
+   "src": "variants/CORPUS_R31_F6.json F6R31-048 (round31A/s01 p51)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دفترخونه شنبه نه، یکشنبه."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_not",
+       "text": "شنبه هم میرم دفترخونه برای امضا",
+       "when": "2026-12-05"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "دفترخونه شنبه نه، یکشنبه",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_not",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "یکشنبه",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-move03",
+   "src": "variants/CORPUS_R31_F6.json F6R31-051 (round31A/s01 p54)",
+   "focus": [
+    "retract",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-02",
+     "jalali": "چهارشنبه ۱۱ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امضای دفترخونه افتاد سه‌شنبه‌ی هفته‌ی بعد."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_not",
+       "text": "دفترخونه یکشنبه",
+       "when": "2026-12-06"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "امضای دفترخونه افتاد سه‌شنبه‌ی هفته‌ی بعد",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_not",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "سه‌شنبه‌ی هفته‌ی بعد",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   },
+   "note": "Not her mistake but a changed fact; v1 routes a moved day through retract(fix) on the plan — the record keeps both days in its history."
+  },
+  {
+   "id": "r31_dates-move04",
+   "src": "variants/CORPUS_R31_F6.json F6R31-065 (round31A/s04 p8)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-25",
+     "jalali": "یکشنبه ۳ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید، اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه — پنجشنبه برادرم سرِ کاره."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl_meet",
+       "text": "پنجشنبه جلسه می‌ذارم",
+       "when": "2026-10-29"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_meet",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "شنبه",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "others": [
+     {
+      "span": "پنجشنبه برادرم سرِ کاره",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-move05",
+   "src": "variants/CORPUS_R31_F6.json F6R31-088 (round31A/s09 p12)",
+   "focus": [
+    "retract"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-18",
+     "jalali": "سه‌شنبه ۲۷ آبان ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه اصلاح: اولش گفتم «تا ۱۵ آذر» باید قیمت رو اعلام کنم — اشتباه گفتم، تا ۲۰ آذره."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "تا ۱۵ آذر باید قیمت رو اعلام کنم."
+     }
+    ],
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "قیمت رو اعلام کنم",
+       "date": "2026-12-06"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "اشتباه گفتم، تا ۲۰ آذره",
+      "mode": "fix",
+      "target": {
+       "kind": "deadline",
+       "id": "d1",
+       "msg_id": "p1",
+       "old_span": "تا ۱۵ آذر"
+      },
+      "fix_span": "تا ۲۰ آذره",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "r31_dates-move06",
+   "src": "variants/CORPUS_R31_F6.json F6R31-116 (round31B/dB1 p4)",
+   "focus": [
+    "retract",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-11-23",
+     "jalali": "یکشنبه ۲ آذر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هشت جلسه تا امتحان دارم. آزمون رو پنجشنبه نه، یکشنبه می‌گیرم."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "سلام. من ۴۵ سالمه و معلمِ ریاضیِ پایه‌ی نهمم. می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه. پنجشنبه یه آزمونِ کوتاه می‌گیرم."
+     }
+    ],
+    "open": {
+     "plans": [
+      {
+       "id": "pl_quiz",
+       "text": "پنجشنبه یه آزمونِ کوتاه می‌گیرم",
+       "when": "2026-11-26"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "retract": [
+     {
+      "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_quiz",
+       "msg_id": "p1",
+       "old_span": "پنجشنبه"
+      },
+      "fix_span": "یکشنبه",
+      "fix_value": "",
+      "rests": []
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "هشت جلسه تا امتحان دارم",
+       "name": "جلسه‌ها تا امتحان",
+       "value": "8",
+       "value_span": "هشت جلسه",
+       "unit": "جلسه"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
