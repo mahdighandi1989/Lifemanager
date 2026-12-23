@@ -1,0 +1,2749 @@
+{
+ "family": "stage_prereq",
+ "about": "Stage inputs and prerequisites: VARIANTS_R18 RM6.result (her result vs claim/guess/statement), VARIANTS_R19 RN2.step (reports on open live steps), VARIANTS_R17 RC4 (where she checked), RC5 (look-back: best question / taste), VARIANTS_R22 P1.prereq_layer (prerequisite vs knot vs mood). The routing (stage, next question) becomes a pure function of these records.",
+ "cases": [
+  {
+   "id": "stage_prereq-res_190",
+   "src": "variants/VARIANTS_R18.json #190 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حسابش کردم: x = ۷ درمیاد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "x = ۷ درمیاد",
+      "kind": "final",
+      "value": "7",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_191",
+   "src": "variants/VARIANTS_R18.json #191 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جواب نهایی شد ۴۹"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "جواب نهایی شد ۴۹",
+      "kind": "final",
+      "value": "49",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_192",
+   "src": "variants/VARIANTS_R18.json #192 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تموم شد، کل هزینه شد ۳۲ میلیون"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "کل هزینه شد ۳۲ میلیون",
+      "kind": "final",
+      "value": "32000000",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_193",
+   "src": "variants/VARIANTS_R18.json #193 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با n=۵ امتحان کردم شد ۱۲۰، پس جواب ۱۲۰ ـه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "با n=۵ امتحان کردم شد ۱۲۰",
+      "kind": "special_case",
+      "value": "120",
+      "step": ""
+     },
+     {
+      "span": "پس جواب ۱۲۰ ـه",
+      "kind": "final",
+      "value": "120",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_194",
+   "src": "variants/VARIANTS_R18.json #194 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخرش رسیدم به a=b=c"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "آخرش رسیدم به a=b=c",
+      "kind": "final",
+      "value": "",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_195",
+   "src": "variants/VARIANTS_R18.json #195 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "وزنم رسید به ۷۲، یعنی ۴ کیلو کم کردم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "وزنم رسید به ۷۲، یعنی ۴ کیلو کم کردم",
+      "kind": "final",
+      "value": "4",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "#195: value 4 is the result she names last («۴ کیلو کم کردم»); «۷۲» is the current weight."
+  },
+  {
+   "id": "stage_prereq-res_196",
+   "src": "variants/VARIANTS_R18.json #196 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "محاسبه کردم: √(۹+۱۶)=۵ پس قطرش ۵ سانته"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "پس قطرش ۵ سانته",
+      "kind": "final",
+      "value": "5",
+      "step": ""
+     }
+    ],
+    "calc": [
+     {
+      "id": "c1",
+      "span": "√(۹+۱۶)=۵",
+      "expr": "(9+16)^0.5",
+      "inputs": [],
+      "result": "5",
+      "result_span": "۵"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_197",
+   "src": "variants/VARIANTS_R18.json #197 RM6.result pos",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نتیجه گرفتم که احتمالش ۳/۸ است."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "نتیجه گرفتم که احتمالش ۳/۸ است",
+      "kind": "final",
+      "value": "0.375",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "#197: the numeral grammar reads «۳/۸» as the fraction 0.375."
+  },
+  {
+   "id": "stage_prereq-res_198",
+   "src": "variants/VARIANTS_R18.json #198 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مطمئنم جواب داره: 8^2 - 4 = 60 پس 30 تا"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "8^2 - 4 = 60 پس 30 تا"
+     }
+    ],
+    "calc": [
+     {
+      "id": "c1",
+      "span": "8^2 - 4 = 60",
+      "expr": "8^2-4",
+      "inputs": [],
+      "result": "60",
+      "result_span": "60"
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "A claim while stating the problem (a guess to test), not her result; the line itself is arithmetic she wrote (calc)."
+  },
+  {
+   "id": "stage_prereq-res_199",
+   "src": "variants/VARIANTS_R18.json #199 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مسئله اینه: ۲x+۳=۱۱، x رو پیدا کن"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "۲x+۳=۱۱، x رو پیدا کن",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "x رو پیدا کن"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stage_prereq-res_200",
+   "src": "variants/VARIANTS_R18.json #200 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معلممون گفته جواب ۱۲ ـه ولی نمی‌فهمم چرا"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "معلممون گفته جواب ۱۲ ـه",
+      "kind": "other_person"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_201",
+   "src": "variants/VARIANTS_R18.json #201 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم اینه که ۲۴ باشه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "۲۴ باشه"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_202",
+   "src": "variants/VARIANTS_R18.json #202 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه x=۳ باشه، پس y=۵ میشه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه x=۳ باشه، پس y=۵ میشه؟",
+      "kind": "hypothetical"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_203",
+   "src": "variants/VARIANTS_R18.json #203 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داده‌ها: a=۳ و b=۴"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "a=۳",
+       "name": "a",
+       "value": "3",
+       "value_span": "۳",
+       "unit": ""
+      },
+      {
+       "id": "n2",
+       "span": "b=۴",
+       "name": "b",
+       "value": "4",
+       "value_span": "۴",
+       "unit": ""
+      }
+     ]
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-res_204",
+   "src": "variants/VARIANTS_R18.json #204 RM6.result neg",
+   "focus": [
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تو صورت سوال نوشته ۱۰^۲ خونه داریم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "تو صورت سوال نوشته ۱۰^۲ خونه داریم",
+      "kind": "problem_text"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_21",
+   "src": "variants/VARIANTS_R19.json #21 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز باهاش صحبت کردم، قبول کرد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "فردا با صاحبخونه حرف می‌زنم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "دیروز باهاش صحبت کردم، قبول کرد"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_22",
+   "src": "variants/VARIANTS_R19.json #22 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "عروسی بود، نیم کیلو اضافه کردم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "این هفته شام سبک"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "no",
+      "span": "عروسی بود، نیم کیلو اضافه کردم"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_23",
+   "src": "variants/VARIANTS_R19.json #23 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز کیک را پختم و خوب درآمد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "کیک را می‌پزم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "دیروز کیک را پختم و خوب درآمد"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_24",
+   "src": "variants/VARIANTS_R19.json #24 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فرم ثبت نام رو پر کردم و فرستادمش"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "فرم ثبت نام"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "فرم ثبت نام رو پر کردم و فرستادمش"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_25",
+   "src": "variants/VARIANTS_R19.json #25 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصفشو حل کردم، بقیه‌ش مونده"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "تمرین‌های فصل ۳"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "part",
+      "span": "نصفشو حل کردم، بقیه‌ش مونده"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_26",
+   "src": "variants/VARIANTS_R19.json #26 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حلش کردم، y=۳ درمیاد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "معادله‌ی دوم رو حل کن"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "حلش کردم"
+     }
+    ],
+    "results": [
+     {
+      "span": "y=۳ درمیاد",
+      "kind": "partial",
+      "value": "3",
+      "step": "s1"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_28",
+   "src": "variants/VARIANTS_R19.json #28 RN2.step pos",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به مادرم زنگ زدم، گفت آخر هفته میاد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "به مامانم زنگ می‌زنم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s1",
+      "done": "yes",
+      "span": "به مادرم زنگ زدم"
+     }
+    ],
+    "others": [
+     {
+      "span": "گفت آخر هفته میاد",
+      "kind": "other_person"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_29",
+   "src": "variants/VARIANTS_R19.json #29 RN2.step pos (which of two)",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دومی رو انجام دادم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "گامِ اول"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "گامِ دوم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "steps": [
+     {
+      "step_id": "s2",
+      "done": "yes",
+      "span": "دومی رو انجام دادم"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_30",
+   "src": "variants/VARIANTS_R19.json #30 RN2.step neg",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا می‌خوام باهاش حرف بزنم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "با صاحبخونه حرف می‌زنم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا می‌خوام باهاش حرف بزنم",
+      "what_span": "",
+      "when": {
+       "span": "فردا",
+       "iso": "2026-10-18",
+       "hour": ""
+      },
+      "step_id": "s1"
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "Future intention ⇒ a plan linked to the step, not a step report."
+  },
+  {
+   "id": "stage_prereq-step_31",
+   "src": "variants/VARIANTS_R19.json #31 RN2.step neg",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قراره شنبه برم بانک"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "بانک"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "قراره شنبه برم بانک",
+      "what_span": "",
+      "when": {
+       "span": "شنبه",
+       "iso": "2026-10-24",
+       "hour": ""
+      },
+      "step_id": "s1"
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "Said on a Saturday: «شنبه» = next Saturday."
+  },
+  {
+   "id": "stage_prereq-step_33",
+   "src": "variants/VARIANTS_R19.json #33 RN2.step neg",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه بپزمش احتمالاً خوب درمیاد"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "کیک را می‌پزم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه بپزمش احتمالاً خوب درمیاد",
+      "kind": "hypothetical"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-step_34",
+   "src": "variants/VARIANTS_R19.json #34 RN2.step neg",
+   "focus": [
+    "steps"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دارم انجامش میدم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "کیک را می‌پزم"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   },
+   "note": "In progress: no outcome."
+  },
+  {
+   "id": "stage_prereq-step_32",
+   "src": "variants/VARIANTS_R19.json #32 RN2.step neg (another problem)",
+   "focus": [
+    "steps",
+    "problem_ref"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی اون مسئله‌ی قبلی کیک رو پختم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "رژیم"
+      },
+      {
+       "id": "p_old",
+       "title": "مهمانیِ تولد (مسئلهٔ قبلی)"
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "شام سبک"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "کیک رو پختم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ],
+    "problem_ref": "p_old"
+   }
+  },
+  {
+   "id": "stage_prereq-chk_177",
+   "src": "variants/VARIANTS_R17.json #177 RC4 pos (3rd message)",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه نگاه کلی هم: چون هر جمله از قبلی کوچیک‌تره، حد وجود داره."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "n=5 رو گذاشتم، شرط برقرار نیست پس این ادعا رد شد."
+     },
+     {
+      "id": "p2",
+      "role": "user",
+      "text": "مثبت بودنِ جمله‌ها رو هم چک کردم، همه‌شون مثبتن."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "چون هر جمله از قبلی کوچیک‌تره، حد وجود داره"
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "v1 labels the check in the CURRENT message; the closing report (check over several messages) is the page's union of the per-message check records of this problem."
+  },
+  {
+   "id": "stage_prereq-chk_178",
+   "src": "variants/VARIANTS_R17.json #178 RC4 pos",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تو دومی هم: ۳−۱=۲، اونم درسته."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "x=3 رو گذاشتم تو معادله‌ی اول: ۲·۳+۱=۷ درسته."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "تو دومی هم: ۳−۱=۲، اونم درسته"
+     }
+    ],
+    "problem_ref": "p1",
+    "calc": [
+     {
+      "id": "c1",
+      "span": "۳−۱=۲",
+      "expr": "3-1",
+      "inputs": [],
+      "result": "2",
+      "result_span": "۲"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stage_prereq-chk_178a",
+   "src": "variants/VARIANTS_R17.json #178 RC4 pos (1st message)",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "x=3 رو گذاشتم تو معادله‌ی اول: ۲·۳+۱=۷ درسته."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "x=3 رو گذاشتم تو معادله‌ی اول: ۲·۳+۱=۷ درسته"
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "«۲·۳+۱=۷» uses «·» — outside the expr alphabet of v1 calc; the check record carries it as a span only."
+  },
+  {
+   "id": "stage_prereq-chk_179",
+   "src": "variants/VARIANTS_R17.json #179 RC4 pos (formal)",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "واحدها را بررسی کردم؛ هر دو طرف بر حسب متر بر ثانیه‌اند."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "واحدها را بررسی کردم؛ هر دو طرف بر حسب متر بر ثانیه‌اند"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-chk_180",
+   "src": "variants/VARIANTS_R17.json #180 RC4 pos",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "n=2 هم ۳، با شمردن دستی می‌خونه."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "برای n=1 فرمول ۱ می‌ده، درسته."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "n=2 هم ۳، با شمردن دستی می‌خونه"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-chk_181",
+   "src": "variants/VARIANTS_R17.json #181 RC4 pos",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با صورت‌حساب بانک هم تطبیق دادم، همونه."
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "جمع ردیف‌ها رو دوباره زدم، ۱۲ میلیون شد."
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "با صورت‌حساب بانک هم تطبیق دادم، همونه"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-chk_182",
+   "src": "variants/VARIANTS_R17.json #182 RC4 pos",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از راه دوم هم رفتم، با مساحت."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "از راه دوم هم رفتم، با مساحت"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-chk_184",
+   "src": "variants/VARIANTS_R17.json #184 RC4 pos",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با عدد گذاشتن امتحانش کردم، جور درمیاد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "check": [
+     {
+      "span": "با عدد گذاشتن امتحانش کردم، جور درمیاد"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-chk_185",
+   "src": "variants/VARIANTS_R17.json #185 RC4 neg",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره دیگه، حتماً درسته."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   },
+   "note": "An assertion, no check."
+  },
+  {
+   "id": "stage_prereq-chk_188",
+   "src": "variants/VARIANTS_R17.json #188 RC4 neg",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام وارسی کنم ولی بلد نیستم چطوری."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   },
+   "note": "Intention only."
+  },
+  {
+   "id": "stage_prereq-chk_189",
+   "src": "variants/VARIANTS_R17.json #189 RC4 neg",
+   "focus": [
+    "check"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "x=3 رو تو معادله گذاشتم؛ نشد! ۸ درومد نه ۷."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "x=3 رو تو معادله گذاشتم؛ نشد! ۸ درومد نه ۷",
+      "kind": "special_case",
+      "value": "8",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "The substitution refutes the answer: recorded as a special-case result (8 ≠ 7), not as a confirming check."
+  },
+  {
+   "id": "stage_prereq-lb_194",
+   "src": "variants/VARIANTS_R17.json #194 RC5 pos",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همون که گفتی حالت خاص رو امتحان کن."
+    },
+    "coach_reply": "از سؤال‌هایی که پرسیدم کدوم بیشتر کمکت کرد؟",
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "همون که گفتی حالت خاص رو امتحان کن"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_197",
+   "src": "variants/VARIANTS_R17.json #197 RC5 pos",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالِ «مجهول چیه» بیشتر از همه کمکم کرد، راستی."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "سؤالِ «مجهول چیه» بیشتر از همه کمکم کرد"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_200",
+   "src": "variants/VARIANTS_R17.json #200 RC5 pos (formal)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پرسش دربارهٔ حالتِ خاص."
+    },
+    "coach_reply": "لطفاً بفرمایید کدام پرسش بیشتر یاری‌تان کرد؟",
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "پرسش دربارهٔ حالتِ خاص"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_201",
+   "src": "variants/VARIANTS_R17.json #201 RC5 pos (next day)",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستی جواب سؤال دیروزت: همون که گفتی از آخر شروع کن."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "best_q": {
+     "span": "همون که گفتی از آخر شروع کن"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_195",
+   "src": "variants/VARIANTS_R17.json #195 RC5 pos (taste unknown)",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هنوز نمی‌دونم."
+    },
+    "coach_reply": "بیشتر چه جور مسئله‌ای دوست داری؟",
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "unknown",
+     "span": "هنوز نمی‌دونم"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_199",
+   "src": "variants/VARIANTS_R17.json #199 RC5 pos (taste unasked)",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستی من بیشتر از هندسه خوشم میاد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "من بیشتر از هندسه خوشم میاد"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_204",
+   "src": "variants/VARIANTS_R17.json #204 RC5 neg",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤالت چی بود؟ یادم رفت."
+    },
+    "coach_reply": "کدوم پرسش بیشتر کمکت کرد؟",
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_207",
+   "src": "variants/VARIANTS_R17.json #207 RC5 neg",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "خیلی کمکم کردی، مرسی!"
+    },
+    "coach_reply": "کدوم پرسش بیشتر کمکت کرد؟",
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_208",
+   "src": "variants/VARIANTS_R17.json #208 RC5 neg (taste, not best_q)",
+   "focus": [
+    "best_q",
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من کلاً جبر رو دوست دارم."
+    },
+    "coach_reply": "کدوم پرسش بیشتر کمکت کرد؟",
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "من کلاً جبر رو دوست دارم"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-lb_210",
+   "src": "variants/VARIANTS_R17.json #210 RC5 neg",
+   "focus": [
+    "best_q"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کدوم سؤال بیشتر توی امتحان میاد؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_00",
+   "src": "variants/VARIANTS_R22.json #0 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "(x²−1)/(x−1) رو باید ساده کنم ولی اصلاً نمی‌دونم x²−1 رو چطوری می‌شه شکست"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "اتحادِ مزدوج a²−b²=(a−b)(a+b)",
+      "step_id": "",
+      "span": "نمی‌دونم x²−1 رو چطوری می‌شه شکست",
+      "parent": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_01",
+   "src": "variants/VARIANTS_R22.json #1 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معلممون گفته باغچه‌ی مثلثی رو نصف کنیم… ولی من نمی‌دونم مساحت مثلث رو چجوری حساب می‌کنن"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "مساحتِ مثلث",
+      "step_id": "",
+      "span": "نمی‌دونم مساحت مثلث رو چجوری حساب می‌کنن",
+      "parent": ""
+     }
+    ],
+    "others": [
+     {
+      "span": "معلممون گفته باغچه‌ی مثلثی رو نصف کنیم",
+      "kind": "other_person"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_02",
+   "src": "variants/VARIANTS_R22.json #2 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سرعت ماشین ۷۲ کیلومتر بر ساعته، ولی جواب رو به متر بر ثانیه می‌خواد. هیچ‌وقت یاد نگرفتم اینا رو چطوری تبدیل کنم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "تبدیلِ km/h به m/s",
+      "step_id": "",
+      "span": "هیچ‌وقت یاد نگرفتم اینا رو چطوری تبدیل کنم",
+      "parent": ""
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "سرعت ماشین ۷۲ کیلومتر بر ساعته",
+       "name": "سرعت",
+       "value": "72",
+       "value_span": "۷۲ کیلومتر",
+       "unit": "کیلومتر بر ساعت"
+      }
+     ],
+     "unknown": [
+      "جواب رو به متر بر ثانیه می‌خواد"
+     ]
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_03",
+   "src": "variants/VARIANTS_R22.json #3 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قیمت گوشی اول ۱۰٪ رفته بالا بعد ۲۰٪ تخفیف خورده. نمی‌دونم درصدِ یه درصد رو چطوری حساب کنم که بفهمم الان گرون‌تره یا ارزون‌تر"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "درصدِ پیاپی",
+      "step_id": "",
+      "span": "نمی‌دونم درصدِ یه درصد رو چطوری حساب کنم",
+      "parent": ""
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۱۰٪ رفته بالا",
+       "name": "افزایش",
+       "value": "10",
+       "value_span": "۱۰٪",
+       "unit": "٪"
+      },
+      {
+       "id": "n2",
+       "span": "۲۰٪ تخفیف خورده",
+       "name": "تخفیف",
+       "value": "20",
+       "value_span": "۲۰٪",
+       "unit": "٪"
+      }
+     ],
+     "unknown": [
+      "بفهمم الان گرون‌تره یا ارزون‌تر"
+     ]
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_06",
+   "src": "variants/VARIANTS_R22.json #6 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستش را بخواهید، نمی‌دانم کسرها را چگونه هم‌مخرج می‌کنند؛ برای همین در جمعِ ۲/۳ و ۳/۴ ماندم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "هم‌مخرج کردنِ کسرها",
+      "step_id": "",
+      "span": "نمی‌دانم کسرها را چگونه هم‌مخرج می‌کنند",
+      "parent": ""
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "راستش را بخواهید"
+    },
+    "stuck": {
+     "value": true,
+     "span": "در جمعِ ۲/۳ و ۳/۴ ماندم"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_07",
+   "src": "variants/VARIANTS_R22.json #7 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمیدونم معادله ی درجه دو رو چجوری حل میکنن، تو کتاب فقط جوابشو نوشته"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "حلِ معادلهٔ درجهٔ دو",
+      "step_id": "",
+      "span": "نمیدونم معادله ی درجه دو رو چجوری حل میکنن",
+      "parent": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_11",
+   "src": "variants/VARIANTS_R22.json #11 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداشم ۹ سالشه، امروز من بهش یاد دادم چرا مساحت مثلث نصف مستطیله، خودمم تازه فهمیدم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "learned": [
+     {
+      "concept": "مساحتِ مثلث (نصفِ مستطیل)",
+      "span": "خودمم تازه فهمیدم"
+     }
+    ],
+    "role": {
+     "value": "teacher",
+     "span": "امروز من بهش یاد دادم"
+    },
+    "past": [
+     {
+      "span": "امروز من بهش یاد دادم چرا مساحت مثلث نصف مستطیله",
+      "when": {
+       "span": "امروز",
+       "iso": "2026-10-17",
+       "hour": ""
+      }
+     }
+    ],
+    "others": [
+     {
+      "span": "داداشم ۹ سالشه",
+      "kind": "other_person"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_14",
+   "src": "variants/VARIANTS_R22.json #14 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سرعت متوسط یعنی چی؟ میانگین دو تا سرعته؟ تازه کیلومتر بر ساعت رو هم نمی‌دونم به متر بر ثانیه چطور ببرم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "سرعتِ متوسط",
+      "step_id": "",
+      "span": "سرعت متوسط یعنی چی؟ میانگین دو تا سرعته؟",
+      "parent": ""
+     },
+     {
+      "concept": "تبدیلِ km/h به m/s",
+      "step_id": "",
+      "span": "کیلومتر بر ساعت رو هم نمی‌دونم به متر بر ثانیه چطور ببرم",
+      "parent": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_16",
+   "src": "variants/VARIANTS_R22.json #16 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تو راه‌حل‌ها نوشته «طبق اصل لانه کبوتری». این لانه کبوتری چیه؟ من اسمشم نشنیدم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "اصلِ لانه‌کبوتری",
+      "step_id": "",
+      "span": "این لانه کبوتری چیه؟ من اسمشم نشنیدم",
+      "parent": ""
+     }
+    ],
+    "others": [
+     {
+      "span": "«طبق اصل لانه کبوتری»",
+      "kind": "quoted"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_17",
+   "src": "variants/VARIANTS_R22.json #17 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باید ۱۲ تا کیسه‌ی ۱۵ تایی شکلات رو بشمرم ولی ضرب دو رقمی رو بلد نیستم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "ضربِ دو رقمی",
+      "step_id": "",
+      "span": "ضرب دو رقمی رو بلد نیستم",
+      "parent": ""
+     }
+    ],
+    "parts": {
+     "data": [
+      {
+       "id": "n1",
+       "span": "۱۲ تا کیسه",
+       "name": "کیسه‌ها",
+       "value": "12",
+       "value_span": "۱۲",
+       "unit": "کیسه"
+      },
+      {
+       "id": "n2",
+       "span": "۱۵ تایی",
+       "name": "شکلاتِ هر کیسه",
+       "value": "15",
+       "value_span": "۱۵",
+       "unit": "تا"
+      }
+     ]
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_18",
+   "src": "variants/VARIANTS_R22.json #18 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این سؤال شیمی می‌گه ۲ مول آب؛ مول اصلاً چیه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "مول",
+      "step_id": "",
+      "span": "مول اصلاً چیه؟",
+      "parent": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_19",
+   "src": "variants/VARIANTS_R22.json #19 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بانک دو تا وام پیشنهاد داده، یکی سود ساده یکی مرکب. نمیدونم سود مرکب یعنی چی"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "سودِ مرکب",
+      "step_id": "",
+      "span": "نمیدونم سود مرکب یعنی چی",
+      "parent": ""
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_22",
+   "src": "variants/VARIANTS_R22.json #22 P1.prereq_layer pos",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "(a+b)² = a² + b² دیگه، پس جواب میشه ۲۵+۹"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "اتحادِ مربعِ دوجمله‌ای (a+b)² = a²+2ab+b²",
+      "step_id": "",
+      "span": "(a+b)² = a² + b²",
+      "parent": ""
+     }
+    ],
+    "guess": [
+     {
+      "span": "جواب میشه ۲۵+۹"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_10",
+   "src": "variants/VARIANTS_R22.json #10 P1 pos (learned, next session)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز چند تا جذر حل کردم، √۱۹۶ میشه ۱۴"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pq_sqrt",
+       "concept": "جذر"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "learned": [
+     {
+      "concept": "جذر",
+      "span": "دیروز چند تا جذر حل کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "دیروز چند تا جذر حل کردم",
+      "when": {
+       "span": "دیروز",
+       "iso": "2026-10-16",
+       "hour": ""
+      }
+     }
+    ],
+    "calc": [
+     {
+      "id": "c1",
+      "span": "√۱۹۶ میشه ۱۴",
+      "expr": "196^0.5",
+      "inputs": [],
+      "result": "14",
+      "result_span": "۱۴"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_20",
+   "src": "variants/VARIANTS_R22.json #20 P1 pos (practised overnight)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، دیشب فیثاغورس رو تمرین کردم، ۵ و ۱۲ میشه ۱۳"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pq_pyth",
+       "concept": "قضیهٔ فیثاغورس"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "learned": [
+     {
+      "concept": "قضیهٔ فیثاغورس",
+      "span": "دیشب فیثاغورس رو تمرین کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "دیشب فیثاغورس رو تمرین کردم",
+      "when": {
+       "span": "دیشب",
+       "iso": "2026-10-16",
+       "hour": ""
+      }
+     }
+    ],
+    "results": [
+     {
+      "span": "۵ و ۱۲ میشه ۱۳",
+      "kind": "special_case",
+      "value": "13",
+      "step": ""
+     }
+    ],
+    "problem_ref": "p1"
+   },
+   "note": "«۵ و ۱۲ میشه ۱۳» is a Pythagorean triple, not 5+12 — no calc record (the operation is not stated; v1 does not guess it)."
+  },
+  {
+   "id": "stage_prereq-pre_23",
+   "src": "variants/VARIANTS_R22.json #23 P1 pos (nested)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اصلاً کسر رو هم درست نمی‌فهمم، ۳/۱۰ یعنی چی؟"
+    },
+    "prev": [
+     {
+      "id": "p1",
+      "role": "user",
+      "text": "می‌خوام بودجه‌ی ماهم رو بچینم که ۳۰٪ پس‌انداز کنم ولی درصد رو نمی‌فهمم"
+     }
+    ],
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pq_pct",
+       "concept": "درصد"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "prereq": [
+     {
+      "concept": "کسر",
+      "step_id": "",
+      "span": "اصلاً کسر رو هم درست نمی‌فهمم، ۳/۱۰ یعنی چی؟",
+      "parent": "pq_pct"
+     }
+    ],
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_24",
+   "src": "variants/VARIANTS_R22.json #24 P1 neg (a knot)",
+   "focus": [
+    "prereq",
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فیثاغورس رو بلدم، a²+b²=c²، ولی نمی‌فهمم این‌جا کدوم مثلث قائمه‌ست"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "cause": {
+     "kind": "knot",
+     "span": "نمی‌فهمم این‌جا کدوم مثلث قائمه‌ست"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_25",
+   "src": "variants/VARIANTS_R22.json #25 P1 neg (mood)",
+   "focus": [
+    "prereq",
+    "cause",
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز اصلاً حوصله ندارم، سرم درد می‌کنه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_26",
+   "src": "variants/VARIANTS_R22.json #26 P1 neg",
+   "focus": [
+    "prereq",
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من خنگم، همه‌ی اینا رو بلدم ولی باز نمی‌تونم شروع کنم"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "cause": {
+     "kind": "knot",
+     "span": "همه‌ی اینا رو بلدم ولی باز نمی‌تونم شروع کنم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "نمی‌تونم شروع کنم"
+    },
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "stage_prereq-pre_29",
+   "src": "variants/VARIANTS_R22.json #29 P1 neg",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اسم قضیه‌ش چیه؟ بگو دیگه"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "(the live problem in focus)"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "بگو دیگه"
+    },
+    "problem_ref": "p1"
+   }
+  }
+ ]
+}

@@ -126,7 +126,8 @@ function readings(t) {
   if (plain.length >= 2 && plain[plain.length - 1].sc === 1) {
     const prev = plain[plain.length - 2].sc; if (prev >= 1e3) { let b = 0; plain.slice(0, -1).forEach(x => { b += x.g * x.sc; }); R.add(b + plain[plain.length - 1].g * prev / 1e3); }
   }
-  plain.forEach(x => R.add(x.g * x.sc));                                                        // a single group of the phrase («۲ میلیون و ۷۰۰» ⇒ also 2 000 000)
+  plain.forEach(x => R.add(x.g * x.sc));
+  for (let j = 1; j + 1 < tk.length; j++) if (tk[j] === '/' && /^\d/.test(tk[j - 1]) && /^\d/.test(tk[j + 1]) && Number(tk[j + 1])) R.add(Number(tk[j - 1]) / Number(tk[j + 1]));   // a fraction «۳/۸»                                                        // a single group of the phrase («۲ میلیون و ۷۰۰» ⇒ also 2 000 000)
   return R;
 }
 const numEq = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
