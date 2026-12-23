@@ -27,3 +27,15 @@ Branch `ml2-gaps2` (from `ml2-int` cae6c27c), worktree `S/wt_ml2gaps2`. Local co
   `ml2_rec.js check` 198 records, 0 bad; docs gate 14; build --check in sync; bundle diff vs base = a49 / a50 lines only.
 
 ## State: DONE — handed back
+
+## Round 2 — the coordinator's rulings on the open questions (Q1 NO, Q2 YES)
+- DONE ed5d1af7 / 9c90e9ec — a bare whole number (no scale word, no verified approx_span) is exact to the unit, digits and words alike
+  («۸ × ۹ = ۷۰» / «هفتاد» ✗, with «حدود» ≈, `herUnit('۱۲۰۰') = 1`); trailing zeros only under a written / carried scale or approx_span;
+  R1 under a carried scale (`V50.carryRound`; «۶۰۰ کم دارم» for 590 000 ≈, stored 600 000). s0 test back to «۷۰» refused. Refresh: only
+  `skipped` of A_s06 t4/t5 changed. Docs WL211 / PR208 / §12 146.
+- Measured base ⇒ new: the same two lines only; no other verdict / drop / ask in 198 turns + 986 cases; take-back probe identical to round 1.
+- Replay `S/ml2gaps2/rp2` (reclassified `rp2/ml2diff_c`) = rp1 entry for entry: 465 entries, unexplained 0, harmful 2.
+- Gates: ml2 node tests NO ERRORS; bind_oracle 373/373; test_ml2_replay 88 NO ERRORS; docs gate 14; build --check in sync. Running: shadow,
+  coachctx, fcast, take (`S/ml2gaps2/gates.sh`).
+
+## State: round 2 — gates running
