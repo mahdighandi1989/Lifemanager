@@ -9,7 +9,9 @@
 - **BASE dump complete** (112 runs, `<scratch>/take33/BASE`, base build 7d3d9e05). **NEW dump** stopped after 19 runs because the code moved again (b72ecaf7): re-dump ALL on the final build (detached checkout + `build.py` in `<scratch>/take33/newtree`, copy `dist` to `newdist`, `LLA_FILE=newdist/...`).
 - **Gate B so far:** r32_corr: 13 runs green, 4 cut by the 3000 s timeout (re-run `ONLY=C_s23_p31,C_s23_p33,C_s23_p34,D_tD3`); r32_ask 13/14 ⇒ B32·D11 made two-sided for TK33_PIN (7a173350, re-run owed); r32_dates, r32_fcast, r31_answer, r31_propagate green; r28_dates_bank #17 (deadline closed by `dlDoneFromHer`) ⇒ same rule applied there (b72ecaf7, re-run owed).
 - **Gate C (2 parallel halves):** C2 on the main-worktree build c55d6ef5 (correction tests r22–r30, r18/r19b, r32_corr, r31_propagate, bigint, oracle, r17, f8, r32_fcast); C3 on a detached build of dd141752 in `<scratch>/take33/newtree` (`LLA_FILE=…/newtree/apps/learning-architecture/dist/learning-architecture.html`): dates banks r27/r28/r29 (two-sided now), r31_dates (C211 «فرستادم» answers the page's own gone31 question — kept, dd141752), r32_ask, r32_dates, r33_take, r31_answer.
-- **Step now:** 3 — proof. Owed, in order: (a) re-run `test_tour1_r33_take.js` on the new build (`ONLY=A_s08,B_oB1,A_s09,A_s09_TK33_CHAIN` first); (b) red-first: same test with `LLA_FILE=<base build>` (base build = `git archive 7d3d9e05 apps/learning-architecture frontend/public/assets/lla | tar -x -C <S>/basetree` + `build.py` there, or the copy in `<scratch>/take33/basedist`); (c) gate list (bigint, bind_oracle 373/373, r17_coach, f8_pilot, r32 corr/ask/dates/fcast, r31 answer/propagate); (d) whole-tour dump BASE (7d3d9e05) and NEW, `--jobs 1` each (≈2 browser jobs total), diff, classify, count closed questions; (e) docs (WORKLOG next number, PROGRESS, HANDBOOK §12, AUDIT_LOG, experience update); (f) hand-back.
+- **Gate C/D results (final code 0278dc25, bundle c586597c):** green — bigint, bind_oracle 373/373, r17_coach, f8_pilot, r32_corr (17 runs), r32_ask 14/14 (B32·D11 two-sided), r32_dates, r32_fcast, r31_answer, r31_propagate, r31_dates (C211 kept), dates banks r27/r28/r29 (two-sided items), correction tests r22–r30 + banks (r23 two-sided for TK33_PIN), r18/r19b coach. `test_tour1_r33_take` full run on dd141752: all green but C33-17 ⇒ fixed in 0278dc25 (sub-run `ONLY=C_aC3,B_dB1` on the final build owed / running).
+- **NEW dump** running on the final build copy `<scratch>/take33/newdist` (`--jobs 1`), BASE complete.
+- **Step now:** 3 — proof (sub-run + NEW dump + diff + question count), then hand-back. Owed, in order: (a) re-run `test_tour1_r33_take.js` on the new build (`ONLY=A_s08,B_oB1,A_s09,A_s09_TK33_CHAIN` first); (b) red-first: same test with `LLA_FILE=<base build>` (base build = `git archive 7d3d9e05 apps/learning-architecture frontend/public/assets/lla | tar -x -C <S>/basetree` + `build.py` there, or the copy in `<scratch>/take33/basedist`); (c) gate list (bigint, bind_oracle 373/373, r17_coach, f8_pilot, r32 corr/ask/dates/fcast, r31 answer/propagate); (d) whole-tour dump BASE (7d3d9e05) and NEW, `--jobs 1` each (≈2 browser jobs total), diff, classify, count closed questions; (e) docs (WORKLOG next number, PROGRESS, HANDBOOK §12, AUDIT_LOG, experience update); (f) hand-back.
 - **If resumed:** `python apps/learning-architecture/build.py`; compare `git log 7d3d9e05..` with the «Commits» table; continue at the first owed item. Scratch (dumps, logs) may be gone: re-run, nothing is decided there.
 
 ## Commits
@@ -28,6 +30,9 @@
 | c55d6ef5 | bundle |
 | 329c4ff5 | R27 #111/#112, R29 #140/#149/#160 two-sided (TK33_DONE) |
 | dd141752 | her report answering the page's own «… گذشت — انجام شد؟» still closes (R3) |
+| 7a173350…340cd011 | two-sided bank/test updates (r32_ask, R27/R28/R29 dates banks, r23 correction) |
+| 394e2261, 0278dc25 | R3 exception also for a plan's own gone31 row; model-past suggestion never closes and never names a plan made after that day (C33-17) |
+| c586597c | bundle |
 
 ## The family and its root (§10.2)
 The page decided what a take-back means. Root paths (now behind `APP.Q31.TK33_*`, REMOVAL_CANDIDATES):
