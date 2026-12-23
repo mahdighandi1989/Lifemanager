@@ -7,7 +7,7 @@ source:
   origin: "claude-code"
   imported_at: "2026-11-11T12:00:00Z"
 created_at: "2026-11-11T12:00:00Z"
-updated_at: "2026-11-12T12:00:00Z"
+updated_at: "2026-12-23T12:00:00Z"
 merged_from: []
 ---
 
@@ -84,3 +84,20 @@ Two more places where «only at paint» failed, and what closed them.
 Checklist addition: after adding a write-time transform, list every place that derives a display string from the same
 source and confirm each one reads the transformed field or calls the gateway.
 
+
+## Update 2026-12-23
+A display gateway must also refuse to show **lines that carry no information**, not only translate them.
+1. **No-op change rows.** Every producer of a «new (changed ⇐ old)» line built it itself; none checked that the two sides
+   differ. Empty old sides («open» ⇐ «»), windowed diffs whose two windows came out equal, and history rows of a record type
+   that had no old/new fields at all (a verdict history stored as `{was}`) all rendered as changes that never happened. Fix:
+   one rule in the gateway — normalise digits, spaces, zero-width joiners and punctuation, then drop any pair whose side is
+   empty or whose sides are equal; where the underlying values differ but the shown windows are equal, show the whole values
+   instead. A record type with its own history shape gets its own label, never the generic pair.
+2. **Text meant for the model.** An action result written for the model («not recorded: «pid» is required») was stored as a
+   line for the person. The model gets the raw result in its own channel; the person's line says plainly what happened.
+3. **A setting the model reports is not re-guessed by the page.** The form of address was reported by the model and then
+   vetoed by a word check of her message, with a word-count fallback and a reply guard that read pronouns by pattern. Each
+   pattern misfired on ordinary words (a third-person past verb, a plural «you» for a family). Take the reported value as
+   is; keep only defaults that do not read her words (age band, profile, an explicit request).
+Checklist addition: test the gateway with a pair of equal sides, an empty side, and a clipped-equal pair of different
+values; and list every record type whose history reaches the display with its own shape.
