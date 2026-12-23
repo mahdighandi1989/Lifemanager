@@ -374,7 +374,19 @@
   /* دورِ ۲۰ (RO6): بی شناسهٔ خام (pl1، g2، lpNewS) و بی تاریخِ لاتینِ ISO در آنچه او می‌بیند */
   function clean(t) { if (typeof t !== "string") return val(t); if (A.noLabels29) t = A.noLabels29(t); return t.replace(/\b(\d{4}-\d{2}-\d{2})(?:T[\d:.]+Z?)?\b/g, function (m0, d0) { try { return A.fdate(d0); } catch (e) { return m0; } }).replace(/\b(?:برنامهٔ|حدسِ|درخواستِ)?\s*\b(?:pl|g|pr)\d+\b:?/g, function (m0) { return /^(برنامهٔ|حدسِ|درخواستِ)/.test(m0) ? m0.replace(/\s*\b(?:pl|g|pr)\d+\b/, "") : ""; }).replace(/«?\blpNew\w*\b»?/g, "فرمِ «ساختنِ مسئله»").replace(/\s{2,}/g, " ").trim(); }
   function cleanEv(e) { if (e.from && String(e.title || "").indexOf(e.from) >= 0) e.from = "";   // دورِ ۲۱ (A21-14): «از گفت‌وگو — از گفت‌وگو» نه
-    e.lines = (e.lines || []).map(clean); if (e.out) e.out = clean(e.out); e.hist = (e.hist || []).map(function (x) { return Object.assign({}, x, { old: typeof x.old === "string" ? clean(x.old) : x.old, new: typeof x.new === "string" ? clean(x.new) : x.new }); }); }
+    e.lines = (e.lines || []).map(clean); if (e.out) e.out = clean(e.out); e.hist = (e.hist || []).map(function (x) { return Object.assign({}, x, { old: typeof x.old === "string" ? clean(x.old) : x.old, new: typeof x.new === "string" ? clean(x.new) : x.new }); });
+    if (!(A.Q31 || {}).DS34_NOOP) noop34(e); }
+  /* دورِ ۳۴ (disp34، B33·D6 s19/nB1، B32·D19 oB1، B28·D15 s18): سطرِ تاریخچهٔ 📜 همیشه «تازه» (اصلاح شد ⇐ «پیشین») است. (۱) ردیفِ داوریِ 🎯 (predEv27: {was, why}) old/new
+     ندارد و «باز» (اصلاح شد ⇐ «») نشان می‌داد — همان داوریِ پیشین با برچسبِ خودش («داوریِ پیشین: …»)؛ (۲) ردیفی که یک سویش تهی است یا دو سویش یکی است (حکمِ «وارسی شد» ⇐ همان)
+     نشان داده نمی‌شود؛ (۳) سطرهای رویداد از همان گذرگاهِ سطرِ سامانه (AS.ds34) می‌گذرند. فقط نمایش؛ رکورد دست نمی‌خورد. راهِ پیشین: Q31.DS34_NOOP */
+  function shown34(x, side) { var v = side === "new" ? x["new"] : x.old; if (side === "new") return typeof v === "string" || v == null ? hv(v, true) : v && v.done ? (DONE_FA[v.done] || v.done) : A.dossierVal(v);
+    return typeof v === "string" ? hv(v) : v && v.done ? (DONE_FA[v.done] || v.done) : A.dossierVal(v); }
+  function noop34(e) { var AS0 = A.ASSIST || {}, nq = AS0.noop34; if (!nq) return;
+    e.hist = (e.hist || []).map(function (x) { if (x && !x.lab && x.was !== undefined && x.old === undefined && x["new"] === undefined) return { at: x.at, lab: "داوریِ پیشین: «" + clean(String(x.was || "هنوز باز")) + "»" + (x.why ? " — " + clean(String(x.why)) : "") }; return x; })
+      .map(function (x) { if (!x || x.lab || typeof x.old !== "string" || typeof x["new"] !== "string" || nq(x.old, x["new"]) || !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || ""))) return x;
+        try { var w = AS0.winDiff23(x.old.replace(/\s+/g, " ").trim(), x["new"].replace(/\s+/g, " ").trim()); return Object.assign({}, x, { old: w.o, "new": w.n }); } catch (er) { return x; } })   // دو مقدارِ ناهم که بریده یکسان دیده می‌شدند ⇒ پنجرهٔ تفاوت
+      .filter(function (x) { if (!x || x.lab) return !!x; try { return !nq(String(shown34(x, "old") || ""), String(shown34(x, "new") || "")); } catch (er) { return true; } });
+    if (AS0.ds34) { e.lines = (e.lines || []).map(function (l) { return typeof l === "string" ? AS0.ds34(l) : l; }); if (typeof e.out === "string") e.out = AS0.ds34(e.out); } }
   A.dossierClean = clean;
   function sortEv(ev) {
     ev.forEach(function (e) { e.at = String(e.at || ""); });
