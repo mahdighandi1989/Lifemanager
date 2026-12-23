@@ -2510,6 +2510,21 @@
     if (f && !f.outcome) { (f.pHist = f.pHist || []).push({ p: f.p, at: nowISO() }); f.p = p; delete f.est; S.put(f); } else if (!f && y) { var nf = fc27(s0, y, ""); y.fc0 = nf.id; }
     sysLine25(s0, "🎯 «" + clip(y ? y.text : f.q, 60) + "» — اطمینان: " + fa(p) + "٪ (" + (was != null ? "پیش‌تر " + fa(was) + "٪" : "پیش‌تر بی عدد") + "؛ همان پیش‌بینی به‌روز شد و عددِ پیشین در تاریخچه‌اش ماند — رکوردِ دوم ساخته نشد).");
     return true; };
+  /* دورِ ۳۵ (bind35، R34-D-10 tD4 p21/p40، pwD2 p7؛ B33·D12 dB3 p5 — §10.2 وارسی): پیامِ دو پیش‌بینی با حذفِ مشترک («۸۰ درصد … قبضِ گاز کمتر از ۳۰۰ میاد و ۶۰ درصد که تا ۱۰ آذر برسه»،
+     «۷۰ درصد جمعه بارون میاد و ۳۰ درصد برف»، «برای هر دو کار می‌کنه» پس از «برای 97 و 193 امتحانش می‌کنم»): مدل پیامدِ دوم را کامل می‌نویسد (قرارداد: «هر پیامد یک مورد»، «هر دو رو ۶۰ درصد ⇒ هر پیامد با ۶۰»)
+     و آن متن عیناً در پیامش نیست ⇒ پیش‌تر بی‌صدا می‌افتاد. حالا متنِ «ساخته از حرف‌های خودش» پذیرفته است فقط وقتی: (۱) هر واژه و هر عددش در همین پیامِ او یا دو پیامِ پیشینِ خودش هست
+     (چیزی از بیرون نیامده)، (۲) دست‌کم یک واژهٔ محتواییِ آن در بندِ همان درصد است (بندِ پس از همان «p درصد» تا درصدِ بعد؛ اگر بی‌محتوا بود، بندِ پیش از آن) — یعنی همان p مالِ همین پیامد است؛
+     و (۳) همان سنجه‌های پیشین (p عددِ خودش کنارِ «درصد»، نه پرسش). قرنطینه: Q31.BD35_FCB ⇒ متنِ ناعینی مثلِ پیش می‌افتد. */
+  function built35(tx, p, PO, NU, prev) {
+    var W = norm(wpct(tx)).split(" ").filter(function (w) { return w && (w.length >= 2 || /^\d+$/.test(w)); }); if (W.length < 2) return false;
+    var pool = (NU + " " + (prev || []).join(" ")).split(" ").filter(Boolean);
+    if (!W.every(function (w) { return pool.some(function (u) { return u === w || (!/^\d+$/.test(w) && sameW(w, u)); }); })) return false;
+    var T = toks(tx); if (!T.length) return false;
+    return PO.some(function (o, k) { if (o.v !== p) return false; var nx = PO[k + 1], pv = PO[k - 1];
+      var aft = NU.slice(o.e, nx ? nx.s : NU.length), bef = NU.slice(pv ? pv.e : 0, o.s), seg = toks(aft).length ? aft : bef, ST = seg.split(" ");
+      return T.some(function (w) { return ST.some(function (u) { return u === w || sameW(w, u); }); }); });
+  }
+  PR.built35 = built35;
   PR.fcast33 = function (s0, F, ut, at) {
     var R = { book: [], upd: [], drop: 0 }, u = String(ut || ""), NU = norm(wpct(u)), PO = pctOcc33(NU), bare = /^\s*(\d{1,3})\s*(?:٪|%|درصد)?\s*[.!]?\s*$/.exec(dg(wpct(u)));
     var O = open33(s0), U = userMsgs(s0), prev = U.slice(-3, -1).map(function (m) { return norm(wpct(m.text)); });
@@ -2522,7 +2537,7 @@
       var i = NU.indexOf(NT), inMsg = i >= 0, outside = inMsg && occ.some(function (o) { return o.e <= i || o.s >= i + NT.length; });
       if (!inMsg) occ.forEach(function (o) { if (inMsg) return; var N2 = (NU.slice(0, o.s) + " " + NU.slice(o.e)).replace(/\s+/g, " ").trim(); if (N2.indexOf(NT) >= 0) { inMsg = true; outside = true; } });
       var inPrev = !inMsg && !!bare && prev.some(function (x) { return x.indexOf(NT) >= 0; });
-      if (!inMsg && !inPrev) { R.drop++; return; }
+      if (!inMsg && !inPrev && !(!Q31.BD35_FCB && built35(tx, p, PO, NU, prev))) { R.drop++; return; }
       if (inMsg && !outside) { R.drop++; return; }   /* تنها «p درصد» ِ پیامش درونِ خودِ متن است ⇒ آن عدد جزوِ پیامد است، نه اطمینانش */
       /* بی شناسه، تنها یک 🎯 ِ باز که همهٔ متن درونِ آن است */
       var tk = toks(tx), C = O.filter(function (z) { var q = z.y ? z.y.text : z.f.q, nq = norm(wpct(q)); if (nq.indexOf(NT) >= 0) return true; var tq = toks(q); return tk.length >= 1 && tk.every(function (w) { return tq.some(function (v) { return sameW(w, v); }); }); });
