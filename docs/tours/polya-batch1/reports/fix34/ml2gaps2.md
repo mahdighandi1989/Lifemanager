@@ -20,6 +20,10 @@ Branch `ml2-gaps2` (from `ml2-int` cae6c27c), worktree `S/wt_ml2gaps2`. Local co
 - DONE — every take-back probed (`S/ml2gaps2/tb.js`: each applied correction of each eval case / recorded session taken back, old vs new):
   12 of 104 change, all ✗ ⇒ ✓+stale or +stale (`tb_changes.txt`); eval set: 0.
 - DONE d42d6485 — docs (WL210 / PR207 / §12 145, design §3.2 / §3.3 / §4.1, AUDIT_LOG, experiences); docs gate 14; build --check in sync;
-  bind_oracle 373/373; ml2 node tests NO ERRORS. Running: `S/ml2gaps2/gates.sh` (replay, shadow, coachctx with LLA_BASE_FILE, fcast, take).
+  bind_oracle 373/373; ml2 node tests NO ERRORS. `S/ml2gaps2/gates.sh` (replay, shadow, coachctx with LLA_BASE_FILE, fcast, take).
+- DONE — gates: test_ml2_replay 88 NO ERRORS; test_ml2_shadow 76 NO ERRORS; test_ml2_coachctx 48 NO ERRORS (flag off: 103 prompts = base
+  build, differences only in record ids / clock tokens); bind_oracle 373/373; test_tour1_r33_fcast PASS (40 closed questions, flags off);
+  test_tour1_r33_take NO ERRORS; ml2 node tests verify 614 / store 6,684 / ask / eval_schema / extract / score / real_arm NO ERRORS;
+  `ml2_rec.js check` 198 records, 0 bad; docs gate 14; build --check in sync; bundle diff vs base = a49 / a50 lines only.
 
-## State: IN PROGRESS — gates running
+## State: DONE — handed back
