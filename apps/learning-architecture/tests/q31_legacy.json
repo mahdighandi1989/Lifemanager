@@ -1,6 +1,10 @@
 {
  "about": "Legacy page tests that measure behaviour now quarantined behind an APP.Q31 flag (docs/overhaul/REMOVAL_CANDIDATES.md). tests/lla_boot.js presets these flags (true) in every page it opens for that test file, so the test keeps proving the quarantined code still works when the flag is on. The other side (flag off ⇒ the named checks fail by design) is recorded under «off» and proved by the family's new test. LLA_Q31_LEGACY=0 runs them without the preset.",
  "tests": {
+  "test_tour1_r17_coach.js": { "flags": ["DS34_REG"], "by": "disp34", "off": "rc1reg- (7 cases): the page no longer rejects the model's register report by a word check of her message" },
+  "test_tour1_r19_coach.js": { "flags": ["DS34_REG"], "by": "disp34", "off": "rn6 bank #7–#10, #19: register guessed from her words without a model report" },
+  "test_tour1_r23_ageclass.js": { "flags": ["DS34_REG"], "by": "disp34", "off": "B·D9 s12: birth card in «شما» from her words (no model register)" },
+  "test_tour1_r28_surface.js": { "flags": ["DS34_REG"], "by": "disp34", "off": "D28-29 negative (reply pronoun guard), C28-6, bank #270: «شما» from her words without a model register" },
   "test_tour1_r25_today.js": { "flags": ["FC33_READ", "FC33_VERDICT"], "by": "fcast33", "off": "page-read 🎯 booking/settling banks (R25 #219–#240) fail: no 🎯 without coach_state.fcast" },
   "test_tour1_r26_today.js": { "flags": ["FC33_READ", "FC33_VERDICT"], "by": "fcast33", "off": "bank #204–#220, C37: no page-read 🎯 / pAsk" },
   "test_tour1_r26_story.js": { "flags": ["FC33_READ", "FC33_VERDICT"], "by": "fcast33", "off": "story 🎯 rows from page-read forecasts" },

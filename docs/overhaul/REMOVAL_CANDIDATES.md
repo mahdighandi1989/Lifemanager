@@ -662,3 +662,12 @@ Context (round-33 live tour; roadmap §10.2, FIX33 «stale33»): the staleness e
 | `Q31.S33_BACK` | a38 `staleMark1` (C160 take-back) | a take-back withdraws only the prior-step stale marks made by that correction chain (`stale25.c29`, or the chain's own values), never every mark | R33-D-15 |
 | `Q31.S33_DER` | a45 `applyFix` / retract path (`der33`) | when her rewrite resolves a stale step, the page stores which datum value the new text was computed with; a later correction of that datum marks the step stale through this stored link (no number proposed) | C32-17 |
 Status: code kept, flags false. Delete only with the owner's approval.
+
+### Display family, round 34 (fixer «disp34») — opt-back flags `APP.Q31.DS34_*` (a27_tour.js, a38_live.js, a40_dossier.js of `apps/learning-architecture/src/app/`) — 2026-12-23
+Flag ON = the old behaviour returns; default false = new behaviour. Two-sided checks in `apps/learning-architecture/tests/test_tour1_r34_disp.js`.
+| Flag | Old path kept | What it did | Ids |
+|---|---|---|---|
+| `Q31.DS34_NOOP` | a27 `AS.ds34` (parts 1, 2, 4) in `regStore25`, `chLine20` fallback, the ownLog `put` pair fallback; a40 `noop34` in `cleanEv` | showed no-op correction pairs (equal sides, both empty, «باز» (اصلاح شد ⇐ «») of a 🎯 verdict row, «تا ۹۰» ⇐ «تا ۹۰», «وارسی شد …» ⇐ same), repeated correction items, ««…»», and a real removal as a bare «—» (اصلاح شد ⇐ «day») (now a labelled row) | B33·D6, B32·D19, B28·D15, D30-9 |
+| `Q31.DS34_TECH` | a27 `AS.ds34` part 3; a38 step card `st.when` | showed «ثبت نشد: «pid» …» (a model-facing field name) and a raw ISO date on the 🔭 step card | B33·D14, C32-2b, C28-22 |
+| `Q31.DS34_REG` | a27 register acceptance (sign check of her message), `regIn` young-veto + her-word count fallback, `AS.replyCheck` pronoun guard; a38 `lab34` | the page guessed «تو/شما» from her words, vetoed the model's `register` without a sign, and asked the coach to rewrite replies by word patterns on its reply | A31-3, B32·D1, C31-15, C33-6 |
+Status: code kept, flags false. Delete only with the owner's approval.

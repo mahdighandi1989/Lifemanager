@@ -561,7 +561,11 @@
     d.softShow = true; return null;
   }
   /* پیامِ کوتاهِ toast: سخت‌ها و هشدارهای حدسی جدا و با نامِ خودشان (هرگز یک فهرستِ آمیخته زیرِ «اول این‌ها») */
-  function missToast(d, miss, where) { var hd = hardOf(d, miss), sm = d.softShow ? (d.softMsgs || []) : [];
+  /* دورِ ۳۴ (disp34، C33-6 s25 «هنوز نه: «… حدستان …» ¦ اول این‌ها: «… حدست …»»): نامِ فیلدِ خودِ صفحه در گیومه به ضمیرِ گفت‌وگو (گذرگاهِ ضمیر درونِ «…» را حرفِ او می‌شمرد
+     و دست نمی‌زد) — فقط برچسب‌های خودِ صفحه، با همان AS.regSys. راهِ پیشین: Q31.DS34_REG */
+  function lab34(m) { var AS0 = A.ASSIST || {}, x = String(m == null ? "" : m); if ((A.Q31 || {}).DS34_REG || !AS0.regSys || !AS0.cur) return m;
+    try { var se = AS0.cur(), q = /^«([^«»]*)»$/.exec(x.trim()); return q ? "«" + AS0.regSys(se, q[1]) + "»" : AS0.regSys(se, x); } catch (e) { return m; } }
+  function missToast(d, miss, where) { var hd = hardOf(d, miss).map(lab34), sm = d.softShow ? (d.softMsgs || []) : [];
     return (hd.length ? "اول این‌ها: " + hd.join("، ") : "") + (sm.length ? (hd.length ? " — جدا از آن، " : "") + "هشدارهای حدسی (" + where + "؛ ثبت با همین — دلیل): " + sm.join("، ") : ""); }
   function hardOf(d, miss) { var sm = d.softShow ? (d.softMsgs || []) : []; return (miss || []).filter(function (m) { return sm.indexOf(m) < 0; }); }
   function softField(id, d, fn) {
@@ -1423,6 +1427,7 @@
 
   /* ---------- یادآورِ گامِ زمان‌دار (تور ۱، s13/s38): HOST.remind با ساعتِ خودِ کاربر — «فردا ۸ صبح» ⇒ پیش از ۸ ---------- */
   var HW = { "یک": 1, "یه": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "شیش": 6, "هفت": 7, "هشت": 8, "نه": 9, "ده": 10, "یازده": 11, "دوازده": 12 };
+  function when34(w) { var x = String(w == null ? "" : w); try { if (/^\d{4}-\d{2}-\d{2}/.test(x)) return A.fdate(x.slice(0, 10)) + (/T\d{2}:\d{2}/.test(x) && !/T00:00/.test(x) ? " " + fa(x.slice(11, 16)) : ""); return A.faDates ? A.faDates(x) : x; } catch (e) { return x; } }
   function hourOf(when) {
     var x = norm(when).replace(/\s+/g, " "), m, h0 = null, mi = 0;
     if ((m = /(\d{1,2})\s*[:٫]\s*(\d{2})/.exec(x))) { h0 = +m[1]; mi = +m[2]; }
@@ -2243,7 +2248,8 @@
     if (co && d.chatAt !== co.at) { d.chatAt = co.at; d.done = co.done; d.what = co.what || ""; if (co.match) d.match = co.match; }
     var fromC = function (k) { return co && d[k] === (k === "what" ? co.what || "" : co[k]) ? " — از گفت‌وگو" : ""; };
     var box = h("section", own({ class: "card lp-out", "data-step": st.id }), h("h4", {}, "🔭 گامِ واقعی: انجامش دادی؟ چه شد؟"),
-      h("p", { class: "small" }, "«", mx(st.text), "»" + (st.when ? " — " + st.when : "") + " · پیش‌بینی‌ات: «", mx(st.pred), "» (" + fa(st.conf) + "٪)"),
+      /* دورِ ۳۴ (disp34، C28-22 pC3 s30 «— 2026-10-18 · پیش‌بینی‌ات …»): موعدِ گام به شکلِ فارسیِ صفحه، نه تاریخِ خامِ ISO — راهِ پیشین: Q31.DS34_TECH */
+      h("p", { class: "small" }, "«", mx(st.text), "»" + (st.when ? " — " + ((A.Q31 || {}).DS34_TECH ? st.when : when34(st.when)) : "") + " · پیش‌بینی‌ات: «", mx(st.pred), "» (" + fa(st.conf) + "٪)"),
       co ? h("p", { class: "small good lp-ochat" }, "از گفت‌وگو: نتیجه‌ای که خودت گفتی («" + clip(co.msg || co.what, 160) + "») این‌جا ثبت شد. اگر درست است فقط بخش‌های خالی را بگو؛ اگر نه، اصلاحش کن.") : null,
       selF("lpODone", "انجامش دادی؟" + fromC("done"), DONE, d.done, function (v) { d.done = v; A.render(); }),
       field("lpOWhat", "چه شد؟ (واقعیت، نه تفسیر — حتی «هیچ»)" + fromC("what"), d.what, function (v) { d.what = v; }, 2));
