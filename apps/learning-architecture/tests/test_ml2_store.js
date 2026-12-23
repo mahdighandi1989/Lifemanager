@@ -186,6 +186,21 @@ for (const c of RETRACT_CASES.concat(STALE_CASES)) {
 }
 console.log('eval-restore: ' + nApplied + ' applied corrections, ' + nRestore + ' exact restores, ' + nNone + ' cases with no retract (' + nAsk + ' asks)');
 
+/* ---------- every case of the eval set through the store (938 at S2): it folds, twice the same, no no-op row, every take-back exact ---------- */
+{
+  let nAll = 0, nEvAll = 0, nTb = 0; const refusedAll = [], droppedAll = [];
+  for (const f of fs.readdirSync(path.join(DIR, 'cases')).filter(x => /\.json$/.test(x)).sort()) for (const c of loadCases(f)) {
+    nAll++; let r; try { r = replayCase(c); } catch (e) { ok(false, c.id + ': the store threw ' + e.message); continue; }
+    nEvAll += r.x.events.length; r.x.dropped.forEach(d => droppedAll.push(c.id + ' ' + d.field + ': ' + d.reason));
+    const fo = EV.fold(r.log); fo.trail.filter(t => t.status === 'refused' && r.x.events.some(e => e.id === t.ev)).forEach(t => refusedAll.push(c.id + ' ' + t.kind + ': ' + t.reason));
+    if (fo.trail.some(t => /^malformed/.test(t.reason || '')) || r.x.events.some(e => EV.check(e).length)) ok(false, c.id + ': a malformed event');
+    if (!eq(EV.state(r.log), fo.state) || !noNoop(fo.state)) ok(false, c.id + ': fold twice / no-op row');
+    fo.trail.filter(t => t.status === 'applied' && t.kind === 'Correction').forEach(t => { nTb++; if (!eq(EV.state(EV.takeBack(r.log, t.ev, { at: atOf(5), run: 'ta' })), EV.state(r.log.filter(e => e.id !== t.ev)))) ok(false, c.id + ': take-back of ' + t.ev + ' is not the replay without it'); });
+  }
+  ok(nAll >= 938, 'every eval case went through the store (' + nAll + ')');
+  console.log('eval-all: ' + nAll + ' cases, ' + nEvAll + ' events, ' + nTb + ' take-backs exact; dropped by the verifier ' + droppedAll.length + ', refused at fold ' + refusedAll.length + ':\n  ' + droppedAll.concat(refusedAll).join('\n  '));
+}
+
 /* ================= 4. units ================= */
 section('units');
 function oneDatum(value, unit) { return [EV.event('Datum', { id: 'ev_u_1', at: atOf(0), src_msg: 'm0', span: '', by: 'page', run: 'u', payload: { rid: 'd1', name: 'q', value: value, unit: unit } }),

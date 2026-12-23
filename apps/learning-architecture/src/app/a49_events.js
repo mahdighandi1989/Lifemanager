@@ -340,11 +340,11 @@
       }
       var TV = { plan: ["plans", "text"], guess: ["guesses", "text"], step: ["steps", "text"], deadline: ["deadlines", "what"], fcast: ["fcasts", "q"] };
       if (own(TV, k)) { r = rec(TV[k][0], t.id); if (!r) return refuse(e, "unknown " + k + " " + t.id, true, t.id); return fixText(e, i, p, t, r, TV[k][1]); }
-      if (k === "goal" || k === "lesson") {
-        var box = { text: st.coach[k === "goal" ? "goal" : "lesson"], corr: [] }; if (!box.text) return refuse(e, "no " + k + " to correct", true, k);
-        var n0 = trail.length; fixText(e, i, p, t, box, "text"); if (trail.length > n0 && trail[trail.length - 1].status === "applied") st.coach[k === "goal" ? "goal" : "lesson"] = box.text; return;
+      if ((k === "goal" || k === "lesson") && st.coach[k]) {
+        var box = { text: st.coach[k], corr: [] }, n0 = trail.length; fixText(e, i, p, t, box, "text");
+        if (trail.length > n0 && trail[trail.length - 1].status === "applied") st.coach[k] = box.text; return;
       }
-      if (k === "said" || k === "ans" || k === "field") {
+      if (k === "said" || k === "ans" || k === "field" || ((k === "goal" || k === "lesson") && t.msg_id)) {   // a fix of her words in a message (a goal or lesson not yet booked lives there)
         var nw = str(p.fix_span), old2 = str(t.old_span);
         if (!nw) { if ((p.rests || []).length) { st.rejected.push({ kind: k, id: str(t.id), msg_id: str(t.msg_id), old: old2, at: e.at, by: e.id, rests: p.rests.slice() }); return applied(e, t.msg_id, "rejected by her words"); } return refuse(e, "no-op: the fix is empty", false, t.msg_id); }
         if (!old2) return refuse(e, "no old span to correct", true, t.msg_id);
