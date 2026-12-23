@@ -73,6 +73,16 @@ const RICH = () => {
   S.recs = real; S.put = put; S.del = del; o.blocked = blocked; return o;
 };
 
+/* ml2 S3: منبعِ خروجیِ استخراج‌گر برای یک اجرا (opt.ml2 یا LLA_ML2_REC) — null یعنی سایه خاموش و بازپخش همان پیشین */
+function ml2Of(name, opt) {
+  if (opt && opt.ml2) return Object.assign({}, opt.ml2);
+  const P = process.env.LLA_ML2_REC; if (!P) return null;
+  let f = P; try { if (fs.statSync(P).isDirectory()) f = path.join(P, String(name).replace(/[\\/]/g, '_') + '.json'); } catch (e) { }
+  let rec = { v: 'ml2.rec.v1', run: name, outputs: [] }; try { rec = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { }   /* فایلِ گم‌شده ⇒ هر نوبت ExtractFailed */
+  return { rec, recFile: f };
+}
+function ml2Q31(ml2, q) { return ml2 && q.indexOf('ML2_SHADOW') < 0 ? q.concat(['ML2_SHADOW']) : q; }
+
 /* یک اجرا. برمی‌گرداند {turns:[{c,i,r,d}], ...}. opt.rich=false ⇒ بی دامپِ غنی */
 async function replayRunOnce(browser, name, opt) {
   opt = opt || {};
@@ -80,8 +90,12 @@ async function replayRunOnce(browser, name, opt) {
   const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } });
   await ctx.addInitScript(BOOT.INIT);
   /* integrate31 (RULINGS_S10_2): opt.q31 = پرچم‌های قرنطینه‌ای که آزمون پیش از بارگذاری روشن می‌کند (APP.Q31؛ دامپ هرگز آن را نمی‌دهد) */
-  const q31 = opt.q31 && opt.q31.length ? opt.q31 : process.env.LLA_Q31 ? process.env.LLA_Q31.split(',') : [];   /* LLA_Q31=T13,F3: آزمایشِ دستی */
+  /* ml2 S3 (shadow): opt.ml2 = {transport(ctx) ⇒ extractor output | text | null, rec: {outputs:[…]}} یا LLA_ML2_REC=<file.json | پوشه با <run>.json> ⇒ پرچمِ ML2_SHADOW روشن،
+     خروجیِ ضبط‌شدهٔ استخراج‌گر برای هر نوبت (نبودنش ⇒ ExtractFailed)، سایه در بارگذاریِ دوباره نگه داشته می‌شود؛ LLA_ML2_DIFF=<dir> ⇒ <dir>/<run>.ml2diff.json. بی آن‌ها هیچ تغییری */
+  const ml2 = ml2Of(name, opt);
+  const q31 = ml2Q31(ml2, opt.q31 && opt.q31.length ? opt.q31 : process.env.LLA_Q31 ? process.env.LLA_Q31.split(',') : []);   /* LLA_Q31=T13,F3: آزمایشِ دستی */
   if (q31.length) await ctx.addInitScript('window.__llaQ31=' + JSON.stringify(Object.fromEntries(q31.map(f => [f, true]))) + ';');
+  if (ml2 && ml2.rec) await ctx.addInitScript('window.__llaML2Rec=' + JSON.stringify(ml2.rec) + ';');
   if (fx.terr) await ctx.addInitScript(TERR_INIT(fx.terr, fx.terr0));   /* D: صفحهٔ خراش از نخستین سند (spec.html) */
   const p = await ctx.newPage(); BOOT.guardPage(p);
   const lost = []; let at = 0; const errors = [], log = [];
@@ -130,6 +144,9 @@ async function replayRunOnce(browser, name, opt) {
           const i = O.indexOf(id); return i >= 0 && C[i] ? C[i] : id; }); } }
     return t; };
   await p.exposeFunction('__ask31', ask);
+  const ml2calls = [];   /* ml2 S3: هر بافتِ استخراج (فقط خواندنی) */
+  if (ml2 && ml2.transport) await p.exposeFunction('__llaML2Transport', async (c) => { ml2calls.push(c); let o = null; try { o = await ml2.transport(c); } catch (e) { o = null; } return o == null ? '' : typeof o === 'string' ? o : JSON.stringify(o); });
+  let ml2saved = null;
   /* میزبان: برگه‌ها/درایو/نامه درون‌حافظه، ماندگار در بارگذاریِ دوباره (همان رفتارِ دیسکِ سازِ دونده) */
   const store = { sheets: {}, uploads: [], fid: 900, mails: 0 };
   await p.exposeFunction('__sheetSave', async (s) => { store.sheets[s.id] = JSON.parse(JSON.stringify(s)); return true; });
@@ -150,6 +167,7 @@ async function replayRunOnce(browser, name, opt) {
   const boot = async () => {
     if (F === 'D') await p.evaluate(() => { try { window.__save28 && window.__save28(); } catch (e) { } }).catch(() => { });
     if (F === 'C') log.push('page: ' + PAGE_C());
+    if (ml2) ml2saved = (await p.evaluate(async () => { if (!window.APP || !APP.SH52) return null; await APP.SH52.idle(); return APP.SH52.export(); }).catch(() => null)) || ml2saved;   /* ml2 S3: سایه پیش از بارگذاریِ دوباره */
     const pre = await BOOT.before(p); await p.goto(FILE); await p.waitForSelector('.nav');
     if ((F === 'A' || F === 'B' || F === 'D') && fx.inject) await p.evaluate(fx.inject);
     const num0 = Math.max(100, ...Object.values(store.sheets).map(s => +s.number || 0));
@@ -184,6 +202,7 @@ async function replayRunOnce(browser, name, opt) {
       APP.callAI = ask; APP.render();
     }, [F, num0, JSON.parse(JSON.stringify(store.sheets))]);
     await BOOT.after(p, pre, lost, at);
+    if (ml2 && ml2saved) await p.evaluate((x) => { if (window.APP && APP.SH52) APP.SH52.import(x); }, ml2saved).catch(() => { });
   };
   /* گام‌های درج‌شده و eval ِ D با window.__sheets کار می‌کنند ⇒ پس از هر گام مخزن را از صفحه بخوان */
   const pullSheets = async () => { const s = await p.evaluate(() => JSON.parse(JSON.stringify(window.__sheets || {}))).catch(() => null); if (s) Object.keys(s).forEach(k => { store.sheets[k] = s[k]; }); };
@@ -290,8 +309,12 @@ async function replayRunOnce(browser, name, opt) {
       v: s.view, a: s.arg, s: s.sub, m: s.msgs, t: s.tour, rem: s.rem, o: s.overlay, k: s.marks, x: s.main, pe: lg.length ? lg : undefined, shotjs: res.shotjs === undefined ? undefined : String(res.shotjs) }, d: await richDump() }); }
   }
   holdOff = true; release(); await busy(45000);
+  let ml2out = null;
+  if (ml2) { ml2out = await p.evaluate(async () => { if (!window.APP || !APP.SH52) return null; await APP.SH52.idle(); return APP.SH52.export(); }).catch(e => ({ err: String(e && e.message || e) }));
+    if (ml2out) ml2out.calls = ml2calls;
+    if (process.env.LLA_ML2_DIFF && ml2out) { fs.mkdirSync(process.env.LLA_ML2_DIFF, { recursive: true }); fs.writeFileSync(path.join(process.env.LLA_ML2_DIFF, String(name).replace(/[\\/]/g, '_') + '.ml2diff.json'), JSON.stringify({ run: name, rec: ml2.recFile || null, diff: ml2out.diff, failed: Object.values(ml2out.sessions || {}).map(x => x.failed) }, null, 1)); } }
   /* دورِ ۳۱ (bind): p — صفحهٔ همان اجرا برای آزمونی که با opt.upto تا نوبتی بازپخش می‌کند و سپس وضع را می‌خواند (بی اثر بر دامپ/دیف) */
-  return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, close: () => ctx.close(), page: p, p, calls };   /* page/calls: افزوده در دورِ ۳۱ (prior) برای آزمون‌ها؛ دامپ آن‌ها را نمی‌نویسد */
+  return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, close: () => ctx.close(), page: p, p, calls, ml2: ml2out };   /* page/calls: افزوده در دورِ ۳۱ (prior) برای آزمون‌ها؛ دامپ آن‌ها را نمی‌نویسد */
 }
 const replayRun = BOOT.guarded(replayRunOnce);
 
@@ -431,4 +454,4 @@ if (require.main === module) {
   (cmd === 'dump' ? cmdDump(args) : cmd === 'ref' ? Promise.resolve(cmdRef(args)) : cmd === 'diff' ? Promise.resolve(cmdDiff(args)) : cmd === 'nonrepro' ? Promise.resolve(cmdNonrepro(args)) : Promise.reject(new Error('usage: dump|ref|diff|nonrepro')))
     .catch(e => { console.error(e.stack || e); process.exit(2); });
 }
-module.exports = { replayRun, replayRunOnce, loadFx, loadRef, allRuns, cmdRef, cmdDiff, normalizer, FX };
+module.exports = { ml2Of, replayRun, replayRunOnce, loadFx, loadRef, allRuns, cmdRef, cmdDiff, normalizer, FX };

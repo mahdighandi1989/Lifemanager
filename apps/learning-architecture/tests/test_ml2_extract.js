@@ -124,7 +124,12 @@ section('off');
   ok(eq(Object.keys(s.APP).sort(), ['EV49', 'ML2_SCHEMA', 'Q31', 'V50', 'X48']), 'loading touches nothing but its own names on APP');
   ok(!/\.Q31\s*\.\s*ML2\s*=|Q31\.ML2\s*=/.test(a48src), 'a48 never sets the flag itself');
   const page = fs.readdirSync(SRC).filter(f => /\.js$/.test(f) && f !== 'a48_extract.js').filter(f => /\bX48\b|ML2_SCHEMA/.test(fs.readFileSync(path.join(SRC, f), 'utf8')));
-  ok(page.length === 0, 'no page file calls APP.X48 or reads APP.ML2_SCHEMA yet (S3 is the first caller)' + (page.length ? ': ' + page.join(', ') : ''));
+  /* S3 (ml2-s3): the shadow (a52_shadow.js) is the one caller, and only behind its own flag Q31.ML2_SHADOW (default off; flag-off inertness is
+     tested in the page by tests/test_ml2_shadow.js «off»); no other page file calls APP.X48 or reads APP.ML2_SCHEMA */
+  ok(eq(page, ['a52_shadow.js']), 'the only page file that calls APP.X48 or reads APP.ML2_SCHEMA is the shadow (a52_shadow.js)' + ': ' + page.join(', '));
+  const a52 = fs.readFileSync(path.join(SRC, 'a52_shadow.js'), 'utf8'), x48uses = (a52.match(/\bX\(\)\./g) || []).length;
+  ok(/SH\.afterTurn = function \(s, o\) \{\n\s*if \(!SH\.on\(\) \|\| !s \|\| !X\(\) \|\| !EV\(\)\) return;/.test(a52) && /SH\.on = function \(\) \{ return !!\(A && A\.Q31 && A\.Q31\.ML2_SHADOW\); \};/.test(a52) && x48uses > 0,
+    'the shadow reaches APP.X48 only from SH.afterTurn, which returns at once unless APP.Q31.ML2_SHADOW is on (' + x48uses + ' uses)');
 }
 
 /* ================= 4. prompt ================= */

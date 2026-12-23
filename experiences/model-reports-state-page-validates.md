@@ -813,3 +813,27 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Keep real-model runs out of the test gate: inject the transport in tests, read keys only from the environment, scrub outputs, and make «no key» an explicit, successful non-run.
 4. Prefer ids over value matching in model contracts; keep any legacy matcher only for the old shape, behind a flag marked for removal, and measure that decisions are unchanged.
 5. Before switching an old reader off, trace every consumer (including the prompt) to the record store it must read instead.
+## Update 2026-12-23 — running the new meaning layer in the shadow of the old one: read-only projections, per-turn deltas, a determinism floor (Pólya pre-R34 «ml2-s3», step S3)
+
+**Context.** The extractor, verifier and event store existed but nothing called them. Step S3 had to run them on every real turn and compare their result with what the old engine wrote, without changing anything she sees.
+
+**What worked.**
+- Hang the shadow on hooks the page already calls (a prompt hook that returns nothing, an after-turn hook) instead of wrapping page functions; with the flag off both return at once.
+- Keep the shadow store in memory, per session, and let the harness carry it across page reloads (export before navigation, import after). Writing it into her session would have changed her records.
+- Compare per TURN, not cumulatively: project each side into facts with a side-local identity (for the turn delta) and a cross-engine key (for the match), take the delta of the projection between the start and the end of the turn, and log only key differences (only_old / only_ml2 / changed) with both provenances.
+- Write down what each side projects (`cover`), so an ml2-only entry for a fact the old side never records is not read as a regression.
+- Recorded outputs are matched by her message text, and the message id is rebased: ids shift by one when a replay inserts a line.
+- A missing or malformed output is `ExtractFailed`: nothing booked, the id listed as unread next turn, one log entry.
+
+**Pitfalls.**
+- "Byte-identical with the flag on" needs the floor first: two flag-OFF replays of the same run already differed in short time-derived ids the harness normalizer did not cover. Add an off/off control and normalize only those ids, never content.
+- Records sorted by raw key, then normalized, change order when two ids normalize alike; normalize first, then sort.
+- Trapping storage writes by assigning `localStorage.setItem` stores an item named «setItem»; patch `Storage.prototype` instead.
+- An exposed harness transport is called once per extraction; cache its promise so the extractor's retry gets the same answer.
+
+### How to Apply Elsewhere
+1. Run a replacement engine in shadow behind an off flag, on existing hooks, with an injectable transport and no network by default.
+2. Never persist shadow state into user records; let the test harness carry it.
+3. Diff per turn on projected facts with explicit identities and match keys, and log provenance for both sides.
+4. Publish a coverage table with the diff so asymmetric projections are not mistaken for regressions.
+5. Prove "no visible change" against a measured determinism floor (an off/off control), normalizing only nondeterministic ids.
