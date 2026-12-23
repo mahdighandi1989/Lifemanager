@@ -212,8 +212,8 @@ function sameVisible(a, b, tag) {
       for (const [name, upto, what] of [['B_oB1', 29, 'a forecast settled and corrected «۴ روز از ۷ بوده، نه ۵»'], ['B_dB1', 35, 'plans and deadlines, «آزمون رو پنجشنبه نه، یکشنبه», a plan closed']]) {
         const off = await run(name, upto); const OFF = await visible(off); await off.close();
         const on = await run(name, upto, { ml2: { transport: (ctx) => OUT(ctx, {}) } }); const ON = await visible(on);
-        const TT = ((on.ml2 || {}).diff || {}).turns || [];
-        ok(TT.length > 0 && TT.every(t => t.ok), name + ': the shadow ran on every turn of hers (' + TT.length + ')');
+        const TT = (((on.ml2 || {}).diff || {}).turns || []).filter(t => !t.followup), FU = (((on.ml2 || {}).diff || {}).turns || []).filter(t => t.followup);   /* S5: follow-up records ride along */
+        ok(TT.length > 0 && TT.every(t => t.ok), name + ': the shadow ran on every turn of hers (' + TT.length + (FU.length ? ', and ' + FU.length + ' automatic follow-up turn(s) re-compared' : '') + ')');
         sameVisible(OFF, ON, name + ' (' + upto + ' steps; ' + what + ')'); await on.close();
       }
     }
