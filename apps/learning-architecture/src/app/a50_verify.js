@@ -1,0 +1,496 @@
+/* ===== ML2 verifier: meaning-blind checks of the extractor's report (step S1 of docs/decisions/2026-12-23-ml2-design.md §3.2) — a50_verify.js =====
+   What it is: pure functions (no DOM, no storage, no clock, no state) attached as APP.V50. They never decide what her words MEAN; they
+   check what the extractor says about them:
+     - span        norm(span) is an exact substring of norm(the named message) — no fuzzy match, no token overlap;
+     - numerals    the value is one of the READINGS of its span (every reading is returned; the model picks, the verifier checks membership);
+     - units       unit ⊂ span; a dimension check only when a calc adds or subtracts units the closed unit table classifies;
+     - ids         every referenced id is in the context's open lists or is a local id of the same output;
+     - calc        expr is evaluated by its own small parser over + - * / % ^ ( ) (no eval); approx = within ONE step of her own last
+                   written digit times her scale word (C9) — no conventional tolerance;
+     - calendar    a when.span inside the closed calendar grammar is resolved with a43's own converter (APP.AGE.j2g / g2j) and must agree
+                   with when.iso; outside the grammar the model's iso is kept and labelled as the coach's reading.
+   Closed classes only: every Arabic-script character of this file sits in the TABLES block below (ten table literals: three for norm,
+   two for numerals, one for units, four for the calendar); tests/test_ml2_verify.js enforces it. The comments are in English for that reason.
+   Nothing calls this module yet (shadow mode is S3); the page behaves exactly as before. The eval runner tests/test_ml2_eval_schema.js
+   imports these same functions, so there is one implementation. */
+(function (A) {
+  "use strict";
+  var V = {};
+
+  /* V50:TABLES:BEGIN — closed-class tables, no meaning. Entries are separated by spaces, sections by a bar; a vertical bar inside an
+     entry marks where the written word may break (space or zero-width non-joiner); a slash separates variants of one entry. In UNITS the sections
+     are dim=entry,entry and a space inside an entry is such a break. */
+  var T = {
+    LETTERS: "\u064A\u06CC \u0649\u06CC \u0643\u06A9",
+    DIGITS: "\u06F0\u06F9\u0660\u0669",
+    STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
+    TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF",
+    NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
+    UNITS: "length=متر,سانتیمتر,سانتی متر,سانت,میلیمتر,میلی متر,کیلومتر,اینچ,km,m,cm,mm|area=مترمربع,متر مربع,هکتار,m2,km2,cm2|volume=لیتر,میلیلیتر,میلی لیتر,سیسی,مترمکعب,متر مکعب,l,ml,cc|mass=گرم,کیلوگرم,کیلو,تن,میلیگرم,g,kg,mg|time=ثانیه,دقیقه,ساعت,روز,هفته,ماه,سال,min,h,s|money=تومان,تومن,ریال,دلار,یورو,درهم|percent=درصد,٪,%|count=تا,عدد,نفر|suffix=ی",
+    WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
+    MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند",
+    RELDAYS: "امروز=0 امشب=0 فردا=1 فرداشب=1 پس|فردا=2 پس|فرداشب=2 دیروز=-1 دیشب=-1 پریروز=-2 پریشب=-2",
+    CALWORDS: "day=روز week=هفته month=ماه,برج year=سال|fwd=دیگه,دیگر,بعد,بعدی,آینده back=پیش,قبل,گذشته|start=اول,ابتدای,ابتدا,سر end=آخر,پایان|ref=از this=همین,این|suf=ی,ام,م,ماه|fold=\u06C0\u0647"
+  };
+  /* V50:TABLES:END */
+  V.TABLE_NAMES = Object.keys(T);
+
+  function words(s) { return String(s).split(/\s+/).filter(function (x) { return x !== ""; }); }
+  function kv(s) { var o = {}; words(s).forEach(function (e) { var i = e.indexOf("="); o[e.slice(0, i)] = e.slice(i + 1); }); return o; }
+
+  /* ---------- norm: the only text transformation (NFC; Arabic yeh/kaf -> Persian; digits -> ASCII; ZWNJ/ZWJ/tatweel/harakat removed; spaces) ---------- */
+  var LET = {}; words(T.LETTERS).forEach(function (p) { LET[p.charAt(0)] = p.charAt(1); });
+  var LET_RE = new RegExp("[" + Object.keys(LET).join("") + "]", "g");
+  var DG = T.DIGITS, DG_P = new RegExp("[" + DG.charAt(0) + "-" + DG.charAt(1) + "]", "g"), DG_A = new RegExp("[" + DG.charAt(2) + "-" + DG.charAt(3) + "]", "g");
+  var STRIP_RE = new RegExp("[" + T.STRIP + "]", "g");
+  function norm(t) {
+    return String(t == null ? "" : t).normalize("NFC")
+      .replace(LET_RE, function (c) { return LET[c]; })
+      .replace(DG_P, function (c) { return String(c.charCodeAt(0) - DG.charCodeAt(0)); })
+      .replace(DG_A, function (c) { return String(c.charCodeAt(0) - DG.charCodeAt(2)); })
+      .replace(STRIP_RE, "").replace(/\s+/g, " ").trim();
+  }
+  V.norm = norm;
+  /* span containment: exact, after norm only. The empty span is «nothing of hers» and is trivially contained. */
+  V.spanIn = function (span, text) { return norm(text).indexOf(norm(span)) >= 0; };
+
+  /* ---------- tokenizer: numeric literals (with their separators), percent signs, Arabic-script words, Latin words ---------- */
+  var TK = T.TOKENIZER.split("|"), SEPS = TK[0], RANGE = TK[1];
+  var C_DEC = SEPS.charAt(0), C_THOU = SEPS.charAt(1), C_COMMA = SEPS.charAt(2), C_PCT = SEPS.charAt(3);
+  var TOK_RE = new RegExp("(\\d+(?:[\\-.,/:" + C_DEC + C_THOU + C_COMMA + "]\\d+)*)|([%" + C_PCT + "])|((?:(?![" + SEPS + "])[" + RANGE + "])+)|([A-Za-z]+)|(-)", "g");
+  function tokens(normed) {
+    var out = [], m; TOK_RE.lastIndex = 0;
+    while ((m = TOK_RE.exec(normed))) {
+      if (m[1]) out.push({ k: "num", v: m[1] });
+      else if (m[2]) out.push({ k: "pct", v: m[2] });
+      else if (m[3]) out.push({ k: "w", v: m[3] });
+      else if (m[4]) out.push({ k: "lat", v: m[4] });
+      else { var prev = normed.charAt(m.index - 1), next = normed.charAt(m.index + 1); out.push({ k: /\d/.test(next) && !/[0-9A-Za-z]/.test(prev) && !(prev && new RegExp("[" + RANGE + "]").test(prev)) ? "minus" : "x", v: "-" }); }
+    }
+    return out;
+  }
+
+  /* ---------- numerals: every reading ---------- */
+  var NWS = T.NUMWORDS.split("|"), UNITW = {}, SCALE = {}, IRR = {}, NWK = kv(NWS[2]);
+  words(NWS[0]).forEach(function (e) { var p = e.split("="); UNITW[norm(p[0])] = Number(p[1]); });
+  words(NWS[1]).forEach(function (e) { var p = e.split("="); SCALE[norm(p[0])] = Number(p[1]); });
+  words(NWS[4]).forEach(function (e) { var p = e.split("="); IRR[norm(p[0])] = Number(p[1]); });
+  var JOIN = norm(NWK.join), DECW = norm(NWK.dec), NEGW = norm(NWK.neg);
+  var ORDSUF = kv(NWS[3]).ord.split(",").map(norm).sort(function (a, b) { return b.length - a.length; });
+  var NUMEQ = function (a, b) { return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); };
+  V.numEq = NUMEQ;
+  function wstep(v) { if (v !== Math.floor(v) || v === 0) return v === 0 ? 1 : v; var s = 1; while (v % (s * 10) === 0) s *= 10; return s; }
+  // fused number words: parts joined by the joiner letter, or a unit word directly followed by a scale word; null when not a numeral
+  function seg(w) {
+    for (var L = w.length; L >= 1; L--) {
+      var p = w.slice(0, L), it = p in UNITW ? { k: "n", v: UNITW[p], st: wstep(UNITW[p]) } : p in SCALE ? { k: "s", v: SCALE[p] } : null;
+      if (!it) continue;
+      var r = w.slice(L);
+      if (r === "") return [it];
+      if (r.charAt(0) === JOIN && r.length > 1) { var a = seg(r.slice(1)); if (a) return [it, { k: "j" }].concat(a); }
+      if (it.k === "n") { var b = seg(r); if (b && b[0].k === "s") return [it].concat(b); }
+    }
+    return null;
+  }
+  function wordItems(w) {
+    if (w === JOIN) return [{ k: "j" }];
+    if (w === DECW) return [{ k: "dec" }];
+    if (w === NEGW) return [{ k: "neg" }];
+    if (w in IRR) return [{ k: "o", v: IRR[w] }];
+    var s = seg(w); if (s) return s;
+    for (var i = 0; i < ORDSUF.length; i++) {
+      var f = ORDSUF[i];
+      if (w.length > f.length && w.slice(-f.length) === f) { var b = seg(w.slice(0, -f.length)); if (b) { var v = phraseStd(b); if (v && v.v >= 1 && v.v === Math.floor(v.v)) return [{ k: "o", v: v.v }]; } }
+    }
+    return null;
+  }
+  // a numeric literal: every value its separators allow; pieces = the integers in it (a list reading), when a list is possible
+  function lit(raw) {
+    var parts = raw.split(/[^0-9]/), seps = raw.replace(/[0-9]/g, ""), alts = [], pieces = [];
+    if (!seps) return { alts: [{ v: Number(raw), st: 1 }], pieces: [] };
+    var c0 = seps.charAt(0), same = seps.split("").every(function (x) { return x === c0; });
+    var tail3 = parts.slice(1).every(function (p) { return p.length === 3; });
+    var dec1 = function (a, b) { return { v: Number(a + "." + b), st: Math.pow(10, -b.length) }; };
+    if (same) {
+      if (seps.length === 1 && (c0 === "." || c0 === C_DEC || c0 === "," || c0 === C_COMMA || c0 === "/")) alts.push(dec1(parts[0], parts[1]));
+      if (((c0 === "," || c0 === C_THOU) && tail3) || ((c0 === "." || c0 === C_DEC) && seps.length >= 2 && tail3)) alts.unshift({ v: Number(parts.join("")), st: 1 });
+      if (c0 === "/" && seps.length === 1 && Number(parts[1])) alts.push({ v: Number(parts[0]) / Number(parts[1]), st: 1 / Number(parts[1]) });
+      if (c0 === "/" || c0 === ":" || c0 === "-" || c0 === "," || c0 === C_COMMA) pieces = parts.map(Number);
+    } else {
+      var last = seps.charAt(seps.length - 1), first = seps.slice(0, -1);
+      if (first.split("").every(function (x) { return x === first.charAt(0); }) && first.charAt(0) !== last && parts.slice(1, -1).every(function (p) { return p.length === 3; }))
+        alts.push(dec1(parts.slice(0, -1).join(""), parts[parts.length - 1]));
+      pieces = parts.map(Number);
+    }
+    return { alts: alts, pieces: pieces };
+  }
+  // the standard value of one phrase (items: n = number, s = scale, j = joiner) and its step at her last written digit
+  function phraseStd(items) {
+    var total = 0, cur = null, big = 0, step = null, groups = [];
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.k === "n") { cur = (cur == null ? 0 : cur) + it.v; step = it.st; }
+      else if (it.k === "s") { var c = (cur == null ? 1 : cur) * it.v; step = (step == null || cur == null) ? it.v : step * it.v;
+        if (it.v >= 1000) { total += c; groups.push({ v: c, st: step }); big = it.v; cur = null; } else cur = c; }
+    }
+    if (cur == null && !groups.length) return null;
+    var tail = cur, out = { v: total + (tail || 0), st: step == null ? 1 : step, alt: [], groups: groups };
+    if (tail != null && big >= 1000) {
+      out.alt.push({ v: total + tail * big / 1000, st: step * big / 1000 });                 // the thousand reading (15 million and 600 read as 15 600 000)
+      if (tail === 0.5) out.alt.push({ v: total + 0.5 * big, st: 0.5 * big });               // one million and a half
+    }
+    if (tail != null && groups.length) out.groups = groups.concat([{ v: tail, st: step }]);
+    return out;
+  }
+  function combos(atoms) {   // atoms: n/s/j items and d (literal with alts) ⇒ every n/s/j sequence (bounded)
+    var seqs = [[]];
+    atoms.forEach(function (a) {
+      if (a.k !== "d") { seqs.forEach(function (s) { s.push(a); }); return; }
+      var next = []; seqs.forEach(function (s) { a.lit.alts.forEach(function (x) { if (next.length < 64) next.push(s.concat([{ k: "n", v: x.v, st: x.st }])); }); }); seqs = next;
+    });
+    return seqs;
+  }
+  function detailed(span) {
+    var tk = tokens(norm(span)), R = [], add = function (v, st) { if (isFinite(v)) R.push({ v: v, st: st == null ? 1 : st }); };
+    // atoms
+    var atoms = tk.map(function (t) {
+      if (t.k === "num") return { k: "d", lit: lit(t.v) };
+      if (t.k === "pct") return { k: "pct" };
+      if (t.k === "minus") return { k: "neg" };
+      if (t.k === "w") { if (UNIT_PCT[t.v]) return { k: "pct" }; var it = wordItems(t.v); return it ? { k: "w", items: it } : { k: "x" }; }
+      return { k: "x" };
+    });
+    var flat = []; atoms.forEach(function (a) { if (a.k === "w") a.items.forEach(function (i) { flat.push(i); }); else flat.push(a); });
+    // the decimal word (2 point 5)
+    for (var q = 1; q + 1 < flat.length; q++) if (flat[q].k === "dec" && flat[q - 1].k === "d" && flat[q + 1].k === "d" && !flat[q - 1].lit.pieces.length && !flat[q + 1].lit.pieces.length) {
+      var a0 = flat[q - 1].lit.alts[0], b0 = String(flat[q + 1].lit.alts[0].v);
+      flat.splice(q - 1, 3, { k: "d", lit: { alts: [{ v: Number(a0.v + "." + b0), st: Math.pow(10, -b0.length) }], pieces: [] } });
+    }
+    // phrases
+    var ph = [], curP = null, neg = false;
+    var isNum = function (a) { return a.k === "d" || a.k === "n" || a.k === "s"; };
+    for (var i = 0; i < flat.length; i++) {
+      var a = flat[i];
+      if (a.k === "neg") { neg = true; continue; }
+      if (isNum(a)) {
+        var prev = curP && curP.atoms[curP.atoms.length - 1];
+        var cont = curP && (prev.k === "j" || a.k === "s" || (a.k !== "d" && prev.k !== "d") || (a.k === "d" && prev.k === "s"));
+        if (!cont) { curP = { atoms: [], neg: neg, pct: false, ord: null }; ph.push(curP); }
+        curP.atoms.push(a); neg = false; continue;
+      }
+      if (a.k === "j" && curP && i + 1 < flat.length && isNum(flat[i + 1])) { curP.atoms.push(a); continue; }
+      if (a.k === "pct" && curP) { curP.pct = true; curP = null; continue; }
+      if (a.k === "o") { if (curP && !curP.ord) { curP.ord = a.v; } else ph.push({ atoms: [{ k: "n", v: a.v, st: 1 }], neg: false, pct: false, ord: null }); add(a.v, 1); curP = null; continue; }
+      curP = null; neg = false;
+    }
+    ph.forEach(function (p) {
+      var local = [];
+      var put = function (v, st) { local.push({ v: v, st: st }); };
+      combos(p.atoms).forEach(function (seq) {
+        var std = phraseStd(seq); if (!std) return;
+        put(std.v, std.st); std.alt.forEach(function (x) { put(x.v, x.st); });
+        if (std.groups.length > 1) std.groups.forEach(function (g) { put(g.v, g.st); });
+        if (p.ord && p.ord >= 2) put(std.v / p.ord, std.st / p.ord);
+      });
+      // every single number of the phrase is also a reading (a list: two-or-three; 8 and 9 make 72)
+      p.atoms.forEach(function (x) { if (x.k === "n") put(x.v, x.st); if (x.k === "d") { x.lit.alts.forEach(function (y) { put(y.v, y.st); }); x.lit.pieces.forEach(function (y) { put(y, 1); }); } });
+      if (p.ord) put(p.ord, 1);
+      local.forEach(function (r) { add(r.v, r.st); if (p.neg) add(-r.v, r.st); if (p.pct) add(r.v / 100, r.st / 100); });
+    });
+    // dedupe (first occurrence keeps its step: the phrase's standard reading comes first)
+    var seen = [], out = [];
+    R.forEach(function (r) { if (!seen.some(function (s) { return NUMEQ(s, r.v); })) { seen.push(r.v); out.push(r); } });
+    return out;
+  }
+  V.readingsDetailed = detailed;
+  V.readings = function (span) { return detailed(span).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; }); };
+  V.hasReading = function (span, v) { var n = Number(v); return detailed(span).some(function (r) { return NUMEQ(r.v, n); }); };
+  /* her rounding step: one unit of her last WRITTEN digit times her scale word (C9). With her value, the step of the reading that gives it. */
+  V.herUnit = function (span, her) {
+    var R = detailed(span); if (!R.length) return 1;
+    if (her !== undefined && her !== null && her !== "") { for (var i = 0; i < R.length; i++) if (NUMEQ(R[i].v, Number(her))) return R[i].st; }
+    var tk = tokens(norm(span)), lastSpan = "";
+    // the last phrase of the span is her last written number
+    for (var j = tk.length - 1; j >= 0; j--) { if (tk[j].k === "num" || (tk[j].k === "w" && wordItems(tk[j].v))) { lastSpan = tokSpan(tk, j); break; } }
+    var L = lastSpan ? detailed(lastSpan) : R; return L.length ? L[0].st : 1;
+  };
+  function tokSpan(tk, j) {   // the maximal run of numeral tokens that ends at j
+    var i = j; while (i > 0 && (tk[i - 1].k === "num" || (tk[i - 1].k === "w" && wordItems(tk[i - 1].v)))) i--;
+    return tk.slice(i, j + 1).map(function (t) { return t.v; }).join(" ");
+  }
+  V.withinStep = function (computed, her, span) { return Math.abs(Number(computed) - Number(her)) <= V.herUnit(span, her) * (1 + 1e-9); };
+
+  /* ---------- calc: a small parser over the expr alphabet ($k, digits, + - * / % ^ ( ), spaces); no eval ---------- */
+  function parseExpr(src) {
+    var s = String(src == null ? "" : src), i = 0;
+    if (!/^[$0-9+\-*/%().^ ]*$/.test(s)) throw new Error("expr not arithmetic: " + s);
+    var peek = function () { while (s.charAt(i) === " ") i++; return s.charAt(i); };
+    var bad = function () { throw new Error("expr malformed at " + i + ": " + s); };
+    function primary() {
+      var c = peek(), m;
+      if (c === "(") { i++; var e = sum(); if (peek() !== ")") bad(); i++; return e; }
+      if (c === "$") { i++; m = /^[0-9]+/.exec(s.slice(i)); if (!m) bad(); i += m[0].length; return { ref: Number(m[0]) }; }
+      m = /^[0-9]+(\.[0-9]+)?/.exec(s.slice(i)); if (m) { i += m[0].length; return { num: Number(m[0]) }; }
+      return bad();
+    }
+    function power() { var b = primary(); if (peek() === "^") { i++; return { op: "^", a: b, b: unary() }; } return b; }
+    function unary() { var c = peek(); if (c === "-") { i++; return { op: "neg", a: unary() }; } if (c === "+") { i++; return unary(); } return power(); }
+    function prod() { var v = unary(); for (;;) { var c = peek(); if (c === "*" && s.charAt(i + 1) === "*") bad(); if (c === "*" || c === "/" || c === "%") { i++; v = { op: c, a: v, b: unary() }; } else return v; } }
+    function sum() { var v = prod(); for (;;) { var c = peek(); if (c === "+" || c === "-") { i++; v = { op: c, a: v, b: prod() }; } else return v; } }
+    var tree = sum(); if (peek() !== "") bad(); return tree;
+  }
+  function evalNode(n, vals) {
+    if ("num" in n) return n.num;
+    if ("ref" in n) { var v = vals[n.ref - 1]; if (v === undefined || v === null || v === "" || isNaN(Number(v))) throw new Error("input $" + n.ref + " has no value"); return Number(v); }
+    var a = evalNode(n.a, vals); if (n.op === "neg") return -a;
+    var b = evalNode(n.b, vals);
+    if (n.op === "+") return a + b; if (n.op === "-") return a - b; if (n.op === "*") return a * b;
+    if (n.op === "/") { if (b === 0) throw new Error("division by zero"); return a / b; }
+    if (n.op === "%") { if (b === 0) throw new Error("remainder by zero"); return a % b; }
+    return Math.pow(a, b);
+  }
+  V.evalExpr = function (expr, vals) { var r = evalNode(parseExpr(expr), vals || []); if (!isFinite(r)) throw new Error("expr not finite: " + expr); return r; };
+  /* one calc item {expr, result, result_span, approx} over its inputs' values ⇒ {ok, value, reason}; never throws */
+  V.calcCheck = function (x, vals) {
+    var r;
+    try { r = V.evalExpr(x.expr, vals); } catch (e) { return { ok: false, value: null, reason: e.message }; }
+    if (x.result === "" || x.result == null) return { ok: true, value: r, reason: "" };
+    var her = Number(x.result), ok = x.approx ? V.withinStep(r, her, x.result_span) : NUMEQ(r, her);
+    return { ok: ok, value: r, reason: ok ? "" : x.expr + " = " + r + " ≠ " + x.result + (x.approx ? " (beyond one step of her last digit: " + V.herUnit(x.result_span, her) + ")" : "") };
+  };
+
+  /* ---------- units ---------- */
+  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [];
+  T.UNITS.split("|").forEach(function (sec) {
+    var i = sec.indexOf("="), dim = sec.slice(0, i), list = sec.slice(i + 1).split(",");
+    if (dim === "suffix") { USUF = list.map(norm); return; }
+    list.forEach(function (e) { var k = norm(e.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true; });
+  });
+  V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); return Object.prototype.hasOwnProperty.call(UNIT_KEYS, k) ? UNIT_KEYS[k] : ""; };
+  V.unitIn = function (unit, span) { return !unit || V.spanIn(unit, span); };
+  function unitOfJoined(j) {
+    var cands = [j]; USUF.forEach(function (f) { if (j.length > f.length && j.slice(-f.length) === f) cands.push(j.slice(0, -f.length)); });
+    for (var i = 0; i < cands.length; i++) {
+      if (Object.prototype.hasOwnProperty.call(UNIT_KEYS, cands[i])) return UNIT_KEYS[cands[i]];
+      for (var s in SCALE) if (cands[i].indexOf(s) === 0 && Object.prototype.hasOwnProperty.call(UNIT_KEYS, cands[i].slice(s.length))) return UNIT_KEYS[cands[i].slice(s.length)];
+    }
+    return "";
+  }
+  /* the classified units written in a span, in her order (a unit may sit before or after the number, fused or with a suffix) */
+  V.unitsOf = function (span) {
+    var tk = tokens(norm(span)).filter(function (t) { return t.k !== "num" && t.k !== "minus"; }), out = [];
+    for (var i = 0; i < tk.length;) {
+      var hit = 0;
+      for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = unitOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
+      i += hit || 1;
+    }
+    return out;
+  };
+  /* additive mixing only: a + or - whose two sides carry different table dimensions; products, ratios, powers have no table dimension */
+  V.dimCheck = function (expr, dims) {
+    var bad = [];
+    (function dim(n) {
+      if ("num" in n) return "";
+      if ("ref" in n) return (dims || [])[n.ref - 1] || "";
+      if (n.op === "neg") return dim(n.a);
+      var a = dim(n.a), b = dim(n.b);
+      if (n.op === "+" || n.op === "-") { if (a && b && a !== b) bad.push(a + " " + n.op + " " + b); return a || b; }
+      if (n.op === "%") return a;
+      return "";
+    })(parseExpr(expr));
+    return { ok: !bad.length, conflicts: bad };
+  };
+
+  /* ---------- calendar: the closed grammar, resolved with a43's converter ---------- */
+  var CW = {}; T.CALWORDS.split("|").forEach(function (sec) { var o = kv(sec); for (var k in o) CW[k] = o[k].split(",").map(norm); });
+  var FOLD = CW.fold[0], FOLD_RE = new RegExp(FOLD.charAt(0), "g");
+  var WD = words(T.WEEKDAYS).map(function (e) { return e.split("|").map(norm); });                         // Saturday .. Friday
+  var MO = words(T.MONTHS).map(function (e) { return e.split("/").map(function (v) { return v.split("|").map(norm); }); });
+  var RD = words(T.RELDAYS).map(function (e) { var p = e.split("="); return { parts: p[0].split("|").map(norm), n: Number(p[1]) }; });
+  V.MONTHS_JALALI = MO.map(function (vs) { return vs[0].join(""); });
+  var inL = function (list, w) { if (list.indexOf(w) >= 0) return true; for (var i = 0; i < CW.suf.length; i++) { var f = CW.suf[i]; if (w.length > f.length && w.slice(-f.length) === f && list.indexOf(w.slice(0, -f.length)) >= 0) return true; } return false; };
+  function matchParts(cells, i, parts) {   // a table entry at cell i: fused in one word (optionally with a suffix) or spread over consecutive words
+    var c = cells[i]; if (!c || c.k !== "w") return 0;
+    if (inL([parts.join("")], c.v)) return 1;
+    if (parts.length < 2) return 0;
+    for (var k = 0; k < parts.length; k++) { var x = cells[i + k]; if (!x || x.k !== "w") return 0; if (k < parts.length - 1 ? x.v !== parts[k] : !inL([parts[k]], x.v)) return 0; }
+    return parts.length;
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function isoAdd(iso, n) { var p = iso.split("-"); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate()); }
+  function wdOf(iso) { var p = iso.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay(); }
+  function gOk(y, m, d) { var x = new Date(Date.UTC(y, m - 1, d)); return x.getUTCFullYear() === y && x.getUTCMonth() === m - 1 && x.getUTCDate() === d ? y + "-" + pad2(m) + "-" + pad2(d) : null; }
+  function jOk(G, y, m, d) { if (!(m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null; var iso = G.j2g(y, m, d); if (!iso) return null; var b = G.g2j(iso); return b && b[0] === y && b[1] === m && b[2] === d ? iso : null; }
+  function nearestJ(G, today, m, d) {   // the nearest past and the nearest future occurrence of a Jalali day-month
+    var jy = G.g2j(today)[0], c = [jy - 1, jy, jy + 1].map(function (y) { return jOk(G, y, m, d); }).filter(Boolean), out = [];
+    var past = c.filter(function (x) { return x <= today; }).pop(), fut = c.filter(function (x) { return x >= today; })[0];
+    if (past) out.push(past); if (fut && fut !== past) out.push(fut); return out;
+  }
+  function monthLast(G, y, m) { return isoAdd(m === 12 ? G.j2g(y + 1, 1, 1) : G.j2g(y, m + 1, 1), -1); }
+  function isNumCell(c) { return c && (c.k === "num" ? /^\d+$/.test(c.v) : c.k === "w" && !!wordItems(c.v)); }
+  function numRun(cells, j) { var i = j; while (i > 0 && isNumCell(cells[i - 1])) i--; return i; }   // start of the numeral run ending at j
+  function intReadings(cells, a, b) { return V.readings(cells.slice(a, b + 1).map(function (c) { return c.v; }).join(" ")).filter(function (v) { return v >= 1 && v === Math.floor(v); }); }
+  function monthAt(cells, i) { for (var m = 0; m < 12; m++) for (var v = 0; v < MO[m].length; v++) { var n = matchParts(cells, i, MO[m][v]); if (n) return { m: m + 1, n: n }; } return null; }
+  function wdAt(cells, i) { for (var d = 0; d < 7; d++) { if (WD[d].length > 1) { var n2 = matchParts(cells, i, WD[d]); if (n2) return { d: (d + 6) % 7, n: n2 }; } } for (var e = 0; e < 7; e++) { if (WD[e].length === 1) { var n1 = matchParts(cells, i, WD[e]); if (n1) return { d: (e + 6) % 7, n: n1 }; } } return null; }
+  function rdAt(cells, i) { var best = null; RD.forEach(function (r) { var n = matchParts(cells, i, r.parts); if (n && (!best || n > best.len || (n === best.len && r.parts.join("").length > best.l2))) best = { n: r.n, len: n, l2: r.parts.join("").length }; }); return best; }
+  var isW = function (c, list) { return c && c.k === "w" && inL(list, c.v); };
+  /* calReadings(span, todayIso, G) ⇒ {inGrammar, isos[], conflict}. G = a43's APP.AGE (j2g/g2j); the page's own calendar, never a second one. */
+  V.calReadings = function (span, today, G) {
+    G = G === undefined ? (A && A.AGE) : G;
+    if (!G || typeof G.j2g !== "function" || typeof G.g2j !== "function") throw new Error("a50: the calendar needs a43 (APP.AGE.j2g / g2j)");
+    var cells = tokens(norm(span).replace(FOLD_RE, FOLD.charAt(1))), sets = [], wds = [], ref = false;
+    var tj = G.g2j(today);
+    for (var i = 0; i < cells.length;) {
+      var c = cells[i], r, m, w;
+      if ((r = rdAt(cells, i))) { sets.push([isoAdd(today, r.n)]); i += r.len; continue; }
+      if ((w = wdAt(cells, i))) {
+        var j = i + w.n; while (isW(cells[j], CW["this"])) j++;
+        var mode = isW(cells[j], CW.fwd) ? "fwd" : isW(cells[j], CW.back) ? "back" : "";
+        if (mode) j++;
+        var nx = isoAdd(today, 1); while (wdOf(nx) !== w.d) nx = isoAdd(nx, 1);
+        var pv = isoAdd(today, -1); while (wdOf(pv) !== w.d) pv = isoAdd(pv, -1);
+        var s = [pv, nx]; if (wdOf(today) === w.d) s.push(today); if (mode === "fwd") s.push(isoAdd(nx, 7)); if (mode === "back") s.push(isoAdd(pv, -7));
+        wds.push({ d: w.d, set: s }); i = j; continue;
+      }
+      if (isW(c, CW.start) || isW(c, CW.end)) {
+        var isEnd = isW(c, CW.end), k = i + 1; while (isW(cells[k], CW["this"])) k++;
+        if (isW(cells[k], CW.month) && !monthAt(cells, k)) {
+          var k2 = k + 1, fw = isW(cells[k2], CW.fwd), bk = isW(cells[k2], CW.back);
+          if (bk || (fw && isEnd)) { i = k2 + 1; continue; }                                   // start of LAST month, end of NEXT month: outside
+          var nm = tj[1] === 12 ? [tj[0] + 1, 1] : [tj[0], tj[1] + 1];
+          if (isEnd) sets.push([monthLast(G, tj[0], tj[1])]);
+          else { var st = [G.j2g(nm[0], nm[1], 1)]; if (tj[2] === 1 && !fw) st.push(today); sets.push(st); }
+          i = fw ? k2 + 1 : k2; continue;
+        }
+        if (isW(cells[k], CW.year)) {
+          if (isEnd) sets.push([isoAdd(G.j2g(tj[0] + 1, 1, 1), -1)]); else sets.push([G.j2g(tj[0] + 1, 1, 1)]);
+          i = k + 1; continue;
+        }
+        if ((m = monthAt(cells, k))) {
+          var out = [];
+          if (isEnd) { var jy = tj[0]; [jy - 1, jy, jy + 1].forEach(function (y) { out.push(monthLast(G, y, m.m)); }); var pa = out.filter(function (x) { return x <= today; }).pop(), fu = out.filter(function (x) { return x >= today; })[0]; out = [pa, fu].filter(Boolean); }
+          else out = nearestJ(G, today, m.m, 1);
+          sets.push(out); i = k + m.n; continue;
+        }
+        i++; continue;
+      }
+      if (isNumCell(c)) {
+        var e = i; while (isNumCell(cells[e + 1])) e++;
+        var after = e + 1; if (cells[after] && cells[after].k === "w" && CW.suf.indexOf(cells[after].v) >= 0 && !monthAt(cells, after)) after++;   // a detached ordinal suffix (5 -th Dey)
+        var unit = isW(cells[after], CW.day) ? 1 : isW(cells[after], CW.week) ? 7 : 0;
+        if (unit) {
+          var f2 = isW(cells[after + 1], CW.fwd), b2 = isW(cells[after + 1], CW.back);
+          if (f2 || b2) {
+            if (isW(cells[after + 2], CW.ref)) { ref = true; i = after + 3; continue; }       // three days after THE EXAM: relative to an event
+            sets.push(intReadings(cells, i, e).map(function (n) { return isoAdd(today, (f2 ? 1 : -1) * n * unit); })); i = after + 2; continue;
+          }
+          i = after + 1; continue;
+        }
+        if ((m = monthAt(cells, after))) {
+          var days = intReadings(cells, i, e).filter(function (d) { return d <= 31; }), y = after + m.n, years = [];
+          if (isW(cells[y], CW.year)) y++;
+          if (cells[y] && cells[y].k === "num" && /^\d{4}$/.test(cells[y].v)) years = [Number(cells[y].v)];
+          else if (cells[y] && cells[y].k === "num" && /^\d{2}$/.test(cells[y].v)) years = [1300 + Number(cells[y].v), 1400 + Number(cells[y].v)];
+          var o2 = [];
+          days.forEach(function (d) { if (years.length) years.forEach(function (yy) { var x = jOk(G, yy, m.m, d); if (x) o2.push(x); }); else nearestJ(G, today, m.m, d).forEach(function (x) { o2.push(x); }); });
+          sets.push(o2); i = years.length ? y + 1 : after + m.n; continue;
+        }
+        i = e + 1; continue;
+      }
+      if (c.k === "num" && /^\d+([\/\-.])\d+(\1\d+)?$/.test(c.v)) {
+        var pp = c.v.split(/[\/\-.]/).map(Number), sep = c.v.replace(/\d/g, "").charAt(0), o3 = [];
+        if (pp.length === 3) {
+          var Y, M, D; if (String(c.v.split(sep)[0]).length === 4) { Y = pp[0]; M = pp[1]; D = pp[2]; } else if (String(c.v.split(sep)[2]).length === 4) { Y = pp[2]; M = pp[1]; D = pp[0]; }
+          if (Y != null) { var x3 = Y < 1700 ? jOk(G, Y, M, D) : gOk(Y, M, D); if (x3) o3.push(x3); }
+          else if (String(c.v.split(sep)[0]).length === 2) [1300 + pp[0], 1400 + pp[0]].forEach(function (yy) { var x4 = jOk(G, yy, pp[1], pp[2]); if (x4) o3.push(x4); });
+          sets.push(o3);
+        } else if (sep === "/") { nearestJ(G, today, pp[0], pp[1]).concat(nearestJ(G, today, pp[1], pp[0])).forEach(function (x) { if (o3.indexOf(x) < 0) o3.push(x); }); sets.push(o3); }
+        i++; continue;
+      }
+      if (isW(c, CW.week) && isW(cells[i + 1], CW.fwd) && !isNumCell(cells[i - 1])) {           // next week: the next Jalali week (Saturday), or seven days on
+        var sat = isoAdd(today, 1); while (wdOf(sat) !== 6) sat = isoAdd(sat, 1);
+        sets.push(sat === isoAdd(today, 7) ? [sat] : [sat, isoAdd(today, 7)]); i += 2; continue;
+      }
+      i++;
+    }
+    if (ref || (!sets.length && !wds.length)) return { inGrammar: false, isos: [], conflict: false };
+    var res;
+    if (sets.length) { res = sets[0].slice(); sets.slice(1).forEach(function (s) { res = res.filter(function (x) { return s.indexOf(x) >= 0; }); }); wds.forEach(function (w) { res = res.filter(function (x) { return wdOf(x) === w.d; }); }); }
+    else { res = wds[0].set.slice(); wds.slice(1).forEach(function (w) { res = res.filter(function (x) { return w.set.indexOf(x) >= 0; }); }); }
+    var uniq = []; res.forEach(function (x) { if (uniq.indexOf(x) < 0) uniq.push(x); }); uniq.sort();
+    var anyEmpty = sets.some(function (s) { return !s.length; });
+    return { inGrammar: true, isos: uniq, conflict: !uniq.length && !anyEmpty };
+  };
+  /* when {span, hour, iso}: inside the grammar the page's day must be the model's; outside it the model's iso is kept, as the coach's reading */
+  V.whenCheck = function (when, today, G) {
+    if (!when || !when.span) return { ok: true, inGrammar: false, isos: [], by: "none" };
+    var r = V.calReadings(when.span, today, G);
+    if (!r.inGrammar) return { ok: true, inGrammar: false, isos: [], by: "coach" };
+    return { ok: r.isos.indexOf(when.iso) >= 0, inGrammar: true, isos: r.isos, conflict: r.conflict, by: "page" };
+  };
+  /* her clock time: «H:MM» written as such, or H (+ MM/60) a reading of her message (H - 12 for an afternoon hour on the 12-hour clock) */
+  V.hourIn = function (hour, text) {
+    var h = String(hour || ""); if (!h) return true;
+    var m = /^(\d{1,2})(?::(\d{2}))?$/.exec(h); if (!m) return false;
+    var s = norm(text), H = Number(m[1]);
+    var F = m[2] != null ? Number(m[2]) / 60 : 0;   // ten and a half = 10.5 = 10:30; ten and a quarter = 10:15
+    if (m[2] != null) { var re = /(\d{1,2}):(\d{2})/g, x; while ((x = re.exec(s))) if (Number(x[1]) % 12 === H % 12 && x[2] === m[2]) return true; if (!F) return false; }
+    return V.hasReading(s, H + F) || (H > 12 && V.hasReading(s, H - 12 + F));
+  };
+  /* a confidence: p is a reading of p_span, and p_span lies outside the outcome span */
+  V.pOk = function (p, pSpan, outcomeSpan) { return V.hasReading(pSpan, p) && !(outcomeSpan && pSpan && V.spanIn(pSpan, outcomeSpan)); };
+
+  /* ---------- spans and ids of one extractor output against its context {msg, prev, open} ---------- */
+  V.IDLIST = { plan_id: "plans", fc_id: "fcasts", guess_id: "guesses", deadline_id: "deadlines", question_id: "questions", step_id: "steps" };
+  var TARGET = { datum: "data", plan: "plans", guess: "guesses", fcast: "fcasts", deadline: "deadlines", correction: "corrections", step: "steps" };
+  function msgsOf(ctx) { var o = {}, m = (ctx && ctx.msg) || {}; o[m.id] = m.text; ((ctx && ctx.prev) || []).forEach(function (x) { o[x.id] = x.text; }); return o; }
+  function idsOf(ctx) { var o = {}, O = (ctx && ctx.open) || {}; Object.keys(O).forEach(function (k) { if (Array.isArray(O[k])) { o[k] = {}; O[k].forEach(function (x) { o[k][String(x.id != null ? x.id : x.n)] = true; }); } }); return o; }
+  var has = function (set, id) { return !!(set && Object.prototype.hasOwnProperty.call(set, String(id))); };
+  V.checkSpans = function (out, ctx) {
+    var msgs = msgsOf(ctx), me = ((ctx && ctx.msg) || {}).id, errs = [];
+    (function walk(v, at, mid0) {
+      if (Array.isArray(v)) { v.forEach(function (x, i) { walk(x, at + "[" + i + "]", mid0); }); return; }
+      if (!v || typeof v !== "object") return;
+      var mid = v.msg_id && msgs[v.msg_id] !== undefined ? v.msg_id : mid0;
+      Object.keys(v).forEach(function (k) {
+        var x = v[k];
+        if ((k === "span" || /_span$/.test(k)) && typeof x === "string" && x) {
+          var inMsg = k === "old_span" || k === "ask_span" ? mid : me;
+          if (!V.spanIn(x, msgs[inMsg] || "")) errs.push(at + "." + k + " not an exact span of " + inMsg + ": «" + x + "»");
+        }
+        if (x && typeof x === "object") walk(x, at + "." + k, mid);
+      });
+    })(out, "$", me);
+    return errs;
+  };
+  V.checkIds = function (out, ctx) {
+    var msgs = msgsOf(ctx), ids = idsOf(ctx), errs = [], parts = out.parts || {}, local = {};
+    (parts.data || []).forEach(function (d) { local[d.id] = true; }); (out.calc || []).forEach(function (x) { local[x.id] = true; }); (out.new_problems || []).forEach(function (p) { local[p.key] = true; });
+    var prefOk = function (r) { return r === "none" || has(local, r) || has(ids.problems, r); };
+    (function walk(v, at) {
+      if (Array.isArray(v)) { v.forEach(function (x, i) { walk(x, at + "[" + i + "]"); }); return; }
+      if (!v || typeof v !== "object") return;
+      if (v.msg_id && msgs[v.msg_id] === undefined && at !== "$") errs.push(at + ".msg_id not in context: " + v.msg_id);
+      Object.keys(v).forEach(function (k) {
+        var x = v[k];
+        if (k in V.IDLIST && x && !has(ids[V.IDLIST[k]], x)) errs.push(at + "." + k + " not in context.open." + V.IDLIST[k] + ": " + x);
+        if (k === "problem_ref" && !prefOk(x)) errs.push(at + ".problem_ref unknown: " + x);
+        if (x && typeof x === "object") walk(x, at + "." + k);
+      });
+    })(out, "$");
+    (parts.data || []).forEach(function (d, i) { if (d.replaces && !has(ids.data, d.replaces)) errs.push("data[" + i + "].replaces unknown id " + d.replaces); });
+    var known = {}; Object.keys(ids.data || {}).forEach(function (k) { known[k] = true; }); (parts.data || []).forEach(function (d) { known[d.id] = true; });
+    (out.calc || []).forEach(function (x, i) { (x.inputs || []).forEach(function (id) { if (!/^lit:/.test(id) && !known[id]) errs.push("calc[" + i + "] input unknown: " + id); }); known[x.id] = true; });
+    (out.retract || []).forEach(function (r, i) {
+      var t = r.target || {};
+      if (t.id) { var k = TARGET[t.kind]; if (k && !has(ids[k], t.id)) errs.push("retract[" + i + "].target.id not in context.open." + k + ": " + t.id); }
+      if (r.mode === "undo" && t.kind !== "correction") errs.push("retract[" + i + "] undo must target a correction");
+    });
+    (out.plans || []).forEach(function (p, i) { ["same_as", "on_guess"].forEach(function (k) { var L = k === "same_as" ? ids.plans : ids.guesses; if (p[k] && !has(L, p[k])) errs.push("plans[" + i + "]." + k + " unknown " + p[k]); }); });
+    (out.sys || []).forEach(function (x, i) { if (!has(ids.sheets, x.sheet)) errs.push("sys[" + i + "].sheet not in context.open.sheets"); });
+    return errs;
+  };
+
+  if (A) A.V50 = V;
+  if (typeof module === "object" && module && module.exports) module.exports = V;
+})(typeof APP !== "undefined" ? APP : null);

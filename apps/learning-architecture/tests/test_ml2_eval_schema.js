@@ -1,4 +1,5 @@
 // ml2 (round-34 cycle, design only — the page is not touched): the per-field eval set of the ML2 extractor.
+// Since S1 the checks themselves (norm, span containment, readings, rounding step, calc, ids) are the page's src/app/a50_verify.js, imported here.
 // Plain node, no browser, no model. Checks that every case of tests/ml2_eval/cases/*.json
 //   1. expands to a COMPLETE extractor output (every field present; empties explicit) and validates against tests/ml2_eval/schema.json;
 //   2. holds only exact spans: every non-empty span is a substring of the message it names, after norm() only (the verifier's rule);
@@ -24,16 +25,11 @@ const SCHEMA = JSON.parse(fs.readFileSync(path.join(DIR, 'schema.json'), 'utf8')
 const errors = [];
 const err = (where, what) => errors.push(where + ' :: ' + what);
 
-/* ---------- norm(): the ONLY text transformation the verifier may apply (no word lexicon) ---------- */
-function norm(t) {
-  return String(t == null ? '' : t).normalize('NFC')
-    .replace(/[\u064A\u0649]/g, '\u06CC').replace(/\u0643/g, '\u06A9')                       // Arabic yeh/alef-maksura -> Persian yeh; Arabic kaf -> keheh
-    .replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0))
-    .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660))
-    .replace(/[\u200C\u200D\u0640\u064B-\u065F\u0670]/g, '')                                    // ZWNJ, ZWJ, tatweel, harakat
-    .replace(/\s+/g, ' ').trim();
-}
-const contains = (hay, needle) => norm(hay).indexOf(norm(needle)) >= 0;
+/* ---------- the verifier itself (src/app/a50_verify.js, step S1): norm, span containment, numeral readings, rounding step, calc, ids ----------
+   one implementation: the page module is imported back, never copied (the pytest gate links src/ beside the copied tests) */
+const V = require(path.join(fs.realpathSync(path.join(__dirname, '..', 'src')), 'app', 'a50_verify.js'));
+const norm = V.norm;
+const contains = (hay, needle) => V.spanIn(needle, hay);
 
 /* ---------- a minimal JSON-Schema (2020-12 subset) validator; unknown keywords are an error, not ignored ---------- */
 const KW = new Set(['$schema', '$id', '$defs', '$ref', 'title', 'description', 'type', 'properties', 'required', 'additionalProperties', 'items', 'enum', 'const',
@@ -94,60 +90,14 @@ function fill(s0, v, name, ctx) {
   return v;
 }
 
-/* ---------- closed numeral grammar (Persian number words + digits), the verifier's number check — returns every reading ---------- */
-const UNITW = { 'صفر': 0, 'یک': 1, 'یه': 1, 'یکی': 1, 'دو': 2, 'سه': 3, 'چهار': 4, 'پنج': 5, 'شش': 6, 'شیش': 6, 'هفت': 7, 'هشت': 8, 'نه': 9, 'ده': 10, 'یازده': 11, 'دوازده': 12, 'سیزده': 13,
-  'چهارده': 14, 'پانزده': 15, 'پونزده': 15, 'شانزده': 16, 'شونزده': 16, 'هفده': 17, 'هجده': 18, 'هیجده': 18, 'نوزده': 19, 'بیست': 20, 'سی': 30, 'چهل': 40, 'پنجاه': 50, 'شصت': 60,
-  'هفتاد': 70, 'هشتاد': 80, 'نود': 90, 'صد': 100, 'یکصد': 100, 'دویست': 200, 'سیصد': 300, 'چهارصد': 400, 'پانصد': 500, 'پونصد': 500, 'ششصد': 600, 'هفتصد': 700, 'هشتصد': 800, 'نهصد': 900,
-  'نیم': 0.5 };
-const SCALE = { 'هزار': 1e3, 'میلیون': 1e6, 'ملیون': 1e6, 'میلیارد': 1e9, 'ملیارد': 1e9 };
-function numTokens(t) {
-  const s = norm(t).replace(/(\d)[,٬](?=\d{3}\b)/g, '$1').replace(/٫/g, '.').replace(/٪/g, '%');
-  const re = /\d+(?:\.\d+)?|[\u0600-\u06FF]+|%|\//g; const out = []; let m;
-  while ((m = re.exec(s))) out.push(m[0]);
-  return out;
-}
-// readings of a numeral phrase: groups joined by «و»; a bare group after a scaled group is read either as units (12 + 600) or,
-// for the colloquial «۱۵ میلیون و ۶۰۰», as the next-lower scale (thousand reading) — both are returned, the model picks
-function readings(t) {
-  const tk = numTokens(t).filter(x => x !== 'و' && x !== 'تا' && x !== 'تومن' && x !== 'تومان' && x !== 'ریال');
-  const R = new Set(); const val = []; let i = 0;
-  // simple left-to-right: groups of (number words / digits) followed by an optional scale
-  const groups = [];
-  while (i < tk.length) {
-    let g = 0, any = false;
-    while (i < tk.length && (/^\d/.test(tk[i]) || tk[i] in UNITW)) { if (any && /^\d/.test(tk[i])) break; g += /^\d/.test(tk[i]) ? Number(tk[i]) : UNITW[tk[i]]; any = true; i++; if (/^\d/.test(tk[i - 1]) && i < tk.length && !(tk[i] in SCALE)) break; }
-    let sc = 1; if (i < tk.length && tk[i] in SCALE) { sc = SCALE[tk[i]]; if (!any) { g = 1; any = true; } i++; }
-    if (any) groups.push({ g, sc }); else i++;
-    if (i < tk.length && tk[i] === '%') { groups.push({ pct: true }); i++; }
-  }
-  if (!groups.length) return R;
-  const plain = groups.filter(x => !x.pct);
-  let a = 0; plain.forEach(x => { a += x.g * x.sc; }); R.add(a);
-  if (plain.length >= 2 && plain[plain.length - 1].sc === 1) {
-    const prev = plain[plain.length - 2].sc; if (prev >= 1e3) { let b = 0; plain.slice(0, -1).forEach(x => { b += x.g * x.sc; }); R.add(b + plain[plain.length - 1].g * prev / 1e3); }
-  }
-  plain.forEach(x => R.add(x.g * x.sc));
-  for (let j = 1; j + 1 < tk.length; j++) if (tk[j] === '/' && /^\d/.test(tk[j - 1]) && /^\d/.test(tk[j + 1]) && Number(tk[j + 1])) R.add(Number(tk[j - 1]) / Number(tk[j + 1]));   // a fraction «۳/۸»                                                        // a single group of the phrase («۲ میلیون و ۷۰۰» ⇒ also 2 000 000)
-  return R;
-}
-const numEq = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
-const hasReading = (span, v) => [...readings(span)].some(r => numEq(r, v));
-
-// her rounding unit = one step of her last written digit, times her scale word («۴٫۱۷ میلیون» ⇒ 0.01 × 10^6) — no conventional tolerance (C9)
-function herUnit(span) {
-  const tk = numTokens(span); let unit = 1;
-  for (let i = 0; i < tk.length; i++) if (/^\d/.test(tk[i])) { const d = (tk[i].split('.')[1] || '').length; unit = Math.pow(10, -d) * (i + 1 < tk.length && tk[i + 1] in SCALE ? SCALE[tk[i + 1]] : 1); }
-  return unit;
-}
-function evalExpr(expr, vals) {
-  const e = String(expr).replace(/\$(\d+)/g, (_, k) => { const v = vals[Number(k) - 1]; if (v === undefined || v === null || isNaN(v)) throw new Error('input $' + k + ' has no value'); return '(' + v + ')'; }).replace(/\^/g, '**');
-  if (!/^[0-9+\-*/%(). e]*$/.test(e)) throw new Error('expr not arithmetic: ' + expr);
-  return Function('"use strict"; return (' + e + ');')();
-}
+/* ---------- numerals, rounding and calc come from the verifier (every reading; her own last digit; the expr parser) ---------- */
+const readings = V.readings;
+const numEq = V.numEq;
+const hasReading = V.hasReading;
+const evalExpr = V.evalExpr;
 
 /* ---------- per-case checks ---------- */
 const FIELDS = Object.keys(SCHEMA.properties).filter(k => k !== 'v' && k !== 'msg_id');
-const IDLIST = { plan_id: 'plans', fc_id: 'fcasts', guess_id: 'guesses', deadline_id: 'deadlines', question_id: 'questions', step_id: 'steps' };
 function nonEmpty(f, v) {
   if (Array.isArray(v)) return v.length > 0;
   if (f === 'problem_ref') return v !== 'none';
@@ -171,48 +121,36 @@ function checkCase(file, c, seen) {
   if (!msg.id || typeof msg.text !== 'string' || !msg.text.trim()) err(W, 'context.msg {id,text} required');
   if (!X.today || !/^\d{4}-\d{2}-\d{2}$/.test(X.today.iso || '')) err(W, 'context.today.iso required');
   if (/@[A-Za-z0-9.-]+\.[a-z]{2,}/.test(JSON.stringify(c))) err(W, 'an e-mail address in the case');
-  const msgs = {}; msgs[msg.id] = msg.text; (X.prev || []).forEach(m => { msgs[m.id] = m.text; });
   const O = X.open || {};
-  const ids = {}; for (const [k, L] of Object.entries(O)) if (Array.isArray(L)) ids[k] = new Set(L.map(x => String(x.id != null ? x.id : x.n)));
   const exp = c.expect || {};
   for (const k of Object.keys(exp)) if (!(k in SCHEMA.properties)) err(W, 'expect has unknown field ' + k);
   const out = fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: 'ml2.x1', msg_id: msg.id }, exp), '', { problem_ref: exp.problem_ref });
-  const V = []; validate(SCHEMA, out, '$', V); V.forEach(v => err(W, v));
-  // local ids
-  const local = new Set(); (out.parts.data || []).forEach(d => local.add(d.id)); (out.calc || []).forEach(x => local.add(x.id)); (out.new_problems || []).forEach(p => local.add(p.key));
+  const VE = []; validate(SCHEMA, out, '$', VE); VE.forEach(v => err(W, v));
+  // spans and ids: the verifier's own checks (exact containment after norm; every referenced id listed in the context or local)
+  V.checkSpans(out, X).forEach(e => err(W, e));
+  V.checkIds(out, X).forEach(e => err(W, e));
   const dataVal = {}; (O.data || []).forEach(d => { dataVal[d.id] = Number(d.value); }); (out.parts.data || []).forEach(d => { dataVal[d.id] = Number(d.value); });
-  const prefOk = r => r === 'none' || local.has(r) || (ids.problems && ids.problems.has(r));
-  // spans: walk the output; a key named span / *_span holds an exact substring of the message (or of target.msg_id / defer.msg_id)
-  (function walk(v, at, msgId) {
-    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, at + '[' + i + ']', msgId)); return; }
+  (function walk(v, at) {
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, at + '[' + i + ']')); return; }
     if (!v || typeof v !== 'object') return;
-    const mid = v.msg_id && msgs[v.msg_id] !== undefined ? v.msg_id : msgId;
-    if (v.msg_id && msgs[v.msg_id] === undefined && at !== '$') err(W, at + '.msg_id not in context: ' + v.msg_id);
     for (const [k, x] of Object.entries(v)) {
-      if ((k === 'span' || /_span$/.test(k)) && typeof x === 'string' && x) {
-        const inMsg = k === 'old_span' || k === 'ask_span' ? mid : msg.id;
-        if (!contains(msgs[inMsg] || '', x)) err(W, at + '.' + k + ' not an exact span of ' + inMsg + ': «' + x + '»');
-      }
       if (k === 'iso' && /^\d{4}-\d{2}-\d{2}$/.test(x) && new Date(x + 'T00:00:00Z').toISOString().slice(0, 10) !== x) err(W, at + '.iso not a calendar day: ' + x);
-      if (k in IDLIST && x) { const L = ids[IDLIST[k]]; if (!L || !L.has(String(x))) err(W, at + '.' + k + ' not in context.open.' + IDLIST[k] + ': ' + x); }
-      if (k === 'problem_ref' && !prefOk(x)) err(W, at + '.problem_ref unknown: ' + x);
-      if (x && typeof x === 'object') walk(x, at + '.' + k, mid);
+      if (x && typeof x === 'object') walk(x, at + '.' + k);
     }
-  })(out, '$', msg.id);
+  })(out, '$');
   // spans nest where they must
   (out.parts.data || []).forEach((d, i) => {
     if (d.value_span && !contains(d.span, d.value_span)) err(W, 'data[' + i + '].value_span not inside span');
     if (d.value !== '' && d.value_span && !hasReading(d.value_span, Number(d.value))) err(W, 'data[' + i + '] value ' + d.value + ' not a reading of «' + d.value_span + '»: ' + [...readings(d.value_span)].join('|'));
-    if (d.replaces && !(ids.data && ids.data.has(d.replaces))) err(W, 'data[' + i + '].replaces unknown id ' + d.replaces);
   });
   const calcVal = {};
   (out.calc || []).forEach((x, i) => {
     if (x.result_span && !contains(x.span, x.result_span)) err(W, 'calc[' + i + '].result_span not inside span');
     if (x.result !== '' && x.result_span && !hasReading(x.result_span, Number(x.result))) err(W, 'calc[' + i + '] result ' + x.result + ' not a reading of «' + x.result_span + '»: ' + [...readings(x.result_span)].join('|'));
-    const vals = x.inputs.map(id => { if (/^lit:/.test(id)) return Number(id.slice(4)); if (id in calcVal) return calcVal[id]; if (id in dataVal) return dataVal[id]; err(W, 'calc[' + i + '] input unknown: ' + id); return NaN; });
+    const vals = x.inputs.map(id => { if (/^lit:/.test(id)) return Number(id.slice(4)); if (id in calcVal) return calcVal[id]; if (id in dataVal) return dataVal[id]; return NaN; });   // an unknown input is reported by V.checkIds
     try { const r = evalExpr(x.expr, vals); calcVal[x.id] = Number(x.result);
       if (c.calc_wrong && c.calc_wrong.indexOf(x.id) >= 0) { if (numEq(r, Number(x.result))) err(W, 'calc[' + i + '] marked calc_wrong but expr gives her result'); }
-      else if (!(x.approx ? Math.abs(r - Number(x.result)) < herUnit(x.result_span) * (1 + 1e-9) : numEq(r, Number(x.result)))) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
+      else if (!V.calcCheck(x, vals).ok) err(W, 'calc[' + i + '] ' + x.expr + ' over [' + vals.join(',') + '] = ' + r + ' ≠ ' + x.result + ' (mark calc_wrong if her line is wrong)');
     } catch (e) { err(W, 'calc[' + i + '] ' + e.message); }
   });
   (out.results || []).forEach((r, i) => { if (r.value !== '' && r.span && !hasReading(r.span, Number(r.value))) err(W, 'results[' + i + '] value not a reading of its span'); });
@@ -221,13 +159,8 @@ function checkCase(file, c, seen) {
   if (out.age.years !== null && !hasReading(out.age.span, out.age.years)) err(W, 'age.years not a reading of age.span');
   (out.retract || []).forEach((r, i) => {
     if (r.target.old_span && !r.target.msg_id) err(W, 'retract[' + i + '].target.old_span without msg_id');
-    if (r.target.id) { const k = { datum: 'data', plan: 'plans', guess: 'guesses', fcast: 'fcasts', deadline: 'deadlines', correction: 'corrections', step: 'steps' }[r.target.kind];
-      if (k && !(ids[k] && ids[k].has(r.target.id))) err(W, 'retract[' + i + '].target.id not in context.open.' + k + ': ' + r.target.id); }
-    if (r.mode === 'undo' && r.target.kind !== 'correction') err(W, 'retract[' + i + '] undo must target a correction');
     if (r.fix_value !== '' && r.fix_span && !hasReading(r.fix_span, Number(r.fix_value))) err(W, 'retract[' + i + '].fix_value not a reading of fix_span');
   });
-  (out.plans || []).forEach((p, i) => { ['same_as', 'on_guess'].forEach(k => { const L = k === 'same_as' ? ids.plans : ids.guesses; if (p[k] && !(L && L.has(p[k]))) err(W, 'plans[' + i + '].' + k + ' unknown ' + p[k]); }); });
-  (out.sys || []).forEach((x, i) => { if (!(ids.sheets && ids.sheets.has(String(x.sheet)))) err(W, 'sys[' + i + '].sheet not in context.open.sheets'); });
   // staleness = reachability over the stored derivation edges (open records carrying `inputs`, plus this message's calc), seeded by the
   // ids her retract[] targets — the property the design asks the event store to satisfy; a case states the expected set in `stale`
   if (c.stale) {
