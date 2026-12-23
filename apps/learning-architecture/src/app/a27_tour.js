@@ -3244,7 +3244,8 @@
         var pre = "", m0 = /^(\s*✓\s*اصلاح شد:\s*)/.exec(x); if (m0) { pre = m0[1]; x = x.slice(pre.length); }
         var segs = x.split(" · ").filter(function (sg) { var t = sg.trim(); return t && !/^[^«»]*:$/.test(t); });
         x = segs.length ? pre + segs.join(" · ") : pre ? pre.replace(/:\s*$/, "") : x.trim(); PAIR34.lastIndex = 0; }
-      if (/ · |؛ /.test(x)) { var seen = {}; x = x.split(" · ").filter(function (sg) { var k = sg.trim(); if (seen[k]) return false; seen[k] = 1; return true; }).map(function (sg) { var s2 = {}; return sg.split("؛ ").filter(function (y) { var k = y.trim(); if (k.length < 8) return true; if (s2[k]) return false; s2[k] = 1; return true; }).join("؛ "); }).join(" · "); } }
+      /* بندِ تکراری فقط وقتی خودش جفتِ اصلاح است («ثبتِ … «−0.37» ⇐ «−0.12»» سه بار، B28·D15) — برچسبِ تکراریِ بندهای جدا («مسئله: «…»») حرفِ همان بند است و می‌ماند */
+      if (/ · |؛ /.test(x)) { var seen = {}; x = x.split(" · ").filter(function (sg) { var k = sg.trim(); if (k.indexOf("⇐") < 0) return true; if (seen[k]) return false; seen[k] = 1; return true; }).map(function (sg) { var s2 = {}; return sg.split("؛ ").filter(function (y) { var k = y.trim(); if (k.length < 8 || k.indexOf("⇐") < 0) return true; if (s2[k]) return false; s2[k] = 1; return true; }).join("؛ "); }).join(" · "); } }
     if (!Q31.DS34_TECH && /«[A-Za-z_][A-Za-z0-9_]{1,24}»/.test(x)) {
       x = x.replace(/ثبت نشد:\s*«([A-Za-z_][A-Za-z0-9_]{1,24})»[^·]*/g, function (all, f) { return "ثبت نشد — گزارشِ مربی نگفت مالِ کدام " + (/^(?:pid|pk|prob)$/i.test(f) ? "مسئله" : "رکورد") + " است" + (/\s$/.test(all) ? " " : ""); }); }
     return x; }
