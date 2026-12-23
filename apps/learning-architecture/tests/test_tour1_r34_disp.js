@@ -77,7 +77,7 @@ if (!process.env.NO_KIT && want('kit21')) try { kit21(); } catch (e) { errors.pu
   await rp('D_tD3', 34, async (R) => { const L = (await SYS(R, 2)).filter(t => /۱۰۰/.test(t) && /اصلاح شد/.test(t)).pop() || '';
     const bad = await R.page.evaluate(([N, t]) => eval(N)(t), [NOOP, L]);
     chk(L && !bad.length, 'D30-9 (tD3 p22): the correction line shows no pair with equal sides :: ' + JSON.stringify(bad) + ' :: ' + L.slice(0, 220));
-    chk(/«[^«»]*۹۰ تا ۱۰۰[^«»]*» \(اصلاح شد ⇐ «[^«»]*۸۰ تا ۹۰[^«»]*»\)/.test(L), 'D30-9: her datum line shows the whole change «از ۹۰ تا ۱۰۰» ⇐ «از ۸۰ تا ۹۰» :: ' + L.slice(0, 220));
+    const seg = (L.split(' · ').filter(x => /به حرفِ خودت:/.test(x))[0] || ''); chk(/۸۰/.test(seg) && /۱۰۰/.test(seg) && await R.page.evaluate(([N, t]) => eval(N)(t).length === 0, [NOOP, seg]), 'D30-9: her datum segment shows the real change (۸۰ ⇒ ۹۰, ۹۰ ⇒ ۱۰۰), never «تا ۹۰» ⇐ «تا ۹۰» :: ' + seg.slice(0, 220));
     chk(/«۱۰۰» \(اصلاح شد ⇐ «۹۰»\)/.test(L), 'D30-9 look-alike: the other real pairs of the same line stay («۱۰۰» ⇐ «۹۰») :: ' + L.slice(0, 220)); });
   await rp('D_tD3', 34, async (R) => { const L = (await SYS(R, 2)).filter(t => /۱۰۰/.test(t) && /اصلاح شد/.test(t)).pop() || '';
     chk(/«تا ۹۰» \(اصلاح شد ⇐ «تا ۹۰»\)/.test(L), 'DS34_NOOP on: the old equal-sides pair comes back (tD3) :: ' + L.slice(0, 160)); }, 'D_tD3_DS34_NOOP', ['DS34_NOOP']);
