@@ -2192,7 +2192,8 @@
     var top = C0.reduce(function (m, y) { return Math.max(m, y.n); }, 0), best = C0.filter(function (y) { return y.n === top; });
     /* دورِ ۳۳ (take33، همان خانوادهٔ doneFromHer28 — §10.2): موعد هم از هم‌واژگیِ جمله «انجام‌شده» بسته نمی‌شود؛ بستن با deadline_done ِ مدل (یا «آره» ِ او به پرسشِ بسته). نامزد ⇒ همان پرسشِ
        «… همان ⟨کار⟩ بود؟ انجام شد؟» (s0._done33، یک پرسش برای همهٔ نامزدهای همین پیام). قرنطینه: Q31.TK33_DONE ⇒ بستنِ پیشین. */
-    if (!Q31.TK33_DONE) { if (best.length === 1 && s0) { var r33 = best[0].r; ask33(s0, String(m.at || ""), PC30[0] || t0, [{ k: "r", id: r33.id, what: clip(r33.quote || r33.what, 80) }]); } return out; }
+    /* … جز موعدی که روزش گذشته و صفحه خودش در «امروز» می‌پرسد «موعدش گذشت؛ انجام شد؟» — گزارشِ او پاسخِ همان پرسشِ بسته است (R3) و مثلِ پیش می‌بندد */
+    if (!Q31.TK33_DONE && !(best.length === 1 && best[0].r.date && best[0].r.date < today())) { if (best.length === 1 && s0) { var r33 = best[0].r; ask33(s0, String(m.at || ""), PC30[0] || t0, [{ k: "r", id: r33.id, what: clip(r33.quote || r33.what, 80) }]); } return out; }
     (best.length === 1 ? [best[0].r] : []).forEach(function (r) {
       r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "her-words", sess: s0 && s0.id, at: String(m.at || ""), quote: clip(t0, 200) };
       try { var d29 = pastDay28(t0, today()); if (d29) r.doneBy.day = d29; } catch (e) { }   /* دورِ ۲۹ (C146): روزِ گذشته‌ای که خودش گفت */
@@ -4116,6 +4117,8 @@
     /* دورِ ۳۳ (take33، B31·D45 dB1/dB3، C33-17 aC3 p41 «ماهِ پیش رفتم بانک» ⇒ «شنبه می‌رم بانک» بی خبر «انجام شد»؛ §10.2): صفحه دیگر خودش از هم‌فعلی/هم‌چیزیِ جمله کار را «انجام شد»
        نمی‌بندد — بستن فقط با گزارشِ مدل (plan_done، deadline_done؛ همان نوبت پیش از این قلاب اعمال شده و آن کار دیگر نامزد نیست). نامزدِ الگو فقط پیشنهاد است ⇒ یک پرسشِ بسته:
        «⟨بندِ خودش⟩ — همان ⟨کار⟩ بود؟ انجام شد؟»؛ «بله» ِ او (داور A.ARB، گونهٔ done) همان را می‌بندد، «نه» باز نگه می‌دارد. قرنطینه: Q31.TK33_DONE ⇒ بستنِ پیشینِ صفحه. */
+    /* … جز وقتی خودِ صفحه پیش‌تر برای همان قلم پرسیده بود «روزش گذشت — انجام شد؟» (gone31، C211): «فرستادم» پاسخِ او به پرسشِ بستهٔ خودِ صفحه است (RULINGS_S10_2 R3) ⇒ همان بسته می‌شود */
+    if (!Q31.TK33_DONE) { var ans33 = pick.filter(function (c) { return c.ask && c.ask.it && c.ask.it.gone31; }); if (ans33.length) { ans33.forEach(function (c) { close29(s0, c, at, t); }); sysLine25(s0, "✓ به «" + clip(t, 30) + "» ِ خودت «انجام شد»: " + ans33.map(function (c) { return "«" + clip(c.what, 50) + "»"; }).join(" و ")); pick = pick.filter(function (c) { return ans33.indexOf(c) < 0; }); try { PR.planDlSync(s0); } catch (e) { } if (!pick.length) { stay29(s0, t, at); return true; } } }
     if (!Q31.TK33_DONE) { var cl33 = sentsOf25(t).map(function (z) { return String(z).split(/\s*[،,؛]\s*/); }).reduce(function (a, b) { return a.concat(b); }, []).filter(function (z) { return pick.some(function (c) { return did28(z, c.what); }); })[0] || t;
       ask33(s0, at, cl33, pick.map(function (c) { return c.q ? { k: "q", id: c.q.id, what: clip(c.what, 80) } : c.r ? { k: "r", id: c.r.id, what: clip(c.what, 80) } : { k: "ask", pmsg: String(c.ask.P.msg || ""), what: clip(c.what, 80), date: c.ask.it.date || "" }; }));
       stay29(s0, t, at); return true; }
