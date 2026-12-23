@@ -19,7 +19,16 @@ Evidence of S5: `S/ml2s5/` (rp1 = the official replay; measure.txt = S5's table)
 8. Gates, docs (WORKLOG / PROGRESS / HANDBOOK §12 next free numbers, design §4.1 / §7.4, AUDIT_LOG, experiences `## Update`).
 
 ## Where we are
-- (started) base built: bundle lla.085fffe785.js; ml2 node tests on the base all NO ERRORS; base replay rp0 running.
+- base built: bundle lla.085fffe785.js; ml2 node tests on the base all NO ERRORS. Base replay `S/ml2gaps/rp0` (LLA_FX_DIR r33_tour,
+  LLA_FILE = base build) reclassified with the BASE classifier (`S/ml2gaps/base_tree`) = S5's table exactly (measure_base.txt).
+- DONE 2f6e857c + cd376c70 — code + red-first tests (red logs S/ml2gaps/red_*.log): V50 carried / carryReadings / rangeOk / held spans;
+  EV49 x5 (Hold, held_id, fix_range, day + hour, writing order, carried scale, replaced lines kept, fcast.outcome); schema x5; a52
+  context + ✗ projection; a46 marks; classifier (COACHEV-STAGE gate outside, UNCERTAIN-HOLD resolved, ST-WRONG-*).
+- DONE d0b30407 — coordinator item: base test_ml2_replay red [events D_s31/D_s32] = ONLY the stprep derive edge on Result+calc_id
+  (6 events: A_s08 ×2, D_s31 ×3, D_s32 ×1; browser replay of the base and the node refresh agree, 198/198 records equal after refresh);
+  `ml2_rec.js refresh` (events only, `evv` stamp), refreshed fixtures; test names a stale recording. Base test on refreshed fixtures:
+  S/base_full (git archive of ae6247f9 + refreshed fixtures) running ⇒ S/ml2gaps/base_full_replay.log.
+- a49: a corrected datum's value_span follows her fix (A_s04 t27 carried scale needs «۱۲ میلیارد»); re-capture cap2 running.
 
 ## Next step
-- red-first tests for gaps 1–5 in test_ml2_verify / test_ml2_store; then the code.
+- cap2 done ⇒ `ml2_rec.js fix` (restore DIFF.json, then BLESS after reading), check, replay rp1 + measure; per-case proof; gates; docs.
