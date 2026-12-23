@@ -3629,15 +3629,27 @@
      «…» شود؟»، داور A.ARB گونهٔ goal) و تا «بله» نگوید چیزی عوض نمی‌شود. قرنطینه: Q31.TK33_PIN ⇒ راهِ پیشین (پرسشِ صفحه دربارهٔ سنجاق و بازنویسیِ آزادِ pinned در a26). */
   function goalSet33(s, t, how, at) { var o = String(s.pinned || ""); if (qNorm(o) === qNorm(t)) return false; (s.fixHist = s.fixHist || []).push({ at: nowIso(), field: "pinned", old: o, "new": clip(t, 300), why: how, by: "goal_update" }); s.pinned = clip(t, 300);
     s.msgs.push({ role: "sys", at: nowIso(), text: "📌 خواستهٔ اصلی " + (o ? "عوض شد" : "ثبت شد") + " — " + how + ": «" + clip(t, 160) + "»" + (o ? " (پیشین: «" + clip(o, 120) + "»)" : "") }); return true; }
-  function goalOk33(s, t, ut) { t = String(t || ""); var cur = String(s.pinned || ""), vT = vals33(t), vC = vals33(cur), vU = vals33(ut);
+  /* دورِ ۳۵ (bind35، B34·D3 s13 p4 / C34-8 s29 p9، oC1 p8 — §10.2 وارسی، نه معنا): خواستهٔ اصلیِ خودش بسیار وقت‌ها پرسش است («چطور جلوی ادامه‌ش رو بگیرم …؟»، «بزرگ‌ترین باغچه … چه شکلیه؟»)؛
+     ردِ هر متنِ «؟»‌دار گزارشِ درستِ مدل را وتو می‌کرد و پرسشِ زائد می‌ساخت. حالا «؟» وتو نیست؛ به‌جایش وارسیِ نقل: متنِ پرسشی فقط وقتی پذیرفته است که بیشترِ واژه‌هایش از حرف‌های
+     خودِ او در همین سشن یا خواستهٔ کنونی باشد (بازگوییِ پرسشِ مربی رد می‌شود). عددِ تازه (نه در خواستهٔ کنونی) در پیام‌های خودِ او در همین سشن است، نه فقط پیامِ آخر — جملهٔ خواسته‌ای که
+     خودش پیش‌تر گفت و حالا یک عددش را اصلاح کرد («شش ماه دیگه» از پیامِ نخست، ۱۲ از همین پیام) — جز عددی که همین نوبت یا پیش‌تر خودش پس گرفت (retract.old ِ همین گزارش، fixHist.old).
+     قرنطینه: Q31.BD35_GOAL ⇒ سنجهٔ دورِ ۳۳ (وتوی «؟»، عدد فقط از پیامِ آخر). */
+  function herAll35(s) { return ((s && s.msgs) || []).filter(isUser).map(function (m) { return String(m.text || ""); }).join(" \n "); }
+  function goalOk33(s, t, ut, rt) { t = String(t || ""); var cur = String(s.pinned || ""), vT = vals33(t), vC = vals33(cur), vU = vals33(ut);
     var newV = vT.filter(function (v) { return !inV33([v], vC); });
-    return !/[؟?]/.test(t) && qToks(t).length >= 2 && (!newV.length || inV33(newV, vU)) && (newV.length > 0 || qToks(t).some(function (w) { return qNorm(ut).indexOf(qNorm(w)) >= 0; })); }
+    if (Q31.BD35_GOAL) return !/[؟?]/.test(t) && qToks(t).length >= 2 && (!newV.length || inV33(newV, vU)) && (newV.length > 0 || qToks(t).some(function (w) { return qNorm(ut).indexOf(qNorm(w)) >= 0; }));
+    var her = herAll35(s) + " \n " + String(ut || ""), vH = vals33(her), gone = [];
+    try { if (rt) gone = gone.concat(vals33(txtOf(rt.old) || "")); (s.fixHist || []).forEach(function (e) { if (e && e.old != null && e.field !== "pinned") gone = gone.concat(vals33(String(e.old))); }); } catch (e) { }
+    var numOk = !newV.length || newV.every(function (v) { return inV33([v], vU) || (inV33([v], vH) && !inV33([v], gone)); });
+    var T = qToks(t), base = qNorm(her + " " + cur), cov = T.filter(function (w) { return base.indexOf(qNorm(w)) >= 0; }).length;
+    var qOk = !/[؟?]/.test(t) || (T.length > 0 && cov * 2 >= T.length);
+    return qOk && T.length >= 2 && numOk && (newV.length > 0 || T.some(function (w) { return qNorm(ut).indexOf(qNorm(w)) >= 0; })); }
   /* همان سنجه برای pinned ِ بازگفته در پاسخِ مدل (a26): همان گزارش است، همان‌طور وارسی می‌شود؛ ناسازگار ⇒ نادیده (بی پرسش) */
   AS.goalOk33 = function (s, t) { var um = lastUserMsg(s); return !!um && goalOk33(s, t, String(um.text || "")); };
   AS.goalUpd33 = function (s, g) { return goalUpd33(s, g, lastUserMsg(s), nowIso()); };
-  function goalUpd33(s, g, um, at) {
+  function goalUpd33(s, g, um, at, rt) {
     if (Q31.TK33_PIN) return; var t = txtOf(g).replace(/^[\s«"]+|[\s»".!،,؛]+$/g, ""), ut = String((um && um.text) || ""); if (!t || !ut) return;
-    var ok = goalOk33(s, t, ut), C = s.coach = s.coach || {};
+    var ok = goalOk33(s, t, ut, rt), C = s.coach = s.coach || {};
     if (ok) { goalSet33(s, t, "به گفتهٔ خودت", at); return; }
     C.goalAsk33 = { at: nowIso(), msg: at, cur: msgId19b(um), text: clip(t, 300), state: "open" };
     s.msgs.push({ role: "sys", at: nowIso(), text: "❓ خواستهٔ اصلیِ این سشن «" + clip(t, 140) + "» شود؟ (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" });
@@ -3659,7 +3671,7 @@
     var pt = txtOf(a.plan);
     if (pt && quoteIn(pt, ut)) { pt = herSpan22(pt, ut); plan19(s, a.plan, pt, key, at); }   // دورِ ۲۲ (P8): متنِ خودش با نیم‌فاصله‌اش   // تورِ پولیا (RM5 + RN2d پیوندِ گام): plan18 درونش؛ RM5): چرخهٔ عمرِ برنامه — planR17 (قرنطینه) مسیرِ پیشین است
     if (a.plan_done) planDone18(s, a.plan_done);
-    if (a.goal_update) { try { goalUpd33(s, a.goal_update, um, at); } catch (e33) { console.warn(e33); } }   // دورِ ۳۳ (take33، B32·D18)
+    if (a.goal_update) { try { goalUpd33(s, a.goal_update, um, at, a.retract); } catch (e33) { console.warn(e33); } }   // دورِ ۳۳ (take33، B32·D18)
     // defer {what} — خواستهٔ خودِ کاربر در همین سشن، عقب‌افتاده در همین پاسخ
     var dw = txtOf(a.defer);
     if (dw && ((s.msgs || []).filter(isUser).slice(-6).some(function (m) { return quoteIn(dw, m.text); }))) {
