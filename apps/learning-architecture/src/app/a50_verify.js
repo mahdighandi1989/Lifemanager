@@ -19,14 +19,17 @@
 
   /* V50:TABLES:BEGIN — closed-class tables, no meaning. Entries are separated by spaces, sections by a bar; a vertical bar inside an
      entry marks where the written word may break (space or zero-width non-joiner); a slash separates variants of one entry. In UNITS the sections
-     are dim=entry,entry and a space inside an entry is such a break. */
+     are dim=entry,entry and a space inside an entry is such a break; «*f» after an entry is its EXACT ratio to the first unit of its group
+     (definitions: 1 toman = 10 rial, 1 inch = 0.0254 m, 1 year = 12 months, 1 week = 7 days …), «~g» names a group inside the dimension
+     (months and years have no exact ratio to days, so they are their own group), and an entry without «*f» (a currency with a market
+     rate) is commensurable only with itself. */
   var T = {
     LETTERS: "\u064A\u06CC \u0649\u06CC \u0643\u06A9",
     DIGITS: "\u06F0\u06F9\u0660\u0669",
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
     TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF",
     NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
-    UNITS: "length=متر,سانتیمتر,سانتی متر,سانت,میلیمتر,میلی متر,کیلومتر,اینچ,km,m,cm,mm|area=مترمربع,متر مربع,هکتار,m2,km2,cm2|volume=لیتر,میلیلیتر,میلی لیتر,سیسی,مترمکعب,متر مکعب,l,ml,cc|mass=گرم,کیلوگرم,کیلو,تن,میلیگرم,g,kg,mg|time=ثانیه,دقیقه,ساعت,روز,هفته,ماه,سال,min,h,s|money=تومان,تومن,ریال,دلار,یورو,درهم|percent=درصد,٪,%|count=تا,عدد,نفر|suffix=ی",
+    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند",
     RELDAYS: "امروز=0 امشب=0 فردا=1 فرداشب=1 پس|فردا=2 پس|فرداشب=2 دیروز=-1 دیشب=-1 پریروز=-2 پریشب=-2",
@@ -260,31 +263,48 @@
   };
 
   /* ---------- units ---------- */
-  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [];
+  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UNIT_INFO = {};
   T.UNITS.split("|").forEach(function (sec) {
     var i = sec.indexOf("="), dim = sec.slice(0, i), list = sec.slice(i + 1).split(",");
     if (dim === "suffix") { USUF = list.map(norm); return; }
-    list.forEach(function (e) { var k = norm(e.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true; });
+    list.forEach(function (e) {
+      var star = e.indexOf("*"), name = star >= 0 ? e.slice(0, star) : e, fx = star >= 0 ? e.slice(star + 1).split("~") : null;
+      var k = norm(name.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true;
+      UNIT_INFO[k] = { key: k, dim: dim, cls: fx ? dim + (fx[1] ? "~" + fx[1] : "") : "u:" + k, f: fx ? Number(fx[0]) : null };
+    });
   });
   V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); return Object.prototype.hasOwnProperty.call(UNIT_KEYS, k) ? UNIT_KEYS[k] : ""; };
   V.unitIn = function (unit, span) { return !unit || V.spanIn(unit, span); };
-  function unitOfJoined(j) {
+  function infoOfJoined(j) {   // a table unit, also fused to a scale word or followed by a suffix (the adjective -i, the copula -e)
     var cands = [j]; USUF.forEach(function (f) { if (j.length > f.length && j.slice(-f.length) === f) cands.push(j.slice(0, -f.length)); });
     for (var i = 0; i < cands.length; i++) {
-      if (Object.prototype.hasOwnProperty.call(UNIT_KEYS, cands[i])) return UNIT_KEYS[cands[i]];
-      for (var s in SCALE) if (cands[i].indexOf(s) === 0 && Object.prototype.hasOwnProperty.call(UNIT_KEYS, cands[i].slice(s.length))) return UNIT_KEYS[cands[i].slice(s.length)];
+      if (Object.prototype.hasOwnProperty.call(UNIT_INFO, cands[i])) return UNIT_INFO[cands[i]];
+      for (var s in SCALE) if (cands[i].indexOf(s) === 0 && Object.prototype.hasOwnProperty.call(UNIT_INFO, cands[i].slice(s.length))) return UNIT_INFO[cands[i].slice(s.length)];
     }
-    return "";
+    return null;
   }
-  /* the classified units written in a span, in her order (a unit may sit before or after the number, fused or with a suffix) */
-  V.unitsOf = function (span) {
+  function unitOfJoined(j) { var x = infoOfJoined(j); return x ? x.dim : ""; }
+  /* the classified units written in a span, in her order, with their table entry {key, dim, cls, f} (a unit may sit before or after the
+     number, fused or with a suffix) */
+  V.unitsIn = function (span) {
     var tk = tokens(norm(span)).filter(function (t) { return t.k !== "num" && t.k !== "minus"; }), out = [];
     for (var i = 0; i < tk.length;) {
       var hit = 0;
-      for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = unitOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
+      for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = infoOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
       i += hit || 1;
     }
     return out;
+  };
+  V.unitsOf = function (span) { return V.unitsIn(span).map(function (x) { return x.dim; }); };
+  /* one unit word ⇒ its table entry, or null when the table does not classify it */
+  V.unitInfo = function (u) { var k = norm(u).replace(/ /g, ""); return k ? infoOfJoined(k) : null; };
+  /* commensurable units: the EXACT factor r with 1 a = r b, or null (unclassified, another dimension, another group, or a unit without a
+     fixed ratio). Same unit ⇒ 1. No conventional conversion (a month is not 30 days). */
+  V.unitRatio = function (a, b) {
+    var x = V.unitInfo(a), y = V.unitInfo(b); if (!x || !y) return null;
+    if (x.key === y.key) return 1;
+    if (x.cls !== y.cls || x.f == null || y.f == null) return null;
+    return x.f / y.f;
   };
   /* additive mixing only: a + or - whose two sides carry different table dimensions; products, ratios, powers have no table dimension */
   V.dimCheck = function (expr, dims) {

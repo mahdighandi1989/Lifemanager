@@ -145,6 +145,16 @@ ok(V.dimCheck('$1+$2*$3', ['money', 'money', 'count']).ok, 'money + money×count
 // units across her sentence positions (unit before, after, between the number and the noun; fused)
 const POS = [['۵ متر طناب', 'متر'], ['طنابِ ۵ متری', 'متر'], ['طناب ۵ متر', 'متر'], ['متری ۵۰ هزار تومن', 'تومن'], ['۵۰هزارتومن', 'تومن'], ['دویست و پنجاه گرم آرد', 'گرم']];
 POS.forEach(([s, u]) => ok(V.unitIn(u, s) && V.unitsOf(s).indexOf(V.unitDim(u)) >= 0, 'unit in her sentence position: «' + s + '»'));
+// S2 (commensurable units, STATE 2026-12-23 ruling Q3): exact ratios from the same table; no conventional conversion
+ok(V.unitRatio('تومان', 'ریال') === 10 && V.unitRatio('ریال', 'تومن') === 0.1 && V.unitRatio('تومن', 'تومان') === 1, 'toman ⇄ rial = 10, spelling variants commensurable');
+ok(near(V.unitRatio('هفته', 'روز'), 7) && near(V.unitRatio('سال', 'ماه'), 12) && near(V.unitRatio('ساعت', 'دقیقه'), 60), 'week = 7 days, year = 12 months, hour = 60 minutes');
+ok(V.unitRatio('ماه', 'روز') === null && V.unitRatio('سال', 'روز') === null, 'a month / a year has no fixed number of days ⇒ not commensurable (never 30)');
+ok(V.unitRatio('دلار', 'تومان') === null && V.unitRatio('دلار', 'دلار') === 1, 'a currency with a market rate is commensurable only with itself');
+ok(near(V.unitRatio('متر', 'سانتی‌متر'), 100) && near(V.unitRatio('کیلو', 'گرم'), 1000) && near(V.unitRatio('اینچ', 'سانت'), 2.54) && near(V.unitRatio('هکتار', 'متر مربع'), 10000), 'length, mass, inch, area ratios');
+ok(V.unitRatio('متر', 'لیتر') === null && V.unitRatio('متر', 'مترمربع') === null && V.unitRatio('هزار', 'تومان') === null && V.unitRatio('مداد', 'مداد') === null, 'other dimensions, a scale word, an unclassified word ⇒ null');
+ok(V.unitInfo('میلی‌متر').key === V.unitInfo('میلیمتر').key && V.unitInfo('تومن').dim === 'money' && V.unitInfo('شیرینی') === null, 'unitInfo: ZWNJ variants are one entry; unclassified ⇒ null');
+ok(eq(V.unitsIn('۵ میلیون ریاله').map(u => u.key), ['ریال']) && eq(V.unitsOf('۱۵ ماهه'), ['time']) && eq(V.unitsOf('۱۳ متره'), ['length']), 'unitsIn / unitsOf read her copula suffix («متره», «ماهه», «ریاله»)');
+ok(eq(V.unitsOf('۵ متر و ۳۰ سانت'), V.unitsIn('۵ متر و ۳۰ سانت').map(u => u.dim)), 'unitsOf = the dimensions of unitsIn');
 
 /* ================= 4. calc + rounding ================= */
 section('calc+rounding');
