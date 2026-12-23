@@ -1,0 +1,1 @@
+{"eval":"(()=>{const j=JSON.stringify(APP.S.recs,(k,v)=>typeof v===\"bigint\"?String(v):v);const o=[];let i=-1;const re=/۹ ?\\+ ?[۴۵] ?= ?۱[۳۴]/g;let m;while((m=re.exec(j))&&o.length<12){o.push(j.slice(Math.max(0,m.index-80),m.index+30))}return o.join(\"\\n\")})()"}

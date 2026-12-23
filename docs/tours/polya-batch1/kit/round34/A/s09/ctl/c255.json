@@ -1,0 +1,1 @@
+{"eval":"(()=>{return APP.S.all(\"fcast\",x=>1).map(x=>JSON.stringify(x).slice(0,400)).join(\" || \")+\" ## \"+document.getElementById(\"main\").innerText.slice(0,800)})()"}

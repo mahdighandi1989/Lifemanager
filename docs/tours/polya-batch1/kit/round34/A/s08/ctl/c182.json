@@ -1,0 +1,1 @@
+{"eval":"(()=>{const id=APP.ASSIST.cur().id;APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;const L=t.split(\"\\n\");const o=[];L.forEach((l,i)=>{if(/۱۳|۱۴/.test(l))o.push(L.slice(i,i+2).join(\" ⏎ \").slice(0,300))});return o.join(\"\\n\")})()"}

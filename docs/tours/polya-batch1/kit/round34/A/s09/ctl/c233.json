@@ -1,0 +1,1 @@
+{"eval": "(()=>{const s=APP.ASSIST.cur();return APP.today()+\" msgs=\"+s.msgs.length+\" fc=\"+APP.S.all(\"fcast\",x=>1).length+\" stmt=\"+APP.liveAll().map(r=>r.p.statement.slice(-40)).join(\"|\")})()"}

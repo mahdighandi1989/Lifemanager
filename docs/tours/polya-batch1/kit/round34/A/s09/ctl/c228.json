@@ -1,0 +1,1 @@
+{"eval": "(()=>{const ids=APP.liveAll().map(r=>r.p.id);const o=[];for(const id of ids){APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;o.push(id+\" :: \"+t.split(\"\\n\").filter(l=>/۳۸۰|۴۰۰ هزار|۳۹۰|کهنه|⟳|۱۶ میلیون|۱۸ میلیون/.test(l)).join(\" ¦ \"))}return o.join(\"\\n##\\n\")})()"}

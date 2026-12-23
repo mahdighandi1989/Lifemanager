@@ -1,0 +1,1 @@
+{"eval": "(()=>{const s=APP.ASSIST.cur();let ls=-1,e=\"\";try{ls=JSON.parse(localStorage.getItem(\"mla.records.v1\"))[s.id].msgs.length}catch(x){e=String(x).slice(0,100)}return \"mem=\"+s.msgs.length+\" ls=\"+ls+\" \"+e+\" status=\"+APP.S.status})()"}

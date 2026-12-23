@@ -12,4 +12,4 @@ d={"reply":reply,"status":"related","next":False,"outside":"","know":[],"actions
 d.update(top)
 print(json.dumps(d,ensure_ascii=False))
 P
-cp $R/$1/_q.json $R/$1/ai/r$2.txt; sleep 2; timeout 100 python3 $R/tools/drv.py $1
+cp $R/$1/_q.json $R/$1/ai/r$2.txt; sleep 2; timeout 540 python3 $R/tools/drv.py $1
