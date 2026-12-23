@@ -1,0 +1,1536 @@
+{
+ "family": "loop",
+ "about": "code-blind, ml2bank — sys and rhythm (LOOP family): authored from the schema descriptions only, without reading src/, the bundle or the earlier banks.",
+ "cases": [
+  {
+   "id": "loop-sy01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون نمودار رو که منتظرش بودم خودم با دسموس کشیدم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 3,
+      "kind": "done_other_way",
+      "span": "اون نمودار رو که منتظرش بودم خودم با دسموس کشیدم"
+     }
+    ],
+    "past": [
+     {
+      "span": "اون نمودار رو که منتظرش بودم خودم با دسموس کشیدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شبیه‌سازِ جدیدِ احتمال دقیقاً همونی بود که لازم داشتم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 5,
+      "kind": "fit",
+      "span": "شبیه‌سازِ جدیدِ احتمال دقیقاً همونی بود که لازم داشتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این ورودیِ فرمول که اضافه شد به کارم نمیاد، چون نمی‌تونم باهاش ماتریس بنویسم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 7,
+       "title": "ورودیِ فرمول"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 7,
+      "kind": "not_fit",
+      "span": "این ورودیِ فرمول که اضافه شد به کارم نمیاد، چون نمی‌تونم باهاش ماتریس بنویسم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جدولِ مقایسه رو خودم توی اکسل ساختم، دیگه لازم نیست."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 4,
+       "title": "جدولِ مقایسهٔ گزینه‌ها"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 4,
+      "kind": "done_other_way",
+      "span": "جدولِ مقایسه رو خودم توی اکسل ساختم، دیگه لازم نیست"
+     }
+    ],
+    "past": [
+     {
+      "span": "جدولِ مقایسه رو خودم توی اکسل ساختم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حالا که LaTeX درست نمایش داده میشه، اثبات‌هام خیلی خواناتر شدن."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 8,
+       "title": "نمایشِ LaTeX در چت"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 8,
+      "kind": "fit",
+      "span": "حالا که LaTeX درست نمایش داده میشه، اثبات‌هام خیلی خواناتر شدن"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یادآورِ جدید هر روز ساعتِ ۸ صبح میاد، ولی من شب‌ها کار می‌کنم؛ به دردم نمی‌خوره."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 9,
+       "title": "یادآورِ روزانه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 9,
+      "kind": "not_fit",
+      "span": "یادآورِ جدید هر روز ساعتِ ۸ صبح میاد، ولی من شب‌ها کار می‌کنم؛ به دردم نمی‌خوره"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پیشرفت رو تا حالا توی دفترم دستی ثبت کردم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 2,
+       "title": "پیگیریِ پیشرفتِ پایان‌نامه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 2,
+      "kind": "done_other_way",
+      "span": "پیشرفت رو تا حالا توی دفترم دستی ثبت کردم"
+     }
+    ],
+    "past": [
+     {
+      "span": "پیشرفت رو تا حالا توی دفترم دستی ثبت کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماشین‌حسابِ وام همونیه که می‌خواستم، دو تا وام رو کنارِ هم نشون میده."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 10,
+       "title": "ماشین‌حسابِ وام"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 10,
+      "kind": "fit",
+      "span": "ماشین‌حسابِ وام همونیه که می‌خواستم، دو تا وام رو کنارِ هم نشون میده"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شبیه‌سازِ احتمال فقط تاس داره، مسئلهٔ من کارتِ بازیه؛ جور نیست."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 5,
+      "kind": "not_fit",
+      "span": "شبیه‌سازِ احتمال فقط تاس داره، مسئلهٔ من کارتِ بازیه؛ جور نیست"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-29",
+     "jalali": "سه‌شنبه ۸ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برگشتم؛ اون ابزارِ نمودار رو که گفته بودید میاد، صبر نکردم و با جئوجبرا کشیدم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 3,
+      "kind": "done_other_way",
+      "span": "اون ابزارِ نمودار رو که گفته بودید میاد، صبر نکردم و با جئوجبرا کشیدم"
+     }
+    ],
+    "past": [
+     {
+      "span": "صبر نکردم و با جئوجبرا کشیدم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "گفته بودید"
+    }
+   },
+   "note": "multi-day return"
+  },
+  {
+   "id": "loop-sy11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با Python خودم simulate کردم، دیگه منتظرِ شبیه‌ساز نیستم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 5,
+      "kind": "done_other_way",
+      "span": "با Python خودم simulate کردم، دیگه منتظرِ شبیه‌ساز نیستم"
+     }
+    ],
+    "past": [
+     {
+      "span": "با Python خودم simulate کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ابزارِ جدیدِ رسمِ شکلِ هندسی با نیازِ من سازگار است."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 11,
+       "title": "ابزارِ رسمِ شکلِ هندسی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 11,
+      "kind": "fit",
+      "span": "ابزارِ جدیدِ رسمِ شکلِ هندسی با نیازِ من سازگار است"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جدول رو خودم ساختم، ولی یادآور به کارم نمیاد."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 4,
+       "title": "جدولِ مقایسهٔ گزینه‌ها"
+      },
+      {
+       "n": 9,
+       "title": "یادآورِ روزانه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 4,
+      "kind": "done_other_way",
+      "span": "جدول رو خودم ساختم"
+     },
+     {
+      "sheet": 9,
+      "kind": "not_fit",
+      "span": "یادآور به کارم نمیاد"
+     }
+    ],
+    "past": [
+     {
+      "span": "جدول رو خودم ساختم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هزینه‌ها رو تو یه برنامهٔ دیگه ثبت کردم، فرمش رو لازم ندارم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 12,
+       "title": "فرمِ ثبتِ هزینه‌ها"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 12,
+      "kind": "done_other_way",
+      "span": "هزینه‌ها رو تو یه برنامهٔ دیگه ثبت کردم، فرمش رو لازم ندارم"
+     }
+    ],
+    "past": [
+     {
+      "span": "هزینه‌ها رو تو یه برنامهٔ دیگه ثبت کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این تایمرِ تمرین عالیه، دقیقاً همینو می‌خواستم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 13,
+       "title": "تایمرِ تمرین"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 13,
+      "kind": "fit",
+      "span": "این تایمرِ تمرین عالیه، دقیقاً همینو می‌خواستم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمودارِ جدید فقط دوبعدیه، من سه‌بعدی لازم دارم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "sys": [
+     {
+      "sheet": 3,
+      "kind": "not_fit",
+      "span": "نمودارِ جدید فقط دوبعدیه، من سه‌بعدی لازم دارم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "رنگِ دکمه‌ها خیلی تنده."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "about no open sheet"
+  },
+  {
+   "id": "loop-sy_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کاش یه ابزار داشتید که درخت رسم کنه."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "shoma",
+     "span": "داشتید"
+    }
+   },
+   "note": "a new wish, not a verdict on an open sheet"
+  },
+  {
+   "id": "loop-sy_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه ابزارِ نمودار بیاد، حتماً امتحانش می‌کنم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه ابزارِ نمودار بیاد، حتماً امتحانش می‌کنم",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوستم شبیه‌ساز رو امتحان کرده، می‌گه خوبه."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "دوستم شبیه‌ساز رو امتحان کرده، می‌گه خوبه",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ابزارِ نمودار کِی آماده میشه؟"
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "loop-sy_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فردا شبیه‌ساز رو امتحان می‌کنم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا شبیه‌ساز رو امتحان می‌کنم",
+      "what_span": "شبیه‌ساز رو امتحان می‌کنم",
+      "when": {
+       "span": "فردا",
+       "hour": "",
+       "iso": "2026-12-24"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "none"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شبیه‌ساز رو باز کردم."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "شبیه‌ساز رو باز کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ]
+   },
+   "note": "opened, no verdict yet"
+  },
+  {
+   "id": "loop-sy_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی مسئله نوشته «از یک شبیه‌ساز استفاده کنید»."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 5,
+       "title": "شبیه‌سازِ احتمال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "«از یک شبیه‌ساز استفاده کنید»",
+      "kind": "problem_text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-sy_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "sys"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماشین‌حسابِ علمیِ گوشیم کارمو راه انداخت."
+    },
+    "open": {
+     "sheets": [
+      {
+       "n": 3,
+       "title": "ابزارِ رسمِ نمودارِ تابع"
+      }
+     ]
+    }
+   },
+   "expect": {},
+   "note": "the open sheet is a graphing tool; the phone calculator does not do that waiting step"
+  },
+  {
+   "id": "loop-rh01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ریتمِ تمرینم هفته‌ای سه باره."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای سه بار",
+     "per": "week",
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "loop-rh02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معمولاً روزی یه بار می‌شینم پاش."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "روزی یه بار",
+     "per": "day",
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "loop-rh03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماهی دو بار یه آزمونِ کامل می‌زنم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "ماهی دو بار",
+     "per": "month",
+     "n": 2
+    }
+   }
+  },
+  {
+   "id": "loop-rh04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هفته‌ای ۴ بار، هر بار یه ساعت."
+    },
+    "coach": {
+     "text": "چند وقت یک بار می‌تونی تمرین کنی؟"
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای ۴ بار",
+     "per": "week",
+     "n": 4
+    }
+   }
+  },
+  {
+   "id": "loop-rh05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هفته‌ای 2 بار وقت می‌ذارم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای 2 بار",
+     "per": "week",
+     "n": 2
+    }
+   }
+  },
+  {
+   "id": "loop-rh06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌تونم هفته‌ای پنج روز تمرین کنم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای پنج روز",
+     "per": "week",
+     "n": 5
+    }
+   }
+  },
+  {
+   "id": "loop-rh07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا آزمون، ریتمم رو گذاشتم روزی دو جلسه."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "روزی دو جلسه",
+     "per": "day",
+     "n": 2
+    }
+   }
+  },
+  {
+   "id": "loop-rh08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برنامهٔ مطالعه‌ام سه بار در هفته است."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "سه بار در هفته",
+     "per": "week",
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "loop-rh09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای ورزش، هفته‌ای سه روز صبحِ زود."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای سه روز",
+     "per": "week",
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "loop-rh10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2027-01-06",
+     "jalali": "چهارشنبه ۱۶ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این دو هفته که نبودم فهمیدم هفته‌ای دو بار بیشتر نمی‌رسم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای دو بار",
+     "per": "week",
+     "n": 2
+    }
+   },
+   "note": "multi-day return; she states the rhythm she can keep"
+  },
+  {
+   "id": "loop-rh11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روزی ۳ بار مرورِ کوتاه."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "روزی ۳ بار",
+     "per": "day",
+     "n": 3
+    }
+   }
+  },
+  {
+   "id": "loop-rh12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ماهی یه بار پروژه‌ها رو مرور می‌کنم."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "ماهی یه بار",
+     "per": "month",
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "loop-rh13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ریتمم: هر هفته ۶ جلسه."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هر هفته ۶ جلسه",
+     "per": "week",
+     "n": 6
+    }
+   }
+  },
+  {
+   "id": "loop-rh14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هفته‌ای یه بار، جمعه‌ها."
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای یه بار",
+     "per": "week",
+     "n": 1
+    }
+   }
+  },
+  {
+   "id": "loop-rh15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سه بار."
+    },
+    "coach": {
+     "text": "هفته‌ای چند بار می‌تونی تمرین کنی؟"
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "سه بار",
+     "per": "week",
+     "n": 3
+    }
+   },
+   "note": "the period comes from the coach’s question; the span holds the count"
+  },
+  {
+   "id": "loop-rh16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هفته‌ای هفت بار، یعنی هر روز!"
+    }
+   },
+   "expect": {
+    "rhythm": {
+     "span": "هفته‌ای هفت بار",
+     "per": "week",
+     "n": 7
+    }
+   }
+  },
+  {
+   "id": "loop-rh_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال هفته‌ای سه بار تمرین می‌کردم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "پارسال هفته‌ای سه بار تمرین می‌کردم",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-rh_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوستم هفته‌ای چهار بار تمرین می‌کنه."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "دوستم هفته‌ای چهار بار تمرین می‌کنه",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-rh_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه کارم سبک‌تر بود، هفته‌ای سه بار می‌اومدم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه کارم سبک‌تر بود، هفته‌ای سه بار می‌اومدم",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-rh_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هیچ‌وقت نمی‌تونم هفته‌ای سه بار برسم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هیچ‌وقت نمی‌تونم هفته‌ای سه بار برسم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-rh_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه شیر هر ساعت ۳ لیتر آب می‌ریزه؛ این صورتِ مسئله‌ست."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "یه شیر هر ساعت ۳ لیتر آب می‌ریزه",
+      "kind": "problem_text"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-rh_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به نظرت هفته‌ای چند بار خوبه؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "به نظرت"
+    }
+   }
+  },
+  {
+   "id": "loop-rh_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "گفتی هفته‌ای سه بار؛ هنوز فکر نکردم."
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "گفتی"
+    },
+    "others": [
+     {
+      "span": "گفتی هفته‌ای سه بار",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "loop-rh_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این هفته سه‌شنبه و پنج‌شنبه وقت دارم."
+    }
+   },
+   "expect": {},
+   "note": "two free days of one week, not a rhythm"
+  },
+  {
+   "id": "loop-rh_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "rhythm"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قسطم ماهی یه باره."
+    }
+   },
+   "expect": {},
+   "note": "a payment frequency, not a practice rhythm"
+  }
+ ]
+}
