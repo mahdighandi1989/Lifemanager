@@ -171,6 +171,21 @@
       named: function (t) { if (/داوری|پیش[‌\s]?بینی|🎯/.test(t)) return true; var W = String(Q.lab || "").replace(/[«»()٪0-9۰-۹]/g, " ").split(/\s+/).filter(function (w) { return w.length >= 4; }); return W.some(function (w) { return t.indexOf(w) >= 0; }); } }];
   });
 
+  /* دورِ ۳۳ (take33، B32·D18): پرسشِ بستهٔ «خواستهٔ اصلیِ این سشن «…» شود؟» (a27 goalUpd33 ⇒ coach.goalAsk33): موضوع = «خواسته/هدف/سنجاق» یا واژهٔ چهارحرفی/عددِ همان متن */
+  ARB.provide("goal", function (s, c) {
+    var Q = s && s.coach && s.coach.goalAsk33, pv = c.prev ? String(c.prev.at || "") : ""; if (!Q || Q.state !== "open") return [];
+    if (c.um && AS.msgId && AS.msgId(c.um) === Q.cur) return [];
+    return [{ kind: "goal", id: "goal33", last: !!pv && String(Q.msg || "") === pv && !Q.parked, text: "📌 خواستهٔ اصلی «" + clip(Q.text, 60) + "» شود؟",
+      named: function (t) { if (/خواسته|هدف|سنجاق/.test(t)) return true; var n = NUMS(Q.text); if (n.length && NUMS(t).some(function (x) { return n.indexOf(x) >= 0; })) return true; return String(Q.text || "").split(/\s+/).filter(function (w) { return w.length >= 4; }).some(function (w) { return t.indexOf(w) >= 0; }); } }];
+  });
+  /* دورِ ۳۳ (take33، B31·D45 / C33-17): پرسشِ بستهٔ «⟨حرفِ خودش⟩ — همان ⟨کارِ ثبت‌شده⟩ بود؟ انجام شد؟» (a41 doneFromHer28 ⇒ s._done33): موضوع = نامِ همان کار یا «انجام» */
+  ARB.provide("done", function (s, c) {
+    var Q = s && s._done33, pv = c.prev ? String(c.prev.at || "") : ""; if (!Q || Q.state !== "open") return [];
+    if (c.um && String(c.um.at || "") === String(Q.at || "")) return [];
+    return [{ kind: "done", id: "done33", last: !!pv && String(Q.at || "") === pv && !Q.parked, text: "📅 «" + clip((Q.list || []).map(function (z) { return z.what; }).join("، "), 60) + "» انجام شد؟",
+      named: function (t) { if (/انجام/.test(t)) return true; return (Q.list || []).some(function (z) { return String(z.what || "").split(/[\s،,.]+/).filter(function (w) { return w.length >= 4; }).some(function (w) { return t.indexOf(w) >= 0; }); }); } }];
+  });
+
   /* ---------- تصمیم ---------- */
   ARB.pending = function (s, msg) {
     var c = ctxOf(s, msg), L = [];

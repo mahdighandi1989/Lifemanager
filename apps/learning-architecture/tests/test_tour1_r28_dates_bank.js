@@ -102,10 +102,18 @@ const HELPERS = () => {
     const r = await E(async () => { const o = { thu: APP.today(), thu8: __D(7) }; const n0 = __sys().length; o.ok = await __edit(__um(0), 'پنجشنبه می‌رم کتابخونه'); o.l = __sys().slice(n0); o.pend = __pend(); o.dl = __dl(); o.all = __dlAll(); return o; });
     B(15, r.ok && r.pend.length === 1 && r.pend[0].date === r.thu && !r.pend.some(x => x.date === r.thu8) && one(r.l).length === 1 && !r.l.some(x => /تاریخی ثبت نشد/.test(x)) && r.all.some(x => x.done && x.by === 'replaced'), r); });
   /* C94: گذشتهٔ فعلِ همان کار می‌بندد */
-  const doneRep = (n, d0, t0, adv, t1, plan, expectDone) => run(n, async () => { await fresh(d0); await E(async (a) => { await __say(a.t0, 'خب.', a.plan ? __plan(a.t0) : undefined); await __say('آره'); }, { t0, plan }); await day(d0 + adv);
-    const r = await E(async (a) => { const n0 = __sys().length; await __say(a.t1); return { l: __sys().slice(n0), pl: __pl(), dl: __dlAll(), rows: __rows(), pend: __pend() }; }, { t1 });
+  /* دورِ ۳۳ (take33، §10.2 — B31·D45/C33-17): صفحه دیگر از هم‌فعلیِ جمله کار را «انجام شد» نمی‌بندد؛ بستن فقط با plan_done/deadline_done ِ مدل، وگرنه یک پرسشِ بستهٔ
+     «… همان ⟨کار⟩ بود؟ انجام شد؟» و «آره» ِ او همان را می‌بندد. انتظارِ پیشینِ بانک (بستنِ خاموشِ صفحه) دوسویه: با APP.Q31.TK33_DONE (راهِ قرنطینه) همان می‌گذرد؛ بی آن،
+     همان وارسی باید بشکند و راهِ تازه (پرسش ⇒ «آره» ⇒ بسته) بگذرد. قلم‌های «باز می‌ماند» (#36، #37) در هر دو حالت باز می‌مانند. */
+  const doneRep = (n, d0, t0, adv, t1, plan, expectDone) => run(n, async () => { for (const old33 of [true, false]) { await fresh(d0); await E(async (a) => { APP.Q31.TK33_DONE = a.old33; await __say(a.t0, 'خب.', a.plan ? __plan(a.t0) : undefined); await __say('آره'); }, { t0, plan, old33 }); await day(d0 + adv);
+    const r = await E(async (a) => { APP.Q31.TK33_DONE = a.old33; const n0 = __sys().length; await __say(a.t1); const o = { l: __sys().slice(n0), pl: __pl(), dl: __dlAll(), rows: __rows(), pend: __pend() };
+      if (!a.old33) { const n1 = __sys().length; await __say('آره'); o.l2 = __sys().slice(n1); o.pl2 = __pl(); o.dl2 = __dlAll(); } APP.Q31.TK33_DONE = false; return o; }, { t1, old33 });
     const closed = r.pl.some(q => q.state === 'done') || r.dl.some(x => x.done && x.by !== 'replaced'), open = r.pl.some(q => q.state === 'open') || r.dl.some(x => !x.done);
-    B(n, expectDone ? (closed && !open && !r.rows.some(x => /انجام شد؟/.test(x)) && !r.l.some(x => /^📅/.test(x))) : (open && !closed), r); });
+    const oldOk = expectDone ? (closed && !open && !r.rows.some(x => /انجام شد؟/.test(x)) && !r.l.some(x => /^📅/.test(x))) : (open && !closed);
+    if (old33) { if (!oldOk) { B(n, false, Object.assign({ mode: 'TK33_DONE on (old path)' }, r)); return; } continue; }
+    if (!expectDone) { B(n, oldOk, r); return; }
+    const closed2 = r.pl2.some(q => q.state === 'done') || r.dl2.some(x => x.done && x.by !== 'replaced');
+    B(n, !oldOk && open && r.l.some(x => /بود؟ انجام شد؟ \(بله \/ نه/.test(x)) && closed2 && r.l2.some(x => /«انجام شد»/.test(x)), Object.assign({ mode: 'new: closed question, then her «آره» closes' }, r)); } });
   await doneRep(16, 2, 'پنجشنبه به مادربزرگ زنگ می‌زنم', 1, 'به مادربزرگ زنگ زدم، حالش خوبه', true, true);
   await doneRep(17, 0, 'پس‌فردا کارتن‌ها رو می‌خرم', 1, 'کارتن‌ها رو خریدم، ۱۲ تا', false, true);
   await doneRep(18, 2, 'شنبه می‌رم اداره‌ی مالیات', 3, 'رفتم اداره، کارم راه افتاد', true, true);

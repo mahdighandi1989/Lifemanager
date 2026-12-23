@@ -103,8 +103,12 @@ function guardPage(p) {
   p.reload = (o) => guardedNav(p, () => r(o), 'reload');
   return p;
 }
+/* دورِ ۳۳ (fcast33، §10.2): آزمون‌های پیشینی که رفتارِ قرنطینه‌شده را می‌سنجند با پرچمِ همان قرنطینه روشن اجرا می‌شوند (q31_legacy.json: نامِ آزمون ⇒ پرچم‌ها، با دلیل).
+   سوی دیگر (پرچم خاموش ⇒ همان بررسی‌های نام‌برده قرمز) در همان پرونده ثبت است و آزمونِ تازهٔ همان خانواده (مثلاً test_tour1_r33_fcast.js) آن را می‌سنجد. LLA_Q31_LEGACY=0 ⇒ بی پیش‌تنظیم. */
+let Q31L = null; try { if (process.env.LLA_Q31_LEGACY !== '0') { const R = JSON.parse(fs.readFileSync(path.join(__dirname, 'q31_legacy.json'), 'utf8')); const e = R.tests && R.tests[TEST]; if (e && e.flags && e.flags.length) Q31L = e.flags; } } catch (e) { Q31L = null; }
+const Q31INIT = Q31L ? '(function(){try{var o=window.__llaQ31||{};' + JSON.stringify(Q31L) + '.forEach(function(k){if(!(k in o))o[k]=true});window.__llaQ31=o}catch(e){}})();' : null;
 async function guardContext(c) {
-  if (!c || c.__llaGuard) return c; c.__llaGuard = true; await c.addInitScript(INIT);
+  if (!c || c.__llaGuard) return c; c.__llaGuard = true; await c.addInitScript(INIT); if (Q31INIT) await c.addInitScript(Q31INIT);
   const np = c.newPage.bind(c); c.newPage = async (...a) => guardPage(await np(...a));
   c.pages().forEach(guardPage); c.on('page', guardPage);
   return c;
@@ -113,7 +117,7 @@ function guardBrowser(b) {
   if (!b || b.__llaGuard) return b; b.__llaGuard = true;
   const nc = b.newContext.bind(b), np = b.newPage.bind(b);
   b.newContext = async (...a) => guardContext(await nc(...a));
-  b.newPage = async (...a) => { const p = await np(...a); await p.addInitScript(INIT); return guardPage(p); };
+  b.newPage = async (...a) => { const p = await np(...a); await p.addInitScript(INIT); if (Q31INIT) await p.addInitScript(Q31INIT); return guardPage(p); };
   return b;
 }
 const chromium = Object.create(PW.chromium);

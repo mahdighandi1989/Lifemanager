@@ -15,7 +15,7 @@ const ACT = /__fx\.set|__fx\.btn|\.click\(|dispatchEvent|__adv|liveCopyAnswer|re
 async function replayOnce(browser, name, opt) {
   opt = opt || {};
   const fx = JSON.parse(fs.readFileSync(path.join(opt.dir || FXDIR, name + '.json'), 'utf8'));   // opt.dir: دورِ ۲۷ (tests/fixtures/r27_correction)
-  const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } }); await ctx.addInitScript(G.INIT); const lost = []; let at = 0, slow = 0;
+  const ctx = await browser.newContext({ viewport: { width: 1360, height: 900 } }); await ctx.addInitScript(G.INIT); if (opt && opt.q31 && opt.q31.length) await ctx.addInitScript('window.__llaQ31=' + JSON.stringify(Object.fromEntries(opt.q31.map(f => [f, true]))) + ';');   /* دورِ ۳۳: پرچم‌های قرنطینه برای آزمونِ دوسویه */ const lost = []; let at = 0, slow = 0;
   const p = await ctx.newPage(); const errors = [], calls = [], extra = []; let ri = 0;
   p.on('pageerror', e => errors.push('pageerror: ' + e.message)); const warns = [];
   p.on('console', m => { if ((m.type() === 'warning' || m.type() === 'error') && !/fonts|ERR_|net::/.test(m.text())) warns.push(m.type() + ': ' + m.text().slice(0, 300)); });

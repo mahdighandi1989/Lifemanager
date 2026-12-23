@@ -22,9 +22,15 @@ const FILE = require('./lla_boot.js').FILE;
   const page = async () => { const p = await b.newPage(); await p.goto(FILE); await p.waitForSelector('.nav'); return p; };
 
   /* ---- B32·D11 (B s19 p16): «عوض کن، ولی بنویس «۱۹ هفته تا عروسی»» ⇒ خواستهٔ سنجاق‌شده با ۱۹ (نه پیشنهادِ کهنهٔ ۱۸)، با سطرِ خودش؛ نوبتِ بعد برنمی‌گردد */
-  K.B32_D11_B_s19 = async () => { const R = await run('B_s19', 89, () => { const s = APP.ASSIST.cur(); return { pinned: s.pinned, ca: (s.copyAsk || []).map(q => [q.state, q.new]), echo: s.msgs.filter(m => m.k32 === 'copy').map(m => m.text) }; });
-    const ok = R.x && /۱۹ هفته/.test(R.x.pinned) && !/۱۸ هفته/.test(R.x.pinned) && R.x.echo.length === 1 && /به گفتهٔ خودت/.test(R.x.echo[0]);
-    return [ok, J(R.x)]; };
+  /* دورِ ۳۳ (take33، B32·D18 — §10.2): سنجاق دیگر از راهِ پرسشِ «این‌جا هم عوض شود؟» ِ صفحه عوض نمی‌شود — فقط با coach_state.goal_update (یا pinned ِ بازگفته) ِ وارسی‌شده.
+     پاسخِ ضبط‌شدهٔ مدل در این fixture ِ دورِ ۳۲ پیش از آن فیلد است و سنجاق را بازنگفت ⇒ دوسویه: با Q31.TK33_PIN (راهِ پیشین) همان انتظارِ ask32 می‌گذرد؛ بی آن، صفحه دربارهٔ سنجاق
+     نمی‌پرسد و سنجاق را خودش «۱۸» نمی‌کند (حکمِ «۱۹» با گزارشِ مدل در تورِ زنده). */
+  K.B32_D11_B_s19 = async () => { const fin = () => { const s = APP.ASSIST.cur(); return { pinned: s.pinned, ca: (s.copyAsk || []).map(q => [q.state, q.new, q.label || '']), echo: s.msgs.filter(m => m.k32 === 'copy').map(m => m.text) }; };
+    const R0 = await run('B_s19', 89, fin, ['TK33_PIN']);
+    const okOld = R0.x && /۱۹ هفته/.test(R0.x.pinned) && !/۱۸ هفته/.test(R0.x.pinned) && R0.x.echo.length === 1 && /به گفتهٔ خودت/.test(R0.x.echo[0]);
+    const R = await run('B_s19', 89, fin);
+    const okNew = R.x && !R.x.ca.some(q => /سنجاق/.test(q[2])) && !/۱۸ هفته/.test(R.x.pinned) && !(R.x && /۱۹ هفته/.test(R.x.pinned) && R.x.echo.length === 1 && /به گفتهٔ خودت/.test(R.x.echo[0]));
+    return [okOld && okNew, J({ old: R0.x, new: R.x })]; };
   /* هم‌ریخت: «بله، دادهٔ ۲ رو هم عوض کن» (شمارهٔ ردیف، نه مقدار) و «عوض کن» ِ تنها پیشنهادِ صفحه را می‌پذیرند؛ «عوض کن، ولی ۱۹ هفته» نگه داشته می‌شود */
   K.B32_D11_lookalike = async () => { const p = await page();
     const x = await p.evaluate(() => { const S = APP.S, out = {};
@@ -73,7 +79,9 @@ const FILE = require('./lla_boot.js').FILE;
     return [R.msgs.some(m => /✓ به گفتهٔ خودت ثبت شد/.test(m) && /۱۲ آبان/.test(m)), J(R.msgs.filter(m => /آبان/.test(m)).slice(-4))]; };
 
   /* ---- R32-D-13 (D tD2 p39/p40): «… قبول ندارم؛ نشد.» ⇒ پرسشِ بسته با واژهٔ خودش («… به «نشد» عوض کنم؟»)، نه «پس شد یا نشد؟»؛ «نه … همون درسته، شد.» ⇒ همان «شد» */
-  K.R32_D_13_D_tD2 = async () => { const R = await run('D_tD2', 50, () => APP.S.all('fcast', f => f && /باربری/.test(f.q || '')).map(f => f.outcome));
+  /* دورِ ۳۳ (fcast33): جواب‌های یخ‌زدهٔ دورِ ۳۲ هنوز coach_state.fcast نداشتند — آن 🎯 را خوانندهٔ خودِ صفحه ساخته و داوریِ خودکارش بسته بود (اکنون پشتِ APP.Q31.FC33_READ و FC33_VERDICT)؛ پرسشِ «عوض کنم؟» (rjAsk32) می‌ماند،
+     پس این بازپخش با همان دو پرچم روشن اجرا می‌شود (سوی خاموش: هیچ 🎯 ِ باربری ساخته نمی‌شود — test_tour1_r33_fcast.js) */
+  K.R32_D_13_D_tD2 = async () => { const R = await run('D_tD2', 50, () => APP.S.all('fcast', f => f && /باربری/.test(f.q || '')).map(f => f.outcome), ['FC33_READ', 'FC33_VERDICT']);
     const old = R.msgs.some(m => /پس «شد» یا «نشد»؟/.test(m)), ask = R.msgs.some(m => /به «نشد» عوض کنم؟/.test(m)), kept = R.msgs.some(m => /همان «شد» ماند/.test(m));
     return [!old && ask && kept && J(R.x) === J(['شد']), J({ old, ask, kept, x: R.x })]; };
 
