@@ -16,9 +16,16 @@ design §3.3, §4.1, §6.1, §7. No shadow / diff-log code (ml2-s3). a46 `arithC
    `test_ml2_store.js` section `stprep` (red-first on the base code: 137 failed of 814; green 6,037 NO ERRORS). Runner reachability adds
    this message's results with calc_id (local id `r<k>`). **Relabels: none** — the store's stale set is unchanged in all 986 eval cases
    (old vs new a49 compared case by case, `S/stprep/cmp_stale.js`): no eval case has a result with calc_id together with a correction.
-2. IN PROGRESS — (b) code written (not committed); red run of `test_ml2_coachctx.js` on the build without (b) running
-   (`S/stprep/coachctx_red.log`; base page for A2 = `S/stprep/base/apps/learning-architecture/dist/learning-architecture.html`, built
-   from 0a8d828e with `build.build_dist()`).
+2. DONE 0753f977 — (b) a46 block «# حساب‌های ثبت‌شده» (`STORY.ml2Store`, `ml2CalcLines`, `ml2CoachBlock`, `ML2_CTX_MAX` 12) behind
+   `Q31.ML2`; `tests/test_ml2_coachctx.js`. Red-first on the build without (b): 22 failed (`S/stprep/coachctx_red_keep.log`). Green run:
+   flag-on 21/21 (`S/stprep/coachctx_green.log`); A2 first compared raw bytes and failed ONLY inside record ids (`achat_<ms36><rand>`):
+   ⇒ Math.random seeded in both builds, and the replay's own normaliser masks the id/clock tokens (raw-identical count reported).
+   Base page for A2 built from the WHOLE tree at 0a8d828e (`S/stprep/base/…/dist/learning-architecture.html`; an app-only archive lacked
+   docs/supervisor/ownership.json and differed for that reason).
+3. DONE f6abe429 — docs WL206 / PR203 / §12 141, design §3.3 + §7.4 + §9 «ST prep», AUDIT_LOG, experiences update; --check in sync; docs 14.
+4. Gates: ml2 verify 586, store 6,037, ask 125, eval 986, extract 41, score 108, real_arm 40 — NO ERRORS; bind_oracle 373/373 NO ERRORS
+   (`S/stprep/bind.log`); bundle diff = 54 added a46 lines + EV49 (`S/stprep/bundle_diff.txt`). RUNNING: coachctx A2 (`S/stprep/coachctx_A2.log`),
+   r33 fcast (`S/stprep/fcast.log`), r33 take (`S/stprep/take.log`).
 
 ## Next step
-Wait for the red log ⇒ restore `S/stprep/a46_new.js` into src ⇒ build ⇒ green run ⇒ commit ⇒ gates ⇒ docs.
+Read the three logs; if all green ⇒ final card + hand-back. If A2 shows a difference outside id/clock tokens ⇒ find it before anything else.
