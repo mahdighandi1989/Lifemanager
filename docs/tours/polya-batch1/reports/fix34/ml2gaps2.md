@@ -15,6 +15,11 @@ Branch `ml2-gaps2` (from `ml2-int` cae6c27c), worktree `S/wt_ml2gaps2`. Local co
 - DONE fa51dfaa — code + red-first tests (red logs `S/ml2gaps2/red_*.log`); fa30850f — recorded set refreshed (198 records, `evv` a49 stamp).
 - Measured (S/ml2gaps2/v_base.json ⇒ v_new.json): exactly two lines change — A_s04 «۱۱ / ۵ = ۲٫۲ میلیارد» ✗ ⇒ ✓ + stale (t16–t27),
   A_s06 «نصفش هم میشه ۱ میلیون و ۳۰۰» ✗ ⇒ ≈ (t2–t7); no drop / ask change; eval set: no change.
-- Running: replays `S/ml2gaps2/rp0` (base build) and `rp1` (this build).
+- DONE — replays: base `S/ml2gaps2/rp0` (= the ml2-gaps table exactly: 467 entries, harmful 3) ⇒ `rp1` reclassified `rp1/ml2diff_c`
+  (465 entries; intended 249, side-effect 214, environment 2, unexplained 0; harmful 2). ST only_ml2 30 ⇒ 28, paired 16 ⇒ 14; others unchanged.
+- DONE — every take-back probed (`S/ml2gaps2/tb.js`: each applied correction of each eval case / recorded session taken back, old vs new):
+  12 of 104 change, all ✗ ⇒ ✓+stale or +stale (`tb_changes.txt`); eval set: 0.
+- DONE d42d6485 — docs (WL210 / PR207 / §12 145, design §3.2 / §3.3 / §4.1, AUDIT_LOG, experiences); docs gate 14; build --check in sync;
+  bind_oracle 373/373; ml2 node tests NO ERRORS. Running: `S/ml2gaps2/gates.sh` (replay, shadow, coachctx with LLA_BASE_FILE, fcast, take).
 
-## State: IN PROGRESS
+## State: IN PROGRESS — gates running
