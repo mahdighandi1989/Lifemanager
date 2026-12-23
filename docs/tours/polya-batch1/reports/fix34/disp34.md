@@ -1,11 +1,9 @@
 # Round 34 fixer «disp34» — the DISPLAY family (review 2026-12-23 §4.A.2–3)
 
 ## ▶ RESUME
-- Worktree `scratchpad/wt_disp34`, branch `fix34-disp34`, base merge33 f4318b29. Not pushed; main untouched.
-- DONE: fixtures (c12357f1), s21 kit (42ef6301), src (be331658 + f22d2a31 + 717d309f), test, docs (938e0c92; reserved numbers 201/198/136 ⇒ gate green once stale33's 200/197 land — scratch proof 14 passed).
-- Final build = scratch `disp34/new6.html` (src of 717d309f). Base = `disp34/base.html`, base dump `disp34/BASE` (24 runs).
-- RUNNING (detached): NEW dump `disp34/NEW` (`dump1.sh`), regressions `disp34/reg6/SUMMARY` (`leg.sh`, one job). If stopped: re-launch the same commands; then `tour1_r31_fullreplay.js diff BASE NEW --only $(cat disp34/runs.txt)` and classify.
-- Earlier evidence: test PASS on new4 (20 blocks), 19 named failures on base; on new4: bind_oracle 373/373, r33_fcast, r33_take, r33_bigint green.
+- **STATE: DONE.** Branch `fix34-disp34` (worktree `scratchpad/wt_disp34`), base merge33 f4318b29; not pushed; main untouched.
+- Final build = scratch `disp34/new7.html` (src of b0cab4c9). Evidence in scratch `disp34/` (BASE/NEW dumps, diff7.md, reg7/, leg8/, legb/); everything needed is in this file and in git.
+- Next = coordinator: merge after stale33 (WORKLOG 200 / PROGRESS 197 / HANDBOOK row 135 are stale33's — until they land the docs gate reports the number gap; proved green with placeholders in a scratch copy: 14 passed). Watch a27 `regIn`/`regOf`/`replyCheck`/`regStore25`/`chLine20` and `tests/q31_legacy.json` at merge.
 
 ## Ids taken (fam.py DISP tags ⇒ rows of `T/round33{A,B,C,D}/defects.md`, by order within each scenario) + C33-1 kit
 Proof = `apps/learning-architecture/tests/test_tour1_r34_disp.js` (block names in brackets); red on f4318b29 build, green on be331658.
@@ -66,3 +64,22 @@ Most changed turns are carry-over: once a stored line changes, every later turn'
 | C_pwC2 | 1 | intended | `reg` key in coach state |
 Unchanged: B_nB1, B_tB1z, C_s21, C_oC1, D_s35, D_arD2, D_dp3 (📜 fixes are not in the dump unless the dossier was open — the test reads them).
 **Unexplained: 0.** Closed questions to her (distinct page question lines in these 24 replays, `scratch disp34/qcount.js`): **110 ⇒ 110**, no run changed.
+
+## Regressions (final build new7 unless noted; `LLA_BROWSER_TIMEOUT=3600`, from `apps/learning-architecture/tests/`)
+| Test | Result |
+|---|---|
+| test_tour1_r34_disp.js | PASS (20 blocks); base f4318b29: 19 named failures + kit 4 |
+| test_tour1_r31_bind_oracle.js | 373/373 (NO ERRORS) |
+| test_tour1_r33_fcast.js, test_tour1_r33_take.js, test_tour1_r33_bigint.js, test_tour1_r32_corr.js | green |
+| test_tour1_r17_coach.js, test_tour1_r19_coach.js (rn6), test_tour1_r23_ageclass.js, test_tour1_r28_surface.js | red flags-off by design (they assert the quarantined word-based register: sign-check veto of the model's register, her-word count, reply pronoun guard); green with `DS34_REG` on via `tests/q31_legacy.json` (r19 except rn2 #14, below) |
+| test_tour1_r19_coach.js rn2 bank #14 «plan pl1 already done», test_tour1_r27b_history.js #200 (page asks her forecast number) | red — **pre-existing**: identical failure on the base build f4318b29 (not this fixer; areas TK33_DONE / FC33_READ) |
+| test_tour1_r24_age.js, test_tour1_r20_coach.js, test_tour1_r31_f8_pilot.js, test_tour1_r28_correction.js | green |
+Not run here (left to the merged-tree gate): the other correction/story/today/prior page tests that assert «اصلاح شد ⇐» text (r19b_coach, r19b_live, r21_coach, r22_prereq, r23_correction, r23_today, r24_correction, r24_story, r25_correction, r25_prior, r25_today, r26_prior, r28_story*, r29_correction, r31_stage), the classify/live/loop/answer tests, `python -m pytest tests/ -q`, `cd frontend && npm run build`. Interim on new4 (before the last three ds34 refinements): bind_oracle, r33_fcast, r33_take, r33_bigint green.
+
+## Closed questions to her
+110 ⇒ 110 in the 24 replays (no run changed). No new ask was added; the register path removed a model-facing rewrite request (to the coach, not to her).
+
+## Open ruling requests
+1. **Reply pronoun guard.** Following the review (§4.A.2 «reads only the model's register and is off at its default»), the word-pattern reply guard is off except the elder age rule. True mixed-pronoun replies of a non-elder coach are no longer bounced by the page; they become model-quality defects for the round-34 judges. Confirm, or name a non-pattern check.
+2. **Empty-side rows.** By the brief, a row with an empty side is never shown; one real case is hidden by it (A_s01 📜: a plan's day cleared, «—» ⇐ «۱۳ آذر»). Confirm, or allow «(روز برداشته شد)» as a labelled row.
+3. **s21 kit.** «Key = 1.Qd7» could not be kept in the old position (Kf6 gave mate in one by Ra8#/Qd8#, and seven keys). I moved the white king to f5, which makes 1.Qd7 the unique key; her story lines were rewritten to match. Confirm the new position.
