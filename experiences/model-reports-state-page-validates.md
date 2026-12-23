@@ -677,3 +677,31 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Let a second change follow the first change's journal, not only the records built from the original message.
 4. Attribute shared-context events to an entity only by an explicit record link (id, stored solution, source message), never by "same conversation".
 5. When moving a decision from the page to a model field, keep the old path behind a flag and test both sides.
+
+## Update 2026-12-23 — when per-family moves stop converging, rebuild once: a separate strict-schema extractor, a verifier with no lexicon, an event log (Pólya pre-R34 «ml2» design)
+- **Problem.** By round 33, moving each family's decision into `coach_state` had stopped converging:
+  - no scenario with ≥ 15 coach turns passed (0/46), and the data fit a ~15 % per-turn defect rate;
+  - the page's Persian regex deciders grew from 1,158 to 2,845 literals;
+  - the coach contract became 4,000 characters of nested prose inside a 78k-character prompt;
+  - the new "verifiers" judged meaning themselves (`sameW`, nearest-percent).
+
+  An AST inventory showed 1,280 functions deciding the meaning of her words, 185 of them writing records, and only 25 behind a flag.
+- **Solution (design).** Take state out of the coach reply entirely:
+  - one small extraction call per turn with a strict JSON schema (37 fields, all required, explicit empties);
+  - spans that must be exact substrings after a char-level `norm()`;
+  - every reference by id (problem, plan, 🎯, datum, correction, question);
+  - every computed value with `calc {expr, inputs, result}`.
+
+  The page verifies containment, closed-class numeral/unit/calendar readings, ids, arithmetic and rounding at her own last digit, and asks one id-bound closed question only for an irreversible effect. Staleness becomes reachability and a take-back becomes a replay of the log without the event. The old engine stays behind flags, runs in shadow mode first, and switches family by family behind a gate.
+- **What bit us.**
+  - Several old variant-bank expectations encode page-era conventions that contradict the model-states rule (a Gregorian «ماه آینده», a share read as a confidence, a 🎯 without a number). An eval set built from them must flag those cases, not copy them.
+  - The banks hold too few of her own sentences for 17 of the 35 fields (tool fit, rhythm, goal changes, step reports…). Those fields cannot be gated until an independent bank exists.
+  - A "tolerance" for her rounding is a convention. Use one step of her last written digit instead.
+
+### How to Apply Elsewhere
+1. Count the deciders mechanically (AST, attribute each pattern to its function, mark which ones write and which are flagged) before arguing about convergence.
+2. Separate "talk" from "state": the conversational call talks; a second, schema-bound call states meaning; the second one is cheap, measurable per field, and routable to another tier.
+3. Make every field required with an explicit empty, and keep a list of look-alikes the model saw and deliberately did not book, so that empty means "looked".
+4. Verify only what needs no word lexicon: exact containment after character normalization, closed-class number/date grammars that return every reading, id existence, arithmetic.
+5. Store provenance and derivation on every record; then staleness, undo and "which entity" are graph operations, not text matching.
+6. Build the eval set from existing independent banks, expand every case to a complete output, validate it in the merge gate, and report per-field coverage honestly, including where it is short.
