@@ -1,6 +1,6 @@
 {
- "round": 63,
- "at": "2026-12-20",
+ "round": 64,
+ "at": "2026-12-23",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 480,
+    "ok": 488,
     "health_alarm": 0,
     "missed": 62,
-    "mislocated": 15
+    "mislocated": 17
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 427,
+    "ok": 433,
     "health_alarm": 0,
-    "missed": 94,
-    "mislocated": 36
+    "missed": 95,
+    "mislocated": 39
    },
    "changed": [
     {
@@ -1472,6 +1472,18 @@
     {
      "id": "r63_abs_xphi_unblinded_coding",
      "t": "فلسفهٔ تجربی و کدگذاریِ بی‌کورِ پاسخ‌ها",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r64_leibniz_eleven_twelve_dice_1768",
+     "t": "لایب‌نیتس و دو تاس: «دوازده آوردن همان‌قدر شدنی است که یازده آوردن» (چاپِ ۱۷۶۸)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r64_johnson_jcpenney_no_test_2012",
+     "t": "ران جانسون و جی‌سی‌پنی: «در اپل هم آزمایش نمی‌کردیم» (۲۰۱۲)",
      "from": "ok",
      "to": "mislocated"
     }
@@ -1479,19 +1491,19 @@
   },
   "derived": {
    "kinds": {
-    "ok": 480,
+    "ok": 488,
     "health_alarm": 0,
     "missed": 62,
-    "mislocated": 15
+    "mislocated": 17
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 427,
+    "ok": 433,
     "health_alarm": 0,
-    "missed": 94,
-    "mislocated": 36
+    "missed": 95,
+    "mislocated": 39
    },
    "changed": [
     {
@@ -1815,6 +1827,18 @@
     {
      "id": "r63_abs_xphi_unblinded_coding",
      "t": "فلسفهٔ تجربی و کدگذاریِ بی‌کورِ پاسخ‌ها",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r64_leibniz_eleven_twelve_dice_1768",
+     "t": "لایب‌نیتس و دو تاس: «دوازده آوردن همان‌قدر شدنی است که یازده آوردن» (چاپِ ۱۷۶۸)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r64_johnson_jcpenney_no_test_2012",
+     "t": "ران جانسون و جی‌سی‌پنی: «در اپل هم آزمایش نمی‌کردیم» (۲۰۱۲)",
      "from": "ok",
      "to": "mislocated"
     }
@@ -1979,8 +2003,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 267,
-   "fullAfter": 267
+   "fullBefore": 273,
+   "fullAfter": 273
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -1989,8 +2013,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 267,
-   "fullAfter": 267
+   "fullBefore": 273,
+   "fullAfter": 273
   },
   "p_found_scope": null
  },

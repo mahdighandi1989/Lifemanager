@@ -441,6 +441,9 @@ function fieldAudit() {
 }
 
 /* ---------- اعتبارسنجیِ واقعهٔ تازه ---------- */
+/* کلیدهایی که در پیکره فقط از بازرمزگذاریِ ثبت‌شده (`recode`، دو رمزگذار + بازبین) می‌آیند، نه از رمزگذارِ تک‌نفرهٔ `add`. گیت همین را می‌سنجد
+   (test_expert_field، test_measured_precedence، test_plausible، test_found_mixture)؛ `add` این‌جا زودتر هشدار می‌دهد (`warnings`؛ رد نمی‌کند) تا گیتِ کامل هدر نرود (دورِ ۶۴). */
+const RECODE_ONLY = ["x_field", "x_relay", "x_about_route", "x_conseq_n", "x_conseq_new", "x_analog_n", "x_analog_k", "x_analog_rel"];
 function validate(c, seen) {
   const e = [];
   if (!c || typeof c !== "object") return ["ساختار نادرست"];
@@ -774,16 +777,17 @@ function add(file) {
   const all = loadCorpus(), seen = seenSets(all);
   const ledger = rd(P.ledger, { rounds: [] });
   const round = (ledger.rounds.length ? ledger.rounds[ledger.rounds.length - 1].round : 0) + 1;
-  const ok = [], bad = [];
+  const ok = [], bad = [], warnings = [];
   items.forEach((c) => {
     c.round = round; c.books = c.books || ["mesbah"]; c.added = new Date().toISOString().slice(0, 10); c.status = "approved"; c.by = c.by || "routine";
     c.grp = c.grp || c.id;
     const e = validate(c, seen);
     if (e.length) bad.push({ id: c.id, title: c.title, errors: e });
-    else { ok.push(c); seen.sig.add(sigOf(c)); seen.id.add(c.id); seen.title.add(norm(c.title) + "|" + (c.year || "")); }
+    else { (c.claims || []).forEach((k) => { const ks = RECODE_ONLY.filter((key) => k.f && k.f[key] != null); if (ks.length) warnings.push(c.id + "/" + k.id + ": " + ks.join("، ") + " فقط از بازرمزگذاریِ ثبت‌شده (recode) پذیرفته می‌شود؛ پیش از گیت از f بردار"); });
+      ok.push(c); seen.sig.add(sigOf(c)); seen.id.add(c.id); seen.title.add(norm(c.title) + "|" + (c.year || "")); }
   });
   if (ok.length) { const out = path.join(CORPUS, "round-" + String(round).padStart(4, "0") + ".json"); const prev = rd(out, []); wr(out, prev.concat(ok)); }
-  return { round, added: ok.length, rejected: bad };
+  return Object.assign({ round, added: ok.length, rejected: bad }, warnings.length ? { warnings } : {});
 }
 
 if (require.main === module) {

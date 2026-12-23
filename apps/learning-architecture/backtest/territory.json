@@ -1953,8 +1953,8 @@
    ],
    "verify": {
     "since": 13,
-    "fresh": 30,
-    "ok": 24,
+    "fresh": 32,
+    "ok": 26,
     "ids": [
      "r14_kahneman_flight_instructors",
      "r17_dewey_1948",
@@ -2603,8 +2603,26 @@
    "history": []
   },
   "a_accuracy_dutch_book": {
-   "stage": 0,
-   "history": []
+   "stage": 1,
+   "history": [
+    {
+     "round": 64,
+     "at": "2026-12-22",
+     "stage": 1,
+     "what": "منابعِ خوانده‌شده برای «استدلال‌های دقت و شرط‌بندی هلندی»: (۱) مدخلِ «Dutch Book Arguments» ِ SEP، نوشتهٔ Susan Vineberg (نخست ۱۵ ژوئنِ ۲۰۱۱، بازنگریِ اساسی ۱۴ مهٔ ۲۰۲۲) — قضیه: اگر ضریب‌های شرط‌بندی از اصولِ احتمال تخطی کنند، مجموعه‌ای از شرط‌ها هست که زیانِ خالصِ یک طرف را تضمین می‌کند؛ عکسِ قضیه (Lehman و Kemeny): با ضریب‌های سازگار چنین مجموعه‌ای نیست؛ ایرادها: درجهٔ باور با ضریبِ شرط یکی نیست؛ پذیرفتنی‌بودنِ تک‌تکِ شرط‌ها پذیرفتنی‌بودنِ مجموع را نمی‌رساند (اصلِ بسته)؛ خوانشِ رمزی که ناسازگاری را نقصِ درونی می‌بیند نه زیانِ مالی، و کوششِ Howson/Urbach و Christensen برای زدودنِ جنبهٔ عملی؛ راهبردِ هلندی برای شرطی‌سازی (Lewis/Teller) و اصلِ بازتاب (van Fraassen) که محلِ نزاع است. (۲) مدخلِ «Epistemic Utility Arguments for Epistemic Norms» ِ SEP، نوشتهٔ Richard Pettigrew (نخست ۲۳ سپتامبرِ ۲۰۱۱، بازنگریِ اساسی ۱۱ اکتبرِ ۲۰۲۳) — سنجه‌های پیوسته و اکیداً سره (مانندِ برایر)؛ قضیهٔ چیرگی: هر درجهٔ باورِ نااحتمالاتی زیرِ چیرگیِ اکیدِ یک درجهٔ باورِ احتمالاتی است و هیچ درجهٔ باورِ احتمالاتی چنین نیست؛ استدلالِ Greaves/Wallace و Briggs/Pettigrew برای شرطی‌سازی؛ ایرادها: Bronfman (سنجه‌های گوناگون چیره‌های گوناگون می‌دهند)، Easwaran و Fitelson (چیره‌ها شاید با شاهد نخوانند)، وابستگیِ کنش و حالت. پیوند با سامانه: اصلِ A3 (حسابِ احتمالات) که سقف‌های کارخانه بر آن سوار است؛ این حوزه می‌پرسد چرا درجهٔ باور باید از A3 پیروی کند.",
+     "by": "ناظرِ بک‌تست"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Vineberg S., «Dutch Book Arguments», Stanford Encyclopedia of Philosophy (2011; rev. 2022)",
+     "url": "https://plato.stanford.edu/entries/dutch-book/"
+    },
+    {
+     "title": "Pettigrew R., «Epistemic Utility Arguments for Epistemic Norms», Stanford Encyclopedia of Philosophy (2011; rev. 2023)",
+     "url": "https://plato.stanford.edu/entries/epistemic-utility/"
+    }
+   ]
   },
   "a_belief_revision": {
    "stage": 0,
@@ -3583,6 +3601,6 @@
    "bookOnly": true
   }
  },
- "round": 63,
- "updated": "2026-12-20"
+ "round": 64,
+ "updated": "2026-12-23"
 }

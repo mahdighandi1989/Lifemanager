@@ -750,6 +750,133 @@
    "by": "روتینِ بک‌تست، دورِ ۴۷",
    "at": "2026-11-25",
    "source": "s43"
+  },
+  {
+   "id": "p_shohud_core_interp",
+   "title": "«شهود» نامیدنِ حدس دربارهٔ دیگری، حتی وقتی کنشگر احساسی درونی هم داشته: گسترشِ شرطِ r_shohud_misrouted",
+   "why": "قاعدهٔ امروز فقط با core=«بی‌ربط به یافت درونی» زده می‌شود. ولی کسی که می‌گوید «در چشمش نگاه کردم و درونش را حس کردم» احساسی درونی هم دارد؛ رمزگذارِ کور در هر دو پروندهٔ دورِ ۶۴ «هسته + تفسیر حصولی» نوشت و خطا فقط در ایستگاهِ هسته دیده شد، نه در شهود. ملاک در جزوه هست: پی‌بردن به حالِ دیگری از چهره حصولی است (s11) و اعتبارِ شهود تفسیر را در بر نمی‌گیرد (s42). پیشنهاد: قاعده با way=شهود و core=«هسته + تفسیر حصولی» و interp_unchecked=true هم پرچم بزند.",
+   "evidence": "اجرا در حافظه روی ۵۶۷ پرونده، پیش/پس: درست ۴۸۸ ⇒ ۴۹۰، بدجا ۱۷ ⇒ ۱۵، ندیده ۶۲ ⇒ ۶۲؛ هیچ حکمِ درستی خراب نشد و هیچ هشدارِ سلامتی پدید نیامد. دو پروندهٔ دورِ ۶۴ درست شد و r2_chamberlain_hitler_face (پروندهٔ قدیمیِ مستقل) مکان‌یابیِ کامل گرفت. هزینه: سه پروندهٔ بذر (bk_itch_pain، bk_fear_label، bk_faqr_misapplied) در st_shohud پرچمِ اضافه می‌گیرند. در دوتای نخست حکم دربارهٔ خودِ یابنده است؛ ولی bk_faqr_misapplied (تصدیقِ دوم) دربارهٔ چیزی بیرون از اوست و همین رمز را دارد، و با این حال برچسبِ برآمده از جزوه‌اش st_core است نه st_shohud. این نمونه برخلافِ برچسبِ دو پروندهٔ دورِ ۶۴ است. پس راهِ دوم هم هست: قاعده دست نخورد و st_core جای درستِ چنین خطاهایی شمرده شود (آن‌گاه برچسبِ دو پروندهٔ دورِ ۶۴ عوض می‌شود). انتخاب با مالک است.",
+   "finding": "f_r64_bush_putin_sense_of_soul_2001",
+   "by": "روتینِ بک‌تست، دورِ ۶۴",
+   "at": "2026-12-22",
+   "source": "routine"
+  },
+  {
+   "id": "p_base_expert_bias_scope",
+   "title": "پایهٔ «کارشناسِ ذی‌نفع» جمعیت‌دار شود (مثلِ x_field) تا قابِ کارآزمایی‌های شرکت‌های دارویی فقط بر همان جمعیت اثر کند",
+   "why": "p_expert_bias (s49: «پایبندی کارشناس در کاربست آن روش») هنوز هیچ موردِ سنجیده‌ای ندارد. دورِ ۶۴ قابی کامل و از پیش معین یافت: همهٔ ۳۰ کارآزماییِ ثبت‌شده نزدِ FDA برای چهار ضدِافسردگیِ تازه، هر کدام با حکمِ FDA و مقالهٔ منتشرشده‌اش. ولی افزودنش امروز سقفِ r_expert_bias را برای هر گویندهٔ ذی‌نفع در هر حوزه (مدیرِ بانک، فروشنده، سیاست‌مدار) از ۵۰ به ۸۸٫۹ می‌برد؛ در حالی که T_next/T_pop فقط برای موردِ هم‌سان با قاب برقرار است و این کارآزمایی‌ها زیرِ نظارتِ نهادی بیرونی بودند. همان گره‌ای است که p_base_hidden_factor_scope برای «عاملِ پنهان» گزارش کرد. پیشنهاد: پایهٔ جدا برای جمعیتِ «ادعای کاراییِ منتشرشدهٔ شرکتِ سازنده از کارآزماییِ ثبت‌شده نزدِ FDA»؛ بیرون از جمعیت‌های سنجیده همان ½ بماند. تا تصمیم، قاب فقط همین‌جاست و هیچ عددی جابه‌جا نشده.",
+   "evidence": "Turner EH et al., PLOS Medicine 2022;19(1):e1003886, Table 2 (https://pmc.ncbi.nlm.nih.gov/articles/PMC8769343). از ۳۰ کارآزمایی: ۱۵ مثبت نزدِ FDA (همه منتشر، مثبت)؛ ۱۵ نامثبت: ۷ شفاف منتشر، ۶ منتشرنشده، ۲ در یک مقالهٔ تجمیعیِ مثبت. پس ۱۶ ادعای منتشرشدهٔ مثبت داریم و ۱۵ تا با حکمِ FDA می‌خواند ⇒ (۱۵+۱)/(۱۶+۲) = ۸۸٫۹ اگر هر مقاله جدا شمرده شود. این ۱۶ ادعا فقط از ۴ داروست و مستقل نیستند؛ پیش از هر کاربست باید بر حسبِ دارو یا شرکت گروه‌بندی و عدد از نو حساب شود. این عدد هم‌خوانیِ مقاله با حکمِ FDA دربارهٔ پیامدِ اصلی (معناداریِ آماری) را می‌سنجد، نه اینکه دارو واقعاً کار می‌کند. هشدار: این عدد فقط ادعاهای منتشرشده را می‌سنجد و شش کارآزماییِ منتشرنشده را نشان نمی‌دهد؛ برای داروهای کهنه‌تر همان گروه نرخِ شفافیتِ بسیار پایین‌تری گزارش کرده است (۱۱٪ در کارآزمایی‌های نامثبت).",
+   "frame": {
+    "id": "turner2022_newer_antidepressants",
+    "selected_by_outcome": false,
+    "criterion": "حکمِ FDA دربارهٔ پیامدِ اصلیِ کارآزمایی (مثبت/نامثبت)؛ یعنی معناداریِ آماری در پیامدِ ازپیش‌معین، نه خودِ کاراییِ دارو",
+    "items": [
+     {
+      "trial": "desvenlafaxine 306",
+      "published": "DeMartinis 2007",
+      "fda_positive": true
+     },
+     {
+      "trial": "desvenlafaxine 308",
+      "published": "Septien-Velez 2007",
+      "fda_positive": true
+     },
+     {
+      "trial": "desvenlafaxine 332",
+      "published": "Liebowitz 2008",
+      "fda_positive": true
+     },
+     {
+      "trial": "desvenlafaxine 333",
+      "published": "Boyer 2008",
+      "fda_positive": true
+     },
+     {
+      "trial": "levomilnacipran F02695 LP 202",
+      "published": "Montgomery 2013",
+      "fda_positive": true
+     },
+     {
+      "trial": "levomilnacipran LVM-MD-01",
+      "published": "Asnis 2013",
+      "fda_positive": true
+     },
+     {
+      "trial": "levomilnacipran LVM-MD-03",
+      "published": "Sambunaris 2014",
+      "fda_positive": true
+     },
+     {
+      "trial": "levomilnacipran LVM-MD-10",
+      "published": "Bakish 2014",
+      "fda_positive": true
+     },
+     {
+      "trial": "vilazodone CLDA-07-DP-02",
+      "published": "Khan 2011",
+      "fda_positive": true
+     },
+     {
+      "trial": "vilazodone GNSC-04-DP-02",
+      "published": "Rickels 2009",
+      "fda_positive": true
+     },
+     {
+      "trial": "vortioxetine 305",
+      "published": "Henigsberg 2012",
+      "fda_positive": true
+     },
+     {
+      "trial": "vortioxetine 315",
+      "published": "Mahableshwarkar 2015(a)",
+      "fda_positive": true
+     },
+     {
+      "trial": "vortioxetine 316",
+      "published": "Jacobsen 2015",
+      "fda_positive": true
+     },
+     {
+      "trial": "vortioxetine 11492A",
+      "published": "Alvarez 2012",
+      "fda_positive": true
+     },
+     {
+      "trial": "vortioxetine 13267A",
+      "published": "Boulenger 2014",
+      "fda_positive": true
+     },
+     {
+      "trial": "desvenlafaxine 309 + 317",
+      "published": "Lieberman 2008 (یک مقالهٔ تجمیعیِ مثبت)",
+      "fda_positive": false
+     }
+    ],
+    "note": "گروهِ ۳۰ کارآزمایی پیش از سرانجام معین است؛ ولی items فقط ادعاهای مثبتِ منتشرشده‌اند. بقیهٔ ۱۳ کارآزمایی در not_scored آمده است.",
+    "not_scored": {
+     "published_negative_transparent": [
+      "desvenlafaxine 304 (Liebowitz 2007)",
+      "desvenlafaxine 320 (Feiger 2009)",
+      "levomilnacipran LVM-MD-02 (Gommoll 2014)",
+      "vortioxetine 303 (Jain 2013)",
+      "vortioxetine 304 (Mahableshwarkar 2013)",
+      "vortioxetine 317 (Mahableshwarkar 2015b)",
+      "vortioxetine 11984A (Baldwin 2012)"
+     ],
+     "unpublished": [
+      "desvenlafaxine 223",
+      "vilazodone 244",
+      "vilazodone 245",
+      "vilazodone 246",
+      "vilazodone 247",
+      "vilazodone 248"
+     ]
+    }
+   },
+   "finding": null,
+   "by": "روتینِ بک‌تست، دورِ ۶۴",
+   "at": "2026-12-22",
+   "source": "routine"
   }
  ]
 }
