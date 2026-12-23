@@ -22,7 +22,15 @@ Page behaviour must not change (`APP.Q31.ML2` default off; nothing calls X48 / E
 3. DONE 328b40a0 — `tests/ml2_real_arm.js` + `tests/test_ml2_real_arm.js` (40 checks, injected fetch). Run here once with no key:
    «NO KEY — real-model arm not run (HTTP 400: API key not valid…)», exit 0 — Gemini checks the key before the schema, so schema
    acceptance (STATE Q1) is still unmeasured.
-- [ ] live-arm plan (design §6) · [ ] 4 coach ✗ · [ ] 5 gates + docs
+4. DONE — live-arm plan: design §6.1 (16 round-33 scenarios, 9 deep; per-turn `ml2rec/t<NNN>.json` record contract; code-blind labels ⇒
+   `cases/live_<round>.json`; scored by `ml2_score.js`).
+5. DONE — coach-context ✗ finding (report only): `a46_arith.js:1669–1686` prompt hook re-reads the current raw message with `arithChk`
+   (1671) and prints «# حسابِ صفحه روی همین پیام» via `ST.arithLines` (1682–1683); earlier ✗ only in `s.coach.arithBad` (1674) for
+   `arithContest` (1665). No hook reads the EV49 store (`calcs[].ok:false`, a49:466) ⇒ a stored ✗ does NOT reach the coach.
+6. DONE 65431a69 — docs: WORKLOG (205), PROGRESS 202, HANDBOOK §12 row 140, design §4.1 x4 + §6.1 + S6 row, AUDIT_LOG, experiences
+   update, REMOVAL_CANDIDATES. Docs gate 14 passed; `build.py --check` in sync; bundle js unchanged since x4 (lla.d5c11aae0c.js).
+7. Gates on lla.d5c11aae0c.js: ml2 verify 586, store 5,223, ask 125, eval 986 cases, extract 41, score 108, real_arm 40 — all NO ERRORS;
+   bind_oracle 373/373 NO ERRORS (`S/ml2s6/bind.log`); r33 fcast / take: see below.
 
 ## Next step
-Live-arm plan section in the design, then the coach-context ✗ finding.
+Wait for `S/ml2s6/fcast.log` and `S/ml2s6/take.log` (EXIT= line), record them here, commit, hand back.

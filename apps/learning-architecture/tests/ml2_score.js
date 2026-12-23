@@ -22,6 +22,7 @@
 //   wrong            output items that equal no label item (a spurious item, or a matched one filled wrongly), split by their fate in
 //                    EV49.fromExtract: caught_verifier (dropped), caught_ask (a closed question names the field / item), held (not booked:
 //                    uncertain or waiting for «which problem»), let_through (booked as an event — «verified-and-wrong»)
+//                    (a wrong uncertain[] item always counts as let_through: it takes effect — a hold or a closed question)
 //   missed           label items no output item matches
 // and, for each IRREVERSIBLE field (EV49.IRREVERSIBLE: retract, plan_done, deadline_done, fcast_verdict, goal_update, answers), the share of
 // its wrong items the verifier or the ask queue would catch versus let through (= HARMFUL: an irreversible effect applied wrongly).
