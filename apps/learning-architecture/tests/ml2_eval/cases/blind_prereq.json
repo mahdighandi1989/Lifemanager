@@ -1,0 +1,3111 @@
+{
+ "family": "prereq",
+ "about": "code-blind, ml2bank — prereq, cause and learned (PREREQ family): authored from the schema descriptions and roadmap §15 (missing prerequisite ≠ knot ≠ low ability) only, without reading src/, the bundle or the earlier banks.",
+ "cases": [
+  {
+   "id": "prereq-pq01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌دونم ضربِ داخلی چیه، توی راه‌حل همه‌جا ازش استفاده شده."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36",
+    "prereq": [
+     {
+      "concept": "ضربِ داخلی",
+      "step_id": "v1",
+      "span": "نمی‌دونم ضربِ داخلی چیه",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این همنهشتی، یعنی همون mod، رو اصلاً نخوندم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p32",
+       "title": "دنبالهٔ a(n+1)=a(n)^2 mod 7",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "q1",
+       "problem_id": "p32",
+       "text": "محاسبهٔ جمله‌ها به پیمانهٔ ۷"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p32",
+    "prereq": [
+     {
+      "concept": "همنهشتی",
+      "step_id": "q1",
+      "span": "این همنهشتی، یعنی همون mod، رو اصلاً نخوندم",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای این گام باید بدونم «فشردگی» در فضای متریک یعنی چی، و نمی‌دونم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p37",
+       "title": "لم ۴: هر دنبالهٔ کران‌دار در K زیردنبالهٔ همگرا دارد",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "w1",
+       "problem_id": "p37",
+       "text": "استفاده از فشردگیِ K"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p37",
+    "prereq": [
+     {
+      "concept": "فشردگی در فضای متریک",
+      "step_id": "w1",
+      "span": "باید بدونم «فشردگی» در فضای متریک یعنی چی، و نمی‌دونم",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قوتِ نقطه رو تا حالا نشنیدم، چیه؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "a1",
+       "problem_id": "p4",
+       "text": "رسمِ شکلِ دقیق"
+      },
+      {
+       "id": "a2",
+       "problem_id": "p4",
+       "text": "پیدا کردنِ زاویه‌های برابر"
+      },
+      {
+       "id": "a3",
+       "problem_id": "p4",
+       "text": "به‌کاربردنِ قوتِ نقطه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "prereq": [
+     {
+      "concept": "قوتِ نقطه",
+      "step_id": "a3",
+      "span": "قوتِ نقطه رو تا حالا نشنیدم",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌فهمم «نرخِ بهرهٔ مؤثر» با نرخِ اسمی چه فرقی داره، واسه همین نمی‌تونم دو تا وام رو مقایسه کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p35",
+       "title": "انتخاب بینِ دو وام برای خرید خانه",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "l1",
+       "problem_id": "p35",
+       "text": "مقایسهٔ هزینهٔ کلِ دو وام"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p35",
+    "prereq": [
+     {
+      "concept": "نرخِ بهرهٔ مؤثر",
+      "step_id": "l1",
+      "span": "نمی‌فهمم «نرخِ بهرهٔ مؤثر» با نرخِ اسمی چه فرقی داره",
+      "parent": ""
+     }
+    ],
+    "stuck": {
+     "value": true,
+     "span": "نمی‌تونم دو تا وام رو مقایسه کنم"
+    }
+   }
+  },
+  {
+   "id": "prereq-pq06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حالا که داریم استقرا رو می‌خونیم، فهمیدم «اصلِ خوش‌ترتیبی» رو هم بلد نیستم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pr1",
+       "concept": "استقرای ریاضی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "prereq": [
+     {
+      "concept": "اصلِ خوش‌ترتیبی",
+      "step_id": "s3",
+      "span": "فهمیدم «اصلِ خوش‌ترتیبی» رو هم بلد نیستم",
+      "parent": "pr1"
+     }
+    ]
+   },
+   "note": "found while working on the open prereq pr1 ⇒ parent pr1"
+  },
+  {
+   "id": "prereq-pq07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با مفهومِ «مشتقِ جزئی» آشنا نیستم و گامِ اول بدونِ آن پیش نمی‌رود."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p38",
+       "title": "کمینهٔ تابعِ دومتغیرهٔ f(x,y)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "o1",
+       "problem_id": "p38",
+       "text": "پیدا کردنِ نقطه‌های بحرانی"
+      },
+      {
+       "id": "o2",
+       "problem_id": "p38",
+       "text": "دسته‌بندیِ نقطه‌های بحرانی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p38",
+    "prereq": [
+     {
+      "concept": "مشتقِ جزئی",
+      "step_id": "o1",
+      "span": "با مفهومِ «مشتقِ جزئی» آشنا نیستم و گامِ اول بدونِ آن پیش نمی‌رود",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "وارونِ ماتریس رو بلد نیستم حساب کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p39",
+       "title": "حلِ دستگاهِ سه‌معادله‌ای با ماتریس",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "x1",
+       "problem_id": "p39",
+       "text": "محاسبهٔ وارونِ ماتریسِ ضرایب"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p39",
+    "prereq": [
+     {
+      "concept": "وارونِ ماتریس",
+      "step_id": "x1",
+      "span": "وارونِ ماتریس رو بلد نیستم حساب کنم",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "log رو هیچ‌وقت درست یاد نگرفتم، این‌جا که log_2 اومده گیر کردم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p40",
+       "title": "تعدادِ گام‌های جست‌وجوی دودویی در آرایهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "y1",
+       "problem_id": "p40",
+       "text": "نوشتنِ تعداد گام‌ها بر حسبِ log"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p40",
+    "prereq": [
+     {
+      "concept": "log",
+      "step_id": "y1",
+      "span": "log رو هیچ‌وقت درست یاد نگرفتم",
+      "parent": ""
+     }
+    ],
+    "stuck": {
+     "value": true,
+     "span": "این‌جا که log_2 اومده گیر کردم"
+    }
+   }
+  },
+  {
+   "id": "prereq-pq10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یعنی چی «تابعِ مولد»؟ کتاب یهو ازش استفاده کرده."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p41",
+       "title": "تعدادِ جواب‌های x+y+z=10 در اعدادِ طبیعی",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "z1",
+       "problem_id": "p41",
+       "text": "نوشتنِ تابعِ مولد"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p41",
+    "prereq": [
+     {
+      "concept": "تابعِ مولد",
+      "step_id": "z1",
+      "span": "یعنی چی «تابعِ مولد»؟",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا حالا با «تابعِ لیاپانوف» کار نکردم، نمی‌دونم چطور تعریفش می‌کنن."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p2",
+       "title": "فصل ۳ پایان‌نامه: اثباتِ همگراییِ الگوریتمِ گرادیان",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "t1",
+       "problem_id": "p2",
+       "text": "تعریفِ تابعِ لیاپانوف"
+      },
+      {
+       "id": "t2",
+       "problem_id": "p2",
+       "text": "اثباتِ نزولی‌بودن"
+      },
+      {
+       "id": "t3",
+       "problem_id": "p2",
+       "text": "نتیجه‌گیریِ همگرایی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p2",
+    "prereq": [
+     {
+      "concept": "تابعِ لیاپانوف",
+      "step_id": "t1",
+      "span": "تا حالا با «تابعِ لیاپانوف» کار نکردم، نمی‌دونم چطور تعریفش می‌کنن",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هم «اصلِ لانهٔ کبوتری» رو بلد نیستم هم «ترکیب» رو."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p42",
+       "title": "ثابت کنید از ۱۰ نقطه در مربع دو تا فاصلهٔ کمتر از ... دارند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "h1",
+       "problem_id": "p42",
+       "text": "تقسیمِ مربع به خانه‌ها"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p42",
+    "prereq": [
+     {
+      "concept": "اصلِ لانهٔ کبوتری",
+      "step_id": "h1",
+      "span": "هم «اصلِ لانهٔ کبوتری» رو بلد نیستم هم «ترکیب» رو",
+      "parent": ""
+     },
+     {
+      "concept": "ترکیب",
+      "step_id": "h1",
+      "span": "هم «اصلِ لانهٔ کبوتری» رو بلد نیستم هم «ترکیب» رو",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-30",
+     "jalali": "چهارشنبه ۹ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه هفته‌ست با این مسئله ورمی‌رم و تازه فهمیدم مشکلم اینه که «احتمالِ شرطی» رو نمی‌دونم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p20",
+       "title": "احتمالِ این‌که از سه تاس دقیقاً دو تا شش بیاید به شرطِ این‌که دست‌کم یکی شش باشد",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "e1",
+       "problem_id": "p20",
+       "text": "نوشتنِ احتمالِ شرطی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p20",
+    "prereq": [
+     {
+      "concept": "احتمالِ شرطی",
+      "step_id": "e1",
+      "span": "مشکلم اینه که «احتمالِ شرطی» رو نمی‌دونم",
+      "parent": ""
+     }
+    ]
+   },
+   "note": "multi-day return"
+  },
+  {
+   "id": "prereq-pq14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برای مقایسه به «ارزشِ فعلیِ خالص» نیاز دارم، ولی نمی‌دونم چیه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p26",
+       "title": "تصمیمِ مهاجرت برای دکترا",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "f1",
+       "problem_id": "p26",
+       "text": "مقایسهٔ مالیِ دو مسیر در ده سال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p26",
+    "prereq": [
+     {
+      "concept": "ارزشِ فعلیِ خالص",
+      "step_id": "f1",
+      "span": "برای مقایسه به «ارزشِ فعلیِ خالص» نیاز دارم، ولی نمی‌دونم چیه",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "زاویهٔ محاطی رو یادم نمیاد چه رابطه‌ای با کمان داره."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p43",
+       "title": "زاویهٔ ACB در دایره وقتی کمانِ AB معلوم است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "i1",
+       "problem_id": "p43",
+       "text": "ربطِ زاویه به کمان"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p43",
+    "prereq": [
+     {
+      "concept": "زاویهٔ محاطی",
+      "step_id": "i1",
+      "span": "زاویهٔ محاطی رو یادم نمیاد چه رابطه‌ای با کمان داره",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دترمینان چیه اصلاً؟ همه‌جا می‌گن صفر باشه وارون نداره."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p39",
+       "title": "حلِ دستگاهِ سه‌معادله‌ای با ماتریس",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "x1",
+       "problem_id": "p39",
+       "text": "محاسبهٔ وارونِ ماتریسِ ضرایب"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p39",
+    "prereq": [
+     {
+      "concept": "دترمینان",
+      "step_id": "x1",
+      "span": "دترمینان چیه اصلاً؟",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "استقرا رو خوب بلدم، فقط نمی‌بینم این‌جا از کجا شروع کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "cause": {
+     "kind": "knot",
+     "span": "استقرا رو خوب بلدم، فقط نمی‌بینم این‌جا از کجا شروع کنم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "نمی‌بینم این‌جا از کجا شروع کنم"
+    }
+   }
+  },
+  {
+   "id": "prereq-pq_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روش رو بلد بودم، فقط یه منفی رو جا انداختم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "cause": {
+     "kind": "skill",
+     "span": "روش رو بلد بودم، فقط یه منفی رو جا انداختم"
+    }
+   }
+  },
+  {
+   "id": "prereq-pq_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من کلاً خنگم، ریاضی به من نیومده."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36"
+   },
+   "note": "a low-ability claim names no concept (roadmap §15: ≠ prerequisite)"
+  },
+  {
+   "id": "prereq-pq_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جبرم ضعیفه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36"
+   },
+   "note": "a field, not an exact concept (schema: «not جبر»)"
+  },
+  {
+   "id": "prereq-pq_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هم‌اتاقیم می‌گه ضربِ داخلی رو بلد نیست."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36",
+    "others": [
+     {
+      "span": "هم‌اتاقیم می‌گه ضربِ داخلی رو بلد نیست",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ضربِ داخلی رو بلدم، مشکلی نیست."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36"
+   }
+  },
+  {
+   "id": "prereq-pq_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه حسابان بلد بودم، این مسئله آسون بود."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p38",
+       "title": "کمینهٔ تابعِ دومتغیرهٔ f(x,y)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "o1",
+       "problem_id": "p38",
+       "text": "پیدا کردنِ نقطه‌های بحرانی"
+      },
+      {
+       "id": "o2",
+       "problem_id": "p38",
+       "text": "دسته‌بندیِ نقطه‌های بحرانی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p38",
+    "others": [
+     {
+      "span": "اگه حسابان بلد بودم، این مسئله آسون بود",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "a counterfactual about a subject, no exact concept"
+  },
+  {
+   "id": "prereq-pq_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز ضربِ داخلی رو یاد گرفتم، حالا راحت‌ترم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36",
+    "learned": [
+     {
+      "concept": "ضربِ داخلی",
+      "span": "دیروز ضربِ داخلی رو یاد گرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-pq_n09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "prereq"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "خسته‌م، مغزم کار نمی‌کنه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36"
+   }
+  },
+  {
+   "id": "prereq-ca01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تعریفِ هم‌دایره‌ای رو می‌دونم، قوتِ نقطه رو هم بلدم، ولی هیچ راهی به ذهنم نمی‌رسه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "a1",
+       "problem_id": "p4",
+       "text": "رسمِ شکلِ دقیق"
+      },
+      {
+       "id": "a2",
+       "problem_id": "p4",
+       "text": "پیدا کردنِ زاویه‌های برابر"
+      },
+      {
+       "id": "a3",
+       "problem_id": "p4",
+       "text": "به‌کاربردنِ قوتِ نقطه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "cause": {
+     "kind": "knot",
+     "span": "تعریفِ هم‌دایره‌ای رو می‌دونم، قوتِ نقطه رو هم بلدم، ولی هیچ راهی به ذهنم نمی‌رسه"
+    },
+    "stuck": {
+     "value": true,
+     "span": "هیچ راهی به ذهنم نمی‌رسه"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روشِ تجزیه رو بلدم، فقط موقعِ ضرب یه علامتِ منفی رو جا انداختم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "cause": {
+     "kind": "skill",
+     "span": "روشِ تجزیه رو بلدم، فقط موقعِ ضرب یه علامتِ منفی رو جا انداختم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همهٔ ابزارها رو دارم، نامساویِ کوشی، هولدر، ولی نمی‌دونم کدوم رو کجا بزنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p25",
+       "title": "نامساویِ سه‌متغیرهٔ مرحلهٔ دوم",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p25",
+    "cause": {
+     "kind": "knot",
+     "span": "همهٔ ابزارها رو دارم، نامساویِ کوشی، هولدر، ولی نمی‌دونم کدوم رو کجا بزنم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "نمی‌دونم کدوم رو کجا بزنم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "استقرا رو بلدم؛ مشکل این بود که توی گامِ k+1 اندیس رو اشتباه نوشتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "cause": {
+     "kind": "skill",
+     "span": "استقرا رو بلدم؛ مشکل این بود که توی گامِ k+1 اندیس رو اشتباه نوشتم"
+    }
+   },
+   "note": "a slip, not a deliberate act ⇒ no past[]"
+  },
+  {
+   "id": "prereq-ca05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همهٔ اطلاعات رو دارم، عددها هم جلومه، ولی هنوز نمی‌تونم بینِ شیراز و تهران تصمیم بگیرم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p3",
+       "title": "تصمیم: پذیرفتنِ کار در شیراز یا ماندن در تهران",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "k1",
+       "problem_id": "p3",
+       "text": "فهرستِ گزینه‌ها"
+      },
+      {
+       "id": "k2",
+       "problem_id": "p3",
+       "text": "جمع‌کردنِ هزینهٔ زندگی در شیراز"
+      },
+      {
+       "id": "k3",
+       "problem_id": "p3",
+       "text": "گفت‌وگو با خانواده"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p3",
+    "cause": {
+     "kind": "knot",
+     "span": "همهٔ اطلاعات رو دارم، عددها هم جلومه، ولی هنوز نمی‌تونم بینِ شیراز و تهران تصمیم بگیرم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "هنوز نمی‌تونم بینِ شیراز و تهران تصمیم بگیرم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روشِ جزءبه‌جزء را می‌دانم؛ خطا در انتخابِ u و dv بود که جابه‌جا نوشتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p21",
+       "title": "انتگرالِ x·e^x",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p21",
+    "cause": {
+     "kind": "skill",
+     "span": "روشِ جزءبه‌جزء را می‌دانم؛ خطا در انتخابِ u و dv بود که جابه‌جا نوشتم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌دونم باید از استقرا برم، ولی گیرم سرِ اینه که چی رو فرض کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "cause": {
+     "kind": "knot",
+     "span": "می‌دونم باید از استقرا برم، ولی گیرم سرِ اینه که چی رو فرض کنم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "گیرم سرِ اینه که چی رو فرض کنم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روش درسته، فقط یه جا ضرب رو اشتباه زدم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p5",
+       "title": "بستنِ بودجهٔ ماهانهٔ خانواده",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "b1",
+       "problem_id": "p5",
+       "text": "جمعِ درآمدها"
+      },
+      {
+       "id": "b2",
+       "problem_id": "p5",
+       "text": "دسته‌بندیِ هزینه‌ها"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p5",
+    "cause": {
+     "kind": "skill",
+     "span": "روش درسته، فقط یه جا ضرب رو اشتباه زدم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قضیهٔ فیثاغورس رو بلدم، ولی نمی‌بینم این‌جا مثلثِ قائمه کجاست."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p22",
+       "title": "طولِ قطرِ مکعب",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p22",
+    "cause": {
+     "kind": "knot",
+     "span": "قضیهٔ فیثاغورس رو بلدم، ولی نمی‌بینم این‌جا مثلثِ قائمه کجاست"
+    },
+    "stuck": {
+     "value": true,
+     "span": "نمی‌بینم این‌جا مثلثِ قائمه کجاست"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-26",
+     "jalali": "شنبه ۵ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سه روزه روش فکر می‌کنم؛ همهٔ مفهوم‌هاش رو بلدم ولی هیچ ایده‌ای ندارم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p31",
+       "title": "حدسِ چندضلعی‌های منتظم (مسئلهٔ تحقیقاتیِ باز)",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p31",
+    "cause": {
+     "kind": "knot",
+     "span": "همهٔ مفهوم‌هاش رو بلدم ولی هیچ ایده‌ای ندارم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "هیچ ایده‌ای ندارم"
+    }
+   },
+   "note": "multi-day return"
+  },
+  {
+   "id": "prereq-ca11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بلد بودم، عجله کردم و واحدها رو قاطی کردم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p18",
+       "title": "سرعتِ نهاییِ جسم روی سطحِ شیب‌دار",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p18",
+    "cause": {
+     "kind": "skill",
+     "span": "بلد بودم، عجله کردم و واحدها رو قاطی کردم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تعریفِ پیوستگیِ یکنواخت رو حفظم و می‌فهممش، ولی نمی‌دونم چطوری برای این تابع نشونش بدم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p44",
+       "title": "پیوستگیِ یکنواختِ √x روی [0,∞)",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p44",
+    "cause": {
+     "kind": "knot",
+     "span": "تعریفِ پیوستگیِ یکنواخت رو حفظم و می‌فهممش، ولی نمی‌دونم چطوری برای این تابع نشونش بدم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "نمی‌دونم چطوری برای این تابع نشونش بدم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اشتباهم از بی‌دقتی بود، نه این‌که بلد نباشم: توان رو یادم رفت بنویسم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p21",
+       "title": "انتگرالِ x·e^x",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p21",
+    "cause": {
+     "kind": "skill",
+     "span": "اشتباهم از بی‌دقتی بود، نه این‌که بلد نباشم: توان رو یادم رفت بنویسم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فرمول رو بلدم، فقط به جای n-1 نوشتم n+1."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "تعدادِ زیرمجموعه‌های ناتهی",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p17",
+    "cause": {
+     "kind": "skill",
+     "span": "فرمول رو بلدم، فقط به جای n-1 نوشتم n+1"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "با همهٔ مفاهیمِ لازم آشنا هستم، اما مسیری برای اثبات نمی‌بینم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p37",
+       "title": "لم ۴: هر دنبالهٔ کران‌دار در K زیردنبالهٔ همگرا دارد",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "w1",
+       "problem_id": "p37",
+       "text": "استفاده از فشردگیِ K"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p37",
+    "cause": {
+     "kind": "knot",
+     "span": "با همهٔ مفاهیمِ لازم آشنا هستم، اما مسیری برای اثبات نمی‌بینم"
+    },
+    "stuck": {
+     "value": true,
+     "span": "مسیری برای اثبات نمی‌بینم"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فرمولِ سود رو بلدم، فقط ماه‌ها رو ۱۱ تا شمردم به جای ۱۲."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p35",
+       "title": "انتخاب بینِ دو وام برای خرید خانه",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "l1",
+       "problem_id": "p35",
+       "text": "مقایسهٔ هزینهٔ کلِ دو وام"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p35",
+    "cause": {
+     "kind": "skill",
+     "span": "فرمولِ سود رو بلدم، فقط ماه‌ها رو ۱۱ تا شمردم به جای ۱۲"
+    }
+   }
+  },
+  {
+   "id": "prereq-ca_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اصلاً نمی‌دونم مشتق چیه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p38",
+       "title": "کمینهٔ تابعِ دومتغیرهٔ f(x,y)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "o1",
+       "problem_id": "p38",
+       "text": "پیدا کردنِ نقطه‌های بحرانی"
+      },
+      {
+       "id": "o2",
+       "problem_id": "p38",
+       "text": "دسته‌بندیِ نقطه‌های بحرانی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p38",
+    "prereq": [
+     {
+      "concept": "مشتق",
+      "step_id": "o1",
+      "span": "اصلاً نمی‌دونم مشتق چیه",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ca_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز خیلی خسته‌م، تمرکز ندارم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "prereq-ca_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هم‌گروهیم یه منفی رو جا انداخته بود."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "others": [
+     {
+      "span": "هم‌گروهیم یه منفی رو جا انداخته بود",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ca_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌دونم مشکلم چیه که این‌قدر کندم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      },
+      {
+       "id": "s2",
+       "problem_id": "p1",
+       "text": "فرضِ استقرا"
+      },
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "prereq-ca_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه یه منفی رو جا بندازم، کلِ جواب خراب میشه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "others": [
+     {
+      "span": "اگه یه منفی رو جا بندازم، کلِ جواب خراب میشه",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ca_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حتماً استعدادش رو ندارم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "a1",
+       "problem_id": "p4",
+       "text": "رسمِ شکلِ دقیق"
+      },
+      {
+       "id": "a2",
+       "problem_id": "p4",
+       "text": "پیدا کردنِ زاویه‌های برابر"
+      },
+      {
+       "id": "a3",
+       "problem_id": "p4",
+       "text": "به‌کاربردنِ قوتِ نقطه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4"
+   },
+   "note": "a low-ability claim, neither knot nor skill (roadmap §15)"
+  },
+  {
+   "id": "prereq-ca_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این بار هیچ اشتباهِ محاسباتی نداشتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p5",
+       "title": "بستنِ بودجهٔ ماهانهٔ خانواده",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "b1",
+       "problem_id": "p5",
+       "text": "جمعِ درآمدها"
+      },
+      {
+       "id": "b2",
+       "problem_id": "p5",
+       "text": "دسته‌بندیِ هزینه‌ها"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p5"
+   }
+  },
+  {
+   "id": "prereq-ca_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "cause"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همیشه علامت‌ها رو قاطی می‌کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "others": [
+     {
+      "span": "همیشه علامت‌ها رو قاطی می‌کنم",
+      "kind": "habit"
+     }
+    ]
+   },
+   "note": "a habit complaint, not the cause of a present slip"
+  },
+  {
+   "id": "prereq-ln01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز بالاخره استقرای قوی رو یاد گرفتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "learned": [
+     {
+      "concept": "استقرای قوی",
+      "span": "امروز بالاخره استقرای قوی رو یاد گرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حالا فهمیدم ضربِ داخلی یعنی چی."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ],
+     "prereqs": [
+      {
+       "id": "pr1",
+       "concept": "ضربِ داخلی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36",
+    "learned": [
+     {
+      "concept": "ضربِ داخلی",
+      "span": "حالا فهمیدم ضربِ داخلی یعنی چی"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دارم به خواهرم احتمالِ شرطی درس میدم و تازه خودم هم فهمیدمش."
+    }
+   },
+   "expect": {
+    "role": {
+     "value": "teacher",
+     "span": "دارم به خواهرم احتمالِ شرطی درس میدم"
+    },
+    "learned": [
+     {
+      "concept": "احتمالِ شرطی",
+      "span": "دارم به خواهرم احتمالِ شرطی درس میدم و تازه خودم هم فهمیدمش"
+     }
+    ]
+   },
+   "note": "learned while teaching (schema: «also while teaching»)"
+  },
+  {
+   "id": "prereq-ln04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مفهومِ «فشردگی» رو با این مثال‌ها بالاخره درک کردم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p37",
+       "title": "لم ۴: هر دنبالهٔ کران‌دار در K زیردنبالهٔ همگرا دارد",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "w1",
+       "problem_id": "p37",
+       "text": "استفاده از فشردگیِ K"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p37",
+    "learned": [
+     {
+      "concept": "فشردگی",
+      "span": "مفهومِ «فشردگی» رو با این مثال‌ها بالاخره درک کردم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قوتِ نقطه دستم اومد، الان می‌تونم استفاده‌ش کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "a1",
+       "problem_id": "p4",
+       "text": "رسمِ شکلِ دقیق"
+      },
+      {
+       "id": "a2",
+       "problem_id": "p4",
+       "text": "پیدا کردنِ زاویه‌های برابر"
+      },
+      {
+       "id": "a3",
+       "problem_id": "p4",
+       "text": "به‌کاربردنِ قوتِ نقطه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4",
+    "learned": [
+     {
+      "concept": "قوتِ نقطه",
+      "span": "قوتِ نقطه دستم اومد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان می‌دونم نرخِ بهرهٔ مؤثر چیه و چطور حسابش کنم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p35",
+       "title": "انتخاب بینِ دو وام برای خرید خانه",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "l1",
+       "problem_id": "p35",
+       "text": "مقایسهٔ هزینهٔ کلِ دو وام"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p35",
+    "learned": [
+     {
+      "concept": "نرخِ بهرهٔ مؤثر",
+      "span": "الان می‌دونم نرخِ بهرهٔ مؤثر چیه و چطور حسابش کنم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مفهومِ مشتقِ جزئی را آموختم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p38",
+       "title": "کمینهٔ تابعِ دومتغیرهٔ f(x,y)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "o1",
+       "problem_id": "p38",
+       "text": "پیدا کردنِ نقطه‌های بحرانی"
+      },
+      {
+       "id": "o2",
+       "problem_id": "p38",
+       "text": "دسته‌بندیِ نقطه‌های بحرانی"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p38",
+    "learned": [
+     {
+      "concept": "مشتقِ جزئی",
+      "span": "مفهومِ مشتقِ جزئی را آموختم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بالاخره big-O رو فهمیدم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p40",
+       "title": "تعدادِ گام‌های جست‌وجوی دودویی در آرایهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "y1",
+       "problem_id": "p40",
+       "text": "نوشتنِ تعداد گام‌ها بر حسبِ log"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p40",
+    "learned": [
+     {
+      "concept": "big-O",
+      "span": "بالاخره big-O رو فهمیدم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln09",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-27",
+     "jalali": "یکشنبه ۶ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از دفعهٔ قبل که گفتی، رفتم «تابعِ مولد» رو خوندم و یاد گرفتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p41",
+       "title": "تعدادِ جواب‌های x+y+z=10 در اعدادِ طبیعی",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "z1",
+       "problem_id": "p41",
+       "text": "نوشتنِ تابعِ مولد"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p41",
+    "learned": [
+     {
+      "concept": "تابعِ مولد",
+      "span": "رفتم «تابعِ مولد» رو خوندم و یاد گرفتم"
+     }
+    ],
+    "past": [
+     {
+      "span": "رفتم «تابعِ مولد» رو خوندم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      }
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "گفتی"
+    }
+   },
+   "note": "multi-day return; reading is a deliberate act ⇒ also past[]"
+  },
+  {
+   "id": "prereq-ln10",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دترمینان رو یاد گرفتم، این‌که صفر بودنش یعنی وارون نداره."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p39",
+       "title": "حلِ دستگاهِ سه‌معادله‌ای با ماتریس",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "x1",
+       "problem_id": "p39",
+       "text": "محاسبهٔ وارونِ ماتریسِ ضرایب"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p39",
+    "learned": [
+     {
+      "concept": "دترمینان",
+      "span": "دترمینان رو یاد گرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln11",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز هم اصلِ لانهٔ کبوتری رو یاد گرفتم هم ترکیب رو."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p42",
+       "title": "ثابت کنید از ۱۰ نقطه در مربع دو تا فاصلهٔ کمتر از ... دارند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "h1",
+       "problem_id": "p42",
+       "text": "تقسیمِ مربع به خانه‌ها"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p42",
+    "learned": [
+     {
+      "concept": "اصلِ لانهٔ کبوتری",
+      "span": "امروز هم اصلِ لانهٔ کبوتری رو یاد گرفتم هم ترکیب رو"
+     },
+     {
+      "concept": "ترکیب",
+      "span": "امروز هم اصلِ لانهٔ کبوتری رو یاد گرفتم هم ترکیب رو"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln12",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "لگاریتم رو گرفتم دیگه! حالا log_2 برام ترسناک نیست."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p40",
+       "title": "تعدادِ گام‌های جست‌وجوی دودویی در آرایهٔ n عضوی",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "y1",
+       "problem_id": "p40",
+       "text": "نوشتنِ تعداد گام‌ها بر حسبِ log"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p40",
+    "learned": [
+     {
+      "concept": "لگاریتم",
+      "span": "لگاریتم رو گرفتم دیگه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln13",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تعریفِ زاویهٔ محاطی رو دوباره یاد گرفتم و حالا یادم موند."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p43",
+       "title": "زاویهٔ ACB در دایره وقتی کمانِ AB معلوم است",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "i1",
+       "problem_id": "p43",
+       "text": "ربطِ زاویه به کمان"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p43",
+    "learned": [
+     {
+      "concept": "زاویهٔ محاطی",
+      "span": "تعریفِ زاویهٔ محاطی رو دوباره یاد گرفتم و حالا یادم موند"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln14",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی این ماجرا یاد گرفتم «هزینهٔ فرصت» یعنی چی."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p26",
+       "title": "تصمیمِ مهاجرت برای دکترا",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "f1",
+       "problem_id": "p26",
+       "text": "مقایسهٔ مالیِ دو مسیر در ده سال"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p26",
+    "learned": [
+     {
+      "concept": "هزینهٔ فرصت",
+      "span": "توی این ماجرا یاد گرفتم «هزینهٔ فرصت» یعنی چی"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln15",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از این مسئله «برهانِ خلف» رو یاد گرفتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "learned": [
+     {
+      "concept": "برهانِ خلف",
+      "span": "از این مسئله «برهانِ خلف» رو یاد گرفتم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln16",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مجبور شدم «همنهشتی» رو یاد بگیرم؛ حالا بلدم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p32",
+       "title": "دنبالهٔ a(n+1)=a(n)^2 mod 7",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "q1",
+       "problem_id": "p32",
+       "text": "محاسبهٔ جمله‌ها به پیمانهٔ ۷"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p32",
+    "learned": [
+     {
+      "concept": "همنهشتی",
+      "span": "مجبور شدم «همنهشتی» رو یاد بگیرم؛ حالا بلدم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln_n01",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام فردا استقرای قوی رو یاد بگیرم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "plans": [
+     {
+      "span": "می‌خوام فردا استقرای قوی رو یاد بگیرم",
+      "what_span": "استقرای قوی رو یاد بگیرم",
+      "when": {
+       "span": "فردا",
+       "hour": "",
+       "iso": "2026-12-24"
+      },
+      "repeat": {
+       "per": "",
+       "n": 0
+      },
+      "same_as": "",
+      "on_guess": "",
+      "step_id": "",
+      "problem_ref": "p1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln_n02",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هنوز ضربِ داخلی رو یاد نگرفتم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p36",
+       "title": "زاویهٔ بینِ دو بردارِ (1,2,2) و (2,1,−2)",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "v1",
+       "problem_id": "p36",
+       "text": "محاسبهٔ زاویهٔ بینِ دو بردار"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p36",
+    "prereq": [
+     {
+      "concept": "ضربِ داخلی",
+      "step_id": "v1",
+      "span": "هنوز ضربِ داخلی رو یاد نگرفتم",
+      "parent": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln_n03",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "برادرم استقرا رو یاد گرفت."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "برادرم استقرا رو یاد گرفت",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln_n04",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه برهانِ خلف رو یاد بگیرم، این مسئله حل میشه."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1",
+    "others": [
+     {
+      "span": "اگه برهانِ خلف رو یاد بگیرم، این مسئله حل میشه",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "prereq-ln_n05",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یاد گرفتم که هیچ‌وقت عجله نکنم."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p12",
+       "title": "حلِ معادلهٔ درجهٔ دو",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p12",
+    "lesson": {
+     "span": "یاد گرفتم که هیچ‌وقت عجله نکنم"
+    }
+   },
+   "note": "«یاد گرفتم که <proposition>» in a look-back is a lesson, no concept named"
+  },
+  {
+   "id": "prereq-ln_n06",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، خیلی یاد گرفتم... این‌که چطور سه ساعت وقت تلف کنم!"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p4",
+       "title": "مسئلهٔ ۳ المپیاد: ثابت کنید M، N، P، Q هم‌دایره‌اند",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "a1",
+       "problem_id": "p4",
+       "text": "رسمِ شکلِ دقیق"
+      },
+      {
+       "id": "a2",
+       "problem_id": "p4",
+       "text": "پیدا کردنِ زاویه‌های برابر"
+      },
+      {
+       "id": "a3",
+       "problem_id": "p4",
+       "text": "به‌کاربردنِ قوتِ نقطه"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p4"
+   },
+   "note": "sarcasm: nothing learned"
+  },
+  {
+   "id": "prereq-ln_n07",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "استقرای قوی رو کجا میشه یاد گرفت؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "ثابت کنید برای هر n≥1 عدد 7^n−1 بر 6 بخش‌پذیر است",
+       "focused": true
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p1"
+   }
+  },
+  {
+   "id": "prereq-ln_n08",
+   "src": "ml2bank blind (authored code-blind from the schema contract)",
+   "focus": [
+    "learned"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دارم سعی می‌کنم «فشردگی» رو بفهمم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p37",
+       "title": "لم ۴: هر دنبالهٔ کران‌دار در K زیردنبالهٔ همگرا دارد",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "w1",
+       "problem_id": "p37",
+       "text": "استفاده از فشردگیِ K"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "problem_ref": "p37"
+   },
+   "note": "in progress, not learned yet"
+  }
+ ]
+}
