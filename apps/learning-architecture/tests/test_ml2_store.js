@@ -1,0 +1,351 @@
+// ml2 step S2 (docs/decisions/2026-12-23-ml2-design.md §3.3, §8.1, §9 row S2): property tests of the event log and store
+// src/app/a49_events.js (APP.EV49). Plain node, no browser, no model. Sections:
+//   1. shape      the event kinds of the design, the event shape (provenance src_msg/span, derivation derive/problem_id), check()
+//   2. eval-stale every `stale` case of tests/ml2_eval/cases/calc_stale.json, replayed through the store: the store's stale set equals the
+//                 label AND the runner's own reachability over the store's graph
+//   3. eval-restore every retract / calc_stale case: booked corrections apply; taking each one back restores the fold exactly; the
+//                 undo case restores the earlier value; uncertain and look-alike cases book nothing
+//   4. units      commensurable units (toman/rial, day/week, month/year, metre/centimetre …) and the incommensurable ones (day/month,
+//                 dollar/toman) that must ask instead of converting
+//   5. properties seeded random logs (reproducible: the seed is printed; LLA_ML2_SEED overrides it):
+//                 P1 any sequence of events followed by any take-backs (undo of undo included) folds exactly like the log without them;
+//                 P2 staleness = reachability over derive.inputs (single correction: plain reachability; several: an independent oracle);
+//                 P3 folding twice gives the same result, and the fold never mutates the log;
+//                 P4 no no-op correction row ever appears (old = new after unit conversion, or an empty new value);
+//                 P5 the stale set does not depend on the digits (values relabelled ⇒ the same stale set)
+//   6. purity     a49 holds no Arabic-script character, no digit pattern, no DOM, no storage, no clock
+// Exit code 1 on any failure; prints «NO ERRORS» otherwise.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const SRC = path.join(fs.realpathSync(path.join(__dirname, '..', 'src')), 'app');
+const EV = require(path.join(SRC, 'a49_events.js'));
+const V = require(path.join(SRC, 'a50_verify.js'));
+
+let pass = 0; const fails = []; const sect = {}; let cur = '';
+function section(n) { cur = n; sect[n] = sect[n] || { pass: 0, fail: 0 }; }
+function ok(cond, what) { if (cond) { pass++; sect[cur].pass++; } else { fails.push('[' + cur + '] ' + what); sect[cur].fail++; } }
+const J = x => JSON.stringify(x);
+const eq = (a, b) => J(a) === J(b);
+const clone = x => JSON.parse(J(x));
+
+/* ---------- a43 in a sandbox: the page's own calendar (whenCheck needs it) ---------- */
+function isoOf(d) { return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0'); }
+const TODAY = isoOf(new Date());
+function loadA43() {
+  const A = { S: {}, h: () => '', fa: x => String(x), today: () => TODAY };
+  const ctx = { APP: A, window: {}, console }; vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(SRC, 'a43_age.js'), 'utf8'), ctx, { filename: 'a43_age.js' });
+  return A.AGE;
+}
+const G = loadA43();
+const NOW = Date.now();
+const atOf = k => new Date(NOW + k * 60000).toISOString();   // event times from the real clock, never a frozen date
+
+/* ---------- eval cases: expansion to a complete extractor output (the runner's rule: every field, empties explicit) ---------- */
+function evalDir() { const here = path.join(__dirname, 'ml2_eval'); if (fs.existsSync(here)) return here; return path.join(path.dirname(SRC), '..', 'tests', 'ml2_eval'); }
+const DIR = evalDir();
+const SCHEMA = JSON.parse(fs.readFileSync(path.join(DIR, 'schema.json'), 'utf8'));
+const deref = s => { while (s && s.$ref) s = SCHEMA.$defs[s.$ref.replace('#/$defs/', '')]; return s; };
+function emptyOf(s0, name, dflt) {
+  const s = deref(s0), t = [].concat(s.type || []);
+  if (name === 'problem_ref') return dflt || 'none';
+  if (t.indexOf('array') >= 0) return []; if (t.indexOf('null') >= 0) return null; if (t.indexOf('boolean') >= 0) return false;
+  if (t.indexOf('integer') >= 0) return s.minimum > 0 ? null : 0;
+  if (t.indexOf('object') >= 0) { const o = {}; for (const k of s.required || []) o[k] = emptyOf(s.properties[k], k, dflt); return o; }
+  if (t.indexOf('string') >= 0) return s.enum ? (s.enum.indexOf('') >= 0 ? '' : s.enum.indexOf('none') >= 0 ? 'none' : s.enum[0]) : '';
+  return null;
+}
+function fill(s0, v, name, dflt) {
+  const s = deref(s0), t = [].concat(s.type || []);
+  if (v === undefined) return emptyOf(s0, name, dflt);
+  if (t.indexOf('object') >= 0 && v && typeof v === 'object' && !Array.isArray(v) && s.properties) { const o = Object.assign({}, v); for (const k of s.required || []) o[k] = fill(s.properties[k], v[k], k, dflt); return o; }
+  if (t.indexOf('array') >= 0 && Array.isArray(v) && s.items) return v.map(x => fill(s.items, x, name, dflt));
+  return v;
+}
+const expand = c => fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: 'ml2.x1', msg_id: c.context.msg.id }, c.expect || {}), '', (c.expect || {}).problem_ref);
+const loadCases = f => JSON.parse(fs.readFileSync(path.join(DIR, 'cases', f), 'utf8')).cases;
+const STALE_CASES = loadCases('calc_stale.json'), RETRACT_CASES = loadCases('retract.json');
+function replayCase(c, run) {
+  const base = EV.fromOpen(c.context.open || {}, { at: atOf(-60), by: 'page', run: 'open' });
+  const x = EV.fromExtract(expand(c), c.context, { at: atOf(0), by: 'extractor@eval', run: run || 'r1', G: G, log: base });
+  return { base, x, log: base.concat(x.events) };
+}
+// the runner's reachability (tests/test_ml2_eval_schema.js): open records carrying `inputs` plus this message's calcs, seeded by her fix targets
+function runnerReach(nodes, seeds) {
+  const seen = new Set(seeds); let grew = true;
+  while (grew) { grew = false; for (const n of nodes) if (!seen.has(n.id) && n.inputs.some(i => seen.has(i))) { seen.add(n.id); grew = true; } }
+  return [...seen].filter(x => !seeds.includes(x)).sort();
+}
+
+/* ================= 1. shape ================= */
+section('shape');
+const DESIGN_KINDS = 'Datum|Calc|Plan|PlanDone|Deadline|DeadlineDone|Past|Forecast|ForecastUpdate|Verdict|Guess|GuessRes|Correction|Undo|GoalUpdate|Register|Age|Role|Defer|Taste|BestQ|Lesson|Answer|Prereq|Cause|Learned|Sys|Rhythm|Step|Check|Stuck|Result|NewProblem'.split('|');
+ok(eq(EV.KINDS.slice().sort(), DESIGN_KINDS.slice().sort()), 'the kinds are exactly the design list (' + EV.KINDS.length + ')');
+const FIELDS_EV = ['id', 'kind', 'at', 'src_msg', 'span', 'problem_id', 'by', 'run', 'payload', 'derive', 'supersedes'];
+const e0 = EV.event('Calc', { id: 'ev_t_1', at: atOf(0), src_msg: 'm1', span: 'x', problem_id: 'p1', by: 'extractor@t', run: 't', payload: { rid: 't#c1', expr: '$1+$2', inputs: ['a', 'b'], result: '3' }, derive: { inputs: ['a', 'b'], result: '3', expr: '$1+$2' } });
+ok(eq(Object.keys(e0).sort(), FIELDS_EV.slice().sort()), 'an event has exactly the design fields');
+ok(eq(EV.check(e0), []), 'a well-formed Calc passes check()');
+ok(EV.check(Object.assign({}, e0, { kind: 'Nope' })).length > 0, 'an unknown kind fails check()');
+ok(EV.check(Object.assign({}, e0, { derive: null })).length > 0, 'a Calc without derive fails check()');
+ok(EV.check(Object.assign({}, e0, { derive: { inputs: 'a', result: '3', expr: '$1' } })).length > 0, 'derive.inputs must be a list');
+ok(EV.check(EV.event('Undo', { id: 'ev_t_2', at: atOf(0), payload: {} })).length > 0, 'an Undo without supersedes fails check()');
+ok(EV.check(EV.event('Datum', { id: '9x', at: atOf(0), payload: { rid: 'd' } })).length > 0, 'an event id must start with a letter');
+let threw = false; try { EV.event('Nope', {}); } catch (e) { threw = true; } ok(threw, 'EV.event refuses an unknown kind');
+{ // provenance and derivation of every event made from an eval case
+  let nEv = 0, bad = [];
+  for (const c of STALE_CASES.concat(RETRACT_CASES)) {
+    const r = replayCase(c);
+    r.x.events.forEach(e => { nEv++; if (!e.src_msg || e.src_msg !== c.context.msg.id) bad.push(c.id + ' ' + e.id + ' src_msg'); if (EV.check(e).length) bad.push(c.id + ' ' + e.id + ' ' + EV.check(e).join(';'));
+      if (e.kind === 'Calc' && !(e.derive && Array.isArray(e.derive.inputs) && typeof e.derive.expr === 'string')) bad.push(c.id + ' ' + e.id + ' derive');
+      if (!('problem_id' in e)) bad.push(c.id + ' problem_id'); if (e.span && !V.spanIn(e.span, c.context.msg.text)) bad.push(c.id + ' ' + e.id + ' span not hers'); });
+    r.base.forEach(e => { if (EV.check(e).length) bad.push(c.id + ' base ' + e.id + ' ' + EV.check(e).join(';')); });
+  }
+  ok(!bad.length && nEv > 0, 'every event from the eval cases carries src_msg = her message, an exact span, problem_id, and passes check() (' + nEv + ' events)' + (bad.length ? ': ' + bad.slice(0, 5).join(' | ') : ''));
+}
+
+/* ================= 2. eval-stale ================= */
+section('eval-stale');
+let nStaleCases = 0;
+for (const c of STALE_CASES.filter(c => c.stale)) {
+  nStaleCases++;
+  const r = replayCase(c), st = EV.state(r.log);
+  ok(!r.x.dropped.length, c.id + ': nothing dropped by the verifier' + (r.x.dropped.length ? ' — ' + J(r.x.dropped) : ''));
+  const got = EV.staleIds(st);
+  ok(eq(got, c.stale.slice().sort()), c.id + ': store stale ' + J(got) + ' = label ' + J(c.stale.slice().sort()));
+  const seeds = (expand(c).retract || []).filter(x => x.mode === 'fix' && x.target.id).map(x => x.target.id);
+  ok(eq(got, runnerReach(EV.graph(st), seeds)), c.id + ': store stale = the runner\'s reachability over the store graph');
+  // every stale calc carries the page's stale mark shape and a recompute over CURRENT inputs
+  st.calcs.filter(x => x.stale).forEach(x => ok(typeof x.stale.frag === 'string' && typeof x.stale.fix === 'string' && x.stale.at && Array.isArray(x.stale.nums) && x.stale.nums.length === 1 && 'v' in x.stale.nums[0] && 're' in x.stale.nums[0], c.id + ': stale mark shape on ' + x.id));
+  // nothing outside the reachable set is marked
+  const all = [].concat(st.calcs, st.plans, st.results, st.steps).filter(x => x.stale).map(x => x.id).sort();
+  ok(eq(all, got), c.id + ': no record outside the reachable set is marked');
+}
+{ // the recompute proposal of a stale chain uses the current inputs (st_145: hall 60 ⇒ 80; 80×120 = 9600; 9600/2000 = 4.8)
+  const c = STALE_CASES.find(x => x.id === 'calc_stale-st_145'); const st = EV.state(replayCase(c).log);
+  const w = st.calcs.find(x => x.id === 'cl_w'), n = st.calcs.find(x => x.id === 'cl_n');
+  ok(w && w.stale && w.stale.nums[0].v === 7200 && w.stale.nums[0].re === 9600 && n && n.stale && n.stale.nums[0].re === 4.8, 'st_145: the chain recompute is 9600 then 4.8 over the CURRENT inputs (no ratio)');
+  const rs = st.results.find(x => x.id === 'rs_4'); ok(rs && rs.stale && eq(rs.stale.nums, []), 'st_145: a result citing a stale calc is stale, with no number to propose');
+}
+{ // st_158: two data hold 12 in two problems; only the corrected one's dependents are stale (no digit matching)
+  const c = STALE_CASES.find(x => x.id === 'calc_stale-st_158'); const st = EV.state(replayCase(c).log);
+  ok(eq(EV.staleIds(st), []) && st.data.find(x => x.id === 'dt_b12').value === '13' && st.data.find(x => x.id === 'dt_a12').value === '12', 'st_158: correcting B\'s 12 leaves A\'s calc on 12 fresh');
+}
+ok(nStaleCases === 15, 'all 15 labelled stale cases ran (' + nStaleCases + ')');
+
+/* ================= 3. eval-restore ================= */
+section('eval-restore');
+let nApplied = 0, nRestore = 0, nNone = 0, nAsk = 0;
+for (const c of RETRACT_CASES.concat(STALE_CASES)) {
+  const r = replayCase(c), exp = expand(c), s0 = EV.state(r.base), s1 = EV.state(r.log);
+  const fold = EV.fold(r.log), fixes = (exp.retract || []).filter(x => x.mode === 'fix'), undos = (exp.retract || []).filter(x => x.mode === 'undo');
+  const corrEv = r.x.events.filter(e => e.kind === 'Correction'), undoEv = r.x.events.filter(e => e.kind === 'Undo');
+  if (!(exp.retract || []).length) {
+    nNone++;
+    ok(!corrEv.length && !undoEv.length, c.id + ': no retract in the label ⇒ no Correction / Undo event');
+    const unc = (exp.uncertain || []).filter(u => u.field === 'retract');
+    if (unc.length) { nAsk++; ok(r.x.asks.some(a => a.field === 'retract'), c.id + ': uncertain retract ⇒ one closed question in asks'); ok(eq(s0.data, s1.data), c.id + ': uncertain ⇒ nothing changes until she answers'); }
+    continue;
+  }
+  ok(corrEv.length === fixes.length && undoEv.length === undos.length, c.id + ': one event per labelled retract (' + corrEv.length + '+' + undoEv.length + ')');
+  corrEv.forEach(e => {
+    const t = fold.trail.find(x => x.ev === e.id); ok(!!t, c.id + ': the correction is in the trail');
+    if (t && t.status === 'applied') {
+      nApplied++;
+      const back = EV.takeBack(r.log, e.id, { at: atOf(1), by: 'her', run: 'tb' });
+      ok(eq(EV.state(back), EV.state(r.log.filter(x => x.id !== e.id))), c.id + ': taking ' + e.id + ' back = the log without it');
+      const others = r.x.events.filter(x => x.id !== e.id);
+      ok(eq(EV.state(back), others.length ? EV.state(r.base.concat(others)) : s0), c.id + ': taking ' + e.id + ' back restores exactly the fold of everything else' + (others.length ? ' (' + others.length + ' other events of the same message stay)' : ' = the fold before the message')); nRestore++;
+      const tb2 = EV.takeBack(back, back[back.length - 1].id, { at: atOf(2), by: 'her', run: 'tc' });
+      ok(eq(EV.state(tb2), s1), c.id + ': taking the take-back back re-applies the correction exactly');
+    }
+  });
+  if (c.id === 'retract-r29_088') ok(fold.trail.some(t => t.status === 'refused') && s1.asks.length === 1, c.id + ': a calc fix that cannot be re-derived from its inputs is refused with ONE closed question');
+  if (c.id === 'retract-r29_083') ok(eq(EV.staleIds(s1), []), c.id + ': the window count has no calc edge ⇒ nothing stale');
+}
+{ // the undo case: «همون ۴ درست بود» ⇒ the log is replayed without corr1 ⇒ width 4 and every derived value as before
+  const c = RETRACT_CASES.find(x => x.id === 'retract-r29_097'), r = replayCase(c), st = EV.state(r.log);
+  const u = r.x.events.find(e => e.kind === 'Undo'), corr1 = r.base.find(e => e.kind === 'Correction' && e.payload.corr_id === 'corr1');
+  ok(u && corr1 && u.supersedes === corr1.id, 'r29_097: the Undo supersedes the Correction event of corr1');
+  ok(st.data.find(x => x.id === 'dt_w').value === '4', 'r29_097: width restored to 4 (her fix_value)');
+  ok(eq(st, EV.state(r.base.filter(e => e.id !== corr1.id))), 'r29_097: the restore = the fold of the log without corr1, exactly');
+  ok(!st.corrections.some(x => x.id === 'corr1') && st.data.find(x => x.id === 'dt_w').corr.length === 0, 'r29_097: the taken-back correction leaves no row in the state');
+  ok(EV.fold(r.log).trail.some(t => t.ev === corr1.id && t.status === 'undone'), 'r29_097: the trail keeps the taken-back correction (nothing is erased)');
+  const bad = JSON.parse(J(c)); bad.context.msg.text = 'نه ببخشید، همون ۵ درست بود'; bad.expect.retract[0].span = 'همون ۵ درست بود'; bad.expect.retract[0].fix_value = '5'; bad.expect.retract[0].fix_span = '۵';
+  const rb = replayCase(bad); ok(!rb.x.events.some(e => e.kind === 'Undo') && rb.x.asks.length === 1 && /take-back gives 4/.test(rb.x.dropped[0].reason), 'r29_097 variant: an undo whose stated value disagrees with the replay is not booked; one closed question');
+}
+{ // calc_wrong: her wrong line is booked with her numbers and the page's ✗ (ok:false), never corrected silently
+  for (const c of STALE_CASES.filter(c => c.calc_wrong)) (() => {
+    const rr = replayCase(c), st = EV.state(rr.log);
+    if ((c.expect.uncertain || []).some(u => u.field === 'calc')) { ok(!st.calcs.some(x => /^r1#/.test(x.id)) && rr.x.asks.some(a => a.field === 'calc'), c.id + ': calc marked uncertain ⇒ no calc booked, one closed question'); return; }
+    c.calc_wrong.forEach(id => { const lab = c.expect.calc.find(y => y.id === id), x = st.calcs.find(y => y.id === 'r1#' + id), want = !!lab.approx && V.withinStep(Number(x && x.value), Number(lab.result), lab.result_span);
+      ok(x && x.exact === false && x.result === lab.result && x.ok === want, c.id + ': her wrong calc ' + id + ' keeps her result, exact:false, ok = the verifier\'s rounding verdict (' + (x && x.ok) + ')'); });
+  })();
+}
+console.log('eval-restore: ' + nApplied + ' applied corrections, ' + nRestore + ' exact restores, ' + nNone + ' cases with no retract (' + nAsk + ' asks)');
+
+/* ================= 4. units ================= */
+section('units');
+function oneDatum(value, unit) { return [EV.event('Datum', { id: 'ev_u_1', at: atOf(0), src_msg: 'm0', span: '', by: 'page', run: 'u', payload: { rid: 'd1', name: 'q', value: value, unit: unit } }),
+  EV.event('Calc', { id: 'ev_u_2', at: atOf(1), src_msg: 'm0', by: 'page', run: 'u', payload: { rid: 'c1', expr: '$1*2', inputs: ['d1'], result: String(Number(value) * 2) }, derive: { inputs: ['d1'], result: String(Number(value) * 2), expr: '$1*2' } })]; }
+function corr(fixSpan, fixValue, k) { return EV.event('Correction', { id: 'ev_u_c' + (k || 1), at: atOf(2 + (k || 1)), src_msg: 'm1', span: fixSpan, by: 'extractor@t', run: 'u', payload: { corr_id: 'cr' + (k || 1), mode: 'fix', target: { kind: 'datum', id: 'd1', msg_id: '', old_span: '' }, fix_span: fixSpan, fix_value: fixValue, rests: [] } }); }
+function outcome(log) { const f = EV.fold(log), t = f.trail.filter(x => x.kind === 'Correction').pop(); return { st: f.state, t: t }; }
+const UNIT_CASES = [
+  // [datum value, datum unit, her fix span, fix value, expected status, expected new value]
+  ['500000', 'تومان', '۵ میلیون ریال', '5000000', 'refused', '500000'],          // same amount in rial ⇒ no-op, no row, nothing stale
+  ['500000', 'تومان', '۶ میلیون ریاله', '6000000', 'applied', '600000'],         // rial ⇒ toman, exactly
+  ['500000', 'تومن', '۵۰۰ هزار تومان', '500000', 'refused', '500000'],            // spelling variants of one unit
+  ['14', 'روز', '۲ هفته', '2', 'refused', '14'],                                    // two weeks = fourteen days
+  ['14', 'روز', '۳ هفته', '3', 'applied', '21'],
+  ['18', 'ماه', '۱٫۵ سال', '1.5', 'refused', '18'],                                 // a year and a half = 18 months
+  ['18', 'ماه', '۲ سال', '2', 'applied', '24'],
+  ['30', 'روز', '۱ ماه', '1', 'refused', '30'],                                     // a month is not a fixed number of days ⇒ ask, never 30
+  ['100', 'دلار', '۵ میلیون تومان', '5000000', 'refused', '100'],                  // a market rate is not a closed class ⇒ ask
+  ['30', 'سانت', '۰٫۴ متر', '0.4', 'applied', '40'],                                // metre ⇒ centimetre
+  ['2', 'کیلو', '۲۰۰۰ گرم', '2000', 'refused', '2'],
+  ['12', 'متر', '۱۳ متره', '13', 'applied', '13'],                                   // her copula suffix on the unit
+  ['12', '', '۱۳ متر', '13', 'applied', '13'],                                       // a unit named for the first time
+  ['12', 'متر', '۱۲', '12', 'refused', '12'],                                        // the same number ⇒ no-op
+  ['12', 'متر', '', '', 'refused', '12'],                                            // an empty fix ⇒ no row
+];
+UNIT_CASES.forEach(([v, u, fs_, fv, status, nv], i) => {
+  const o = outcome(oneDatum(v, u).concat([corr(fs_, fv)])), d = o.st.data[0];
+  ok(o.t && o.t.status === status, 'units ' + i + ' «' + fs_ + '» on ' + v + ' ' + u + ': ' + status + ' (got ' + (o.t && o.t.status) + (o.t && o.t.reason ? ': ' + o.t.reason : '') + ')');
+  ok(d.value === nv, 'units ' + i + ': value ' + nv + ' (got ' + d.value + ')');
+  ok(status === 'applied' ? d.corr.length === 1 && o.st.calcs[0].stale : d.corr.length === 0 && !o.st.calcs[0].stale && !o.st.corrections.length, 'units ' + i + ': ' + (status === 'applied' ? 'one row and the calc is stale' : 'no row and nothing stale'));
+});
+{ const o = outcome(oneDatum('30', 'روز').concat([corr('۱ ماه', '1')])); ok(o.st.asks.length === 1 && /incommensurable/.test(o.t.reason), 'day ⇄ month asks once (incommensurable), never assumes 30 days'); }
+{ const o = outcome(oneDatum('100', 'دلار').concat([corr('۵ میلیون تومان', '5000000')])); ok(o.st.asks.length === 1, 'dollar ⇄ toman asks once'); }
+{ const o = outcome(oneDatum('500000', 'تومان').concat([corr('۵ میلیون ریال', '5000000')])); ok(o.st.asks.length === 0 && /no-op/.test(o.t.reason), 'toman ⇄ rial same amount: a no-op, not a question'); }
+{ const o = outcome(oneDatum('12', 'متر').concat([corr('۱۳ متر و ۲۰ سانت', '13.2')])); ok(o.t.status === 'refused' && o.st.asks.length === 1, 'two units in one fix ⇒ refused with one question (the store does not pick one)'); }
+{ const o = outcome(oneDatum('', 'متر').concat([corr('۱۳ متر', '13')])); ok(o.t.status === 'applied' && o.st.data[0].value === '13' && o.st.data[0].corr.length === 0 && !o.st.corrections.length && o.st.calcs[0].stale, 'a first value (no old one) is booked without a row — never «(corrected ⇐ «»)» — and its dependents are stale'); }
+{ const o = outcome(oneDatum('500000', 'تومان').concat([corr('۶ میلیون ریاله', '6000000')])); ok(o.st.calcs[0].stale.nums[0].re === 1200000, 'the recompute uses the converted value (600000 × 2)'); }
+
+/* ================= 5. properties ================= */
+section('properties');
+const SEED = Number(process.env.LLA_ML2_SEED || 20261223);
+function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const R = rng(SEED);
+const ri = n => Math.floor(R() * n), pick = a => a[ri(a.length)];
+const UNITS = [['تومان', 'ریال', 10], ['روز', 'هفته', 1 / 7], ['ماه', 'سال', 1 / 12], ['سانت', 'متر', 0.01], ['', '', 1]];
+const EXPRS = [k => Array.from({ length: k }, (_, i) => '$' + (i + 1)).join('+'), k => Array.from({ length: k }, (_, i) => '$' + (i + 1)).join('*'), k => k === 1 ? '$1*3' : '$1-$2', k => '(' + Array.from({ length: k }, (_, i) => '$' + (i + 1)).join('+') + ')*2'];
+let evn = 0; const nid = () => 'ev_g_' + (++evn);
+// a random graph: data, calcs over earlier nodes, plans/results citing calcs
+function randGraph(nD, nC, nX, seq) {
+  const ev = [], vals = {}, units = {}, ids = [];
+  for (let i = 0; i < nD; i++) { const id = 'd' + i, u = pick(UNITS), v = 1 + ri(40); vals[id] = v; units[id] = u[0]; ids.push(id);
+    ev.push(EV.event('Datum', { id: nid(), at: atOf(seq.k++), src_msg: 'm' + i, span: '', problem_id: pick(['p1', 'p2']), by: 'page', run: 'g', payload: { rid: id, name: id, value: String(v), unit: u[0] } })); }
+  const calcIds = [];
+  for (let i = 0; i < nC; i++) { const k = 1 + ri(Math.min(3, ids.length)), ins = []; while (ins.length < k) { const x = pick(ids); if (ins.indexOf(x) < 0) ins.push(x); }
+    const expr = pick(EXPRS)(ins.length), res = V.evalExpr(expr, ins.map(x => vals[x])), id = 'c' + i; vals[id] = res; ids.push(id); calcIds.push(id);
+    ev.push(EV.event('Calc', { id: nid(), at: atOf(seq.k++), src_msg: 'mc' + i, span: '', problem_id: 'p1', by: 'page', run: 'g', payload: { rid: id, expr: expr, inputs: ins, result: String(res), approx: false }, derive: { inputs: ins, result: String(res), expr: expr } })); }
+  for (let i = 0; i < nX && calcIds.length; i++) { const ins = [pick(calcIds)], kind = pick(['Plan', 'Result']), id = (kind === 'Plan' ? 'pl' : 'rs') + i;
+    ev.push(EV.event(kind, { id: nid(), at: atOf(seq.k++), src_msg: 'mx' + i, span: '', problem_id: 'p1', by: 'page', run: 'g', payload: kind === 'Plan' ? { rid: id, text: 'plan ' + i, when: { span: '', hour: '', iso: '' } } : { rid: id, kind: 'final', value: '', step: '' }, derive: { inputs: ins, result: '', expr: '' } })); }
+  return { ev, vals, units, data: ids.filter(x => x[0] === 'd'), calcs: calcIds };
+}
+// a random correction of a datum: a real change, a no-op (same value / same amount in a commensurable unit / empty), or an incommensurable unit
+function randCorr(g, cur, seq, kindHint) {
+  const d = pick(g.data), u = g.units[d], v = cur[d], r = R(), row = UNITS.find(x => x[0] === u) || ['', '', 1];
+  let span = '', fv = '', expect = 'applied', nv = v;
+  const kind = kindHint || (r < 0.45 ? 'change' : r < 0.6 ? 'same' : r < 0.72 ? 'conv' : r < 0.82 ? 'convsame' : r < 0.9 ? 'empty' : 'incomm');
+  if (kind === 'change') { nv = v + 1 + ri(30); fv = String(nv); span = String(nv) + (u ? ' ' + u : ''); }
+  else if (kind === 'same') { fv = String(v); span = String(v); expect = 'refused'; }
+  else if (kind === 'empty') { expect = 'refused'; }
+  else if ((kind === 'conv' || kind === 'convsame') && row[1]) { const base = kind === 'conv' ? v + 1 + ri(30) : v; const w = +(base * row[2]).toPrecision(12); fv = String(w); span = w + ' ' + row[1]; nv = base; expect = kind === 'conv' ? 'applied' : 'refused'; }
+  else if (kind === 'incomm' && u && u !== 'تومان') { fv = '7'; span = '7 دلار'; expect = 'refused'; }
+  else { nv = v + 1 + ri(30); fv = String(nv); span = String(nv); }
+  if (expect === 'applied' && V.numEq(nv, v)) expect = 'refused';
+  const e = EV.event('Correction', { id: nid(), at: atOf(seq.k++), src_msg: 'mk' + seq.k, span: span, problem_id: 'p1', by: 'extractor@g', run: 'g', payload: { corr_id: 'k' + seq.k, mode: 'fix', target: { kind: 'datum', id: d, msg_id: '', old_span: '' }, fix_span: span, fix_value: fv, rests: [] } });
+  return { e, d, nv, expect };
+}
+// the independent oracle of take-back: an Undo is active unless an active later Undo supersedes it; undone events and every Undo are dropped
+function effective(log) {
+  const byId = {}; log.forEach((e, i) => { byId[e.id] = i; });
+  const memo = {};
+  function undone(id) { if (id in memo) return memo[id]; memo[id] = false; memo[id] = log.some(u => u.kind === 'Undo' && u.supersedes === id && byId[u.id] > byId[id] && !undone(u.id)); return memo[id]; }
+  return log.filter(e => e.kind !== 'Undo' && !undone(e.id));
+}
+// the independent oracle of staleness: N is stale iff an input changed after N was (re)defined, or an input is stale — computed by BFS
+function oracleStale(log, fold) {
+  const seqOf = {}; log.forEach((e, i) => { seqOf[e.id] = i; });
+  const applied = fold.trail.filter(t => t.status === 'applied');
+  const nodes = {}, lastChange = {};
+  effective(log).forEach(e => { const rid = e.payload && e.payload.rid; if (rid && (e.kind === 'Datum' || e.derive)) { nodes[rid] = { id: rid, inputs: (e.derive && e.derive.inputs) || [], def: seqOf[e.id] }; lastChange[rid] = seqOf[e.id]; } });
+  applied.forEach(t => { if (nodes[t.target]) { lastChange[t.target] = Math.max(lastChange[t.target], seqOf[t.ev]); nodes[t.target].def = Math.max(nodes[t.target].def, seqOf[t.ev]); } });
+  const direct = Object.values(nodes).filter(n => n.inputs.some(i => nodes[i] && lastChange[i] > n.def)).map(n => n.id);
+  const graph = Object.values(nodes);
+  return [...new Set(direct.concat(runnerReach(graph, direct)))].sort();
+}
+const P = { P1: 0, P2a: 0, P2b: 0, P3: 0, P4: 0, P5: 0 };
+function noNoop(st) {
+  const rows = [].concat(...[].concat(st.data, st.calcs, st.plans, st.guesses, st.steps, st.deadlines, st.fcasts).map(x => x.corr || [])).concat(st.corrections);
+  return rows.every(r => r.new !== '' && r.new != null && r.old !== '' && r.old != null && r.old !== r['new'] && !(r.old !== '' && !isNaN(Number(r.old)) && !isNaN(Number(r['new'])) && V.numEq(Number(r.old), Number(r['new']))));
+}
+const N_RANDOM = Number(process.env.LLA_ML2_N || 400);
+for (let t = 0; t < N_RANDOM; t++) {
+  const seq = { k: 0 }, g = randGraph(2 + ri(6), 1 + ri(7), ri(3), seq);
+  let log = g.ev.slice(); const cur = Object.assign({}, g.vals);
+  // P2a: one real change ⇒ stale set = plain reachability from the corrected datum
+  { const one = randCorr(g, cur, seq, 'change'), L1 = log.concat([one.e]), st1 = EV.state(L1);
+    ok(eq(EV.staleIds(st1), runnerReach(EV.graph(EV.state(log)), [one.d])), 'P2a #' + t + ': one correction of ' + one.d + ' ⇒ stale = reachability'); P.P2a++;
+    // P5: relabel every datum value ×7 (and the fix): the stale set is the same — the store reads edges, not digits
+    const relab = L1.map(e => { const x = clone(e); if (x.kind === 'Datum') x.payload.value = String(Number(x.payload.value) * 7); if (x.kind === 'Correction') { x.payload.fix_value = String(Number(x.payload.fix_value) * 7); x.payload.fix_span = x.payload.fix_value; } if (x.kind === 'Calc') { x.payload.result = ''; x.derive.result = ''; } return x; });
+    ok(eq(EV.staleIds(EV.state(relab)), EV.staleIds(st1)), 'P5 #' + t + ': relabelled values ⇒ the same stale set'); P.P5++; }
+  // a random sequence of corrections with interleaved new calcs, then random take-backs
+  const nK = 1 + ri(6); const corrs = [];
+  for (let k = 0; k < nK; k++) {
+    const c = randCorr(g, cur, seq); log.push(c.e); corrs.push(c);
+    const tr = EV.fold(log).trail.find(x => x.ev === c.e.id);
+    ok(tr && tr.status === c.expect, 'P4 #' + t + '.' + k + ': ' + c.e.payload.fix_span + ' on ' + c.d + ' (' + cur[c.d] + ' ' + g.units[c.d] + ') ⇒ ' + c.expect + ' (got ' + (tr && tr.status) + (tr && tr.reason ? ': ' + tr.reason : '') + ')'); P.P4++;
+    if (tr && tr.status === 'applied') cur[c.d] = c.nv;
+    if (R() < 0.3 && g.calcs.length) { const ins = [pick(g.calcs.concat(g.data))], id = 'n' + t + '_' + k; log.push(EV.event('Calc', { id: nid(), at: atOf(seq.k++), src_msg: 'mn', span: '', problem_id: 'p1', by: 'page', run: 'g', payload: { rid: id, expr: '$1+1', inputs: ins, result: '' }, derive: { inputs: ins, result: '', expr: '$1+1' } })); g.calcs.push(id); }
+  }
+  const nU = ri(4);
+  for (let k = 0; k < nU; k++) { const targets = log.filter(e => e.kind === 'Correction' || e.kind === 'Undo'); if (!targets.length) break; log = EV.takeBack(log, pick(targets).id, { at: atOf(seq.k++), by: 'her', run: 'tb' + k }); }
+  const f = EV.fold(log), st = f.state;
+  // P1: take-back = replay without
+  ok(eq(st, EV.state(effective(log))), 'P1 #' + t + ': fold(log with ' + nU + ' take-backs) = fold(the log without the taken-back events)'); P.P1++;
+  // P2b: staleness = the independent oracle
+  ok(eq(EV.staleIds(st), oracleStale(log, f)), 'P2b #' + t + ': stale ' + J(EV.staleIds(st)) + ' = oracle ' + J(oracleStale(log, f))); P.P2b++;
+  // P3: twice, and the log untouched
+  const before = J(log); const again = EV.state(log); ok(eq(again, st) && J(log) === before && eq(EV.state(clone(log)), st), 'P3 #' + t + ': folding twice (and a copy) gives the same state; the log is not mutated'); P.P3++;
+  // P4: no no-op row anywhere
+  ok(noNoop(st), 'P4 #' + t + ': no no-op correction row'); P.P4++;
+}
+// the same properties on the eval graphs: random correction sequences over each labelled case's open graph, then random take-backs
+let nEvalProp = 0;
+for (const c of STALE_CASES.concat(RETRACT_CASES).filter(c => c.context.open && (c.context.open.data || []).length)) {
+  for (let rep = 0; rep < 5; rep++) {
+    const r = replayCase(c); let log = r.log.slice(); const dataIds = EV.state(log).data.map(x => x.id); const seq = { k: 10 };
+    for (let k = 0; k < 1 + ri(4); k++) { const st = EV.state(log), d = pick(dataIds), x = st.data.find(y => y.id === d), v = Number(x.value || 0), same = R() < 0.25, nv = same ? v : v + 1 + ri(9);
+      log.push(EV.event('Correction', { id: nid(), at: atOf(seq.k++), src_msg: 'me', span: String(nv), problem_id: x.problem_id || '', by: 'extractor@g', run: 'e', payload: { corr_id: 'e' + seq.k, mode: 'fix', target: { kind: 'datum', id: d, msg_id: '', old_span: '' }, fix_span: String(nv), fix_value: String(nv), rests: [] } })); }
+    const one = log.slice(0, r.log.length + 1), f1 = EV.fold(one), t1 = f1.trail.filter(t => t.status === 'applied');
+    if (t1.length && r.log.length === r.base.length) ok(eq(EV.staleIds(f1.state), runnerReach(EV.graph(f1.state), t1.map(t => t.target)).concat([]).sort()), c.id + ' rep ' + rep + ': eval graph, one correction ⇒ stale = reachability');
+    for (let k = 0; k < ri(3); k++) { const ts = log.slice(r.base.length).filter(e => e.kind === 'Correction' || e.kind === 'Undo'); if (!ts.length) break; log = EV.takeBack(log, pick(ts).id, { at: atOf(seq.k++), by: 'her', run: 'eb' + k }); }
+    const f = EV.fold(log);
+    ok(eq(f.state, EV.state(effective(log))), c.id + ' rep ' + rep + ': eval graph take-backs = replay without');
+    ok(eq(EV.staleIds(f.state), oracleStale(log, f)), c.id + ' rep ' + rep + ': eval graph stale = oracle');
+    ok(noNoop(f.state) && eq(EV.state(log), f.state), c.id + ' rep ' + rep + ': no no-op row; folding twice is the same');
+    nEvalProp++;
+  }
+}
+console.log('properties: seed ' + SEED + ', ' + N_RANDOM + ' random graphs — P1 take-back ' + P.P1 + ', P2a one-correction reachability ' + P.P2a + ', P2b oracle ' + P.P2b + ', P3 fold twice ' + P.P3 + ', P4 no-op ' + P.P4 + ', P5 digit-blind ' + P.P5 + '; eval-graph runs ' + nEvalProp);
+
+/* ================= 6. purity ================= */
+section('purity');
+const srcText = fs.readFileSync(path.join(SRC, 'a49_events.js'), 'utf8');
+const code = srcText.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+ok(!/[\u0600-\u06FF\uFB50-\uFDFF\uFE70-\uFEFF]|\\u0[67][0-9A-Fa-f]{2}/.test(srcText), 'no Arabic-script character (nor an escape of one) anywhere in a49');
+ok(!/\\d|0-9|\\u06F0|\\u0660/.test(code), 'no digit pattern in a49 (staleness is reachability, never digit matching)');
+ok(!/\bdocument\b|\bwindow\.|localStorage|sessionStorage|\bA\.S\b|Date\.now|new Date\(/.test(code), 'pure: no DOM, no storage, no clock');
+ok(!/\bFunction\(|\beval\(/.test(code), 'no eval / Function');
+ok(/a49_events\.js/.test(fs.readFileSync(path.join(path.dirname(SRC), '..', 'build.py'), 'utf8')), 'a49 is in build.py');
+{ const b = fs.readFileSync(path.join(path.dirname(SRC), '..', 'build.py'), 'utf8'); ok(b.indexOf('"a47_answer.js", "a49_events.js", "a50_verify.js"') >= 0, 'build order: a47, a49, a50'); }
+
+/* ---------- report ---------- */
+for (const [n, s] of Object.entries(sect)) console.log(n.padEnd(14) + String(s.pass).padStart(6) + ' passed' + (s.fail ? '  ' + s.fail + ' FAILED' : ''));
+console.log('total: ' + pass + ' passed, ' + fails.length + ' failed');
+if (fails.length) { console.log('FAILURES:\n' + fails.slice(0, 80).join('\n')); process.exitCode = 1; }
+else console.log('NO ERRORS');
