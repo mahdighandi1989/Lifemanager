@@ -29,7 +29,7 @@ Proof = `apps/learning-architecture/tests/test_tour1_r34_disp.js` (block names i
 | C28-7 | C pC3 p14 | NOT-DISP | 🧩 map name = raw statement instead of title: naming decided by the page (story family) |
 | C28-5 | C pwC2 s94 | NOT-DISP | title «و یه سومی: …» — problem naming (story) |
 | C33-18 | C s23 s106 | NOT-DISP | statement «۳۰هه» double suffix — the statement record was rewritten (take/verify) |
-| C28-21 | C aC1 s12 | OPEN | ««…»» is in the 🧭 bar of the page view (not a system line); the gateway's «« »» rule covers system lines and 📜 only |
+| C28-21 | C aC1 s12 | FIXED (system line + 📜) | replay C_aC1 t12…: «برگشت به مسئلهٔ اصلی ««…»»» ⇒ «…«…»…»; the same doubled quote inside the 🧭 bar of the page view (r.x) is not covered by the gateway — OPEN there |
 | C22-5 | C s22 s129 | NOT-DISP | the row text «مهلتش …» is the date reader's choice of span (DATE family) |
 | C31-14 | C oC1 p22 | NOT-DISP | rules dropped from the prompt for space — prompt budget, not her display |
 | C31-16 | C oC1 s61 | OPEN | 3-line plan collapsed into one line in 📜 (plan text normalised at capture; the 📜 shows the stored text) |
@@ -42,3 +42,27 @@ Proof = `apps/learning-architecture/tests/test_tour1_r34_disp.js` (block names i
 | D31-3 | D arD2 📜 | OPEN | «(۲۴ ⇐ ۲۶، ۳۲ ⇐ ۴۰ …)» in the 📜 retract summary uses old ⇐ new while every other line uses new ⇐ old; its builder was not traced in this cycle (a candidate is a27 `chLineMulti`, which writes «o» ⇐ «n») — not changed, not proven |
 | R33-D-7 | D pwD1 p8 | NOT-DISP | «تأییدِ تو ✓» on a ✗ step she did not confirm — prior-verdict scope decision (PRIOR) |
 | R33-D-20 | D dp3 p7 | NOT-DISP | prompt text (pinned goal «🎯 مجهول هنوز «» …») — model-facing; the empty «» comes from the goal record (story) |
+
+## Flags
+`APP.Q31.DS34_NOOP`, `APP.Q31.DS34_TECH`, `APP.Q31.DS34_REG` — default false (new behaviour); true = old path; runtime-read, presettable via `window.__llaQ31`; recorded in `docs/overhaul/REMOVAL_CANDIDATES.md`; each has a two-sided block in the test.
+Kept on purpose (not word guesses): the elder age rule («سالمند «شما» می‌گیرد» — reply guard branch and `regOf`), the young-age default, the profile, an explicit request («با من تو حرف بزن», `regAsk23`).
+
+## Replay (24 r33 runs; BASE = f4318b29 build, NEW = final build; `tour1_r31_fullreplay.js diff`, no exclusions) — 551 of 2093 turns changed in 17 runs
+Most changed turns are carry-over: once a stored line changes, every later turn's message list / 📜 log differs.
+| Run | Turns | Class | Why |
+|---|---|---|---|
+| A_s01 | 35 | intended + environment + side effect | A31-3: no pronoun rewrite request ⇒ the coach's first (all-«تو») reply is shown; model `reg` stored. Environment: 🎯 list order, card order at equal due, a `past32_<time>` id. Side effect: a 📜 plan-history row «—» (⇐ «۱۳ آذر») is hidden by the empty-side rule (the day was cleared) |
+| B_s15, B_bp2 | 5, 37 | intended | B32·D1: the model reported «شما» ⇒ the page's lines and views are in «شما» |
+| B_s18, B_oB1, C_s23 | 34, 51, 114 | intended | statement pair whose two clipped sides are identical ⇒ only the current value is shown (no fake «اصلاح شد ⇐ same») |
+| B_nB2, C_aC2 | 3, 23 | intended | «ثبت نشد: «pid» …» ⇒ plain line |
+| C_pC3 | 1 | intended | C28-22 |
+| C_s25 | 3 | intended | C33-6 toast labels in «شما»; model `reg` stored |
+| C_s22 | 3 | environment + intended | case ids / key order; `reg` key |
+| C_aC1 | 70 | intended | C28-21 ««…»» ⇒ «…» in a system line |
+| D_tD3 | 47 | intended | D30-9 |
+| D_pwD1 | 1 | intended | 🎯 verdict history row «داوریِ پیشین: …» instead of «باز» ⇐ «» |
+| B_s19 | 56 | intended + environment | B27·D4 windowed pair ⇒ whole values; `reg` key; 🎯 order |
+| C_pwC1 | 67 | intended | C31-15: the reply is not rewritten for «مسیرِ شما» |
+| C_pwC2 | 1 | intended | `reg` key in coach state |
+Unchanged: B_nB1, B_tB1z, C_s21, C_oC1, D_s35, D_arD2, D_dp3 (📜 fixes are not in the dump unless the dossier was open — the test reads them).
+**Unexplained: 0.** Closed questions to her (distinct page question lines in these 24 replays, `scratch disp34/qcount.js`): **110 ⇒ 110**, no run changed.
