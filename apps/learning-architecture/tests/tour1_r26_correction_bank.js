@@ -115,7 +115,11 @@ async function run(ctx) {
     if (NC[n]) { out.summary.nc++; out.nc[n] = NC[n]; continue; }
     if (!C[n]) { out.summary.nc++; out.nc[n] = 'no check written'; out.fail.push(tag + ' — no check'); out.summary.fail++; continue; }
     if (process.env.ONLY && !process.env.ONLY.split(',').includes(String(n))) continue;
+    /* دورِ ۳۳ (stale33): موردی که فقط با رابطهٔ حدسیِ میانِ رکوردها (ردهٔ د، قرنطینهٔ Q31.S33_IMPL) سبز بود دوسویه سنجیده می‌شود — با پرچم باید سبز بماند؛ بی پرچم «REOPENED-BY-QUARANTINE» با نام */
+    const Q33 = { 44: ['S33_IMPL'] }, q33 = Q33[n]; let r0 = null;
+    if (q33) { try { await ev((F) => { F.forEach((k) => { APP.Q31[k] = false; }); }, q33); r0 = await C[n](); } catch (ex) { r0 = { ok: false }; } await ev((F) => { F.forEach((k) => { APP.Q31[k] = true; }); }, q33); }
     let r; try { r = await C[n](); } catch (ex) { r = { ok: false, got: 'exception ' + String(ex && ex.stack || ex).split('\n').slice(0, 3).join(' | ') }; }
+    if (q33) { await ev((F) => { F.forEach((k) => { APP.Q31[k] = false; }); }, q33); out.nc[n] = (r0 && r0.ok ? 'green without ' : 'REOPENED-BY-QUARANTINE (named, expected) without ') + q33.join('+') + (r.ok ? '' : ' — and RED with the flag on'); }
     if (r.ok) out.summary.pass++; else { out.summary.fail++; out.fail.push(tag + ' got ' + J(r.got).slice(0, +process.env.GOTN || 1500)); } }
   return out;
 }
