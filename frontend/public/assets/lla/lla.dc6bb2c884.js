@@ -67971,7 +67971,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     function lid(x) { x = str(x); return own(localIds, x) ? run + "#" + x : x; }
     var localIds = {}; ((out.parts || {}).data || []).forEach(function (d) { localIds[d.id] = true; }); (out.calc || []).forEach(function (c) { localIds[c.id] = true; });
     function push(kind, o, pr) {
-      events.push(EV.event(kind, Object.assign({ id: "ev_" + run + "_" + (++n), at: at, src_msg: mid, by: by, run: run, problem_id: pr === undefined ? defPid : pref(pr) || defPid }, o)));
+      events.push(EV.event(kind, Object.assign({ id: "ev_" + run + "_" + (++n), at: at, src_msg: mid, by: by, run: run, problem_id: pr === undefined || str(pr) === "" ? defPid : pref(pr) }, o)));   // an item's own problem_ref overrides the message default; "none" = no problem
     }
     function drop(field, i, reason) {
       dropped.push({ field: field, i: i, reason: reason });
