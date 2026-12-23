@@ -16,6 +16,11 @@
 //             records, the prompts sent to the coach and the closed questions to her are identical (after the replay's own normalizer)
 //             to flag off, on four round-33 runs with corrections, take-backs and plans (C_aC3, B_s14, B_oB1, B_dB1)
 //   purity    a52 holds no Arabic-script character; the bundle carries a52 last; the shadow never writes (S.put / S.del / localStorage)
+//   s5        (ml2 S5, STATE rulings Q2/Q3) on a live page with synthetic records: ONE id space (the shadow is seeded with EV49.fromOpen of the
+//             page's own records at the session's first turn — the context lists the page ids, an output that names them is accepted); the
+//             Q51 ask queue (at most one question per turn, its id in the next context, her answer binds ONLY by question_id); the follow-up
+//             «[سامانه…]» turn (the chain is compared again, the earlier entries are marked superseded); the old-side projection of step
+//             reports, checks and tool-fit replies; the per-turn ml2rec record (design §6.1) handed to window.__llaML2Record
 // No expectation is tied to a calendar date (the clock is the fixture's). Exit code 1 on any failure; prints «NO ERRORS» otherwise.
 // ONLY=off,fold,… runs some sections. LLA_FILE = another build (red-first: the build without a52 fails every section).
 'use strict';
@@ -156,7 +161,10 @@ function sameVisible(a, b, tag) {
       const of = (t, fam) => E.filter(e => e.msg_id === at(t) && (!fam || e.family === fam));
       ok(E.length > 0 && E.every(e => e.turn > 0 && e.family && e.key && e.kind && 'old' in e && 'ml2' in e && e.prov && ('old' in e.prov) && ('ml2' in e.prov) && e.msg_id), 'every entry carries turn, msg_id, family, key, kind, old value, new value and both provenances (' + E.length + ' entries)');
       ok(E.every(e => e.family === '*' || ['ST', 'STORY', 'TK', 'DATE', 'LOOP', 'STAGE', 'FC'].indexOf(e.family) >= 0), 'families are ST, STORY, TK, DATE, LOOP, STAGE, FC');
-      ok(of(T_PAST).length === 0, 'AGREE (past act «۲۰ آبان رفتم بانک …»): no difference in any family on that turn :: ' + J(of(T_PAST)));
+      /* S5: the old side now also projects the a47 arbiter's decisions (answer|<kind>); on this turn it bound her past act to four date questions
+         and a done question by word matching — LOOP entries the classifier marks intended (ARB-NARROWED / ARB-GONE); every other family agrees */
+      ok(of(T_PAST).filter(e => e.family !== 'LOOP').length === 0 && of(T_PAST, 'LOOP').every(e => e.kind === 'only_old' && /^answer\|/.test(e.key) && e.prov.old[0].src === 'a47 ARB.decide'),
+        'AGREE (past act «۲۰ آبان رفتم بانک …»): no difference in any family but the old arbiter\'s word-matched answers (LOOP) :: ' + J(of(T_PAST).map(e => [e.family, e.kind, e.key])));
       const dP = of(T_PLANS, 'DATE');
       ok(dP.length === 2 && dP.some(e => e.kind === 'only_old' && /^plan\|سهشنبه میرم آزمایشگاه$/.test(e.key) && e.prov.old[0].src.indexOf('session.plans#') === 0)
         && dP.some(e => e.kind === 'only_ml2' && /^plan\|چهارشنبه هم میرم بازار$/.test(e.key) && /^ev_t\d+_1$/.test(e.prov.ml2[0].ev) && e.prov.ml2[0].span === 'چهارشنبه هم می‌رم بازار'),
@@ -208,6 +216,64 @@ function sameVisible(a, b, tag) {
         ok(TT.length > 0 && TT.every(t => t.ok), name + ': the shadow ran on every turn of hers (' + TT.length + ')');
         sameVisible(OFF, ON, name + ' (' + upto + ' steps; ' + what + ')'); await on.close();
       }
+    }
+    /* ================= s5 ================= */
+    if (want('s5')) {
+      cur = 's5';
+      const R = await run('B_s14', 2);
+      const o = await R.page.evaluate(async ([SCH]) => {
+        const SH = APP.SH52, S = APP.S, o = {}; APP.Q31 = APP.Q31 || {}; const was = APP.Q31.ML2_SHADOW; APP.Q31.ML2_SHADOW = true; SH.reset();
+        const recs = []; window.__llaML2Record = (r) => { recs.push(r); return true; };
+        const liveWas = APP.liveAll; APP.liveAll = () => [{ p: { id: 'pb_l_t5aaaaaa', title: 'مسئلهٔ آزمون' } }];
+        S.put({ id: 'eprog_pb_l_t5aaaaaa', type: 'eprog', solve: { live: { steps: [{ id: 'ls1', text: 'گام یک', out: { from: 'chat', mid: 'u1', what: 'گام یک را انجام دادم' } }], pre22: { sys: [{ id: 'y1', number: 104, state: 'other', otherQuote: 'از راهِ دیگری رفتم' }] } } } });
+        S.put({ id: 'dl_t5aaaaaa', type: 'deadline', what: 'تحویلِ گزارش', date: '2030-01-02', done: false });
+        const at = new Date().toISOString();
+        const s = { id: 's_t5aaaaaa', msgs: [{ role: 'user', text: 'فردا گزارش را می‌نویسم؛ حساب: ۴ + ۵ = ۹', at: at, seq: 1 }], plans: [{ id: 'pl_t5aaaaaa', text: 'نوشتنِ پیش‌نویس', when: '2030-01-01', state: 'open' }],
+          coach: { checkRep: { key: 'k1', msgs: ['u1'] } }, pinned: 'تمامِ گزارش تا ماهِ بعد' };
+        /* the outputs: turn 1 names the page's plan by its page id and leaves a calc reading uncertain (an asking field ⇒ one question);
+           turn 2 answers that question by its id */
+        const fill = (ctx, f) => { const deref = (x) => { while (x && x.$ref) { const d = SCH.$defs[x.$ref.replace('#/$defs/', '')]; x = Object.assign({}, d, x); delete x.$ref; } return x; };
+          const emp = (x0, n) => { const x = deref(x0), t = [].concat(x.type || []); if (n === 'problem_ref') return 'none'; if (t.includes('array')) return []; if (t.includes('null')) return null; if (t.includes('boolean')) return false;
+            if (t.includes('integer')) return x.minimum > 0 ? null : 0; if (t.includes('object')) { const r = {}; (x.required || []).forEach(k => { r[k] = emp(x.properties[k], k); }); return r; }
+            if (t.includes('string')) { if ('const' in x) return x.const; if (x.enum) return x.enum.includes('') ? '' : x.enum.includes('none') ? 'none' : x.enum[0]; return ''; } return null; };
+          const fl = (x0, v, n) => { const x = deref(x0), t = [].concat(x.type || []); if (v === undefined) return emp(x0, n); if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && x.properties) { const r = {}; (x.required || []).forEach(k => { r[k] = fl(x.properties[k], v[k], k); }); return r; } if (t.includes('array') && Array.isArray(v) && x.items) return v.map(y => fl(x.items, y, n)); return v; };
+          return fl(SCH, Object.assign({ v: SCH.properties.v.const, msg_id: ctx.msg.id }, f), ''); };
+        const ctxs = [];
+        SH.transport = (ctx) => { ctxs.push(JSON.parse(JSON.stringify(ctx))); if (ctxs.length === 1) return Promise.resolve(JSON.stringify(fill(ctx, { plan_done: [{ plan_id: 'pl_t5aaaaaa', done: true, span: 'فردا گزارش را می‌نویسم', when: { span: '', hour: '', iso: '' } }],
+              uncertain: [{ field: 'calc', span: '۴ + ۵ = ۹', options: ['۴ + ۵', '۹'] }] })));
+          const q = (ctx.open.questions || [])[0] || {}; return Promise.resolve(JSON.stringify(fill(ctx, { answers: [{ question_id: q.id || 'q_none', value: 'value', value_span: '۹', span: 'همان ۹' }] }))); };
+        try {
+          SH.beforeTurn(s, s.msgs[0].text); const bx = SH.S[s.id];
+          o.seed = bx.log.map(e => [e.kind, e.by, e.run, (e.payload || {}).rid || '']);
+          SH.afterTurn(s, { reply: 'باشه.' }); await SH.idle();
+          s.msgs.push({ role: 'ai', text: 'کدام؟', at: at }); s.msgs.push({ role: 'user', text: 'همان ۹', at: at, seq: 2 });
+          SH.beforeTurn(s, 'همان ۹'); SH.afterTurn(s, { reply: 'باشه.' }); await SH.idle();
+          o.ctx1 = ctxs[0] && { plans: ctxs[0].open.plans.map(p => p.id), problems: ctxs[0].open.problems.map(p => p.id), deadlines: ctxs[0].open.deadlines.map(d => d.id), goal: ctxs[0].open.goal };
+          o.ctx2q = ctxs[1] && ctxs[1].open.questions; o.lastQ = ctxs[1] && ctxs[1].open.last_question;
+          o.events1 = (recs[0] || {}).events && recs[0].events.map(e => [e.kind, (e.payload || {}).plan_id || '']);
+          o.ask1 = recs[0] && recs[0].ask && { id: recs[0].ask.id, kind: recs[0].ask.kind }; o.bound2 = recs[1] && recs[1].bound; o.unbound2 = recs[1] && recs[1].unbound;
+          o.recKeys = recs[0] && Object.keys(recs[0]).sort();
+          const D = SH.diff(); o.loop2 = D.entries.filter(e => e.turn === 2 && e.family === 'LOOP').map(e => [e.kind, e.key, ((e.prov.ml2 || [])[0] || {}).question_id || '']);
+          o.ask1F = D.entries.filter(e => e.turn === 1 && e.family === 'LOOP' && /^ask#/.test(e.key)).map(e => [e.kind, ((e.prov.ml2 || [])[0] || {}).question_id]);
+          /* follow-up: the old engine writes a plan during an automatic system turn ⇒ the chain is compared again */
+          const n2 = D.entries.filter(e => e.turn === 2).length; s.plans.push({ id: 'pl_t5bbbbbb', text: 'خریدِ کاغذ', when: '', state: 'open' });
+          SH.afterSysTurn(s, {}, [], '[سامانه: ادامه بده.]'); await SH.idle();
+          o.fu = { before: n2, sup: D.entries.filter(e => e.turn === 2 && e.sup === 1).length, fu: D.entries.filter(e => e.turn === 2 && e.followup === 1).map(e => [e.family, e.kind, e.key]), turns: D.turns.filter(t => t.turn === 2).map(t => t.followup || 0) };
+          const F = SH.oldFacts(s); o.old = { stage: F.STAGE.map(x => x.key), loop: F.LOOP.map(x => [x.key, x.val]) };
+        } finally { APP.liveAll = liveWas; APP.Q31.ML2_SHADOW = was; SH.transport = null; delete window.__llaML2Record; S.del('eprog_pb_l_t5aaaaaa'); S.del('dl_t5aaaaaa'); }
+        return o;
+      }, [SCHEMA]);
+      ok(J(o.seed.filter(x => x[2] === 'open').map(x => x[0] + ':' + x[3]).sort()) === J(['Deadline:dl_t5aaaaaa', 'GoalUpdate:', 'NewProblem:pb_l_t5aaaaaa', 'Plan:pl_t5aaaaaa']) && o.seed.every(x => x[1] === 'page'),
+        'one id space: the first turn seeds the shadow with EV49.fromOpen of the page\'s own records (problem, open plan, open deadline, goal), by the page, with the page ids :: ' + J(o.seed));
+      ok(o.ctx1 && o.ctx1.plans.indexOf('pl_t5aaaaaa') >= 0 && o.ctx1.problems.indexOf('pb_l_t5aaaaaa') >= 0 && o.ctx1.deadlines.indexOf('dl_t5aaaaaa') >= 0 && !!o.ctx1.goal, 'the X48 context lists the PAGE\'s ids :: ' + J(o.ctx1));
+      ok(J(o.events1) === J([['PlanDone', 'pl_t5aaaaaa']]), 'an output that names a page id is accepted (PlanDone on pl_t5…) :: ' + J(o.events1));
+      ok(o.ask1 && o.ask1.kind === 'which' && /^q_which_\d+$/.test(o.ask1.id) && o.ask1F.length === 1 && o.ask1F[0][1] === o.ask1.id, 'Q51 in the shadow: the uncertain calc reading is ONE question with an id, the turn\'s LOOP fact carries it :: ' + J([o.ask1, o.ask1F]));
+      ok(Array.isArray(o.ctx2q) && o.ctx2q.length === 1 && o.ctx2q[0].id === o.ask1.id && o.lastQ && o.lastQ.id === o.ask1.id, 'the next context lists the open question by its id (and last_question) :: ' + J([o.ctx2q, o.lastQ]));
+      ok(o.bound2 && o.bound2.length === 1 && o.bound2[0].question_id === o.ask1.id && o.loop2.some(x => x[1] === 'answer|which' && x[2] === o.ask1.id), 'her answer binds ONLY by question_id; the LOOP fact is «answer|which» with that id :: ' + J([o.bound2, o.loop2]));
+      ok(o.recKeys && ['sid', 'turn', 'msg_id', 'at', 'model', 'v', 'ctx', 'tries', 'ok', 'out', 'events', 'dropped', 'asks', 'skipped', 'ms', 'usage'].every(k => o.recKeys.indexOf(k) >= 0), 'the ml2rec record of design §6.1 is handed to window.__llaML2Record :: ' + J(o.recKeys));
+      ok(o.fu.sup === o.fu.before && o.fu.fu.some(x => x[0] === 'DATE' && x[1] === 'only_old' && /خرید کاغذ/.test(x[2])) && J(o.fu.turns) === J([0, 1]), 'a follow-up «[سامانه…]» turn compares the chain again: the turn\'s earlier entries are superseded (sup), the plan the old engine wrote in the follow-up is a new entry :: ' + J(o.fu));
+      ok(o.old.stage.indexOf('step') >= 0 && o.old.stage.indexOf('check') >= 0 && o.old.loop.some(x => x[0] === 'sys|104' && x[1].kind === 'done_other_way'), 'old-side projection: a live step closed from the chat, coach.checkRep and a tool-fit reply (pre22 sys «other» ⇒ done_other_way) :: ' + J(o.old));
+      await R.close();
     }
     /* ================= purity ================= */
     if (want('purity')) {

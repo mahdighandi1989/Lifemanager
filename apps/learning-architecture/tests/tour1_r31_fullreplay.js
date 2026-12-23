@@ -74,10 +74,23 @@ const RICH = () => {
 };
 
 /* ml2 S3: منبعِ خروجیِ استخراج‌گر برای یک اجرا (opt.ml2 یا LLA_ML2_REC) — null یعنی سایه خاموش و بازپخش همان پیشین */
+/* ml2 S5: پروندهٔ ml2rec (design §6.1) — هر پوشه‌ای که t<NNN>.json دارد (…/<sid>/ml2rec/t001.json)، به ترتیبِ نوبت ⇒ همان قالبِ v1 (outputs: {text, msg_id, out | fail, model, by, ctx}) */
+function ml2recFiles(dir) { const out = []; const walk = (d) => { let L = []; try { L = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; }
+  L.forEach(x => { const f = path.join(d, x.name); if (x.isDirectory()) walk(f); else if (/^t\d{3,}\.json$/.test(x.name) && path.basename(d) === 'ml2rec') out.push(f); }); }; walk(dir);
+  return out.map(f => JSON.parse(fs.readFileSync(f, 'utf8'))).sort((a, b) => (a.turn - b.turn) || String(a.sid).localeCompare(String(b.sid))); }
+function ml2recLoad(dir, name) {
+  const R = ml2recFiles(dir); if (!R.length) return null;
+  return { v: 'ml2.rec.v1', run: name, from: 'ml2rec', outputs: R.map(r => Object.assign({ text: r.ctx && r.ctx.msg ? r.ctx.msg.text : null, msg_id: r.msg_id, model: r.model || '', by: r.by || '', ctx: r.ctx || null, turn: r.turn },
+    r.ok && r.out ? { out: r.out } : { fail: true })) };
+}
 function ml2Of(name, opt) {
   if (opt && opt.ml2) return Object.assign({}, opt.ml2);
   const P = process.env.LLA_ML2_REC; if (!P) return null;
-  let f = P; try { if (fs.statSync(P).isDirectory()) f = path.join(P, String(name).replace(/[\\/]/g, '_') + '.json'); } catch (e) { }
+  const nm = String(name).replace(/[\\/]/g, '_'); let f = P, isDir = false; try { isDir = fs.statSync(P).isDirectory(); } catch (e) { }
+  if (isDir) { const one = path.join(P, nm + '.json'), sub = path.join(P, nm);
+    if (fs.existsSync(one)) f = one;
+    else { const runDir = (d) => fs.existsSync(path.join(d, 'ml2rec')) || fs.readdirSync(d).some(x => fs.existsSync(path.join(d, x, 'ml2rec')));   /* <run>/<sid>/ml2rec ⇒ پوشهٔ یک اجرا */
+      const rd = fs.existsSync(sub) ? sub : runDir(P) ? P : null, rec = rd ? ml2recLoad(rd, name) : null; if (rec) return { rec, recFile: rd }; f = one; } }
   let rec = { v: 'ml2.rec.v1', run: name, outputs: [] }; try { rec = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { }   /* فایلِ گم‌شده ⇒ هر نوبت ExtractFailed */
   return { rec, recFile: f };
 }
@@ -147,6 +160,10 @@ async function replayRunOnce(browser, name, opt) {
   const ml2calls = [];   /* ml2 S3: هر بافتِ استخراج (فقط خواندنی) */
   if (ml2 && ml2.transport) await p.exposeFunction('__llaML2Transport', async (c) => { ml2calls.push(c); let o = null; try { o = await ml2.transport(c); } catch (e) { o = null; } return o == null ? '' : typeof o === 'string' ? o : JSON.stringify(o); });
   let ml2saved = null;
+  /* ml2 S5: LLA_ML2_RECORD=<dir> ⇒ هر نوبتِ سایه یک پروندهٔ ml2rec در <dir>/<run>/<sid>/ml2rec/t<NNN>.json (design §6.1)، هر منبعی که خروجی داد */
+  const ml2recDir = ml2 && (opt.ml2record || process.env.LLA_ML2_RECORD) ? path.join(opt.ml2record || process.env.LLA_ML2_RECORD, String(name).replace(/[\\/]/g, '_')) : null, ml2recs = [];
+  if (ml2) await p.exposeFunction('__llaML2Record', async (r) => { ml2recs.push(r); if (ml2recDir && r && r.sid) { const d = path.join(ml2recDir, String(r.sid), 'ml2rec'); fs.mkdirSync(d, { recursive: true });
+    if (ml2.label) Object.assign(r, ml2.label); fs.writeFileSync(path.join(d, 't' + String(r.turn).padStart(3, '0') + '.json'), JSON.stringify(r, null, 1)); } return true; });
   /* میزبان: برگه‌ها/درایو/نامه درون‌حافظه، ماندگار در بارگذاریِ دوباره (همان رفتارِ دیسکِ سازِ دونده) */
   const store = { sheets: {}, uploads: [], fid: 900, mails: 0 };
   await p.exposeFunction('__sheetSave', async (s) => { store.sheets[s.id] = JSON.parse(JSON.stringify(s)); return true; });
@@ -311,8 +328,10 @@ async function replayRunOnce(browser, name, opt) {
   holdOff = true; release(); await busy(45000);
   let ml2out = null;
   if (ml2) { ml2out = await p.evaluate(async () => { if (!window.APP || !APP.SH52) return null; await APP.SH52.idle(); return APP.SH52.export(); }).catch(e => ({ err: String(e && e.message || e) }));
-    if (ml2out) ml2out.calls = ml2calls;
-    if (process.env.LLA_ML2_DIFF && ml2out) { fs.mkdirSync(process.env.LLA_ML2_DIFF, { recursive: true }); fs.writeFileSync(path.join(process.env.LLA_ML2_DIFF, String(name).replace(/[\\/]/g, '_') + '.ml2diff.json'), JSON.stringify({ run: name, rec: ml2.recFile || null, diff: ml2out.diff, failed: Object.values(ml2out.sessions || {}).map(x => x.failed) }, null, 1)); } }
+    if (ml2out) { ml2out.calls = ml2calls; ml2out.recs = ml2recs; }
+    /* ml2 S5: هر سطرِ دیف ردهٔ design §7.2 را می‌گیرد (tests/ml2_classify.js: قاعده‌های نام‌دار + جدولِ دستیِ همان اجرا) */
+    if (ml2out && ml2out.diff && !opt.noClassify) { try { require('./ml2_classify.js').classifyLog(ml2out.diff, { run: name, recs: ml2recs }); } catch (e) { ml2out.classifyError = String(e && e.message || e); } }
+    if ((opt.ml2diff || process.env.LLA_ML2_DIFF) && ml2out) { const dd = opt.ml2diff || process.env.LLA_ML2_DIFF; fs.mkdirSync(dd, { recursive: true }); fs.writeFileSync(path.join(dd, String(name).replace(/[\\/]/g, '_') + '.ml2diff.json'), JSON.stringify({ run: name, rec: ml2.recFile || null, diff: ml2out.diff, failed: Object.values(ml2out.sessions || {}).map(x => x.failed) }, null, 1)); } }
   /* دورِ ۳۱ (bind): p — صفحهٔ همان اجرا برای آزمونی که با opt.upto تا نوبتی بازپخش می‌کند و سپس وضع را می‌خواند (بی اثر بر دامپ/دیف) */
   return { held, name, flavour: F, turns, map, unmatched, harness: { lost, restored: lost.restored || [] }, errors, close: () => ctx.close(), page: p, p, calls, ml2: ml2out };   /* page/calls: افزوده در دورِ ۳۱ (prior) برای آزمون‌ها؛ دامپ آن‌ها را نمی‌نویسد */
 }
@@ -327,6 +346,9 @@ function normalizer() { const ids = {}; let n = 0; const lab = (id) => ids[id] |
   return (v) => { if (v == null) return v; let s = typeof v === 'string' ? v : JSON.stringify(v);
     s = s.replace(PID, lab).replace(/\b([a-z]{1,6}_(?:[a-z]_)?)m[a-z0-9]{9,}\b/g, '$1#').replace(/\b(it\d+_)[a-z0-9]{4}\b/g, '$1#').replace(/\bprc_[a-z0-9]+\b/g, 'prc_#').replace(/\b(o|r|n)1[78]\d{11}\b/g, '$1#')
       .replace(/\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z?/g, 'ISO').replace(/\bachat_[a-z0-9]+\b/g, 'achat_#').replace(/copy:[a-z0-9]+/g, 'copy:#').replace(/\bca[0-9][0-9a-z]{3,}\b/g, 'ca#').replace(/[^"'\s«»=]*learning-architecture\.html/g, 'PAGEFILE').replace(/page: [^"\]]+/g, 'page: P').replace(/\b(ses|sess|s)_[a-z0-9]{6,}\b/g, '$1_#');
+    /* ml2 S5 (ruling Q3): شناسه‌های زمان‌دارِ کوتاه — corr29 «c1_mvpauoq5» (میلی‌ثانیه به مبنای ۳۶، ۵ تا ۸ نویسه) و «past32_20261026170939872_0» (مُهرِ میلی‌ثانیه) —
+       میانِ دو بازپخشِ همان ساخت فرق دارند (زمانِ دیواری درونِ یک گام) */
+    if (!process.env.LLA_DIFF_NO_TIMEIDS) s = s.replace(/\b([a-z]{1,6}\d{0,3}_)m[0-9a-z]{5,8}\b/g, '$1#').replace(/\b([a-z]+\d*_)\d{17}(_\d+)\b/g, '$1#$2');   /* LLA_DIFF_NO_TIMEIDS: switched off (only for the proof in test_ml2_replay.js «norm») */
     s = s.replace(/(^|[^0-9۰-۹])[0-9۰-۹]{2}:[0-9۰-۹]{2}(?![0-9۰-۹:])/g, '$1HH:MM');   /* ساعت و دقیقهٔ روز (زمانِ دیواریِ دونده در هر گام فقط تا چند ثانیه بازسازی‌پذیر است) */
     return s; }; }
 const FIELDS_ABC = ['e', 'err', 'v', 'a', 's', 'm', 't', 'rem', 'o', 'k', 'x', 'pe', 'shotjs'], FIELDS_D = ['e', 'err', 'n', 'v', 'a', 'x', 'pe'];
