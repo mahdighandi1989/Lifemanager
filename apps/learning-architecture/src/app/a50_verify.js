@@ -558,7 +558,9 @@
       });
     })(out, "$");
     (parts.data || []).forEach(function (d, i) { if (d.replaces && !has(ids.data, d.replaces)) errs.push("data[" + i + "].replaces unknown id " + d.replaces); });
-    var known = {}; Object.keys(ids.data || {}).forEach(function (k) { known[k] = true; }); (parts.data || []).forEach(function (d) { known[d.id] = true; });
+    /* a calc's inputs: data and calcs of the context (an open calc feeds a later line — the staleness edge across messages; ml2-s5 finding:
+       open calcs were missing here, so every cross-message chain was dropped), local data, and the earlier calcs of this output */
+    var known = {}; Object.keys(ids.data || {}).forEach(function (k) { known[k] = true; }); Object.keys(ids.calcs || {}).forEach(function (k) { known[k] = true; }); (parts.data || []).forEach(function (d) { known[d.id] = true; });
     (out.calc || []).forEach(function (x, i) { (x.inputs || []).forEach(function (id) { if (!/^lit:/.test(id) && !known[id]) errs.push("calc[" + i + "] input unknown: " + id); }); known[x.id] = true; });
     (out.retract || []).forEach(function (r, i) {
       var t = r.target || {};

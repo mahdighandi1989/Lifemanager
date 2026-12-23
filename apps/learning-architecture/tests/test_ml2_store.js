@@ -395,8 +395,12 @@ section('s0');
   { const C2 = [{ id: 'c1', inputs: [], result: '2' }, { id: 'c2', inputs: ['c1'], result: '4' }];
     ok(EV.feeds({ calc: C2, results: [{ value: '4', calc_id: 'c2' }] }, 'c1') && !EV.feeds({ calc: C2, results: [{ value: '4', calc_id: 'c1' }] }, 'c2') && !EV.feeds({ calc: C2, results: [{ value: '9', calc_id: 'cx_open' }] }, 'c1'),
       'feeds() by id (ml2.x4): downstream only, never upstream; an open calc of an earlier message is not this line');
-    ok(EV.feeds({ calc: C2, results: [{ value: '4' }] }, 'c1') && !EV.feeds({ calc: C2, results: [{ value: '4', calc_id: '' }] }, 'c1'), 'feeds(): the number fallback applies ONLY to the old shape (no calc_id key); a ml2.x4 item with calc_id "" feeds nothing');
-    EV.FEEDS_NUMBER_FALLBACK = false; ok(!EV.feeds({ calc: C2, results: [{ value: '4' }] }, 'c1'), 'feeds(): with the fallback switched off (its removal) the old shape feeds nothing'); EV.FEEDS_NUMBER_FALLBACK = true; }
+    /* ml2-s5 (ruling Q4): the fallback is OFF by default since the recorded set is ml2.x4; switched on it still serves an old-shape recording */
+    ok(EV.FEEDS_NUMBER_FALLBACK === false, 'feeds(): the number fallback is off by default (S5, ruling Q4; the code is kept)');
+    ok(!EV.feeds({ calc: C2, results: [{ value: '4' }] }, 'c1'), 'feeds(): by default the old shape (no calc_id key) feeds nothing');
+    EV.FEEDS_NUMBER_FALLBACK = true;
+    ok(EV.feeds({ calc: C2, results: [{ value: '4' }] }, 'c1') && !EV.feeds({ calc: C2, results: [{ value: '4', calc_id: '' }] }, 'c1'), 'feeds(): switched on, the number fallback applies ONLY to the old shape (no calc_id key); a ml2.x4 item with calc_id "" feeds nothing');
+    EV.FEEDS_NUMBER_FALLBACK = false; }
   ok(EV.feeds({ calc: [{ id: 'c1', inputs: [], result: '2' }], fcast_verdict: [{ fc_id: 'f', outcome: 'hit', span: 'x' }] }, 'c1') && !EV.feeds({ calc: [{ id: 'c1', inputs: [], result: '2' }], results: [{ value: '3' }] }, 'c1'), 'feeds(): a verdict in the same message; a result with another value does not');
   r = cr('۸ ÷ ۳ حدوداً ۳ تا میله', '۸ ÷ ۳ حدوداً ۳ تا میله', '۳ تا', '3', true, 'حدوداً');
   ok(r.st.calcs[0].ok === true && r.st.calcs[0].approx === true && !r.x.asks.length, 'with her «حدوداً»: the rounding at her last digit is accepted, no question');
