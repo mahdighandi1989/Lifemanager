@@ -212,7 +212,9 @@ function ctxFor(entries, recs) {
       return hit; },
     /* a line of this turn the store checks ✓ whose numbers are the old ✗ line's (her result among them) */
     okLineOf: (e) => { const t = tr(e), N = nums(rest(e.key)); if (!N.length) return ''; const f = ev49c().fold((t.log || []).slice(), {}); const r = rec(e); const mid = r ? r.msg_id : '';
-      const L = (f.state.calcs || []).filter(x => x.src_msg === mid && x.ok && x.result !== '' && (N.indexOf(Number(x.said || x.result)) >= 0 || N.indexOf(Number(x.result)) >= 0))[0];
+      /* ml2-gaps2: or her result as she WROTE it — the numbers of the old key's right-hand side («… = 1 میلیون و 300») are those of the line's result_span */
+      const rhs = nums(String(rest(e.key)).split('=').pop()), wrote = (x) => { const W = nums(str(x.result_span)); return W.length > 0 && J(W) === J(rhs); };
+      const L = (f.state.calcs || []).filter(x => x.src_msg === mid && x.ok && x.result !== '' && (N.indexOf(Number(x.said || x.result)) >= 0 || N.indexOf(Number(x.result)) >= 0 || wrote(x)))[0];
       return L ? 'the store\'s line «' + str(L.span).slice(0, 60) + '» = ' + L.value + (L.said ? ' (her «' + L.said + '» under the scale ' + L.carried + ' carried from her operands)' : '') + (L.exact ? ', exact' : ', her correct rounding') : ''; },
     /* the recorded output left problem_ref none on a message the old engine filed under a live problem that her words continue */
     modelMiss: (e) => { const r = rec(e); return !!(r && MODEL_MISS[(normT(r.ctx.msg.text).slice(0, 40)) + '|' + e.family]); },

@@ -18,6 +18,7 @@ updated_at: "2026-11-18T06:00:00Z"
 updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
+updated_at: "2026-12-23T21:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
 merged_from: []
 ---
@@ -907,3 +908,26 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Order derived checks by the user's writing order, not by field order in the extractor's output.
 4. Put verdicts (✓/✗) in the diff projection on both sides before declaring false verdicts gone; check the hook order of the snapshot.
 5. Stamp recorded derived data with a content hash of the code that derived it, and provide a refresh that recomputes only that data.
+
+## Update 2026-12-23 — judge a derived line on the inputs it was written on, and make "digits" follow the same grammar as "words" (Pólya pre-R34 «ml2-gaps2»)
+
+**Problem.** Two rulings closed the last open items of the measured gaps. (Q1) An exact-restore take-back ("fold the log without the correction") re-judged a calc line written while the correction stood: «۱۱ / ۵ = ۲٫۲ میلیارد» (right on the 5 heirs she had then) became ✗ when she took back «۵ نفریم». (Q2) The numeral grammar treated «۳۰۰» (step 1) differently from «سیصد» (step 100), so «نصفش ۱ میلیون و ۳۰۰» for 2 520 000 / 2 was ✗ in both engines, and a copula on a scale word («۱۲ میلیارده») was not a numeral.
+
+**Solution.**
+- Store the inputs' values at write time ON the derivation (`derive.vals`, one per input, the value at the line's place in her writing). The fold judges the line on them; a value now that differs from the value then is one more staleness clause (same record, then vs now — never a digit relation between records). The stale mark names no event, so the exact-restore property still holds: fold(log + undo) = fold(log − correction).
+- The step of a digit integer is the step of the number word of the same value (place of the last non-zero digit). The rounding rule (half a unit) is unchanged; only "which digit is her last" became one definition for digits and words.
+- A suffix class the unit table already has (copula, adjective) also applies to scale words — no new list.
+- Measured old vs new code over the recorded set and the eval set: exactly the two intended lines changed; no drop, ask or other verdict moved.
+
+**Pitfalls.**
+- "Exact restore" and "a stable verdict" only conflict when the verdict is recomputed from current values. Keep the verdict's inputs with the event and both hold.
+- A stale mark that names the take-back event breaks the exact-restore property (the log without the correction has no such event). Mark the change by value (then ⇒ now), at the line's own time.
+- One step rule for digits and words has a consequence the ruling must own: 8 × 9 written «۷۰» becomes a correct rounding (as «هفتاد» already was). State it, test it both ways («۷۵» stays ✗), and report it rather than hiding it behind a narrower test.
+- A recorded-set refresh that rewrites only the events leaves derived notes (`skipped`) stale; refresh every derived field of the same function, and refuse to write the ones that change what the page did (drops, asks) — those need a re-capture.
+
+### How to Apply Elsewhere
+1. When a derived record can outlive changes to its inputs, store the input values it was computed on with it; judge it on those, and call it stale when they differ from now.
+2. Keep "undo = replay without" exact: no mark in the replayed state may reference the undo itself.
+3. Give equivalent notations (digits / words, with or without a suffix) one grammar; list the consequences of unifying them, including the uncomfortable ones, and test both sides.
+4. Before claiming "no new false positive", diff every verdict of the whole recorded and labelled sets between the old and the new code.
+
