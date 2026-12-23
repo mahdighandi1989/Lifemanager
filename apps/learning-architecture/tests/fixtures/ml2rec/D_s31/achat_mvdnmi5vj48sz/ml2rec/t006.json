@@ -327,7 +327,13 @@
     "text": "پس با n=4 جواب 39.0625",
     "calc_id": "t6#c2"
    },
-   "derive": null,
+   "derive": {
+    "inputs": [
+     "t6#c2"
+    ],
+    "result": "39.0625",
+    "expr": ""
+   },
    "supersedes": null
   },
   {
@@ -347,7 +353,13 @@
     "text": "اگه صحیح باشن ۳،۳،۴ میشه ۳۶",
     "calc_id": "t6#c3"
    },
-   "derive": null,
+   "derive": {
+    "inputs": [
+     "t6#c3"
+    ],
+    "result": "36",
+    "expr": ""
+   },
    "supersedes": null
   },
   {
@@ -374,5 +386,6 @@
  "bound": [],
  "unbound": [],
  "ms": 0,
- "usage": null
+ "usage": null,
+ "evv": "a49:fbbfded9a4"
 }

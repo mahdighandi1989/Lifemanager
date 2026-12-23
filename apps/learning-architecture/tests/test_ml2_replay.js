@@ -10,6 +10,9 @@
 //   classes   every entry carries a class among intended / side-effect / environment / unexplained, a rule and a why; none
 //             «unclassified»; unexplained = 0 on these runs; an entry with harm is never «intended»
 //   twice     one run replayed twice gives the same diff log (determinism of the replay with the new path)
+//   gaps      (ml2-gaps) the recorded set folded as the page booked it: the six false ✗ of S5 are ✓ with their exact stored value, the
+//             carried scale changes exactly those three lines, the range / hour fixes apply, the held plan is booked from its own message,
+//             every replaced line keeps its own result, the forecast told with its outcome is settled
 //   norm      the replay tool's `diff` normalizes the short time-derived ids (corr29 «c1_…», «past30/32_<ms>_0»): two flag-OFF dumps of one
 //             run (round-31 A_s01, 330 steps — the only fixture whose rich dump holds such ids) diff to 0 changed turns (NONREPRO excluded by
 //             name, C206), and the normalizer maps every such id of the dump to its «#» form (LLA_DIFF_NO_TIMEIDS switches it off: the ids stay)
@@ -21,7 +24,7 @@ const path = require('path'), fs = require('fs'), os = require('os');
 process.env.LLA_FX_DIR = process.env.LLA_FX_DIR || path.join(__dirname, 'fixtures', 'r33_tour');
 const { chromium } = require('./lla_boot.js');
 const RP = require('./tour1_r31_fullreplay.js');
-const { loadRecs, BY } = require('./ml2_rec.js');
+const { loadRecs, BY, evStamp, SCHEMA } = require('./ml2_rec.js');
 const CL = require('./ml2_classify.js');
 const REC = path.join(__dirname, 'fixtures', 'ml2rec');
 const RUNS = (process.env.ML2_REPLAY_RUNS || 'B_s20,B_s17,D_s31,D_s32').split(',');
@@ -69,7 +72,11 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
         const nzA = normer(), nzB = normer(), A = {}, B = {};
         recorded.forEach(r => { A[keyOf(r)] = nzA(r.events); }); recs.forEach(r => { B[keyOf(r)] = nzB(r.events); });
         const bad = Object.keys(A).filter(k => A[k] !== B[k]);
-        ok(Object.keys(A).length === Object.keys(B).length && !bad.length, 'the shadow\'s events equal the recorded events on every turn (' + Object.keys(A).length + ' turns)' + (bad.length ? ' :: ' + bad[0].slice(0, 60) + ' :: ' + String(A[bad[0]]).slice(0, 300) + ' ≠ ' + String(B[bad[0]]).slice(0, 300) : ''));
+        /* a recording made under another a49 (its events stamp evv) or another contract (xv) is STALE, not a defect of the page: say so by name */
+        const stamp = evStamp(), xvNow = SCHEMA.properties.v.const, stale = recorded.filter(r => r.evv !== stamp || r.xv !== xvNow);
+        ok(!bad.length || !stale.length, 'the recording is stale, not the page: ' + stale.length + ' of ' + recorded.length + ' records were made under ' + J([...new Set(stale.map(r => (r.evv || 'no a49 stamp') + ' / ' + (r.xv || '?')))])
+          + ', the page runs ' + stamp + ' / ' + xvNow + ' — refresh the stored events with «node tests/ml2_rec.js refresh» (outputs untouched; every changed path is printed), or re-capture for a new contract');
+        ok(Object.keys(A).length === Object.keys(B).length && (!bad.length || stale.length), 'the shadow\'s events equal the recorded events on every turn (' + Object.keys(A).length + ' turns)' + (bad.length ? ' :: ' + bad[0].slice(0, 60) + ' :: ' + String(A[bad[0]]).slice(0, 300) + ' ≠ ' + String(B[bad[0]]).slice(0, 300) : ''));
         ok(recs.every(r => !(r.dropped || []).length), 'no verifier drop on the recorded outputs');
         ok(recs.every(r => (r.ctx.open.problems || []).every(p => /^pb_l_|#/.test(p.id))), 'one id space: every problem in the context is a page id (pb_l_…) or a shadow id of this run (t<N>#new:k)');
       }
@@ -94,6 +101,46 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       if (want('twice') && run === RUNS[0]) { cur = 'twice ' + run;
         const Y = await replay(run); ok(J(view(Y.diff)) === J(view(D)), 'a second replay of the same run gives the same classified diff log');
       }
+    }
+    /* ---------- gaps (ml2-gaps, STATE «Rulings on the gaps» of «ml2-s5 DONE»): the recorded set, folded as the page booked it ---------- */
+    if (want('gaps')) {
+      cur = 'gaps';
+      const vmm = require('vm'), sb = { console }; vmm.createContext(sb); sb.APP = {};
+      for (const f of ['a50_verify.js', 'a49_events.js']) vmm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'app', f), 'utf8'), sb, { filename: f });
+      const EV = sb.APP.EV49, NT = CL.normT;
+      /* the store after each recorded turn of a run (per session), as the page folded it */
+      const stateAt = (run, text) => { const R0 = loadRecs(path.join(REC, run)), r = R0.find(x => NT(x.ctx.msg.text).indexOf(NT(text)) >= 0); if (!r) return null;
+        const log = []; R0.filter(x => x.sid === r.sid && x.turn <= r.turn).forEach(x => (x.events || []).forEach(e => log.push(e))); const f = EV.fold(log, {}); return { r, st: f.state, trail: f.trail }; };
+      const lineOf = (X, span) => X && (X.st.calcs || []).find(c => NT(c.span) === NT(span));
+      /* (3a) + (3b): the six false ✗ of S5 are ✓ now, each with its exact stored value */
+      const SIX = [['B_s17', 'حساب نهایی ۲۴ × ۰.۷ = ۱۶.۸ مترمکعب', '16.8', '3a'], ['B_s19', 'پس ۳٫۵ کیلو کم کردم نه ۴', '3.5', '3a'], ['A_s09', '(۹۰۰ − ۳۹۰) × ۳۲ = ۱۶ میلیون و ۳۲۰', '16320000', '3a'],
+        ['A_s06', 'سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم', '600000', '3b'], ['A_s06', 'پس ۴۰۰ می‌مونه', '400000', '3b'], ['A_s04', '۱۲ تقسیم بر ۵ میشه ۲٫۴', '2400000000', '3b']];
+      SIX.forEach(([run, span, val, g]) => { const X = stateAt(run, span), c = lineOf(X, span);
+        ok(c && c.ok && c.exact && c.result === val && (g === '3a' || c.said), '(' + g + ') ' + run + ' «' + span + '»: ✓ exact, stored ' + val + (g === '3b' ? ' (her «' + (c && c.said) + '» under the carried scale ' + (c && c.carried) + ')' : ' (the fix written before it applied first)') + ' :: ' + J(c)); });
+      /* no new false ✓: across the 198 turns the carried scale makes exactly the three lines above ✓, and her two wrong lines of A_s06 stay ✗ */
+      const carried = []; fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => loadRecs(path.join(REC, run)).forEach(r => (r.events || []).forEach(e => { if (e.kind === 'Calc' && e.payload.said) carried.push(run + ' «' + e.span + '»'); })));
+      ok(carried.length === 3 && SIX.filter(x => x[3] === '3b').every(x => carried.some(k => k.indexOf(x[0]) === 0 && NT(k).indexOf(NT(x[1])) >= 0)), '(3b) the carried scale changes exactly those three lines in the whole recorded set :: ' + J(carried));
+      [['A_s06', '۲ تا لپ‌تاپِ ۱ میلیون و ۸۰۰ خریدم، ۵۰۰ می‌مونه'], ['A_s06', 'نصفش هم میشه ۳۰۰ تا']].forEach(([run, span]) => { const c = lineOf(stateAt(run, span), span);
+        ok(c && !c.ok && !c.said, '(3b) her wrong line stays ✗ with her number: ' + run + ' «' + span + '» :: ' + J(c && [c.result, c.value])); });
+      /* (1) the full value: the range fix and the hour fix are applied, never «no-op» */
+      let X = stateAt('A_s04', 'از ۱۱٫۵ تا ۱۲٫۵ میلیارد'), d = X && X.st.data.find(x => x.range);
+      ok(d && d.range.lo === '11500000000' && d.range.hi === '12500000000' && !X.trail.some(t => t.status === 'refused' && /no-op/.test(t.reason) && t.target === d.id), '(1) A_s04 t27: the range fix is the pair 11.5e9..12.5e9 on the datum, applied :: ' + J(d));
+      ok(lineOf(X, '۱۲ تقسیم بر ۵ میشه ۲٫۴').stale, '(1) A_s04 t27: her line on the old single value (written before the fix) is ✓ and then stale');
+      X = stateAt('D_s38', 'تحویل ساعت ۱۰ صبحه، نه ۸'); d = X && X.st.deadlines.find(x => x.corr.length);
+      ok(d && d.time === '10' && d.corr[0].field === 'time' && d.corr[0].old === '8', '(1) D_s38 t12: «ساعت ۱۰ صبح، نه ۸» — the same day, the hour 8 ⇒ 10 applied :: ' + J(d && d.corr));
+      /* (2) the held plan of A_s10 t10 is booked from its own message when t11 «جمعهٔ بعد.» gives the day */
+      X = stateAt('A_s10', 'جمعهٔ بعد'); const pl = X && X.st.plans.find(p => p.held);
+      ok(pl && pl.held === 't10#h1' && pl.src_msg !== X.r.msg_id && /چیدمان/.test(pl.text) && pl.when && X.st.held.some(h => h.id === 't10#h1' && h.resolved), '(2) A_s10: the held plan is booked from ITS message with the day of her next one; the hold resolved :: ' + J([pl, X && X.st.held]));
+      /* (4) every replaced line in the set keeps its own result */
+      let nRep = 0, badRep = [];
+      fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => { const R0 = loadRecs(path.join(REC, run)), sids = [...new Set(R0.map(r => r.sid))];
+        sids.forEach(sid => { const log = []; R0.filter(r => r.sid === sid).forEach(r => (r.events || []).forEach(e => log.push(e))); const st = EV.fold(log, {}).state, own = {};
+          log.forEach(e => { if (e.kind === 'Calc') own[e.payload.rid] = e.payload.result; });
+          (st.calcs || []).filter(c => c.replacedBy).forEach(c => { nRep++; if (own[c.id] !== undefined && c.result !== own[c.id]) badRep.push(run + ' ' + c.id + ' ' + c.result + ' ≠ ' + own[c.id]); }); }); });
+      ok(nRep >= 4 && !badRep.length, '(4) calc.replaces: ' + nRep + ' replaced lines in the set, each keeps its own result :: ' + J(badRep));
+      /* (5) D_s31: the forecast told with its outcome is settled at once */
+      X = stateAt('D_s31', 'یه پیش‌بینیِ تازه هم کرده بودم'); const fc = X && X.st.fcasts.find(f => /جمع ۳۰/.test(f.q));
+      ok(fc && fc.outcome === 'hit' && fc.judgedBy && /درست بود/.test(fc.judgedBy.quote), '(5) D_s31: «… با ۷۰٪ اطمینان — امروز حساب کردم، درست بود» is booked settled (hit) :: ' + J(fc));
     }
     /* ---------- norm ---------- */
     if (want('norm')) {

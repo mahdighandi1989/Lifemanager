@@ -347,7 +347,13 @@
     "text": "حلش کردم: ۹−۵=۴، بعد ۹+۴=۱۳",
     "calc_id": "t8#c2"
    },
-   "derive": null,
+   "derive": {
+    "inputs": [
+     "t8#c2"
+    ],
+    "result": "13",
+    "expr": ""
+   },
    "supersedes": null
   }
  ],
@@ -358,5 +364,6 @@
  "bound": [],
  "unbound": [],
  "ms": 0,
- "usage": null
+ "usage": null,
+ "evv": "a49:fbbfded9a4"
 }

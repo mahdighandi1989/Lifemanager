@@ -271,7 +271,13 @@
     "text": "هر دو رو با هم برمی‌گردونم؛ ۷ که تموم شد تخم‌مرغ رو می‌ذارم؛ ۱۱ که تموم شد (۴ دقیقه بعد) برش می‌گردونم؛ وقتی دوباره تموم شد ۴+۱۱=۱۵",
     "calc_id": "t5#c1"
    },
-   "derive": null,
+   "derive": {
+    "inputs": [
+     "t5#c1"
+    ],
+    "result": "15",
+    "expr": ""
+   },
    "supersedes": null
   }
  ],
@@ -282,5 +288,6 @@
  "bound": [],
  "unbound": [],
  "ms": 0,
- "usage": null
+ "usage": null,
+ "evv": "a49:fbbfded9a4"
 }

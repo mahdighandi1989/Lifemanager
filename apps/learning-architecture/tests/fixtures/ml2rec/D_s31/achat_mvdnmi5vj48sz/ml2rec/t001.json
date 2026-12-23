@@ -222,7 +222,13 @@
     "text": "وقتیه که همه‌شون مساوی‌ان، ۵×۵=۲۵",
     "calc_id": "t1#c1"
    },
-   "derive": null,
+   "derive": {
+    "inputs": [
+     "t1#c1"
+    ],
+    "result": "25",
+    "expr": ""
+   },
    "supersedes": null
   }
  ],
@@ -233,5 +239,6 @@
  "bound": [],
  "unbound": [],
  "ms": 0,
- "usage": null
+ "usage": null,
+ "evv": "a49:fbbfded9a4"
 }

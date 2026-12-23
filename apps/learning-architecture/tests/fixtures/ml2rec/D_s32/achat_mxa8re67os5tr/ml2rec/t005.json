@@ -310,7 +310,13 @@
     "text": "پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد",
     "calc_id": "t5#c1"
    },
-   "derive": null,
+   "derive": {
+    "inputs": [
+     "t5#c1"
+    ],
+    "result": "5",
+    "expr": ""
+   },
    "supersedes": null
   },
   {
@@ -337,5 +343,6 @@
  "bound": [],
  "unbound": [],
  "ms": 0,
- "usage": null
+ "usage": null,
+ "evv": "a49:fbbfded9a4"
 }

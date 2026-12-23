@@ -14,6 +14,11 @@
 //                         write the records + DIR/<run>/prompts.txt (the X48 user part of every turn) + DIR/system.txt + the diff log
 //    node tests/ml2_rec.js fix --runs … --from DIR                              copy the records of a capture into tests/fixtures/ml2rec/<run>/
 //    node tests/ml2_rec.js check [--runs …]                                     every record is x4-shaped, by runner-opus, and its out validates
+//    node tests/ml2_rec.js refresh [--runs …] [--src DIR] [--dry]               recompute ONLY the stored `events` of every record with the a49 / a50
+//                         of src/app (or DIR): EV49.fromExtract over the record's own out and ctx, the session's earlier events as the log — the
+//                         outputs, contexts and labels stay untouched; prints every changed path; stamps `evv` (the a49 the events were made with)
+//  Every record a capture / fix / refresh writes carries `evv` = «a49:<sha1 of a49_events.js, 10 hex>»: test_ml2_replay reports a stale
+//  recording (made under another a49 or contract) by name instead of as a bare event diff.
 //  The fixtures of the runs are tests/fixtures/r33_tour/<run>.json (r33_pack.js).
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -99,7 +104,7 @@ function fix(args) {
   runs.forEach(run => { const src = path.join(from, run), dst = path.join(FXR, run);
     fs.readdirSync(dst).forEach(x => { if (x !== 'author.json' && x !== 'CLASS.json') fs.rmSync(path.join(dst, x), { recursive: true, force: true }); });
     recFiles(src).forEach(f => { const rel = path.relative(src, f), d = path.join(dst, rel); fs.mkdirSync(path.dirname(d), { recursive: true });
-      const r = JSON.parse(fs.readFileSync(f, 'utf8')); r.ms = 0; fs.writeFileSync(d, JSON.stringify(r, null, 1)); });
+      const r = JSON.parse(fs.readFileSync(f, 'utf8')); r.ms = 0; r.evv = evStamp(); fs.writeFileSync(d, JSON.stringify(r, null, 1)); });
     console.log('fixed', run, recFiles(dst).length, 'records'); });
 }
 function check(args) {
@@ -112,10 +117,35 @@ function check(args) {
     ['sid', 'turn', 'msg_id', 'at', 'model', 'v', 'ctx', 'tries', 'ok', 'out', 'events', 'dropped', 'asks', 'skipped', 'ms', 'usage'].forEach(k => { if (!(k in r)) bad.push(run + ' t' + r.turn + ': no ' + k); }); }); });
   console.log(J({ runs: runs.length, records: n, bad: bad.length })); bad.slice(0, 30).forEach(x => console.log(' - ' + x)); return bad;
 }
+/* the a49 a set of events was made with (a content stamp: a change of the store code is visible on every record) */
+function evStamp(srcDir) { return 'a49:' + require('crypto').createHash('sha1').update(fs.readFileSync(path.join(srcDir || path.join(HERE, '..', 'src', 'app'), 'a49_events.js'))).digest('hex').slice(0, 10); }
+function loadStore(srcDir) {
+  const S = srcDir || path.join(HERE, '..', 'src', 'app'), c = { console }; vm.createContext(c); c.APP = {};
+  for (const f of ['a50_verify.js', 'a49_events.js']) vm.runInContext(fs.readFileSync(path.join(S, f), 'utf8'), c, { filename: f });
+  return c.APP.EV49;
+}
+function calendar(today) { const A = { S: {}, h: () => '', fa: x => String(x), today: () => today }, c = { APP: A, window: {}, console }; vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(HERE, '..', 'src', 'app', 'a43_age.js'), 'utf8'), c, { filename: 'a43_age.js' }); return A.AGE; }
+function diffPaths(a, b, p, out) { if (J(a) === J(b)) return; if (a && b && typeof a === 'object' && typeof b === 'object') { new Set([...Object.keys(a), ...Object.keys(b)]).forEach(k => diffPaths(a[k], b[k], p + '.' + k, out)); return; } out.push(p + ': ' + J(a) + ' ⇒ ' + J(b)); }
+function refresh(args) {
+  const runs = args.runs ? String(args.runs).split(',') : fs.readdirSync(FXR).filter(x => fs.statSync(path.join(FXR, x)).isDirectory());
+  const EV = loadStore(args.src), stamp = evStamp(args.src); let nRec = 0, nCh = 0; const changes = [];
+  runs.forEach(run => { const files = recFiles(path.join(FXR, run)), R = files.map(f => ({ f, r: JSON.parse(fs.readFileSync(f, 'utf8')) })), bySid = {};
+    R.forEach(x => (bySid[x.r.sid] = bySid[x.r.sid] || []).push(x));
+    Object.values(bySid).forEach(L => { L.sort((a, b) => a.r.turn - b.r.turn); const log = [];
+      L.forEach(({ f, r }) => { nRec++;
+        if (r.ok && r.out) { const by = (r.events[0] || {}).by || 'extractor@shadow', at = (r.events[0] || {}).at || r.at;
+          const x = EV.fromExtract(r.out, r.ctx, { at, by, run: 't' + r.turn, G: calendar(r.ctx.today.iso), log: log.slice() });
+          const out = []; diffPaths(r.events, x.events, 'events', out);
+          if (out.length) { nCh++; out.forEach(o => changes.push(run + ' t' + r.turn + ' ' + o)); r.events = x.events; }
+          x.events.forEach(e => log.push(e)); }
+        r.evv = stamp; if (!args.dry) fs.writeFileSync(f, JSON.stringify(r, null, 1)); }); }); });
+  console.log(J({ runs: runs.length, records: nRec, changed: nCh, stamp, dry: !!args.dry })); changes.forEach(c => console.log(' - ' + c)); return changes;
+}
 function parseArgs(a) { const o = {}; for (let i = 0; i < a.length; i++) if (a[i].startsWith('--')) { const k = a[i].slice(2); if (i + 1 < a.length && !a[i + 1].startsWith('--')) o[k] = a[++i]; else o[k] = true; } return o; }
 if (require.main === module) {
   const [cmd, ...rest] = process.argv.slice(2), args = parseArgs(rest);
-  (cmd === 'capture' ? capture(args) : cmd === 'fix' ? Promise.resolve(fix(args)) : cmd === 'check' ? Promise.resolve(check(args)).then(b => { if (b.length) process.exitCode = 1; }) : Promise.reject(new Error('usage: capture|fix|check')))
+  (cmd === 'capture' ? capture(args) : cmd === 'fix' ? Promise.resolve(fix(args)) : cmd === 'check' ? Promise.resolve(check(args)).then(b => { if (b.length) process.exitCode = 1; }) : cmd === 'refresh' ? Promise.resolve(refresh(args)) : Promise.reject(new Error('usage: capture|fix|check|refresh')))
     .catch(e => { console.error(e.stack || e); process.exit(2); });
 }
-module.exports = { fullOut, fill, emptyOf, loadAuthor, authorTransport, loadRecs, recFiles, x48, keyT, BY, FXR, SCHEMA };
+module.exports = { evStamp, refresh, fullOut, fill, emptyOf, loadAuthor, authorTransport, loadRecs, recFiles, x48, keyT, BY, FXR, SCHEMA };
