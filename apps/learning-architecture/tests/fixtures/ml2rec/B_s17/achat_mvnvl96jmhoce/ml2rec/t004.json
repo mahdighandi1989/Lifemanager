@@ -241,7 +241,11 @@
      "t4#n2"
     ],
     "result": "24",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "200",
+     "0.12"
+    ]
    },
    "supersedes": null
   }
@@ -254,5 +258,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

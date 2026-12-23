@@ -378,7 +378,10 @@
      "t22#c1"
     ],
     "result": "8680000",
-    "expr": "20000000-$1"
+    "expr": "20000000-$1",
+    "vals": [
+     "12320000"
+    ]
    },
    "supersedes": null
   }
@@ -389,7 +392,7 @@
   {
    "field": "calc",
    "i": "c1",
-   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: 20000000-$1 = 7680000 ≠ 8680000 (not its rounding at her last digit: half of 1000)"
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: 20000000-$1 = 7680000 ≠ 8680000 (not its rounding at her last digit: half of 10000)"
   }
  ],
  "ask": null,
@@ -397,5 +400,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

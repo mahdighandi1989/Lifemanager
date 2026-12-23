@@ -325,7 +325,11 @@
      "t4#n5"
     ],
     "result": "3.5",
-    "expr": "$1-$2"
+    "expr": "$1-$2",
+    "vals": [
+     "78",
+     "74.5"
+    ]
    },
    "supersedes": null
   }
@@ -338,5 +342,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

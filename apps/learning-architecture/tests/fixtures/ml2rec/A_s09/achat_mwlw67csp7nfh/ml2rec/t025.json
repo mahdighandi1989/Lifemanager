@@ -397,7 +397,10 @@
      "t24#c1"
     ],
     "result": "12",
-    "expr": "$1/560000"
+    "expr": "$1/560000",
+    "vals": [
+     "7680000"
+    ]
    },
    "supersedes": null
   }
@@ -416,5 +419,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

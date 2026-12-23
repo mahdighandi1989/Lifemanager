@@ -236,7 +236,8 @@
    "derive": {
     "inputs": [],
     "result": "37",
-    "expr": "(10/3)^3"
+    "expr": "(10/3)^3",
+    "vals": []
    },
    "supersedes": null
   },
@@ -262,7 +263,8 @@
    "derive": {
     "inputs": [],
     "result": "39",
-    "expr": "2.5^4"
+    "expr": "2.5^4",
+    "vals": []
    },
    "supersedes": null
   },
@@ -318,5 +320,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

@@ -437,7 +437,8 @@
    "derive": {
     "inputs": [],
     "result": "56",
-    "expr": "7*8"
+    "expr": "7*8",
+    "vals": []
    },
    "supersedes": null
   },
@@ -479,5 +480,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

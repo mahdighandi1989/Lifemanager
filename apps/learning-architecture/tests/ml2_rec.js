@@ -14,7 +14,7 @@
 //                         write the records + DIR/<run>/prompts.txt (the X48 user part of every turn) + DIR/system.txt + the diff log
 //    node tests/ml2_rec.js fix --runs … --from DIR                              copy the records of a capture into tests/fixtures/ml2rec/<run>/
 //    node tests/ml2_rec.js check [--runs …]                                     every record is x4-shaped, by runner-opus, and its out validates
-//    node tests/ml2_rec.js refresh [--runs …] [--src DIR] [--dry]               recompute ONLY the stored `events` of every record with the a49 / a50
+//    node tests/ml2_rec.js refresh [--runs …] [--src DIR] [--dry]               recompute ONLY the stored `events` (and, ml2-gaps2, `skipped`) of every record with the a49 / a50
 //                         of src/app (or DIR): EV49.fromExtract over the record's own out and ctx, the session's earlier events as the log — the
 //                         outputs, contexts and labels stay untouched; prints every changed path; stamps `evv` (the a49 the events were made with)
 //  Every record a capture / fix / refresh writes carries `evv` = «a49:<sha1 of a49_events.js, 10 hex>»: test_ml2_replay reports a stale
@@ -137,7 +137,12 @@ function refresh(args) {
         if (r.ok && r.out) { const by = (r.events[0] || {}).by || 'extractor@shadow', at = (r.events[0] || {}).at || r.at;
           const x = EV.fromExtract(r.out, r.ctx, { at, by, run: 't' + r.turn, G: calendar(r.ctx.today.iso), log: log.slice() });
           const out = []; diffPaths(r.events, x.events, 'events', out);
-          if (out.length) { nCh++; out.forEach(o => changes.push(run + ' t' + r.turn + ' ' + o)); r.events = x.events; }
+          /* ml2-gaps2: `skipped` (the verifier's quiet notes: a wrong line kept, a quiet hold) is made by the same fromExtract — refreshed with the
+             events; `dropped` / `asks` are what the page did with her turn: a difference there is printed and NOT written (re-capture instead) */
+          const sk = (x.skipped || []).map(o => JSON.parse(J(o))); diffPaths(r.skipped || [], sk, 'skipped', out);
+          const warn = []; diffPaths(r.dropped || [], JSON.parse(J(x.dropped || [])), 'dropped', warn); diffPaths(r.asks || [], JSON.parse(J(x.asks || [])), 'asks', warn);
+          warn.forEach(o => changes.push(run + ' t' + r.turn + ' NOT WRITTEN (re-capture): ' + o));
+          if (out.length) { nCh++; out.forEach(o => changes.push(run + ' t' + r.turn + ' ' + o)); r.events = x.events; r.skipped = sk; }
           x.events.forEach(e => log.push(e)); }
         r.evv = stamp; if (!args.dry) fs.writeFileSync(f, JSON.stringify(r, null, 1)); }); }); });
   console.log(J({ runs: runs.length, records: nRec, changed: nCh, stamp, dry: !!args.dry })); changes.forEach(c => console.log(' - ' + c)); return changes;

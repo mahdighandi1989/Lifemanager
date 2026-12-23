@@ -245,7 +245,11 @@
      "t1#n1"
     ],
     "result": "4",
-    "expr": "$1-$2"
+    "expr": "$1-$2",
+    "vals": [
+     "11",
+     "7"
+    ]
    },
    "supersedes": null
   },
@@ -277,7 +281,11 @@
      "t4#c1"
     ],
     "result": "15",
-    "expr": "$1+$2"
+    "expr": "$1+$2",
+    "vals": [
+     "11",
+     "4"
+    ]
    },
    "supersedes": null
   }
@@ -290,5 +298,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

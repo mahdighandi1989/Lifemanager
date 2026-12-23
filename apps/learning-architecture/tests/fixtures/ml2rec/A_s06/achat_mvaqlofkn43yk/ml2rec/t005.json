@@ -295,7 +295,11 @@
      "t5#n2"
     ],
     "result": "0.25",
-    "expr": "$1/$2*100"
+    "expr": "$1/$2*100",
+    "vals": [
+     "3",
+     "1200"
+    ]
    },
    "supersedes": null
   },
@@ -321,7 +325,8 @@
    "derive": {
     "inputs": [],
     "result": "2",
-    "expr": "17%5"
+    "expr": "17%5",
+    "vals": []
    },
    "supersedes": null
   }
@@ -343,5 +348,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

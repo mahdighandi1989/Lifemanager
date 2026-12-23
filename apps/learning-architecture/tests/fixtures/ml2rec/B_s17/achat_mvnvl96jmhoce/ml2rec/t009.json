@@ -332,7 +332,10 @@
      "t9#n1"
     ],
     "result": "36000000",
-    "expr": "2*$1"
+    "expr": "2*$1",
+    "vals": [
+     "18000000"
+    ]
    },
    "supersedes": null
   },
@@ -365,5 +368,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

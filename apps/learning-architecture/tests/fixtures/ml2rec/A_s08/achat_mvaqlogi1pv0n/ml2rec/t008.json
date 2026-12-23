@@ -306,7 +306,8 @@
    "derive": {
     "inputs": [],
     "result": "4",
-    "expr": "9-5"
+    "expr": "9-5",
+    "vals": []
    },
    "supersedes": null
   },
@@ -336,7 +337,10 @@
      "t8#c1"
     ],
     "result": "13",
-    "expr": "9+$1"
+    "expr": "9+$1",
+    "vals": [
+     "4"
+    ]
    },
    "supersedes": null
   },
@@ -375,5 +379,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

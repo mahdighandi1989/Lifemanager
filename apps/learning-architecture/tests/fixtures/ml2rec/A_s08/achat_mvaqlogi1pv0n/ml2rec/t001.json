@@ -305,7 +305,10 @@
      "t1#n1"
     ],
     "result": "14",
-    "expr": "$1+$1"
+    "expr": "$1+$1",
+    "vals": [
+     "7"
+    ]
    },
    "supersedes": null
   },
@@ -337,7 +340,11 @@
      "t1#n1"
     ],
     "result": "18",
-    "expr": "$1+$2"
+    "expr": "$1+$2",
+    "vals": [
+     "11",
+     "7"
+    ]
    },
    "supersedes": null
   },
@@ -367,7 +374,10 @@
      "t1#n2"
     ],
     "result": "22",
-    "expr": "$1+$1"
+    "expr": "$1+$1",
+    "vals": [
+     "11"
+    ]
    },
    "supersedes": null
   },
@@ -395,5 +405,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

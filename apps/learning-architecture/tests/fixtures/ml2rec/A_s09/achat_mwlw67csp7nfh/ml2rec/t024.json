@@ -387,7 +387,10 @@
      "t22#c1"
     ],
     "result": "7680000",
-    "expr": "20000000-$1"
+    "expr": "20000000-$1",
+    "vals": [
+     "12320000"
+    ]
    },
    "supersedes": null
   }
@@ -400,5 +403,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

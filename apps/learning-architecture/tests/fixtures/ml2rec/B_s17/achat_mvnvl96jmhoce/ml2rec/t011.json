@@ -493,7 +493,11 @@
      "t11#n2"
     ],
     "result": "12",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "3",
+     "4"
+    ]
    },
    "supersedes": null
   },
@@ -525,7 +529,11 @@
      "t11#n3"
     ],
     "result": "18",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "12",
+     "1.5"
+    ]
    },
    "supersedes": null
   },
@@ -557,7 +565,11 @@
      "t11#n2"
     ],
     "result": "12",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "2.5",
+     "4"
+    ]
    },
    "supersedes": null
   },
@@ -589,7 +601,11 @@
      "t11#c2"
     ],
     "result": "3.6",
-    "expr": "$1*$2/100"
+    "expr": "$1*$2/100",
+    "vals": [
+     "20",
+     "18"
+    ]
    },
    "supersedes": null
   }
@@ -608,5 +624,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

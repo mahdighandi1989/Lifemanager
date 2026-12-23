@@ -384,7 +384,11 @@
      "t11#n3"
     ],
     "result": "14.4",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "12",
+     "1.2"
+    ]
    },
    "supersedes": null
   }
@@ -397,5 +401,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

@@ -308,7 +308,8 @@
    "derive": {
     "inputs": [],
     "result": "17",
-    "expr": "7+11"
+    "expr": "7+11",
+    "vals": []
    },
    "supersedes": null
   },
@@ -334,7 +335,8 @@
    "derive": {
     "inputs": [],
     "result": "6131",
-    "expr": "294300/48"
+    "expr": "294300/48",
+    "vals": []
    },
    "supersedes": null
   },
@@ -364,7 +366,10 @@
      "t10#c2"
     ],
     "result": "102",
-    "expr": "$1/60"
+    "expr": "$1/60",
+    "vals": [
+     "6131"
+    ]
    },
    "supersedes": null
   }
@@ -383,5 +388,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

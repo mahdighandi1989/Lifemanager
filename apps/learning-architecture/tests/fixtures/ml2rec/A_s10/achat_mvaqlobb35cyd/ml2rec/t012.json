@@ -296,7 +296,11 @@
      "t1#n3"
     ],
     "result": "12",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "3",
+     "4"
+    ]
    },
    "supersedes": null
   },
@@ -322,7 +326,8 @@
    "derive": {
     "inputs": [],
     "result": "3",
-    "expr": "(14-14%4)/4"
+    "expr": "(14-14%4)/4",
+    "vals": []
    },
    "supersedes": null
   },
@@ -348,7 +353,8 @@
    "derive": {
     "inputs": [],
     "result": "2",
-    "expr": "14%4"
+    "expr": "14%4",
+    "vals": []
    },
    "supersedes": null
   },
@@ -378,7 +384,10 @@
      "t12#c1"
     ],
     "result": "3",
-    "expr": "14-$1"
+    "expr": "14-$1",
+    "vals": [
+     "12"
+    ]
    },
    "supersedes": null
   }
@@ -397,5 +406,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

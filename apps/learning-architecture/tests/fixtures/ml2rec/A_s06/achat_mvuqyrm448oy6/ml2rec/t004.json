@@ -527,7 +527,8 @@
    "derive": {
     "inputs": [],
     "result": "1000",
-    "expr": "4*250"
+    "expr": "4*250",
+    "vals": []
    },
    "supersedes": null
   },
@@ -561,7 +562,11 @@
      "t4#n2"
     ],
     "result": "600000",
-    "expr": "$2-$1"
+    "expr": "$2-$1",
+    "vals": [
+     "2500000",
+     "3100000"
+    ]
    },
    "supersedes": null
   },
@@ -593,7 +598,11 @@
      "t4#n4"
     ],
     "result": "500",
-    "expr": "$1-2*$2"
+    "expr": "$1-2*$2",
+    "vals": [
+     "4000000",
+     "1800000"
+    ]
    },
    "supersedes": null
   },
@@ -619,7 +628,8 @@
    "derive": {
     "inputs": [],
     "result": "0",
-    "expr": "12-12"
+    "expr": "12-12",
+    "vals": []
    },
    "supersedes": null
   },
@@ -645,7 +655,8 @@
    "derive": {
     "inputs": [],
     "result": "4",
-    "expr": "10-6"
+    "expr": "10-6",
+    "vals": []
    },
    "supersedes": null
   }
@@ -656,7 +667,7 @@
   {
    "field": "calc",
    "i": "c3",
-   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1-2*$2 = 400000 ≠ 500 (not its rounding at her last digit: half of 1)"
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1-2*$2 = 400000 ≠ 500 (not its rounding at her last digit: half of 100)"
   }
  ],
  "ask": null,
@@ -664,5 +675,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

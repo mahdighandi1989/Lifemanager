@@ -261,7 +261,8 @@
    "derive": {
     "inputs": [],
     "result": "32",
-    "expr": "2^5"
+    "expr": "2^5",
+    "vals": []
    },
    "supersedes": null
   },
@@ -287,7 +288,8 @@
    "derive": {
     "inputs": [],
     "result": "39.0625",
-    "expr": "(10/4)^4"
+    "expr": "(10/4)^4",
+    "vals": []
    },
    "supersedes": null
   },
@@ -313,7 +315,8 @@
    "derive": {
     "inputs": [],
     "result": "36",
-    "expr": "3*3*4"
+    "expr": "3*3*4",
+    "vals": []
    },
    "supersedes": null
   },
@@ -394,5 +397,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

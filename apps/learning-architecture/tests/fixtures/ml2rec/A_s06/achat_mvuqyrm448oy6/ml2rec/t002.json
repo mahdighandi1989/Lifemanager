@@ -270,7 +270,11 @@
      "t2#n2"
     ],
     "result": "2520000",
-    "expr": "$1-$2"
+    "expr": "$1-$2",
+    "vals": [
+     "5400000",
+     "2880000"
+    ]
    },
    "supersedes": null
   },
@@ -300,24 +304,21 @@
      "t2#c1"
     ],
     "result": "1300000",
-    "expr": "$1/2"
+    "expr": "$1/2",
+    "vals": [
+     "2520000"
+    ]
    },
    "supersedes": null
   }
  ],
  "dropped": [],
  "asks": [],
- "skipped": [
-  {
-   "field": "calc",
-   "i": "c2",
-   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1/2 = 1260000 ≠ 1300000 (not its rounding at her last digit: half of 1000)"
-  }
- ],
+ "skipped": [],
  "ask": null,
  "bound": [],
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }

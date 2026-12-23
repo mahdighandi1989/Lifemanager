@@ -333,7 +333,11 @@
      "t5#n1"
     ],
     "result": "16.8",
-    "expr": "$1*$2"
+    "expr": "$1*$2",
+    "vals": [
+     "24",
+     "0.7"
+    ]
    },
    "supersedes": null
   }
@@ -346,5 +350,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:c3db4d16de"
+ "evv": "a49:ac5440624c"
 }
