@@ -4954,10 +4954,10 @@
         var r29 = o.run || o.rel; if (r29 && r29.res && r29.res !== o && (MAGRE27.test(T29.slice(r29.res.e, r29.res.e + 14)) || /^[\s‌]*(?:تومن|تومان|ریال)/.test(T29.slice(r29.res.e, r29.res.e + 10)))) { o.c143 = true; o.root = null; } } });
     var ord27 = opt.ord27 || null, inSp27 = function (sp, a, b) { return (sp || []).some(function (z) { return a < z[1] && b > z[0]; }); };
     if (ord27) occ.forEach(function (o) { var rc = RC[o.ri], mid = rc.mid || rc.hmid || "", at = rc.at || "";
-      if (ord27.srcT && o.root && o.root.st === "old" && o.s < ord27.srcAt && (mid ? mid === ord27.srcMid : nz(rc.t) === nz(ord27.srcT)) && nz(rc.t) === nz(ord27.srcT)) { o.pre33 = true; o.root = null; return; }   // دورِ ۳۳ (A33-6): پیش از بندِ داده در همان پیام
+      if (ord27.srcT && o.root && o.root.st === "old" && !o.root.q.oth31 && o.s < ord27.srcAt && (mid ? mid === ord27.srcMid : nz(rc.t) === nz(ord27.srcT)) && nz(rc.t) === nz(ord27.srcT)) { o.pre33 = true; o.root = null; return; }   // دورِ ۳۳ (A33-6): پیش از بندِ داده در همان پیام
       if (mid && (ord27.fresh || []).indexOf(mid) >= 0 || ord27.freshAt && at && at >= ord27.freshAt) { o.fresh27 = true; o.root = null; return; }
       if (!o.root || o.root.st !== "old") return;
-      if (ord27.preAt && at && at < ord27.preAt && rc.zone !== "given") { o.pre27 = true; o.root = null; return; }   // دادهٔ صورت/فرمِ فهم خودِ داده است، هر وقت نوشته شده باشد
+      if (ord27.preAt && at && at < ord27.preAt && rc.zone !== "given" && !(o.root.q.oth31 && !(A.Q31 && A.Q31.S33_ORD))) { o.pre27 = true; o.root = null; return; }   // دورِ ۳۳ (stale33، بانکِ R27 B27·D8): ترتیبِ نوشتنِ این داده ریشهٔ دادهٔ دیگرِ ثبت (oth31، بازحسابِ همهٔ داده‌ها) را نمی‌بُرد   // دادهٔ صورت/فرمِ فهم خودِ داده است، هر وقت نوشته شده باشد
       var E = ord27.edit; if (!E || !mid || mid !== E.mid) return; var off = E.oldT.indexOf(rc.t), sp = E.spans; if (off < 0) { off = E.newT.indexOf(rc.t); sp = E.spansN; } if (off < 0) return;
       if (!inSp27(sp, off + o.s, off + o.e)) { o.eq27 = true; o.root = null; } });
     occ.forEach(function (o) { if (o.root && o.root.st === "old" && indep(o)) { o.twin = true; o.root = null; } });
@@ -5274,7 +5274,7 @@
       var se29 = o.sid ? S.get(o.sid) : null, ch29 = null; try { if (se29) { ch29 = chain29(se29, D, { look: true }); if (ch29 && ch29.e) D = ch29.D; else ch29 = null; } } catch (e29) { ch29 = null; }
       /* دورِ ۲۹ (C143/C47): ترتیبِ نوشتن در دفتر هم — گامی که پیش از نخستین پیامِ همان داده نوشته شد از آن ساخته نشده (همان ord27.preAt ِ مسئلهٔ زنده) */
       var ord29 = null; try { if (se29 && txt(o.frag)) { var U29 = umsgs(se29), src29 = U29.filter(function (u) { return fzHas(String(u.text || ""), String(o.frag)); }).pop();
-          if (src29) { var key29 = datumKey27(src29.text, D), f29 = key29 ? U29.filter(function (u) { return fzHas(String(u.text || ""), key29); })[0] : null; if (!key29 && !f29 && src29.at && !(A.Q31 && A.Q31.S33_ORD)) f29 = src29;   /* دورِ ۳۳ (R33-D-14): بی کلید، نخستین بیان = پیامِ منبعِ نقل‌شده */
+          if (src29) { var key29 = datumKey27(src29.text, D), f29 = key29 ? U29.filter(function (u) { return fzHas(String(u.text || ""), key29); })[0] : null; if (!key29 && !(A.Q31 && A.Q31.S33_ORD)) { key29 = key33Of(String(src29.text || ""), D); f29 = key29 ? U29.filter(function (u) { return fzHas(String(u.text || ""), key29); })[0] : null; }   /* دورِ ۳۳ (R33-D-14): کلید از بندِ خودِ داده */
             if (f29 && f29.at) { ord29 = { fresh: [], freshAt: "", preAt: String(f29.at), edit: null };
               RC.forEach(function (rc) { if (!/^prior:/.test(rc.k) || rc.at) return; var qq = nz((ST0.filter(function (x) { return "prior:" + x.n === rc.k; })[0] || {}).q || rc.t); var hm = U29.filter(function (u) { return u.at && nz(u.text).indexOf(qq) >= 0; })[0]; if (hm) rc.at = String(hm.at); }); } } } } catch (e29b) { ord29 = null; }
       var out = {}; props29(RC, D, ch29, null, { clause: fragClause(String(o.src || o.frag || ""), D) || String(o.frag || ""), noCtx: true, prev27: prev28, ord27: ord29, und31: !(o.pid && rec(o.pid)), qual30: o.cur ? qual30Of(o.cur) : null }).forEach(function (it) { var m = /^prior:(\d+)$/.exec(it.k); if (!m) return; (out[m[1]] = out[m[1]] || []).push({ v: it.v, re: it.re, ask: !!it.ask }); });
@@ -5337,6 +5337,10 @@
     var STOP27 = /^(?:بود|است|نه|و|یا|که|هست|بودیم|بودم|نبود|شد|میشه|می‌شه|پس|ولی|اما)$/;
     if (!w || FUNC_W.indexOf(w) >= 0 || STOP27.test(w)) { var pv = /([\u0621-\u06cc\u200c]{2,})[\s\u200c:]*$/.exec(T.slice(Math.max(0, h0.s - 30), h0.s)), w0 = pv ? pv[1] : ""; return w0 && FUNC_W.indexOf(w0) < 0 && !STOP27.test(w0) ? w0 + " " + raw : null; }
     return raw + " " + w; }
+  /* دورِ ۳۳ (stale33، R33-D-14): کلیدِ داده از بندِ خودش در پیامِ منبع؛ شمارشگرِ تنها («۷ تا») با نامِ شمرده («۷ تا آستین») — همان شکلِ نوشته، نه معنا */
+  function key33Of(t, D) { var cl = fragClause(String(t || ""), D), k = datumKey27(cl, D);
+    if (!k) { var ov = numOccs(String(D.o || "")); if (ov.length === 1) { var h = numOccs(cl).filter(function (o) { return veq(o.v, ov[0].v); })[0]; if (h) { var nx0 = /^[\s‌]*([\u0621-\u06cc‌]{2,})/.exec(cl.slice(h.ue != null ? h.ue : h.e)); if (nx0) k = cl.slice(h.s, h.ue != null ? h.ue : h.e) + " " + nx0[1]; } } }   // بندی که داده را دو بار دارد: نخستین بیان در همان بند
+    if (k && /[\s‌](?:تا|عدد|دونه|دانه)$/.test(k)) { var i = cl.indexOf(k); if (i >= 0) { var nx = /^[\s‌]+([\u0621-\u06cc‌]{2,})/.exec(cl.slice(i + k.length)); if (nx) k = k + " " + nx[1]; } } return k; }
   function ord27Of(se, m, D, x) { var o = { fresh: [], freshAt: "", preAt: "", edit: null }; try { x = x || {}; if (!se || !m) return o; var U = umsgs(se), mi = U.indexOf(m);
       if (x.edit && txt(x.edit.old) && txt(x.edit.new)) { var cs = chgSpans27(String(x.edit.old), String(x.edit.new)); o.edit = { mid: msgId(m), oldT: String(x.edit.old), newT: String(x.edit.new), spans: cs.a, spansN: cs.b }; }
       else if (x.cur) { o.fresh.push(msgId(x.cur)); if (x.cur.at) o.freshAt = String(x.cur.at); }
@@ -5346,8 +5350,8 @@
         if (firsts.length === o.edit.spans.length && firsts.every(function (f) { return f.at; })) o.preAt = firsts.map(function (f) { return String(f.at); }).sort()[0]; return o; }
       var key = datumKey27(m.text, D); if (key && mi >= 0) { var first = U.slice(0, mi + 1).filter(function (u) { return fzHas(String(u.text || ""), key); })[0]; if (first && first.at) o.preAt = String(first.at); }
       /* دورِ ۳۳ (stale33، R33-D-14 tD3 p39 «میزِ دوم ۸ تا آستین می‌گیره، نه ۷»: در پیامِ منبع «۷» دو بار آمده ⇒ کلیدی ساخته نشد ⇒ ترتیبِ نوشتن خاموش ماند و ۱۴ عددِ نوشته‌شده
-         در پیام‌های پیشین «حساب‌شده از ۷» شدند): بی کلید، نخستین بیانِ داده همان پیامی است که مدل نقل کرد (منبعِ وارسی‌شده) — نوشتهٔ پیش از آن از این داده ساخته نشده. قرنطینه: Q31.S33_ORD. */
-      if (!o.preAt && !key && mi >= 0 && m.at && !(A.Q31 && A.Q31.S33_ORD)) o.preAt = String(m.at);
+         در پیام‌های پیشین «حساب‌شده از ۷» شدند): کلید از **بندِ خودِ داده** در پیامِ منبع (نقلِ وارسی‌شدهٔ مدل) ساخته می‌شود، نه از کلِ پیام — نوشتهٔ پیش از نخستین بیانِ همان کلید از این داده ساخته نشده. قرنطینه: Q31.S33_ORD. */
+      if (!o.preAt && !key && mi >= 0 && !(A.Q31 && A.Q31.S33_ORD)) { var key33 = key33Of(String(m.text || ""), D); if (key33) { var first33 = U.slice(0, mi + 1).filter(function (u) { return fzHas(String(u.text || ""), key33); })[0]; if (first33 && first33.at) o.preAt = String(first33.at); } }   // کلید از بندِ خودِ داده (نه کلِ پیام)
       /* دورِ ۳۳ (stale33، A33-6 A s02 p20: «۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه، ۸ ÷ ۳ = ۳ تا میله» ⇒ پس‌گرفتنِ «۳ تا میله» «۱٫۳۳» را کهنه کرد): ترتیبِ نوشتن درونِ همان پیامِ منبع —
          هم‌رقمی که **پیش از** بندِ داده در همان پیام نوشته شده، پیش از آن‌که داده را بگوید نوشته شده است و آن داده نیست. وارسیِ جایِ نوشته، نه معنا. قرنطینه: Q31.S33_ORD. */
       if (!(A.Q31 && A.Q31.S33_ORD) && mi >= 0 && !o.edit) { var cl33 = fragClause(String(m.text || ""), D), i33 = cl33 ? String(m.text || "").indexOf(cl33) : -1; if (i33 > 0) { o.srcMid = msgId(m); o.srcT = String(m.text || ""); o.srcAt = i33; } }
