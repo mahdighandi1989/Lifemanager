@@ -2,7 +2,7 @@
 
 ## ▶ RESUME
 - **STATE: DONE.** Branch `fix34-disp34` (worktree `scratchpad/wt_disp34`), base merge33 f4318b29; not pushed; main untouched.
-- Final build = scratch `disp34/new7.html` (src of b0cab4c9). Evidence in scratch `disp34/` (BASE/NEW dumps, diff7.md, reg7/, leg8/, legb/); everything needed is in this file and in git.
+- Final build = scratch `disp34/new9.html` (src of f96bb1ca): `test_tour1_r34_disp.js` PASS 22 blocks. Evidence in scratch `disp34/` (BASE/NEW/NEW8 dumps, diff7.md, diff_as01*.md, reg7/, leg8/, legb/).
 - Next = coordinator: merge after stale33 (WORKLOG 200 / PROGRESS 197 / HANDBOOK row 135 are stale33's — until they land the docs gate reports the number gap; proved green with placeholders in a scratch copy: 14 passed). Watch a27 `regIn`/`regOf`/`replyCheck`/`regStore25`/`chLine20` and `tests/q31_legacy.json` at merge.
 
 ## Ids taken (fam.py DISP tags ⇒ rows of `T/round33{A,B,C,D}/defects.md`, by order within each scenario) + C33-1 kit
