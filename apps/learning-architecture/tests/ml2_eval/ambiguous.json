@@ -1,0 +1,816 @@
+{
+ "about": "code-blind, ml2bank — cases the contract (schema.json + design §3–4) does not decide. NOT scored (outside cases/). Each names the readings and the contract gap.",
+ "cases": [
+  {
+   "id": "amb-past-overlap",
+   "field": "past / steps / check / plan_done / deadline_done / guess_res / sys",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مرحلهٔ اول رو دیروز تموم کردم."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "استقرا",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s1",
+       "problem_id": "p1",
+       "text": "پایهٔ استقرا"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "steps s1 yes + past[] (dated act)",
+    "steps only"
+   ],
+   "gap": "The contract does not say whether a report typed by a more specific field (step done, check, plan or deadline closed, guess tested, sheet done another way) also books past[]. The bank labels BOTH, by the literal text of past («Something she says she ALREADY did … Never closes a future plan by itself», which presupposes co-occurrence with plan_done); slips and mental states («فهمیدم», «یاد گرفتم») are not acts. A builder must confirm or the bank’s 79 past[] items flip."
+  },
+  {
+   "id": "amb-past-vs-narration",
+   "field": "past / others.narration",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال به برادرم ریاضی درس می‌دادم، ولی این مسئله مالِ خودمه."
+    }
+   },
+   "readings": [
+    "others narration",
+    "past[] with when «پارسال» (unresolved)"
+   ],
+   "gap": "past[] («already did») and others.kind=narration («a past story») overlap with no stated line; the bank uses narration for habitual or older stories unrelated to the open records and past[] for concrete reported acts."
+  },
+  {
+   "id": "amb-role-question",
+   "field": "role",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌تونم یه وقت نقشِ معلم رو بازی کنم و تو شاگرد باشی؟"
+    }
+   },
+   "readings": [
+    "roleplay (she sets up the game)",
+    "\"\" (only asks whether it is possible)"
+   ],
+   "gap": "role=roleplay is «a practice game she sets up»; the contract does not say whether proposing it as a question sets it up."
+  },
+  {
+   "id": "amb-role-lookback-taught",
+   "field": "role / lesson",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "درسی که از درس دادن به خواهرم گرفتم: باید بذارم خودش اشتباه کنه."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    }
+   },
+   "readings": [
+    "role teacher + lesson",
+    "role \"\" + lesson"
+   ],
+   "gap": "role is per message; for a look-back on a problem she taught, the contract does not say whether the message carries the teacher role."
+  },
+  {
+   "id": "amb-steps-counterfactual",
+   "field": "steps",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه گامِ استقرا رو تموم کرده بودم، الان می‌رفتم سراغِ مسئلهٔ بعد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "استقرا",
+       "focused": true
+      }
+     ],
+     "steps": [
+      {
+       "id": "s3",
+       "problem_id": "p1",
+       "text": "گامِ استقرا"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "steps s3 no (implied)",
+    "others hypothetical only"
+   ],
+   "gap": "A counterfactual implies «not done» without stating it; steps is «past tense only» and others has hypothetical, but neither says which wins."
+  },
+  {
+   "id": "amb-check-others-result",
+   "field": "check / role",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جوابِ پسرم رو با جایگذاری چک کردم، غلط بود."
+    }
+   },
+   "readings": [
+    "check (teacher role; the problem being worked is his)",
+    "others other_person; no check"
+   ],
+   "gap": "check is «where she checked HER result»; in the teacher role the result being checked is the learner’s."
+  },
+  {
+   "id": "amb-lesson-vs-plan",
+   "field": "lesson / plans",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از این به بعد هر مسئله‌ای رو اول با حالت‌های کوچیک شروع می‌کنم."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p17",
+       "title": "زیرمجموعه‌ها",
+       "focused": true,
+       "solved": true
+      }
+     ]
+    }
+   },
+   "readings": [
+    "lesson",
+    "plans (when.iso next-session)",
+    "both"
+   ],
+   "gap": "In a look-back, a lesson phrased as a promise fits both lesson and plans («از این به بعد» is the schema’s own next-session example); the contract gives no precedence."
+  },
+  {
+   "id": "amb-lesson-vs-learned",
+   "field": "lesson / learned",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یاد گرفتم وقتی گیر می‌کنم از آخر به اول برم."
+    },
+    "coach": {
+     "text": "از این مسئله چه درسی برای خودت برداشتی؟"
+    }
+   },
+   "readings": [
+    "lesson",
+    "learned concept «کار از آخر به اول»"
+   ],
+   "gap": "learned is «a concept», lesson is «her own lesson»; a heuristic/method sits between. The bank uses: «یاد گرفتم که <proposition>» = lesson, «<concept> رو یاد گرفتم» = learned."
+  },
+  {
+   "id": "amb-deadline-or-plan",
+   "field": "deadlines / plans / uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باید تا جمعه گزارش رو تحویل بدم."
+    }
+   },
+   "readings": [
+    "deadline (set by others)",
+    "plan (set by herself)"
+   ],
+   "gap": "«باید تا …» does not say who set the date; uncertain[] is reserved for IRREVERSIBLE effects, and booking either is reversible, so the contract leaves the model no route."
+  },
+  {
+   "id": "amb-deadline-no-day",
+   "field": "deadlines",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بعد از عید امتحان دارم."
+    }
+   },
+   "readings": [
+    "deadline with iso \"unresolved\"",
+    "nothing (deadlines require a day)"
+   ],
+   "gap": "when allows iso=\"unresolved\", but deadlines x-verify says «iso must be a day»."
+  },
+  {
+   "id": "amb-deadline-others-announce",
+   "field": "deadlines / others",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شرکت گفته نتیجهٔ مصاحبه رو ۲۰ دی اعلام می‌کنه."
+    }
+   },
+   "readings": [
+    "deadline of hers (result day)",
+    "others other_person"
+   ],
+   "gap": "«not other people’s schedule» vs an external date that concerns her."
+  },
+  {
+   "id": "amb-deadline-moved",
+   "field": "deadlines / retract / deadline_done",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امتحان افتاد ۱۰ بهمن."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ آنالیز",
+       "date": "2027-01-08"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "new deadline + retract kind=deadline",
+    "deadline_done d1 + new deadline",
+    "retract only (fix_span «۱۰ بهمن»)"
+   ],
+   "gap": "No operation moves an open deadline: retract.kind has «deadline» but retract is for correcting something SHE said, and the move is a change in the world."
+  },
+  {
+   "id": "amb-deadline-cancelled",
+   "field": "deadline_done",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مصاحبه کنسل شد."
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "مصاحبهٔ کاری",
+       "date": "2026-12-24"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "deadline_done d1",
+    "nothing"
+   ],
+   "gap": "«over/done by her words» does not say whether a cancellation closes the deadline."
+  },
+  {
+   "id": "amb-deadline-done-two",
+   "field": "deadline_done / uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تموم شد بالاخره!"
+    },
+    "open": {
+     "deadlines": [
+      {
+       "id": "d1",
+       "what": "امتحانِ آنالیز",
+       "date": "2026-12-23"
+      },
+      {
+       "id": "d2",
+       "what": "تحویلِ تمرینِ جبر",
+       "date": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "deadline_done d1",
+    "deadline_done d2",
+    "uncertain"
+   ],
+   "gap": "Two open deadlines fit, but uncertain.field has no «deadline_done» value, although closing is irreversible (design §3.1)."
+  },
+  {
+   "id": "amb-plan-partly",
+   "field": "plan_done",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نصفش رو انجام دادم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "حلِ ده تمرینِ فصلِ ۳",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "done true",
+    "done false",
+    "nothing"
+   ],
+   "gap": "plan_done.done is boolean; a half-done plan has no value (steps has «part», plans do not)."
+  },
+  {
+   "id": "amb-plan-not-yet",
+   "field": "plan_done",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "انگیزه‌نامه هنوز مونده."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "نوشتنِ انگیزه‌نامه",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "done false",
+    "nothing (still open)"
+   ],
+   "gap": "The contract does not say whether done=false closes a plan as failed or only reports it not done yet."
+  },
+  {
+   "id": "amb-plan-repeating",
+   "field": "plan_done",
+   "context": {
+    "today": {
+     "iso": "2026-12-28",
+     "jalali": "دوشنبه ۷ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این چند روز هر شب مرور کردم، حتی جمعه."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "هر شب ۳۰ دقیقه مرورِ لغت",
+       "when": "2026-12-23",
+       "repeat": {
+        "per": "day",
+        "n": 1
+       }
+      }
+     ]
+    }
+   },
+   "readings": [
+    "done true for the repeating plan",
+    "past only"
+   ],
+   "gap": "For a plan with repeat {per,n}, plan_done does not say whether a report closes it or counts one occurrence."
+  },
+  {
+   "id": "amb-plan-counterfactual",
+   "field": "plan_done",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه انجامش داده بودم الان راحت بودم."
+    },
+    "open": {
+     "plans": [
+      {
+       "id": "pl1",
+       "text": "ارسالِ مدارک",
+       "when": "2026-12-23"
+      }
+     ]
+    }
+   },
+   "readings": [
+    "done false (implied)",
+    "others hypothetical"
+   ],
+   "gap": "A counterfactual implies «not done»; same gap as steps-counterfactual."
+  },
+  {
+   "id": "amb-fcast-fraction",
+   "field": "fcast_update",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالش رو ۰٫۷ می‌دونم."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبولی در مرحلهٔ دوم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "readings": [
+    "p 70",
+    "not bookable"
+   ],
+   "gap": "p is an integer percent and x-verify needs grammar(p_span)=p; a probability written as a fraction (0.7) reads 0.7, never 70."
+  },
+  {
+   "id": "amb-fcast-same",
+   "field": "fcast_update",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آره، همون ۶۰ می‌مونه."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبولی در مرحلهٔ دوم",
+       "p": 60
+      }
+     ]
+    }
+   },
+   "readings": [
+    "fcast_update p 60",
+    "nothing (not new)"
+   ],
+   "gap": "«A new confidence» does not say whether restating the same value is an update (it would re-date it)."
+  },
+  {
+   "id": "amb-guess-same-message",
+   "field": "guess / guess_res / check",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم جوابش ۱۲ باشه، و الان با جایگذاری دیدم درسته."
+    }
+   },
+   "readings": [
+    "guess + check",
+    "guess + results",
+    "nothing tested (guess_res needs an EARLIER guess)"
+   ],
+   "gap": "A guess put forward and tested in the same message: guess_res is excluded by x-verify, and check is defined for her RESULT, not a guess."
+  },
+  {
+   "id": "amb-goal-today",
+   "field": "goal_update / plans",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز فقط می‌خوام لم ۲ رو ثابت کنم."
+    },
+    "open": {
+     "goal": {
+      "text": "اثباتِ قضیهٔ اصلیِ فصل ۳"
+     }
+    }
+   },
+   "readings": [
+    "goal_update",
+    "plans when today"
+   ],
+   "gap": "«the session’s main goal» vs an intention for today; no rule says when narrowing today’s work changes the goal."
+  },
+  {
+   "id": "amb-bestq-hint",
+   "field": "best_q",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بهترین چیز اون راهنمایی بود که گفتی از قوتِ نقطه استفاده کنم."
+    },
+    "coach": {
+     "text": "کدوم سؤال بیشتر از همه کمکت کرد؟"
+    }
+   },
+   "readings": [
+    "best_q (the helper she names)",
+    "nothing (a hint, not a question)"
+   ],
+   "gap": "best_q is «the question that helped her most»; when what helped was a hint, the contract does not say."
+  },
+  {
+   "id": "amb-cause-unstated-concept",
+   "field": "cause / stuck",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چرا هیچ راهی به ذهنم نمی‌رسه؟"
+    }
+   },
+   "readings": [
+    "stuck + cause knot",
+    "stuck only"
+   ],
+   "gap": "knot = «has the concept, sees no way»; she says the second half only."
+  },
+  {
+   "id": "amb-learned-tentative",
+   "field": "learned",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ضربِ داخلی رو فهمیدم، ولی مطمئن نیستم."
+    }
+   },
+   "readings": [
+    "learned",
+    "nothing"
+   ],
+   "gap": "«She says she learned» does not say whether a hedged claim counts."
+  },
+  {
+   "id": "amb-prereq-wish",
+   "field": "prereq / others",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کاش برهانِ خلف رو یاد گرفته بودم."
+    }
+   },
+   "readings": [
+    "prereq «برهانِ خلف»",
+    "others hypothetical"
+   ],
+   "gap": "A wish implies lacking the concept; prereq is «her words SHOW she lacks», hypothetical is excluded elsewhere but not here."
+  },
+  {
+   "id": "amb-rhythm-every-other-day",
+   "field": "rhythm",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه روز در میون تمرین می‌کنم."
+    }
+   },
+   "readings": [
+    "per week n 3 or 4",
+    "per day n ? (0.5 not allowed)",
+    "nothing"
+   ],
+   "gap": "n is an integer and grammar(span) must give n; «every other day» has no integer count per day/week/month."
+  },
+  {
+   "id": "amb-rhythm-every-day",
+   "field": "rhythm",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر روز تمرین می‌کنم."
+    }
+   },
+   "readings": [
+    "per day n 1",
+    "not verifiable"
+   ],
+   "gap": "grammar(span) must give n, and «هر روز» has no numeral, so n=1 cannot be verified."
+  },
+  {
+   "id": "amb-rhythm-items",
+   "field": "rhythm",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روزی دو مسئله حل می‌کنم."
+    }
+   },
+   "readings": [
+    "per day n 2",
+    "nothing (count of problems, not of sessions)"
+   ],
+   "gap": "n counts what — sessions or items? The contract’s example «هفته‌ای سه بار» counts sessions."
+  },
+  {
+   "id": "amb-rhythm-duration",
+   "field": "rhythm",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "روزی یک ساعت وقت می‌ذارم."
+    }
+   },
+   "readings": [
+    "per day n 1",
+    "nothing (a duration)"
+   ],
+   "gap": "A duration per day has no count of practices."
+  },
+  {
+   "id": "amb-rhythm-vs-plan",
+   "field": "rhythm / plans",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از این به بعد هفته‌ای سه بار تمرین می‌کنم."
+    }
+   },
+   "readings": [
+    "rhythm week 3",
+    "plans repeat {week,3} next-session",
+    "both"
+   ],
+   "gap": "plans.repeat and rhythm express the same thing; no precedence rule."
+  },
+  {
+   "id": "amb-problem-ref-uncertain-results",
+   "field": "problem_ref / results / uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "این یکی رو حل کردم، جوابش ۱۲ شد."
+    },
+    "open": {
+     "problems": [
+      {
+       "id": "p1",
+       "title": "استقرا",
+       "focused": false
+      },
+      {
+       "id": "p17",
+       "title": "زیرمجموعه‌ها",
+       "focused": false
+      }
+     ]
+    }
+   },
+   "readings": [
+    "uncertain problem_ref; results with problem_ref ?",
+    "results booked to the focused problem"
+   ],
+   "gap": "When problem_ref is uncertain, the contract does not say what problem_ref the dependent results/steps items carry or whether they are held back."
+  },
+  {
+   "id": "amb-uncertain-reversible",
+   "field": "uncertain",
+   "context": {
+    "today": {
+     "iso": "2026-12-23",
+     "jalali": "چهارشنبه ۲ دی ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "الان ۸۰ درصد."
+    },
+    "open": {
+     "fcasts": [
+      {
+       "id": "fc_1",
+       "text": "قبولی در مرحلهٔ دوم",
+       "p": 60
+      },
+      {
+       "id": "fc_2",
+       "text": "قبولی در کنکور",
+       "p": 40
+      }
+     ]
+    }
+   },
+   "readings": [
+    "uncertain fcast_update",
+    "nothing"
+   ],
+   "gap": "uncertain[] is described for IRREVERSIBLE effects, yet its field enum lists reversible fields (register, past, plans, fcast_update, data). The bank uses uncertain for them whenever two readings are open (cases un07–un11); the description should be widened or the enum narrowed."
+  }
+ ]
+}

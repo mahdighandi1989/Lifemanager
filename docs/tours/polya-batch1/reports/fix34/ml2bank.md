@@ -20,9 +20,11 @@ Files `apps/learning-architecture/tests/ml2_eval/cases/blind_<family>.json`; uns
 ## Labelling rules decided from the contract text (recorded as gaps in ambiguous.json)
 - `past[]` is filled whenever she reports a concrete act she already did, even when a more specific field (steps, check, plan_done, deadline_done, guess_res, sys) also types it — literal reading of «Something she says she ALREADY did … Never closes a future plan by itself». Mental states (understood / learned) are not acts.
 
-## Where we are
-- [x] 1 blind_stage (100 cases) · [x] 2 blind_plan_date (75) · [x] 3 blind_fc_guess (50) · [x] 4 blind_goal_taste (50)
-- generators live in the scratchpad (`S/ml2bank/*.py`); the committed JSON is the durable artifact — a resume edits the JSON directly if the scratchpad is gone.
+## Where we are (done)
+- 7 files, 423 cases: blind_stage 100 · blind_plan_date 75 · blind_fc_guess 50 · blind_goal_taste 50 · blind_prereq 73 · blind_loop 50 · blind_uncertain 25. Runner green; all 17 fields ≥ 15 pos / ≥ 8 look-alikes (this bank alone).
+- `tests/ml2_eval/ambiguous.json`: 33 contract gaps (not scored).
+- Docs: design §10 «Code-blind bank (ml2bank)», AUDIT_LOG line; docs gate 14 passed; build --check in sync.
+- Independent label pass: NOT run. There is no fresh-reviewer tool in this subagent, and a cloud session can neither see the unpushed branch nor report back. The dispute rate is unmeasured.
 
-## Next step
-Write blind_prereq (prereq, cause, learned).
+## Next step (coordinator)
+Launch a fresh reviewer that gets ONLY schema.json, design §3–4/§10 and the blind_*.json files (no ml2bank reasoning). Have it dispute labels per case, then move each disputed case to ambiguous.json or fix it, and report the dispute rate.
