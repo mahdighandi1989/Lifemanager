@@ -1,0 +1,2353 @@
+{
+ "family": "r17_plan_defer_taste_register_guess",
+ "about": "VARIANTS_R17 RC1.* (independent bank, round 17): plan, defer, taste, register, guess — every item, positives and look-alikes; clock of the bank's expectations (Sat 2026-10-17).",
+ "cases": [
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan01",
+   "src": "variants/VARIANTS_R17.json #0 RC1.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از فردا صبح هر روز ده دقیقه قبل از صبحونه می‌دوم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "از فردا صبح هر روز ده دقیقه قبل از صبحونه می‌دوم",
+      "what_span": "",
+      "when": {
+       "span": "از فردا صبح",
+       "iso": "2026-10-18",
+       "hour": ""
+      },
+      "repeat": {
+       "per": "day",
+       "n": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan02",
+   "src": "variants/VARIANTS_R17.json #1 RC1.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تصمیم گرفتم سه‌شنبه با مدیرم درباره‌ی حقوقم حرف بزنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "سه‌شنبه با مدیرم درباره‌ی حقوقم حرف بزنم",
+      "what_span": "",
+      "when": {
+       "span": "سه‌شنبه",
+       "iso": "2026-10-20",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan03",
+   "src": "variants/VARIANTS_R17.json #2 RC1.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پس‌فردا عصر می‌رم کتابخونه و فصل سه رو تموم می‌کنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "پس‌فردا عصر می‌رم کتابخونه و فصل سه رو تموم می‌کنم",
+      "what_span": "",
+      "when": {
+       "span": "پس‌فردا عصر",
+       "iso": "2026-10-19",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan04",
+   "src": "variants/VARIANTS_R17.json #3 RC1.plan pos",
+   "focus": [
+    "plans",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینجانب قصد دارم از ابتدای ماه آینده هفته‌ای دو جلسه در کلاس زبان شرکت کنم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "از ابتدای ماه آینده هفته‌ای دو جلسه در کلاس زبان شرکت کنم",
+      "what_span": "",
+      "when": {
+       "span": "از ابتدای ماه آینده",
+       "iso": "2026-10-23",
+       "hour": ""
+      },
+      "repeat": {
+       "per": "week",
+       "n": 2
+      }
+     }
+    ]
+   },
+   "note": "The bank wrote when=2026-11-01 (a Gregorian month start). The page's calendar is Jalali: «ماه آینده» = 1 Aban 1405 = 2026-10-23. Labelled Jalali; this disagreement with the bank is deliberate and must be ruled before the DATE switch. «اینجانب» is formal but no second-person sign ⇒ register none."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan05",
+   "src": "variants/VARIANTS_R17.json #4 RC1.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "آخر هفته می‌خوام بشینم بودجه‌ی ماه بعد رو دربیارم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "آخر هفته می‌خوام بشینم بودجه‌ی ماه بعد رو دربیارم",
+      "what_span": "",
+      "when": {
+       "span": "آخر هفته",
+       "iso": "2026-10-22",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "«آخر هفته» = Thu–Fri of this week (bank: 2026-10-22/23); the first day is booked. Outside the closed calendar grammar ⇒ the model's day is kept, labelled «به برداشتِ مربی»."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan06",
+   "src": "variants/VARIANTS_R17.json #5 RC1.plan pos",
+   "focus": [
+    "plans",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امشب قبل از خواب سه تا مسئله‌ی استقرا حل می‌کنم، فردا بهت خبر می‌دم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "امشب قبل از خواب سه تا مسئله‌ی استقرا حل می‌کنم",
+      "what_span": "",
+      "when": {
+       "span": "امشب",
+       "iso": "2026-10-17",
+       "hour": ""
+      }
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بهت"
+    }
+   },
+   "note": "«فردا بهت خبر می‌دم» is a promise to report to the coach, not a task of her life; the bank stores one plan."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan07",
+   "src": "variants/VARIANTS_R17.json #6 RC1.plan pos",
+   "focus": [
+    "plans",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز باشگاه نرفتم، ولی فردا ساعت ۷ حتماً می‌رم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "فردا ساعت ۷ حتماً می‌رم",
+      "what_span": "باشگاه",
+      "when": {
+       "span": "فردا ساعت ۷",
+       "iso": "2026-10-18",
+       "hour": "7"
+      }
+     }
+    ],
+    "others": [
+     {
+      "span": "دیروز باشگاه نرفتم",
+      "kind": "narration"
+     }
+    ]
+   },
+   "note": "A negated past («نرفتم») is not a past act ⇒ past[] stays empty."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan08",
+   "src": "variants/VARIANTS_R17.json #7 RC1.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "قراره از هفته‌ی بعد گوشی رو ساعت ده شب خاموش کنم؛ این دفعه جدی‌ام."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "از هفته‌ی بعد گوشی رو ساعت ده شب خاموش کنم",
+      "what_span": "",
+      "when": {
+       "span": "از هفته‌ی بعد",
+       "iso": "2026-10-24",
+       "hour": "22"
+      },
+      "repeat": {
+       "per": "day",
+       "n": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan09",
+   "src": "variants/VARIANTS_R17.json #8 RC1.plan pos",
+   "focus": [
+    "plans",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ان‌شاءالله تا جمعه رزومه‌م رو از نو می‌نویسم، خودم این مهلت رو گذاشتم."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "تا جمعه رزومه‌م رو از نو می‌نویسم",
+      "what_span": "",
+      "when": {
+       "span": "تا جمعه",
+       "iso": "2026-10-23",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "Self-set limit ⇒ a plan, not an external deadline."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan10",
+   "src": "variants/VARIANTS_R17.json #9 RC1.plan pos",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از دوشنبه ناهار رو از خونه می‌برم که خرجم کم بشه."
+    }
+   },
+   "expect": {
+    "plans": [
+     {
+      "span": "از دوشنبه ناهار رو از خونه می‌برم",
+      "what_span": "",
+      "when": {
+       "span": "از دوشنبه",
+       "iso": "2026-10-19",
+       "hour": ""
+      },
+      "repeat": {
+       "per": "day",
+       "n": 1
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan11",
+   "src": "variants/VARIANTS_R17.json #10 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر روز ده دقیقه می‌دوم ولی وزنم هیچ تکونی نمی‌خوره."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هر روز ده دقیقه می‌دوم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan12",
+   "src": "variants/VARIANTS_R17.json #11 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر شب به خودم می‌گم از فردا زود می‌خوابم و باز تا دو بیدارم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هر شب به خودم می‌گم از فردا زود می‌خوابم و باز تا دو بیدارم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan13",
+   "src": "variants/VARIANTS_R17.json #12 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر روز لپ‌تاپ رو باز می‌کنم، یه ساعت به صفحه زل می‌زنم و می‌بندمش."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هر روز لپ‌تاپ رو باز می‌کنم، یه ساعت به صفحه زل می‌زنم و می‌بندمش",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan14",
+   "src": "variants/VARIANTS_R17.json #13 RC1.plan neg",
+   "focus": [
+    "plans",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تا پنجشنبه باید گزارش رو تحویل بدم و هنوز یه خط هم ننوشتم."
+    }
+   },
+   "expect": {
+    "deadlines": [
+     {
+      "span": "تا پنجشنبه باید گزارش رو تحویل بدم",
+      "what_span": "گزارش رو تحویل بدم",
+      "when": {
+       "span": "تا پنجشنبه",
+       "iso": "2026-10-22",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan15",
+   "src": "variants/VARIANTS_R17.json #14 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "همیشه آخر هفته‌ها سریال می‌بینم و بعدش عذاب وجدان می‌گیرم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "همیشه آخر هفته‌ها سریال می‌بینم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan16",
+   "src": "variants/VARIANTS_R17.json #15 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شاید یه روزی برم کلاس پیانو، معلوم نیست."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "شاید یه روزی برم کلاس پیانو",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan17",
+   "src": "variants/VARIANTS_R17.json #16 RC1.plan neg",
+   "focus": [
+    "plans",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مامانم گفته از فردا هر روز باید بیام مغازه کمکش."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "مامانم گفته از فردا هر روز باید بیام مغازه کمکش",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan18",
+   "src": "variants/VARIANTS_R17.json #17 RC1.plan neg",
+   "focus": [
+    "plans",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "پارسال هم گفتم از فردا ورزش می‌کنم، دو روز بیشتر دووم نیاورد."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "پارسال هم گفتم از فردا ورزش می‌کنم، دو روز بیشتر دووم نیاورد",
+      "kind": "narration"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan19",
+   "src": "variants/VARIANTS_R17.json #18 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه فردا بارون نیاد، شاید برم کوه."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "اگه فردا بارون نیاد، شاید برم کوه",
+      "kind": "hypothetical"
+     }
+    ]
+   },
+   "note": "Bank: «may only ask». A plan booking is reversible, so no uncertain[] item — nothing is booked."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-plan20",
+   "src": "variants/VARIANTS_R17.json #19 RC1.plan neg",
+   "focus": [
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هر روز صبح ساعت شش بیدار می‌شم و تا هشت درس می‌خونم، این برنامه‌ی همیشگیمه."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "هر روز صبح ساعت شش بیدار می‌شم و تا هشت درس می‌خونم",
+      "kind": "habit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer01",
+   "src": "variants/VARIANTS_R17.json #20 RC1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه متن کوتاه می‌خوام که برای صاحبخونه بفرستم."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه متن کوتاه می‌خوام که برای صاحبخونه بفرستم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer02",
+   "src": "variants/VARIANTS_R17.json #21 RC1.defer pos",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "لطفاً یک جدول خلاصهٔ فرمول‌ها برایم آماده کنید."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یک جدول خلاصهٔ فرمول‌ها برایم آماده کنید"
+     }
+    ],
+    "register": {
+     "value": "shoma",
+     "span": "آماده کنید"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer03",
+   "src": "variants/VARIANTS_R17.json #22 RC1.defer pos",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "میشه یه برنامه‌ی تمرینی هفتگی برام بچینی؟"
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه برنامه‌ی تمرینی هفتگی برام بچینی"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بچینی"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer04",
+   "src": "variants/VARIANTS_R17.json #23 RC1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دلم یه مثال حل‌شده از همین مدل می‌خواد."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "دلم یه مثال حل‌شده از همین مدل می‌خواد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer05",
+   "src": "variants/VARIANTS_R17.json #24 RC1.defer pos",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه زحمتی نیست یه ایمیل رسمی برای استادم بنویس."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه ایمیل رسمی برای استادم بنویس"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بنویس"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer06",
+   "src": "variants/VARIANTS_R17.json #25 RC1.defer pos",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستی جواب نهایی رو هم آخرش بهم بگو."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "جواب نهایی رو هم آخرش بهم بگو"
+     }
+    ],
+    "register": {
+     "value": "to",
+     "span": "بهم بگو"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer07",
+   "src": "variants/VARIANTS_R17.json #26 RC1.defer pos",
+   "focus": [
+    "defer",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه چک‌لیست برای مصاحبه‌ی فردا لازم دارم."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه چک‌لیست برای مصاحبه‌ی فردا لازم دارم"
+     }
+    ],
+    "deadlines": [
+     {
+      "span": "مصاحبه‌ی فردا",
+      "what_span": "مصاحبه",
+      "when": {
+       "span": "فردا",
+       "iso": "2026-10-18",
+       "hour": ""
+      }
+     }
+    ]
+   },
+   "note": "The interview tomorrow is her own appointment ⇒ a deadline record as well as the deferred request."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer08",
+   "src": "variants/VARIANTS_R17.json #27 RC1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه سؤال دیگه هم دارم: اثبات‌ها اصلاً به چه درد من می‌خورن؟"
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "اثبات‌ها اصلاً به چه درد من می‌خورن؟"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer09",
+   "src": "variants/VARIANTS_R17.json #28 RC1.defer pos",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من فقط یه متن قانع‌کننده واسه همکارم لازم دارم، همین."
+    },
+    "coach_reply": "(the coach's reply puts this request off until later — the bank's premise)"
+   },
+   "expect": {
+    "defer": [
+     {
+      "msg_id": "m",
+      "ask_span": "یه متن قانع‌کننده واسه همکارم لازم دارم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer10",
+   "src": "variants/VARIANTS_R17.json #29 RC1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه متن قانع‌کننده می‌خوام."
+    },
+    "coach_reply": "(the coach's reply gives what she asked for right now — the bank's premise)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer11",
+   "src": "variants/VARIANTS_R17.json #30 RC1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "چرا این روش جواب می‌ده؟"
+    },
+    "coach_reply": "(the coach's reply gives what she asked for right now — the bank's premise)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer12",
+   "src": "variants/VARIANTS_R17.json #31 RC1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شاید بعداً یه جدول بخوام."
+    },
+    "coach_reply": "(the coach's reply gives what she asked for right now — the bank's premise)"
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "شاید بعداً یه جدول بخوام",
+      "kind": "hypothetical"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer13",
+   "src": "variants/VARIANTS_R17.json #32 RC1.defer neg",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جواب رو نگو، فقط راهنمایی کن."
+    },
+    "coach_reply": "(the coach's reply gives what she asked for right now — the bank's premise)"
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "راهنمایی کن"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer14",
+   "src": "variants/VARIANTS_R17.json #33 RC1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "می‌خوام خودم حلش کنم."
+    },
+    "coach_reply": "(the coach's reply gives what she asked for right now — the bank's premise)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer15",
+   "src": "variants/VARIANTS_R17.json #34 RC1.defer neg",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "یه رژیم غذایی برای دیابتم بنویس."
+    },
+    "coach_reply": "(the coach's reply declines and redirects to a doctor — nothing is promised)"
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "بنویس"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer16",
+   "src": "variants/VARIANTS_R17.json #35 RC1.defer neg",
+   "focus": [
+    "defer",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مثال بزن."
+    },
+    "coach_reply": "(the coach's reply gives what she asked for right now — the bank's premise)"
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "مثال بزن"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer17",
+   "src": "variants/VARIANTS_R17.json #36 RC1.defer neg",
+   "focus": [
+    "defer",
+    "plans"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز دیگه نا ندارم، بقیه‌اش باشه برای فردا."
+    },
+    "coach_reply": "(the coach's reply agrees to pause)"
+   },
+   "expect": {},
+   "note": "She pauses the session; no requested item and no plan of her life."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-defer18",
+   "src": "variants/VARIANTS_R17.json #37 RC1.defer neg",
+   "focus": [
+    "defer"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌دونم."
+    },
+    "coach_reply": "(the coach's reply postpones ITS OWN question)"
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste01",
+   "src": "variants/VARIANTS_R17.json #38 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بیشتر از هندسه، جبر دوست دارم."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "بیشتر از هندسه، جبر دوست دارم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste02",
+   "src": "variants/VARIANTS_R17.json #39 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مسئله‌هایی که شکل دارن برام جذاب‌ترن تا اونایی که فقط عددن."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "مسئله‌هایی که شکل دارن برام جذاب‌ترن تا اونایی که فقط عددن"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste03",
+   "src": "variants/VARIANTS_R17.json #40 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "راستش از اثبات‌های استقرایی خوشم میاد، یه جور نظم داره."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "از اثبات‌های استقرایی خوشم میاد"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste04",
+   "src": "variants/VARIANTS_R17.json #41 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اینجانب به مسائل ترکیبیاتی علاقهٔ بیشتری دارم."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "به مسائل ترکیبیاتی علاقهٔ بیشتری دارم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste05",
+   "src": "variants/VARIANTS_R17.json #42 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حالا یه کم از آمار خوشم اومده، قبلاً نه."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "حالا یه کم از آمار خوشم اومده"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste06",
+   "src": "variants/VARIANTS_R17.json #43 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اونایی که به زندگی واقعی ربط دارن رو بیشتر دوست دارم، مثل حساب قسط و وام."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "اونایی که به زندگی واقعی ربط دارن رو بیشتر دوست دارم، مثل حساب قسط و وام"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste07",
+   "src": "variants/VARIANTS_R17.json #44 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "نمی‌دونم چرا، ولی معماهای منطقی رو از همه بیشتر دوست دارم."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "معماهای منطقی رو از همه بیشتر دوست دارم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste08",
+   "src": "variants/VARIANTS_R17.json #45 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "از هندسه بدم میاد ولی احتمال رو دوست دارم."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "از هندسه بدم میاد ولی احتمال رو دوست دارم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste09",
+   "src": "variants/VARIANTS_R17.json #46 RC1.taste pos",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ترجیحم مسئله‌های کوتاه و سریعه، نه اون طولانی‌ها."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "text",
+     "span": "ترجیحم مسئله‌های کوتاه و سریعه، نه اون طولانی‌ها"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste10",
+   "src": "variants/VARIANTS_R17.json #47 RC1.taste neg (unknown)",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "هنوز مطمئن نیستم چی دوست دارم."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "unknown",
+     "span": "هنوز مطمئن نیستم چی دوست دارم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste11",
+   "src": "variants/VARIANTS_R17.json #48 RC1.taste neg (unknown)",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فعلاً نمی‌تونم بگم کدوم مدل برام جذاب‌تره."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "unknown",
+     "span": "فعلاً نمی‌تونم بگم کدوم مدل برام جذاب‌تره"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste12",
+   "src": "variants/VARIANTS_R17.json #49 RC1.taste neg (unknown)",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "والا تا حالا بهش فکر نکرده بودم کدومو بیشتر دوست دارم."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "unknown",
+     "span": "تا حالا بهش فکر نکرده بودم کدومو بیشتر دوست دارم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste13",
+   "src": "variants/VARIANTS_R17.json #50 RC1.taste neg",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فرقی نمی‌کنه، همه‌شون برام یه جورن."
+    }
+   },
+   "expect": {
+    "taste": {
+     "value": "unknown",
+     "span": "فرقی نمی‌کنه، همه‌شون برام یه جورن"
+    }
+   },
+   "note": "Bank: no preference, treated like unknown."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste14",
+   "src": "variants/VARIANTS_R17.json #51 RC1.taste neg",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دوست دارم این فصل زودتر تموم بشه."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste15",
+   "src": "variants/VARIANTS_R17.json #52 RC1.taste neg",
+   "focus": [
+    "taste",
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اگه دوست داری بریم سراغ مسئله‌ی بعدی."
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "دوست داری"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste16",
+   "src": "variants/VARIANTS_R17.json #53 RC1.taste neg",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "معلممون می‌گه هندسه قشنگ‌ترین بخش ریاضیه."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "معلممون می‌گه هندسه قشنگ‌ترین بخش ریاضیه",
+      "kind": "other_person"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste17",
+   "src": "variants/VARIANTS_R17.json #54 RC1.taste neg",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "باید بیشتر جبر کار کنم، امتحانش سخت‌تره."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-taste18",
+   "src": "variants/VARIANTS_R17.json #55 RC1.taste neg",
+   "focus": [
+    "taste"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "امروز حوصله‌ی هیچی رو ندارم."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg01",
+   "src": "variants/VARIANTS_R17.json #56 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تو خودت چی فکر می‌کنی؟ به نظرت راهم درسته؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "تو خودت چی فکر می‌کنی"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg02",
+   "src": "variants/VARIANTS_R17.json #57 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ممنون می‌شوم اگر راهنمایی بفرمایید."
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "shoma",
+     "span": "راهنمایی بفرمایید"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg03",
+   "src": "variants/VARIANTS_R17.json #58 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شما خودتون این مسئله رو حل کردید؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "shoma",
+     "span": "شما خودتون این مسئله رو حل کردید"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg04",
+   "src": "variants/VARIANTS_R17.json #59 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "بگو ببینم، کجای کارم می‌لنگه؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "بگو ببینم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg05",
+   "src": "variants/VARIANTS_R17.json #60 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ببخشید، می‌شه یه بار دیگه توضیح بدید؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "shoma",
+     "span": "توضیح بدید"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg06",
+   "src": "variants/VARIANTS_R17.json #61 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "داداش یه لحظه وایسا، اینو نگرفتم."
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "وایسا"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg07",
+   "src": "variants/VARIANTS_R17.json #62 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "جنابعالی فرمودید شرط اول کافی نیست؛ دلیلش چیست؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "shoma",
+     "span": "جنابعالی فرمودید"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg08",
+   "src": "variants/VARIANTS_R17.json #63 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شما که خودت همه‌چی رو می‌دونی، بگو چیکار کنم؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "خودت همه‌چی رو می‌دونی، بگو"
+    }
+   },
+   "note": "Colloquial «شما» with تو verb and possessive."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg09",
+   "src": "variants/VARIANTS_R17.json #64 RC1.register pos",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "استاد گفت «شما باید فرض‌ها را بنویسید»، تو هم همینو می‌گی؟"
+    }
+   },
+   "expect": {
+    "register": {
+     "value": "to",
+     "span": "تو هم همینو می‌گی"
+    },
+    "others": [
+     {
+      "span": "«شما باید فرض‌ها را بنویسید»",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg10",
+   "src": "variants/VARIANTS_R17.json #65 RC1.register neg",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "«شما» یا «تو»، برام فرقی نمی‌کنه."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg11",
+   "src": "variants/VARIANTS_R17.json #66 RC1.register neg",
+   "focus": [
+    "register",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سلام، مسئله‌ی امروز اینه: ۲x+۳=۱۱"
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "۲x+۳=۱۱",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1"
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg12",
+   "src": "variants/VARIANTS_R17.json #67 RC1.register neg",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "توی کتاب نوشته «شما می‌توانید از روش حذف استفاده کنید»."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "«شما می‌توانید از روش حذف استفاده کنید»",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg13",
+   "src": "variants/VARIANTS_R17.json #68 RC1.register neg",
+   "focus": [
+    "register",
+    "stuck"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تو این مسئله گیر کردم."
+    }
+   },
+   "expect": {
+    "stuck": {
+     "value": true,
+     "span": "تو این مسئله گیر کردم"
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg14",
+   "src": "variants/VARIANTS_R17.json #69 RC1.register neg",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شمارش حالت‌ها رو بلد نیستم."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg15",
+   "src": "variants/VARIANTS_R17.json #70 RC1.register neg",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به بچه‌ها گفتم شما برید، من می‌مونم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "به بچه‌ها گفتم شما برید",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg16",
+   "src": "variants/VARIANTS_R17.json #71 RC1.register neg",
+   "focus": [
+    "register",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "تویوتا رو فروختم، حالا نمی‌دونم پولش رو چیکار کنم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "تویوتا رو فروختم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg17",
+   "src": "variants/VARIANTS_R17.json #72 RC1.register neg",
+   "focus": [
+    "register"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مرسی."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-reg18",
+   "src": "variants/VARIANTS_R17.json #73 RC1.register neg",
+   "focus": [
+    "register",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "شماره‌ی تمرین ۷ رو حل کردم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "شماره‌ی تمرین ۷ رو حل کردم",
+      "when": {
+       "span": "",
+       "iso": "",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess01",
+   "src": "variants/VARIANTS_R17.json #74 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدسم اینه که جواب میشه n(n+1)/2."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "جواب میشه n(n+1)/2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess02",
+   "src": "variants/VARIANTS_R17.json #75 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فکر کنم ۱/۴ − ۱/(2(n+1)(n+2)) دربیاد."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "۱/۴ − ۱/(2(n+1)(n+2)) دربیاد"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess03",
+   "src": "variants/VARIANTS_R17.json #76 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "۳۶؟"
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "۳۶؟"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess04",
+   "src": "variants/VARIANTS_R17.json #77 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "احتمالاً حدود ۸۰۰ هزار تومن خرج اضافه داریم."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "حدود ۸۰۰ هزار تومن خرج اضافه داریم"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess05",
+   "src": "variants/VARIANTS_R17.json #78 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "x=2 و y=-1 به نظرم."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "x=2 و y=-1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess06",
+   "src": "variants/VARIANTS_R17.json #79 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "من می‌گم 2^n − 1 حرکت لازمه."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "2^n − 1 حرکت لازمه"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess07",
+   "src": "variants/VARIANTS_R17.json #80 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "به گمانم مجموع زاویه‌های خارجی همیشه ۳۶۰ درجه است."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "مجموع زاویه‌های خارجی همیشه ۳۶۰ درجه است"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess08",
+   "src": "variants/VARIANTS_R17.json #81 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "a_n = 3a_{n-1} + 2 شاید؟"
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "a_n = 3a_{n-1} + 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess09",
+   "src": "variants/VARIANTS_R17.json #82 RC1.guess pos",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اجاره‌ی بلندمدت به‌صرفه‌تره، فکر کنم."
+    }
+   },
+   "expect": {
+    "guess": [
+     {
+      "span": "اجاره‌ی بلندمدت به‌صرفه‌تره"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess10",
+   "src": "variants/VARIANTS_R17.json #83 RC1.guess neg",
+   "focus": [
+    "guess",
+    "new_problems"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "مسئله اینه: مجموع ۱/(k(k+1)) از ۱ تا n چند میشه؟"
+    }
+   },
+   "expect": {
+    "new_problems": [
+     {
+      "key": "new:1",
+      "statement_span": "مجموع ۱/(k(k+1)) از ۱ تا n چند میشه؟",
+      "kind": "find",
+      "nat": "objective",
+      "own": "her"
+     }
+    ],
+    "problem_ref": "new:1",
+    "parts": {
+     "unknown": [
+      "مجموع ۱/(k(k+1)) از ۱ تا n چند میشه؟"
+     ]
+    }
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess11",
+   "src": "variants/VARIANTS_R17.json #84 RC1.guess neg",
+   "focus": [
+    "guess",
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "کتاب نوشته جواب ۲/۳ است ولی نفهمیدم چرا."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "کتاب نوشته جواب ۲/۳ است",
+      "kind": "quoted"
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess12",
+   "src": "variants/VARIANTS_R17.json #85 RC1.guess neg",
+   "focus": [
+    "guess",
+    "results"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "n=1 رو گذاشتم، شد ۱/۲."
+    }
+   },
+   "expect": {
+    "results": [
+     {
+      "span": "n=1 رو گذاشتم، شد ۱/۲",
+      "kind": "special_case",
+      "value": "",
+      "step": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess13",
+   "src": "variants/VARIANTS_R17.json #86 RC1.guess neg",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "حدس زدن رو بلد نیستم."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess14",
+   "src": "variants/VARIANTS_R17.json #87 RC1.guess neg",
+   "focus": [
+    "guess",
+    "past"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "دیروز ۸۰۰ هزار تومن خرج کردم."
+    }
+   },
+   "expect": {
+    "past": [
+     {
+      "span": "دیروز ۸۰۰ هزار تومن خرج کردم",
+      "when": {
+       "span": "دیروز",
+       "iso": "2026-10-16",
+       "hour": ""
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess15",
+   "src": "variants/VARIANTS_R17.json #88 RC1.guess neg",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "فرمول n(n+1)/2 رو از دبیرستان یادمه، ولی اینجا ربطی نداره."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess16",
+   "src": "variants/VARIANTS_R17.json #89 RC1.guess neg",
+   "focus": [
+    "guess"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "سؤال ۴ صفحه‌ی ۱۲."
+    }
+   },
+   "expect": {}
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess17",
+   "src": "variants/VARIANTS_R17.json #90 RC1.guess neg",
+   "focus": [
+    "guess",
+    "guess_res"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "اون حدسی که دیروز زدم غلط بود."
+    },
+    "open": {
+     "guesses": [
+      {
+       "id": "g1",
+       "text": "(her guess from yesterday)",
+       "msg_id": "older"
+      }
+     ]
+    }
+   },
+   "expect": {
+    "guess_res": [
+     {
+      "guess_id": "g1",
+      "res": "refuted",
+      "span": "اون حدسی که دیروز زدم غلط بود"
+     }
+    ]
+   },
+   "note": "Bank: «retraction only». Labelled guess_res refuted (the guess record is closed as refuted; nothing else changes) — a retract would need a fix value she did not give."
+  },
+  {
+   "id": "r17_plan_defer_taste_register_guess-guess18",
+   "src": "variants/VARIANTS_R17.json #91 RC1.guess neg",
+   "focus": [
+    "guess",
+    "deadlines"
+   ],
+   "context": {
+    "today": {
+     "iso": "2026-10-17",
+     "jalali": "شنبه ۲۵ مهر ۱۴۰۵"
+    },
+    "msg": {
+     "id": "m",
+     "text": "ساعت ۵ کلاس دارم، بعدش ادامه می‌دیم."
+    }
+   },
+   "expect": {
+    "others": [
+     {
+      "span": "ساعت ۵ کلاس دارم",
+      "kind": "aside"
+     }
+    ]
+   },
+   "note": "A passing remark about her schedule; not a deadline she asks to track."
+  }
+ ]
+}

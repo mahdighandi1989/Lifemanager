@@ -1,0 +1,1288 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "ml2.extract.v1",
+ "title": "ML2 extractor output — the meaning of ONE message of hers, stated by the model, verified by the page",
+ "description": "Every field is required. Empty means: the model looked and found none ([] / \"\" / null as declared). A missing or malformed object ⇒ one retry ⇒ otherwise nothing is booked and nothing is guessed for this turn (the page shows her message as-is).",
+ "type": "object",
+ "additionalProperties": false,
+ "$defs": {
+  "span": {
+   "type": "string",
+   "description": "An EXACT substring of her current message (or of the message named by a sibling msg_id), compared after norm() only: NFC; Arabic yeh/kaf -> Persian; Persian/Arabic-Indic digits -> ASCII; ZWNJ/ZWJ, tatweel and harakat removed; whitespace runs -> one space; trim. \"\" = nothing of hers for this slot. No paraphrase, no ellipsis.",
+   "maxLength": 600
+  },
+  "when": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "span",
+    "hour",
+    "iso"
+   ],
+   "properties": {
+    "span": {
+     "$ref": "#/$defs/span"
+    },
+    "hour": {
+     "type": "string",
+     "description": "Clock time she gave (\"7\", \"19:30\"), or \"\"",
+     "pattern": "^(\\d{1,2}(:\\d{2})?|)$"
+    },
+    "iso": {
+     "type": "string",
+     "description": "Resolved day: YYYY-MM-DD from context.today; \"next-session\" for a dateless promise to herself («از این به بعد …»); \"unresolved\" when the span names a time the calendar cannot fix («بعد از عید»); \"\" = no time stated.",
+     "pattern": "^(\\d{4}-\\d{2}-\\d{2}|next-session|unresolved|)$"
+    }
+   },
+   "description": "A time expression of hers and its resolution.",
+   "x-verify": "span ⊂ message; when the span is inside the closed calendar grammar (weekday, فردا/پس‌فردا/امروز/امشب, «N روز دیگه», numeric or Jalali day-month) the page's own calendar must give the same iso, else ONE closed question «<span> یعنی <day>؟»; outside the grammar the model's iso is kept, labelled «به برداشتِ مربی»."
+  },
+  "problem_ref": {
+   "type": "string",
+   "description": "Which problem this belongs to: an id from context.problems, \"new:k\" (k-th item of new_problems), or \"none\" (not about any problem).",
+   "pattern": "^(none|new:[1-9][0-9]*|[A-Za-z][A-Za-z0-9_:.-]*)$"
+  },
+  "id": {
+   "type": "string",
+   "description": "An id the page listed in the context (plN, fc_…, gN, dN, dt_…, corrN, question ids, step ids).",
+   "pattern": "^[A-Za-z][A-Za-z0-9_:.#-]*$"
+  },
+  "num": {
+   "type": "string",
+   "description": "Canonical decimal number of HER value (\"4200000\", \"2.5\", \"-3\"); \"\" when none.",
+   "pattern": "^(-?\\d+(\\.\\d+)?|)$"
+  }
+ },
+ "properties": {
+  "v": {
+   "type": "string",
+   "const": "ml2.x1"
+  },
+  "msg_id": {
+   "type": "string",
+   "description": "The id of her message being read (from context.msg.id)",
+   "pattern": "^[A-Za-z0-9_:.#-]+$"
+  },
+  "register": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "span"
+   ],
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "to",
+      "shoma",
+      "none"
+     ]
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "The pronoun/verb form SHE uses toward the coach (تو / شما). none = no sign in this message.",
+   "x-verify": "value ≠ none ⇒ span ⊂ message and non-empty; the page keeps the last verified value; no page reading of pronouns",
+   "x-family": "DISP/REG"
+  },
+  "age": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "years",
+    "span"
+   ],
+   "properties": {
+    "years": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 2,
+     "maximum": 120
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "Her own age if stated in years in this message (a birth DATE goes to others[] kind=birth and is resolved by the page's birth card, never as a plan or deadline)",
+   "x-verify": "years ≠ null ⇒ span ⊂ message and the numeral grammar of span contains years",
+   "x-family": "AGE"
+  },
+  "role": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "span"
+   ],
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "",
+      "teacher",
+      "roleplay"
+     ]
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "\"\" = she works on her own problem; teacher = she teaches/helps someone else with it; roleplay = a practice game she sets up («تو شاگرد باش من معلم»).",
+   "x-verify": "value ≠ \"\" ⇒ span ⊂ message",
+   "x-family": "STAGE/ROLE"
+  },
+  "problem_ref": {
+   "$ref": "#/$defs/problem_ref",
+   "description": "Default problem of this message (every event below may override). Replaces sameProblem/storyFollow/priorPid token overlap.",
+   "x-verify": "id exists in context.problems or new:k exists; never a page token-overlap guess",
+   "x-family": "STORY"
+  },
+  "new_problems": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "key",
+     "statement_span",
+     "kind",
+     "nat",
+     "own"
+    ],
+    "properties": {
+     "key": {
+      "type": "string",
+      "description": "new:1, new:2 …",
+      "pattern": "^new:[1-9][0-9]*$"
+     },
+     "statement_span": {
+      "$ref": "#/$defs/span"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "find",
+       "prove",
+       "pod"
+      ]
+     },
+     "nat": {
+      "type": "string",
+      "enum": [
+       "objective",
+       "practical",
+       "life"
+      ]
+     },
+     "own": {
+      "type": "string",
+      "enum": [
+       "her",
+       "other"
+      ]
+     }
+    }
+   },
+   "description": "A problem she introduces in THIS message (her own, or someone else's she brings: own=other).",
+   "x-verify": "statement_span ⊂ message; a new_problems entry whose statement equals an open problem's statement after norm() is refused (reference that id instead)",
+   "x-family": "STORY"
+  },
+  "parts": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "unknown",
+    "data",
+    "conditions",
+    "whole"
+   ],
+   "properties": {
+    "unknown": {
+     "type": "array",
+     "maxItems": 4,
+     "items": {
+      "$ref": "#/$defs/span"
+     }
+    },
+    "data": {
+     "type": "array",
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "id",
+       "span",
+       "name",
+       "value",
+       "value_span",
+       "unit",
+       "problem_ref",
+       "replaces"
+      ],
+      "properties": {
+       "id": {
+        "type": "string",
+        "description": "Local id for this message: n1, n2, …",
+        "pattern": "^n[1-9][0-9]*$"
+       },
+       "span": {
+        "$ref": "#/$defs/span"
+       },
+       "name": {
+        "type": "string",
+        "description": "Short name of the quantity in her words (e.g. «عرضِ اتاق»)",
+        "maxLength": 80
+       },
+       "value": {
+        "$ref": "#/$defs/num"
+       },
+       "value_span": {
+        "$ref": "#/$defs/span"
+       },
+       "unit": {
+        "type": "string",
+        "description": "Unit word as she wrote it, or \"\"",
+        "maxLength": 30
+       },
+       "problem_ref": {
+        "$ref": "#/$defs/problem_ref"
+       },
+       "replaces": {
+        "type": "string",
+        "description": "Id of an open datum this one restates with a NEW value (that is a correction ⇒ also in retract[]); \"\" otherwise",
+        "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+       }
+      },
+      "description": "One given value of HER problem (not someone else's, not a hypothetical, not the problem book's example).",
+      "x-verify": "span ⊂ message; value_span ⊂ span; numeral grammar(value_span) has `value` among its readings (more than one reading and model picks one ⇒ accepted; none ⇒ rejected); unit ⊂ span"
+     }
+    },
+    "conditions": {
+     "type": "array",
+     "maxItems": 8,
+     "items": {
+      "$ref": "#/$defs/span"
+     }
+    },
+    "whole": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "What she STATED of her problem in this message: the unknown, the data, the conditions, and «the whole» in one line («کلش اینه: …»).",
+   "x-verify": "every span ⊂ message; data per datum rule",
+   "x-family": "STAGE/STMT"
+  },
+  "calc": {
+   "type": "array",
+   "maxItems": 16,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "span",
+     "expr",
+     "inputs",
+     "result",
+     "result_span",
+     "approx",
+     "problem_ref"
+    ],
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Local id c1, c2, …",
+      "pattern": "^c[1-9][0-9]*$"
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "expr": {
+      "type": "string",
+      "description": "Arithmetic over placeholders $1..$k (inputs order), digits, + - * / ( ) ^ only. «۸ و ۹ میشه ۷۲» with a product context ⇒ \"$1*$2\"",
+      "pattern": "^[$0-9+\\-*/().^ ]*$",
+      "maxLength": 200
+     },
+     "inputs": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {
+       "type": "string",
+       "description": "A datum id from context.data, a local n-id of this message, or a local c-id (chain)",
+       "pattern": "^[A-Za-z][A-Za-z0-9_:.#-]*$"
+      }
+     },
+     "result": {
+      "$ref": "#/$defs/num"
+     },
+     "result_span": {
+      "$ref": "#/$defs/span"
+     },
+     "approx": {
+      "type": "boolean",
+      "description": "She rounded / estimated («حدوداً», «تقریباً») — the verifier compares with the rounding of her result's last digit"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref"
+     }
+    },
+    "description": "A value she COMPUTED (her own line), with its derivation. This is the only source of «computed from» edges.",
+    "x-verify": "span ⊂ message; result_span ⊂ span; every input id exists; eval(expr, input values) == result (exact, or within her rounding when approx); mismatch is NOT a ✗ by itself: the record keeps her numbers and the verifier asks ONE closed question only when the line is used downstream (irreversible = a rewrite of her line). Stores edges input→c-id."
+   },
+   "x-family": "ST/ARITH"
+  },
+  "results": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "kind",
+     "value",
+     "problem_ref",
+     "step"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "final",
+       "partial",
+       "special_case"
+      ]
+     },
+     "value": {
+      "$ref": "#/$defs/num"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref"
+     },
+     "step": {
+      "type": "string",
+      "description": "step id of the live problem, or \"\"",
+      "maxLength": 40
+     }
+    }
+   },
+   "description": "A result SHE states as hers (not a claim to test — that is guess[]; not someone else's — others[]).",
+   "x-verify": "span ⊂ message; value ⇒ numeral grammar; result replaces the page's resultNow/SOLVED_RE/weakOk readings",
+   "x-family": "STAGE"
+  },
+  "steps": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "step_id",
+     "done",
+     "span"
+    ],
+    "properties": {
+     "step_id": {
+      "$ref": "#/$defs/id"
+     },
+     "done": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "part",
+       "no"
+      ]
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "Report on an OPEN step of her live problem (done / partly / not), past tense only.",
+   "x-verify": "step_id open in context.steps; span ⊂ message",
+   "x-family": "STAGE"
+  },
+  "check": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "problem_ref"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref"
+     }
+    }
+   },
+   "description": "Where she checked her result (substitution, another route, reality).",
+   "x-verify": "span ⊂ message",
+   "x-family": "STAGE"
+  },
+  "stuck": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "span"
+   ],
+   "properties": {
+    "value": {
+     "type": "boolean"
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "She says she is stuck / does not see the way.",
+   "x-verify": "value ⇒ span ⊂ message",
+   "x-family": "STAGE"
+  },
+  "plans": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "what_span",
+     "when",
+     "repeat",
+     "same_as",
+     "on_guess",
+     "step_id",
+     "problem_ref"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "what_span": {
+      "$ref": "#/$defs/span"
+     },
+     "when": {
+      "$ref": "#/$defs/when"
+     },
+     "repeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "per",
+       "n"
+      ],
+      "properties": {
+       "per": {
+        "type": "string",
+        "enum": [
+         "",
+         "day",
+         "week",
+         "month"
+        ]
+       },
+       "n": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 50
+       }
+      }
+     },
+     "same_as": {
+      "type": "string",
+      "description": "plan id she repeats, or \"\"",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+     },
+     "on_guess": {
+      "type": "string",
+      "description": "guess id the plan relies on, or \"\"",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+     },
+     "step_id": {
+      "type": "string",
+      "description": "live step this plan is, or \"\"",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref"
+     }
+    }
+   },
+   "description": "Something SHE intends to do from now on (not a complaint about a habit, not a deadline set by others, not someone else's plan, not a hypothetical).",
+   "x-verify": "span ⊂ message; when rule; ids exist",
+   "x-family": "PLAN/DATE"
+  },
+  "plan_done": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "plan_id",
+     "done",
+     "span"
+    ],
+    "properties": {
+     "plan_id": {
+      "$ref": "#/$defs/id"
+     },
+     "done": {
+      "type": "boolean"
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "She says an OPEN plan of hers was done / not done.",
+   "x-verify": "plan_id open; span ⊂ message; closing is irreversible-ish ⇒ when the same message also matches another open plan id the extractor must list it in uncertain[] ⇒ one closed question",
+   "x-family": "PLAN"
+  },
+  "deadlines": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "what_span",
+     "when",
+     "problem_ref"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "what_span": {
+      "$ref": "#/$defs/span"
+     },
+     "when": {
+      "$ref": "#/$defs/when"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref"
+     }
+    }
+   },
+   "description": "An external deadline/appointment of HERS (exam, payment due, meeting) — not her intention (plans[]), not other people's schedule.",
+   "x-verify": "span ⊂ message; what_span ⊂ span; when rule (iso must be a day)",
+   "x-family": "DATE"
+  },
+  "deadline_done": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "deadline_id",
+     "span"
+    ],
+    "properties": {
+     "deadline_id": {
+      "$ref": "#/$defs/id"
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "An open deadline is over/done by her words.",
+   "x-verify": "id open; span ⊂ message",
+   "x-family": "DATE"
+  },
+  "past": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "when"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "when": {
+      "$ref": "#/$defs/when"
+     }
+    }
+   },
+   "description": "Something she says she ALREADY did (with its time if she gave one). Never closes a future plan by itself.",
+   "x-verify": "span ⊂ message; when.span ⊂ span when non-empty; iso ≤ today",
+   "x-family": "DATE"
+  },
+  "fcast": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "p",
+     "p_span",
+     "due"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span",
+      "description": "The outcome in her words WITHOUT the confidence words («۷۰ درصد مطمئنم», «فکر کنم»): still one exact contiguous substring"
+     },
+     "p": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "p_span": {
+      "$ref": "#/$defs/span"
+     },
+     "due": {
+      "$ref": "#/$defs/when"
+     }
+    }
+   },
+   "description": "A NEW forecast with HER numeric confidence. A share inside the outcome («۷۰ درصدِ کارتن‌ها») is not a confidence ⇒ no item (uncertain[] if unsure).",
+   "x-verify": "span ⊂ message; p_span ⊂ message and numeral/percent grammar(p_span) = p; p_span not inside span; due rule",
+   "x-family": "FC"
+  },
+  "fcast_update": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "fc_id",
+     "p",
+     "p_span"
+    ],
+    "properties": {
+     "fc_id": {
+      "$ref": "#/$defs/id"
+     },
+     "p": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "p_span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "A new confidence for an OPEN forecast (by id).",
+   "x-verify": "fc_id open; p_span ⊂ message; grammar(p_span)=p",
+   "x-family": "FC"
+  },
+  "fcast_verdict": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "fc_id",
+     "outcome",
+     "span"
+    ],
+    "properties": {
+     "fc_id": {
+      "$ref": "#/$defs/id"
+     },
+     "outcome": {
+      "type": "string",
+      "enum": [
+       "hit",
+       "miss"
+      ]
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "She tells how an OPEN forecast came out.",
+   "x-verify": "fc_id open; span ⊂ message; settling is irreversible ⇒ needs span non-empty",
+   "x-family": "FC"
+  },
+  "guess": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "problem_ref"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref"
+     }
+    }
+   },
+   "description": "A value/formula/claim she puts forward as MAYBE right («حدسم اینه», «فکر کنم جوابش ۱۲ باشه», «…درسته؟»).",
+   "x-verify": "span ⊂ message",
+   "x-family": "GUESS"
+  },
+  "guess_res": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "guess_id",
+     "res",
+     "span"
+    ],
+    "properties": {
+     "guess_id": {
+      "$ref": "#/$defs/id"
+     },
+     "res": {
+      "type": "string",
+      "enum": [
+       "confirmed",
+       "refuted"
+      ]
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "This message reports testing an earlier guess of hers.",
+   "x-verify": "guess_id exists and was said in an EARLIER message; span ⊂ message",
+   "x-family": "GUESS"
+  },
+  "retract": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "mode",
+     "target",
+     "fix_span",
+     "fix_value",
+     "rests"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "fix",
+       "undo"
+      ]
+     },
+     "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "id",
+       "msg_id",
+       "old_span"
+      ],
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "datum",
+         "calc",
+         "plan",
+         "guess",
+         "step",
+         "ans",
+         "fcast",
+         "deadline",
+         "correction",
+         "said",
+         "goal",
+         "lesson",
+         "field"
+        ]
+       },
+       "id": {
+        "type": "string",
+        "description": "Event/record id (datum dt_…, plan plN, guess gN, correction corrN, …) or \"\" when only a message span is known",
+        "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+       },
+       "msg_id": {
+        "type": "string",
+        "description": "Message that holds the wrong words",
+        "pattern": "^([A-Za-z0-9_:.#-]+|)$"
+       },
+       "old_span": {
+        "type": "string",
+        "description": "The wrong part, exact, inside msg_id's text",
+        "maxLength": 400
+       }
+      }
+     },
+     "fix_span": {
+      "$ref": "#/$defs/span"
+     },
+     "fix_value": {
+      "$ref": "#/$defs/num"
+     },
+     "rests": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+       "type": "string",
+       "enum": [
+        "verdict",
+        "solved",
+        "guess",
+        "suff"
+       ]
+      }
+     }
+    }
+   },
+   "description": "She corrects something SHE said before (mode=fix) or takes back an earlier correction (mode=undo, target.kind=correction). Not a new idea, not someone else's mistake, not the coach's.",
+   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line",
+   "x-family": "TK"
+  },
+  "goal_update": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "text",
+    "span"
+   ],
+   "properties": {
+    "text": {
+     "type": "string",
+     "description": "The new main goal in one sentence of HER words and numbers, or \"\"",
+     "maxLength": 300
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "She changes the session's main goal (or a number of the goal itself).",
+   "x-verify": "text ≠ \"\" ⇒ span ⊂ message and every number of text is in span; otherwise ONE closed question",
+   "x-family": "GOAL"
+  },
+  "defer": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "msg_id",
+     "ask_span"
+    ],
+    "properties": {
+     "msg_id": {
+      "type": "string",
+      "description": "Her message that holds the request",
+      "pattern": "^[A-Za-z0-9_:.#-]+$"
+     },
+     "ask_span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "A request of HERS (in her last 3 messages) that the coach's reply in context put off.",
+   "x-verify": "ask_span ⊂ that message; msg is one of the last 3 of hers",
+   "x-family": "DEFER"
+  },
+  "taste": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "value",
+    "span"
+   ],
+   "properties": {
+    "value": {
+     "type": "string",
+     "enum": [
+      "",
+      "text",
+      "unknown"
+     ]
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "Her taste about the kind of problem; unknown = she said she does not know.",
+   "x-verify": "value=text ⇒ span ⊂ message",
+   "x-family": "TASTE"
+  },
+  "best_q": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "span"
+   ],
+   "properties": {
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "The question that helped her most, in her words (look-back).",
+   "x-verify": "span ⊂ message",
+   "x-family": "TASTE"
+  },
+  "lesson": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "span"
+   ],
+   "properties": {
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "Her own lesson from the solved problem (look-back).",
+   "x-verify": "span ⊂ message",
+   "x-family": "STAGE"
+  },
+  "answers": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "question_id",
+     "value",
+     "value_span",
+     "span"
+    ],
+    "properties": {
+     "question_id": {
+      "$ref": "#/$defs/id"
+     },
+     "value": {
+      "type": "string",
+      "enum": [
+       "yes",
+       "no",
+       "value",
+       "skip"
+      ]
+     },
+     "value_span": {
+      "$ref": "#/$defs/span"
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "Her answer to an OPEN closed question of the page (context.questions). Replaces A.ARB word matching.",
+   "x-verify": "question_id open; span ⊂ message; value=value ⇒ value_span ⊂ span; two ids for one short reply («آره») with no naming ⇒ uncertain[] ⇒ «کدام؟»",
+   "x-family": "ASK"
+  },
+  "prereq": {
+   "type": "array",
+   "maxItems": 4,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "concept",
+     "step_id",
+     "span",
+     "parent"
+    ],
+    "properties": {
+     "concept": {
+      "type": "string",
+      "description": "Exact concept name (not «جبر»)",
+      "maxLength": 80
+     },
+     "step_id": {
+      "type": "string",
+      "description": "step that needs it, or \"\"",
+      "maxLength": 60
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "parent": {
+      "type": "string",
+      "description": "prereq id it was found under, or \"\"",
+      "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+     }
+    }
+   },
+   "description": "A concept her words show she lacks for the current step (a prerequisite, not a knot, not low ability).",
+   "x-verify": "span ⊂ message",
+   "x-family": "PREREQ"
+  },
+  "cause": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "kind",
+    "span"
+   ],
+   "properties": {
+    "kind": {
+     "type": "string",
+     "enum": [
+      "",
+      "knot",
+      "skill"
+     ]
+    },
+    "span": {
+     "$ref": "#/$defs/span"
+    }
+   },
+   "description": "Stuck without a prerequisite: knot = has the concept, sees no way; skill = knows the method, slipped.",
+   "x-verify": "kind ≠ \"\" ⇒ span ⊂ message",
+   "x-family": "PREREQ"
+  },
+  "learned": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "concept",
+     "span"
+    ],
+    "properties": {
+     "concept": {
+      "type": "string",
+      "description": "",
+      "maxLength": 80
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "She says she learned a concept (also while teaching).",
+   "x-verify": "span ⊂ message",
+   "x-family": "PREREQ"
+  },
+  "sys": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sheet",
+     "kind",
+     "span"
+    ],
+    "properties": {
+     "sheet": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "done_other_way",
+       "fit",
+       "not_fit"
+      ]
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     }
+    }
+   },
+   "description": "About an open system-gap sheet: she did the waiting step another way, or the new tool fits / does not fit.",
+   "x-verify": "sheet open in context.sheets; span ⊂ message",
+   "x-family": "LOOP"
+  },
+  "rhythm": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "span",
+    "per",
+    "n"
+   ],
+   "properties": {
+    "span": {
+     "$ref": "#/$defs/span"
+    },
+    "per": {
+     "type": "string",
+     "enum": [
+      "",
+      "day",
+      "week",
+      "month"
+     ]
+    },
+    "n": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 50
+    }
+   },
+   "description": "A practice rhythm she states («هفته‌ای سه بار»).",
+   "x-verify": "per ≠ \"\" ⇒ span ⊂ message and grammar(span) gives n",
+   "x-family": "LOOP"
+  },
+  "others": {
+   "type": "array",
+   "maxItems": 8,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "span",
+     "kind"
+    ],
+    "properties": {
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "kind": {
+      "type": "string",
+      "enum": [
+       "other_person",
+       "hypothetical",
+       "problem_text",
+       "quoted",
+       "birth",
+       "narration",
+       "habit",
+       "aside"
+      ]
+     }
+    }
+   },
+   "description": "Look-alikes the model SAW and deliberately did not book (someone else's plan/date/number, a hypothetical, the book problem's wording, a quote, a birth date, a past story, a habit complaint). Audit evidence that empty means 'looked'.",
+   "x-verify": "span ⊂ message",
+   "x-family": "ALL"
+  },
+  "uncertain": {
+   "type": "array",
+   "maxItems": 3,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "field",
+     "span",
+     "options"
+    ],
+    "properties": {
+     "field": {
+      "type": "string",
+      "enum": [
+       "plans",
+       "plan_done",
+       "deadlines",
+       "past",
+       "fcast",
+       "fcast_update",
+       "fcast_verdict",
+       "retract",
+       "goal_update",
+       "answers",
+       "calc",
+       "results",
+       "problem_ref",
+       "guess",
+       "register",
+       "data"
+      ]
+     },
+     "span": {
+      "$ref": "#/$defs/span"
+     },
+     "options": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+       "type": "string",
+       "description": "",
+       "maxLength": 200
+      }
+     }
+    }
+   },
+   "description": "Two readings stay possible for an IRREVERSIBLE effect ⇒ the page asks ONE closed question built from options; nothing is booked for that field.",
+   "x-verify": "span ⊂ message; ≤ 1 question per turn (queue)",
+   "x-family": "ASK"
+  }
+ },
+ "required": [
+  "v",
+  "msg_id",
+  "register",
+  "age",
+  "role",
+  "problem_ref",
+  "new_problems",
+  "parts",
+  "calc",
+  "results",
+  "steps",
+  "check",
+  "stuck",
+  "plans",
+  "plan_done",
+  "deadlines",
+  "deadline_done",
+  "past",
+  "fcast",
+  "fcast_update",
+  "fcast_verdict",
+  "guess",
+  "guess_res",
+  "retract",
+  "goal_update",
+  "defer",
+  "taste",
+  "best_q",
+  "lesson",
+  "answers",
+  "prereq",
+  "cause",
+  "learned",
+  "sys",
+  "rhythm",
+  "others",
+  "uncertain"
+ ]
+}
