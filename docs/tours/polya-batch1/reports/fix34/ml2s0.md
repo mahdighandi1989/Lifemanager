@@ -16,8 +16,9 @@ Mandate: design `docs/decisions/2026-12-23-ml2-design.md` §3.1, §9 row S0, «C
    1 kept («یه روز در میون»). Eval 938 ⇒ 986 cases, NO ERRORS, 0 verifier drops in the store replay.
 5. Docs (0f1256e9): design §4.1 changelog, WORKLOG (203), PROGRESS 200, HANDBOOK row 138, AUDIT_LOG, REMOVAL_CANDIDATES (`Q31.ML2`),
    experiences update. Docs gate 14 passed; `build.py --check` in sync.
-6. Gates: bind_oracle 373/373 NO ERRORS (`S/ml2s0/bind.log`, on bundle lla.461dab1c29.js); `test_tour1_r33_fcast.js` and
-   `test_tour1_r33_take.js` — see `S/ml2s0/fcast.log`, `take.log` (run detached on the same bundle).
+6. Gates on bundle lla.461dab1c29.js (unchanged since): bind_oracle 373/373 NO ERRORS (`S/ml2s0/bind.log`); `test_tour1_r33_fcast.js`
+   PASS, EXIT=0, closed questions (flags off) 40 (`fcast.log`); `test_tour1_r33_take.js` NO ERRORS, EXIT=0 (`take.log`); ml2 tests
+   (verify 571, store 5,199, eval 986 cases, extract 41) NO ERRORS; docs gate 14 passed; `build.py --check` in sync.
 
-## State: DONE once fcast/take are green — then hand back
+## State: DONE — handed back
 Nothing for ml2-s0 after the hand-back. S3 (shadow mode) is the first caller of `APP.X48`, `APP.EV49` and `APP.V50`.
