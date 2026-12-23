@@ -26,7 +26,7 @@ const CASES = {
       return { ok: !/نتیجهٔ «۰[.٫]۷»/.test(all(x) + L) && /نتیجهٔ «حساب نهایی ۲۴ × ۰\.۷ = ۱۶\.۸ مترمکعب» دیگر برقرار نیست/.test(L) && /۲۴ ⇒ ۲۱٫۶/.test(L) && /۱۶٫۸ ⇒ ۱۵٫۱۲/.test(L) && /«[^»]*۱۷[^»]*»: از «200 m\^2» حساب شده بود؟/.test(L) && !/۰٫۷ ⇒|۰٫۱۲ ⇒|۱۲۰ ⇒/.test(L)
         && /= ۱۷ متر/.test(p.measure) && /۱۸۰ مترمربع/.test(p.measure) && !/= ۱۹/.test(p.measure), got: { L: L.slice(0, 700), measure: p.measure, ev: x.ev } }; } },
   // U7 s19 c81: «عددهای حساب‌شده از «۱۶ هفته»: «۰٫۵، ۳٫۵» … (۰٫۵ ⇒ ≈ ۰٫۴۴، ۳٫۵ ⇒ ≈ ۳٫۴۴۴)» — ۳٫۵ اندازهٔ سنجیده است
-  B_s19: { q33: ['S33_IMPL'], name: 'U7 s19 «۱۸ هفته … نه ۱۶»: the derived rate «نیم کیلو» IS stale (8 ÷ 18), the measured «۳٫۵ کیلو کم کردم» never is (no «⇒ ≈ ۳٫۴۴۴»)',
+  B_s19: { name: 'U7 s19 «۱۸ هفته … نه ۱۶»: the derived rate «نیم کیلو» IS stale (8 ÷ 18), the measured «۳٫۵ کیلو کم کردم» never is (no «⇒ ≈ ۳٫۴۴۴»)',
     check: (x) => { const p = x.probs.filter(q => /۱۸ هفته/.test(q.st))[0] || x.probs[0], L = lastCorr(x);
       return { ok: !!p && p.stale.some(z => z.v === 0.5 && z.re != null && Math.abs(z.re - 8 / 18) < 1e-6) && !p.stale.some(z => z.v === 3.5) && !/۳٫۵|۳٫۴۴۴/.test(L) && /۰٫۵ ⇒ (?:۴ نهم )?≈ ۰٫۴۴/.test(L) /* دورِ ۳۰ (C161): کسرِ دقیق کنارِ ≈ */ && x.ev.filter(e => /۳٫۵ کیلو/.test(e.span)).every(e => !e.stale), got: { L: L.slice(0, 500), stale: p && p.stale.map(z => z.raw + '>' + z.re), ev: x.ev } }; } },
   // U31 (B26·D2) s16: پس از «۳۰ متره نه ۲۴» نوار همچنان «مانده: فقط بازنگریِ خودت — حل به نتیجه رسید»

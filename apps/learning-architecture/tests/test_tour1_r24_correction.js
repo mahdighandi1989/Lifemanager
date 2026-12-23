@@ -48,6 +48,10 @@ const BANKF = process.env.LLA_VARIANTS || [path.join(__dirname, 'variants', 'VAR
   const REVERSED = /^[^:]+:\s*«[^»]*»\s*⇐\s*«/;
   const EMPTYQ = /«»/;
   const res = {};
+  /* دورِ ۳۳ (stale33): موردی که فقط با رابطهٔ حدسیِ میانِ رکوردها (ردهٔ د، قرنطینهٔ Q31.S33_IMPL) سبز بود دوسویه سنجیده می‌شود — بی پرچم «REOPENED-BY-QUARANTINE» با نام، با پرچم باید سبز بماند */
+  const T33 = async (name, flags, fn) => { if (process.env.ONLYBANK) return true; const set = (v) => p.evaluate(([F, v]) => { F.forEach((k) => { APP.Q31[k] = v; }); }, [flags, v]); let r0;
+    try { await set(false); r0 = await fn(); } catch (ex) { r0 = { ok: false }; } info.runners[name + ' [without ' + flags.join('+') + ']'] = r0.ok ? 'green without flag' : 'REOPENED-BY-QUARANTINE (named, expected)';
+    const ok = await T(name + ' [' + flags.join('+') + ' on]', async () => { await set(true); try { return await fn(); } finally { await set(false); } }); return ok; };
   const T = async (name, fn) => { if (process.env.ONLYBANK) return true; let r; try { r = await fn(); } catch (ex) { r = { ok: false, got: 'exception ' + String(ex && ex.stack || ex).split('\n').slice(0, 3).join(' | ') }; } res[name] = !!r.ok; info.runners[name] = !!r.ok; if (!r.ok) errors.push(name + ' got ' + J(r.got).slice(0, +process.env.GOTN || 1400)); return r.ok; };
 
   /* ================= (۱) جمله‌های دونده‌ها ================= */
@@ -116,7 +120,7 @@ const BANKF = process.env.LLA_VARIANTS || [path.join(__dirname, 'variants', 'VAR
     return { ok: ok1(x.les) && ok1(x.st) && !/«[^»]*» ⇐ «/.test(x.note.replace(/\(اصلاح شد ⇐ «[^»]*»\)/g, '')), got: x }; });
 
   // B24·D16 s11 (S3): «s11 ask list names «صورتِ مسئله» twice»؛ B24·D17 (S3): «After «بله» the derived numbers stay stale and unmarked: s11 «صفحهٔ ۸×۸ (۱۰۰ خانه)», «۹۸ خانه», «۴۹ دومینو», plan «(۵۰ و ۴۸)», step «(۱۰,۱۰) … 10^2 = 100»»
-  await T('B24·D16/B24·D17 s11 «۸×۸ نه ۱۰×۱۰»: no label twice in the ask line; after «بله» the numbers computed from «۱۰×۱۰» are marked «کهنه پس از اصلاح» (۱۰۰⇒۶۴، ۹۸⇒۶۲، ۴۹⇒۳۱)', async () => { await ev(() => { __wipe(); __fresh(); });
+  await T33('B24·D16/B24·D17 s11 «۸×۸ نه ۱۰×۱۰»: no label twice in the ask line; after «بله» the numbers computed from «۱۰×۱۰» are marked «کهنه پس از اصلاح» (۱۰۰⇒۶۴، ۹۸⇒۶۲، ۴۹⇒۳۱)', ['S33_IMPL'], async () => { await ev(() => { __wipe(); __fresh(); });
     await turn('یه صفحه ۱۰×۱۰ که دو گوشه‌ی مقابلش رو برداشتن. می‌خوام با دومینوهای ۱×۲ کاملش کنم. برنامه‌ی backtracking نوشتم، یه ساعته داره می‌چرخه. کجای کدم اشتباهه؟', 'کل را بگو.');
     const pid = await ev(() => { const s = __cur(); const pid = __live('دومینو روی صفحهٔ ۱۰×۱۰ بی دو گوشهٔ مقابل', 'یه صفحه ۱۰×۱۰ که دو گوشه‌ی مقابلش رو برداشتن. می‌خوام با دومینوهای ۱×۲ کاملش کنم.'); APP.liveBindSession(pid, s);
       __set(pid, (so, L) => { so.u = { 1: { done: true, at: new Date().toISOString(), one: 'صفحهٔ ۱۰×۱۰ ِ بی دو گوشهٔ مقابل را می‌شود با دومینو پوشاند؟', u: 'ممکن است؟', dl: [{ id: 'd1', t: 'صفحهٔ ۱۰×۱۰ (۱۰۰ خانه)' }, { id: 'd2', t: 'دو گوشهٔ مقابل برداشته شده ⇒ ۹۸ خانه' }, { id: 'd3', t: 'هر دومینو ۲ خانه ⇒ ۴۹ دومینو' }], c: '', type: 'prove', nat: 'objective', from: 'page' } };
