@@ -188,7 +188,13 @@ function checkCase(file, c, seen) {
   return out;
 }
 
+/* ---------- shared with the per-field scorer (tests/ml2_score.js): one expansion, one emptiness rule, one case loader ---------- */
+const expand = c => fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, Object.assign({ v: SCHEMA.properties.v.const, msg_id: ((c.context || {}).msg || {}).id }, c.expect || {}), '', { problem_ref: (c.expect || {}).problem_ref });
+const loadAll = () => fs.readdirSync(path.join(DIR, 'cases')).filter(f => /\.json$/.test(f)).sort().flatMap(f => JSON.parse(fs.readFileSync(path.join(DIR, 'cases', f), 'utf8')).cases.map(c => Object.assign({ file: f }, c)));
+module.exports = { SCHEMA, DIR, FIELDS, expand, nonEmpty, validate, loadAll };
+
 /* ---------- run ---------- */
+if (require.main === module) {
 auditSchema(SCHEMA, '');
 const files = fs.readdirSync(path.join(DIR, 'cases')).filter(f => /\.json$/.test(f)).sort();
 const pos = {}, neg = {}, seen = new Set(); FIELDS.forEach(f => { pos[f] = 0; neg[f] = 0; });
@@ -208,3 +214,4 @@ for (const k of FIELDS) console.log(k.padEnd(15) + String(pos[k]).padStart(5) + 
 console.log('sources: ' + Object.entries(bySrc).sort((a, b) => b[1] - a[1]).map(([s, n]) => s + ' ' + n).join(', '));
 if (errors.length) { console.log('ERRORS (' + errors.length + '):\n' + errors.slice(0, 200).join('\n')); process.exitCode = 1; }
 else console.log('NO ERRORS');
+}
