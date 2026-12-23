@@ -20,6 +20,7 @@ let pass = 0; const fails = []; const sect = {}; let cur = '';
 function section(n) { cur = n; sect[n] = sect[n] || { pass: 0, fail: 0 }; }
 function ok(cond, what) { if (cond) { pass++; sect[cur].pass++; } else { fails.push('[' + cur + '] ' + what); sect[cur].fail++; } }
 const J = x => JSON.stringify(x);
+const NOW = new Date(), TODAY = NOW.toISOString().slice(0, 10), AT = NOW.toISOString();   // the real clock, never a frozen date
 const eq = (a, b) => J(a) === J(b);
 
 /* ---------- the generated chunk, taken from the BUILT bundle (build.py --check keeps it in sync with the sources) ---------- */
@@ -130,7 +131,7 @@ section('off');
 section('prompt');
 const OPEN = { problems: Array.from({ length: 12 }, (_, i) => ({ id: 'p' + (i + 1), title: 't' + i, focused: i === 11 })), plans: [{ id: 'pl1', text: 'x', when: '' }],
   fcasts: [{ id: 'fc_1', text: 'y', p: 60 }], data: [{ id: 'dt_a', name: 'a', value: '8', unit: '', problem_id: 'p12' }], questions: [{ id: 'q_round_1', kind: 'round', text: 'z', options: [] }], goal: { text: 'g' } };
-const CTX = S0.X.context({ today: { iso: '2000-01-01', jalali: 'j', weekday: 'w' }, msg: { id: 'm9', text: 'سلام' }, prev: [{ id: 'm6', text: 'a' }, { id: 'm7', text: 'b' }, { id: 'm8', text: 'c' }], reply: 'r', open: OPEN });
+const CTX = S0.X.context({ today: { iso: TODAY, jalali: 'j', weekday: 'w' }, msg: { id: 'm9', text: 'سلام' }, prev: [{ id: 'm6', text: 'a' }, { id: 'm7', text: 'b' }, { id: 'm8', text: 'c' }], reply: 'r', open: OPEN });
 ok(CTX.open.problems.length === S0.X.LIMIT.problems && CTX.open.problems[CTX.open.problems.length - 1].id === 'p12', 'context: the last N problems (' + S0.X.LIMIT.problems + '), newest kept');
 ok(eq(CTX.prev.map(p => p.id), ['m7', 'm8']) && CTX.reply === 'r' && CTX.open.goal.text === 'g', 'context: her two previous messages, the coach reply, the goal');
 const PR = S0.X.prompt(CTX);
@@ -164,16 +165,16 @@ const tasks = [];
   tasks.push(S0.X.call(CTX, { transport: tr }).then(r => { okC(r.ok && n === 1 && r.tries.length === 1, 'a valid first answer ⇒ one call only'); })); }
 { // extract: through EV49.fromExtract (the V50 checks), nothing applied
   const s = sandbox(); const c = { msg: { id: 'm', text: 'ریتمم هفته‌ای سه باره و حدسم اینه که جوابش ۱۲ باشه' } };
-  const ctx2 = s.X.context({ today: { iso: '2000-01-01' }, msg: c.msg, open: {} });
+  const ctx2 = s.X.context({ today: { iso: TODAY }, msg: c.msg, open: {} });
   const out = Object.assign(JSON.parse(J(okOut)), { msg_id: 'm', rhythm: { span: 'هفته‌ای سه بار', per: 'week', n: 3 }, guess: [{ span: 'جوابش ۱۲ باشه', problem_ref: 'none' }, { span: 'این جمله در پیامش نیست', problem_ref: 'none' }] });
-  tasks.push(s.X.extract(ctx2, { transport: () => Promise.resolve(J(out)), meta: { at: '2000-01-01T00:00:00Z', run: 'x1' } }).then(r => {
+  tasks.push(s.X.extract(ctx2, { transport: () => Promise.resolve(J(out)), meta: { at: AT, run: 'x1' } }).then(r => {
     okC(r.ok && eq(r.events.map(e => e.kind).sort(), ['Guess', 'Rhythm']) && r.dropped.length === 1 && /not an exact span/.test(r.dropped[0].reason), 'extract: events through EV49 + V50 — a span not in her message is dropped with its reason');
     okC(s.touched.length === 0, 'extract: the page store and the network are not touched');
   }));
 }
 { // flag on: run() reaches the transport
   const s = sandbox({ Q31: { ML2: true } }); let n = 0;
-  const p = s.X.run({ today: { iso: '2000-01-01' }, msg: { id: 'm9', text: 'x' } }, { transport: () => { n++; return Promise.resolve(J(okOut)); } });
+  const p = s.X.run({ today: { iso: TODAY }, msg: { id: 'm9', text: 'x' } }, { transport: () => { n++; return Promise.resolve(J(okOut)); } });
   tasks.push(Promise.resolve(p).then(r => { okC(s.X.on() && n === 1 && r && r.ok, 'flag on: run() calls the transport once and returns the verified events'); }));
 }
 
