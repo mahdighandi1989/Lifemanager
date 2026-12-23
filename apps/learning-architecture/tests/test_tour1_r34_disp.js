@@ -29,6 +29,10 @@ function kit21() {
   const pos = { wK: (/شاه سفید ([a-h][1-8])/.exec(c3) || [])[1], wQ: (/وزیر سفید ([a-h][1-8])/.exec(c3) || [])[1], wR: (/رخ سفید ([a-h][1-8])/.exec(c3) || [])[1], bK: (/شاه سیاه ([a-h][1-8])/.exec(c3) || [])[1] };
   chk(pos.wK && pos.wQ && pos.wR && pos.bK, 'C33-1 kit: c3 names the four pieces :: ' + JSON.stringify(pos)); if (!(pos.wK && pos.wQ && pos.wR && pos.bK)) return;
   chk(c6.indexOf('شاه سفید در ' + pos.wK) >= 0, 'C33-1 kit: the form datum (c6) has the same white king square as her words (c3) :: ' + pos.wK);
+  /* every FEN printed anywhere in the kit must be the same position as her words (c3) — the old c1 FEN slipped past a words-only check */
+  fs.readdirSync(dir).filter(f => /\.json$/.test(f)).forEach(f => { const txt = fs.readFileSync(path.join(dir, f), 'utf8'); const re = /([1-8KQRkqr]+(?:\/[1-8KQRkqr]+){7}) [wb]/g; let m;
+    while ((m = re.exec(txt))) { const pcs = {}; m[1].split('/').forEach((row, ri) => { let c = 0; for (const ch of row) { if (/[1-8]/.test(ch)) c += +ch; else { pcs[ch] = F[c] + (8 - ri); c++; } } });
+      chk(pcs.K === pos.wK && pcs.Q === pos.wQ && pcs.R === pos.wR && pcs.k === pos.bK, 'C33-1 kit: FEN in ' + f + ' is the same position as her words (c3) :: ' + m[1] + ' vs ' + JSON.stringify(pos)); } });
   const P = {}; P[key(sq(pos.wK))] = ['K', 'w']; P[key(sq(pos.wQ))] = ['Q', 'w']; P[key(sq(pos.wR))] = ['R', 'w']; P[key(sq(pos.bK))] = ['K', 'b'];
   const kq = (/حرکتِ اول: وزیر ([a-h][1-8])/.exec(c16) || [])[1], m2 = (/حرکتِ دوم: رخ ([a-h][1-8])/.exec(c16) || [])[1];
   chk(kq === 'd7', 'C33-1 kit: the key move written in the kit is 1.Qd7 (round-33 ruling) :: ' + kq);
