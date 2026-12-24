@@ -47,7 +47,7 @@ section('flat');
 ok(!!chunk, 'the bundle carries the generated ML2_SCHEMA chunk');
 const S0 = sandbox(), FLAT = S0.APP.ML2_SCHEMA;
 ok(FLAT && FLAT.v === SCHEMA.properties.v.const && FLAT.v === 'ml2.x5' && FLAT.id === SCHEMA.$id, 'the chunk names the contract version ' + (FLAT && FLAT.v));
-const GEMINI_OK = new Set(['type', 'format', 'description', 'nullable', 'enum', 'items', 'properties', 'required', 'minimum', 'maximum', 'maxItems', 'maxLength', 'propertyOrdering']);
+const GEMINI_OK = new Set(['type', 'format', 'description', 'nullable', 'enum', 'items', 'properties', 'required', 'propertyOrdering']);
 const GTYPES = new Set(['STRING', 'INTEGER', 'NUMBER', 'BOOLEAN', 'ARRAY', 'OBJECT']);
 const deref = s => { while (s && s.$ref) { const d = SCHEMA.$defs[s.$ref.replace('#/$defs/', '')]; s = Object.assign({}, d, s); delete s.$ref; } return s; };
 let nNodes = 0; const diffs = [];
@@ -60,11 +60,15 @@ function same(src0, js, gm, at) {
   if (!eq([].concat(js.type || (('const' in js) ? 'string' : [])), t)) bad('json type ' + J(js.type) + ' ≠ ' + J(s.type));
   const nonNull = t.filter(x => x !== 'null');
   if (nonNull.length !== 1 || gm.type !== nonNull[0].toUpperCase() || !GTYPES.has(gm.type)) bad('gemini type ' + gm.type + ' for ' + J(s.type));
-  if (!!gm.nullable !== t.includes('null')) bad('nullable ' + gm.nullable + ' for ' + J(s.type));
+  // the wire rule (ml2-gem, Gemini HTTP 400 «enum[0]: cannot be empty»): an enum holding "" goes out WITHOUT "" and nullable; X48.fromWire maps null back
+  const wireEmpty = !('const' in s) && Array.isArray(s.enum) && s.enum.includes('');
+  if (!!gm.nullable !== (t.includes('null') || wireEmpty)) bad('nullable ' + gm.nullable + ' for ' + J(s.type));
   if ('const' in s) { if (!eq(gm.enum, [s.const]) || js.const !== s.const) bad('const ' + J(s.const) + ' ⇒ gemini enum ' + J(gm.enum)); }
-  else if (!eq(gm.enum, s.enum) || !eq(js.enum, s.enum)) bad('enum ' + J(s.enum) + ' ⇒ ' + J(gm.enum) + ' / ' + J(js.enum));
+  else { const gExp = wireEmpty ? s.enum.filter(x => x !== '') : s.enum; if (!eq(gm.enum, gExp && gExp.length ? gExp : undefined) || !eq(js.enum, s.enum)) bad('enum ' + J(s.enum) + ' ⇒ ' + J(gm.enum) + ' / ' + J(js.enum)); }
+  if (gm.enum && gm.enum.includes('')) bad('gemini enum holds an empty value (Gemini refuses it)');
   if (gm.type === 'STRING' && gm.enum && gm.format !== 'enum') bad('a string enum without format «enum»');
-  for (const k of ['minimum', 'maximum', 'maxItems', 'maxLength']) if (s[k] !== gm[k] || s[k] !== js[k]) bad(k + ' ' + s[k] + ' ⇒ ' + gm[k] + ' / ' + js[k]);
+  // bounds stay in the JSON copy (X48.validate) and are NOT on the wire (ml2-gem: Gemini «too many states for serving» with them)
+  for (const k of ['minimum', 'maximum', 'maxItems', 'maxLength']) if (s[k] !== js[k] || k in gm) bad(k + ' ' + s[k] + ' ⇒ ' + gm[k] + ' / ' + js[k]);
   if (s.pattern !== js.pattern) bad('json lost pattern ' + s.pattern);
   if ((s.description || src0.description) && js.description === undefined && !src0.$ref) bad('json lost a description');
   if (s.properties) {
@@ -88,6 +92,14 @@ ok(J(FLAT.gemini).length < 40000, 'the gemini schema stays compact: ' + J(FLAT.g
 { const m = JSON.parse(J(FLAT)); m.gemini.properties.register.properties.value.enum.pop(); diffs.length = 0; same(SCHEMA, m.json, m.gemini, '$'); ok(diffs.length === 1, 'mutation: a dropped enum value is caught'); }
 { const m = JSON.parse(J(FLAT)); m.gemini.properties.calc.items.required.pop(); diffs.length = 0; same(SCHEMA, m.json, m.gemini, '$'); ok(diffs.length >= 1, 'mutation: a dropped required field is caught'); }
 { const m = JSON.parse(J(FLAT)); delete m.gemini.properties.age.properties.years.nullable; diffs.length = 0; same(SCHEMA, m.json, m.gemini, '$'); ok(diffs.length === 1, 'mutation: a lost nullable is caught'); }
+
+// the wire rule, both ways: a "" enum is refused by Gemini ⇒ null on the wire ⇒ "" for the contract; nothing else changes
+{ const m = JSON.parse(J(FLAT)); m.gemini.properties.rhythm.properties.per.enum.unshift(''); diffs.length = 0; same(SCHEMA, m.json, m.gemini, '$'); ok(diffs.length >= 1, 'mutation: an empty enum value on the gemini side is caught'); }
+{ const X = S0.APP.X48, base = { rhythm: { per: null }, plans: [{ repeat: { per: null } }], role: { value: null }, age: { years: null } };
+  const w = X.fromWire(JSON.parse(J(base)));
+  ok(w.rhythm.per === '' && w.plans[0].repeat.per === '' && w.role.value === '', 'fromWire: null in an enum that holds "" ⇒ ""');
+  ok(w.age.years === null, 'fromWire: a null the contract admits stays null');
+  ok(X.fromWire({ rhythm: { per: 'week' } }).rhythm.per === 'week' && X.fromWire(null) === null, 'fromWire: values and a null output are untouched'); }
 
 /* ================= 2. eval ================= */
 section('eval');

@@ -115,7 +115,9 @@ def norms_js():
 ML2_SCHEMA = os.path.join(B, "tests", "ml2_eval", "schema.json")
 # Gemini's responseSchema takes an OpenAPI 3.0 subset: no $ref/$defs, no additionalProperties, no const, no type unions, no x-* keys.
 # `pattern` is dropped on purpose (design §3.1): the page's verifier (a50) re-checks every value anyway, so a dropped pattern costs nothing.
-GEMINI_KEYS = ("type", "format", "description", "nullable", "enum", "items", "properties", "required", "minimum", "maximum", "maxItems", "maxLength")
+# minimum / maximum / maxItems / maxLength are dropped too (ml2-gem probe 2026-12-24: with them gemini-3.5-flash answers HTTP 400 «too many
+# states for serving»; without them it serves): X48.validate re-checks every bound against the JSON copy, and a breach costs the one retry.
+GEMINI_KEYS = ("type", "format", "description", "nullable", "enum", "items", "properties", "required")
 
 
 def ml2_inline(node, defs):
@@ -158,6 +160,11 @@ def ml2_gemini(node):
         if k in node and k not in ("type",):
             v = node[k]
             out[k] = {pk: ml2_gemini(pv) for pk, pv in v.items()} if k == "properties" else ml2_gemini(v)
+    if "enum" in out and "" in out["enum"]:   # Gemini refuses an empty enum value (HTTP 400 «enum[0]: cannot be empty», ml2-gem probe 2026-12-24):
+        out["enum"] = [x for x in out["enum"] if x != ""]   # the wire says null instead; X48.parse maps null back to "" (X48.fromWire)
+        out["nullable"] = True
+        if not out["enum"]:
+            del out["enum"]
     if out.get("type") == "STRING" and "enum" in out:
         out["format"] = "enum"
     if "properties" in out:

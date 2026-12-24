@@ -97,10 +97,21 @@
     if (!errs.length && ctx && ctx.msg && out.msg_id !== ctx.msg.id) errs.push("$.msg_id: must be " + ctx.msg.id);
     return errs;
   };
+  /* the Gemini wire form of an enum with an empty value (build.py ml2_gemini: Gemini refuses "" in an enum ⇒ nullable, without "") ⇒ the
+     contract's "" — only where the JSON schema's enum holds "" and its type does not admit null; nothing else is touched */
+  function fromWire(s, v) {
+    if (!s) return v;
+    if (v === null && s.enum && s.enum.indexOf("") >= 0 && [].concat(s.type || []).indexOf("null") < 0) return "";
+    if (Array.isArray(v) && s.items) return v.map(function (x) { return fromWire(s.items, x); });
+    if (v && typeof v === "object" && !Array.isArray(v) && s.properties) { var o = {}; Object.keys(v).forEach(function (k) { o[k] = own(s.properties, k) ? fromWire(s.properties[k], v[k]) : v[k]; }); return o; }
+    return v;
+  }
+  X.fromWire = function (out) { return fromWire(schema().json, out); };
   X.parse = function (raw, ctx) {
     var t = str(raw).trim(), m = /^```(?:json)?\s*([\s\S]*?)\s*```$/.exec(t); if (m) t = m[1];
     if (t.charAt(0) !== "{") { var a = t.indexOf("{"), b = t.lastIndexOf("}"); if (a >= 0 && b > a) t = t.slice(a, b + 1); }
     var out; try { out = JSON.parse(t); } catch (e) { return { ok: false, out: null, error: "not JSON: " + e.message }; }
+    out = X.fromWire(out);
     var errs = X.validate(out, ctx);
     return errs.length ? { ok: false, out: out, error: errs.slice(0, 8).join("; ") } : { ok: true, out: out, error: "" };
   };
