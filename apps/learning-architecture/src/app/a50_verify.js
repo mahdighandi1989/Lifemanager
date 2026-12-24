@@ -623,7 +623,10 @@
      W(chosen) — nothing she wrote tells the chosen one from it. Only when her words fit the chosen record at all (W(chosen) non-empty):
      a pick her words do not touch came from the context, not from a fit. A check of the model's pick against her own words, never a pick */
   V.namesApart = function (span, chosen, others) {
-    var H = V.words(span), inT = function (t) { var T = V.words(t); return H.filter(function (w) { return T.indexOf(w) >= 0; }); };
+    /* a word of hers counts when it has 3 letters or more (a one- or two-letter particle names nothing apart), and meets a word of the text
+       when the two are equal or, both of 4 letters or more, one begins the other (one stem written with another ending) — letters only, no list */
+    var same = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); };
+    var H = V.words(span).filter(function (w) { return w.length >= 3; }), inT = function (t) { var T = V.words(t); return H.filter(function (w) { return T.some(function (x) { return same(w, x); }); }); };
     var wc = inT(chosen); if (!wc.length) return [];
     var riv = (others || []).filter(function (o) { var wo = inT(o); return wo.length && wc.every(function (w) { return wo.indexOf(w) >= 0; }); });
     return riv;
@@ -669,7 +672,7 @@
   V.checkIds = function (out, ctx) {
     var msgs = msgsOf(ctx), ids = idsOf(ctx), errs = [], parts = out.parts || {}, local = {};
     (parts.data || []).forEach(function (d) { local[d.id] = true; }); (out.calc || []).forEach(function (x) { local[x.id] = true; }); (out.new_problems || []).forEach(function (p) { local[p.key] = true; });
-    var prefOk = function (r) { return r === "none" || has(local, r) || has(ids.problems, r); };
+    var prefOk = function (r) { return r === "" || r === "none" || has(local, r) || has(ids.problems, r); };   // "": an item on the message's problem (ml2.x6 errata)
     (function walk(v, at) {
       if (Array.isArray(v)) { v.forEach(function (x, i) { walk(x, at + "[" + i + "]"); }); return; }
       if (!v || typeof v !== "object") return;

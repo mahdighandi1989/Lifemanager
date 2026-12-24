@@ -24,8 +24,19 @@ The ML2 path stays behind APP.Q31.ML2 / ML2_SHADOW (default OFF). Key: injected 
 4. DONE — Q6: `ml2_rec.js refresh --cap DIR [--fxr DIR]` writes dropped / asks only from a byte-identical capture output, logs each write
    (`_refresh_writes.jsonl`); test_ml2_b2 q6 (3 red on the b1 ml2_rec.js). `fix` keeps DIFF.json. Old records quarantined:
    `tests/fixtures/ml2rec_x5/` (663 records + README). eval nonEmpty: an item's problem_ref alone is no content.
-5. RUNNING — re-capture of all 34 runs under x6 (`S/b2/cap`, jobs 2, log `S/b2/cap.log`); real arm 986 ⇒ `recorded/gemini-3.5-flash.b2/`
-   (log `S/b2/run986.log`); real arm 465 r34 on the QUARANTINED x5 contexts (same inputs and ids as b1's r34 run) ⇒ `….r34b2/`
-   (log `S/b2/runr34.log`). Resumable: re-run the same command (recorded ids are skipped).
+5. DONE — real arm, gemini-3.5-flash, x6 prompt: 986 ⇒ `recorded/gemini-3.5-flash.b2/` (1 malformed after the retry); 465 r34 on the
+   QUARANTINED x5 contexts (same inputs and ids as b1's r34 run) ⇒ `….r34b2/` (2 malformed). Tokens (accepted call of each record):
+   986: 4 302 924 (in 2 422 294 / out 464 648 / thoughts 1 415 982); 465: 3 181 279 (1 671 816 / 333 087 / 1 176 376). First attempts of the
+   retried records are NOT in these sums: 189 of 986 and 55 of 465 retried, nearly all on `problem_ref: ""` of an empty object item.
+6. DONE — x6 errata (a widening): `$defs/problem_ref` admits "" = the message's (V50 checkIds too); sample of 120 with it ⇒
+   `….b2e120/`: retries 22 ⇒ 3 of 120 (b1: 2), P 75.7 R 86.9 harmful 9 (same 120 under the pre-errata run: 77.3 / 86.0 / 9).
+   Q4c widened after reading dB3 t8: an open DEADLINE her words fit is a rival too (deadline_done gets the same rule); a word counts
+   from 3 letters, one stem written with another ending meets (A_s09 t6 «فرض‌ها» / «فرض‌هام» — a shared «رو» named nothing).
+   test_ml2_b2 47/47 (25 red on ml2-b1 sources).
+7. DONE — every harmful item of both new runs read: `reports/fix35/ml2b2_harmful.json` (eval 117 = span-boundary 80 / disputed label 22
+   / real 15; r34 71 = 51 / disputed reference 14 / real 5 / page gap 1). Tools: `S/b2/` hclass.js, foldeff*.js (the fold decides «same
+   effect» for retracts), mkclass.js, oldreal.js (the fate of each b1 real error), compare.js.
+8. RUNNING — re-capture of all 34 runs with the FINAL build (`S/b2/cap`, jobs 2; an earlier capture made with the pre-Q4c-widening build
+   was stopped and deleted). Next: `ml2_rec.js fix --runs <all> --from S/b2/cap`, `check`, test_ml2_replay (BLESS only after reading).
 
-## State: IN PROGRESS — next: when the capture ends, `ml2_rec.js fix --runs <all> --from S/b2/cap`, check, replay test (BLESS after reading).
+## State: IN PROGRESS — next: step 8, then gates and docs (WORKLOG 215, PROGRESS 212, HANDBOOK §12 150, AUDIT_LOG, experiences).

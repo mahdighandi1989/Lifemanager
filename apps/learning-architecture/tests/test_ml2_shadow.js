@@ -51,6 +51,7 @@ function emptyOf(s0, name) {
 function fill(s0, v, name) {
   const s = deref(s0), t = [].concat(s.type || []);
   if (v === undefined) return emptyOf(s0, name);
+  if (typeof v === 'string' && t.includes('object') && s.properties && s.properties.span) v = { span: v };   // ml2.x6: a part written as a bare span
   if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && s.properties) { const o = {}; for (const k of s.required || []) o[k] = fill(s.properties[k], v[k], k); return o; }
   if (t.includes('array') && Array.isArray(v) && s.items) return v.map(x => fill(s.items, x, name));
   return v;
@@ -238,7 +239,7 @@ function sameVisible(a, b, tag) {
           const emp = (x0, n) => { const x = deref(x0), t = [].concat(x.type || []); if (n === 'problem_ref') return 'none'; if (t.includes('array')) return []; if (t.includes('null')) return null; if (t.includes('boolean')) return false;
             if (t.includes('integer')) return x.minimum > 0 ? null : 0; if (t.includes('object')) { const r = {}; (x.required || []).forEach(k => { r[k] = emp(x.properties[k], k); }); return r; }
             if (t.includes('string')) { if ('const' in x) return x.const; if (x.enum) return x.enum.includes('') ? '' : x.enum.includes('none') ? 'none' : x.enum[0]; return ''; } return null; };
-          const fl = (x0, v, n) => { const x = deref(x0), t = [].concat(x.type || []); if (v === undefined) return emp(x0, n); if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && x.properties) { const r = {}; (x.required || []).forEach(k => { r[k] = fl(x.properties[k], v[k], k); }); return r; } if (t.includes('array') && Array.isArray(v) && x.items) return v.map(y => fl(x.items, y, n)); return v; };
+          const fl = (x0, v, n) => { const x = deref(x0), t = [].concat(x.type || []); if (v === undefined) return emp(x0, n); if (typeof v === 'string' && t.includes('object') && x.properties && x.properties.span) v = { span: v }; if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && x.properties) { const r = {}; (x.required || []).forEach(k => { r[k] = fl(x.properties[k], v[k], k); }); return r; } if (t.includes('array') && Array.isArray(v) && x.items) return v.map(y => fl(x.items, y, n)); return v; };
           return fl(SCH, Object.assign({ v: SCH.properties.v.const, msg_id: ctx.msg.id }, f), ''); };
         const ctxs = [];
         SH.transport = (ctx) => { ctxs.push(JSON.parse(JSON.stringify(ctx))); if (ctxs.length === 1) return Promise.resolve(JSON.stringify(fill(ctx, { plan_done: [{ plan_id: 'pl_t5aaaaaa', done: true, span: 'فردا گزارش را می‌نویسم', when: { span: '', hour: '', iso: '' } }],
@@ -289,7 +290,7 @@ function sameVisible(a, b, tag) {
           const emp = (x0, n) => { const x = deref(x0), t = [].concat(x.type || []); if (n === 'problem_ref') return 'none'; if (t.includes('array')) return []; if (t.includes('null')) return null; if (t.includes('boolean')) return false;
             if (t.includes('integer')) return x.minimum > 0 ? null : 0; if (t.includes('object')) { const r = {}; (x.required || []).forEach(k => { r[k] = emp(x.properties[k], k); }); return r; }
             if (t.includes('string')) { if ('const' in x) return x.const; if (x.enum) return x.enum.includes('') ? '' : x.enum.includes('none') ? 'none' : x.enum[0]; return ''; } return null; };
-          const fl = (x0, v, n) => { const x = deref(x0), t = [].concat(x.type || []); if (v === undefined) return emp(x0, n); if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && x.properties) { const r = {}; (x.required || []).forEach(k => { r[k] = fl(x.properties[k], v[k], k); }); return r; }
+          const fl = (x0, v, n) => { const x = deref(x0), t = [].concat(x.type || []); if (v === undefined) return emp(x0, n); if (typeof v === 'string' && t.includes('object') && x.properties && x.properties.span) v = { span: v }; if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && x.properties) { const r = {}; (x.required || []).forEach(k => { r[k] = fl(x.properties[k], v[k], k); }); return r; }
             if (t.includes('array') && Array.isArray(v) && x.items) return v.map(y => fl(x.items, y, n)); return v; };
           return fl(SCH, Object.assign({ v: SCH.properties.v.const, msg_id: ctx.msg.id }, f), ''); };
         const D = (id, span, value, vs) => ({ id: id, span: span, name: id, value: value, value_span: vs, unit: '', problem_ref: 'none', replaces: '' });

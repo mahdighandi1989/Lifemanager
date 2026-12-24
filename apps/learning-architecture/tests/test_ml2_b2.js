@@ -122,6 +122,10 @@ guard('q4c', () => {
   const P3 = [{ id: 't12#pl1', text: 'پنجره رو ۴ ثانیه می‌کنم', when: '' }, { id: 't13#pl1', text: 'انجامش میدم', when: '' }];
   r = run({ problems: P1, plans: P3 }, 'آزمونِ دوم رو انجام دادم.', { plan_done: [{ plan_id: 't13#pl1', done: true, span: 'آزمونِ دوم رو انجام دادم', when: { span: '', hour: '', iso: '' } }] });
   ok(kinds(r.x, 'PlanDone').length === 1, 'two-sided: a pick her words do not touch at all comes from the context — the rule does not fire on a shared particle');
+  r = run({ problems: P1, plans: [{ id: 'pl_ph', text: 'به داروخونه زنگ بزنم', when: '' }], deadlines: [{ id: 'dl_ins', what: 'به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه', date: '' }] }, 'زنگ زدم.', { plan_done: [{ plan_id: 'pl_ph', done: true, span: 'زنگ زدم', when: { span: '', hour: '', iso: '' } }] });
+  ok(!kinds(r.x, 'PlanDone').length && r.x.asks.some(q => q.field === 'plan_done' && q.kind === 'which'), 'an open DEADLINE her words fit as well is a rival too (dB3 t8: pharmacy plan / insurance deadline)');
+  r = run({ problems: P1, plans: [{ id: 'pl_f', text: 'فرض‌هام رو یه جا بنویسم', when: '' }, { id: 'pl_p', text: 'قیمتِ ماهِ بعد رو بپرسم', when: '' }] }, 'فرض‌ها رو نوشتم.', { plan_done: [{ plan_id: 'pl_f', done: true, span: 'فرض‌ها رو نوشتم', when: { span: '', hour: '', iso: '' } }] });
+  ok(kinds(r.x, 'PlanDone').length === 1, 'two-sided: a shared particle («رو») names nothing; «فرض‌ها» meets «فرض‌هام» (one stem) — closed as before (A_s09 t6)');
 });
 
 /* ================= q4d ================= */
@@ -166,6 +170,9 @@ guard('x6', () => {
   const y = EV.fromExtract(x5, ctx, { at: AT(9), by: 't', run: 't5', log: EV.fromOpen(open, {}) });
   ok(y.events.filter(e => e.kind === 'Part').length === 1 && y.events[0].problem_id === 'p1', 'a recorded ml2.x5 output (bare part spans) still reads, on the message\'s problem');
   ok(V.checkSpans({ fcast_verdict: [{ fc_id: 'fc1', outcome: 'hit', span: 'شد', approx_span: 'حدودِ' }] }, { msg: { id: 'm', text: 'شد' }, open: { fcasts: [{ id: 'fc1', text: 'حدودِ ۵۰ تا' }] } }).length === 0, 'V50: a verdict\'s approx_span is a span of the forecast\'s text, not of her message');
+  r = run(open, 'برای دومی گیر کردم.', { stuck: { value: true, span: 'برای دومی گیر کردم', problem_ref: '' } }, { pref: 'p2' });
+  ok((kinds(r.x, 'Stuck')[0] || {}).problem_id === 'p2' && !r.x.dropped.length && new RegExp(E.SCHEMA.$defs.problem_ref.pattern, 'u').test(''),
+    'x6 errata: an item\'s problem_ref "" is valid and means the message\'s (stuck booked under p2; no id error) — 19% of the first real-model attempts wrote it');
   const Sc = require('./ml2_score.js'), up = Sc.upgrade ? Sc.upgrade(x5) : null;
   ok(up && up.v === 'ml2.x6' && J(up.parts.unknown) === J([{ span: 'خواسته‌ش طولِ ضلعه', problem_ref: 'p1' }]) && up.stuck.problem_ref === 'p1', 'the scorer upgrades a recorded ml2.x5 output by the changelog (to score an old run with the new verifier)');
 });

@@ -329,17 +329,23 @@
     });
     var closed = [];   // R2: the spans of this message's verified closes (a past item for the same words would be a second row)
     function closeWhen(w) { var r = whenOk(w); if (r) return r; var iso = str(w && w.iso); return iso && !/^[a-z]/.test(iso) && today && iso > today ? "a close dated after today" : ""; }
-    /* ml2-b2 (ruling Q4c): a close names ONE plan by id; when her words fit another open plan at least as well (V50.namesApart: no word of
-       hers tells the named plan from it), the page does not take the model's pick — nothing is closed (a hold) and ONE «which?» question */
-    var openPlans = ((ctx.open || {}).plans || []).filter(function (x) { return x && x.id; });
+    /* ml2-b2 (ruling Q4c): a close names ONE record by id; when her words fit another open record she could be closing (an open plan or an
+       open deadline) at least as well (V50.namesApart: no word of hers tells the named one from it), the page does not take the model's pick —
+       nothing is closed (a hold) and ONE «which?» question. A record this output closes by another item is no rival */
+    var openClosable = ((ctx.open || {}).plans || []).filter(function (x) { return x && x.id; }).map(function (x) { return { id: str(x.id), text: str(x.text) }; })
+      .concat(((ctx.open || {}).deadlines || []).filter(function (x) { return x && x.id; }).map(function (x) { return { id: str(x.id), text: str(x.what || x.text) }; }));
+    var closedIds = []; (out.plan_done || []).forEach(function (q) { closedIds.push(str(q.plan_id)); }); (out.deadline_done || []).forEach(function (q) { closedIds.push(str(q.deadline_id)); });
+    function fitsTwo(field, i, span, id) {
+      var me = openClosable.filter(function (x) { return x.id === str(id); })[0]; if (!me || openClosable.length < 2) return false;
+      var others = closedIds.filter(function (x, k) { return x === str(id) ? false : true; });
+      var riv = V.namesApart(span, me.text, openClosable.filter(function (x) { return x !== me && others.indexOf(x.id) < 0; }).map(function (x) { return x.text; }));
+      if (!riv.length) return false;
+      skipped.push({ field: field, i: i, reason: "held (Q4c): «" + str(span) + "» fits " + (riv.length + 1) + " open records — nothing closed, never picked" });
+      asks.push({ kind: "which", field: field, i: String(i), span: str(span), options: [me.text].concat(riv), src_msg: mid, why: "her words fit more than one open record" });
+      return true;
+    }
     each("plan_done", out.plan_done, function (p, i) {
-      var me = openPlans.filter(function (x) { return str(x.id) === str(p.plan_id); })[0];
-      if (me && openPlans.length > 1) {
-        var closedToo = {}; (out.plan_done || []).forEach(function (q, k) { if (k !== i) closedToo[str(q.plan_id)] = true; });   // a plan this output closes by another item is no rival
-        var riv = V.namesApart(p.span, str(me.text), openPlans.filter(function (x) { return x !== me && !own(closedToo, str(x.id)); }).map(function (x) { return str(x.text); }));
-        if (riv.length) { skipped.push({ field: "plan_done", i: i, reason: "held (Q4c): «" + str(p.span) + "» fits " + (riv.length + 1) + " open plans — nothing closed, never picked" });
-          asks.push({ kind: "which", field: "plan_done", i: String(i), span: str(p.span), options: [str(me.text)].concat(riv), src_msg: mid, why: "her words fit more than one open plan" }); return ""; }
-      }
+      if (fitsTwo("plan_done", i, p.span, p.plan_id)) return "";
       var w = closeWhen(p.when); if (w) return w;
       push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false, when: whenOf(p.when) } }); closed.push(str(p.span)); return "";
     });
@@ -349,7 +355,8 @@
       if (hs) { pd.held_id = hs.held_id; pd.when_msg = mid; }
       push("Deadline", Object.assign({ span: d.span, payload: pd }, hs ? { src_msg: hs.src_msg } : {}), d.problem_ref); return "";
     });
-    each("deadline_done", out.deadline_done, function (d) {
+    each("deadline_done", out.deadline_done, function (d, i) {
+      if (fitsTwo("deadline_done", i, d.span, d.deadline_id)) return "";
       var w = closeWhen(d.when); if (w) return w;
       push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done", when: whenOf(d.when), outcome: str(d.outcome && d.outcome.span) } }); closed.push(str(d.span)); return "";
     });
