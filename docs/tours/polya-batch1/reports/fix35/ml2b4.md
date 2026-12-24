@@ -40,7 +40,14 @@ per-family table, FC verdict · 6 if READY: runners/ML2FC_TOUR.md (spec only) ·
    forecast was DROPPED (+8 closed questions on eval) — the uncertain one stays a quiet hold; per-item hold kept. tD2 t14 (her
    objection to a settled verdict) held under FCKEEP. Tokens a: 986 ⇒ 4 214 056 (in 2 385 075 / out 482 591 / thoughts 1 346 390);
    465 ⇒ 3 126 428 (1 664 824 / 329 531 / 1 132 073).
-8. RUNNING — run 2 (b): r34b4b then b4b (S/b4/runs.log).
+8. RUN 2 (b) DONE: 465 `.r34b4b` (1 malformed, 29 retried) + 986 `.b4b` (0 malformed, 20 retried); every harmful item read
+   (reads.json). FC with the b4 flags: 0 real irreversible on both runs, both label sets, eval and r34 ⇒ **FC READY** under the
+   accepted bar (flags off: un13, tD2 t14, tD2 t15 recur). New in run 2 and closed: r34 dB3 t3 (an unconfirmed due dropped the whole
+   forecast ⇒ FCKEEP drops the due alone). Tables `ml2b4_out/`. Tokens b: 465 ⇒ 3 139 875; 986 ⇒ 4 200 964.
+9. DONE — docs: WORKLOG (217), PROGRESS 214, HANDBOOK §12 152, design §4.1 / §7.3, AUDIT_LOG, REMOVAL_CANDIDATES (pre35), experiences;
+   spec `runners/ML2FC_TOUR.md` (not run); hand-back `ml2b4_handback.md`. Docs gate 14 passed; build --check in sync.
+10. RUNNING — page tests on the final code (S/b4/page2.log): shadow 76 and coachctx 41 NO ERRORS; replay running.
 
 ## Next step
+When replay finishes: fill PAGE_RESULT / DOCS_RESULT in the hand-back, push, hand back.
 Wait for the runs (S/b4/runs.log); score each with `node ml2b4_tools/score.js <out> <evalDir> <r34Dir>`; read every FC / ST error.

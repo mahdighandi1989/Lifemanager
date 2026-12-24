@@ -681,3 +681,10 @@ Context: coordinator ruling Q5 of brief ML2B2 — re-record the recorded set und
 | 663 x5 records | `tests/fixtures/ml2rec_x5/<run>/<sid>/ml2rec/tNNN.json` + README | no gate (an x5 output fails the x6 validator); the ml2-b2 r34 real-model run used their contexts so its inputs and ids equal ml2-b1's run | old-vs-new comparison of the r34 arm; audit of what the x5 page booked |
 Status: quarantined, read by nothing in the gates. Delete only with the owner's approval.
 
+
+### ML2 pre-ruling eval labels «pre35» (builder «ml2-b4») — `apps/learning-architecture/tests/ml2_eval/ruled35/pre35.json` — 2026-12-24
+Context: coordinator decision of brief ML2B4 — the reviewer's ruled labels are primary from the b4 run; the current labels are kept as a quarantined «pre35» overlay, shown beside for this one cycle.
+| What | Where | Used by | Why kept |
+|---|---|---|---|
+| the old values of the 18 eval cases the rulings changed (`set` / `unset` ops) | `tests/ml2_eval/ruled35/pre35.json` | the b4 scoring tools only (`docs/tours/polya-batch1/reports/fix35/ml2b4_tools/lib.js`); no test or gate | side-by-side scores for one cycle |
+Status: quarantined, read by nothing in the gates. Delete only with the owner's approval.

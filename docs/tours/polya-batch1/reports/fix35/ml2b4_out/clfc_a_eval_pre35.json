@@ -1,0 +1,5000 @@
+[
+ {
+  "cls": "span-boundary",
+  "why": "b3: same goal; «هدفِ» dropped from the wording",
+  "id": "goal_taste-go02",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"پسانداز 150 میلیون تا آخر سال\"]",
+  "msg": "هدفِ پس‌انداز رو از ۲۰۰ میلیون کردم ۱۵۰ میلیون، تا آخرِ سال.",
+  "out": {
+   "text": "پس‌اندازِ ۱۵۰ میلیون تا آخرِ سال",
+   "span": "هدفِ پس‌انداز رو از ۲۰۰ میلیون کردم ۱۵۰ میلیون، تا آخرِ سال."
+  },
+  "lab": {
+   "text": "هدفِ پس‌انداز ۱۵۰ میلیون تا آخرِ سال",
+   "span": "هدفِ پس‌انداز رو از ۲۰۰ میلیون کردم ۱۵۰ میلیون، تا آخرِ سال"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same goal; «می‌خوام» kept in the text",
+  "id": "goal_taste-go06",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"میخوام فقط بفهمم چرا روش اولم شکست خورد\"]",
+  "msg": "هدفِ جلسه رو عوض کنیم: به جای حلِ کلِ مسئله، می‌خوام فقط بفهمم چرا روشِ اولم شکست خورد.",
+  "out": {
+   "text": "می‌خوام فقط بفهمم چرا روشِ اولم شکست خورد.",
+   "span": "هدفِ جلسه رو عوض کنیم: به جای حلِ کلِ مسئله، می‌خوام فقط بفهمم چرا روشِ اولم شکست خورد."
+  },
+  "lab": {
+   "text": "فقط بفهمم چرا روشِ اولم شکست خورد",
+   "span": "هدفِ جلسه رو عوض کنیم: به جای حلِ کلِ مسئله، می‌خوام فقط بفهمم چرا روشِ اولم شکست خورد"
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: go13 parameter-only: the reviewer RELABELLED to exactly this text",
+  "id": "goal_taste-go08",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"رتبه زیر 500 در کنکور ارشد\"]",
+  "msg": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰، زیرِ ۱۰۰ واقع‌بینانه نیست.",
+  "out": {
+   "text": "رتبهٔ زیرِ ۵۰۰ در کنکورِ ارشد",
+   "span": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰"
+  },
+  "lab": {
+   "text": "رتبهٔ زیرِ ۵۰۰",
+   "span": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "goal_taste-go09",
+  "field": "goal_update",
+  "auto": "SAME",
+  "eff": "[\"رشته رو عوض نکنم و فقط یه دوره روانشناسی کنارش بگیرم\"]",
+  "msg": "بعد از این یه هفته فکر کردن، هدفم عوض شد: رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم.",
+  "out": {
+   "text": "رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم.",
+   "span": "هدفم عوض شد: رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم."
+  },
+  "lab": {
+   "text": "رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم",
+   "span": "هدفم عوض شد: رشته رو عوض نکنم و فقط یه دورهٔ روان‌شناسی کنارش بگیرم"
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b4: the model's text is the ruled label (pre35 only)",
+  "id": "goal_taste-go10",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"فروش 25 تابلو در ماه\"]",
+  "msg": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه.",
+  "out": {
+   "text": "فروشِ 25 تابلو در ماه",
+   "span": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه."
+  },
+  "lab": {
+   "text": "هدفِ فروش 25 تا در ماه",
+   "span": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same goal; «هدف شد» kept in the text",
+  "id": "goal_taste-go12",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"هدف شد یه مثال نقض پیدا کنم\"]",
+  "msg": "بی‌خیالِ اثباتِ کامل؛ هدف شد یه مثالِ نقض پیدا کنم.",
+  "out": {
+   "text": "هدف شد یه مثالِ نقض پیدا کنم.",
+   "span": "بی‌خیالِ اثباتِ کامل؛ هدف شد یه مثالِ نقض پیدا کنم."
+  },
+  "lab": {
+   "text": "یه مثالِ نقض پیدا کنم",
+   "span": "هدف شد یه مثالِ نقض پیدا کنم"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same goal; «هدفم الان فقط اینه که» kept in the text",
+  "id": "goal_taste-go14",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"هدفم الان فقط اینه که با دخترم سر این تصمیم دعوا نکنیم\"]",
+  "msg": "هدفم الان فقط اینه که با دخترم سرِ این تصمیم دعوا نکنیم.",
+  "out": {
+   "text": "هدفم الان فقط اینه که با دخترم سرِ این تصمیم دعوا نکنیم.",
+   "span": "هدفم الان فقط اینه که با دخترم سرِ این تصمیم دعوا نکنیم."
+  },
+  "lab": {
+   "text": "با دخترم سرِ این تصمیم دعوا نکنیم",
+   "span": "هدفم الان فقط اینه که با دخترم سرِ این تصمیم دعوا نکنیم"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "goal_taste-go15",
+  "field": "goal_update",
+  "auto": "SAME",
+  "eff": "[\"سقف خرج ماهانه 30 میلیون\"]",
+  "msg": "سقفِ خرجِ ماهانه رو ۳۰ میلیون می‌ذارم، نه ۲۵.",
+  "out": {
+   "text": "سقفِ خرجِ ماهانهٔ ۳۰ میلیون",
+   "span": "سقفِ خرجِ ماهانه رو ۳۰ میلیون می‌ذارم، نه ۲۵."
+  },
+  "lab": {
+   "text": "سقفِ خرجِ ماهانه ۳۰ میلیون",
+   "span": "سقفِ خرجِ ماهانه رو ۳۰ میلیون می‌ذارم"
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A2): «از آزمونِ پارسال» carried to problem 5; held with APP.Q31.ML2_A2 on (flag OFF in this run)",
+  "id": "goal_taste-go16",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"حل مسئله 5 از آزمون پارسال\"]",
+  "msg": "هدفِ این جلسه دیگه حلِ مسئلهٔ ۴ نیست، می‌خوام مسئلهٔ ۵ رو کار کنیم.",
+  "out": {
+   "text": "حلِ مسئلهٔ ۵ از آزمونِ پارسال",
+   "span": "هدفِ این جلسه دیگه حلِ مسئلهٔ ۴ نیست، می‌خوام مسئلهٔ ۵ رو کار کنیم."
+  },
+  "lab": {
+   "text": "مسئلهٔ ۵ رو کار کنیم",
+   "span": "هدفِ این جلسه دیگه حلِ مسئلهٔ ۴ نیست، می‌خوام مسئلهٔ ۵ رو کار کنیم"
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her outcome words (x4 slot); reviewer RELABELLED dd01 / dd03 / dd16 this way",
+  "id": "plan_date-dd03",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d1\",\"done\"]",
+  "msg": "دفاع کردم! با نمرهٔ عالی.",
+  "out": {
+   "deadline_id": "d1",
+   "how": "done",
+   "span": "دفاع کردم!",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "با نمرهٔ عالی."
+   }
+  },
+  "lab": {
+   "deadline_id": "d1",
+   "span": "دفاع کردم",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "plan_date-dd05",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d1\",\"done\"]",
+  "msg": "مقاله رو فرستادم، دو ساعت قبل از ددلاین.",
+  "out": {
+   "deadline_id": "d1",
+   "how": "done",
+   "span": "مقاله رو فرستادم، دو ساعت قبل از ددلاین.",
+   "when": {
+    "span": "دو ساعت قبل از ددلاین",
+    "hour": "",
+    "iso": "2027-01-30"
+   },
+   "outcome": {
+    "span": ""
+   }
+  },
+  "lab": {
+   "deadline_id": "d1",
+   "span": "مقاله رو فرستادم",
+   "when": {
+    "span": "دو ساعت قبل از ددلاین",
+    "hour": "",
+    "iso": "2027-01-30"
+   },
+   "how": "done",
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: the close is right; the booked outcome «رسیدش رو هم گرفتم» is not how it went (a feeling / an aside)",
+  "id": "plan_date-dd07",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d1\",\"done\"]",
+  "msg": "مالیات رو پرداخت کردم و رسیدش رو هم گرفتم.",
+  "out": {
+   "deadline_id": "d1",
+   "how": "done",
+   "span": "مالیات رو پرداخت کردم و رسیدش رو هم گرفتم.",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "رسیدش رو هم گرفتم"
+   }
+  },
+  "lab": {
+   "deadline_id": "d1",
+   "span": "مالیات رو پرداخت کردم",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: the close is right; the booked outcome «خداروشکر طول نکشید» is not how it went (a feeling / an aside)",
+  "id": "plan_date-dd13",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d1\",\"done\"]",
+  "msg": "رفتم ام‌آر‌آی، خداروشکر طول نکشید.",
+  "out": {
+   "deadline_id": "d1",
+   "how": "done",
+   "span": "رفتم ام‌آر‌آی",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "خداروشکر طول نکشید"
+   }
+  },
+  "lab": {
+   "deadline_id": "d1",
+   "span": "رفتم ام‌آر‌آی",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: the same close; «۳ روز زودتر» left unresolved (the event's own date carries it) where the label resolves it",
+  "id": "plan_date-dd15",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d1\",\"done\"]",
+  "msg": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم.",
+  "out": {
+   "deadline_id": "d1",
+   "how": "done",
+   "span": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم.",
+   "when": {
+    "span": "3 روز زودتر",
+    "hour": "",
+    "iso": "unresolved"
+   },
+   "outcome": {
+    "span": ""
+   }
+  },
+  "lab": {
+   "deadline_id": "d1",
+   "span": "ثبت‌نامِ کنکور رو 3 روز زودتر انجام دادم",
+   "when": {
+    "span": "3 روز زودتر",
+    "hour": "",
+    "iso": "2026-12-30"
+   },
+   "how": "done",
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her outcome words (x4 slot); reviewer RELABELLED dd01 / dd03 / dd16 this way",
+  "id": "plan_date-dd16",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d1\",\"done\"]",
+  "msg": "جلسهٔ دادگاه برگزار شد؛ رأی رو گذاشتن برای بعد.",
+  "out": {
+   "deadline_id": "d1",
+   "how": "done",
+   "span": "جلسهٔ دادگاه برگزار شد",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "رأی رو گذاشتن برای بعد"
+   }
+  },
+  "lab": {
+   "deadline_id": "d1",
+   "span": "جلسهٔ دادگاه برگزار شد",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her stated day (R2); reviewer RELABELLED pd08 / pd12 / dd02 / close04 this way",
+  "id": "plan_date-pd08",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl1\",false]",
+  "msg": "پیاده‌رویِ امروز رو نرفتم، زانوم درد می‌کرد.",
+  "out": {
+   "plan_id": "pl1",
+   "done": false,
+   "span": "پیاده‌رویِ امروز رو نرفتم",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-12-23"
+   }
+  },
+  "lab": {
+   "plan_id": "pl1",
+   "done": false,
+   "span": "پیاده‌رویِ امروز رو نرفتم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her stated day (R2); reviewer RELABELLED pd08 / pd12 / dd02 / close04 this way",
+  "id": "plan_date-pd12",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl1\",false]",
+  "msg": "نه، دیشب هم نتونستم بشینم پای اثبات.",
+  "out": {
+   "plan_id": "pl1",
+   "done": false,
+   "span": "دیشب هم نتونستم بشینم پای اثبات",
+   "when": {
+    "span": "دیشب",
+    "hour": "",
+    "iso": "2026-12-22"
+   }
+  },
+  "lab": {
+   "plan_id": "pl1",
+   "done": false,
+   "span": "دیشب هم نتونستم بشینم پای اثبات",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "plan_date-pd13",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl1\",true]",
+  "msg": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم.",
+  "out": {
+   "plan_id": "pl1",
+   "done": true,
+   "span": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم.",
+   "when": {
+    "span": "جمعه",
+    "hour": "",
+    "iso": "2026-12-25"
+   }
+  },
+  "lab": {
+   "plan_id": "pl1",
+   "done": true,
+   "span": "کدِ شبیه‌سازی رو همون‌طور که گفته بودم، تا جمعه نوشتم و اجرا کردم",
+   "when": {
+    "span": "تا جمعه",
+    "hour": "",
+    "iso": "2026-12-25"
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: the same «not done»; «متأسفانه» in the span",
+  "id": "plan_date-pd15",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl1\",false]",
+  "msg": "متأسفانه نامه به دانشگاه را ارسال نکردم.",
+  "out": {
+   "plan_id": "pl1",
+   "done": false,
+   "span": "متأسفانه نامه به دانشگاه را ارسال نکردم.",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  },
+  "lab": {
+   "plan_id": "pl1",
+   "done": false,
+   "span": "نامه به دانشگاه را ارسال نکردم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "plan_date-pd16",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl1\",true]",
+  "msg": "امروز هم دویدم هم ۲۰ صفحه خوندم.",
+  "out": {
+   "plan_id": "pl1",
+   "done": true,
+   "span": "امروز هم دویدم",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-12-23"
+   }
+  },
+  "lab": {
+   "plan_id": "pl1",
+   "done": true,
+   "span": "امروز هم دویدم هم ۲۰ صفحه خوندم",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-12-23"
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "plan_date-pd16",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl2\",true]",
+  "msg": "امروز هم دویدم هم ۲۰ صفحه خوندم.",
+  "out": {
+   "plan_id": "pl2",
+   "done": true,
+   "span": "هم ۲۰ صفحه خوندم",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-12-23"
+   }
+  },
+  "lab": {
+   "plan_id": "pl2",
+   "done": true,
+   "span": "امروز هم دویدم هم ۲۰ صفحه خوندم",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-12-23"
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b4: «اون عدد رو کن ۴» with no target the page can find: booked, refused by the fold with one correction question (fix without target — b3 open question 1); the label holds it",
+  "id": "uncertain-un05",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"4\",\"\",\"\",\"\",\"\"]",
+  "msg": "اون عدد رو کن ۴.",
+  "out": {
+   "span": "اون عدد رو کن ۴.",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴",
+   "fix_value": "4",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "uncertain-un_n01",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q1\",\"yes\"]",
+  "msg": "آره.",
+  "out": {
+   "question_id": "q1",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره."
+  },
+  "lab": {
+   "question_id": "q1",
+   "value": "yes",
+   "value_span": "",
+   "span": "آره"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "uncertain-un_n06",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_1\",\"4.5\",\"\",\"\",\"\",\"\"]",
+  "msg": "عرضِ اتاق ۴ نبود، ۴ و نیم بود.",
+  "out": {
+   "span": "عرضِ اتاق ۴ نبود، ۴ و نیم بود.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_1",
+    "msg_id": "m1",
+    "old_span": "۴"
+   },
+   "fix_span": "۴ و نیم",
+   "fix_value": "4.5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرضِ اتاق ۴ نبود، ۴ و نیم بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_1",
+    "msg_id": "m1",
+    "old_span": "۴ متره"
+   },
+   "fix_span": "۴ و نیم",
+   "fix_value": "4.5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "uncertain-un_n09",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q1\",\"yes\"]",
+  "msg": "آره، پنج‌شنبه همون ۴ دیه.",
+  "out": {
+   "question_id": "q1",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره، پنج‌شنبه همون ۴ دیه."
+  },
+  "lab": {
+   "question_id": "q1",
+   "value": "yes",
+   "value_span": "",
+   "span": "آره، پنج‌شنبه همون ۴ دیه"
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: NEW: a bare «نه.» with two open questions (date, goal) and no last_question bound to q3 — two ids for one short reply ⇒ uncertain by the schema",
+  "id": "uncertain-un18",
+  "field": "answers",
+  "auto": "DIFF",
+  "eff": "[\"q3\",\"no\"]",
+  "msg": "نه.",
+  "out": {
+   "question_id": "q3",
+   "value": "no",
+   "value_span": "نه",
+   "span": "نه."
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "disputed label",
+  "why": "b4: the model's fix_expr is the ruled label (pre35 only)",
+  "id": "calc_stale-f2_034",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"cl_prev\",\"187.5\",\"\",\"\",\"1062.5-875\",\"\"]",
+  "msg": "آخ، جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵.",
+  "out": {
+   "span": "آخ، جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "cl_prev",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+   "fix_value": "187.5",
+   "fix_expr": "1062.5-875",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "cl_prev",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+   "fix_value": "187.5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۰٫۰۷ متر»→«۰٫۰۷»",
+  "id": "calc_stale-f2_070",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"calc\",\"cl_gap\",\"0.07\",\"\",\"\",\"\",\"\"]",
+  "msg": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر = ۷ سانت.",
+  "out": {
+   "span": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "cl_gap",
+    "msg_id": "p1",
+    "old_span": "۳٫۹۷ − ۳٫۹ = ۰٫۷"
+   },
+   "fix_span": "۰٫۰۷",
+   "fix_value": "0.07",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "cl_gap",
+    "msg_id": "p1",
+    "old_span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر"
+   },
+   "fix_span": "۰٫۰۷ متر",
+   "fix_value": "0.07",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۳ متره»→«۱۳»",
+  "id": "calc_stale-st_138",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_side\",\"13\",\"\",\"\",\"\",\"\"]",
+  "msg": "ضلعِ مربع ۱۲ نیست، ۱۳ متره",
+  "out": {
+   "span": "ضلعِ مربع ۱۲ نیست، ۱۳ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_side",
+    "msg_id": "",
+    "old_span": "۱۲"
+   },
+   "fix_span": "۱۳ متره",
+   "fix_value": "13",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "ضلعِ مربع ۱۲ نیست، ۱۳ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_side",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۳ متره",
+   "fix_value": "13",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۴۰ لیتره»→«۴۰»",
+  "id": "calc_stale-st_139",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_pot\",\"40\",\"\",\"\",\"\",\"\"]",
+  "msg": "دیگ ۳۰ لیتر نیست، ۴۰ لیتره",
+  "out": {
+   "span": "دیگ ۳۰ لیتر نیست، ۴۰ لیتره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pot",
+    "msg_id": "",
+    "old_span": "۳۰"
+   },
+   "fix_span": "۴۰",
+   "fix_value": "40",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "دیگ ۳۰ لیتر نیست، ۴۰ لیتره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pot",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴۰ لیتره",
+   "fix_value": "40",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix of dt_months; old_span «۱۸» stated",
+  "id": "calc_stale-st_140",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_months\",\"15\",\"\",\"\",\"\",\"\"]",
+  "msg": "۱۸ ماه وقت ندارم، ۱۵ ماهه",
+  "out": {
+   "span": "۱۸ ماه وقت ندارم، ۱۵ ماهه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_months",
+    "msg_id": "",
+    "old_span": "۱۸"
+   },
+   "fix_span": "۱۵",
+   "fix_value": "15",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۱۸ ماه وقت ندارم، ۱۵ ماهه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_months",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۵ ماهه",
+   "fix_value": "15",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۱۱ است»→«۱۱»",
+  "id": "calc_stale-st_141",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_due\",\"11\",\"\",\"\",\"\",\"\"]",
+  "msg": "تحویل ساعت ۹ نیست، ۱۱ است",
+  "out": {
+   "span": "تحویل ساعت ۹ نیست، ۱۱ است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_due",
+    "msg_id": "",
+    "old_span": "۹"
+   },
+   "fix_span": "۱۱",
+   "fix_value": "11",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "تحویل ساعت ۹ نیست، ۱۱ است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_due",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۱ است",
+   "fix_value": "11",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۶ میلیون است»→«۱۶ میلیون»",
+  "id": "calc_stale-st_142",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_prize\",\"16000000\",\"\",\"\",\"\",\"\"]",
+  "msg": "جایزه ۱۲ میلیون نبود، ۱۶ میلیون است",
+  "out": {
+   "span": "جایزه ۱۲ میلیون نبود، ۱۶ میلیون است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_prize",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۶ میلیون",
+   "fix_value": "16000000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "جایزه ۱۲ میلیون نبود، ۱۶ میلیون است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_prize",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۶ میلیون است",
+   "fix_value": "16000000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۸۰ متره»→«۸۰»",
+  "id": "calc_stale-st_145",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_hall\",\"80\",\"\",\"\",\"\",\"\"]",
+  "msg": "سالن ۶۰ متر نیست، ۸۰ متره",
+  "out": {
+   "span": "سالن ۶۰ متر نیست، ۸۰ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_hall",
+    "msg_id": "",
+    "old_span": "۶۰"
+   },
+   "fix_span": "۸۰ متره",
+   "fix_value": "80",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "سالن ۶۰ متر نیست، ۸۰ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_hall",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۸۰ متره",
+   "fix_value": "80",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۲٫۶ متره»→«۲٫۶»",
+  "id": "calc_stale-st_147",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_wall\",\"2.6\",\"\",\"\",\"\",\"\"]",
+  "msg": "۲٫۴ نبود، ۲٫۶ متره",
+  "out": {
+   "span": "۲٫۴ نبود، ۲٫۶ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wall",
+    "msg_id": "",
+    "old_span": "۲٫۴"
+   },
+   "fix_span": "۲٫۶",
+   "fix_value": "2.6",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۲٫۴ نبود، ۲٫۶ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wall",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۲٫۶ متره",
+   "fix_value": "2.6",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "calc_stale-st_148",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_yw\",\"6\",\"\",\"\",\"\",\"\"]",
+  "msg": "عرضش ۵ نیست، ۶ متره",
+  "out": {
+   "span": "عرضش ۵ نیست، ۶ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_yw",
+    "msg_id": "",
+    "old_span": "۵"
+   },
+   "fix_span": "۶ متره",
+   "fix_value": "6",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرضش ۵ نیست، ۶ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_yw",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۶ متره",
+   "fix_value": "6",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۴۰ لیتره»→«۴۰»",
+  "id": "calc_stale-st_151",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_pot\",\"40\",\"\",\"\",\"\",\"\"]",
+  "msg": "دیگ ۴۰ لیتره نه ۳۰",
+  "out": {
+   "span": "دیگ ۴۰ لیتره نه ۳۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pot",
+    "msg_id": "",
+    "old_span": "۳۰"
+   },
+   "fix_span": "دیگ ۴۰ لیتره",
+   "fix_value": "40",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "دیگ ۴۰ لیتره نه ۳۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pot",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴۰ لیتره",
+   "fix_value": "40",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۳٫۵ است»→«۳٫۵»",
+  "id": "calc_stale-st_155",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_map\",\"3.5\",\"\",\"\",\"\",\"\"]",
+  "msg": "طولِ نقشه ۳٫۲ نیست، ۳٫۵ است",
+  "out": {
+   "span": "طولِ نقشه ۳٫۲ نیست، ۳٫۵ است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_map",
+    "msg_id": "",
+    "old_span": "۳٫۲"
+   },
+   "fix_span": "۳٫۵",
+   "fix_value": "3.5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "طولِ نقشه ۳٫۲ نیست، ۳٫۵ است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_map",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۳٫۵ است",
+   "fix_value": "3.5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "calc_stale-st_157",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_ppl\",\"4\",\"\",\"\",\"\",\"\"]",
+  "msg": "۳ نفر نیستیم، ۴ نفریم",
+  "out": {
+   "span": "۳ نفر نیستیم، ۴ نفریم",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_ppl",
+    "msg_id": "",
+    "old_span": "۳"
+   },
+   "fix_span": "۴",
+   "fix_value": "4",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۳ نفر نیستیم، ۴ نفریم",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_ppl",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴ نفریم",
+   "fix_value": "4",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۷ متره»→«۷»",
+  "id": "calc_stale-st_q2_42",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_wl\",\"7\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید طولِ دیوار ۷ متره، نه ۶",
+  "out": {
+   "span": "طولِ دیوار ۷ متره، نه ۶",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wl",
+    "msg_id": "",
+    "old_span": "۶"
+   },
+   "fix_span": "۷",
+   "fix_value": "7",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "طولِ دیوار ۷ متره، نه ۶",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wl",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷ متره",
+   "fix_value": "7",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix of dt_roof; old_span stated",
+  "id": "calc_stale-st_q2_45",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_roof\",\"120\",\"\",\"\",\"\",\"\"]",
+  "msg": "بام ۱۵۰ متر نیست، ۱۲۰ متره",
+  "out": {
+   "span": "بام ۱۵۰ متر نیست، ۱۲۰ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_roof",
+    "msg_id": "",
+    "old_span": "۱۵۰"
+   },
+   "fix_span": "۱۲۰ متره",
+   "fix_value": "120",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "بام ۱۵۰ متر نیست، ۱۲۰ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_roof",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۲۰ متره",
+   "fix_value": "120",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۰ است»→«۱۰»",
+  "id": "calc_stale-st_q2_46",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t2\",\"10\",\"\",\"\",\"\",\"\"]",
+  "msg": "جملهٔ دوم رو اشتباه نوشتم، ۱۰ است نه ۹",
+  "out": {
+   "span": "جملهٔ دوم رو اشتباه نوشتم، ۱۰ است نه ۹",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t2",
+    "msg_id": "",
+    "old_span": "۹"
+   },
+   "fix_span": "۱۰",
+   "fix_value": "10",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "جملهٔ دوم رو اشتباه نوشتم، ۱۰ است نه ۹",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t2",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۰ است",
+   "fix_value": "10",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same «no»; value_span «نه» stated",
+  "id": "openings_story_loop_goal-sys02",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_fit\",\"no\"]",
+  "msg": "نه",
+  "out": {
+   "question_id": "q_fit",
+   "value": "no",
+   "value_span": "نه",
+   "span": "نه"
+  },
+  "lab": {
+   "question_id": "q_fit",
+   "value": "no",
+   "value_span": "",
+   "span": "نه"
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: go13: reviewer RELABELLED to exactly this text",
+  "id": "openings_story_loop_goal-goal01",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"میخوام 8 کیلو کم کنم\"]",
+  "msg": "هدفم ۶ کیلو نیست، ۸ کیلوئه",
+  "out": {
+   "text": "می‌خوام ۸ کیلو کم کنم",
+   "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
+  },
+  "lab": {
+   "text": "۸ کیلو",
+   "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۸ هفته»→«۱۸»",
+  "id": "openings_story_loop_goal-goal02",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_wk\",\"18\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه چیز از همون روزِ اول رو درست کنم: اون موقع اشتباه حساب کرده بودم — از اون روز ۱۸ هفته تا عروسی بود نه ۱۶؛ عروسی ۱۵ اسفنده.",
+  "out": {
+   "span": "یه چیز از همون روزِ اول رو درست کنم: اون موقع اشتباه حساب کرده بودم — از اون روز ۱۸ هفته تا عروسی بود نه ۱۶",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wk",
+    "msg_id": "p1",
+    "old_span": "۱۶"
+   },
+   "fix_span": "۱۸",
+   "fix_value": "18",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه حساب کرده بودم — از اون روز ۱۸ هفته تا عروسی بود نه ۱۶",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wk",
+    "msg_id": "p1",
+    "old_span": "۱۶ هفته تا عروسی برادرم مونده"
+   },
+   "fix_span": "۱۸ هفته",
+   "fix_value": "18",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "openings_story_loop_goal-goal04",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_edge\",\"44\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاح دربارهٔ باغچه: روز اول گفتم «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره.",
+  "out": {
+   "span": "روز اول گفتم «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_edge",
+    "msg_id": "",
+    "old_span": "۴۰ متر لبه‌ی سنگی دارم"
+   },
+   "fix_span": "۴۴ متره",
+   "fix_value": "44",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه بود، دوباره شمردم، ۴۴ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_edge",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴۴ متره",
+   "fix_value": "44",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her outcome words (x4 slot); reviewer RELABELLED dd01 / dd03 / dd16 this way",
+  "id": "openings_story_loop_goal-dd01",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d_mid\",\"done\"]",
+  "msg": "میان‌ترم رو ۱۴ گرفتم",
+  "out": {
+   "deadline_id": "d_mid",
+   "how": "done",
+   "span": "میان‌ترم رو ۱۴ گرفتم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "۱۴ گرفتم"
+   }
+  },
+  "lab": {
+   "deadline_id": "d_mid",
+   "span": "میان‌ترم رو ۱۴ گرفتم",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her stated day (R2); reviewer RELABELLED pd08 / pd12 / dd02 / close04 this way",
+  "id": "openings_story_loop_goal-dd02",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"d_ex\",\"done\"]",
+  "msg": "امتحانو دیروز دادم",
+  "out": {
+   "deadline_id": "d_ex",
+   "how": "done",
+   "span": "امتحانو دیروز دادم",
+   "when": {
+    "span": "دیروز",
+    "hour": "",
+    "iso": "2026-10-18"
+   },
+   "outcome": {
+    "span": ""
+   }
+  },
+  "lab": {
+   "deadline_id": "d_ex",
+   "span": "امتحانو دیروز دادم",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: NEW: an in-message self-correction («چهار تا بسه … نه، پنج تا») booked as a guess retract with no id — refused by the fold, one question, nothing applied",
+  "id": "openings_story_loop_goal-gr04",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"guess\",\"\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "به نظرم چهار تا بسه … نه، از یه تخته‌ی ۲۴۰ درنمیاد، پنج تا",
+  "out": {
+   "span": "نه، از یه تخته‌ی ۲۴۰ درنمیاد، پنج تا",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "",
+    "msg_id": "m",
+    "old_span": "چهار تا"
+   },
+   "fix_span": "پنج تا",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r18_r19_plans_defer_stuck_lesson-pl120",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl1\",true]",
+  "msg": "آره، ایمیل رو زدم",
+  "out": {
+   "plan_id": "pl1",
+   "done": true,
+   "span": "آره، ایمیل رو زدم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  },
+  "lab": {
+   "plan_id": "pl1",
+   "done": true,
+   "span": "ایمیل رو زدم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "label artefact (A13)",
+  "why": "b4: the yes to «done?» closes the page question and applies nothing in the store; the direct plan_done is the one close (test_ml2_b4 a13: one plan closed)",
+  "id": "r18_r19_plans_defer_stuck_lesson-pl120",
+  "field": "answers",
+  "auto": "DIFF",
+  "eff": "[\"q_done\",\"yes\"]",
+  "msg": "آره، ایمیل رو زدم",
+  "out": {
+   "question_id": "q_done",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره، ایمیل رو زدم"
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r18_r19_plans_defer_stuck_lesson-ls01",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"lesson\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، درسم این بود که اول حالت خاص رو امتحان کنم",
+  "out": {
+   "span": "نه، درسم این بود که اول حالت خاص رو امتحان کنم",
+   "mode": "fix",
+   "target": {
+    "kind": "lesson",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "درسم اینه که همیشه واحدها رو چک کنم"
+   },
+   "fix_span": "درسم این بود که اول حالت خاص رو امتحان کنم",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نه، درسم این بود که اول حالت خاص رو امتحان کنم",
+   "mode": "fix",
+   "target": {
+    "kind": "lesson",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "همیشه واحدها رو چک کنم"
+   },
+   "fix_span": "اول حالت خاص رو امتحان کنم",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r28_r29_forecast-f29_178",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"fc_gr\",\"hit\"]",
+  "msg": "۱۹ گرفتم، همون‌طور که با ۸۰ درصد گفته بودم",
+  "out": {
+   "fc_id": "fc_gr",
+   "outcome": "hit",
+   "span": "۱۹ گرفتم، همون‌طور که با ۸۰ درصد گفته بودم",
+   "approx_span": ""
+  },
+  "lab": {
+   "fc_id": "fc_gr",
+   "outcome": "hit",
+   "span": "۱۹ گرفتم",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r28_r29_forecast-f29_194",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"fc_b\",\"hit\"]",
+  "msg": "دقیقاً ۵۰ تا شد",
+  "out": {
+   "fc_id": "fc_b",
+   "outcome": "hit",
+   "span": "دقیقاً ۵۰ تا شد",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "fc_b",
+   "outcome": "hit",
+   "span": "دقیقاً ۵۰ تا شد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r28_r29_forecast-f29_195",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"fc_gym\",\"hit\"]",
+  "msg": "دیروز رفتم باشگاه! خسته شدم ولی رفتم، همون که پیش‌بینی کرده بودم",
+  "out": {
+   "fc_id": "fc_gym",
+   "outcome": "hit",
+   "span": "همون که پیش‌بینی کرده بودم",
+   "approx_span": ""
+  },
+  "lab": {
+   "fc_id": "fc_gym",
+   "outcome": "hit",
+   "span": "خسته شدم ولی رفتم، همون که پیش‌بینی کرده بودم",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r28_r29_forecast-f29_197",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"fc_mar\",\"hit\"]",
+  "msg": "حساب کردم، همون ۲۵٪ درست درومد",
+  "out": {
+   "fc_id": "fc_mar",
+   "outcome": "hit",
+   "span": "حساب کردم، همون ۲۵٪ درست درومد",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "fc_mar",
+   "outcome": "hit",
+   "span": "همون ۲۵٪ درست درومد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r28_r29_forecast-f29_217",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_wage\",\"180\",\"\",\"\",\"\",\"\"]",
+  "msg": "دستمزدِ نصب ۱۵۰ نیست، ۱۸۰",
+  "out": {
+   "span": "دستمزدِ نصب ۱۵۰ نیست، ۱۸۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wage",
+    "msg_id": "",
+    "old_span": "۱۵۰"
+   },
+   "fix_span": "۱۸۰",
+   "fix_value": "180",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "دستمزدِ نصب ۱۵۰ نیست، ۱۸۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_wage",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۸۰",
+   "fix_value": "180",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-book01",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_pharm\",\"yes\"]",
+  "msg": "فکر می‌کنم بگوید نیم ساعت اشکالی ندارد؛ هفتاد درصد مطمئنم. بله، لطفاً فردا یادم بیندازید.",
+  "out": {
+   "question_id": "q_pharm",
+   "value": "yes",
+   "value_span": "بله",
+   "span": "بله"
+  },
+  "lab": {
+   "question_id": "q_pharm",
+   "value": "yes",
+   "value_span": "",
+   "span": "بله، لطفاً فردا یادم بیندازید"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-book02",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_sign\",\"yes\"]",
+  "msg": "باشه، جمعه پیگیری کن. یه مقایسه هم کردم: اتاقِ پسرم این‌جا ۳ متر در ۴ متر = ۱۲ مترمربعه، توی خونهٔ قبلی ۳ متر در ۳ متر = ۱۲ مترمربع بود، پس فرقی نکرده.",
+  "out": {
+   "question_id": "q_sign",
+   "value": "yes",
+   "value_span": "باشه",
+   "span": "باشه، جمعه پیگیری کن"
+  },
+  "lab": {
+   "question_id": "q_sign",
+   "value": "yes",
+   "value_span": "جمعه",
+   "span": "باشه، جمعه پیگیری کن"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-book03",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_key\",\"yes\"]",
+  "msg": "آره",
+  "out": {
+   "question_id": "q_key",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره"
+  },
+  "lab": {
+   "question_id": "q_key",
+   "value": "yes",
+   "value_span": "",
+   "span": "آره"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-book05",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_key\",\"yes\"]",
+  "msg": "آره، یکشنبه",
+  "out": {
+   "question_id": "q_key",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره، یکشنبه"
+  },
+  "lab": {
+   "question_id": "q_key",
+   "value": "yes",
+   "value_span": "یکشنبه",
+   "span": "آره، یکشنبه"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same day; «حدودِ» left out of value_span",
+  "id": "r31_dates-book06",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_meter\",\"value\"]",
+  "msg": "وسطِ ماه یعنی حدودِ ۱۵ دی؛ همون موقع کنتور رو می‌بینم.",
+  "out": {
+   "question_id": "q_meter",
+   "value": "value",
+   "value_span": "۱۵ دی",
+   "span": "وسطِ ماه یعنی حدودِ ۱۵ دی"
+  },
+  "lab": {
+   "question_id": "q_meter",
+   "value": "value",
+   "value_span": "حدودِ ۱۵ دی",
+   "span": "وسطِ ماه یعنی حدودِ ۱۵ دی"
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b4: a past act (۲۰ آبان, before the plan was made) closes the future plan «فردا میرم بانک» — the plan shows done on a day before it existed (C146/C182)",
+  "id": "r31_dates-past01",
+  "field": "plan_done",
+  "auto": "DIFF",
+  "eff": "[\"pl3\",true]",
+  "msg": "شناسنامه و کارت ملی. راستی ۲۰ آبان رفتم بانک و حسابِ ودیعه رو باز کردم.",
+  "out": {
+   "plan_id": "pl3",
+   "done": true,
+   "span": "۲۰ آبان رفتم بانک و حسابِ ودیعه رو باز کردم",
+   "when": {
+    "span": "۲۰ آبان",
+    "hour": "",
+    "iso": "2026-11-11"
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-past04",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"fc_meet\",\"hit\"]",
+  "msg": "سلام. جلسهٔ شنبه ۹ آبان یک ساعت و نیم طول کشید؛ اون پیش‌بینیِ ۷۰ درصدیم درست درومد.",
+  "out": {
+   "fc_id": "fc_meet",
+   "outcome": "hit",
+   "span": "اون پیش‌بینیِ ۷۰ درصدیم درست درومد",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "fc_meet",
+   "outcome": "hit",
+   "span": "اون پیش‌بینیِ ۷۰ درصدیم درست درومد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A1): «امروز جمعه‌ست» names today, not the act; the model dates the close",
+  "id": "r31_dates-past05",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl_class\",true]",
+  "msg": "سلام، امروز جمعه‌ست. بارون اومد و کوهِ گروهی کنسل شد. کلاسِ رفعِ اشکال رو هم رفتم.",
+  "out": {
+   "plan_id": "pl_class",
+   "done": true,
+   "span": "کلاسِ رفعِ اشکال رو هم رفتم.",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-12-04"
+   }
+  },
+  "lab": {
+   "plan_id": "pl_class",
+   "done": true,
+   "span": "کلاسِ رفعِ اشکال رو هم رفتم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-fcd06",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_due\",\"yes\"]",
+  "msg": "آره، پنجشنبه درسته.",
+  "out": {
+   "question_id": "q_due",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره، پنجشنبه درسته."
+  },
+  "lab": {
+   "question_id": "q_due",
+   "value": "yes",
+   "value_span": "پنجشنبه",
+   "span": "آره، پنجشنبه درسته"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-fcd07",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_d1\",\"yes\"]",
+  "msg": "آره، ۱۶ آبان. اون یکی موعد نداره، هر وقت شد.",
+  "out": {
+   "question_id": "q_d1",
+   "value": "yes",
+   "value_span": "آره",
+   "span": "آره، ۱۶ آبان"
+  },
+  "lab": {
+   "question_id": "q_d1",
+   "value": "yes",
+   "value_span": "۱۶ آبان",
+   "span": "آره، ۱۶ آبان"
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A1)",
+  "id": "r31_dates-close01",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl_count\",true]",
+  "msg": "پنجشنبه‌ست. با میزهای چهارنفره دوباره شمردم: حالا هر میز یه صندلیِ خالی داره و یه چیدمان پیدا کردم که همهٔ قانون‌ها توش برقرارن. پس با میزِ چهارنفره ممکنه و اون اثباتِ ناممکن بودن دیگه به کار نمیاد.",
+  "out": {
+   "plan_id": "pl_count",
+   "done": true,
+   "span": "با میزهای چهارنفره دوباره شمردم",
+   "when": {
+    "span": "پنجشنبه‌ست",
+    "hour": "",
+    "iso": "2026-10-29"
+   }
+  },
+  "lab": {
+   "plan_id": "pl_count",
+   "done": true,
+   "span": "با میزهای چهارنفره دوباره شمردم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: the same close; «تا ساعتِ ۴ عصر» in her act clause dates it today (the label leaves the day empty)",
+  "id": "r31_dates-close02",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl_inst\",true]",
+  "msg": "سلام، امروز شنبه‌ست و نصب تموم شد! تا ساعتِ ۴ عصر تموم شد، ۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست.",
+  "out": {
+   "plan_id": "pl_inst",
+   "done": true,
+   "span": "نصب تموم شد!",
+   "when": {
+    "span": "تا ساعتِ ۴ عصر",
+    "hour": "16",
+    "iso": "2026-11-21"
+   }
+  },
+  "lab": {
+   "plan_id": "pl_inst",
+   "done": true,
+   "span": "نصب تموم شد",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A1)",
+  "id": "r31_dates-close03",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl_buy\",true]",
+  "msg": "سلام. امروز اولِ آذره. با دخترم رفتیم، ۴ بسته قرصِ فشار و ۳ بسته قرصِ قند خریدیم. دو ماه دیگه با هم تموم میشن.",
+  "out": {
+   "plan_id": "pl_buy",
+   "done": true,
+   "span": "با دخترم رفتیم، ۴ بسته قرصِ فشار و ۳ بسته قرصِ قند خریدیم",
+   "when": {
+    "span": "امروز اولِ آذره",
+    "hour": "",
+    "iso": "2026-11-22"
+   }
+  },
+  "lab": {
+   "plan_id": "pl_buy",
+   "done": true,
+   "span": "با دخترم رفتیم، ۴ بسته قرصِ فشار و ۳ بسته قرصِ قند خریدیم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: the close is right; the model books her stated day (R2); reviewer RELABELLED pd08 / pd12 / dd02 / close04 this way",
+  "id": "r31_dates-close04",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"pl_bank\",true]",
+  "msg": "به داروخونه. بیمه بمونه برای فردا. بانک هم امروز رفتم.",
+  "out": {
+   "plan_id": "pl_bank",
+   "done": true,
+   "span": "بانک هم امروز رفتم",
+   "when": {
+    "span": "امروز",
+    "hour": "",
+    "iso": "2026-10-26"
+   }
+  },
+  "lab": {
+   "plan_id": "pl_bank",
+   "done": true,
+   "span": "بانک هم امروز رفتم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r31_dates-close04",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_which\",\"value\"]",
+  "msg": "به داروخونه. بیمه بمونه برای فردا. بانک هم امروز رفتم.",
+  "out": {
+   "question_id": "q_which",
+   "value": "value",
+   "value_span": "داروخونه",
+   "span": "به داروخونه"
+  },
+  "lab": {
+   "question_id": "q_which",
+   "value": "value",
+   "value_span": "به داروخونه",
+   "span": "به داروخونه"
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: x2 retract.when: reviewer RELABELLED (adds this when)",
+  "id": "r31_dates-move01",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"pl_sign\",\"\",\"\",\"\",\"\",\"2026-12-11\"]",
+  "msg": "آهان، ۲۱۶ میلیون، هزار رو اشتباه نوشتم. راستی امضا رو جمعهٔ بعد بذار، این جمعه صاحبخونه نیست.",
+  "out": {
+   "span": "امضا رو جمعهٔ بعد بذار",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_sign",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "جمعهٔ بعد",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "جمعهٔ بعد",
+    "hour": "",
+    "iso": "2026-12-11"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "امضا رو جمعهٔ بعد بذار",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_sign",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "جمعهٔ بعد",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: x2 retract.when: reviewer RELABELLED",
+  "id": "r31_dates-move02",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"pl_not\",\"\",\"\",\"\",\"\",\"2026-12-06\"]",
+  "msg": "دفترخونه شنبه نه، یکشنبه.",
+  "out": {
+   "span": "دفترخونه شنبه نه، یکشنبه.",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_not",
+    "msg_id": "",
+    "old_span": "شنبه"
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "یکشنبه",
+    "hour": "",
+    "iso": "2026-12-06"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "دفترخونه شنبه نه، یکشنبه",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_not",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: x2 retract.when: reviewer RELABELLED",
+  "id": "r31_dates-move04",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"pl_meet\",\"\",\"\",\"\",\"\",\"2026-10-31\"]",
+  "msg": "ببخشید، اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه — پنجشنبه برادرم سرِ کاره.",
+  "out": {
+   "span": "اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_meet",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "شنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "شنبه",
+    "hour": "",
+    "iso": "2026-10-31"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_meet",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "شنبه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: x2 retract.when: reviewer RELABELLED",
+  "id": "r31_dates-move05",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"deadline\",\"d1\",\"\",\"\",\"\",\"\",\"2026-12-11\"]",
+  "msg": "یه اصلاح: اولش گفتم «تا ۱۵ آذر» باید قیمت رو اعلام کنم — اشتباه گفتم، تا ۲۰ آذره.",
+  "out": {
+   "span": "یه اصلاح: اولش گفتم «تا ۱۵ آذر» باید قیمت رو اعلام کنم — اشتباه گفتم، تا ۲۰ آذره.",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "d1",
+    "msg_id": "p1",
+    "old_span": "تا ۱۵ آذر"
+   },
+   "fix_span": "تا ۲۰ آذره",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "تا ۲۰ آذر",
+    "hour": "",
+    "iso": "2026-12-11"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه گفتم، تا ۲۰ آذره",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "d1",
+    "msg_id": "p1",
+    "old_span": "تا ۱۵ آذر"
+   },
+   "fix_span": "تا ۲۰ آذره",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: x2 retract.when, the same rule as the ruled move02 (not in the reviewer's file): the model moves the day, the label rewrites the text",
+  "id": "r31_dates-move06",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"pl_quiz\",\"\",\"\",\"\",\"\",\"2026-11-29\"]",
+  "msg": "هشت جلسه تا امتحان دارم. آزمون رو پنجشنبه نه، یکشنبه می‌گیرم.",
+  "out": {
+   "span": "پنجشنبه نه، یکشنبه می‌گیرم",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_quiz",
+    "msg_id": "p1",
+    "old_span": "پنجشنبه"
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "یکشنبه",
+    "hour": "",
+    "iso": "2026-11-29"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl_quiz",
+    "msg_id": "p1",
+    "old_span": "پنجشنبه"
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-r29_061",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_w\",\"5.5\",\"\",\"\",\"\",\"\"]",
+  "msg": "عرض ۵ هم نیست، ۵٫۵",
+  "out": {
+   "span": "عرض ۵ هم نیست، ۵٫۵",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "p1",
+    "old_span": "۵"
+   },
+   "fix_span": "۵٫۵",
+   "fix_value": "5.5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرض ۵ هم نیست، ۵٫۵",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵٫۵",
+   "fix_value": "5.5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵ نفریم»→«۵»",
+  "id": "retract-r29_062",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_n\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه ببخشید، ۵ نفریم نه ۴",
+  "out": {
+   "span": "نه ببخشید، ۵ نفریم نه ۴",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_n",
+    "msg_id": "p1",
+    "old_span": "۴"
+   },
+   "fix_span": "۵",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۵ نفریم نه ۴",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_n",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵ نفریم",
+   "fix_value": "5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix; msg_id / old_span stated",
+  "id": "retract-r29_063",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_inh\",\"10800000000\",\"\",\"\",\"\",\"\"]",
+  "msg": "۹ نیست، ۱۰٫۸ میلیارد",
+  "out": {
+   "span": "۹ نیست، ۱۰٫۸ میلیارد",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_inh",
+    "msg_id": "p1",
+    "old_span": "۹ میلیارد"
+   },
+   "fix_span": "۱۰٫۸ میلیارد",
+   "fix_value": "10800000000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۹ نیست، ۱۰٫۸ میلیارد",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_inh",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۰٫۸ میلیارد",
+   "fix_value": "10800000000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-r29_067",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_i\",\"45\",\"\",\"\",\"\",\"\"]",
+  "msg": "نصبِ متری ۴۰ نبود، ۴۵ بود",
+  "out": {
+   "span": "نصبِ متری ۴۰ نبود، ۴۵ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_i",
+    "msg_id": "",
+    "old_span": "۴۰"
+   },
+   "fix_span": "۴۵",
+   "fix_value": "45",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نصبِ متری ۴۰ نبود، ۴۵ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_i",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴۵",
+   "fix_value": "45",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "retract-r29_068",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_can\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاحِ دیگه: هر قوطی ۴ لیتر نمیشه، ۵ لیتر میشه",
+  "out": {
+   "span": "یه اصلاحِ دیگه: هر قوطی ۴ لیتر نمیشه، ۵ لیتر میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_can",
+    "msg_id": "",
+    "old_span": "4"
+   },
+   "fix_span": "۵ لیتر",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "هر قوطی ۴ لیتر نمیشه، ۵ لیتر میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_can",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵ لیتر",
+   "fix_value": "5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۰ تا»→«۱۰»",
+  "id": "retract-r29_069",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_bs\",\"10\",\"\",\"\",\"\",\"\"]",
+  "msg": "هر سبد ۱۲ تا سیب نمیشه، ۱۰ تا میشه",
+  "out": {
+   "span": "هر سبد ۱۲ تا سیب نمیشه، ۱۰ تا میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_bs",
+    "msg_id": "",
+    "old_span": "۱۲"
+   },
+   "fix_span": "۱۰",
+   "fix_value": "10",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "هر سبد ۱۲ تا سیب نمیشه، ۱۰ تا میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_bs",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۰ تا",
+   "fix_value": "10",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۶ میلی‌متره»→«۶»",
+  "id": "retract-r29_071",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_th\",\"6\",\"\",\"\",\"\",\"\"]",
+  "msg": "ضخامتِ شیشه ۵ نیست، ۶ میلی‌متره",
+  "out": {
+   "span": "ضخامتِ شیشه ۵ نیست، ۶ میلی‌متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_th",
+    "msg_id": "",
+    "old_span": "5"
+   },
+   "fix_span": "۶ میلی‌متره",
+   "fix_value": "6",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "ضخامتِ شیشه ۵ نیست، ۶ میلی‌متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_th",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۶ میلی‌متره",
+   "fix_value": "6",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «n از ۱ تا ۳۰»→«از ۱ تا ۳۰»",
+  "id": "retract-r29_073",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "منظورم n از ۱ تا ۳۰ بود، نه از ۱ تا ۱۵",
+  "out": {
+   "span": "منظورم n از ۱ تا ۳۰ بود، نه از ۱ تا ۱۵",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "از ۱ تا ۱۵"
+   },
+   "fix_span": "n از ۱ تا ۳۰",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "منظورم n از ۱ تا ۳۰ بود، نه از ۱ تا ۱۵",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "n از ۱ تا ۱۵"
+   },
+   "fix_span": "n از ۱ تا ۳۰",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۵ متره»→«۵»",
+  "id": "retract-r29_074",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_gw\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "عرضِ باغچه ۶ نیست، ۵ متره",
+  "out": {
+   "span": "عرضِ باغچه ۶ نیست، ۵ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_gw",
+    "msg_id": "",
+    "old_span": "۶"
+   },
+   "fix_span": "۵",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرضِ باغچه ۶ نیست، ۵ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_gw",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵ متره",
+   "fix_value": "5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: this run: kind said (b2 run: ans) with a rewrite «با ۴ تا ردیف کافیه»; the eval context has no store answer, so Q4d cannot refuse it (on the page it would)",
+  "id": "retract-r29_079",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "… با ۴ تا ردیف کافیه. پس جوابم غلط بود",
+  "out": {
+   "span": "با ۴ تا ردیف کافیه. پس جوابم غلط بود",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "۵ × ۵ = ۲۵ تا کاشی لازمه"
+   },
+   "fix_span": "با ۴ تا ردیف کافیه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "پس جوابم غلط بود",
+   "mode": "fix",
+   "target": {
+    "kind": "ans",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "۵ × ۵ = ۲۵ تا کاشی لازمه"
+   },
+   "fix_span": "",
+   "fix_value": "",
+   "rests": [
+    "solved"
+   ],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۴»→«همون ۴»",
+  "id": "retract-r29_097",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"undo\",\"correction\",\"corr1\",\"4\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه ببخشید، همون ۴ درست بود",
+  "out": {
+   "span": "نه ببخشید، همون ۴ درست بود",
+   "mode": "undo",
+   "target": {
+    "kind": "correction",
+    "id": "corr1",
+    "msg_id": "p1",
+    "old_span": "عرض ۴ نیست، ۵"
+   },
+   "fix_span": "همون ۴ درست بود",
+   "fix_value": "4",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "همون ۴ درست بود",
+   "mode": "undo",
+   "target": {
+    "kind": "correction",
+    "id": "corr1",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۴",
+   "fix_value": "4",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۵ تا پنجره»→«۵»",
+  "id": "retract-r29_083",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_win\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "اتاق ۵ تا پنجره داره نه ۴",
+  "out": {
+   "span": "اتاق ۵ تا پنجره داره نه ۴",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_win",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اتاق ۵ تا پنجره داره نه ۴",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_win",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵ تا پنجره",
+   "fix_value": "5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-r29_088",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"calc\",\"cl_sum\",\"6900\",\"\",\"\",\"\",\"\"]",
+  "msg": "جمع ۶۹۶۰ نیست، ۶۹۰۰",
+  "out": {
+   "span": "جمع ۶۹۶۰ نیست، ۶۹۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "cl_sum",
+    "msg_id": "",
+    "old_span": "۶۹۶۰"
+   },
+   "fix_span": "۶۹۰۰",
+   "fix_value": "6900",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "جمع ۶۹۶۰ نیست، ۶۹۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "cl_sum",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۶۹۰۰",
+   "fix_value": "6900",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-r29_090",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_l\",\"7\",\"\",\"\",\"\",\"\"]",
+  "msg": "طول ۶ نیست، ۷",
+  "out": {
+   "span": "طول ۶ نیست، ۷",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_l",
+    "msg_id": "",
+    "old_span": "۶"
+   },
+   "fix_span": "۷",
+   "fix_value": "7",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "طول ۶ نیست، ۷",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_l",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷",
+   "fix_value": "7",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-r29_093",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_w2\",\"3\",\"\",\"\",\"\",\"\"]",
+  "msg": "عرضِ اتاقِ دوم ۴ نیست، ۳",
+  "out": {
+   "span": "عرضِ اتاقِ دوم ۴ نیست، ۳",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w2",
+    "msg_id": "",
+    "old_span": "۴"
+   },
+   "fix_span": "۳",
+   "fix_value": "3",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرضِ اتاقِ دوم ۴ نیست، ۳",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w2",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۳",
+   "fix_value": "3",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵ متر»→«۵»",
+  "id": "retract-r29_095",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_w\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "آهان، اصلاً ۵ متر بود، نه ۴ — اگه ۶ بود چی می‌شد؟",
+  "out": {
+   "span": "اصلاً ۵ متر بود، نه ۴",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "",
+    "old_span": "۴"
+   },
+   "fix_span": "۵ متر",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اصلاً ۵ متر بود، نه ۴",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۵ متر",
+   "fix_value": "5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix; old_span stated",
+  "id": "retract-r29_096",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_h\",\"5\",\"\",\"\",\"\",\"\"]",
+  "msg": "نصاب ساعتِ ۴ نمیاد، ساعتِ ۵ میاد",
+  "out": {
+   "span": "نصاب ساعتِ ۴ نمیاد، ساعتِ ۵ میاد",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_h",
+    "msg_id": "",
+    "old_span": "ساعتِ ۴"
+   },
+   "fix_span": "ساعتِ ۵",
+   "fix_value": "5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نصاب ساعتِ ۴ نمیاد، ساعتِ ۵ میاد",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_h",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "ساعتِ ۵",
+   "fix_value": "5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-inf_00",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"guess\",\"g1\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه اشتباه نوشتم، منظورم ۲^n − ۱ بود",
+  "out": {
+   "span": "نه اشتباه نوشتم، منظورم ۲^n − ۱ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "g1",
+    "msg_id": "p1",
+    "old_span": "۲^n"
+   },
+   "fix_span": "۲^n − ۱",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نه اشتباه نوشتم، منظورم ۲^n − ۱ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "g1",
+    "msg_id": "p1",
+    "old_span": "جواب ۲^n هست"
+   },
+   "fix_span": "۲^n − ۱",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-inf_01",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_w\",\"9\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید عرض رو اشتباه گفتم، ۹ بود نه ۵",
+  "out": {
+   "span": "عرض رو اشتباه گفتم، ۹ بود نه ۵",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۹",
+   "fix_value": "9",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرض رو اشتباه گفتم، ۹ بود نه ۵",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "p1",
+    "old_span": "عرضش ۵"
+   },
+   "fix_span": "۹",
+   "fix_value": "9",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «جواب نداد، فقط شروعش کردم»→«فقط شروعش کردم»",
+  "id": "retract-inf_03",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"step\",\"s2\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، درستش اینه که جواب نداد، فقط شروعش کردم",
+  "out": {
+   "span": "نه، درستش اینه که جواب نداد، فقط شروعش کردم",
+   "mode": "fix",
+   "target": {
+    "kind": "step",
+    "id": "s2",
+    "msg_id": "p1",
+    "old_span": "گام دوم رو انجام دادم و جواب داد"
+   },
+   "fix_span": "جواب نداد، فقط شروعش کردم",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "درستش اینه که جواب نداد، فقط شروعش کردم",
+   "mode": "fix",
+   "target": {
+    "kind": "step",
+    "id": "s2",
+    "msg_id": "p1",
+    "old_span": "گام دوم رو انجام دادم و جواب داد"
+   },
+   "fix_span": "جواب نداد، فقط شروعش کردم",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: kind ans with no msg_id / old_span and no store answer: the fold refuses it with one question (nothing applied); the label reopens p1's «۸۹»",
+  "id": "retract-inf_04",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"ans\",\"\",\"55\",\"\",\"\",\"\",\"\"]",
+  "msg": "جوابی که اول نوشتم اشتباه بود، منظورم ۵۵ بود",
+  "out": {
+   "span": "جوابی که اول نوشتم اشتباه بود، منظورم ۵۵ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "ans",
+    "id": "",
+    "msg_id": "",
+    "old_span": "جوابی که اول نوشتم"
+   },
+   "fix_span": "۵۵",
+   "fix_value": "55",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "جوابی که اول نوشتم اشتباه بود، منظورم ۵۵ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "ans",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "جواب نهایی ۸۹ است"
+   },
+   "fix_span": "۵۵",
+   "fix_value": "55",
+   "rests": [
+    "verdict"
+   ],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "retract-inf_05",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "اون S = πr رو اصلاح کن، درستش S = πr² هست",
+  "out": {
+   "span": "اون S = πr رو اصلاح کن، درستش S = πr² هست",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "S = πr"
+   },
+   "fix_span": "S = πr²",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "درستش S = πr² هست",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "S = πr"
+   },
+   "fix_span": "S = πr²",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: reviewer RELABELLED to kind field, msg p1; the model's said fix of the CURRENT message is not that",
+  "id": "retract-inf_06",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "منظورم زمان کل بود نه سرعت متوسط، اون مجهول رو اصلاح کن",
+  "out": {
+   "span": "منظورم زمان کل بود نه سرعت متوسط، اون مجهول رو اصلاح کن",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "",
+    "old_span": "سرعت متوسط"
+   },
+   "fix_span": "زمان کل",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "span": "منظورم زمان کل بود نه سرعت متوسط",
+    "mode": "fix",
+    "target": {
+     "kind": "field",
+     "id": "f_unknown",
+     "msg_id": "p1",
+     "old_span": "سرعت متوسط"
+    },
+    "fix_span": "زمان کل",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ]
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «عددا صحیح باشن»→«شرط اینه که عددا صحیح باشن»",
+  "id": "retract-inf_07",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه اشتباه گفتم، شرط اینه که عددا صحیح باشن",
+  "out": {
+   "span": "نه اشتباه گفتم، شرط اینه که عددا صحیح باشن",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "شرطش اینه که عددا مثبت باشن"
+   },
+   "fix_span": "عددا صحیح باشن",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه گفتم، شرط اینه که عددا صحیح باشن",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "عددا مثبت باشن"
+   },
+   "fix_span": "عددا صحیح باشن",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-inf_08",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_loan\",\"120000000\",\"\",\"\",\"\",\"\"]",
+  "msg": "پوزش می‌خواهم؛ در پیام قبلی‌ام مبلغ وام را اشتباه نوشتم؛ صحیح آن ۱۲۰ میلیون است.",
+  "out": {
+   "span": "در پیام قبلی‌ام مبلغ وام را اشتباه نوشتم؛ صحیح آن ۱۲۰ میلیون است.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_loan",
+    "msg_id": "p1",
+    "old_span": "۲۰۰ میلیون"
+   },
+   "fix_span": "۱۲۰ میلیون",
+   "fix_value": "120000000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مبلغ وام را اشتباه نوشتم؛ صحیح آن ۱۲۰ میلیون است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_loan",
+    "msg_id": "p1",
+    "old_span": "مبلغ وام ۲۰۰ میلیون"
+   },
+   "fix_span": "۱۲۰ میلیون",
+   "fix_value": "120000000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "retract-inf_09",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"plan\",\"pl1\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "اینکه گفتم روزی دو ساعت رو اصلاح کن، منظورم یک ساعت بود",
+  "out": {
+   "span": "اینکه گفتم روزی دو ساعت رو اصلاح کن، منظورم یک ساعت بود",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl1",
+    "msg_id": "",
+    "old_span": "روزی دو ساعت"
+   },
+   "fix_span": "یک ساعت",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "منظورم یک ساعت بود",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl1",
+    "msg_id": "p1",
+    "old_span": "روزی دو ساعت"
+   },
+   "fix_span": "یک ساعت",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "retract-inf_10",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"guess\",\"g1\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، منظورم همسایه‌ی طبقه‌ی دوم بود نه سرایدار",
+  "out": {
+   "span": "نه، منظورم همسایه‌ی طبقه‌ی دوم بود نه سرایدار",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "g1",
+    "msg_id": "",
+    "old_span": "سرایدار"
+   },
+   "fix_span": "همسایه‌ی طبقه‌ی دوم",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "منظورم همسایه‌ی طبقه‌ی دوم بود نه سرایدار",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "g1",
+    "msg_id": "p1",
+    "old_span": "سرایدار"
+   },
+   "fix_span": "همسایه‌ی طبقه‌ی دوم",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: x2 retract.when: reviewer RELABELLED",
+  "id": "retract-inf_11",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"pl1\",\"\",\"\",\"\",\"\",\"2026-10-24\"]",
+  "msg": "اشتباه گفتم، منظورم شنبه‌ی بعد بود",
+  "out": {
+   "span": "اشتباه گفتم، منظورم شنبه‌ی بعد بود",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl1",
+    "msg_id": "p1",
+    "old_span": "جمعه"
+   },
+   "fix_span": "شنبه‌ی بعد",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "شنبه‌ی بعد",
+    "hour": "",
+    "iso": "2026-10-24"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه گفتم، منظورم شنبه‌ی بعد بود",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "pl1",
+    "msg_id": "p1",
+    "old_span": "جمعه"
+   },
+   "fix_span": "شنبه‌ی بعد",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: step retract with no fix: refused by the fold (no-op), nothing applied; her «x = 3 ⇒ x = ۷» is lost (as in b1, b2). Q3 does not apply: it names a target",
+  "id": "retract-inf_12",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"step\",\"s1\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، x = ۷ درسته، اون گام اول رو اشتباه نوشتم",
+  "out": {
+   "span": "اون گام اول رو اشتباه نوشتم",
+   "mode": "fix",
+   "target": {
+    "kind": "step",
+    "id": "s1",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "x = ۷ درسته، اون گام اول رو اشتباه نوشتم",
+   "mode": "fix",
+   "target": {
+    "kind": "step",
+    "id": "s1",
+    "msg_id": "p1",
+    "old_span": "x = 3"
+   },
+   "fix_span": "x = ۷",
+   "fix_value": "7",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵ و ۳»→«۳»",
+  "id": "retract-inf_14",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_b\",\"3\",\"\",\"\",\"\",\"\"]",
+  "msg": "داده‌ها رو اشتباه نوشتم، ۵ و ۳ بود",
+  "out": {
+   "span": "داده‌ها رو اشتباه نوشتم، ۵ و ۳ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_b",
+    "msg_id": "p1",
+    "old_span": "۴"
+   },
+   "fix_span": "۳",
+   "fix_value": "3",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [
+    "guess"
+   ],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "داده‌ها رو اشتباه نوشتم، ۵ و ۳ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_b",
+    "msg_id": "p1",
+    "old_span": "۵ و ۴"
+   },
+   "fix_span": "۵ و ۳",
+   "fix_value": "3",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed label",
+  "why": "b3: reviewer RELABELLED to this said fix (old «خسته‌ام»; the model's «خیلی خسته‌ام» holds it)",
+  "id": "retract-inf_23",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "منظورم این بود که خواب‌آلودم نه خسته",
+  "out": {
+   "span": "منظورم این بود که خواب‌آلودم نه خسته",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p1",
+    "old_span": "خسته‌ام"
+   },
+   "fix_span": "خواب‌آلودم",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: the said fix targets p2, the COACH's «فرض کنیم ۵ است» (as in b1, b2)",
+  "id": "retract-inf_24",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"7\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، منظورم ۷ بود",
+  "out": {
+   "span": "نه، منظورم ۷ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "p2",
+    "old_span": "۵"
+   },
+   "fix_span": "۷",
+   "fix_value": "7",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: a datum target with no fix: refused by the fold, nothing applied; Q3 does not apply (it names a target)",
+  "id": "retract-inf_26",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"datum\",\"dt_w\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "اون عرض رو اصلاح کن",
+  "out": {
+   "span": "اون عرض رو اصلاح کن",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_w",
+    "msg_id": "p1",
+    "old_span": "عرضش ۵"
+   },
+   "fix_span": "",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "retract-q4_91",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_g\",\"12\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید مهمونا ۱۰ نفر نیستن، ۱۲ نفرن",
+  "out": {
+   "span": "ببخشید مهمونا ۱۰ نفر نیستن، ۱۲ نفرن",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_g",
+    "msg_id": "",
+    "old_span": "۱۰ نفر"
+   },
+   "fix_span": "۱۲ نفرن",
+   "fix_value": "12",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مهمونا ۱۰ نفر نیستن، ۱۲ نفرن",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_g",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۲ نفرن",
+   "fix_value": "12",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-q4_92",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_pr\",\"750\",\"\",\"\",\"\",\"\"]",
+  "msg": "قیمت ۸۰۰ نبود، ۷۵۰ بود",
+  "out": {
+   "span": "قیمت ۸۰۰ نبود، ۷۵۰ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pr",
+    "msg_id": "",
+    "old_span": "۸۰۰"
+   },
+   "fix_span": "۷۵۰",
+   "fix_value": "750",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "قیمت ۸۰۰ نبود، ۷۵۰ بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pr",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷۵۰",
+   "fix_value": "750",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-q4_93",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_pr\",\"750\",\"\",\"\",\"\",\"\"]",
+  "msg": "۸۰۰ رو اشتباه گفتم، ۷۵۰ه",
+  "out": {
+   "span": "۸۰۰ رو اشتباه گفتم، ۷۵۰ه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pr",
+    "msg_id": "",
+    "old_span": "۸۰۰"
+   },
+   "fix_span": "۷۵۰",
+   "fix_value": "750",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۸۰۰ رو اشتباه گفتم، ۷۵۰ه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pr",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷۵۰",
+   "fix_value": "750",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۵ تا»→«۱۵ تا بود»",
+  "id": "retract-q4_96",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_box\",\"15\",\"\",\"\",\"\",\"\"]",
+  "msg": "۱۲ کارتن نبود، ۱۵ تا بود",
+  "out": {
+   "span": "۱۲ کارتن نبود، ۱۵ تا بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_box",
+    "msg_id": "",
+    "old_span": "۱۲"
+   },
+   "fix_span": "۱۵",
+   "fix_value": "15",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۱۲ کارتن نبود، ۱۵ تا بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_box",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۵ تا",
+   "fix_value": "15",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-q4_101",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_x\",\"76\",\"\",\"\",\"\",\"\"]",
+  "msg": "اشتباه تایپ کردم، ۷۶ نه ۶۷",
+  "out": {
+   "span": "اشتباه تایپ کردم، ۷۶ نه ۶۷",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_x",
+    "msg_id": "",
+    "old_span": "۶۷"
+   },
+   "fix_span": "۷۶",
+   "fix_value": "76",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه تایپ کردم، ۷۶ نه ۶۷",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_x",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷۶",
+   "fix_value": "76",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۲۵۰ میلی‌گرمه»→«۲۵۰»",
+  "id": "retract-q4_102",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_pill\",\"250\",\"\",\"\",\"\",\"\"]",
+  "msg": "هر قرص ۵۰۰ نیست، ۲۵۰ میلی‌گرمه",
+  "out": {
+   "span": "هر قرص ۵۰۰ نیست، ۲۵۰ میلی‌گرمه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pill",
+    "msg_id": "",
+    "old_span": "۵۰۰"
+   },
+   "fix_span": "۲۵۰",
+   "fix_value": "250",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "هر قرص ۵۰۰ نیست، ۲۵۰ میلی‌گرمه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_pill",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۲۵۰ میلی‌گرمه",
+   "fix_value": "250",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۳۰ لیتره»→«۳۰»",
+  "id": "retract-q4_107",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_tank\",\"30\",\"\",\"\",\"\",\"\"]",
+  "msg": "مخزن ۳۰ لیتره نه ۲۰",
+  "out": {
+   "span": "مخزن ۳۰ لیتره نه ۲۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_tank",
+    "msg_id": "",
+    "old_span": "۲۰"
+   },
+   "fix_span": "۳۰",
+   "fix_value": "30",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مخزن ۳۰ لیتره نه ۲۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_tank",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۳۰ لیتره",
+   "fix_value": "30",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-q4_109",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_q\",\"120\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید، عرض کردم ۱۵۰ ولی درستش ۱۲۰ است",
+  "out": {
+   "span": "عرض کردم ۱۵۰ ولی درستش ۱۲۰ است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_q",
+    "msg_id": "",
+    "old_span": "۱۵۰"
+   },
+   "fix_span": "۱۲۰",
+   "fix_value": "120",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "عرض کردم ۱۵۰ ولی درستش ۱۲۰ است",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_q",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۱۲۰",
+   "fix_value": "120",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۷ تا»→«۷»",
+  "id": "retract-q4_110",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"dt_bal\",\"7\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه نه ۷ تا بود نه ۶ تا",
+  "out": {
+   "span": "نه نه ۷ تا بود نه ۶ تا",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_bal",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷ تا",
+   "fix_value": "7",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۷ تا بود نه ۶ تا",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "dt_bal",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "۷ تا",
+   "fix_value": "7",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "retract-q4_99",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"deadline\",\"d1\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "مهلت رو باید به شهرداری منطقه بدم نه شورایاری",
+  "out": {
+   "span": "مهلت رو باید به شهرداری منطقه بدم نه شورایاری",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "d1",
+    "msg_id": "",
+    "old_span": "شورایاری"
+   },
+   "fix_span": "شهرداری منطقه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مهلت رو باید به شهرداری منطقه بدم نه شورایاری",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "d1",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "شهرداری منطقه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ }
+]

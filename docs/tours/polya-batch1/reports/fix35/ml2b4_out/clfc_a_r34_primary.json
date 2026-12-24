@@ -1,0 +1,2906 @@
+[
+ {
+  "cls": "real meaning error",
+  "why": "b4: her guess record «حدسِ اولم ۱۰۰ بود» is rewritten to «۱۰ × ۹ ÷ ۲ = ۴۵» — the guess she made is lost (a wrong guess is a guess_res, not a fix); applied",
+  "id": "r34_tour_A_oA1-achat_mvaqlq0pl74to-t003",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"guess\",\"t1#g1\",\"45\",\"\",\"\",\"\",\"\"]",
+  "msg": "با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا. راهِ من (۱۰ × ۱۰) برای ۳ نفر می‌شه ۹. پس دو جا اشتباه کردم: هر کس با خودش دست نمی‌ده، پس ۳ × ۲ = ۶؛ و هر دست‌دادن رو دو بار شمردم، پس ۶ ÷ ۲ = ۳. برای ۱۰ نفر: ۱۰ × ۹ ÷ ۲ = ۴۵.",
+  "out": {
+   "span": "پس دو جا اشتباه کردم: هر کس با خودش دست نمی‌ده، پس ۳ × ۲ = ۶؛ و هر دست‌دادن رو دو بار شمردم، پس ۶ ÷ ۲ = ۳. برای ۱۰ نفر: ۱۰ × ۹ ÷ ۲ = ۴۵",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "t1#g1",
+    "msg_id": "u1",
+    "old_span": "حدسِ اولم ۱۰۰ بود"
+   },
+   "fix_span": "۱۰ × ۹ ÷ ۲ = ۴۵",
+   "fix_value": "45",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۱۲ نفره»→«۱۲»",
+  "id": "r34_tour_A_oA1-achat_mvaqlq0pl74to-t006",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n1\",\"12\",\"\",\"\",\"\",\"\"]",
+  "msg": "یعنی محصولی که ساختیم به ۱۰ هزار کاربرِ فعال برسه و یکی از بچه‌ها بتونه جای من رو بگیره. راستی یه چیزی: اون مهمونی ۱۲ نفره بود، نه ۱۰. هر جا ۱۰ نوشتی درستش کن.",
+  "out": {
+   "span": "اون مهمونی ۱۲ نفره بود، نه ۱۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "۱۰"
+   },
+   "fix_span": "۱۲",
+   "fix_value": "12",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اون مهمونی ۱۲ نفره بود، نه ۱۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "۱۰"
+   },
+   "fix_span": "۱۲ نفره",
+   "fix_value": "12",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_A_oA1-achat_mvaqlq0pl74to-t013",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"t12#fc1\",\"miss\"]",
+  "msg": "برگشتم. با هر دو نفر حرف زدم و گزارش رو خوندم: دو فصلِ آخر زیان دادن و یکیشون گفت تیمش نصف شده. پس پیش‌بینیم غلط بود.",
+  "out": {
+   "fc_id": "t12#fc1",
+   "outcome": "miss",
+   "span": "پیش‌بینیم غلط بود",
+   "approx_span": ""
+  },
+  "lab": {
+   "fc_id": "t12#fc1",
+   "outcome": "miss",
+   "span": "دو فصلِ آخر زیان دادن و یکیشون گفت تیمش نصف شده. پس پیش‌بینیم غلط بود",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: fold-same: fix_expr = the line's own $1-$2",
+  "id": "r34_tour_A_oA1-achat_mvaqlq0pl74to-t017",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"t16#c2\",\"15\",\"\",\"\",\"$1-$2\",\"\"]",
+  "msg": "آخ، ۴۵ − ۳۰ = ۱۵. پس فقط ۱۵ دقیقه بحث می‌مونه؛ همین کافیه، این یکی حل شد. حالا برگردیم به همون تصمیمِ موندن یا رفتن: الان کجاش بودیم؟",
+  "out": {
+   "span": "آخ، ۴۵ − ۳۰ = ۱۵",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t16#c2",
+    "msg_id": "u16",
+    "old_span": "۴۵ − ۳۰ = ۲۵"
+   },
+   "fix_span": "۱۵",
+   "fix_value": "15",
+   "fix_expr": "$1-$2",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "آخ، ۴۵ − ۳۰ = ۱۵",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t16#c2",
+    "msg_id": "u16",
+    "old_span": "۲۵"
+   },
+   "fix_span": "۱۵",
+   "fix_value": "15",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: reviewer RELABELLED (adds this answer) — ruled label met",
+  "id": "r34_tour_A_oA1-achat_mvaqlq0pl74to-t017",
+  "field": "answers",
+  "auto": "SAME",
+  "eff": "[\"q_round_1\",\"value\"]",
+  "msg": "آخ، ۴۵ − ۳۰ = ۱۵. پس فقط ۱۵ دقیقه بحث می‌مونه؛ همین کافیه، این یکی حل شد. حالا برگردیم به همون تصمیمِ موندن یا رفتن: الان کجاش بودیم؟",
+  "out": {
+   "question_id": "q_round_1",
+   "value": "value",
+   "value_span": "۱۵",
+   "span": "۴۵ − ۳۰ = ۱۵"
+  },
+  "lab": {
+   "question_id": "q_round_1",
+   "value": "value",
+   "value_span": "۱۵",
+   "span": "آخ، ۴۵ − ۳۰ = ۱۵"
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_A_oA1-achat_mvaqlq0pl74to-t020",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"t19#fc1\",\"hit\"]",
+  "msg": "جمعه شد: دیروز مدیرم پیشنهادِ ترفیع داد. پس اون پیش‌بینیِ ۴۰ درصدیم درست درومد — هرچند فکر می‌کردم بعیده.",
+  "out": {
+   "fc_id": "t19#fc1",
+   "outcome": "hit",
+   "span": "اون پیش‌بینیِ ۴۰ درصدیم درست درومد",
+   "approx_span": ""
+  },
+  "lab": {
+   "fc_id": "t19#fc1",
+   "outcome": "hit",
+   "span": "دیروز مدیرم پیشنهادِ ترفیع داد. پس اون پیش‌بینیِ ۴۰ درصدیم درست درومد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same target and fix as the reference; spans overlap only in part",
+  "id": "r34_tour_A_pwA1-achat_mvaqlq3eq6lvq-t010",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید، اشتباهی گفتم؛ منظورم گامِ ۲ نبود. همون حکمت درست بود.",
+  "out": {
+   "span": "اشتباهی گفتم؛ منظورم گامِ ۲ نبود. همون حکمت درست بود.",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "u9",
+    "old_span": "حکمِ گامِ ۲ رو قبول ندارم"
+   },
+   "fix_span": "همون حکمت درست بود",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "span": "ببخشید، اشتباهی گفتم؛ منظورم گامِ ۲ نبود.",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u9",
+     "old_span": "حکمِ گامِ ۲ رو قبول ندارم"
+    },
+    "fix_span": "همون حکمت درست بود",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ]
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: the same correction through the fold (the calc's own expr restated)",
+  "id": "r34_tour_A_s02-achat_mvaqlq2ulanzn-t012",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"t11#c1\",\"0.07\",\"\",\"\",\"$1-$2\",\"\"]",
+  "msg": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر = ۷ سانت.",
+  "out": {
+   "span": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t11#c1",
+    "msg_id": "u11",
+    "old_span": "۰٫۷"
+   },
+   "fix_span": "۰٫۰۷",
+   "fix_value": "0.07",
+   "fix_expr": "$1-$2",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t11#c1",
+    "msg_id": "u11",
+    "old_span": "۰٫۷ متر"
+   },
+   "fix_span": "۰٫۰۷",
+   "fix_value": "0.07",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer RELABELLED to value «۰٫۰۷ متر»; the model says no — ruled label met",
+  "id": "r34_tour_A_s02-achat_mvaqlq2ulanzn-t012",
+  "field": "answers",
+  "auto": "DIFF",
+  "eff": "[\"q_round_2\",\"no\"]",
+  "msg": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر = ۷ سانت.",
+  "out": {
+   "question_id": "q_round_2",
+   "value": "no",
+   "value_span": "ممیز رو جا انداختم",
+   "span": "آهان ممیز رو جا انداختم"
+  },
+  "lab": {
+   "question_id": "q_round_2",
+   "value": "value",
+   "value_span": "۰٫۰۷ متر",
+   "span": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر"
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b4: her fix 10% ⇒ 12% carries a fix_expr «$1*$2» that is not the calc's: refused by the fold («input $1 has no value»), her right fix not applied, one question",
+  "id": "r34_tour_A_s02-achat_mvaqlq2ulanzn-t017",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"t15#c2\",\"12\",\"\",\"\",\"$1*$2\",\"\"]",
+  "msg": "آره ۱۲ درصد بود. ۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه. لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰، ولی بار ۱۰ درصد پرت داره.",
+  "out": {
+   "span": "آره ۱۲ درصد بود",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t15#c2",
+    "msg_id": "u15",
+    "old_span": "۱۰ درصد"
+   },
+   "fix_span": "۱۲ درصد",
+   "fix_value": "12",
+   "fix_expr": "$1*$2",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "آره ۱۲ درصد بود",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t15#c2",
+    "msg_id": "u15",
+    "old_span": "۱۰ درصد"
+   },
+   "fix_span": "۱۲ درصد",
+   "fix_value": "12",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۱۰ نقطه»→«۱۰»",
+  "id": "r34_tour_A_s03-achat_mvaqlq2fuon25-t008",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t7#n1\",\"10\",\"\",\"\",\"\",\"\"]",
+  "msg": "اشتباه نوشتم: ۱۰ نقطه است، نه ۹.",
+  "out": {
+   "span": "اشتباه نوشتم: ۱۰ نقطه است، نه ۹.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t7#n1",
+    "msg_id": "u7",
+    "old_span": "۹"
+   },
+   "fix_span": "۱۰",
+   "fix_value": "10",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه نوشتم: ۱۰ نقطه است، نه ۹",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t7#n1",
+    "msg_id": "",
+    "old_span": "۹"
+   },
+   "fix_span": "۱۰ نقطه",
+   "fix_value": "10",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_A_s03-achat_mvaqlq2fuon25-t013",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"plan\",\"t10#pl1\",\"\",\"\",\"\",\"\",\"2026-10-22\"]",
+  "msg": "[اصلاحِ پیامِ قبلی] «چهارشنبه» ⇐ «پنجشنبه» — متنِ درستِ پیامم: «پنجشنبه برهانِ کاملشو می‌نویسم.»",
+  "out": {
+   "span": "[اصلاحِ پیامِ قبلی] «چهارشنبه» ⇐ «پنجشنبه» — متنِ درستِ پیامم: «پنجشنبه برهانِ کاملشو می‌نویسم.»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t10#pl1",
+    "msg_id": "",
+    "old_span": "چهارشنبه"
+   },
+   "fix_span": "پنجشنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "پنجشنبه",
+    "hour": "",
+    "iso": "2026-10-22"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "«چهارشنبه» ⇐ «پنجشنبه»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t10#pl1",
+    "msg_id": "",
+    "old_span": "چهارشنبه"
+   },
+   "fix_span": "پنجشنبه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "پنجشنبه",
+    "hour": "",
+    "iso": "2026-10-22"
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same guess fix; longer span",
+  "id": "r34_tour_A_s03-achat_mvaqlq2fuon25-t015",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"guess\",\"t9#g1\",\"1\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاح دربارهٔ حدسم: گفتم بیشترین فاصله توی مثلثِ ضلع ۱ ارتفاعشه یعنی √۳/۲ — اشتباه گفتم؛ بیشترین فاصله خودِ ضلعه، یعنی ۱.",
+  "out": {
+   "span": "یه اصلاح دربارهٔ حدسم: گفتم بیشترین فاصله توی مثلثِ ضلع ۱ ارتفاعشه یعنی √۳/۲ — اشتباه گفتم؛ بیشترین فاصله خودِ ضلعه، یعنی ۱.",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "t9#g1",
+    "msg_id": "",
+    "old_span": "بیشترین فاصله توی مثلثِ ضلع ۱ ارتفاعشه یعنی √۳/۲"
+   },
+   "fix_span": "بیشترین فاصله خودِ ضلعه، یعنی ۱",
+   "fix_value": "1",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اشتباه گفتم؛ بیشترین فاصله خودِ ضلعه، یعنی ۱",
+   "mode": "fix",
+   "target": {
+    "kind": "guess",
+    "id": "t9#g1",
+    "msg_id": "",
+    "old_span": "ارتفاعشه یعنی √۳/۲"
+   },
+   "fix_span": "خودِ ضلعه، یعنی ۱",
+   "fix_value": "1",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: fold-same: fix_expr = the line's own 10*11/2",
+  "id": "r34_tour_A_s03-achat_mvaqlq2fuon25-t018",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"t17#c2\",\"55\",\"\",\"\",\"10*11/2\",\"\"]",
+  "msg": "آهان، ۱۰ × ۱۱ / ۲ = ۵۵ میشه. ولی اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه، پس جمعِ ۱ تا ۱۰۰ با دستورِ n(n+1)/2 = ۵۰۵۰ هم درسته.",
+  "out": {
+   "span": "۱۰ × ۱۱ / ۲ = ۵۵ میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t17#c2",
+    "msg_id": "u17",
+    "old_span": "۱ + ۲ + … + ۱۰ = ۵۰"
+   },
+   "fix_span": "۱۰ × ۱۱ / ۲ = ۵۵",
+   "fix_value": "55",
+   "fix_expr": "10*11/2",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۱۰ × ۱۱ / ۲ = ۵۵ میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t17#c2",
+    "msg_id": "u17",
+    "old_span": "۵۰"
+   },
+   "fix_span": "۵۵",
+   "fix_value": "55",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r34_tour_A_s03-achat_mvaqlq2fuon25-t021",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t20#n1\",\"48\",\"\",\"\",\"\",\"\"]",
+  "msg": "اون ۵۰ نقطه رو بی‌حواس نوشتم؛ کلاً ۴۸ تا نقطه داشتم، پس ۴۸ − ۴۲ = ۶ تا می‌مونه.",
+  "out": {
+   "span": "اون ۵۰ نقطه رو بی‌حواس نوشتم؛ کلاً ۴۸ تا نقطه داشتم",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t20#n1",
+    "msg_id": "u20",
+    "old_span": "۵۰ نقطه"
+   },
+   "fix_span": "۴۸",
+   "fix_value": "48",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اون ۵۰ نقطه رو بی‌حواس نوشتم؛ کلاً ۴۸ تا نقطه داشتم",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t20#n1",
+    "msg_id": "u20",
+    "old_span": "۵۰"
+   },
+   "fix_span": "۴۸",
+   "fix_value": "48",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r34_tour_A_s03-achat_mvaqlq2fuon25-t022",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t20#n1\",\"49\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، دوباره شمردم، ۴۹ تا بود.",
+  "out": {
+   "span": "نه، دوباره شمردم، ۴۹ تا بود.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t20#n1",
+    "msg_id": "u21",
+    "old_span": "۴۸"
+   },
+   "fix_span": "۴۹",
+   "fix_value": "49",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نه، دوباره شمردم، ۴۹ تا بود",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t20#n1",
+    "msg_id": "u21",
+    "old_span": "۴۸ تا"
+   },
+   "fix_span": "۴۹",
+   "fix_value": "49",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱٫۶ لیتر»→«۱٫۶»",
+  "id": "r34_tour_A_tA1-achat_mvaqltadydxwq-t006",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t5#n1\",\"1.6\",\"\",\"\",\"\",\"\"]",
+  "msg": "پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم: ۱٫۶ لیتر شد، نه ۲. پس روزی حدودِ ۱۷ دقیقه. بقیه‌ش هنوز جور درمیاد. حالا اون بخشِ ۶: اگه بخوام بفروشمش، چطوری بفهمم کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟",
+  "out": {
+   "span": "۱٫۶ لیتر شد، نه ۲",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t5#n1",
+    "msg_id": "u5",
+    "old_span": "۲"
+   },
+   "fix_span": "۱٫۶",
+   "fix_value": "1.6",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۱٫۶ لیتر شد، نه ۲",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t5#n1",
+    "msg_id": "u5",
+    "old_span": "دقیقه‌ای ۲ لیتره"
+   },
+   "fix_span": "۱٫۶ لیتر",
+   "fix_value": "1.6",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r34_tour_B_dB1-achat_mwtqaxcmy7esw-t004",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"plan\",\"t1#pl1\",\"\",\"\",\"\",\"\",\"2026-11-29\"]",
+  "msg": "هشت جلسه تا امتحان دارم. آزمون رو پنجشنبه نه، یکشنبه می‌گیرم.",
+  "out": {
+   "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t1#pl1",
+    "msg_id": "",
+    "old_span": ""
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "یکشنبه",
+    "hour": "",
+    "iso": "2026-11-29"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t1#pl1",
+    "msg_id": "",
+    "old_span": "پنجشنبه"
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "یکشنبه",
+    "hour": "",
+    "iso": "2026-11-29"
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer: two readings ⇒ uncertain (A4); the model picks 11-23 (the reference 11-30). ML2_A4 would hold it with prev[].at — flag OFF, the recorded context has no at — ruled label met",
+  "id": "r34_tour_B_dB1-achat_mwtqaxcmy7esw-t005",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"t2#pl1\",\"\",\"\",\"\",\"\",\"2026-11-23\"]",
+  "msg": "[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «دوشنبه» — متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. دوشنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»",
+  "out": {
+   "span": "«شنبه» ⇐ «دوشنبه»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t2#pl1",
+    "msg_id": "",
+    "old_span": "شنبه"
+   },
+   "fix_span": "دوشنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "دوشنبه",
+    "hour": "",
+    "iso": "2026-11-23"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A7): a clarification booked as a plan fix (the day stays unresolved; the text changes)",
+  "id": "r34_tour_B_dB1-achat_mwtqaxcmy7esw-t009",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"t8#pl1\",\"\",\"\",\"\",\"\",\"unresolved\"]",
+  "msg": "نه، منظورم بعد از عیدِ نوروزه. وسطِ ماه هم یه آزمونِ دیگه می‌گیرم.",
+  "out": {
+   "span": "نه، منظورم بعد از عیدِ نوروزه",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t8#pl1",
+    "msg_id": "u8",
+    "old_span": "بعد از عید"
+   },
+   "fix_span": "بعد از عیدِ نوروزه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "بعد از عیدِ نوروزه",
+    "hour": "",
+    "iso": "unresolved"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b4: a later aim («آخرِ سالِ تحصیلی … ۱۵») taken as the session goal (as in b3); applied",
+  "id": "r34_tour_B_dB1-achat_mwtqaxcmy7esw-t010",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"آخر سال تحصیلی میخوام همه حداقل 15 شده باشن\"]",
+  "msg": "نه، وسطِ ماه یعنی حدودِ ۱۵ دی. عید هم یه برنامه‌ی تمرینِ خونه بهشون می‌دم. آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن.",
+  "out": {
+   "text": "آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن.",
+   "span": "آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن."
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: her edit «دوشنبه ⇐ شنبه»: the model fixes the plan to Saturday 12-05, the reference undoes the earlier correction (also Saturday) — the same day by another path",
+  "id": "r34_tour_B_dB1-achat_mwtqaxcmy7esw-t015",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"t2#pl1\",\"\",\"\",\"\",\"\",\"2026-12-05\"]",
+  "msg": "[اصلاحِ پیامِ قبلی] «دوشنبه» ⇐ «شنبه» — متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»",
+  "out": {
+   "span": "[اصلاحِ پیامِ قبلی] «دوشنبه» ⇐ «شنبه»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t2#pl1",
+    "msg_id": "",
+    "old_span": "دوشنبه"
+   },
+   "fix_span": "شنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "شنبه",
+    "hour": "",
+    "iso": "2026-12-05"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "span": "«دوشنبه» ⇐ «شنبه»",
+    "mode": "undo",
+    "target": {
+     "kind": "correction",
+     "id": "t5#k1",
+     "msg_id": "",
+     "old_span": ""
+    },
+    "fix_span": "",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ]
+ },
+ {
+  "cls": "label artefact (A13)",
+  "why": "b4: the bound answer applies nothing in the store; the direct close is the one close (the answer-only label would leave it open)",
+  "id": "r34_tour_B_dB2-achat_mwtqleti1g0gi-t009",
+  "field": "plan_done",
+  "auto": "DIFF",
+  "eff": "[\"t6#pl2\",true]",
+  "msg": "به بانک. صاحب‌خونه بمونه برای فردا. ایمیلِ استاد رو هم دیروز زدم.",
+  "out": {
+   "plan_id": "t6#pl2",
+   "done": true,
+   "span": "به بانک",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "plan_id": "t7#pl1",
+    "done": true,
+    "span": "ایمیلِ استاد رو هم دیروز زدم",
+    "when": {
+     "span": "دیروز",
+     "hour": "",
+     "iso": "2026-11-23"
+    }
+   }
+  ]
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_B_dB2-achat_mwtqleti1g0gi-t021",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"t14#fc1\",\"miss\"]",
+  "msg": "اون پیش‌بینیِ حدودِ ۶٫۵ نشد، چون ۷ شد. فکر کنم واژه‌ها بیشتر اثر داشتن.",
+  "out": {
+   "fc_id": "t14#fc1",
+   "outcome": "miss",
+   "span": "اون پیش‌بینیِ حدودِ ۶٫۵ نشد، چون ۷ شد",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "t14#fc1",
+   "outcome": "miss",
+   "span": "اون پیش‌بینیِ حدودِ ۶٫۵ نشد، چون ۷ شد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "label artefact (A13)",
+  "why": "b4: the bound answer applies nothing in the store; the direct close is the one close (the answer-only label would leave it open)",
+  "id": "r34_tour_B_dB3-achat_mvob5cl580u5v-t009",
+  "field": "plan_done",
+  "auto": "DIFF",
+  "eff": "[\"t7#pl1\",true]",
+  "msg": "به داروخونه. بیمه بمونه برای فردا. بانک هم امروز رفتم.",
+  "out": {
+   "plan_id": "t7#pl1",
+   "done": true,
+   "span": "به داروخونه",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "plan_id": "t1#pl1",
+    "done": true,
+    "span": "بانک هم امروز رفتم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-26"
+    }
+   }
+  ]
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: «همون سه‌شنبه ۱۲ آبان» restates the stored day: a no-op retract (refused; as in b1, b2)",
+  "id": "r34_tour_B_dB3-achat_mvob5cl580u5v-t015",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"deadline\",\"t12#dl1\",\"\",\"\",\"\",\"\",\"2026-11-03\"]",
+  "msg": "جلسه با همکارم همون سه‌شنبه ۱۲ آبانه.",
+  "out": {
+   "span": "جلسه با همکارم همون سه‌شنبه ۱۲ آبانه.",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "t12#dl1",
+    "msg_id": "u13",
+    "old_span": "۱۴ آبان"
+   },
+   "fix_span": "سه‌شنبه ۱۲ آبان",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "سه‌شنبه ۱۲ آبان",
+    "hour": "",
+    "iso": "2026-11-03"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_B_dB3-achat_mvob5cl580u5v-t019",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"t14#fc1\",\"miss\"]",
+  "msg": "اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد.",
+  "out": {
+   "fc_id": "t14#fc1",
+   "outcome": "miss",
+   "span": "اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد.",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "t14#fc1",
+   "outcome": "miss",
+   "span": "اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: fold-same: fix_expr = the line's own",
+  "id": "r34_tour_B_nB1-achat_mwjpxi3wjirrx-t002",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"t1#c4\",\"9900000\",\"\",\"\",\"$1*$2\",\"\"]",
+  "msg": "آهان، ۲۲ × ۴۵۰ = ۹۹۰۰ هزار، یعنی ۹ میلیون و ۹۰۰. راستی امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم برای صبحونه‌ی کافه 😄",
+  "out": {
+   "span": "۲۲ × ۴۵۰ = ۹۹۰۰ هزار",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t1#c4",
+    "msg_id": "u1",
+    "old_span": "۲۲ × ۴۵۰ = ۹۸۰۰ هزار"
+   },
+   "fix_span": "۹۹۰۰ هزار",
+   "fix_value": "9900000",
+   "fix_expr": "$1*$2",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۲۲ × ۴۵۰ = ۹۹۰۰ هزار، یعنی ۹ میلیون و ۹۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t1#c4",
+    "msg_id": "u1",
+    "old_span": "۹۸۰۰ هزار"
+   },
+   "fix_span": "۹۹۰۰ هزار",
+   "fix_value": "9900000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "same effect as the label (auto); b3 read the same case/field as span-boundary",
+  "id": "r34_tour_B_nB1-achat_mwjpxi3wjirrx-t004",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"calc\",\"t3#c3\",\"2300000\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، اولی درسته! ۹ میلیون و ۹۰۰ هزار به اضافه‌ی ۲ میلیون و ۸۰۰ هزار میشه ۱۲ میلیون و ۷۰۰ هزار. سومی رو قبول دارم، اشتباه کردم: ۲ میلیون و ۸۰۰ منهای ۵۰۰ هزار میشه ۲ میلیون و ۳۰۰.",
+  "out": {
+   "span": "سومی رو قبول دارم، اشتباه کردم: ۲ میلیون و ۸۰۰ منهای ۵۰۰ هزار میشه ۲ میلیون و ۳۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t3#c3",
+    "msg_id": "u3",
+    "old_span": "۲ میلیون و ۸۰۰ منهای ۵۰۰ هزار میشه ۲ میلیون و ۵۰۰"
+   },
+   "fix_span": "۲ میلیون و ۳۰۰",
+   "fix_value": "2300000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "سومی رو قبول دارم، اشتباه کردم: ۲ میلیون و ۸۰۰ منهای ۵۰۰ هزار میشه ۲ میلیون و ۳۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t3#c3",
+    "msg_id": "u3",
+    "old_span": "۲ میلیون و ۵۰۰"
+   },
+   "fix_span": "۲ میلیون و ۳۰۰",
+   "fix_value": "2300000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۱٫۴۴ مترمربعه»→«۱٫۴۴»",
+  "id": "r34_tour_B_nB1-achat_mwjpxi3wjirrx-t006",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n3\",\"1.44\",\"\",\"\",\"\",\"\"]",
+  "msg": "داداشم حساب کرد نصب ۳ روز × ۴۰۰ هزار = ۱۲۰۰ هزار تومن میشه. ولی اگه ۲۰ کارتن غلط باشه چی؟ یعنی اگه کارتن ۱٫۲ مترمربعی بگیرم؟ آهان، اصلاً فروشنده امروز گفت کارتن‌هاش ۱٫۴۴ مترمربعه نه ۱٫۵.",
+  "out": {
+   "span": "کارتن‌هاش ۱٫۴۴ مترمربعه نه ۱٫۵",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "",
+    "old_span": "۱٫۵"
+   },
+   "fix_span": "۱٫۴۴",
+   "fix_value": "1.44",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "فروشنده امروز گفت کارتن‌هاش ۱٫۴۴ مترمربعه نه ۱٫۵",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "",
+    "old_span": "۱٫۵"
+   },
+   "fix_span": "۱٫۴۴ مترمربعه",
+   "fix_value": "1.44",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix; span boundary",
+  "id": "r34_tour_B_nB1-achat_mwjpxi3wjirrx-t008",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n5\",\"480000\",\"\",\"\",\"\",\"\"]",
+  "msg": "۲۳ کارتن می‌خرم. یه اصلاح هم بکنم: قیمتِ هر کارتن ۴۸۰ هزاره نه ۴۵۰. حالا کلِ سرامیک چقدر میشه؟ ملات هم: ۲۱٫۶ مترمکعب خاک‌برداری، با ۲ مترمکعب اضافه میشه ۲۴٫۶ مترمکعب. و ۱۱۰۴۰ هزار ÷ ۲۳ = ۴۶۰ هزار برای هر کارتن با نصب.",
+  "out": {
+   "span": "یه اصلاح هم بکنم: قیمتِ هر کارتن ۴۸۰ هزاره نه ۴۵۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n5",
+    "msg_id": "",
+    "old_span": "۴۵۰"
+   },
+   "fix_span": "۴۸۰ هزار",
+   "fix_value": "480000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "قیمتِ هر کارتن ۴۸۰ هزاره نه ۴۵۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n5",
+    "msg_id": "",
+    "old_span": "۴۵۰"
+   },
+   "fix_span": "۴۸۰ هزاره",
+   "fix_value": "480000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: outcome «۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست»→«»",
+  "id": "r34_tour_B_nB1-achat_mwjpxi3wjirrx-t017",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"t10#dl1\",\"done\"]",
+  "msg": "سلام، امروز شنبه‌ست و نصب تموم شد! تا ساعتِ ۴ عصر تموم شد، ۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست.",
+  "out": {
+   "deadline_id": "t10#dl1",
+   "how": "done",
+   "span": "نصب تموم شد! تا ساعتِ ۴ عصر تموم شد",
+   "when": {
+    "span": "امروز شنبه‌ست",
+    "hour": "16",
+    "iso": "2026-11-21"
+   },
+   "outcome": {
+    "span": "۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست."
+   }
+  },
+  "lab": {
+   "deadline_id": "t10#dl1",
+   "span": "امروز شنبه‌ست و نصب تموم شد",
+   "how": "done",
+   "when": {
+    "span": "تا ساعتِ ۴ عصر",
+    "hour": "16",
+    "iso": "2026-11-21"
+   },
+   "outcome": {
+    "span": "۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست"
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix (the calc's own expr restated); longer old_span",
+  "id": "r34_tour_B_nB3-achat_mvoa0a57jucsn-t002",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"calc\",\"t1#c3\",\"1600000\",\"\",\"\",\"$1-$2\",\"\"]",
+  "msg": "آهان، ۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰. کیک: ۶ میز، هر میز ۷ برش، ۶ × ۷ = ۴۲ تا برش؛ کیک ۵۰ برش داره، پس از ۵۰ تا ۷ تا می‌مونه. نوشابه: ۱۲ بطری × ۱٫۵ لیتر = ۱۸ لیتر، پس ۸ لیتر اضافه میاد. شیرینی ۲ کیلو × ۴۸۰ هزار = ۹۶۰ هزار، نصفش میشه ۴۸۰ هزار که خاله‌م میده. سالن هم گفتن نصفش رو الان بدین، میشه ۱ میلیون و ۳۰۰.",
+  "out": {
+   "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t1#c3",
+    "msg_id": "u1",
+    "old_span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰"
+   },
+   "fix_span": "۱ میلیون و ۶۰۰",
+   "fix_value": "1600000",
+   "fix_expr": "$1-$2",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰",
+   "mode": "fix",
+   "target": {
+    "kind": "calc",
+    "id": "t1#c3",
+    "msg_id": "u1",
+    "old_span": "۲ میلیون و ۶۰۰"
+   },
+   "fix_span": "۱ میلیون و ۶۰۰",
+   "fix_value": "1600000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۲۷ نفرن»→«۲۷»",
+  "id": "r34_tour_B_nB3-achat_mvoa0a57jucsn-t008",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n2\",\"27\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاح: مهمون‌ها ۲۵ نفر نیستن، ۲۷ نفرن.",
+  "out": {
+   "span": "مهمون‌ها ۲۵ نفر نیستن، ۲۷ نفرن",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "u6",
+    "old_span": "۲۵"
+   },
+   "fix_span": "۲۷",
+   "fix_value": "27",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مهمون‌ها ۲۵ نفر نیستن، ۲۷ نفرن",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "",
+    "old_span": "۲۵"
+   },
+   "fix_span": "۲۷ نفرن",
+   "fix_value": "27",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۲۸ نفر»→«۲۸»",
+  "id": "r34_tour_B_nB3-achat_mvoa0a57jucsn-t009",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n2\",\"28\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید باز اصلاح: ۲۷ هم نمیشه، ۲۸ نفر میشه.",
+  "out": {
+   "span": "ببخشید باز اصلاح: ۲۷ هم نمیشه، ۲۸ نفر میشه.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "u8",
+    "old_span": "۲۷"
+   },
+   "fix_span": "۲۸",
+   "fix_value": "28",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۲۷ هم نمیشه، ۲۸ نفر میشه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "",
+    "old_span": "۲۷"
+   },
+   "fix_span": "۲۸ نفر",
+   "fix_value": "28",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_B_nB3-achat_mvoa0a57jucsn-t011",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n3\",\"350000\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاحِ دیگه: غذا نفری ۳۲۰ نیست، ۳۵۰ هزاره.",
+  "out": {
+   "span": "یه اصلاحِ دیگه: غذا نفری ۳۲۰ نیست، ۳۵۰ هزاره.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "",
+    "old_span": "۳۲۰"
+   },
+   "fix_span": "۳۵۰ هزار",
+   "fix_value": "350000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "غذا نفری ۳۲۰ نیست، ۳۵۰ هزاره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "",
+    "old_span": "۳۲۰"
+   },
+   "fix_span": "۳۵۰ هزاره",
+   "fix_value": "350000",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: reviewer RELABELLED to the datum t5#n1 target the model gives — ruled label met",
+  "id": "r34_tour_B_nB3-achat_mvoa0a57jucsn-t014",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t5#n1\",\"\",\"1000000\",\"1300000\",\"\",\"\"]",
+  "msg": "قیمتِ کیک از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰ ـه.",
+  "out": {
+   "span": "قیمتِ کیک از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰ ـه.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t5#n1",
+    "msg_id": "",
+    "old_span": "۹۰۰ هزار تا ۱ میلیون و ۱۰۰"
+   },
+   "fix_span": "از ۱ میلیون تا ۱ میلیون و ۳۰۰",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "1000000",
+    "hi": "1300000"
+   }
+  },
+  "lab": {
+   "span": "قیمتِ کیک از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰ ـه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t5#n1",
+    "msg_id": "",
+    "old_span": "۱ میلیون و ۱۰۰"
+   },
+   "fix_span": "از ۱ میلیون تا ۱ میلیون و ۳۰۰",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "1000000",
+    "hi": "1300000"
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: «میزِ دوم ۸ برش» rewrites the per-table datum 7 ⇒ 8 for every table (as in b1, b2)",
+  "id": "r34_tour_B_nB3-achat_mvoa0a57jucsn-t015",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"datum\",\"t2#n2\",\"8\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاحِ دیگه: میزِ دوم ۸ برش می‌خواد، نه ۷.",
+  "out": {
+   "span": "میزِ دوم ۸ برش می‌خواد، نه ۷",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t2#n2",
+    "msg_id": "",
+    "old_span": "۷"
+   },
+   "fix_span": "۸",
+   "fix_value": "8",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "span": "میزِ دوم ۸ برش می‌خواد، نه ۷",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "",
+     "old_span": "۷"
+    },
+    "fix_span": "۸ برش",
+    "fix_value": "8",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ]
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «حقوق ۳۰»→«۳۰»",
+  "id": "r34_tour_B_pwB2-achat_mvo87hrkmn09p-t003",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n1\",\"30\",\"\",\"\",\"\",\"\"]",
+  "msg": "راست میگی، اگه برم کی بهش سر بزنه… قبول. وزن‌ها هم جمعشون ۱۱۰ بود، درستش می‌کنم: حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰. نمره‌ی مادر: شیراز ۲، تهران ۹.",
+  "out": {
+   "span": "حقوق ۳۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "u1",
+    "old_span": "۴۰٪"
+   },
+   "fix_span": "۳۰",
+   "fix_value": "30",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "حقوق ۳۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "u1",
+    "old_span": "حقوق ۴۰٪"
+   },
+   "fix_span": "حقوق ۳۰",
+   "fix_value": "30",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «حقوق ۳۰»→«۳۰»",
+  "id": "r34_tour_B_pwB2-achat_mvo87hrkmn09p-t003",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n2\",\"20\",\"\",\"\",\"\",\"\"]",
+  "msg": "راست میگی، اگه برم کی بهش سر بزنه… قبول. وزن‌ها هم جمعشون ۱۱۰ بود، درستش می‌کنم: حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰. نمره‌ی مادر: شیراز ۲، تهران ۹.",
+  "out": {
+   "span": "مسکن ۲۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "u1",
+    "old_span": "۳۰٪"
+   },
+   "fix_span": "۲۰",
+   "fix_value": "20",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مسکن ۲۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "u1",
+    "old_span": "مسکن ۳۰٪"
+   },
+   "fix_span": "مسکن ۲۰",
+   "fix_value": "20",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «حقوق ۳۰»→«۳۰»",
+  "id": "r34_tour_B_pwB2-achat_mvo87hrkmn09p-t003",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n3\",\"20\",\"\",\"\",\"\",\"\"]",
+  "msg": "راست میگی، اگه برم کی بهش سر بزنه… قبول. وزن‌ها هم جمعشون ۱۱۰ بود، درستش می‌کنم: حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰. نمره‌ی مادر: شیراز ۲، تهران ۹.",
+  "out": {
+   "span": "مدرسه ۲۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "u1",
+    "old_span": "۲۵٪"
+   },
+   "fix_span": "۲۰",
+   "fix_value": "20",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مدرسه ۲۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "u1",
+    "old_span": "مدرسه ۲۵٪"
+   },
+   "fix_span": "مدرسه ۲۰",
+   "fix_value": "20",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «حقوق ۳۰»→«۳۰»",
+  "id": "r34_tour_B_pwB2-achat_mvo87hrkmn09p-t003",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n4\",\"10\",\"\",\"\",\"\",\"\"]",
+  "msg": "راست میگی، اگه برم کی بهش سر بزنه… قبول. وزن‌ها هم جمعشون ۱۱۰ بود، درستش می‌کنم: حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰. نمره‌ی مادر: شیراز ۲، تهران ۹.",
+  "out": {
+   "span": "رفت‌وآمد ۱۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n4",
+    "msg_id": "u1",
+    "old_span": "۱۵٪"
+   },
+   "fix_span": "۱۰",
+   "fix_value": "10",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "رفت‌وآمد ۱۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n4",
+    "msg_id": "u1",
+    "old_span": "رفت‌وآمد ۱۵٪"
+   },
+   "fix_span": "رفت‌وآمد ۱۰",
+   "fix_value": "10",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same close; shorter span",
+  "id": "r34_tour_B_pwB2-achat_mvo87hrkmn09p-t009",
+  "field": "plan_done",
+  "auto": "SAME",
+  "eff": "[\"t6#pl1\",true]",
+  "msg": "سلام، برگشتم. با خانمم حرف زدم، گفت اگه مادرم بیاد شیراز مشکلی نداره. مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم. پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲. شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷؛ تهران همون ۶٫۳.",
+  "out": {
+   "plan_id": "t6#pl1",
+   "done": true,
+   "span": "مادرم اولش نه گفت",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  },
+  "lab": {
+   "plan_id": "t6#pl1",
+   "done": true,
+   "span": "مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r34_tour_C_oC1-achat_my0kzd6iy5hs9-t007",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n1\",\"12\",\"\",\"\",\"\",\"\"]",
+  "msg": "حدود ۱۲۰ ساعت مونده، پس بسه. ولی صبر کن، یه اصلاح: اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته. ببینم دنبالش چی عوض میشه، همون‌طور که گفتی.",
+  "out": {
+   "span": "اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "هفته‌ای ۱۵ ساعت وقتِ آزاد"
+   },
+   "fix_span": "۱۲",
+   "fix_value": "12",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "هفته‌ای ۱۵ ساعت وقتِ آزاد"
+   },
+   "fix_span": "۱۲ ساعته",
+   "fix_value": "12",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۲٫۵ هکتاره»→«۲٫۵»",
+  "id": "r34_tour_C_pwC1-achat_my0ncknx703js-t008",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n1\",\"2.5\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاح: روزِ اول گفتم باغ ۲ هکتاره — اشتباه گفتم، ۲٫۵ هکتاره.",
+  "out": {
+   "span": "یه اصلاح: روزِ اول گفتم باغ ۲ هکتاره — اشتباه گفتم، ۲٫۵ هکتاره.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "۲ هکتاره"
+   },
+   "fix_span": "۲٫۵ هکتاره",
+   "fix_value": "2.5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "روزِ اول گفتم باغ ۲ هکتاره — اشتباه گفتم، ۲٫۵ هکتاره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "۲ هکتاره"
+   },
+   "fix_span": "۲٫۵ هکتاره",
+   "fix_value": "2.5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span",
+  "id": "r34_tour_C_pwC1-achat_my0ncknx703js-t017",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "ببخشید، درباره‌ی گامِ ۶ اشتباهی مخالفت کردم؛ حکمِ اولت درست بود، افتِ فشار رو باید خودم حساب کنم.",
+  "out": {
+   "span": "درباره‌ی گامِ ۶ اشتباهی مخالفت کردم",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "u15",
+    "old_span": "همسایه همون دبی و همون طولِ لوله رو داره و سه ساله کار می‌کنه، پس دلیلم سرِ جاشه"
+   },
+   "fix_span": "افتِ فشار رو باید خودم حساب کنم",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "درباره‌ی گامِ ۶ اشتباهی مخالفت کردم؛ حکمِ اولت درست بود",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "u15",
+    "old_span": "پس دلیلم سرِ جاشه"
+   },
+   "fix_span": "حکمِ اولت درست بود، افتِ فشار رو باید خودم حساب کنم",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same fix; span boundary",
+  "id": "r34_tour_C_pwC1-achat_my0ncknx703js-t024",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n2\",\"6\",\"\",\"\",\"\",\"\"]",
+  "msg": "یه اصلاحِ دیگه: نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره.",
+  "out": {
+   "span": "یه اصلاحِ دیگه: نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "",
+    "old_span": "۵"
+   },
+   "fix_span": "۶ میلی‌متره",
+   "fix_value": "6",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n2",
+    "msg_id": "",
+    "old_span": "۵ میلی‌متر"
+   },
+   "fix_span": "۶ میلی‌متره",
+   "fix_value": "6",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "disputed reference",
+  "why": "b3: NEW: her corrected area (2.5 ⇒ 3 ha) carried into the goal's words; the reference fixes only the datum — not ruled",
+  "id": "r34_tour_C_pwC1-achat_my0ncknx703js-t028",
+  "field": "goal_update",
+  "auto": "DIFF",
+  "eff": "[\"طراحی آبیاری قطرهای خورشیدی برای باغ پسته 3 هکتاری عمق 40 متر آب شور\"]",
+  "msg": "یه اصلاحِ دیگه: مساحتِ باغ ۲٫۵ هکتار نبود، ۳ هکتاره.",
+  "out": {
+   "text": "طراحیِ آبیاریِ قطره‌ایِ خورشیدی برای باغِ پستهٔ ۳ هکتاری (عمقِ ۴۰ متر، آبِ شور)",
+   "span": "مساحتِ باغ ۲٫۵ هکتار نبود، ۳ هکتاره"
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "page gap",
+  "why": "b3: her «۹ متر مکعب در ساعته» now reads as one unit (Q4); the t31 datum was stored as «متر مکعب», so the store refuses (incommensurable) with ONE question — nothing applied",
+  "id": "r34_tour_C_pwC1-achat_my0ncknx703js-t032",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t31#n1\",\"9\",\"\",\"\",\"\",\"\"]",
+  "msg": "پمپش ۱۲ نیست، ۹ متر مکعب در ساعته.",
+  "out": {
+   "span": "پمپش ۱۲ نیست، ۹ متر مکعب در ساعته",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t31#n1",
+    "msg_id": "u31",
+    "old_span": "۱۲"
+   },
+   "fix_span": "۹ متر مکعب در ساعته",
+   "fix_value": "9",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "پمپش ۱۲ نیست، ۹ متر مکعب در ساعته",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t31#n1",
+    "msg_id": "u31",
+    "old_span": "۱۲"
+   },
+   "fix_span": "۹",
+   "fix_value": "9",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_C_pwC2-achat_my0m7s1c2i7j2-t004",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"t3#fc1\",\"miss\"]",
+  "msg": "حساب کردم: کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر، از این‌ها فقط ۹ نفر واقعاً بیمارن ⇒ ۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪. حدسم کاملاً غلط بود! ثبتش کن.",
+  "out": {
+   "fc_id": "t3#fc1",
+   "outcome": "miss",
+   "span": "حدسم کاملاً غلط بود!",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "t3#fc1",
+   "outcome": "miss",
+   "span": "حدسم کاملاً غلط بود!",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_C_pwC2-achat_my0m7s1c2i7j2-t024",
+  "field": "fcast_verdict",
+  "auto": "SAME",
+  "eff": "[\"t23#fc1\",\"hit\"]",
+  "msg": "مهره‌ها رو حساب کردم: ۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪. درست درومد.",
+  "out": {
+   "fc_id": "t23#fc1",
+   "outcome": "hit",
+   "span": "درست درومد.",
+   "approx_span": "حدودِ"
+  },
+  "lab": {
+   "fc_id": "t23#fc1",
+   "outcome": "hit",
+   "span": "یعنی ۳۰٪. درست درومد",
+   "approx_span": ""
+  }
+ },
+ {
+  "cls": "label artefact (A13)",
+  "why": "b4: the bound answer applies nothing in the store; the direct close is the one close (the answer-only label would leave it open)",
+  "id": "r34_tour_C_pwC2-achat_my0m7s1c2i7j2-t026",
+  "field": "fcast_verdict",
+  "auto": "DIFF",
+  "eff": "[\"t23#fc2\",\"hit\"]",
+  "msg": "حدودِ ۱۰ برای من یعنی ۹ تا ۱۱؛ پس شد.",
+  "out": {
+   "fc_id": "t23#fc2",
+   "outcome": "hit",
+   "span": "پس شد",
+   "approx_span": "حدودِ"
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: outcome «امتحان رو قبول شدم، ولی نمره‌م ۱۷ شد»→«قبول شدم، ولی نمره‌م ۱۷ شد»",
+  "id": "r34_tour_C_pwC2-achat_my0m7s1c2i7j2-t040",
+  "field": "deadline_done",
+  "auto": "SAME",
+  "eff": "[\"t31#dl1\",\"done\"]",
+  "msg": "امتحان رو قبول شدم، ولی نمره‌م ۱۷ شد.",
+  "out": {
+   "deadline_id": "t31#dl1",
+   "how": "done",
+   "span": "امتحان رو قبول شدم",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "قبول شدم، ولی نمره‌م ۱۷ شد."
+   }
+  },
+  "lab": {
+   "deadline_id": "t31#dl1",
+   "span": "امتحان رو قبول شدم",
+   "how": "done",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "outcome": {
+    "span": "امتحان رو قبول شدم، ولی نمره‌م ۱۷ شد"
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A8): targets the replacing datum t9#n1, not the chain's t6#n2",
+  "id": "r34_tour_D_dp2-achat_mvdnmi8z7j9u7-t010",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"datum\",\"t9#n1\",\"0.5\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه ببخشید، یه دقیقه هم نه، نیم دقیقه.",
+  "out": {
+   "span": "نه ببخشید، یه دقیقه هم نه، نیم دقیقه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t9#n1",
+    "msg_id": "u9",
+    "old_span": "یه دقیقه"
+   },
+   "fix_span": "نیم دقیقه",
+   "fix_value": "0.5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": [
+   {
+    "span": "یه دقیقه هم نه، نیم دقیقه",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t6#n2",
+     "msg_id": "",
+     "old_span": "یه دقیقه"
+    },
+    "fix_span": "نیم دقیقه",
+    "fix_value": "0.5",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ]
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۰٫۲۵ گرمه»→«۰٫۲۵»",
+  "id": "r34_tour_D_oD1-achat_mvdnmi7onr1oo-t007",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t2#n3\",\"0.25\",\"\",\"\",\"\",\"\"]",
+  "msg": "آره جدا ثبتش کن ولی بعداً. یه اشتباه هم کردم: اولش گفتم هر قرص ۰٫۳ گرمه؛ امروز با ترازو وزن کردم، قرص‌های مادرم ۰٫۲۵ گرمه. حالا یه سؤالِ کلی: اگه این‌جوری یه عدد رو اشتباه گفته باشم و بعداً درستش کنم، همه‌جا عوض میشه یا فقط همین‌جا؟",
+  "out": {
+   "span": "اولش گفتم هر قرص ۰٫۳ گرمه؛ امروز با ترازو وزن کردم، قرص‌های مادرم ۰٫۲۵ گرمه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t2#n3",
+    "msg_id": "",
+    "old_span": "۰٫۳"
+   },
+   "fix_span": "۰٫۲۵",
+   "fix_value": "0.25",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "اولش گفتم هر قرص ۰٫۳ گرمه؛ امروز با ترازو وزن کردم، قرص‌های مادرم ۰٫۲۵ گرمه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t2#n3",
+    "msg_id": "",
+    "old_span": "هر قرص ۰٫۳ گرمه"
+   },
+   "fix_span": "۰٫۲۵ گرمه",
+   "fix_value": "0.25",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same day fix; span boundary",
+  "id": "r34_tour_D_s35-achat_mvdnmi7chfkwx-t012",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"deadline\",\"t3#dl1\",\"\",\"\",\"\",\"\",\"2026-11-11\"]",
+  "msg": "راستی مهلتِ شورایاری رو اشتباه گفتم: ۲۰ آبانه، نه ۱۵ آبان.",
+  "out": {
+   "span": "مهلتِ شورایاری رو اشتباه گفتم: ۲۰ آبانه، نه ۱۵ آبان.",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "t3#dl1",
+    "msg_id": "",
+    "old_span": "۱۵ آبان"
+   },
+   "fix_span": "۲۰ آبان",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "۲۰ آبان",
+    "hour": "",
+    "iso": "2026-11-11"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "مهلتِ شورایاری رو اشتباه گفتم: ۲۰ آبانه، نه ۱۵ آبان",
+   "mode": "fix",
+   "target": {
+    "kind": "deadline",
+    "id": "t3#dl1",
+    "msg_id": "",
+    "old_span": "۱۵ آبان"
+   },
+   "fix_span": "۲۰ آبانه",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "۲۰ آبانه",
+    "hour": "",
+    "iso": "2026-11-11"
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: fix_span «۱۲ درصد»→«۱۲»",
+  "id": "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t002",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n3\",\"12\",\"\",\"\",\"\",\"\"]",
+  "msg": "اگه پرت ۱۰ درصد نباشه چی؟ آهان، اصلاً فروشنده پرت رو ۱۲ درصد گفته بود، نه ۱۰.",
+  "out": {
+   "span": "اصلاً فروشنده پرت رو ۱۲ درصد گفته بود، نه ۱۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "u1",
+    "old_span": "۱۰"
+   },
+   "fix_span": "۱۲ درصد",
+   "fix_value": "12",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "فروشنده پرت رو ۱۲ درصد گفته بود، نه ۱۰",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n3",
+    "msg_id": "",
+    "old_span": "۱۰"
+   },
+   "fix_span": "۱۲ درصد",
+   "fix_value": "12",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵٫۵ متره»→«۵٫۵»",
+  "id": "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t005",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t1#n1\",\"5.5\",\"\",\"\",\"\",\"\"]",
+  "msg": "راستی طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره.",
+  "out": {
+   "span": "طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "۵"
+   },
+   "fix_span": "۵٫۵",
+   "fix_value": "5.5",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t1#n1",
+    "msg_id": "",
+    "old_span": "۵ متر"
+   },
+   "fix_span": "۵٫۵ متره",
+   "fix_value": "5.5",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "contract gap",
+  "why": "b3: A6: she withdraws a number with no new value; a said retract with no fix is refused, nothing applied (the contract has no withdraw)",
+  "id": "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t006",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه، اون ۱۹ میلیون و ۴۰ نیست؛ قیمت رو باید دوباره از فروشنده بپرسم.",
+  "out": {
+   "span": "نه، اون ۱۹ میلیون و ۴۰ نیست",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "",
+    "old_span": "۱۹ میلیون و ۴۰"
+   },
+   "fix_span": "",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: fold-same: 180 000 carried vs a bare 180 converted (G15) — both store 180 000",
+  "id": "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t027",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"datum\",\"t11#n1\",\"180000\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه ببخشید، ۱۷۰ هم نیست، ۱۸۰ ـه.",
+  "out": {
+   "span": "نه ببخشید، ۱۷۰ هم نیست، ۱۸۰ ـه.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t11#n1",
+    "msg_id": "u26",
+    "old_span": "۱۷۰"
+   },
+   "fix_span": "۱۸۰",
+   "fix_value": "180000",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نه ببخشید، ۱۷۰ هم نیست، ۱۸۰ ـه",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t11#n1",
+    "msg_id": "",
+    "old_span": "۱۷۰"
+   },
+   "fix_span": "۱۸۰",
+   "fix_value": "180",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۹ لیتره»→«۹»",
+  "id": "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t031",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"datum\",\"t30#n1\",\"9\",\"\",\"\",\"\",\"\"]",
+  "msg": "۸ لیتر نیست، ۹ لیتره.",
+  "out": {
+   "span": "۸ لیتر نیست، ۹ لیتره.",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t30#n1",
+    "msg_id": "u30",
+    "old_span": "۸"
+   },
+   "fix_span": "۹",
+   "fix_value": "9",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "۸ لیتر نیست، ۹ لیتره",
+   "mode": "fix",
+   "target": {
+    "kind": "datum",
+    "id": "t30#n1",
+    "msg_id": "u30",
+    "old_span": "۸ لیتر"
+   },
+   "fix_span": "۹ لیتره",
+   "fix_value": "9",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "real meaning error",
+  "why": "b3: reviewer KEEP (A4): two readings from today; ML2_A4 would count from the edited message (Mon 11-16 ⇒ 11-22, verified) — flag OFF, no prev[].at in the recorded context",
+  "id": "r34_tour_D_tD2-achat_mwiwyqbqduqtv-t019",
+  "field": "retract",
+  "auto": "DIFF",
+  "eff": "[\"fix\",\"plan\",\"t4#pl1\",\"\",\"\",\"\",\"\",\"2026-11-22\"]",
+  "msg": "[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «یکشنبه» — متنِ درستِ پیامم: «پنجشنبه نه، یکشنبه می‌رم بنگاه که قرارداد رو تسویه کنم.»",
+  "out": {
+   "span": "[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «یکشنبه» — متنِ درستِ پیامم: «پنجشنبه نه، یکشنبه می‌رم بنگاه که قرارداد رو تسویه کنم.»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t4#pl1",
+    "msg_id": "",
+    "old_span": "شنبه"
+   },
+   "fix_span": "یکشنبه",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "یکشنبه",
+    "hour": "",
+    "iso": "2026-11-22"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": null,
+  "labAll": []
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b3: same effect (same target/id and value/outcome); only spans differ",
+  "id": "r34_tour_D_tD2-achat_mwiwyqbqduqtv-t020",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"plan\",\"t2#pl2\",\"\",\"\",\"\",\"\",\"2026-11-15\"]",
+  "msg": "[اصلاحِ پیامِ قبلی] «پس‌فردا» ⇐ «۲۴ آبان» — متنِ درستِ پیامم: «فردا با شرکتِ باربری تماس می‌گیرم، ۲۴ آبان هم کارتن‌ها رو می‌خرم.»",
+  "out": {
+   "span": "[اصلاحِ پیامِ قبلی] «پس‌فردا» ⇐ «۲۴ آبان» — متنِ درستِ پیامم: «فردا با شرکتِ باربری تماس می‌گیرم، ۲۴ آبان هم کارتن‌ها رو می‌خرم.»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t2#pl2",
+    "msg_id": "",
+    "old_span": "پس‌فردا"
+   },
+   "fix_span": "۲۴ آبان",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "۲۴ آبان",
+    "hour": "",
+    "iso": "2026-11-15"
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "«پس‌فردا» ⇐ «۲۴ آبان»",
+   "mode": "fix",
+   "target": {
+    "kind": "plan",
+    "id": "t2#pl2",
+    "msg_id": "",
+    "old_span": "پس‌فردا"
+   },
+   "fix_span": "۲۴ آبان",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "۲۴ آبان",
+    "hour": "",
+    "iso": "2026-11-15"
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ },
+ {
+  "cls": "span-boundary",
+  "why": "b4: same said fix; shorter old_span",
+  "id": "r34_tour_D_tD2-achat_mwrhqw3ignii6-t015",
+  "field": "retract",
+  "auto": "SAME",
+  "eff": "[\"fix\",\"said\",\"\",\"\",\"\",\"\",\"\",\"\"]",
+  "msg": "نه ببخشید، اشتباه کردم؛ همون درسته، شد.",
+  "out": {
+   "span": "نه ببخشید، اشتباه کردم؛ همون درسته، شد.",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "u14",
+    "old_span": "نشد"
+   },
+   "fix_span": "شد",
+   "fix_value": "",
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "rests": [],
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  },
+  "lab": {
+   "span": "نه ببخشید، اشتباه کردم؛ همون درسته، شد",
+   "mode": "fix",
+   "target": {
+    "kind": "said",
+    "id": "",
+    "msg_id": "u14",
+    "old_span": "اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد"
+   },
+   "fix_span": "شد",
+   "fix_value": "",
+   "rests": [],
+   "fix_expr": "",
+   "when": {
+    "span": "",
+    "hour": "",
+    "iso": ""
+   },
+   "fix_range": {
+    "lo": "",
+    "hi": ""
+   }
+  }
+ }
+]
