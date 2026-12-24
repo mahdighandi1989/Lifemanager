@@ -40990,14 +40990,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* دورِ ۳۵ (take35، R34-D-14 D tD1 p27 «۱۷۰ هم نیست، ۱۸۰ ـه»، tD3 p54؛ R32-D-14/R32-D-7): اصلاحِ یک اصلاح (پیامِ نشانه‌گرفته خودش اصلاحِ پذیرفتهٔ E است و پس‌گرفتن نیست) =
          اصلاحِ تازهٔ **همان داده** — دفترِ E می‌گوید کدام: تکه و مقدارِ پیش از E در پیامِ منشأش (E.frag، E.old). E دقیقاً برگردانده می‌شود (undoDo33، بی سطر) و اصلاح روی همان تکهٔ منشأ
          با همان موتور اعمال می‌شود؛ پس نتیجه همان است که مدل پیامِ منشأ را نشانه گرفته بود (p56 ِ tD3 نشست، p55 نه). وارسیِ همان retractCheck؛ رد شد ⇒ راهِ پیشین. قرنطینه: Q31.TK35_REBASE. */
-      var RB35 = null; if (!U33 && !Q31.TK35_REBASE && !Q31.TK33_UNDO && !R.edit) { try { var E35 = ((C.retracts || []).filter(function (y) { return y && y.ok && !y.undone33 && !y.edit && y.cur === R.srcId; }).pop());
-          if (E35 && E35.src && String(E35.old || "").trim() && String(E35.frag || "").trim()) { var R35 = retractCheck(s, { msg: E35.frag, what: R.what, key: E35.rkey || R.key || "", fix: R.fix, old: E35.old, rests: x && x.rests }, um, { her31: !!(opt && opt.her31), act: (opt && opt.act) || null, rb35: true });
-            if (R35 && !R35.err && R35.srcId === E35.src) { undoDo33(s, R, { E: E35, quiet: true }); E35.undone33.rebase35 = R.curId; R35.t0 = t033; RB35 = { E: E35, was: R }; R = R35; } } } catch (e35) { console.warn(e35); RB35 = null; } }
+      var RB35 = null;
       /* دورِ ۳۳ (take33، A32-2): اصلاحِ دوم (پیامِ نشانه‌گرفته خودش اصلاحِ پذیرفته‌شده است، ولی پس‌گرفتن نیست) ⇒ رکوردهایی که دفترِ همان اصلاح نوشت هم همان داده‌اند (a38 A.liveChain33) */
       var CH33 = []; if (!U33 && !RB35 && !Q31.TK33_CHAIN && !R.edit && typeof A.liveChain33 === "function") { try { var E33 = ((C.retracts || []).filter(function (x) { return x && x.ok && !x.undone33 && !x.edit && x.cur === R.srcId; }).pop());
           if (E33) { var w033 = String(E33.t0 || ""); if (!w033) { try { w033 = new Date(Date.parse(String(E33.at)) - 1500).toISOString(); } catch (e) { w033 = String(E33.at || ""); } }
             CH33 = A.liveChain33(s.id, w033, w1Of35(E33), { old: txtOf(R.old || ""), fix: txtOf(R.fix), frag: R.frag, cur: String((R.cur && R.cur.text) || ""), curId: R.curId }) || []; } } catch (e33) { console.warn(e33); CH33 = []; } }
-      var o = retractApply(s, R); Rs.push(R); res = res || { ch: [], pend: [], R: R, out: { changed: [], ask: [], note: "" } };
+      var o = retractApply(s, R);
+      /* (take35، بازنشاندن) فقط وقتی راهِ همیشگی (زنجیرهٔ خودِ موتور روی پیامِ اصلاح، liveChain33) هیچ نرسید — زنجیرهٔ ثبتِ موتورِ کهنگی (corr29) دست‌نخورده می‌ماند */
+      if (!U33 && !CH33.length && !o.ch.length && !((o.res && o.res.ask) || []).length && !Q31.TK35_REBASE && !Q31.TK33_UNDO && !R.edit) { try { var E35 = ((C.retracts || []).filter(function (y) { return y && y.ok && !y.undone33 && !y.edit && y.cur === R.srcId; }).pop());
+          if (E35 && E35.src && String(E35.old || "").trim() && String(E35.frag || "").trim()) { var R35 = retractCheck(s, { msg: E35.frag, what: R.what, key: E35.rkey || R.key || "", fix: R.fix, old: E35.old, rests: x && x.rests }, um, { her31: !!(opt && opt.her31), act: (opt && opt.act) || null, rb35: true });
+            if (R35 && !R35.err && R35.srcId === E35.src) { undoDo33(s, R, { E: E35, quiet: true }); E35.undone33.rebase35 = R.curId; R35.t0 = t033; RB35 = { E: E35, was: R }; R = R35; o = retractApply(s, R); } } } catch (e35) { console.warn(e35); } }
+      Rs.push(R); res = res || { ch: [], pend: [], R: R, out: { changed: [], ask: [], note: "" } };
       /* دورِ ۳۵ (take35، R34-D-11 → dp2 p8 «همون ۲۰۰ درسته»): پس‌گرفتنِ اصلاحی که صفحه نپذیرفته بود (دفتر: همان پیام، ok:false) و مقدارش همان مقدارِ پیشینِ آن است ⇒
          سطرِ راست «پیش‌تر هم ثبت نشده بود؛ … همان ماند»، نه «چیزی ثبت نشده بود» */
       if (!U33 && !CH33.length && !o.ch.length && !Q31.TK35_ARITH) { var F35 = (C.retracts || []).filter(function (y) { return y && !y.ok && y.cur === R.srcId && y.old35; }).pop();
