@@ -14,18 +14,21 @@ Everything behind APP.Q31 flags, OFF by default. Key: injected by the proxy for 
 1. DONE — read brief + design §3/§4/§6/§8, rec35 hand-back gaps, WORKLOG 213, _score.json.
 2. DONE ba7af863 — item 6: a48 `X.GUIDE` (8 boundary lines, generic English examples; test: none is/contains an eval message);
    real arm `--par N` (reserved start slots) + `--rec <dir> --rec-runs <re>` (recorded turns as cases, reference = authored output).
-3. RUNNING — full real arm, gemini-3.5-flash, new prompt: (a) 986 eval ⇒ `tests/ml2_eval/recorded/gemini-3.5-flash.b1/`
-   (log S/b1/run986.log); (b) 465 r34 turns ⇒ `tests/ml2_eval/recorded/gemini-3.5-flash.r34/` (log S/b1/runr34.log).
-   Both resumable: re-run the SAME command (see Next step) and recorded ids are skipped.
+3. DONE 447524fd — full real arm, gemini-3.5-flash, new prompt: 986/986 valid ⇒ `tests/ml2_eval/recorded/gemini-3.5-flash.b1/`;
+   465/465 r34 turns ⇒ `….r34/` (case id now <run>-<session>-tNNN: 15 ambiguous ids found, their files removed and re-run).
 4. DONE 861e0ceb — items 1 (G15 scaleFix), 2 (G10 compound unit «U بر U» inside the UNITS literal, replaces carries fix_unit;
    G11 retract owns the fix), 3 (G14 mixed number «A و B <ordinal>»), 5 (V50.goalWordsOk), 7 (state.prov + EV49.ofProblem,
    event prob_from), 4 (scorer spanEq, --strict-spans). Red-first: tests/test_ml2_b1.js 23/32 red on ml2-gem sources, 32/32 after;
    test_ml2_score spans 7 red → 17/17. Whole-set old vs new a49/a50 (986 labels + 663 recorded turns): exactly 6 differences,
    all the named gaps (A_s02 t8, D_dp2 t11 ×2, D_tD1 t24 ×2, D_tD1 t26). Old 120: harmful 13 (gem) → 11 (strict) → 9 (equiv).
 
+5. DONE — scores side by side (design §6.1 table; `_score_compare.json` in both dirs): 986 P 80.4 R 90.4, item-exact 49.3 (S6) / 64.0
+   (equiv), harmful 149 → 121; r34 harmful 91 → 78. Every harmful item read: `ml2b1_harmful.json` (eval 81/22/18, r34 44/19/15 =
+   span-boundary / disputed / real). Tools: `reports/fix35/ml2b1_tools/` (cmp, harm, hclass, mkclass, wholeset; scratch paths inside).
+6. DONE 79b38621 — docs: WORKLOG 214, PROGRESS 211, HANDBOOK §12 149, design §4.1 (b1 changelog + ml2.x6 proposal) + §6.1 (full run),
+   AUDIT_LOG, experiences/model-reports-state-page-validates.md Update 2026-12-24. build --check in sync; docs gate 14 passed.
+7. IN PROGRESS — gates: node tests all NO ERRORS (b1 32, store, verify, ask, score 125, eval_schema, extract 50, real_arm 45),
+   rec check 663/0, shadow 76 NO ERRORS; replay + coachctx running (log S/b1/gates2.log).
+
 ## Next step
-When both runs finish: score (node S/b1/cmp.js <dir> [--rec tests/fixtures/ml2rec '^r34_tour_'] --fields), read every harmful item,
-then design doc §4.1 «ml2.x6 proposal» (item 7), gates (all test_ml2_*.js, rec check, build --check, docs gate), docs, hand-back.
-Resume commands (from apps/learning-architecture):
-  node tests/ml2_real_arm.js --model gemini-3.5-flash --out tests/ml2_eval/recorded/gemini-3.5-flash.b1 --rpm 60 --par 8
-  node tests/ml2_real_arm.js --model gemini-3.5-flash --rec tests/fixtures/ml2rec --rec-runs '^r34_tour_' --out tests/ml2_eval/recorded/gemini-3.5-flash.r34 --rpm 60 --par 8
+When replay + coachctx are green: hand-back. If either fails: read it, fix, re-run that test only, then hand-back.
