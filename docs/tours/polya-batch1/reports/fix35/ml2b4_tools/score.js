@@ -9,7 +9,7 @@ const FAM = { ST: ['calc'], STORY: ['problem_ref', 'new_problems'], TK: ['retrac
 const ov = (a, b) => { a = L.V.norm(a); b = L.V.norm(b); return !!a && !!b && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0); };
 function pair(A, B) { const used = new Set(), P = [], oa = []; A.forEach(a => { let j = B.findIndex((b, k) => !used.has(k) && b.id === a.id && !/^r1#/.test(a.id)); if (j < 0) j = B.findIndex((b, k) => !used.has(k) && /^r1#/.test(b.id) === /^r1#/.test(a.id) && ov(a.span || a.q, b.span || b.q)); if (j >= 0) { used.add(j); P.push([a, B[j]]); } else oa.push(a); }); return { P, oa, ob: B.filter((b, k) => !used.has(k)) }; }
 function effects(recs, cs) {
-  const asks = { total: 0, byField: {} }; const st = { lines: 0, false_x: [], missed_x: [], unjudged: [], unjudged_wrong_label: [] }, fc = { settled_wrong: [], settled_extra: [], settle_missed: [], lost: [], held_asked: [], extra: [], p_diff: [] };
+  const asks = { total: 0, byField: {} }; const st = { lines: 0, false_x: [], missed_x: [], unjudged: [], unjudged_wrong_label: [] }, fc = { settled_wrong: [], settled_extra: [], settle_missed: [], lost: [], held_asked: [], held_quiet: [], extra: [], p_diff: [] };
   for (const c of cs) {
     const r = recs[c.id]; if (!r || !r.out) continue; const lab = L.E.expand(c);
     let Fl, Fm; try { Fl = L.fold(lab, c.context); Fm = L.fold(r.out, c.context); } catch (e) { continue; }
@@ -35,7 +35,8 @@ function effects(recs, cs) {
       else if (ao && !bo) fc.settle_missed.push({ id: c.id, fc: b.id, lab: ao, asked });
       if (/^r1#/.test(b.id) && String(a.p) !== String(b.p)) fc.p_diff.push({ id: c.id, lab: a.p, out: b.p, span: b.q });
     });
-    q.oa.filter(a => /^r1#/.test(a.id)).forEach(a => (asked ? fc.held_asked : fc.lost).push({ id: c.id, span: a.q, p: a.p }));
+    const heldQ = (Fm.x.skipped || []).some(k => k.field === 'fcast' && /uncertain|held/.test(k.reason || ''));
+    q.oa.filter(a => /^r1#/.test(a.id)).forEach(a => (asked ? fc.held_asked : heldQ ? fc.held_quiet : fc.lost).push({ id: c.id, span: a.q, p: a.p }));
     q.ob.filter(b => /^r1#/.test(b.id)).forEach(b => fc.extra.push({ id: c.id, span: b.q, p: b.p }));
   }
   return { st, fc, asks };
@@ -54,7 +55,7 @@ function main() {
         const fields = {}; Object.entries(rep.fields).forEach(([k, v]) => { fields[k] = { label: v.label, out: v.out, p: v.p, r: v.r, lt: v.let_through, held: v.held, caught_ask: v.caught_ask, caught_verifier: v.caught_verifier, harmful: (rep.irreversible[k] || {}).harmful }; });
         rows.push({ run: dir, set, labels, flags, scored: rep.scored, malformed: rep.malformed, totals: rep.totals, fields, harmful: h, st: eff.st, fc: eff.fc, asks: eff.asks });
         const t = rep.totals; console.log([dir, set, labels, flags].join(' · ').padEnd(56), 'n', rep.scored, 'mal', rep.malformed, 'P', (100 * t.p).toFixed(1), 'R', (100 * t.r).toFixed(1), 'VW', t.verified_wrong, 'H', t.harmful,
-          '| FC H', h.filter(x => FAM.FC.includes(x.field)).length, 'lost', eff.fc.lost.length, 'heldQ', eff.fc.held_asked.length, 'settle≠', eff.fc.settled_wrong.length + eff.fc.settled_extra.length, '| ST false✗', eff.st.false_x.length, 'missed✗', eff.st.missed_x.length, '·', eff.st.unjudged.length, '| asks', eff.asks.total);
+          '| FC H', h.filter(x => FAM.FC.includes(x.field)).length, 'lost', eff.fc.lost.length, 'heldQ', eff.fc.held_asked.length, 'quiet', eff.fc.held_quiet.length, 'settle≠', eff.fc.settled_wrong.length + eff.fc.settled_extra.length, '| ST false✗', eff.st.false_x.length, 'missed✗', eff.st.missed_x.length, '·', eff.st.unjudged.length, '| asks', eff.asks.total);
       }
     }
   }

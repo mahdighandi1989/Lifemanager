@@ -84,7 +84,8 @@
        ML2_FCKEEP  a forecast she states is never silently lost: an uncertain forecast holds only the forecast items it overlaps
                    (not every forecast of the message) — the uncertain one itself stays a quiet hold (no rise in closed questions:
                    the coach may ask) — and a due the model calls «unresolved»
-                   that the page's calendar reads as exactly one day is booked on that day (the page's reading); a confidence
+                   that the page's calendar reads as exactly one day is booked on that day (the page's reading), any other due the
+                   page cannot confirm is dropped ALONE (the forecast is booked with no day); a confidence
                    with no claim words of hers (an empty fcast span) is no wordless forecast — a quiet hold (she answered the coach);
                    a fix of a forecast that names no forecast id (her objection to a settled verdict) is held as uncertain the same way;
        ML2_STU     a calc judged on an input that has no value in the store (her datum was dropped by the verifier, or never
@@ -452,7 +453,11 @@
       /* ml2-b4 (FCKEEP, f29_183): «unresolved» is no competing day — when the page's calendar reads her due as exactly one day, that day is booked */
       if (flagOn("ML2_FCKEEP") && f.due && f.due.span && str(f.due.iso) === "unresolved" && G) { var rr = V.whenCheck(f.due, base, G);
         if (rr.inGrammar && !rr.ok && (rr.isos || []).length === 1) { f = Object.assign({}, f, { due: Object.assign({}, f.due, { iso: rr.isos[0] }) }); skipped.push({ field: "fcast", i: i, reason: "due «" + f.due.span + "» read by the page's calendar as " + rr.isos[0] + " (the model said unresolved)" }); } }
-      var w = whenOk(f.due, "fcast", i); if (w) return w;
+      var w = whenOk(f.due, "fcast", i);
+      /* ml2-b4 (FCKEEP, r34 dB3 t3 of run b4b): a due the page cannot confirm costs the DUE, never her forecast — booked with no day (the claim
+         and her p are hers; the due is the reversible part), the refused day logged */
+      if (w && flagOn("ML2_FCKEEP") && !/^A4: /.test(w)) { skipped.push({ field: "fcast", i: i, reason: "FCKEEP: the due is not booked (" + w + "); the forecast is" }); f = Object.assign({}, f, { due: { span: "", hour: "", iso: "" } }); w = ""; }
+      if (w) return w;
       /* ml2.x5 (ruling 5): a forecast told together with its outcome — booked settled at once; the outcome span is checked like every span */
       var oc = f.outcome || {}; if (!!str(oc.span) !== !!str(oc.verdict)) return "an outcome needs both her words and a verdict (outcome.span / outcome.verdict)";
       var pf = { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) };

@@ -217,7 +217,9 @@ guard('fckeep', () => {
   r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd('unresolved'));
   ok(kinds(r.x, 'Forecast').length === 1 && kinds(r.x, 'Forecast')[0].payload.due.iso === DAY(1), 'flag ON: «unresolved» is no competing day — booked on the page\'s day (f29_183 shape) — ' + J(kinds(r.x, 'Forecast').map(e => e.payload.due)));
   r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd(DAY(4)));
-  ok(!kinds(r.x, 'Forecast').length && r.x.dropped.some(d => d.field === 'fcast'), 'two-sided: a DIFFERENT day from the model is still refused');
+  ok(kinds(r.x, 'Forecast').length === 1 && kinds(r.x, 'Forecast')[0].payload.due.iso === '' && r.x.skipped.some(s => /the due is not booked/.test(s.reason)), 'flag ON: a DIFFERENT day from the model is refused — the DUE only; her forecast is booked with no day (r34 dB3 t3 of run b4b)');
+  FL('ML2_FCKEEP', false); r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd(DAY(4))); FL('ML2_FCKEEP', true);
+  ok(!kinds(r.x, 'Forecast').length && r.x.dropped.some(d => d.field === 'fcast'), 'two-sided: flag OFF — the whole forecast is dropped for its due (as recorded)');
   // a confidence with no claim of hers in this message (r34 dB1 t13 «۶۵ درصد», pwC2 t29 «۸۰»): no wordless 🎯
   const bare = { fcast: [{ span: '', p: 65, p_span: '۶۵ درصد', due: { span: '', hour: '', iso: '' }, outcome: { span: '', verdict: '' }, problem_ref: 'none' }] };
   r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare);
