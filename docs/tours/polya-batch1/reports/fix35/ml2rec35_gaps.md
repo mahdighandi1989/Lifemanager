@@ -1,0 +1,9 @@
+# ml2rec35 gap notes (working)
+- G1 (A_pwA1 t4, B_dB1 t5): retract.target.msg_id of a message outside context.prev (last 2) is refused «not in context» ⇒ the extractor cannot name it; the X48 prompt does not show older messages, so the target can only be named by record id. Recheck question text is a debug string («page question: the page could not check «» (...)»).
+- G2 (B_dB1 t13): her confidence for the forecast of her previous message («۶۵ درصد.») has no slot: fcast.span must be in the current message ⇒ not booked (others aside).
+- G3 (B_pwB2 t8): plans[].same_as with a NEW day («فردا با مادرم حرف می‌زنم» repeating t6#pl1 «باید با خودش حرف بزنم», no day) folds into the old plan and the day is lost (t6#pl1 when stays "").
+- G4? (A_s02 t12): the queued round-question for u11 c2 «۰٫۷ متر = ۷ سانت» (*100 = 70 ≠ 7) is asked in the turn where she fixed c1 to 0.07 — after the fix the line is right (0.07×100 = 7); the question is stale (check in classify).
+- G5 (B_nB3 t10/t17): context.calcs shows only the last 16 calcs; her re-derivation of an older line (t1#c1 food cost, t1#c2 total) cannot name it (calc.replaces must be an open listed id) ⇒ old and new lines both stand; staleness only via data reachability.
+- G6 (B_nB1 t10): a compound length «۲ متر و ۴۰» (2 m 40 cm) is refused as a reading of 2.4 («value 2.4 is not a reading of «۲ متر و ۴۰»») ⇒ the datum drops and the calc «۲۴۰ ÷ ۶۰ = ۴» loses its input.
+- G7 (B_nB1 t16): uncertain[] is per FIELD: one ambiguous forecast («۷۰ درصد نصب تا عصرِ شنبه تموم میشه») blocks the clear second forecast of the same message («احتمالش ۵۰ درصده که کاشی‌ها بشکنن») ⇒ never booked, its verdict next day has nothing to settle.
+  (B_dB2 t1 first draft: uncertain deadlines for the exam blocked the clear Thursday meeting too — same G7; the exam day was resolved directly as 15 Dey instead, there was no real second reading)
