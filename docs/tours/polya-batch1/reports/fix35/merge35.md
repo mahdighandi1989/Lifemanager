@@ -51,4 +51,9 @@
 - **r32_ask B32_D11_B_s19 = bind35 (with take33's TK33_PIN old path).** stale35+take35 green, take35+bind35 red. The two-sided check's OLD side (TK33_PIN on ⇒ the pin changes from her «عوض کن، ولی بنویس «۱۹ هفته…»» via the copy ask) needs the old copy-answer reading that BD35_CA closed; with `['TK33_PIN','BD35_CA']` it passes (probe `S/m35/probe6.out`). Test edited like bind35's own r33_take edit; NEW side unchanged.
 
 ## Part (b) dumps
-(pending)
+| dump | build | dumped (UTC) | runs | unmatched ≠ 0 |
+|---|---|---|---|---|
+| `S/m35/BASEtoday` | a94f8a8b (`S/m35/base.html`, md5 c6013651…) | 12-24 14:28–15:46 | 112/112 | A_s01 1, B_tB1z 1 (as BASE112/merge34) |
+| `S/m35/NEW112` | merge35 0550c4c6+ (`S/m35/new2.html`, md5 c7e2fb5f…) | 12-24 15:46– (running) | | |
+
+**Date/ms drift (same build, two days):** `S/m34/m34/NEW112` (12-23) ⇒ `S/m35/BASEtoday`: 65 changed turns without exclusions (`S/m35/drift_all.md`), **21 with NONREPRO excluded** (`S/m35/drift.md`), all in `r.e` probes: A_s05 71/77/83, B_s19 72/73/78/82/83/89/93/98/104, C_s29 105, D_tD2 11/20/23/25/27, and the page-path probe A_tA1 63 / C_tC1 85 / C_tC1t 85 (the merge34 dump ran on the default dist path, printed as PAGEFILE; these runs print the `LLA_FILE` path). Not classified here.
