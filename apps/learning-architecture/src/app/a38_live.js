@@ -6560,9 +6560,16 @@
   function caLabel(q) { var m = /«([^«»]+)»\s*$/.exec(String(q.label || "")); return m ? m[1] : String(q.label || ""); }
   A.liveCopyChat = function (sid, text) {
     var se = S.get(sid); if (!se) return []; var Q = ((se.copyAsk) || []).filter(function (q) { return q.state === "open"; }), t = String(text || "").replace(/«[^»]*»|"[^"]*"/g, function (x) { return x; });
-    if (!Q.length || sysTurn(t)) return []; var no = CA_NO.test(nz(t)), yes = !no && (CA_CHG.test(nz(t)) || CA_YES.test(t)), chg = CA_CHG.test(nz(t)); if (!no && !yes) return [];
+    if (!Q.length || sysTurn(t)) return [];
+    /* دورِ ۳۵ (bind35، A34-26 A oA1 p13 «… اگه مدلِ هوشِ مصنوعیِ پشتِ تو عوض بشه یا یه مدلِ ضعیف‌تر بیاد، این روش … هنوز درست کار می‌کنه؟» ⇒ پیشنهادِ نادرستِ صفحه «۱۲ × ۹ ÷ ۲ = ۵۴»
+       «به تأییدِ خودش («بله»)» در نتیجه‌اش نشست): «عوض بشه» درونِ بندِ شرطی و پرسشیِ دربارهٔ چیزِ دیگری پاسخِ «این‌جا هم عوض شود؟» نیست. حالا (R3): واژهٔ پذیرش/رد فقط بیرون از
+       بندهای فرضی/شرطی (STORY.hypoCut) و بیرون از جمله‌های پرسشی خوانده می‌شود؛ و «عوض کن/بله» ِ بی‌نام (بی نامِ همان فیلد، بی «همه») فقط وقتی پاسخِ همان پرسش است که پیامِ
+       بلافاصله پس از آن باشد (پیامِ دیگری از او میانِ پرسش و این پاسخ نیامده). قرنطینه: Q31.BD35_CA ⇒ خوانشِ پیشین. */
+    var t0 = t; if (!(A.Q31 || {}).BD35_CA) { try { if (A.STORY && A.STORY.hypoCut) t0 = A.STORY.hypoCut(t0); } catch (e) { } t0 = String(t0).split(/(?<=[.!؟?\n؛])/).filter(function (c) { return !/[؟?]\s*$/.test(c); }).join(" "); }
+    var no = CA_NO.test(nz(t0)), yes = !no && (CA_CHG.test(nz(t0)) || CA_YES.test(t0)), chg = CA_CHG.test(nz(t0)); if (!no && !yes) return [];
     var T = " " + ftoks(t).join(" ") + " ", named = Q.filter(function (q) { var lb = ftoks(caLabel(q)).join(" "); return lb && T.indexOf(" " + lb + " ") >= 0; });
-    var pick = named.length ? named : /(?:^|[\s])(?:همه|همه‌?ش|همه‌?شون|همه‌?جا)(?![آ-ی])/.test(nz(t)) && (chg || no) ? Q : Q.length === 1 && (chg || no) ? Q : [];
+    var nextOf35 = function (q) { if ((A.Q31 || {}).BD35_CA) return true; var qa = String(q.at || ""); return !(se.msgs || []).some(function (m) { return m && m.role === "user" && !sysTurn(m.text) && String(m.at || "") > qa && String(m.text || "") !== String(text || ""); }); };
+    var pick = named.length ? named : /(?:^|[\s])(?:همه|همه‌?ش|همه‌?شون|همه‌?جا)(?![آ-ی])/.test(nz(t0)) && (chg || no) ? Q : Q.length === 1 && (chg || no) && nextOf35(Q[0]) ? Q : [];
     if (!pick.length) return [];
     /* دورِ ۳۲ (ask32، B32·D11 s19 p16 «اون خواسته‌ی بالای گفت‌وگو رو هم عوض کن، ولی بنویس «۱۹ هفته تا عروسی»»): «عوض کن» با مقدارِ دیگری از خودِ او «بله» به
        پیشنهادِ صفحه («۱۸ …») نیست — پیشنهاد ثبت نمی‌شود و پرسش باز می‌ماند (her32). اگر در همین نوبت گزارشِ اصلاحِ مدل (retract) که صفحه پذیرفت همان عددِ پیشنهاد را
