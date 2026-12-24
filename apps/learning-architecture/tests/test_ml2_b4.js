@@ -110,6 +110,11 @@ guard('a11', () => {
   ok(kinds(r.x, 'Verdict').length === 1, 'two-sided: the whole forecast met — booked');
   r = run(open, 'اولش فکر کردم نمی‌شه، ولی هر دو رو حل کردم', VD('اولش فکر کردم نمی‌شه، ولی هر دو رو حل کردم', 'hit'));
   ok(kinds(r.x, 'Verdict').length === 1, 'two-sided: «اولش» (at first) is no part');
+  // a share word about something else, beside a forecast with no count in its words (r34 oA1 t13): no part of it
+  const rep = { fcasts: [{ id: 'fc_r', text: 'گزارشِ مالیشون باثباته', p: 70 }] };
+  const sp = 'دو فصلِ آخر زیان دادن و یکیشون گفت تیمش نصف شده. پس پیش‌بینیم غلط بود';
+  r = run(rep, sp, { fcast_verdict: [{ fc_id: 'fc_r', outcome: 'miss', span: sp, approx_span: '' }] });
+  ok(kinds(r.x, 'Verdict').length === 1 && !r.x.asks.length, 'two-sided: «یکیشون … نصف شده» beside «their report is stable» (no count in the forecast) — the miss is booked (r34 oA1 t13)');
 });
 
 /* ================= a13 ================= */

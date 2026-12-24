@@ -15,7 +15,18 @@ per-family table, FC verdict · 6 if READY: runners/ML2FC_TOUR.md (spec only) ·
 2. RUNNING — real runs (the extractor prompt and schema are not touched by this builder, so the model calls do not depend on the
    verifier code; they are scored offline with the final code): `S/b4/runs.sh` ⇒ recorded/gemini-3.5-flash.r34b4a, .b4a, then .r34b4b,
    .b4b (log `S/b4/runs.log`; resumable: re-run the script, recorded ids are skipped).
-3. IN PROGRESS — code items 1–4.
+3. DONE 9021c83e (+ the A11 count condition) — flags `ML2_A11`, `ML2_A13`, `ML2_FCKEEP`, `ML2_STU` (EV49.FLAGS / APP.Q31, OFF):
+   A11 a part (V50.shares: a numeral / ordinal / percent word with a 3rd-person possessive clitic, or a fraction word not in a mixed
+   number) of a forecast whose own words name a count ≥ 2, while its period may be open ⇒ held + ONE hit/miss question (none when the
+   reply asks); after its due a part met is a miss (a hit refused). A13 one close / verdict per target per output; the fold already
+   refuses any later second close; a bound answer applies NOTHING in the store (so the direct item is the one record — see open
+   question). FCKEEP an uncertain forecast holds only the item it overlaps; < 2 readings ⇒ one «how sure?» (fcast_p) instead of a quiet
+   hold; «unresolved» due vs one page day ⇒ that day. STU a calc on an input with no value ⇒ calc.unjudged, coach block «·», no shadow
+   «wrong» fact. tests/test_ml2_b4.js 60 checks (19+ red on ml2-b3 sources, every section). Node ML2 tests NO ERRORS, ml2_rec check 663/0.
+4. DONE d019a57f — ruled labels PRIMARY: the 18 eval rulings applied in tests/ml2_eval/cases; old values = quarantined
+   `ruled35/pre35.json`; the r34 rulings stay an overlay applied by the b4 tools (the r34 reference drives the page replay).
+   test_ml2_store's no-op invariant now admits an expr fix with the same result (f2_034 under the ruled label: the row carries expr).
+5. Tools `reports/fix35/ml2b4_tools/` (lib, score, one). b3 run re-scored: reproduces b3 (primary = ruled 102 / 71, pre35 113 / 73).
 
 ## Next step
-Code A11 / A13 / FC holds / ST unjudged with red-first tests `tests/test_ml2_b4.js`.
+Wait for the runs (S/b4/runs.log); score each with `node ml2b4_tools/score.js <out> <evalDir> <r34Dir>`; read every FC / ST error.

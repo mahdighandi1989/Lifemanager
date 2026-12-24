@@ -72,7 +72,8 @@
        ML2_A4   a day word inside an edit resolves against the edited message's time (context.prev[].at); a bare weekday said on that
                 same weekday (today / seven days on) ⇒ nothing booked for it and ONE closed «which?» question */
   /* ml2-b4 (coordinator brief ML2B4: the FC pilot and the ST «unjudged» rule), each behind its own flag, OFF by default:
-       ML2_A11     a PART of a forecast reported (V50.shares: «half of it», «one of them») while the forecast's period may still be open
+       ML2_A11     a PART of a forecast reported (V50.shares: «half of it», «one of them»; the forecast's own words name a count of two or
+                   more) while the forecast's period may still be open
                    (no due before today in its context row) settles nothing: the verdict is held, ONE closed hit / miss question —
                    none when the coach's reply already asks; after its period, a part met is a miss (a hit is refused: one question);
        ML2_A13     one close / verdict per target in one output: a second plan_done / deadline_done of the same id, or a second
@@ -213,12 +214,12 @@
     var today = (ctx.today && ctx.today.iso) || "", G = meta.G || (A && A.AGE) || null;
     var events = [], dropped = [], asks = [], skipped = [], rebound = [], n = 0, bad = {}, holds = [];
     V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e); if (k && !own(bad, k)) bad[k] = e; });
-    var unc = {}; (out.uncertain || []).forEach(function (u) {
+    var unc = {}; (out.uncertain || []).forEach(function (u, ui) {
       var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true; if (f === "parts") unc["parts.data"] = true;
       if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
       else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: her stated forecast is never a quiet hold
         var rA = V.asks(str(ctx.reply));
-        skipped.push({ field: "fcast", reason: "uncertain forecast held (FCKEEP): nothing booked; " + (rA ? "the coach's reply already asks — no page question" : "ONE «how sure?» question") });
+        skipped.push({ field: "fcast", i: "u" + ui, reason: "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked; " + (rA ? "the coach's reply already asks — no page question" : "ONE «how sure?» question") });
         if (!rA) asks.push({ kind: "which", field: "fcast", span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "an uncertain forecast she stated (held, never dropped)" });
       } else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
         if (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span && !own(bad, "uncertain#")) holds.push(u); }
@@ -454,8 +455,10 @@
       /* ml2-b4 (ML2_A11, un13): a PART of the forecast reported (V50.shares) settles nothing while its period may still be open — no due
          before today in its context row (a forecast without a due may still be open). Held: ONE closed hit / miss question, none when the
          coach's reply already asks. After the period, a part met is a miss: a hit on a part is refused (irreversible ⇒ one question) */
-      if (flagOn("ML2_A11")) { var sh = V.shares(f.span);
-        if (sh.length) { var fr0 = fcOf[str(f.fc_id)] || {}, due0 = str(fr0.due), over = due0.length === 10 && due0.charAt(4) === "-" && due0.charAt(7) === "-" && !!today && due0 < today;
+      if (flagOn("ML2_A11")) { var sh = V.shares(f.span), ftx = V.fcText(ctx, f.fc_id);
+        /* only a forecast whose own words name a whole of several parts (a count of two or more: «هر دو», «۵ تا قفسه») can be met in part —
+           a share word about something else («یکیشون گفت تیمش نصف شده» beside «their report is stable», r34 oA1 t13) is no part of it */
+        if (sh.length && V.readings(ftx).some(function (v) { return v >= 2 && v === Math.floor(v); })) { var fr0 = fcOf[str(f.fc_id)] || {}, due0 = str(fr0.due), over = due0.length === 10 && due0.charAt(4) === "-" && due0.charAt(7) === "-" && !!today && due0 < today;
           if (!over) { skipped.push({ field: "fcast_verdict", i: i, reason: "A11: «" + sh.join(" ") + "» is a part of «" + V.fcText(ctx, f.fc_id) + "» and its period may still be open — held, nothing settled" + (replyAsks0 ? "; the coach's reply already asks — no page question" : "") });
             if (!replyAsks0) asks.push({ kind: "which", field: "fcast_verdict", i: i, span: str(f.span), options: ["hit", "miss"], src_msg: mid, why: "A11: a part of the forecast while its period may be open (held)" });
             return ""; }
