@@ -717,3 +717,8 @@ Three runs showed «solved — look back» after messages that were not answers:
 - Track which questions were actually displayed to the user and treat a short reply as an answer only to the latest displayed one.
 - When a model is asked to link an utterance to a record, give it all eligible records with ids, log what it saw, and let silence on a seen id mean "not this one".
 - Verify model-constructed text token by token against the user's own words instead of demanding verbatim quotes; ask once when the user's own words support two readings.
+
+## Update 2026-12-24 — a gate must key on its own verification, not on another guard's error (Pólya R35 merge)
+Merging three fixers, one fixer's new path (take-back from the corrections' journal) was gated on «some guard refused this report» — in practice the refuted-guess guard. A second fixer removed that guard's cause, so on the merged tree the journal-verified take-back fell to the next guard (a closed «confirm» question). Neither fixer's own tests could see it.
+- **Rule:** when a path is decided by a positive verification (here `tbPre35`: quote in an accepted correction, value in her message, journal match), gate it on that verification and on the specific signals that must still block it — not on the incidental error of a sibling guard.
+- **How to apply elsewhere:** after merging independent fixes, run every fixer's tests on the merged build; bisect a red on the pairwise builds (A+B, B+C) and with each fixer's opt-back flags on, one at a time — the flag that turns it green names the interaction. A two-sided «old path» check may legitimately need the other fixer's flag too; say so in the test.

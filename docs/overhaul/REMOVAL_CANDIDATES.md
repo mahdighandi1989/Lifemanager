@@ -706,3 +706,10 @@ Context (round-34 live tour regressions; roadmap §10.2, FIX35 «take35»): what
 | `Q31.TK35_REBASE` | a27 `retractRun20` (rebase onto `E.src`/`E.frag`/`E.old`, `retractCheck` opt `rb35`) | a correction aimed at an accepted correction's message reached only records built from that message ⇒ «nothing recorded» when the first correction only marked lines stale. Now: the first correction is undone exactly (quietly) and the new value is applied to the same datum at its source quote | R34-D-14 (tD1 p27, tD3 p54), R32-D-14, R32-D-7 |
 | `Q31.TK35_GUESS` | a38 `setAsideDeps` (guess gate, `gKeep35`) | with no model `rests` (✏️), «based on every datum» set aside a guess verdict whose own written computation does not use the edited datum. Now the round-25 check `A.liveRestsOn` (= «no») keeps it | C25-8 form 2 |
 Status: code kept, flags false. Delete only with the owner's approval.
+
+### Round-35 merge (merge35) — opt-back flag `APP.Q31.M35_TBASK` (a27_tour.js of `apps/learning-architecture/src/app/`) — 2026-12-24
+Context: on the merged tree of stale35 + take35 + bind35, stale35's `S35_ANS` (an answer correction no longer leaves the result «refuted») removed the refuted-guess error that take35's take-back gate (`R.err && !R.ask31`) rode on, so a journal-verified take-back with no correction sign («باشه، پس ۳ تا میله») got the F8 closed ask instead.
+| Flag | Function | What is off by default (what replaces it) | Reopens if set |
+|---|---|---|---|
+| `Q31.M35_TBASK` | a27 `retractRun20` (`tbA35`, `cf31`) | a take-back the corrections' journal confirms (`tbPre35`) was turned into the closed ask «❓ اصلاحِ X به Y؟» when its only F8 hint was «sign». Now it runs take35's take-back path; nothing restored or any other hint ⇒ the same ask | the closed ask on a journal-verified take-back without a correction sign |
+Status: code kept, flag false. Delete only with the owner's approval.
