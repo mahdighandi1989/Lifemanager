@@ -1,0 +1,1 @@
+{"eval":"(()=>{const s=APP.ASSIST.cur();return JSON.stringify({chat:(s.coach&&s.coach.stmt||\"\").slice(0,80),tour:(APP.ASSIST.tourText?APP.ASSIST.tourText(s):\"\").slice(0,500)})})()"}

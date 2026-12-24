@@ -1,0 +1,1 @@
+{"eval": "(()=>{const r=__fx.btn(/بله، این‌جا هم/);const s=APP.ASSIST.cur();return r+\" || \"+(s.msgs||[]).slice(-1).map(m=>m.text).join(\"\")+\" || pinned=\"+JSON.stringify(s.pinned||s.pin||\"\").slice(0,200)})()"}

@@ -856,3 +856,4 @@
   - Resume: re-launch a group with the LAUNCH35 line.
   - After round 35: the ML2FC mini-tour.
 - 2026-12-24T20:41Z checkpoint: round 35 DONE counts so far: A 3, B 12, C 6, D 0 (D just started). The filter's attribution dumps S/f35/D_* were freed (the report is in reports/fix35).
+- 2026-12-24T21:47Z checkpoint: round 35 so far: A 7 DONE, B 25, C 13. D has played 29 scenarios (progress.log END lines) and writes DONE at the end; 4 reruns are queued (s32–s35). Disk 8.6G.

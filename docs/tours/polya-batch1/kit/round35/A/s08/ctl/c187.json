@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"dossier\",__ID(0));const t=document.getElementById(\"main\").innerText;const i=t.indexOf(\"۹−۵\");return i<0?\"NONE \"+t.slice(0,1500):t.slice(Math.max(0,i-300),i+500)})()"}
