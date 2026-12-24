@@ -2001,7 +2001,9 @@
        نمی‌آید. برای مدخلِ از سر گرفته‌شده فقط وقتی نامِ همان ابزار در پیام هست. «نه» ِ تنها (بی «همان نیست») جوابِ پرسشِ از سرگیری است، نه ردِ ابزار. */
     try { if (nf) Y.forEach(function (e) {
       if (!e.tool || (k && e.tool.key === k)) return;   // دورِ ۲۶: ابزاری که در همین پیام خودش برگزید، با ردِ «آن یکی» در همان پیام رد نمی‌شود
-      var hit = (e.state === "arrived" && e.resumeKey !== k) || (e.state === "resumed" && e.resumeKey !== k && namedIn(e.tool.fa, m));
+      /* دورِ ۳۵ (bind35، A34-31 A tA1 p12): «نه» ِ بی‌نامِ او هر ابزارِ «رسیده»ای را رد می‌کرد — «بررسیِ بازار و رقیبان» (ابزاری که ندیده بود) هم «به گفتهٔ خودش همان چیزی نیست» شد، پیش از
+         آن‌که مدل بگوید پاسخش مالِ کدام برگه است. حالا خواننده فقط ابزاری را رد می‌کند که او نامش را برد؛ «نه» ِ بی‌نام را مدل با sys_fit {sheet} به برگهٔ درست می‌بندد (§10.2). قرنطینه: Q31.BD35_ARR. */
+      var hit = (e.state === "arrived" && e.resumeKey !== k && (Q31.BD35_ARR || namedIn(e.tool.fa, m))) || (e.state === "resumed" && e.resumeKey !== k && namedIn(e.tool.fa, m));
       if (hit && otherNamed(e, m)) { dirty = true; return; }   // دورِ ۲۷ (B27·D16 p9): «نه، «بررسیِ بازار و رقیبان» به کار نمیاد» ردِ ابزارِ رسیده نیست
       if (hit) { herNo(oS, e, { kind: e.tool.kind, id: e.tool.id, fa: e.tool.fa, go: e.tool.go, text: e.tool.text || "" }, e.tool.sn || 0, false, nf); dirty = true; }
     }); } catch (e) { }

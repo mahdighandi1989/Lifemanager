@@ -69,7 +69,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
       const t1 = 'هدفِ تازهٔ خودم: ' + n + ' روزِ موفق در هفته'; APP.ASSIST.goalUpd33(s, { text: t1 }); const p1 = s.pinned;
       APP.ASSIST.goalUpd33(s, { text: 'هدفِ تازهٔ خودم: ۹۸۷ روزِ موفق در هفته' }); const p2 = s.pinned, q = (s.coach || {}).goalAsk33; return { n, t1, p0, p1, p2, q: q ? [q.state, q.text] : null, sys: (s.msgs || []).filter(m => m.role === 'sys').slice(-2).map(m => m.text) }; });
     chk(!!g.n && g.p1 === g.t1 && g.p2 === g.p1 && g.q && g.q[0] === 'open' && /۹۸۷/.test(g.q[1]), 'goal_update: a report whose new number is in her own message changes the pin; an unverifiable number asks one closed question and changes nothing :: ' + JSON.stringify(g));
-  });
+  }, 'B_oB1', ['BD35_GOAL']);   /* دورِ ۳۵ (bind35): سنجهٔ دورِ ۳۳ — عددِ «۵» ِ همین پیام عددی است که خودش پس گرفت («… نه ۵»)؛ bind35 آن را رد می‌کند (BD35_GOAL خاموش)؛ این‌جا راهِ دورِ ۳۳ با پرچم */
   // ===== B32·D18 در s19 p14 — «اون خواسته‌ی بالای گفت‌وگو رو هم عوض کن، ولی بنویس «۱۹ هفته تا عروسی»» ⇒ سنجاقِ مدل (۱۹ در پیامش) پذیرفته؛ پرسشِ سنجاق نه =====
   await rp('B_s19', 89, async (R) => { const o = await LIVE(R);
     chk(/۱۹/.test(o.pinned) && !o.asks.some(q => /سنجاق/.test(q[1])), 'B32·D18 (B s19 p14): the model\'s goal with her own «۱۹» is taken (verified), with no page ask about the pin :: ' + JSON.stringify({ pinned: o.pinned, asks: o.asks })); });
@@ -81,7 +81,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     const closedByPage = o.plans.some(x => /آزمون/.test(x[0]) && x[1]) && !q;
     chk(!closedByPage, 'B31·D45 (dB1 p13): the page never closes a plan from its own word match :: ' + JSON.stringify({ plans: o.plans, q }));
     /* … و کارِ بازِ آزمون یا با گزارشِ مدل بسته شد، یا یک پرسشِ بستهٔ «همان … بود؟ انجام شد؟» دارد — نه «گذشت — انجام شد؟» ِ بی‌راه */
-    chk(o.plans.some(x => /آزمون/.test(x[0]) && x[1]) || (q && q[0] === 'open' && q[1].some(w => /آزمون/.test(w))), 'B31·D45 (dB1 p13): after «آزمون رو امروز گرفتم» the open exam item is either closed by the model report or asked once as a closed question :: ' + JSON.stringify({ plans: o.plans, q })); });
+    chk(o.plans.some(x => /آزمون/.test(x[0]) && x[1]) || (q && q[0] === 'open' && q[1].some(w => /آزمون/.test(w))), 'B31·D45 (dB1 p13): after «آزمون رو امروز گرفتم» the open exam item is either closed by the model report or asked once as a closed question :: ' + JSON.stringify({ plans: o.plans, q })); }, 'B_dB1', ['BD35_SHOWN']);   /* دورِ ۳۵ (bind35): بی پرچم، برنامه‌ای که مدل با شناسه دید و نبست پیشنهاد نمی‌شود (B34·D12، test_tour1_r35_bind35.js)؛ این‌جا راهِ دورِ ۳۳ */
 
   // ===== A32-2 — A s09 p21 «… ۴۰۰ هم دقیق نبود … ۳۹۰» (retract msg = جملهٔ اصلاحِ نخست «۳۸۰ ⇐ ۴۰۰») ⇒ صورت و دادهٔ فرم که اصلاحِ نخست نوشت هم ۳۹۰ =====
   const STMT = (R) => R.page.evaluate(() => APP.liveAll().map(r => { const pg = APP.S.get('eprog_' + r.p.id), u1 = ((pg && pg.solve && pg.solve.u) || [])[1] || {}; return { t: r.p.title, stmt: String(r.p.statement || ''), dl: (u1.dl || []).map(x => x.t).join(' | '), one: u1.one || '' }; }));

@@ -1513,6 +1513,15 @@
     if (!said) { var core28 = String(mh).replace(/[\s.!؟?…]+$/, "").replace(/\s+/g, " ").trim(); if (core28.length >= 6 && (s.msgs || []).some(function (m) { return m && m !== um && m.role === "user" && String(m.text || "").replace(/\s+/g, " ").indexOf(core28) >= 0; })) return null; }
     /* همان حساب با نتیجهٔ دیگر در همین پیام = اصلاحِ خودش (کارِ دفتر، C8)، نه اعتراض */
     var mine = arithChk(mt), fixes = function (e, v) { var k = keyOf(e); return mine.some(function (c) { return keyOf(c.expr) === k && String(c.said) !== String(v); }); };
+    /* دورِ ۳۵ (take35، A34-34 A s01 «پس با ۱۸ و ۵۰۰ دوباره حساب کردم: ۱۸٫۵ × ۱٫۲۲ = …»): چه چیزی روی میز است از رکورد، نه از واژه —
+       (۱) سطرِ «✗» ای که خودش عددِ همان را پیش‌تر اصلاح کرد (اصلاحِ پذیرفته روی همان پیام با مقدارِ پیشینِ همان عدد) دیگر روی میز نیست؛
+       (۲) واژهٔ تنها («دوباره حساب …») بی بازگفتِ همان حساب، وقتی پیامش حسابِ تازهٔ خودش را دارد (که صفحه می‌خواند) و آن حساب به سطرِ «✗» نمی‌رسد، گزارشِ کارِ خودِ اوست، نه درخواستِ
+       بازسنجیِ آن سطر. قرنطینه: Q31.TK35_RECHK */
+    var Q35 = A.Q31 || {}, own35 = mine, ownOk35 = !Q35.TK35_RECHK && said && own35.some(function (c) { return c.ok === true && !c.ask; });
+    var corrected35 = function (b) { if (Q35.TK35_RECHK) return false; try { var M = (s.msgs || []).filter(function (m) { return m && m.role === "user" && clip(m.text, 600) === b.text; })[0], id = M && AS.msgId ? AS.msgId(M) : ""; if (!id || !A.liveOccs30) return false;
+        var sv = A.liveOccs30(String(b.saidT || b.said)).map(function (o) { return o.v * (o.mag || 1); }); if (sv.length !== 1) return false;
+        return ((C.retracts || []).some(function (r) { return r && r.ok && !r.undone33 && r.src === id && A.liveOccs30(String(r.old || "")).some(function (o) { return Math.abs(o.v * (o.mag || 1) - sv[0]) < 1e-9 * Math.max(1, Math.abs(sv[0])); }); })); } catch (e) { return false; } };
+    var notMine35 = function (e) { var k = keyOf(e); return ownOk35 && !own35.some(function (c) { return keyOf(c.expr) === k; }); };
     steps.forEach(function (x) {
       var txt0 = x.fixed ? x.fixed.t : x.quote, ck = arithChk(txt0), bad = ck.filter(function (c) { return !c.ok; });
       if (!said && !bad.some(function (c) { return restates(c.expr, c.said); }) && !ck.some(function (c) { return (x.bad || []).indexOf(String(c.said)) >= 0 && restates(c.expr, c.said); })) return;
@@ -1538,6 +1547,7 @@
     /* «✗» ِ پیامِ پیشین (بی دفتر) */
     if (!out.cleared.length && !out.kept.length) mem.forEach(function (b) {
       if ((!said && !restates(b.expr, b.said)) || fixes(b.expr, b.said)) return;
+      if (corrected35(b) || (!restates(b.expr, b.said) && notMine35(b.expr))) return;
       /* دورِ ۲۷ (D27-2 S1، C46 «بازسنجی همیشه بازحساب است»): متنِ نگه‌داشته بریده است (۶۰۰ نویسه) — بازسنجی روی پیامِ کاملِ خودش؛ «درست» فقط وقتی همان حساب دوباره خوانده شد و ✓ است.
          نیافتنِ همان حساب «درست» نیست: ✗ سرِ جایش می‌ماند و صفحه می‌گوید دوباره نتوانست بخواند (نسنجیده) — هرگز اعتماد به جای بازحساب. */
       var full = b.text; if (/…$/.test(String(b.text || ""))) (s.msgs || []).some(function (m) { if (m && m.role === "user" && clip(m.text, 600) === b.text) { full = String(m.text); return true; } return false; });
