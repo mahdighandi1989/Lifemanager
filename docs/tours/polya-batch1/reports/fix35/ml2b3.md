@@ -22,4 +22,12 @@ all red-first in `tests/test_ml2_b3.js` with look-alikes. 6 real arm: 986 + 465 
 1. DONE — read brief, ml2b2 hand-back + harmful.json, AGENTS.md ML2 parts, the reviewer's rulings.
 2. IN PROGRESS — code Q1 (a49 answers: yes/skip on a value kind ⇒ value / held; calendar copula «‌ست» added as CW.cop — reported),
    Q2' (fold: kind ans reopens; EV.solved; state.reopened), Q3 (empty retract held + which, none when the reply asks), Q4 (a50 perin=در),
-   Q5 (EV.PROBLEM_BOUND_X6), prompt lines; tests/test_ml2_b3.js (46/47 green at this point). Next: A10/A2/A4 behind flags.
+   Q5 (EV.PROBLEM_BOUND_X6); NO prompt line (the system part had 17 characters left under the 9000 bar).
+3. DONE ea926587 — code above + A10 / A2 / A4 behind EV.FLAGS / APP.Q31.ML2_A10 / ML2_A2 / ML2_A4 (OFF): a52 sets msg.edit_of (the page's
+   edit marker, as escapes) and prev[].at only with a flag on; a48 X48.context passes them; a50 V.sameWeekday, V.itemNumber (units table
+   «label» list), V.asks (TOKENIZER 3rd section = question marks). test_ml2_b3 61/61; on ml2-b2 sources 30 red (every section).
+   Node ML2 tests all NO ERRORS; build.py + --check in sync; ml2_rec check 663/0.
+4. IN PROGRESS — ruled overlay `tests/ml2_eval/ruled35/overlay.json` (28 relabels in the scored sets + tD1 BOTH; quarantined, no gate reads
+   it); `reports/fix35/ml2b3_tools/compare.js` (code b2/b3 × runs × labels). Page tests (replay/shadow/coachctx) running → S/b3/page1.log.
+   Real arm: r34 on the RE-RECORDED x6 contexts ⇒ `recorded/gemini-3.5-flash.r34b3/` (running, log S/b3/runr34b3.log); then 986 ⇒ `.b3`
+   (the b2 986/465 runs were made BEFORE b2's x6 errata, so the final schema needs its own 986 run).

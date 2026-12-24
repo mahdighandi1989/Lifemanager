@@ -1,0 +1,532 @@
+{
+ "v": "ml2.ruled35.v1",
+ "about": "QUARANTINED overlay — the independent reviewer's rulings (docs/tours/polya-batch1/reports/fix35/ml2_disputed_rulings.md, fdc88510) applied OVER the current labels for side-by-side scoring only. The current labels (tests/ml2_eval/cases, tests/fixtures/ml2rec) are never overwritten; no gate reads this file. KEEP rows are not listed; A_s08 t14/t15 and D_s38 t5 (the Q4d references) are outside the 465 r34 set and not listed. r34 keys are <tour>:<turn> (session ids differ between the x5 and x6 captures; msg_has picks the session when a tour has two).",
+ "ops": "set FIELD VALUE: the field's label becomes VALUE · merge FIELD I OBJ: item I gets OBJ's keys · keep FIELD MATCH: only the items matching MATCH stay · either FIELD I KEY VALUES: BOTH-ACCEPTABLE — the label takes the output's value when it is one of VALUES",
+ "eval": {
+  "goal_taste-go08": [
+   [
+    "set",
+    "goal_update",
+    {
+     "text": "رتبهٔ زیرِ ۵۰۰ در کنکورِ ارشد",
+     "span": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰"
+    }
+   ]
+  ],
+  "goal_taste-go10": [
+   [
+    "set",
+    "goal_update",
+    {
+     "text": "فروشِ 25 تابلو در ماه",
+     "span": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه"
+    }
+   ]
+  ],
+  "plan_date-dd03": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d1",
+      "how": "done",
+      "span": "دفاع کردم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      },
+      "outcome": {
+       "span": "با نمرهٔ عالی"
+      }
+     }
+    ]
+   ]
+  ],
+  "plan_date-dd16": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d1",
+      "how": "done",
+      "span": "جلسهٔ دادگاه برگزار شد",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      },
+      "outcome": {
+       "span": "رأی رو گذاشتن برای بعد"
+      }
+     }
+    ]
+   ],
+   [
+    "set",
+    "others",
+    []
+   ]
+  ],
+  "plan_date-pd08": [
+   [
+    "set",
+    "plan_done",
+    [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "پیاده‌رویِ امروز رو نرفتم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-12-23"
+      }
+     }
+    ]
+   ]
+  ],
+  "plan_date-pd12": [
+   [
+    "set",
+    "plan_done",
+    [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "دیشب هم نتونستم بشینم پای اثبات",
+      "when": {
+       "span": "دیشب",
+       "hour": "",
+       "iso": "2026-12-22"
+      }
+     }
+    ]
+   ]
+  ],
+  "openings_story_loop_goal-goal01": [
+   [
+    "set",
+    "goal_update",
+    {
+     "text": "می‌خوام ۸ کیلو کم کنم",
+     "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
+    }
+   ]
+  ],
+  "openings_story_loop_goal-dd01": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d_mid",
+      "how": "done",
+      "span": "میان‌ترم رو ۱۴ گرفتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      },
+      "outcome": {
+       "span": "۱۴ گرفتم"
+      }
+     }
+    ]
+   ]
+  ],
+  "openings_story_loop_goal-dd02": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d_ex",
+      "how": "done",
+      "span": "امتحانو دیروز دادم",
+      "when": {
+       "span": "دیروز",
+       "hour": "",
+       "iso": "2026-10-18"
+      },
+      "outcome": {
+       "span": ""
+      }
+     }
+    ]
+   ]
+  ],
+  "r31_dates-close04": [
+   [
+    "set",
+    "plan_done",
+    [
+     {
+      "plan_id": "pl_bank",
+      "done": true,
+      "span": "بانک هم امروز رفتم",
+      "when": {
+       "span": "امروز",
+       "hour": "",
+       "iso": "2026-10-26"
+      }
+     }
+    ]
+   ]
+  ],
+  "r31_dates-move02": [
+   [
+    "merge",
+    "retract",
+    0,
+    {
+     "when": {
+      "span": "یکشنبه",
+      "hour": "",
+      "iso": "2026-12-06"
+     }
+    }
+   ]
+  ],
+  "r31_dates-move04": [
+   [
+    "merge",
+    "retract",
+    0,
+    {
+     "when": {
+      "span": "شنبه",
+      "hour": "",
+      "iso": "2026-10-31"
+     }
+    }
+   ]
+  ],
+  "r31_dates-move05": [
+   [
+    "merge",
+    "retract",
+    0,
+    {
+     "when": {
+      "span": "تا ۲۰ آذر",
+      "hour": "",
+      "iso": "2026-12-11"
+     }
+    }
+   ]
+  ],
+  "retract-inf_06": [
+   [
+    "merge",
+    "retract",
+    0,
+    {
+     "target": {
+      "kind": "field",
+      "id": "",
+      "msg_id": "p1",
+      "old_span": "سرعت متوسط"
+     }
+    }
+   ]
+  ],
+  "retract-inf_11": [
+   [
+    "merge",
+    "retract",
+    0,
+    {
+     "when": {
+      "span": "شنبه‌ی بعد",
+      "hour": "",
+      "iso": "2026-10-24"
+     }
+    }
+   ]
+  ],
+  "retract-inf_23": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "منظورم این بود که خواب‌آلودم نه خسته",
+      "mode": "fix",
+      "target": {
+       "kind": "said",
+       "id": "",
+       "msg_id": "p1",
+       "old_span": "خسته‌ام"
+      },
+      "fix_span": "خواب‌آلودم",
+      "fix_value": "",
+      "rests": [],
+      "fix_expr": "",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      },
+      "fix_range": {
+       "lo": "",
+       "hi": ""
+      }
+     }
+    ]
+   ]
+  ],
+  "calc_stale-f2_034": [
+   [
+    "merge",
+    "retract",
+    0,
+    {
+     "fix_expr": "1062.5-875"
+    }
+   ]
+  ],
+  "r31_dates-move01": [
+   [
+    "merge",
+    "retract",
+    1,
+    {
+     "when": {
+      "span": "جمعهٔ بعد",
+      "hour": "",
+      "iso": "2026-12-11"
+     }
+    }
+   ]
+  ]
+ },
+ "r34": {
+  "A_oA1:17": {
+   "ops": [
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_round_1",
+       "value": "value",
+       "value_span": "۱۵",
+       "span": "آخ، ۴۵ − ۳۰ = ۱۵"
+      }
+     ]
+    ]
+   ]
+  },
+  "A_s02:12": {
+   "ops": [
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_round_2",
+       "value": "value",
+       "value_span": "۰٫۰۷ متر",
+       "span": "آهان ممیز رو جا انداختم: ۳٫۹۷ − ۳٫۹ = ۰٫۰۷ متر"
+      }
+     ]
+    ]
+   ]
+  },
+  "B_dB1:5": {
+   "ops": [
+    [
+     "set",
+     "retract",
+     []
+    ],
+    [
+     "set",
+     "uncertain",
+     [
+      {
+       "field": "retract",
+       "span": "«شنبه» ⇐ «دوشنبه»",
+       "options": [
+        "امروز، دوشنبه ۲ آذر (2026-11-23)",
+        "دوشنبهٔ بعد، ۹ آذر (2026-11-30)"
+       ]
+      }
+     ]
+    ]
+   ]
+  },
+  "B_dB2:9": {
+   "ops": [
+    [
+     "keep",
+     "plan_done",
+     {
+      "plan_id": "t7#pl1"
+     }
+    ],
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_which_1",
+       "value": "value",
+       "value_span": "به بانک",
+       "span": "به بانک"
+      }
+     ]
+    ]
+   ]
+  },
+  "B_dB2:11": {
+   "ops": [
+    [
+     "set",
+     "retract",
+     []
+    ],
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_which_2",
+       "value": "value",
+       "value_span": "سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر",
+       "span": "سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر"
+      }
+     ]
+    ]
+   ]
+  },
+  "B_dB3:9": {
+   "ops": [
+    [
+     "keep",
+     "plan_done",
+     {
+      "plan_id": "t1#pl1"
+     }
+    ],
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_which_1",
+       "value": "value",
+       "value_span": "به داروخونه",
+       "span": "به داروخونه"
+      }
+     ]
+    ]
+   ]
+  },
+  "B_nB3:2": {
+   "ops": [
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_round_1",
+       "value": "value",
+       "value_span": "۱ میلیون و ۶۰۰",
+       "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰"
+      }
+     ]
+    ]
+   ]
+  },
+  "B_nB3:14": {
+   "ops": [
+    [
+     "merge",
+     "retract",
+     0,
+     {
+      "target": {
+       "kind": "datum",
+       "id": "t5#n1",
+       "msg_id": "",
+       "old_span": "۱ میلیون و ۱۰۰"
+      }
+     }
+    ]
+   ]
+  },
+  "C_pwC2:26": {
+   "ops": [
+    [
+     "set",
+     "fcast_verdict",
+     []
+    ],
+    [
+     "set",
+     "answers",
+     [
+      {
+       "question_id": "q_which_1",
+       "value": "value",
+       "value_span": "پس شد",
+       "span": "حدودِ ۱۰ برای من یعنی ۹ تا ۱۱؛ پس شد"
+      }
+     ]
+    ]
+   ]
+  },
+  "D_tD2:15": {
+   "msg_has": "همون درسته، شد",
+   "ops": [
+    [
+     "set",
+     "retract",
+     [
+      {
+       "span": "نه ببخشید، اشتباه کردم؛ همون درسته، شد",
+       "mode": "fix",
+       "target": {
+        "kind": "said",
+        "id": "",
+        "msg_id": "u14",
+        "old_span": "اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد"
+       },
+       "fix_span": "شد",
+       "fix_value": "",
+       "rests": [],
+       "fix_expr": "",
+       "when": {
+        "span": "",
+        "hour": "",
+        "iso": ""
+       },
+       "fix_range": {
+        "lo": "",
+        "hi": ""
+       }
+      }
+     ]
+    ]
+   ]
+  },
+  "D_tD1:26": {
+   "ops": [
+    [
+     "either",
+     "retract",
+     0,
+     "fix_value",
+     [
+      "170",
+      "170000"
+     ]
+    ]
+   ]
+  }
+ }
+}
