@@ -273,10 +273,12 @@
     "value": "150",
     "unit": "سانت",
     "value_span": "۱۵۰",
-    "replaces": "t1#n4"
+    "replaces": "t1#n4",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t8_2",
@@ -296,7 +298,8 @@
     }
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t8_3",
@@ -323,7 +326,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -334,5 +338,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

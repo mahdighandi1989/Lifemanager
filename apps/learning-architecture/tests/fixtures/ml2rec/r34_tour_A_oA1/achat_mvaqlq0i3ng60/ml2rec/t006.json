@@ -246,7 +246,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t6_2",
@@ -263,7 +264,8 @@
     "text": "محصولی که ساختیم به ۱۰ هزار کاربرِ فعال برسه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t6_3",
@@ -280,7 +282,8 @@
     "text": "یکی از بچه‌ها بتونه جای من رو بگیره"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -291,5 +294,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

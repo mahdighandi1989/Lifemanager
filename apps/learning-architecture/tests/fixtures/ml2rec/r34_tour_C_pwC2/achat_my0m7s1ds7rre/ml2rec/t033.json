@@ -339,7 +339,8 @@
     "p_span": "الان ۸۰ درصد مطمئنم"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "none"
   }
  ],
  "dropped": [],
@@ -350,5 +351,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

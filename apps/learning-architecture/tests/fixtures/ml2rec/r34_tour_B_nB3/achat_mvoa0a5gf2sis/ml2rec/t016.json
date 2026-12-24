@@ -654,7 +654,8 @@
     "own": "her"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_2",
@@ -674,7 +675,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_3",
@@ -694,7 +696,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_4",
@@ -714,7 +717,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_5",
@@ -734,7 +738,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_6",
@@ -770,7 +775,8 @@
      "2"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_7",
@@ -806,7 +812,8 @@
      "2"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_8",
@@ -842,7 +849,8 @@
      "4"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_9",
@@ -878,7 +886,8 @@
      "1"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_10",
@@ -914,7 +923,8 @@
      "2"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_11",
@@ -947,7 +957,8 @@
      "6"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_12",
@@ -973,7 +984,8 @@
     "result": "18",
     "expr": ""
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t16_13",
@@ -990,7 +1002,8 @@
     "text": "۱ متر راهرو لازمه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -1001,5 +1014,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

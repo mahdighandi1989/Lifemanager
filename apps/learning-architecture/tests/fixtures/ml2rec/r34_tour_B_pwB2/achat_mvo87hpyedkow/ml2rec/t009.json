@@ -533,10 +533,12 @@
     "value": "7",
     "unit": "",
     "value_span": "۷",
-    "replaces": "t3#n6"
+    "replaces": "t3#n6",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t9_5",
@@ -563,7 +565,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t9_2",
@@ -623,7 +626,8 @@
      "7"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t9_3",
@@ -645,7 +649,8 @@
     }
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t9_4",
@@ -667,7 +672,8 @@
     }
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -678,5 +684,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

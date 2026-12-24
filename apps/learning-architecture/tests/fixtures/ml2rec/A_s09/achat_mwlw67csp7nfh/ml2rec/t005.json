@@ -236,7 +236,8 @@
     "step_id": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t5_2",
@@ -252,7 +253,8 @@
     "text": "اگه گرون کنم همون تعداد رو می‌خرن"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t5_3",
@@ -269,7 +271,8 @@
     "text": "کافه‌ها قیمتِ بالای یک میلیون رو قبول نمی‌کنن"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -280,5 +283,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

@@ -235,7 +235,8 @@
     "expr": "6-2",
     "vals": []
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t11_2",
@@ -262,7 +263,8 @@
     "expr": "16*45",
     "vals": []
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t11_3",
@@ -289,7 +291,8 @@
     "expr": "8*15",
     "vals": []
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t11_4",
@@ -302,7 +305,8 @@
    "run": "t11",
    "payload": {},
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t11_5",
@@ -315,7 +319,8 @@
    "run": "t11",
    "payload": {},
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t11_6",
@@ -331,7 +336,8 @@
     "text": "حدس می‌زنم توانِ ۲ در n! دقیقاً برابرِ n منهای تعدادِ یک‌های n در مبنای ۲ باشه."
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   }
  ],
  "dropped": [],
@@ -342,5 +348,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

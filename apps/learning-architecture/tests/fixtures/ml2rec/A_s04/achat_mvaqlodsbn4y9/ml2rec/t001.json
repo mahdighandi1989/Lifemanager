@@ -154,7 +154,8 @@
     "value": "to"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_2",
@@ -173,7 +174,8 @@
     "own": "her"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_3",
@@ -193,7 +195,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_4",
@@ -210,7 +213,8 @@
     "text": "خونه‌ی پدری رو هیچ‌کس نمی‌خواد بفروشه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_5",
@@ -227,7 +231,8 @@
     "text": "هر کدوم سهم مساوی می‌خوایم"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_6",
@@ -244,7 +249,8 @@
     "text": "خواهرم می‌خواد خودش توش زندگی کنه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_7",
@@ -261,7 +267,8 @@
     "text": "برادرم پول نقد می‌خواد همین امسال"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -272,5 +279,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

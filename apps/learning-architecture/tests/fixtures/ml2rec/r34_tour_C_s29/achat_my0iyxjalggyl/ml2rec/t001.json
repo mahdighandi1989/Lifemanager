@@ -175,7 +175,8 @@
     "value": "to"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_2",
@@ -194,7 +195,8 @@
     "own": "her"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_3",
@@ -214,7 +216,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_4",
@@ -241,7 +244,8 @@
     "expr": "2*(1+19)",
     "vals": []
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_5",
@@ -257,7 +261,8 @@
     "text": "به نظرم مستطیل باریک و بلند چون جای گل بیشتر داره"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_6",
@@ -274,7 +279,8 @@
     "text": "بزرگ‌ترین باغچه چه شکلیه؟"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -285,5 +291,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

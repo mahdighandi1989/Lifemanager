@@ -151,7 +151,8 @@
     "value": "to"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_2",
@@ -171,7 +172,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t1_3",
@@ -188,7 +190,8 @@
     "text": "به چند روش می‌شه ۳۰ پله رو بالا رفت"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t1_4",
@@ -205,7 +208,8 @@
     "text": "هر بار ۱ یا ۲ یا ۳ پله برداریم"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -216,5 +220,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

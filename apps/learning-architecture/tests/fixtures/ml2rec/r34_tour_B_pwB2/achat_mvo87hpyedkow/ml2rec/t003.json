@@ -480,7 +480,8 @@
     "value": "to"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_2",
@@ -497,10 +498,12 @@
     "value": "30",
     "unit": "",
     "value_span": "۳۰",
-    "replaces": "t1#n1"
+    "replaces": "t1#n1",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_3",
@@ -517,10 +520,12 @@
     "value": "20",
     "unit": "",
     "value_span": "۲۰",
-    "replaces": "t1#n2"
+    "replaces": "t1#n2",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_4",
@@ -537,10 +542,12 @@
     "value": "20",
     "unit": "",
     "value_span": "۲۰",
-    "replaces": "t1#n3"
+    "replaces": "t1#n3",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_5",
@@ -557,10 +564,12 @@
     "value": "10",
     "unit": "",
     "value_span": "۱۰",
-    "replaces": "t1#n4"
+    "replaces": "t1#n4",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_6",
@@ -580,7 +589,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_7",
@@ -600,7 +610,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_8",
@@ -620,7 +631,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_9",
@@ -662,7 +674,8 @@
      "15"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_11",
@@ -689,7 +702,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_12",
@@ -716,7 +730,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_13",
@@ -743,7 +758,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_14",
@@ -770,7 +786,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_10",
@@ -815,7 +832,8 @@
      "20"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   }
  ],
  "dropped": [],
@@ -826,5 +844,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

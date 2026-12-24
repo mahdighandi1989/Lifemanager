@@ -461,13 +461,15 @@
      "old_span": "۱۶۰"
     },
     "fix_span": "۱۷۰",
-    "fix_value": "170",
+    "fix_value": "170000",
     "fix_expr": "",
     "when": null,
-    "rests": []
+    "rests": [],
+    "said": "170"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -478,5 +480,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

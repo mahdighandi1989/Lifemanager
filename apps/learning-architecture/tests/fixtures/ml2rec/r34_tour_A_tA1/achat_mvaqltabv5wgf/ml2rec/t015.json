@@ -375,7 +375,8 @@
     "parent": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t15_2",
@@ -392,7 +393,8 @@
     "text": "زمستون که کیت بیرونه، باتری‌ش رو تو سرما چطور نگه دارم که خراب نشه؟"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -403,5 +405,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

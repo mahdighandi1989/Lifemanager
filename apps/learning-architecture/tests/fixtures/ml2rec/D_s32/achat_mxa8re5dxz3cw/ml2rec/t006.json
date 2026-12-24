@@ -251,7 +251,8 @@
     "step_id": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t6_2",
@@ -268,7 +269,8 @@
     "text": "فروش بیشتر از کجا میاد"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t6_3",
@@ -285,7 +287,8 @@
     "text": "شیراز شبیهِ بقیهٔ شهرهاست"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t6_4",
@@ -302,7 +305,8 @@
     "text": "رشدِ آبان فصلیه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t6_5",
@@ -319,7 +323,8 @@
     "text": "اثرِ خالصِ تبلیغ حدودِ ۵ واحد درصده"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -330,5 +335,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

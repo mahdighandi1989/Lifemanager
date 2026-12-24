@@ -172,7 +172,8 @@
     "text": "یه سامانهٔ خودکار که ده روز بدونِ برق شهری، هر روز به هر درختچه و گلدون آبِ کافی بده و خراب نشه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -183,5 +184,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

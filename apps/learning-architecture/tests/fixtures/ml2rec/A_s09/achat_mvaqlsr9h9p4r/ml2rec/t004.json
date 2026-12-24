@@ -209,7 +209,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t4_2",
@@ -229,7 +230,8 @@
     "replaces": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t4_3",
@@ -268,7 +270,8 @@
      "40"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t4_4",
@@ -284,7 +287,8 @@
     "text": "قیمت = ۳۰۰ + ۲۰ میلیون تقسیم بر ۴۰ = ۸۰۰ هزار. درسته؟"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t4_5",
@@ -301,7 +305,8 @@
     "text": "تعداد فروش هم ثابته، ماهی ۴۰ تا، حتی اگه قیمت رو دو برابر کنم همون ۴۰ تا می‌خرن"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -312,5 +317,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

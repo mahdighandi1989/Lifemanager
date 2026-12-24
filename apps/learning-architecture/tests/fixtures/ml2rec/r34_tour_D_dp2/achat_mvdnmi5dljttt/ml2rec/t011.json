@@ -348,10 +348,12 @@
     "value": "25",
     "unit": "متر بر ثانیه",
     "value_span": "۲۵",
-    "replaces": "t6#n1"
+    "replaces": "t6#n1",
+    "fixed_by": "retract"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t11_2",
@@ -378,7 +380,8 @@
     "rests": []
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -428,5 +431,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

@@ -495,7 +495,8 @@
     "outcome": "۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t17_2",
@@ -511,7 +512,8 @@
     "outcome": "hit"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -522,5 +524,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

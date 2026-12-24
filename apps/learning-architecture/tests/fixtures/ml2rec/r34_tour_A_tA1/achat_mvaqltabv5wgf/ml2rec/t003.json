@@ -202,7 +202,8 @@
     "text": "فکر کنم ۲ لیتر"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_2",
@@ -218,7 +219,8 @@
     "text": "گلدون‌ها نیم لیتر"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_3",
@@ -235,7 +237,8 @@
     "parent": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_4",
@@ -252,7 +255,8 @@
     "parent": ""
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_5",
@@ -269,7 +273,8 @@
     "text": "هر درختچه روزی چقدر آب می‌خواد"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_6",
@@ -286,7 +291,8 @@
     "text": "مخزن چقدر باشه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_7",
@@ -303,7 +309,8 @@
     "text": "پمپِ ۱۲ ولتی روزی چند دقیقه روشن باشه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_8",
@@ -320,7 +327,8 @@
     "text": "پنل و باتری چقدر"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -331,5 +339,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

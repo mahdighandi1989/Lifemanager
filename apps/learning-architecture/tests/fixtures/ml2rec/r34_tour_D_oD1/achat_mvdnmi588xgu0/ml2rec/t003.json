@@ -188,7 +188,8 @@
     "text": "۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   },
   {
    "id": "ev_t3_2",
@@ -205,7 +206,8 @@
     "text": "چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "message"
   }
  ],
  "dropped": [],
@@ -216,5 +218,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }

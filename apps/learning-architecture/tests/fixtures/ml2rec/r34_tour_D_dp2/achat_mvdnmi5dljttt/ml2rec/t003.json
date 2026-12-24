@@ -241,7 +241,8 @@
     "expr": "60*60",
     "vals": []
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_2",
@@ -274,7 +275,8 @@
      "1224"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_3",
@@ -310,7 +312,8 @@
      "3600"
     ]
    },
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   },
   {
    "id": "ev_t3_4",
@@ -326,7 +329,8 @@
     "text": "یعنی صوت ثانیه‌ای ۳۴۰ متر میره؟"
    },
    "derive": null,
-   "supersedes": null
+   "supersedes": null,
+   "prob_from": "item"
   }
  ],
  "dropped": [],
@@ -337,5 +341,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:2ed90f1d19"
+ "evv": "a49:8fde726bff"
 }
