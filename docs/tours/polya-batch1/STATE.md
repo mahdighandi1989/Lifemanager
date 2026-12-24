@@ -844,3 +844,14 @@
 - 2026-12-24T17:25Z checkpoint: FILTER35 classifier — builds verified by md5 (stale35/take35/bind35/merged = the fixers' pages); 3 per-fixer r31 dumps running since 17:10Z, then M35OFF; resume card S/f35/RESUME.md. Disk 7.2G.
 - 2026-12-24T18:31Z checkpoint: FILTER35 — per-fixer dumps D_stale35/D_take35/D_bind35 112/112 each; D_M35OFF starting; classification next. Early reading: the 3 fewer questions to her look like noise removed, not needs dropped (to be confirmed). Disk 6.9G.
 - 2026-12-24T19:36Z checkpoint: FILTER35 — first pass vs 3 fixers: 0 unexplained beyond the page-path ENVIRONMENT turns; questions 259⇒256 all from bind35, judged intended or not lost by the need map (to be confirmed). D_M35OFF 88/112, then the final classification. Disk 7.0G.
+- 2026-12-24 FILTER35 HANDED BACK (`reports/fix35/merge35_filter.md`): **0 UNEXPLAINED and 0 defective INTERACTION.**
+  - Every build's md5 was verified. Four r31 attribution dumps were made.
+  - The 1,108 changed turns break down as: bind35 759, take35 155, stale35 116, benign interaction 73, environment 4, date drift 1.
+  - Questions 259 ⇒ 256, all from bind35, all judged by the need map (noise removed, or kept on the Today row).
+  - The merge fix changes no r31 turn.
+  - Watch items: W1 A_oA1 t63–64, W2 C_s23 TK35_GUESS, W3 C_aC3 bank candidate.
+  - **merge35 MERGED into the work branch ⇒ 682d62c7** (`build.py --check` in sync).
+- **ROUND 35 LAUNCH:** RUNNER35.md and LAUNCH35.md are FINAL (head 682d62c7; kits from T/round34X; must-check list = the round-34 regressions; new arms (m)–(p); watch W1–W3, R35-REC, dB3). The brief is copied to T/RUNNER35.md. Four runners A–D, on Opus, with fresh replies.
+  - Stop rule: PASS must be > 26.
+  - Resume: re-launch a group with the LAUNCH35 line.
+  - After round 35: the ML2FC mini-tour.
