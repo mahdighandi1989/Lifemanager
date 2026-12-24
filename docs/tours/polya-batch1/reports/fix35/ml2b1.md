@@ -27,8 +27,8 @@ Everything behind APP.Q31 flags, OFF by default. Key: injected by the proxy for 
    span-boundary / disputed / real). Tools: `reports/fix35/ml2b1_tools/` (cmp, harm, hclass, mkclass, wholeset; scratch paths inside).
 6. DONE 79b38621 — docs: WORKLOG 214, PROGRESS 211, HANDBOOK §12 149, design §4.1 (b1 changelog + ml2.x6 proposal) + §6.1 (full run),
    AUDIT_LOG, experiences/model-reports-state-page-validates.md Update 2026-12-24. build --check in sync; docs gate 14 passed.
-7. IN PROGRESS — gates: node tests all NO ERRORS (b1 32, store, verify, ask, score 125, eval_schema, extract 50, real_arm 45),
-   rec check 663/0, shadow 76 NO ERRORS; replay + coachctx running (log S/b1/gates2.log).
+7. DONE — gates: test_ml2_b1 32, store, verify, ask, score 125, eval_schema, extract 50, real_arm 45, shadow 76, coachctx 41,
+   replay 88 — all NO ERRORS (replay first showed 4 «stale recording» errors: a49 changed ⇒ `ml2_rec.js refresh` (524 records),
+   D_tD1 t24 drops taken from its re-capture S/b1/cap, session ids kept); `ml2_rec.js check` 663/0; build --check in sync; docs gate 14.
 
-## Next step
-When replay + coachctx are green: hand-back. If either fails: read it, fix, re-run that test only, then hand-back.
+## State: DONE — handed back
