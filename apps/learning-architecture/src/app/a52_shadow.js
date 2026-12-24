@@ -182,7 +182,9 @@
     o.data = (st.data || []).map(function (d) { var x = { id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id }; if (d.value_span) x.value_span = d.value_span; if (d.range) x.range = copy(d.range); return x; });
     o.calcs = (st.calcs || []).map(function (c) { var x = { id: c.id, expr: c.expr, inputs: c.inputs, result: c.result }; if (c.result_span) x.result_span = c.result_span; if (c.replacedBy) x.replaced_by = c.replacedBy; return x; });
     o.held = (st.held || []).filter(function (h) { return !h.resolved; }).map(function (h) { return { id: h.id, field: h.field, span: h.span, options: (h.options || []).slice(), msg_id: h.src_msg }; });
-    o.corrections = (st.corrections || []).map(function (c) { return { id: c.id, target: c.target && c.target.id, old: c.old, fix: c["new"], msg_id: c.src_msg }; });
+    o.corrections = (st.corrections || []).map(function (c) { var k = { id: c.id, target: c.target && c.target.id, old: c.old, fix: c["new"], msg_id: c.src_msg };
+      if (c.new_unit !== undefined) { k.old_unit = str(c.old_unit); k.fix_unit = str(c.new_unit); }   // ml2-b2 (Q2): the old value had no unit of hers
+      return k; });
     o.steps = [];
     try { live.forEach(function (r) { var pg = AP.S.get("eprog_" + r.p.id), L = ((pg && pg.solve) || {}).live || {}; (L.steps || []).forEach(function (x, i) { var id = str(x.id || x.eid || ("st" + (i + 1))); o.steps.push({ id: id, problem_id: str(r.p.id), text: str(x.t || x.text || x.title) }); }); }); } catch (e) { }
     (st.steps || []).forEach(function (x) { if (!o.steps.some(function (y) { return y.id === x.id; })) o.steps.push({ id: x.id, problem_id: x.problem_id, text: x.text }); });
@@ -418,7 +420,9 @@
         bx.unread = bx.unread.filter(function (u) { return u !== mid; });
         /* the ask queue (S5): bind her answers by question_id, park the ignored, add this turn's candidates, ask at most one */
         var QQ = Q5(), qt = null, asked = [];
-        if (QQ) { qt = QQ.turn(bx.q51 || QQ.empty(), { turn: mid, answers: r.out.answers || [], cands: QQ.fromEv(x, fr.state, {}) }); bx.q51 = qt.state; if (qt.ask) { asked = [qt.ask]; bx.lastAsk = { id: qt.ask.id, kind: qt.ask.kind, text: QQ.render(qt.ask, SH.QTEXT) }; } }
+        /* ml2-b2 (Q4a): only the answers the verifier booked (an Answer event) bind — a held answer (not the question shown right before) never */
+        var okQ = {}; x.events.forEach(function (e) { if (e.kind === "Answer") okQ[str((e.payload || {}).question_id)] = true; });
+        if (QQ) { qt = QQ.turn(bx.q51 || QQ.empty(), { turn: mid, answers: (r.out.answers || []).filter(function (a) { return own(okQ, str(a.question_id)); }), cands: QQ.fromEv(x, fr.state, {}) }); bx.q51 = qt.state; if (qt.ask) { asked = [qt.ask]; bx.lastAsk = { id: qt.ask.id, kind: qt.ask.kind, text: QQ.render(qt.ask, SH.QTEXT) }; } }
         else asked = x.asks;
         var after = SH.ml2Facts(fr.state, fr.trail, bx.log), d = delta(before, after), tf = turnFacts(x.events, asked, bx.seeded, qt ? qt.bound : []);
         d.STORY = tf.STORY; d.STAGE = tf.STAGE; d.LOOP = tf.LOOP; chain.d = d;

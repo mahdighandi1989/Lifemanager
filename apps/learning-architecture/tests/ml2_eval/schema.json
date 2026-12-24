@@ -1,6 +1,6 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "ml2.extract.v5",
+ "$id": "ml2.extract.v6",
  "title": "ML2 extractor output — the meaning of ONE message of hers, stated by the model, verified by the page",
  "description": "Every field is required. Empty means: the model looked and found none ([] / \"\" / null as declared). A missing or malformed object ⇒ one retry ⇒ otherwise nothing is booked and nothing is guessed for this turn (the page shows her message as-is).",
  "type": "object",
@@ -56,8 +56,8 @@
  "properties": {
   "v": {
    "type": "string",
-   "const": "ml2.x5",
-   "description": "Contract version (ml2.x5 since ml2-gaps, ml2.x4 since S6, ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
+   "const": "ml2.x6",
+   "description": "Contract version (ml2.x6 since ml2-b2, ml2.x5 since ml2-gaps, ml2.x4 since S6, ml2.x3 since S4, ml2.x2 since S0, 2026-12-23; the changelog is in docs/decisions/2026-12-23-ml2-design.md §4.1)"
   },
   "msg_id": {
    "type": "string",
@@ -207,7 +207,22 @@
      "type": "array",
      "maxItems": 4,
      "items": {
-      "$ref": "#/$defs/span"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "span",
+       "problem_ref"
+      ],
+      "properties": {
+       "span": {
+        "$ref": "#/$defs/span"
+       },
+       "problem_ref": {
+        "$ref": "#/$defs/problem_ref",
+        "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
+       }
+      },
+      "description": "One unknown she states: its span and its problem."
      }
     },
     "data": {
@@ -268,14 +283,44 @@
      "type": "array",
      "maxItems": 8,
      "items": {
-      "$ref": "#/$defs/span"
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "span",
+       "problem_ref"
+      ],
+      "properties": {
+       "span": {
+        "$ref": "#/$defs/span"
+       },
+       "problem_ref": {
+        "$ref": "#/$defs/problem_ref",
+        "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
+       }
+      },
+      "description": "One condition she states: its span and its problem."
      }
     },
     "whole": {
-     "$ref": "#/$defs/span"
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "span",
+      "problem_ref"
+     ],
+     "properties": {
+      "span": {
+       "$ref": "#/$defs/span"
+      },
+      "problem_ref": {
+       "$ref": "#/$defs/problem_ref",
+       "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
+      }
+     },
+     "description": "The whole problem in one line, only when she presents it so; span \"\" otherwise."
     }
    },
-   "description": "What she STATED of the problem being worked in this message: the unknown, the data, the conditions, and «the whole» in one line («کلش اینه: …»). The problem's own wording she quotes for the problem being worked (an open problem in context) IS its statement ⇒ parts of that problem. With no worked problem in context and no whole statement, a quoted fragment is others: problem_text (nothing to attach it to). Each unknown / condition / whole becomes one Part event {role, span} on the message's problem; each datum a Datum event.",
+   "description": "What she STATED of the problem being worked in this message: the unknown, the data, the conditions, and «the whole» in one line («کلش اینه: …»). The problem's own wording she quotes for the problem being worked (an open problem in context) IS its statement ⇒ parts of that problem. With no worked problem in context and no whole statement, a quoted fragment is others: problem_text (nothing to attach it to). Each unknown / condition / whole is {span, problem_ref} (contract ml2.x6) and becomes one Part event {role, span} on its problem; each datum a Datum event.",
    "x-verify": "every span ⊂ message; data per datum rule",
    "x-family": "STAGE/STMT"
   },
@@ -407,7 +452,8 @@
     "required": [
      "step_id",
      "done",
-     "span"
+     "span",
+     "problem_ref"
     ],
     "properties": {
      "step_id": {
@@ -423,6 +469,10 @@
      },
      "span": {
       "$ref": "#/$defs/span"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref",
+      "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
      }
     }
    },
@@ -458,7 +508,8 @@
    "additionalProperties": false,
    "required": [
     "value",
-    "span"
+    "span",
+    "problem_ref"
    ],
    "properties": {
     "value": {
@@ -466,6 +517,10 @@
     },
     "span": {
      "$ref": "#/$defs/span"
+    },
+    "problem_ref": {
+     "$ref": "#/$defs/problem_ref",
+     "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
     }
    },
    "description": "She says she is stuck / does not see the way.",
@@ -580,7 +635,7 @@
     }
    },
    "description": "A CLOSING report on an OPEN plan of hers: done=true she did it; done=false she says it did not / will not happen. Partial progress («نصفش رو انجام دادم») or «not yet» («هنوز مونده») closes nothing (a reported act of partial work is past[]). A repeating plan (repeat.per ≠ \"\") is closed only when she ends it; each occurrence she reports is past[]. A counterfactual is others: hypothetical. when = the day she did it / it fell through, if she gives one («دیروز», «شنبه»; else empty): the closed row is the timeline record, so no past[] item is added for the same act.",
-   "x-verify": "plan_id open; span ⊂ message; closing is irreversible-ish ⇒ when the same message also matches another open plan id the extractor must list it in uncertain[] ⇒ one closed question; when as $defs/when (the page calendar); iso ≤ today",
+   "x-verify": "plan_id open; span ⊂ message; closing is irreversible-ish ⇒ when the same message also matches another open plan id the extractor must list it in uncertain[] ⇒ one closed question; when as $defs/when (the page calendar); iso ≤ today; ml2.x6: when her span's words fit another open plan at least as well as the named one (no word of hers names it apart) ⇒ held + one «which?» question, never picked",
    "x-family": "PLAN"
   },
   "deadlines": {
@@ -685,7 +740,8 @@
     "additionalProperties": false,
     "required": [
      "span",
-     "when"
+     "when",
+     "problem_ref"
     ],
     "properties": {
      "span": {
@@ -693,6 +749,10 @@
      },
      "when": {
       "$ref": "#/$defs/when"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref",
+      "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
      }
     }
    },
@@ -711,7 +771,8 @@
      "p",
      "p_span",
      "due",
-     "outcome"
+     "outcome",
+     "problem_ref"
     ],
     "properties": {
      "span": {
@@ -751,6 +812,10 @@
        }
       },
       "description": "A forecast told TOGETHER WITH its outcome in one message: booked settled at once (no open forecast, no fcast_verdict). {span:\"\", verdict:\"\"} for an open forecast; a verdict needs her words and her words need a verdict"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref",
+      "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
      }
     }
    },
@@ -796,7 +861,8 @@
     "required": [
      "fc_id",
      "outcome",
-     "span"
+     "span",
+     "approx_span"
     ],
     "properties": {
      "fc_id": {
@@ -811,11 +877,15 @@
      },
      "span": {
       "$ref": "#/$defs/span"
+     },
+     "approx_span": {
+      "$ref": "#/$defs/span",
+      "description": "The forecast's OWN sign of approximation, copied exactly from its text in context.fcasts («حدودِ» in «حدودِ ۵۰ تا میشن»); \"\" when the forecast states an exact number or no number. Contract ml2.x6: an approximate forecast with no tolerance in its words gets no hit/miss when her outcome number differs from its number (ONE closed question instead)."
      }
     }
    },
    "description": "She tells how an OPEN forecast came out (a forecast she states and settles in the SAME message is fcast[].outcome, contract ml2.x5).",
-   "x-verify": "fc_id open; span ⊂ message; settling is irreversible ⇒ needs span non-empty",
+   "x-verify": "fc_id open; span ⊂ message; settling is irreversible ⇒ needs span non-empty; approx_span ⊂ the forecast's text; a hit whose outcome number is not the forecast's number, or any verdict on an approximate forecast whose outcome number differs ⇒ no verdict, one closed question (ml2.x6)",
    "x-family": "FC"
   },
   "guess": {
@@ -994,7 +1064,7 @@
     }
    },
    "description": "She corrects something SHE said before (mode=fix) or takes back an earlier correction (mode=undo, target.kind=correction). Not a new idea, not someone else's mistake, not the coach's.",
-   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line; fix_expr ⇒ target.kind = calc and eval(fix_expr over the target's inputs) agrees with fix_value (exact, or her rounding with a signal); when ⇒ target.kind ∈ plan|deadline|fcast and the calendar rule; fix_range ⇒ lo < hi, each end her number (V50.rangeOk: a bare end under the scale the other end carries), fix_value \"\"",
+   "x-verify": "span ⊂ message; old_span ⊂ target message; fix_span ⊂ message; mode=undo ⇒ target.id is an accepted correction and the store replays the log without it (exact restore); fix of a datum ⇒ staleness = reachability from that datum over calc edges; rewriting HER line is irreversible ⇒ only with her «آره» to one closed question unless fix_span holds the full new value of that very line; fix_expr ⇒ target.kind = calc and eval(fix_expr over the target's inputs) agrees with fix_value (exact, or her rounding with a signal); when ⇒ target.kind ∈ plan|deadline|fcast and the calendar rule; fix_range ⇒ lo < hi, each end her number (V50.rangeOk: a bare end under the scale the other end carries), fix_value \"\"; ml2.x6: a target of kind said on her final answer in the store (a final result booked from the target message, or its words and old_span inside one another) is refused: a take-back of an answer is kind ans",
    "x-family": "TK"
   },
   "goal_update": {
@@ -1071,11 +1141,16 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
-    "span"
+    "span",
+    "problem_ref"
    ],
    "properties": {
     "span": {
      "$ref": "#/$defs/span"
+    },
+    "problem_ref": {
+     "$ref": "#/$defs/problem_ref",
+     "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
     }
    },
    "description": "The coach move that helped her most — a question or a hint — in her words (look-back).",
@@ -1086,11 +1161,16 @@
    "type": "object",
    "additionalProperties": false,
    "required": [
-    "span"
+    "span",
+    "problem_ref"
    ],
    "properties": {
     "span": {
      "$ref": "#/$defs/span"
+    },
+    "problem_ref": {
+     "$ref": "#/$defs/problem_ref",
+     "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
     }
    },
    "description": "Her own lesson from the solved problem (look-back).",
@@ -1130,8 +1210,8 @@
      }
     }
    },
-   "description": "Her answer to an OPEN closed question of the page (context.questions). Replaces A.ARB word matching.",
-   "x-verify": "question_id open; span ⊂ message; value=value ⇒ value_span ⊂ span; two ids for one short reply («آره») with no naming ⇒ uncertain[] ⇒ «کدام؟»",
+   "description": "Her answer to an OPEN closed question of the page (context.questions). Replaces A.ARB word matching. Only the page question shown RIGHT BEFORE her message binds (context.open.last_question, not parked); a parked question, or a yes meant for the coach's reply, is no answer (ml2.x6).",
+   "x-verify": "question_id open; span ⊂ message; value=value ⇒ value_span ⊂ span; two ids for one short reply («آره») with no naming ⇒ uncertain[] ⇒ «کدام؟»; question_id = the question shown right before her message (last_question, status not parked; without last_question: a listed question not parked) — else held, nothing bound (ml2.x6)",
    "x-family": "ASK"
   },
   "prereq": {
@@ -1144,7 +1224,8 @@
      "concept",
      "step_id",
      "span",
-     "parent"
+     "parent",
+     "problem_ref"
     ],
     "properties": {
      "concept": {
@@ -1164,6 +1245,10 @@
       "type": "string",
       "description": "prereq id it was found under (her words tie it to that open prereq), or \"\"",
       "pattern": "^([A-Za-z][A-Za-z0-9_:.#-]*|)$"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref",
+      "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
      }
     }
    },
@@ -1176,7 +1261,8 @@
    "additionalProperties": false,
    "required": [
     "kind",
-    "span"
+    "span",
+    "problem_ref"
    ],
    "properties": {
     "kind": {
@@ -1189,6 +1275,10 @@
     },
     "span": {
      "$ref": "#/$defs/span"
+    },
+    "problem_ref": {
+     "$ref": "#/$defs/problem_ref",
+     "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
     }
    },
    "description": "Stuck without a prerequisite: knot = has the concept, sees no way; skill = knows the method, slipped. kind ≠ \"\" only when her words state the kind (for knot: that she has the concept); «چرا هیچ راهی به ذهنم نمی‌رسه؟» alone is stuck, cause \"\".",
@@ -1203,7 +1293,8 @@
     "additionalProperties": false,
     "required": [
      "concept",
-     "span"
+     "span",
+     "problem_ref"
     ],
     "properties": {
      "concept": {
@@ -1213,6 +1304,10 @@
      },
      "span": {
       "$ref": "#/$defs/span"
+     },
+     "problem_ref": {
+      "$ref": "#/$defs/problem_ref",
+      "description": "The problem this item is about (contract ml2.x6): an id of context.problems, new:k, or none; normally the message's problem_ref — another id only when THIS item is about another problem."
      }
     }
    },

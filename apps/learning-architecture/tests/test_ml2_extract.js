@@ -46,7 +46,7 @@ function sandbox(extra) {
 section('flat');
 ok(!!chunk, 'the bundle carries the generated ML2_SCHEMA chunk');
 const S0 = sandbox(), FLAT = S0.APP.ML2_SCHEMA;
-ok(FLAT && FLAT.v === SCHEMA.properties.v.const && FLAT.v === 'ml2.x5' && FLAT.id === SCHEMA.$id, 'the chunk names the contract version ' + (FLAT && FLAT.v));
+ok(FLAT && FLAT.v === SCHEMA.properties.v.const && FLAT.v === 'ml2.x6' && FLAT.id === SCHEMA.$id, 'the chunk names the contract version ' + (FLAT && FLAT.v));
 const GEMINI_OK = new Set(['type', 'format', 'description', 'nullable', 'enum', 'items', 'properties', 'required', 'propertyOrdering']);
 const GTYPES = new Set(['STRING', 'INTEGER', 'NUMBER', 'BOOLEAN', 'ARRAY', 'OBJECT']);
 const deref = s => { while (s && s.$ref) { const d = SCHEMA.$defs[s.$ref.replace('#/$defs/', '')]; s = Object.assign({}, d, s); delete s.$ref; } return s; };
@@ -111,6 +111,7 @@ section('eval');
     if (t.includes('object')) { const o = {}; for (const k of s.required || []) o[k] = emptyOf(s.properties[k], k, dflt); return o; }
     if (t.includes('string')) return s.enum ? (s.enum.includes('') ? '' : s.enum.includes('none') ? 'none' : s.enum[0]) : ''; return null; };
   const fill = (s0, v, name, dflt) => { const s = deref(s0), t = [].concat(s.type || []); if (v === undefined) return emptyOf(s0, name, dflt);
+    if (typeof v === 'string' && t.includes('object') && s.properties && s.properties.span) v = { span: v };   // ml2.x6: a part labelled as a bare span (the labels are not rewritten)
     if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && s.properties) { const o = Object.assign({}, v); for (const k of s.required || []) o[k] = fill(s.properties[k], v[k], k, dflt); return o; }
     if (t.includes('array') && Array.isArray(v) && s.items) return v.map(x => fill(s.items, x, name, dflt)); return v; };
   for (const f of fs.readdirSync(D).filter(x => /\.json$/.test(x)).sort()) for (const c of JSON.parse(fs.readFileSync(path.join(D, f), 'utf8')).cases) {
@@ -120,12 +121,19 @@ section('eval');
   ok(n >= 938 && bad.length === 0, 'every eval case (' + n + ') passes a48\'s validator over the inlined schema' + (bad.length ? '\n    ' + bad.slice(0, 10).join('\n    ') : ''));
   const good = fill({ type: 'object', properties: SCHEMA.properties, required: SCHEMA.required }, { v: SCHEMA.properties.v.const, msg_id: 'm' }, '', 'none');
   ok(S0.X.validate(Object.assign({}, good, { extra: 1 }), { msg: { id: 'm' } }).length === 1, 'validate: an extra key is malformed');
-  ok(S0.X.validate(Object.assign({}, good, { v: 'ml2.x1' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x2' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x3' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x4' }), { msg: { id: 'm' } }).length === 1, 'validate: an old contract version (x1, x2, x3, x4) is malformed');
+  ok(S0.X.validate(Object.assign({}, good, { v: 'ml2.x1' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x2' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x3' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x4' }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { v: 'ml2.x5' }), { msg: { id: 'm' } }).length === 1, 'validate: an old contract version (x1 … x5) is malformed');
   /* ml2.x5 (ml2-gaps): the new nested slots are required with explicit empties */
   const g5 = good, slot = (o, k) => o && Object.prototype.hasOwnProperty.call(o, k);
   ok(slot(SCHEMA.properties.retract.items.properties, 'fix_range') && slot(SCHEMA.properties.plans.items.properties, 'held_id') && slot(SCHEMA.properties.deadlines.items.properties, 'held_id') && slot(SCHEMA.properties.fcast.items.properties, 'outcome')
-    && SCHEMA.properties.fcast.items.required.indexOf('outcome') >= 0 && SCHEMA.properties.retract.items.required.indexOf('fix_range') >= 0 && g5.v === 'ml2.x5', 'x5: retract.fix_range, plans / deadlines .held_id, fcast.outcome are required slots');
-  ok(S0.X.validate(Object.assign({}, good, { fcast: [{ span: 'x', p: 70, p_span: '', due: { span: '', hour: '', iso: '' } }] }), { msg: { id: 'm' } }).length === 1, 'x5: a forecast without its outcome slot is malformed (empty must be explicit)');
+    && SCHEMA.properties.fcast.items.required.indexOf('outcome') >= 0 && SCHEMA.properties.retract.items.required.indexOf('fix_range') >= 0 && g5.v === 'ml2.x6', 'x5: retract.fix_range, plans / deadlines .held_id, fcast.outcome are required slots');
+  ok(S0.X.validate(Object.assign({}, good, { fcast: [{ span: 'x', p: 70, p_span: '', due: { span: '', hour: '', iso: '' }, problem_ref: 'none' }] }), { msg: { id: 'm' } }).length === 1, 'x5: a forecast without its outcome slot is malformed (empty must be explicit)');
+  /* ml2.x6 (ml2-b2, Q5 + Q4b): every report item names its problem; a part is {span, problem_ref}; a verdict carries approx_span */
+  const P0 = { unknown: [], data: [], conditions: [], whole: { span: '', problem_ref: 'none' } };
+  ok(S0.X.validate(Object.assign({}, good, { steps: [{ step_id: 's1', done: 'yes', span: 'x' }] }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { steps: [{ step_id: 's1', done: 'yes', span: 'x', problem_ref: 'none' }] }), { msg: { id: 'm' } }).length === 0,
+    'x6: a step without its problem_ref is malformed, with it valid');
+  ok(S0.X.validate(Object.assign({}, good, { parts: Object.assign({}, P0, { unknown: ['x'] }) }), { msg: { id: 'm' } }).length === 1 && S0.X.validate(Object.assign({}, good, { parts: Object.assign({}, P0, { unknown: [{ span: 'x', problem_ref: 'none' }] }) }), { msg: { id: 'm' } }).length === 0,
+    'x6: a bare part span (x5) is malformed, {span, problem_ref} valid');
+  ok(S0.X.validate(Object.assign({}, good, { fcast_verdict: [{ fc_id: 'f1', outcome: 'hit', span: 'x' }] }), { msg: { id: 'm' } }).length === 1, 'x6: a verdict without approx_span is malformed');
   const miss = Object.assign({}, good); delete miss.past; ok(S0.X.validate(miss, { msg: { id: 'm' } }).length === 1, 'validate: a missing field is malformed (empty must be explicit)');
   ok(S0.X.validate(good, { msg: { id: 'other' } }).length === 1, 'validate: msg_id must be the message read');
   ok(S0.X.validate(Object.assign({}, good, { register: { value: 'you', span: '' } }), { msg: { id: 'm' } }).length === 1, 'validate: an enum outside the contract is malformed');
@@ -160,7 +168,7 @@ const PR = S0.X.prompt(CTX);
 const fieldsAll = Object.keys(SCHEMA.properties).filter(k => k !== 'v' && k !== 'msg_id');
 ok(fieldsAll.every(k => PR.system.indexOf('\n- ' + k + ': ') >= 0), 'prompt: every one of the ' + fieldsAll.length + ' meaning fields is listed with its definition');
 ok(['p12', 'pl1', 'fc_1', 'dt_a', 'q_round_1'].every(id => PR.system.indexOf(id) >= 0) && PR.system.indexOf('p1,') < 0, 'prompt: the open ids are listed (only those in the context)');
-ok(PR.system.indexOf('ml2.x5') >= 0 && PR.user.indexOf('"m9"') >= 0 && JSON.parse(PR.user.replace(/^CONTEXT:\n/, '')).msg.id === 'm9', 'prompt: the contract version and the context as JSON');
+ok(PR.system.indexOf('ml2.x6') >= 0 && PR.user.indexOf('"m9"') >= 0 && JSON.parse(PR.user.replace(/^CONTEXT:\n/, '')).msg.id === 'm9', 'prompt: the contract version and the context as JSON');
 ok(PR.system.length < 9000, 'prompt: compact — the system part is ' + PR.system.length + ' characters');
 ok(S0.X.prompt(CTX, { error: 'bad' }).user.indexOf('REJECTED: bad') >= 0, 'prompt: the retry carries the parse error');
 /* ml2-b1 item 6: one boundary line for each field the first real-model run over-produced or missed, in the prompt; generic examples only */
@@ -176,9 +184,9 @@ section('call');
 const okC = (c, w) => { const prev = cur; cur = 'call'; ok(c, w); cur = prev; };   // the async checks below count under «call»
 const okOut = Object.assign(JSON.parse(J(fill0())), { msg_id: 'm9' });
 function fill0() { // the explicit empty output of the contract
-  const o = {}; const e = s0 => { const s = deref(s0), t = [].concat(s.type || (('const' in s) ? 'string' : [])); if ('const' in s) return s.const;
+  const o = {}; const e = (s0, name) => { const s = deref(s0), t = [].concat(s.type || (('const' in s) ? 'string' : [])); if ('const' in s) return s.const; if (name === 'problem_ref') return 'none';   // ml2.x6: item problem_refs
     if (t.includes('array')) return []; if (t.includes('null')) return null; if (t.includes('boolean')) return false; if (t.includes('integer')) return 0;
-    if (t.includes('object')) { const r = {}; for (const k of s.required) r[k] = e(s.properties[k]); return r; }
+    if (t.includes('object')) { const r = {}; for (const k of s.required) r[k] = e(s.properties[k], k); return r; }
     return s.enum ? (s.enum.includes('') ? '' : s.enum.includes('none') ? 'none' : s.enum[0]) : ''; };
   for (const k of SCHEMA.required) o[k] = k === 'problem_ref' ? 'none' : e(SCHEMA.properties[k]); return o; }
 ok(S0.X.validate(okOut, CTX).length === 0, 'the explicit empty output is valid');

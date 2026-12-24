@@ -614,6 +614,20 @@
     var o = ""; (((ctx && ctx.open) || {}).problems || []).forEach(function (p) { if (String(p.id) === String(pid)) o = [p.title, p.statement, p.text].filter(Boolean).join(" \n "); });
     return o;
   }
+  function fcText(ctx, id) { var o = ""; (((ctx && ctx.open) || {}).fcasts || []).forEach(function (f) { if (String(f.id) === String(id)) o = String(f.text || f.q || ""); }); return o; }
+  V.fcText = fcText;
+  /* ml2-b2 (ruling Q4c): the WORDS of a span — the tokens of norm() (the same tokenizer as goalWordsOk); no word list */
+  V.words = function (x) { return norm(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean); };
+  /* namesApart(span, chosen, others) ⇒ [] when her words name the chosen record apart from every other one, else the other texts her
+     words fit at least as well: W(t) = her span's words that are words of t; an other text o is a rival when W(o) is non-empty and W(o) ⊇
+     W(chosen) — nothing she wrote tells the chosen one from it. Only when her words fit the chosen record at all (W(chosen) non-empty):
+     a pick her words do not touch came from the context, not from a fit. A check of the model's pick against her own words, never a pick */
+  V.namesApart = function (span, chosen, others) {
+    var H = V.words(span), inT = function (t) { var T = V.words(t); return H.filter(function (w) { return T.indexOf(w) >= 0; }); };
+    var wc = inT(chosen); if (!wc.length) return [];
+    var riv = (others || []).filter(function (o) { var wo = inT(o); return wo.length && wc.every(function (w) { return wo.indexOf(w) >= 0; }); });
+    return riv;
+  };
   /* her sign of approximation (approx_span), checked by containment in her message or in the statement of the calc's problem. Since
      ruling R1 (contract ml2.x3) it is evidence kept with the record, not a condition: calcCheck accepts a correct rounding without it */
   V.approxOk = function (x, out, ctx) {
@@ -633,6 +647,10 @@
       var mid = v.msg_id && msgs[v.msg_id] !== undefined ? v.msg_id : mid0, hd = v.held_id ? heldOf(ctx, v.held_id) : null;
       Object.keys(v).forEach(function (k) {
         var x = v[k];
+        if (k === "approx_span" && typeof x === "string" && x && v.fc_id) {   // ml2.x6: a verdict's approx_span is the FORECAST's own sign, in its text
+          if (!V.spanIn(x, fcText(ctx, v.fc_id))) errs.push(at + ".approx_span not in the text of forecast " + v.fc_id + ": «" + x + "»");
+          return;
+        }
         if (k === "approx_span" && typeof x === "string" && x) {   // her signal in her message, or the problem's own words asking for a whole number
           if (!V.spanIn(x, msgs[me] || "") && !V.spanIn(x, probText(ctx, v.problem_ref && v.problem_ref !== "none" ? v.problem_ref : out.problem_ref)))
             errs.push(at + ".approx_span not in her message nor in the statement of the calc's problem: «" + x + "»");

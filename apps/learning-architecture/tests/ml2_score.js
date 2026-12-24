@@ -59,9 +59,11 @@ const IRREVERSIBLE = EV.IRREVERSIBLE.slice();
 function itemsOf(slot, out) {
   if (!out) return [];
   if (slot === 'parts.data') return ((out.parts || {}).data || []).slice();
-  if (slot === 'parts.unknown') return ((out.parts || {}).unknown || []).slice();
-  if (slot === 'parts.conditions') return ((out.parts || {}).conditions || []).slice();
-  if (slot === 'parts.whole') return (out.parts || {}).whole ? [out.parts.whole] : [];
+  /* ml2.x6: a part is {span, problem_ref}; a bare x5 span is read as {span, problem_ref: the message's} */
+  const pt = x => typeof x === 'string' ? { span: x, problem_ref: out.problem_ref } : x;
+  if (slot === 'parts.unknown') return ((out.parts || {}).unknown || []).map(pt);
+  if (slot === 'parts.conditions') return ((out.parts || {}).conditions || []).map(pt);
+  if (slot === 'parts.whole') { const w = (out.parts || {}).whole; return w && (typeof w === 'string' ? w : w.span) ? [pt(w)] : []; }
   const v = out[slot];
   if (Array.isArray(v)) return v.slice();
   if (v === undefined || v === null) return [];
@@ -130,7 +132,7 @@ function anchorEq(slot, a, b) {
   return overlap(sa, sb);
 }
 /* one-to-one matching: exact pairs first, then anchor pairs, both greedy in order */
-const SPAN_SLOTS = ['parts.unknown', 'parts.conditions', 'parts.whole'];   // their items ARE spans (bare strings)
+const SPAN_SLOTS = ['parts.unknown', 'parts.conditions', 'parts.whole'];   // their items are spans ({span, problem_ref} since ml2.x6)
 function match(slot, L, O) {
   const usedL = new Set(), pairs = [], key = SPAN_SLOTS.indexOf(slot) >= 0 ? 'span' : '';
   O.forEach((o, j) => { const i = L.findIndex((l, k) => !usedL.has(k) && same(l, o, key)); if (i >= 0) { usedL.add(i); pairs.push({ i, j, exact: true }); } });
@@ -170,6 +172,20 @@ function readRecords(src) {
     });
   }
   return recs;
+}
+/* ml2-b2: an output of the previous contract (ml2.x5) is scored under ml2.x6 by the mechanical upgrade its changelog defines — a bare part
+   span becomes {span, problem_ref: the message's}, every new item problem_ref is the message's, fcast_verdict.approx_span is "" — so an old
+   run can be scored by the new verifier on the same labels (reported as «upgraded»); nothing else of the output is touched */
+const X6_ITEMS = ['steps', 'past', 'fcast', 'prereq', 'learned'], X6_ONE = ['stuck', 'lesson', 'best_q', 'cause'];
+function upgrade(out) {
+  if (!out || out.v !== 'ml2.x5' || E.SCHEMA.properties.v.const !== 'ml2.x6') return out;
+  const o = JSON.parse(JSON.stringify(out)), pr = o.problem_ref || 'none', pt = x => typeof x === 'string' ? { span: x, problem_ref: pr } : x;
+  o.v = 'ml2.x6';
+  if (o.parts) { o.parts.unknown = (o.parts.unknown || []).map(pt); o.parts.conditions = (o.parts.conditions || []).map(pt); o.parts.whole = pt(o.parts.whole == null ? '' : o.parts.whole); }
+  X6_ITEMS.forEach(k => (o[k] || []).forEach(x => { if (x && !('problem_ref' in x)) x.problem_ref = pr; }));
+  X6_ONE.forEach(k => { if (o[k] && !('problem_ref' in o[k])) o[k].problem_ref = pr; });
+  (o.fcast_verdict || []).forEach(x => { if (x && !('approx_span' in x)) x.approx_span = ''; });
+  o.__upgraded = true; return o;
 }
 function malformed(out, c) {
   const errs = []; E.validate(E.SCHEMA, out, '$', errs);
@@ -214,6 +230,7 @@ function score1(records, opts) {
     rep.scored++;
     const lab = E.expand(c);
     let out = rec.out, bad = rec.error ? [rec.error] : [];
+    if (out && out.v === 'ml2.x5' && !bad.length) { out = upgrade(out); if (out.__upgraded) { rep.upgraded = (rep.upgraded || 0) + 1; delete out.__upgraded; } }
     if (out && !bad.length) bad = malformed(out, c);
     if (bad.length) { rep.malformed++; rep.malformed_ids.push(c.id + ': ' + bad.slice(0, 2).join('; ')); out = null; }
     const fate = out ? fates(out, c) : null;
@@ -254,7 +271,7 @@ function score1(records, opts) {
 const pc = x => x === null || x === undefined ? '   —' : (Math.round(x * 1000) / 10).toFixed(1).padStart(5) + '%';
 function table(rep) {
   const L = [];
-  L.push('ml2 scorer — contract ' + rep.contract + ', spans ' + (rep.spans || 'equiv') + '; cases ' + rep.cases_in_set + ', scored ' + rep.scored + ', missing ' + rep.missing + ', malformed ' + rep.malformed);
+  L.push('ml2 scorer — contract ' + rep.contract + ', spans ' + (rep.spans || 'equiv') + '; cases ' + rep.cases_in_set + ', scored ' + rep.scored + ', missing ' + rep.missing + ', malformed ' + rep.malformed + (rep.upgraded ? ', upgraded from ml2.x5 ' + rep.upgraded : ''));
   L.push('field'.padEnd(17) + 'label'.padStart(6) + 'out'.padStart(5) + '     P' + '      R' + '  exact' + '  ex/act' + '  drop' + '  wrong' + ' ver' + ' ask' + ' held' + ' thru' + ' miss');
   for (const [k, f] of Object.entries(rep.fields)) {
     if (!f.label && !f.out) continue;
@@ -267,7 +284,7 @@ function table(rep) {
   return L.join('\n');
 }
 
-module.exports = { SLOTS, IRREVERSIBLE, score, table, readRecords, normRecord, parseRaw, itemsOf, match, same, anchorEq, spanEq, spanCore, BOUNDARY, fates };
+module.exports = { SLOTS, IRREVERSIBLE, upgrade, score, table, readRecords, normRecord, parseRaw, itemsOf, match, same, anchorEq, spanEq, spanCore, BOUNDARY, fates };
 
 if (require.main === module) {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };

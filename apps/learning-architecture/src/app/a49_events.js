@@ -41,6 +41,13 @@
   EV.KINDS = KINDS.slice();
   /* irreversible effects (design §3.1): a dropped item of these fields asks one closed question */
   EV.IRREVERSIBLE = ["retract", "plan_done", "deadline_done", "fcast_verdict", "goal_update", "answers"];
+  /* ml2-b2 (ruling Q4a): the ids of the page questions shown right before her message — last_question when it is still open; without a
+     last_question the listed questions; a parked question (she let it pass) never */
+  EV.shownQuestions = function (ctx) {
+    var O = (ctx && ctx.open) || {}, L = Array.isArray(O.questions) ? O.questions : [], lq = O.last_question, o = {};
+    L.forEach(function (q) { if (!q || q.status === "parked") return; if (lq && lq.id != null && String(q.id) !== String(lq.id)) return; o[String(q.id)] = true; });
+    return o;
+  };
   /* uncertain[] (contract ml2.x2): nothing is booked for an uncertain field; the page asks ONE closed question only when the reading feeds an
      irreversible effect — the irreversible fields, problem_ref (which problem's lines a later fix rewrites), calc (edges drive rewrites) and a
      forecast with two readings of a number she wrote (share vs confidence). Every other field is a quiet hold (the coach may ask in its reply). */
@@ -128,7 +135,8 @@
   /* ---------- verified extractor output -> events ---------- */
   /* where a V50 error points: "$.plans[0].span …", "data[1].replaces …", "$.register.span …" ⇒ field#index (index "" for an object field) */
   function errKey(e) {
-    var s = str(e).replace(/^\$\.?/, ""), m = /^([a-z_]+)(\.data)?(?:\[([^\]]+)\])?/.exec(s);
+    var s = str(e).replace(/^\$\.?/, ""), pm = /^parts\.(unknown|conditions|whole)(?:\[([^\]]+)\])?/.exec(s); if (pm) return "parts." + pm[1] + "#" + (pm[2] || "");   // ml2.x6: a part is {span, problem_ref}
+    var m = /^([a-z_]+)(\.data)?(?:\[([^\]]+)\])?/.exec(s);
     if (!m) return "";
     var f = m[2] || m[1] === "data" ? "parts.data" : m[1];
     return f + "#" + (m[3] || "");
@@ -306,9 +314,9 @@
       push("Result", { span: r.span, payload: { rid: run + "#r" + (i + 1), kind: r.kind, value: str(r.value), step: str(r.step), text: str(r.span), calc_id: cid },
         derive: cid ? { inputs: [cid], result: str(r.value), expr: "" } : null }, r.problem_ref); return "";
     });
-    each("steps", out.steps, function (s) { push("Step", { span: s.span, payload: { step_id: s.step_id, done: s.done, text: "" } }); return ""; });
+    each("steps", out.steps, function (s) { push("Step", { span: s.span, payload: { step_id: s.step_id, done: s.done, text: "" } }, s.problem_ref); return ""; });   // ml2.x6: every report item names its problem
     each("check", out.check, function (c) { push("Check", { span: c.span, payload: {} }, c.problem_ref); return ""; });
-    one("stuck", out.stuck, out.stuck && out.stuck.value === true, function (x) { push("Stuck", { span: x.span, payload: { value: true } }); return ""; });
+    one("stuck", out.stuck, out.stuck && out.stuck.value === true, function (x) { push("Stuck", { span: x.span, payload: { value: true } }, x.problem_ref); return ""; });
     /* ml2.x5 (ruling 2): an item with held_id completes a held item — it is booked with the HELD item's message as its source (its words are
        that message's, checked by V50 against the held span); its when is her new message's (when_msg) */
     function heldSrc(x) { if (!x || !x.held_id) return null; var h = heldOf(x.held_id); return h ? { src_msg: str(h.msg_id), held_id: str(h.id) } : null; }
@@ -321,7 +329,17 @@
     });
     var closed = [];   // R2: the spans of this message's verified closes (a past item for the same words would be a second row)
     function closeWhen(w) { var r = whenOk(w); if (r) return r; var iso = str(w && w.iso); return iso && !/^[a-z]/.test(iso) && today && iso > today ? "a close dated after today" : ""; }
-    each("plan_done", out.plan_done, function (p) {
+    /* ml2-b2 (ruling Q4c): a close names ONE plan by id; when her words fit another open plan at least as well (V50.namesApart: no word of
+       hers tells the named plan from it), the page does not take the model's pick — nothing is closed (a hold) and ONE «which?» question */
+    var openPlans = ((ctx.open || {}).plans || []).filter(function (x) { return x && x.id; });
+    each("plan_done", out.plan_done, function (p, i) {
+      var me = openPlans.filter(function (x) { return str(x.id) === str(p.plan_id); })[0];
+      if (me && openPlans.length > 1) {
+        var closedToo = {}; (out.plan_done || []).forEach(function (q, k) { if (k !== i) closedToo[str(q.plan_id)] = true; });   // a plan this output closes by another item is no rival
+        var riv = V.namesApart(p.span, str(me.text), openPlans.filter(function (x) { return x !== me && !own(closedToo, str(x.id)); }).map(function (x) { return str(x.text); }));
+        if (riv.length) { skipped.push({ field: "plan_done", i: i, reason: "held (Q4c): «" + str(p.span) + "» fits " + (riv.length + 1) + " open plans — nothing closed, never picked" });
+          asks.push({ kind: "which", field: "plan_done", i: String(i), span: str(p.span), options: [str(me.text)].concat(riv), src_msg: mid, why: "her words fit more than one open plan" }); return ""; }
+      }
       var w = closeWhen(p.when); if (w) return w;
       push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false, when: whenOf(p.when) } }); closed.push(str(p.span)); return "";
     });
@@ -339,7 +357,7 @@
       if (p.span && closed.some(function (c) { return c && (V.spanIn(p.span, c) || V.spanIn(c, p.span)); })) return "R2: the close of an open plan / deadline in this message is the record; a past item for the same words would be a second row";
       var w = whenOk(p.when); if (w) return w;
       var piso = str(p.when && p.when.iso); if (piso && !/^[a-z]/.test(piso) && today && piso > today) return "a past act after today";
-      push("Past", { span: p.span, payload: { when: whenOf(p.when) } }); return "";
+      push("Past", { span: p.span, payload: { when: whenOf(p.when) } }, p.problem_ref); return "";
     });
     each("fcast", out.fcast, function (f, i) {
       if (!V.pOk(f.p, f.p_span, f.span)) return "p " + f.p + " is not a confidence reading outside the outcome";
@@ -348,14 +366,38 @@
       var oc = f.outcome || {}; if (!!str(oc.span) !== !!str(oc.verdict)) return "an outcome needs both her words and a verdict (outcome.span / outcome.verdict)";
       var pf = { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) };
       if (oc.verdict) pf.outcome = { span: str(oc.span), verdict: str(oc.verdict) };
-      push("Forecast", { span: f.span, payload: pf }); return "";
+      push("Forecast", { span: f.span, payload: pf }, f.problem_ref); return "";
     });
     each("fcast_update", out.fcast_update, function (f) { if (!V.pIn(f.p, f.p_span)) return "p is not a reading of p_span"; push("ForecastUpdate", { span: f.p_span, payload: { fc_id: f.fc_id, p: f.p, p_span: str(f.p_span) } }); return ""; });
-    each("fcast_verdict", out.fcast_verdict, function (f) { if (!f.span) return "a settle needs her words"; push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome } }); return ""; });
+    /* ml2-b2 (ruling Q4b, C120): an APPROXIMATE forecast (approx_span: the forecast's own sign of approximation, checked inside its text by
+       V50.checkSpans) whose words give no tolerance cannot be settled by an outcome number that is not its number («about 50» against «53»)
+       is neither hit nor miss by its words. No verdict is booked; settling is irreversible ⇒ ONE closed question. Her confidence restated
+       («that 70 percent forecast of mine») is the forecast's p, not an outcome number. An exact or bounded forecast is compared by the model as before */
+    var fcOf = {}; ((ctx.open || {}).fcasts || []).forEach(function (x) { if (x && x.id != null) fcOf[str(x.id)] = x; });
+    each("fcast_verdict", out.fcast_verdict, function (f) {
+      if (!f.span) return "a settle needs her words";
+      if (str(f.approx_span)) {
+        var fc = fcOf[str(f.fc_id)] || {}, ft = V.fcText(ctx, f.fc_id), pp = fc.p == null ? NaN : Number(fc.p), fn = V.readings(ft);
+        var on = V.readings(f.span).filter(function (x) { return !(isFinite(pp) && (V.numEq(x, pp) || V.numEq(x, pp / 100))); });
+        if (fn.length && on.length && !on.some(function (x) { return fn.some(function (y) { return V.numEq(x, y); }); }))
+          return "her outcome «" + f.span + "» for the approximate forecast «" + ft + "» («" + f.approx_span + "»): no tolerance in its words — hit or miss?";
+      }
+      push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome } }); return ""; });
     each("guess", out.guess, function (g, i) { push("Guess", { span: g.span, payload: { rid: run + "#g" + (i + 1), text: str(g.span) } }, g.problem_ref); return ""; });
     each("guess_res", out.guess_res, function (g) { push("GuessRes", { span: g.span, payload: { guess_id: g.guess_id, res: g.res } }); return ""; });
     var st0 = null; function stateNow() { if (!st0) st0 = meta.log ? EV.fold(meta.log, {}) : null; return st0; }
+    /* ml2-b2 (ruling Q4d): a take-back of her FINAL answer is kind ans (it reopens the solved state), never a said-text fix — decided by the
+       store (a final Result booked from the target message, or her answer's own recorded words and the old span inside one another), never by
+       her words */
+    function finalIn(t) { var f = stateNow(); if (!f) return null; var hit = null;
+      (f.state.results || []).forEach(function (r) { if (hit || str(r.kind) !== "final") return; var sp = str(r.span || r.text);
+        if ((t.msg_id && str(r.src_msg) === str(t.msg_id)) || (sp && t.old_span && (V.spanIn(sp, t.old_span) || V.spanIn(t.old_span, sp)))) hit = r; });
+      return hit; }
     each("retract", out.retract, function (r, i) {
+      var tg = r.target || {};
+      if (tg.kind === "said") {
+        var fa = finalIn(tg); if (fa) return "the target is her final answer (" + str(fa.id) + " «" + str(fa.span || fa.text) + "», store) — a take-back of an answer is kind ans, not said";
+      }
       var rsc = r.mode === "fix" && (r.target || {}).kind === "datum" ? scaleFix(r.target.id, r.fix_span, r.fix_value, r.target.old_span) : null;   // ml2-b1 (G15)
       if (rsc && rsc.why) return "the fix's scale: " + rsc.why;
       if (!rsc && r.fix_value !== "" && !V.hasReading(r.fix_span, r.fix_value)) return "fix_value " + r.fix_value + " is not a reading of «" + r.fix_span + "»";
@@ -392,20 +434,27 @@
     });
     each("defer", out.defer, function (d) { push("Defer", { span: d.ask_span, src_msg: d.msg_id, payload: { msg_id: d.msg_id, ask: str(d.ask_span) } }); return ""; });
     one("taste", out.taste, out.taste && out.taste.value, function (x) { push("Taste", { span: x.span, payload: { value: x.value } }); return ""; });
-    one("best_q", out.best_q, out.best_q && out.best_q.span, function (x) { push("BestQ", { span: x.span, payload: {} }); return ""; });
-    one("lesson", out.lesson, out.lesson && out.lesson.span, function (x) { push("Lesson", { span: x.span, payload: {} }); return ""; });
-    each("answers", out.answers, function (a) { if (a.value === "value" && a.value_span && !V.spanIn(a.value_span, a.span)) return "value_span is not inside span"; push("Answer", { span: a.span, payload: { question_id: a.question_id, value: a.value, value_span: str(a.value_span) } }); return ""; });
-    each("prereq", out.prereq, function (p) { push("Prereq", { span: p.span, payload: { concept: p.concept, step_id: str(p.step_id), parent: str(p.parent) } }); return ""; });
-    one("cause", out.cause, out.cause && out.cause.kind, function (x) { push("Cause", { span: x.span, payload: { kind: x.kind } }); return ""; });
-    each("learned", out.learned, function (l) { push("Learned", { span: l.span, payload: { concept: l.concept } }); return ""; });
+    one("best_q", out.best_q, out.best_q && out.best_q.span, function (x) { push("BestQ", { span: x.span, payload: {} }, x.problem_ref); return ""; });
+    one("lesson", out.lesson, out.lesson && out.lesson.span, function (x) { push("Lesson", { span: x.span, payload: {} }, x.problem_ref); return ""; });
+    /* ml2-b2 (ruling Q4a; the R3 rule bind35 put on the page side): an answer binds ONLY to the page question shown right before her message —
+       context.open.last_question when it is still open (a question she let pass is parked); a context without last_question lists the
+       questions shown, and a parked one is not. Any other question_id is held: nothing bound, no page question (the coach may ask) */
+    var shownQ = EV.shownQuestions(ctx);
+    each("answers", out.answers, function (a, i) {
+      if (!own(shownQ, str(a.question_id))) { skipped.push({ field: "answers", i: i, reason: "held (Q4a, R3): " + str(a.question_id) + " is not the page question shown right before her message — nothing bound" }); return ""; }
+      if (a.value === "value" && a.value_span && !V.spanIn(a.value_span, a.span)) return "value_span is not inside span"; push("Answer", { span: a.span, payload: { question_id: a.question_id, value: a.value, value_span: str(a.value_span) } }); return ""; });
+    each("prereq", out.prereq, function (p) { push("Prereq", { span: p.span, payload: { concept: p.concept, step_id: str(p.step_id), parent: str(p.parent) } }, p.problem_ref); return ""; });
+    one("cause", out.cause, out.cause && out.cause.kind, function (x) { push("Cause", { span: x.span, payload: { kind: x.kind } }, x.problem_ref); return ""; });
+    each("learned", out.learned, function (l) { push("Learned", { span: l.span, payload: { concept: l.concept } }, l.problem_ref); return ""; });
     each("sys", out.sys, function (s) { push("Sys", { span: s.span, payload: { sheet: s.sheet, kind: s.kind } }); return ""; });
     one("rhythm", out.rhythm, out.rhythm && out.rhythm.per, function (x) { if (x.n && !V.hasReading(x.span, x.n)) return "n is not a reading of the span"; push("Rhythm", { span: x.span, payload: { per: x.per, n: x.n } }); return ""; });
     // the stated parts of her problem (S0: the Part kind) — the message's problem; held with the rest while problem_ref is uncertain
-    var P0 = out.parts || {}, partItems = [];
-    (P0.unknown || []).forEach(function (x) { partItems.push({ role: "unknown", span: x }); });
-    (P0.conditions || []).forEach(function (x) { partItems.push({ role: "condition", span: x }); });
-    if (P0.whole) partItems.push({ role: "whole", span: P0.whole });
-    each("parts", partItems, function (x, i) { if (!x.span) return "an empty part"; push("Part", { span: x.span, payload: { rid: run + "#pt" + (i + 1), role: x.role, text: x.span } }); return ""; });
+    /* ml2.x6: a part is {span, problem_ref} (its own problem; a recorded x5 bare span is read as its span, on the message's problem) */
+    var P0 = out.parts || {}, partItems = [], pSp = function (x) { return typeof x === "string" ? x : str(x && x.span); }, pPr = function (x) { return x && typeof x === "object" ? x.problem_ref : undefined; };
+    (P0.unknown || []).forEach(function (x, k) { partItems.push({ role: "unknown", span: pSp(x), problem_ref: pPr(x), bad: bad["parts.unknown#" + k] || bad["parts.unknown#"] }); });
+    (P0.conditions || []).forEach(function (x, k) { partItems.push({ role: "condition", span: pSp(x), problem_ref: pPr(x), bad: bad["parts.conditions#" + k] || bad["parts.conditions#"] }); });
+    if (pSp(P0.whole)) partItems.push({ role: "whole", span: pSp(P0.whole), problem_ref: pPr(P0.whole), bad: bad["parts.whole#"] });
+    each("parts", partItems, function (x, i) { if (x.bad) return x.bad; if (!x.span) return "an empty part"; push("Part", { span: x.span, payload: { rid: run + "#pt" + (i + 1), role: x.role, text: x.span } }, x.problem_ref); return ""; });
     holds.forEach(function (u, k) { push("Hold", { span: str(u.span), payload: { rid: run + "#h" + (k + 1), field: str(u.field), options: (u.options || []).map(str) } }, "none"); });
     /* ruling 3a: the log follows her writing order — a Correction whose span comes before a Calc's span in her message is moved before it */
     events.filter(function (e) { return e.kind === "Correction" && evPos[e.id] >= 0; }).forEach(function (cr) {
@@ -481,7 +530,7 @@
     function applied(e, target, note) { trail.push({ ev: e.id, kind: e.kind, status: "applied", target: str(target), reason: note || "" }); story(e); }
     /* ml2.x5 (ruling 2): the completing item names the held item; the hold is resolved by it (kept, never erased) */
     function resolveHeld(hid, rid, e, x) { var h = rec("held", hid); x.held = str(hid); if (h && !h.resolved) h.resolved = { by: str(rid), at: e.at, ev: e.id, msg: str((e.payload || {}).when_msg || e.src_msg) }; }
-    function corrList(e, p, t, old, nw) { st.corrections.push({ id: str(p.corr_id), target: { kind: str(t.kind), id: str(t.id), msg_id: str(t.msg_id) }, old: str(old), "new": str(nw), at: e.at, by: e.id, src_msg: e.src_msg }); }
+    function corrList(e, p, t, old, nw, extra) { st.corrections.push(Object.assign({ id: str(p.corr_id), target: { kind: str(t.kind), id: str(t.id), msg_id: str(t.msg_id) }, old: str(old), "new": str(nw), at: e.at, by: e.id, src_msg: e.src_msg }, extra || {})); }
 
     /* a value fix of a datum (also a datum that `replaces` another): units through V50, no-op refused, a first value booked without a row */
     function fixDatum(e, i, p, t, d) {
@@ -490,7 +539,10 @@
       var us = [], seen = {}; V.unitsIn(p.fix_span || "").forEach(function (u) { if (!seen[u.key]) { seen[u.key] = true; us.push(u); } });
       if (!us.length && p.fix_unit) { var fu = V.unitInfo(p.fix_unit); if (fu) us.push(fu); else if (!d.unit) us.push({ key: str(p.fix_unit) }); else if (V.norm(p.fix_unit) !== V.norm(d.unit)) return refuse(e, "incommensurable units: " + str(p.fix_unit) + " / " + d.unit, true, t.id); }
       if (us.length > 1) return refuse(e, "several units in the fix: " + us.map(function (u) { return u.key; }).join(", "), true, t.id);
-      var ratio = 1, unit = d.unit;
+      var ratio = 1, unit = d.unit, u0 = str(d.unit);
+      /* ml2-b2 (ruling Q2, A_s02): a datum written without a unit keeps none for its OLD value — no unit is inferred for it (never «1.6 m»);
+         the row shows the old value as she wrote it and the new one with her unit, so the two never read as sharing a unit */
+      var uRow = function (x) { return !u0 && unit ? Object.assign(x, { old_unit: "", new_unit: str(unit) }) : x; };
       if (us.length && d.unit) { var r = V.unitRatio(us[0].key, d.unit); if (r == null) return refuse(e, "incommensurable units: " + us[0].key + " / " + d.unit, true, t.id); ratio = r; }
       else if (us.length) unit = us[0].key;
       /* ruling 1 (ml2-gaps): the fold compares the FULL value — a range is its pair; a fix that changes any end is never a no-op */
@@ -499,7 +551,7 @@
         if (d.range && V.numEq(num(d.range.lo), lo) && V.numEq(num(d.range.hi), hi)) return refuse(e, "no-op: the fix equals the current range", false, t.id);
         var oldR = valStr(d); d.value = ""; d.range = { lo: fmt(lo), hi: fmt(hi) }; d.unit = unit; if (p.fix_span) d.value_span = str(p.fix_span);
         if (oldR === "") { bump(t.id, i, e, oldR, valStr(d)); return applied(e, t.id, "first value (no row)"); }
-        d.corr.push(row(e, oldR, valStr(d), { span: str(p.fix_span) })); corrList(e, p, t, oldR, valStr(d)); bump(t.id, i, e, oldR, valStr(d)); return applied(e, t.id);
+        d.corr.push(row(e, oldR, valStr(d), uRow({ span: str(p.fix_span) }))); corrList(e, p, t, oldR, valStr(d), uRow({})); bump(t.id, i, e, oldR, valStr(d)); return applied(e, t.id);
       }
       var nv = clean(num(p.fix_value) * ratio);
       if (!isFinite(nv)) return refuse(e, "the fix is not a number", true, t.id);
@@ -508,7 +560,7 @@
       /* the record's written span follows her fix (3b: the carried scale of the value is read from the words she wrote for it) */
       var old = valStr(d); d.value = fmt(nv); d.unit = unit; delete d.range; if (p.fix_span) d.value_span = str(p.fix_span);
       if (old === "") { bump(t.id, i, e, old, d.value); return applied(e, t.id, "first value (no row)"); }
-      d.corr.push(row(e, old, d.value, { span: str(p.fix_span) })); corrList(e, p, t, old, d.value); bump(t.id, i, e, old, d.value); applied(e, t.id);
+      d.corr.push(row(e, old, d.value, uRow({ span: str(p.fix_span) }))); corrList(e, p, t, old, d.value, uRow({})); bump(t.id, i, e, old, d.value); applied(e, t.id);
     }
     /* a text fix of a record: her old span ⇒ her new span (whole spans; the record's text is rewritten only where the old span stands in it) */
     function fixText(e, i, p, t, r, key) {

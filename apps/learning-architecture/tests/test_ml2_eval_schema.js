@@ -86,6 +86,7 @@ function emptyOf(s0, name, ctx) {
 function fill(s0, v, name, ctx) {
   const s = deref(s0), t = [].concat(s.type || []);
   if (v === undefined) return emptyOf(s0, name, ctx);
+  if (typeof v === 'string' && t.indexOf('object') >= 0 && s.properties && s.properties.span) v = { span: v };   // ml2.x6: a part labelled as a bare span is {span}; its problem is the message's
   if (t.indexOf('object') >= 0 && v && typeof v === 'object' && !Array.isArray(v) && s.properties) {
     const o = {}; for (const k of Object.keys(v)) o[k] = v[k];
     for (const k of s.required || []) o[k] = fill(s.properties[k], v[k], k, ctx); return o;
@@ -113,7 +114,7 @@ function nonEmpty(f, v) {
   if (f === 'taste') return v.value !== '';
   if (f === 'cause') return v.kind !== '';
   if (f === 'rhythm') return v.per !== '';
-  if (f === 'parts') return v.unknown.length + v.data.length + v.conditions.length > 0 || v.whole !== '';
+  if (f === 'parts') return v.unknown.length + v.data.length + v.conditions.length > 0 || (typeof v.whole === 'string' ? v.whole : (v.whole || {}).span || '') !== '';
   if (v && typeof v === 'object') return Object.values(v).some(x => x !== '' && x !== null && x !== false && x !== 0);
   return !!v;
 }

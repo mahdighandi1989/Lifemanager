@@ -125,7 +125,7 @@ section('prov');
   let r = run(open, 'اتاق ۱۲ متره و پرده ۳ متر.', { parts: { unknown: ['اتاق'], conditions: [], whole: '', data: [D('n1', 'اتاق ۱۲ متره', 'اتاق', '12', 'p1'), D('n2', 'پرده ۳ متر', 'پرده', '3', 'p2')] } }, { run: 't1', at: AT(9) });
   const pv = r.F.state.prov || {}, part = Object.keys(pv).find(k => pv[k].view === 'parts');
   ok(pv['t1#n1'] && pv['t1#n1'].problem_id === 'p1' && pv['t1#n1'].from === 'item' && pv['t1#n2'] && pv['t1#n2'].problem_id === 'p2' && pv['t1#n2'].from === 'item', 'provenance at write time: each datum under the problem it names (p1, p2; «item»)');
-  ok(part && pv[part].problem_id === 'p1' && pv[part].from === 'message', 'an item without a problem_ref of its own (an unknown) takes the message default (p1, «message»)');
+  ok(part && pv[part].problem_id === 'p1' && (pv[part].from === 'message' || (E.SCHEMA.properties.v.const !== 'ml2.x5' && pv[part].from === 'item')), 'an unknown on the message\'s problem (p1; «message» under x5 — under ml2.x6 every part names its problem, the expansion writes the message\'s: «item»)');
   const openB = { problems: open.problems, data: [{ id: 't1#n1', name: 'اتاق', value: '12', unit: 'متر', problem_id: 'p1', value_span: '۱۲' }, { id: 't1#n2', name: 'پرده', value: '3', unit: 'متر', problem_id: 'p2', value_span: '۳' }] };
   const r2 = run(openB, 'نه، اتاق ۱۴ متره.', { retract: [R({ span: 'اتاق ۱۴ متره', target: { kind: 'datum', id: 't1#n1', msg_id: '', old_span: '' }, fix_span: '۱۴ متره', fix_value: '14' })] }, { pref: 'p2', run: 't2', at: AT(10), mid: 'm6', log: r.log });
   const pv2 = r2.F.state.prov || {}; pv2['t1#n1'] = pv2['t1#n1'] || {};

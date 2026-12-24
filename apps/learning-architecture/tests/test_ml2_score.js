@@ -110,7 +110,7 @@ try {
   const outJ = path.join(tmp, 'rep.json');
   const res = cp.spawnSync(process.execPath, [path.join(__dirname, 'ml2_score.js'), dir, '--json', outJ], { encoding: 'utf8' });
   const rep = fs.existsSync(outJ) ? JSON.parse(fs.readFileSync(outJ, 'utf8')) : null;
-  ok(res.status === 0 && /ml2 scorer — contract ml2\.x5/.test(res.stdout) && /irreversible/.test(res.stdout) && rep && rep.scored === 40 && rep.missing === CASES.length - 40, 'CLI: table on stdout, JSON written (scored 40, the rest missing)');
+  ok(res.status === 0 && /ml2 scorer — contract ml2\.x6/.test(res.stdout) && /irreversible/.test(res.stdout) && rep && rep.scored === 40 && rep.missing === CASES.length - 40, 'CLI: table on stdout, JSON written (scored 40, the rest missing)');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
 /* ---------- ml2-b1 item 4: span equivalence (same meaning span; boundary particles / punctuation at the ends differ) ---------- */

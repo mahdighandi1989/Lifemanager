@@ -1,6 +1,6 @@
 /* ===== ML2 extractor (step S0 of docs/decisions/2026-12-23-ml2-design.md §3.1, §9 row S0) — a48_extract.js =====
    What it is: the skeleton of the second, small model call that reads the meaning of HER latest message into the strict extractor schema
-   (contract ml2.x5 since ml2-gaps, ml2.x4 since S6, ml2.x3 since S4, tests/ml2_eval/schema.json; build.py inlines it as APP.ML2_SCHEMA = {v, json, gemini}). Behind APP.Q31.ML2, default OFF:
+   (contract ml2.x6 since ml2-b2, ml2.x5 since ml2-gaps, ml2.x4 since S6, ml2.x3 since S4, tests/ml2_eval/schema.json; build.py inlines it as APP.ML2_SCHEMA = {v, json, gemini}). Behind APP.Q31.ML2, default OFF:
    with the flag off nothing here runs — the module only defines functions, X.run() returns null without calling anything, and no caller
    exists yet (shadow mode is S3). So the page behaves exactly as before.
      - context(input)   pure: the extractor's context (today, her message and two previous ones, the coach reply, the open records with ids)
@@ -65,6 +65,11 @@
     "- cause: kind=knot when she says she has the concept, the data or the method yet sees no way, or cannot see WHY a step holds ('I understand vectors, I just can't see which ones to add here'; 'every fact is on my desk and I still can't choose a school'); kind=skill when she knows the method and slipped ('I know long division, I simply dropped a digit'). The span is the whole clause that says it.",
     "- results: also a partial result, a special case she checked ('for 4 and 6 it holds'), or a relation she derived ('when the width doubles the area doubles too'). The span is her whole result clause, its verb included ('so y turns out 12'). Not a claim she has not checked (guess).",
     "- uncertain: a hedge as the answer to an open closed question ('kind of') => {field: answers, options: [yes, no]}; a confidence with no number ('I'm pretty confident the bank approves the loan') => {field: fcast, options: ['(no number: how sure, in percent?)']} and no fcast item; a value she gives two ways ('the hall was 8 or 9 metres, not sure') => {field: data, options: the readings}.",
+    "- problem_ref of an item: the message's unless the item is about another listed problem.",
+    "- answers: only to context.open.last_question (never a parked one); a yes to the coach's reply is no answer; a bare 'yes' to 'which day?' => uncertain.",
+    "- fcast_verdict: approx_span = the forecast's sign of approximation ('about 50'); approximate, no tolerance, another outcome number ('53') => uncertain, no verdict.",
+    "- plan_done: one plan only when her words tell it apart ('I made the call', two call plans => uncertain).",
+    "- retract: taking back her FINAL answer is target.kind ans (msg_id of that answer), never said.",
     "- defer: a request of hers for something the coach should produce or keep (a letter, a comparison table, a study timetable, a reading list, a reminder for Sunday) that context.reply does not deliver; an empty reply does not deliver it. ask_span = the request itself."
   ];
   X.idLines = function (ctx) {

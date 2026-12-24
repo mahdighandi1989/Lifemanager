@@ -38,23 +38,25 @@ const BY = 'runner-opus';
 
 /* ---------- a complete extractor output: the schema's explicit empties + the fields written ---------- */
 const deref = s => { while (s && s.$ref) { const d = SCHEMA.$defs[s.$ref.replace('#/$defs/', '')]; s = Object.assign({}, d, s); delete s.$ref; } return s; };
-function emptyOf(s0, name) {
+function emptyOf(s0, name, ctx) {
   const s = deref(s0), t = [].concat(s.type || []);
-  if (name === 'problem_ref') return 'none';
+  if (name === 'problem_ref') return (ctx && ctx.problem_ref) || 'none';   // ml2-b2 (x6): an item's problem is the message's unless written
   if (t.includes('array')) return []; if (t.includes('null')) return null; if (t.includes('boolean')) return false;
   if (t.includes('integer')) return s.minimum > 0 ? null : 0;
-  if (t.includes('object')) { const o = {}; for (const k of s.required || []) o[k] = emptyOf(s.properties[k], k); return o; }
+  if (t.includes('object')) { const o = {}; for (const k of s.required || []) o[k] = emptyOf(s.properties[k], k, ctx); return o; }
   if (t.includes('string')) { if ('const' in s) return s.const; if (s.enum) return s.enum.includes('') ? '' : s.enum.includes('none') ? 'none' : s.enum[0]; return ''; }
   return null;
 }
-function fill(s0, v, name) {
+function fill(s0, v, name, ctx) {
   const s = deref(s0), t = [].concat(s.type || []);
-  if (v === undefined) return emptyOf(s0, name);
-  if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && s.properties) { const o = {}; for (const k of s.required || []) o[k] = fill(s.properties[k], v[k], k); return o; }
-  if (t.includes('array') && Array.isArray(v) && s.items) return v.map(x => fill(s.items, x, name));
+  if (v === undefined) return emptyOf(s0, name, ctx);
+  if (typeof v === 'string' && t.includes('object') && s.properties && s.properties.span) v = { span: v };   // ml2.x6: a part authored as a bare span
+  if (t.includes('object') && v && typeof v === 'object' && !Array.isArray(v) && s.properties) { const o = {}; for (const k of s.required || []) o[k] = fill(s.properties[k], v[k], k, ctx); return o; }
+  if (t.includes('array') && Array.isArray(v) && s.items) return v.map(x => fill(s.items, x, name, ctx));
   return v;
 }
-const fullOut = (ctx, fields) => fill(SCHEMA, Object.assign({ v: SCHEMA.properties.v.const, msg_id: ctx.msg.id }, fields || {}), '');
+/* ml2-b2 (x6): an item without its own problem_ref takes the message's (as the eval expansion does); the message's own default stays «none» */
+const fullOut = (ctx, fields) => { const f = fields || {}; return fill(SCHEMA, Object.assign({ v: SCHEMA.properties.v.const, msg_id: ctx.msg.id }, f), '', { problem_ref: f.problem_ref }); };
 
 /* ---------- the authored outputs ---------- */
 const keyT = (t) => String(t == null ? '' : t).normalize('NFC').replace(/[\u200c\u200d]/g, '').replace(/\s+/g, ' ').trim();
