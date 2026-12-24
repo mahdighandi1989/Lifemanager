@@ -302,6 +302,42 @@
    "",
    "span-boundary",
    "same fix; span boundary"
+  ],
+  [
+   "plan_date-dd03",
+   "deadline_done",
+   "",
+   "span-boundary",
+   "the same close; the same outcome «با نمرهٔ عالی»"
+  ],
+  [
+   "plan_date-dd11",
+   "deadline_done",
+   "",
+   "real meaning error",
+   "the close is right; «حالا منتظرِ جوابم» (an aside) booked as how it went (dd07 / dd13 shape)"
+  ],
+  [
+   "uncertain-un03",
+   "answers",
+   "",
+   "real meaning error",
+   "a bare «آره» with two open questions (a date and a settle) bound to q2 — un18 shape; LOOP (no store settle: an answer applies nothing, and a settle question does not survive under ML2)"
+  ],
+  [
+   "retract-inf_09",
+   "retract",
+   "",
+   "span-boundary",
+   "the same plan text fix through the fold (fix_value 1 stated)"
+  ],
+  [
+   "retract-inf_06",
+   "retract",
+   "",
+   "disputed label",
+   "the model's target is the ruled label (pre35 only)",
+   "pre35"
   ]
  ]
 }
