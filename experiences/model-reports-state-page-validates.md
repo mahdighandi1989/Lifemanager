@@ -688,3 +688,14 @@ Three runs showed «solved — look back» after messages that were not answers:
 - Keep a value history per datum with validity windows, and evaluate every recomputation with the current value of each input.
 - When a user resolves a "stale" flag by rewriting the record, record the link the rewrite implies — otherwise the next change of the same input silently misses it.
 - Scope every bulk "withdraw" to the records its own cause created.
+
+## Update 2026-12-24 — a recomputation is only as current as its least-current input (Pólya R35 «stale35»)
+- **Regressions came from old paths, not from the new rules.** Switching every round-33 rule back changed nothing; the defects were in gates that ran before them (a digit-count test that hid a "18 million ⇒ 18.5 million" correction from the engine; a kind check that let an *answer* correction propagate like a datum). Bisect with the quarantine flags first, then look upstream of them.
+- **"Current inputs" means all of them.** A proposal recomputed with the corrected value but an operand that an earlier, still-open correction had already outdated (×1.1 after 10% ⇒ 12%), or an accepted proposal not fed back in, is as wrong as no recomputation. Feed open and accepted marks of other corrections into the same engine, across the chat ledger and the live record that quotes the same message.
+- **An operand with no recorded origin cannot be verified current.** Mark the dependent stale and give no number — and do not phrase it as a question; the dependency is known, only one input is not.
+- **Equal digits from different data are separated by provenance:** the datum's first statement time and its source message, never by which one comes first in a list.
+
+### How to Apply Elsewhere
+- Before shipping a "recompute with the new value" proposal, check every operand: changed datum (new value), other corrected datum (its current value), value with an open or accepted correction (that value), constant/unit-bearing/given number, or a duplicate of a value written elsewhere. Anything else ⇒ no number.
+- Gate the recompute engine on the reported *kind* of what changed (a result is not an input) and on an amount reader, not on a digit count.
+- When a regression appears after a rule change, flip the rule back first; if nothing changes, the cause is upstream.
