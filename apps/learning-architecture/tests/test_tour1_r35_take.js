@@ -87,7 +87,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
 
   // ===== C25-8 شکلِ دوم — C s23 ✏️ «۱ ⇐ ۱.۵ پیمونه شکر، ۱۰۰ ⇐ ۱۲۰ گرم کره» ⇒ سرانجامِ حدسِ «ضرب در ۳۵ تقسیم بر ۲۰ یعنی ۱٫۷۵» («رد شد») کنار نمی‌رود =====
   const GS = (R) => R.page.evaluate(() => APP.liveAll().map(r => { const pg = APP.S.get('eprog_' + r.p.id), so = (pg && pg.solve) || {}, g = (so.g || [])[1] || {}, L = so.live || {};
-    return { pid: r.p.id, g: String(g.text || ''), sup: g.outSup ? String(g.outSup.why || '') : '', og: (L.steps || []).filter(st => st.out && st.out.guess).length }; }).filter(x => /۱٫۷۵/.test(x.g)));
+    return { pid: r.p.id, g: String(g.text || g.guess || ''), sup: g.outSup ? String(g.outSup.why || '') : '', og: (L.steps || []).filter(st => st.out && st.out.guess).length }; }).filter(x => /۱٫۷۵/.test(x.g)));
   await rp('C_s23', 142, async (R) => { const G = await GS(R), g = G[0];
     chk(g && !/۱۰۰/.test(g.sup) && g.og > 0, 'C25-8 form 2 (C s23 ✏️ sugar/butter): the guess «… ۳۵ تقسیم بر ۲۰ یعنی ۱٫۷۵» keeps its refuted outcome — its own written computation does not use sugar or butter :: ' + JSON.stringify(G));
     /* شبیه: ✏️ ِ داده‌ای که حسابِ نوشتهٔ خودِ حدس به کارش برد (۳۵ ⇐ ۳۰) هنوز آن را کنار می‌گذارد */
@@ -95,6 +95,17 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(la.some(c => /^guess:/.test(c)), 'C25-8 look-alike: an edit of a datum the guess\'s own computation used (35⇒30) still sets the guess outcome aside :: ' + JSON.stringify(la)); });
   await rp('C_s23', 142, async (R) => { const G = await GS(R);
     chk(G[0] && /۱۰۰/.test(G[0].sup), 'TK35_GUESS on: the sugar/butter edit sets the guess outcome aside again (old path) :: ' + JSON.stringify(G)); }, 'C_s23_TK35_GUESS', ['TK35_GUESS']);
+
+  // ===== A34-34 — A s01 p66 «پس با ۱۸ و ۵۰۰ دوباره حساب کردم: ۱۸٫۵ × ۱٫۲۲ = …» ⇒ بازسنجیِ «به درخواستِ خودت» ِ سطرهای قدیمی (و «۲۱۶ هزار» ِ اصلاح‌شده) نه =====
+  const RE = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), C = s.coach || {}, M = s.msgs || [], k = M.length - 1; let i = k; while (i >= 0 && M[i].role !== 'user') i--;
+    return { after: M.slice(i + 1).map(m => String(m.text || '').slice(0, 300)), re: (C.arithBad || []).filter(b => b.re).map(b => b.expr + '=' + b.said) }; });
+  await rp('A_s01', 363, async (R) => { const o = await RE(R), j = JSON.stringify(o);
+    chk(!/به درخواستِ خودت/.test(o.after.join(' ')) && !o.re.some(x => /216/.test(x)), 'A34-34 (s01 p66): her own fresh computation with «دوباره حساب کردم» does not trigger a recheck «به درخواستِ خودت» of old ✗ lines, and «۲۱۶ هزار» she had corrected is not on the table :: ' + j.slice(0, 600)); });
+  await rp('A_s01', 363, async (R) => { const o = await RE(R);
+    chk(/به درخواستِ خودت/.test(o.after.join(' ')), 'TK35_RECHK on: the old recheck note comes back :: ' + JSON.stringify(o).slice(0, 300)); }, 'A_s01_TK35_RECHK', ['TK35_RECHK']);
+  /* شبیه: اعتراضِ واقعی (D arD1 p8 «دوباره حساب کردم: ۱۲ × ۳۰ همون ۳۵۰ میشه … حسابِ من که درسته!» — بازگفتِ همان سطرِ ✗) هنوز بازسنجی می‌شود */
+  await rp('D_arD1', 14, async (R) => { const o = await RE(R);
+    chk(o.re.some(x => /12 × 30|12×30/.test(x.replace(/\s+/g, ' '))) || /بازسنجی/.test(o.after.join(' ')), 'A34-34 look-alike (arD1 p8): her restatement of the ✗ line with «حسابِ من که درسته» is still rechecked :: ' + JSON.stringify(o).slice(0, 500)); }, 'D_arD1_p8');
 
   console.log('ran: ' + ran.join(', '));
   await b.close();
