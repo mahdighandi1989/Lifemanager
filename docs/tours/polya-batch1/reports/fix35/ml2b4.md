@@ -34,5 +34,13 @@ per-family table, FC verdict · 6 if READY: runners/ML2FC_TOUR.md (spec only) ·
    mwrhqw3ignii6) — a direct verdict on the cartons forecast made of the words of an answer to a PARKED which-question; A13 now holds a
    direct close whose words are a held answer's (test added). Wordless forecasts (empty span: pwC2 t29, tD2 t10, t13) ⇒ FCKEEP holds +1 Q.
 
+7. RUN 1 (a) DONE: 986 `.b4a` (0 malformed, 18 retried) + 465 `.r34b4a` (0 malformed, 22 retried). Every harmful item read
+   (`ml2b4_tools/reads.json` + b3 carry-over; tools classify / fam / table). With the b4 flags: FC 0 real irreversible errors on
+   eval AND r34, primary AND pre35 (5 + 7 harmful = span-boundary, + pwC2 t26 label artefact). FCKEEP's «how sure?» ask on an uncertain
+   forecast was DROPPED (+8 closed questions on eval) — the uncertain one stays a quiet hold; per-item hold kept. tD2 t14 (her
+   objection to a settled verdict) held under FCKEEP. Tokens a: 986 ⇒ 4 214 056 (in 2 385 075 / out 482 591 / thoughts 1 346 390);
+   465 ⇒ 3 126 428 (1 664 824 / 329 531 / 1 132 073).
+8. RUNNING — run 2 (b): r34b4b then b4b (S/b4/runs.log).
+
 ## Next step
 Wait for the runs (S/b4/runs.log); score each with `node ml2b4_tools/score.js <out> <evalDir> <r34Dir>`; read every FC / ST error.

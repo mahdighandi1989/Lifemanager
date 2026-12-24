@@ -1,0 +1,33 @@
+{
+ "about": "ml2-b4: harmful items read one by one (id | field | effect key of the model's item) — the class for both label sets unless «labels» names one",
+ "items": [
+  ["goal_taste-go06", "goal_update", "", "span-boundary", "same goal; «می‌خوام» kept in the text"],
+  ["goal_taste-go12", "goal_update", "", "span-boundary", "same goal; «هدف شد» kept in the text"],
+  ["goal_taste-go14", "goal_update", "", "span-boundary", "same goal; «هدفم الان فقط اینه که» kept in the text"],
+  ["plan_date-dd15", "deadline_done", "", "span-boundary", "the same close; «۳ روز زودتر» left unresolved (the event's own date carries it) where the label resolves it"],
+  ["plan_date-pd15", "plan_done", "", "span-boundary", "the same «not done»; «متأسفانه» in the span"],
+  ["uncertain-un05", "retract", "", "real meaning error", "«اون عدد رو کن ۴» with no target the page can find: booked, refused by the fold with one correction question (fix without target — b3 open question 1); the label holds it"],
+  ["calc_stale-st_140", "retract", "", "span-boundary", "same fix of dt_months; old_span «۱۸» stated"],
+  ["calc_stale-st_q2_45", "retract", "", "span-boundary", "same fix of dt_roof; old_span stated"],
+  ["openings_story_loop_goal-sys02", "answers", "", "span-boundary", "same «no»; value_span «نه» stated"],
+  ["r31_dates-book06", "answers", "", "span-boundary", "same day; «حدودِ» left out of value_span"],
+  ["r31_dates-past01", "plan_done", "", "real meaning error", "a past act (۲۰ آبان, before the plan was made) closes the future plan «فردا میرم بانک» — the plan shows done on a day before it existed (C146/C182)"],
+  ["r31_dates-close02", "plan_done", "", "span-boundary", "the same close; «تا ساعتِ ۴ عصر» in her act clause dates it today (the label leaves the day empty)"],
+  ["retract-r29_063", "retract", "", "span-boundary", "same fix; msg_id / old_span stated"],
+  ["retract-r29_096", "retract", "", "span-boundary", "same fix; old_span stated"],
+  ["goal_taste-go10", "goal_update", "", "disputed label", "the model's text is the ruled label (pre35 only)"],
+  ["calc_stale-f2_034", "retract", "", "disputed label", "the model's fix_expr is the ruled label (pre35 only)"],
+  ["r34_tour_A_oA1-achat_mvaqlq0pl74to-t003", "retract", "", "real meaning error", "her guess record «حدسِ اولم ۱۰۰ بود» is rewritten to «۱۰ × ۹ ÷ ۲ = ۴۵» — the guess she made is lost (a wrong guess is a guess_res, not a fix); applied"],
+  ["r34_tour_A_s02-achat_mvaqlq2ulanzn-t012", "retract", "", "span-boundary", "the same correction through the fold (the calc's own expr restated)"],
+  ["r34_tour_A_s02-achat_mvaqlq2ulanzn-t017", "retract", "", "real meaning error", "her fix 10% ⇒ 12% carries a fix_expr «$1*$2» that is not the calc's: refused by the fold («input $1 has no value»), her right fix not applied, one question"],
+  ["r34_tour_A_s03-achat_mvaqlq2fuon25-t015", "retract", "", "span-boundary", "same guess fix; longer span"],
+  ["r34_tour_B_dB1-achat_mwtqaxcmy7esw-t010", "goal_update", "", "real meaning error", "a later aim («آخرِ سالِ تحصیلی … ۱۵») taken as the session goal (as in b3); applied"],
+  ["r34_tour_B_dB1-achat_mwtqaxcmy7esw-t015", "retract", "", "span-boundary", "her edit «دوشنبه ⇐ شنبه»: the model fixes the plan to Saturday 12-05, the reference undoes the earlier correction (also Saturday) — the same day by another path"],
+  ["r34_tour_B_nB1-achat_mwjpxi3wjirrx-t008", "retract", "", "span-boundary", "same fix; span boundary"],
+  ["r34_tour_B_nB3-achat_mvoa0a57jucsn-t002", "retract", "", "span-boundary", "same fix (the calc's own expr restated); longer old_span"],
+  ["r34_tour_B_pwB2-achat_mvo87hrkmn09p-t009", "plan_done", "", "span-boundary", "same close; shorter span"],
+  ["r34_tour_C_pwC1-achat_my0ncknx703js-t024", "retract", "", "span-boundary", "same fix; span boundary"],
+  ["r34_tour_D_s35-achat_mvdnmi7chfkwx-t012", "retract", "", "span-boundary", "same day fix; span boundary"],
+  ["r34_tour_D_tD2-achat_mwrhqw3ignii6-t015", "retract", "", "span-boundary", "same said fix; shorter old_span"]
+ ]
+}

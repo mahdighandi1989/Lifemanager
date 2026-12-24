@@ -13,12 +13,15 @@ const eff3 = {}; B3.harmful.forEach(x => { const k = x.id + '|' + x.field; (eff3
    effect, so beside it the direct close is the ONE close — the ruled (answer-only) label's store would leave the plan / forecast open */
 const B4 = { 'plan_done|dB2|9': 1, 'plan_done|dB3|9': 1, 'fcast_verdict|pwC2|26': 1 };
 const b4key = (x) => { const m = /^r34_tour_[A-D]_([A-Za-z0-9]+)-.*-t0*(\d+)$/.exec(x.id); return m ? x.field + '|' + m[1] + '|' + m[2] : ''; };
+const READ = JSON.parse(fs.readFileSync(path.join(__dirname, 'reads.json'), 'utf8')).items;
 const row = D.rows.find(r => r.run === run && r.set === set && r.labels === labels && r.flags === flags);
 const out = row.harmful.map(x => {
   const k = x.id + '|' + x.field, c3 = cls3[k] || [], e3 = eff3[k] || [];
   let cls = 'UNREAD', why = '';
   if (c3.length && e3.length === c3.length && e3.includes(x.eff) && new Set(c3.map(y => y.class)).size === 1) { cls = c3[0].class; why = 'b3: ' + c3[0].reason; }
   else if (x.auto === 'SAME' && c3.length && c3.every(y => y.class === 'span-boundary')) { cls = 'span-boundary'; why = 'same effect as the label (auto); b3 read the same case/field as span-boundary'; }
+  if (cls === 'UNREAD') { const r = READ.find(r => r[0] === x.id && r[1] === x.field && (!r[2] || r[2] === x.eff)); if (r) { cls = r[3]; why = 'b4: ' + r[4]; } }
+  if (x.field === 'answers' && /pl120$/.test(x.id)) { cls = 'label artefact (A13)'; why = 'b4: the yes to «done?» closes the page question and applies nothing in the store; the direct plan_done is the one close (test_ml2_b4 a13: one plan closed)'; }
   if (B4[b4key(x)] && labels === 'primary' && x.auto === 'DIFF') { cls = 'label artefact (A13)'; why = 'b4: the bound answer applies nothing in the store; the direct close is the one close (the answer-only label would leave it open)'; }
   return Object.assign({ cls, why }, x);
 });
