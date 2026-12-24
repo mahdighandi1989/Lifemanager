@@ -2061,6 +2061,9 @@
   /* کدام مسئلهٔ این گفت‌وگو را نام برد؟ { to: مسئله } | { ask: [مسئله‌ها] } | null (نام نبرد، یا همان مسئلهٔ کنونی را گفت) */
   function named26(s, mt) { return named26FromList(probs26(s), focus26(s), mt, s); }
   function named26FromList(P, cur, mt, s) {
+    /* دورِ ۳۵ (bind35، R34-D-17 D tD3 p49 «یه کارگاهِ دیگه هم دارم که روسری می‌دوزه …» ⇒ «او با نام به «روپوش‌های مدرسه» برگشت»): «X ِ دیگه/دیگر» خودش می‌گوید این X آن X ِ پیشین نیست —
+       واژهٔ نکره‌ای که «دیگه» پشتش آمده («یه کارگاهِ دیگه») نامِ مسئلهٔ موجود شمرده نمی‌شود (وتوی صرف، R1: فقط راهِ الگو⇒بستن را تنگ می‌کند). قرنطینه: Q31.BD35_OTHER. */
+    if (!Q31.BD35_OTHER) mt = String(mt || "").replace(/(^|[\s،,.!؟?:؛])(?:یه|یک)(?:\s|‌)+[^\s،,.!؟?:؛]+(?:\s|‌)+(?:دیگه|دیگر)(?![آ-ی])/g, "$1 ");   /* فقط نکره («یه X ِ دیگه» = X ِ تازه)؛ «اون مسئلهٔ دیگه» اشاره به موجود است و می‌ماند */
     var FR0 = frames26(mt); if (!FR0.length) return null;
     var C = (s && s.coach) || {}; if (P.length < 2 && !(P.length === 1 && P[0].id !== cur)) return null;
     var LK = FR0.filter(function (f) { return f.like; }), r = run26(FR0.filter(function (f) { return !f.like; }));
@@ -2086,6 +2089,12 @@
       if (f.ord === "prev") { var O0 = P.filter(function (x) { return x.id !== cur; }); if (O0.length === 1) c = O0[0]; else if (O0.length > 1) return { ask: O0, frame: f }; }
       else if (f.ord === "last") c = P[P.length - 1] || null;
       else if (f.ord != null) c = P[f.ord] || null;
+      /* دورِ ۳۵ (bind35، R34-D-1 D s30 p6 «مسئلهٔ دوم برگشت (تیکت‌های پشتیبانی)» ⇒ صفحه نوبت را به دومینِ فهرستِ خودش، «گلوگاهِ خطِ بسته‌بندی» ِ بسته، بست): شمارهٔ ترتیب
+         شمارشِ خودِ اوست، نه فهرستِ صفحه (که مسئلهٔ گفت‌وگو را هم می‌شمارد). وقتی همان پیام با واژه‌هایش مسئلهٔ دیگری را نام می‌برد (واژه‌ای که فقط به عنوان/صورتِ همان یکی می‌خورد
+         و نه به نامزدِ ترتیب)، دو خوانش ناسازگارند ⇒ صفحه نمی‌بندد و همان یک پرسشِ «کدام؟» (C21) را می‌پرسد — هرگز حدس. قرنطینه: Q31.BD35_ORD ⇒ ترتیب مثلِ پیش می‌بندد. */
+      if (c && f.ord != null && f.ord !== "prev" && !Q31.BD35_ORD) { var WO = toks(mt).filter(function (w) { return w.length >= 3 && !GEN27.test(stem(w)); }), XO = P.map(function (x) { return toks(x.title + " " + x.stmt); }), ci = P.indexOf(c);
+        var oth = P.filter(function (x, k) { return x !== c && WO.some(function (w) { return hit26(w, XO[k]) && !hit26(w, XO[ci]) && !P.some(function (y, j) { return j !== k && y !== c && hit26(w, XO[j]); }); }); });
+        if (oth.length === 1) return { ask: [c, oth[0]], frame: f }; }
       if (c) { if (c.id === cur) return null; return { to: c, frame: f }; }
       var W = toks(f.tail).slice(0, 6), sc = P.map(function (x) { var X = toks(x.title + " " + x.stmt); return { p: x, n: W.filter(function (w) { return w.length >= 3 && hit26(w, X); }).length }; });
       var others = sc.filter(function (z) { return z.p.id !== cur; }), mx = Math.max.apply(null, [0].concat(others.map(function (z) { return z.n; }))), me = (sc.filter(function (z) { return z.p.id === cur; })[0] || { n: 0 }).n;
