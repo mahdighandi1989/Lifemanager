@@ -60167,7 +60167,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        قرنطینه: Q31.BD35_SHOWN ⇒ پیشنهاد مثلِ پیش. */
     var sh35 = (!Q31.BD35_SHOWN && s0.coach && s0.coach.plShown35 && s0.coach.plShown35.at === at) ? (s0.coach.plShown35.ids || []) : [];
     var unseen35 = function (c) { if (!sh35.length || !c) return true; if (c.q && sh35.indexOf(c.q.id) >= 0 && !pends26(s0).some(function (P) { return (P.items || []).some(function (it) { return it && it.plan === c.q.id && it.gone31 && String(it.gone31.at || "") < at; }); })) return false; if (c.ask && c.ask.it && c.ask.it.plan && sh35.indexOf(c.ask.it.plan) >= 0 && !(c.ask.it.gone31 && String(c.ask.it.gone31.at || "") < at)) return false; return true; };
-    if (sh35.length) C = C.filter(unseen35);
+    /* … جز وقتی چند نامزد هست («زنگ زدم» با دو تماسِ باز، B dB2): سکوتِ مدل آن‌جا داوریِ «هیچ‌کدام» نیست، ابهام است ⇒ همان یک پرسشِ «کدام؟» می‌ماند */
+    if (sh35.length && C.filter(function (c) { return c.k === 2; }).length < 2 && C.length <= 1) C = C.filter(unseen35);
     /* دورِ ۳۳ (take33، B31·D45 dB1 p13 «آزمون رو امروز گرفتم» ⇒ «یکشنبه … گذشت — انجام شد؟» ماند): مدل گزارش کرد کاری گذشته انجام شد (coach_state.past، وارسی‌شده در pastAct32) ولی
        plan_done نداد. یکی بودنش با کارِ ثبت‌شده معناست ⇒ صفحه نمی‌بندد؛ فقط وقتی دقیقاً یک کارِ بازِ ثبت‌شده که روزش رسیده یا گذشته (برنامهٔ تاریخ‌دار، یا ردیفِ «روزش گذشت») با متنِ
        همان گزارش واژه‌ای مشترک دارد، همان یک پرسشِ بستهٔ «… همان ⟨کار⟩ بود؟ انجام شد؟» پرسیده می‌شود (آره ⇒ بسته). */
@@ -60447,12 +60448,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (Q31.BD35_SAME || !s0 || !q || q.done || q.state === "done" || q.state === "notdone" || !/^\d{4}-\d\d-\d\d$/.test(String(w || "")) || w < today()) return false;
     var P0 = null, it0 = null; pends26(s0).forEach(function (P) { (P.items || []).forEach(function (it) { if (!it0 && it && it.plan === q.id && !it.pred) { P0 = P; it0 = it; } }); });
     var I = null, HD = []; try { I = PR.whenInfo(String(ut || "")); } catch (e) { } try { (PR.herDates(String(ut || ""), s0) || []).forEach(function (o) { if (o) HD = HD.concat([o.date], o.opts || []); }); } catch (e) { }
+    /* نقلِ مدل باید همان کار را بگوید (دست‌کم یک واژهٔ کارِ همان برنامه، جز روز) — گزارشِ same برای برنامهٔ دیگری («وسطِ ماه یعنی حدودِ ۱۵ دی» ⇏ «بعد از عید … دوره‌ی دوم») وتو می‌شود */
+    if (!act32(String(ut || ""), String(q.text || ""))) return false;
     /* روزِ مدل باید روزی باشد که حرفِ خودش نام می‌برد (herDates/whenInfo) — وگرنه هیچ */
     var wHers = HD.indexOf(w) >= 0 || (!!I && (I.date === w || (I.opts || []).indexOf(w) >= 0)); if (!wHers) return false;
     /* دو خوانشِ حرفِ خودش ناسازگار («سه‌شنبه‌ی هفته‌ی بعد» = ۱۷ آذر، «۱۰ آذر») ⇒ صفحه یکی را نمی‌گزیند: «کدام یکی؟» */
     var alt = I && I.date && I.date !== w && (I.opts || []).indexOf(w) < 0 && I.date >= today() ? I.date : "";
     if (!alt) HD.forEach(function (d) { if (!alt && d && d !== w && d >= today() && HD.indexOf(w) >= 0 && (PR.herDates(String(ut || ""), s0) || []).some(function (o) { return o && o.amb && (o.opts || []).indexOf(w) >= 0 && (o.opts || []).indexOf(d) >= 0; })) alt = d; });
-    var asked = !!it0 || !!q.whenAsk || !!q.whenPend || !!q.dateAsk;
+    /* پاسخِ پرسشِ خودِ صفحه (R3) فقط وقتی: قلمِ پرسشِ همین برنامه تازه‌ترین پرسشِ باز است (پیامش بلافاصله پس از آن)، یا روزِ او یکی از گزینه‌هایی است که خودِ صفحه پرسیده بود
+       («۱۲ آبان یا ۱۴ آبان — کدام یکی؟» ⇐ «همون سه‌شنبه ۱۲ آبانه»؛ همان قاعدهٔ C134: پرسشِ کهنه با جملهٔ همان کار). روزِ تازه‌ای بیرون از پرسشِ صفحه ⇒ راهِ پرسش (پایین). */
+    var open35 = pends26(s0).filter(function (P) { return P.state === "open"; }).slice(-1)[0] || null;
+    var optsIt = it0 ? [].concat(it0.opts || [], it0.amb && P0 ? (ambO26(it0, P0.d0) || []) : []) : [];
+    var asked = !!it0 && (P0 === open35 || optsIt.indexOf(w) >= 0);
     if (asked && !alt && q.when !== w) {   /* پاسخِ پرسشِ خودِ صفحه (R3) با روزِ وارسی‌شده ⇒ همان روز */
       var line = "";
       if (it0) { it0.date = w; it0.amb = false; it0.free = false; delete it0.opts; delete it0.fq; line = bookItem26(s0, P0, it0); P0.items = (P0.items || []).filter(function (z) { return z !== it0; }); if (!P0.items.length) { P0.state = "booked"; P0.answeredAt = at; } }
