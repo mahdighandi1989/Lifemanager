@@ -68197,6 +68197,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    question (none when the coach's reply asks) instead of a quiet hold, and a due the model calls «unresolved»
                    that the page's calendar reads as exactly one day is booked on that day (the page's reading); a confidence
                    with no claim words of hers (an empty fcast span) is no wordless forecast — held with ONE question (none when the reply asks);
+                   a fix of a forecast that names no forecast id (her objection to a settled verdict) is held as uncertain the same way;
        ML2_STU     a calc judged on an input that has no value in the store (her datum was dropped by the verifier, or never
                    booked) is UNJUDGED (calc.unjudged) — the coach block shows «·», never ✗, and the shadow counts no wrong line */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false };
@@ -68629,6 +68630,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (emptyRetract(r)) {
         skipped.push({ field: "retract", i: i, reason: "held as uncertain (Q3): it names neither a target nor a fix" + (replyAsks ? "; the coach's reply already asks — no page question" : "") });
         if (!replyAsks) asks.push({ kind: "which", field: "retract", i: i, span: str(r.span), options: [], src_msg: mid, why: "a take-back that names neither what nor how (held as uncertain)" });
+        return "";
+      }
+      /* ml2-b4 (FCKEEP, r34 tD2 t14): a fix of a FORECAST that names no forecast id — her objection to a settled verdict (a settled forecast is not
+         in context.open, so it cannot be named) — is held as uncertain: ONE «which?» question, none when the coach's reply asks; the fold
+         would refuse it with a correction question about an «unknown fcast» */
+      if (flagOn("ML2_FCKEEP") && tg.kind === "fcast" && !str(tg.id)) {
+        skipped.push({ field: "retract", i: i, reason: "FCKEEP: a forecast fix that names no forecast — held as uncertain" + (replyAsks ? "; the coach's reply already asks — no page question" : "") });
+        if (!replyAsks) asks.push({ kind: "which", field: "retract", i: i, span: str(r.span), options: [], src_msg: mid, why: "a forecast fix that names no forecast (held as uncertain)" });
         return "";
       }
       var a10 = false;

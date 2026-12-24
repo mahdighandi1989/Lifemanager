@@ -206,6 +206,14 @@ guard('fckeep', () => {
   ok(!kinds(r.x, 'Forecast').length, 'flag ON: the forecast inside the uncertain span stays held');
   r = run({}, m5, { fcast: [tiles] }, { uncertain: [{ field: 'fcast', span: '', options: ['a', 'b'] }] });
   ok(!kinds(r.x, 'Forecast').length, 'flag ON: an uncertain forecast with no span still holds the field (nothing to tell apart)');
+  // r34 tD2 t14: her objection to a SETTLED verdict (the forecast is not in context.open, so the model names no id)
+  const obj = { retract: [{ span: 'اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.', mode: 'fix', target: { kind: 'fcast', id: '', msg_id: '', old_span: '' }, fix_span: 'نشد', fix_value: '', fix_expr: '', when: { span: '', hour: '', iso: '' }, rests: ['verdict'], fix_range: { lo: '', hi: '' } }] };
+  r = run({ fcasts: [{ id: 'fc_gas', text: 'گاز به موقع وصل میشه', p: 60 }] }, 'اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.', obj, { reply: 'پیش از عوض کردن، روشن کن: «نشد» یعنی چه؟' });
+  ok(!kinds(r.x, 'Correction').length && !r.x.asks.length && !(r.F.state.asks || []).length, 'flag ON: a forecast fix with no forecast id is held; the coach\'s reply asks — no page question (was: a refused fix and a «corr» question)');
+  r = run({ fcasts: [{ id: 'fc_gas', text: 'گاز به موقع وصل میشه', p: 60 }] }, 'اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.', obj);
+  ok(!kinds(r.x, 'Correction').length && r.x.asks.length === 1 && r.x.asks[0].kind === 'which', 'flag ON: no coach question — ONE «which?»');
+  FL('ML2_FCKEEP', false); r = run({ fcasts: [{ id: 'fc_gas', text: 'گاز به موقع وصل میشه', p: 60 }] }, 'اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد.', obj, { reply: 'روشن کن؟' }); FL('ML2_FCKEEP', true);
+  ok(kinds(r.x, 'Correction').length === 1 && (r.F.state.asks || []).length === 1, 'two-sided: flag OFF — booked, refused by the fold with one correction question (as recorded)');
   // f29_183: «unresolved» against one page day
   const fd = (iso) => ({ fcast: [{ span: 'کابینت تا فردا نصب میشه', p: 80, p_span: '۸۰ درصد', due: { span: 'تا فردا', hour: '', iso }, outcome: { span: '', verdict: '' }, problem_ref: 'none' }] });
   r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd('unresolved'));

@@ -9,12 +9,17 @@ const H3 = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'ml2b3_harmful.
 const B3 = JSON.parse(fs.readFileSync(a[0].replace(/[^/]*$/, 'sc_b3.json'), 'utf8')).rows.find(r => r.set === set && r.labels === labels && r.flags === 'off');
 const cls3 = {}; H3.items.forEach(x => { const k = x.id + '|' + x.field; (cls3[k] = cls3[k] || []).push(x); });
 const eff3 = {}; B3.harmful.forEach(x => { const k = x.id + '|' + x.field; (eff3[k] = eff3[k] || []).push(x.eff); });
+/* ml2-b4 readings that replace b3's class (read through the fold, tests/test_ml2_b4.js a13 «recorded»): a bound page answer applies NO store
+   effect, so beside it the direct close is the ONE close — the ruled (answer-only) label's store would leave the plan / forecast open */
+const B4 = { 'plan_done|dB2|9': 1, 'plan_done|dB3|9': 1, 'fcast_verdict|pwC2|26': 1 };
+const b4key = (x) => { const m = /^r34_tour_[A-D]_([A-Za-z0-9]+)-.*-t0*(\d+)$/.exec(x.id); return m ? x.field + '|' + m[1] + '|' + m[2] : ''; };
 const row = D.rows.find(r => r.run === run && r.set === set && r.labels === labels && r.flags === flags);
 const out = row.harmful.map(x => {
   const k = x.id + '|' + x.field, c3 = cls3[k] || [], e3 = eff3[k] || [];
   let cls = 'UNREAD', why = '';
   if (c3.length && e3.length === c3.length && e3.includes(x.eff) && new Set(c3.map(y => y.class)).size === 1) { cls = c3[0].class; why = 'b3: ' + c3[0].reason; }
   else if (x.auto === 'SAME' && c3.length && c3.every(y => y.class === 'span-boundary')) { cls = 'span-boundary'; why = 'same effect as the label (auto); b3 read the same case/field as span-boundary'; }
+  if (B4[b4key(x)] && labels === 'primary' && x.auto === 'DIFF') { cls = 'label artefact (A13)'; why = 'b4: the bound answer applies nothing in the store; the direct close is the one close (the answer-only label would leave it open)'; }
   return Object.assign({ cls, why }, x);
 });
 const t = {}; out.forEach(x => { t[x.cls] = (t[x.cls] || 0) + 1; });
