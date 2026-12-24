@@ -47,6 +47,9 @@ function view(diff) {
     class: e.class, rule: e.rule, harm: e.harm || '' }));
 }
 const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
+/* the round-33 recorded set (S5): the «whole recorded set» assertions of the gaps section are about it; ml2rec35 added round-34 runs as
+   r34_tour_<run>/ directories beside it, which these measured-set closures do not cover (ml2rec35 hand-back) */
+const R33DIRS = () => fs.readdirSync(REC).filter(x => !/^r\d+_tour_/.test(x) && fs.statSync(path.join(REC, x)).isDirectory());
 
 (async () => {
   const b = await chromium.launch(); const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ml2s5-'));
@@ -119,7 +122,7 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       SIX.forEach(([run, span, val, g]) => { const X = stateAt(run, span), c = lineOf(X, span);
         ok(c && c.ok && c.exact && c.result === val && (g === '3a' || c.said), '(' + g + ') ' + run + ' «' + span + '»: ✓ exact, stored ' + val + (g === '3b' ? ' (her «' + (c && c.said) + '» under the carried scale ' + (c && c.carried) + ')' : ' (the fix written before it applied first)') + ' :: ' + J(c)); });
       /* no new false ✓: across the 198 turns the carried scale makes exactly the three lines above ✓, and her two wrong lines of A_s06 stay ✗ */
-      const carried = []; fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => loadRecs(path.join(REC, run)).forEach(r => (r.events || []).forEach(e => { if (e.kind === 'Calc' && e.payload.said) carried.push(run + ' «' + e.span + '»'); })));
+      const carried = []; R33DIRS().forEach(run => loadRecs(path.join(REC, run)).forEach(r => (r.events || []).forEach(e => { if (e.kind === 'Calc' && e.payload.said) carried.push(run + ' «' + e.span + '»'); })));
       ok(carried.length === 3 && SIX.filter(x => x[3] === '3b').every(x => carried.some(k => k.indexOf(x[0]) === 0 && NT(k).indexOf(NT(x[1])) >= 0)), '(3b) the carried scale changes exactly those three lines in the whole recorded set :: ' + J(carried));
       [['A_s06', '۲ تا لپ‌تاپِ ۱ میلیون و ۸۰۰ خریدم، ۵۰۰ می‌مونه'], ['A_s06', 'نصفش هم میشه ۳۰۰ تا']].forEach(([run, span]) => { const c = lineOf(stateAt(run, span), span);
         ok(c && !c.ok && !c.said, '(3b) her wrong line stays ✗ with her number: ' + run + ' «' + span + '» :: ' + J(c && [c.result, c.value])); });
@@ -134,7 +137,7 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       ok(pl && pl.held === 't10#h1' && pl.src_msg !== X.r.msg_id && /چیدمان/.test(pl.text) && pl.when && X.st.held.some(h => h.id === 't10#h1' && h.resolved), '(2) A_s10: the held plan is booked from ITS message with the day of her next one; the hold resolved :: ' + J([pl, X && X.st.held]));
       /* (4) every replaced line in the set keeps its own result */
       let nRep = 0, badRep = [];
-      fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => { const R0 = loadRecs(path.join(REC, run)), sids = [...new Set(R0.map(r => r.sid))];
+      R33DIRS().forEach(run => { const R0 = loadRecs(path.join(REC, run)), sids = [...new Set(R0.map(r => r.sid))];
         sids.forEach(sid => { const log = []; R0.filter(r => r.sid === sid).forEach(r => (r.events || []).forEach(e => log.push(e))); const st = EV.fold(log, {}).state, own = {};
           log.forEach(e => { if (e.kind === 'Calc') own[e.payload.rid] = e.payload.result; });
           (st.calcs || []).filter(c => c.replacedBy).forEach(c => { nRep++; if (own[c.id] !== undefined && c.result !== own[c.id]) badRep.push(run + ' ' + c.id + ' ' + c.result + ' ≠ ' + own[c.id]); }); }); });
@@ -150,7 +153,7 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       ok(c && c.ok && c.exact && c.result === '2200000000' && c.stale && c.stale.frag === '5' && c.stale.fix === '4', '(Q1) A_s04 t16: after her take-back of «۵ نفریم» the line is ✓ at write time and STALE now (5 ⇒ 4), never ✗ :: ' + J(c));
       /* every take-back of the set: the lines whose input value then ≠ now (stale by the write-time rule) are exactly this one line */
       const wroteStale = [];
-      fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => { const R0 = loadRecs(path.join(REC, run));
+      R33DIRS().forEach(run => { const R0 = loadRecs(path.join(REC, run));
         [...new Set(R0.map(r => r.sid))].forEach(sid => { const log = []; R0.filter(r => r.sid === sid).forEach(r => { (r.events || []).forEach(e => log.push(e));
           if (!(r.events || []).some(e => e.kind === 'Undo')) return; const st = EV.fold(log.slice(), {}).state;
           (st.calcs || []).forEach(x => { if (x.stale && x.stale.by === '' && !wroteStale.some(w => w.indexOf(run + ' «' + x.span) === 0)) wroteStale.push(run + ' «' + x.span + '» ' + (x.ok ? '✓' : '✗')); }); }); }); });
@@ -158,7 +161,7 @@ const keyOf = (r) => r.ctx.msg.text + '|' + r.turn;
       c = lineOf(stateAt('A_s06', 'نصفش هم میشه ۱ میلیون و ۳۰۰'), 'نصفش هم میشه ۱ میلیون و ۳۰۰');
       ok(c && c.ok && !c.exact && c.rounded && c.result === '1300000' && c.value === '1260000', '(Q2) A_s06 t2: 2 520 000 / 2 = 1 260 000 written «۱ میلیون و ۳۰۰» — its rounding at her last written digit (100 000, the step of «یک میلیون و سیصد هزار») ⇒ ✓ ≈, stored 1 300 000 :: ' + J(c));
       /* no new false ✓: the rounded lines of the whole set are the four of before plus this one; her wrong lines of A_s06 stay ✗ (checked above) */
-      const rounded = []; fs.readdirSync(REC).filter(x => fs.statSync(path.join(REC, x)).isDirectory()).forEach(run => { const R0 = loadRecs(path.join(REC, run));
+      const rounded = []; R33DIRS().forEach(run => { const R0 = loadRecs(path.join(REC, run));
         [...new Set(R0.map(r => r.sid))].forEach(sid => { const log = []; R0.filter(r => r.sid === sid).forEach(r => (r.events || []).forEach(e => log.push(e)));
           (EV.fold(log, {}).state.calcs || []).forEach(x => { if (x.ok && !x.exact && x.result !== '') rounded.push(run + ' «' + x.span + '»'); }); }); });
       ok(J(rounded.sort()) === J(['A_s06 «نصفش هم میشه ۱ میلیون و ۳۰۰»', 'A_s08 «حدودِ ۱۰۲ دقیقه»', 'A_s08 «۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه»', 'D_s31 «(۱۰/۳)^۳ حدود ۳۷»', 'D_s31 «۲.۵^۴ حدود ۳۹»'].sort()),
