@@ -151,6 +151,18 @@ guard('a13', () => {
   const o2 = { plans: [{ id: 'pl1', text: 'زنگ به بانک', when: DAY(-1) }, { id: 'pl2', text: 'ایمیلِ استاد', when: DAY(-1) }] };
   r = run(o2, 'به بانک زنگ زدم. ایمیلِ استاد رو هم زدم', { plan_done: [{ plan_id: 'pl1', done: true, span: 'به بانک زنگ زدم', when: { span: '', hour: '', iso: '' } }, { plan_id: 'pl2', done: true, span: 'ایمیلِ استاد رو هم زدم', when: { span: '', hour: '', iso: '' } }] });
   ok(kinds(r.x, 'PlanDone').length === 2 && r.F.state.plans.every(p => p.state === 'done'), 'two-sided: two different plans closed in one message stay two closes');
+  // r34 tD2 t15 (run b4a): «همون درسته، شد» corrects her words about ANOTHER forecast; the model answers a PARKED which-question about the
+  // cartons forecast with it AND books a direct verdict on the cartons forecast — the answer is held (Q4a), so the verdict is held with it
+  const fcs = { fcasts: [{ id: 'fc_box', text: 'کارتن‌ها روی هم حدودِ ۴۰ تا میشن', p: 70 }, { id: 'fc_gas', text: 'گاز به موقع وصل میشه', p: 60 }],
+    questions: [{ id: 'q_which_3', kind: 'which', text: 'page question: which reading of «کارتن‌ها رو شمردم: ۴۲ تا شد»? options: شد | نشد', options: ['value', 'skip'], status: 'parked' }] };
+  const tw = { answers: [{ question_id: 'q_which_3', value: 'value', value_span: 'شد', span: 'همون درسته، شد.' }], fcast_verdict: [{ fc_id: 'fc_box', outcome: 'hit', span: 'شد', approx_span: '' }] };
+  r = run(fcs, 'نه ببخشید، اشتباه کردم؛ همون درسته، شد.', tw);
+  ok(!kinds(r.x, 'Verdict').length && !kinds(r.x, 'Answer').length && r.x.skipped.some(s => s.field === 'fcast_verdict' && /A13/.test(s.reason)), 'flag ON: a direct verdict made of the words of a held answer (a parked question) is held with it (r34 tD2 t15)');
+  FL('ML2_A13', false); r = run(fcs, 'نه ببخشید، اشتباه کردم؛ همون درسته، شد.', tw); FL('ML2_A13', true);
+  ok(kinds(r.x, 'Verdict').length === 1, 'two-sided: flag OFF — the verdict is booked around the held answer (as recorded)');
+  const shownQ = Object.assign({}, fcs, { questions: [Object.assign({}, fcs.questions[0], { status: 'open' })], last_question: { id: 'q_which_3', kind: 'which', text: '' } });
+  r = run(shownQ, 'همون درسته، شد.', { answers: [tw.answers[0]], fcast_verdict: [tw.fcast_verdict[0]] });
+  ok(kinds(r.x, 'Verdict').length === 1 && kinds(r.x, 'Answer').length === 1, 'two-sided: the same pair when the question IS the one shown right before — the answer binds and the direct verdict is the one record');
   // the recorded turns (the page's own contexts): exactly one close per target in the store, the answer bound
   const RA = require('./ml2_real_arm.js'), REC = path.join(__dirname, 'ml2_eval', 'recorded');
   const r34 = RA.recCases(path.join(__dirname, 'fixtures', 'ml2rec'), '^r34_tour_');

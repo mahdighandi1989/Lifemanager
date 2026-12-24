@@ -79,7 +79,8 @@
        ML2_A13     one close / verdict per target in one output: a second plan_done / deadline_done of the same id, or a second
                    fcast_verdict of the same forecast, is no second record (skipped, no question); beside an answer to the page
                    question shown right before, the direct item stays the record (a bound answer applies nothing in the store) and
-                   the fold refuses any later second close of the same target;
+                   the fold refuses any later second close of the same target; a direct close whose words are this output's answer
+                   to a question NOT shown right before (held by Q4a) is held with that answer;
        ML2_FCKEEP  a forecast she states is never silently lost: an uncertain forecast holds only the forecast items it overlaps
                    (not every forecast of the message), an uncertain forecast with fewer than two readings asks ONE «how sure?»
                    question (none when the coach's reply asks) instead of a quiet hold, and a due the model calls «unresolved»
@@ -401,14 +402,25 @@
     }
     /* ml2-b4 (ML2_A13): one close / verdict per target in one output — the first item is the record, a second one of the same id books
        nothing (no question: the target is closed by the first) */
-    var closeSeen = {};
-    function secondClose(field, i, id) {
-      if (!flagOn("ML2_A13")) return false; var k = field + "|" + str(id); if (!str(id)) return false;
+    var closeSeen = {}, shown13 = EV.shownQuestions(ctx);
+    /* ml2-b4 (ML2_A13, r34 tD2 t15 of run b4a): a direct close / verdict whose words ARE an answer of this output to a page question that is
+       NOT the one shown right before (Q4a holds that answer) is the same act as that held answer — held with it, never booked around it */
+    function answerHeld(field, i, span) {
+      var hit = null; (out.answers || []).forEach(function (a) { if (hit || !a || own(shown13, str(a.question_id))) return;
+        var sa = str(a.span), sv = str(a.value_span), sp = str(span);
+        if (sp && ((sa && (V.spanIn(sa, sp) || V.spanIn(sp, sa))) || (sv && V.spanIn(sp, sv)))) hit = a; });
+      if (!hit) return false;
+      skipped.push({ field: field, i: i, reason: "A13: these words are the answer to " + str(hit.question_id) + ", which is not the page question shown right before (held, Q4a) — the close is held with it" }); return true;
+    }
+    function secondClose(field, i, id, span) {
+      if (!flagOn("ML2_A13")) return false;
+      if (answerHeld(field, i, span)) return true;
+      var k = field + "|" + str(id); if (!str(id)) return false;
       if (!own(closeSeen, k)) { closeSeen[k] = i; return false; }
       skipped.push({ field: field, i: i, reason: "A13: a second close of " + str(id) + " in one output (item " + closeSeen[k] + " is the record) — nothing booked, no question" }); return true;
     }
     each("plan_done", out.plan_done, function (p, i) {
-      if (secondClose("plan_done", i, p.plan_id)) return "";
+      if (secondClose("plan_done", i, p.plan_id, p.span)) return "";
       if (fitsTwo("plan_done", i, p.span, p.plan_id)) return "";
       var w = closeWhen(p.when, "plan_done", i); if (w) return w;
       push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false, when: whenOf(p.when) } }); closed.push(str(p.span)); return "";
@@ -420,7 +432,7 @@
       push("Deadline", Object.assign({ span: d.span, payload: pd }, hs ? { src_msg: hs.src_msg } : {}), d.problem_ref); return "";
     });
     each("deadline_done", out.deadline_done, function (d, i) {
-      if (secondClose("deadline_done", i, d.deadline_id)) return "";
+      if (secondClose("deadline_done", i, d.deadline_id, d.span)) return "";
       if (fitsTwo("deadline_done", i, d.span, d.deadline_id)) return "";
       var w = closeWhen(d.when, "deadline_done", i); if (w) return w;
       push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done", when: whenOf(d.when), outcome: str(d.outcome && d.outcome.span) } }); closed.push(str(d.span)); return "";
@@ -458,7 +470,7 @@
     var replyAsks0 = V.asks(str(ctx.reply));
     each("fcast_verdict", out.fcast_verdict, function (f, i) {
       if (!f.span) return "a settle needs her words";
-      if (secondClose("fcast_verdict", i, f.fc_id)) return "";
+      if (secondClose("fcast_verdict", i, f.fc_id, f.span)) return "";
       /* ml2-b4 (ML2_A11, un13): a PART of the forecast reported (V50.shares) settles nothing while its period may still be open — no due
          before today in its context row (a forecast without a due may still be open). Held: ONE closed hit / miss question, none when the
          coach's reply already asks. After the period, a part met is a miss: a hit on a part is refused (irreversible ⇒ one question) */

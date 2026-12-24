@@ -28,5 +28,11 @@ per-family table, FC verdict · 6 if READY: runners/ML2FC_TOUR.md (spec only) ·
    test_ml2_store's no-op invariant now admits an expr fix with the same result (f2_034 under the ruled label: the row carries expr).
 5. Tools `reports/fix35/ml2b4_tools/` (lib, score, one). b3 run re-scored: reproduces b3 (primary = ruled 102 / 71, pre35 113 / 73).
 
+6. r34 run a DONE (465, 0 malformed). FC with the b4 flags: 7 harmful = 6 span-boundary (same verdict, longer/shorter span) + pwC2 t26
+   (primary label: answer only — the store's answer path applies nothing, so the label's store would leave the forecast open; the
+   model's direct verdict is the one settle she gave: label artefact, not a real error). NEW shape found and fixed: tD2 t15 (session
+   mwrhqw3ignii6) — a direct verdict on the cartons forecast made of the words of an answer to a PARKED which-question; A13 now holds a
+   direct close whose words are a held answer's (test added). Wordless forecasts (empty span: pwC2 t29, tD2 t10, t13) ⇒ FCKEEP holds +1 Q.
+
 ## Next step
 Wait for the runs (S/b4/runs.log); score each with `node ml2b4_tools/score.js <out> <evalDir> <r34Dir>`; read every FC / ST error.

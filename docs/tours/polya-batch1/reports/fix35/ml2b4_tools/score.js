@@ -41,7 +41,7 @@ function effects(recs, cs) {
 function main() {
   const a = process.argv.slice(2), outFile = a[0], pairs = []; for (let i = 1; i + 1 < a.length; i += 2) pairs.push([a[i], a[i + 1]]);
   const rows = [];
-  for (const [ed, rd] of pairs) for (const [set, dir] of [['eval', ed], ['r34', rd]]) {
+  for (const [ed, rd] of pairs) for (const [set, dir] of [['eval', ed], ['r34', rd]].filter(x => x[1] !== '-')) {
     const R = L.records(dir);
     for (const labels of ['primary', 'pre35']) {
       const cs0 = L.cases(set, labels, R.norm), cs = cs0.filter(c => R.norm[c.id]);
