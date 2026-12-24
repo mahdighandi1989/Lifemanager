@@ -52732,7 +52732,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       (Cu.length ? " — «" + Cu.join("، ") + "»: بی پیشنهاد — صفحه نتوانست آن را با مقدارِ جاریِ همهٔ داده‌های اصلاح‌شده دوباره حساب کند؛ خودت دوباره حساب کن" : ""); }
   /* دورِ ۳۵ (stale35، A34-5 برچسبِ «عددهای حساب‌شده از «۳۵ تا»» وقتی داده «۳۲ تا» بود): برچسب همان مقداری است که **این** اصلاح جایش را گرفت (حلقهٔ آخرِ ثبت)، نه مقدارِ نخستِ زنجیره —
      شناسهٔ دفتر (from) همان می‌ماند. قرنطینه: Q31.S35_LAB. */
-  function lab35(ch, oT) { try { if ((A.Q31 && A.Q31.S35_LAB) || !ch || !ch.e || !ch.e.prev || ch.e.back || !txt(ch.e.o)) return oT; return String(ch.e.o); } catch (e) { return oT; } }
+  function lab35(ch, oT) { try { if ((A.Q31 && A.Q31.S35_LAB) || !ch || !ch.e || !ch.e.prev || ch.e.back || !txt(ch.e.o)) return oT; var t = String(ch.e.o).trim();
+      /* بندی که مقدارِ پیشین درونِ جمله‌ای آمده («خاله‌م هم سهم داره پس ۶ نفریم») برچسب نیست — خودِ همان عدد با بزرگی/یکای نوشته‌اش (cl ِ همان حلقه) */
+      if (t.length > 24 || numOccs(t).length > 2 || tokz(t).length > 4) t = txt(ch.e.cl) ? String(ch.e.cl) : fmtNum(ch.e.a, { fa: true });
+      return t || oT; } catch (e) { return oT; } }
   function staleMark1(pid, D, base) {
     /* دورِ ۲۹ (C89/C142): ثبتِ اصلاح در سشن، زنجیره به اصلاحِ پیشینِ همان داده، و پیشنهاد با مقدارِ جاریِ همهٔ داده‌ها (props29) */
     var se29 = base && base.sess ? S.get(base.sess) : null, ch29 = null; try { if (se29 && isNumD(D)) { ch29 = chain29(se29, D, { src: base.src || "", cm: base.cm || "", mAt: base.mAt || "", at: base.cAt || base.at || "" }); D = ch29.D; S.put(se29); } } catch (e29) { console.warn(e29); ch29 = null; }
