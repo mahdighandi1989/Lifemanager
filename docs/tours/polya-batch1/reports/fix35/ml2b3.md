@@ -40,6 +40,11 @@ all red-first in `tests/test_ml2_b3.js` with look-alikes. 6 real arm: 986 + 465 
    run records nothing it did not finish). Tokens 4 234 048 (in 2 384 982 / out 498 192 / thoughts 1 350 874). Every harmful item
    read: `reports/fix35/ml2b3_harmful.json` (tools `ml2b3_tools/` hclass, foldeff, mkclass, compare, tokens, foldone).
    eval current 113 = SB 77 + DL 21 + real 15; ruled 102 = 84 + 2 + 16. r34 current 73 = 52 + DL 9 + DR 2 + real 8 + gap 1 + A6 1;
-   ruled 71 = 54 + DR 2 + real 13 + 1 + 1. Replay after refresh: running (S/b3/replay2.log). Replay: 87 + 1 «stale recording» (a49 hash) —
+   ruled 71 = 54 + DR 2 + real 13 + 1 + 1.
+7. DONE — `refresh` written; replay 88 NO ERRORS (a first re-run failed «norm» — two flag-off dumps of r31 A_s01 differed on 2
+   turns under merge35's concurrent page tests; re-run green), shadow 76, coachctx 41; node ML2 tests, ml2_rec check 663/0, build --check,
+   docs gate 14. Docs: WORKLOG 216, PROGRESS 213, HANDBOOK 151, design §4.1/§6.1, AUDIT_LOG, experiences. Hand-back `ml2b3_handback.md`.
+
+## State: DONE — handed back Replay: 87 + 1 «stale recording» (a49 hash) —
    `ml2_rec.js refresh --dry` changes ONE record: D_s31 t5 «پس جوابم غلط بود» (said, no target, no fix) ⇒ held (Q3), no page question
    (the coach's reply asks). Refresh to be written after shadow/coachctx finish, then replay again.
