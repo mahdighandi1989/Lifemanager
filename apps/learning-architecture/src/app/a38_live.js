@@ -5473,8 +5473,12 @@
     /* دورِ ۳۵ (stale35، C32-5 «۳ ⇒ ۲٫۴» = ۲۴ ÷ ۱۰ با ۲۴ ای که پیشنهادِ «۲۴ ⇒ ۳۰» اش هنوز باز بود): عددی که بازحسابِ همهٔ داده‌های جاری (A1) برایش پیشنهادی نساخت، پیشنهادِ گذرِ تک‌داده (C1)
        را نمی‌گیرد وقتی داده‌های دیگری در کارند — آن عدد با ورودی‌های کهنه حساب شده است؛ اگر A1 گفت با ورودی‌های جاری همان می‌ماند (same35) ⇒ همان عدد، وگرنه بی عدد و بی پرسش. */
     var many35 = !(A.Q31 && A.Q31.S35_PREV) && (others.length > 0 || ((o2.prev27 || []).length > 0));
+    /* فقط وقتی همان رکورد عددی دارد که دادهٔ اصلاح‌شدهٔ دیگری (مقدارِ پیشینش) یا نشانِ بازِ همان رکورد است — وگرنه حسابِ تک‌داده همان حسابِ جاری است (بانکِ R26 U7 «نیم کیلو» = ۸ ÷ ۱۸) */
+    var touch35 = function (x) { try { var rc = RC.filter(function (r) { return r.k === x.k; })[0]; if (!rc) return true; var V = numOccs(String(rc.t || "")).map(function (o) { return o.v; });
+        if ((o2.prev27 || []).some(function (p0) { return p0 && p0.k === x.k && !veq(p0.v, x.v); })) return true;
+        return others.some(function (y) { return V.some(function (v) { return veq(v, y.a) || (y.a0 != null && veq(v, y.a0)); }); }); } catch (e) { return true; } };
     return C1.map(function (x) { var y = A1.filter(function (z) { return z.k === x.k && veq(z.v, x.v); })[0]; if (y) return Object.assign({}, x, { re: y.re, ask: y.ask, blk35: y.re == null && y.blk35 ? y.blk35 : false, rel: y.rel || x.rel, rd: y.rd });
-      if (many35 && x.re != null) { var s35 = (A1.same35 || []).filter(function (z) { return z.k === x.k && veq(z.v, x.v); })[0]; return s35 ? Object.assign({}, x, { re: x.v }) : Object.assign({}, x, { re: null, ask: false, blk35: "cur" }); } return x; }); }
+      if (many35 && x.re != null && touch35(x)) { var s35 = (A1.same35 || []).filter(function (z) { return z.k === x.k && veq(z.v, x.v); })[0]; return s35 ? Object.assign({}, x, { re: x.v }) : Object.assign({}, x, { re: null, ask: false, blk35: "cur" }); } return x; }); }
   A.liveChain29 = function (sid, D, ctx) { try { var se = S.get(sid); if (!se) return null; var c = chain29(se, D, ctx); S.put(se); return c; } catch (e) { console.warn(e); return null; } };
   A.liveCorrReg29 = function (sid) { var se = S.get(sid); return se ? (se.corr29 || []).slice() : []; };
   /* دورِ ۳۱ (propagate، C89/C205 «every proposal equals the oracle's value with ALL current data»؛ A s04 p26/p27: پیشنهادِ «۲٫۲ ⇒ ۲» ِ اصلاحِ قیمت با ۶ وارث ساخته شده بود و پس از
