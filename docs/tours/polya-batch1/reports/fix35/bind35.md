@@ -1,10 +1,8 @@
 # bind35 — round-35 fixer: binding answers/records to the right plan, problem, tool, record
 
 ## ▶ RESUME
-- Worktree `S/wt_bind35`, branch `fix35-bind35`, base 804c44bf. Commit locally only, never push. Head src = 2776fa85; `S/bind35/final4.html` = its build.
-- Disk was full around 01:37Z: every run that overlapped was discarded and restarted from scratch (repo verified clean/intact).
-- RUNNING (from scratch): `S/bind35/NEW_F` dumps of the 16 r34 runs on final4 (`newf_dump.log`); red-first of `test_tour1_r35_bind35.js` on base.html (`t35_base_all.log`). Earlier base group a (before the window) was all-red on ids, look-alikes green.
-- Next: full test on final4 (2 groups), diff BASE vs NEW_F + classify (`tools/linediff.py`, `tools/qcount.py`), regressions r33_take/r33_fcast/bind_oracle/r34_disp/r33_stale/r33_bigint/r32_corr, hand-back.
+- Branch `fix35-bind35` (worktree `S/wt_bind35`), base 804c44bf; never pushed. STATE: DONE except `r32_corr` (running at hand-back, log `S/bind35/reg_r32_corr.log`). Head = last commit of this branch; `S/bind35/final8.html` = build of its src.
+- Evidence in scratch `S/bind35/`: BASE/ (base dumps), NEW_H/ (head dumps), diff_h.md, linediff via tools/linediff.py, qcount via tools/qcount.py, test logs t35_*.log, reg_*.log.
 
 ## Per id (proof: `apps/learning-architecture/tests/test_tour1_r35_bind35.js`, r34 fixtures; red on base a94f8a8b build, green on head)
 | Id | Status | Root (page path that decided) ⇒ now | Flag |
@@ -28,7 +26,25 @@
 - bind_oracle 373/373 · r33_fcast PASS · r33_take NO ERRORS (two blocks now run under BD35_GOAL / BD35_SHOWN: the round-33 path; edit named below) · r33_stale NO ERRORS · r33_bigint NO ERRORS · r34_disp / r32_corr: see hand-back · docs gate 14 passed · build --check in sync.
 - Edited another owner's test (minimal): `tests/test_tour1_r33_take.js` B_oB1 block ⇒ `['BD35_GOAL']` («۵» there is the number she took back), B_dB1 block ⇒ `['BD35_SHOWN']`.
 
-## Replay / questions: see hand-back.
+## Replay (16 r34 runs, 1,601 turns; BASE = base build, NEW_H = head; same harness) — 737 changed turns in 15 runs
+| Run | Class | Why |
+|---|---|---|
+| A_aA4, A_oA1 (p14) | intended | A34-24: no «… انجام شد؟» beside plan_done (+ window/📜 cascade) |
+| A_oA1 (p13) | intended | A34-26: the wrong «۵۴» no longer written «به تأییدِ خودش» |
+| A_tA1 | intended + window shift | A34-31: her «نه» rejects the patent tool she named, not the market tool; later turns' 10-message windows and the tie flow (build3) follow; r.e file path = environment |
+| A_s01 | intended + side effect | `coach.plShown35` in state; a done plan keeps a stale `whenPend` field after the sweep (no line, no Today row — data residue, not shown); card order = environment |
+| B_dB1 | intended | B34·D12 ask gone |
+| B_dB2 | intended | B34·D14 dB2: «کدام روز: ۱۰ یا ۱۷؟» then «همون سه‌شنبه ۱۰ آذر» ⇒ booked |
+| B_dB3, D_pwD2, D_tD4 | intended | R34-D-10 / B33·D12: second forecasts booked (+ their own due questions, needed) |
+| B_s13, C_s29, C_oC1 | intended | goal_update accepted; noise «❓ خواستهٔ اصلی» gone (and the later wrong «باشه» close of it) |
+| C_aC3 | intended | C33-17 close gone; first-instalment suggestion gone (model saw pl1); new-session one ask; C31-25 doctor not booked |
+| D_tD3 | intended | suggestion for a plan the model saw («۴۲ متر … این هفته») gone (partial purchase, was noise) |
+| D_s30 | intended | R34-D-1: the turn is not bound to the closed problem (📜 session lines follow) |
+| C_s29 r.e 97, A_s01 cards | environment | dossier/time ordering |
+Unexplained: 0.
+
+## Closed questions to her (distinct page question lines in these 16 replays): 138 ⇒ 134
+Gone: 9 noise/wrong (B34·D3, C34-8 ×2, A34-24 ×2, B34·D12, D_tD3, C_aC3 ×1, C31-25 «کدام؟» item); new: 5 (two 🎯 due questions for newly booked forecasts — needed; B34·D14 «کدام روز؟» — needed; C_aC3 new-session done ask — possible noise, recorded).
 
 ## Ids
 C31-25, C33-17, B34·D12, B34·D14, R34-D-1, R34-D-15, R34-D-17, A34-28, A34-31, A34-26, A34-24, R34-D-10, B34·D3 / C34-8.
