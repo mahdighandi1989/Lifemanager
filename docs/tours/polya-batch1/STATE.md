@@ -841,3 +841,4 @@
   - Dumps: BASEtoday and NEW112 are 112/112 each. The diff has 1,108 changed turns in 39 runs. Closed questions 259 → 256.
   - Card: reports/fix35/merge35.md.
   - Next: the independent classifier (runners/FILTER35.md, output S/f35/merge35_filter.md), then RUNNER35.
+- 2026-12-24T17:25Z checkpoint: FILTER35 classifier — builds verified by md5 (stale35/take35/bind35/merged = the fixers' pages); 3 per-fixer r31 dumps running since 17:10Z, then M35OFF; resume card S/f35/RESUME.md. Disk 7.2G.
