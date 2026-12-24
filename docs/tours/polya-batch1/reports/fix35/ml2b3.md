@@ -31,3 +31,11 @@ all red-first in `tests/test_ml2_b3.js` with look-alikes. 6 real arm: 986 + 465 
    it); `reports/fix35/ml2b3_tools/compare.js` (code b2/b3 × runs × labels). Page tests (replay/shadow/coachctx) running → S/b3/page1.log.
    Real arm: r34 on the RE-RECORDED x6 contexts ⇒ `recorded/gemini-3.5-flash.r34b3/` (running, log S/b3/runr34b3.log); then 986 ⇒ `.b3`
    (the b2 986/465 runs were made BEFORE b2's x6 errata, so the final schema needs its own 986 run).
+5. DONE — r34 on the re-recorded x6 contexts ⇒ `recorded/gemini-3.5-flash.r34b3/` (465, 0 malformed, 27 retried; tokens 3 146 491 =
+   in 1 665 160 / out 325 231 / thoughts 1 156 100). Scores (b3 code): current labels P 65.7 R 83.9 item-exact 58.8 VW 1037 harmful 73;
+   ruled labels harmful 71. Every harmful item read (S/b3/hR34*.json): current 73 = span-boundary 53 + disputed 11 + real 8 + contract
+   gap (A6) 1; ruled 71 = 55 + 2 + 13 (incl. 3 A13 duplicate closes) + 1. pwC1 t032: the fix now reads as m³/h (Q4), the store asks
+   one question (the t31 datum was stored as «متر مکعب»).
+6. IN PROGRESS — 986 run ⇒ `recorded/gemini-3.5-flash.b3/` (S/b3/run986.log). Replay: 87 + 1 «stale recording» (a49 hash) —
+   `ml2_rec.js refresh --dry` changes ONE record: D_s31 t5 «پس جوابم غلط بود» (said, no target, no fix) ⇒ held (Q3), no page question
+   (the coach's reply asks). Refresh to be written after shadow/coachctx finish, then replay again.
