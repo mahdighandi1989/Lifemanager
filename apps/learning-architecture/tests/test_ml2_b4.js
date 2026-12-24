@@ -200,6 +200,14 @@ guard('fckeep', () => {
   ok(kinds(r.x, 'Forecast').length === 1 && kinds(r.x, 'Forecast')[0].payload.due.iso === DAY(1), 'flag ON: «unresolved» is no competing day — booked on the page\'s day (f29_183 shape) — ' + J(kinds(r.x, 'Forecast').map(e => e.payload.due)));
   r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd(DAY(4)));
   ok(!kinds(r.x, 'Forecast').length && r.x.dropped.some(d => d.field === 'fcast'), 'two-sided: a DIFFERENT day from the model is still refused');
+  // a confidence with no claim of hers in this message (r34 dB1 t13 «۶۵ درصد», pwC2 t29 «۸۰»): no wordless 🎯
+  const bare = { fcast: [{ span: '', p: 65, p_span: '۶۵ درصد', due: { span: '', hour: '', iso: '' }, outcome: { span: '', verdict: '' }, problem_ref: 'none' }] };
+  r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare);
+  ok(!kinds(r.x, 'Forecast').length && r.x.asks.length === 1 && r.x.skipped.some(s => /no wordless/.test(s.reason)), 'flag ON: a confidence with no claim words is held with ONE question, never a wordless 🎯');
+  r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare, { reply: 'این ۶۵ درصد برای کدام پیش‌بینی است؟' });
+  ok(!kinds(r.x, 'Forecast').length && !r.x.asks.length, 'flag ON: the coach\'s reply asks — held, no page question');
+  FL('ML2_FCKEEP', false); r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare); FL('ML2_FCKEEP', true);
+  ok(kinds(r.x, 'Forecast').length === 1, 'two-sided: flag OFF — booked as before (a 🎯 with no words)');
   FL('ML2_FCKEEP', false); r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd('unresolved'));
   ok(!kinds(r.x, 'Forecast').length, 'two-sided: flag OFF — the f29_183 drop as before');
 });
