@@ -6,7 +6,7 @@
 - **Step 1–2 DONE** (merges + conflicts + docs + build `--check` in sync + docs gate 14 passed).
 - **Step 3 (part a), pass 1 DONE on 961bd556:** 37 of 39 green, 2 red (table below). Both bisected (see «Interaction fixes»), fixed in 0550c4c6 (bundle `lla.d85279f360.js`, dist copy `S/m35/new2.html` md5 c7e2fb5f…).
 - **Pass 2 DONE on 0550c4c6 (= final code; docs d86d9a47 + sync, dist md5 c7e2fb5f… unchanged): 39/39 green + both focused subsets green.** Docs gate 14 passed, `--check` in sync.
-- **Step 4 (part b) RUNNING:** chain `S/m35/dumps.sh`: BASEtoday (a94f8a8b, `S/m35/base.html`) then NEW112 (`S/m35/new2.html`), each `--jobs 3`, logs `S/m35/BASEtoday.log` / `S/m35/NEW112.log`, chain log `S/m35/dumps.log`. Then: drift diff `S/m34/m34/NEW112` ⇒ `S/m35/BASEtoday` (`S/m35/drift.md`), main diff BASEtoday ⇒ NEW112 (`S/m35/diff.md`, NONREPRO excluded), question counts `node S/m35/qcount.js BASEtoday NEW112 S/m35/q.json`. If resuming mid-dump: delete only the unfinished dump dir and re-run its line of dumps.sh.
+- **Step 4 (part b) DONE.** Dumps, drift diff, main diff and question counts below. **Next (coordinator):** the independent classifier on `S/m35/diff.md`. No fixer made an r31 whole-tour replay (all three replayed r34 fixtures only), so per-fixer r31 dumps (a94f8a8b + each fixer tip, and the merged tree with `LLA_Q31=M35_TBASK` to isolate the merge fix) do not exist yet.
 - Part (b) prepared: base build `S/m35/basetree` (git archive a94f8a8b + build.py; dist md5 c6013651… = stale35 base.html = merge34 dist), `S/m35/base.html`; qcount `S/m35/qcount.js` (merge34 method on the merge35 harness). Harness `tour1_r31_fullreplay.js` + `lla_boot.js` + r31 fixtures unchanged since a94f8a8b.
 
 ## Merges (each `--no-ff --no-commit`, then committed)
@@ -54,6 +54,67 @@
 | dump | build | dumped (UTC) | runs | unmatched ≠ 0 |
 |---|---|---|---|---|
 | `S/m35/BASEtoday` | a94f8a8b (`S/m35/base.html`, md5 c6013651…) | 12-24 14:28–15:46 | 112/112 | A_s01 1, B_tB1z 1 (as BASE112/merge34) |
-| `S/m35/NEW112` | merge35 0550c4c6+ (`S/m35/new2.html`, md5 c7e2fb5f…) | 12-24 15:46– (running) | | |
+| `S/m35/NEW112` | merge35 0550c4c6 (+ docs; `S/m35/new2.html`, md5 c7e2fb5f… = the tested dist) | 12-24 15:46–17:05 | 112/112 | A_s01 1, B_tB1z 1 (same as base) |
 
 **Date/ms drift (same build, two days):** `S/m34/m34/NEW112` (12-23) ⇒ `S/m35/BASEtoday`: 65 changed turns without exclusions (`S/m35/drift_all.md`), **21 with NONREPRO excluded** (`S/m35/drift.md`), all in `r.e` probes: A_s05 71/77/83, B_s19 72/73/78/82/83/89/93/98/104, C_s29 105, D_tD2 11/20/23/25/27, and the page-path probe A_tA1 63 / C_tC1 85 / C_tC1t 85 (the merge34 dump ran on the default dist path, printed as PAGEFILE; these runs print the `LLA_FILE` path). Not classified here.
+
+**Main diff BASEtoday ⇒ NEW112** (`node tests/tour1_r31_fullreplay.js diff`, same harness for both): **1,108 changed turns of 8,281 in 39 runs with NONREPRO excluded** (`S/m35/diff.md`, 199 excluded); 1,159 without exclusions (`S/m35/diff_all.md`). Per-run table (`S/m35/diff_runs.md`); not classified here:
+
+| run | changed turns | turns | fields (count) |
+|---|---|---|---|
+| A_aA4 | 74 | 21–94 | d.msg 74, d.sys 74, r.m 73, r.e 2 |
+| A_oA1 | 82 | 42–73, 75, 77–105, 107, 109–126, 128 | d.msg 82, d.sys 79, d.log 61, d.today 61, d.plans 61, r.m 46, r.x 24, r.e 18 |
+| A_s01 | 61 | 7, 318–324, 326–329, 331–379 | d.plans 60, r.e 2 |
+| A_s02 | 1 | 97 | r.e 1 |
+| A_s03 | 190 | 86, 89, 91, 94, 98, 100, 102–103, 105, 151, 153–169, 171–186, 188–203, 205–230, 232–257, 259–284, 286–316, 318–338, 340 | d.msg 180, d.sys 180, r.m 178, r.e 11 |
+| A_s04 | 15 | 35, 68, 72, 183–194 | d.msg 12, d.log 12, r.m 11, r.e 3 |
+| A_s05 | 158 | 50, 55, 59, 62, 64, 88–105, 107, 109–120, 122, 124–133, 135, 137–152, 154, 156–171, 173, 175–191, 193, 195–210, 212–222, 224, 226–255 | d.msg 153, d.sys 153, r.m 117, r.e 8 |
+| A_s07 | 1 | 104 | r.e 1 |
+| A_s10 | 2 | 83–84 | r.e 2 |
+| A_tA1 | 85 | 63, 67–150 | d.msg 84, d.log 84, r.m 10, r.e 8 |
+| B_aB3 | 1 | 21 | r.e 1 |
+| B_nB2 | 22 | 8–29 | d.msg 22, d.log 6, r.m 4 |
+| B_nB3 | 21 | 9–29 | d.msg 21, r.m 7, d.log 7 |
+| B_pwB1 | 1 | 30 | r.e 1 |
+| B_s16 | 1 | 8 | r.e 1 |
+| B_s17 | 3 | 37, 40, 47 | r.e 3 |
+| B_s19 | 40 | 42, 47, 51, 57–58, 63, 66, 72–73, 77–96, 98–100, 102–109 | d.msg 31, d.sys 31, r.e 16, r.m 11 |
+| B_tB1 | 12 | 26–37 | d.msg 12, d.log 12, r.m 11, r.e 2 |
+| C_aC3 | 91 | 25–115 | d.msg 91, d.sys 91, d.log 82, d.today 82, r.m 42, d.plans 36, r.e 10, r.x 7 |
+| C_pwC1 | 29 | 84–112 | d.msg 29, d.log 29, r.m 23, r.e 4 |
+| C_pwC2 | 1 | 17 | r.e 1 |
+| C_s22 | 10 | 51, 62, 74, 83, 91, 97, 104, 112, 116, 143 | r.e 10 |
+| C_s23 | 61 | 31, 39, 45, 50, 57, 71, 85, 101, 107, 115, 123, 142–191 | d.msg 50, d.log 50, r.m 25, r.x 20, r.e 14 |
+| C_s25 | 4 | 45, 55, 64, 75 | r.e 4 |
+| C_tC1 | 1 | 85 | r.e 1 |
+| C_tC1t | 1 | 85 | r.e 1 |
+| D_aD3 | 6 | 10, 12, 14, 16, 18, 24 | r.e 6 |
+| D_arD2 | 1 | 12 | r.e 1 |
+| D_dp2 | 3 | 11, 14, 19 | r.e 3 |
+| D_oD1 | 10 | 25, 27, 31, 34, 37, 39, 41, 46, 49, 53 | r.e 10 |
+| D_pwD1 | 6 | 7, 11, 14, 18, 20, 37 | r.e 6 |
+| D_s30 | 12 | 19, 23, 52–59, 77–78 | d.log 8, r.e 5 |
+| D_s31 | 2 | 4–5 | r.e 2 |
+| D_s34 | 16 | 6, 13–14, 17, 20, 22, 26, 28–30, 34–35, 37, 41, 43–44 | r.e 16 |
+| D_s35 | 10 | 23, 25, 31, 35, 37, 39, 42–43, 45, 57 | r.e 10 |
+| D_s36 | 10 | 7, 22, 24, 27, 31, 33, 38, 54, 67, 70 | r.e 10 |
+| D_s37 | 6 | 29, 33, 35, 40–41, 43 | r.e 6 |
+| D_s38 | 10 | 9, 12, 16–17, 19, 21–22, 24, 29, 31 | r.e 10 |
+| D_tD3 | 48 | 23–70 | d.msg 48, r.n 1 |
+
+Environment hint for the classifier (not a classification): A_tA1 63, C_tC1 85, C_tC1t 85 `r.e` print the page path, which is `base.html` vs `new2.html` here.
+
+## Closed questions to her (merge34 `qcount.js` method, `S/m35/qcount.js`, `S/m35/q.json`)
+Distinct sys lines with «؟», «(بله», «بله / نه», «درست است?», «کدام» — window (`r.m`/`r.n`) and full chat (`d.msg`), normalised.
+**Total 259 (BASEtoday) ⇒ 256 (NEW112)**, both counts. Base 259 = merge34's own total for this build.
+| run | base ⇒ new | removed | added |
+|---|---|---|---|
+| A_aA4 | 2 ⇒ 1 | «… همان «فردا صبح به بازار می‌روم و ۶ متر می‌خرم» بود؟ انجام شد؟» | — |
+| A_s03 | 4 ⇒ 3 | «… همان «پنجشنبه برهانِ کاملشو می‌نویسم» بود؟ انجام شد؟» | — |
+| B_s19 | 5 ⇒ 4 | «… همان «از یکشنبه هفته ای سه بار باشگاه می رم …» بود؟ انجام شد؟» | — |
+| A_oA1 | 6 ⇒ 6 | «… همان «تا یکشنبه با اون دو نفر حرف می‌زنم …» بود؟ انجام شد؟»; «📅 «باشه» را به یکی از دو روز نتوانستم بخوانم …» | «… همان «پنج‌شنبه رسماً جواب می‌دم» بود؟ انجام شد؟»; «❓ «باشه» ِ تو جوابِ کدام پرسش بود؟ ۱) … ۲) …» |
+| C_aC3 | 27 ⇒ 27 | «اولِ آبان ۶ میلیون …» — همان «از اولِ آبان هر ماه …» بود؟; «ماهِ پیش رفتم بانک.» — همان «… ۱۵ دی می‌رم آزمایش» بود؟ | «ماهِ دوم هم ۶ میلیون کنار گذاشتم.» — همان «از اولِ آبان هر ماه …» بود؟; «ماهِ پیش رفتم بانک.» — همان «شنبه می‌رم بانک» و «… ۱۵ دی …» بود؟ |
+| C_pwC1 | 1 ⇒ 1 | ✓ line «عددهای حساب‌شده از «۵ میلی‌متره»: …» | same line «… از «۶»: «۱۰۰، ۵۴ میلیون، ۱۲، ۵۲»» |
+| C_s23 | 4 ⇒ 4 | ✓ line «عددهای حساب‌شده از «۲۰»: «۱٫۷۵» — کهنه …» | same ✓ line «سرانجامِ حدس: «کنار رفت — با مقدارِ درست دوباره آزموده شود» …» |
+Every other run: equal sets.
+
