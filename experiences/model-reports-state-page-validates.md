@@ -20,6 +20,7 @@ updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
 updated_at: "2026-12-23T21:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
+updated_at: "2026-12-24T09:00:00Z"
 merged_from: []
 ---
 
@@ -931,3 +932,23 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Give equivalent notations (digits / words, with or without a suffix) one grammar, on the strict side; a looser rounding step needs evidence the user gave (a scale word, a carried scale, a sign of approximation). Test both sides.
 4. Before claiming "no new false positive", diff every verdict of the whole recorded and labelled sets between the old and the new code.
 
+## Update 2026-12-24 — growing a recorded set from a later round: write only what the prompt shows (Pólya «ml2rec35»)
+
+**Context.** The ML2 recorded set (14 runs, 198 turns) was too small to judge a family switch. Twenty failed runs of the next tour round (465 turns, half deep) were added, again with every extractor output written from that turn's prompt only, then replayed and classified.
+
+**What worked.**
+- **Code-blind means prompt-bounded.** The author must not use what they remember from earlier turns. The prompt shows the last two messages and a window of the last 16 calculations, so a correction of an older message can only name the record id, never the older message's text. A recomputation of a line that has left the window cannot say which line it replaces. First drafts that quoted older messages were rejected by the verifier. That rejection was correct, because a real model could not have written them either.
+- **Generate long runs from a small spec.** For 35–42-turn runs, the message texts came from the capture by index, and a helper built each item from short constructors. A span checker ran before every capture. This removed every retyping error.
+- **Placeholders only for ids the replay rebases.** Problem ids get `@P1`. Other time-based page ids (forecasts and deadlines seeded into a later session) change on every replay, so an authored file must not name them. Where her message needs one, that is a finding, not a workaround.
+- **Read every rule-less entry by hand.** 25 of 1200 entries had no classifier rule. Each one was given a manual class with its reason. Two classifier rules turned out to be blind: one compared fix text instead of value, and one missed the question asked in the same turn. They were recorded, not patched in passing.
+
+**Pitfalls.**
+- Field-level uncertainty is expensive. One ambiguous forecast or deadline blocks a clear one in the same message. Mark uncertainty only when two readings really remain.
+- A schema rule that says "do both" can double-book. Here that was a restated datum plus its retract. Measure what the store actually holds, not what the events say.
+- Units and scales do not travel with a bare corrected number: «۱۶۰ هزار» corrected to «۱۷۰» is stored as 170. A text-equal correction is not a value-equal correction.
+
+### How to Apply Elsewhere
+1. When you author model-side evidence, limit yourself to the exact prompt window the production model sees, including its message and record windows.
+2. Generate long authored files from compact specs, with texts taken from the capture, and run a substring check before every replay.
+3. Never hard-code ids that the replay regenerates. Rebase them, or treat their absence as a finding.
+4. Hand-classify every entry that no rule explains, and write down any blind spot of the classifier you find instead of quietly fixing it.
