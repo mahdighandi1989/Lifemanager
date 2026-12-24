@@ -1,0 +1,131 @@
+{
+ "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t010",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:38:38.845Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":27,\"span\":\"۲۷ سالمه\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"[اصلاحِ پیامِ قبلی] «پنجشنبه» ⇐ «سه‌شنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"deadline\",\"id\":\"t1#dl2\",\"msg_id\":\"\",\"old_span\":\"پنجشنبه\"},\"fix_span\":\"سه‌شنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"سه‌شنبه\",\"hour\":\"\",\"iso\":\"unresolved\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"«سلام. ۲۷ سالمه. آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست و نمره‌ی رایتینگم باید از ۶ به ۷ برسه، وگرنه پذیرشِ کارم عقب می‌افته. مسئله‌م اینه: با حدودِ ۶ هفته وقت چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟ سه‌شنبه هم با استادم جلسه دارم.»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":27,\"span\":\"۲۷ سالمه\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"[اصلاحِ پیامِ قبلی] «پنجشنبه» ⇐ «سه‌شنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"deadline\",\"id\":\"t1#dl2\",\"msg_id\":\"\",\"old_span\":\"پنجشنبه\"},\"fix_span\":\"سه‌شنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"سه‌شنبه\",\"hour\":\"\",\"iso\":\"unresolved\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"«سلام. ۲۷ سالمه. آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست و نمره‌ی رایتینگم باید از ۶ به ۷ برسه، وگرنه پذیرشِ کارم عقب می‌افته. مسئله‌م اینه: با حدودِ ۶ هفته وقت چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟ سه‌شنبه هم با استادم جلسه دارم.»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 19435,
+ "usage": {
+  "promptTokenCount": 2923,
+  "candidatesTokenCount": 435,
+  "totalTokenCount": 6535,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2923
+   }
+  ],
+  "thoughtsTokenCount": 3177,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": 27,
+   "span": "۲۷ سالمه"
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "[اصلاحِ پیامِ قبلی] «پنجشنبه» ⇐ «سه‌شنبه»",
+    "mode": "fix",
+    "target": {
+     "kind": "deadline",
+     "id": "t1#dl2",
+     "msg_id": "",
+     "old_span": "پنجشنبه"
+    },
+    "fix_span": "سه‌شنبه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "سه‌شنبه",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "«سلام. ۲۷ سالمه. آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست و نمره‌ی رایتینگم باید از ۶ به ۷ برسه، وگرنه پذیرشِ کارم عقب می‌افته. مسئله‌م اینه: با حدودِ ۶ هفته وقت چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟ سه‌شنبه هم با استادم جلسه دارم.»",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ }
+}

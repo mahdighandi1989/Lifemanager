@@ -1,0 +1,111 @@
+{
+ "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t014",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:36:46.165Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvggddfgh9g\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اشتباه کردم که دیشب تا دیروقت بیدار موندم\",\"kind\":\"narration\"},{\"span\":\"معلمم هم گفت «اشتباه گفتی، ۱۲ نقطه لازمه»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvggddfgh9g\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اشتباه کردم که دیشب تا دیروقت بیدار موندم\",\"kind\":\"narration\"},{\"span\":\"معلمم هم گفت «اشتباه گفتی، ۱۲ نقطه لازمه»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12541,
+ "usage": {
+  "promptTokenCount": 3298,
+  "candidatesTokenCount": 280,
+  "totalTokenCount": 5717,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3298
+   }
+  ],
+  "thoughtsTokenCount": 2139,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvggddfgh9g",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اشتباه کردم که دیشب تا دیروقت بیدار موندم",
+    "kind": "narration"
+   },
+   {
+    "span": "معلمم هم گفت «اشتباه گفتی، ۱۲ نقطه لازمه»",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ }
+}

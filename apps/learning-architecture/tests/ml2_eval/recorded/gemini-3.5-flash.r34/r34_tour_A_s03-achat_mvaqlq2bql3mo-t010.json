@@ -1,0 +1,121 @@
+{
+ "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t010",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:36:36.299Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvggddfgh9g\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"چهارشنبه برهانِ کاملشو می‌نویسم.\",\"what_span\":\"برهانِ کاملشو می‌نویسم\",\"when\":{\"span\":\"چهارشنبه\",\"hour\":\"\",\"iso\":\"2026-10-21\"},\"repeat\":{\"per\":null,\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvggddfgh9g\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"چهارشنبه برهانِ کاملشو می‌نویسم.\",\"what_span\":\"برهانِ کاملشو می‌نویسم\",\"when\":{\"span\":\"چهارشنبه\",\"hour\":\"\",\"iso\":\"2026-10-21\"},\"repeat\":{\"per\":null,\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 6322,
+ "usage": {
+  "promptTokenCount": 3107,
+  "candidatesTokenCount": 328,
+  "totalTokenCount": 4161,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3107
+   }
+  ],
+  "thoughtsTokenCount": 726,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvggddfgh9g",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "چهارشنبه برهانِ کاملشو می‌نویسم.",
+    "what_span": "برهانِ کاملشو می‌نویسم",
+    "when": {
+     "span": "چهارشنبه",
+     "hour": "",
+     "iso": "2026-10-21"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvggddfgh9g",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

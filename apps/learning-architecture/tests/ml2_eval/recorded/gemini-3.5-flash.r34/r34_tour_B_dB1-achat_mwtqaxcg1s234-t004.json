@@ -1,0 +1,137 @@
+{
+ "id": "r34_tour_B_dB1-achat_mwtqaxcg1s234-t004",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:38:14.089Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"teacher\",\"span\":\"آزمون رو پنجشنبه نه، یکشنبه می‌گیرم\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"هشت جلسه تا امتحان دارم\",\"name\":\"تعداد جلسات تا امتحان\",\"value\":\"8\",\"value_span\":\"هشت\",\"unit\":\"جلسه\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"آزمون رو پنجشنبه نه، یکشنبه می‌گیرم\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t1#pl1\",\"msg_id\":\"\",\"old_span\":\"\"},\"fix_span\":\"یکشنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"یکشنبه\",\"hour\":\"\",\"iso\":\"2026-11-29\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"teacher\",\"span\":\"آزمون رو پنجشنبه نه، یکشنبه می‌گیرم\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"هشت جلسه تا امتحان دارم\",\"name\":\"تعداد جلسات تا امتحان\",\"value\":\"8\",\"value_span\":\"هشت\",\"unit\":\"جلسه\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"آزمون رو پنجشنبه نه، یکشنبه می‌گیرم\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t1#pl1\",\"msg_id\":\"\",\"old_span\":\"\"},\"fix_span\":\"یکشنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"یکشنبه\",\"hour\":\"\",\"iso\":\"2026-11-29\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 39017,
+ "usage": {
+  "promptTokenCount": 2559,
+  "candidatesTokenCount": 389,
+  "totalTokenCount": 5894,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2559
+   }
+  ],
+  "thoughtsTokenCount": 2946,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "teacher",
+   "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم"
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "هشت جلسه تا امتحان دارم",
+     "name": "تعداد جلسات تا امتحان",
+     "value": "8",
+     "value_span": "هشت",
+     "unit": "جلسه",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t1#pl1",
+     "msg_id": "",
+     "old_span": ""
+    },
+    "fix_span": "یکشنبه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "یکشنبه",
+     "hour": "",
+     "iso": "2026-11-29"
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

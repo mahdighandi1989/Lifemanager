@@ -267,7 +267,7 @@ function table(rep) {
   return L.join('\n');
 }
 
-module.exports = { SLOTS, IRREVERSIBLE, score, table, readRecords, normRecord, parseRaw, itemsOf, match, same, anchorEq, spanEq, spanCore, BOUNDARY };
+module.exports = { SLOTS, IRREVERSIBLE, score, table, readRecords, normRecord, parseRaw, itemsOf, match, same, anchorEq, spanEq, spanCore, BOUNDARY, fates };
 
 if (require.main === module) {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };

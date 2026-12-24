@@ -1,0 +1,133 @@
+{
+ "id": "r34_tour_D_tD2-achat_mwiwyq5ew7gc0-t019",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:48:21.109Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u19\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"«شنبه» ⇐ «یکشنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t4#pl1\",\"msg_id\":\"\",\"old_span\":\"شنبه\"},\"fix_span\":\"یکشنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"یکشنبه\",\"hour\":\"\",\"iso\":\"2026-11-22\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u19\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"«شنبه» ⇐ «یکشنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t4#pl1\",\"msg_id\":\"\",\"old_span\":\"شنبه\"},\"fix_span\":\"یکشنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"یکشنبه\",\"hour\":\"\",\"iso\":\"2026-11-22\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12771,
+ "usage": {
+  "promptTokenCount": 2768,
+  "candidatesTokenCount": 319,
+  "totalTokenCount": 4960,
+  "cachedContentTokenCount": 440,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2768
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 440
+   }
+  ],
+  "thoughtsTokenCount": 1873,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u19",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "«شنبه» ⇐ «یکشنبه»",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t4#pl1",
+     "msg_id": "",
+     "old_span": "شنبه"
+    },
+    "fix_span": "یکشنبه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "یکشنبه",
+     "hour": "",
+     "iso": "2026-11-22"
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

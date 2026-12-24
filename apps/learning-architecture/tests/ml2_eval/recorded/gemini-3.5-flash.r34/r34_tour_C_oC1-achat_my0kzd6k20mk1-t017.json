@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_C_oC1-achat_my0kzd6k20mk1-t017",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:42:14.708Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u17\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"اون هفته کتاب ۴ ساعت شد\",\"name\":\"ساعتِ واقعیِ کتاب در هفته\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"t14#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"یه اصلاحِ کوچیک: اون هفته کتاب ۴ ساعت شد، نه ۵.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t14#n1\",\"msg_id\":\"u14\",\"old_span\":\"۵\"},\"fix_span\":\"۴\",\"fix_value\":\"4\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u17\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"اون هفته کتاب ۴ ساعت شد\",\"name\":\"ساعتِ واقعیِ کتاب در هفته\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"t14#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"یه اصلاحِ کوچیک: اون هفته کتاب ۴ ساعت شد، نه ۵.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t14#n1\",\"msg_id\":\"u14\",\"old_span\":\"۵\"},\"fix_span\":\"۴\",\"fix_value\":\"4\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12921,
+ "usage": {
+  "promptTokenCount": 3197,
+  "candidatesTokenCount": 393,
+  "totalTokenCount": 5491,
+  "cachedContentTokenCount": 493,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3197
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 493
+   }
+  ],
+  "thoughtsTokenCount": 1901,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u17",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0l0fy2at9",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "اون هفته کتاب ۴ ساعت شد",
+     "name": "ساعتِ واقعیِ کتاب در هفته",
+     "value": "4",
+     "value_span": "۴",
+     "unit": "ساعت",
+     "problem_ref": "pb_l_my0l0fy2at9",
+     "replaces": "t14#n1"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "یه اصلاحِ کوچیک: اون هفته کتاب ۴ ساعت شد، نه ۵.",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t14#n1",
+     "msg_id": "u14",
+     "old_span": "۵"
+    },
+    "fix_span": "۴",
+    "fix_value": "4",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

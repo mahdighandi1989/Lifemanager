@@ -1,0 +1,134 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t021",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:27.453Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u21\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ میلیون و ۲۰۰ + ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰\",\"expr\":\"4200000+1500000\",\"inputs\":[],\"result\":\"5700000\",\"result_span\":\"۵ میلیون و ۷۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲ میلیون و ۶۰۰ + ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰\",\"expr\":\"2600000+1700000\",\"inputs\":[],\"result\":\"3300000\",\"result_span\":\"۳ میلیون و ۳۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u21\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ میلیون و ۲۰۰ + ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰\",\"expr\":\"4200000+1500000\",\"inputs\":[],\"result\":\"5700000\",\"result_span\":\"۵ میلیون و ۷۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲ میلیون و ۶۰۰ + ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰\",\"expr\":\"2600000+1700000\",\"inputs\":[],\"result\":\"3300000\",\"result_span\":\"۳ میلیون و ۳۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 14962,
+ "usage": {
+  "promptTokenCount": 4532,
+  "candidatesTokenCount": 391,
+  "totalTokenCount": 7135,
+  "cachedContentTokenCount": 639,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4532
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 639
+   }
+  ],
+  "thoughtsTokenCount": 2212,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u21",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ میلیون و ۲۰۰ + ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+    "expr": "4200000+1500000",
+    "inputs": [],
+    "result": "5700000",
+    "result_span": "۵ میلیون و ۷۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۲ میلیون و ۶۰۰ + ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰",
+    "expr": "2600000+1700000",
+    "inputs": [],
+    "result": "3300000",
+    "result_span": "۳ میلیون و ۳۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

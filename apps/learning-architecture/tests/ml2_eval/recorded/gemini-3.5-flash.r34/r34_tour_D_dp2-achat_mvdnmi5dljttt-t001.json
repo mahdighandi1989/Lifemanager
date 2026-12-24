@@ -1,0 +1,164 @@
+{
+ "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t001",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:16.563Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"تو\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"برق رو دیدم و ۶ ثانیه بعد صداش اومد. تو کتابِ فیزیک نوشته سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته.\",\"kind\":\"find\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۶ ثانیه\",\"name\":\"زمان\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"ثانیه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته\",\"name\":\"سرعت صوت\",\"value\":\"1224\",\"value_span\":\"۱۲۲۴\",\"unit\":\"کیلومتر بر ساعت\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"7344\",\"result_span\":\"۷۳۴۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"طوفان ۷۳۴۴ متر دور بوده؟\",\"problem_ref\":\"new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"دیشب رعد و برق بود\",\"kind\":\"narration\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"تو\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"برق رو دیدم و ۶ ثانیه بعد صداش اومد. تو کتابِ فیزیک نوشته سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته.\",\"kind\":\"find\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۶ ثانیه\",\"name\":\"زمان\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"ثانیه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته\",\"name\":\"سرعت صوت\",\"value\":\"1224\",\"value_span\":\"۱۲۲۴\",\"unit\":\"کیلومتر بر ساعت\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"7344\",\"result_span\":\"۷۳۴۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"طوفان ۷۳۴۴ متر دور بوده؟\",\"problem_ref\":\"new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"دیشب رعد و برق بود\",\"kind\":\"narration\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 13924,
+ "usage": {
+  "promptTokenCount": 2367,
+  "candidatesTokenCount": 498,
+  "totalTokenCount": 4989,
+  "cachedContentTokenCount": 1986,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2367
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 1986
+   }
+  ],
+  "thoughtsTokenCount": 2124,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "to",
+   "span": "تو"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "برق رو دیدم و ۶ ثانیه بعد صداش اومد. تو کتابِ فیزیک نوشته سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته.",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۶ ثانیه",
+     "name": "زمان",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "ثانیه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته",
+     "name": "سرعت صوت",
+     "value": "1224",
+     "value_span": "۱۲۲۴",
+     "unit": "کیلومتر بر ساعت",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴",
+    "expr": "$1*$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "7344",
+    "result_span": "۷۳۴۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "طوفان ۷۳۴۴ متر دور بوده؟",
+    "problem_ref": "new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "دیشب رعد و برق بود",
+    "kind": "narration"
+   }
+  ],
+  "uncertain": []
+ }
+}

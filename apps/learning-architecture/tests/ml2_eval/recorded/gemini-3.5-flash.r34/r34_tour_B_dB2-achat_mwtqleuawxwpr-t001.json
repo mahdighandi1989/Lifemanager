@@ -1,0 +1,163 @@
+{
+ "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t001",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:38:14.939Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":27,\"span\":\"۲۷ سالمه\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نمره‌ی رایتینگم باید از ۶ به ۷ برسه\",\"name\":\"نمره‌ی رایتینگ فعلی\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"نمره‌ی رایتینگم باید از ۶ به ۷ برسه\",\"name\":\"نمره‌ی رایتینگ هدف\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"با حدودِ ۶ هفته وقت\",\"name\":\"زمان\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"هفته\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست\",\"what_span\":\"آزمونِ آیلتسم\",\"when\":{\"span\":\"وسطِ ماهِ دیگه\",\"hour\":\"\",\"iso\":\"unresolved\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"},{\"span\":\"پنجشنبه هم با استادم جلسه دارم\",\"what_span\":\"با استادم جلسه دارم\",\"when\":{\"span\":\"پنجشنبه\",\"hour\":\"\",\"iso\":\"2026-11-27\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"وگرنه پذیرشِ کارم عقب می‌افته\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":27,\"span\":\"۲۷ سالمه\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نمره‌ی رایتینگم باید از ۶ به ۷ برسه\",\"name\":\"نمره‌ی رایتینگ فعلی\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"نمره‌ی رایتینگم باید از ۶ به ۷ برسه\",\"name\":\"نمره‌ی رایتینگ هدف\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"با حدودِ ۶ هفته وقت\",\"name\":\"زمان\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"هفته\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست\",\"what_span\":\"آزمونِ آیلتسم\",\"when\":{\"span\":\"وسطِ ماهِ دیگه\",\"hour\":\"\",\"iso\":\"unresolved\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"},{\"span\":\"پنجشنبه هم با استادم جلسه دارم\",\"what_span\":\"با استادم جلسه دارم\",\"when\":{\"span\":\"پنجشنبه\",\"hour\":\"\",\"iso\":\"2026-11-27\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"وگرنه پذیرشِ کارم عقب می‌افته\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 13678,
+ "usage": {
+  "promptTokenCount": 2415,
+  "candidatesTokenCount": 594,
+  "totalTokenCount": 5096,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2415
+   }
+  ],
+  "thoughtsTokenCount": 2087,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": 27,
+   "span": "۲۷ سالمه"
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "نمره‌ی رایتینگم باید از ۶ به ۷ برسه",
+     "name": "نمره‌ی رایتینگ فعلی",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "",
+     "problem_ref": "pb_l_mwtqlko9m7e",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "نمره‌ی رایتینگم باید از ۶ به ۷ برسه",
+     "name": "نمره‌ی رایتینگ هدف",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "",
+     "problem_ref": "pb_l_mwtqlko9m7e",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "با حدودِ ۶ هفته وقت",
+     "name": "زمان",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "هفته",
+     "problem_ref": "pb_l_mwtqlko9m7e",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست",
+    "what_span": "آزمونِ آیلتسم",
+    "when": {
+     "span": "وسطِ ماهِ دیگه",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "replaces": "",
+    "held_id": ""
+   },
+   {
+    "span": "پنجشنبه هم با استادم جلسه دارم",
+    "what_span": "با استادم جلسه دارم",
+    "when": {
+     "span": "پنجشنبه",
+     "hour": "",
+     "iso": "2026-11-27"
+    },
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "وگرنه پذیرشِ کارم عقب می‌افته",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

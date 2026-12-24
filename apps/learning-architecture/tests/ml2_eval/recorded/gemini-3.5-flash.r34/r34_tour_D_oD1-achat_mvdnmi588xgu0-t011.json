@@ -1,0 +1,136 @@
+{
+ "id": "r34_tour_D_oD1-achat_mvdnmi588xgu0-t011",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:46:13.226Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"to\",\"span\":\"یادت مونده\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"آزمون رو انجام دادم: از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت\",\"problem_ref\":\"pb_l_mvdnni92puq\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"دیروز عصر آزمون رو انجام دادم\",\"when\":{\"span\":\"دیروز عصر\",\"hour\":\"\",\"iso\":\"2026-10-18\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t6#g1\",\"res\":\"refuted\",\"span\":\"پیش‌بینیم ۱ بود، شد ۳\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود\",\"kind\":\"narration\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"to\",\"span\":\"یادت مونده\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"آزمون رو انجام دادم: از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت\",\"problem_ref\":\"pb_l_mvdnni92puq\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"دیروز عصر آزمون رو انجام دادم\",\"when\":{\"span\":\"دیروز عصر\",\"hour\":\"\",\"iso\":\"2026-10-18\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t6#g1\",\"res\":\"refuted\",\"span\":\"پیش‌بینیم ۱ بود، شد ۳\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود\",\"kind\":\"narration\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 21388,
+ "usage": {
+  "promptTokenCount": 3412,
+  "candidatesTokenCount": 407,
+  "totalTokenCount": 7679,
+  "cachedContentTokenCount": 518,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3412
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 518
+   }
+  ],
+  "thoughtsTokenCount": 3860,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u11",
+  "register": {
+   "value": "to",
+   "span": "یادت مونده"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni92puq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [
+   {
+    "span": "آزمون رو انجام دادم: از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت",
+    "problem_ref": "pb_l_mvdnni92puq"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "span": "دیروز عصر آزمون رو انجام دادم",
+    "when": {
+     "span": "دیروز عصر",
+     "hour": "",
+     "iso": "2026-10-18"
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t6#g1",
+    "res": "refuted",
+    "span": "پیش‌بینیم ۱ بود، شد ۳"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود",
+    "kind": "narration"
+   }
+  ],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t024",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:27.473Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت\",\"expr\":\"15/2\",\"inputs\":[],\"result\":\"7.5\",\"result_span\":\"۷ و ۵ دهم\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت\",\"expr\":\"10/4\",\"inputs\":[],\"result\":\"2.4\",\"result_span\":\"۲ و ۴ دهم\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۲ ÷ ۷ ≈ ۳٫۱۴ روز\",\"expr\":\"22/7\",\"inputs\":[],\"result\":\"3.14\",\"result_span\":\"۳٫۱۴\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۰ ÷ ۷ ≈ ۲٫۸۷ روز\",\"expr\":\"20/7\",\"inputs\":[],\"result\":\"2.87\",\"result_span\":\"۲٫۸۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت\",\"expr\":\"15/2\",\"inputs\":[],\"result\":\"7.5\",\"result_span\":\"۷ و ۵ دهم\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت\",\"expr\":\"10/4\",\"inputs\":[],\"result\":\"2.4\",\"result_span\":\"۲ و ۴ دهم\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۲ ÷ ۷ ≈ ۳٫۱۴ روز\",\"expr\":\"22/7\",\"inputs\":[],\"result\":\"3.14\",\"result_span\":\"۳٫۱۴\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۰ ÷ ۷ ≈ ۲٫۸۷ روز\",\"expr\":\"20/7\",\"inputs\":[],\"result\":\"2.87\",\"result_span\":\"۲٫۸۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 11028,
+ "usage": {
+  "promptTokenCount": 4504,
+  "candidatesTokenCount": 528,
+  "totalTokenCount": 6805,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4504
+   }
+  ],
+  "thoughtsTokenCount": 1773,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u24",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت",
+    "expr": "15/2",
+    "inputs": [],
+    "result": "7.5",
+    "result_span": "۷ و ۵ دهم",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت",
+    "expr": "10/4",
+    "inputs": [],
+    "result": "2.4",
+    "result_span": "۲ و ۴ دهم",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۲۲ ÷ ۷ ≈ ۳٫۱۴ روز",
+    "expr": "22/7",
+    "inputs": [],
+    "result": "3.14",
+    "result_span": "۳٫۱۴",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۲۰ ÷ ۷ ≈ ۲٫۸۷ روز",
+    "expr": "20/7",
+    "inputs": [],
+    "result": "2.87",
+    "result_span": "۲٫۸۷",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

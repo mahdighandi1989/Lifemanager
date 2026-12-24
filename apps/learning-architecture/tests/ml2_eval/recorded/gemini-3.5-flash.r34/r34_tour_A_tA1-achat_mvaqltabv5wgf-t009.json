@@ -1,0 +1,122 @@
+{
+ "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t009",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:23.534Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"از پسرعموم که برق‌کاره پرسیدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[{\"sheet\":101,\"kind\":\"not_fit\",\"span\":\"دیدم جوابی که زیرِ برگهٔ ایمنی اومد به کارم نمیاد\"}],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"گفت یه فیوزِ ۵ آمپری کنارِ قطبِ باتری بذارم، همهٔ اتصال‌ها رو تو جعبهٔ ضدآب IP65 ببرم و کابل‌ها رو از مسیرِ آب دور کنم\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"از پسرعموم که برق‌کاره پرسیدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[{\"sheet\":101,\"kind\":\"not_fit\",\"span\":\"دیدم جوابی که زیرِ برگهٔ ایمنی اومد به کارم نمیاد\"}],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"گفت یه فیوزِ ۵ آمپری کنارِ قطبِ باتری بذارم، همهٔ اتصال‌ها رو تو جعبهٔ ضدآب IP65 ببرم و کابل‌ها رو از مسیرِ آب دور کنم\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12447,
+ "usage": {
+  "promptTokenCount": 3865,
+  "candidatesTokenCount": 344,
+  "totalTokenCount": 6483,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3865
+   }
+  ],
+  "thoughtsTokenCount": 2274,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm58epsg",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "از پسرعموم که برق‌کاره پرسیدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [
+   {
+    "sheet": 101,
+    "kind": "not_fit",
+    "span": "دیدم جوابی که زیرِ برگهٔ ایمنی اومد به کارم نمیاد"
+   }
+  ],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "گفت یه فیوزِ ۵ آمپری کنارِ قطبِ باتری بذارم، همهٔ اتصال‌ها رو تو جعبهٔ ضدآب IP65 ببرم و کابل‌ها رو از مسیرِ آب دور کنم",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ }
+}

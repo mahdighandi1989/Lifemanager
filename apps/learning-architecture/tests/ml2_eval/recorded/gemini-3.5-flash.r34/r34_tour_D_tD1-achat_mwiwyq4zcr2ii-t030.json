@@ -1,0 +1,180 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t030",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:53.705Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u30\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwix3qdevwc\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"ماهی ۴۰۰ کیلومتر\",\"name\":\"کارکرد ماهانه\",\"value\":\"400\",\"value_span\":\"۴۰۰\",\"unit\":\"کیلومتر\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"هر ۱۰۰ کیلومتر ۸ لیتر\",\"name\":\"مصرف هر ۱۰۰ کیلومتر\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"لیتری ۳ هزار تومن\",\"name\":\"قیمت هر لیتر بنزین\",\"value\":\"3000\",\"value_span\":\"۳ هزار\",\"unit\":\"تومن\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ × ۸ = ۳۲\",\"expr\":\"4*8\",\"inputs\":[\"n2\"],\"result\":\"32\",\"result_span\":\"۳۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۳۲ × ۳ = ۹۶\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"96000\",\"result_span\":\"۹۶ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۳۲ لیتر در ماه\",\"kind\":\"partial\",\"value\":\"32\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۹۶ هزار تومن در ماه\",\"kind\":\"partial\",\"value\":\"96000\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u30\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwix3qdevwc\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"ماهی ۴۰۰ کیلومتر\",\"name\":\"کارکرد ماهانه\",\"value\":\"400\",\"value_span\":\"۴۰۰\",\"unit\":\"کیلومتر\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"هر ۱۰۰ کیلومتر ۸ لیتر\",\"name\":\"مصرف هر ۱۰۰ کیلومتر\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"لیتری ۳ هزار تومن\",\"name\":\"قیمت هر لیتر بنزین\",\"value\":\"3000\",\"value_span\":\"۳ هزار\",\"unit\":\"تومن\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ × ۸ = ۳۲\",\"expr\":\"4*8\",\"inputs\":[\"n2\"],\"result\":\"32\",\"result_span\":\"۳۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۳۲ × ۳ = ۹۶\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"96000\",\"result_span\":\"۹۶ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۳۲ لیتر در ماه\",\"kind\":\"partial\",\"value\":\"32\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۹۶ هزار تومن در ماه\",\"kind\":\"partial\",\"value\":\"96000\",\"problem_ref\":\"pb_l_mwix3qdevwc\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 21943,
+ "usage": {
+  "promptTokenCount": 4471,
+  "candidatesTokenCount": 643,
+  "totalTokenCount": 8873,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4471
+   }
+  ],
+  "thoughtsTokenCount": 3759,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u30",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwix3qdevwc",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "ماهی ۴۰۰ کیلومتر",
+     "name": "کارکرد ماهانه",
+     "value": "400",
+     "value_span": "۴۰۰",
+     "unit": "کیلومتر",
+     "problem_ref": "pb_l_mwix3qdevwc",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "هر ۱۰۰ کیلومتر ۸ لیتر",
+     "name": "مصرف هر ۱۰۰ کیلومتر",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "لیتر",
+     "problem_ref": "pb_l_mwix3qdevwc",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "لیتری ۳ هزار تومن",
+     "name": "قیمت هر لیتر بنزین",
+     "value": "3000",
+     "value_span": "۳ هزار",
+     "unit": "تومن",
+     "problem_ref": "pb_l_mwix3qdevwc",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ × ۸ = ۳۲",
+    "expr": "4*8",
+    "inputs": [
+     "n2"
+    ],
+    "result": "32",
+    "result_span": "۳۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwix3qdevwc",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۳۲ × ۳ = ۹۶",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "n3"
+    ],
+    "result": "96000",
+    "result_span": "۹۶ هزار",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwix3qdevwc",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۳۲ لیتر در ماه",
+    "kind": "partial",
+    "value": "32",
+    "problem_ref": "pb_l_mwix3qdevwc",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "۹۶ هزار تومن در ماه",
+    "kind": "partial",
+    "value": "96000",
+    "problem_ref": "pb_l_mwix3qdevwc",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

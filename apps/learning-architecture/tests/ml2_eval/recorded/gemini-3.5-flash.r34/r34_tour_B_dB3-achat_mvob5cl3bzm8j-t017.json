@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t017",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:39:34.474Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u17\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"فردا بانک\",\"what_span\":\"بانک\",\"when\":{\"span\":\"فردا\",\"hour\":\"\",\"iso\":\"2026-11-01\"},\"repeat\":{\"per\":null,\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"none\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t5#fc1\",\"outcome\":\"hit\",\"span\":\"جدولِ محوری رو یاد گرفتم\"},{\"fc_id\":\"t5#fc2\",\"outcome\":\"miss\",\"span\":\"ولی نمودارها نه\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[{\"concept\":\"جدول محوری\",\"span\":\"جدولِ محوری رو یاد گرفتم\"}],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u17\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"فردا بانک\",\"what_span\":\"بانک\",\"when\":{\"span\":\"فردا\",\"hour\":\"\",\"iso\":\"2026-11-01\"},\"repeat\":{\"per\":null,\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"none\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t5#fc1\",\"outcome\":\"hit\",\"span\":\"جدولِ محوری رو یاد گرفتم\"},{\"fc_id\":\"t5#fc2\",\"outcome\":\"miss\",\"span\":\"ولی نمودارها نه\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[{\"concept\":\"جدول محوری\",\"span\":\"جدولِ محوری رو یاد گرفتم\"}],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12879,
+ "usage": {
+  "promptTokenCount": 2993,
+  "candidatesTokenCount": 369,
+  "totalTokenCount": 5627,
+  "cachedContentTokenCount": 468,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2993
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 468
+   }
+  ],
+  "thoughtsTokenCount": 2265,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u17",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "فردا بانک",
+    "what_span": "بانک",
+    "when": {
+     "span": "فردا",
+     "hour": "",
+     "iso": "2026-11-01"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "none",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t5#fc1",
+    "outcome": "hit",
+    "span": "جدولِ محوری رو یاد گرفتم"
+   },
+   {
+    "fc_id": "t5#fc2",
+    "outcome": "miss",
+    "span": "ولی نمودارها نه"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [
+   {
+    "concept": "جدول محوری",
+    "span": "جدولِ محوری رو یاد گرفتم"
+   }
+  ],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

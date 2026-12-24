@@ -1,0 +1,197 @@
+{
+ "id": "r34_tour_B_pwB2-achat_mvo87hpyedkow-t003",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:41:25.182Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"to\",\"span\":\"میگی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حقوق ۳۰\",\"name\":\"وزن حقوق\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n1\"},{\"id\":\"n2\",\"span\":\"مسکن ۲۰\",\"name\":\"وزن مسکن\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n2\"},{\"id\":\"n3\",\"span\":\"مدرسه ۲۰\",\"name\":\"وزن مدرسه\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n3\"},{\"id\":\"n4\",\"span\":\"رفت‌وآمد ۱۰\",\"name\":\"وزن رفت‌وآمد\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n4\"},{\"id\":\"n5\",\"span\":\"مراقبت از مادر ۲۰\",\"name\":\"وزن مراقبت از مادر\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"شیراز ۲\",\"name\":\"نمره مادر شیراز\",\"value\":\"2\",\"value_span\":\"۲\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n7\",\"span\":\"تهران ۹\",\"name\":\"نمره مادر تهران\",\"value\":\"9\",\"value_span\":\"۹\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰\",\"expr\":\"$1+$2+$3+$4+$5\",\"inputs\":[\"n1\",\"n2\",\"n3\",\"n4\",\"n5\"],\"result\":\"100\",\"result_span\":\"۱۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه برم کی بهش سر بزنه\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"to\",\"span\":\"میگی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حقوق ۳۰\",\"name\":\"وزن حقوق\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n1\"},{\"id\":\"n2\",\"span\":\"مسکن ۲۰\",\"name\":\"وزن مسکن\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n2\"},{\"id\":\"n3\",\"span\":\"مدرسه ۲۰\",\"name\":\"وزن مدرسه\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n3\"},{\"id\":\"n4\",\"span\":\"رفت‌وآمد ۱۰\",\"name\":\"وزن رفت‌وآمد\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n4\"},{\"id\":\"n5\",\"span\":\"مراقبت از مادر ۲۰\",\"name\":\"وزن مراقبت از مادر\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"شیراز ۲\",\"name\":\"نمره مادر شیراز\",\"value\":\"2\",\"value_span\":\"۲\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n7\",\"span\":\"تهران ۹\",\"name\":\"نمره مادر تهران\",\"value\":\"9\",\"value_span\":\"۹\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰\",\"expr\":\"$1+$2+$3+$4+$5\",\"inputs\":[\"n1\",\"n2\",\"n3\",\"n4\",\"n5\"],\"result\":\"100\",\"result_span\":\"۱۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه برم کی بهش سر بزنه\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 21805,
+ "usage": {
+  "promptTokenCount": 3600,
+  "candidatesTokenCount": 701,
+  "totalTokenCount": 8263,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3600
+   }
+  ],
+  "thoughtsTokenCount": 3962,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "to",
+   "span": "میگی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "حقوق ۳۰",
+     "name": "وزن حقوق",
+     "value": "30",
+     "value_span": "۳۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n1"
+    },
+    {
+     "id": "n2",
+     "span": "مسکن ۲۰",
+     "name": "وزن مسکن",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n2"
+    },
+    {
+     "id": "n3",
+     "span": "مدرسه ۲۰",
+     "name": "وزن مدرسه",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n3"
+    },
+    {
+     "id": "n4",
+     "span": "رفت‌وآمد ۱۰",
+     "name": "وزن رفت‌وآمد",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n4"
+    },
+    {
+     "id": "n5",
+     "span": "مراقبت از مادر ۲۰",
+     "name": "وزن مراقبت از مادر",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "شیراز ۲",
+     "name": "نمره مادر شیراز",
+     "value": "2",
+     "value_span": "۲",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n7",
+     "span": "تهران ۹",
+     "name": "نمره مادر تهران",
+     "value": "9",
+     "value_span": "۹",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰",
+    "expr": "$1+$2+$3+$4+$5",
+    "inputs": [
+     "n1",
+     "n2",
+     "n3",
+     "n4",
+     "n5"
+    ],
+    "result": "100",
+    "result_span": "۱۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه برم کی بهش سر بزنه",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

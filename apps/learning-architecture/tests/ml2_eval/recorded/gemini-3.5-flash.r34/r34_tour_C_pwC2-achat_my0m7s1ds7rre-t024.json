@@ -1,0 +1,141 @@
+{
+ "id": "r34_tour_C_pwC2-achat_my0m7s1ds7rre-t024",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:44:44.132Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t20#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪\",\"expr\":\"3/5*2/4\",\"inputs\":[],\"result\":\"0.3\",\"result_span\":\"۳۰٪\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t20#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"مهره‌ها رو حساب کردم: ۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪\",\"kind\":\"final\",\"value\":\"0.3\",\"problem_ref\":\"t20#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t23#fc1\",\"outcome\":\"hit\",\"span\":\"درست درومد.\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t20#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰\",\"expr\":\"3/5 * 2/4\",\"inputs\":[],\"result\":\"3/10\",\"result_span\":\"۳/۱۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t20#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"مهره‌ها رو حساب کردم: ۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪\",\"kind\":\"final\",\"value\":\"30%\",\"problem_ref\":\"t20#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t23#fc1\",\"outcome\":\"hit\",\"span\":\"درست درومد.\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": "$.calc[0].result: does not match ^(-?\\d+(\\.\\d+)?|)$; $.results[0].value: does not match ^(-?\\d+(\\.\\d+)?|)$"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t20#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪\",\"expr\":\"3/5*2/4\",\"inputs\":[],\"result\":\"0.3\",\"result_span\":\"۳۰٪\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t20#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"مهره‌ها رو حساب کردم: ۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪\",\"kind\":\"final\",\"value\":\"0.3\",\"problem_ref\":\"t20#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t23#fc1\",\"outcome\":\"hit\",\"span\":\"درست درومد.\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 35414,
+ "usage": {
+  "promptTokenCount": 3588,
+  "candidatesTokenCount": 393,
+  "totalTokenCount": 6623,
+  "cachedContentTokenCount": 3076,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3588
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3076
+   }
+  ],
+  "thoughtsTokenCount": 2642,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u24",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t20#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪",
+    "expr": "3/5*2/4",
+    "inputs": [],
+    "result": "0.3",
+    "result_span": "۳۰٪",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t20#new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "مهره‌ها رو حساب کردم: ۳/۵ × ۲/۴ = ۶/۲۰ = ۳/۱۰، یعنی ۳۰٪",
+    "kind": "final",
+    "value": "0.3",
+    "problem_ref": "t20#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t23#fc1",
+    "outcome": "hit",
+    "span": "درست درومد."
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

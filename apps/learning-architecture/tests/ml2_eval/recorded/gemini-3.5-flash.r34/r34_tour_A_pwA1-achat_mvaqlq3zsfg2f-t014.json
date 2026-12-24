@@ -1,0 +1,160 @@
+{
+ "id": "r34_tour_A_pwA1-achat_mvaqlq3zsfg2f-t014",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:35:43.643Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"(6−2)/2 = 2\",\"expr\":\"(6-2)/2\",\"inputs\":[],\"result\":\"2\",\"result_span\":\"2\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"720 = 9 × 80\",\"expr\":\"9*80\",\"inputs\":[],\"result\":\"720\",\"result_span\":\"720\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"replaces\":\"\"}],\"results\":[{\"span\":\"آخرش میشه (n − جمعِ رقم‌های n در مبنای ۳) / 2\",\"kind\":\"partial\",\"value\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"step\":\"\",\"calc_id\":\"\"},{\"span\":\"(6−2)/2 = 2\",\"kind\":\"special_case\",\"value\":\"2\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[{\"span\":\"مثلاً n=6: در مبنای ۳ میشه 20، جمعِ رقم‌ها ۲، (6−2)/2 = 2، و 720 = 9 × 80 ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"«۲ و ۳ رو اکید کن، از خودِ جمع»\"},\"lesson\":{\"span\":\"هر جمله‌ی اثبات رو بپرسم از کدوم مقدمه اومده\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"(6−2)/2 = 2\",\"expr\":\"(6-2)/2\",\"inputs\":[],\"result\":\"2\",\"result_span\":\"2\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"720 = 9 × 80\",\"expr\":\"9*80\",\"inputs\":[],\"result\":\"720\",\"result_span\":\"720\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"replaces\":\"\"}],\"results\":[{\"span\":\"آخرش میشه (n − جمعِ رقم‌های n در مبنای ۳) / 2\",\"kind\":\"partial\",\"value\":\"(n − جمعِ رقم‌های n در مبنای ۳) / 2\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[{\"span\":\"مثلاً n=6: در مبنای ۳ میشه 20، جمعِ رقم‌ها ۲، (6−2)/2 = 2، و 720 = 9 × 80 ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"text\",\"span\":\"از این نوع مسئله‌ها خوشم میاد، مخصوصاً وقتی یه فرمولِ دقیق پشتش پیدا میشه.\"},\"best_q\":{\"span\":\"بیشتر از همه همین پرسش کمک کرد که «۲ و ۳ رو اکید کن، از خودِ جمع».\"},\"lesson\":{\"span\":\"درسم: هر جمله‌ی اثبات رو بپرسم از کدوم مقدمه اومده.\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": "$.results[0].value: does not match ^(-?\\d+(\\.\\d+)?|)$"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"(6−2)/2 = 2\",\"expr\":\"(6-2)/2\",\"inputs\":[],\"result\":\"2\",\"result_span\":\"2\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"720 = 9 × 80\",\"expr\":\"9*80\",\"inputs\":[],\"result\":\"720\",\"result_span\":\"720\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"replaces\":\"\"}],\"results\":[{\"span\":\"آخرش میشه (n − جمعِ رقم‌های n در مبنای ۳) / 2\",\"kind\":\"partial\",\"value\":\"\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"step\":\"\",\"calc_id\":\"\"},{\"span\":\"(6−2)/2 = 2\",\"kind\":\"special_case\",\"value\":\"2\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[{\"span\":\"مثلاً n=6: در مبنای ۳ میشه 20، جمعِ رقم‌ها ۲، (6−2)/2 = 2، و 720 = 9 × 80 ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"«۲ و ۳ رو اکید کن، از خودِ جمع»\"},\"lesson\":{\"span\":\"هر جمله‌ی اثبات رو بپرسم از کدوم مقدمه اومده\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 37417,
+ "usage": {
+  "promptTokenCount": 3266,
+  "candidatesTokenCount": 577,
+  "totalTokenCount": 7005,
+  "cachedContentTokenCount": 2795,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3266
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2795
+   }
+  ],
+  "thoughtsTokenCount": 3162,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqmbk6f4j",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "(6−2)/2 = 2",
+    "expr": "(6-2)/2",
+    "inputs": [],
+    "result": "2",
+    "result_span": "2",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqmbk6f4j",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "720 = 9 × 80",
+    "expr": "9*80",
+    "inputs": [],
+    "result": "720",
+    "result_span": "720",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqmbk6f4j",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "آخرش میشه (n − جمعِ رقم‌های n در مبنای ۳) / 2",
+    "kind": "partial",
+    "value": "",
+    "problem_ref": "pb_l_mvaqmbk6f4j",
+    "step": "",
+    "calc_id": ""
+   },
+   {
+    "span": "(6−2)/2 = 2",
+    "kind": "special_case",
+    "value": "2",
+    "problem_ref": "pb_l_mvaqmbk6f4j",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "مثلاً n=6: در مبنای ۳ میشه 20، جمعِ رقم‌ها ۲، (6−2)/2 = 2، و 720 = 9 × 80 ✓",
+    "problem_ref": "pb_l_mvaqmbk6f4j"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "«۲ و ۳ رو اکید کن، از خودِ جمع»"
+  },
+  "lesson": {
+   "span": "هر جمله‌ی اثبات رو بپرسم از کدوم مقدمه اومده"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

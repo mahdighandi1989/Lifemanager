@@ -1,0 +1,174 @@
+{
+ "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t011",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:35:58.208Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"لولهٔ سومم ۳٫۹ متریه\",\"name\":\"لولهٔ سوم\",\"value\":\"3.9\",\"value_span\":\"۳٫۹\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳٫۹۷ − ۳٫۹ = ۰٫۷ متر\",\"expr\":\"$1-$2\",\"inputs\":[\"t10#c5\",\"n1\"],\"result\":\"0.7\",\"result_span\":\"۰٫۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۰٫۷ متر = ۷ سانت\",\"expr\":\"$1*100\",\"inputs\":[\"c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۷ سانت جا داره\",\"kind\":\"partial\",\"value\":\"7\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"بارگیری هم ۱۴۰۵/۹/۱۲ ـه\",\"what_span\":\"بارگیری\",\"when\":{\"span\":\"۱۴۰۵/۹/۱۲\",\"hour\":\"\",\"iso\":\"2026-12-03\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[{\"span\":\"نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"لولهٔ سومم ۳٫۹ متریه\",\"name\":\"لولهٔ سوم\",\"value\":\"3.9\",\"value_span\":\"۳٫۹\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳٫۹۷ − ۳٫۹ = ۰٫۷ متر\",\"expr\":\"$1-$2\",\"inputs\":[\"t10#c5\",\"n1\"],\"result\":\"0.7\",\"result_span\":\"۰٫۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۰٫۷ متر = ۷ سانت\",\"expr\":\"$1*100\",\"inputs\":[\"c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۷ سانت جا داره\",\"kind\":\"partial\",\"value\":\"7\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"بارگیری هم ۱۴۰۵/۹/۱۲ ـه\",\"what_span\":\"بارگیری\",\"when\":{\"span\":\"۱۴۰۵/۹/۱۲\",\"hour\":\"\",\"iso\":\"2026-12-03\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[{\"span\":\"نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 20069,
+ "usage": {
+  "promptTokenCount": 3815,
+  "candidatesTokenCount": 602,
+  "totalTokenCount": 7902,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3815
+   }
+  ],
+  "thoughtsTokenCount": 3485,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm86kcn5",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "لولهٔ سومم ۳٫۹ متریه",
+     "name": "لولهٔ سوم",
+     "value": "3.9",
+     "value_span": "۳٫۹",
+     "unit": "متر",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر",
+    "expr": "$1-$2",
+    "inputs": [
+     "t10#c5",
+     "n1"
+    ],
+    "result": "0.7",
+    "result_span": "۰٫۷",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۰٫۷ متر = ۷ سانت",
+    "expr": "$1*100",
+    "inputs": [
+     "c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۷ سانت جا داره",
+    "kind": "partial",
+    "value": "7",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "بارگیری هم ۱۴۰۵/۹/۱۲ ـه",
+    "what_span": "بارگیری",
+    "when": {
+     "span": "۱۴۰۵/۹/۱۲",
+     "hour": "",
+     "iso": "2026-12-03"
+    },
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

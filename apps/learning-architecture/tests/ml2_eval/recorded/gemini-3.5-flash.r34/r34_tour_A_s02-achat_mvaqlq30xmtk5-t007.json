@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t007",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:35:57.150Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"sqrt(3.67^2 + 1.6^2) ≈ 4.005\",\"expr\":\"($1^2+$2^2)^0.5\",\"inputs\":[\"t4#c1\",\"t1#n4\"],\"result\":\"4.005\",\"result_span\":\"4.005\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"sqrt(3.67^2 + 1.6^2) ≈ 4.005\",\"kind\":\"final\",\"value\":\"4.005\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"refuted\",\"span\":\"جا میشه!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"sqrt(3.67^2 + 1.6^2) ≈ 4.005\",\"expr\":\"($1^2+$2^2)^0.5\",\"inputs\":[\"t4#c1\",\"t1#n4\"],\"result\":\"4.005\",\"result_span\":\"4.005\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"جا میشه!\",\"kind\":\"final\",\"value\":\"جا میشه\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"refuted\",\"span\":\"جا میشه!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه جا شده باشه، یه سرش کف بار تو یه گوشه‌ست و سر دیگه‌ش بالا، گوشهٔ روبه‌رو!\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": "$.results[0].value: does not match ^(-?\\d+(\\.\\d+)?|)$"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"sqrt(3.67^2 + 1.6^2) ≈ 4.005\",\"expr\":\"($1^2+$2^2)^0.5\",\"inputs\":[\"t4#c1\",\"t1#n4\"],\"result\":\"4.005\",\"result_span\":\"4.005\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"sqrt(3.67^2 + 1.6^2) ≈ 4.005\",\"kind\":\"final\",\"value\":\"4.005\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"refuted\",\"span\":\"جا میشه!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 26623,
+ "usage": {
+  "promptTokenCount": 2893,
+  "candidatesTokenCount": 427,
+  "totalTokenCount": 5794,
+  "cachedContentTokenCount": 2464,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2893
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2464
+   }
+  ],
+  "thoughtsTokenCount": 2474,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm86kcn5",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "sqrt(3.67^2 + 1.6^2) ≈ 4.005",
+    "expr": "($1^2+$2^2)^0.5",
+    "inputs": [
+     "t4#c1",
+     "t1#n4"
+    ],
+    "result": "4.005",
+    "result_span": "4.005",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "sqrt(3.67^2 + 1.6^2) ≈ 4.005",
+    "kind": "final",
+    "value": "4.005",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t3#g1",
+    "res": "refuted",
+    "span": "جا میشه!"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t004",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:30.824Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u4\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mvaqm58epsg\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"هر ۵ روز\",\n        \"name\": \"دوره آبیاری درختچه\",\n        \"value\": \"5\",\n        \"value_span\": \"۵\",\n        \"unit\": \"روز\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"۱۰ لیتری\",\n        \"name\": \"حجم سطل آب\",\n        \"value\": \"10\",\n        \"value_span\": \"۱۰\",\n        \"unit\": \"لیتر\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"حدودِ ۲۵۰ سی‌سی\",\n        \"name\": \"آب روزانه گلدان\",\n        \"value\": \"250\",\n        \"value_span\": \"۲۵۰\",\n        \"unit\": \"سی‌سی\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"هر ۵ روز یه سطلِ ۱۰ لیتری آب می‌ده، یعنی روزی ۲ لیتر\",\n      \"expr\": \"$2/$1\",\n      \"inputs\": [\n        \"n1\",\n        \"n2\"\n      ],\n      \"result\": \"2\",\n      \"result_span\": \"۲\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"روزی ۲ لیتر\",\n      \"kind\": \"partial\",\n      \"value\": \"2\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"از بابام پرسیدم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      }\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [\n    {\n      \"guess_id\": \"t3#g1\",\n      \"res\": \"confirmed\",\n      \"span\": \"حدسم برای درختچه درست بود\"\n    },\n    {\n      \"guess_id\": \"t3#g2\",\n      \"res\": \"refuted\",\n      \"span\": \"نیم لیتر زیاد بود\"\n    }\n  ],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u4\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mvaqm58epsg\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"هر ۵ روز\",\n        \"name\": \"دوره آبیاری درختچه\",\n        \"value\": \"5\",\n        \"value_span\": \"۵\",\n        \"unit\": \"روز\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"۱۰ لیتری\",\n        \"name\": \"حجم سطل آب\",\n        \"value\": \"10\",\n        \"value_span\": \"۱۰\",\n        \"unit\": \"لیتر\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"حدودِ ۲۵۰ سی‌سی\",\n        \"name\": \"آب روزانه گلدان\",\n        \"value\": \"250\",\n        \"value_span\": \"۲۵۰\",\n        \"unit\": \"سی‌سی\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"هر ۵ روز یه سطلِ ۱۰ لیتری آب می‌ده، یعنی روزی ۲ لیتر\",\n      \"expr\": \"$2/$1\",\n      \"inputs\": [\n        \"n1\",\n        \"n2\"\n      ],\n      \"result\": \"2\",\n      \"result_span\": \"۲\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"روزی ۲ لیتر\",\n      \"kind\": \"partial\",\n      \"value\": \"2\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"از بابام پرسیدم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      }\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [\n    {\n      \"guess_id\": \"t3#g1\",\n      \"res\": \"confirmed\",\n      \"span\": \"حدسم برای درختچه درست بود\"\n    },\n    {\n      \"guess_id\": \"t3#g2\",\n      \"res\": \"refuted\",\n      \"span\": \"نیم لیتر زیاد بود\"\n    }\n  ],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 25881,
+ "usage": {
+  "promptTokenCount": 2968,
+  "candidatesTokenCount": 1088,
+  "totalTokenCount": 8595,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2968
+   }
+  ],
+  "thoughtsTokenCount": 4539,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm58epsg",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "هر ۵ روز",
+     "name": "دوره آبیاری درختچه",
+     "value": "5",
+     "value_span": "۵",
+     "unit": "روز",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱۰ لیتری",
+     "name": "حجم سطل آب",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "لیتر",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "حدودِ ۲۵۰ سی‌سی",
+     "name": "آب روزانه گلدان",
+     "value": "250",
+     "value_span": "۲۵۰",
+     "unit": "سی‌سی",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "هر ۵ روز یه سطلِ ۱۰ لیتری آب می‌ده، یعنی روزی ۲ لیتر",
+    "expr": "$2/$1",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "2",
+    "result_span": "۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "روزی ۲ لیتر",
+    "kind": "partial",
+    "value": "2",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "از بابام پرسیدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t3#g1",
+    "res": "confirmed",
+    "span": "حدسم برای درختچه درست بود"
+   },
+   {
+    "guess_id": "t3#g2",
+    "res": "refuted",
+    "span": "نیم لیتر زیاد بود"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

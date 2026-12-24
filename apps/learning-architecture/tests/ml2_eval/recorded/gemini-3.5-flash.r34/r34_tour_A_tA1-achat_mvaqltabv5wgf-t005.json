@@ -1,0 +1,335 @@
+{
+ "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t005",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:40.339Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u5\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mvaqm58epsg\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"۰٫۲۵\",\n        \"name\": \"آبِ روزانهٔ هر گلدان\",\n        \"value\": \"0.25\",\n        \"value_span\": \"۰٫۲۵\",\n        \"unit\": \"لیتر\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"دقیقه‌ای ۲ لیتر\",\n        \"name\": \"دبیِ پمپ\",\n        \"value\": \"2\",\n        \"value_span\": \"۲\",\n        \"unit\": \"لیتر بر دقیقه\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"۱ آمپر\",\n        \"name\": \"شدت جریان پمپ\",\n        \"value\": \"1\",\n        \"value_span\": \"۱\",\n        \"unit\": \"آمپر\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n4\",\n        \"span\": \"۱۲ ولت\",\n        \"name\": \"ولتاژ پمپ\",\n        \"value\": \"12\",\n        \"value_span\": \"۱۲\",\n        \"unit\": \"ولت\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n5\",\n        \"span\": \"۱۰ واتی\",\n        \"name\": \"توان پنل\",\n        \"value\": \"10\",\n        \"value_span\": \"۱۰\",\n        \"unit\": \"وات\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n6\",\n        \"span\": \"۴ ساعت\",\n        \"name\": \"ساعات آفتاب\",\n        \"value\": \"4\",\n        \"value_span\": \"۴\",\n        \"unit\": \"ساعت\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n7\",\n        \"span\": \"۷ آمپرساعتی\",\n        \"name\": \"ظرفیت باتری\",\n        \"value\": \"7\",\n        \"value_span\": \"۷\",\n        \"unit\": \"آمپرساعت\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۱۲ × ۲ = ۲۴\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"t1#n2\",\n        \"t4#c1\"\n      ],\n      \"result\": \"24\",\n      \"result_span\": \"۲۴\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۱۰ × ۰٫۲۵ = ۲٫۵\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"t1#n3\",\n        \"n1\"\n      ],\n      \"result\": \"2.5\",\n      \"result_span\": \"۲٫۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"یعنی ۲۶٫۵ لیتر\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\n        \"c1\",\n        \"c2\"\n      ],\n      \"result\": \"26.5\",\n      \"result_span\": \"۲۶٫۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c4\",\n      \"span\": \"ده روز: ۲۶۵ لیتر\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"c3\",\n        \"t1#n1\"\n      ],\n      \"result\": \"265\",\n      \"result_span\": \"۲۶۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c5\",\n      \"span\": \"پس روزی حدودِ ۱۳ دقیقه روشن باشه\",\n      \"expr\": \"$1/$2\",\n      \"inputs\": [\n        \"c3\",\n        \"n2\"\n      ],\n      \"result\": \"13\",\n      \"result_span\": \"۱۳\",\n      \"approx\": true,\n      \"approx_span\": \"حدودِ\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c6\",\n      \"span\": \"مصرفش ۱ آمپره، یعنی ۱۲ وات\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n3\",\n        \"n4\"\n      ],\n      \"result\": \"12\",\n      \"result_span\": \"۱۲\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c7\",\n      \"span\": \"۱۳ دقیقه می‌شه حدودِ ۳ وات‌ساعت در روز\",\n      \"expr\": \"$1*($2/60)\",\n      \"inputs\": [\n        \"c6\",\n        \"c5\"\n      ],\n      \"result\": \"3\",\n      \"result_span\": \"۳\",\n      \"approx\": true,\n      \"approx_span\": \"حدودِ\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c8\",\n      \"span\": \"۱۰ واتی با ۴ ساعت آفتاب روزی ۴۰ وات‌ساعت می‌ده\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n5\",\n        \"n6\"\n      ],\n      \"result\": \"40\",\n      \"result_span\": \"۴۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"یعنی ۲۶٫۵ لیتر\",\n      \"kind\": \"partial\",\n      \"value\": \"26.5\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"step\": \"\",\n      \"calc_id\": \"c3\"\n    },\n    {\n      \"span\": \"ده روز: ۲۶۵ لیتر\",\n      \"kind\": \"partial\",\n      \"value\": \"265\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"step\": \"\",\n      \"calc_id\": \"c4\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [\n    {\n      \"span\": \"یه مخزنِ ۳۰۰ لیتری می‌ذارم که جا داشته باشه\",\n      \"what_span\": \"یه مخزنِ ۳۰۰ لیتری می‌ذارم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"repeat\": {\n        \"per\": null,\n        \"n\": 0\n      },\n      \"same_as\": \"\",\n      \"on_guess\": \"\",\n      \"step_id\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"held_id\": \"\"\n    }\n  ],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [\n    {\n      \"span\": \"درسته؟\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\"\n    }\n  ],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u5\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mvaqm58epsg\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"۰٫۲۵\",\n        \"name\": \"آبِ روزانهٔ هر گلدان\",\n        \"value\": \"0.25\",\n        \"value_span\": \"۰٫۲۵\",\n        \"unit\": \"لیتر\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"دقیقه‌ای ۲ لیتر\",\n        \"name\": \"دبیِ پمپ\",\n        \"value\": \"2\",\n        \"value_span\": \"۲\",\n        \"unit\": \"لیتر بر دقیقه\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"۱ آمپر\",\n        \"name\": \"شدت جریان پمپ\",\n        \"value\": \"1\",\n        \"value_span\": \"۱\",\n        \"unit\": \"آمپر\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n4\",\n        \"span\": \"۱۲ ولت\",\n        \"name\": \"ولتاژ پمپ\",\n        \"value\": \"12\",\n        \"value_span\": \"۱۲\",\n        \"unit\": \"ولت\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n5\",\n        \"span\": \"۱۰ واتی\",\n        \"name\": \"توان پنل\",\n        \"value\": \"10\",\n        \"value_span\": \"۱۰\",\n        \"unit\": \"وات\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n6\",\n        \"span\": \"۴ ساعت\",\n        \"name\": \"ساعات آفتاب\",\n        \"value\": \"4\",\n        \"value_span\": \"۴\",\n        \"unit\": \"ساعت\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n7\",\n        \"span\": \"۷ آمپرساعتی\",\n        \"name\": \"ظرفیت باتری\",\n        \"value\": \"7\",\n        \"value_span\": \"۷\",\n        \"unit\": \"آمپرساعت\",\n        \"problem_ref\": \"pb_l_mvaqm58epsg\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۱۲ × ۲ = ۲۴\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"t1#n2\",\n        \"t4#c1\"\n      ],\n      \"result\": \"24\",\n      \"result_span\": \"۲۴\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۱۰ × ۰٫۲۵ = ۲٫۵\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"t1#n3\",\n        \"n1\"\n      ],\n      \"result\": \"2.5\",\n      \"result_span\": \"۲٫۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"یعنی ۲۶٫۵ لیتر\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\n        \"c1\",\n        \"c2\"\n      ],\n      \"result\": \"26.5\",\n      \"result_span\": \"۲۶٫۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c4\",\n      \"span\": \"ده روز: ۲۶۵ لیتر\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"c3\",\n        \"t1#n1\"\n      ],\n      \"result\": \"265\",\n      \"result_span\": \"۲۶۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c5\",\n      \"span\": \"پس روزی حدودِ ۱۳ دقیقه روشن باشه\",\n      \"expr\": \"$1/$2\",\n      \"inputs\": [\n        \"c3\",\n        \"n2\"\n      ],\n      \"result\": \"13\",\n      \"result_span\": \"۱۳\",\n      \"approx\": true,\n      \"approx_span\": \"حدودِ\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c6\",\n      \"span\": \"مصرفش ۱ آمپره، یعنی ۱۲ وات\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n3\",\n        \"n4\"\n      ],\n      \"result\": \"12\",\n      \"result_span\": \"۱۲\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c7\",\n      \"span\": \"۱۳ دقیقه می‌شه حدودِ ۳ وات‌ساعت در روز\",\n      \"expr\": \"$1*($2/60)\",\n      \"inputs\": [\n        \"c6\",\n        \"c5\"\n      ],\n      \"result\": \"3\",\n      \"result_span\": \"۳\",\n      \"approx\": true,\n      \"approx_span\": \"حدودِ\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c8\",\n      \"span\": \"۱۰ واتی با ۴ ساعت آفتاب روزی ۴۰ وات‌ساعت می‌ده\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n5\",\n        \"n6\"\n      ],\n      \"result\": \"40\",\n      \"result_span\": \"۴۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"یعنی ۲۶٫۵ لیتر\",\n      \"kind\": \"partial\",\n      \"value\": \"26.5\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"step\": \"\",\n      \"calc_id\": \"c3\"\n    },\n    {\n      \"span\": \"ده روز: ۲۶۵ لیتر\",\n      \"kind\": \"partial\",\n      \"value\": \"265\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"step\": \"\",\n      \"calc_id\": \"c4\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [\n    {\n      \"span\": \"یه مخزنِ ۳۰۰ لیتری می‌ذارم که جا داشته باشه\",\n      \"what_span\": \"یه مخزنِ ۳۰۰ لیتری می‌ذارم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"repeat\": {\n        \"per\": null,\n        \"n\": 0\n      },\n      \"same_as\": \"\",\n      \"on_guess\": \"\",\n      \"step_id\": \"\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\",\n      \"held_id\": \"\"\n    }\n  ],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [\n    {\n      \"span\": \"درسته؟\",\n      \"problem_ref\": \"pb_l_mvaqm58epsg\"\n    }\n  ],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 33270,
+ "usage": {
+  "promptTokenCount": 3345,
+  "candidatesTokenCount": 2494,
+  "totalTokenCount": 10521,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3345
+   }
+  ],
+  "thoughtsTokenCount": 4682,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm58epsg",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۰٫۲۵",
+     "name": "آبِ روزانهٔ هر گلدان",
+     "value": "0.25",
+     "value_span": "۰٫۲۵",
+     "unit": "لیتر",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "دقیقه‌ای ۲ لیتر",
+     "name": "دبیِ پمپ",
+     "value": "2",
+     "value_span": "۲",
+     "unit": "لیتر بر دقیقه",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۱ آمپر",
+     "name": "شدت جریان پمپ",
+     "value": "1",
+     "value_span": "۱",
+     "unit": "آمپر",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱۲ ولت",
+     "name": "ولتاژ پمپ",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "ولت",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "۱۰ واتی",
+     "name": "توان پنل",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "وات",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "۴ ساعت",
+     "name": "ساعات آفتاب",
+     "value": "4",
+     "value_span": "۴",
+     "unit": "ساعت",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    },
+    {
+     "id": "n7",
+     "span": "۷ آمپرساعتی",
+     "name": "ظرفیت باتری",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "آمپرساعت",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲ × ۲ = ۲۴",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n2",
+     "t4#c1"
+    ],
+    "result": "24",
+    "result_span": "۲۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۰ × ۰٫۲۵ = ۲٫۵",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n3",
+     "n1"
+    ],
+    "result": "2.5",
+    "result_span": "۲٫۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "یعنی ۲۶٫۵ لیتر",
+    "expr": "$1+$2",
+    "inputs": [
+     "c1",
+     "c2"
+    ],
+    "result": "26.5",
+    "result_span": "۲۶٫۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "ده روز: ۲۶۵ لیتر",
+    "expr": "$1*$2",
+    "inputs": [
+     "c3",
+     "t1#n1"
+    ],
+    "result": "265",
+    "result_span": "۲۶۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "پس روزی حدودِ ۱۳ دقیقه روشن باشه",
+    "expr": "$1/$2",
+    "inputs": [
+     "c3",
+     "n2"
+    ],
+    "result": "13",
+    "result_span": "۱۳",
+    "approx": true,
+    "approx_span": "حدودِ",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c6",
+    "span": "مصرفش ۱ آمپره، یعنی ۱۲ وات",
+    "expr": "$1*$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "12",
+    "result_span": "۱۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c7",
+    "span": "۱۳ دقیقه می‌شه حدودِ ۳ وات‌ساعت در روز",
+    "expr": "$1*($2/60)",
+    "inputs": [
+     "c6",
+     "c5"
+    ],
+    "result": "3",
+    "result_span": "۳",
+    "approx": true,
+    "approx_span": "حدودِ",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   },
+   {
+    "id": "c8",
+    "span": "۱۰ واتی با ۴ ساعت آفتاب روزی ۴۰ وات‌ساعت می‌ده",
+    "expr": "$1*$2",
+    "inputs": [
+     "n5",
+     "n6"
+    ],
+    "result": "40",
+    "result_span": "۴۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "یعنی ۲۶٫۵ لیتر",
+    "kind": "partial",
+    "value": "26.5",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "step": "",
+    "calc_id": "c3"
+   },
+   {
+    "span": "ده روز: ۲۶۵ لیتر",
+    "kind": "partial",
+    "value": "265",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "step": "",
+    "calc_id": "c4"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "یه مخزنِ ۳۰۰ لیتری می‌ذارم که جا داشته باشه",
+    "what_span": "یه مخزنِ ۳۰۰ لیتری می‌ذارم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "درسته؟",
+    "problem_ref": "pb_l_mvaqm58epsg"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

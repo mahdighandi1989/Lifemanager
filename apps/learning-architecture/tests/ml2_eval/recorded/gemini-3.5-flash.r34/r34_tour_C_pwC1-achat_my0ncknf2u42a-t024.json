@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t024",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:10.355Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره\",\"name\":\"نیازِ آبیِ روزانه تو تابستون\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"میلی‌متر\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n2\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"یه اصلاحِ دیگه: نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n2\",\"msg_id\":\"\",\"old_span\":\"۵\"},\"fix_span\":\"۶\",\"fix_value\":\"6\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره\",\"name\":\"نیازِ آبیِ روزانه تو تابستون\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"میلی‌متر\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n2\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"یه اصلاحِ دیگه: نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n2\",\"msg_id\":\"\",\"old_span\":\"۵\"},\"fix_span\":\"۶\",\"fix_value\":\"6\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12606,
+ "usage": {
+  "promptTokenCount": 4287,
+  "candidatesTokenCount": 408,
+  "totalTokenCount": 6613,
+  "cachedContentTokenCount": 3722,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4287
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3722
+   }
+  ],
+  "thoughtsTokenCount": 1918,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u24",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره",
+     "name": "نیازِ آبیِ روزانه تو تابستون",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "میلی‌متر",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n2"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "یه اصلاحِ دیگه: نیازِ آبیِ روزانه تو تابستون ۵ میلی‌متر نبود، ۶ میلی‌متره.",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n2",
+     "msg_id": "",
+     "old_span": "۵"
+    },
+    "fix_span": "۶",
+    "fix_value": "6",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

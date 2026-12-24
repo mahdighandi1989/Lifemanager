@@ -1,0 +1,165 @@
+{
+ "id": "r34_tour_C_oC1-achat_my0kzd6k20mk1-t014",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:42:22.595Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"to\",\"span\":\"یادت\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۴۰ ساعته\",\"name\":\"ساعتِ ماندهٔ کتاب\",\"value\":\"140\",\"value_span\":\"۱۴۰\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"t7#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t13#pl1\",\"done\":true,\"span\":\"برگشتم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم\",\"when\":{\"span\":\"هفتهٔ اول\",\"hour\":\"\",\"iso\":\"unresolved\"}},{\"span\":\"اپ ۴ ساعت\",\"when\":{\"span\":\"هفتهٔ اول\",\"hour\":\"\",\"iso\":\"unresolved\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t7#n1\",\"msg_id\":\"u7\",\"old_span\":\"۱۲۰\"},\"fix_span\":\"۱۴۰\",\"fix_value\":\"140\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"to\",\"span\":\"یادت\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۴۰ ساعته\",\"name\":\"ساعتِ ماندهٔ کتاب\",\"value\":\"140\",\"value_span\":\"۱۴۰\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"t7#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t13#pl1\",\"done\":true,\"span\":\"برگشتم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم\",\"when\":{\"span\":\"هفتهٔ اول\",\"hour\":\"\",\"iso\":\"unresolved\"}},{\"span\":\"اپ ۴ ساعت\",\"when\":{\"span\":\"هفتهٔ اول\",\"hour\":\"\",\"iso\":\"unresolved\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t7#n1\",\"msg_id\":\"u7\",\"old_span\":\"۱۲۰\"},\"fix_span\":\"۱۴۰\",\"fix_value\":\"140\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22595,
+ "usage": {
+  "promptTokenCount": 3075,
+  "candidatesTokenCount": 490,
+  "totalTokenCount": 7611,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3075
+   }
+  ],
+  "thoughtsTokenCount": 4046,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "to",
+   "span": "یادت"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0l0fy2at9",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۴۰ ساعته",
+     "name": "ساعتِ ماندهٔ کتاب",
+     "value": "140",
+     "value_span": "۱۴۰",
+     "unit": "ساعت",
+     "problem_ref": "pb_l_my0l0fy2at9",
+     "replaces": "t7#n1"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t13#pl1",
+    "done": true,
+    "span": "برگشتم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم",
+    "when": {
+     "span": "هفتهٔ اول",
+     "hour": "",
+     "iso": "unresolved"
+    }
+   },
+   {
+    "span": "اپ ۴ ساعت",
+    "when": {
+     "span": "هفتهٔ اول",
+     "hour": "",
+     "iso": "unresolved"
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t7#n1",
+     "msg_id": "u7",
+     "old_span": "۱۲۰"
+    },
+    "fix_span": "۱۴۰",
+    "fix_value": "140",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

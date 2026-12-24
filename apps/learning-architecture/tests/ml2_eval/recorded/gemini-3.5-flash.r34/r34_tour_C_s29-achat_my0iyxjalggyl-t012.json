@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t012",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:13.306Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"√(۱۵² + ۸²) ≈ ۱۷\",\"expr\":\"(15^2+8^2)^0.5\",\"inputs\":[],\"result\":\"17\",\"result_span\":\"۱۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"√(۱۲² + ۵²) ≈ ۱۴\",\"expr\":\"(12^2+5^2)^0.5\",\"inputs\":[],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"results\":[{\"span\":\"مسیرِ مورب تا حوض: √(۱۵² + ۸²) ≈ ۱۷ متر\",\"kind\":\"partial\",\"value\":\"17\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"از حوض تا در: √(۱۲² + ۵²) ≈ ۱۴ متر\",\"kind\":\"partial\",\"value\":\"14\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"√(۱۵² + ۸²) ≈ ۱۷\",\"expr\":\"(15^2+8^2)^0.5\",\"inputs\":[],\"result\":\"17\",\"result_span\":\"۱۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"√(۱۲² + ۵²) ≈ ۱۴\",\"expr\":\"(12^2+5^2)^0.5\",\"inputs\":[],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"results\":[{\"span\":\"مسیرِ مورب تا حوض: √(۱۵² + ۸²) ≈ ۱۷ متر\",\"kind\":\"partial\",\"value\":\"17\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"از حوض تا در: √(۱۲² + ۵²) ≈ ۱۴ متر\",\"kind\":\"partial\",\"value\":\"14\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 16158,
+ "usage": {
+  "promptTokenCount": 3307,
+  "candidatesTokenCount": 505,
+  "totalTokenCount": 6485,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3307
+   }
+  ],
+  "thoughtsTokenCount": 2673,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0j0e2kfzn",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "√(۱۵² + ۸²) ≈ ۱۷",
+    "expr": "(15^2+8^2)^0.5",
+    "inputs": [],
+    "result": "17",
+    "result_span": "۱۷",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "√(۱۲² + ۵²) ≈ ۱۴",
+    "expr": "(12^2+5^2)^0.5",
+    "inputs": [],
+    "result": "14",
+    "result_span": "۱۴",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "مسیرِ مورب تا حوض: √(۱۵² + ۸²) ≈ ۱۷ متر",
+    "kind": "partial",
+    "value": "17",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "از حوض تا در: √(۱۲² + ۵²) ≈ ۱۴ متر",
+    "kind": "partial",
+    "value": "14",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

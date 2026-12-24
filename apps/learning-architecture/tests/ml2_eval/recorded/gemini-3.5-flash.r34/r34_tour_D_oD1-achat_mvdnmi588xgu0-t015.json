@@ -1,0 +1,111 @@
+{
+ "id": "r34_tour_D_oD1-achat_mvdnmi588xgu0-t015",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:46:05.896Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"to\",\"span\":\"می‌کنی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[{\"msg_id\":\"u15\",\"ask_span\":\"می‌تونم یه جا با تصویر ببینم هر بخشِ سامانه تو همین ماجرای قرص‌دون چطور کار کرد و از دفعه‌های قبل چی بهتر شد؟\"},{\"msg_id\":\"u15\",\"ask_span\":\"و گزارشِ هر کار یا هر سناریو رو برام ایمیل می‌کنی؟\"}],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"to\",\"span\":\"می‌کنی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[{\"msg_id\":\"u15\",\"ask_span\":\"می‌تونم یه جا با تصویر ببینم هر بخشِ سامانه تو همین ماجرای قرص‌دون چطور کار کرد و از دفعه‌های قبل چی بهتر شد؟\"},{\"msg_id\":\"u15\",\"ask_span\":\"و گزارشِ هر کار یا هر سناریو رو برام ایمیل می‌کنی؟\"}],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 7797,
+ "usage": {
+  "promptTokenCount": 3426,
+  "candidatesTokenCount": 321,
+  "totalTokenCount": 4937,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3426
+   }
+  ],
+  "thoughtsTokenCount": 1190,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u15",
+  "register": {
+   "value": "to",
+   "span": "می‌کنی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni92puq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [
+   {
+    "msg_id": "u15",
+    "ask_span": "می‌تونم یه جا با تصویر ببینم هر بخشِ سامانه تو همین ماجرای قرص‌دون چطور کار کرد و از دفعه‌های قبل چی بهتر شد؟"
+   },
+   {
+    "msg_id": "u15",
+    "ask_span": "و گزارشِ هر کار یا هر سناریو رو برام ایمیل می‌کنی؟"
+   }
+  ],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "r34_tour_C_pwC2-achat_my0m7s1ds7rre-t004",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:51.478Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"to\",\"span\":\"ثبتش کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۸۹٫۱\",\"name\":\"\",\"value\":\"89.1\",\"value_span\":\"۸۹٫۱\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر\",\"expr\":\"$1+$2\",\"inputs\":[\"t1#c2\",\"n1\"],\"result\":\"98.1\",\"result_span\":\"۹۸٫۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪\",\"expr\":\"$1/$2*100\",\"inputs\":[\"t1#c2\",\"c1\"],\"result\":\"9.2\",\"result_span\":\"۹٫۲\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪\",\"kind\":\"final\",\"value\":\"9.2\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fc1\",\"outcome\":\"miss\",\"span\":\"حدسم کاملاً غلط بود!\"}],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"refuted\",\"span\":\"حدسم کاملاً غلط بود!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"to\",\"span\":\"ثبتش کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۸۹٫۱\",\"name\":\"\",\"value\":\"89.1\",\"value_span\":\"۸۹٫۱\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر\",\"expr\":\"$1+$2\",\"inputs\":[\"t1#c2\",\"n1\"],\"result\":\"98.1\",\"result_span\":\"۹۸٫۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪\",\"expr\":\"$1/$2*100\",\"inputs\":[\"t1#c2\",\"c1\"],\"result\":\"9.2\",\"result_span\":\"۹٫۲\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪\",\"kind\":\"final\",\"value\":\"9.2\",\"problem_ref\":\"pb_l_my0m8zpmhdi\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fc1\",\"outcome\":\"miss\",\"span\":\"حدسم کاملاً غلط بود!\"}],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"refuted\",\"span\":\"حدسم کاملاً غلط بود!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22059,
+ "usage": {
+  "promptTokenCount": 3060,
+  "candidatesTokenCount": 564,
+  "totalTokenCount": 7369,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3060
+   }
+  ],
+  "thoughtsTokenCount": 3745,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "to",
+   "span": "ثبتش کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0m8zpmhdi",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۸۹٫۱",
+     "name": "",
+     "value": "89.1",
+     "value_span": "۸۹٫۱",
+     "unit": "",
+     "problem_ref": "pb_l_my0m8zpmhdi",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#c2",
+     "n1"
+    ],
+    "result": "98.1",
+    "result_span": "۹۸٫۱",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0m8zpmhdi",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+    "expr": "$1/$2*100",
+    "inputs": [
+     "t1#c2",
+     "c1"
+    ],
+    "result": "9.2",
+    "result_span": "۹٫۲",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_my0m8zpmhdi",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+    "kind": "final",
+    "value": "9.2",
+    "problem_ref": "pb_l_my0m8zpmhdi",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fc1",
+    "outcome": "miss",
+    "span": "حدسم کاملاً غلط بود!"
+   }
+  ],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t3#g1",
+    "res": "refuted",
+    "span": "حدسم کاملاً غلط بود!"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

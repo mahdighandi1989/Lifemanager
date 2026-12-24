@@ -1,0 +1,245 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t023",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:34.483Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u23\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۸ تا کارتن داشتیم\",\"name\":\"کارتن‌های موجود\",\"value\":\"18\",\"value_span\":\"۱۸\",\"unit\":\"کارتن\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۲ تا رو باز کردیم\",\"name\":\"کارتن‌های باز شده\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲۰ تا بسته چسب لازمه\",\"name\":\"چسب مورد نیاز\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"بسته\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱۶ تا داریم\",\"name\":\"چسب موجود\",\"value\":\"16\",\"value_span\":\"۱۶\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"۳۰ تا قرنیز لازمه\",\"name\":\"قرنیز مورد نیاز\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"۲۵ تا داریم\",\"name\":\"قرنیز موجود\",\"value\":\"25\",\"value_span\":\"۲۵\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۴ + ۵ = ۹\",\"expr\":\"4+5\",\"inputs\":[],\"result\":\"9\",\"result_span\":\"۹\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۵ ÷ ۴ = ۶\",\"expr\":\"25/4\",\"inputs\":[],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۶ ÷ ۴ = ۶\",\"expr\":\"26/4\",\"inputs\":[],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۲۰ تا بسته چسب لازمه، ۱۶ تا داریم، ۴ تا کم میاد\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۳۰ تا قرنیز لازمه، ۲۵ تا داریم، ۶ تا کم میاد\",\"expr\":\"$1-$2\",\"inputs\":[\"n5\",\"n6\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u23\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۸ تا کارتن داشتیم\",\"name\":\"کارتن‌های موجود\",\"value\":\"18\",\"value_span\":\"۱۸\",\"unit\":\"کارتن\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۲ تا رو باز کردیم\",\"name\":\"کارتن‌های باز شده\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲۰ تا بسته چسب لازمه\",\"name\":\"چسب مورد نیاز\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"بسته\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱۶ تا داریم\",\"name\":\"چسب موجود\",\"value\":\"16\",\"value_span\":\"۱۶\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"۳۰ تا قرنیز لازمه\",\"name\":\"قرنیز مورد نیاز\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"۲۵ تا داریم\",\"name\":\"قرنیز موجود\",\"value\":\"25\",\"value_span\":\"۲۵\",\"unit\":\"تا\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۴ + ۵ = ۹\",\"expr\":\"4+5\",\"inputs\":[],\"result\":\"9\",\"result_span\":\"۹\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۵ ÷ ۴ = ۶\",\"expr\":\"25/4\",\"inputs\":[],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۶ ÷ ۴ = ۶\",\"expr\":\"26/4\",\"inputs\":[],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۲۰ تا بسته چسب لازمه، ۱۶ تا داریم، ۴ تا کم میاد\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۳۰ تا قرنیز لازمه، ۲۵ تا داریم، ۶ تا کم میاد\",\"expr\":\"$1-$2\",\"inputs\":[\"n5\",\"n6\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 19572,
+ "usage": {
+  "promptTokenCount": 4624,
+  "candidatesTokenCount": 1015,
+  "totalTokenCount": 9687,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4624
+   }
+  ],
+  "thoughtsTokenCount": 4048,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u23",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۸ تا کارتن داشتیم",
+     "name": "کارتن‌های موجود",
+     "value": "18",
+     "value_span": "۱۸",
+     "unit": "کارتن",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱۲ تا رو باز کردیم",
+     "name": "کارتن‌های باز شده",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "تا",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۲۰ تا بسته چسب لازمه",
+     "name": "چسب مورد نیاز",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "بسته",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱۶ تا داریم",
+     "name": "چسب موجود",
+     "value": "16",
+     "value_span": "۱۶",
+     "unit": "تا",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "۳۰ تا قرنیز لازمه",
+     "name": "قرنیز مورد نیاز",
+     "value": "30",
+     "value_span": "۳۰",
+     "unit": "تا",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "۲۵ تا داریم",
+     "name": "قرنیز موجود",
+     "value": "25",
+     "value_span": "۲۵",
+     "unit": "تا",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه",
+    "expr": "$1-$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۴ + ۵ = ۹",
+    "expr": "4+5",
+    "inputs": [],
+    "result": "9",
+    "result_span": "۹",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۲۵ ÷ ۴ = ۶",
+    "expr": "25/4",
+    "inputs": [],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۲۶ ÷ ۴ = ۶",
+    "expr": "26/4",
+    "inputs": [],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "۲۰ تا بسته چسب لازمه، ۱۶ تا داریم، ۴ تا کم میاد",
+    "expr": "$1-$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c6",
+    "span": "۳۰ تا قرنیز لازمه، ۲۵ تا داریم، ۶ تا کم میاد",
+    "expr": "$1-$2",
+    "inputs": [
+     "n5",
+     "n6"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

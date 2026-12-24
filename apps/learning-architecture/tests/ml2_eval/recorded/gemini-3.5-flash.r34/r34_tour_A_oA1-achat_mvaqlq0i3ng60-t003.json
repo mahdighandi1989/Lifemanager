@@ -1,0 +1,191 @@
+{
+ "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t003",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:34:15.898Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳ نفر\",\"name\":\"تعداد نفرات\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"نفر\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳ × ۲ = ۶\",\"expr\":\"$1*2\",\"inputs\":[\"n1\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۶ ÷ ۲ = ۳\",\"expr\":\"$1/2\",\"inputs\":[\"c1\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۰ × ۹ ÷ ۲ = ۴۵\",\"expr\":\"$1*9/2\",\"inputs\":[\"t1#n1\"],\"result\":\"45\",\"result_span\":\"۴۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا\",\"kind\":\"special_case\",\"value\":\"3\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"},{\"span\":\"برای ۱۰ نفر: ۱۰ × ۹ ÷ ۲ = ۴۵\",\"kind\":\"final\",\"value\":\"45\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c3\"}],\"steps\":[],\"check\":[{\"span\":\"با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا\",\"problem_ref\":\"t1#new:1\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t1#g1\",\"res\":\"refuted\",\"span\":\"پس دو جا اشتباه کردم\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳ نفر\",\"name\":\"تعداد نفرات\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"نفر\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳ × ۲ = ۶\",\"expr\":\"$1*2\",\"inputs\":[\"n1\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۶ ÷ ۲ = ۳\",\"expr\":\"$1/2\",\"inputs\":[\"c1\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۰ × ۹ ÷ ۲ = ۴۵\",\"expr\":\"$1*9/2\",\"inputs\":[\"t1#n1\"],\"result\":\"45\",\"result_span\":\"۴۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا\",\"kind\":\"special_case\",\"value\":\"3\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"},{\"span\":\"برای ۱۰ نفر: ۱۰ × ۹ ÷ ۲ = ۴۵\",\"kind\":\"final\",\"value\":\"45\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c3\"}],\"steps\":[],\"check\":[{\"span\":\"با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا\",\"problem_ref\":\"t1#new:1\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t1#g1\",\"res\":\"refuted\",\"span\":\"پس دو جا اشتباه کردم\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 28040,
+ "usage": {
+  "promptTokenCount": 2627,
+  "candidatesTokenCount": 612,
+  "totalTokenCount": 7721,
+  "cachedContentTokenCount": 2224,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2627
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2224
+   }
+  ],
+  "thoughtsTokenCount": 4482,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۳ نفر",
+     "name": "تعداد نفرات",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "نفر",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳ × ۲ = ۶",
+    "expr": "$1*2",
+    "inputs": [
+     "n1"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۶ ÷ ۲ = ۳",
+    "expr": "$1/2",
+    "inputs": [
+     "c1"
+    ],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۱۰ × ۹ ÷ ۲ = ۴۵",
+    "expr": "$1*9/2",
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "45",
+    "result_span": "۴۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا",
+    "kind": "special_case",
+    "value": "3",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c2"
+   },
+   {
+    "span": "برای ۱۰ نفر: ۱۰ × ۹ ÷ ۲ = ۴۵",
+    "kind": "final",
+    "value": "45",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c3"
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "با ۳ نفر: الف‌ب، الف‌ج، ب‌ج — ۳ تا",
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t1#g1",
+    "res": "refuted",
+    "span": "پس دو جا اشتباه کردم"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

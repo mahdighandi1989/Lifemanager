@@ -1,0 +1,158 @@
+{
+ "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t017",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:34:32.589Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u17\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t16#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۴۵ − ۳۰ = ۱۵\",\n      \"expr\": \"$1-$2\",\n      \"inputs\": [\n        \"t16#n1\",\n        \"t16#c1\"\n      ],\n      \"result\": \"15\",\n      \"result_span\": \"۱۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"t16#new:1\",\n      \"replaces\": \"t16#c2\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"فقط ۱۵ دقیقه بحث می‌مونه\",\n      \"kind\": \"final\",\n      \"value\": \"15\",\n      \"problem_ref\": \"t16#new:1\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"آخ، ۴۵ − ۳۰ = ۱۵\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"calc\",\n        \"id\": \"t16#c2\",\n        \"msg_id\": \"u16\",\n        \"old_span\": \"۴۵ − ۳۰ = ۲۵\"\n      },\n      \"fix_span\": \"۴۵ − ۳۰ = ۱۵\",\n      \"fix_value\": \"15\",\n      \"fix_expr\": \"$1-$2\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [\n    {\n      \"question_id\": \"q_round_1\",\n      \"value\": \"no\",\n      \"value_span\": \"آخ\",\n      \"span\": \"آخ، ۴۵ − ۳۰ = ۱۵\"\n    }\n  ],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u17\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t16#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۴۵ − ۳۰ = ۱۵\",\n      \"expr\": \"$1-$2\",\n      \"inputs\": [\n        \"t16#n1\",\n        \"t16#c1\"\n      ],\n      \"result\": \"15\",\n      \"result_span\": \"۱۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"t16#new:1\",\n      \"replaces\": \"t16#c2\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"فقط ۱۵ دقیقه بحث می‌مونه\",\n      \"kind\": \"final\",\n      \"value\": \"15\",\n      \"problem_ref\": \"t16#new:1\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"آخ، ۴۵ − ۳۰ = ۱۵\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"calc\",\n        \"id\": \"t16#c2\",\n        \"msg_id\": \"u16\",\n        \"old_span\": \"۴۵ − ۳۰ = ۲۵\"\n      },\n      \"fix_span\": \"۴۵ − ۳۰ = ۱۵\",\n      \"fix_value\": \"15\",\n      \"fix_expr\": \"$1-$2\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [\n    {\n      \"question_id\": \"q_round_1\",\n      \"value\": \"no\",\n      \"value_span\": \"آخ\",\n      \"span\": \"آخ، ۴۵ − ۳۰ = ۱۵\"\n    }\n  ],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 16690,
+ "usage": {
+  "promptTokenCount": 3809,
+  "candidatesTokenCount": 907,
+  "totalTokenCount": 7220,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3809
+   }
+  ],
+  "thoughtsTokenCount": 2504,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u17",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t16#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴۵ − ۳۰ = ۱۵",
+    "expr": "$1-$2",
+    "inputs": [
+     "t16#n1",
+     "t16#c1"
+    ],
+    "result": "15",
+    "result_span": "۱۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t16#new:1",
+    "replaces": "t16#c2"
+   }
+  ],
+  "results": [
+   {
+    "span": "فقط ۱۵ دقیقه بحث می‌مونه",
+    "kind": "final",
+    "value": "15",
+    "problem_ref": "t16#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "آخ، ۴۵ − ۳۰ = ۱۵",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t16#c2",
+     "msg_id": "u16",
+     "old_span": "۴۵ − ۳۰ = ۲۵"
+    },
+    "fix_span": "۴۵ − ۳۰ = ۱۵",
+    "fix_value": "15",
+    "fix_expr": "$1-$2",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_round_1",
+    "value": "no",
+    "value_span": "آخ",
+    "span": "آخ، ۴۵ − ۳۰ = ۱۵"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

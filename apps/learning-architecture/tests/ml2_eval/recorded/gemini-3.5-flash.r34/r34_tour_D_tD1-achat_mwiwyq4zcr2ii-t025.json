@@ -1,0 +1,166 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t025",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:44.259Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u25\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده\",\"name\":\"تخفیف\",\"value\":\"12\",\"value_span\":\"۱۲٪\",\"unit\":\"درصد\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"روزی ۷ مترمربع نصب می‌کنه\",\"name\":\"سرعت نصب\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"مترمربع\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ × ۳۰۰ = ۱۲۰۰\",\"expr\":\"4*300\",\"inputs\":[],\"result\":\"1200\",\"result_span\":\"۱۲۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲۲ ÷ ۷ ≈ ۳\",\"expr\":\"22/7\",\"inputs\":[],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"t24#c3\"}],\"results\":[{\"span\":\"۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل\",\"kind\":\"other_person\"},{\"span\":\"داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u25\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده\",\"name\":\"تخفیف\",\"value\":\"12\",\"value_span\":\"۱۲٪\",\"unit\":\"درصد\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"روزی ۷ مترمربع نصب می‌کنه\",\"name\":\"سرعت نصب\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"مترمربع\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ × ۳۰۰ = ۱۲۰۰\",\"expr\":\"4*300\",\"inputs\":[],\"result\":\"1200\",\"result_span\":\"۱۲۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲۲ ÷ ۷ ≈ ۳\",\"expr\":\"22/7\",\"inputs\":[],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"t24#c3\"}],\"results\":[{\"span\":\"۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل\",\"kind\":\"other_person\"},{\"span\":\"داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 26478,
+ "usage": {
+  "promptTokenCount": 4585,
+  "candidatesTokenCount": 603,
+  "totalTokenCount": 9662,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4585
+   }
+  ],
+  "thoughtsTokenCount": 4474,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u25",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده",
+     "name": "تخفیف",
+     "value": "12",
+     "value_span": "۱۲٪",
+     "unit": "درصد",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "روزی ۷ مترمربع نصب می‌کنه",
+     "name": "سرعت نصب",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "مترمربع",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ × ۳۰۰ = ۱۲۰۰",
+    "expr": "4*300",
+    "inputs": [],
+    "result": "1200",
+    "result_span": "۱۲۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۲۲ ÷ ۷ ≈ ۳",
+    "expr": "22/7",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": "t24#c3"
+   }
+  ],
+  "results": [
+   {
+    "span": "۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه",
+    "kind": "partial",
+    "value": "3",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل",
+    "kind": "other_person"
+   },
+   {
+    "span": "داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t032",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:19.199Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u32\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t31#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۹ متر مکعب در ساعته\",\"name\":\"دبیِ پمپِ برادر\",\"value\":\"9\",\"value_span\":\"۹\",\"unit\":\"متر مکعب در ساعت\",\"problem_ref\":\"t31#new:1\",\"replaces\":\"t31#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"پمپش ۱۲ نیست، ۹ متر مکعب در ساعته.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t31#n1\",\"msg_id\":\"u31\",\"old_span\":\"۱۲\"},\"fix_span\":\"۹ متر مکعب در ساعته\",\"fix_value\":\"9\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u32\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t31#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۹ متر مکعب در ساعته\",\"name\":\"دبیِ پمپِ برادر\",\"value\":\"9\",\"value_span\":\"۹\",\"unit\":\"متر مکعب در ساعت\",\"problem_ref\":\"t31#new:1\",\"replaces\":\"t31#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"پمپش ۱۲ نیست، ۹ متر مکعب در ساعته.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t31#n1\",\"msg_id\":\"u31\",\"old_span\":\"۱۲\"},\"fix_span\":\"۹ متر مکعب در ساعته\",\"fix_value\":\"9\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 8340,
+ "usage": {
+  "promptTokenCount": 4512,
+  "candidatesTokenCount": 393,
+  "totalTokenCount": 5984,
+  "cachedContentTokenCount": 637,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4512
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 637
+   }
+  ],
+  "thoughtsTokenCount": 1079,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u32",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t31#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۹ متر مکعب در ساعته",
+     "name": "دبیِ پمپِ برادر",
+     "value": "9",
+     "value_span": "۹",
+     "unit": "متر مکعب در ساعت",
+     "problem_ref": "t31#new:1",
+     "replaces": "t31#n1"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "پمپش ۱۲ نیست، ۹ متر مکعب در ساعته.",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t31#n1",
+     "msg_id": "u31",
+     "old_span": "۱۲"
+    },
+    "fix_span": "۹ متر مکعب در ساعته",
+    "fix_value": "9",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

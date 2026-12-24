@@ -1,0 +1,195 @@
+{
+ "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t029",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:35:05.010Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u29\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mvdlj8gosio\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"۸ نفر\",\n        \"name\": \"تعداد گزارش‌دهنده‌ها\",\n        \"value\": \"8\",\n        \"value_span\": \"۸\",\n        \"unit\": \"نفر\",\n        \"problem_ref\": \"pb_l_mvdlj8gosio\",\n        \"replaces\": \"t16#n2\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۸ نفر × ۵ دقیقه = ۴۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\"n1\", \"t16#n3\"],\n      \"result\": \"40\",\n      \"result_span\": \"۴۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"t16#c1\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۴۵ − ۴۰ = ۵\",\n      \"expr\": \"$1-$2\",\n      \"inputs\": [\"t16#n1\", \"c1\"],\n      \"result\": \"5\",\n      \"result_span\": \"۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"t16#c2\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"۴ × ۷ = ۲۸\",\n      \"expr\": \"4*7\",\n      \"inputs\": [],\n      \"result\": \"28\",\n      \"result_span\": \"۲۸\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c4\",\n      \"span\": \"۴۵ − ۲۸ = ۱۸\",\n      \"expr\": \"$1-$2\",\n      \"inputs\": [\"t16#n1\", \"c3\"],\n      \"result\": \"18\",\n      \"result_span\": \"۱۸\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"۵ دقیقه برای بحث می‌مونه\",\n      \"kind\": \"partial\",\n      \"value\": \"5\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"step\": \"\",\n      \"calc_id\": \"c2\"\n    },\n    {\n      \"span\": \"۱۸ دقیقه بحث\",\n      \"kind\": \"partial\",\n      \"value\": \"18\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"step\": \"\",\n      \"calc_id\": \"c4\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u29\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mvdlj8gosio\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"۸ نفر\",\n        \"name\": \"تعداد گزارش‌دهنده‌ها\",\n        \"value\": \"8\",\n        \"value_span\": \"۸\",\n        \"unit\": \"نفر\",\n        \"problem_ref\": \"pb_l_mvdlj8gosio\",\n        \"replaces\": \"t16#n2\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۸ نفر × ۵ دقیقه = ۴۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\"n1\", \"t16#n3\"],\n      \"result\": \"40\",\n      \"result_span\": \"۴۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"t16#c1\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۴۵ − ۴۰ = ۵\",\n      \"expr\": \"$1-$2\",\n      \"inputs\": [\"t16#n1\", \"c1\"],\n      \"result\": \"5\",\n      \"result_span\": \"۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"t16#c2\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"۴ × ۷ = ۲۸\",\n      \"expr\": \"4*7\",\n      \"inputs\": [],\n      \"result\": \"28\",\n      \"result_span\": \"۲۸\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c4\",\n      \"span\": \"۴۵ − ۲۸ = ۱۸\",\n      \"expr\": \"$1-$2\",\n      \"inputs\": [\"t16#n1\", \"c3\"],\n      \"result\": \"18\",\n      \"result_span\": \"۱۸\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"۵ دقیقه برای بحث می‌مونه\",\n      \"kind\": \"partial\",\n      \"value\": \"5\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"step\": \"\",\n      \"calc_id\": \"c2\"\n    },\n    {\n      \"span\": \"۱۸ دقیقه بحث\",\n      \"kind\": \"partial\",\n      \"value\": \"18\",\n      \"problem_ref\": \"pb_l_mvdlj8gosio\",\n      \"step\": \"\",\n      \"calc_id\": \"c4\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 30144,
+ "usage": {
+  "promptTokenCount": 4001,
+  "candidatesTokenCount": 1164,
+  "totalTokenCount": 10069,
+  "cachedContentTokenCount": 644,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4001
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 644
+   }
+  ],
+  "thoughtsTokenCount": 4904,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u29",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdlj8gosio",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۸ نفر",
+     "name": "تعداد گزارش‌دهنده‌ها",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "نفر",
+     "problem_ref": "pb_l_mvdlj8gosio",
+     "replaces": "t16#n2"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۸ نفر × ۵ دقیقه = ۴۰",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "t16#n3"
+    ],
+    "result": "40",
+    "result_span": "۴۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvdlj8gosio",
+    "replaces": "t16#c1"
+   },
+   {
+    "id": "c2",
+    "span": "۴۵ − ۴۰ = ۵",
+    "expr": "$1-$2",
+    "inputs": [
+     "t16#n1",
+     "c1"
+    ],
+    "result": "5",
+    "result_span": "۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvdlj8gosio",
+    "replaces": "t16#c2"
+   },
+   {
+    "id": "c3",
+    "span": "۴ × ۷ = ۲۸",
+    "expr": "4*7",
+    "inputs": [],
+    "result": "28",
+    "result_span": "۲۸",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvdlj8gosio",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۴۵ − ۲۸ = ۱۸",
+    "expr": "$1-$2",
+    "inputs": [
+     "t16#n1",
+     "c3"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvdlj8gosio",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۵ دقیقه برای بحث می‌مونه",
+    "kind": "partial",
+    "value": "5",
+    "problem_ref": "pb_l_mvdlj8gosio",
+    "step": "",
+    "calc_id": "c2"
+   },
+   {
+    "span": "۱۸ دقیقه بحث",
+    "kind": "partial",
+    "value": "18",
+    "problem_ref": "pb_l_mvdlj8gosio",
+    "step": "",
+    "calc_id": "c4"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

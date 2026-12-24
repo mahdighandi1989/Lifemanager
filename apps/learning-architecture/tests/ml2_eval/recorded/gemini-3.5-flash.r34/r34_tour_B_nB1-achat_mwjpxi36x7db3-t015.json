@@ -1,0 +1,122 @@
+{
+ "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t015",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:40:23.739Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwjq15ruu1j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"۲۳ تا مصرف بشه و یکی بمونه\",\"p\":70,\"p_span\":\"۷۰ درصده\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":null}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"داداشم ولی گفت ۹۰ درصد مطمئنه که همه‌ی ۲۴ تا مصرف میشه.\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwjq15ruu1j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"۲۳ تا مصرف بشه و یکی بمونه\",\"p\":70,\"p_span\":\"۷۰ درصده\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":null}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"داداشم ولی گفت ۹۰ درصد مطمئنه که همه‌ی ۲۴ تا مصرف میشه.\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 5711,
+ "usage": {
+  "promptTokenCount": 4340,
+  "candidatesTokenCount": 309,
+  "totalTokenCount": 5636,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4340
+   }
+  ],
+  "thoughtsTokenCount": 987,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwjq15ruu1j",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "۲۳ تا مصرف بشه و یکی بمونه",
+    "p": 70,
+    "p_span": "۷۰ درصده",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "داداشم ولی گفت ۹۰ درصد مطمئنه که همه‌ی ۲۴ تا مصرف میشه.",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ }
+}

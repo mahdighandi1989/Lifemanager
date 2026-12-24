@@ -1,0 +1,200 @@
+{
+ "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t006",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:41:00.165Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳۰ تا ظرفِ یه‌بار مصرف خریدم\",\"name\":\"ظرفِ یه‌بار مصرف\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"تا\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۰ تا فشفشه داشتیم\",\"name\":\"فشفشه\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"تا\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"میوه ۵ کیلو لازمه\",\"name\":\"میوهٔ لازم\",\"value\":\"5\",\"value_span\":\"۵\",\"unit\":\"کیلو\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۳ کیلو داریم\",\"name\":\"میوهٔ موجود\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"کیلو\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار\",\"expr\":\"$1/$2\",\"inputs\":[\"t1#n4\",\"t1#n2\"],\"result\":\"96000\",\"result_span\":\"۹۶ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس ۳ کیلو کم دارم\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار\",\"kind\":\"partial\",\"value\":\"96000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"۳۰ تا ظرفِ یه‌بار مصرف خریدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳۰ تا ظرفِ یه‌بار مصرف خریدم\",\"name\":\"ظرفِ یه‌بار مصرف\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"تا\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۰ تا فشفشه داشتیم\",\"name\":\"فشفشه\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"تا\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"میوه ۵ کیلو لازمه\",\"name\":\"میوهٔ لازم\",\"value\":\"5\",\"value_span\":\"۵\",\"unit\":\"کیلو\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۳ کیلو داریم\",\"name\":\"میوهٔ موجود\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"کیلو\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار\",\"expr\":\"$1/$2\",\"inputs\":[\"t1#n4\",\"t1#n2\"],\"result\":\"96000\",\"result_span\":\"۹۶ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس ۳ کیلو کم دارم\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار\",\"kind\":\"partial\",\"value\":\"96000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"۳۰ تا ظرفِ یه‌بار مصرف خریدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 24941,
+ "usage": {
+  "promptTokenCount": 4261,
+  "candidatesTokenCount": 728,
+  "totalTokenCount": 9237,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4261
+   }
+  ],
+  "thoughtsTokenCount": 4248,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۳۰ تا ظرفِ یه‌بار مصرف خریدم",
+     "name": "ظرفِ یه‌بار مصرف",
+     "value": "30",
+     "value_span": "۳۰",
+     "unit": "تا",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱۰ تا فشفشه داشتیم",
+     "name": "فشفشه",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "تا",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "میوه ۵ کیلو لازمه",
+     "name": "میوهٔ لازم",
+     "value": "5",
+     "value_span": "۵",
+     "unit": "کیلو",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۳ کیلو داریم",
+     "name": "میوهٔ موجود",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "کیلو",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم",
+    "expr": "$1-$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار",
+    "expr": "$1/$2",
+    "inputs": [
+     "t1#n4",
+     "t1#n2"
+    ],
+    "result": "96000",
+    "result_span": "۹۶ هزار",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس ۳ کیلو کم دارم",
+    "kind": "partial",
+    "value": "3",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار",
+    "kind": "partial",
+    "value": "96000",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "۳۰ تا ظرفِ یه‌بار مصرف خریدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

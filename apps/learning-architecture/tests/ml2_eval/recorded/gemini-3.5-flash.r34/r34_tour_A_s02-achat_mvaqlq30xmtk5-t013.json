@@ -1,0 +1,214 @@
+{
+ "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t013",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:36:08.046Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"سه قسمت\",\"name\":\"تعداد قسمت‌ها\",\"value\":\"3\",\"value_span\":\"سه\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸\",\"name\":\"۸\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۱۳\",\"name\":\"طولِ بار\",\"value\":\"13\",\"value_span\":\"۱۳\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱۲\",\"name\":\"عرضِ بار\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ تقسیم بر ۳ = ۱٫۳۳\",\"expr\":\"$1/$2\",\"inputs\":[\"t1#n1\",\"n1\"],\"result\":\"1.33\",\"result_span\":\"۱٫۳۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۸ ÷ ۳ = ۳\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۳/۱۲ = ۱\",\"expr\":\"$1/$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"1\",\"result_span\":\"۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه\",\"kind\":\"partial\",\"value\":\"1.33\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۸ ÷ ۳ = ۳ تا میله برای هر تکه\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c2\"},{\"span\":\"نسبتِ طول به عرضِ بار هم ۱۳/۱۲ = ۱ میشه\",\"kind\":\"partial\",\"value\":\"1\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c3\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"سه قسمت\",\"name\":\"تعداد قسمت‌ها\",\"value\":\"3\",\"value_span\":\"سه\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸\",\"name\":\"۸\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۱۳\",\"name\":\"طولِ بار\",\"value\":\"13\",\"value_span\":\"۱۳\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱۲\",\"name\":\"عرضِ بار\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ تقسیم بر ۳ = ۱٫۳۳\",\"expr\":\"$1/$2\",\"inputs\":[\"t1#n1\",\"n1\"],\"result\":\"1.33\",\"result_span\":\"۱٫۳۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۸ ÷ ۳ = ۳\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۳/۱۲ = ۱\",\"expr\":\"$1/$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"1\",\"result_span\":\"۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه\",\"kind\":\"partial\",\"value\":\"1.33\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۸ ÷ ۳ = ۳ تا میله برای هر تکه\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c2\"},{\"span\":\"نسبتِ طول به عرضِ بار هم ۱۳/۱۲ = ۱ میشه\",\"kind\":\"partial\",\"value\":\"1\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c3\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 24403,
+ "usage": {
+  "promptTokenCount": 4146,
+  "candidatesTokenCount": 803,
+  "totalTokenCount": 8979,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4146
+   }
+  ],
+  "thoughtsTokenCount": 4030,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm86kcn5",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "سه قسمت",
+     "name": "تعداد قسمت‌ها",
+     "value": "3",
+     "value_span": "سه",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۸",
+     "name": "۸",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۱۳",
+     "name": "طولِ بار",
+     "value": "13",
+     "value_span": "۱۳",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱۲",
+     "name": "عرضِ بار",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ تقسیم بر ۳ = ۱٫۳۳",
+    "expr": "$1/$2",
+    "inputs": [
+     "t1#n1",
+     "n1"
+    ],
+    "result": "1.33",
+    "result_span": "۱٫۳۳",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۸ ÷ ۳ = ۳",
+    "expr": "$1/$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۱۳/۱۲ = ۱",
+    "expr": "$1/$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "1",
+    "result_span": "۱",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه",
+    "kind": "partial",
+    "value": "1.33",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "۸ ÷ ۳ = ۳ تا میله برای هر تکه",
+    "kind": "partial",
+    "value": "3",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c2"
+   },
+   {
+    "span": "نسبتِ طول به عرضِ بار هم ۱۳/۱۲ = ۱ میشه",
+    "kind": "partial",
+    "value": "1",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c3"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

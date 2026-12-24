@@ -1,0 +1,139 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t037",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:37.096Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u37\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"قطره‌چکان‌ها دونه‌ای ۳۰۰ تومنه\",\"name\":\"قیمتِ هر قطره‌چکان\",\"value\":\"300\",\"value_span\":\"۳۰۰\",\"unit\":\"تومن\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۲۰۰۰ تا لازم دارم\",\"name\":\"تعدادِ قطره‌چکان‌ها\",\"value\":\"2000\",\"value_span\":\"۲۰۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲۰۰۰ × ۳۰۰ = ۶۰۰ هزار تومن\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"600000\",\"result_span\":\"۶۰۰ هزار تومن\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u37\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"قطره‌چکان‌ها دونه‌ای ۳۰۰ تومنه\",\"name\":\"قیمتِ هر قطره‌چکان\",\"value\":\"300\",\"value_span\":\"۳۰۰\",\"unit\":\"تومن\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۲۰۰۰ تا لازم دارم\",\"name\":\"تعدادِ قطره‌چکان‌ها\",\"value\":\"2000\",\"value_span\":\"۲۰۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲۰۰۰ × ۳۰۰ = ۶۰۰ هزار تومن\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"600000\",\"result_span\":\"۶۰۰ هزار تومن\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 17543,
+ "usage": {
+  "promptTokenCount": 4630,
+  "candidatesTokenCount": 452,
+  "totalTokenCount": 7965,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4630
+   }
+  ],
+  "thoughtsTokenCount": 2883,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u37",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhggqdb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "قطره‌چکان‌ها دونه‌ای ۳۰۰ تومنه",
+     "name": "قیمتِ هر قطره‌چکان",
+     "value": "300",
+     "value_span": "۳۰۰",
+     "unit": "تومن",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۲۰۰۰ تا لازم دارم",
+     "name": "تعدادِ قطره‌چکان‌ها",
+     "value": "2000",
+     "value_span": "۲۰۰۰",
+     "unit": "",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۲۰۰۰ × ۳۰۰ = ۶۰۰ هزار تومن",
+    "expr": "$1*$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "600000",
+    "result_span": "۶۰۰ هزار تومن",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t004",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:40:51.816Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"to\",\"span\":\"ببین\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"برادرم نوشته بود، اینا رو هم ببین:\\nشعاع ۰٫۶ متره\\nمساحت = π × ۰٫۶ × ۰٫۶ ≈ ۱٫۱۳ مترمربع\\nرومیزی ۱٫۵ × ۱٫۵ = ۲٫۲۵ مترمربع\\nپارچه متری ۱۸۰ هزار تومن\\n۲ × ۱۸۰ هزار = ۳۶۰ هزار تومن\\n۳۶۰ هزار + ۴۰ هزار دوخت = ۴۰۰ هزار تومن\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"to\",\"span\":\"ببین\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"برادرم نوشته بود، اینا رو هم ببین:\\nشعاع ۰٫۶ متره\\nمساحت = π × ۰٫۶ × ۰٫۶ ≈ ۱٫۱۳ مترمربع\\nرومیزی ۱٫۵ × ۱٫۵ = ۲٫۲۵ مترمربع\\nپارچه متری ۱۸۰ هزار تومن\\n۲ × ۱۸۰ هزار = ۳۶۰ هزار تومن\\n۳۶۰ هزار + ۴۰ هزار دوخت = ۴۰۰ هزار تومن\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 17895,
+ "usage": {
+  "promptTokenCount": 4166,
+  "candidatesTokenCount": 347,
+  "totalTokenCount": 7634,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4166
+   }
+  ],
+  "thoughtsTokenCount": 3121,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "to",
+   "span": "ببین"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "برادرم نوشته بود، اینا رو هم ببین:\nشعاع ۰٫۶ متره\nمساحت = π × ۰٫۶ × ۰٫۶ ≈ ۱٫۱۳ مترمربع\nرومیزی ۱٫۵ × ۱٫۵ = ۲٫۲۵ مترمربع\nپارچه متری ۱۸۰ هزار تومن\n۲ × ۱۸۰ هزار = ۳۶۰ هزار تومن\n۳۶۰ هزار + ۴۰ هزار دوخت = ۴۰۰ هزار تومن",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ }
+}

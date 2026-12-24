@@ -1,0 +1,134 @@
+{
+ "id": "r34_tour_C_oC1-achat_my0kzd6k20mk1-t003",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:42:00.000Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۰ نفر\",\"name\":\"کاربران اپ\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"نفر\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸ جلسهٔ ضبط‌شده\",\"name\":\"جلسات دوره\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"جلسه\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[\"کتاب: دست‌نوشتهٔ کامل که بدم ویراستار\",\"اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن\",\"دوره: ۸ جلسهٔ ضبط‌شده\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۰ نفر\",\"name\":\"کاربران اپ\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"نفر\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸ جلسهٔ ضبط‌شده\",\"name\":\"جلسات دوره\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"جلسه\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[\"کتاب: دست‌نوشتهٔ کامل که بدم ویراستار\",\"اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن\",\"دوره: ۸ جلسهٔ ضبط‌شده\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 18756,
+ "usage": {
+  "promptTokenCount": 2696,
+  "candidatesTokenCount": 364,
+  "totalTokenCount": 6548,
+  "cachedContentTokenCount": 2290,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2696
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2290
+   }
+  ],
+  "thoughtsTokenCount": 3488,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۰ نفر",
+     "name": "کاربران اپ",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "نفر",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۸ جلسهٔ ضبط‌شده",
+     "name": "جلسات دوره",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "جلسه",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    "کتاب: دست‌نوشتهٔ کامل که بدم ویراستار",
+    "اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن",
+    "دوره: ۸ جلسهٔ ضبط‌شده"
+   ],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

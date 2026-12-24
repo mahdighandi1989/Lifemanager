@@ -1,0 +1,151 @@
+{
+ "id": "r34_tour_D_oD1-achat_mvdnmi588xgu0-t007",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:58.099Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"to\",\"span\":\"ثبتش کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"قرص‌های مادرم ۰٫۲۵ گرمه\",\"name\":\"وزن قرص‌های مادرم\",\"value\":\"0.25\",\"value_span\":\"۰٫۲۵\",\"unit\":\"گرم\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"replaces\":\"t2#n3\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز با ترازو وزن کردم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-18\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"یه اشتباه هم کردم: اولش گفتم هر قرص ۰٫۳ گرمه؛ امروز با ترازو وزن کردم، قرص‌های مادرم ۰٫۲۵ گرمه\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t2#n3\",\"msg_id\":\"\",\"old_span\":\"۰٫۳\"},\"fix_span\":\"۰٫۲۵\",\"fix_value\":\"0.25\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه این‌جوری یه عدد رو اشتباه گفته باشم و بعداً درستش کنم، همه‌جا عوض میشه یا فقط همین‌جا؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"to\",\"span\":\"ثبتش کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"قرص‌های مادرم ۰٫۲۵ گرمه\",\"name\":\"وزن قرص‌های مادرم\",\"value\":\"0.25\",\"value_span\":\"۰٫۲۵\",\"unit\":\"گرم\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"replaces\":\"t2#n3\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز با ترازو وزن کردم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-18\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"یه اشتباه هم کردم: اولش گفتم هر قرص ۰٫۳ گرمه؛ امروز با ترازو وزن کردم، قرص‌های مادرم ۰٫۲۵ گرمه\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t2#n3\",\"msg_id\":\"\",\"old_span\":\"۰٫۳\"},\"fix_span\":\"۰٫۲۵\",\"fix_value\":\"0.25\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه این‌جوری یه عدد رو اشتباه گفته باشم و بعداً درستش کنم، همه‌جا عوض میشه یا فقط همین‌جا؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 19228,
+ "usage": {
+  "promptTokenCount": 3350,
+  "candidatesTokenCount": 503,
+  "totalTokenCount": 6878,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3350
+   }
+  ],
+  "thoughtsTokenCount": 3025,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "to",
+   "span": "ثبتش کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni92puq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "قرص‌های مادرم ۰٫۲۵ گرمه",
+     "name": "وزن قرص‌های مادرم",
+     "value": "0.25",
+     "value_span": "۰٫۲۵",
+     "unit": "گرم",
+     "problem_ref": "pb_l_mvdnni92puq",
+     "replaces": "t2#n3"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز با ترازو وزن کردم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-18"
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "یه اشتباه هم کردم: اولش گفتم هر قرص ۰٫۳ گرمه؛ امروز با ترازو وزن کردم، قرص‌های مادرم ۰٫۲۵ گرمه",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t2#n3",
+     "msg_id": "",
+     "old_span": "۰٫۳"
+    },
+    "fix_span": "۰٫۲۵",
+    "fix_value": "0.25",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه این‌جوری یه عدد رو اشتباه گفته باشم و بعداً درستش کنم، همه‌جا عوض میشه یا فقط همین‌جا؟",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

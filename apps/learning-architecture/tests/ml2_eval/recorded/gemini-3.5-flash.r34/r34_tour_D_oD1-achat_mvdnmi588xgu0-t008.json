@@ -1,0 +1,132 @@
+{
+ "id": "r34_tour_D_oD1-achat_mvdnmi588xgu0-t008",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:52.076Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"to\",\"span\":\"می‌سازی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۰٫۲۵ تقسیم بر ۰٫۰۵ میشه ۵\",\"expr\":\"$1/$2\",\"inputs\":[\"t2#n3\",\"t2#n2\"],\"result\":\"5\",\"result_span\":\"۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"replaces\":\"t4#c1\"}],\"results\":[{\"span\":\"۰٫۲۵ تقسیم بر ۰٫۰۵ میشه ۵ برابر\",\"kind\":\"partial\",\"value\":\"5\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[{\"msg_id\":\"u8\",\"ask_span\":\"نقشهٔ مسیرم رو نشونم بده\"}],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"to\",\"span\":\"می‌سازی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۰٫۲۵ تقسیم بر ۰٫۰۵ میشه ۵\",\"expr\":\"$1/$2\",\"inputs\":[\"t2#n3\",\"t2#n2\"],\"result\":\"5\",\"result_span\":\"۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"replaces\":\"t4#c1\"}],\"results\":[{\"span\":\"۰٫۲۵ تقسیم بر ۰٫۰۵ میشه ۵ برابر\",\"kind\":\"partial\",\"value\":\"5\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[{\"msg_id\":\"u8\",\"ask_span\":\"نقشهٔ مسیرم رو نشونم بده\"}],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 10250,
+ "usage": {
+  "promptTokenCount": 3315,
+  "candidatesTokenCount": 393,
+  "totalTokenCount": 5252,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3315
+   }
+  ],
+  "thoughtsTokenCount": 1544,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u8",
+  "register": {
+   "value": "to",
+   "span": "می‌سازی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni92puq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۰٫۲۵ تقسیم بر ۰٫۰۵ میشه ۵",
+    "expr": "$1/$2",
+    "inputs": [
+     "t2#n3",
+     "t2#n2"
+    ],
+    "result": "5",
+    "result_span": "۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvdnni92puq",
+    "replaces": "t4#c1"
+   }
+  ],
+  "results": [
+   {
+    "span": "۰٫۲۵ تقسیم بر ۰٫۰۵ میشه ۵ برابر",
+    "kind": "partial",
+    "value": "5",
+    "problem_ref": "pb_l_mvdnni92puq",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [
+   {
+    "msg_id": "u8",
+    "ask_span": "نقشهٔ مسیرم رو نشونم بده"
+   }
+  ],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

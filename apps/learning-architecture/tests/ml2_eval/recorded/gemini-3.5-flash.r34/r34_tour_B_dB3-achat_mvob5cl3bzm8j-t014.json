@@ -1,0 +1,167 @@
+{
+ "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t014",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:39:43.726Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[{\"span\":\"۱۲ تا درست شد!\",\"kind\":\"partial\",\"value\":\"12\",\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[{\"deadline_id\":\"t1#dl2\",\"how\":\"done\",\"span\":\"به بیمه هم زنگ زدم و تمدید شد\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-29\"},\"outcome\":{\"span\":\"تمدید شد\"}}],\"past\":[],\"fcast\":[{\"span\":\"نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه\",\"p\":60,\"p_span\":\"۶۰ درصد\",\"due\":{\"span\":\"شنبه ۱۶ آبان\",\"hour\":\"\",\"iso\":\"2026-11-07\"},\"outcome\":{\"span\":\"\",\"verdict\":null}},{\"span\":\"بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم\",\"p\":50,\"p_span\":\"۵۰ درصد\",\"due\":{\"span\":\"یه روز\",\"hour\":\"\",\"iso\":\"unresolved\"},\"outcome\":{\"span\":\"\",\"verdict\":null}}],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fc1\",\"outcome\":\"hit\",\"span\":\"آزمونِ نمونه رو دادم: ۱۲ تا درست شد!\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[{\"question_id\":\"q_which_1\",\"value\":\"value\",\"value_span\":\"بیمه\",\"span\":\"به بیمه هم زنگ زدم\"}],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[{\"span\":\"۱۲ تا درست شد!\",\"kind\":\"partial\",\"value\":\"12\",\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[{\"deadline_id\":\"t1#dl2\",\"how\":\"done\",\"span\":\"به بیمه هم زنگ زدم و تمدید شد\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-29\"},\"outcome\":{\"span\":\"تمدید شد\"}}],\"past\":[],\"fcast\":[{\"span\":\"نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه\",\"p\":60,\"p_span\":\"۶۰ درصد\",\"due\":{\"span\":\"شنبه ۱۶ آبان\",\"hour\":\"\",\"iso\":\"2026-11-07\"},\"outcome\":{\"span\":\"\",\"verdict\":null}},{\"span\":\"بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم\",\"p\":50,\"p_span\":\"۵۰ درصد\",\"due\":{\"span\":\"یه روز\",\"hour\":\"\",\"iso\":\"unresolved\"},\"outcome\":{\"span\":\"\",\"verdict\":null}}],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fc1\",\"outcome\":\"hit\",\"span\":\"آزمونِ نمونه رو دادم: ۱۲ تا درست شد!\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[{\"question_id\":\"q_which_1\",\"value\":\"value\",\"value_span\":\"بیمه\",\"span\":\"به بیمه هم زنگ زدم\"}],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 27983,
+ "usage": {
+  "promptTokenCount": 3120,
+  "candidatesTokenCount": 522,
+  "totalTokenCount": 8834,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3120
+   }
+  ],
+  "thoughtsTokenCount": 5192,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "۱۲ تا درست شد!",
+    "kind": "partial",
+    "value": "12",
+    "problem_ref": "pb_l_mvob5jqlmnh",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [
+   {
+    "deadline_id": "t1#dl2",
+    "how": "done",
+    "span": "به بیمه هم زنگ زدم و تمدید شد",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-29"
+    },
+    "outcome": {
+     "span": "تمدید شد"
+    }
+   }
+  ],
+  "past": [],
+  "fcast": [
+   {
+    "span": "نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "شنبه ۱۶ آبان",
+     "hour": "",
+     "iso": "2026-11-07"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   },
+   {
+    "span": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "یه روز",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fc1",
+    "outcome": "hit",
+    "span": "آزمونِ نمونه رو دادم: ۱۲ تا درست شد!"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_which_1",
+    "value": "value",
+    "value_span": "بیمه",
+    "span": "به بیمه هم زنگ زدم"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

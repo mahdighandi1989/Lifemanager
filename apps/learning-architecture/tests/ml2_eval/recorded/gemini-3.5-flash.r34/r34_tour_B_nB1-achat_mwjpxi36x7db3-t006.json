@@ -1,0 +1,146 @@
+{
+ "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t006",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:40:07.069Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"کارتن‌هاش ۱٫۴۴ مترمربعه\",\"name\":\"مساحت هر کارتن\",\"value\":\"1.44\",\"value_span\":\"۱٫۴۴\",\"unit\":\"مترمربع\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n3\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"فروشنده امروز گفت کارتن‌هاش ۱٫۴۴ مترمربعه نه ۱٫۵\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n3\",\"msg_id\":\"\",\"old_span\":\"۱٫۵\"},\"fix_span\":\"۱٫۴۴\",\"fix_value\":\"1.44\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"داداشم حساب کرد نصب ۳ روز × ۴۰۰ هزار = ۱۲۰۰ هزار تومن میشه\",\"kind\":\"other_person\"},{\"span\":\"اگه ۲۰ کارتن غلط باشه چی؟ یعنی اگه کارتن ۱٫۲ مترمربعی بگیرم؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"کارتن‌هاش ۱٫۴۴ مترمربعه\",\"name\":\"مساحت هر کارتن\",\"value\":\"1.44\",\"value_span\":\"۱٫۴۴\",\"unit\":\"مترمربع\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n3\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"فروشنده امروز گفت کارتن‌هاش ۱٫۴۴ مترمربعه نه ۱٫۵\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n3\",\"msg_id\":\"\",\"old_span\":\"۱٫۵\"},\"fix_span\":\"۱٫۴۴\",\"fix_value\":\"1.44\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"داداشم حساب کرد نصب ۳ روز × ۴۰۰ هزار = ۱۲۰۰ هزار تومن میشه\",\"kind\":\"other_person\"},{\"span\":\"اگه ۲۰ کارتن غلط باشه چی؟ یعنی اگه کارتن ۱٫۲ مترمربعی بگیرم؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 19639,
+ "usage": {
+  "promptTokenCount": 3532,
+  "candidatesTokenCount": 459,
+  "totalTokenCount": 7756,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3532
+   }
+  ],
+  "thoughtsTokenCount": 3765,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "کارتن‌هاش ۱٫۴۴ مترمربعه",
+     "name": "مساحت هر کارتن",
+     "value": "1.44",
+     "value_span": "۱٫۴۴",
+     "unit": "مترمربع",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n3"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "فروشنده امروز گفت کارتن‌هاش ۱٫۴۴ مترمربعه نه ۱٫۵",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n3",
+     "msg_id": "",
+     "old_span": "۱٫۵"
+    },
+    "fix_span": "۱٫۴۴",
+    "fix_value": "1.44",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "داداشم حساب کرد نصب ۳ روز × ۴۰۰ هزار = ۱۲۰۰ هزار تومن میشه",
+    "kind": "other_person"
+   },
+   {
+    "span": "اگه ۲۰ کارتن غلط باشه چی؟ یعنی اگه کارتن ۱٫۲ مترمربعی بگیرم؟",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

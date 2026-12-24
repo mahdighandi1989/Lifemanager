@@ -1,0 +1,156 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t031",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:36.338Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u31\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"یه حسابِ جدا برای مخزنِ برادرم: پمپِ مخزنِ برادرم ساعتی ۱۲ متر مکعب می‌کشه: ۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت.\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"other\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"پمپِ مخزنِ برادرم ساعتی ۱۲ متر مکعب می‌کشه\",\"name\":\"پمپِ مخزنِ برادرم ساعتی\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر مکعب\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۶۰\",\"name\":\"حجم مخزن\",\"value\":\"160\",\"value_span\":\"۱۶۰\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"13.3\",\"result_span\":\"۱۳٫۳\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت\",\"kind\":\"final\",\"value\":\"13.3\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u31\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"یه حسابِ جدا برای مخزنِ برادرم: پمپِ مخزنِ برادرم ساعتی ۱۲ متر مکعب می‌کشه: ۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت.\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"other\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"پمپِ مخزنِ برادرم ساعتی ۱۲ متر مکعب می‌کشه\",\"name\":\"پمپِ مخزنِ برادرم ساعتی\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر مکعب\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۶۰\",\"name\":\"حجم مخزن\",\"value\":\"160\",\"value_span\":\"۱۶۰\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"13.3\",\"result_span\":\"۱۳٫۳\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت\",\"kind\":\"final\",\"value\":\"13.3\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 25982,
+ "usage": {
+  "promptTokenCount": 4387,
+  "candidatesTokenCount": 524,
+  "totalTokenCount": 9847,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4387
+   }
+  ],
+  "thoughtsTokenCount": 4936,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u31",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "یه حسابِ جدا برای مخزنِ برادرم: پمپِ مخزنِ برادرم ساعتی ۱۲ متر مکعب می‌کشه: ۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت.",
+    "kind": "find",
+    "nat": "practical",
+    "own": "other"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "پمپِ مخزنِ برادرم ساعتی ۱۲ متر مکعب می‌کشه",
+     "name": "پمپِ مخزنِ برادرم ساعتی",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "متر مکعب",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱۶۰",
+     "name": "حجم مخزن",
+     "value": "160",
+     "value_span": "۱۶۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت",
+    "expr": "$1/$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "13.3",
+    "result_span": "۱۳٫۳",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۱۶۰ ÷ ۱۲ ≈ ۱۳٫۳ ساعت",
+    "kind": "final",
+    "value": "13.3",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t029",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:42.776Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u29\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"متری ۱۸۰ هزاره\",\"name\":\"دستمزدِ نصب\",\"value\":\"180000\",\"value_span\":\"۱۸۰ هزاره\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n5\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"دستمزدِ نصب متری ۱۵۰ نیست، ۱۸۰ هزاره.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n5\",\"msg_id\":\"\",\"old_span\":\"۱۵۰\"},\"fix_span\":\"۱۸۰ هزاره\",\"fix_value\":\"180000\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u29\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"متری ۱۸۰ هزاره\",\"name\":\"دستمزدِ نصب\",\"value\":\"180000\",\"value_span\":\"۱۸۰ هزاره\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n5\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"دستمزدِ نصب متری ۱۵۰ نیست، ۱۸۰ هزاره.\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n5\",\"msg_id\":\"\",\"old_span\":\"۱۵۰\"},\"fix_span\":\"۱۸۰ هزاره\",\"fix_value\":\"180000\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 13245,
+ "usage": {
+  "promptTokenCount": 4384,
+  "candidatesTokenCount": 391,
+  "totalTokenCount": 6826,
+  "cachedContentTokenCount": 626,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4384
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 626
+   }
+  ],
+  "thoughtsTokenCount": 2051,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u29",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "متری ۱۸۰ هزاره",
+     "name": "دستمزدِ نصب",
+     "value": "180000",
+     "value_span": "۱۸۰ هزاره",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n5"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "دستمزدِ نصب متری ۱۵۰ نیست، ۱۸۰ هزاره.",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n5",
+     "msg_id": "",
+     "old_span": "۱۵۰"
+    },
+    "fix_span": "۱۸۰ هزاره",
+    "fix_value": "180000",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t017",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:42:55.498Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u17\",\n  \"register\": {\n    \"value\": \"to\",\n    \"span\": \"اولت\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_my0ndhggqdb\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"درباره‌ی گامِ ۶ اشتباهی مخالفت کردم؛ حکمِ اولت درست بود، افتِ فشار رو باید خودم حساب کنم.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"said\",\n        \"id\": \"\",\n        \"msg_id\": \"u15\",\n        \"old_span\": \"گامِ ۶: همسایه همون دبی و همون طولِ لوله رو داره و سه ساله کار می‌کنه، پس دلیلم سرِ جاشه\"\n      },\n      \"fix_span\": \"افتِ فشار رو باید خودم حساب کنم\",\n      \"fix_value\": \"\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u17\",\n  \"register\": {\n    \"value\": \"to\",\n    \"span\": \"اولت\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_my0ndhggqdb\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"درباره‌ی گامِ ۶ اشتباهی مخالفت کردم؛ حکمِ اولت درست بود، افتِ فشار رو باید خودم حساب کنم.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"said\",\n        \"id\": \"\",\n        \"msg_id\": \"u15\",\n        \"old_span\": \"گامِ ۶: همسایه همون دبی و همون طولِ لوله رو داره و سه ساله کار می‌کنه، پس دلیلم سرِ جاشه\"\n      },\n      \"fix_span\": \"افتِ فشار رو باید خودم حساب کنم\",\n      \"fix_value\": \"\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 13421,
+ "usage": {
+  "promptTokenCount": 4266,
+  "candidatesTokenCount": 684,
+  "totalTokenCount": 7061,
+  "cachedContentTokenCount": 614,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4266
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 614
+   }
+  ],
+  "thoughtsTokenCount": 2111,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u17",
+  "register": {
+   "value": "to",
+   "span": "اولت"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhggqdb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "درباره‌ی گامِ ۶ اشتباهی مخالفت کردم؛ حکمِ اولت درست بود، افتِ فشار رو باید خودم حساب کنم.",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u15",
+     "old_span": "گامِ ۶: همسایه همون دبی و همون طولِ لوله رو داره و سه ساله کار می‌کنه، پس دلیلم سرِ جاشه"
+    },
+    "fix_span": "افتِ فشار رو باید خودم حساب کنم",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

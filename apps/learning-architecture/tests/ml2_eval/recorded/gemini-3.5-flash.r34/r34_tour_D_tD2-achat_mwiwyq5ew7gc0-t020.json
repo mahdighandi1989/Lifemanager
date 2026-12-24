@@ -1,0 +1,131 @@
+{
+ "id": "r34_tour_D_tD2-achat_mwiwyq5ew7gc0-t020",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:48:24.179Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u20\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"[اصلاحِ پیامِ قبلی] «پس‌فردا» ⇐ «۲۴ آبان»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t2#pl2\",\"msg_id\":\"\",\"old_span\":\"پس‌فردا\"},\"fix_span\":\"۲۴ آبان\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"۲۴ آبان\",\"hour\":\"\",\"iso\":\"2026-11-15\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"«فردا با شرکتِ باربری تماس می‌گیرم، ۲۴ آبان هم کارتن‌ها رو می‌خرم.»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u20\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"[اصلاحِ پیامِ قبلی] «پس‌فردا» ⇐ «۲۴ آبان»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t2#pl2\",\"msg_id\":\"\",\"old_span\":\"پس‌فردا\"},\"fix_span\":\"۲۴ آبان\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"۲۴ آبان\",\"hour\":\"\",\"iso\":\"2026-11-15\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"«فردا با شرکتِ باربری تماس می‌گیرم، ۲۴ آبان هم کارتن‌ها رو می‌خرم.»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 15634,
+ "usage": {
+  "promptTokenCount": 2935,
+  "candidatesTokenCount": 373,
+  "totalTokenCount": 6454,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2935
+   }
+  ],
+  "thoughtsTokenCount": 3146,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u20",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "[اصلاحِ پیامِ قبلی] «پس‌فردا» ⇐ «۲۴ آبان»",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t2#pl2",
+     "msg_id": "",
+     "old_span": "پس‌فردا"
+    },
+    "fix_span": "۲۴ آبان",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "۲۴ آبان",
+     "hour": "",
+     "iso": "2026-11-15"
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "«فردا با شرکتِ باربری تماس می‌گیرم، ۲۴ آبان هم کارتن‌ها رو می‌خرم.»",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ }
+}

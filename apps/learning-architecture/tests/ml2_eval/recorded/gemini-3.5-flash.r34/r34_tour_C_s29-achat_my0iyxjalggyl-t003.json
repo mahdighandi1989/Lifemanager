@@ -1,0 +1,122 @@
+{
+ "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t003",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:44:52.064Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۴۰ متر از درِ ورودی فاصله داشته باشه\",\"name\":\"فاصله از در ورودی\",\"value\":\"40\",\"value_span\":\"۴۰\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"conditions\":[\"مسیر A و B رو عمود کشیدم\",\"C موازی A\",\"حوض هم باید ۴۰ متر از درِ ورودی فاصله داشته باشه که آبش به ساختمون نزنه\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"فکر کنم مرکز وسطِ بینِ A و C و روی نیمسازِ A و B است\",\"problem_ref\":\"pb_l_my0j0e2kfzn\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۴۰ متر از درِ ورودی فاصله داشته باشه\",\"name\":\"فاصله از در ورودی\",\"value\":\"40\",\"value_span\":\"۴۰\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"conditions\":[\"مسیر A و B رو عمود کشیدم\",\"C موازی A\",\"حوض هم باید ۴۰ متر از درِ ورودی فاصله داشته باشه که آبش به ساختمون نزنه\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"فکر کنم مرکز وسطِ بینِ A و C و روی نیمسازِ A و B است\",\"problem_ref\":\"pb_l_my0j0e2kfzn\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 11270,
+ "usage": {
+  "promptTokenCount": 2984,
+  "candidatesTokenCount": 378,
+  "totalTokenCount": 5377,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2984
+   }
+  ],
+  "thoughtsTokenCount": 2015,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0j0e2kfzn",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۴۰ متر از درِ ورودی فاصله داشته باشه",
+     "name": "فاصله از در ورودی",
+     "value": "40",
+     "value_span": "۴۰",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0j0e2kfzn",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    "مسیر A و B رو عمود کشیدم",
+    "C موازی A",
+    "حوض هم باید ۴۰ متر از درِ ورودی فاصله داشته باشه که آبش به ساختمون نزنه"
+   ],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "فکر کنم مرکز وسطِ بینِ A و C و روی نیمسازِ A و B است",
+    "problem_ref": "pb_l_my0j0e2kfzn"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

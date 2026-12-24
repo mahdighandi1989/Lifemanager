@@ -1,0 +1,175 @@
+{
+ "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t006",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:22.554Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"اگه بخوام بفروشمش، چطوری بفهمم کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱٫۶ لیتر شد، نه ۲\",\"name\":\"دبیِ پمپ\",\"value\":\"1.6\",\"value_span\":\"۱٫۶\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_mvaqm58epsg\",\"replaces\":\"t5#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"روزی حدودِ ۱۷ دقیقه\",\"expr\":\"$1/$2\",\"inputs\":[\"t5#c3\",\"n1\"],\"result\":\"17\",\"result_span\":\"۱۷\",\"approx\":true,\"approx_span\":\"حدودِ\",\"problem_ref\":\"pb_l_mvaqm58epsg\",\"replaces\":\"t5#c5\"}],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم: ۱٫۶ لیتر شد، نه ۲\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۱٫۶ لیتر شد، نه ۲\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t5#n1\",\"msg_id\":\"u5\",\"old_span\":\"۲\"},\"fix_span\":\"۱٫۶\",\"fix_value\":\"1.6\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"اگه بخوام بفروشمش، چطوری بفهمم کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱٫۶ لیتر شد، نه ۲\",\"name\":\"دبیِ پمپ\",\"value\":\"1.6\",\"value_span\":\"۱٫۶\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_mvaqm58epsg\",\"replaces\":\"t5#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"روزی حدودِ ۱۷ دقیقه\",\"expr\":\"$1/$2\",\"inputs\":[\"t5#c3\",\"n1\"],\"result\":\"17\",\"result_span\":\"۱۷\",\"approx\":true,\"approx_span\":\"حدودِ\",\"problem_ref\":\"pb_l_mvaqm58epsg\",\"replaces\":\"t5#c5\"}],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم: ۱٫۶ لیتر شد، نه ۲\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۱٫۶ لیتر شد، نه ۲\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t5#n1\",\"msg_id\":\"u5\",\"old_span\":\"۲\"},\"fix_span\":\"۱٫۶\",\"fix_value\":\"1.6\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 15333,
+ "usage": {
+  "promptTokenCount": 3858,
+  "candidatesTokenCount": 615,
+  "totalTokenCount": 6957,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3858
+   }
+  ],
+  "thoughtsTokenCount": 2484,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm58epsg",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "اگه بخوام بفروشمش، چطوری بفهمم کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱٫۶ لیتر شد، نه ۲",
+     "name": "دبیِ پمپ",
+     "value": "1.6",
+     "value_span": "۱٫۶",
+     "unit": "لیتر",
+     "problem_ref": "pb_l_mvaqm58epsg",
+     "replaces": "t5#n1"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "روزی حدودِ ۱۷ دقیقه",
+    "expr": "$1/$2",
+    "inputs": [
+     "t5#c3",
+     "n1"
+    ],
+    "result": "17",
+    "result_span": "۱۷",
+    "approx": true,
+    "approx_span": "حدودِ",
+    "problem_ref": "pb_l_mvaqm58epsg",
+    "replaces": "t5#c5"
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [
+   {
+    "span": "پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم: ۱٫۶ لیتر شد، نه ۲",
+    "problem_ref": "pb_l_mvaqm58epsg"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "پمپ رو با یه باتری تو سطل روشن کردم و یه دقیقه آبش رو تو پارچِ مدرج ریختم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "۱٫۶ لیتر شد، نه ۲",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t5#n1",
+     "msg_id": "u5",
+     "old_span": "۲"
+    },
+    "fix_span": "۱٫۶",
+    "fix_value": "1.6",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

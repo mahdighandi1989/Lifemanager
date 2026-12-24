@@ -1,0 +1,123 @@
+{
+ "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t007",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:34:06.658Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"to\",\"span\":\"بگو\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"الان ۶ هزار کاربرِ فعال داریم\",\"name\":\"کاربر فعال\",\"value\":\"6000\",\"value_span\":\"۶ هزار\",\"unit\":\"کاربر\",\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"ماهی حدودِ ۵٪ رشد می‌کنیم\",\"name\":\"رشد ماهانه\",\"value\":\"5\",\"value_span\":\"۵٪\",\"unit\":\"درصد\",\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"to\",\"span\":\"بگو\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"الان ۶ هزار کاربرِ فعال داریم\",\"name\":\"کاربر فعال\",\"value\":\"6000\",\"value_span\":\"۶ هزار\",\"unit\":\"کاربر\",\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"ماهی حدودِ ۵٪ رشد می‌کنیم\",\"name\":\"رشد ماهانه\",\"value\":\"5\",\"value_span\":\"۵٪\",\"unit\":\"درصد\",\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 18801,
+ "usage": {
+  "promptTokenCount": 2974,
+  "candidatesTokenCount": 358,
+  "totalTokenCount": 5658,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2974
+   }
+  ],
+  "thoughtsTokenCount": 2326,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "to",
+   "span": "بگو"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqmw8zvwu",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "الان ۶ هزار کاربرِ فعال داریم",
+     "name": "کاربر فعال",
+     "value": "6000",
+     "value_span": "۶ هزار",
+     "unit": "کاربر",
+     "problem_ref": "pb_l_mvaqmw8zvwu",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "ماهی حدودِ ۵٪ رشد می‌کنیم",
+     "name": "رشد ماهانه",
+     "value": "5",
+     "value_span": "۵٪",
+     "unit": "درصد",
+     "problem_ref": "pb_l_mvaqmw8zvwu",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

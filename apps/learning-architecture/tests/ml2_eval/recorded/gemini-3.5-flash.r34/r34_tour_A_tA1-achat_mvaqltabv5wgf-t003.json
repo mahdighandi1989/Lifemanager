@@ -1,0 +1,128 @@
+{
+ "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t003",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:39.739Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[\"هر درختچه روزی چقدر آب می‌خواد\",\"مخزن چقدر باشه\",\"پمپِ ۱۲ ولتی روزی چند دقیقه روشن باشه\",\"پنل و باتری چقدر\"],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"فکر کنم ۲ لیتر، گلدون‌ها نیم لیتر\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه بخوام بفروشم، کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[\"هر درختچه روزی چقدر آب می‌خواد\",\"مخزن چقدر باشه\",\"پمپِ ۱۲ ولتی روزی چند دقیقه روشن باشه\",\"پنل و باتری چقدر\",\"سیم‌کشیِ ۱۲ ولت و پمپ کنارِ آب تو حیاط، زیرِ بارون، ایمنه؟\",\"کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟\"],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"فکر کنم ۲ لیتر، گلدون‌ها نیم لیتر\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه بخوام بفروشم، کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": "$.parts.unknown: more than 4 items"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[\"هر درختچه روزی چقدر آب می‌خواد\",\"مخزن چقدر باشه\",\"پمپِ ۱۲ ولتی روزی چند دقیقه روشن باشه\",\"پنل و باتری چقدر\"],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"فکر کنم ۲ لیتر، گلدون‌ها نیم لیتر\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه بخوام بفروشم، کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 39624,
+ "usage": {
+  "promptTokenCount": 2932,
+  "candidatesTokenCount": 333,
+  "totalTokenCount": 6343,
+  "cachedContentTokenCount": 2501,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2932
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2501
+   }
+  ],
+  "thoughtsTokenCount": 3078,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm58epsg",
+  "new_problems": [],
+  "parts": {
+   "unknown": [
+    "هر درختچه روزی چقدر آب می‌خواد",
+    "مخزن چقدر باشه",
+    "پمپِ ۱۲ ولتی روزی چند دقیقه روشن باشه",
+    "پنل و باتری چقدر"
+   ],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "فکر کنم ۲ لیتر، گلدون‌ها نیم لیتر",
+    "problem_ref": "pb_l_mvaqm58epsg"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه بخوام بفروشم، کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

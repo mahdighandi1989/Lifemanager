@@ -1,0 +1,188 @@
+{
+ "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t014",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:19.846Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۶\",\"name\":\"آجر\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۷\",\"name\":\"آجر\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۵۰ تا آجر\",\"name\":\"آجر\",\"value\":\"50\",\"value_span\":\"۵۰\",\"unit\":\"آجر\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۶ × ۷ = ۴۲ آجر\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"42\",\"result_span\":\"۴۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"از ۵۰ تا آجر ۷ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶ × ۷ = ۴۲ آجر\",\"kind\":\"partial\",\"value\":\"42\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"از ۵۰ تا آجر ۷ تا می‌مونه\",\"kind\":\"partial\",\"value\":\"7\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۶\",\"name\":\"آجر\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۷\",\"name\":\"آجر\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۵۰ تا آجر\",\"name\":\"آجر\",\"value\":\"50\",\"value_span\":\"۵۰\",\"unit\":\"آجر\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۶ × ۷ = ۴۲ آجر\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"42\",\"result_span\":\"۴۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"از ۵۰ تا آجر ۷ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"n3\",\"c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶ × ۷ = ۴۲ آجر\",\"kind\":\"partial\",\"value\":\"42\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"از ۵۰ تا آجر ۷ تا می‌مونه\",\"kind\":\"partial\",\"value\":\"7\",\"problem_ref\":\"pb_l_my0j0e2kfzn\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 20080,
+ "usage": {
+  "promptTokenCount": 3330,
+  "candidatesTokenCount": 627,
+  "totalTokenCount": 7331,
+  "cachedContentTokenCount": 542,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3330
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 542
+   }
+  ],
+  "thoughtsTokenCount": 3374,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0j0e2kfzn",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۶",
+     "name": "آجر",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "",
+     "problem_ref": "pb_l_my0j0e2kfzn",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۷",
+     "name": "آجر",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "",
+     "problem_ref": "pb_l_my0j0e2kfzn",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۵۰ تا آجر",
+     "name": "آجر",
+     "value": "50",
+     "value_span": "۵۰",
+     "unit": "آجر",
+     "problem_ref": "pb_l_my0j0e2kfzn",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۶ × ۷ = ۴۲ آجر",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "42",
+    "result_span": "۴۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "از ۵۰ تا آجر ۷ تا می‌مونه",
+    "expr": "$1-$2",
+    "inputs": [
+     "n3",
+     "c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۶ × ۷ = ۴۲ آجر",
+    "kind": "partial",
+    "value": "42",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "از ۵۰ تا آجر ۷ تا می‌مونه",
+    "kind": "partial",
+    "value": "7",
+    "problem_ref": "pb_l_my0j0e2kfzn",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

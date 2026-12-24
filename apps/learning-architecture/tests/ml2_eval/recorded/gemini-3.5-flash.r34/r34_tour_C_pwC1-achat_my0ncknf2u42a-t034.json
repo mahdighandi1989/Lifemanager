@@ -1,0 +1,149 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t034",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:44:16.851Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u34\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حملش با کامیون ۴ میلیون و ۲۰۰\",\"name\":\"هزینهٔ حمل\",\"value\":\"4.2\",\"value_span\":\"۴ میلیون و ۲۰۰\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"t27#c1\",\"n1\"],\"result\":\"64.2\",\"result_span\":\"۶۴ میلیون و ۲۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰\",\"kind\":\"partial\",\"value\":\"64.2\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u34\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حملش با کامیون ۴ میلیون و ۲۰۰\",\"name\":\"هزینهٔ حمل\",\"value\":\"4.2\",\"value_span\":\"۴ میلیون و ۲۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"t27#c1\",\"n1\"],\"result\":\"64.2\",\"result_span\":\"۶۴ میلیون و ۲۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰\",\"kind\":\"partial\",\"value\":\"64.2\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":",
+   "error": "not JSON: Unexpected end of JSON input"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u34\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حملش با کامیون ۴ میلیون و ۲۰۰\",\"name\":\"هزینهٔ حمل\",\"value\":\"4.2\",\"value_span\":\"۴ میلیون و ۲۰۰\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"t27#c1\",\"n1\"],\"result\":\"64.2\",\"result_span\":\"۶۴ میلیون و ۲۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰\",\"kind\":\"partial\",\"value\":\"64.2\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 58610,
+ "usage": {
+  "promptTokenCount": 4558,
+  "candidatesTokenCount": 440,
+  "totalTokenCount": 8172,
+  "cachedContentTokenCount": 3941,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4558
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3941
+   }
+  ],
+  "thoughtsTokenCount": 3174,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u34",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhggqdb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "حملش با کامیون ۴ میلیون و ۲۰۰",
+     "name": "هزینهٔ حمل",
+     "value": "4.2",
+     "value_span": "۴ میلیون و ۲۰۰",
+     "unit": "میلیون",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰",
+    "expr": "$1+$2",
+    "inputs": [
+     "t27#c1",
+     "n1"
+    ],
+    "result": "64.2",
+    "result_span": "۶۴ میلیون و ۲۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۶۰ میلیون + ۴ میلیون و ۲۰۰ = ۶۴ میلیون و ۲۰۰",
+    "kind": "partial",
+    "value": "64.2",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -152,7 +152,7 @@ const allText = dir => fs.existsSync(dir) ? fs.readdirSync(dir).map(f => fs.read
       for (const r of runs) { const sid = fs.readdirSync(path.join(fx, r)).find(x => fs.statSync(path.join(fx, r, x)).isDirectory()); const src = path.join(fx, r, sid, 'ml2rec'), dst = path.join(recDir, r, sid, 'ml2rec');
         fs.mkdirSync(dst, { recursive: true }); fs.readdirSync(src).filter(f => /^t00[1-3]\.json$/.test(f)).forEach(f => fs.copyFileSync(path.join(src, f), path.join(dst, f))); }
       const RC = ARM.recCases(recDir), byRecCtx = {}; RC.forEach(c => { byRecCtx[J(c.context)] = c; });
-      ok(RC.length === 6 && RC.every(c => /^r34_tour_.*-t00[1-3]$/.test(c.id) && c.expect && c.expect.v), '--rec: one case per recorded turn, id <run>-tNNN, the reference is the authored output (' + RC.length + ')');
+      ok(RC.length === 6 && new Set(RC.map(c => c.id)).size === RC.length && RC.every(c => /^r34_tour_[^-]+-[^-]+-t00[1-3]$/.test(c.id) && c.expect && c.expect.v), '--rec: one case per recorded turn, unique id <run>-<session>-tNNN, the reference is the authored output (' + RC.length + ')');
       ok(ARM.recCases(recDir, '^' + runs[0] + '$').length === 3, '--rec-runs narrows to the named runs');
       const recModel = b => { const ctx = ctxOfUser(b); if (ctx.msg.id === 'probe') return answer(J(emptyFor(ctx))); const c = byRecCtx[J(ctx)]; return c ? answer(J(c.expect)) : answer('no such turn'); };
       const outR = path.join(tmp(), 'recR'); h = harness(recModel, { GOOGLE_API_KEY: KEY });

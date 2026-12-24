@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t018",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:36:57.443Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u18\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۰ × ۱۱ / ۲ = ۵۵\",\"expr\":\"10*11/2\",\"inputs\":[],\"result\":\"55\",\"result_span\":\"۵۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"t17#c2\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۱۰ × ۱۱ / ۲ = ۵۵\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t17#c2\",\"msg_id\":\"u17\",\"old_span\":\"۵۰\"},\"fix_span\":\"۵۵\",\"fix_value\":\"55\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه، پس جمعِ ۱ تا ۱۰۰ با دستورِ n(n+1)/2 = ۵۰۵۰ هم درسته\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u18\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۰ × ۱۱ / ۲ = ۵۵\",\"expr\":\"10*11/2\",\"inputs\":[],\"result\":\"55\",\"result_span\":\"۵۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"t17#c2\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۱۰ × ۱۱ / ۲ = ۵۵\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t17#c2\",\"msg_id\":\"u17\",\"old_span\":\"۵۰\"},\"fix_span\":\"۵۵\",\"fix_value\":\"55\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه، پس جمعِ ۱ تا ۱۰۰ با دستورِ n(n+1)/2 = ۵۰۵۰ هم درسته\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 13324,
+ "usage": {
+  "promptTokenCount": 3536,
+  "candidatesTokenCount": 427,
+  "totalTokenCount": 6369,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3536
+   }
+  ],
+  "thoughtsTokenCount": 2406,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u18",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۰ × ۱۱ / ۲ = ۵۵",
+    "expr": "10*11/2",
+    "inputs": [],
+    "result": "55",
+    "result_span": "۵۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": "t17#c2"
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "۱۰ × ۱۱ / ۲ = ۵۵",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t17#c2",
+     "msg_id": "u17",
+     "old_span": "۵۰"
+    },
+    "fix_span": "۵۵",
+    "fix_value": "55",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه، پس جمعِ ۱ تا ۱۰۰ با دستورِ n(n+1)/2 = ۵۰۵۰ هم درسته",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

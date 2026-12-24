@@ -1,0 +1,154 @@
+{
+ "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t015",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:18.557Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۲ میلیون و ۸۰۰\",\"name\":\"قیمت کل سنگ لبه\",\"value\":\"2800000\",\"value_span\":\"۲ میلیون و ۸۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲ میلیون و ۸۰۰ خریدم برای ۴۴ متر، یعنی متری ۶۴ هزار تومن\",\"expr\":\"$1/$2\",\"inputs\":[\"n1\",\"t1#n1\"],\"result\":\"64000\",\"result_span\":\"۶۴ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"results\":[{\"span\":\"متری ۶۴ هزار تومن\",\"kind\":\"partial\",\"value\":\"64000\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"سنگِ لبه رو ۲ میلیون و ۸۰۰ خریدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۲ میلیون و ۸۰۰\",\"name\":\"قیمت کل سنگ لبه\",\"value\":\"2800000\",\"value_span\":\"۲ میلیون و ۸۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲ میلیون و ۸۰۰ خریدم برای ۴۴ متر، یعنی متری ۶۴ هزار تومن\",\"expr\":\"$1/$2\",\"inputs\":[\"n1\",\"t1#n1\"],\"result\":\"64000\",\"result_span\":\"۶۴ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"results\":[{\"span\":\"متری ۶۴ هزار تومن\",\"kind\":\"partial\",\"value\":\"64000\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"سنگِ لبه رو ۲ میلیون و ۸۰۰ خریدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 18206,
+ "usage": {
+  "promptTokenCount": 3481,
+  "candidatesTokenCount": 471,
+  "totalTokenCount": 6876,
+  "cachedContentTokenCount": 526,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3481
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 526
+   }
+  ],
+  "thoughtsTokenCount": 2924,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0iz7e8f26",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۲ میلیون و ۸۰۰",
+     "name": "قیمت کل سنگ لبه",
+     "value": "2800000",
+     "value_span": "۲ میلیون و ۸۰۰",
+     "unit": "",
+     "problem_ref": "pb_l_my0iz7e8f26",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۲ میلیون و ۸۰۰ خریدم برای ۴۴ متر، یعنی متری ۶۴ هزار تومن",
+    "expr": "$1/$2",
+    "inputs": [
+     "n1",
+     "t1#n1"
+    ],
+    "result": "64000",
+    "result_span": "۶۴ هزار",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0iz7e8f26",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "متری ۶۴ هزار تومن",
+    "kind": "partial",
+    "value": "64000",
+    "problem_ref": "pb_l_my0iz7e8f26",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "سنگِ لبه رو ۲ میلیون و ۸۰۰ خریدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

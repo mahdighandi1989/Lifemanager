@@ -1,0 +1,121 @@
+{
+ "id": "r34_tour_A_pwA1-achat_mvaqlq3zsfg2f-t011",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:35:20.518Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"برای n=6: ۶ = 110 دو تا یک، ۶ − ۲ = ۴، و 6! = 720 = 16 × 45، پس توان ۴ ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"},{\"span\":\"برای n=5: 101 دو تا یک، ۳؛ و 5! = 120 = 8 × 15 ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"حدس می‌زنم توانِ ۲ در n! دقیقاً برابرِ n منهای تعدادِ یک‌های n در مبنای ۲ باشه.\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه درست باشه، چون n دست‌کم یه یک داره، توان ≤ n − 1 < n.\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmbk6f4j\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"برای n=6: ۶ = 110 دو تا یک، ۶ − ۲ = ۴، و 6! = 720 = 16 × 45، پس توان ۴ ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"},{\"span\":\"برای n=5: 101 دو تا یک، ۳؛ و 5! = 120 = 8 × 15 ✓\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"حدس می‌زنم توانِ ۲ در n! دقیقاً برابرِ n منهای تعدادِ یک‌های n در مبنای ۲ باشه.\",\"problem_ref\":\"pb_l_mvaqmbk6f4j\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"اگه درست باشه، چون n دست‌کم یه یک داره، توان ≤ n − 1 < n.\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 15508,
+ "usage": {
+  "promptTokenCount": 2703,
+  "candidatesTokenCount": 434,
+  "totalTokenCount": 6034,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2703
+   }
+  ],
+  "thoughtsTokenCount": 2897,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqmbk6f4j",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [
+   {
+    "span": "برای n=6: ۶ = 110 دو تا یک، ۶ − ۲ = ۴، و 6! = 720 = 16 × 45، پس توان ۴ ✓",
+    "problem_ref": "pb_l_mvaqmbk6f4j"
+   },
+   {
+    "span": "برای n=5: 101 دو تا یک، ۳؛ و 5! = 120 = 8 × 15 ✓",
+    "problem_ref": "pb_l_mvaqmbk6f4j"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "حدس می‌زنم توانِ ۲ در n! دقیقاً برابرِ n منهای تعدادِ یک‌های n در مبنای ۲ باشه.",
+    "problem_ref": "pb_l_mvaqmbk6f4j"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه درست باشه، چون n دست‌کم یه یک داره، توان ≤ n − 1 < n.",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,183 @@
+{
+ "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t014",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:36:09.067Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"دو و خرده‌ای، یعنی ۲٫۶۷ میشه\",\"expr\":\"8/3\",\"inputs\":[],\"result\":\"2.67\",\"result_span\":\"۲٫۶۷\",\"approx\":true,\"approx_span\":\"گرد کردم\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"t13#c2\"},{\"id\":\"c2\",\"span\":\"۱۳/۱۲ = ۱٫۰۸\",\"expr\":\"13/12\",\"inputs\":[],\"result\":\"1.08\",\"result_span\":\"۱٫۰۸\",\"approx\":true,\"approx_span\":\"گرد کردم\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"t13#c3\"}],\"results\":[{\"span\":\"سه تا میله لازمه\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"دو و خرده‌ای، یعنی ۲٫۶۷ میشه\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t13#c2\",\"msg_id\":\"u13\",\"old_span\":\"۸ ÷ ۳ = ۳\"},\"fix_span\":\"۲٫۶۷\",\"fix_value\":\"2.67\",\"fix_expr\":\"8/3\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}},{\"span\":\"۱۳/۱۲ = ۱٫۰۸\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t13#c3\",\"msg_id\":\"u13\",\"old_span\":\"۱۳/۱۲ = ۱\"},\"fix_span\":\"۱۳/۱۲ = ۱٫۰۸\",\"fix_value\":\"1.08\",\"fix_expr\":\"13/12\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"دو و خرده‌ای، یعنی ۲٫۶۷ میشه\",\"expr\":\"8/3\",\"inputs\":[],\"result\":\"2.67\",\"result_span\":\"۲٫۶۷\",\"approx\":true,\"approx_span\":\"گرد کردم\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"t13#c2\"},{\"id\":\"c2\",\"span\":\"۱۳/۱۲ = ۱٫۰۸\",\"expr\":\"13/12\",\"inputs\":[],\"result\":\"1.08\",\"result_span\":\"۱٫۰۸\",\"approx\":true,\"approx_span\":\"گرد کردم\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"t13#c3\"}],\"results\":[{\"span\":\"سه تا میله لازمه\",\"kind\":\"partial\",\"value\":\"3\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"دو و خرده‌ای، یعنی ۲٫۶۷ میشه\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t13#c2\",\"msg_id\":\"u13\",\"old_span\":\"۸ ÷ ۳ = ۳\"},\"fix_span\":\"۲٫۶۷\",\"fix_value\":\"2.67\",\"fix_expr\":\"8/3\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}},{\"span\":\"۱۳/۱۲ = ۱٫۰۸\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t13#c3\",\"msg_id\":\"u13\",\"old_span\":\"۱۳/۱۲ = ۱\"},\"fix_span\":\"۱۳/۱۲ = ۱٫۰۸\",\"fix_value\":\"1.08\",\"fix_expr\":\"13/12\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22870,
+ "usage": {
+  "promptTokenCount": 4225,
+  "candidatesTokenCount": 647,
+  "totalTokenCount": 9067,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4225
+   }
+  ],
+  "thoughtsTokenCount": 4195,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm86kcn5",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "دو و خرده‌ای، یعنی ۲٫۶۷ میشه",
+    "expr": "8/3",
+    "inputs": [],
+    "result": "2.67",
+    "result_span": "۲٫۶۷",
+    "approx": true,
+    "approx_span": "گرد کردم",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": "t13#c2"
+   },
+   {
+    "id": "c2",
+    "span": "۱۳/۱۲ = ۱٫۰۸",
+    "expr": "13/12",
+    "inputs": [],
+    "result": "1.08",
+    "result_span": "۱٫۰۸",
+    "approx": true,
+    "approx_span": "گرد کردم",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": "t13#c3"
+   }
+  ],
+  "results": [
+   {
+    "span": "سه تا میله لازمه",
+    "kind": "partial",
+    "value": "3",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "دو و خرده‌ای، یعنی ۲٫۶۷ میشه",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t13#c2",
+     "msg_id": "u13",
+     "old_span": "۸ ÷ ۳ = ۳"
+    },
+    "fix_span": "۲٫۶۷",
+    "fix_value": "2.67",
+    "fix_expr": "8/3",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   },
+   {
+    "span": "۱۳/۱۲ = ۱٫۰۸",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t13#c3",
+     "msg_id": "u13",
+     "old_span": "۱۳/۱۲ = ۱"
+    },
+    "fix_span": "۱۳/۱۲ = ۱٫۰۸",
+    "fix_value": "1.08",
+    "fix_expr": "13/12",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

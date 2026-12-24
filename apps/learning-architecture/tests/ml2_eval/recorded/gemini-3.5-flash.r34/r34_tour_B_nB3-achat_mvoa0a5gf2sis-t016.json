@@ -1,0 +1,268 @@
+{
+ "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t016",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:41:12.183Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u16\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"چیدمانِ میزها\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"سالن ۱۲ متر\",\"name\":\"طول سالن\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸ متره\",\"name\":\"عرض سالن\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲ متر در ۲ متر\",\"name\":\"ابعاد میز\",\"value\":\"2\",\"value_span\":\"۲\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱ متر راهرو\",\"name\":\"عرض راهرو\",\"value\":\"1\",\"value_span\":\"۱\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[\"۱ متر راهرو لازمه\"],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲ ÷ ۲ = ۶\",\"expr\":\"$1/$2\",\"inputs\":[\"n1\",\"n3\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۸ ÷ ۲ = ۴\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n3\"],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۶ × ۴ = ۲۴\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"c2\"],\"result\":\"24\",\"result_span\":\"۲۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۸ منهای ۱ = ۷\",\"expr\":\"$1-$2\",\"inputs\":[\"n2\",\"n4\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۷ ÷ ۲ = ۳ و نیم\",\"expr\":\"$1/$2\",\"inputs\":[\"c4\",\"n3\"],\"result\":\"3.5\",\"result_span\":\"۳ و نیم\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۶ × ۳ = ۱۸\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"c5\"],\"result\":\"18\",\"result_span\":\"۱۸\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶ × ۴ = ۲۴ میز جا میشه\",\"kind\":\"partial\",\"value\":\"24\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c3\"},{\"span\":\"پس ۶ × ۳ = ۱۸ میز\",\"kind\":\"final\",\"value\":\"18\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c6\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u16\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"چیدمانِ میزها\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"سالن ۱۲ متر\",\"name\":\"طول سالن\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸ متره\",\"name\":\"عرض سالن\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲ متر در ۲ متر\",\"name\":\"ابعاد میز\",\"value\":\"2\",\"value_span\":\"۲\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱ متر راهرو\",\"name\":\"عرض راهرو\",\"value\":\"1\",\"value_span\":\"۱\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[\"۱ متر راهرو لازمه\"],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲ ÷ ۲ = ۶\",\"expr\":\"$1/$2\",\"inputs\":[\"n1\",\"n3\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۸ ÷ ۲ = ۴\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n3\"],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۶ × ۴ = ۲۴\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"c2\"],\"result\":\"24\",\"result_span\":\"۲۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۸ منهای ۱ = ۷\",\"expr\":\"$1-$2\",\"inputs\":[\"n2\",\"n4\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۷ ÷ ۲ = ۳ و نیم\",\"expr\":\"$1/$2\",\"inputs\":[\"c4\",\"n3\"],\"result\":\"3.5\",\"result_span\":\"۳ و نیم\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۶ × ۳ = ۱۸\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"c5\"],\"result\":\"18\",\"result_span\":\"۱۸\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۶ × ۴ = ۲۴ میز جا میشه\",\"kind\":\"partial\",\"value\":\"24\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c3\"},{\"span\":\"پس ۶ × ۳ = ۱۸ میز\",\"kind\":\"final\",\"value\":\"18\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c6\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 13044,
+ "usage": {
+  "promptTokenCount": 4755,
+  "candidatesTokenCount": 888,
+  "totalTokenCount": 7633,
+  "cachedContentTokenCount": 662,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4755
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 662
+   }
+  ],
+  "thoughtsTokenCount": 1990,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u16",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "چیدمانِ میزها",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "سالن ۱۲ متر",
+     "name": "طول سالن",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۸ متره",
+     "name": "عرض سالن",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۲ متر در ۲ متر",
+     "name": "ابعاد میز",
+     "value": "2",
+     "value_span": "۲",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱ متر راهرو",
+     "name": "عرض راهرو",
+     "value": "1",
+     "value_span": "۱",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    "۱ متر راهرو لازمه"
+   ],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲ ÷ ۲ = ۶",
+    "expr": "$1/$2",
+    "inputs": [
+     "n1",
+     "n3"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۸ ÷ ۲ = ۴",
+    "expr": "$1/$2",
+    "inputs": [
+     "n2",
+     "n3"
+    ],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۶ × ۴ = ۲۴",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "c2"
+    ],
+    "result": "24",
+    "result_span": "۲۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۸ منهای ۱ = ۷",
+    "expr": "$1-$2",
+    "inputs": [
+     "n2",
+     "n4"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "۷ ÷ ۲ = ۳ و نیم",
+    "expr": "$1/$2",
+    "inputs": [
+     "c4",
+     "n3"
+    ],
+    "result": "3.5",
+    "result_span": "۳ و نیم",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c6",
+    "span": "۶ × ۳ = ۱۸",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "c5"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۶ × ۴ = ۲۴ میز جا میشه",
+    "kind": "partial",
+    "value": "24",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c3"
+   },
+   {
+    "span": "پس ۶ × ۳ = ۱۸ میز",
+    "kind": "final",
+    "value": "18",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c6"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

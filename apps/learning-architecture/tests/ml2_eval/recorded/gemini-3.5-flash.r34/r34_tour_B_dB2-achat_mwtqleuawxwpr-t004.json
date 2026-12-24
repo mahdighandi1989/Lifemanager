@@ -1,0 +1,123 @@
+{
+ "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t004",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:38:25.211Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"آزمونِ آزمایشیِ شنبه\",\"what_span\":\"آزمونِ آزمایشی\",\"when\":{\"span\":\"شنبه\",\"hour\":\"\",\"iso\":\"2026-11-28\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"fcast\",\"span\":\"مطمئنم رایتینگم حدودِ ۶٫۵ میشه\",\"options\":[\"(no number: how sure, in percent?)\"]}]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"آزمونِ آزمایشیِ شنبه\",\"what_span\":\"آزمونِ آزمایشی\",\"when\":{\"span\":\"شنبه\",\"hour\":\"\",\"iso\":\"2026-11-28\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"fcast\",\"span\":\"مطمئنم رایتینگم حدودِ ۶٫۵ میشه\",\"options\":[\"(no number: how sure, in percent?)\"]}]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 11377,
+ "usage": {
+  "promptTokenCount": 2648,
+  "candidatesTokenCount": 339,
+  "totalTokenCount": 4869,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2648
+   }
+  ],
+  "thoughtsTokenCount": 1882,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "آزمونِ آزمایشیِ شنبه",
+    "what_span": "آزمونِ آزمایشی",
+    "when": {
+     "span": "شنبه",
+     "hour": "",
+     "iso": "2026-11-28"
+    },
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast",
+    "span": "مطمئنم رایتینگم حدودِ ۶٫۵ میشه",
+    "options": [
+     "(no number: how sure, in percent?)"
+    ]
+   }
+  ]
+ }
+}

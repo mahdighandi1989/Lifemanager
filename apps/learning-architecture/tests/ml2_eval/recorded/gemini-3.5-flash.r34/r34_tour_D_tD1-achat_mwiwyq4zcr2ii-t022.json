@@ -1,0 +1,181 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t022",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:29.531Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u22\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"کرایهٔ وانت ۱ میلیون و ۲۰۰ تومن\",\n        \"name\": \"کرایهٔ وانت\",\n        \"value\": \"1200000\",\n        \"value_span\": \"۱ میلیون و ۲۰۰ تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"کارگر ۸۰۰ هزار تومن\",\n        \"name\": \"کارگر\",\n        \"value\": \"800000\",\n        \"value_span\": \"۸۰۰ هزار تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"۲ میلیون و ۳۰۰ تومن\",\n        \"name\": \"یه قلمِ دیگه\",\n        \"value\": \"2300000\",\n        \"value_span\": \"۲ میلیون و ۳۰۰ تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n4\",\n        \"span\": \"۴۰۰ هزار تومن\",\n        \"name\": \"\",\n        \"value\": \"400000\",\n        \"value_span\": \"۴۰۰ هزار تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۱ میلیون و ۲۰۰ تومن + ۸۰۰ هزار تومن = ۲ میلیون تومن\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\"n1\", \"n2\"],\n      \"result\": \"2000000\",\n      \"result_span\": \"۲ میلیون تومن\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۲ میلیون و ۳۰۰ تومن + ۴۰۰ هزار تومن = ۳ میلیون تومن\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\"n3\", \"n4\"],\n      \"result\": \"3000000\",\n      \"result_span\": \"۳ میلیون تومن\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u22\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"کرایهٔ وانت ۱ میلیون و ۲۰۰ تومن\",\n        \"name\": \"کرایهٔ وانت\",\n        \"value\": \"1200000\",\n        \"value_span\": \"۱ میلیون و ۲۰۰ تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"کارگر ۸۰۰ هزار تومن\",\n        \"name\": \"کارگر\",\n        \"value\": \"800000\",\n        \"value_span\": \"۸۰۰ هزار تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"۲ میلیون و ۳۰۰ تومن\",\n        \"name\": \"یه قلمِ دیگه\",\n        \"value\": \"2300000\",\n        \"value_span\": \"۲ میلیون و ۳۰۰ تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n4\",\n        \"span\": \"۴۰۰ هزار تومن\",\n        \"name\": \"\",\n        \"value\": \"400000\",\n        \"value_span\": \"۴۰۰ هزار تومن\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۱ میلیون و ۲۰۰ تومن + ۸۰۰ هزار تومن = ۲ میلیون تومن\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\"n1\", \"n2\"],\n      \"result\": \"2000000\",\n      \"result_span\": \"۲ میلیون تومن\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۲ میلیون و ۳۰۰ تومن + ۴۰۰ هزار تومن = ۳ میلیون تومن\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\"n3\", \"n4\"],\n      \"result\": \"3000000\",\n      \"result_span\": \"۳ میلیون تومن\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 16770,
+ "usage": {
+  "promptTokenCount": 4555,
+  "candidatesTokenCount": 1134,
+  "totalTokenCount": 7694,
+  "cachedContentTokenCount": 3931,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4555
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3931
+   }
+  ],
+  "thoughtsTokenCount": 2005,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u22",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "کرایهٔ وانت ۱ میلیون و ۲۰۰ تومن",
+     "name": "کرایهٔ وانت",
+     "value": "1200000",
+     "value_span": "۱ میلیون و ۲۰۰ تومن",
+     "unit": "تومن",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "کارگر ۸۰۰ هزار تومن",
+     "name": "کارگر",
+     "value": "800000",
+     "value_span": "۸۰۰ هزار تومن",
+     "unit": "تومن",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۲ میلیون و ۳۰۰ تومن",
+     "name": "یه قلمِ دیگه",
+     "value": "2300000",
+     "value_span": "۲ میلیون و ۳۰۰ تومن",
+     "unit": "تومن",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۴۰۰ هزار تومن",
+     "name": "",
+     "value": "400000",
+     "value_span": "۴۰۰ هزار تومن",
+     "unit": "تومن",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱ میلیون و ۲۰۰ تومن + ۸۰۰ هزار تومن = ۲ میلیون تومن",
+    "expr": "$1+$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "2000000",
+    "result_span": "۲ میلیون تومن",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۲ میلیون و ۳۰۰ تومن + ۴۰۰ هزار تومن = ۳ میلیون تومن",
+    "expr": "$1+$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "3000000",
+    "result_span": "۳ میلیون تومن",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

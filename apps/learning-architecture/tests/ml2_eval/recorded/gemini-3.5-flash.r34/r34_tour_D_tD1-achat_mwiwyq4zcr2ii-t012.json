@@ -1,0 +1,155 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t012",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:17.780Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"ضلعِ کاشیِ مثلثیِ حاشیه هم ۲√۳ سانته\",\"name\":\"ضلعِ کاشیِ مثلثیِ حاشیه\",\"value\":\"\",\"value_span\":\"۲√۳\",\"unit\":\"سانت\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"√(۱۵² + ۸²) ≈ ۱۷ دسی‌متر\",\"expr\":\"(15^2+8^2)^0.5\",\"inputs\":[],\"result\":\"17\",\"result_span\":\"۱۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"√(۱۲² + ۹²) ≈ ۱۶ دسی‌متر\",\"expr\":\"(12^2+9^2)^0.5\",\"inputs\":[],\"result\":\"16\",\"result_span\":\"۱۶\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[{\"span\":\"برای نردبونِ کمد دیواری حساب کردم: √(۱۵² + ۸²) ≈ ۱۷ دسی‌متر\",\"kind\":\"partial\",\"value\":\"17\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"نردبونِ کوچیک: √(۱۲² + ۹²) ≈ ۱۶ دسی‌متر\",\"kind\":\"partial\",\"value\":\"16\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"ضلعِ کاشیِ مثلثیِ حاشیه هم ۲√۳ سانته\",\"name\":\"ضلعِ کاشیِ مثلثیِ حاشیه\",\"value\":\"\",\"value_span\":\"۲√۳\",\"unit\":\"سانت\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"√(۱۵² + ۸²) ≈ ۱۷ دسی‌متر\",\"expr\":\"(15^2+8^2)^0.5\",\"inputs\":[],\"result\":\"17\",\"result_span\":\"۱۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"√(۱۲² + ۹²) ≈ ۱۶ دسی‌متر\",\"expr\":\"(12^2+9^2)^0.5\",\"inputs\":[],\"result\":\"16\",\"result_span\":\"۱۶\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[{\"span\":\"برای نردبونِ کمد دیواری حساب کردم: √(۱۵² + ۸²) ≈ ۱۷ دسی‌متر\",\"kind\":\"partial\",\"value\":\"17\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"نردبونِ کوچیک: √(۱۲² + ۹²) ≈ ۱۶ دسی‌متر\",\"kind\":\"partial\",\"value\":\"16\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 23325,
+ "usage": {
+  "promptTokenCount": 4069,
+  "candidatesTokenCount": 602,
+  "totalTokenCount": 9351,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4069
+   }
+  ],
+  "thoughtsTokenCount": 4680,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "ضلعِ کاشیِ مثلثیِ حاشیه هم ۲√۳ سانته",
+     "name": "ضلعِ کاشیِ مثلثیِ حاشیه",
+     "value": "",
+     "value_span": "۲√۳",
+     "unit": "سانت",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "√(۱۵² + ۸²) ≈ ۱۷ دسی‌متر",
+    "expr": "(15^2+8^2)^0.5",
+    "inputs": [],
+    "result": "17",
+    "result_span": "۱۷",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "√(۱۲² + ۹²) ≈ ۱۶ دسی‌متر",
+    "expr": "(12^2+9^2)^0.5",
+    "inputs": [],
+    "result": "16",
+    "result_span": "۱۶",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "برای نردبونِ کمد دیواری حساب کردم: √(۱۵² + ۸²) ≈ ۱۷ دسی‌متر",
+    "kind": "partial",
+    "value": "17",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "نردبونِ کوچیک: √(۱۲² + ۹²) ≈ ۱۶ دسی‌متر",
+    "kind": "partial",
+    "value": "16",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

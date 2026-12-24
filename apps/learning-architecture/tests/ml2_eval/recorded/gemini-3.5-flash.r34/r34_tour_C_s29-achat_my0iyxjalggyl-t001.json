@@ -1,0 +1,166 @@
+{
+ "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t001",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:00.351Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"ثبت کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[\"بزرگ‌ترین باغچه چه شکلیه\"],\"data\":[{\"id\":\"n1\",\"span\":\"۴۰ متر لبه‌ی سنگی\",\"name\":\"لبه‌ی سنگی\",\"value\":\"40\",\"value_span\":\"۴۰\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱\",\"name\":\"عرض\",\"value\":\"1\",\"value_span\":\"۱\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۱۹\",\"name\":\"طول\",\"value\":\"19\",\"value_span\":\"۱۹\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"conditions\":[\"باغچه‌ی چهارضلعی\"],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"2(1+19) = 40\",\"expr\":\"2*($1+$2)\",\"inputs\":[\"n2\",\"n3\"],\"result\":\"40\",\"result_span\":\"40\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"به نظرم مستطیل باریک و بلند\",\"problem_ref\":\"pb_l_my0iz7e8f26\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"ثبت کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[\"بزرگ‌ترین باغچه چه شکلیه\"],\"data\":[{\"id\":\"n1\",\"span\":\"۴۰ متر لبه‌ی سنگی\",\"name\":\"لبه‌ی سنگی\",\"value\":\"40\",\"value_span\":\"۴۰\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱\",\"name\":\"عرض\",\"value\":\"1\",\"value_span\":\"۱\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۱۹\",\"name\":\"طول\",\"value\":\"19\",\"value_span\":\"۱۹\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"conditions\":[\"باغچه‌ی چهارضلعی\"],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"2(1+19) = 40\",\"expr\":\"2*($1+$2)\",\"inputs\":[\"n2\",\"n3\"],\"result\":\"40\",\"result_span\":\"40\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"به نظرم مستطیل باریک و بلند\",\"problem_ref\":\"pb_l_my0iz7e8f26\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 21886,
+ "usage": {
+  "promptTokenCount": 2504,
+  "candidatesTokenCount": 579,
+  "totalTokenCount": 7124,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2504
+   }
+  ],
+  "thoughtsTokenCount": 4041,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "to",
+   "span": "ثبت کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0iz7e8f26",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [
+    "بزرگ‌ترین باغچه چه شکلیه"
+   ],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۴۰ متر لبه‌ی سنگی",
+     "name": "لبه‌ی سنگی",
+     "value": "40",
+     "value_span": "۴۰",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0iz7e8f26",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱",
+     "name": "عرض",
+     "value": "1",
+     "value_span": "۱",
+     "unit": "",
+     "problem_ref": "pb_l_my0iz7e8f26",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۱۹",
+     "name": "طول",
+     "value": "19",
+     "value_span": "۱۹",
+     "unit": "",
+     "problem_ref": "pb_l_my0iz7e8f26",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    "باغچه‌ی چهارضلعی"
+   ],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "2(1+19) = 40",
+    "expr": "2*($1+$2)",
+    "inputs": [
+     "n2",
+     "n3"
+    ],
+    "result": "40",
+    "result_span": "40",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0iz7e8f26",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "به نظرم مستطیل باریک و بلند",
+    "problem_ref": "pb_l_my0iz7e8f26"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

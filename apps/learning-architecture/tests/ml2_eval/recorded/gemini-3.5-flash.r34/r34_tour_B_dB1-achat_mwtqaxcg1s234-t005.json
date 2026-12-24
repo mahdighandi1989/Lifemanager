@@ -1,0 +1,131 @@
+{
+ "id": "r34_tour_B_dB1-achat_mwtqaxcg1s234-t005",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:55.042Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «دوشنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t2#pl1\",\"msg_id\":\"\",\"old_span\":\"شنبه\"},\"fix_span\":\"دوشنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"دوشنبه\",\"hour\":\"\",\"iso\":\"2026-11-23\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. دوشنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «دوشنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t2#pl1\",\"msg_id\":\"\",\"old_span\":\"شنبه\"},\"fix_span\":\"دوشنبه\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"دوشنبه\",\"hour\":\"\",\"iso\":\"2026-11-23\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. دوشنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 18426,
+ "usage": {
+  "promptTokenCount": 2668,
+  "candidatesTokenCount": 391,
+  "totalTokenCount": 6336,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2668
+   }
+  ],
+  "thoughtsTokenCount": 3277,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «دوشنبه»",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t2#pl1",
+     "msg_id": "",
+     "old_span": "شنبه"
+    },
+    "fix_span": "دوشنبه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "دوشنبه",
+     "hour": "",
+     "iso": "2026-11-23"
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. دوشنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ }
+}

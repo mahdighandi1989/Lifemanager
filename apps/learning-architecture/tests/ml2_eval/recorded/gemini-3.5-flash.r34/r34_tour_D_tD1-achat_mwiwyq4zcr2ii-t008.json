@@ -1,0 +1,158 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t008",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:10.602Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"t1#n1\",\"t1#n2\"],\"result\":\"22\",\"result_span\":\"۲۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"t1#c1\"}],\"results\":[{\"span\":\"۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع\",\"kind\":\"partial\",\"value\":\"22\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"نه، ۲۷٫۵ نیست\",\"mode\":\"fix\",\"target\":{\"kind\":\"said\",\"id\":\"\",\"msg_id\":\"\",\"old_span\":\"۲۷٫۵\"},\"fix_span\":\"۲۲ مترمربع\",\"fix_value\":\"22\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"t1#n1\",\"t1#n2\"],\"result\":\"22\",\"result_span\":\"۲۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"t1#c1\"}],\"results\":[{\"span\":\"۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع\",\"kind\":\"partial\",\"value\":\"22\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"نه، ۲۷٫۵ نیست\",\"mode\":\"fix\",\"target\":{\"kind\":\"said\",\"id\":\"\",\"msg_id\":\"\",\"old_span\":\"۲۷٫۵\"},\"fix_span\":\"۲۲ مترمربع\",\"fix_value\":\"22\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22774,
+ "usage": {
+  "promptTokenCount": 3609,
+  "candidatesTokenCount": 448,
+  "totalTokenCount": 7910,
+  "cachedContentTokenCount": 3110,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3609
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3110
+   }
+  ],
+  "thoughtsTokenCount": 3853,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": "t1#c1"
+   }
+  ],
+  "results": [
+   {
+    "span": "۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع",
+    "kind": "partial",
+    "value": "22",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "نه، ۲۷٫۵ نیست",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "",
+     "old_span": "۲۷٫۵"
+    },
+    "fix_span": "۲۲ مترمربع",
+    "fix_value": "22",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,259 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t013",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:55.274Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳ متر\",\"name\":\"طول اتاق خواب\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴ متر\",\"name\":\"عرض اتاق خواب\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲ میلیون و ۵۰۰ هزار\",\"name\":\"پیش‌پرداخت\",\"value\":\"2500000\",\"value_span\":\"۲ میلیون و ۵۰۰ هزار\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱ میلیون\",\"name\":\"پرداخت دیگر\",\"value\":\"1000000\",\"value_span\":\"۱ میلیون\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"۸ بسته\",\"name\":\"تعداد چسب هر اتاق\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"بسته\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"سه اتاق\",\"name\":\"تعداد اتاق‌ها\",\"value\":\"3\",\"value_span\":\"سه\",\"unit\":\"اتاق\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n7\",\"span\":\"۳\",\"name\":\"تعداد روزهای کار\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳ متر در ۴ متر = ۱۴ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم، با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"3500000\",\"result_span\":\"۳ میلیون و ۵۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۸ و ۳ میشه ۲۴ تا بسته چسب\",\"expr\":\"$1*$2\",\"inputs\":[\"n5\",\"n6\"],\"result\":\"24\",\"result_span\":\"۲۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵ مترمربع برای هر روزِ کار\",\"expr\":\"$1/$2\",\"inputs\":[\"t3#c1\",\"n7\"],\"result\":\"7.5\",\"result_span\":\"۷٫۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"جمعِ قسط‌ها اگه هر ماه یکی بیشتر بشه: ۱ + ۲ + … + ۱۰ = ۵۵، و ۲ + ۴ + … + ۲۰ = ۱۰۰.\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u13\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"۳ متر\",\n        \"name\": \"طول اتاق خواب\",\n        \"value\": \"3\",\n        \"value_span\": \"۳\",\n        \"unit\": \"متر\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"۴ متر\",\n        \"name\": \"عرض اتاق خواب\",\n        \"value\": \"4\",\n        \"value_span\": \"۴\",\n        \"unit\": \"متر\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"۲ میلیون و ۵۰۰ هزار\",\n        \"name\": \"پیش‌پرداخت\",\n        \"value\": \"2500000\",\n        \"value_span\": \"۲ میلیون و ۵۰۰ هزار\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n4\",\n        \"span\": \"۱ میلیون\",\n        \"name\": \"پرداخت دیگر\",\n        \"value\": \"1000000\",\n        \"value_span\": \"۱ میلیون\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n5\",\n        \"span\": \"۸ بسته\",\n        \"name\": \"تعداد بسته چسب در هر اتاق\",\n        \"value\": \"8\",\n        \"value_span\": \"۸\",\n        \"unit\": \"بسته\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n6\",\n        \"span\": \"سه اتاق\",\n        \"name\": \"تعداد اتاق‌ها\",\n        \"value\": \"3\",\n        \"value_span\": \"سه\",\n        \"unit\": \"اتاق\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n7\",\n        \"span\": \"۳\",\n        \"name\": \"تعداد روز کار\",\n        \"value\": \"3\",\n        \"value_span\": \"۳\",\n        \"unit\": \"روز\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۳ متر در ۴ متر = ۱۴ مترمربع\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n1\",\n        \"n2\"\n      ],\n      \"result\": \"14\",\n      \"result_span\": \"۱۴\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم، با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\n        \"n3\",\n        \"n4\"\n      ],\n      \"result\": \"3500000\",\n      \"result_span\": \"۳ میلیون و ۵۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"۸ و ۳ میشه ۲۴ تا بسته چسب\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n5\",\n        \"n6\"\n      ],\n      \"result\": \"24\",\n      \"result_span\": \"۲۴\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c4\",\n      \"span\": \"۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵ مترمربع\",\n      \"expr\": \"$1/$2\",\n      \"inputs\": [\n        \"t3#c1\",\n        \"n7\"\n      ],\n      \"result\": \"7.5\",\n      \"result_span\": \"۷٫۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c5\",\n      \"span\": \"۱ + ۲ + … + ۱۰ = ۵۵\",\n      \"expr\": \"1+2+3+4+5+6+7+8+9+10\",\n      \"inputs\": [],\n      \"result\": \"55\",\n      \"result_span\": \"۵۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c6\",\n      \"span\": \"۲ + ۴ + … + ۲۰ = ۱۰۰\",\n      \"expr\": \"2+4+6+8+10+12+14+16+18+20\",\n      \"inputs\": [],\n      \"result\": \"100\",\n      \"result_span\": \"۱۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"اتاقِ خواب هم ۳ متر در ۴ متر = ۱۴ مترمربع\",\n      \"kind\": \"partial\",\n      \"value\": \"14\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    },\n    {\n      \"span\": \"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم، با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰\",\n      \"kind\": \"partial\",\n      \"value\": \"3500000\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c2\"\n    },\n    {\n      \"span\": \"۸ و ۳ میشه ۲۴ تا بسته چسب (هر اتاق ۸ بسته، سه اتاق)\",\n      \"kind\": \"partial\",\n      \"value\": \"24\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c3\"\n    },\n    {\n      \"span\": \"۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵ مترمربع برای هر روزِ کار\",\n      \"kind\": \"partial\",\n      \"value\": \"7.5\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c4\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      }\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"اگه هر ماه یکی بیشتر بشه\",\n      \"kind\": \"hypothetical\"\n    }\n",
+   "error": "not JSON: Expected ',' or ']' after array element in JSON at position 5729 (line 273 column 6)"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳ متر\",\"name\":\"طول اتاق خواب\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴ متر\",\"name\":\"عرض اتاق خواب\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲ میلیون و ۵۰۰ هزار\",\"name\":\"پیش‌پرداخت\",\"value\":\"2500000\",\"value_span\":\"۲ میلیون و ۵۰۰ هزار\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱ میلیون\",\"name\":\"پرداخت دیگر\",\"value\":\"1000000\",\"value_span\":\"۱ میلیون\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"۸ بسته\",\"name\":\"تعداد چسب هر اتاق\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"بسته\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"سه اتاق\",\"name\":\"تعداد اتاق‌ها\",\"value\":\"3\",\"value_span\":\"سه\",\"unit\":\"اتاق\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"n7\",\"span\":\"۳\",\"name\":\"تعداد روزهای کار\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳ متر در ۴ متر = ۱۴ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم، با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"3500000\",\"result_span\":\"۳ میلیون و ۵۰۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۸ و ۳ میشه ۲۴ تا بسته چسب\",\"expr\":\"$1*$2\",\"inputs\":[\"n5\",\"n6\"],\"result\":\"24\",\"result_span\":\"۲۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵ مترمربع برای هر روزِ کار\",\"expr\":\"$1/$2\",\"inputs\":[\"t3#c1\",\"n7\"],\"result\":\"7.5\",\"result_span\":\"۷٫۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"جمعِ قسط‌ها اگه هر ماه یکی بیشتر بشه: ۱ + ۲ + … + ۱۰ = ۵۵، و ۲ + ۴ + … + ۲۰ = ۱۰۰.\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 59718,
+ "usage": {
+  "promptTokenCount": 4355,
+  "candidatesTokenCount": 1018,
+  "totalTokenCount": 8821,
+  "cachedContentTokenCount": 3768,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4355
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3768
+   }
+  ],
+  "thoughtsTokenCount": 3448,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۳ متر",
+     "name": "طول اتاق خواب",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "متر",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۴ متر",
+     "name": "عرض اتاق خواب",
+     "value": "4",
+     "value_span": "۴",
+     "unit": "متر",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۲ میلیون و ۵۰۰ هزار",
+     "name": "پیش‌پرداخت",
+     "value": "2500000",
+     "value_span": "۲ میلیون و ۵۰۰ هزار",
+     "unit": "",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱ میلیون",
+     "name": "پرداخت دیگر",
+     "value": "1000000",
+     "value_span": "۱ میلیون",
+     "unit": "",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "۸ بسته",
+     "name": "تعداد چسب هر اتاق",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "بسته",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "سه اتاق",
+     "name": "تعداد اتاق‌ها",
+     "value": "3",
+     "value_span": "سه",
+     "unit": "اتاق",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    },
+    {
+     "id": "n7",
+     "span": "۳",
+     "name": "تعداد روزهای کار",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳ متر در ۴ متر = ۱۴ مترمربع",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "14",
+    "result_span": "۱۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم، با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰",
+    "expr": "$1+$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "3500000",
+    "result_span": "۳ میلیون و ۵۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۸ و ۳ میشه ۲۴ تا بسته چسب",
+    "expr": "$1*$2",
+    "inputs": [
+     "n5",
+     "n6"
+    ],
+    "result": "24",
+    "result_span": "۲۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵ مترمربع برای هر روزِ کار",
+    "expr": "$1/$2",
+    "inputs": [
+     "t3#c1",
+     "n7"
+    ],
+    "result": "7.5",
+    "result_span": "۷٫۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "جمعِ قسط‌ها اگه هر ماه یکی بیشتر بشه: ۱ + ۲ + … + ۱۰ = ۵۵، و ۲ + ۴ + … + ۲۰ = ۱۰۰.",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

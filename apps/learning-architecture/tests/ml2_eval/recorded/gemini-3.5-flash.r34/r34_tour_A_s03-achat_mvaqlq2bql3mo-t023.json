@@ -1,0 +1,146 @@
+{
+ "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t023",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:08.858Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u23\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvggddfgh9g\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"با ۴۹ نقطه ۷ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"t20#n1\",\"t20#c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"replaces\":\"t21#c1\"}],\"results\":[{\"span\":\"با ۴۹ نقطه ۷ تا می‌مونه\",\"kind\":\"partial\",\"value\":\"7\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"توی مثلثِ ضلع ۱ دو نقطه حداکثر ۱ فاصله دارن\",\"kind\":\"partial\",\"value\":\"1\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t10#pl1\",\"done\":true,\"span\":\"برهانِ مثلث رو هم ثابت کردم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u23\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvggddfgh9g\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"با ۴۹ نقطه ۷ تا می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"t20#n1\",\"t20#c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"replaces\":\"t21#c1\"}],\"results\":[{\"span\":\"با ۴۹ نقطه ۷ تا می‌مونه\",\"kind\":\"partial\",\"value\":\"7\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"توی مثلثِ ضلع ۱ دو نقطه حداکثر ۱ فاصله دارن\",\"kind\":\"partial\",\"value\":\"1\",\"problem_ref\":\"pb_l_mvggddfgh9g\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t10#pl1\",\"done\":true,\"span\":\"برهانِ مثلث رو هم ثابت کردم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 15268,
+ "usage": {
+  "promptTokenCount": 3897,
+  "candidatesTokenCount": 447,
+  "totalTokenCount": 7332,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3897
+   }
+  ],
+  "thoughtsTokenCount": 2988,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u23",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvggddfgh9g",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "با ۴۹ نقطه ۷ تا می‌مونه",
+    "expr": "$1-$2",
+    "inputs": [
+     "t20#n1",
+     "t20#c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvggddfgh9g",
+    "replaces": "t21#c1"
+   }
+  ],
+  "results": [
+   {
+    "span": "با ۴۹ نقطه ۷ تا می‌مونه",
+    "kind": "partial",
+    "value": "7",
+    "problem_ref": "pb_l_mvggddfgh9g",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "توی مثلثِ ضلع ۱ دو نقطه حداکثر ۱ فاصله دارن",
+    "kind": "partial",
+    "value": "1",
+    "problem_ref": "pb_l_mvggddfgh9g",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t10#pl1",
+    "done": true,
+    "span": "برهانِ مثلث رو هم ثابت کردم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

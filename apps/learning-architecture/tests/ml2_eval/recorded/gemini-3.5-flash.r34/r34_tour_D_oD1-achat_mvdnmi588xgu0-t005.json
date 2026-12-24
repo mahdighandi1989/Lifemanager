@@ -1,0 +1,118 @@
+{
+ "id": "r34_tour_D_oD1-achat_mvdnmi588xgu0-t005",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:59.125Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"طبقِ همین روش، وزنِ پایدارِ قبل از باز کردنِ در رو با وزنِ پایدارِ بعد از بستنش مقایسه می‌کنم — مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه؛ جهشِ وسطش اصلاً حساب نمیشه. پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟\",\"problem_ref\":\"pb_l_mvdnni92puq\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[{\"sheet\":101,\"kind\":\"fit\",\"span\":\"دیدم ابزارِ «آشکارسازیِ تغییرِ ماندگار (پله)» اومد، خوندمش\"}],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه\",\"kind\":\"aside\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"طبقِ همین روش، وزنِ پایدارِ قبل از باز کردنِ در رو با وزنِ پایدارِ بعد از بستنش مقایسه می‌کنم — مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه؛ جهشِ وسطش اصلاً حساب نمیشه. پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟\",\"problem_ref\":\"pb_l_mvdnni92puq\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[{\"sheet\":101,\"kind\":\"fit\",\"span\":\"دیدم ابزارِ «آشکارسازیِ تغییرِ ماندگار (پله)» اومد، خوندمش\"}],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه\",\"kind\":\"aside\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22164,
+ "usage": {
+  "promptTokenCount": 3203,
+  "candidatesTokenCount": 437,
+  "totalTokenCount": 8247,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3203
+   }
+  ],
+  "thoughtsTokenCount": 4607,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni92puq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "طبقِ همین روش، وزنِ پایدارِ قبل از باز کردنِ در رو با وزنِ پایدارِ بعد از بستنش مقایسه می‌کنم — مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه؛ جهشِ وسطش اصلاً حساب نمیشه. پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟",
+    "problem_ref": "pb_l_mvdnni92puq"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [
+   {
+    "sheet": 101,
+    "kind": "fit",
+    "span": "دیدم ابزارِ «آشکارسازیِ تغییرِ ماندگار (پله)» اومد، خوندمش"
+   }
+  ],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه",
+    "kind": "aside"
+   }
+  ],
+  "uncertain": []
+ }
+}

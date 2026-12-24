@@ -1,0 +1,156 @@
+{
+ "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t004",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:33.510Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰\",\"expr\":\"$1*$2\",\"inputs\":[\"t3#c3\",\"t1#n1\"],\"result\":\"2040\",\"result_span\":\"۲۰۴۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#c1\"}],\"results\":[{\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر\",\"kind\":\"final\",\"value\":\"2040\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[{\"span\":\"منطقی‌تره!\",\"problem_ref\":\"t1#new:1\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t1#c1\",\"msg_id\":\"\",\"old_span\":\"۷۳۴۴\"},\"fix_span\":\"۲۰۴۰\",\"fix_value\":\"2040\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"اول واحدها رو یکی کن، بعد ضرب کن.\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰\",\"expr\":\"$1*$2\",\"inputs\":[\"t3#c3\",\"t1#n1\"],\"result\":\"2040\",\"result_span\":\"۲۰۴۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#c1\"}],\"results\":[{\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر\",\"kind\":\"final\",\"value\":\"2040\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[{\"span\":\"منطقی‌تره!\",\"problem_ref\":\"t1#new:1\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t1#c1\",\"msg_id\":\"\",\"old_span\":\"۷۳۴۴\"},\"fix_span\":\"۲۰۴۰\",\"fix_value\":\"2040\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"اول واحدها رو یکی کن، بعد ضرب کن.\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22741,
+ "usage": {
+  "promptTokenCount": 2978,
+  "candidatesTokenCount": 483,
+  "totalTokenCount": 7502,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2978
+   }
+  ],
+  "thoughtsTokenCount": 4041,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰",
+    "expr": "$1*$2",
+    "inputs": [
+     "t3#c3",
+     "t1#n1"
+    ],
+    "result": "2040",
+    "result_span": "۲۰۴۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": "t1#c1"
+   }
+  ],
+  "results": [
+   {
+    "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر",
+    "kind": "final",
+    "value": "2040",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "منطقی‌تره!",
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t1#c1",
+     "msg_id": "",
+     "old_span": "۷۳۴۴"
+    },
+    "fix_span": "۲۰۴۰",
+    "fix_value": "2040",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": "اول واحدها رو یکی کن، بعد ضرب کن."
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

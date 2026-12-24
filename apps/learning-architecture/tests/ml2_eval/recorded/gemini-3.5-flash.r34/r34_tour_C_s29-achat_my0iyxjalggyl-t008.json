@@ -1,0 +1,144 @@
+{
+ "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t008",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:45:05.762Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۴۴ متره\",\"name\":\"لبه‌ی سنگی\",\"value\":\"44\",\"value_span\":\"۴۴\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"t1#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"روز اول گفتم «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n1\",\"msg_id\":\"\",\"old_span\":\"۴۰\"},\"fix_span\":\"۴۴ متره\",\"fix_value\":\"44\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۴۴ متره\",\"name\":\"لبه‌ی سنگی\",\"value\":\"44\",\"value_span\":\"۴۴\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"t1#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"روز اول گفتم «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n1\",\"msg_id\":\"\",\"old_span\":\"۴۰\"},\"fix_span\":\"۴۴ متره\",\"fix_value\":\"44\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 18094,
+ "usage": {
+  "promptTokenCount": 3167,
+  "candidatesTokenCount": 401,
+  "totalTokenCount": 6611,
+  "cachedContentTokenCount": 489,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3167
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 489
+   }
+  ],
+  "thoughtsTokenCount": 3043,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0iz7e8f26",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۴۴ متره",
+     "name": "لبه‌ی سنگی",
+     "value": "44",
+     "value_span": "۴۴",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0iz7e8f26",
+     "replaces": "t1#n1"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "روز اول گفتم «۴۰ متر لبه‌ی سنگی دارم» — اشتباه بود، دوباره شمردم، ۴۴ متره",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n1",
+     "msg_id": "",
+     "old_span": "۴۰"
+    },
+    "fix_span": "۴۴ متره",
+    "fix_value": "44",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

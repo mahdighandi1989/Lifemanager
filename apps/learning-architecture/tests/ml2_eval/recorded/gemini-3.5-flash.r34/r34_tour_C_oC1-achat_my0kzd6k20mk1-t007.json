@@ -1,0 +1,154 @@
+{
+ "id": "r34_tour_C_oC1-achat_my0kzd6k20mk1-t007",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:42:00.601Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"to\",\"span\":\"گفتی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حدود ۱۲۰ ساعت مونده\",\"name\":\"زمان باقیمانده\",\"value\":\"120\",\"value_span\":\"۱۲۰\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"واقعیش ۱۲ ساعته\",\"name\":\"وقت آزاد هفتگی\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"t1#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n1\",\"msg_id\":\"\",\"old_span\":\"هفته‌ای ۱۵ ساعت وقتِ آزاد\"},\"fix_span\":\"واقعیش ۱۲ ساعته\",\"fix_value\":\"12\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"to\",\"span\":\"گفتی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حدود ۱۲۰ ساعت مونده\",\"name\":\"زمان باقیمانده\",\"value\":\"120\",\"value_span\":\"۱۲۰\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"واقعیش ۱۲ ساعته\",\"name\":\"وقت آزاد هفتگی\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"t1#n1\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n1\",\"msg_id\":\"\",\"old_span\":\"هفته‌ای ۱۵ ساعت وقتِ آزاد\"},\"fix_span\":\"واقعیش ۱۲ ساعته\",\"fix_value\":\"12\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 12615,
+ "usage": {
+  "promptTokenCount": 2765,
+  "candidatesTokenCount": 471,
+  "totalTokenCount": 5627,
+  "cachedContentTokenCount": 439,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2765
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 439
+   }
+  ],
+  "thoughtsTokenCount": 2391,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "to",
+   "span": "گفتی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0l0fy2at9",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "حدود ۱۲۰ ساعت مونده",
+     "name": "زمان باقیمانده",
+     "value": "120",
+     "value_span": "۱۲۰",
+     "unit": "ساعت",
+     "problem_ref": "pb_l_my0l0fy2at9",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "واقعیش ۱۲ ساعته",
+     "name": "وقت آزاد هفتگی",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "ساعت",
+     "problem_ref": "pb_l_my0l0fy2at9",
+     "replaces": "t1#n1"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n1",
+     "msg_id": "",
+     "old_span": "هفته‌ای ۱۵ ساعت وقتِ آزاد"
+    },
+    "fix_span": "واقعیش ۱۲ ساعته",
+    "fix_value": "12",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

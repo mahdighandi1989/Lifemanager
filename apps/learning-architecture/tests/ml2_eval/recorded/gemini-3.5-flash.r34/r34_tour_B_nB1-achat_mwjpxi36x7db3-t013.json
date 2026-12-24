@@ -1,0 +1,125 @@
+{
+ "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t013",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:40:19.804Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwjq15rz2mb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[\"یخچال یه جا رو می‌گیره\"],\"whole\":\"\"},\"calc\":[],\"results\":[{\"span\":\"۱۹ تا قفسه\",\"kind\":\"final\",\"value\":\"19\",\"problem_ref\":\"pb_l_mwjq15rz2mb\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mwjq15rz2mb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[\"یخچال یه جا رو می‌گیره\"],\"whole\":\"\"},\"calc\":[],\"results\":[{\"span\":\"۱۹ تا قفسه\",\"kind\":\"final\",\"value\":\"19\",\"problem_ref\":\"pb_l_mwjq15rz2mb\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 10906,
+ "usage": {
+  "promptTokenCount": 4353,
+  "candidatesTokenCount": 310,
+  "totalTokenCount": 6398,
+  "cachedContentTokenCount": 621,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4353
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 621
+   }
+  ],
+  "thoughtsTokenCount": 1735,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwjq15rz2mb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [
+    "یخچال یه جا رو می‌گیره"
+   ],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "۱۹ تا قفسه",
+    "kind": "final",
+    "value": "19",
+    "problem_ref": "pb_l_mwjq15rz2mb",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ }
+}

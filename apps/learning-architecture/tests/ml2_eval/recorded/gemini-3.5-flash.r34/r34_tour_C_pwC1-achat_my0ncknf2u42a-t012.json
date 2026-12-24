@@ -1,0 +1,286 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t012",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:09.875Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۲\",\"name\":\"تعداد پنل‌ها\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴٫۵\",\"name\":\"قیمت هر پنل\",\"value\":\"4.5\",\"value_span\":\"۴٫۵\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۳۸ میلیون\",\"name\":\"هزینه پمپ\",\"value\":\"38\",\"value_span\":\"۳۸\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۲۳\",\"name\":\"هزینه لوله‌کشی\",\"value\":\"23\",\"value_span\":\"۲۳\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"سه برادر\",\"name\":\"تعداد برادرها\",\"value\":\"3\",\"value_span\":\"سه\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"۷۰ میلیون\",\"name\":\"مبلغ وام\",\"value\":\"70\",\"value_span\":\"۷۰\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"54\",\"result_span\":\"۵۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"با پمپ ۳۸ میلیون میشه ۹۲\",\"expr\":\"$1+$2\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"92\",\"result_span\":\"۹۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون\",\"expr\":\"$1+$2\",\"inputs\":[\"c2\",\"n4\"],\"result\":\"115\",\"result_span\":\"۱۱۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳\",\"expr\":\"$1/$2\",\"inputs\":[\"c3\",\"n5\"],\"result\":\"38.33\",\"result_span\":\"۳۸٫۳۳\",\"approx\":true,\"approx_span\":\"۳۸ و خرده‌ای\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"می‌مونه ۱۱۵ − ۷۰ = ۴۵\",\"expr\":\"$1-$2\",\"inputs\":[\"c3\",\"n6\"],\"result\":\"45\",\"result_span\":\"۴۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۴۵ = ۳ × ۱۵، یعنی نفری ۱۵\",\"expr\":\"$1/$2\",\"inputs\":[\"c5\",\"n5\"],\"result\":\"15\",\"result_span\":\"۱۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون\",\"kind\":\"partial\",\"value\":\"115\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c3\"},{\"span\":\"سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳\",\"kind\":\"partial\",\"value\":\"38.33\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c4\"},{\"span\":\"یعنی نفری ۱۵\",\"kind\":\"partial\",\"value\":\"15\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c6\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۲\",\"name\":\"تعداد پنل‌ها\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴٫۵\",\"name\":\"قیمت هر پنل\",\"value\":\"4.5\",\"value_span\":\"۴٫۵\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۳۸ میلیون\",\"name\":\"هزینه پمپ\",\"value\":\"38\",\"value_span\":\"۳۸\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۲۳\",\"name\":\"هزینه لوله‌کشی\",\"value\":\"23\",\"value_span\":\"۲۳\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"سه برادر\",\"name\":\"تعداد برادرها\",\"value\":\"3\",\"value_span\":\"سه\",\"unit\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"۷۰ میلیون\",\"name\":\"مبلغ وام\",\"value\":\"70\",\"value_span\":\"۷۰\",\"unit\":\"میلیون\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"54\",\"result_span\":\"۵۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"با پمپ ۳۸ میلیون میشه ۹۲\",\"expr\":\"$1+$2\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"92\",\"result_span\":\"۹۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون\",\"expr\":\"$1+$2\",\"inputs\":[\"c2\",\"n4\"],\"result\":\"115\",\"result_span\":\"۱۱۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳\",\"expr\":\"$1/$2\",\"inputs\":[\"c3\",\"n5\"],\"result\":\"38.33\",\"result_span\":\"۳۸٫۳۳\",\"approx\":true,\"approx_span\":\"۳۸ و خرده‌ای\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"می‌مونه ۱۱۵ − ۷۰ = ۴۵\",\"expr\":\"$1-$2\",\"inputs\":[\"c3\",\"n6\"],\"result\":\"45\",\"result_span\":\"۴۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۴۵ = ۳ × ۱۵، یعنی نفری ۱۵\",\"expr\":\"$1/$2\",\"inputs\":[\"c5\",\"n5\"],\"result\":\"15\",\"result_span\":\"۱۵\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون\",\"kind\":\"partial\",\"value\":\"115\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c3\"},{\"span\":\"سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳\",\"kind\":\"partial\",\"value\":\"38.33\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c4\"},{\"span\":\"یعنی نفری ۱۵\",\"kind\":\"partial\",\"value\":\"15\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c6\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 34274,
+ "usage": {
+  "promptTokenCount": 4287,
+  "candidatesTokenCount": 1219,
+  "totalTokenCount": 11738,
+  "cachedContentTokenCount": 614,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4287
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 614
+   }
+  ],
+  "thoughtsTokenCount": 6232,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhggqdb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۲",
+     "name": "تعداد پنل‌ها",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۴٫۵",
+     "name": "قیمت هر پنل",
+     "value": "4.5",
+     "value_span": "۴٫۵",
+     "unit": "میلیون",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۳۸ میلیون",
+     "name": "هزینه پمپ",
+     "value": "38",
+     "value_span": "۳۸",
+     "unit": "میلیون",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۲۳",
+     "name": "هزینه لوله‌کشی",
+     "value": "23",
+     "value_span": "۲۳",
+     "unit": "میلیون",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "سه برادر",
+     "name": "تعداد برادرها",
+     "value": "3",
+     "value_span": "سه",
+     "unit": "",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "۷۰ میلیون",
+     "name": "مبلغ وام",
+     "value": "70",
+     "value_span": "۷۰",
+     "unit": "میلیون",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "پنل‌ها ۱۲ × ۴٫۵ = ۵۴ میلیون",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "54",
+    "result_span": "۵۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "با پمپ ۳۸ میلیون میشه ۹۲",
+    "expr": "$1+$2",
+    "inputs": [
+     "c1",
+     "n3"
+    ],
+    "result": "92",
+    "result_span": "۹۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون",
+    "expr": "$1+$2",
+    "inputs": [
+     "c2",
+     "n4"
+    ],
+    "result": "115",
+    "result_span": "۱۱۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳",
+    "expr": "$1/$2",
+    "inputs": [
+     "c3",
+     "n5"
+    ],
+    "result": "38.33",
+    "result_span": "۳۸٫۳۳",
+    "approx": true,
+    "approx_span": "۳۸ و خرده‌ای",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "می‌مونه ۱۱۵ − ۷۰ = ۴۵",
+    "expr": "$1-$2",
+    "inputs": [
+     "c3",
+     "n6"
+    ],
+    "result": "45",
+    "result_span": "۴۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c6",
+    "span": "۴۵ = ۳ × ۱۵، یعنی نفری ۱۵",
+    "expr": "$1/$2",
+    "inputs": [
+     "c5",
+     "n5"
+    ],
+    "result": "15",
+    "result_span": "۱۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "با لوله‌کشی ۲۳ میشه ۱۱۵ میلیون",
+    "kind": "partial",
+    "value": "115",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c3"
+   },
+   {
+    "span": "سهمِ هر کدوم از سه برادر = ۱۱۵/۳ = ۳۸ و خرده‌ای، یعنی ۳۸٫۳۳",
+    "kind": "partial",
+    "value": "38.33",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c4"
+   },
+   {
+    "span": "یعنی نفری ۱۵",
+    "kind": "partial",
+    "value": "15",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c6"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

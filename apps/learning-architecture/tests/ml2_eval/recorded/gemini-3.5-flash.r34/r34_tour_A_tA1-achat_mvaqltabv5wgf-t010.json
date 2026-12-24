@@ -1,0 +1,122 @@
+{
+ "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t010",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:37:28.649Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"امروز یه ساعت روشنش گذاشتم: باتری فقط ولرم شد، داخلِ جعبه خشک بود و فیوز هم سالم. ایمنی اوکیه\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز یه ساعت روشنش گذاشتم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-16\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[{\"sheet\":102,\"kind\":\"not_fit\",\"span\":\"اون ابزاری که برای ثبتِ اختراع اومد رو نگاه کردم — نه، همون نیست که می‌خواستم\"}],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm58epsg\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"امروز یه ساعت روشنش گذاشتم: باتری فقط ولرم شد، داخلِ جعبه خشک بود و فیوز هم سالم. ایمنی اوکیه\",\"problem_ref\":\"pb_l_mvaqm58epsg\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز یه ساعت روشنش گذاشتم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-16\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[{\"sheet\":102,\"kind\":\"not_fit\",\"span\":\"اون ابزاری که برای ثبتِ اختراع اومد رو نگاه کردم — نه، همون نیست که می‌خواستم\"}],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 16206,
+ "usage": {
+  "promptTokenCount": 3885,
+  "candidatesTokenCount": 359,
+  "totalTokenCount": 7338,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3885
+   }
+  ],
+  "thoughtsTokenCount": 3094,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm58epsg",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [
+   {
+    "span": "امروز یه ساعت روشنش گذاشتم: باتری فقط ولرم شد، داخلِ جعبه خشک بود و فیوز هم سالم. ایمنی اوکیه",
+    "problem_ref": "pb_l_mvaqm58epsg"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز یه ساعت روشنش گذاشتم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-16"
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [
+   {
+    "sheet": 102,
+    "kind": "not_fit",
+    "span": "اون ابزاری که برای ثبتِ اختراع اومد رو نگاه کردم — نه، همون نیست که می‌خواستم"
+   }
+  ],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

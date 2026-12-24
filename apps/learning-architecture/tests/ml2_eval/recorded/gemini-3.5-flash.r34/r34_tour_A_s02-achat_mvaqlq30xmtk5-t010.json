@@ -1,0 +1,196 @@
+{
+ "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t010",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:35:54.111Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"یه لولهٔ کوتاه‌تر هم دارم، ۳٫۹۵ متری\",\"name\":\"طول لوله\",\"value\":\"3.95\",\"value_span\":\"۳٫۹۵\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳٫۲² = ۱۰٫۲۴\",\"expr\":\"$1^2\",\"inputs\":[\"t1#n2\"],\"result\":\"10.24\",\"result_span\":\"۱۰٫۲۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"با ۱٫۸² میشه ۱۳٫۴۸\",\"expr\":\"$1+$2^2\",\"inputs\":[\"c1\",\"t1#n3\"],\"result\":\"13.48\",\"result_span\":\"۱۳٫۴۸\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"با ۱٫۵² میشه ۱۵٫۷۳\",\"expr\":\"$1+$2^2\",\"inputs\":[\"c2\",\"t8#n1\"],\"result\":\"15.73\",\"result_span\":\"۱۵٫۷۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"قطر = sqrt(15.73) ≈ ۳٫۹۷\",\"expr\":\"$1^0.5\",\"inputs\":[\"c3\"],\"result\":\"3.97\",\"result_span\":\"۳٫۹۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۳٫۹۷ − ۳٫۹۵ = ۰٫۰۲\",\"expr\":\"$1-$2\",\"inputs\":[\"c4\",\"n1\"],\"result\":\"0.02\",\"result_span\":\"۰٫۰۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۲ سانت جا دارم\",\"kind\":\"final\",\"value\":\"0.02\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c5\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"یه لولهٔ کوتاه‌تر هم دارم، ۳٫۹۵ متری\",\"name\":\"طول لوله\",\"value\":\"3.95\",\"value_span\":\"۳٫۹۵\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۳٫۲² = ۱۰٫۲۴\",\"expr\":\"$1^2\",\"inputs\":[\"t1#n2\"],\"result\":\"10.24\",\"result_span\":\"۱۰٫۲۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"با ۱٫۸² میشه ۱۳٫۴۸\",\"expr\":\"$1+$2^2\",\"inputs\":[\"c1\",\"t1#n3\"],\"result\":\"13.48\",\"result_span\":\"۱۳٫۴۸\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"با ۱٫۵² میشه ۱۵٫۷۳\",\"expr\":\"$1+$2^2\",\"inputs\":[\"c2\",\"t8#n1\"],\"result\":\"15.73\",\"result_span\":\"۱۵٫۷۳\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"قطر = sqrt(15.73) ≈ ۳٫۹۷\",\"expr\":\"$1^0.5\",\"inputs\":[\"c3\"],\"result\":\"3.97\",\"result_span\":\"۳٫۹۷\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۳٫۹۷ − ۳٫۹۵ = ۰٫۰۲\",\"expr\":\"$1-$2\",\"inputs\":[\"c4\",\"n1\"],\"result\":\"0.02\",\"result_span\":\"۰٫۰۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۲ سانت جا دارم\",\"kind\":\"final\",\"value\":\"0.02\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"step\":\"\",\"calc_id\":\"c5\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 17123,
+ "usage": {
+  "promptTokenCount": 3382,
+  "candidatesTokenCount": 771,
+  "totalTokenCount": 6975,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3382
+   }
+  ],
+  "thoughtsTokenCount": 2822,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm86kcn5",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "یه لولهٔ کوتاه‌تر هم دارم، ۳٫۹۵ متری",
+     "name": "طول لوله",
+     "value": "3.95",
+     "value_span": "۳٫۹۵",
+     "unit": "متر",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳٫۲² = ۱۰٫۲۴",
+    "expr": "$1^2",
+    "inputs": [
+     "t1#n2"
+    ],
+    "result": "10.24",
+    "result_span": "۱۰٫۲۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "با ۱٫۸² میشه ۱۳٫۴۸",
+    "expr": "$1+$2^2",
+    "inputs": [
+     "c1",
+     "t1#n3"
+    ],
+    "result": "13.48",
+    "result_span": "۱۳٫۴۸",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "با ۱٫۵² میشه ۱۵٫۷۳",
+    "expr": "$1+$2^2",
+    "inputs": [
+     "c2",
+     "t8#n1"
+    ],
+    "result": "15.73",
+    "result_span": "۱۵٫۷۳",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "قطر = sqrt(15.73) ≈ ۳٫۹۷",
+    "expr": "$1^0.5",
+    "inputs": [
+     "c3"
+    ],
+    "result": "3.97",
+    "result_span": "۳٫۹۷",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "۳٫۹۷ − ۳٫۹۵ = ۰٫۰۲",
+    "expr": "$1-$2",
+    "inputs": [
+     "c4",
+     "n1"
+    ],
+    "result": "0.02",
+    "result_span": "۰٫۰۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۲ سانت جا دارم",
+    "kind": "final",
+    "value": "0.02",
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "step": "",
+    "calc_id": "c5"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

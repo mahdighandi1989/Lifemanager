@@ -1,0 +1,160 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t018",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:03.758Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u18\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"افتِ فشارِ لوله رو از جدولِ سازنده درآوردم، حدودِ ۱۲ متره\",\"name\":\"افتِ فشارِ لوله\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر\",\"expr\":\"$1+$2\",\"inputs\":[\"t1#n3\",\"n1\"],\"result\":\"52\",\"result_span\":\"۵۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت\",\"expr\":\"$1/15.6\",\"inputs\":[\"t14#c1\"],\"result\":\"16\",\"result_span\":\"۱۶\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر\",\"kind\":\"partial\",\"value\":\"52\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"پر شدنِ مخزن: ۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت\",\"kind\":\"partial\",\"value\":\"16\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u18\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"افتِ فشارِ لوله رو از جدولِ سازنده درآوردم، حدودِ ۱۲ متره\",\"name\":\"افتِ فشارِ لوله\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر\",\"expr\":\"$1+$2\",\"inputs\":[\"t1#n3\",\"n1\"],\"result\":\"52\",\"result_span\":\"۵۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت\",\"expr\":\"$1/15.6\",\"inputs\":[\"t14#c1\"],\"result\":\"16\",\"result_span\":\"۱۶\",\"approx\":true,\"approx_span\":\"≈\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر\",\"kind\":\"partial\",\"value\":\"52\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"پر شدنِ مخزن: ۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت\",\"kind\":\"partial\",\"value\":\"16\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 14058,
+ "usage": {
+  "promptTokenCount": 4394,
+  "candidatesTokenCount": 583,
+  "totalTokenCount": 7078,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4394
+   }
+  ],
+  "thoughtsTokenCount": 2101,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u18",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhggqdb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "افتِ فشارِ لوله رو از جدولِ سازنده درآوردم، حدودِ ۱۲ متره",
+     "name": "افتِ فشارِ لوله",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#n3",
+     "n1"
+    ],
+    "result": "52",
+    "result_span": "۵۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت",
+    "expr": "$1/15.6",
+    "inputs": [
+     "t14#c1"
+    ],
+    "result": "16",
+    "result_span": "۱۶",
+    "approx": true,
+    "approx_span": "≈",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "ارتفاعِ کلِ پمپاژ ۴۰ + ۱۲ = ۵۲ متر",
+    "kind": "partial",
+    "value": "52",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "پر شدنِ مخزن: ۲۵۰ ÷ ۱۵٫۶ ≈ ۱۶ ساعت",
+    "kind": "partial",
+    "value": "16",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

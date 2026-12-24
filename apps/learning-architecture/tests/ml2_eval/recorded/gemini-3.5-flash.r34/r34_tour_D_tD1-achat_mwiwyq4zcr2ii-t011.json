@@ -1,0 +1,190 @@
+{
+ "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t011",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:47:19.260Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u11\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"متری ۱۶۰ هزار\",\n        \"name\": \"قیمت متری قرنیز\",\n        \"value\": \"160000\",\n        \"value_span\": \"۱۶۰ هزار\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۲ × (۵ + ۴) = ۱۸\",\n      \"expr\": \"2*(5+$1)\",\n      \"inputs\": [\n        \"t1#n2\"\n      ],\n      \"result\": \"18\",\n      \"result_span\": \"۱۸\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"c1\",\n        \"n1\"\n      ],\n      \"result\": \"2880000\",\n      \"result_span\": \"۲ میلیون و ۸۸۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"c1\",\n        \"t1#n5\"\n      ],\n      \"result\": \"2600000\",\n      \"result_span\": \"۲ میلیون و ۶۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"دورِ پذیرایی ۲ × (۵ + ۴) = ۱۸ متره\",\n      \"kind\": \"partial\",\n      \"value\": \"18\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    },\n    {\n      \"span\": \"۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰\",\n      \"kind\": \"partial\",\n      \"value\": \"2880000\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c2\"\n    },\n    {\n      \"span\": \"نصبِ قرنیز هم ۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰\",\n      \"kind\": \"partial\",\n      \"value\": \"2600000\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c3\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u11\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"متری ۱۶۰ هزار\",\n        \"name\": \"قیمت متری قرنیز\",\n        \"value\": \"160000\",\n        \"value_span\": \"۱۶۰ هزار\",\n        \"unit\": \"تومن\",\n        \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۲ × (۵ + ۴) = ۱۸\",\n      \"expr\": \"2*(5+$1)\",\n      \"inputs\": [\n        \"t1#n2\"\n      ],\n      \"result\": \"18\",\n      \"result_span\": \"۱۸\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"c1\",\n        \"n1\"\n      ],\n      \"result\": \"2880000\",\n      \"result_span\": \"۲ میلیون و ۸۸۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"c1\",\n        \"t1#n5\"\n      ],\n      \"result\": \"2600000\",\n      \"result_span\": \"۲ میلیون و ۶۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"دورِ پذیرایی ۲ × (۵ + ۴) = ۱۸ متره\",\n      \"kind\": \"partial\",\n      \"value\": \"18\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c1\"\n    },\n    {\n      \"span\": \"۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰\",\n      \"kind\": \"partial\",\n      \"value\": \"2880000\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c2\"\n    },\n    {\n      \"span\": \"نصبِ قرنیز هم ۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰\",\n      \"kind\": \"partial\",\n      \"value\": \"2600000\",\n      \"problem_ref\": \"pb_l_mwiwzxlstvy\",\n      \"step\": \"\",\n      \"calc_id\": \"c3\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 29920,
+ "usage": {
+  "promptTokenCount": 3783,
+  "candidatesTokenCount": 1225,
+  "totalTokenCount": 9517,
+  "cachedContentTokenCount": 560,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3783
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 560
+   }
+  ],
+  "thoughtsTokenCount": 4509,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "متری ۱۶۰ هزار",
+     "name": "قیمت متری قرنیز",
+     "value": "160000",
+     "value_span": "۱۶۰ هزار",
+     "unit": "تومن",
+     "problem_ref": "pb_l_mwiwzxlstvy",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۲ × (۵ + ۴) = ۱۸",
+    "expr": "2*(5+$1)",
+    "inputs": [
+     "t1#n2"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "n1"
+    ],
+    "result": "2880000",
+    "result_span": "۲ میلیون و ۸۸۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "t1#n5"
+    ],
+    "result": "2600000",
+    "result_span": "۲ میلیون و ۶۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "دورِ پذیرایی ۲ × (۵ + ۴) = ۱۸ متره",
+    "kind": "partial",
+    "value": "18",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰",
+    "kind": "partial",
+    "value": "2880000",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c2"
+   },
+   {
+    "span": "نصبِ قرنیز هم ۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰",
+    "kind": "partial",
+    "value": "2600000",
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "step": "",
+    "calc_id": "c3"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

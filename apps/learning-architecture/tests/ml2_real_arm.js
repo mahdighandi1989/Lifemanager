@@ -26,7 +26,7 @@
 //   --par N runs up to N cases at once (starts still paced by --rpm). --rec <dir> (ml2-b1): the cases are the RECORDED tour turns under
 //   <dir> (tests/fixtures/ml2rec layout: <run>/<sid>/ml2rec/tNNN.json; the X48 context exactly as recorded; the reference is that turn's
 //   code-blind authored output, by runner-opus — so the score is AGREEMENT with the authored set, not accuracy against ruled labels).
-//   Default <out> for --rec: tests/ml2_eval/recorded/<model>.rec/.
+//   Case id: <run>-<session>-tNNN (a run may hold several sessions with the same turn numbers). Default <out> for --rec: tests/ml2_eval/recorded/<model>.rec/.
 //   --dry-run builds the sample and every prompt and prints their sizes; no network.
 // Records: <out>/<case id>.json = {id, model, v, at, ok, out?, raw, tries[{raw, error}], error, ms, usage}; <out>/_run.json = the run
 // manifest (model, contract, sample, example ids). Default <out>: tests/ml2_eval/recorded/<model>/ (design §6).
@@ -116,7 +116,7 @@ function recCases(dir, runsRe) {
   const out = [];
   for (const f of files) {
     const r = JSON.parse(fs.readFileSync(f, 'utf8')); if (!r || r.ok !== true || !r.out || !r.ctx) continue;
-    const run = path.relative(dir, f).split(path.sep)[0], id = run + '-t' + String(r.turn).padStart(3, '0');
+    const rel = path.relative(dir, f).split(path.sep), run = rel[0], id = run + '-' + rel[1] + '-t' + String(r.turn).padStart(3, '0');   // a run may hold several sessions
     if (runsRe && !new RegExp(runsRe).test(run)) continue;
     out.push({ id, src: path.relative(dir, f), by: r.by || '', focus: ['problem_ref'], context: r.ctx, expect: r.out });
   }

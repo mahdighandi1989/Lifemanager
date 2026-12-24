@@ -1,0 +1,183 @@
+{
+ "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t015",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:36:18.714Z",
+ "ok": true,
+ "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u15\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"new:1\",\n  \"new_problems\": [\n    {\n      \"key\": \"new:1\",\n      \"statement_span\": \"هزینه‌ی سفر هم حساب کردم\",\n      \"kind\": \"find\",\n      \"nat\": \"practical\",\n      \"own\": \"her\"\n    }\n  ],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"بنزین ۴ میلیون و ۲۰۰\",\n        \"name\": \"بنزین\",\n        \"value\": \"4200000\",\n        \"value_span\": \"۴ میلیون و ۲۰۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"عوارض ۱ میلیون و ۵۰۰\",\n        \"name\": \"عوارض\",\n        \"value\": \"1500000\",\n        \"value_span\": \"۱ میلیون و ۵۰۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"کرایه‌ی ۲۸۰۰\",\n        \"name\": \"کرایه\",\n        \"value\": \"2800\",\n        \"value_span\": \"۲۸۰۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\n        \"n1\",\n        \"n2\"\n      ],\n      \"result\": \"5700000\",\n      \"result_span\": \"۵ میلیون و ۷۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"سهمِ کمکی ۳ × ۴ = ۱۰ درصد\",\n      \"expr\": \"3*4\",\n      \"inputs\": [],\n      \"result\": \"10\",\n      \"result_span\": \"۱۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰\",\n      \"expr\": \"$1/2\",\n      \"inputs\": [\n        \"n3\"\n      ],\n      \"result\": \"1400\",\n      \"result_span\": \"۱۴۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x5\",\n  \"msg_id\": \"u15\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"new:1\",\n  \"new_problems\": [\n    {\n      \"key\": \"new:1\",\n      \"statement_span\": \"هزینه‌ی سفر هم حساب کردم\",\n      \"kind\": \"find\",\n      \"nat\": \"practical\",\n      \"own\": \"her\"\n    }\n  ],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"بنزین ۴ میلیون و ۲۰۰\",\n        \"name\": \"بنزین\",\n        \"value\": \"4200000\",\n        \"value_span\": \"۴ میلیون و ۲۰۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"عوارض ۱ میلیون و ۵۰۰\",\n        \"name\": \"عوارض\",\n        \"value\": \"1500000\",\n        \"value_span\": \"۱ میلیون و ۵۰۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"کرایه‌ی ۲۸۰۰\",\n        \"name\": \"کرایه\",\n        \"value\": \"2800\",\n        \"value_span\": \"۲۸۰۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": \"\"\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\n        \"n1\",\n        \"n2\"\n      ],\n      \"result\": \"5700000\",\n      \"result_span\": \"۵ میلیون و ۷۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"سهمِ کمکی ۳ × ۴ = ۱۰ درصد\",\n      \"expr\": \"3*4\",\n      \"inputs\": [],\n      \"result\": \"10\",\n      \"result_span\": \"۱۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰\",\n      \"expr\": \"$1/2\",\n      \"inputs\": [\n        \"n3\"\n      ],\n      \"result\": \"1400\",\n      \"result_span\": \"۱۴۰۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 27905,
+ "usage": {
+  "promptTokenCount": 4290,
+  "candidatesTokenCount": 1142,
+  "totalTokenCount": 10538,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4290
+   }
+  ],
+  "thoughtsTokenCount": 5106,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "هزینه‌ی سفر هم حساب کردم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "بنزین ۴ میلیون و ۲۰۰",
+     "name": "بنزین",
+     "value": "4200000",
+     "value_span": "۴ میلیون و ۲۰۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "عوارض ۱ میلیون و ۵۰۰",
+     "name": "عوارض",
+     "value": "1500000",
+     "value_span": "۱ میلیون و ۵۰۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "کرایه‌ی ۲۸۰۰",
+     "name": "کرایه",
+     "value": "2800",
+     "value_span": "۲۸۰۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+    "expr": "$1+$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "5700000",
+    "result_span": "۵ میلیون و ۷۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "سهمِ کمکی ۳ × ۴ = ۱۰ درصد",
+    "expr": "3*4",
+    "inputs": [],
+    "result": "10",
+    "result_span": "۱۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰",
+    "expr": "$1/2",
+    "inputs": [
+     "n3"
+    ],
+    "result": "1400",
+    "result_span": "۱۴۰۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "id": "r34_tour_B_pwB2-achat_mvo87hpyedkow-t009",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:41:51.158Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a944jyy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نمره‌ی مادر برای شیراز میشه ۷\",\"name\":\"نمره‌ی مادر برای شیراز\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"replaces\":\"t3#n6\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷\",\"expr\":\"2.7+1.6+1.2+0.8+1.4\",\"inputs\":[],\"result\":\"7.7\",\"result_span\":\"۷٫۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"replaces\":\"t4#c1\"}],\"results\":[{\"span\":\"شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷\",\"kind\":\"final\",\"value\":\"7.7\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"تهران همون ۶٫۳\",\"kind\":\"final\",\"value\":\"6.3\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"step\":\"\",\"calc_id\":\"t4#c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t8#pl1\",\"done\":true,\"span\":\"با خانمم حرف زدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}},{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"مادرم اولش نه گفت\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"نمره‌ی مادر برای شیراز میشه ۷ نه ۲\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t3#n6\",\"msg_id\":\"\",\"old_span\":\"۲\"},\"fix_span\":\"۷\",\"fix_value\":\"7\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"گفت اگه مادرم بیاد شیراز مشکلی نداره\",\"kind\":\"other_person\"},{\"span\":\"یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم\",\"kind\":\"hypothetical\"},{\"span\":\"خواهرم هم ماهی یه بار میاد\",\"kind\":\"other_person\"},{\"span\":\"گفت امتحانش می‌کنم\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a944jyy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نمره‌ی مادر برای شیراز میشه ۷\",\"name\":\"نمره‌ی مادر برای شیراز\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"replaces\":\"t3#n6\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷\",\"expr\":\"2.7+1.6+1.2+0.8+1.4\",\"inputs\":[],\"result\":\"7.7\",\"result_span\":\"۷٫۷\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"replaces\":\"t4#c1\"}],\"results\":[{\"span\":\"شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷\",\"kind\":\"final\",\"value\":\"7.7\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"تهران همون ۶٫۳\",\"kind\":\"final\",\"value\":\"6.3\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"step\":\"\",\"calc_id\":\"t4#c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t8#pl1\",\"done\":true,\"span\":\"با خانمم حرف زدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}},{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"مادرم اولش نه گفت\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"نمره‌ی مادر برای شیراز میشه ۷ نه ۲\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t3#n6\",\"msg_id\":\"\",\"old_span\":\"۲\"},\"fix_span\":\"۷\",\"fix_value\":\"7\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"گفت اگه مادرم بیاد شیراز مشکلی نداره\",\"kind\":\"other_person\"},{\"span\":\"یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم\",\"kind\":\"hypothetical\"},{\"span\":\"خواهرم هم ماهی یه بار میاد\",\"kind\":\"other_person\"},{\"span\":\"گفت امتحانش می‌کنم\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 25976,
+ "usage": {
+  "promptTokenCount": 4498,
+  "candidatesTokenCount": 748,
+  "totalTokenCount": 10232,
+  "cachedContentTokenCount": 636,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4498
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 636
+   }
+  ],
+  "thoughtsTokenCount": 4986,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvo8a944jyy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "نمره‌ی مادر برای شیراز میشه ۷",
+     "name": "نمره‌ی مادر برای شیراز",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "",
+     "problem_ref": "pb_l_mvo8a944jyy",
+     "replaces": "t3#n6"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷",
+    "expr": "2.7+1.6+1.2+0.8+1.4",
+    "inputs": [],
+    "result": "7.7",
+    "result_span": "۷٫۷",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvo8a944jyy",
+    "replaces": "t4#c1"
+   }
+  ],
+  "results": [
+   {
+    "span": "شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷",
+    "kind": "final",
+    "value": "7.7",
+    "problem_ref": "pb_l_mvo8a944jyy",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "تهران همون ۶٫۳",
+    "kind": "final",
+    "value": "6.3",
+    "problem_ref": "pb_l_mvo8a944jyy",
+    "step": "",
+    "calc_id": "t4#c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t8#pl1",
+    "done": true,
+    "span": "با خانمم حرف زدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   },
+   {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "span": "مادرم اولش نه گفت",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "نمره‌ی مادر برای شیراز میشه ۷ نه ۲",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t3#n6",
+     "msg_id": "",
+     "old_span": "۲"
+    },
+    "fix_span": "۷",
+    "fix_value": "7",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "گفت اگه مادرم بیاد شیراز مشکلی نداره",
+    "kind": "other_person"
+   },
+   {
+    "span": "یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم",
+    "kind": "hypothetical"
+   },
+   {
+    "span": "خواهرم هم ماهی یه بار میاد",
+    "kind": "other_person"
+   },
+   {
+    "span": "گفت امتحانش می‌کنم",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ }
+}

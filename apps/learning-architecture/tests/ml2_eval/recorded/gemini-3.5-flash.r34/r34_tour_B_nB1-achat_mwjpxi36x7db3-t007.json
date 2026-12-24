@@ -1,0 +1,153 @@
+{
+ "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t007",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:40:19.363Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸\",\"expr\":\"20.83*$1/100\",\"inputs\":[\"t1#n4\"],\"result\":\"2.08\",\"result_span\":\"۲٫۰۸\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸، پس ۲۲٫۹۱\",\"expr\":\"20.83+$1\",\"inputs\":[\"c1\"],\"result\":\"22.91\",\"result_span\":\"۲۲٫۹۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#c3\"}],\"results\":[{\"span\":\"همون ۲۰٫۸۳ درسته\",\"kind\":\"partial\",\"value\":\"20.83\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"\"},{\"span\":\"پس ۲۲٫۹۱\",\"kind\":\"partial\",\"value\":\"22.91\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"۷ × ۸ = ۵۶ بود دیگه؟\",\"problem_ref\":\"t1#new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸\",\"expr\":\"20.83*$1/100\",\"inputs\":[\"t1#n4\"],\"result\":\"2.08\",\"result_span\":\"۲٫۰۸\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸، پس ۲۲٫۹۱\",\"expr\":\"20.83+$1\",\"inputs\":[\"c1\"],\"result\":\"22.91\",\"result_span\":\"۲۲٫۹۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#c3\"}],\"results\":[{\"span\":\"همون ۲۰٫۸۳ درسته\",\"kind\":\"partial\",\"value\":\"20.83\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"\"},{\"span\":\"پس ۲۲٫۹۱\",\"kind\":\"partial\",\"value\":\"22.91\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"۷ × ۸ = ۵۶ بود دیگه؟\",\"problem_ref\":\"t1#new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 30907,
+ "usage": {
+  "promptTokenCount": 3555,
+  "candidatesTokenCount": 502,
+  "totalTokenCount": 9474,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 3555
+   }
+  ],
+  "thoughtsTokenCount": 5417,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸",
+    "expr": "20.83*$1/100",
+    "inputs": [
+     "t1#n4"
+    ],
+    "result": "2.08",
+    "result_span": "۲٫۰۸",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸، پس ۲۲٫۹۱",
+    "expr": "20.83+$1",
+    "inputs": [
+     "c1"
+    ],
+    "result": "22.91",
+    "result_span": "۲۲٫۹۱",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": "t1#c3"
+   }
+  ],
+  "results": [
+   {
+    "span": "همون ۲۰٫۸۳ درسته",
+    "kind": "partial",
+    "value": "20.83",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": ""
+   },
+   {
+    "span": "پس ۲۲٫۹۱",
+    "kind": "partial",
+    "value": "22.91",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "۷ × ۸ = ۵۶ بود دیگه؟",
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

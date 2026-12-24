@@ -1,0 +1,156 @@
+{
+ "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t003",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:39:15.743Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱ میلیون × ۰٫۸ = ۸۰۰ هزار\",\"expr\":\"1000000*0.8\",\"inputs\":[],\"result\":\"800000\",\"result_span\":\"۸۰۰ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۰ درصد پرت دارن، یعنی ۲ تا از ۲۰ تا\",\"expr\":\"20*0.1\",\"inputs\":[],\"result\":\"2\",\"result_span\":\"۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم\",\"p\":70,\"p_span\":\"۷۰ درصد\",\"due\":{\"span\":\"پنجشنبه\",\"hour\":\"\",\"iso\":\"2026-10-29\"},\"outcome\":{\"span\":\"\",\"verdict\":null}},{\"span\":\"فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه\",\"p\":40,\"p_span\":\"۴۰٪\",\"due\":{\"span\":\"تا هفته‌ی بعد\",\"hour\":\"\",\"iso\":\"unresolved\"},\"outcome\":{\"span\":\"\",\"verdict\":null}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱ میلیون × ۰٫۸ = ۸۰۰ هزار\",\"expr\":\"1000000*0.8\",\"inputs\":[],\"result\":\"800000\",\"result_span\":\"۸۰۰ هزار\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۰ درصد پرت دارن، یعنی ۲ تا از ۲۰ تا\",\"expr\":\"20*0.1\",\"inputs\":[],\"result\":\"2\",\"result_span\":\"۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم\",\"p\":70,\"p_span\":\"۷۰ درصد\",\"due\":{\"span\":\"پنجشنبه\",\"hour\":\"\",\"iso\":\"2026-10-29\"},\"outcome\":{\"span\":\"\",\"verdict\":null}},{\"span\":\"فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه\",\"p\":40,\"p_span\":\"۴۰٪\",\"due\":{\"span\":\"تا هفته‌ی بعد\",\"hour\":\"\",\"iso\":\"unresolved\"},\"outcome\":{\"span\":\"\",\"verdict\":null}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 24470,
+ "usage": {
+  "promptTokenCount": 2785,
+  "candidatesTokenCount": 497,
+  "totalTokenCount": 8975,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 2785
+   }
+  ],
+  "thoughtsTokenCount": 5693,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱ میلیون × ۰٫۸ = ۸۰۰ هزار",
+    "expr": "1000000*0.8",
+    "inputs": [],
+    "result": "800000",
+    "result_span": "۸۰۰ هزار",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۰ درصد پرت دارن، یعنی ۲ تا از ۲۰ تا",
+    "expr": "20*0.1",
+    "inputs": [],
+    "result": "2",
+    "result_span": "۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_mvob5jqlmnh",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم",
+    "p": 70,
+    "p_span": "۷۰ درصد",
+    "due": {
+     "span": "پنجشنبه",
+     "hour": "",
+     "iso": "2026-10-29"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   },
+   {
+    "span": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+    "p": 40,
+    "p_span": "۴۰٪",
+    "due": {
+     "span": "تا هفته‌ی بعد",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

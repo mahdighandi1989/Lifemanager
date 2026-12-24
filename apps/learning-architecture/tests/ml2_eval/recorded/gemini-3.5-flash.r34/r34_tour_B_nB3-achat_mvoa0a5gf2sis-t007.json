@@ -1,0 +1,176 @@
+{
+ "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t007",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:40:58.655Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"عکاس ۲ میلیون و ۱۰۰\",\"name\":\"عکاس\",\"value\":\"2100000\",\"value_span\":\"۲ میلیون و ۱۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"موزیک ۱ میلیون و ۲۰۰\",\"name\":\"موزیک\",\"value\":\"1200000\",\"value_span\":\"۱ میلیون و ۲۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰\",\"expr\":\"$1+$2+$3+$4+$5+400000+360000+$6+$7\",\"inputs\":[\"t1#c1\",\"t1#n4\",\"t5#n1\",\"t5#n2\",\"t2#c4\",\"n1\",\"n2\"],\"result\":\"17120000\",\"result_span\":\"۱۷ میلیون و ۱۲۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰\",\"expr\":\"$1-$2\",\"inputs\":[\"c1\",\"t1#n1\"],\"result\":\"4120000\",\"result_span\":\"۴ میلیون و ۱۲۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"جمعِ کلِ خرج‌ها اگه همه رو بگیرم: ۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰\",\"kind\":\"partial\",\"value\":\"17120000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۴ میلیون و ۱۲۰ از بودجه بیشتره\",\"kind\":\"partial\",\"value\":\"4120000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"عکاس ۲ میلیون و ۱۰۰\",\"name\":\"عکاس\",\"value\":\"2100000\",\"value_span\":\"۲ میلیون و ۱۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"موزیک ۱ میلیون و ۲۰۰\",\"name\":\"موزیک\",\"value\":\"1200000\",\"value_span\":\"۱ میلیون و ۲۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰\",\"expr\":\"$1+$2+$3+$4+$5+400000+360000+$6+$7\",\"inputs\":[\"t1#c1\",\"t1#n4\",\"t5#n1\",\"t5#n2\",\"t2#c4\",\"n1\",\"n2\"],\"result\":\"17120000\",\"result_span\":\"۱۷ میلیون و ۱۲۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰\",\"expr\":\"$1-$2\",\"inputs\":[\"c1\",\"t1#n1\"],\"result\":\"4120000\",\"result_span\":\"۴ میلیون و ۱۲۰\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"جمعِ کلِ خرج‌ها اگه همه رو بگیرم: ۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰\",\"kind\":\"partial\",\"value\":\"17120000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۴ میلیون و ۱۲۰ از بودجه بیشتره\",\"kind\":\"partial\",\"value\":\"4120000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 22720,
+ "usage": {
+  "promptTokenCount": 4405,
+  "candidatesTokenCount": 752,
+  "totalTokenCount": 9196,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4405
+   }
+  ],
+  "thoughtsTokenCount": 4039,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "عکاس ۲ میلیون و ۱۰۰",
+     "name": "عکاس",
+     "value": "2100000",
+     "value_span": "۲ میلیون و ۱۰۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "موزیک ۱ میلیون و ۲۰۰",
+     "name": "موزیک",
+     "value": "1200000",
+     "value_span": "۱ میلیون و ۲۰۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰",
+    "expr": "$1+$2+$3+$4+$5+400000+360000+$6+$7",
+    "inputs": [
+     "t1#c1",
+     "t1#n4",
+     "t5#n1",
+     "t5#n2",
+     "t2#c4",
+     "n1",
+     "n2"
+    ],
+    "result": "17120000",
+    "result_span": "۱۷ میلیون و ۱۲۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰",
+    "expr": "$1-$2",
+    "inputs": [
+     "c1",
+     "t1#n1"
+    ],
+    "result": "4120000",
+    "result_span": "۴ میلیون و ۱۲۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "t1#new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "جمعِ کلِ خرج‌ها اگه همه رو بگیرم: ۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰",
+    "kind": "partial",
+    "value": "17120000",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "۴ میلیون و ۱۲۰ از بودجه بیشتره",
+    "kind": "partial",
+    "value": "4120000",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

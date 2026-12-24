@@ -1,0 +1,243 @@
+{
+ "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t019",
+ "model": "gemini-3.5-flash",
+ "v": "ml2.x5",
+ "at": "2026-12-24T07:43:10.858Z",
+ "ok": true,
+ "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u19\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳ متر\",\"name\":\"عرض کف\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴ متر\",\"name\":\"طول کف\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲۹۴۳۰۰ لیتری\",\"name\":\"حجم مخزن آزمایشی\",\"value\":\"294300\",\"value_span\":\"۲۹۴۳۰۰\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۴۸ لیتر در ثانیه\",\"name\":\"دبی پمپ\",\"value\":\"48\",\"value_span\":\"۴۸\",\"unit\":\"لیتر در ثانیه\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"کفش ۳ متر در ۴ متر = ۱۲ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"12\",\"result_span\":\"۱۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"دورش ۲ × (۳ + ۴) = ۱۴ متر\",\"expr\":\"2*($1+$2)\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه\",\"expr\":\"$1/$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"6131\",\"result_span\":\"۶۱۳۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۶۱۳۱ ثانیه، حدودِ ۱۰۲ دقیقه\",\"expr\":\"$1/60\",\"inputs\":[\"c3\"],\"result\":\"102\",\"result_span\":\"۱۰۲\",\"approx\":true,\"approx_span\":\"حدودِ\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"کفش ۳ متر در ۴ متر = ۱۲ مترمربع\",\"kind\":\"partial\",\"value\":\"12\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"دورش ۲ × (۳ + ۴) = ۱۴ متر\",\"kind\":\"partial\",\"value\":\"14\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c2\"},{\"span\":\"۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه\",\"kind\":\"partial\",\"value\":\"6131\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c3\"},{\"span\":\"حدودِ ۱۰۲ دقیقه\",\"kind\":\"partial\",\"value\":\"102\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c4\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u19\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhggqdb\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۳ متر\",\"name\":\"عرض کف\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴ متر\",\"name\":\"طول کف\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲۹۴۳۰۰ لیتری\",\"name\":\"حجم مخزن آزمایشی\",\"value\":\"294300\",\"value_span\":\"۲۹۴۳۰۰\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۴۸ لیتر در ثانیه\",\"name\":\"دبی پمپ\",\"value\":\"48\",\"value_span\":\"۴۸\",\"unit\":\"لیتر در ثانیه\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"کفش ۳ متر در ۴ متر = ۱۲ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"12\",\"result_span\":\"۱۲\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"دورش ۲ × (۳ + ۴) = ۱۴ متر\",\"expr\":\"2*($1+$2)\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه\",\"expr\":\"$1/$2\",\"inputs\":[\"n3\",\"n4\"],\"result\":\"6131\",\"result_span\":\"۶۱۳۱\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۶۱۳۱ ثانیه، حدودِ ۱۰۲ دقیقه\",\"expr\":\"$1/60\",\"inputs\":[\"c3\"],\"result\":\"102\",\"result_span\":\"۱۰۲\",\"approx\":true,\"approx_span\":\"حدودِ\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"replaces\":\"\"}],\"results\":[{\"span\":\"کفش ۳ متر در ۴ متر = ۱۲ مترمربع\",\"kind\":\"partial\",\"value\":\"12\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"دورش ۲ × (۳ + ۴) = ۱۴ متر\",\"kind\":\"partial\",\"value\":\"14\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c2\"},{\"span\":\"۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه\",\"kind\":\"partial\",\"value\":\"6131\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c3\"},{\"span\":\"حدودِ ۱۰۲ دقیقه\",\"kind\":\"partial\",\"value\":\"102\",\"problem_ref\":\"pb_l_my0ndhggqdb\",\"step\":\"\",\"calc_id\":\"c4\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "error": "",
+ "ms": 18050,
+ "usage": {
+  "promptTokenCount": 4419,
+  "candidatesTokenCount": 981,
+  "totalTokenCount": 8630,
+  "cachedContentTokenCount": 628,
+  "promptTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 4419
+   }
+  ],
+  "cacheTokensDetails": [
+   {
+    "modality": "TEXT",
+    "tokenCount": 628
+   }
+  ],
+  "thoughtsTokenCount": 3230,
+  "serviceTier": "standard"
+ },
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u19",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhggqdb",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۳ متر",
+     "name": "عرض کف",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۴ متر",
+     "name": "طول کف",
+     "value": "4",
+     "value_span": "۴",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۲۹۴۳۰۰ لیتری",
+     "name": "حجم مخزن آزمایشی",
+     "value": "294300",
+     "value_span": "۲۹۴۳۰۰",
+     "unit": "لیتر",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۴۸ لیتر در ثانیه",
+     "name": "دبی پمپ",
+     "value": "48",
+     "value_span": "۴۸",
+     "unit": "لیتر در ثانیه",
+     "problem_ref": "pb_l_my0ndhggqdb",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "کفش ۳ متر در ۴ متر = ۱۲ مترمربع",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "12",
+    "result_span": "۱۲",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "دورش ۲ × (۳ + ۴) = ۱۴ متر",
+    "expr": "2*($1+$2)",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "14",
+    "result_span": "۱۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه",
+    "expr": "$1/$2",
+    "inputs": [
+     "n3",
+     "n4"
+    ],
+    "result": "6131",
+    "result_span": "۶۱۳۱",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۶۱۳۱ ثانیه، حدودِ ۱۰۲ دقیقه",
+    "expr": "$1/60",
+    "inputs": [
+     "c3"
+    ],
+    "result": "102",
+    "result_span": "۱۰۲",
+    "approx": true,
+    "approx_span": "حدودِ",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "کفش ۳ متر در ۴ متر = ۱۲ مترمربع",
+    "kind": "partial",
+    "value": "12",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "دورش ۲ × (۳ + ۴) = ۱۴ متر",
+    "kind": "partial",
+    "value": "14",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c2"
+   },
+   {
+    "span": "۲۹۴۳۰۰ ÷ ۴۸ = ۶۱۳۱ ثانیه",
+    "kind": "partial",
+    "value": "6131",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c3"
+   },
+   {
+    "span": "حدودِ ۱۰۲ دقیقه",
+    "kind": "partial",
+    "value": "102",
+    "problem_ref": "pb_l_my0ndhggqdb",
+    "step": "",
+    "calc_id": "c4"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}
