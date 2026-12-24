@@ -146,6 +146,26 @@ const allText = dir => fs.existsSync(dir) ? fs.readdirSync(dir).map(f => fs.read
       await ARM.main(['--n', '8', '--out', out6, '--examples', '1'], h.io);
       const man = JSON.parse(fs.readFileSync(path.join(out6, '_run.json'), 'utf8'));
       ok(man.examples.length > 0 && man.sample.every(id => man.examples.indexOf(id) < 0) && /Example 1: message/.test(h.calls[1].body.systemInstruction.parts[0].text), 'examples go in the prompt and are excluded from the sample (and the score)'); }
+    /* ml2-b1: --par (concurrent cases, starts still paced by --rpm) and --rec (the recorded tour turns as cases; reference = the authored output) */
+    { const fx = path.join(__dirname, 'fixtures', 'ml2rec'), recDir = tmp();
+      const runs = fs.readdirSync(fx).filter(r => /^r34_tour_/.test(r)).slice(0, 2);
+      for (const r of runs) { const sid = fs.readdirSync(path.join(fx, r)).find(x => fs.statSync(path.join(fx, r, x)).isDirectory()); const src = path.join(fx, r, sid, 'ml2rec'), dst = path.join(recDir, r, sid, 'ml2rec');
+        fs.mkdirSync(dst, { recursive: true }); fs.readdirSync(src).filter(f => /^t00[1-3]\.json$/.test(f)).forEach(f => fs.copyFileSync(path.join(src, f), path.join(dst, f))); }
+      const RC = ARM.recCases(recDir), byRecCtx = {}; RC.forEach(c => { byRecCtx[J(c.context)] = c; });
+      ok(RC.length === 6 && RC.every(c => /^r34_tour_.*-t00[1-3]$/.test(c.id) && c.expect && c.expect.v), '--rec: one case per recorded turn, id <run>-tNNN, the reference is the authored output (' + RC.length + ')');
+      ok(ARM.recCases(recDir, '^' + runs[0] + '$').length === 3, '--rec-runs narrows to the named runs');
+      const recModel = b => { const ctx = ctxOfUser(b); if (ctx.msg.id === 'probe') return answer(J(emptyFor(ctx))); const c = byRecCtx[J(ctx)]; return c ? answer(J(c.expect)) : answer('no such turn'); };
+      const outR = path.join(tmp(), 'recR'); h = harness(recModel, { GOOGLE_API_KEY: KEY });
+      { /* a virtual clock for concurrent sleepers: each sleep wakes at ITS time, the earliest first (the plain harness adds every sleep to one clock) */
+        let tv = h.io.now(), sched = false; const q = []; h.io.now = () => tv;
+        const pump = () => { if (sched) return; sched = true; setImmediate(() => { sched = false; q.sort((x, y) => x.at - y.at); const x = q.shift(); if (x) { tv = Math.max(tv, x.at); x.r(); } if (q.length) pump(); }); };
+        h.io.sleep = ms => new Promise(r => { q.push({ at: tv + Math.max(0, ms), r }); pump(); });
+        const f0 = h.io.fetch; h.io.fetch = (u, init) => { const p = f0(u, init); h.calls[h.calls.length - 1].at = tv; return p; }; }
+      const codeR = await ARM.main(['--rec', recDir, '--out', outR, '--par', '3', '--rpm', '60'], h.io);
+      const repR = JSON.parse(fs.readFileSync(path.join(outR, '_score.json'), 'utf8'));
+      ok(codeR === 0 && repR.scored === 6 && repR.malformed === 0 && repR.totals.p === 1 && repR.totals.r === 1 && /authored/.test(repR.reference || ''), '--rec: a model that answers the authored outputs agrees fully (P = R = 1, the exact context as recorded is sent)');
+      const at = h.calls.map(c => c.at); ok(at.every((t, i) => i === 0 || t - at[i - 1] >= 1000 - 1e-6), '--par 3: every start is still spaced by 60 000 / rpm ms (' + at.length + ' calls)');
+      ok(JSON.parse(fs.readFileSync(path.join(outR, '_run.json'), 'utf8')).par === 3 && ARM.parseArgs(['--par', '4']).par === 4 && ARM.parseArgs([]).par === 1, '--par is recorded in the manifest; default 1'); }
     ok(ARM.keyOf({}).key === ARM.DUMMY && ARM.keyOf({ GEMINI_API_KEY: ' k ' }).key === 'k' && ARM.scrubber('abcdef')('x abcdef y') === 'x [key] y', 'keyOf / scrubber');
     ok(!/\bhttps?:\/\/(?!generativelanguage\.googleapis\.com)/.test(fs.readFileSync(path.join(__dirname, 'ml2_real_arm.js'), 'utf8').replace(/\/\/.*$/gm, '')), 'the script talks to the Gemini host only');
   } catch (e) { fails.push('[' + cur + '] threw: ' + (e && e.stack || e)); }

@@ -179,7 +179,7 @@ function blank() { return { label: 0, out: 0, tp: 0, exact_items: 0, cases: 0, e
 const ratio = (a, b) => b ? a / b : null;
 function score(records, opts) {
   opts = opts || {};
-  const all = E.loadAll(), excl = new Set(opts.exclude || []), want = opts.ids ? new Set(opts.ids) : null;
+  const all = opts.cases || E.loadAll(), excl = new Set(opts.exclude || []), want = opts.ids ? new Set(opts.ids) : null;   // opts.cases: another case list (the recorded tour turns, ml2_real_arm --rec)
   const cases = all.filter(c => !excl.has(c.id) && (!want || want.has(c.id)));
   const S = {}; SLOTS.forEach(s => { S[s] = blank(); });
   const rep = { contract: E.SCHEMA.properties.v.const, cases_in_set: cases.length, scored: 0, missing: 0, malformed: 0, malformed_ids: [], unknown_ids: [] };

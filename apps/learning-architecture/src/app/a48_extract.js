@@ -53,6 +53,20 @@
     Object.keys(J.properties).forEach(function (k) { if (k === "v" || k === "msg_id") return; out.push("- " + k + ": " + firstSentence(J.properties[k].description || (J.properties[k].items || {}).description || "")); });
     return out;
   };
+  /* ml2-b1 (item 6, WORKLOG 213 decision 4): where the first real-model run over-produced (new_problems, others, parts.whole) and where it
+     missed (parts.conditions, cause, results, uncertain, defer), one boundary line per field with GENERIC examples — invented English
+     sentences, never an eval case (tests/test_ml2_extract.js checks none of them is, or contains, an eval message). Every line restates
+     the schema's own definition at its boundary; none adds a rule the schema does not state. */
+  X.GUIDE = [
+    "- new_problems: only a problem she brings to work on (a question to answer, a claim to prove, a decision to make). NOT a narrowing of today's work on an open problem ('this afternoon I only want part (b)' is a plan), NOT a request for a text or a table (defer), NOT a step, a tried case or a result inside the problem being worked.",
+    "- parts.whole: ONLY when she herself presents one line as the whole problem ('in one line, the whole question: ...'). A problem she simply states is new_problems.statement_span; parts.whole stays \"\".",
+    "- parts.conditions: each constraint she states, one span each. 'three boxes, together they weigh 12 kg and none is over 5 kg' => conditions ['together they weigh 12 kg', 'none is over 5 kg']; 'a timetable where no two classes overlap and Friday stays free' => two conditions.",
+    "- others: only a look-alike that a booking field could wrongly take: someone else's date / number / plan / forecast ('my cousin flies to Rome on Monday'), a hypothetical ('if I lived closer I would run every morning'), a quoted rule or saying, the wording of a problem nobody works on, a past story told as background. NOT a feeling, a joke, a greeting, a compliment, a side question or a fact about herself that no field would book: those leave others empty.",
+    "- cause: kind=knot when she says she has the concept, the data or the method yet sees no way, or cannot see WHY a step holds ('I understand vectors, I just can't see which ones to add here'; 'every fact is on my desk and I still can't choose a school'); kind=skill when she knows the method and slipped ('I know long division, I simply dropped a digit'). The span is the whole clause that says it.",
+    "- results: also a partial result, a special case she checked ('for 4 and 6 it holds'), or a relation she derived ('when the width doubles the area doubles too'). The span is her whole result clause, its verb included ('so y turns out 12'). Not a claim she has not checked (guess).",
+    "- uncertain: a hedge as the answer to an open closed question ('kind of') => {field: answers, options: [yes, no]}; a confidence with no number ('I'm pretty confident the bank approves the loan') => {field: fcast, options: ['(no number: how sure, in percent?)']} and no fcast item; a value she gives two ways ('the hall was 8 or 9 metres, not sure') => {field: data, options: the readings}.",
+    "- defer: a request of hers for something the coach should produce or keep (a letter, a comparison table, a study timetable, a reading list, a reminder for Sunday) that context.reply does not deliver; an empty reply does not deliver it. ask_span = the request itself."
+  ];
   X.idLines = function (ctx) {
     var o = (ctx && ctx.open) || {}, out = [];
     X.OPEN_KEYS.forEach(function (k) { var ids = (o[k] || []).map(function (x) { return str(x.id != null ? x.id : x.n); }).filter(Boolean); if (ids.length) out.push(k + ": " + ids.join(", ")); });
@@ -65,7 +79,7 @@
       "Rules: every field is required; empty means you looked and found none ([] / \"\" / null / \"none\" as declared). Every span is an EXACT substring of the message it belongs to (her current message unless a msg_id names another) — no paraphrase, no ellipsis. Refer to records only by the ids listed below, or by local ids of this output (n1, c1, new:1). A calc states its inputs and result; the page evaluates it. Rounding only with her own sign of approximation (approx_span). Two readings that stay possible ⇒ uncertain[] and nothing booked for that field. Never invent a number, a day or an id.",
       "v = \"" + S.v + "\"; msg_id = context.msg.id.",
       "Fields:"
-    ].concat(X.fieldLines());
+    ].concat(X.fieldLines(), ["Boundaries (generic examples; her messages are in her own language):"], X.GUIDE);
     var ids = X.idLines(ctx); sys.push(ids.length ? "Open ids you may reference:\n" + ids.join("\n") : "Open ids you may reference: none");
     (opts.examples || []).forEach(function (ex, i) { sys.push("Example " + (i + 1) + ": message " + JSON.stringify(ex.msg) + " ⇒ " + JSON.stringify(ex.expect)); });
     var user = "CONTEXT:\n" + JSON.stringify(ctx);

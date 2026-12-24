@@ -163,6 +163,12 @@ ok(['p12', 'pl1', 'fc_1', 'dt_a', 'q_round_1'].every(id => PR.system.indexOf(id)
 ok(PR.system.indexOf('ml2.x5') >= 0 && PR.user.indexOf('"m9"') >= 0 && JSON.parse(PR.user.replace(/^CONTEXT:\n/, '')).msg.id === 'm9', 'prompt: the contract version and the context as JSON');
 ok(PR.system.length < 9000, 'prompt: compact — the system part is ' + PR.system.length + ' characters');
 ok(S0.X.prompt(CTX, { error: 'bad' }).user.indexOf('REJECTED: bad') >= 0, 'prompt: the retry carries the parse error');
+/* ml2-b1 item 6: one boundary line for each field the first real-model run over-produced or missed, in the prompt; generic examples only */
+{ const G = S0.X.GUIDE || [], want = ['new_problems', 'parts.whole', 'parts.conditions', 'others', 'cause', 'results', 'uncertain', 'defer'];
+  ok(want.every(f => G.some(l => l.indexOf('- ' + f + ': ') === 0) && PR.system.indexOf('- ' + f + ': ') >= 0) && G.every(l => PR.system.indexOf(l) >= 0), 'prompt: boundary lines for ' + want.join(', ') + ' are in the prompt');
+  const E2 = require('./test_ml2_eval_schema.js'), msgs = E2.loadAll().map(c => String(c.context.msg.text).toLowerCase());
+  const quotes = G.join('\n').match(/'[^']{6,}'/g) || [];
+  ok(quotes.length >= 12 && quotes.every(q => { const t = q.slice(1, -1).toLowerCase(); return msgs.every(m => m.indexOf(t) < 0 && t.indexOf(m) < 0); }), 'prompt: the ' + quotes.length + ' boundary examples are generic — none is, or contains, an eval message'); }
 const req = S0.X.request(); ok(req.responseMimeType === 'application/json' && req.responseSchema === FLAT.gemini && req.jsonSchema === FLAT.json, 'request: JSON mime type + the flattened responseSchema (Gemini) + the inlined schema (forced tool / host)');
 
 /* ================= 5. call ================= */
