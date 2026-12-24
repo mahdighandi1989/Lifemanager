@@ -4486,6 +4486,9 @@
      باز می‌ماند). قرنطینه: Q31.BD35_SAME ⇒ گزارشِ same مثلِ پیش کنار می‌رود. */
   PR.sameWhen35 = function (s0, q, w, ut, at) {
     if (Q31.BD35_SAME || !s0 || !q || q.done || q.state === "done" || q.state === "notdone" || !/^\d{4}-\d\d-\d\d$/.test(String(w || "")) || w < today()) return false;
+    /* دامنه (پس از بازپخشِ r33/r34): فقط برنامه‌ای که روزش گذشته و دیگر پرسیده نمی‌شود (expired، یا روزِ ثبت‌شدهٔ گذشته) — B dB2. برنامهٔ «جلسهٔ بعد» یا با پرسشِ روزِ باز
+       (B dB3 «۱۲ یا ۱۴ — کدام یکی؟») به راه‌های موجودِ پرسشِ روز سپرده می‌ماند؛ گسترشِ آن درخواستِ حکم است (گزارشِ bind35). */
+    if (!(q.state === "expired" || (/^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) && q.when < today()))) return false;
     var P0 = null, it0 = null; pends26(s0).forEach(function (P) { (P.items || []).forEach(function (it) { if (!it0 && it && it.plan === q.id && !it.pred) { P0 = P; it0 = it; } }); });
     var I = null, HD = []; try { I = PR.whenInfo(String(ut || "")); } catch (e) { } try { (PR.herDates(String(ut || ""), s0) || []).forEach(function (o) { if (o) HD = HD.concat([o.date], o.opts || []); }); } catch (e) { }
     /* نقلِ مدل باید همان کار را بگوید (دست‌کم یک واژهٔ کارِ همان برنامه، جز روز) — گزارشِ same برای برنامهٔ دیگری («وسطِ ماه یعنی حدودِ ۱۵ دی» ⇏ «بعد از عید … دوره‌ی دوم») وتو می‌شود */
@@ -4499,7 +4502,7 @@
        («۱۲ آبان یا ۱۴ آبان — کدام یکی؟» ⇐ «همون سه‌شنبه ۱۲ آبانه»؛ همان قاعدهٔ C134: پرسشِ کهنه با جملهٔ همان کار). روزِ تازه‌ای بیرون از پرسشِ صفحه ⇒ راهِ پرسش (پایین). */
     var open35 = pends26(s0).filter(function (P) { return P.state === "open"; }).slice(-1)[0] || null;
     var optsIt = it0 ? [].concat(it0.opts || [], it0.amb && P0 ? (ambO26(it0, P0.d0) || []) : []) : [];
-    var asked = !!it0 && (P0 === open35 || optsIt.indexOf(w) >= 0);
+    var asked = !!it0 && P0 === open35 && (!it0.amb || optsIt.indexOf(w) >= 0);   /* فقط تازه‌ترین پرسش (پیامِ بلافاصله پس از آن)؛ پرسشِ کهنه ⇒ راهِ پرسش، نه ثبت (C134 را برای گزارشِ same گسترش نمی‌دهیم) */
     if (asked && !alt && q.when !== w) {   /* پاسخِ پرسشِ خودِ صفحه (R3) با روزِ وارسی‌شده ⇒ همان روز */
       var line = "";
       if (it0) { it0.date = w; it0.amb = false; it0.free = false; delete it0.opts; delete it0.fq; line = bookItem26(s0, P0, it0); P0.items = (P0.items || []).filter(function (z) { return z !== it0; }); if (!P0.items.length) { P0.state = "booked"; P0.answeredAt = at; } }
@@ -4511,6 +4514,8 @@
       return !!line; }
     /* بی پرسشِ باز، یا با دو خوانش: همان برنامه با روزِ تازه ⇒ صفحه روز را خودش نمی‌نشاند؛ یک پرسشِ بسته برای همان برنامه («… — ⟨روز⟩ — درست است؟» یا «کدام یکی؟»)، صفِ s0._re26 (راهِ rebook27) */
     if (q.when === w && !alt) return false;
+    /* برنامه‌ای که هنوز روزِ آینده‌ای ثبت‌شده دارد این‌جا جابه‌جا نمی‌شود — جابه‌جاییِ روزِ ثبت‌شده کارِ راه‌های ✏️/rebook ِ خودِ او است (A s01: ✏️ ِ بعدی همان روز را برمی‌دارد) */
+    if (/^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) && q.when >= today() && (!q.state || q.state === "open")) return false;
     if (it0 && P0) { (P0.lapsed = P0.lapsed || []).push({ what: it0.what, date: it0.date, why: "replaced", at: nowISO() }); P0.items = (P0.items || []).filter(function (z) { return z !== it0; }); if (!P0.items.length) P0.state = "lapsed"; }
     var cur35 = String(q.when || ""); if (q.state === "expired") q.state = "open";
     (q.whenHist = q.whenHist || []).push({ was: cur35, at: nowISO(), why: "همان برنامه با روزِ تازه، به گفتهٔ خودش — روزِ تازه پرسیده شد", msg: at || "" }); q.when = "next-session"; delete q.dateBy; delete q.askKey; delete q.gAskKey; delete q.whenAsk; delete q.whenPend; q.dateAsk = true;

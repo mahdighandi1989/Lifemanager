@@ -9,7 +9,7 @@ const { chromium } = require('./lla_boot.js');
 const { replayRun } = require('./tour1_r31_fullreplay.js');
 
 (async () => {
-  const b = await chromium.launch(); const errors = []; const ran = [];
+  const b = await chromium.launch(); const errors = []; const ran = []; const OPEN = [];
   const chk = (c, m) => { if (!c) errors.push(m); };
   const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').indexOf(n) >= 0;
   const rp = async (name, upto, fn, tag, q31) => { const id = tag || name; if (!want(name) && !want(id)) return; let R = null;
@@ -133,17 +133,18 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await rp('D_tD3', 63, async (R) => { const o = await FO(R), rp0 = o.probs.filter(p => /روپوش/.test(p[1]))[0];
     chk(rp0 && o.id === rp0[0], 'R34-D-17 look-alike (tD3 «برگردیم به روپوش‌ها»): the explicit return still binds to «روپوش‌ها» :: ' + JSON.stringify(o)); }, 'D_tD3_back');
 
-  // ===== B34·D14 — B dB3 p15 «جلسه با همکارم همون سه‌شنبه ۱۲ آبانه» + plan {same:"pl3", when} به پرسشِ «۱۲ یا ۱۴ — کدام یکی؟» ⇒ روزِ ۱۲ آبان ثبت =====
-  await rp('B_dB3', 19, async (R) => { const o = await MS(R), q = o.plans.filter(x => /رفعِ اشکالِ اکسل/.test(x[1]))[0], L = after(o, /همون سه‌شنبه ۱۲ آبان/);
-    chk(q && /^\d{4}-\d\d-\d\d$/.test(q[4]), 'B34·D14 (dB3 p15): her answer to the page\'s own «کدام یکی؟» with the model\'s verified plan.same + when books the day :: ' + JSON.stringify(q) + ' ' + JSON.stringify(L));
-    chk(L.some(x => /به گفتهٔ خودت ثبت شد/.test(x)), 'B34·D14: the booking line echoes her words :: ' + JSON.stringify(L)); });
+  // ===== B34·D14 (شکلِ dB3) — p15 «جلسه با همکارم همون سه‌شنبه ۱۲ آبانه» + plan.same pl3 به پرسشِ کهنهٔ «۱۲ یا ۱۴ — کدام یکی؟» — باز (درخواستِ حکم، bind35.md):
+  //  ثبتِ مستقیم با این گزارش، پرسشِ کهنه را بی پیامِ بلافاصله جواب می‌دهد و در r33 A_s01 ✏️ ِ بعدی را بی‌اثر کرد (r34_disp). فقط ثبت می‌شود، شکست نیست.
   await rp('B_dB3', 19, async (R) => { const o = await MS(R), q = o.plans.filter(x => /رفعِ اشکالِ اکسل/.test(x[1]))[0];
-    chk(q && q[4] === 'next-session', 'BD35_SAME on: the old drop of plan.same comes back :: ' + JSON.stringify(q)); }, 'B_dB3_BD35_SAME', ['BD35_SAME']);
+    OPEN.push('B34·D14 dB3 (ruling requested): pl3 after «همون سه‌شنبه ۱۲ آبانه» = ' + JSON.stringify(q)); }, 'B_dB3_open');
   // ===== B34·D14 (شکلِ dB2) — p13 «راستی جلسه با استادم: سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر» + plan.same pl1 (روزِ پیشین گذشته) ⇒ یک پرسشِ روز، نه سکوت =====
   await rp('B_dB2', 17, async (R) => { const o = await MS(R), L = after(o, /راستی جلسه با استادم/), q = o.plans.filter(x => /با استادم جلسه دارم/.test(x[1]))[0];
     chk(L.some(x => /📅/.test(x) && /(?:۱۰ آذر|استادم)/.test(x)), 'B34·D14 (dB2 p13): the new day of the same plan gets one closed day question (not silence) :: ' + JSON.stringify(L) + ' ' + JSON.stringify(q)); });
+  await rp('B_dB2', 17, async (R) => { const o = await MS(R), L = after(o, /راستی جلسه با استادم/);
+    chk(!L.some(x => /📅/.test(x) && /با استادم جلسه دارم/.test(x)), 'BD35_SAME on: the old silence comes back (no day question for the same plan) :: ' + JSON.stringify(L)); }, 'B_dB2_BD35_SAME', ['BD35_SAME']);
 
   console.log('ran: ' + ran.join(', '));
+  if (OPEN.length) console.log('OPEN (not gated, ruling requested):\n- ' + OPEN.join('\n- '));
   await b.close();
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n- ' + errors.join('\n- ')); process.exit(1); }
   console.log('test_tour1_r35_bind35: NO ERRORS');
