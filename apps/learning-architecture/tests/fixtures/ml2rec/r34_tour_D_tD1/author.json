@@ -1,0 +1,1290 @@
+{
+"run": "r34_tour/D_tD1",
+"by": "runner-opus",
+"model": "runner-opus",
+"deep": true,
+"note": "ml2rec35: written code-blind from the X48 prompt of each turn (her message, the context, the schema ml2.x5); ids of earlier turns as the context lists them",
+"turns": [
+{
+"t": "سلام. می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم. خودم تا یه جایی حساب کردم:\nگام ۱: پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع.\nگام ۲: با ۱۰ درصد پرت، ۲۰ × ۱٫۱ = ۲۲ مترمربع پارکت لازمه.\nگام ۳: هر مترمربع ۸۵۰ هزار تومنه، پس ۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن.\nگام ۴: دستمزدِ نصب متری ۱۵۰ هزار: ۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن.\nگام ۵: جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون؛ پس‌اندازم ۱۸ میلیونه، پس ۴ میلیون و ۷۰۰ کم دارم.\nگام ۶: اگه ۵ میلیون وام بگیرم با سودِ ۲۳ درصد و ۱۲ قسط، قسطش رو هنوز حساب نکردم.",
+"fields": {
+"problem_ref": "new:1",
+"new_problems": [
+{
+"key": "new:1",
+"statement_span": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+"kind": "find",
+"nat": "practical",
+"own": "her"
+}
+],
+"parts": {
+"unknown": [],
+"data": [
+{
+"id": "n1",
+"span": "پذیرایی ۵ متر",
+"name": "طولِ پذیرایی",
+"value": "5",
+"value_span": "۵",
+"unit": "متر",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "۴ متر = ۲۰ مترمربع",
+"name": "عرضِ پذیرایی",
+"value": "4",
+"value_span": "۴",
+"unit": "متر",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n3",
+"span": "با ۱۰ درصد پرت",
+"name": "پرت",
+"value": "10",
+"value_span": "۱۰",
+"unit": "درصد",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n4",
+"span": "هر مترمربع ۸۵۰ هزار تومنه",
+"name": "قیمتِ هر مترمربع پارکت",
+"value": "850000",
+"value_span": "۸۵۰ هزار",
+"unit": "تومن",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n5",
+"span": "دستمزدِ نصب متری ۱۵۰ هزار",
+"name": "دستمزدِ نصب",
+"value": "150000",
+"value_span": "۱۵۰ هزار",
+"unit": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n6",
+"span": "پس‌اندازم ۱۸ میلیونه",
+"name": "پس‌انداز",
+"value": "18000000",
+"value_span": "۱۸ میلیونه",
+"unit": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n7",
+"span": "۵ میلیون وام",
+"name": "وام",
+"value": "5000000",
+"value_span": "۵ میلیون",
+"unit": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n8",
+"span": "سودِ ۲۳ درصد",
+"name": "سودِ وام",
+"value": "23",
+"value_span": "۲۳",
+"unit": "درصد",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n9",
+"span": "۱۲ قسط",
+"name": "تعدادِ قسط",
+"value": "12",
+"value_span": "۱۲",
+"unit": "قسط",
+"problem_ref": "new:1",
+"replaces": ""
+}
+],
+"conditions": [],
+"whole": ""
+},
+"calc": [
+{
+"id": "c1",
+"span": "پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع",
+"expr": "$1*$2",
+"inputs": [
+"n1",
+"n2"
+],
+"result": "20",
+"result_span": "۲۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۲۰ × ۱٫۱ = ۲۲ مترمربع",
+"expr": "$1*(1+$2/100)",
+"inputs": [
+"c1",
+"n3"
+],
+"result": "22",
+"result_span": "۲۲",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن",
+"expr": "$1*$2",
+"inputs": [
+"c2",
+"n4"
+],
+"result": "18700000",
+"result_span": "۱۸ میلیون و ۷۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن",
+"expr": "$1*$2",
+"inputs": [
+"c1",
+"n5"
+],
+"result": "3000000",
+"result_span": "۳۰۰۰ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c5",
+"span": "جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون",
+"expr": "$1+$2",
+"inputs": [
+"c3",
+"c4"
+],
+"result": "22700000",
+"result_span": "۲۲٫۷ میلیون",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c6",
+"span": "پس ۴ میلیون و ۷۰۰ کم دارم",
+"expr": "$1-$2",
+"inputs": [
+"c5",
+"n6"
+],
+"result": "4700000",
+"result_span": "۴ میلیون و ۷۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+}
+],
+"results": [
+{
+"span": "پس ۴ میلیون و ۷۰۰ کم دارم",
+"kind": "partial",
+"value": "4700000",
+"problem_ref": "new:1",
+"step": "",
+"calc_id": "c6"
+}
+]
+}
+},
+{
+"t": "اگه پرت ۱۰ درصد نباشه چی؟ آهان، اصلاً فروشنده پرت رو ۱۲ درصد گفته بود، نه ۱۰.",
+"fields": {
+"problem_ref": "t1#new:1",
+"others": [
+{
+"span": "اگه پرت ۱۰ درصد نباشه چی؟",
+"kind": "hypothetical"
+}
+],
+"retract": [
+{
+"span": "فروشنده پرت رو ۱۲ درصد گفته بود، نه ۱۰",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n3",
+"msg_id": "",
+"old_span": "۱۰"
+},
+"fix_span": "۱۲ درصد",
+"fix_value": "12",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "آره، همون ۲۲٫۴ درسته.",
+"fields": {
+"problem_ref": "t1#new:1",
+"calc": [
+{
+"id": "c1",
+"span": "همون ۲۲٫۴ درسته",
+"expr": "$1*(1+$2/100)",
+"inputs": [
+"t1#c1",
+"t1#n3"
+],
+"result": "22.4",
+"result_span": "۲۲٫۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": "t1#c2"
+}
+]
+}
+},
+{
+"t": "این مسئلهٔ پارکت رو تو «مسئله‌های من» ثبتش کن.",
+"fields": {
+"register": {
+"value": "to",
+"span": "ثبتش کن"
+},
+"problem_ref": "@P1"
+}
+},
+{
+"t": "راستی طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره.",
+"fields": {
+"problem_ref": "@P1",
+"retract": [
+{
+"span": "طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n1",
+"msg_id": "",
+"old_span": "۵ متر"
+},
+"fix_span": "۵٫۵ متره",
+"fix_value": "5.5",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "نه، اون ۱۹ میلیون و ۴۰ نیست؛ قیمت رو باید دوباره از فروشنده بپرسم.",
+"fields": {
+"problem_ref": "@P1",
+"plans": [
+{
+"span": "قیمت رو باید دوباره از فروشنده بپرسم",
+"what_span": "قیمت رو باید دوباره از فروشنده بپرسم",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"repeat": {
+"per": "",
+"n": 0
+},
+"same_as": "",
+"on_guess": "",
+"step_id": "",
+"problem_ref": "@P1",
+"held_id": ""
+}
+]
+}
+},
+{
+"t": "آره، همون ۴۱۲۵ درسته.",
+"fields": {
+"problem_ref": "@P1",
+"others": [
+{
+"span": "همون ۴۱۲۵ درسته",
+"kind": "aside"
+}
+]
+}
+},
+{
+"t": "نه، ۲۷٫۵ نیست. منظورم طول بود: ۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع.",
+"fields": {
+"problem_ref": "@P1",
+"calc": [
+{
+"id": "c1",
+"span": "۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع",
+"expr": "$1*$2",
+"inputs": [
+"t1#n1",
+"t1#n2"
+],
+"result": "22",
+"result_span": "۲۲",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": "t1#c1"
+}
+]
+}
+},
+{
+"t": "راستی داداشم حساب کرد چسب و زیرسازی ۳ × ۴۰۰ = ۱۲۰۰ هزار تومن میشه.",
+"fields": {
+"problem_ref": "@P1",
+"others": [
+{
+"span": "داداشم حساب کرد چسب و زیرسازی ۳ × ۴۰۰ = ۱۲۰۰ هزار تومن میشه",
+"kind": "other_person"
+}
+]
+}
+},
+{
+"t": "منم همینو قبول دارم؛ چسب و زیرسازی ۱۲۰۰ هزار.",
+"fields": {
+"problem_ref": "@P1",
+"parts": {
+"unknown": [],
+"data": [
+{
+"id": "n1",
+"span": "چسب و زیرسازی ۱۲۰۰ هزار",
+"name": "چسب و زیرسازی",
+"value": "1200000",
+"value_span": "۱۲۰۰ هزار",
+"unit": "",
+"problem_ref": "@P1",
+"replaces": ""
+}
+],
+"conditions": [],
+"whole": ""
+}
+}
+},
+{
+"t": "قرنیز: دورِ پذیرایی ۲ × (۵ + ۴) = ۱۸ متره و متری ۱۶۰ هزار، پس ۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰. نصبِ قرنیز هم ۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰.",
+"fields": {
+"problem_ref": "@P1",
+"parts": {
+"unknown": [],
+"data": [
+{
+"id": "n1",
+"span": "متری ۱۶۰ هزار",
+"name": "قیمتِ هر متر قرنیز",
+"value": "160000",
+"value_span": "۱۶۰ هزار",
+"unit": "",
+"problem_ref": "@P1",
+"replaces": ""
+}
+],
+"conditions": [],
+"whole": ""
+},
+"calc": [
+{
+"id": "c1",
+"span": "دورِ پذیرایی ۲ × (۵ + ۴) = ۱۸ متره",
+"expr": "2*($1+$2)",
+"inputs": [
+"t1#n1",
+"t1#n2"
+],
+"result": "18",
+"result_span": "۱۸",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۱۸ × ۱۶۰ = ۲ میلیون و ۸۸۰",
+"expr": "$1*$2",
+"inputs": [
+"c1",
+"n1"
+],
+"result": "2880000",
+"result_span": "۲ میلیون و ۸۸۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "نصبِ قرنیز هم ۱۸ × ۱۵۰ هزار = ۲ میلیون و ۶۰۰",
+"expr": "$1*$2",
+"inputs": [
+"c1",
+"t1#n5"
+],
+"result": "2600000",
+"result_span": "۲ میلیون و ۶۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "برای نردبونِ کمد دیواری حساب کردم: √(۱۵² + ۸²) ≈ ۱۷ دسی‌متر. نردبونِ کوچیک: √(۱۲² + ۹²) ≈ ۱۶ دسی‌متر. ضلعِ کاشیِ مثلثیِ حاشیه هم ۲√۳ سانته.",
+"fields": {
+"problem_ref": "@P1",
+"calc": [
+{
+"id": "c1",
+"span": "√(۱۵² + ۸²) ≈ ۱۷ دسی‌متر",
+"expr": "(15^2+8^2)^0.5",
+"inputs": [],
+"result": "17",
+"result_span": "۱۷",
+"approx": true,
+"approx_span": "≈",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "√(۱۲² + ۹²) ≈ ۱۶ دسی‌متر",
+"expr": "(12^2+9^2)^0.5",
+"inputs": [],
+"result": "16",
+"result_span": "۱۶",
+"approx": true,
+"approx_span": "≈",
+"problem_ref": "@P1",
+"replaces": ""
+}
+],
+"others": [
+{
+"span": "ضلعِ کاشیِ مثلثیِ حاشیه هم ۲√۳ سانته",
+"kind": "aside"
+}
+]
+}
+},
+{
+"t": "اتاقِ خواب هم ۳ متر در ۴ متر = ۱۴ مترمربع. پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم، با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰. ۸ و ۳ میشه ۲۴ تا بسته چسب (هر اتاق ۸ بسته، سه اتاق). ۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵ مترمربع برای هر روزِ کار. جمعِ قسط‌ها اگه هر ماه یکی بیشتر بشه: ۱ + ۲ + … + ۱۰ = ۵۵، و ۲ + ۴ + … + ۲۰ = ۱۰۰.",
+"fields": {
+"problem_ref": "@P1",
+"past": [
+{
+"span": "پیش‌پرداخت ۲ میلیون و ۵۰۰ هزار دادم",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+}
+}
+],
+"calc": [
+{
+"id": "c1",
+"span": "اتاقِ خواب هم ۳ متر در ۴ متر = ۱۴ مترمربع",
+"expr": "3*4",
+"inputs": [],
+"result": "14",
+"result_span": "۱۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "با ۱ میلیونِ دیگه میشه ۳ میلیون و ۵۰۰",
+"expr": "2500000+1000000",
+"inputs": [],
+"result": "3500000",
+"result_span": "۳ میلیون و ۵۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۸ و ۳ میشه ۲۴",
+"expr": "8*3",
+"inputs": [],
+"result": "24",
+"result_span": "۲۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "۲۲٫۴ تقسیم بر ۳ میشه ۷٫۵",
+"expr": "$1/3",
+"inputs": [
+"t3#c1"
+],
+"result": "7.5",
+"result_span": "۷٫۵",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c5",
+"span": "۱ + ۲ + … + ۱۰ = ۵۵",
+"expr": "10*11/2",
+"inputs": [],
+"result": "55",
+"result_span": "۵۵",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c6",
+"span": "۲ + ۴ + … + ۲۰ = ۱۰۰",
+"expr": "2*10*11/2",
+"inputs": [],
+"result": "100",
+"result_span": "۱۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم :) نصب قراره ۱۴۰۵/۹/۲۰ باشه. دیشب بازی ۲-۱ شد. پسرم پرسید ۱۷ ≡ ۲ (mod ۵) یعنی چی، و اگه ۲x + ۳ = ۱۱ باشه x چنده؟",
+"fields": {
+"problem_ref": "@P1",
+"past": [
+{
+"span": "امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم",
+"when": {
+"span": "امروز",
+"hour": "",
+"iso": "2026-11-16"
+}
+}
+],
+"deadlines": [
+{
+"span": "نصب قراره ۱۴۰۵/۹/۲۰ باشه",
+"what_span": "نصب",
+"when": {
+"span": "۱۴۰۵/۹/۲۰",
+"hour": "",
+"iso": "2026-12-11"
+},
+"problem_ref": "@P1",
+"replaces": "",
+"held_id": ""
+}
+],
+"others": [
+{
+"span": "دیشب بازی ۲-۱ شد",
+"kind": "aside"
+},
+{
+"span": "پسرم پرسید ۱۷ ≡ ۲ (mod ۵) یعنی چی، و اگه ۲x + ۳ = ۱۱ باشه x چنده؟",
+"kind": "other_person"
+}
+]
+}
+},
+{
+"t": "۸۰ درصد مطمئنم پارکت تا آخرِ آذر نصب میشه.",
+"fields": {
+"problem_ref": "@P1",
+"fcast": [
+{
+"span": "پارکت تا آخرِ آذر نصب میشه",
+"p": 80,
+"p_span": "۸۰ درصد مطمئنم",
+"due": {
+"span": "تا آخرِ آذر",
+"hour": "",
+"iso": "2026-12-21"
+},
+"outcome": {
+"span": "",
+"verdict": ""
+}
+}
+]
+}
+},
+{
+"t": "یه مسئلهٔ دیگه هم دارم: ماشینم ماهی ۴۰۰ کیلومتر کار می‌کنه و می‌خوام بفهمم گازسوز کردنش می‌صرفه یا نه. ثبتش کن.",
+"fields": {
+"register": {
+"value": "to",
+"span": "ثبتش کن"
+},
+"problem_ref": "new:1",
+"new_problems": [
+{
+"key": "new:1",
+"statement_span": "ماشینم ماهی ۴۰۰ کیلومتر کار می‌کنه و می‌خوام بفهمم گازسوز کردنش می‌صرفه یا نه",
+"kind": "find",
+"nat": "practical",
+"own": "her"
+}
+],
+"parts": {
+"unknown": [],
+"data": [
+{
+"id": "n1",
+"span": "ماهی ۴۰۰ کیلومتر",
+"name": "کارکردِ ماهانه",
+"value": "400",
+"value_span": "۴۰۰",
+"unit": "کیلومتر",
+"problem_ref": "new:1",
+"replaces": ""
+}
+],
+"conditions": [],
+"whole": ""
+}
+}
+},
+{
+"t": "هزینهٔ جمع کردنِ موکتِ قدیمیِ پذیرایی هم ۵۰۰ هزار تومنه.",
+"fields": {
+"problem_ref": "@P1",
+"parts": {
+"unknown": [],
+"data": [
+{
+"id": "n1",
+"span": "هزینهٔ جمع کردنِ موکتِ قدیمیِ پذیرایی هم ۵۰۰ هزار تومنه",
+"name": "جمع کردنِ موکت",
+"value": "500000",
+"value_span": "۵۰۰ هزار",
+"unit": "",
+"problem_ref": "@P1",
+"replaces": ""
+}
+],
+"conditions": [],
+"whole": ""
+}
+}
+},
+{
+"t": "برگردیم به پارکت. کنارِ هر حسابِ من ✓ یا ✗ ِ صفحه کجا دیده میشه؟ و اگه صفحه یه حسابِ درستم رو غلط بخونه، از کجا بفهمم تقصیرِ صفحه‌ست نه من؟",
+"fields": {
+"problem_ref": "@P1"
+}
+},
+{
+"t": "اون اصلاحِ ۱۰ به ۱۲ درصد به همهٔ گام‌های قبلیم رسید؟ حکم‌های قبلیِ گام‌ها کجا رفتن؟",
+"fields": {
+"problem_ref": "@P1"
+}
+},
+{
+"t": "حسابِ کابینتِ آشپزخونه رو هم کردم:\nکابینتِ پایین ۴ میلیون و ۲۰۰ + بالا ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰.\nسینک ۲ میلیون و ۶۰۰ + شیرآلات ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰.\nاز پیش‌پرداخت ۵۰۰ کارمزدِ کارت کم شد: ۳ میلیون و ۵۰۰ − ۵۰۰ = ۳ میلیون.\nلولا و دستگیره ۱۲ هزار و ۵۰۰ + ۷ هزار و ۵۰۰ = ۲۰ هزار.",
+"fields": {
+"problem_ref": "none",
+"calc": [
+{
+"id": "c1",
+"span": "کابینتِ پایین ۴ میلیون و ۲۰۰ + بالا ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+"expr": "4200000+1500000",
+"inputs": [],
+"result": "5700000",
+"result_span": "۵ میلیون و ۷۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "none",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "سینک ۲ میلیون و ۶۰۰ + شیرآلات ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰",
+"expr": "2600000+1700000",
+"inputs": [],
+"result": "3300000",
+"result_span": "۳ میلیون و ۳۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "none",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۳ میلیون و ۵۰۰ − ۵۰۰ = ۳ میلیون",
+"expr": "3500000-500000",
+"inputs": [],
+"result": "3000000",
+"result_span": "۳ میلیون",
+"approx": false,
+"approx_span": "",
+"problem_ref": "none",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "لولا و دستگیره ۱۲ هزار و ۵۰۰ + ۷ هزار و ۵۰۰ = ۲۰ هزار",
+"expr": "12500+7500",
+"inputs": [],
+"result": "20000",
+"result_span": "۲۰ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "none",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "بی اسمِ قلم‌ها بنویسم: ۴ میلیون و ۲۰۰ + ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰، و ۲ میلیون و ۶۰۰ + ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰.",
+"fields": {
+"problem_ref": "none"
+}
+},
+{
+"t": "کرایهٔ وانت ۱ میلیون و ۲۰۰ تومن، کارگر ۸۰۰ هزار تومن: ۱ میلیون و ۲۰۰ تومن + ۸۰۰ هزار تومن = ۲ میلیون تومن. یه قلمِ دیگه: ۲ میلیون و ۳۰۰ تومن + ۴۰۰ هزار تومن = ۳ میلیون تومن.",
+"fields": {
+"problem_ref": "none",
+"calc": [
+{
+"id": "c1",
+"span": "۱ میلیون و ۲۰۰ تومن + ۸۰۰ هزار تومن = ۲ میلیون تومن",
+"expr": "1200000+800000",
+"inputs": [],
+"result": "2000000",
+"result_span": "۲ میلیون",
+"approx": false,
+"approx_span": "",
+"problem_ref": "none",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۲ میلیون و ۳۰۰ تومن + ۴۰۰ هزار تومن = ۳ میلیون تومن",
+"expr": "2300000+400000",
+"inputs": [],
+"result": "3000000",
+"result_span": "۳ میلیون",
+"approx": false,
+"approx_span": "",
+"problem_ref": "none",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "کارتن‌های پارکت: ۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه. ۴ + ۵ = ۹ تا کارتن برای اتاقِ خواب، و ۳ تا می‌مونه. ۲۵ ÷ ۴ = ۶، ۱ تا می‌مونه. ۲۶ ÷ ۴ = ۶ و ۳ تا می‌مونه. ۲۰ تا بسته چسب لازمه، ۱۶ تا داریم، ۴ تا کم میاد. ۳۰ تا قرنیز لازمه، ۲۵ تا داریم، ۶ تا کم میاد.",
+"fields": {
+"problem_ref": "@P1",
+"calc": [
+{
+"id": "c1",
+"span": "۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه",
+"expr": "18-12",
+"inputs": [],
+"result": "6",
+"result_span": "۶",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۴ + ۵ = ۹",
+"expr": "4+5",
+"inputs": [],
+"result": "9",
+"result_span": "۹",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۴ + ۵ = ۹ تا کارتن برای اتاقِ خواب، و ۳ تا می‌مونه",
+"expr": "$1-$2",
+"inputs": [
+"c1",
+"c2"
+],
+"result": "3",
+"result_span": "۳",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "۲۵ ÷ ۴ = ۶، ۱ تا می‌مونه",
+"expr": "25%4",
+"inputs": [],
+"result": "1",
+"result_span": "۱",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c5",
+"span": "۲۶ ÷ ۴ = ۶ و ۳ تا می‌مونه",
+"expr": "26%4",
+"inputs": [],
+"result": "3",
+"result_span": "۳",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c6",
+"span": "۲۰ تا بسته چسب لازمه، ۱۶ تا داریم، ۴ تا کم میاد",
+"expr": "20-16",
+"inputs": [],
+"result": "4",
+"result_span": "۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c7",
+"span": "۳۰ تا قرنیز لازمه، ۲۵ تا داریم، ۶ تا کم میاد",
+"expr": "30-25",
+"inputs": [],
+"result": "6",
+"result_span": "۶",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "زمانِ کار: ۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت، ۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت. ۲۲ ÷ ۷ ≈ ۳٫۱۴ روز و ۲۰ ÷ ۷ ≈ ۲٫۸۷ روز.",
+"fields": {
+"problem_ref": "@P1",
+"calc": [
+{
+"id": "c1",
+"span": "۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت",
+"expr": "15/2",
+"inputs": [],
+"result": "7.5",
+"result_span": "۷ و ۵ دهم",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت",
+"expr": "10/4",
+"inputs": [],
+"result": "2.4",
+"result_span": "۲ و ۴ دهم",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۲۲ ÷ ۷ ≈ ۳٫۱۴ روز",
+"expr": "22/7",
+"inputs": [],
+"result": "3.14",
+"result_span": "۳٫۱۴",
+"approx": true,
+"approx_span": "≈",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "۲۰ ÷ ۷ ≈ ۲٫۸۷ روز",
+"expr": "20/7",
+"inputs": [],
+"result": "2.87",
+"result_span": "۲٫۸۷",
+"approx": true,
+"approx_span": "≈",
+"problem_ref": "@P1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده. داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل. داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰. مامانم کمکم کرد ۴ × ۳۰۰ = ۱۲۰۰ رو حساب کنم. اوستا گفت روزی ۷ مترمربع نصب می‌کنه، پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه.",
+"fields": {
+"problem_ref": "@P1",
+"others": [
+{
+"span": "فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده",
+"kind": "other_person"
+},
+{
+"span": "داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل",
+"kind": "other_person"
+},
+{
+"span": "داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰",
+"kind": "other_person"
+},
+{
+"span": "اوستا گفت روزی ۷ مترمربع نصب می‌کنه",
+"kind": "other_person"
+}
+],
+"calc": [
+{
+"id": "c1",
+"span": "۴ × ۳۰۰ = ۱۲۰۰",
+"expr": "4*300",
+"inputs": [],
+"result": "1200",
+"result_span": "۱۲۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "@P1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه",
+"expr": "22/7",
+"inputs": [],
+"result": "3",
+"result_span": "۳",
+"approx": true,
+"approx_span": "≈",
+"problem_ref": "@P1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه.",
+"fields": {
+"problem_ref": "@P1",
+"retract": [
+{
+"span": "قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t11#n1",
+"msg_id": "",
+"old_span": "۱۶۰"
+},
+"fix_span": "۱۷۰",
+"fix_value": "170",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "نه ببخشید، ۱۷۰ هم نیست، ۱۸۰ ـه.",
+"fields": {
+"problem_ref": "@P1",
+"retract": [
+{
+"span": "نه ببخشید، ۱۷۰ هم نیست، ۱۸۰ ـه",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t11#n1",
+"msg_id": "",
+"old_span": "۱۷۰"
+},
+"fix_span": "۱۸۰",
+"fix_value": "180",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "آره، همون ۳ میلیون و ۶۰ درسته.",
+"fields": {
+"problem_ref": "@P1",
+"others": [
+{
+"span": "همون ۳ میلیون و ۶۰ درسته",
+"kind": "aside"
+}
+]
+}
+},
+{
+"t": "دستمزدِ نصب متری ۱۵۰ نیست، ۱۸۰ هزاره.",
+"fields": {
+"problem_ref": "@P1",
+"retract": [
+{
+"span": "دستمزدِ نصب متری ۱۵۰ نیست، ۱۸۰ هزاره",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n5",
+"msg_id": "",
+"old_span": "۱۵۰"
+},
+"fix_span": "۱۸۰ هزاره",
+"fix_value": "180000",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "برگردیم سرِ ماشین: ماهی ۴۰۰ کیلومتر، هر ۱۰۰ کیلومتر ۸ لیتر، پس ۴ × ۸ = ۳۲ لیتر در ماه؛ لیتری ۳ هزار تومن، یعنی ۳۲ × ۳ = ۹۶ هزار تومن در ماه.",
+"fields": {
+"problem_ref": "t16#new:1",
+"parts": {
+"unknown": [],
+"data": [
+{
+"id": "n1",
+"span": "هر ۱۰۰ کیلومتر ۸ لیتر",
+"name": "مصرفِ بنزین در ۱۰۰ کیلومتر",
+"value": "8",
+"value_span": "۸",
+"unit": "لیتر",
+"problem_ref": "t16#new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "لیتری ۳ هزار تومن",
+"name": "قیمتِ هر لیتر",
+"value": "3000",
+"value_span": "۳ هزار",
+"unit": "تومن",
+"problem_ref": "t16#new:1",
+"replaces": ""
+}
+],
+"conditions": [],
+"whole": ""
+},
+"calc": [
+{
+"id": "c1",
+"span": "۴ × ۸ = ۳۲ لیتر در ماه",
+"expr": "$1/100*$2",
+"inputs": [
+"t16#n1",
+"n1"
+],
+"result": "32",
+"result_span": "۳۲",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t16#new:1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۳۲ × ۳ = ۹۶ هزار تومن در ماه",
+"expr": "$1*$2",
+"inputs": [
+"c1",
+"n2"
+],
+"result": "96000",
+"result_span": "۹۶ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t16#new:1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "۸ لیتر نیست، ۹ لیتره.",
+"fields": {
+"problem_ref": "t16#new:1",
+"retract": [
+{
+"span": "۸ لیتر نیست، ۹ لیتره",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t30#n1",
+"msg_id": "u30",
+"old_span": "۸ لیتر"
+},
+"fix_span": "۹ لیتره",
+"fix_value": "9",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "آره، همون ۳۶ درسته.",
+"fields": {
+"problem_ref": "t16#new:1",
+"calc": [
+{
+"id": "c1",
+"span": "همون ۳۶ درسته",
+"expr": "$1/100*$2",
+"inputs": [
+"t16#n1",
+"t30#n1"
+],
+"result": "36",
+"result_span": "۳۶",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t16#new:1",
+"replaces": "t30#c1"
+}
+]
+}
+},
+{
+"t": "برگردیم به پارکت. گامِ ۳ رو قبول ندارم؛ ۲۲ × ۸۵۰ هزار میشه ۱۸ میلیون و ۷۰۰ هزار تومن، منم همینو نوشتم: ۱۸ میلیون و ۷۰۰ تومن.",
+"fields": {
+"problem_ref": "@P1"
+}
+},
+{
+"t": "اون جملهٔ موکت رو کجا ثبت کردی؟ و اگه یه جمله‌ام هیچ‌جا ثبت نشده باشه، از کجا پیداش کنم؟",
+"fields": {
+"problem_ref": "@P1"
+}
+},
+{
+"t": "خطی که جابه‌جا کردم الان کجاست و چطور برش گردونم؟",
+"fields": {
+"problem_ref": "@P1"
+}
+}
+]
+}
