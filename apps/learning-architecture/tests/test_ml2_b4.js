@@ -11,8 +11,8 @@
 //           fold refuses a second close of the same target (same output with the flag off, or a later turn); on the recorded r34 turns
 //           dB2 t9 / dB3 t9 / pwC2 t26 and the eval case pl120 the store holds exactly one close
 //   fckeep  the five unbooked forecasts: an uncertain forecast holds only the item it overlaps (fcd03 / fcd05: the other forecast is
-//           booked), an uncertain forecast with < 2 readings asks once «how sure?» instead of a quiet hold (none when the coach's reply
-//           asks), and a due the model calls «unresolved» that the page's calendar reads as one day is booked on it (f29_183)
+//           booked; the uncertain one stays a quiet hold), a confidence with no claim words is no wordless 🎯, a forecast fix with no
+//           forecast id is held, and a due the model calls «unresolved» that the page's calendar reads as one day is booked on it (f29_183)
 //   stu     a calc judged on an input with no value in the store is unjudged: the coach block shows «·», never ✗, the shadow counts no
 //           wrong line; a line whose inputs are all there stays ✗ when wrong
 // Exit code 1 on any failure; prints «NO ERRORS» otherwise.
@@ -190,9 +190,7 @@ guard('fckeep', () => {
   FL('ML2_FCKEEP', true);
   r = run({}, msg, { fcast: [good] }, { uncertain: unc });
   ok(kinds(r.x, 'Forecast').length === 1 && kinds(r.x, 'Forecast')[0].payload.p === 80, 'flag ON: the other forecast of the message is booked (fcd03: «۸۰ درصد مطمئنم»)');
-  ok(r.x.asks.length === 1 && r.x.asks[0].field === 'fcast' && Q.candidate(Q.fromEv(r.x, r.F.state, {})[0]).kind === 'fcast_p', 'flag ON: the uncertain one is no quiet hold — ONE «how sure?» question (fcast_p) — ' + J(r.x.asks));
-  r = run({}, msg, { fcast: [good] }, { uncertain: unc, reply: 'این ۶۰ درصد احتمالِ پر شدنه یا ۶۰ درصدِ ظرفیت؟' });
-  ok(kinds(r.x, 'Forecast').length === 1 && !r.x.asks.length, 'flag ON: the coach\'s reply already asks — no page question');
+  ok(!r.x.asks.length && r.x.skipped.some(s => s.field === 'fcast' && /no page question/.test(s.reason)), 'flag ON: the uncertain one stays held as uncertain — a quiet hold, no new page question (no rise in closed questions) — ' + J(r.x.asks));
   // fcd05: a two-reading uncertain forecast asks as before, and the other forecast is booked
   const m5 = 'فکر کنم ۷۰ درصد نصب تا عصرِ شنبه تموم میشه، و احتمالش ۵۰ درصده که کاشی‌ها بشکنن یکی‌دوتا.';
   const tiles = { span: 'کاشی‌ها بشکنن یکی‌دوتا', p: 50, p_span: '۵۰ درصده', due: { span: '', hour: '', iso: '' }, outcome: { span: '', verdict: '' }, problem_ref: 'none' };
@@ -223,9 +221,7 @@ guard('fckeep', () => {
   // a confidence with no claim of hers in this message (r34 dB1 t13 «۶۵ درصد», pwC2 t29 «۸۰»): no wordless 🎯
   const bare = { fcast: [{ span: '', p: 65, p_span: '۶۵ درصد', due: { span: '', hour: '', iso: '' }, outcome: { span: '', verdict: '' }, problem_ref: 'none' }] };
   r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare);
-  ok(!kinds(r.x, 'Forecast').length && r.x.asks.length === 1 && r.x.skipped.some(s => /no wordless/.test(s.reason)), 'flag ON: a confidence with no claim words is held with ONE question, never a wordless 🎯');
-  r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare, { reply: 'این ۶۵ درصد برای کدام پیش‌بینی است؟' });
-  ok(!kinds(r.x, 'Forecast').length && !r.x.asks.length, 'flag ON: the coach\'s reply asks — held, no page question');
+  ok(!kinds(r.x, 'Forecast').length && !r.x.asks.length && r.x.skipped.some(s => /no wordless/.test(s.reason)), 'flag ON: a confidence with no claim words is held as uncertain (quiet: she answered the coach), never a wordless 🎯');
   FL('ML2_FCKEEP', false); r = run({}, 'نه، هنوز آزمون رو نگرفتم. ۶۵ درصد.', bare); FL('ML2_FCKEEP', true);
   ok(kinds(r.x, 'Forecast').length === 1, 'two-sided: flag OFF — booked as before (a 🎯 with no words)');
   FL('ML2_FCKEEP', false); r = run({}, '۸۰ درصد مطمئنم کابینت تا فردا نصب میشه', fd('unresolved'));

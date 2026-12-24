@@ -68193,10 +68193,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    the fold refuses any later second close of the same target; a direct close whose words are this output's answer
                    to a question NOT shown right before (held by Q4a) is held with that answer;
        ML2_FCKEEP  a forecast she states is never silently lost: an uncertain forecast holds only the forecast items it overlaps
-                   (not every forecast of the message), an uncertain forecast with fewer than two readings asks ONE «how sure?»
-                   question (none when the coach's reply asks) instead of a quiet hold, and a due the model calls «unresolved»
+                   (not every forecast of the message) — the uncertain one itself stays a quiet hold (no rise in closed questions:
+                   the coach may ask) — and a due the model calls «unresolved»
                    that the page's calendar reads as exactly one day is booked on that day (the page's reading); a confidence
-                   with no claim words of hers (an empty fcast span) is no wordless forecast — held with ONE question (none when the reply asks);
+                   with no claim words of hers (an empty fcast span) is no wordless forecast — a quiet hold (she answered the coach);
                    a fix of a forecast that names no forecast id (her objection to a settled verdict) is held as uncertain the same way;
        ML2_STU     a calc judged on an input that has no value in the store (her datum was dropped by the verifier, or never
                    booked) is UNJUDGED (calc.unjudged) — the coach block shows «·», never ✗, and the shadow counts no wrong line */
@@ -68331,10 +68331,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var unc = {}; (out.uncertain || []).forEach(function (u, ui) {
       var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true; if (f === "parts") unc["parts.data"] = true;
       if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
-      else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: her stated forecast is never a quiet hold
-        var rA = V.asks(str(ctx.reply));
-        skipped.push({ field: "fcast", i: "u" + ui, reason: "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked; " + (rA ? "the coach's reply already asks — no page question" : "ONE «how sure?» question") });
-        if (!rA) asks.push({ kind: "which", field: "fcast", span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "an uncertain forecast she stated (held, never dropped)" });
+      else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: held as uncertain (a quiet hold, the coach may ask) — and ONLY this item (uncHolds)
+        skipped.push({ field: "fcast", i: "u" + ui, reason: "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked for it, no page question (the coach may ask); the other forecasts of the message are booked" });
       } else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
         if (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span && !own(bad, "uncertain#")) holds.push(u); }
     });
@@ -68558,10 +68556,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     each("fcast", out.fcast, function (f, i) {
       if (!V.pOk(f.p, f.p_span, f.span)) return "p " + f.p + " is not a confidence reading outside the outcome";
       /* ml2-b4 (FCKEEP, r34 dB1 t13 / pwC2 t29): a confidence with NO claim words of hers in this message («65 percent» answering the coach) is no
-         wordless forecast — held, ONE question (none when the coach's reply asks); completing an earlier claim needs fcast.held_id (x7 proposal) */
-      if (flagOn("ML2_FCKEEP") && !str(f.span)) { var rA2 = V.asks(str(ctx.reply));
-        skipped.push({ field: "fcast", i: i, reason: "FCKEEP: a confidence «" + str(f.p_span) + "» with no claim of hers in this message — no wordless forecast; held" + (rA2 ? "; the coach's reply already asks — no page question" : "") });
-        if (!rA2) asks.push({ kind: "recheck", field: "fcast", i: i, span: str(f.p_span), src_msg: mid, why: "a confidence with no claim words in her message: which forecast is it for?" });
+         wordless forecast — held as uncertain (quiet: no page question, the coach asked for it); completing an earlier claim needs fcast.held_id (x7) */
+      if (flagOn("ML2_FCKEEP") && !str(f.span)) {
+        skipped.push({ field: "fcast", i: i, reason: "FCKEEP: a confidence «" + str(f.p_span) + "» with no claim of hers in this message — no wordless forecast; held as uncertain (a quiet hold: she answered the coach, who has it)" });
         return ""; }
       /* ml2-b4 (FCKEEP, f29_183): «unresolved» is no competing day — when the page's calendar reads her due as exactly one day, that day is booked */
       if (flagOn("ML2_FCKEEP") && f.due && f.due.span && str(f.due.iso) === "unresolved" && G) { var rr = V.whenCheck(f.due, base, G);
