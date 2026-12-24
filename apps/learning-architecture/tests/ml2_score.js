@@ -28,6 +28,7 @@
 // its wrong items the verifier or the ask queue would catch versus let through (= HARMFUL: an irreversible effect applied wrongly).
 //
 // Usage: node tests/ml2_score.js <dir|file.jsonl> [--json <file>|-] [--ids <file with one case id per line>] [--exclude <ids file>] [--quiet]
+//        [--strict-spans]   (ml2-b1: spans compared character-exact after norm(), the S6 rule; default = span equivalence, see spanEq)
 // Output: a short table on stdout, and the full JSON (stdout with «--json -»). Nothing here sets a gate number: the per-field numbers ARE
 // the measurement the family switch gates are read from (§7.4 (1)); no conventional threshold is applied.
 'use strict';
@@ -77,15 +78,34 @@ function fateKey(slot, out, i) {
 }
 
 /* ---------- item comparison ---------- */
+/* SPAN EQUIVALENCE (ml2-b1 item 4, WORKLOG 213 decision 2): two spans are the same span when, after the verifier's norm(), they differ only
+   at their two ends by punctuation and by boundary particles — the closed class of conjunctions / object and focus particles that start or
+   end a clause without changing what it says («که», «را/رو», «هم», «و», «پس», «ولی/اما», «یعنی», «خب»). A content word, a number, a negation
+   («نه») or a frame («مسئله اینه:») is never stripped, so the meaning span must be the same. The score's bar is unchanged otherwise; the
+   old character-exact comparison stays available (opts.spans = 'strict', --strict-spans) so both numbers are reported side by side. */
+const BOUNDARY = ['که', 'را', 'رو', 'هم', 'و', 'پس', 'ولی', 'اما', 'یعنی', 'خب'].map(w => V.norm(w));
+const EDGE = /^[\s.!?\u061F\u060C,;\u061B:\u2026«»"'()\[\]\-\u2014\u2013]+|[\s.!?\u061F\u060C,;\u061B:\u2026«»"'()\[\]\-\u2014\u2013]+$/g;
+function spanCore(x) {
+  let t = V.norm(String(x == null ? '' : x)).replace(EDGE, ''), w = t.split(' ').filter(Boolean), moved = true;
+  while (moved && w.length) { moved = false;
+    if (w.length > 1 && BOUNDARY.indexOf(w[0].replace(EDGE, '')) >= 0) { w.shift(); moved = true; }
+    if (w.length > 1 && BOUNDARY.indexOf(w[w.length - 1].replace(EDGE, '')) >= 0) { w.pop(); moved = true; }
+    t = w.join(' ').replace(EDGE, ''); w = t.split(' ').filter(Boolean); }
+  return w.join(' ');
+}
+const spanEq = (a, b) => a === b || V.norm(a) === V.norm(b) || (!!spanCore(a) && spanCore(a) === spanCore(b));
+let SPAN_MODE = 'equiv';
+const isSpanKey = k => typeof k === 'string' && /(^|_)span$/.test(k);
 const isNumStr = s => typeof s === 'string' && s.trim() !== '' && isFinite(Number(s));
-function same(a, b) {
+function same(a, b, key) {
+  if (typeof a === 'string' && typeof b === 'string' && SPAN_MODE === 'equiv' && isSpanKey(key) && spanEq(a, b)) return true;
   if (typeof a === 'string' && typeof b === 'string') return a === b || V.norm(a) === V.norm(b) || (isNumStr(a) && isNumStr(b) && V.numEq(Number(a), Number(b)));
   if (typeof a === 'number' && typeof b === 'number') return V.numEq(a, b);
   if ((typeof a === 'number' && isNumStr(b)) || (typeof b === 'number' && isNumStr(a))) return V.numEq(Number(a), Number(b));
-  if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => same(x, b[i]));
+  if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => same(x, b[i], key));
   if (a && b && typeof a === 'object' && typeof b === 'object') {
     const ks = new Set(Object.keys(a).concat(Object.keys(b)));
-    for (const k of ks) if (!same(a[k], b[k])) return false;
+    for (const k of ks) if (!same(a[k], b[k], k)) return false;
     return true;
   }
   return a === b;
@@ -110,9 +130,10 @@ function anchorEq(slot, a, b) {
   return overlap(sa, sb);
 }
 /* one-to-one matching: exact pairs first, then anchor pairs, both greedy in order */
+const SPAN_SLOTS = ['parts.unknown', 'parts.conditions', 'parts.whole'];   // their items ARE spans (bare strings)
 function match(slot, L, O) {
-  const usedL = new Set(), pairs = [];
-  O.forEach((o, j) => { const i = L.findIndex((l, k) => !usedL.has(k) && same(l, o)); if (i >= 0) { usedL.add(i); pairs.push({ i, j, exact: true }); } });
+  const usedL = new Set(), pairs = [], key = SPAN_SLOTS.indexOf(slot) >= 0 ? 'span' : '';
+  O.forEach((o, j) => { const i = L.findIndex((l, k) => !usedL.has(k) && same(l, o, key)); if (i >= 0) { usedL.add(i); pairs.push({ i, j, exact: true }); } });
   const usedO = new Set(pairs.map(p => p.j));
   O.forEach((o, j) => { if (usedO.has(j)) return; const i = L.findIndex((l, k) => !usedL.has(k) && anchorEq(slot, l, o)); if (i >= 0) { usedL.add(i); usedO.add(j); pairs.push({ i, j, exact: false }); } });
   return pairs;
@@ -178,11 +199,14 @@ function fates(out, c) {
 function blank() { return { label: 0, out: 0, tp: 0, exact_items: 0, cases: 0, exact_cases: 0, active: 0, exact_active: 0, dropped: 0, dropped_correct: 0, wrong: 0, caught_verifier: 0, caught_ask: 0, held: 0, let_through: 0, missed: 0 }; }
 const ratio = (a, b) => b ? a / b : null;
 function score(records, opts) {
-  opts = opts || {};
+  opts = opts || {}; const prevMode = SPAN_MODE; SPAN_MODE = opts.spans === 'strict' ? 'strict' : 'equiv';
+  try { return score1(records, opts); } finally { SPAN_MODE = prevMode; }
+}
+function score1(records, opts) {
   const all = opts.cases || E.loadAll(), excl = new Set(opts.exclude || []), want = opts.ids ? new Set(opts.ids) : null;   // opts.cases: another case list (the recorded tour turns, ml2_real_arm --rec)
   const cases = all.filter(c => !excl.has(c.id) && (!want || want.has(c.id)));
   const S = {}; SLOTS.forEach(s => { S[s] = blank(); });
-  const rep = { contract: E.SCHEMA.properties.v.const, cases_in_set: cases.length, scored: 0, missing: 0, malformed: 0, malformed_ids: [], unknown_ids: [] };
+  const rep = { contract: E.SCHEMA.properties.v.const, spans: SPAN_MODE, cases_in_set: cases.length, scored: 0, missing: 0, malformed: 0, malformed_ids: [], unknown_ids: [] };
   const known = new Set(all.map(c => c.id)); Object.keys(records).forEach(id => { if (!known.has(id)) rep.unknown_ids.push(id); });
   for (const c of cases) {
     const rec = records[c.id] ? normRecord(c.id, records[c.id]) : null;   // a bare output, a recording with out or raw, or an error record
@@ -230,7 +254,7 @@ function score(records, opts) {
 const pc = x => x === null || x === undefined ? '   —' : (Math.round(x * 1000) / 10).toFixed(1).padStart(5) + '%';
 function table(rep) {
   const L = [];
-  L.push('ml2 scorer — contract ' + rep.contract + '; cases ' + rep.cases_in_set + ', scored ' + rep.scored + ', missing ' + rep.missing + ', malformed ' + rep.malformed);
+  L.push('ml2 scorer — contract ' + rep.contract + ', spans ' + (rep.spans || 'equiv') + '; cases ' + rep.cases_in_set + ', scored ' + rep.scored + ', missing ' + rep.missing + ', malformed ' + rep.malformed);
   L.push('field'.padEnd(17) + 'label'.padStart(6) + 'out'.padStart(5) + '     P' + '      R' + '  exact' + '  ex/act' + '  drop' + '  wrong' + ' ver' + ' ask' + ' held' + ' thru' + ' miss');
   for (const [k, f] of Object.entries(rep.fields)) {
     if (!f.label && !f.out) continue;
@@ -243,14 +267,14 @@ function table(rep) {
   return L.join('\n');
 }
 
-module.exports = { SLOTS, IRREVERSIBLE, score, table, readRecords, normRecord, parseRaw, itemsOf, match, same, anchorEq };
+module.exports = { SLOTS, IRREVERSIBLE, score, table, readRecords, normRecord, parseRaw, itemsOf, match, same, anchorEq, spanEq, spanCore, BOUNDARY };
 
 if (require.main === module) {
   const a = process.argv.slice(2), opt = k => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
   const src = a.find((x, i) => x.charAt(0) !== '-' && !['--json', '--ids', '--exclude'].includes(a[i - 1]));
   if (!src) { console.log('usage: node tests/ml2_score.js <dir|file.jsonl> [--json <file>|-] [--ids <file>] [--exclude <file>] [--quiet]'); process.exit(2); }
   const ids = f => f ? fs.readFileSync(f, 'utf8').split(/\s+/).filter(Boolean) : undefined;
-  const rep = score(readRecords(src), { ids: ids(opt('--ids')), exclude: ids(opt('--exclude')) });
+  const rep = score(readRecords(src), { ids: ids(opt('--ids')), exclude: ids(opt('--exclude')), spans: a.includes('--strict-spans') ? 'strict' : 'equiv' });
   if (!a.includes('--quiet')) console.log(table(rep));
   const j = opt('--json');
   if (j === '-') console.log(JSON.stringify(rep, null, 1)); else if (j) fs.writeFileSync(j, JSON.stringify(rep, null, 1));

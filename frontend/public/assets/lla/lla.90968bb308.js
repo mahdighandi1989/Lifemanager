@@ -68173,8 +68173,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   EV.event = function (kind, o) {
     if (!KSET[kind]) throw new Error("a49: unknown event kind " + kind);
     o = o || {};
-    return { id: str(o.id), kind: kind, at: str(o.at), src_msg: str(o.src_msg), span: str(o.span), problem_id: str(o.problem_id), by: str(o.by), run: str(o.run),
+    var ev = { id: str(o.id), kind: kind, at: str(o.at), src_msg: str(o.src_msg), span: str(o.span), problem_id: str(o.problem_id), by: str(o.by), run: str(o.run),
       payload: copy(o.payload || {}), derive: o.derive ? copy(o.derive) : null, supersedes: o.supersedes ? str(o.supersedes) : null };
+    if (o.prob_from) ev.prob_from = str(o.prob_from);   // ml2-b1 item 7: how the event's problem was named — "item" (its own problem_ref), "message" (the message default), "none"
+    return ev;
   };
   EV.check = function (e) {
     var errs = [];
@@ -68284,7 +68286,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     function lid(x) { x = str(x); return own(localIds, x) ? run + "#" + x : x; }
     var localIds = {}; ((out.parts || {}).data || []).forEach(function (d) { localIds[d.id] = true; }); (out.calc || []).forEach(function (c) { localIds[c.id] = true; });
     function push(kind, o, pr) {
-      events.push(EV.event(kind, Object.assign({ id: "ev_" + run + "_" + (++n), at: at, src_msg: mid, by: by, run: run, problem_id: pr === undefined || str(pr) === "" ? defPid : pref(pr) }, o)));   // an item's own problem_ref overrides the message default; "none" = no problem
+      var own1 = !(pr === undefined || str(pr) === ""), pid1 = own1 ? pref(pr) : defPid;
+      events.push(EV.event(kind, Object.assign({ id: "ev_" + run + "_" + (++n), at: at, src_msg: mid, by: by, run: run, problem_id: pid1, prob_from: pid1 === "" ? "none" : own1 ? "item" : "message" }, o)));   // an item's own problem_ref overrides the message default; "none" = no problem
     }
     function drop(field, i, reason, x) {
       dropped.push({ field: field, i: i, reason: reason });
@@ -68322,22 +68325,46 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var dims = {}; ((ctx.open || {}).data || []).forEach(function (d) { dims[d.id] = V.unitDim(d.unit || ""); });
     var vals = {}; ((ctx.open || {}).data || []).forEach(function (d) { vals[d.id] = num(d.value); }); ((ctx.open || {}).calcs || []).forEach(function (c) { vals[c.id] = num(c.result); });
     ((ctx.open || {}).calcs || []).forEach(function (c) { var k = 0, r = c.replaced_by; while (r && own(vals, r) && k++ < 16) { vals[c.id] = vals[r]; r = (((ctx.open || {}).calcs || []).filter(function (y) { return y.id === r; })[0] || {}).replaced_by; } });   // ruling 4: a replaced line's value is the live line's
+    var openData = {}; ((ctx.open || {}).data || []).forEach(function (d) { openData[d.id] = d; });
+    /* ml2-b1 (G15): a fix of a datum written under a scale word carries that scale (ruling 3b, now for a fix): her bare «170» for the datum
+       «160 thousand» reads 170 000. scaleFix(id, span, value, oldSpan) ⇒ null (no carried scale, or her fix has a scale of its own: the usual
+       rules), {v} (the value to store), or {why} (two readings stay possible: nothing is stored — the caller drops the item, a retract asks).
+       The bare reading is read under the scale only when her words show it: the old number she restates bare equals the datum under it */
+    function scaleFix(id, span, value, oldSpan) {
+      var d = openData[id]; if (!d || !d.value_span || value === "" || value == null || !isFinite(num(value))) return null;
+      var S = V.carried(d.value_span, d.value); if (!S.length) return null;
+      var CR = V.carryReadings(span, S); if (!CR.length) return null;
+      var n = num(value); if (CR.some(function (x) { return V.numEq(x, n); })) return { v: n };
+      if (!V.hasReading(span, value)) return null;
+      var os = str(oldSpan), k = null; if (os) S.forEach(function (sc) { if (k == null && V.carryReadings(os, [sc]).some(function (x) { return V.numEq(x, num(d.value)); })) k = sc; });
+      if (k != null) return { v: clean(n * k) };
+      return { why: "«" + str(span) + "» for «" + str(d.value_span) + "»: " + fmt(n) + " or " + S.map(function (sc) { return fmt(clean(n * sc)); }).join(" or ") + " — the scale is not in her words" };
+    }
+    var retractOf = {}; (out.retract || []).forEach(function (r) { var t = r.target || {}; if (r.mode === "fix" && t.kind === "datum" && t.id && !own(retractOf, t.id)) retractOf[t.id] = r; });
     each("parts.data", (out.parts || {}).data, function (d) {
-      if (d.value !== "" && !V.hasReading(d.value_span, d.value)) return "value " + d.value + " is not a reading of «" + d.value_span + "»";
+      var dsc = d.replaces ? scaleFix(d.replaces, d.value_span, d.value, retractOf[d.replaces] && retractOf[d.replaces].target.old_span) : null;
+      if (dsc && dsc.why) return "value of a replacing datum: " + dsc.why;
+      if (dsc) d = Object.assign({}, d, { value: fmt(dsc.v) });
+      else if (d.value !== "" && !V.hasReading(d.value_span, d.value)) return "value " + d.value + " is not a reading of «" + d.value_span + "»";
       if (d.value_span && !V.spanIn(d.value_span, d.span)) return "value_span is not inside span";
       if (!V.unitIn(d.unit, d.span)) return "unit «" + d.unit + "» is not in her span";
       dims[d.id] = V.unitDim(d.unit || ""); vals[d.id] = num(d.value);
-      push("Datum", { span: d.span, payload: { rid: run + "#" + d.id, name: str(d.name), value: str(d.value), unit: str(d.unit), value_span: str(d.value_span), replaces: str(d.replaces) } }, d.problem_ref);
+      /* ml2-b1 (G11): a datum that replaces one which a retract of the same message also fixes is the SAME correction — the retract applies it
+         (with her fix's unit and scale, or asks); the Datum keeps the link only (no second, no-op fix) */
+      var dp = { rid: run + "#" + d.id, name: str(d.name), value: str(d.value), unit: str(d.unit), value_span: str(d.value_span), replaces: str(d.replaces) };
+      if (d.replaces && own(retractOf, d.replaces) && !unc.retract) dp.fixed_by = "retract";
+      push("Datum", { span: d.span, payload: dp }, d.problem_ref);
       return "";
     });
     /* ruling 3a: the same-message fixes of a datum or a calc value, in her writing order — a line is checked on the values her message has
        given by the time she writes it (a fix written before it applies, one written after does not) */
-    var openData = {}; ((ctx.open || {}).data || []).forEach(function (d) { openData[d.id] = d; });
     var fixes = [];
     if (!unc.retract) (out.retract || []).forEach(function (r, i) {
       var t = r.target || {}; if (r.mode !== "fix" || bad["retract#" + i] || bad["retract#"] || (t.kind !== "datum" && t.kind !== "calc") || !t.id) return;
       var fr = r.fix_range || {}, isR = str(fr.lo) !== "" || str(fr.hi) !== "", v = NaN;
+      var fsc = t.kind === "datum" && !isR ? scaleFix(t.id, r.fix_span, r.fix_value, t.old_span) : null;
       if (isR) v = NaN;   // a range has no single value: a line on it cannot be checked on one
+      else if (fsc) { if (fsc.why) return; v = fsc.v; }
       else if (r.fix_value !== "" && r.fix_value != null && V.hasReading(r.fix_span, r.fix_value)) { var cv = EV.fixNum(V, r.fix_span, r.fix_value, t.kind === "datum" && openData[t.id] ? str(openData[t.id].unit) : ""); if (!cv) return; v = cv.v; }
       else return;
       fixes.push({ pos: posOf(r.span), id: str(t.id), v: v });
@@ -68432,7 +68459,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     each("guess_res", out.guess_res, function (g) { push("GuessRes", { span: g.span, payload: { guess_id: g.guess_id, res: g.res } }); return ""; });
     var st0 = null; function stateNow() { if (!st0) st0 = meta.log ? EV.fold(meta.log, {}) : null; return st0; }
     each("retract", out.retract, function (r, i) {
-      if (r.fix_value !== "" && !V.hasReading(r.fix_span, r.fix_value)) return "fix_value " + r.fix_value + " is not a reading of «" + r.fix_span + "»";
+      var rsc = r.mode === "fix" && (r.target || {}).kind === "datum" ? scaleFix(r.target.id, r.fix_span, r.fix_value, r.target.old_span) : null;   // ml2-b1 (G15)
+      if (rsc && rsc.why) return "the fix's scale: " + rsc.why;
+      if (!rsc && r.fix_value !== "" && !V.hasReading(r.fix_span, r.fix_value)) return "fix_value " + r.fix_value + " is not a reading of «" + r.fix_span + "»";
       /* ml2.x5 (ruling 1): a fix whose new value is a RANGE — its two ends, each her number (V50.rangeOk); fix_value is "" then */
       var fr = r.fix_range || {}, isR = str(fr.lo) !== "" || str(fr.hi) !== "";
       if (isR && (r.mode !== "fix" || str(r.fix_value) !== "" || !V.rangeOk(r.fix_span, fr.lo, fr.hi))) return "fix_range " + str(fr.lo) + ".." + str(fr.hi) + " is not her range «" + r.fix_span + "»";
@@ -68454,12 +68483,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var pk = { corr_id: run + "#k" + (i + 1), mode: "fix", target: copy(r.target), fix_span: str(r.fix_span), fix_value: str(r.fix_value), fix_expr: str(r.fix_expr),
         when: r.when && r.when.span ? whenOf(r.when) : null, rests: (r.rests || []).slice() };
       if (isR) pk.fix_range = { lo: str(fr.lo), hi: str(fr.hi) };
+      if (rsc) { pk.said = str(r.fix_value); pk.fix_value = fmt(rsc.v); }   // the stored value carries the datum's scale; her number is kept as said
       push("Correction", { span: r.span, payload: pk }); evPos[events[events.length - 1].id] = posOf(r.span);
       return "";
     });
     one("goal_update", out.goal_update, out.goal_update && out.goal_update.text, function (g) {
       var og = (ctx.open || {}).goal, ogt = og ? str(og.text || og) : "";
       var bad2 = V.readings(g.text).filter(function (x) { return !V.hasReading(g.span, x) && !(ogt && V.hasReading(ogt, x)); }); if (bad2.length) return "a number of the goal is neither in her span nor in the open goal: " + bad2.join(",");
+      var gw = V.goalWordsOk(g.text, g.span, ogt); if (gw) return "goal text: " + gw;   // ml2-b1 item 5
       push("GoalUpdate", { span: g.span, payload: { text: g.text } }); return "";
     });
     each("defer", out.defer, function (d) { push("Defer", { span: d.ask_span, src_msg: d.msg_id, payload: { msg_id: d.msg_id, ask: str(d.ask_span) } }); return ""; });
@@ -68528,7 +68559,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var ver = {}, der = {}, cause = {}, inputsOf = {}, wrote = {};   // wrote: a line's input values when she wrote it (derive.vals, ruling Q1)
     function writeVals(e) { var w = e.derive && e.derive.vals; return Array.isArray(w) && w.length === (e.derive.inputs || []).length ? w.map(str) : null; }   // ver: when the record's value last changed (what its dependents compare); der: when it was (re)derived
     function rec(view, id) { return own(M[view], id) ? M[view][id] : null; }
-    function put(view, id, r) { if (!own(M[view], id)) ORDER[view].push(id); M[view][id] = r; }
+    /* ml2-b1 item 7 (bind35 ruling 2, A34-28 / R34-D-15): per-record PROVENANCE fixed at write time — the problem the record was booked
+       under, how that problem was named (prob_from), the event and her message. Set once, when the record is first written; a later fix,
+       re-value or take-back never moves it. EV.ofProblem reads it: «which records belong to problem P» is an id lookup, never word overlap */
+    var PROV = {}, curE = null;
+    function put(view, id, r) { if (!own(M[view], id)) { ORDER[view].push(id); if (curE && !own(PROV, id)) PROV[id] = { view: view, problem_id: str(r && r.problem_id), from: str(curE.prob_from || ""), ev: curE.id, msg: str(curE.src_msg), at: str(curE.at) }; } M[view][id] = r; }
     function node(id, inputs, i) { inputsOf[id] = (inputs || []).slice(); ver[id] = i; der[id] = i; }
     /* bump: her value of the record changed at i (it is re-derived there too, unless keepDer: a replaced line keeps its own derivation) */
     function bump(id, i, e, old, nw, keepDer) { if (own(ver, id) && i > ver[id]) { ver[id] = i; if (!keepDer) der[id] = i; cause[id] = { seq: i, at: e.at, frag: str(old), fix: str(nw), by: e.id }; } }
@@ -68556,6 +68591,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var fr = p.fix_range || null, isR = !!(fr && (str(fr.lo) !== "" || str(fr.hi) !== ""));
       if (!isR && (p.fix_value === "" || p.fix_value == null)) return refuse(e, "no-op: the fix has no value", false, t.id);
       var us = [], seen = {}; V.unitsIn(p.fix_span || "").forEach(function (u) { if (!seen[u.key]) { seen[u.key] = true; us.push(u); } });
+      if (!us.length && p.fix_unit) { var fu = V.unitInfo(p.fix_unit); if (fu) us.push(fu); else if (!d.unit) us.push({ key: str(p.fix_unit) }); else if (V.norm(p.fix_unit) !== V.norm(d.unit)) return refuse(e, "incommensurable units: " + str(p.fix_unit) + " / " + d.unit, true, t.id); }
       if (us.length > 1) return refuse(e, "several units in the fix: " + us.map(function (u) { return u.key; }).join(", "), true, t.id);
       var ratio = 1, unit = d.unit;
       if (us.length && d.unit) { var r = V.unitRatio(us[0].key, d.unit); if (r == null) return refuse(e, "incommensurable units: " + us[0].key + " / " + d.unit, true, t.id); ratio = r; }
@@ -68649,7 +68685,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     }
 
     log.forEach(function (e, i) {
-      if (idx[e.id] !== i) return;
+      if (idx[e.id] !== i) return; curE = e;
       if (e.kind === "Undo") { var j = own(idx, e.supersedes) ? idx[e.supersedes] : -1, okU = j >= 0 && j < i && takeable(log[j]);
         trail.push({ ev: e.id, kind: "Undo", status: !okU ? "refused" : undone[e.id] ? "undone" : "applied", target: str(e.supersedes), reason: okU ? "" : "nothing to take back" }); return; }
       if (undone[e.id]) { trail.push({ ev: e.id, kind: e.kind, status: "undone", target: str((e.payload && (e.payload.target || {}).id) || (e.payload && e.payload.rid) || "") }); return; }
@@ -68658,7 +68694,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       switch (e.kind) {
         case "NewProblem": put("problems", p.rid, { id: p.rid, statement: str(p.statement), kind: str(p.kind), nat: str(p.nat), own: str(p.own || "her"), at: e.at, src_msg: e.src_msg }); break;
         case "Datum":
-          if (p.replaces && rec("data", p.replaces)) { fixDatum(e, i, { fix_value: p.value, fix_span: p.value_span || e.span, corr_id: p.rid, rests: [] }, { kind: "datum", id: p.replaces, msg_id: "", old_span: "" }, rec("data", p.replaces)); }
+          /* ml2-b1 (G10): the fix carries the replacing datum's own unit (her value_span alone names none); a retract of the same message owns the fix (G11) */
+          if (p.replaces && rec("data", p.replaces) && p.fixed_by !== "retract") { fixDatum(e, i, { fix_value: p.value, fix_span: p.value_span || e.span, fix_unit: str(p.unit), corr_id: p.rid, rests: [] }, { kind: "datum", id: p.replaces, msg_id: "", old_span: "" }, rec("data", p.replaces)); }
           x = rec("data", p.rid);
           if (x) { var o0 = x.value; x.value = str(p.value); x.unit = str(p.unit); bump(p.rid, i, e, o0, x.value); }
           else { x = { id: p.rid, name: str(p.name), value: str(p.value), unit: str(p.unit), problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] };
@@ -68789,7 +68826,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var state = {};
     VIEW_KEYS.forEach(function (k) { state[k] = ORDER[k].map(function (id) { var r = copy(M[k][id]); delete r.kind_; return r; }); });
     ["promises", "past", "said", "rejected", "corrections", "asks", "story", "coach"].forEach(function (k) { state[k] = copy(st[k]); });
+    state.prov = copy(PROV);
     return { state: state, trail: trail };
+  };
+  /* ml2-b1 item 7: the records booked under problem pid at write time, in writing order ⇒ [{view, id, rec, prov}] (pure; a record whose
+     problem was not named — prob_from "none" — belongs to no problem). Nothing in the page reads it yet: the a45 📜 import keeps its own
+     reading until the STORY switch (design §4.1 «ml2.x6 proposal») */
+  EV.ofProblem = function (state, pid) {
+    var P = (state && state.prov) || {}, out = []; pid = str(pid); if (!pid) return out;
+    VIEW_KEYS.forEach(function (v) { ((state && state[v]) || []).forEach(function (r) { var pv = P[r.id]; if (pv && pv.view === v && pv.problem_id === pid) out.push({ view: v, id: r.id, rec: r, prov: pv }); }); });
+    return out.sort(function (a, b) { return a.prov.at < b.prov.at ? -1 : a.prov.at > b.prov.at ? 1 : 0; });
   };
   EV.state = function (log, opts) { return EV.fold(log, opts).state; };
 
@@ -68851,7 +68897,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
     TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF",
     NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
-    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه",
+    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند ; ژانویه فوریه مارس آوریل/آپریل مه ژوئن ژوئیه/جولای اوت/آگوست سپتامبر اکتبر نوامبر دسامبر",
     RELDAYS: "امروز=0 امشب=0 فردا=1 فرداشب=1 پس|فردا=2 پس|فرداشب=2 دیروز=-1 دیشب=-1 پریروز=-2 پریشب=-2",
@@ -69025,6 +69071,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         if (std.groups.length > 1) std.groups.forEach(function (g) { put(g.v, g.st); });
         if (p.ord && p.ord >= 2) put(std.v / p.ord, std.st / p.ord);
       });
+      /* ml2-b1 (G14): a MIXED number — a whole, the joiner, then a fraction written as a count and an ordinal denominator («2 and 4 tenths»
+         = 2 + 4/10; «3 and one quarter» = 3 + 1/4). The same closed classes as above (number words, the joiner, the ordinal suffix); its step
+         is the fraction's unit (1/ord). Added to the readings, never replacing one */
+      if (p.ord && p.ord >= 2) {
+        var lastJ = -1; p.atoms.forEach(function (x, k) { if (x.k === "j") lastJ = k; });
+        if (lastJ > 0 && lastJ < p.atoms.length - 1) {
+          var hs = combos(p.atoms.slice(0, lastJ)), ts = combos(p.atoms.slice(lastJ + 1));
+          hs.forEach(function (h) { var hv = phraseStd(h); if (!hv) return; ts.forEach(function (t) { var tv = phraseStd(t); if (!tv || tv.v >= p.ord) return; put(hv.v + tv.v / p.ord, 1 / p.ord); }); });
+        }
+      }
       // every single number of the phrase is also a reading (a list: two-or-three; 8 and 9 make 72)
       p.atoms.forEach(function (x) { if (x.k === "n") put(x.v, x.st); if (x.k === "d") { x.lit.alts.forEach(function (y) { put(y.v, y.st); }); x.lit.pieces.forEach(function (y) { put(y, 1); }); } });
       if (p.ord) put(p.ord, 1);
@@ -69151,17 +69207,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   };
 
   /* ---------- units ---------- */
-  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UNIT_INFO = {};
+  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UPER = [], UNIT_INFO = {};
   T.UNITS.split("|").forEach(function (sec) {
     var i = sec.indexOf("="), dim = sec.slice(0, i), list = sec.slice(i + 1).split(",");
     if (dim === "suffix") { USUF = list.map(norm); return; }
+    if (dim === "per") { UPER = list.map(norm); return; }   // ml2-b1 (G10): the word joining a compound unit («metre per second»)
     list.forEach(function (e) {
       var star = e.indexOf("*"), name = star >= 0 ? e.slice(0, star) : e, fx = star >= 0 ? e.slice(star + 1).split("~") : null;
       var k = norm(name.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true;
       UNIT_INFO[k] = { key: k, dim: dim, cls: fx ? dim + (fx[1] ? "~" + fx[1] : "") : "u:" + k, f: fx ? Number(fx[0]) : null };
     });
   });
-  V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); return Object.prototype.hasOwnProperty.call(UNIT_KEYS, k) ? UNIT_KEYS[k] : ""; };
+  V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); if (Object.prototype.hasOwnProperty.call(UNIT_KEYS, k)) return UNIT_KEYS[k]; var c = compoundOf(u); return c ? c.dim : ""; };
   V.unitIn = function (unit, span) { return !unit || V.spanIn(unit, span); };
   function infoOfJoined(j) {   // a table unit, also fused to a scale word or followed by a suffix (the adjective -i, the copula -e)
     var cands = [j]; USUF.forEach(function (f) { if (j.length > f.length && j.slice(-f.length) === f) cands.push(j.slice(0, -f.length)); });
@@ -69179,19 +69236,27 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     for (var i = 0; i < tk.length;) {
       var hit = 0;
       for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = infoOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
+      /* ml2-b1 (G10): a compound unit — a unit, the table's «per» word, a unit («metre per second») — is ONE unit: its dimension the ratio of
+         the two, its factor the ratio of their factors (null when either has none), its key her words joined by the per word */
+      if (hit && i + hit + 1 < tk.length && UPER.indexOf(tk[i + hit].v) >= 0) {
+        for (var L2 = Math.min(3, tk.length - i - hit - 1); L2 >= 1; L2--) { var b = infoOfJoined(tk.slice(i + hit + 1, i + hit + 1 + L2).map(function (t) { return t.v; }).join(""));
+          if (b) { var a = out.pop(); out.push({ key: a.key + " " + tk[i + hit].v + " " + b.key, dim: a.dim + "/" + b.dim, cls: a.cls + "/" + b.cls, f: a.f != null && b.f != null ? a.f / b.f : null, fn: a.f, fd: b.f }); hit += 1 + L2; break; } }
+      }
       i += hit || 1;
     }
     return out;
   };
   V.unitsOf = function (span) { return V.unitsIn(span).map(function (x) { return x.dim; }); };
   /* one unit word ⇒ its table entry, or null when the table does not classify it */
-  V.unitInfo = function (u) { var k = norm(u).replace(/ /g, ""); return k ? infoOfJoined(k) : null; };
+  function compoundOf(u) { var L = V.unitsIn(u || ""); return L.length === 1 && L[0].dim.indexOf("/") > 0 ? L[0] : null; }
+  V.unitInfo = function (u) { var k = norm(u).replace(/ /g, ""); return k ? infoOfJoined(k) || compoundOf(u) : null; };
   /* commensurable units: the EXACT factor r with 1 a = r b, or null (unclassified, another dimension, another group, or a unit without a
      fixed ratio). Same unit ⇒ 1. No conventional conversion (a month is not 30 days). */
   V.unitRatio = function (a, b) {
     var x = V.unitInfo(a), y = V.unitInfo(b); if (!x || !y) return null;
     if (x.key === y.key) return 1;
     if (x.cls !== y.cls || x.f == null || y.f == null) return null;
+    if (x.fd != null || y.fd != null) { var xn = x.fd != null ? x.fn : x.f, xd = x.fd != null ? x.fd : 1, yn = y.fd != null ? y.fn : y.f, yd = y.fd != null ? y.fd : 1; return (xn * yd) / (xd * yn); }   // a compound unit: one division of the products, so 3600 / 1000 stays exact
     return x.f / y.f;
   };
   /* additive mixing only: a + or - whose two sides carry different table dimensions; products, ratios, powers have no table dimension */
@@ -69218,6 +69283,27 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   var RD = words(T.RELDAYS).map(function (e) { var p = e.split("="); return { parts: p[0].split("|").map(norm), n: Number(p[1]) }; });
   V.MONTHS_JALALI = MO.map(function (vs) { return vs[0].join(""); });
   V.MONTHS_GREGORIAN = MG.map(function (vs) { return vs[0].join(""); });
+  /* ml2-b1 (item 5): a word of the calendar grammar's own tables (a month, a weekday, a relative day, a calendar word), with the table's suffixes */
+  V.calWord = function (w) {
+    w = norm(w).replace(/ /g, ""); if (!w) return false;
+    var L = []; MO.concat(MG).forEach(function (vs) { vs.forEach(function (v) { L.push(v.join("")); }); }); WD.forEach(function (v) { L.push(v.join("")); }); RD.forEach(function (r) { L.push(r.parts.join("")); });
+    Object.keys(CW).forEach(function (k) { if (k !== "suf" && k !== "fold") CW[k].forEach(function (x) { L.push(x.replace(/ /g, "")); }); });
+    return inL(L, w);
+  };
+  /* ml2-b1 (item 5, WORKLOG 213): the words of a goal_update.text come from her span — or, for a PARAMETER-only change (ruling go13: the
+     open goal's words with her changed part), every word not in her span is the open goal's and every word not in the open goal (her
+     changed part) is a parameter: a numeral reading or a calendar word. Word = a token of norm(); «in» = a substring of the normed text.
+     ⇒ "" or the reason. No word list: the numeral and calendar tables are the module's own */
+  V.goalWordsOk = function (text, span, goal) {
+    var tk = function (x) { return norm(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean); };
+    var ns = norm(span), ng = norm(goal || ""), W = tk(text), notS = W.filter(function (w) { return ns.indexOf(w) < 0; });
+    if (!notS.length) return "";
+    if (!ng) return "words not in her span: " + notS.join(" ");
+    var notG = notS.filter(function (w) { return ng.indexOf(w) < 0; }); if (notG.length) return "words in neither her span nor the open goal: " + notG.join(" ");
+    var mine = W.filter(function (w) { return ng.indexOf(w) < 0; }), nonParam = mine.filter(function (w) { return !V.readings(w).length && !V.calWord(w); });
+    if (nonParam.length) return "the open goal's words (" + notS.join(" ") + ") kept for a change that is not a parameter (" + nonParam.join(" ") + ")";
+    return "";
+  };
   var inL = function (list, w) { if (list.indexOf(w) >= 0) return true; for (var i = 0; i < CW.suf.length; i++) { var f = CW.suf[i]; if (w.length > f.length && w.slice(-f.length) === f && list.indexOf(w.slice(0, -f.length)) >= 0) return true; } return false; };
   function matchParts(cells, i, parts) {   // a table entry at cell i: fused in one word (optionally with a suffix) or spread over consecutive words
     var c = cells[i]; if (!c || c.k !== "w") return 0;

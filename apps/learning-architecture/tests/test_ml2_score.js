@@ -113,6 +113,25 @@ try {
   ok(res.status === 0 && /ml2 scorer — contract ml2\.x5/.test(res.stdout) && /irreversible/.test(res.stdout) && rep && rep.scored === 40 && rep.missing === CASES.length - 40, 'CLI: table on stdout, JSON written (scored 40, the rest missing)');
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 
+/* ---------- ml2-b1 item 4: span equivalence (same meaning span; boundary particles / punctuation at the ends differ) ---------- */
+section('spans');
+{ const eqS = Sc.spanEq || (() => false);
+  const EQ = [['مامانم میگه ۹۰ درصد قبول میشی.', 'مامانم میگه ۹۰ درصد قبول میشی'], ['پس فقط ۱۵ دقیقه بحث می‌مونه', 'فقط ۱۵ دقیقه بحث می‌مونه'], ['که شکل خیلی مهمه', 'شکل خیلی مهمه'],
+    ['«از یک شبیه‌ساز استفاده کنید».', 'از یک شبیه‌ساز استفاده کنید'], ['قیمتش رو هم', 'قیمتش'], ['ولی نمی‌دونم چرا!', 'نمی‌دونم چرا']];
+  const NEQ = [['x = ۷', 'x = ۷ درمیاد'], ['امتحانِ برادرم فرداست، خیلی استرس داره', 'امتحانِ برادرم فرداست'], ['مسئله‌ی امروز اینه: ۲x+۳=۱۱', '۲x+۳=۱۱'],
+    ['۱۶۰', '۱۷۰'], ['نه، ۱۷۰', '۱۷۰'], ['که', 'را'], ['۷۰ درصد', '۷۰'], ['کلِ مسئله: دو دارو', 'دو دارو']];
+  EQ.forEach(([a, b]) => ok(eqS(a, b) && eqS(b, a), 'equal spans: «' + a + '» ~ «' + b + '»'));
+  NEQ.forEach(([a, b]) => ok(!eqS(a, b) && !eqS(b, a), 'NOT equal: «' + a + '» vs «' + b + '» (a content word, a number, a negation or a frame differs)'));
+  /* the score: a span that differs only by its final «.» is exact under equivalence, wrong under --strict-spans (the S6 rule kept) */
+  const c = CASES.find(x => ((x.expect || {}).others || []).length === 1 && !/[.!؟?]$/.test(x.expect.others[0].span)), r1 = perfect();
+  r1[c.id].out.others[0].span = r1[c.id].out.others[0].span + '.';
+  const ctxText = c.context.msg.text, inMsg = ctxText.indexOf(r1[c.id].out.others[0].span) >= 0;
+  const Se = Sc.score(r1, { ids: [c.id] }), Ss = Sc.score(r1, { ids: [c.id], spans: 'strict' });
+  ok(Se.fields.others.wrong === 0 && Se.fields.others.exact === 1 && Ss.fields.others.wrong === 1 && Se.spans === 'equiv' && Ss.spans === 'strict', 'a trailing «.» (' + c.id + (inMsg ? '' : ', not in her text') + '): exact under equivalence, wrong under strict');
+  const r2 = perfect(); r2[c.id].out.others[0].span = r2[c.id].out.others[0].span + ' و خیلی بیشتر';
+  ok(Sc.score(r2, { ids: [c.id] }).fields.others.wrong === 1, 'a span with extra content words stays wrong under equivalence');
+  ok(J(Sc.score(perfect(), {}).totals) === J(Sc.score(perfect(), { spans: 'strict' }).totals), 'the labels themselves score the same either way'); }
+
 /* ---------- report ---------- */
 for (const [n, s] of Object.entries(sect)) console.log(n.padEnd(10) + String(s.pass).padStart(6) + ' passed' + (s.fail ? '  ' + s.fail + ' FAILED' : ''));
 console.log('total: ' + pass + ' passed, ' + fails.length + ' failed');

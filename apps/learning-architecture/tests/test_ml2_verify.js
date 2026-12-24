@@ -134,7 +134,9 @@ ok(V.unitDim('مترمربع') === 'area' && V.unitDim('متر مربع') === 'a
 ok(V.unitDim('لیتر') === 'volume' && V.unitDim('کیلو') === 'mass' && V.unitDim('دقیقه') === 'time', 'volume, mass, time');
 ok(V.unitDim('تومن') === 'money' && V.unitDim('ریال') === 'money' && V.unitDim('٪') === 'percent' && V.unitDim('درصد') === 'percent', 'money, percent');
 ok(V.unitDim('نفر') === 'count' && V.unitDim('تا') === 'count', 'count');
-ok(V.unitDim('مداد') === '' && V.unitDim('شیرینی') === '' && V.unitDim('کیلومتر بر ساعت') === '', 'a unit outside the table is unclassified ⇒ no dimension check');
+ok(V.unitDim('مداد') === '' && V.unitDim('شیرینی') === '' && V.unitDim('کیلومتر بر مداد') === '', 'a unit outside the table is unclassified ⇒ no dimension check');
+/* ml2-b1 (G10): a compound unit «U per U» of two table units is one unit (it was unclassified before: «کیلومتر بر ساعت» ⇒ "") */
+ok(V.unitDim('کیلومتر بر ساعت') === 'length/time' && V.unitsIn('۲۵ متر بر ثانیه').length === 1 && V.unitRatio('متر بر ثانیه', 'کیلومتر بر ساعت') === 3.6 && V.unitRatio('متر بر ثانیه', 'متر') === null, 'compound unit: one unit, dimension length/time, the exact ratio 3.6; not commensurable with a length');
 ok(V.unitsOf('۵ متر و ۳۰ سانت').join(',') === 'length,length', 'unitsOf lists the classified units in her order');
 ok(V.dimCheck('$1+$2', ['length', 'length']).ok, 'length + length');
 ok(!V.dimCheck('$1+$2', ['length', 'money']).ok, 'length + money is a mismatch');

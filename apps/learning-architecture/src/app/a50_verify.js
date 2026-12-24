@@ -36,7 +36,7 @@
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
     TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF",
     NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
-    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه",
+    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند ; ژانویه فوریه مارس آوریل/آپریل مه ژوئن ژوئیه/جولای اوت/آگوست سپتامبر اکتبر نوامبر دسامبر",
     RELDAYS: "امروز=0 امشب=0 فردا=1 فرداشب=1 پس|فردا=2 پس|فرداشب=2 دیروز=-1 دیشب=-1 پریروز=-2 پریشب=-2",
@@ -210,6 +210,16 @@
         if (std.groups.length > 1) std.groups.forEach(function (g) { put(g.v, g.st); });
         if (p.ord && p.ord >= 2) put(std.v / p.ord, std.st / p.ord);
       });
+      /* ml2-b1 (G14): a MIXED number — a whole, the joiner, then a fraction written as a count and an ordinal denominator («2 and 4 tenths»
+         = 2 + 4/10; «3 and one quarter» = 3 + 1/4). The same closed classes as above (number words, the joiner, the ordinal suffix); its step
+         is the fraction's unit (1/ord). Added to the readings, never replacing one */
+      if (p.ord && p.ord >= 2) {
+        var lastJ = -1; p.atoms.forEach(function (x, k) { if (x.k === "j") lastJ = k; });
+        if (lastJ > 0 && lastJ < p.atoms.length - 1) {
+          var hs = combos(p.atoms.slice(0, lastJ)), ts = combos(p.atoms.slice(lastJ + 1));
+          hs.forEach(function (h) { var hv = phraseStd(h); if (!hv) return; ts.forEach(function (t) { var tv = phraseStd(t); if (!tv || tv.v >= p.ord) return; put(hv.v + tv.v / p.ord, 1 / p.ord); }); });
+        }
+      }
       // every single number of the phrase is also a reading (a list: two-or-three; 8 and 9 make 72)
       p.atoms.forEach(function (x) { if (x.k === "n") put(x.v, x.st); if (x.k === "d") { x.lit.alts.forEach(function (y) { put(y.v, y.st); }); x.lit.pieces.forEach(function (y) { put(y, 1); }); } });
       if (p.ord) put(p.ord, 1);
@@ -336,17 +346,18 @@
   };
 
   /* ---------- units ---------- */
-  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UNIT_INFO = {};
+  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UPER = [], UNIT_INFO = {};
   T.UNITS.split("|").forEach(function (sec) {
     var i = sec.indexOf("="), dim = sec.slice(0, i), list = sec.slice(i + 1).split(",");
     if (dim === "suffix") { USUF = list.map(norm); return; }
+    if (dim === "per") { UPER = list.map(norm); return; }   // ml2-b1 (G10): the word joining a compound unit («metre per second»)
     list.forEach(function (e) {
       var star = e.indexOf("*"), name = star >= 0 ? e.slice(0, star) : e, fx = star >= 0 ? e.slice(star + 1).split("~") : null;
       var k = norm(name.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true;
       UNIT_INFO[k] = { key: k, dim: dim, cls: fx ? dim + (fx[1] ? "~" + fx[1] : "") : "u:" + k, f: fx ? Number(fx[0]) : null };
     });
   });
-  V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); return Object.prototype.hasOwnProperty.call(UNIT_KEYS, k) ? UNIT_KEYS[k] : ""; };
+  V.unitDim = function (u) { var k = norm(u).replace(/ /g, ""); if (Object.prototype.hasOwnProperty.call(UNIT_KEYS, k)) return UNIT_KEYS[k]; var c = compoundOf(u); return c ? c.dim : ""; };
   V.unitIn = function (unit, span) { return !unit || V.spanIn(unit, span); };
   function infoOfJoined(j) {   // a table unit, also fused to a scale word or followed by a suffix (the adjective -i, the copula -e)
     var cands = [j]; USUF.forEach(function (f) { if (j.length > f.length && j.slice(-f.length) === f) cands.push(j.slice(0, -f.length)); });
@@ -364,19 +375,27 @@
     for (var i = 0; i < tk.length;) {
       var hit = 0;
       for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = infoOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
+      /* ml2-b1 (G10): a compound unit — a unit, the table's «per» word, a unit («metre per second») — is ONE unit: its dimension the ratio of
+         the two, its factor the ratio of their factors (null when either has none), its key her words joined by the per word */
+      if (hit && i + hit + 1 < tk.length && UPER.indexOf(tk[i + hit].v) >= 0) {
+        for (var L2 = Math.min(3, tk.length - i - hit - 1); L2 >= 1; L2--) { var b = infoOfJoined(tk.slice(i + hit + 1, i + hit + 1 + L2).map(function (t) { return t.v; }).join(""));
+          if (b) { var a = out.pop(); out.push({ key: a.key + " " + tk[i + hit].v + " " + b.key, dim: a.dim + "/" + b.dim, cls: a.cls + "/" + b.cls, f: a.f != null && b.f != null ? a.f / b.f : null, fn: a.f, fd: b.f }); hit += 1 + L2; break; } }
+      }
       i += hit || 1;
     }
     return out;
   };
   V.unitsOf = function (span) { return V.unitsIn(span).map(function (x) { return x.dim; }); };
   /* one unit word ⇒ its table entry, or null when the table does not classify it */
-  V.unitInfo = function (u) { var k = norm(u).replace(/ /g, ""); return k ? infoOfJoined(k) : null; };
+  function compoundOf(u) { var L = V.unitsIn(u || ""); return L.length === 1 && L[0].dim.indexOf("/") > 0 ? L[0] : null; }
+  V.unitInfo = function (u) { var k = norm(u).replace(/ /g, ""); return k ? infoOfJoined(k) || compoundOf(u) : null; };
   /* commensurable units: the EXACT factor r with 1 a = r b, or null (unclassified, another dimension, another group, or a unit without a
      fixed ratio). Same unit ⇒ 1. No conventional conversion (a month is not 30 days). */
   V.unitRatio = function (a, b) {
     var x = V.unitInfo(a), y = V.unitInfo(b); if (!x || !y) return null;
     if (x.key === y.key) return 1;
     if (x.cls !== y.cls || x.f == null || y.f == null) return null;
+    if (x.fd != null || y.fd != null) { var xn = x.fd != null ? x.fn : x.f, xd = x.fd != null ? x.fd : 1, yn = y.fd != null ? y.fn : y.f, yd = y.fd != null ? y.fd : 1; return (xn * yd) / (xd * yn); }   // a compound unit: one division of the products, so 3600 / 1000 stays exact
     return x.f / y.f;
   };
   /* additive mixing only: a + or - whose two sides carry different table dimensions; products, ratios, powers have no table dimension */
@@ -403,6 +422,27 @@
   var RD = words(T.RELDAYS).map(function (e) { var p = e.split("="); return { parts: p[0].split("|").map(norm), n: Number(p[1]) }; });
   V.MONTHS_JALALI = MO.map(function (vs) { return vs[0].join(""); });
   V.MONTHS_GREGORIAN = MG.map(function (vs) { return vs[0].join(""); });
+  /* ml2-b1 (item 5): a word of the calendar grammar's own tables (a month, a weekday, a relative day, a calendar word), with the table's suffixes */
+  V.calWord = function (w) {
+    w = norm(w).replace(/ /g, ""); if (!w) return false;
+    var L = []; MO.concat(MG).forEach(function (vs) { vs.forEach(function (v) { L.push(v.join("")); }); }); WD.forEach(function (v) { L.push(v.join("")); }); RD.forEach(function (r) { L.push(r.parts.join("")); });
+    Object.keys(CW).forEach(function (k) { if (k !== "suf" && k !== "fold") CW[k].forEach(function (x) { L.push(x.replace(/ /g, "")); }); });
+    return inL(L, w);
+  };
+  /* ml2-b1 (item 5, WORKLOG 213): the words of a goal_update.text come from her span — or, for a PARAMETER-only change (ruling go13: the
+     open goal's words with her changed part), every word not in her span is the open goal's and every word not in the open goal (her
+     changed part) is a parameter: a numeral reading or a calendar word. Word = a token of norm(); «in» = a substring of the normed text.
+     ⇒ "" or the reason. No word list: the numeral and calendar tables are the module's own */
+  V.goalWordsOk = function (text, span, goal) {
+    var tk = function (x) { return norm(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean); };
+    var ns = norm(span), ng = norm(goal || ""), W = tk(text), notS = W.filter(function (w) { return ns.indexOf(w) < 0; });
+    if (!notS.length) return "";
+    if (!ng) return "words not in her span: " + notS.join(" ");
+    var notG = notS.filter(function (w) { return ng.indexOf(w) < 0; }); if (notG.length) return "words in neither her span nor the open goal: " + notG.join(" ");
+    var mine = W.filter(function (w) { return ng.indexOf(w) < 0; }), nonParam = mine.filter(function (w) { return !V.readings(w).length && !V.calWord(w); });
+    if (nonParam.length) return "the open goal's words (" + notS.join(" ") + ") kept for a change that is not a parameter (" + nonParam.join(" ") + ")";
+    return "";
+  };
   var inL = function (list, w) { if (list.indexOf(w) >= 0) return true; for (var i = 0; i < CW.suf.length; i++) { var f = CW.suf[i]; if (w.length > f.length && w.slice(-f.length) === f && list.indexOf(w.slice(0, -f.length)) >= 0) return true; } return false; };
   function matchParts(cells, i, parts) {   // a table entry at cell i: fused in one word (optionally with a suffix) or spread over consecutive words
     var c = cells[i]; if (!c || c.k !== "w") return 0;
