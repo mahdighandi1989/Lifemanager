@@ -1,0 +1,1 @@
+{"eval":"(()=>{const out=[];const seen=new Set();function w(o,p,d){if(d>12||o==null)return;if(typeof o===\"bigint\"){out.push(p+\"=\"+o);return}if(typeof o!==\"object\"||seen.has(o))return;seen.add(o);for(const k in o)w(o[k],p+\".\"+k,d+1)}for(const k in APP.S.recs)w(APP.S.recs[k],k,0);return out.slice(0,10).join(\" | \")})()"}

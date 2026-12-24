@@ -1,0 +1,1 @@
+{"eval":"(()=>{const s=APP.ASSIST.cur();return s.msgs.slice(-7).map(m=>m.role[0]+\": \"+m.text.slice(0,400)).join(\"\\n\")+\"\\n---\\n\"+[...document.querySelectorAll(\".as-panel *\")].map(e=>e.childElementCount==0?e.textContent:\"\").filter(t=>/⟳|کهنه/.test(t)).join(\"\\n\")})()"}

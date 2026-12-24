@@ -1,0 +1,1 @@
+{"eval":"(()=>{const t=document.getElementById(\"main\").innerText;const L=t.split(\"\\n\");const o=[];L.forEach((l,i)=>{if(/۱۲٪|۱۰٪|۱۲ درصد|درصد/.test(l))o.push(i+\": \"+L.slice(i-2,i+3).join(\" ⏎ \"))});return o.join(\"\\n\").slice(0,2500)})()"}

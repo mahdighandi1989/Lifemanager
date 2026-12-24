@@ -1,0 +1,8 @@
+#!/bin/bash
+# R SID 'reply' 'cs-json' 'actions' 'top' 'EXP' : answer pending pN (fresh), record expected fields, drive on
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35A; S=$1
+N=$(ls $R/$S/ai | grep -c '^p'); mkdir -p $R/$S/exp $R/$S/aout
+[ -f $R/$S/ai/r$N.txt ] && { echo "p$N already answered"; exit 1; }
+echo "${6:-}" > $R/$S/exp/p$N.txt
+bash $R/tools/a $S $N "$2" "${3:-{\}}" "${4:-[]}" "${5:-{\}}" > $R/$S/aout/p$N.txt 2>&1
+grep -E "TURN|^·|sys|KIT|HOLD|SRC END|EXIT|ERROR|TIMEOUT|^  >|^TQ|^ST:|LASTSYS|^# |changed|ask \|" $R/$S/aout/p$N.txt | cut -c1-${W:-600}

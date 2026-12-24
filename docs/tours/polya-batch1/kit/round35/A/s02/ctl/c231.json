@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"dossier\",__ID(0));const t=document.getElementById(\"main\").innerText;const L=t.split(\"\\n\");const o=[];L.forEach((l,i)=>{if(/۵ میلیون و ۷۰۰|۴ میلیون و ۵۰۰|۲۸۰۰|۱۲ درصد|۱۰ درصد|۱۴۰۰|۵ میلیون و ۹۰۰/.test(l))o.push(L.slice(i,i+3).join(\" ⏎ \"))});return o.join(\"\\n\")})()"}

@@ -1,0 +1,1 @@
+{"eval":"(()=>{const o=[];for(const k in APP.S.recs){const r=APP.S.recs[k];if(r.type===\"achat\"){const m=(r.data&&r.data.msgs)||r.msgs||[];o.push(k+\" upd=\"+r.updated+\" n=\"+m.length+\" keys=\"+Object.keys(r.data||r).slice(0,12).join(\",\"))}}return o.join(\" || \")})()"}

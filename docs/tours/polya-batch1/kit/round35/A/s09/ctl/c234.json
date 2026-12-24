@@ -1,0 +1,1 @@
+{"eval":"(()=>{let t=0,o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i),v=localStorage.getItem(k)||\"\";t+=k.length+v.length;o.push(k+\":\"+v.length)}let e=\"\";try{localStorage.setItem(\"__probe\",\"x\".repeat(200000));localStorage.removeItem(\"__probe\")}catch(x){e=String(x)}return t+\" chars; \"+o.join(\", \").slice(0,600)+\" | probe:\"+e})()"}

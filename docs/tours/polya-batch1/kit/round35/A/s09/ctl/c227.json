@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"dossier\",__ID(0));const t=document.getElementById(\"main\").innerText;return t.split(\"\\n\").filter(l=>/۳۸۰|۴۰۰|۳۹۰|کهنه|⟳/.test(l)).join(\"\\n\")})()"}
