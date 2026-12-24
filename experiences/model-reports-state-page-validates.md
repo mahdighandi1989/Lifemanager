@@ -18,6 +18,7 @@ updated_at: "2026-11-18T06:00:00Z"
 updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
+updated_at: "2026-12-24T12:00:00Z"
 updated_at: "2026-12-23T21:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
 updated_at: "2026-12-24T09:00:00Z"
@@ -952,3 +953,27 @@ Three runs showed «solved — look back» after messages that were not answers:
 2. Generate long authored files from compact specs, with texts taken from the capture, and run a substring check before every replay.
 3. Never hard-code ids that the replay regenerates. Rebase them, or treat their absence as a finding.
 4. Hand-classify every entry that no rule explains, and write down any blind spot of the classifier you find instead of quietly fixing it.
+
+## Update 2026-12-24 — closing stored-value gaps and scoring meaning, not characters (Pólya «ml2-b1»)
+
+**Context.** The first real-model run (120 cases) and the recorded round-34 turns showed four ways a verified report still stored a wrong value, and a scorer that called a span wrong for a final full stop.
+
+**What worked.**
+- **A fix inherits what its target carries.** A bare corrected number of a datum written with a scale word reads under that scale, but only when her words show it (the old number restated bare); otherwise nothing is stored and one closed question goes out. "Never store the bare reading" is the testable rule.
+- **Grow the grammar, not a word list.** A compound unit is two table units joined by one closed-class word, with the exact ratio of products (3600 / 1000, not 3.6 rounded); a mixed number is a whole, the joiner, a count and an ordinal. Both only ADD readings, and the table-literal budget stayed the same.
+- **One correction, one owner.** When the model reports the same fix twice (a replacing datum and a retract), let one item own the effect and the other keep only the link — that removes both the lost unit and the no-op refusal.
+- **Measure the whole set old against new.** Over 986 labels and 663 recorded turns exactly six things changed, all of them the named gaps. That is the evidence that nothing else moved.
+- **Score meaning spans, keep the old rule beside it.** Two spans are equal when they differ only by end punctuation and boundary particles; numbers, negations and frames are never stripped. Report both numbers side by side so the change of the yardstick is visible.
+- **Read every harmful item and sort it.** Of 121 harmful items, 81 were span extents with the same effect, 22 were labels the model arguably beat (a day stated in her words, a parameter-only goal change by an existing ruling), and 18 were real errors. The count of real errors, not the raw harmful count, is what a switch gate needs.
+
+**Pitfalls.**
+- A run directory may hold several sessions with the same turn numbers; a case id without the session silently skipped 14 turns and scored the wrong context until it was found.
+- Token usage recorded per accepted call under-counts retries; say so next to the number.
+- Translating an eval message into English is still copying it. Prompt examples must be invented from scratch.
+
+### How to Apply Elsewhere
+1. When a correction changes a value, carry over its target's scale and unit, and ask when the user's words do not settle it. Never store the bare reading.
+2. Extend a closed grammar by rules over the tables you already have, and only add readings. Re-measure the whole recorded set old against new before you merge.
+3. Give each reported effect exactly one owner item.
+4. Score spans by meaning-preserving equivalence, keep the strict rule available, and publish both numbers.
+5. Hand-read every harmful item and classify it as span-boundary, disputed label or real error before you draw any conclusion.

@@ -21,15 +21,16 @@ let pass = 0; const fails = []; const sect = {}; let cur = '';
 function section(n) { cur = n; sect[n] = sect[n] || { pass: 0, fail: 0 }; }
 function ok(cond, what) { if (cond) { pass++; sect[cur].pass++; } else { fails.push('[' + cur + '] ' + what); sect[cur].fail++; } }
 const J = x => JSON.stringify(x);
-const TODAY = '2026-01-10';
+const TODAY = new Date().toISOString().slice(0, 10);   // no hard-coded date: only the order of the stamps below matters
+const AT = h => TODAY + 'T' + String(h).padStart(2, '0') + ':00:00Z';
 
 /* one message over an open context ⇒ {x: fromExtract, F: fold(base + events)} */
 function run(open, text, expect, opts) {
   opts = opts || {};
   const ctx = { today: { iso: TODAY, jalali: '', weekday: '' }, msg: { id: opts.mid || 'm5', text }, prev: [], reply: '', open: open };
   const out = E.expand({ context: ctx, expect: Object.assign({ problem_ref: opts.pref || 'p1' }, expect) });
-  const base = opts.log || EV.fromOpen(open, { at: '2026-01-10T08:00:00Z', by: 'page', run: 'open' });
-  const x = EV.fromExtract(out, ctx, { at: opts.at || '2026-01-10T09:00:00Z', by: 'extractor@test', run: opts.run || 't5', log: base });
+  const base = opts.log || EV.fromOpen(open, { at: AT(8), by: 'page', run: 'open' });
+  const x = EV.fromExtract(out, ctx, { at: opts.at || AT(9), by: 'extractor@test', run: opts.run || 't5', log: base });
   const log = base.concat(x.events);
   return { x, F: EV.fold(log, {}), log };
 }
@@ -121,21 +122,21 @@ section('goal');
 section('prov');
 { const open = { problems: [{ id: 'p1', title: 'parquet', focused: true }, { id: 'p2', title: 'curtain', focused: false }] };
   const D = (id, span, name, v, pr) => ({ id, span, name, value: v, value_span: v === '12' ? '۱۲' : '۳', unit: 'متر', problem_ref: pr, replaces: '' });
-  let r = run(open, 'اتاق ۱۲ متره و پرده ۳ متر.', { parts: { unknown: ['اتاق'], conditions: [], whole: '', data: [D('n1', 'اتاق ۱۲ متره', 'اتاق', '12', 'p1'), D('n2', 'پرده ۳ متر', 'پرده', '3', 'p2')] } }, { run: 't1', at: '2026-01-10T09:00:00Z' });
+  let r = run(open, 'اتاق ۱۲ متره و پرده ۳ متر.', { parts: { unknown: ['اتاق'], conditions: [], whole: '', data: [D('n1', 'اتاق ۱۲ متره', 'اتاق', '12', 'p1'), D('n2', 'پرده ۳ متر', 'پرده', '3', 'p2')] } }, { run: 't1', at: AT(9) });
   const pv = r.F.state.prov || {}, part = Object.keys(pv).find(k => pv[k].view === 'parts');
   ok(pv['t1#n1'] && pv['t1#n1'].problem_id === 'p1' && pv['t1#n1'].from === 'item' && pv['t1#n2'] && pv['t1#n2'].problem_id === 'p2' && pv['t1#n2'].from === 'item', 'provenance at write time: each datum under the problem it names (p1, p2; «item»)');
   ok(part && pv[part].problem_id === 'p1' && pv[part].from === 'message', 'an item without a problem_ref of its own (an unknown) takes the message default (p1, «message»)');
   const openB = { problems: open.problems, data: [{ id: 't1#n1', name: 'اتاق', value: '12', unit: 'متر', problem_id: 'p1', value_span: '۱۲' }, { id: 't1#n2', name: 'پرده', value: '3', unit: 'متر', problem_id: 'p2', value_span: '۳' }] };
-  const r2 = run(openB, 'نه، اتاق ۱۴ متره.', { retract: [R({ span: 'اتاق ۱۴ متره', target: { kind: 'datum', id: 't1#n1', msg_id: '', old_span: '' }, fix_span: '۱۴ متره', fix_value: '14' })] }, { pref: 'p2', run: 't2', at: '2026-01-10T10:00:00Z', mid: 'm6', log: r.log });
+  const r2 = run(openB, 'نه، اتاق ۱۴ متره.', { retract: [R({ span: 'اتاق ۱۴ متره', target: { kind: 'datum', id: 't1#n1', msg_id: '', old_span: '' }, fix_span: '۱۴ متره', fix_value: '14' })] }, { pref: 'p2', run: 't2', at: AT(10), mid: 'm6', log: r.log });
   const pv2 = r2.F.state.prov || {}; pv2['t1#n1'] = pv2['t1#n1'] || {};
   ok(datum(r2.F, 't1#n1').value === '14' && pv2['t1#n1'].problem_id === 'p1' && pv2['t1#n1'].ev === (pv['t1#n1'] || {}).ev, 'a later fix written while another problem is current never moves the record: still p1, the same write event');
   const of1 = (EV.ofProblem || (() => []))(r2.F.state, 'p1').filter(x => x.view === 'data').map(x => x.id), of2 = (EV.ofProblem || (() => []))(r2.F.state, 'p2').map(x => x.id);
   ok(J(of1) === J(['t1#n1']) && J(of2) === J(['t1#n2']), 'EV49.ofProblem lists each problem\'s records by id (p1: the room, p2: the curtain)');
-  const r3 = run(openB, 'پرده رو برای اتاق می‌خوام، ۳ متر.', { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'پرده رو برای اتاق می‌خوام، ۳ متر', 'پرده', '3', 'p2')] } }, { run: 't3', at: '2026-01-10T11:00:00Z', mid: 'm7', log: r2.log });
+  const r3 = run(openB, 'پرده رو برای اتاق می‌خوام، ۳ متر.', { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', 'پرده رو برای اتاق می‌خوام، ۳ متر', 'پرده', '3', 'p2')] } }, { run: 't3', at: AT(11), mid: 'm7', log: r2.log });
   ok((EV.ofProblem || (() => []))(r3.F.state, 'p1').map(x => x.id).indexOf('t3#n1') < 0, 'a p2 record whose words name p1\'s room is NOT p1\'s (no word overlap anywhere)');
-  const r4 = run(openB, 'یه چیزِ دیگه: ۱۲ متر.', { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', '۱۲ متر', 'x', '12', 'none')] } }, { pref: 'none', run: 't4', at: '2026-01-10T12:00:00Z', mid: 'm8', log: r3.log });
+  const r4 = run(openB, 'یه چیزِ دیگه: ۱۲ متر.', { parts: { unknown: [], conditions: [], whole: '', data: [D('n1', '۱۲ متر', 'x', '12', 'none')] } }, { pref: 'none', run: 't4', at: AT(12), mid: 'm8', log: r3.log });
   ok(((r4.F.state.prov || {})['t4#n1'] || {}).from === 'none' && !['p1', 'p2'].some(p => (EV.ofProblem || (() => []))(r4.F.state, p).some(x => x.id === 't4#n1')), 'a record booked with no problem belongs to none');
-  const k = r2.log.find(e => e.kind === 'Correction' && e.payload.target.id === 't1#n1'), withUndo = EV.fold(r2.log.concat([EV.event('Undo', { id: 'ev_u1', at: '2026-01-10T10:30:00Z', src_msg: 'm6', span: '', problem_id: '', by: 'her', run: 'u', supersedes: k.id, payload: { corr_id: k.payload.corr_id } })]), {}), without = EV.fold(r2.log.filter(e => e.id !== k.id), {});
+  const k = r2.log.find(e => e.kind === 'Correction' && e.payload.target.id === 't1#n1'), withUndo = EV.fold(r2.log.concat([EV.event('Undo', { id: 'ev_u1', at: AT(10).replace(':00:00', ':30:00'), src_msg: 'm6', span: '', problem_id: '', by: 'her', run: 'u', supersedes: k.id, payload: { corr_id: k.payload.corr_id } })]), {}), without = EV.fold(r2.log.filter(e => e.id !== k.id), {});
   ok(withUndo.state.prov !== undefined && J(withUndo.state.prov) === J(without.state.prov), 'take-back: fold(log + Undo(k)).prov = fold(log − k).prov');
   ok(EV.fromOpen(open, { at: 'x', by: 'page', run: 'open' }).every(e => !('prob_from' in e)), 'two-sided: the page\'s own open records carry no prob_from (their problem is the page\'s, as before)');
 }

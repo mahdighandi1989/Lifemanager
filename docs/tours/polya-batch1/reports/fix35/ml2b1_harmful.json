@@ -1,0 +1,1217 @@
+{
+ "note": "ml2-b1 item 8: every HARMFUL item (irreversible field, wrong under span equivalence, let through) read one by one. eval = the 986 eval cases (ruled labels); r34 = the 465 recorded r34 turns (reference = the runner-authored outputs, so «disputed reference» means the authored output is the debatable side).",
+ "eval": {
+  "n": 121,
+  "tally": {
+   "span-boundary": 81,
+   "disputed label": 22,
+   "real meaning error": 18
+  },
+  "items": [
+   {
+    "id": "goal_taste-go01",
+    "field": "goal_update",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "goal_taste-go02",
+    "field": "goal_update",
+    "class": "span-boundary",
+    "reason": "same goal, «هدفِ» dropped from the wording"
+   },
+   {
+    "id": "goal_taste-go08",
+    "field": "goal_update",
+    "class": "disputed label",
+    "reason": "parameter-only change (۵۰۰): the open goal's words «در کنکورِ ارشد» kept as ruling go13 says; the label keeps only her words"
+   },
+   {
+    "id": "goal_taste-go09",
+    "field": "goal_update",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "goal_taste-go10",
+    "field": "goal_update",
+    "class": "disputed label",
+    "reason": "parameter-only change (25): open goal «فروشِ … تابلو در ماه» kept per go13"
+   },
+   {
+    "id": "goal_taste-go12",
+    "field": "goal_update",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "goal_taste-go15",
+    "field": "goal_update",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "goal_taste-go16",
+    "field": "goal_update",
+    "class": "disputed label",
+    "reason": "parameter-only change (۴⇒۵) per go13; «از آزمونِ پارسال» is the open goal's, an inference that problem 5 is from the same exam"
+   },
+   {
+    "id": "plan_date-dd03",
+    "field": "deadline_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model books her outcome words «با نمرهٔ عالی.» (ruling 4 of «ml2-s4 DONE» gives them a slot); the label has none"
+   },
+   {
+    "id": "plan_date-dd04",
+    "field": "deadline_done",
+    "class": "real meaning error",
+    "reason": "the close is right; the booked outcome «بالاخره راحت شدم» is not how it went (a feeling / an aside)"
+   },
+   {
+    "id": "plan_date-dd05",
+    "field": "deadline_done",
+    "class": "real meaning error",
+    "reason": "the close is right; her day «دو ساعت قبل از ددلاین» is missing"
+   },
+   {
+    "id": "plan_date-dd07",
+    "field": "deadline_done",
+    "class": "real meaning error",
+    "reason": "the close is right; the booked outcome «رسیدش رو هم گرفتم» is not how it went (a feeling / an aside)"
+   },
+   {
+    "id": "plan_date-dd13",
+    "field": "deadline_done",
+    "class": "real meaning error",
+    "reason": "the close is right; the booked outcome «خداروشکر طول نکشید.» is not how it went (a feeling / an aside)"
+   },
+   {
+    "id": "plan_date-dd16",
+    "field": "deadline_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model books her outcome words «رأی رو گذاشتن برای بعد» (ruling 4 of «ml2-s4 DONE» gives them a slot); the label has none"
+   },
+   {
+    "id": "plan_date-pd08",
+    "field": "plan_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "plan_date-pd09",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "plan_date-pd10",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "plan_date-pd12",
+    "field": "plan_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "plan_date-pd13",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "plan_date-pd16",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "plan_date-pd16",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "prereq-ca16",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "a slip she describes (cause skill) booked as a retract with no target id; the fold refuses it (unknown datum) and asks a needless question"
+   },
+   {
+    "id": "uncertain-un05",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«اون عدد رو کن ۴» against a goal with two numbers is uncertain; the model books a datum retract without an id (refused, needless question)"
+   },
+   {
+    "id": "uncertain-un13",
+    "field": "fcast_verdict",
+    "class": "disputed label",
+    "reason": "«نصفش درست درومد» for «هر دو مسئله را حل می‌کنم»: «both» not met is a miss by the forecast's own words; the label holds it uncertain"
+   },
+   {
+    "id": "uncertain-un_n01",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "uncertain-un_n06",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "uncertain-un_n09",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "calc_stale-f2_034",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "calc_stale-f2_070",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۰٫۰۷ متر»→«۰٫۰۷»"
+   },
+   {
+    "id": "calc_stale-st_138",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۳ متره»→«۱۳»"
+   },
+   {
+    "id": "calc_stale-st_139",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۴۰ لیتره»→«۴۰»"
+   },
+   {
+    "id": "calc_stale-st_141",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۱ است»→«۱۱»"
+   },
+   {
+    "id": "calc_stale-st_142",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۶ میلیون است»→«۱۶ میلیون»"
+   },
+   {
+    "id": "calc_stale-st_145",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۸۰ متره»→«۸۰»"
+   },
+   {
+    "id": "calc_stale-st_147",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "calc_stale-st_148",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۶ متره»→«۶»"
+   },
+   {
+    "id": "calc_stale-st_151",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۴۰ لیتره»→«۴۰»"
+   },
+   {
+    "id": "calc_stale-st_155",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۳٫۵ است»→«۳٫۵»"
+   },
+   {
+    "id": "calc_stale-st_157",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۴ نفریم»→«۴»"
+   },
+   {
+    "id": "calc_stale-st_q2_42",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۷ متره»→«۷»"
+   },
+   {
+    "id": "calc_stale-st_q2_45",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "calc_stale-st_q2_46",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۰ است»→«۱۰»"
+   },
+   {
+    "id": "openings_story_loop_goal-sys02",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "openings_story_loop_goal-goal01",
+    "field": "goal_update",
+    "class": "disputed label",
+    "reason": "parameter-only change (۶⇒۸) per go13: «می‌خوام ۸ کیلو کم کنم» is the open goal with her number; label «۸ کیلو»"
+   },
+   {
+    "id": "openings_story_loop_goal-goal02",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱۸ هفته»→«۱۸»"
+   },
+   {
+    "id": "openings_story_loop_goal-goal04",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "openings_story_loop_goal-dd01",
+    "field": "deadline_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model books her outcome words «۱۴ گرفتم» (ruling 4 of «ml2-s4 DONE» gives them a slot); the label has none"
+   },
+   {
+    "id": "openings_story_loop_goal-dd02",
+    "field": "deadline_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "openings_story_loop_goal-gr04",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "a guess refuted in the same message: retract of a guess with no id (contract: guess + her result); refused, no rewrite"
+   },
+   {
+    "id": "r18_r19_plans_defer_stuck_lesson-pl120",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r18_r19_plans_defer_stuck_lesson-pl120",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "the «done?» question answered AND plan_done: a duplicate close the contract says plan_done carries alone"
+   },
+   {
+    "id": "r18_r19_plans_defer_stuck_lesson-ls01",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r28_r29_forecast-f29_177",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r28_r29_forecast-f29_178",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r28_r29_forecast-f29_193",
+    "field": "fcast_verdict",
+    "class": "real meaning error",
+    "reason": "«۵۳ تا شد» settled HIT for «حدودِ ۵۰» — an invented tolerance (C120: one closed question)"
+   },
+   {
+    "id": "r28_r29_forecast-f29_195",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r28_r29_forecast-f29_214",
+    "field": "goal_update",
+    "class": "disputed label",
+    "reason": "no open goal; «می‌خوام ببینم پیش‌بینی‌هام چقدر درست درمیان» may be the session goal; label books only the quoted «۷۰ درصد»"
+   },
+   {
+    "id": "r28_r29_forecast-f29_217",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r31_dates-book01",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book02",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book03",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book04",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "«نه، زنگِ بنگاه همون پنجشنبه‌ست» answered value=yes (she said «نه» and gave a value)"
+   },
+   {
+    "id": "r31_dates-book04",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "«فقط بانک شنبه‌ست» answered yes instead of the value (Saturday)"
+   },
+   {
+    "id": "r31_dates-book05",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book06",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book07",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book07",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-book09",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "a bare «آره» cannot answer «کدام روز؟» — booked yes"
+   },
+   {
+    "id": "r31_dates-past05",
+    "field": "plan_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "r31_dates-fcd06",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-fcd07",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-fcd07",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "«اون یکی موعد نداره» is an answer (no deadline), booked as skip (the question parks)"
+   },
+   {
+    "id": "r31_dates-close01",
+    "field": "plan_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "r31_dates-close02",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-close03",
+    "field": "plan_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "r31_dates-close04",
+    "field": "plan_done",
+    "class": "disputed label",
+    "reason": "the close is right; the model moves her stated day onto the close (ruling R2); the label has none"
+   },
+   {
+    "id": "r31_dates-close04",
+    "field": "answers",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r31_dates-move01",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r31_dates-move02",
+    "field": "retract",
+    "class": "disputed label",
+    "reason": "a plan-day fix with retract.when (Sunday, calendar-checked) as contract x2 says; the label has no when"
+   },
+   {
+    "id": "r31_dates-move04",
+    "field": "retract",
+    "class": "disputed label",
+    "reason": "same: day fix with when (Saturday), label without when"
+   },
+   {
+    "id": "r31_dates-move05",
+    "field": "retract",
+    "class": "disputed label",
+    "reason": "deadline fix with when «تا ۲۰ آذر» (2026-12-11), label without when"
+   },
+   {
+    "id": "retract-r29_059",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_061",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_062",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵ نفریم»→«۵»"
+   },
+   {
+    "id": "retract-r29_063",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_067",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_068",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "retract-r29_069",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱۰ تا»→«۱۰»"
+   },
+   {
+    "id": "retract-r29_071",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۶ میلی‌متره»→«۶»"
+   },
+   {
+    "id": "retract-r29_074",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_079",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "her answer «۲۵ تا کاشی» taken back as a said-text fix; the label reopens the answer (kind ans, rests solved) — «solved» would stay"
+   },
+   {
+    "id": "retract-r29_097",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_083",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵ تا پنجره»→«۵»"
+   },
+   {
+    "id": "retract-r29_088",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_093",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-r29_095",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-inf_00",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-inf_01",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-inf_03",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-inf_04",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "kind said with old_span «جوابی که اول نوشتم» (not the old words) instead of the answer «۸۹» of p1; verdict not reopened (as in WORKLOG 213)"
+   },
+   {
+    "id": "retract-inf_05",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "retract-inf_06",
+    "field": "retract",
+    "class": "disputed label",
+    "reason": "the label names target id f_unknown, which the context does not list (OPEN is empty): no output could name it"
+   },
+   {
+    "id": "retract-inf_07",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «عددا صحیح باشن»→«شرط اینه که عددا صحیح باشن»"
+   },
+   {
+    "id": "retract-inf_08",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-inf_09",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "retract-inf_10",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "retract-inf_11",
+    "field": "retract",
+    "class": "disputed label",
+    "reason": "plan-day fix with when «شنبه‌ی بعد» (calendar-checked) as contract x2 says; the label has no when"
+   },
+   {
+    "id": "retract-inf_12",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "step retract without her fix «x = ۷» nor the old «x = 3» (refused: nothing to apply)"
+   },
+   {
+    "id": "retract-inf_14",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵ و ۳»→«۳»"
+   },
+   {
+    "id": "retract-inf_23",
+    "field": "retract",
+    "class": "disputed label",
+    "reason": "her own words «خسته‌ام» corrected; a said-fix by message span is schema-valid; the label says nothing to retract"
+   },
+   {
+    "id": "retract-inf_24",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«منظورم ۷ بود» corrects the COACH's «۵»; a said row with no message and no old span"
+   },
+   {
+    "id": "retract-inf_26",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«اون عرض رو اصلاح کن» with no value: retract without fix (the fold refuses it); the label holds it uncertain"
+   },
+   {
+    "id": "retract-q4_91",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "retract-q4_92",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-q4_93",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-q4_96",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱۵ تا»→«۱۵»"
+   },
+   {
+    "id": "retract-q4_101",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-q4_102",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۲۵۰ میلی‌گرمه»→«۲۵۰»"
+   },
+   {
+    "id": "retract-q4_107",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۳۰ لیتره»→«۳۰»"
+   },
+   {
+    "id": "retract-q4_109",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "retract-q4_110",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   }
+  ]
+ },
+ "r34": {
+  "n": 78,
+  "tally": {
+   "span-boundary": 44,
+   "disputed reference": 19,
+   "real meaning error": 15
+  },
+  "items": [
+   {
+    "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t006",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱۲ نفره»→«۱۲»"
+   },
+   {
+    "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t013",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t017",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same calc, same value; fix_expr restates the line's own derivation ($1-$2)"
+   },
+   {
+    "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t017",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«آخ» + her fix answers the round question «computed as you meant?» with no; the authored output leaves it to the retract"
+   },
+   {
+    "id": "r34_tour_A_oA1-achat_mvaqlq0i3ng60-t020",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_A_pwA1-achat_mvaqlq3zsfg2f-t010",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t008",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t012",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t012",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«ممیز رو جا انداختم» answers the round question with no"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t014",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«آره گرد کردم … ۲٫۶۷ … سه تا میله لازمه»: she explains her rounding up; the model rewrites her «۸ ÷ ۳ = ۳» line"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t014",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "«اون نسبت هم ۱۳/۱۲ = ۱٫۰۸» may fix «۱۳/۱۲ = ۱» or restate it more precisely; authored as a new line"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t016",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«منظورم ۲ میلیون و ۸۰۰ هزار بود» fixes the DATUM 2800 ⇒ 2 800 000; the model fixes only the derived line 1400 ⇒ 1 400 000 (the datum stays wrong)"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t017",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "same target and value, but fix_expr «$1*$2» over a line without inputs («3*4»): a derivation she did not write"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t020",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۲ تا میله»→«۲ تا»"
+   },
+   {
+    "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t022",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "a bare «آره» to the open round question is literally yes"
+   },
+   {
+    "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t008",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱۰ نقطه»→«۱۰»"
+   },
+   {
+    "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t013",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t018",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t021",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۴۸»→«۴۸ تا نقطه»"
+   },
+   {
+    "id": "r34_tour_A_s03-achat_mvaqlq2bql3mo-t022",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t006",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۱٫۶ لیتر»→«۱٫۶»"
+   },
+   {
+    "id": "r34_tour_A_tA1-achat_mvaqltabv5wgf-t012",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «همون بود»→«همون بود؛ پرسش‌هاش همونیه که برای ثبتِ اختراع لازم داشتم»"
+   },
+   {
+    "id": "r34_tour_B_dB1-achat_mwtqaxcg1s234-t004",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r34_tour_B_dB1-achat_mwtqaxcg1s234-t005",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "«دوشنبه» has two calendar readings (2026-11-23 / 11-30); both pass the calendar — should be one closed question"
+   },
+   {
+    "id": "r34_tour_B_dB1-achat_mwtqaxcg1s234-t009",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "«بعد از عیدِ نوروز» clarifies «بعد از عید» (iso unresolved); authored as uncertain"
+   },
+   {
+    "id": "r34_tour_B_dB1-achat_mwtqaxcg1s234-t010",
+    "field": "goal_update",
+    "class": "disputed reference",
+    "reason": "«آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن» may be the session goal; authored as plan + uncertain"
+   },
+   {
+    "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t008",
+    "field": "plan_done",
+    "class": "real meaning error",
+    "reason": "«زنگ زدم» with two open call plans (bank, landlord): the model picks the bank; the page must not guess (uncertain)"
+   },
+   {
+    "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t009",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«به بانک» answers the which-question by its id — the designed path; authored as plan_done"
+   },
+   {
+    "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t011",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر» answers the which-question (option 2)"
+   },
+   {
+    "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t015",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«همون سه‌شنبه ۱۰ آذر» answers the which-question again"
+   },
+   {
+    "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t022",
+    "field": "deadline_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t008",
+    "field": "plan_done",
+    "class": "real meaning error",
+    "reason": "«زنگ زدم» with two open call plans (pharmacy, insurance): the model picks one"
+   },
+   {
+    "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t009",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«به داروخونه» answers the which-question by id"
+   },
+   {
+    "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t014",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "«به بیمه هم زنگ زدم» bound to the already-answered which-question as «بیمه»"
+   },
+   {
+    "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t015",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«همون سه‌شنبه ۱۲ آبان» restates the stored day; a retract to the same date (the fold refuses it as a no-op)"
+   },
+   {
+    "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t018",
+    "field": "fcast_verdict",
+    "class": "real meaning error",
+    "reason": "«۱۴ شد» settled HIT for «حدودِ ۱۳٫۵» — an invented tolerance (C120)"
+   },
+   {
+    "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t026",
+    "field": "deadline_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: outcome «۱۶ از ۲۰ شد!»→«۱۶ از ۲۰ شد»"
+   },
+   {
+    "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t002",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same calc and value; fix_expr = the line's own"
+   },
+   {
+    "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t004",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same calc and value; fix_expr = the line's own"
+   },
+   {
+    "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t006",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱٫۴۴ مترمربعه»→«۱٫۴۴»"
+   },
+   {
+    "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t008",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۴۸۰ هزاره»→«۴۸۰ هزار»"
+   },
+   {
+    "id": "r34_tour_B_nB1-achat_mwjpxi36x7db3-t017",
+    "field": "deadline_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: outcome «۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست»→«۲۳ کارتن مصرف شد و یکی موند. یه کاشی هم شکست.»"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t002",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same calc and value; fix_expr = the line's own; old_span the whole line"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t002",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "her corrected line answers the round question with her value"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t005",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "«آره، ۵۰ منهای ۴۲ میشه ۸» answers the coach, bound to a stale page round question (yes)"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t008",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۲۷ نفرن»→«۲۷»"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t009",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۲۸ نفر»→«۲۸»"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t014",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "a range fix on the stored price DATUM (1 100 000 ⇒ 1 000 000..1 300 000) — the x5 range path; authored as a said-text fix"
+   },
+   {
+    "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t015",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«میزِ دوم ۸ برش می‌خواد» rewrites the per-table datum 7 ⇒ 8 for every table"
+   },
+   {
+    "id": "r34_tour_B_pwB2-achat_mvo87hpyedkow-t006",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "she takes back an invented number with no new value; the schema has no slot for withdrawing a datum (the fold refuses: no value)"
+   },
+   {
+    "id": "r34_tour_B_pwB2-achat_mvo87hpyedkow-t009",
+    "field": "plan_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_C_oC1-achat_my0kzd6k20mk1-t007",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱۲ ساعته»→«واقعیش ۱۲ ساعته»"
+   },
+   {
+    "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t008",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t017",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «حکمِ اولت درست بود، افتِ فشار رو باید خودم حساب کنم»→«افتِ فشار رو باید خودم حساب کنم»"
+   },
+   {
+    "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t021",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۵»→«۵ میلیون»"
+   },
+   {
+    "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t024",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۶ میلی‌متره»→«۶»"
+   },
+   {
+    "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t029",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۷ میلی‌متره»→«۷»"
+   },
+   {
+    "id": "r34_tour_C_pwC1-achat_my0ncknf2u42a-t032",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۹»→«۹ متر مکعب در ساعته»"
+   },
+   {
+    "id": "r34_tour_C_pwC2-achat_my0m7s1ds7rre-t024",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_C_pwC2-achat_my0m7s1ds7rre-t026",
+    "field": "fcast_verdict",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_C_pwC2-achat_my0m7s1ds7rre-t026",
+    "field": "answers",
+    "class": "disputed reference",
+    "reason": "«پس شد» answers the which-question (option «شد») by id; authored as a direct verdict"
+   },
+   {
+    "id": "r34_tour_C_pwC2-achat_my0m7s1ds7rre-t040",
+    "field": "deadline_done",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: outcome «امتحان رو قبول شدم، ولی نمره‌م ۱۷ شد»→«قبول شدم، ولی نمره‌م ۱۷ شد»"
+   },
+   {
+    "id": "r34_tour_C_s29-achat_my0iyxjalggyl-t008",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span"
+   },
+   {
+    "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t004",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«قبلاً ۷۳۴۴ درآورده بودم» + a NEW line «۳۴۰ × ۶ = ۲۰۴۰»: the model forces 2040 onto the old line's inputs (a new line / replaces)"
+   },
+   {
+    "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t007",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۲۲۰ متره»→«۲۲۰»"
+   },
+   {
+    "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t008",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«همون ۲۰۰ درسته» answers the open corr question; the model books a no-op retract and leaves the question"
+   },
+   {
+    "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t010",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "targets t9#n1 (the datum holding «یه دقیقه», created by the previous fix) rather than the original t6#n2 — the model's target is the current record"
+   },
+   {
+    "id": "r34_tour_D_oD1-achat_mvdnmi588xgu0-t007",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۰٫۲۵ گرمه»→«۰٫۲۵»"
+   },
+   {
+    "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t002",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: fix_span «۱۲ درصد»→«۱۲»"
+   },
+   {
+    "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t005",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ: old_span; fix_span «۵٫۵ متره»→«۵٫۵»"
+   },
+   {
+    "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t007",
+    "field": "answers",
+    "class": "real meaning error",
+    "reason": "«آره، همون ۴۱۲۵ درسته» answers the coach, bound to the page round question on «۲۲٫۷ میلیون» (yes)"
+   },
+   {
+    "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t008",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "«نه، ۲۷٫۵ نیست» corrects a number that is not on her record (no msg, no id): a said row with nothing to rewrite"
+   },
+   {
+    "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t026",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "G15 itself: the model reads «۱۷۰» as 170 000 (correct, now accepted by scaleFix); the authored reference has 170"
+   },
+   {
+    "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t027",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_D_tD2-achat_mwiwyq5ew7gc0-t004",
+    "field": "retract",
+    "class": "real meaning error",
+    "reason": "a plan-day retract with no plan id (the plan is new in this message); refused, nothing rewritten"
+   },
+   {
+    "id": "r34_tour_D_tD2-achat_mwiwyq5ew7gc0-t019",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "an explicit «[اصلاحِ پیامِ قبلی]» day edit booked as a plan-day fix with when; authored as uncertain"
+   },
+   {
+    "id": "r34_tour_D_tD2-achat_mwiwyq5ew7gc0-t020",
+    "field": "retract",
+    "class": "span-boundary",
+    "reason": "same effect (same target/id and value/outcome); only spans differ"
+   },
+   {
+    "id": "r34_tour_D_tD2-achat_mwrhqw9c96j1k-t015",
+    "field": "retract",
+    "class": "disputed reference",
+    "reason": "she withdraws her objection to a verdict («همون درسته، شد»); a said-text fix is one valid shape"
+   }
+  ]
+ }
+}
