@@ -869,3 +869,16 @@
   - New non-regression ids: B35·D1 (accept28 double ask), B35·D3 (a 🎯 quote that contains its own % is dropped silently).
   - Arm (m): `prob` is ignored, because it is not in the contract the coach sees.
   - The runner said the stop rule is not met; that is a per-group misreading. The rule is the 4-group total, so the running total is B 7.
+- 2026-12-24 **ROUND 35 · GROUP D HANDED BACK** (`reports/round35D_handback.md`).
+  - **PASS 12/40** (r34: 15/36). 0 incomplete; S1 0.
+  - The s32–s35 reruns were fully live; the first tries skipped the kit's navigation.
+  - Fresh 532/532. Questions 72/65/7 (r34: 54/49/5); the rise is due-date asks for forecasts in tD2/tD4.
+  - **Must-checks:** R34-D-11, R34-D-14, R34-D-10 and R34-D-13 are FIXED. R34-D-1 CHANGED: it now asks "which one?" with a wrong list of options (R35-D-1, S2).
+  - **New regression (blocks main):** R35-D-2. A practice file started with the focus pid binds to another problem (s37 p12–13, s30 p9–10).
+  - **Other S2 defects:**
+    - R35-D-30: «۵ میلیونه» is read as a bare 5.
+    - R34-D-15 STILL: `prob` is not in the contract (also arm m, dB3).
+    - R34-D-5 STILL, worse: ✏️ rewrites a refuted guess and claims an approval that never happened.
+    - R34-D-8 STILL.
+  - **R35-REC:** recurring plans cannot be recorded; gap sheet #101 filed.
+  - **Running total: B 7 + D 12 = 19.** Waiting for A and C.
