@@ -4532,7 +4532,7 @@
         return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + qn32 + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(nO32, 60), fix: fixN32, fixN: fixN32, ctxO: clip(frag, 60), ctxF: clip(fix, 60), frag: clip(frag, 160), wd: false } }; }
       return { err: "صفحه پیش از عوض کردن از خودش پرسید: «" + (wd31 ? "«" + clip(oQ31, 40) + "» را پس می‌گیری" : "اصلاحِ «" + clip(oQ31, 40) + "» به «" + clip(fix, 40) + "»") + "؟»", ask31: "confirm", hints: hint31.slice(), q31: { old: clip(oQ31, 60), fix: clip(fix, 60), frag: clip(frag, 160), wd: wd31 } }; }
     /* دورِ ۳۵ (take35، R34-D-11): نتیجهٔ حسابی که صفحه ✓ خواند با عددِ تازه ✗ می‌شود ⇒ وارسی شکست، اعمال نمی‌شود (پرسشِ تازه نه) */
-    if (!edit) { var av35 = arithVeto35(src, frag, txtOf(x.old).trim(), fix); if (av35) return { err: "حسابِ «" + fa(av35.expr) + "» " + av35.valT + " می‌شود و «" + clip(fix, 30) + "» با حسابِ همان سطر نمی‌خواند (اگر یکی از عددهای خودِ حساب عوض شده، همان را بگو)", arith35: true }; }
+    if (!edit) { var av35 = arithVeto35(src, frag, txtOf(x.old).trim(), fix, ut); if (av35) return { err: "حسابِ «" + fa(av35.expr) + "» " + av35.valT + " می‌شود و «" + clip(fix, 30) + "» با حسابِ همان سطر نمی‌خواند (اگر یکی از عددهای خودِ حساب عوض شده، همان را بگو)", arith35: true }; }
     return { src: src, srcId: msgId19b(src), n: n, frag: frag, what: what, key: key, keyMiss31: keyMiss31, fix: fix, old: txtOf(x.old).trim(), cur: um, curId: msgId19b(um), edit: edit, rests: A.liveRestsOf ? A.liveRestsOf(x.rests) : null, srcSess: xsS ? xsS.id : "" };
   }
   AS.retractCheck = function (s, x) { return retractCheck(s, x, lastUserMsg(s)); };
@@ -5090,7 +5090,7 @@
      با عددِ تازه دوباره می‌سنجد (همان A.STORY.arithChk، با جملهٔ کاملِ پیامِ منشأ برای عددِ پیشین). پیش از اصلاح ✓ (نه «؟») و پس از آن ✗ با همان عبارت ⇒ وارسی شکست: اصلاح
      اعمال نمی‌شود و سطرِ او حسابِ همان سطر را نشان می‌دهد (پرسشی افزوده نمی‌شود — مربی همان را می‌پرسد). معنا خوانده نمی‌شود؛ فقط عدد و حساب. ورودیِ حساب که عوض شود
      (داده) این‌جا نیست — آن‌جا حاصل‌ها کهنه می‌شوند. قرنطینه: Q31.TK35_ARITH ⇒ بی این سنجه. */
-  function arithVeto35(src, frag, old, fix) {
+  function arithVeto35(src, frag, old, fix, cur) {
     try { var ST35 = A.STORY; if (Q31.TK35_ARITH || !ST35 || typeof ST35.arithChk !== "function" || !src || !A.liveOccs30) return null;
       var vo = A.liveOccs30(String(old || "")), vn = A.liveOccs30(String(fix || "")); if (vo.length !== 1 || vn.length !== 1) return null;
       var T = String(src.text || ""), O = A.liveOccs30(frag).filter(function (o) { return eq33(o.v * (o.mag || 1), vo[0].v * (vo[0].mag || 1)); }); if (O.length !== 1) return null;
@@ -5099,6 +5099,8 @@
       var c0 = (ST35.arithChk(frag, T) || []).filter(function (c) { return c.ok && !c.ask && eq33(num(c.said), vo[0].v * (vo[0].mag || 1)) || c.ok && !c.ask && eq33(num(c.said), vo[0].v); });
       if (c0.length !== 1) return null; var c1 = (ST35.arithChk(f2, T2) || []).filter(function (c) { return String(c.expr) === String(c0[0].expr); })[0];
       if (!c1 || c1.ok || c1.ask) return null;
+      /* پیامِ کنونی‌اش خودش حسابِ تازه‌ای دارد که صفحه ✓ می‌خواند و به همان عددِ تازه می‌رسد («… میشه ۱۴ دقیقه، چون ۹ + ۵ = ۱۴» — A s08) ⇒ ورودی را خودش عوض کرد؛ وتو نیست */
+      var vN = vn[0].v * (vn[0].mag || 1); if (cur && (ST35.arithChk(String(cur), String(cur)) || []).some(function (c) { return c.ok && !c.ask && (eq33(num(c.said), vN) || eq33(num(c.said), vn[0].v)); })) return null;
       return { expr: c0[0].expr, valT: c0[0].valT, said: c0[0].saidT || c0[0].said };
     } catch (e) { return null; } }
   /* دورِ ۳۵ (take35، B34·D4 B s14 / D dp2 p8): پایانِ بازهٔ یک اصلاح = پایانِ همان کنشِ مدل (E.t1، پس از همهٔ اثرهای همان نوبت — نشانِ «⟳ کهنه» ِ 📜 پس از ثبتِ سطرِ اصلاح
