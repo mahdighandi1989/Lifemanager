@@ -293,43 +293,21 @@
    "derive": null,
    "supersedes": null,
    "prob_from": "item"
-  },
-  {
-   "id": "ev_t5_4",
-   "kind": "Correction",
-   "at": "2026-10-18T10:00:54.445Z",
-   "src_msg": "u5",
-   "span": "پس جوابم غلط بود",
-   "problem_id": "t1#new:1",
-   "by": "extractor@shadow",
-   "run": "t5",
-   "payload": {
-    "corr_id": "t5#k1",
-    "mode": "fix",
-    "target": {
-     "kind": "said",
-     "id": "",
-     "msg_id": "",
-     "old_span": ""
-    },
-    "fix_span": "",
-    "fix_value": "",
-    "fix_expr": "",
-    "when": null,
-    "rests": []
-   },
-   "derive": null,
-   "supersedes": null,
-   "prob_from": "message"
   }
  ],
  "dropped": [],
  "asks": [],
- "skipped": [],
+ "skipped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "held as uncertain (Q3): it names neither a target nor a fix; the coach's reply already asks — no page question"
+  }
+ ],
  "ask": null,
  "bound": [],
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:9d4e75bfdf"
+ "evv": "a49:35e9a65f65"
 }

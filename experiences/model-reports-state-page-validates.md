@@ -1001,3 +1001,19 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Before running a model, run the labels through the new checker and read every new drop or hold.
 4. Upgrade old outputs mechanically to the new contract, so the checker's effect and the prompt's effect can be measured separately.
 5. After a schema change, tally the first-attempt validation errors and fix the contract where the model's natural empty value is refused.
+
+## Update 2026-12-24 — a checker's veto that rebinds, a reopen derived from the store, and two label sets side by side (Pólya «ml2-b3»)
+
+**What happened.** The third builder turned the remaining real meaning errors into vetoes. A «yes» whose quoted words state a day the question did not propose is rebound to that value. A take-back of an answer reopens the solved state because the store says so, not because the model listed a side effect. An independent reviewer relabelled 31 disputed cases; the builder did not adopt them but scored both label sets side by side from a quarantined overlay.
+
+**Pitfalls.**
+- A rule can pass its toy test and miss the real message: the calendar grammar did not read «پنجشنبه‌ست» (the fused copula), so the value rule never fired on the case it was written for. Run every new rule on the real outputs before the model run.
+- A model run made before a schema errata is not the same experiment as one after it. Re-run instead of re-scoring old outputs.
+- A per-item scorer cannot see effects the store derives (a reopen, a refusal that asks one question). Read the harmful items through the fold, or the numbers undercount the fix.
+- A compactness bar on the prompt can leave no room for a new line. Then the verifier has to carry the rule alone.
+
+### How to Apply Elsewhere
+1. When a closed answer quotes words that carry a typed value, check the type with the page's own grammar and rebind, never guess.
+2. Derive state transitions (solved ⇒ open) from the stored records; treat the model's side-effect list as optional.
+3. Keep reviewer relabels as a quarantined overlay until the owner adopts them; report both scores.
+4. Put each contract ruling that is not yet settled behind its own default-off flag, tested two-sided.
