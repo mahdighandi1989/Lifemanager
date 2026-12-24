@@ -41,7 +41,7 @@
 "when": {
 "span": "وسطِ ماهِ دیگه",
 "hour": "",
-"iso": "2027-01-05"
+"iso": "unresolved"
 },
 "problem_ref": "@P1",
 "replaces": "",
@@ -65,7 +65,32 @@
 {
 "t": "آره، پنجشنبه درسته. آزمون هم: وسطِ ماهِ دیگه یعنی حدودِ ۱۵ دی.",
 "fields": {
-"problem_ref": "@P1"
+"problem_ref": "@P1",
+"retract": [
+{
+"span": "آزمون هم: وسطِ ماهِ دیگه یعنی حدودِ ۱۵ دی",
+"mode": "fix",
+"target": {
+"kind": "deadline",
+"id": "t1#dl1",
+"msg_id": "u1",
+"old_span": "وسطِ ماهِ دیگه"
+},
+"fix_span": "حدودِ ۱۵ دی",
+"fix_value": "",
+"fix_expr": "",
+"when": {
+"span": "حدودِ ۱۵ دی",
+"hour": "",
+"iso": "2027-01-05"
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
 }
 },
 {
@@ -293,7 +318,7 @@
 "fix_value": "",
 "fix_expr": "",
 "when": {
-"span": "سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر",
+"span": "۱۰ آذر",
 "hour": "",
 "iso": "2026-12-01"
 },
