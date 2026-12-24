@@ -1,9 +1,9 @@
 {
  "v": "ml2rec.v1",
- "sid": "achat_mvo87hq4z3utd",
- "turn": 14,
- "msg_id": "u14",
- "at": "2026-10-30T19:37:31.524Z",
+ "sid": "achat_mvo87hrkmn09p",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2026-10-30T19:37:21.155Z",
  "model": "runner-opus",
  "by": "runner-opus",
  "xv": "ml2.x6",
@@ -14,24 +14,24 @@
    "weekday": "friday"
   },
   "msg": {
-   "id": "u14",
-   "text": "باشه."
+   "id": "u13",
+   "text": "۲۵ آبان با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم."
   },
   "prev": [
    {
-    "id": "u12",
-    "text": "جمعه‌ی بعد."
+    "id": "u11",
+    "text": "تا جمعه به مدیرِ شیراز جواب می‌دم."
    },
    {
-    "id": "u13",
-    "text": "۲۵ آبان با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم."
+    "id": "u12",
+    "text": "جمعه‌ی بعد."
    }
   ],
-  "reply": "پس ۲۵ آبان ثبت شد. ولی آن ناهم‌زمانی هنوز سرِ جایش است: جواب ۱۵ آبان و دیدنِ خانه ۲۵ آبان. یکی از دو راه را می‌خواهی — جواب را مشروط بدهی، یا دیدنِ خانه را جلو بیندازی؟",
+  "reply": "خوب است — ولی به ترتیبِ روزها نگاه کن: جواب به مدیر ۱۵ آبان است و دیدنِ خانهٔ مادرت ۲۵ آبان، یعنی ده روز بعد از جواب. شرطِ تصمیمت «خانهٔ مادرم جور بشه» بود؛ با این ترتیب، آن شرط را پیش از جواب دادن چطور می‌سنجی؟",
   "open": {
    "problems": [
     {
-     "id": "pb_l_mvo8a92t246",
+     "id": "pb_l_mvo8a97d1c9",
      "title": "شیراز یا تهران",
      "focused": true
     },
@@ -53,11 +53,6 @@
      "id": "t1#dl1",
      "what": "جواب بدم",
      "date": "2026-11-21"
-    },
-    {
-     "id": "t13#dl1",
-     "what": "با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم",
-     "date": "2026-11-16"
     }
    ],
    "fcasts": [],
@@ -220,7 +215,7 @@
      "name": "نمرهٔ مادرِ شیراز",
      "value": "7",
      "unit": "",
-     "problem_id": "pb_l_mvo8a92t246",
+     "problem_id": "pb_l_mvo8a97d1c9",
      "value_span": "۷"
     }
    ],
@@ -384,6 +379,13 @@
      "msg_id": "u3"
     },
     {
+     "id": "t7#k1",
+     "target": "",
+     "old": "حکمِ گامِ ۵ رو قبول ندارم",
+     "fix": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
+     "msg_id": "u7"
+    },
+    {
      "id": "t9#k1",
      "target": "t3#n6",
      "old": "2",
@@ -394,37 +396,20 @@
    "steps": [],
    "prereqs": [],
    "sheets": [],
-   "questions": [
-    {
-     "id": "q_recheck_1",
-     "kind": "recheck",
-     "text": "page question: the page could not check «» (the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back o) — is it right?",
-     "options": [
-      "yes",
-      "no",
-      "skip"
-     ],
-     "status": "parked"
-    }
-   ],
-   "held": [],
-   "last_question": {
-    "id": "q_recheck_1",
-    "kind": "recheck",
-    "text": "page question: the page could not check «» (the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back o) — is it right?"
-   }
+   "questions": [],
+   "held": []
   }
  },
  "tries": [
   {
-   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a97d1c9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a97d1c9\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a97d1c9\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"۲۵ آبان با صاحب‌خونه‌ی شیراز قرار دارم\",\"what_span\":\"با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم\",\"when\":{\"span\":\"۲۵ آبان\",\"hour\":\"\",\"iso\":\"2026-11-16\"},\"problem_ref\":\"pb_l_mvo8a97d1c9\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a97d1c9\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a97d1c9\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a97d1c9\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
    "error": ""
   }
  ],
  "ok": true,
  "out": {
   "v": "ml2.x6",
-  "msg_id": "u14",
+  "msg_id": "u13",
   "register": {
    "value": "none",
    "span": ""
@@ -437,7 +422,7 @@
    "value": "",
    "span": ""
   },
-  "problem_ref": "none",
+  "problem_ref": "pb_l_mvo8a97d1c9",
   "new_problems": [],
   "parts": {
    "unknown": [],
@@ -445,7 +430,7 @@
    "conditions": [],
    "whole": {
     "span": "",
-    "problem_ref": "none"
+    "problem_ref": "pb_l_mvo8a97d1c9"
    }
   },
   "calc": [],
@@ -455,11 +440,24 @@
   "stuck": {
    "value": false,
    "span": "",
-   "problem_ref": "none"
+   "problem_ref": "pb_l_mvo8a97d1c9"
   },
   "plans": [],
   "plan_done": [],
-  "deadlines": [],
+  "deadlines": [
+   {
+    "span": "۲۵ آبان با صاحب‌خونه‌ی شیراز قرار دارم",
+    "what_span": "با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم",
+    "when": {
+     "span": "۲۵ آبان",
+     "hour": "",
+     "iso": "2026-11-16"
+    },
+    "problem_ref": "pb_l_mvo8a97d1c9",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
   "deadline_done": [],
   "past": [],
   "fcast": [],
@@ -479,18 +477,18 @@
   },
   "best_q": {
    "span": "",
-   "problem_ref": "none"
+   "problem_ref": "pb_l_mvo8a97d1c9"
   },
   "lesson": {
    "span": "",
-   "problem_ref": "none"
+   "problem_ref": "pb_l_mvo8a97d1c9"
   },
   "answers": [],
   "prereq": [],
   "cause": {
    "kind": "",
    "span": "",
-   "problem_ref": "none"
+   "problem_ref": "pb_l_mvo8a97d1c9"
   },
   "learned": [],
   "sys": [],
@@ -502,7 +500,32 @@
   "others": [],
   "uncertain": []
  },
- "events": [],
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Deadline",
+   "at": "2026-10-30T19:37:21.155Z",
+   "src_msg": "u13",
+   "span": "۲۵ آبان با صاحب‌خونه‌ی شیراز قرار دارم",
+   "problem_id": "pb_l_mvo8a97d1c9",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#dl1",
+    "what": "با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم",
+    "when": {
+     "span": "۲۵ آبان",
+     "hour": "",
+     "iso": "2026-11-16",
+     "by": "page"
+    },
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
  "dropped": [],
  "asks": [],
  "skipped": [],
@@ -511,5 +534,5 @@
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:4794a35a05"
+ "evv": "a49:9d4e75bfdf"
 }

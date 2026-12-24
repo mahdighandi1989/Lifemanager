@@ -22,6 +22,7 @@ updated_at: "2026-12-24T12:00:00Z"
 updated_at: "2026-12-23T21:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
 updated_at: "2026-12-24T09:00:00Z"
+updated_at: "2026-12-24T12:00:00Z"
 merged_from: []
 ---
 
@@ -977,3 +978,26 @@ Three runs showed «solved — look back» after messages that were not answers:
 3. Give each reported effect exactly one owner item.
 4. Score spans by meaning-preserving equivalence, keep the strict rule available, and publish both numbers.
 5. Hand-read every harmful item and classify it as span-boundary, disputed label or real error before you draw any conclusion.
+
+## Update 2026-12-24 — rules that veto the model's pick, and a contract change measured honestly (Pólya «ml2-b2»)
+
+**Context.** After the first full real-model run, 18 + 15 real meaning errors remained in irreversible fields: a «yes» meant for the coach bound to an old page question, a verdict on «about 50» settled by «53», one of two look-alike call plans closed, a take-back of a final answer filed as a text edit. The coordinator ruled: verifier first, prompt line second, each red-first; and move every report item to its own problem id (contract x6) before any switch.
+
+**What worked.**
+- **Veto rules from structure, never a pick.** Each new rule only refuses the model's choice when the record shows it is unsupported: an answer binds only to the question shown right before her message (the queue's own open/parked state); a close is held when her words fit another open record at least as well (word sets over her span, no list); a text edit of a message the store holds as her final answer is refused. None of them chooses for her.
+- **Let the model state what the page cannot read, then check it by containment.** «About» is a word the page must not interpret with a lexicon. The model copies the forecast's own sign of approximation, and the verifier checks that it is inside the forecast's text. A numeric fallback without that sign was tried and rejected because it held three correct labels.
+- **Check a rule against the labels before you trust it.** Running every label through the new verifier as if it were the output showed three false holds in the first draft (two closes in one message, a shared particle, a restated confidence) before any model run.
+- **Score an old run under a new contract by its own changelog.** A mechanical upgrade of old outputs lets the new verifier be measured alone, on the same labels, apart from the new prompt.
+- **Decide «same effect» by the fold, not by fields.** For corrections, folding the label's item and the model's item against the same store showed real differences that a field comparison hid (an answer reopened without its solved state) and showed equal effects that looked different (an explicit derivation equal to the line's own).
+
+**Pitfalls.**
+- A required field on an empty object makes models write an empty string. 19% of first attempts failed on `problem_ref: ""` until the pattern admitted it. Look at first-attempt errors after any schema change, not only at the final validity.
+- A rule tested on a toy case can fire on a function word. Count only words of three letters or more, and let two forms of one stem meet.
+- Rebuilding the page while a capture is running mixes two versions. Stop the capture, rebuild, and capture again.
+
+### How to Apply Elsewhere
+1. Write each correctness rule as a veto that holds or asks, never as a choice made for the user.
+2. When a judgement needs a word the checker must not interpret, have the model quote it and verify the quote by containment.
+3. Before running a model, run the labels through the new checker and read every new drop or hold.
+4. Upgrade old outputs mechanically to the new contract, so the checker's effect and the prompt's effect can be measured separately.
+5. After a schema change, tally the first-attempt validation errors and fix the contract where the model's natural empty value is refused.

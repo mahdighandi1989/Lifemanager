@@ -41,7 +41,13 @@ The ML2 path stays behind APP.Q31.ML2 / ML2_SHADOW (default OFF). Key: injected 
    plans)); `fix` ⇒ tests/fixtures/ml2rec/ (new session dirs; author.json / CLASS.json / DIFF.json kept); `check` 663/0 bad; `refresh --dry`
    0 changes. Context differences against the x5 records are the expected ones (Q2 unit pair in corrections; b1's G10/G11/G14/G15 and
    bind35's page forecasts, which b1 never re-captured into the contexts). Coach replies identical (3 runs keep 1 unmatched reply, as before).
-9. RUNNING — test_ml2_replay and test_ml2_shadow (logs S/b2/replay.log, shadow.log); coachctx NO ERRORS.
+9. DONE — replay 88 NO ERRORS on the re-recorded set (DIFF.json unchanged, no BLESS), shadow 76, coachctx 41. Then Q4d made exact
+   (only the words taken back that ARE her answer's; pwB2 t7 «اون «قبول ندارم» … اشتباهی بود» stays a said fix): pwB2 re-captured
+   (`S/b2/cap2`; `refresh --cap` dry-run would write exactly t7 from it — byte-identical output — but t8+ contexts moved, so `fix`),
+   `refresh` (stamps), check 663/0. Docs: WORKLOG 215, PROGRESS 212, HANDBOOK §12 150, design §4.1 + §6.1, AUDIT_LOG,
+   REMOVAL_CANDIDATES (ml2rec_x5), experiences Update, disputed file addenda (A1–A3 new disputed, B1–B2 recorded references vs Q4d).
+10. RUNNING — final browser gates on the final build (replay, shadow, coachctx; logs S/b2/replay2.log, shadow2.log, coachctx2.log).
+    Plain gates already green: b2 48, b1 32, store 6685, verify 621, ask 126, score 125, eval_schema, extract 53, real_arm 45;
+    build --check in sync; docs gate 14.
 
-## State: IN PROGRESS — next: read the replay diffs (BLESS only after reading), gates, docs (drafts in S/b2/worklog215.md, hb150.txt,
-## pr212.txt, audit.md), hand-back.
+## State: IN PROGRESS — next: the three browser gates, then the hand-back.

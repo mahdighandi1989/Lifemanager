@@ -394,11 +394,12 @@
     each("guess_res", out.guess_res, function (g) { push("GuessRes", { span: g.span, payload: { guess_id: g.guess_id, res: g.res } }); return ""; });
     var st0 = null; function stateNow() { if (!st0) st0 = meta.log ? EV.fold(meta.log, {}) : null; return st0; }
     /* ml2-b2 (ruling Q4d): a take-back of her FINAL answer is kind ans (it reopens the solved state), never a said-text fix — decided by the
-       store (a final Result booked from the target message, or her answer's own recorded words and the old span inside one another), never by
-       her words */
+       store (her answer's recorded words and the old span inside one another, or the whole message of her final Result taken back with no
+       old span), never by her words; another sentence of that message (an objection, a remark) stays a said fix */
     function finalIn(t) { var f = stateNow(); if (!f) return null; var hit = null;
       (f.state.results || []).forEach(function (r) { if (hit || str(r.kind) !== "final") return; var sp = str(r.span || r.text);
-        if ((t.msg_id && str(r.src_msg) === str(t.msg_id)) || (sp && t.old_span && (V.spanIn(sp, t.old_span) || V.spanIn(t.old_span, sp)))) hit = r; });
+        var inEach = !!sp && !!t.old_span && (V.spanIn(sp, t.old_span) || V.spanIn(t.old_span, sp)), sameMsg = !!t.msg_id && str(r.src_msg) === str(t.msg_id);
+        if (inEach || (sameMsg && !str(t.old_span))) hit = r; });   // the words taken back ARE her answer's (other words of that message are not)
       return hit; }
     each("retract", out.retract, function (r, i) {
       var tg = r.target || {};

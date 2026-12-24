@@ -1,9 +1,9 @@
 {
  "v": "ml2rec.v1",
- "sid": "achat_mvo87hq4z3utd",
- "turn": 11,
- "msg_id": "u11",
- "at": "2026-10-30T19:36:53.868Z",
+ "sid": "achat_mvo87hrkmn09p",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-10-30T19:37:31.709Z",
  "model": "runner-opus",
  "by": "runner-opus",
  "xv": "ml2.x6",
@@ -14,24 +14,24 @@
    "weekday": "friday"
   },
   "msg": {
-   "id": "u11",
-   "text": "تا جمعه به مدیرِ شیراز جواب می‌دم."
+   "id": "u14",
+   "text": "باشه."
   },
   "prev": [
    {
-    "id": "u9",
-    "text": "سلام، برگشتم. با خانمم حرف زدم، گفت اگه مادرم بیاد شیراز مشکلی نداره. مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم. پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲. شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷؛ تهران همون ۶٫۳."
+    "id": "u12",
+    "text": "جمعه‌ی بعد."
    },
    {
-    "id": "u10",
-    "text": "وارسی کردم: اگه وزنِ مادر رو حتی ۳۰ بگیرم و از حقوق کم کنم، شیراز = ۰٫۲×۹ + ۰٫۲×۸ + ۰٫۲×۶ + ۰٫۱×۸ + ۰٫۳×۷ = ۱٫۸ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۲٫۱ = ۷٫۵ و تهران = ۱٫۲ + ۰٫۸ + ۱٫۶ + ۰٫۳ + ۲٫۷ = ۶٫۶. باز شیراز. تصمیمم: قبول می‌کنم، به شرطی که خونه‌ی مادرم جور بشه. درسم: اول بپرسم چه کسی جز خودم از این تصمیم اثر می‌گیره، بعد معیار بنویسم."
+    "id": "u13",
+    "text": "۲۵ آبان با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم."
    }
   ],
-  "reply": "خوب است. فقط یک چیز را روشن کنیم چون امروز خودش جمعه است: منظورت همین امروز است، یا جمعهٔ هفتهٔ بعد؟",
+  "reply": "پس ۲۵ آبان ثبت شد. ولی آن ناهم‌زمانی هنوز سرِ جایش است: جواب ۱۵ آبان و دیدنِ خانه ۲۵ آبان. یکی از دو راه را می‌خواهی — جواب را مشروط بدهی، یا دیدنِ خانه را جلو بیندازی؟",
   "open": {
    "problems": [
     {
-     "id": "pb_l_mvo8a92t246",
+     "id": "pb_l_mvo8a97d1c9",
      "title": "شیراز یا تهران",
      "focused": true
     },
@@ -41,12 +41,23 @@
      "focused": false
     }
    ],
-   "plans": [],
+   "plans": [
+    {
+     "id": "t12#pl1",
+     "text": "به مدیرِ شیراز جواب می‌دم",
+     "when": "2026-11-06"
+    }
+   ],
    "deadlines": [
     {
      "id": "t1#dl1",
      "what": "جواب بدم",
      "date": "2026-11-21"
+    },
+    {
+     "id": "t13#dl1",
+     "what": "با صاحب‌خونه‌ی شیراز قرار دارم که خونه‌ی مادرم رو ببینم",
+     "date": "2026-11-16"
     }
    ],
    "fcasts": [],
@@ -209,7 +220,7 @@
      "name": "نمرهٔ مادرِ شیراز",
      "value": "7",
      "unit": "",
-     "problem_id": "pb_l_mvo8a92t246",
+     "problem_id": "pb_l_mvo8a97d1c9",
      "value_span": "۷"
     }
    ],
@@ -373,6 +384,13 @@
      "msg_id": "u3"
     },
     {
+     "id": "t7#k1",
+     "target": "",
+     "old": "حکمِ گامِ ۵ رو قبول ندارم",
+     "fix": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
+     "msg_id": "u7"
+    },
+    {
      "id": "t9#k1",
      "target": "t3#n6",
      "old": "2",
@@ -383,37 +401,20 @@
    "steps": [],
    "prereqs": [],
    "sheets": [],
-   "questions": [
-    {
-     "id": "q_recheck_1",
-     "kind": "recheck",
-     "text": "page question: the page could not check «» (the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back o) — is it right?",
-     "options": [
-      "yes",
-      "no",
-      "skip"
-     ],
-     "status": "parked"
-    }
-   ],
-   "held": [],
-   "last_question": {
-    "id": "q_recheck_1",
-    "kind": "recheck",
-    "text": "page question: the page could not check «» (the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back o) — is it right?"
-   }
+   "questions": [],
+   "held": []
   }
  },
  "tries": [
   {
-   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a92t246\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a92t246\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a92t246\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a92t246\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a92t246\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvo8a92t246\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"plans\",\"span\":\"تا جمعه به مدیرِ شیراز جواب می‌دم\",\"options\":[\"امروز (جمعه، ۸ آبان)\",\"جمعهٔ بعد (۱۵ آبان)\"]}]}",
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
    "error": ""
   }
  ],
  "ok": true,
  "out": {
   "v": "ml2.x6",
-  "msg_id": "u11",
+  "msg_id": "u14",
   "register": {
    "value": "none",
    "span": ""
@@ -426,7 +427,7 @@
    "value": "",
    "span": ""
   },
-  "problem_ref": "pb_l_mvo8a92t246",
+  "problem_ref": "none",
   "new_problems": [],
   "parts": {
    "unknown": [],
@@ -434,7 +435,7 @@
    "conditions": [],
    "whole": {
     "span": "",
-    "problem_ref": "pb_l_mvo8a92t246"
+    "problem_ref": "none"
    }
   },
   "calc": [],
@@ -444,7 +445,7 @@
   "stuck": {
    "value": false,
    "span": "",
-   "problem_ref": "pb_l_mvo8a92t246"
+   "problem_ref": "none"
   },
   "plans": [],
   "plan_done": [],
@@ -468,18 +469,18 @@
   },
   "best_q": {
    "span": "",
-   "problem_ref": "pb_l_mvo8a92t246"
+   "problem_ref": "none"
   },
   "lesson": {
    "span": "",
-   "problem_ref": "pb_l_mvo8a92t246"
+   "problem_ref": "none"
   },
   "answers": [],
   "prereq": [],
   "cause": {
    "kind": "",
    "span": "",
-   "problem_ref": "pb_l_mvo8a92t246"
+   "problem_ref": "none"
   },
   "learned": [],
   "sys": [],
@@ -489,52 +490,16 @@
    "n": 0
   },
   "others": [],
-  "uncertain": [
-   {
-    "field": "plans",
-    "span": "تا جمعه به مدیرِ شیراز جواب می‌دم",
-    "options": [
-     "امروز (جمعه، ۸ آبان)",
-     "جمعهٔ بعد (۱۵ آبان)"
-    ]
-   }
-  ]
+  "uncertain": []
  },
- "events": [
-  {
-   "id": "ev_t11_1",
-   "kind": "Hold",
-   "at": "2026-10-30T19:36:53.868Z",
-   "src_msg": "u11",
-   "span": "تا جمعه به مدیرِ شیراز جواب می‌دم",
-   "problem_id": "",
-   "by": "extractor@shadow",
-   "run": "t11",
-   "payload": {
-    "rid": "t11#h1",
-    "field": "plans",
-    "options": [
-     "امروز (جمعه، ۸ آبان)",
-     "جمعهٔ بعد (۱۵ آبان)"
-    ]
-   },
-   "derive": null,
-   "supersedes": null,
-   "prob_from": "none"
-  }
- ],
+ "events": [],
  "dropped": [],
  "asks": [],
- "skipped": [
-  {
-   "field": "plans",
-   "reason": "uncertain: a quiet hold — nothing booked, no page question (the coach may ask); kept as a held item"
-  }
- ],
+ "skipped": [],
  "ask": null,
  "bound": [],
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:4794a35a05"
+ "evv": "a49:9d4e75bfdf"
 }

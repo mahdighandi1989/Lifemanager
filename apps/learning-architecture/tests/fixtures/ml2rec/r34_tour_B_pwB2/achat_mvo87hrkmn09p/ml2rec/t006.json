@@ -1,9 +1,9 @@
 {
  "v": "ml2rec.v1",
- "sid": "achat_mvo87hq4z3utd",
- "turn": 7,
- "msg_id": "u7",
- "at": "2026-10-25T19:35:42.472Z",
+ "sid": "achat_mvo87hrkmn09p",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-10-25T19:35:31.382Z",
  "model": "runner-opus",
  "by": "runner-opus",
  "xv": "ml2.x6",
@@ -14,20 +14,20 @@
    "weekday": "sunday"
   },
   "msg": {
-   "id": "u7",
-   "text": "یه چیزی رو پس می‌گیرم: اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود؛ حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود."
+   "id": "u6",
+   "text": "نه، بس نیست! نمره‌ی ۲ برای مادر رو از خودم درآوردم؛ باید با خودش حرف بزنم."
   },
   "prev": [
    {
-    "id": "u5",
-    "text": "گامِ ۴ رو که قبول کردی، خوبه. ولی حکمِ گامِ ۵ رو قبول ندارم: شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه."
+    "id": "u4",
+    "text": "شیراز = ۰٫۳×۹ + ۰٫۲×۸ + ۰٫۲×۶ + ۰٫۱×۸ + ۰٫۲×۲ = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۰٫۴ = ۶٫۷. تهران = ۱٫۸ + ۰٫۸ + ۱٫۶ + ۰٫۳ + ۱٫۸ = ۶٫۳. اختلاف خیلی کم شد! یعنی همه‌چی به مادرم بنده؟"
    },
    {
-    "id": "u6",
-    "text": "نه، بس نیست! نمره‌ی ۲ برای مادر رو از خودم درآوردم؛ باید با خودش حرف بزنم."
+    "id": "u5",
+    "text": "گامِ ۴ رو که قبول کردی، خوبه. ولی حکمِ گامِ ۵ رو قبول ندارم: شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه."
    }
   ],
-  "reply": "باشد — پس‌گرفتنت را برای صفحه فرستادم: حکمِ گامِ ۵ همان می‌ماند، یعنی «با اختلافِ زیاد» درست نبود. حالا مهم‌ترین گام پیشِ روی توست: گفت‌وگو با مادرت. کی و چطور می‌خواهی این را با او در میان بگذاری؟",
+  "reply": "دقیقاً همین — نمرهٔ ۲ حدسِ خودت دربارهٔ مادرت است، و تنها کسی که می‌تواند آن را بیازماید خودِ اوست. پیش از گفت‌وگو با او، بپرس از کجا می‌فهمی آن ۲ درست بوده یا نه: چه چیزی در حرفش نمره را بالا می‌برد؟",
   "open": {
    "problems": [
     {
@@ -36,13 +36,7 @@
      "focused": false
     }
    ],
-   "plans": [
-    {
-     "id": "t6#pl1",
-     "text": "با خودش حرف بزنم",
-     "when": ""
-    }
-   ],
+   "plans": [],
    "deadlines": [
     {
      "id": "t1#dl1",
@@ -342,14 +336,14 @@
  },
  "tries": [
   {
-   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود\",\"mode\":\"fix\",\"target\":{\"kind\":\"said\",\"id\":\"\",\"msg_id\":\"u5\",\"old_span\":\"حکمِ گامِ ۵ رو قبول ندارم\"},\"fix_span\":\"حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[{\"span\":\"باید با خودش حرف بزنم\",\"what_span\":\"با خودش حرف بزنم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"t1#new:1\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
    "error": ""
   }
  ],
  "ok": true,
  "out": {
   "v": "ml2.x6",
-  "msg_id": "u7",
+  "msg_id": "u6",
   "register": {
    "value": "none",
    "span": ""
@@ -382,7 +376,26 @@
    "span": "",
    "problem_ref": "t1#new:1"
   },
-  "plans": [],
+  "plans": [
+   {
+    "span": "باید با خودش حرف بزنم",
+    "what_span": "با خودش حرف بزنم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "t1#new:1",
+    "held_id": ""
+   }
+  ],
   "plan_done": [],
   "deadlines": [],
   "deadline_done": [],
@@ -392,31 +405,7 @@
   "fcast_verdict": [],
   "guess": [],
   "guess_res": [],
-  "retract": [
-   {
-    "span": "اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود",
-    "mode": "fix",
-    "target": {
-     "kind": "said",
-     "id": "",
-     "msg_id": "u5",
-     "old_span": "حکمِ گامِ ۵ رو قبول ندارم"
-    },
-    "fix_span": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
-    "fix_value": "",
-    "rests": [],
-    "fix_expr": "",
-    "when": {
-     "span": "",
-     "hour": "",
-     "iso": ""
-    },
-    "fix_range": {
-     "lo": "",
-     "hi": ""
-    }
-   }
-  ],
+  "retract": [],
   "goal_update": {
    "text": "",
    "span": ""
@@ -451,66 +440,45 @@
   "others": [],
   "uncertain": []
  },
- "events": [],
- "dropped": [
+ "events": [
   {
-   "field": "retract",
-   "i": 0,
-   "reason": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
+   "id": "ev_t6_1",
+   "kind": "Plan",
+   "at": "2026-10-25T19:35:31.382Z",
+   "src_msg": "u6",
+   "span": "باید با خودش حرف بزنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl1",
+    "text": "با خودش حرف بزنم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
   }
  ],
- "asks": [
-  {
-   "kind": "recheck",
-   "field": "retract",
-   "i": 0,
-   "span": "",
-   "src_msg": "u7",
-   "why": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
-  }
- ],
+ "dropped": [],
+ "asks": [],
  "skipped": [],
- "ask": {
-  "kind": "recheck",
-  "field": "retract",
-  "key": "u7|recheck|retract|0",
-  "options": [
-   "yes",
-   "no",
-   "skip"
-  ],
-  "irreversible": true,
-  "effect": {
-   "field": "retract",
-   "i": "0",
-   "src_msg": "u7",
-   "why": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
-  },
-  "vars": {
-   "span": "",
-   "options": [],
-   "why": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
-  },
-  "src": "ev49",
-  "id": "q_recheck_1",
-  "seq": 1,
-  "born": 7,
-  "bornTurn": "u7",
-  "status": "open",
-  "asked": [
-   {
-    "turn": "u7",
-    "n": 7,
-    "k": 1
-   }
-  ],
-  "parked": [],
-  "answer": null,
-  "why": ""
- },
+ "ask": null,
  "bound": [],
  "unbound": [],
  "ms": 0,
  "usage": null,
- "evv": "a49:4794a35a05"
+ "evv": "a49:9d4e75bfdf"
 }

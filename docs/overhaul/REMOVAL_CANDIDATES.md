@@ -673,3 +673,11 @@ Context: design `docs/decisions/2026-12-23-ml2-design.md` §7.2 (shadow mode), �
 | `Q31.ML2_LIVE` | a52 `SH52.transportFor` | the shadow never calls a model: with no test/harness transport and no recording the extraction is `ExtractFailed` (nothing booked) | with no recording, the shadow's extractor uses the configured product model (`X48.transport`: the host AI route, or the key in settings) — one more model call per turn, still shadow only |
 Status: new path, flags false. Delete only with the owner's approval.
 Update 2026-12-23 (ml2-s5): no new flag. Behind the same `Q31.ML2_SHADOW`: the shadow is seeded from the page's records, runs the Q51 ask queue, re-compares automatic follow-up turns through a new hook list `AS.afterSysTurnHooks` (a26 calls it only for «[سامانه…]» turns; a52 is the one listener and returns at once with the flag off), and hands a per-turn `ml2rec` record to `window.__llaML2Record` when a harness exposes it.
+
+### ML2 recorded set ml2.x5 (builder «ml2-b2») — `apps/learning-architecture/tests/fixtures/ml2rec_x5/` — 2026-12-24
+Context: coordinator ruling Q5 of brief ML2B2 — re-record the recorded set under contract ml2.x6 before any STORY switch and keep the old records quarantined. The 663 `ml2rec.v1` records (14 round-33 runs, 20 round-34 runs) as they stood on ml2-b1 f5c10d32 were copied unchanged; `tests/fixtures/ml2rec/` now holds the x6 re-capture (authored outputs unchanged).
+| What | Where | Used by | Why kept |
+|---|---|---|---|
+| 663 x5 records | `tests/fixtures/ml2rec_x5/<run>/<sid>/ml2rec/tNNN.json` + README | no gate (an x5 output fails the x6 validator); the ml2-b2 r34 real-model run used their contexts so its inputs and ids equal ml2-b1's run | old-vs-new comparison of the r34 arm; audit of what the x5 page booked |
+Status: quarantined, read by nothing in the gates. Delete only with the owner's approval.
+

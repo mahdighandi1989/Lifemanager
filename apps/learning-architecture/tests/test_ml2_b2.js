@@ -147,6 +147,10 @@ guard('q4d', () => {
   r = run(ctx1, 'منظورم این بود که خواب‌آلودم', { retract: [R({ span: 'منظورم این بود که خواب‌آلودم', target: { kind: 'said', id: '', msg_id: 'p1m', old_span: 'خسته‌ام' }, fix_span: 'خواب‌آلودم', fix_value: '' })] },
     { log: first3.log, prev: [{ id: 'p1m', text: 'امروز خسته‌ام، فردا ادامه می‌دم' }], run: 't2', at: AT(10), mid: 'm6' });
   ok(kinds(r.x, 'Correction').length === 1 && !r.x.dropped.length, 'two-sided: a said fix of words that are not her answer is booked as before');
+  const first4 = run(ctx1, 'حکمِ گامِ ۵ رو قبول ندارم؛ نتیجه‌م همونه: شیراز جلوتره.', { results: [{ span: 'نتیجه‌م همونه: شیراز جلوتره', kind: 'final', value: '', problem_ref: 'p1', step: '', calc_id: '' }] }, { mid: 'p1m', run: 't1', at: AT(9) });
+  r = run(ctx1, 'اون «قبول ندارم» اشتباهی بود.', { retract: [R({ span: 'اون «قبول ندارم» اشتباهی بود', target: { kind: 'said', id: '', msg_id: 'p1m', old_span: 'حکمِ گامِ ۵ رو قبول ندارم' }, fix_span: '', fix_value: '' })] },
+    { log: first4.log, prev: [{ id: 'p1m', text: 'حکمِ گامِ ۵ رو قبول ندارم؛ نتیجه‌م همونه: شیراز جلوتره.' }], run: 't2', at: AT(10), mid: 'm6' });
+  ok(!r.x.dropped.some(d => /final answer/.test(d.reason)), 'two-sided: another sentence of the message that holds her answer (her objection) stays a said fix (r34 pwB2 t7)');
 });
 
 /* ================= x6 ================= */

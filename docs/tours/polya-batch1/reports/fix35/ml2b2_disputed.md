@@ -427,3 +427,19 @@ Found while reading every harmful item of `gemini-3.5-flash.b2` / `….r34b2` (`
 - her message: «نه، اون شنبه گذشت؛ با مدیر شنبه‌ی پیش صحبت کردم و قبول کرد. …» (today Sunday 2026-11-29)
 - reference: the close with when «شنبه‌ی پیش» = 2026-11-28; model: the same close with 2026-11-21
 - label side / model side: both readings of «شنبه‌ی پیش» pass V50.whenCheck (yesterday's Saturday or the one before); by design §3.4 two readings that stay possible ⇒ ONE closed question — neither side follows it (same shape as r34 case 5, dB1 t005)
+
+## Addendum — authored references of the recorded set that ruling Q4d now refuses (2 turns + 1 follow-on)
+
+The re-capture under ml2.x6 (`tests/fixtures/ml2rec/`) books these runner-authored outputs as the page now does: dropped, one closed
+question. The authored outputs were NOT changed (they are labels); a reviewer rules whether they should become kind `ans`.
+
+### B1. `A_s08` t14 (+ t15) — retract
+- her message: «نه، جوابم عوض شد: معمای خودم با ساعت‌های ۵ و ۹ نمیشه ۱۳، میشه ۱۴ دقیقه، چون ۹ + ۵ = ۱۴.» (t8 holds her final result «حلش کردم: ۹−۵=۴، بعد ۹+۴=۱۳»)
+- reference: target kind `said`, old_span «۱۳», fix «۱۴ دقیقه» (14); t15 takes that correction back (undo of t14#k1), which now has nothing to take back
+- reference side: a said-text fix of the number she wrote
+- page side (ruling Q4d): the words taken back are her final answer's (the store's result holds «۱۳») ⇒ kind `ans`, never `said`
+
+### B2. `D_s38` t5 — retract
+- her message: «[اصلاحِ پیامِ قبلی] «… = a²b/3» ⇐ «… = a²b/6» — متنِ درستِ پیامم: …» (t4 holds her final result «حجم = … = a²b/3»)
+- reference: target kind `said`, old_span «a²b/3», fix «a²b/6»
+- reference side: a message edit is a said fix; page side (Q4d): it changes her final answer ⇒ kind `ans`
