@@ -1,0 +1,34 @@
+{
+ "about": "ml2-r3: run-c harmful items read one by one (same format as ml2b4_tools/reads.json)",
+ "items": [
+  [
+   "r34_tour_A_pwA1-achat_mvaqlq3eq6lvq-t004",
+   "retract",
+   "",
+   "disputed label",
+   "r3: «راست میگی … گامِ ۴ دور بود» takes back her u3 «به نظرم گامم درسته» — a said fix true to her words; the label has none (TK)"
+  ],
+  [
+   "r34_tour_C_pwC1-achat_my0ncknx703js-t008",
+   "goal_update",
+   "",
+   "disputed label",
+   "r3: the goal text named «۲ هکتاری»; her own correction (2 ⇒ 2.5 ha) rewrites it to 2.5 ha beside the datum fix — true to her words (TK)"
+  ],
+  [
+   "r34_tour_D_dp2-achat_mvdnmi8z7j9u7-t008",
+   "answers",
+   "",
+   "span-boundary",
+   "r3: «همون ۲۰۰ درسته» to the refused-fix question: value 200 = the kept value, the same outcome as «no» (LOOP)"
+  ],
+  [
+   "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t026",
+   "retract",
+   "",
+   "disputed label",
+   "r3: 170000 vs 170 — the page's money data are in toman (850000); the overlay rules either scale (pre35 only)",
+   "pre35"
+  ]
+ ]
+}
