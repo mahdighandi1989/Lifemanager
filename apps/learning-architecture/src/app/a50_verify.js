@@ -34,16 +34,19 @@
     LETTERS: "\u064A\u06CC \u0649\u06CC \u0643\u06A9",
     DIGITS: "\u06F0\u06F9\u0660\u0669",
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
-    TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF",
+    TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF|?\u061F",
     NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
-    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر",
+    UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر|perin=در|label=مسئله,مساله,سوال,سؤال,تمرین,فصل,گام,درس,صفحه,بخش,قسمت,بند",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند ; ژانویه فوریه مارس آوریل/آپریل مه ژوئن ژوئیه/جولای اوت/آگوست سپتامبر اکتبر نوامبر دسامبر",
     RELDAYS: "امروز=0 امشب=0 فردا=1 فرداشب=1 پس|فردا=2 پس|فرداشب=2 دیروز=-1 دیشب=-1 پریروز=-2 پریشب=-2",
-    CALWORDS: "day=روز week=هفته month=ماه,برج year=سال|fwd=دیگه,دیگر,بعد,بعدی,آینده back=پیش,قبل,گذشته|start=اول,ابتدای,ابتدا,سر end=آخر,پایان|ref=از this=همین,این|suf=ی,ام,م,ماه|fold=\u06C0\u0647"
+    CALWORDS: "day=روز week=هفته month=ماه,برج year=سال|fwd=دیگه,دیگر,بعد,بعدی,آینده back=پیش,قبل,گذشته|start=اول,ابتدای,ابتدا,سر end=آخر,پایان|ref=از this=همین,این|suf=ی,ام,م,ماه|cop=ست|fold=\u06C0\u0647"
   };
   /* V50:TABLES:END */
   V.TABLE_NAMES = Object.keys(T);
+  /* ml2-b3 (ruling Q3): does a text ask a question (a question mark of the table)? — the coach's reply already asks */
+  var QM_RE = new RegExp("[" + T.TOKENIZER.split("|")[2].replace(/[\]\\^-]/g, "\\$&") + "]");   // TOKENIZER's third section: the question marks (ml2-b3)
+  V.asks = function (text) { return QM_RE.test(String(text == null ? "" : text)); };
 
   function words(s) { return String(s).split(/\s+/).filter(function (x) { return x !== ""; }); }
   function kv(s) { var o = {}; words(s).forEach(function (e) { var i = e.indexOf("="); o[e.slice(0, i)] = e.slice(i + 1); }); return o; }
@@ -346,11 +349,13 @@
   };
 
   /* ---------- units ---------- */
-  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UPER = [], UNIT_INFO = {};
+  var UNIT_KEYS = {}, UNIT_PCT = {}, USUF = [], UPER = [], UPIN = [], ULAB = [], UNIT_INFO = {};
   T.UNITS.split("|").forEach(function (sec) {
     var i = sec.indexOf("="), dim = sec.slice(0, i), list = sec.slice(i + 1).split(",");
     if (dim === "suffix") { USUF = list.map(norm); return; }
     if (dim === "per") { UPER = list.map(norm); return; }   // ml2-b1 (G10): the word joining a compound unit («metre per second»)
+    if (dim === "label") { ULAB = list.map(norm); return; }   // ml2-b3 (A2, behind APP.Q31.ML2_A2): item words a number after them NAMES (problem 4), not a quantity
+    if (dim === "perin") { UPIN = list.map(norm); return; }   // ml2-b3 (ruling Q4): the «in» word before a TIME unit joins a compound too («9 m3 in an hour»)
     list.forEach(function (e) {
       var star = e.indexOf("*"), name = star >= 0 ? e.slice(0, star) : e, fx = star >= 0 ? e.slice(star + 1).split("~") : null;
       var k = norm(name.split("|").join("")).replace(/ /g, ""); UNIT_KEYS[k] = dim; if (dim === "percent") UNIT_PCT[k] = true;
@@ -371,14 +376,27 @@
   /* the classified units written in a span, in her order, with their table entry {key, dim, cls, f} (a unit may sit before or after the
      number, fused or with a suffix) */
   V.unitsIn = function (span) {
-    var tk = tokens(norm(span)).filter(function (t) { return t.k !== "num" && t.k !== "minus"; }), out = [];
+    var all = tokens(norm(span)), tk = all.map(function (t, k) { return { k: t.k, v: t.v, at: k }; }).filter(function (t) { return t.k !== "num" && t.k !== "minus"; }), out = [];
+    /* ml2-b3 (ruling Q4): «X dar saat / dar ruz / dar mah / dar sanie» (the table's «perin» word) is a compound unit with the same exact
+       ratio as the «per» word — Persian grammar, not a convention. Only before a TIME unit written bare or with the copula suffix, both words
+       written next to it, and never when the time word is a moment, not a rate: followed by a number («at hour 5»), by a numeral or calendar
+       word («on the first day», «next month»), or carrying the adjective -i («in an hour that») */
+    function inRate(b, j, from, L2) {
+      if (b.dim !== "time" || (j !== b.key && j !== b.key + USUF[1])) return false;   // the table's suffixes are «adjective -i, copula -e»: bare or the copula only
+      var nx = all[tk[from + L2 - 1].at + 1];
+      if (!nx) return true;
+      if (nx.k === "num" || nx.k === "minus" || nx.k === "pct") return false;
+      return !(nx.k === "w" && (detailed(nx.v).length || V.calWord(nx.v)));
+    }
     for (var i = 0; i < tk.length;) {
       var hit = 0;
       for (var L = Math.min(3, tk.length - i); L >= 1 && !hit; L--) { var d = infoOfJoined(tk.slice(i, i + L).map(function (t) { return t.v; }).join("")); if (d) { out.push(d); hit = L; } }
       /* ml2-b1 (G10): a compound unit — a unit, the table's «per» word, a unit («metre per second») — is ONE unit: its dimension the ratio of
          the two, its factor the ratio of their factors (null when either has none), its key her words joined by the per word */
-      if (hit && i + hit + 1 < tk.length && UPER.indexOf(tk[i + hit].v) >= 0) {
-        for (var L2 = Math.min(3, tk.length - i - hit - 1); L2 >= 1; L2--) { var b = infoOfJoined(tk.slice(i + hit + 1, i + hit + 1 + L2).map(function (t) { return t.v; }).join(""));
+      var perW = hit && i + hit + 1 < tk.length ? tk[i + hit].v : "", isIn = !!perW && UPIN.indexOf(perW) >= 0;
+      if (hit && i + hit + 1 < tk.length && (UPER.indexOf(perW) >= 0 || isIn) && (!isIn || (tk[i + hit].at === tk[i + hit - 1].at + 1 && tk[i + hit + 1].at === tk[i + hit].at + 1))) {   // the «in» word joins only words written next to it («9 m3 in 2 hours» is no rate)
+        for (var L2 = Math.min(3, tk.length - i - hit - 1); L2 >= 1; L2--) { var jw = tk.slice(i + hit + 1, i + hit + 1 + L2).map(function (t) { return t.v; }).join(""), b = infoOfJoined(jw);
+          if (b && isIn && !inRate(b, jw, i + hit + 1, L2)) b = null;
           if (b) { var a = out.pop(); out.push({ key: a.key + " " + tk[i + hit].v + " " + b.key, dim: a.dim + "/" + b.dim, cls: a.cls + "/" + b.cls, f: a.f != null && b.f != null ? a.f / b.f : null, fn: a.f, fd: b.f }); hit += 1 + L2; break; } }
       }
       i += hit || 1;
@@ -426,24 +444,34 @@
   V.calWord = function (w) {
     w = norm(w).replace(/ /g, ""); if (!w) return false;
     var L = []; MO.concat(MG).forEach(function (vs) { vs.forEach(function (v) { L.push(v.join("")); }); }); WD.forEach(function (v) { L.push(v.join("")); }); RD.forEach(function (r) { L.push(r.parts.join("")); });
-    Object.keys(CW).forEach(function (k) { if (k !== "suf" && k !== "fold") CW[k].forEach(function (x) { L.push(x.replace(/ /g, "")); }); });
+    Object.keys(CW).forEach(function (k) { if (k !== "suf" && k !== "fold" && k !== "cop") CW[k].forEach(function (x) { L.push(x.replace(/ /g, "")); }); });
     return inL(L, w);
   };
   /* ml2-b1 (item 5, WORKLOG 213): the words of a goal_update.text come from her span — or, for a PARAMETER-only change (ruling go13: the
      open goal's words with her changed part), every word not in her span is the open goal's and every word not in the open goal (her
      changed part) is a parameter: a numeral reading or a calendar word. Word = a token of norm(); «in» = a substring of the normed text.
      ⇒ "" or the reason. No word list: the numeral and calendar tables are the module's own */
-  V.goalWordsOk = function (text, span, goal) {
+  /* ml2-b3 (A2): does her span name an ITEM by a number — a number written right after an item word of the units table's «label» list (the
+     word may carry the ezafe or a suffix of the table)? */
+  V.itemNumber = function (span) {
+    var tk = tokens(norm(span)), lab = function (v) { return ULAB.some(function (l) { return v === l || (v.indexOf(l) === 0 && USUF.concat([""]).indexOf(v.slice(l.length)) >= 0); }); };
+    for (var i = 1; i < tk.length; i++) if ((tk[i].k === "num" || (tk[i].k === "w" && detailed(tk[i].v).length)) && tk[i - 1].k === "w" && lab(tk[i - 1].v)) return true;
+    return false;
+  };
+  V.goalWordsOk = function (text, span, goal, opts) {
     var tk = function (x) { return norm(x).split(/[^\p{L}\p{N}]+/u).filter(Boolean); };
     var ns = norm(span), ng = norm(goal || ""), W = tk(text), notS = W.filter(function (w) { return ns.indexOf(w) < 0; });
     if (!notS.length) return "";
     if (!ng) return "words not in her span: " + notS.join(" ");
+    if (opts && opts.a2 && V.itemNumber(span)) return "A2: her number names WHICH item the goal is about — no go13 parameter; words not in her span: " + notS.join(" ");
     var notG = notS.filter(function (w) { return ng.indexOf(w) < 0; }); if (notG.length) return "words in neither her span nor the open goal: " + notG.join(" ");
     var mine = W.filter(function (w) { return ng.indexOf(w) < 0; }), nonParam = mine.filter(function (w) { return !V.readings(w).length && !V.calWord(w); });
     if (nonParam.length) return "the open goal's words (" + notS.join(" ") + ") kept for a change that is not a parameter (" + nonParam.join(" ") + ")";
     return "";
   };
-  var inL = function (list, w) { if (list.indexOf(w) >= 0) return true; for (var i = 0; i < CW.suf.length; i++) { var f = CW.suf[i]; if (w.length > f.length && w.slice(-f.length) === f && list.indexOf(w.slice(0, -f.length)) >= 0) return true; } return false; };
+  /* ml2-b3 (ruling Q4's reading, applied to the calendar — reported for review): the fused copula (the table's «cop»: «Thursday-is» written as
+     one word) is Persian grammar, like the «in» rate word; a calendar word may carry it (CW.cop), never a detached ordinal (CW.suf as it was) */
+  var inL = function (list, w) { if (list.indexOf(w) >= 0) return true; var S2 = CW.suf.concat(CW.cop || []); for (var i = 0; i < S2.length; i++) { var f = S2[i]; if (w.length > f.length && w.slice(-f.length) === f && list.indexOf(w.slice(0, -f.length)) >= 0) return true; } return false; };
   function matchParts(cells, i, parts) {   // a table entry at cell i: fused in one word (optionally with a suffix) or spread over consecutive words
     var c = cells[i]; if (!c || c.k !== "w") return 0;
     if (inL([parts.join("")], c.v)) return 1;
@@ -584,6 +612,13 @@
     if (!r.inGrammar) return { ok: true, inGrammar: false, isos: [], by: "coach" };
     if (r.granular === "month") return { ok: when.iso === "unresolved", inGrammar: true, isos: [], month: r.month, granular: "month", by: "page" };   // she named a month, not a day: no day is picked for her
     return { ok: r.isos.indexOf(when.iso) >= 0, inGrammar: true, isos: r.isos, conflict: r.conflict, by: "page" };
+  };
+  /* ml2-b3 (coordinator ruling A4, used only behind APP.Q31.ML2_A4): a weekday said on that same weekday reads today AND seven days on (and
+     seven days back) — the page's calendar gives them all; null when the span is not such a weekday. ⇒ the readings, sorted */
+  V.sameWeekday = function (span, base, G) {
+    var r; try { r = V.calReadings(span, base, G); } catch (e) { return null; }
+    if (!r.inGrammar || r.isos.indexOf(base) < 0 || r.isos.indexOf(isoAdd(base, 7)) < 0) return null;
+    return r.isos.filter(function (x) { return x === base || x === isoAdd(base, 7) || x === isoAdd(base, -7); });
   };
   /* her clock time: «H:MM» written as such, or H (+ MM/60) a reading of her message (H - 12 for an afternoon hour on the 12-hour clock) */
   V.hourIn = function (hour, text) {

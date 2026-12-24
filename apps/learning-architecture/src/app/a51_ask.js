@@ -91,6 +91,8 @@
     return { c: { kind: kind, field: field, key: str(o.key), options: OPTIONS[kind].slice(), irreversible: has(irrevFields(), field), effect: copy(o.effect || null), vars: vars, src: str(o.src) }, reason: "" };
   }
   Q.candidate = function (o) { return judge(o).c; };
+  /* ml2-b3 (ruling Q1): a kind's closed options, for the verifier (EV49 reads whether a kind admits a value) */
+  Q.optionsOf = function (kind) { return Object.prototype.hasOwnProperty.call(OPTIONS, str(kind)) ? OPTIONS[str(kind)].slice() : null; };
   Q.priority = function (a, b) { return (b.irreversible ? 1 : 0) - (a.irreversible ? 1 : 0) || a.born - b.born || a.seq - b.seq; };
 
   /* add(state, cands, turn) ⇒ {state, added: [ids], refused: [{key, reason}]} — the same key is queued once, ever */

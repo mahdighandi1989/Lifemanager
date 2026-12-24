@@ -41,7 +41,8 @@
     if (open.goal != null && open.goal !== "") o.goal = copy(open.goal);
     if (open.last_question) o.last_question = copy(open.last_question);
     var ctx = { today: { iso: str(today.iso), jalali: str(today.jalali), weekday: str(today.weekday) }, msg: { id: str(msg.id), text: str(msg.text) },
-      prev: (input.prev || []).slice(-2).map(function (p) { return { id: str(p.id), text: str(p.text) }; }), reply: str(input.reply), open: o };
+      prev: (input.prev || []).slice(-2).map(function (p) { var q = { id: str(p.id), text: str(p.text) }; if (p.at) q.at = str(p.at); return q; }), reply: str(input.reply), open: o };
+    if (msg.edit_of) ctx.msg.edit_of = str(msg.edit_of);   // ml2-b3 (A10 / A4): her message is an explicit edit of that message — only when the caller sets it (APP.Q31.ML2_A10 / ML2_A4, default off)
     if (input.unread && input.unread.length) ctx.unread = input.unread.map(str);   // message ids an earlier extraction failed to read (§6)
     return ctx;
   };

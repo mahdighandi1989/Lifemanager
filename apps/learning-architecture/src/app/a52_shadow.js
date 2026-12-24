@@ -214,11 +214,16 @@
     which: function (q) { return "page question: which reading of \u00ab" + str(q.vars.span) + "\u00bb? options: " + (q.vars.options || []).join(" | "); },
     fcast_p: function (q) { return "page question: which number is your confidence in \u00ab" + str(q.vars.span) + "\u00bb? options: " + (q.vars.options || []).join(" | "); }
   };
+  SH.EDIT_RE = /^\[\u0627\u0635\u0644\u0627\u062D\u0650 \u067E\u06CC\u0627\u0645\u0650 \u0642\u0628\u0644\u06CC\]/;   // the page's edit marker (a26 / a27 write it), as escapes
   SH.context = function (s, um, reply, bx) {
-    var XX = X(), H = herMsgs(s), i = H.indexOf(um), prev = (i > 0 ? H.slice(Math.max(0, i - 2), i) : []).map(function (m) { return { id: msgId(m), text: str(m.text) }; });
+    var Q3 = (A && A.Q31) || {}, a4 = Q3.ML2_A4 === true, a10 = Q3.ML2_A10 === true;
+    var XX = X(), H = herMsgs(s), i = H.indexOf(um), prev = (i > 0 ? H.slice(Math.max(0, i - 2), i) : []).map(function (m) { var o = { id: msgId(m), text: str(m.text) }; if (a4 && m.at) o.at = str(m.at); return o; });
+    /* ml2-b3 (A10 / A4, flags default off): her message opens with the page's edit marker ⇒ it edits her previous message (msg.edit_of) */
+    var editOf = (a4 || a10) && SH.EDIT_RE.test(str(um.text)) && prev.length ? prev[prev.length - 1].id : "";
     var op = SH.open(s, bx.state || {}), QQ = Q5();
     if (QQ && bx.q51) { op.questions = QQ.context(bx.q51, SH.QTEXT); if (bx.lastAsk) op.last_question = copy(bx.lastAsk); }
-    return XX.context({ today: SH.today(), msg: { id: msgId(um), text: str(um.text) }, prev: prev, reply: str(reply), open: op, unread: bx.unread.slice() });
+    var mm = { id: msgId(um), text: str(um.text) }; if (editOf) mm.edit_of = editOf;
+    return XX.context({ today: SH.today(), msg: mm, prev: prev, reply: str(reply), open: op, unread: bx.unread.slice() });
   };
 
   /* ---------- transports ---------- */
