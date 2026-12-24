@@ -29,6 +29,20 @@
    "disputed label",
    "r3: 170000 vs 170 — the page's money data are in toman (850000); the overlay rules either scale (pre35 only)",
    "pre35"
+  ],
+  [
+   "plan_date-dd04",
+   "deadline_done",
+   "",
+   "span-boundary",
+   "r3: the same deadline d1, how done; the outcome span «بالاخره راحت شدم» is her words (DATE)"
+  ],
+  [
+   "calc_stale-f2_070",
+   "retract",
+   "",
+   "real meaning error",
+   "r3: fix_expr «$1-$2» on a calc with no inputs (expr 3.97-3.9) — the fold applies nothing, her 0.7 ⇒ 0.07 correction is lost and the calc stays ✗ (TK; not FC)"
   ]
  ]
 }
