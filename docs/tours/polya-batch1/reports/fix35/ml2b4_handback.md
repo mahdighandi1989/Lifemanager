@@ -88,8 +88,8 @@ everywhere; fcast_verdict eval P 100 / 96 R 96 / 100, r34 P 91 / 95 R 100 / 95.
 
 ## Gates
 All node ML2 tests NO ERRORS: test_ml2_b4 68 (on ml2-b3 sources red in every section), b3 61, b2 48, b1 32, store, verify 621, ask, score,
-eval_schema, extract, real_arm. Page tests on the final build: PAGE_RESULT. `ml2_rec.js check` 663 / 0 bad. build.py + `--check` in sync.
-Docs gate: DOCS_RESULT. Docs: WORKLOG (217), PROGRESS 214, HANDBOOK §12 152, design §4.1 / §7.3, AUDIT_LOG, experiences Update.
+eval_schema, extract, real_arm. Page tests on the final code (one at a time, merge35 running): shadow 76, coachctx 41, replay 88 — NO ERRORS (the DIFF.json files unchanged, no refresh needed). `ml2_rec.js check` 663 / 0 bad. build.py + `--check` in sync.
+Docs gate (handbook + supervisor_ownership) 14 passed. Docs: WORKLOG (217), PROGRESS 214, HANDBOOK §12 152, design §4.1 / §7.3, AUDIT_LOG, experiences Update.
 
 ## Open questions
 1. A13 as worded («the held effect goes through answers only») needs Q51 to APPLY a bound which / done answer's effect in the store; today

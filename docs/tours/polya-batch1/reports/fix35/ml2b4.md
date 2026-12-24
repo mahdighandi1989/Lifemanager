@@ -46,8 +46,7 @@ per-family table, FC verdict · 6 if READY: runners/ML2FC_TOUR.md (spec only) ·
    forecast ⇒ FCKEEP drops the due alone). Tables `ml2b4_out/`. Tokens b: 465 ⇒ 3 139 875; 986 ⇒ 4 200 964.
 9. DONE — docs: WORKLOG (217), PROGRESS 214, HANDBOOK §12 152, design §4.1 / §7.3, AUDIT_LOG, REMOVAL_CANDIDATES (pre35), experiences;
    spec `runners/ML2FC_TOUR.md` (not run); hand-back `ml2b4_handback.md`. Docs gate 14 passed; build --check in sync.
-10. RUNNING — page tests on the final code (S/b4/page2.log): shadow 76 and coachctx 41 NO ERRORS; replay running.
+10. DONE — page tests on the final code (S/b4/page2.log): shadow 76, coachctx 41, replay 88 NO ERRORS.
 
-## Next step
-When replay finishes: fill PAGE_RESULT / DOCS_RESULT in the hand-back, push, hand back.
+## State: DONE — handed back (`ml2b4_handback.md`). FC READY under the accepted bar; mini-tour spec `runners/ML2FC_TOUR.md` not run.
 Wait for the runs (S/b4/runs.log); score each with `node ml2b4_tools/score.js <out> <evalDir> <r34Dir>`; read every FC / ST error.
