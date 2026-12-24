@@ -1,0 +1,336 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwrhqw9c96j1k",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-11-22T07:03:59.961Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-22",
+   "jalali": "1405-09-01",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا؛ خودم حساب کردم ۱۲ × ۳۵۰ = ۴۲۰۰ هزار تومن. با ۵ میلیون بودجه می‌رسه؟"
+  },
+  "prev": [],
+  "reply": "حسابت درست است: ۱۲ × ۳۵۰ = ۴۲۰۰ هزار، یعنی ۴ میلیون و ۲۰۰ هزار تومن، و با بودجهٔ ۵ میلیون ۸۰۰ هزار تومن هم می‌ماند. جز غذا، چه هزینهٔ دیگری برای جشن داری — کیک، تزئین، هدیه؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "dl_mwiwzcsa2bj5h",
+     "what": "پس‌فردا هم کارتن‌ها رو می‌خرم",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "dl_mwix0fljg92cp",
+     "what": "عید که شد میریم خونهٔ مادرم",
+     "date": "2027-03-21"
+    },
+    {
+     "id": "dl_mwiwzcs9b8kkm",
+     "what": "فردا با شرکتِ باربری تماس می‌گیرم",
+     "date": "2026-11-17"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "fc_mwix1wbfqs1jt",
+     "text": "هیچ ظرفی نمی‌شکنه",
+     "p": 60
+    },
+    {
+     "id": "fc_mwix1wbebvxlu",
+     "text": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+     "p": 80
+    },
+    {
+     "id": "fc_mwix0mnwmsyv5",
+     "text": "صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه",
+     "p": 50
+    },
+    {
+     "id": "fc_mwix1bb9fgywf",
+     "text": "گاز به موقع وصل میشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۱۲ نفر میان\",\"name\":\"مهمان‌ها\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"نفر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"هر نفر ۳۵۰ هزار تومن غذا\",\"name\":\"غذای هر نفر\",\"value\":\"350000\",\"value_span\":\"۳۵۰ هزار\",\"unit\":\"تومن\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"با ۵ میلیون بودجه\",\"name\":\"بودجه\",\"value\":\"5000000\",\"value_span\":\"۵ میلیون\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲ × ۳۵۰ = ۴۲۰۰ هزار تومن\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"4200000\",\"result_span\":\"۴۲۰۰ هزار\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۲ نفر میان",
+     "name": "مهمان‌ها",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "نفر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "هر نفر ۳۵۰ هزار تومن غذا",
+     "name": "غذای هر نفر",
+     "value": "350000",
+     "value_span": "۳۵۰ هزار",
+     "unit": "تومن",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "با ۵ میلیون بودجه",
+     "name": "بودجه",
+     "value": "5000000",
+     "value_span": "۵ میلیون",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲ × ۳۵۰ = ۴۲۰۰ هزار تومن",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "4200000",
+    "result_span": "۴۲۰۰ هزار",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-11-22T07:03:59.961Z",
+   "src_msg": "u1",
+   "span": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-11-22T07:03:59.961Z",
+   "src_msg": "u1",
+   "span": "۱۲ نفر میان",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "مهمان‌ها",
+    "value": "12",
+    "unit": "نفر",
+    "value_span": "۱۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-11-22T07:03:59.961Z",
+   "src_msg": "u1",
+   "span": "هر نفر ۳۵۰ هزار تومن غذا",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "غذای هر نفر",
+    "value": "350000",
+    "unit": "تومن",
+    "value_span": "۳۵۰ هزار",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Datum",
+   "at": "2026-11-22T07:03:59.961Z",
+   "src_msg": "u1",
+   "span": "با ۵ میلیون بودجه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n3",
+    "name": "بودجه",
+    "value": "5000000",
+    "unit": "",
+    "value_span": "۵ میلیون",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Calc",
+   "at": "2026-11-22T07:03:59.961Z",
+   "src_msg": "u1",
+   "span": "۱۲ × ۳۵۰ = ۴۲۰۰ هزار تومن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "4200000",
+    "result_span": "۴۲۰۰ هزار",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "4200000",
+    "expr": "$1*$2",
+    "vals": [
+     "12",
+     "350000"
+    ]
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

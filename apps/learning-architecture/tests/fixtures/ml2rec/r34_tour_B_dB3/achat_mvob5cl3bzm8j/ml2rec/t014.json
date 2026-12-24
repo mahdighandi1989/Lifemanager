@@ -1,0 +1,394 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl3bzm8j",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-10-29T20:59:24.258Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-29",
+   "jalali": "1405-08-07",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "سلام، امروز پنجشنبه‌ست. آزمونِ نمونه رو دادم: ۱۲ تا درست شد! به بیمه هم زنگ زدم و تمدید شد. پیش‌بینیِ بعدی: ۶۰ درصد مطمئنم نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه. احتمالاً بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم، ۵۰ درصد."
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "سه‌شنبه، ۱۲ آبان."
+   },
+   {
+    "id": "u13",
+    "text": "ببخشید، پیامِ قبلیم نرفته بود: جلسه‌ی رفعِ اشکالِ اکسل با همکارم افتاد سه‌شنبه‌ی هفته‌ی بعد، ۱۴ آبان."
+   }
+  ],
+  "reply": "آفرین — ۱۲ تا! پیش‌بینیِ «تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم» به گفتهٔ خودت شد، و زنگِ بیمه هم انجام شد. دو پیش‌بینیِ تازه را هم ثبت می‌کنم: «نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه» ۶۰٪ و «بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم» ۵۰٪. از ۹ به ۱۲ — در این آزمون، کدام سؤال‌ها را این بار درست زدی که پیش‌تر غلط بود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqlmnh",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه",
+     "date": "2026-10-29"
+    },
+    {
+     "id": "t12#dl1",
+     "what": "جلسه‌ی رفعِ اشکالِ اکسل با همکارم",
+     "date": "2026-11-03"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم",
+     "p": 70
+    },
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    },
+    {
+     "id": "t5#fc1",
+     "text": "شنبه جدولِ محوری رو یاد می‌گیرم",
+     "p": 80
+    },
+    {
+     "id": "t5#fc2",
+     "text": "نمودارها رو هم",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqlmnh",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t10#k1",
+     "target": "t1#dl2",
+     "old": "2026-10-27",
+     "fix": "2026-10-29",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[{\"deadline_id\":\"t1#dl2\",\"span\":\"به بیمه هم زنگ زدم و تمدید شد\",\"how\":\"done\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-29\"},\"outcome\":{\"span\":\"تمدید شد\"}}],\"past\":[{\"span\":\"آزمونِ نمونه رو دادم: ۱۲ تا درست شد!\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-29\"}}],\"fcast\":[{\"span\":\"نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه\",\"p\":60,\"p_span\":\"۶۰ درصد مطمئنم\",\"due\":{\"span\":\"شنبه ۱۶ آبان\",\"hour\":\"\",\"iso\":\"2026-11-07\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}},{\"span\":\"بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم\",\"p\":50,\"p_span\":\"۵۰ درصد\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}}],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fc1\",\"outcome\":\"hit\",\"span\":\"آزمونِ نمونه رو دادم: ۱۲ تا درست شد!\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [
+   {
+    "deadline_id": "t1#dl2",
+    "span": "به بیمه هم زنگ زدم و تمدید شد",
+    "how": "done",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-29"
+    },
+    "outcome": {
+     "span": "تمدید شد"
+    }
+   }
+  ],
+  "past": [
+   {
+    "span": "آزمونِ نمونه رو دادم: ۱۲ تا درست شد!",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-29"
+    }
+   }
+  ],
+  "fcast": [
+   {
+    "span": "نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه",
+    "p": 60,
+    "p_span": "۶۰ درصد مطمئنم",
+    "due": {
+     "span": "شنبه ۱۶ آبان",
+     "hour": "",
+     "iso": "2026-11-07"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   },
+   {
+    "span": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fc1",
+    "outcome": "hit",
+    "span": "آزمونِ نمونه رو دادم: ۱۲ تا درست شد!"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t14_1",
+   "kind": "DeadlineDone",
+   "at": "2026-10-29T20:59:24.258Z",
+   "src_msg": "u14",
+   "span": "به بیمه هم زنگ زدم و تمدید شد",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "deadline_id": "t1#dl2",
+    "how": "done",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-29",
+     "by": "page"
+    },
+    "outcome": "تمدید شد"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_2",
+   "kind": "Past",
+   "at": "2026-10-29T20:59:24.258Z",
+   "src_msg": "u14",
+   "span": "آزمونِ نمونه رو دادم: ۱۲ تا درست شد!",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-29",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_3",
+   "kind": "Forecast",
+   "at": "2026-10-29T20:59:24.258Z",
+   "src_msg": "u14",
+   "span": "نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#fc1",
+    "q": "نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه",
+    "p": 60,
+    "p_span": "۶۰ درصد مطمئنم",
+    "due": {
+     "span": "شنبه ۱۶ آبان",
+     "hour": "",
+     "iso": "2026-11-07",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_4",
+   "kind": "Forecast",
+   "at": "2026-10-29T20:59:24.258Z",
+   "src_msg": "u14",
+   "span": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#fc2",
+    "q": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_5",
+   "kind": "Verdict",
+   "at": "2026-10-29T20:59:24.258Z",
+   "src_msg": "u14",
+   "span": "آزمونِ نمونه رو دادم: ۱۲ تا درست شد!",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "fc_id": "t3#fc1",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

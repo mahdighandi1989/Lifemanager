@@ -1,0 +1,304 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl3bzm8j",
+ "turn": 26,
+ "msg_id": "u26",
+ "at": "2026-12-06T21:02:22.707Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-06",
+   "jalali": "1405-09-15",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u26",
+   "text": "سلام. آزمون رو دادم: ۱۶ از ۲۰ شد! درسم: سؤال‌های جست‌وجو رو اول با مثالِ کوچیک امتحان کنم. حل شد."
+  },
+  "prev": [
+   {
+    "id": "u24",
+    "text": "سلام، امروز اولِ آذره. سرِ برج باید اجاره رو بدم و قسطِ بیمه‌ی عمر رو هم بدم."
+   },
+   {
+    "id": "u25",
+    "text": "آره، هر دو."
+   }
+  ],
+  "reply": "تبریک — ۱۶ از ۲۰، درست همان هدف! از ۹ تا ۱۶ با پیدا کردنِ گره و تمرینِ دقیق روی همان رسیدی. درست هم را با این پرونده نگه می‌دارم: «سؤال‌های جست‌وجو رو اول با مثالِ کوچیک امتحان کنم». دو پیش‌بینیِ «VLOOKUP یادم بمونه» و «آرایه‌ای‌ها» هنوز بازند؛ هر وقت نتیجه‌شان معلوم شد بگو. حالا که آزمون گذشت، اولین کاری که با این درس می‌کنی چیست؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqlmnh",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t12#dl1",
+     "what": "جلسه‌ی رفعِ اشکالِ اکسل با همکارم",
+     "date": "2026-11-03"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    },
+    {
+     "id": "t14#fc2",
+     "text": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqlmnh",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t10#k1",
+     "target": "t1#dl2",
+     "old": "2026-10-27",
+     "fix": "2026-10-29",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [
+    {
+     "id": "t24#h1",
+     "field": "deadlines",
+     "span": "سرِ برج باید اجاره رو بدم و قسطِ بیمه‌ی عمر رو هم بدم",
+     "options": [
+      "امروز (۱ آذر)",
+      "اولِ ماهِ بعد (۱ دی)"
+     ],
+     "msg_id": "u24"
+    }
+   ],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u26\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[{\"span\":\"۱۶ از ۲۰ شد!\",\"kind\":\"final\",\"value\":\"16\",\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[{\"deadline_id\":\"t1#dl1\",\"span\":\"آزمون رو دادم\",\"how\":\"done\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"۱۶ از ۲۰ شد!\"}}],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"سؤال‌های جست‌وجو رو اول با مثالِ کوچیک امتحان کنم\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u26",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "۱۶ از ۲۰ شد!",
+    "kind": "final",
+    "value": "16",
+    "problem_ref": "pb_l_mvob5jqlmnh",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [
+   {
+    "deadline_id": "t1#dl1",
+    "span": "آزمون رو دادم",
+    "how": "done",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "۱۶ از ۲۰ شد!"
+    }
+   }
+  ],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": "سؤال‌های جست‌وجو رو اول با مثالِ کوچیک امتحان کنم"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t26_1",
+   "kind": "Result",
+   "at": "2026-12-06T21:02:22.707Z",
+   "src_msg": "u26",
+   "span": "۱۶ از ۲۰ شد!",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {
+    "rid": "t26#r1",
+    "kind": "final",
+    "value": "16",
+    "step": "",
+    "text": "۱۶ از ۲۰ شد!",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t26_2",
+   "kind": "DeadlineDone",
+   "at": "2026-12-06T21:02:22.707Z",
+   "src_msg": "u26",
+   "span": "آزمون رو دادم",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {
+    "deadline_id": "t1#dl1",
+    "how": "done",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "outcome": "۱۶ از ۲۰ شد!"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t26_3",
+   "kind": "Lesson",
+   "at": "2026-12-06T21:02:22.707Z",
+   "src_msg": "u26",
+   "span": "سؤال‌های جست‌وجو رو اول با مثالِ کوچیک امتحان کنم",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {},
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

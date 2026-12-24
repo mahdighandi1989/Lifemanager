@@ -1,0 +1,333 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwrhqw9c96j1k",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2026-11-23T07:05:33.557Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "کارتن‌ها رو شمردم: ۴۲ تا شد."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "۶۰"
+   },
+   {
+    "id": "u11",
+    "text": "۷۰ درصد مطمئنم کارتن‌ها روی هم حدودِ ۴۰ تا میشن."
+   }
+  ],
+  "reply": "۴۲ کارتن. این‌که ۴۲ هنوز «حدودِ ۴۰» است یا نه را خودت باید بگویی، چون بازه‌اش را نگفته بودی؛ به نظرت پیش‌بینیِ ۷۰٪ «شد» یا «نشد»؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "به شرکتِ گاز زنگ می‌زنم",
+     "when": "2026-11-23"
+    },
+    {
+     "id": "t2#pl2",
+     "text": "به مدرسهٔ دخترم زنگ می‌زنم",
+     "when": "2026-11-24"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "فرش‌ها رو می‌دم قالیشویی",
+     "when": "2027-01-05"
+    },
+    {
+     "id": "t7#pl1",
+     "text": "کولر رو جمع می‌کنم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "dl_mwiwzcsa2bj5h",
+     "what": "پس‌فردا هم کارتن‌ها رو می‌خرم",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "dl_mwix0fljg92cp",
+     "what": "عید که شد میریم خونهٔ مادرم",
+     "date": "2027-03-21"
+    },
+    {
+     "id": "dl_mwiwzcs9b8kkm",
+     "what": "فردا با شرکتِ باربری تماس می‌گیرم",
+     "date": "2026-11-17"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "fc_mwix1wbfqs1jt",
+     "text": "هیچ ظرفی نمی‌شکنه",
+     "p": 60
+    },
+    {
+     "id": "fc_mwix1wbebvxlu",
+     "text": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+     "p": 80
+    },
+    {
+     "id": "fc_mwix0mnwmsyv5",
+     "text": "صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه",
+     "p": 50
+    },
+    {
+     "id": "fc_mwix1bb9fgywf",
+     "text": "گاز به موقع وصل میشه",
+     "p": 60
+    },
+    {
+     "id": "t8#fc1",
+     "text": "جمعه بارون بیاد و بار زدن عقب بیفته",
+     "p": 40
+    },
+    {
+     "id": "t11#fc1",
+     "text": "کارتن‌ها روی هم حدودِ ۴۰ تا میشن",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t1#n2",
+     "name": "غذای هر نفر",
+     "value": "350000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۵۰ هزار"
+    },
+    {
+     "id": "t1#n3",
+     "name": "بودجه",
+     "value": "5000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "4200000",
+     "result_span": "۴۲۰۰ هزار"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"fcast_verdict\",\"span\":\"کارتن‌ها رو شمردم: ۴۲ تا شد\",\"options\":[\"شد (۴۲ حدودِ ۴۰ است)\",\"نشد\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "کارتن‌ها رو شمردم: ۴۲ تا شد",
+    "options": [
+     "شد (۴۲ حدودِ ۴۰ است)",
+     "نشد"
+    ]
+   }
+  ]
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast_verdict",
+   "span": "کارتن‌ها رو شمردم: ۴۲ تا شد",
+   "options": [
+    "شد (۴۲ حدودِ ۴۰ است)",
+    "نشد"
+   ],
+   "src_msg": "u12",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u12|which|fcast_verdict|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "",
+   "src_msg": "u12",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "کارتن‌ها رو شمردم: ۴۲ تا شد",
+   "options": [
+    "شد (۴۲ حدودِ ۴۰ است)",
+    "نشد"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_3",
+  "seq": 3,
+  "born": 12,
+  "bornTurn": "u12",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u12",
+    "n": 12,
+    "k": 3
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

@@ -1,0 +1,264 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi5dljttt",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-10-18T10:01:02.738Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "همون که پرسیدی واحدِ ۱۲۲۴ و ۶ ثانیه با هم می‌خونن یا نه."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "یه ساعت ۶۰ دقیقه، هر دقیقه ۶۰ ثانیه، پس ۳۶۰۰ ثانیه. کیلومتر هم ۱۰۰۰ متره. پس ۱۲۲۴ کیلومتر میشه ۱۲۲۴۰۰۰ متر تو ۳۶۰۰ ثانیه… تقسیم کنم: ۱۲۲۴۰۰۰ ÷ ۳۶۰۰ = ۳۴۰. یعنی صوت ثانیه‌ای ۳۴۰ متر میره؟"
+   },
+   {
+    "id": "u4",
+    "text": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر، یعنی حدودِ ۲ کیلومتر. منطقی‌تره! قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم. درسم اینه: اول واحدها رو یکی کن، بعد ضرب کن."
+   }
+  ],
+  "reply": "همین را کنارِ بازنگری‌ات نگه می‌دارم. این پرسش را دفعهٔ بعد خودت از خودت بپرس: پیش از هر ضرب، «واحدهایشان با هم می‌خوانند؟». این نوع مسئله — فیزیکِ روزمره با عدد — برایت چطور بود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnnotuuhs",
+     "title": "فاصلهٔ رعد و برق",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "برق رو دیدم و ۶ ثانیه بعد صداش اومد",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "پس طوفان ۷۳۴۴ متر دور بوده؟"
+    },
+    {
+     "id": "t3#g1",
+     "text": "یعنی صوت ثانیه‌ای ۳۴۰ متر میره؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "فاصلهٔ زمانیِ برق تا صدا",
+     "value": "6",
+     "unit": "ثانیه",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "سرعتِ صوت",
+     "value": "1224",
+     "unit": "کیلومتر بر ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲۲۴"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "7344",
+     "result_span": "۷۳۴۴"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "60*60",
+     "inputs": [],
+     "result": "3600",
+     "result_span": "۳۶۰۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1*1000",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "1224000",
+     "result_span": "۱۲۲۴۰۰۰"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/$2",
+     "inputs": [
+      "t3#c2",
+      "t3#c1"
+     ],
+     "result": "340",
+     "result_span": "۳۴۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t3#c3",
+      "t1#n1"
+     ],
+     "result": "2040",
+     "result_span": "۲۰۴۰"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/1000",
+     "inputs": [
+      "t4#c1"
+     ],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [
+    {
+     "id": "pq1",
+     "concept": "تبدیلِ واحدِ سرعت از کیلومتر بر ساعت به متر بر ثانیه"
+    }
+   ],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"to\",\"span\":\"پرسیدی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"پرسیدی واحدِ ۱۲۲۴ و ۶ ثانیه با هم می‌خونن یا نه\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "to",
+   "span": "پرسیدی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "پرسیدی واحدِ ۱۲۲۴ و ۶ ثانیه با هم می‌خونن یا نه"
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Register",
+   "at": "2026-10-18T10:01:02.738Z",
+   "src_msg": "u5",
+   "span": "پرسیدی",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "BestQ",
+   "at": "2026-10-18T10:01:02.738Z",
+   "src_msg": "u5",
+   "span": "پرسیدی واحدِ ۱۲۲۴ و ۶ ثانیه با هم می‌خونن یا نه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {},
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

@@ -1,0 +1,218 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq3zsfg2f",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-16T09:00:07.921Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "سلام. یه مسئلهٔ المپیادی دارم که خودم تا یه جایی جلو بردمش؛ می‌خوام ببینی کجاش درسته کجاش نه، و کمکم کنی تمومش کنم.\nمسئله: ثابت کنید برای هر عددِ طبیعیِ n، عددِ 2^n عددِ n! را نمی‌شمارد.\nایده‌ام: توانِ ۲ در n! را بشمارم و نشان بدهم از n کمتر است.\nگام ۱: طبقِ فرمولِ لژاندر، توانِ ۲ در n! برابر است با [n/2] + [n/4] + [n/8] + … (تا جایی که 2^k ≤ n؛ [x] یعنی جزءِ صحیح).\nگام ۲: هر جملهٔ [n/2^k] از n/2^k بزرگ‌تر نیست.\nگام ۳: پس توانِ ۲ در n! حداکثر n/2 + n/4 + n/8 + … = n است، یعنی ≤ n.\nگام ۴: ولی چون 2^n عددِ n! را نمی‌شمارد، این توان نمی‌تواند دقیقاً n باشد؛ پس اکیداً کمتر از n است.\nگام ۵: پس 2^n عددِ n! را نمی‌شمارد. ∎\nبرای n = 1 تا 6 هم امتحان کردم، درست بود."
+  },
+  "prev": [],
+  "reply": "ایده و دو گامِ اول درست است. گامِ ۳ فقط «≤ n» می‌دهد که برای نتیجه کم است. گامِ ۴ دوری است: از همان حکمی استفاده می‌کند که می‌خواهی ثابت کنی. از گامِ ۳ شروع کنیم: مجموعِ n/2 + n/4 + … وقتی فقط تا 2^k ≤ n می‌رود، واقعاً به n می‌رسد یا کمی کمتر است؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"می‌خوام ببینی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"ثابت کنید برای هر عددِ طبیعیِ n، عددِ 2^n عددِ n! را نمی‌شمارد.\",\"kind\":\"prove\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[{\"span\":\"گام ۵: پس 2^n عددِ n! را نمی‌شمارد. ∎\",\"kind\":\"final\",\"value\":\"\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[{\"span\":\"برای n = 1 تا 6 هم امتحان کردم، درست بود.\",\"problem_ref\":\"new:1\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "to",
+   "span": "می‌خوام ببینی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "ثابت کنید برای هر عددِ طبیعیِ n، عددِ 2^n عددِ n! را نمی‌شمارد.",
+    "kind": "prove",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "گام ۵: پس 2^n عددِ n! را نمی‌شمارد. ∎",
+    "kind": "final",
+    "value": "",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "برای n = 1 تا 6 هم امتحان کردم، درست بود.",
+    "problem_ref": "new:1"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Register",
+   "at": "2026-10-16T09:00:07.921Z",
+   "src_msg": "u1",
+   "span": "می‌خوام ببینی",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "NewProblem",
+   "at": "2026-10-16T09:00:07.921Z",
+   "src_msg": "u1",
+   "span": "ثابت کنید برای هر عددِ طبیعیِ n، عددِ 2^n عددِ n! را نمی‌شمارد.",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "ثابت کنید برای هر عددِ طبیعیِ n، عددِ 2^n عددِ n! را نمی‌شمارد.",
+    "kind": "prove",
+    "nat": "objective",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Result",
+   "at": "2026-10-16T09:00:07.921Z",
+   "src_msg": "u1",
+   "span": "گام ۵: پس 2^n عددِ n! را نمی‌شمارد. ∎",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#r1",
+    "kind": "final",
+    "value": "",
+    "step": "",
+    "text": "گام ۵: پس 2^n عددِ n! را نمی‌شمارد. ∎",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Check",
+   "at": "2026-10-16T09:00:07.921Z",
+   "src_msg": "u1",
+   "span": "برای n = 1 تا 6 هم امتحان کردم، درست بود.",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {},
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

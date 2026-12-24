@@ -1,0 +1,541 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvo87hpyedkow",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2026-10-25T19:35:53.952Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "اینو مسئله‌ی خودم ثبت کن؛ امشب با خانمم و فردا با مادرم حرف می‌زنم و برمی‌گردم."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "نه، بس نیست! نمره‌ی ۲ برای مادر رو از خودم درآوردم؛ باید با خودش حرف بزنم."
+   },
+   {
+    "id": "u7",
+    "text": "یه چیزی رو پس می‌گیرم: اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود؛ حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود."
+   }
+  ],
+  "reply": "ثبتش را از صفحه خواستم تا پس از این دو گفت‌وگو همه‌چیز همان‌جا باشد. فردا که با مادرت حرف می‌زنی، کدام پرسشِ تو جوابش نمرهٔ «مراقبت از مادر» را واقعاً روشن می‌کند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvo8a944jyy",
+     "title": "شیراز یا تهران",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "با خودش حرف بزنم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "جواب بدم",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t1#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t1#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "نمرهٔ حقوقِ شیراز",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    },
+    {
+     "id": "t1#n6",
+     "name": "نمرهٔ مسکنِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n7",
+     "name": "نمرهٔ مدرسهٔ شیراز",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n8",
+     "name": "نمرهٔ رفت‌وآمدِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n9",
+     "name": "نمرهٔ حقوقِ تهران",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n10",
+     "name": "نمرهٔ مسکنِ تهران",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n11",
+     "name": "نمرهٔ مدرسهٔ تهران",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n12",
+     "name": "نمرهٔ رفت‌وآمدِ تهران",
+     "value": "3",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t3#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t3#n5",
+     "name": "وزنِ مراقبت از مادر",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n6",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "2",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t3#n7",
+     "name": "نمرهٔ مادرِ تهران",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n5",
+      "t1#n2",
+      "t1#n6",
+      "t1#n3",
+      "t1#n7",
+      "t1#n4",
+      "t1#n8"
+     ],
+     "result": "8.7",
+     "result_span": "۸٫۷",
+     "replaced_by": "t4#c1"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n9",
+      "t1#n2",
+      "t1#n10",
+      "t1#n3",
+      "t1#n11",
+      "t1#n4",
+      "t1#n12"
+     ],
+     "result": "6.05",
+     "result_span": "۶٫۰۵",
+     "replaced_by": "t4#c2"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2+$3+$4",
+     "inputs": [
+      "t1#n1",
+      "t1#n2",
+      "t1#n3",
+      "t1#n4"
+     ],
+     "result": "110",
+     "result_span": "۱۱۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1+$2+$3+$4+$5",
+     "inputs": [
+      "t3#n1",
+      "t3#n2",
+      "t3#n3",
+      "t3#n4",
+      "t3#n5"
+     ],
+     "result": "100",
+     "result_span": "۱۰۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n5",
+      "t3#n2",
+      "t1#n6",
+      "t3#n3",
+      "t1#n7",
+      "t3#n4",
+      "t1#n8",
+      "t3#n5",
+      "t3#n6"
+     ],
+     "result": "6.7",
+     "result_span": "۶٫۷"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n9",
+      "t3#n2",
+      "t1#n10",
+      "t3#n3",
+      "t1#n11",
+      "t3#n4",
+      "t1#n12",
+      "t3#n5",
+      "t3#n7"
+     ],
+     "result": "6.3",
+     "result_span": "۶٫۳"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t3#n1",
+     "target": "t1#n1",
+     "old": "40",
+     "fix": "30",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n2",
+     "target": "t1#n2",
+     "old": "30",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n3",
+     "target": "t1#n3",
+     "old": "25",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n4",
+     "target": "t1#n4",
+     "old": "15",
+     "fix": "10",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t7#k1",
+     "target": "",
+     "old": "حکمِ گامِ ۵ رو قبول ندارم",
+     "fix": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a944jyy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"امشب با خانمم و فردا با مادرم حرف می‌زنم\",\"what_span\":\"با خانمم\",\"when\":{\"span\":\"امشب\",\"hour\":\"\",\"iso\":\"2026-10-25\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"held_id\":\"\"},{\"span\":\"فردا با مادرم حرف می‌زنم\",\"what_span\":\"با مادرم حرف می‌زنم\",\"when\":{\"span\":\"فردا\",\"hour\":\"\",\"iso\":\"2026-10-26\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"t6#pl1\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvo8a944jyy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "امشب با خانمم و فردا با مادرم حرف می‌زنم",
+    "what_span": "با خانمم",
+    "when": {
+     "span": "امشب",
+     "hour": "",
+     "iso": "2026-10-25"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvo8a944jyy",
+    "held_id": ""
+   },
+   {
+    "span": "فردا با مادرم حرف می‌زنم",
+    "what_span": "با مادرم حرف می‌زنم",
+    "when": {
+     "span": "فردا",
+     "hour": "",
+     "iso": "2026-10-26"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "t6#pl1",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvo8a944jyy",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Plan",
+   "at": "2026-10-25T19:35:53.952Z",
+   "src_msg": "u8",
+   "span": "امشب با خانمم و فردا با مادرم حرف می‌زنم",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "rid": "t8#pl1",
+    "text": "با خانمم",
+    "when": {
+     "span": "امشب",
+     "hour": "",
+     "iso": "2026-10-25",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t8_2",
+   "kind": "Plan",
+   "at": "2026-10-25T19:35:53.952Z",
+   "src_msg": "u8",
+   "span": "فردا با مادرم حرف می‌زنم",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "rid": "t8#pl2",
+    "text": "با مادرم حرف می‌زنم",
+    "when": {
+     "span": "فردا",
+     "hour": "",
+     "iso": "2026-10-26",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "t6#pl1",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

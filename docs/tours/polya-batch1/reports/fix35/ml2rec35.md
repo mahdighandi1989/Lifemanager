@@ -20,8 +20,10 @@ All FAILED in round 34 (round34{A,B,C,D}_handback.md), most ≥ 15 coach turns.
    context lists them) ⇒ capture ⇒ re-author ⇒ capture until 0 failed / 0 unexplained drops. Working gap notes: ml2rec35_gaps.md.
    ALL 20 authored (tools used: docs/tours/polya-batch1/reports/fix35/ml2rec35_specs/ — view/spans/jal/mk/tally; the C_pwC1, D_tD1,
    D_tD2, C_pwC2 author files are generated from spec_*.py with mk.py). Every capture clean except recorded gaps (ml2rec35_gaps.md).
-4. fix + check; replay classified per family (ml2_classify); harmful gaps listed.
-5. gates; docs (WORKLOG 212, PROGRESS 209, HANDBOOK §12 147, AUDIT_LOG); hand-back.
+4. DONE — final capture S/ml2rec35/final (all 20, 465 turns, 3 drops = recorded gaps G6/G14); `fix` ⇒ tests/fixtures/ml2rec/r34_tour_*/;
+   `check` 34 runs / 663 records / 0 bad. Classified (CLASS.json per run, hand-read: ml2rec35_specs/class_list.json): 1200 entries — intended 748,
+   side-effect 442 (8 harmful = named gaps G2×3, G7, G10×2, G14, G15), environment 10, unexplained 0; agree 295 (table: ml2rec35_tally.txt).
+5. IN PROGRESS — gates (test_ml2_replay running, eval_schema NO ERRORS); docs (WORKLOG 212, PROGRESS 209, HANDBOOK §12 147, AUDIT_LOG); hand-back.
 
 ## Next step
 Final capture of all 20 (one dir), `ml2_rec.js fix`, `check`, tally (tally.js over <cap>/_diff), explain unexplained, harmful list; then gates, docs.

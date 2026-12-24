@@ -1,0 +1,12 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/A_s02",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "یه اصلاح درباره همون لوله اولش گفتم ارتف|TK|only_old|corr|1.6=>150 سانت": {
+   "class": "side-effect",
+   "why": "named ML2 gaps G10/G11: her data[] item with replaces set t1#n4 to 150 (unit \"\" — no centimetre conversion), so the retract of the same datum became a no-op and was dropped; the store holds the height 150 in metres-context",
+   "harm": "gap: G10 «۱.۶ ⇒ ۱۵۰ سانت» stored as 150 without unit conversion"
+  }
+ }
+}

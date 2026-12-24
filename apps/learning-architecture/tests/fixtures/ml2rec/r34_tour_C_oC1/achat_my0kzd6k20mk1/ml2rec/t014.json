@@ -1,0 +1,378 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0kzd6k20mk1",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-10-25T20:28:18.813Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "برگشتم. هفتهٔ اول: کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم. اپ ۴ ساعت. ولی صبر کن — اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته. بازم با شش ماه جور درمیاد؟ و یادت مونده دفعهٔ قبل چی گفتیم؟"
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "نشونه: صفحه‌های کتاب در هفته. پارسال هم‌زمانی رو امتحان کردم و هیچ‌کدوم جلو نرفت — پس عملاً ردش کردم. برمی‌گردم به ترتیب. سه تا سؤالِ دیگه: اگه یه چیزی که لازم دارم تو این سامانه نباشه چی میشه — ساخته میشه و خودت می‌فهمی؟ اگه اینترنت نباشه، این کار می‌کنه؟ و داریم یه مدلِ محلیِ خودمون هم می‌سازیم؟"
+   },
+   {
+    "id": "u13",
+    "text": "جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها."
+   }
+  ],
+  "reply": "یادم هست: قرار بود جمعه با تعدادِ صفحه‌ها برگردی، و طرح ۶ ساعت کتاب بود. اصلاحِ ۱۲۰ به ۱۴۰ را فرستادم. با ۱۴۰ ساعت: اگر هفته‌ای ۶ ساعت بماند، ۱۴۰ ÷ ۶ ≈ ۲۳٫۳ هفته است و در شش ماه (حدودِ ۲۶ هفته) جا می‌شود؛ ولی با ۵ ساعتِ همین هفته، ۱۴۰ ÷ ۵ = ۲۸ هفته می‌شود و جا نمی‌شود. فکر می‌کنی کدام عدد به هفته‌های واقعی‌ات نزدیک‌تر است؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0l0fy2at9",
+     "title": "سه پروژه و ۱۵ ساعت در هفته",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "۶ ساعت کتاب، ۳ ساعت اپ، ۱ ساعت دوره",
+     "when": ""
+    },
+    {
+     "id": "t13#pl1",
+     "text": "برمی‌گردم، با تعدادِ صفحه‌ها",
+     "when": "2026-10-23"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t11#g1",
+     "text": "اصلاً شاید به‌جای ترتیب، هر سه رو هم‌زمان پیش ببرم، هر روز یه کم؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ آزادِ هفتگی",
+     "value": "12",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ ساعته"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وقتِ آزادِ هفته‌های بد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "pb_l_my0l0fy2at9",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t7#n1",
+     "name": "ساعتِ ماندهٔ کتاب",
+     "value": "120",
+     "unit": "ساعت",
+     "problem_id": "pb_l_my0l0fy2at9",
+     "value_span": "۱۲۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "t1#n1",
+     "old": "15",
+     "fix": "12",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] نشان دادنِ «از کدام پیام» کنارِ هر نقطهٔ نقشهٔ مسیر — بقیهٔ صفحهٔ «معماری یادگیری» (نماها، فر…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "با ۱۲ ساعت در هفته، کدوم پروژه اول و با چه سهمی، که شش ماه دیگه دست‌کم یکیش واقعاً تموم شده باشه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fy2at9\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"کتاب ۵ ساعت شد\",\"name\":\"ساعتِ واقعیِ کتاب در هفته\",\"value\":\"5\",\"value_span\":\"۵\",\"unit\":\"ساعت\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۱۸ صفحه نوشتم\",\"name\":\"صفحه‌های هفتهٔ اول\",\"value\":\"18\",\"value_span\":\"۱۸\",\"unit\":\"صفحه\",\"problem_ref\":\"pb_l_my0l0fy2at9\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t13#pl1\",\"done\":true,\"span\":\"برگشتم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"هفتهٔ اول: کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم. اپ ۴ ساعت\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t7#n1\",\"msg_id\":\"\",\"old_span\":\"۱۲۰\"},\"fix_span\":\"۱۴۰ ساعته\",\"fix_value\":\"140\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0l0fy2at9",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "کتاب ۵ ساعت شد",
+     "name": "ساعتِ واقعیِ کتاب در هفته",
+     "value": "5",
+     "value_span": "۵",
+     "unit": "ساعت",
+     "problem_ref": "pb_l_my0l0fy2at9",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱۸ صفحه نوشتم",
+     "name": "صفحه‌های هفتهٔ اول",
+     "value": "18",
+     "value_span": "۱۸",
+     "unit": "صفحه",
+     "problem_ref": "pb_l_my0l0fy2at9",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t13#pl1",
+    "done": true,
+    "span": "برگشتم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "هفتهٔ اول: کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم. اپ ۴ ساعت",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t7#n1",
+     "msg_id": "",
+     "old_span": "۱۲۰"
+    },
+    "fix_span": "۱۴۰ ساعته",
+    "fix_value": "140",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t14_1",
+   "kind": "Datum",
+   "at": "2026-10-25T20:28:18.813Z",
+   "src_msg": "u14",
+   "span": "کتاب ۵ ساعت شد",
+   "problem_id": "pb_l_my0l0fy2at9",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#n1",
+    "name": "ساعتِ واقعیِ کتاب در هفته",
+    "value": "5",
+    "unit": "ساعت",
+    "value_span": "۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_2",
+   "kind": "Datum",
+   "at": "2026-10-25T20:28:18.813Z",
+   "src_msg": "u14",
+   "span": "۱۸ صفحه نوشتم",
+   "problem_id": "pb_l_my0l0fy2at9",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#n2",
+    "name": "صفحه‌های هفتهٔ اول",
+    "value": "18",
+    "unit": "صفحه",
+    "value_span": "۱۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_3",
+   "kind": "PlanDone",
+   "at": "2026-10-25T20:28:18.813Z",
+   "src_msg": "u14",
+   "span": "برگشتم",
+   "problem_id": "pb_l_my0l0fy2at9",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "plan_id": "t13#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_4",
+   "kind": "Past",
+   "at": "2026-10-25T20:28:18.813Z",
+   "src_msg": "u14",
+   "span": "هفتهٔ اول: کتاب ۵ ساعت شد نه ۶، و ۱۸ صفحه نوشتم. اپ ۴ ساعت",
+   "problem_id": "pb_l_my0l0fy2at9",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t14_5",
+   "kind": "Correction",
+   "at": "2026-10-25T20:28:18.813Z",
+   "src_msg": "u14",
+   "span": "اون اول گفتم کتاب ۱۲۰ ساعت مونده؛ اشتباه بود، ۱۴۰ ساعته",
+   "problem_id": "pb_l_my0l0fy2at9",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "corr_id": "t14#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t7#n1",
+     "msg_id": "",
+     "old_span": "۱۲۰"
+    },
+    "fix_span": "۱۴۰ ساعته",
+    "fix_value": "140",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

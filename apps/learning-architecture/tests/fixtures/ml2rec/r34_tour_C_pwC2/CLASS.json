@@ -1,0 +1,16 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/C_pwC2",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "80|FC|only_old|fcast|تا آخر هفته فصل بیز رو تموم میکنم": {
+   "class": "side-effect",
+   "why": "named ML2 gap G2: her confidence given in the message after the proposition («۸۰») has no slot (fcast.span must be in the current message); the old engine booked it from the coach's question",
+   "harm": "gap: G2 a confidence answered one message later is never booked"
+  },
+  "امتحان رو قبول شدم ولی نمرهم 17 شد.|DATE|only_old|plan|شنبه 2 آبان هم منبع اون خبر خواب رو پیدا میکنم": {
+   "class": "side-effect",
+   "why": "the old engine moves an unclosed plan whose day passed to «expired»; the store keeps it open with its past day — two projections of one plan"
+  }
+ }
+}

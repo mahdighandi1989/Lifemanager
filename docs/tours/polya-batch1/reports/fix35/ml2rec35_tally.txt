@@ -1,0 +1,29 @@
+r34_tour_A_oA1: entries 76, agree 20, classes {"intended":53,"side-effect":22,"environment":1,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_A_pwA1: entries 26, agree 14, classes {"intended":21,"side-effect":4,"environment":1,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_A_s02: entries 59, agree 22, classes {"intended":39,"side-effect":20,"environment":0,"unexplained":0,"unclassified":0}, harm 1
+r34_tour_A_s03: entries 73, agree 8, classes {"intended":44,"side-effect":29,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_A_tA1: entries 40, agree 9, classes {"intended":29,"side-effect":11,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_B_dB1: entries 69, agree 15, classes {"intended":48,"side-effect":21,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_B_dB2: entries 74, agree 18, classes {"intended":43,"side-effect":31,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_B_dB3: entries 77, agree 12, classes {"intended":55,"side-effect":22,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_B_nB1: entries 67, agree 25, classes {"intended":38,"side-effect":29,"environment":0,"unexplained":0,"unclassified":0}, harm 1
+r34_tour_B_nB3: entries 70, agree 22, classes {"intended":44,"side-effect":26,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_B_pwB2: entries 35, agree 13, classes {"intended":24,"side-effect":11,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_C_oC1: entries 50, agree 9, classes {"intended":22,"side-effect":24,"environment":4,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_C_pwC1: entries 115, agree 19, classes {"intended":76,"side-effect":39,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_C_pwC2: entries 52, agree 21, classes {"intended":34,"side-effect":18,"environment":0,"unexplained":0,"unclassified":0}, harm 1
+r34_tour_C_s29: entries 35, agree 6, classes {"intended":19,"side-effect":16,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_D_dp2: entries 35, agree 7, classes {"intended":23,"side-effect":12,"environment":0,"unexplained":0,"unclassified":0}, harm 1
+r34_tour_D_oD1: entries 32, agree 15, classes {"intended":14,"side-effect":18,"environment":0,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_D_s35: entries 49, agree 4, classes {"intended":27,"side-effect":20,"environment":2,"unexplained":0,"unclassified":0}, harm 0
+r34_tour_D_tD1: entries 97, agree 20, classes {"intended":51,"side-effect":44,"environment":2,"unexplained":0,"unclassified":0}, harm 2
+r34_tour_D_tD2: entries 69, agree 16, classes {"intended":44,"side-effect":25,"environment":0,"unexplained":0,"unclassified":0}, harm 2
+family | agree | only_old | only_ml2 | changed | intended | side-effect | environment | unexplained | harm
+ST | 4 | 75 | 120 | 0 | 133 | 62 | 0 | 0 | 1
+STORY | 156 | 54 | 173 | 0 | 39 | 188 | 0 | 0 | 0
+TK | 22 | 44 | 47 | 0 | 24 | 67 | 0 | 0 | 3
+DATE | 4 | 107 | 135 | 0 | 147 | 95 | 0 | 0 | 0
+LOOP | 8 | 203 | 19 | 1 | 221 | 2 | 0 | 0 | 0
+STAGE | 48 | 62 | 138 | 1 | 177 | 24 | 0 | 0 | 0
+FC | 53 | 7 | 4 | 0 | 7 | 4 | 0 | 0 | 4
+{"entries":1200,"intended":748,"side-effect":442,"environment":10,"unexplained":0,"harm":8,"agree":295} {"gap":8}

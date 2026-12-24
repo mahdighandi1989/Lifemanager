@@ -1,0 +1,302 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwrhqw9c96j1k",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-11-22T07:04:47.367Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-22",
+   "jalali": "1405-09-01",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "وسطِ ماهِ دیگه، یعنی حدودِ ۱۵ دی، فرش‌ها رو می‌دم قالیشویی."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "۲ آذر و ۳ آذر درسته."
+   },
+   {
+    "id": "u5",
+    "text": "زنگ زدم."
+   }
+  ],
+  "reply": "قالیشویی را با «حدودِ ۱۵ دی» به صفحه می‌دهم. فرش‌ها پیش از اسباب‌کشی برمی‌گردند یا بعد از آن؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "به شرکتِ گاز زنگ می‌زنم",
+     "when": "2026-11-23"
+    },
+    {
+     "id": "t2#pl2",
+     "text": "به مدرسهٔ دخترم زنگ می‌زنم",
+     "when": "2026-11-24"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "dl_mwiwzcsa2bj5h",
+     "what": "پس‌فردا هم کارتن‌ها رو می‌خرم",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "dl_mwix0fljg92cp",
+     "what": "عید که شد میریم خونهٔ مادرم",
+     "date": "2027-03-21"
+    },
+    {
+     "id": "dl_mwiwzcs9b8kkm",
+     "what": "فردا با شرکتِ باربری تماس می‌گیرم",
+     "date": "2026-11-17"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "fc_mwix1wbfqs1jt",
+     "text": "هیچ ظرفی نمی‌شکنه",
+     "p": 60
+    },
+    {
+     "id": "fc_mwix1wbebvxlu",
+     "text": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+     "p": 80
+    },
+    {
+     "id": "fc_mwix0mnwmsyv5",
+     "text": "صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه",
+     "p": 50
+    },
+    {
+     "id": "fc_mwix1bb9fgywf",
+     "text": "گاز به موقع وصل میشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t1#n2",
+     "name": "غذای هر نفر",
+     "value": "350000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۵۰ هزار"
+    },
+    {
+     "id": "t1#n3",
+     "name": "بودجه",
+     "value": "5000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "4200000",
+     "result_span": "۴۲۰۰ هزار"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"فرش‌ها رو می‌دم قالیشویی\",\"what_span\":\"فرش‌ها رو می‌دم قالیشویی\",\"when\":{\"span\":\"حدودِ ۱۵ دی\",\"hour\":\"\",\"iso\":\"2027-01-05\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"none\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "فرش‌ها رو می‌دم قالیشویی",
+    "what_span": "فرش‌ها رو می‌دم قالیشویی",
+    "when": {
+     "span": "حدودِ ۱۵ دی",
+     "hour": "",
+     "iso": "2027-01-05"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "none",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Plan",
+   "at": "2026-11-22T07:04:47.367Z",
+   "src_msg": "u6",
+   "span": "فرش‌ها رو می‌دم قالیشویی",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl1",
+    "text": "فرش‌ها رو می‌دم قالیشویی",
+    "when": {
+     "span": "حدودِ ۱۵ دی",
+     "hour": "",
+     "iso": "2027-01-05",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

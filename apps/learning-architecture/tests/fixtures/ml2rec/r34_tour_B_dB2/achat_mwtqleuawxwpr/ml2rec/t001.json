@@ -1,0 +1,290 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqleuawxwpr",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-11-23T20:47:12.996Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "سلام. ۲۷ سالمه. آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست و نمره‌ی رایتینگم باید از ۶ به ۷ برسه، وگرنه پذیرشِ کارم عقب می‌افته. مسئله‌م اینه: با حدودِ ۶ هفته وقت چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟ پنجشنبه هم با استادم جلسه دارم."
+  },
+  "prev": [],
+  "reply": "یک نمره در شش هفته شدنی است، به شرطِ این‌که بدانی نمره دقیقاً کجا از دست می‌رود. رایتینگِ آیلتس چهار معیار دارد — پاسخ به تسک، انسجام، واژگان و دستور. در بازخوردهای قبلی‌ات، کدام یکی از همه پایین‌تر بوده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwtqlko9m7e",
+     "title": "رایتینگِ آیلتس از ۶ به ۷",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":27,\"span\":\"۲۷ سالمه\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[\"چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟\"],\"data\":[{\"id\":\"n1\",\"span\":\"حدودِ ۶ هفته وقت\",\"name\":\"وقتِ مانده\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"هفته\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\"}],\"conditions\":[\"نمره‌ی رایتینگم باید از ۶ به ۷ برسه\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست\",\"what_span\":\"آزمونِ آیلتسم\",\"when\":{\"span\":\"وسطِ ماهِ دیگه\",\"hour\":\"\",\"iso\":\"unresolved\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"},{\"span\":\"پنجشنبه هم با استادم جلسه دارم\",\"what_span\":\"با استادم جلسه دارم\",\"when\":{\"span\":\"پنجشنبه\",\"hour\":\"\",\"iso\":\"2026-11-26\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": 27,
+   "span": "۲۷ سالمه"
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [
+    "چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟"
+   ],
+   "data": [
+    {
+     "id": "n1",
+     "span": "حدودِ ۶ هفته وقت",
+     "name": "وقتِ مانده",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "هفته",
+     "problem_ref": "pb_l_mwtqlko9m7e",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    "نمره‌ی رایتینگم باید از ۶ به ۷ برسه"
+   ],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست",
+    "what_span": "آزمونِ آیلتسم",
+    "when": {
+     "span": "وسطِ ماهِ دیگه",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "replaces": "",
+    "held_id": ""
+   },
+   {
+    "span": "پنجشنبه هم با استادم جلسه دارم",
+    "what_span": "با استادم جلسه دارم",
+    "when": {
+     "span": "پنجشنبه",
+     "hour": "",
+     "iso": "2026-11-26"
+    },
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Age",
+   "at": "2026-11-23T20:47:12.996Z",
+   "src_msg": "u1",
+   "span": "۲۷ سالمه",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "years": 27
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-11-23T20:47:12.996Z",
+   "src_msg": "u1",
+   "span": "حدودِ ۶ هفته وقت",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "وقتِ مانده",
+    "value": "6",
+    "unit": "هفته",
+    "value_span": "۶",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Deadline",
+   "at": "2026-11-23T20:47:12.996Z",
+   "src_msg": "u1",
+   "span": "آزمونِ آیلتسم وسطِ ماهِ دیگه‌ست",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#dl1",
+    "what": "آزمونِ آیلتسم",
+    "when": {
+     "span": "وسطِ ماهِ دیگه",
+     "hour": "",
+     "iso": "unresolved",
+     "by": "page"
+    },
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Deadline",
+   "at": "2026-11-23T20:47:12.996Z",
+   "src_msg": "u1",
+   "span": "پنجشنبه هم با استادم جلسه دارم",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#dl2",
+    "what": "با استادم جلسه دارم",
+    "when": {
+     "span": "پنجشنبه",
+     "hour": "",
+     "iso": "2026-11-26",
+     "by": "page"
+    },
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Part",
+   "at": "2026-11-23T20:47:12.996Z",
+   "src_msg": "u1",
+   "span": "چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#pt1",
+    "role": "unknown",
+    "text": "چطور برنامه بریزم که رایتینگ یه نمره بره بالا؟"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Part",
+   "at": "2026-11-23T20:47:12.996Z",
+   "src_msg": "u1",
+   "span": "نمره‌ی رایتینگم باید از ۶ به ۷ برسه",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#pt2",
+    "role": "condition",
+    "text": "نمره‌ی رایتینگم باید از ۶ به ۷ برسه"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

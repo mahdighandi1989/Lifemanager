@@ -1,0 +1,251 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq0i3ng60",
+ "turn": 11,
+ "msg_id": "u11",
+ "at": "2026-10-16T09:02:54.653Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u11",
+   "text": "دربارهٔ ثبات: می‌تونم با دو نفر که اون‌جا کار می‌کنن حرف بزنم و گزارشِ مالیِ سالانه‌شون هم عمومیه. دو تا سؤالِ فنی هم دارم: اگه مدلِ هوشِ مصنوعیِ پشتِ تو عوض بشه یا یه مدلِ ضعیف‌تر بیاد، این روش و این کارنامه هنوز درست کار می‌کنه؟ و اگه اینترنتم قطع بشه، چیزی از دستم می‌ره؟ یه چیزِ دیگه هم: اگه یه جا جوابِ بدی ازت گرفتم، از کجا بفهمم تقصیرِ مدلِ ضعیفِ پشتِ توئه یا خودِ روش؟ اصلاً اینو اندازه گرفتین؟"
+  },
+  "prev": [
+   {
+    "id": "u9",
+    "text": "موعد واقعیه، تمدید نمی‌شه. حالا نقشهٔ مسیرم رو نشون بده — می‌خوام ببینم تو این تصمیم کجام و چقدر مونده."
+   },
+   {
+    "id": "u10",
+    "text": "یه نکته: تو نقشهٔ این تصمیم، حدسِ ۱۰۰ و اصلاحِ ۱۲ نفرِ مهمونی هم اومده — اونا که مالِ این نیستن! دربارهٔ کافی بودن: نه، نمی‌دونم شرکتِ جدید چقدر ثبات داره. یه چیزِ دیگه: کارنامهٔ ذهنم تا الان دربارهٔ من چی می‌گه و هر عددش از کجا اومده؟"
+   }
+  ],
+  "reply": "اول یک هشدارِ مهم: صفحه همین الان نتیجهٔ مهمانی را «به تأییدِ تو» به «۱۲ × ۹ ÷ ۲ = ۵۴» بازنویسی کرد، در حالی که تو «بله» نگفته بودی و درستش ۱۲ × ۱۱ ÷ ۲ = ۶۶ است — با ✏️ همان سطر را درست کن. دربارهٔ پرسش‌هایت: حساب‌ها و نقل‌ها را خودِ صفحه می‌سنجد، نه مدل، و داده‌هایت در همین مرورگر می‌ماند؛ ولی کیفیتِ پرسش‌های مربی به مدل بستگی دارد. برای جدا کردنِ «تقصیرِ مدل» از «تقصیرِ روش»، خودت چه نشانه‌ای را می‌سنجی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqmw8zvwu",
+     "title": "ماندن یا رفتن از تیم",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "تو یه مهمونیِ ۱۰ نفره هر کس با هر کس دقیقاً یه بار دست داده. چند تا دست‌دادن شده؟ و اگه n نفر باشن چی؟",
+     "focused": false
+    },
+    {
+     "id": "t4#new:1",
+     "title": "یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t4#dl1",
+     "what": "جواب بدم",
+     "date": "2026-10-22"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدسِ اولم ۱۰۰ بود"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ نفره"
+    },
+    {
+     "id": "t7#n1",
+     "name": "کاربرانِ فعالِ کنونی",
+     "value": "6000",
+     "unit": "کاربر",
+     "problem_id": "pb_l_mvaqmw8zvwu",
+     "value_span": "۶ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "رشدِ ماهانه",
+     "value": "5",
+     "unit": "٪",
+     "problem_id": "pb_l_mvaqmw8zvwu",
+     "value_span": "۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "3*3",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "3*2",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "45",
+     "result_span": "۴۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t1#n1",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u6"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"to\",\"span\":\"پشتِ توئه\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmw8zvwu\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"اگه مدلِ هوشِ مصنوعیِ پشتِ تو عوض بشه یا یه مدلِ ضعیف‌تر بیاد\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u11",
+  "register": {
+   "value": "to",
+   "span": "پشتِ توئه"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqmw8zvwu",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه مدلِ هوشِ مصنوعیِ پشتِ تو عوض بشه یا یه مدلِ ضعیف‌تر بیاد",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t11_1",
+   "kind": "Register",
+   "at": "2026-10-16T09:02:54.653Z",
+   "src_msg": "u11",
+   "span": "پشتِ توئه",
+   "problem_id": "pb_l_mvaqmw8zvwu",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

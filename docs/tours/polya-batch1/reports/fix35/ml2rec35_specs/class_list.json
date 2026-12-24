@@ -1,0 +1,280 @@
+[
+{
+"run": "r34_tour_A_tA1",
+"turn": 10,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "sys|102",
+"class": "intended",
+"why": "sys[] from her own words («همون نیست که می‌خواستم» ⇒ not_fit on sheet #102) replaces the old sheet arbiter (design §5.2, LOOP); the old engine booked no sheet verdict on this turn"
+},
+{
+"run": "r34_tour_A_tA1",
+"turn": 11,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "sys|102",
+"class": "intended",
+"why": "sys[] from her words («نه، اینم نیست.» ⇒ not_fit #102); the old engine read no sheet verdict here"
+},
+{
+"run": "r34_tour_A_tA1",
+"turn": 12,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "sys|102",
+"class": "intended",
+"why": "sys[] from her words («دوباره نگاه کردم — همون بود» ⇒ fit #102, after her take-back of t11); the old engine read no verdict"
+},
+{
+"run": "r34_tour_A_tA1",
+"turn": 13,
+"family": "LOOP",
+"kind": "only_old",
+"key": "sys|102",
+"class": "intended",
+"why": "the old engine booked «done_other_way» on #102 where she searched WITH the fitted tool's questions («با پرسش‌های همون حوزه گشتم») — not another way; ML2 books nothing new (the fit was t12)"
+},
+{
+"run": "r34_tour_B_dB1",
+"turn": 12,
+"family": "STAGE",
+"kind": "only_old",
+"key": "role|teacher",
+"class": "intended",
+"why": "contract «role»: \"\" = she works on her own problem; she is a teacher planning her own class goal, not teaching someone this problem — the old engine set teacher from her job"
+},
+{
+"run": "r34_tour_B_dB1",
+"turn": 15,
+"family": "TK",
+"kind": "only_ml2",
+"key": "corr|",
+"class": "intended",
+"why": "««دوشنبه» ⇐ «شنبه»» restores the text before her t5 correction: ML2 books an undo of correction t5#k1 (inactive), the old engine a fresh day correction"
+},
+{
+"run": "r34_tour_B_dB2",
+"turn": 6,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "rhythm",
+"class": "intended",
+"why": "rhythm[] (contract x2): «هر روز» is a practice rhythm (per day, n 0); the old engine has no rhythm projection on this turn"
+},
+{
+"run": "r34_tour_B_dB2",
+"turn": 12,
+"family": "DATE",
+"kind": "only_old",
+"key": "plan|",
+"class": "side-effect",
+"why": "the old engine moves an unclosed plan whose day passed to state «expired»; the store keeps it open with its past day (overdue by date) — two projections of one plan, no decision about her words"
+},
+{
+"run": "r34_tour_B_dB2",
+"turn": 13,
+"family": "DATE",
+"kind": "only_old",
+"key": "plan|",
+"class": "intended",
+"why": "«وسطِ ماه هم کارگر میاد» is held as uncertain (this month / next) — nothing booked until she gives the day (contract «uncertain»); the old engine booked a dateless plan of someone else's visit"
+},
+{
+"run": "r34_tour_B_nB1",
+"turn": 17,
+"family": "DATE",
+"kind": "only_old",
+"key": "plan|",
+"class": "side-effect",
+"why": "«نصبِ سرامیک افتاد برای شنبه» is an appointment: ML2 books a deadline (t10#dl1) and closes it as deadline_done; the old engine keeps it as a plan marked done — different record kinds for one event"
+},
+{
+"run": "r34_tour_B_nB1",
+"turn": 18,
+"family": "FC",
+"kind": "only_old",
+"key": "fcast|23",
+"class": "intended",
+"why": "ML2 settled this forecast one turn earlier (t17) from her stated outcome «۲۳ کارتن مصرف شد و یکی موند»; the old engine settles it on her verdict words of t18"
+},
+{
+"run": "r34_tour_B_nB1",
+"turn": 18,
+"family": "FC",
+"kind": "only_old",
+"key": "fcast|کاشی",
+"class": "side-effect",
+"why": "named ML2 gap G7: uncertain[] is per field, so the ambiguous forecast of t16 blocked this clear one («احتمالش ۵۰ درصده که کاشی‌ها بشکنن») — never booked",
+"harm": "gap: G7 a clear forecast lost because another forecast of the same message was uncertain"
+},
+{
+"run": "r34_tour_C_oC1",
+"turn": 22,
+"family": "DATE",
+"kind": "only_old",
+"key": "plan|",
+"class": "intended",
+"why": "plans[].same_as t6#pl1: she repeats her weekly split (کتاب ۶، اپ ۳، دوره ۱) — the store folds a repeat into the open plan; the old engine books a duplicate plan"
+},
+{
+"run": "r34_tour_C_pwC1",
+"turn": 23,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "sys|101",
+"class": "intended",
+"why": "sys[] from her words («این همون چیزی نیست که برای آبیاری با آبِ شور می‌خواستم» ⇒ not_fit #101); the old engine read no verdict"
+},
+{
+"run": "r34_tour_C_pwC2",
+"turn": 29,
+"family": "FC",
+"kind": "only_old",
+"key": "fcast|",
+"class": "side-effect",
+"why": "named ML2 gap G2: her confidence given in the message after the proposition («۸۰») has no slot (fcast.span must be in the current message); the old engine booked it from the coach's question",
+"harm": "gap: G2 a confidence answered one message later is never booked"
+},
+{
+"run": "r34_tour_C_pwC2",
+"turn": 40,
+"family": "DATE",
+"kind": "only_old",
+"key": "plan|",
+"class": "side-effect",
+"why": "the old engine moves an unclosed plan whose day passed to «expired»; the store keeps it open with its past day — two projections of one plan"
+},
+{
+"run": "r34_tour_D_dp2",
+"turn": 8,
+"family": "TK",
+"kind": "only_old",
+"key": "corr|",
+"class": "intended",
+"why": "ML2 never applied her fix 200 ⇒ 220 (it does not follow from the line's inputs; one question q_corr_1 at t7); her «هیچی، قاطی کردم؛ همون ۲۰۰ درسته» is the answer no to that question, not an undo"
+},
+{
+"run": "r34_tour_D_dp2",
+"turn": 8,
+"family": "TK",
+"kind": "only_old",
+"key": "undo|",
+"class": "intended",
+"why": "see the corr entry of this turn: nothing to undo in the store, she answered the open question instead"
+},
+{
+"run": "r34_tour_D_dp2",
+"turn": 8,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "answer|corr",
+"class": "intended",
+"why": "answers[] by question_id q_corr_1 (value no): the fix 220 stays unapplied"
+},
+{
+"run": "r34_tour_D_dp2",
+"turn": 7,
+"family": "TK",
+"kind": "only_old",
+"key": "corr|",
+"class": "intended",
+"why": "the store refuses a fix that does not follow from the line's own inputs (20 × 10 ≠ 220) and asks ONE question (q_corr_1, the ask of this turn); the classifier's TK-REFUSED rule did not see that ask. Her next message withdraws the fix"
+},
+{
+"run": "r34_tour_D_dp2",
+"turn": 11,
+"family": "TK",
+"kind": "only_old",
+"key": "corr|",
+"class": "side-effect",
+"why": "named ML2 gap G10: the retract («۲۵ متر بر ثانیه», several units) is held with a question, but her data[] item with replaces is applied to t6#n1 with its OLD unit ⇒ the store holds 25 کیلومتر بر ساعت while the question is open",
+"harm": "gap: G10 a datum restated in another unit is stored with the old unit (25 km/h)"
+},
+{
+"run": "r34_tour_A_s02",
+"turn": 8,
+"family": "TK",
+"kind": "only_old",
+"key": "corr|",
+"class": "side-effect",
+"why": "named ML2 gaps G10/G11: her data[] item with replaces set t1#n4 to 150 (unit \"\" — no centimetre conversion), so the retract of the same datum became a no-op and was dropped; the store holds the height 150 in metres-context",
+"harm": "gap: G10 «۱.۶ ⇒ ۱۵۰ سانت» stored as 150 without unit conversion"
+},
+{
+"run": "r34_tour_D_oD1",
+"turn": 5,
+"family": "LOOP",
+"kind": "only_ml2",
+"key": "sys|101",
+"class": "intended",
+"why": "sys[] from her words («دیدم ابزارِ … اومد، خوندمش» and using it ⇒ fit #101); the old engine read no verdict"
+},
+{
+"run": "r34_tour_D_tD1",
+"turn": 21,
+"family": "ST",
+"kind": "only_old",
+"key": "wrong|",
+"class": "side-effect",
+"why": "her restatement of the same two sums: the recorded output keeps one record per line (t20#c2 stays ✗), the old engine marks the restated line again"
+},
+{
+"run": "r34_tour_D_tD1",
+"turn": 24,
+"family": "ST",
+"kind": "only_old",
+"key": "wrong|10",
+"class": "side-effect",
+"why": "named ML2 gap G14: «۲ و ۴ دهم» (2.4 in words) is not a numeral reading, the calc drops — her wrong line 10 ÷ 4 = 2.4 is never marked ✗",
+"harm": "gap: G14 a decimal in words drops her line, its error is never shown"
+},
+{
+"run": "r34_tour_D_tD2",
+"turn": 13,
+"family": "FC",
+"kind": "only_old",
+"key": "fcast|",
+"class": "side-effect",
+"why": "named ML2 gap G2: «۶۰ درصد.» answers the coach's request for a number for the previous message's forecast — no slot",
+"harm": "gap: G2 a confidence answered one message later is never booked"
+},
+{
+"run": "r34_tour_D_tD2",
+"turn": 10,
+"family": "FC",
+"kind": "only_old",
+"key": "fcast|",
+"class": "side-effect",
+"why": "named ML2 gap G2: «۶۰» answers the request for a number for «کامیون همه‌ش رو یه سرویسه می‌بره» — no slot",
+"harm": "gap: G2 a confidence answered one message later is never booked"
+},
+{
+"run": "r34_tour_D_tD2",
+"turn": 18,
+"family": "FC",
+"kind": "only_old",
+"key": "fcast|",
+"class": "intended",
+"why": "ML2 settled this forecast at t17 from her stated outcome («قیمت رو ۹ میلیون داد» > ۸ میلیون); the old engine settles it on «درست درومد» at t18"
+},
+{
+"run": "r34_tour_D_tD1",
+"turn": 24,
+"family": "ST",
+"kind": "only_old",
+"key": "wrong|20",
+"class": "side-effect",
+"why": "the same wrong line keyed two ways: the old engine «expr = said» («20 / 7 = 2.87»), the shadow her span («۲۰ ÷ ۷ ≈ ۲٫۸۷ روز», ok:false, no question since it feeds nothing) — both mark it ✗"
+},
+{
+"run": "r34_tour_D_tD1",
+"turn": 26,
+"family": "TK",
+"kind": "only_old",
+"key": "corr|",
+"class": "side-effect",
+"why": "named ML2 gap G15: the TK-SAME-FIX rule compares the fix text («۱۷۰»), but the values differ — the old engine stores 170 000 (the datum's «هزار» carried), the store 170 (a bare fix of a scaled datum carries no scale; fix_value 170 000 is refused as «not a reading of «۱۷۰»»)",
+"harm": "gap: G15 a bare corrected number loses the datum's scale (قرنیز 160 000 ⇒ 170)"
+}
+]

@@ -1,0 +1,11 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/C_oC1",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "برنامه هفته بعد - کتاب 6 ساعت - اپ 3 ساع|DATE|only_old|plan|برنامه هفته بعد: - کتاب 6 ساعت - اپ 3 ساعت - دوره 1 ساعت": {
+   "class": "intended",
+   "why": "plans[].same_as t6#pl1: she repeats her weekly split (کتاب ۶، اپ ۳، دوره ۱) — the store folds a repeat into the open plan; the old engine books a duplicate plan"
+  }
+ }
+}

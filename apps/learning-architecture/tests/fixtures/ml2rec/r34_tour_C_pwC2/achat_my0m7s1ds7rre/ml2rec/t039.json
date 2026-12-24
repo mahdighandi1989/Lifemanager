@@ -1,0 +1,340 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0m7s1ds7rre",
+ "turn": 39,
+ "msg_id": "u39",
+ "at": "2026-10-30T21:09:52.142Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u39",
+   "text": "معلممون گفت ۳۰ درصدِ نمره‌ی نهایی از کارِ کلاسیه و ۷۰ درصد از امتحان."
+  },
+  "prev": [
+   {
+    "id": "u37",
+    "text": "اگه احتمالِ قبول شدنم ۶۰ درصد باشه، می‌ارزه کلاسِ تقویتی برم؟"
+   },
+   {
+    "id": "u38",
+    "text": "امروز تمرین‌ها رو دوباره زدم؛ حالا قبول شدنم رو ۹۰ درصد می‌دونم، نه ۸۰."
+   }
+  ],
+  "reply": "این سهمِ هر بخش از نمره است، نه احتمال؛ پس پیش‌بینی نیست و در دفتر نمی‌نشیند. ولی به کارت می‌آید: اگر کارِ کلاسی‌ات خوب باشد، امتحان کمتر بارِ نمره را می‌کشد. کارِ کلاسی‌ات تا این‌جا چطور بوده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0m8zpmhdi",
+     "title": "احتمالِ بیماری با جوابِ مثبت",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه بیماری تو ۱٪ مردم هست. آزمایشش ۹۰٪ بیمارها رو درست مثبت نشون میده و ۹٪ آدمای سالم رو اشتباهی مثبت. اگه جوابِ آزمایشِ کسی مثبت باشه، احتمالِ این‌که واقعاً بیمار باشه چقدره؟",
+     "focused": false
+    },
+    {
+     "id": "t1#new:2",
+     "title": "یه پژوهش نشون داده کسایی که شبی ۶ ساعت می‌خوابن به اندازهٔ ۸ ساعتی‌ها سرحالن",
+     "focused": false
+    },
+    {
+     "id": "t19#new:1",
+     "title": "دو تا تاس می‌ندازیم، احتمالِ این‌که جمعشون ۷ بشه چقدره؟",
+     "focused": false
+    },
+    {
+     "id": "t20#new:1",
+     "title": "از یه کیسه با ۳ مهرهٔ قرمز و ۲ آبی دو تا مهره بی‌جایگذاری برمی‌داریم؛ احتمالِ این‌که هر دو قرمز باشن؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t15#pl1",
+     "text": "تمرین‌های فصلِ بیز رو تموم می‌کنم",
+     "when": "2026-10-30"
+    },
+    {
+     "id": "t16#pl1",
+     "text": "منبعِ اون خبرِ خواب رو پیدا می‌کنم",
+     "when": "2026-10-24"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t31#dl1",
+     "what": "امتحانِ آمارم",
+     "date": "2026-10-30"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t27#fc1",
+     "text": "فردا بارون بیاد",
+     "p": 70
+    },
+    {
+     "id": "t31#fc1",
+     "text": "امتحانِ آمارم رو قبول میشم",
+     "p": 90
+    },
+    {
+     "id": "t31#fc2",
+     "text": "نمره‌م بالای ۱۸ بشه",
+     "p": 40
+    },
+    {
+     "id": "t35#fc1",
+     "text": "همکارم فردا زنگ بزنه",
+     "p": 40
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "حدسم اینه که جواب حدودِ ۵۰٪ باشه"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شیوعِ بیماری",
+     "value": "2",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲٪"
+    },
+    {
+     "id": "t1#n2",
+     "name": "حساسیتِ آزمایش",
+     "value": "90",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۹۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مثبتِ کاذب",
+     "value": "9",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "1000*$1/100",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "10",
+     "result_span": "۱۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t1#c1",
+      "t1#n2"
+     ],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "1000-$1",
+     "inputs": [
+      "t1#c1"
+     ],
+     "result": "990",
+     "result_span": "۹۹۰"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t1#c3",
+      "t1#n3"
+     ],
+     "result": "89",
+     "result_span": "۸۹"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1+$2*$3/100",
+     "inputs": [
+      "t1#c2",
+      "t1#c3",
+      "t1#n3"
+     ],
+     "result": "98.1",
+     "result_span": "۹۸٫۱"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/$2*100",
+     "inputs": [
+      "t1#c2",
+      "t4#c1"
+     ],
+     "result": "9.2",
+     "result_span": "۹٫۲"
+    },
+    {
+     "id": "t24#c1",
+     "expr": "3/5*2/4*100",
+     "inputs": [],
+     "result": "30",
+     "result_span": "۳۰"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t11#k1",
+     "target": "",
+     "old": "۹۰",
+     "fix": "حدودِ ۹٫۲ درصده",
+     "msg_id": "u11"
+    },
+    {
+     "id": "t18#k1",
+     "target": "t1#n1",
+     "old": "1",
+     "fix": "2",
+     "msg_id": "u18"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] دو نفر روی یک مرورگر: رکوردها و کارنامهٔ ذهن جدا نمی‌مانند — بقیهٔ صفحهٔ «معماری یادگیری» (نماها، فر…"
+    }
+   ],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «تاس رو ۶۰ بار انداختم، ۱۱ بار جمع ۷ اومد»? options: شد (۱۱ حدودِ ۱۰ است) | نشد",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "goal": "احتمالِ این‌که جمعِ دو تاس ۷ شود",
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «تاس رو ۶۰ بار انداختم، ۱۱ بار جمع ۷ اومد»? options: شد (۱۱ حدودِ ۱۰ است) | نشد"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u39\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"معلممون گفت ۳۰ درصدِ نمره‌ی نهایی از کارِ کلاسیه و ۷۰ درصد از امتحان\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u39",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "معلممون گفت ۳۰ درصدِ نمره‌ی نهایی از کارِ کلاسیه و ۷۰ درصد از امتحان",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

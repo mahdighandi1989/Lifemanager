@@ -1,0 +1,15 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/B_dB1",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "همین امروز. احتمالش 60 درصده که هیچکس زی|STAGE|only_old|role|teacher": {
+   "class": "intended",
+   "why": "contract «role»: \"\" = she works on her own problem; she is a teacher planning her own class goal, not teaching someone this problem — the old engine set teacher from her job"
+  },
+  "اصلاح پیام قبلی دوشنبه ⇐ شنبه — متن درست|TK|only_ml2|corr|شنبه=>دوشنبه": {
+   "class": "intended",
+   "why": "««دوشنبه» ⇐ «شنبه»» restores the text before her t5 correction: ML2 books an undo of correction t5#k1 (inactive), the old engine a fresh day correction"
+  }
+ }
+}

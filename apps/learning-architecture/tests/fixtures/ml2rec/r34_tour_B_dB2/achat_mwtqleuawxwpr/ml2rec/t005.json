@@ -1,0 +1,187 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqleuawxwpr",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-11-23T20:47:59.387Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "نه، اون تاریخ رو نمی‌خوام؛ شنبه آزمونِ آزمایشیه و فقط نمره‌ش رو پیش‌بینی کردم. معیاری که کم میارم انسجامه: پاراگراف‌هام به هم وصل نمیشن و استادم هم همینو گفته."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "پیش‌بینیم: ۷۰ درصد مطمئنم ریدینگ ۷ میشه و ۵۰ درصد که لیسنینگ ۷٫۵ بشه."
+   },
+   {
+    "id": "u4",
+    "text": "تو آزمونِ آزمایشیِ شنبه هم مطمئنم رایتینگم حدودِ ۶٫۵ میشه."
+   }
+  ],
+  "reply": "باشد، تاریخی برای آن ثبت نمی‌شود — فقط پیش‌بینیِ نمره است. و حالا گره روشن شد: انسجام، یعنی پاراگراف‌ها به هم وصل نمی‌شوند. وقتی یک پاراگرافِ تازه را شروع می‌کنی، جملهٔ اولش معمولاً چه کاری می‌کند — به پاراگرافِ قبل ربط می‌دهد یا یکراست ایدهٔ تازه را می‌گوید؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwtqlko9m7e",
+     "title": "رایتینگِ آیلتس از ۶ به ۷",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ آیلتسم",
+     "date": "2027-01-05"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "با استادم جلسه دارم",
+     "date": "2026-11-26"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "ریدینگ ۷ میشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fc2",
+     "text": "لیسنینگ ۷٫۵ بشه",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ مانده",
+     "value": "6",
+     "unit": "هفته",
+     "problem_id": "pb_l_mwtqlko9m7e",
+     "value_span": "۶"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#dl1",
+     "old": "unresolved",
+     "fix": "2027-01-05",
+     "msg_id": "u2"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"استادم هم همینو گفته\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "استادم هم همینو گفته",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

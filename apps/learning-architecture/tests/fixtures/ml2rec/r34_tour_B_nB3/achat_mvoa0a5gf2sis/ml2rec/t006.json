@@ -1,0 +1,573 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvoa0a5gf2sis",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-10-25T20:25:36.936Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "۳۰ تا ظرفِ یه‌بار مصرف خریدم و هر ۳۰ تا رو چیدیم، هیچی نمی‌مونه. ۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه. میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم. سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "برای رومیزیِ میزِ گردِ وسط، برادرم نوشته بود، اینا رو هم ببین:\nشعاع ۰٫۶ متره\nمساحت = π × ۰٫۶ × ۰٫۶ ≈ ۱٫۱۳ مترمربع\nرومیزی ۱٫۵ × ۱٫۵ = ۲٫۲۵ مترمربع\nپارچه متری ۱۸۰ هزار تومن\n۲ × ۱۸۰ هزار = ۳۶۰ هزار تومن\n۳۶۰ هزار + ۴۰ هزار دوخت = ۴۰۰ هزار تومن"
+   },
+   {
+    "id": "u5",
+    "text": "آره، ۵۰ منهای ۴۲ میشه ۸، پس ۸ تا برش می‌مونه. حالا کیک و گل: کیک ۱ میلیون و ۱۰۰، گل ۶۰۰ هزار؛ ۱ میلیون و ۱۰۰ + ۶۰۰ هزار = ۱ میلیون و ۷۰۰. از ۱ میلیون و ۶۰۰، ۱۰۰ هزار کم دارم. کیک بسته به طرح از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ ـه؛ من گرون‌ترش رو حساب کردم."
+   }
+  ],
+  "reply": "ظرف‌ها، فشفشه‌ها و سهمِ هر نفر از سالن (۹۶ هزار) درست‌اند. فقط میوه را دوباره ببین: ۵ کیلو لازم و ۳ کیلو داری — واقعاً ۳ کیلو کم داری؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t2#dl1",
+     "what": "نصفش رو الان بدین",
+     "date": "2026-10-25"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "بودجه",
+     "value": "12000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ میلیونه"
+    },
+    {
+     "id": "t1#n2",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "25",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "غذای هر نفر",
+     "value": "320000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۲۰ هزار"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اجارهٔ سالن",
+     "value": "2400000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t2#n1",
+     "name": "تعدادِ میزها",
+     "value": "6",
+     "unit": "میز",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t2#n2",
+     "name": "برشِ هر میز",
+     "value": "7",
+     "unit": "برش",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t2#n3",
+     "name": "برش‌های کیک",
+     "value": "50",
+     "unit": "برش",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰"
+    },
+    {
+     "id": "t2#n4",
+     "name": "بطری‌های نوشابه",
+     "value": "12",
+     "unit": "بطری",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t2#n5",
+     "name": "حجمِ هر بطری",
+     "value": "1.5",
+     "unit": "لیتر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۵"
+    },
+    {
+     "id": "t2#n6",
+     "name": "شیرینی",
+     "value": "2",
+     "unit": "کیلو",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t2#n7",
+     "name": "قیمتِ هر کیلو شیرینی",
+     "value": "480000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۸۰ هزار"
+    },
+    {
+     "id": "t5#n1",
+     "name": "قیمتِ کیک",
+     "value": "1100000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱ میلیون و ۱۰۰"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قیمتِ گل",
+     "value": "600000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n3"
+     ],
+     "result": "8000000",
+     "result_span": "۸ میلیون"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n4"
+     ],
+     "result": "10400000",
+     "result_span": "۱۰ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t1#n1",
+      "t1#c2"
+     ],
+     "result": "1600000",
+     "result_span": "۲ میلیون و ۶۰۰"
+    },
+    {
+     "id": "t2#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n1",
+      "t2#n2"
+     ],
+     "result": "42",
+     "result_span": "۴۲"
+    },
+    {
+     "id": "t2#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n3",
+      "t2#c1"
+     ],
+     "result": "7",
+     "result_span": "۷",
+     "replaced_by": "t5#c1"
+    },
+    {
+     "id": "t2#c3",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n4",
+      "t2#n5"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t2#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n6",
+      "t2#n7"
+     ],
+     "result": "960000",
+     "result_span": "۹۶۰ هزار"
+    },
+    {
+     "id": "t2#c5",
+     "expr": "$1/2",
+     "inputs": [
+      "t2#c4"
+     ],
+     "result": "480000",
+     "result_span": "۴۸۰ هزار"
+    },
+    {
+     "id": "t2#c6",
+     "expr": "$1/2",
+     "inputs": [
+      "t1#n4"
+     ],
+     "result": "1300000",
+     "result_span": "۱ میلیون و ۳۰۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "18+7",
+     "inputs": [],
+     "result": "25",
+     "result_span": "۲۵"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n3",
+      "t2#c1"
+     ],
+     "result": "8",
+     "result_span": "۸"
+    },
+    {
+     "id": "t5#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t5#n1",
+      "t5#n2"
+     ],
+     "result": "1700000",
+     "result_span": "۱ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t5#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t5#c2",
+      "t1#c3"
+     ],
+     "result": "100000",
+     "result_span": "۱۰۰ هزار"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#c3",
+     "old": "2600000",
+     "fix": "1600000",
+     "msg_id": "u2"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰» computed as you meant ($1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰» computed as you meant ($1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c2\",\"span\":\"۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه\",\"expr\":\"10-6\",\"inputs\":[],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم\",\"expr\":\"5-3\",\"inputs\":[],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار\",\"expr\":\"$1/$2\",\"inputs\":[\"t1#n4\",\"t1#n2\"],\"result\":\"96000\",\"result_span\":\"۹۶ هزار\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"۳۰ تا ظرفِ یه‌بار مصرف خریدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c2",
+    "span": "۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه",
+    "expr": "10-6",
+    "inputs": [],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم",
+    "expr": "5-3",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار",
+    "expr": "$1/$2",
+    "inputs": [
+     "t1#n4",
+     "t1#n2"
+    ],
+    "result": "96000",
+    "result_span": "۹۶ هزار",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "۳۰ تا ظرفِ یه‌بار مصرف خریدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Calc",
+   "at": "2026-10-25T20:25:36.936Z",
+   "src_msg": "u6",
+   "span": "۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#c2",
+    "expr": "10-6",
+    "inputs": [],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "4",
+    "expr": "10-6",
+    "vals": []
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t6_2",
+   "kind": "Calc",
+   "at": "2026-10-25T20:25:36.936Z",
+   "src_msg": "u6",
+   "span": "میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#c3",
+    "expr": "5-3",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "3",
+    "expr": "5-3",
+    "vals": []
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t6_3",
+   "kind": "Calc",
+   "at": "2026-10-25T20:25:36.936Z",
+   "src_msg": "u6",
+   "span": "۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#c4",
+    "expr": "$1/$2",
+    "inputs": [
+     "t1#n4",
+     "t1#n2"
+    ],
+    "result": "96000",
+    "result_span": "۹۶ هزار",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n4",
+     "t1#n2"
+    ],
+    "result": "96000",
+    "expr": "$1/$2",
+    "vals": [
+     "2400000",
+     "25"
+    ]
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t6_4",
+   "kind": "Past",
+   "at": "2026-10-25T20:25:36.936Z",
+   "src_msg": "u6",
+   "span": "۳۰ تا ظرفِ یه‌بار مصرف خریدم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c3",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: 5-3 = 2 ≠ 3 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}
