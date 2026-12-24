@@ -3639,8 +3639,11 @@
     var newV = vT.filter(function (v) { return !inV33([v], vC); });
     if (Q31.BD35_GOAL) return !/[؟?]/.test(t) && qToks(t).length >= 2 && (!newV.length || inV33(newV, vU)) && (newV.length > 0 || qToks(t).some(function (w) { return qNorm(ut).indexOf(qNorm(w)) >= 0; }));
     var her = herAll35(s) + " \n " + String(ut || ""), vH = vals33(her), gone = [];
-    try { if (rt) gone = gone.concat(vals33(txtOf(rt.old) || "")); (s.fixHist || []).forEach(function (e) { if (e && e.old != null && e.field !== "pinned") gone = gone.concat(vals33(String(e.old))); }); } catch (e) { }
-    var numOk = !newV.length || newV.every(function (v) { return inV33([v], vU) || (inV33([v], vH) && !inV33([v], gone)); });
+    try { if (rt) gone = gone.concat(vals33(txtOf(rt.old) || ""));
+      (s.fixHist || []).forEach(function (e) { if (e && e.old != null && e.field !== "pinned") gone = gone.concat(vals33(String(e.old))); });
+      var se35 = null; try { se35 = S.get(s.id); } catch (e) { } [].concat(s.retracts || [], (se35 && se35 !== s && se35.retracts) || []).forEach(function (r) { if (!r || r.yes === false) return; var vf = vals33(String(r.fix || "")); gone = gone.concat(vals33(String(r.frag || "")).filter(function (v) { return !inV33([v], vf); })); });
+      (((s.coach || {}).retracts) || []).forEach(function (r) { if (!r || !r.ok || r.undone33) return; var vf = vals33(String(r.fix || "")); gone = gone.concat(vals33(String(r.old || r.frag || "")).filter(function (v) { return !inV33([v], vf); })); }); } catch (e) { }
+    var numOk = !newV.length || newV.every(function (v) { return !inV33([v], gone) && (inV33([v], vU) || inV33([v], vH)); });   /* عددی که پس گرفت هرگز، حتی اگر در همین پیام (به‌عنوانِ «اشتباه گفتم ۱۵») آمده باشد */
     var T = qToks(t), base = qNorm(her + " " + cur), cov = T.filter(function (w) { return base.indexOf(qNorm(w)) >= 0; }).length;
     var qOk = !/[؟?]/.test(t) || (T.length > 0 && cov * 2 >= T.length);
     return qOk && T.length >= 2 && numOk && (newV.length > 0 || T.some(function (w) { return qNorm(ut).indexOf(qNorm(w)) >= 0; })); }
@@ -3841,7 +3844,7 @@
     if (P26) amb25 = P26.amb || "";
     if (!when) return;   // تاریخِ گذشته هرگز پیشنهاد نمی‌شود
     var AP = plansAll(s), sm = o && o.same ? AP.filter(function (x) { return x.p.id === String(o.same); })[0] : null;
-    if (sm) return;   // همان برنامه که دوباره گفت — نه برنامهٔ دوم، نه پیشنهادِ دوباره
+    if (sm) { try { if (sm.s === s && realDate(w) && A.PR && A.PR.sameWhen35) A.PR.sameWhen35(s, sm.p, w, pt, at); } catch (e35) { console.warn(e35); } return; }   // همان برنامه که دوباره گفت — نه برنامهٔ دوم، نه پیشنهادِ دوباره؛ دورِ ۳۵ (B34·D14): روزِ وارسی‌شدهٔ آن، پاسخِ پرسشِ خودِ صفحه
     if (AP.some(function (x) { var q = x.p; return (q.d || "") === td && (qNorm(q.text) === qNorm(pt) || (x.s === s && (quoteIn(q.text, pt) || quoteIn(pt, q.text)))); })) return;   // همان متن در همان روز (در همین سشن: هر کدام درونِ دیگری)
     var PL = s.plans = s.plans || [], og = o && typeof o === "object" && (o.on_guess === true || o.on_guess === "true");
     PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined });
@@ -4067,7 +4070,15 @@
           " — اگر هنوز جویا نشده‌ای، یک بار و کوتاه، در یک جملهٔ خبری‌پرسشی کنارِ همان یک پرسشِ نوبت، جویا شو انجام شد یا نه؛ پاسخش ⇒ {\"do\":\"coach_state\",\"plan_done\":{\"id\":\"" + q.id + "\",\"done\":true|false}}؛ اگر نگفت، دیگر پیگیرش نشو."; }).join("\n"));
     } catch (e) { }
     /* RN6d: برنامه‌های بازِ خودش با شناسه — تا same / plan_done / step بی حدس گزارش شود (هر سطرِ برنامه شناسه دارد) */
-    try { var OP = plansAll(s).filter(function (x) { return planSync(x) === "open"; }).slice(-6);
+    /* دورِ ۳۵ (bind35، B34·D12 B dB1 p14): هفت برنامهٔ باز بود و فقط شش تای آخر فهرست می‌شد — «یکشنبه یه آزمونِ کوتاه می‌گیرم» (pl1، کهنه‌ترین) از دیدِ مدل افتاد، پس مدل نمی‌توانست
+       «آزمون رو امروز گرفتم» را با plan_done به همان ببندد و صفحه با هم‌واژگی برنامهٔ دیگری («برگه‌های آزمونِ قبلی») را پیشنهاد کرد. حالا: هر برنامه‌ای که موعدش رسیده یا قولِ
+       بی‌تاریخ است، و تا ۱۰ تا روی هم (رسیده‌ها اول، سپس تازه‌ترها)؛ شناسه‌هایی که مدل دید در coach.plShown35 می‌ماند تا صفحه دربارهٔ برنامه‌ای که مدل دید و plan_done نداد حدس نزند. */
+    try { var OP0 = plansAll(s).filter(function (x) { return planSync(x) === "open"; }), td35 = A.today ? A.today() : "", OP;
+      if (Q31.BD35_SHOWN) OP = OP0.slice(-6);
+      else { var due35 = OP0.filter(function (x) { var w = String(x.p.when || ""); return w === "next-session" || (/^\d{4}-\d\d-\d\d$/.test(w) && w <= td35); }), rest35 = OP0.filter(function (x) { return due35.indexOf(x) < 0; });
+        OP = due35.slice(-10); var room35 = 10 - OP.length; if (room35 > 0) OP = OP.concat(rest35.slice(-room35));
+        OP.sort(function (a, b) { return OP0.indexOf(a) - OP0.indexOf(b); }); }
+      try { var um35 = lastUserMsg(s); (s.coach = s.coach || {}).plShown35 = { at: String((um35 && um35.at) || ""), ids: OP.filter(function (x) { return x.s === s; }).map(function (x) { return x.p.id; }) }; } catch (e35) { }
       if (OP.length) out.push("# برنامه‌های بازِ خودش (شناسه‌ها)\n" + CTX18 + OP.map(function (x) { var q = x.p; return q.id + ": «" + clip(plainTx(q.text), 100).replace(/[«»]/g, "") + "»" + (q.when === "next-session" ? " (قولِ بی‌تاریخ)" : q.when ? " (موعد " + q.when + ")" : "") + (q.step ? " = گامِ مسئلهٔ زنده" : "") + (q.onGuess ? " (بر حدس)" : ""); }).join(" · ") +
         " — اگر یکی را دوباره گفت ⇒ plan.same همان شناسه؛ اگر گفت انجامش داد یا نداد ⇒ plan_done با همان شناسه؛ اگر همان گامِ مسئلهٔ زنده است ⇒ plan.step شمارهٔ گام.");
     } catch (e) { }
