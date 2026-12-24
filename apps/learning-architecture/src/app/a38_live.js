@@ -4432,7 +4432,11 @@
       (L.stateHist = L.stateHist || []).push({ state: "solved", at: at, was: L.stateAt || "", why: why }); L.state = "open"; L.reopened = { at: at, why: why };
       ch.push({ kind: "state", label: "«حل شد»", old: "حل شد", new: "کنار رفت — اجرا دوباره باز شد", why: why });
     }
-    if (g && used(g.uses, "guess", [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).join(" "))) {
+    /* دورِ ۳۵ (take35، C25-8 شکلِ دوم C s23 ✏️ «۱ ⇐ ۱٫۵ پیمانه شکر، ۱۰۰ ⇐ ۱۲۰ گرم کره» کنارِ حدسِ «ضرب در ۳۵ تقسیم بر ۲۰ یعنی ۱٫۷۵» ِ ردشده): بی گزارشِ مدل (✏️) «بر همهٔ داده‌ها
+       بناست» (g.uses = همهٔ صورت) خودِ تصمیمِ معناست — همان وارسیِ دورِ ۲۵ (A.liveRestsOn: حسابِ نوشتهٔ خودِ حدس آن داده را ندارد ⇒ «no») حدس را از کنار رفتن نگه می‌دارد؛
+       با rests ِ مدل همان گزارش. قرنطینه: Q31.TK35_GUESS */
+    var gKeep35 = !RS && g && !(A.Q31 || {}).TK35_GUESS && txt(g.text || g.guess || "") && (function () { try { return A.liveRestsOn(String(g.text || g.guess || ""), D, { src: "", ctx: [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return st.text; })).filter(txt).join("\n") }) === "no"; } catch (e) { return false; } })();
+    if (g && !gKeep35 && used(g.uses, "guess", [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).join(" "))) {
       var was = g.hit || (g.refuted ? "رد شد" : g.proved ? "ثابت شد" : ""), og = L.steps.filter(function (st) { return st.out && st.out.guess; });
       if (was || og.length) { g.outSup = { at: at, why: why, hit: g.hit || "", refuted: g.refuted || "", proved: g.proved || "" }; delete g.hit; delete g.refuted; delete g.proved;
         og.forEach(function (st) { st.out.guessSup = Object.assign({}, st.out.guess, { at: at, why: why }); was = was || (st.out.guess.rel === "refute" ? "رد شد" : st.out.guess.rel === "confirm" ? "پیامدی تأیید شد" : ""); delete st.out.guess; delete OD[st.id + pid]; });
@@ -7108,6 +7112,8 @@
       AS.DO.coach_state = function (a) {
         var out = rawCS20.apply(this, arguments);
         try { var se = AS._turnSession, rt = a && (a.retract || null); if (se && rt) (Array.isArray(rt) ? rt.slice(0, 3) : [rt]).forEach(function (x) { if (x && typeof x === "object") A.liveRetractSess(se.id, x, lastUserText(se)); }); } catch (e) { console.warn(e); }
+        /* دورِ ۳۵ (take35، B34·D4): پایانِ بازهٔ اصلاح پس از پیروِ سشن (نشانِ «⟳ کهنه» ِ 📜 همین‌جا گذاشته می‌شود) */
+        try { if (se && rt && AS.stampT1_35) AS.stampT1_35(se); } catch (e) { }
         return out;
       };
       Object.keys(rawCS20).forEach(function (k) { AS.DO.coach_state[k] = rawCS20[k]; }); AS.DO.coach_state._r20live = true;
