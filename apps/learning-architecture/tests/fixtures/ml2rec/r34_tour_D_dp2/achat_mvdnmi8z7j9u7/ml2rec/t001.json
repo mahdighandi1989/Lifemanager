@@ -1,0 +1,302 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi8z7j9u7",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-18T10:00:04.070Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "دیشب رعد و برق بود. برق رو دیدم و ۶ ثانیه بعد صداش اومد. تو کتابِ فیزیک نوشته سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته. حساب کردم ۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴، پس طوفان ۷۳۴۴ متر دور بوده؟ ولی یه جوری زیاد به نظر میاد."
+  },
+  "prev": [],
+  "reply": "ضربت درست است: ۱۲۲۴ × ۶ = ۷۳۴۴، و حسِ «زیاد است» ات هم بجاست. پیش از این‌که این عدد را «متر» بخوانی، یک چیز را بسنج: واحدِ ۱۲۲۴ (کیلومتر بر ساعت) و واحدِ ۶ (ثانیه) با هم می‌خوانند؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"برق رو دیدم و ۶ ثانیه بعد صداش اومد\",\"kind\":\"find\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۶ ثانیه بعد صداش اومد\",\"name\":\"فاصلهٔ زمانیِ برق تا صدا\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"ثانیه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته\",\"name\":\"سرعتِ صوت\",\"value\":\"1224\",\"value_span\":\"۱۲۲۴\",\"unit\":\"کیلومتر بر ساعت\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"7344\",\"result_span\":\"۷۳۴۴\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"پس طوفان ۷۳۴۴ متر دور بوده؟\",\"problem_ref\":\"new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "برق رو دیدم و ۶ ثانیه بعد صداش اومد",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۶ ثانیه بعد صداش اومد",
+     "name": "فاصلهٔ زمانیِ برق تا صدا",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "ثانیه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته",
+     "name": "سرعتِ صوت",
+     "value": "1224",
+     "value_span": "۱۲۲۴",
+     "unit": "کیلومتر بر ساعت",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴",
+    "expr": "$1*$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "7344",
+    "result_span": "۷۳۴۴",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "پس طوفان ۷۳۴۴ متر دور بوده؟",
+    "problem_ref": "new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-10-18T10:00:04.070Z",
+   "src_msg": "u1",
+   "span": "برق رو دیدم و ۶ ثانیه بعد صداش اومد",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "برق رو دیدم و ۶ ثانیه بعد صداش اومد",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-10-18T10:00:04.070Z",
+   "src_msg": "u1",
+   "span": "۶ ثانیه بعد صداش اومد",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "فاصلهٔ زمانیِ برق تا صدا",
+    "value": "6",
+    "unit": "ثانیه",
+    "value_span": "۶",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-18T10:00:04.070Z",
+   "src_msg": "u1",
+   "span": "سرعتِ صوت ۱۲۲۴ کیلومتر بر ساعته",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "سرعتِ صوت",
+    "value": "1224",
+    "unit": "کیلومتر بر ساعت",
+    "value_span": "۱۲۲۴",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Calc",
+   "at": "2026-10-18T10:00:04.070Z",
+   "src_msg": "u1",
+   "span": "۱۲۲۴ ضربدر ۶ میشه ۷۳۴۴",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "7344",
+    "result_span": "۷۳۴۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "7344",
+    "expr": "$1*$2",
+    "vals": [
+     "1224",
+     "6"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Guess",
+   "at": "2026-10-18T10:00:04.070Z",
+   "src_msg": "u1",
+   "span": "پس طوفان ۷۳۴۴ متر دور بوده؟",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#g1",
+    "text": "پس طوفان ۷۳۴۴ متر دور بوده؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

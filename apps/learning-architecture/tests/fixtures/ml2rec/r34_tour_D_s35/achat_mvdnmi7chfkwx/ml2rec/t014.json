@@ -1,0 +1,297 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi7chfkwx",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-11-18T10:03:24.770Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-18",
+   "jalali": "1405-08-27",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "دو هفته پیش باید می‌نشستم، یادم رفت. امروز نشستم: فرضِ «مسئول نبود» درست بود، ولی فرضِ «سطل‌ها رو دزدیدن» نصفه درسته — بیشترش رو خودِ همسایه‌ها برای زباله‌های دیگه برداشته بودن."
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "راستی مهلتِ شورایاری رو اشتباه گفتم: ۲۰ آبانه، نه ۱۵ آبان."
+   },
+   {
+    "id": "u13",
+    "text": "یه چیز دیگه هم اشتباه گفتم: طرح رو باید به شهرداریِ منطقه بدم، نه شورایاری."
+   }
+  ],
+  "reply": "دیر نشستید ولی نشستید، و نتیجه‌اش دقیق است: «مسئول نبود» تأیید شد و «سطل‌ها را دزدیدند» نیمه‌درست درآمد — بیشترش را خودِ همسایه‌ها برای زباله‌های دیگر برداشته بودند. این جلسه را برای پروندهٔ «به چالش کشیدنِ فرضیات» به صفحه می‌دهم. این یافتهٔ تازه دربارهٔ سطل‌ها، کدام بخشِ طرحِ کتبی‌تان را عوض می‌کند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdno119ezm",
+     "title": "تفکیکِ زبالهٔ محله که بماند",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "این بار چه کنیم که بمونه؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "طرح سوم رو اجرا کنیم",
+     "when": "unresolved"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "یکی رو عوض می‌کنیم",
+     "when": ""
+    },
+    {
+     "id": "t7#pl1",
+     "text": "با مسئولای کوچه‌ها جلسه می‌ذارم",
+     "when": "2026-11-01"
+    },
+    {
+     "id": "t10#pl1",
+     "text": "جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه",
+     "when": ""
+    },
+    {
+     "id": "t11#pl1",
+     "text": "بشینم ببینم فرض‌هام دربارهٔ چرایی شکستِ دفعه‌های قبل درست بوده یا نه",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t3#dl1",
+     "what": "طرحِ سوم رو باید کتبی به شهرداریِ منطقه بدم",
+     "date": "2026-11-11"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t9#g1",
+     "text": "به نظرم مشکل سطل نبود"
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t3#dl1",
+     "old": "",
+     "fix": "2026-11-06",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t7#pl1",
+     "old": "2026-10-31",
+     "fix": "2026-11-01",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t12#k1",
+     "target": "t3#dl1",
+     "old": "2026-11-06",
+     "fix": "2026-11-11",
+     "msg_id": "u12"
+    },
+    {
+     "id": "t13#k1",
+     "target": "t3#dl1",
+     "old": "شورایاری",
+     "fix": "شهرداریِ منطقه",
+     "msg_id": "u13"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvdno119ezm",
+     "text": "با شهرداری قرار کتبی جمع‌آوری جدا رو امضا می‌کنیم و جمعه داوطلب‌ها جمع می‌کنن."
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvdno119ezm",
+     "text": "این هفته مسیر رو عوض می‌کنیم: پیمانکار جمع می‌کنه و برای کوچهٔ برتر جایزهٔ ماهانه می‌ذاریم."
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdno119ezm\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"}},\"calc\":[],\"results\":[{\"span\":\"فرضِ «مسئول نبود» درست بود، ولی فرضِ «سطل‌ها رو دزدیدن» نصفه درسته — بیشترش رو خودِ همسایه‌ها برای زباله‌های دیگه برداشته بودن\",\"kind\":\"partial\",\"value\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t11#pl1\",\"done\":true,\"span\":\"امروز نشستم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-11-18\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdno119ezm",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdno119ezm"
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "فرضِ «مسئول نبود» درست بود، ولی فرضِ «سطل‌ها رو دزدیدن» نصفه درسته — بیشترش رو خودِ همسایه‌ها برای زباله‌های دیگه برداشته بودن",
+    "kind": "partial",
+    "value": "",
+    "problem_ref": "pb_l_mvdno119ezm",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t11#pl1",
+    "done": true,
+    "span": "امروز نشستم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-18"
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t14_1",
+   "kind": "Result",
+   "at": "2026-11-18T10:03:24.770Z",
+   "src_msg": "u14",
+   "span": "فرضِ «مسئول نبود» درست بود، ولی فرضِ «سطل‌ها رو دزدیدن» نصفه درسته — بیشترش رو خودِ همسایه‌ها برای زباله‌های دیگه برداشته بودن",
+   "problem_id": "pb_l_mvdno119ezm",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#r1",
+    "kind": "partial",
+    "value": "",
+    "step": "",
+    "text": "فرضِ «مسئول نبود» درست بود، ولی فرضِ «سطل‌ها رو دزدیدن» نصفه درسته — بیشترش رو خودِ همسایه‌ها برای زباله‌های دیگه برداشته بودن",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t14_2",
+   "kind": "PlanDone",
+   "at": "2026-11-18T10:03:24.770Z",
+   "src_msg": "u14",
+   "span": "امروز نشستم",
+   "problem_id": "pb_l_mvdno119ezm",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "plan_id": "t11#pl1",
+    "done": true,
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-18",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

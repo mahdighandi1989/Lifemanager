@@ -1,0 +1,1028 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvoa0a57jucsn",
+ "turn": 16,
+ "msg_id": "u16",
+ "at": "2026-10-25T20:27:47.072Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u16",
+   "text": "یه مسئله‌ی جدا: چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد. خودم حساب کردم: ۱۲ ÷ ۲ = ۶ و ۸ ÷ ۲ = ۴، پس ۶ × ۴ = ۲۴ میز جا میشه. ولی ۱ متر راهرو لازمه: ۸ منهای ۱ = ۷، ۷ ÷ ۲ = ۳ و نیم، پس ۶ × ۳ = ۱۸ میز."
+  },
+  "prev": [
+   {
+    "id": "u14",
+    "text": "قیمتِ کیک از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰ ـه."
+   },
+   {
+    "id": "u15",
+    "text": "یه اصلاحِ دیگه: میزِ دوم ۸ برش می‌خواد، نه ۷."
+   }
+  ],
+  "reply": "این را جدا نگه می‌داریم. حسابت درست است: ۶ × ۴ = ۲۴ میز بی راهرو، و با راهروی ۱ متری از عرض ۷ متر می‌ماند و ۳٫۵ ردیف، یعنی ۳ ردیفِ کامل و ۶ × ۳ = ۱۸ میز. با ۲۷ مهمان، ۱۸ میز بیش از نیاز است — هر میز چند نفر را می‌نشاند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t2#dl1",
+     "what": "نصفش رو الان بدین",
+     "date": "2026-10-25"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "بودجه",
+     "value": "12000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ میلیونه"
+    },
+    {
+     "id": "t1#n2",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "27",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۷ نفرن"
+    },
+    {
+     "id": "t1#n3",
+     "name": "غذای هر نفر",
+     "value": "350000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۵۰ هزاره"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اجارهٔ سالن",
+     "value": "2700000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t2#n1",
+     "name": "تعدادِ میزها",
+     "value": "6",
+     "unit": "میز",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t2#n2",
+     "name": "برشِ هر میز",
+     "value": "7",
+     "unit": "برش",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t2#n3",
+     "name": "برش‌های کیک",
+     "value": "50",
+     "unit": "برش",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰"
+    },
+    {
+     "id": "t2#n4",
+     "name": "بطری‌های نوشابه",
+     "value": "12",
+     "unit": "بطری",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t2#n5",
+     "name": "حجمِ هر بطری",
+     "value": "1.5",
+     "unit": "لیتر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۵"
+    },
+    {
+     "id": "t2#n6",
+     "name": "شیرینی",
+     "value": "2",
+     "unit": "کیلو",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t2#n7",
+     "name": "قیمتِ هر کیلو شیرینی",
+     "value": "480000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۸۰ هزار"
+    },
+    {
+     "id": "t5#n1",
+     "name": "قیمتِ کیک",
+     "value": "1100000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱ میلیون و ۱۰۰"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قیمتِ گل",
+     "value": "600000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶۰۰ هزار"
+    },
+    {
+     "id": "t7#n1",
+     "name": "عکاس",
+     "value": "2100000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۱۰۰"
+    },
+    {
+     "id": "t7#n2",
+     "name": "موزیک",
+     "value": "1200000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱ میلیون و ۲۰۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t2#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n1",
+      "t2#n2"
+     ],
+     "result": "42",
+     "result_span": "۴۲"
+    },
+    {
+     "id": "t2#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n3",
+      "t2#c1"
+     ],
+     "result": "7",
+     "result_span": "۷",
+     "replaced_by": "t5#c1"
+    },
+    {
+     "id": "t2#c3",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n4",
+      "t2#n5"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t2#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n6",
+      "t2#n7"
+     ],
+     "result": "960000",
+     "result_span": "۹۶۰ هزار"
+    },
+    {
+     "id": "t2#c5",
+     "expr": "$1/2",
+     "inputs": [
+      "t2#c4"
+     ],
+     "result": "480000",
+     "result_span": "۴۸۰ هزار"
+    },
+    {
+     "id": "t2#c6",
+     "expr": "$1/2",
+     "inputs": [
+      "t1#n4"
+     ],
+     "result": "1300000",
+     "result_span": "۱ میلیون و ۳۰۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "18+7",
+     "inputs": [],
+     "result": "25",
+     "result_span": "۲۵"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n3",
+      "t2#c1"
+     ],
+     "result": "8",
+     "result_span": "۸"
+    },
+    {
+     "id": "t5#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t5#n1",
+      "t5#n2"
+     ],
+     "result": "1700000",
+     "result_span": "۱ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t5#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t5#c2",
+      "t1#c3"
+     ],
+     "result": "100000",
+     "result_span": "۱۰۰ هزار"
+    },
+    {
+     "id": "t6#c2",
+     "expr": "10-6",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t6#c3",
+     "expr": "5-3",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t6#c4",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#n4",
+      "t1#n2"
+     ],
+     "result": "96000",
+     "result_span": "۹۶ هزار"
+    },
+    {
+     "id": "t7#c1",
+     "expr": "$1+$2+$3+$4+$5+400000+360000+$6+$7",
+     "inputs": [
+      "t1#c1",
+      "t1#n4",
+      "t5#n1",
+      "t5#n2",
+      "t2#c4",
+      "t7#n1",
+      "t7#n2"
+     ],
+     "result": "17120000",
+     "result_span": "۱۷ میلیون و ۱۲۰"
+    },
+    {
+     "id": "t7#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t7#c1",
+      "t1#n1"
+     ],
+     "result": "4120000",
+     "result_span": "۴ میلیون و ۱۲۰"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n3"
+     ],
+     "result": "8640000",
+     "result_span": "۸ میلیون و ۶۴۰"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#c3",
+     "old": "2600000",
+     "fix": "1600000",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t1#n2",
+     "old": "25",
+     "fix": "27",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t11#k1",
+     "target": "t1#n3",
+     "old": "320000",
+     "fix": "350000",
+     "msg_id": "u11"
+    },
+    {
+     "id": "t13#k1",
+     "target": "t1#n4",
+     "old": "2400000",
+     "fix": "2700000",
+     "msg_id": "u13"
+    },
+    {
+     "id": "t14#k1",
+     "target": "",
+     "old": "از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰",
+     "fix": "از ۱ میلیون تا ۱ میلیون و ۳۰۰",
+     "msg_id": "u14"
+    },
+    {
+     "id": "t15#k1",
+     "target": "",
+     "old": "۷",
+     "fix": "۸ برش",
+     "msg_id": "u15"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰» computed as you meant ($1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_round_2",
+     "kind": "round",
+     "text": "page question: is your line «۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰» computed as you meant ($1-$2 = 5120000 ≠ 4120000 (not its rounding at her last digit: half of 10000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_round_2",
+    "kind": "round",
+    "text": "page question: is your line «۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰» computed as you meant ($1-$2 = 5120000 ≠ 4120000 (not its rounding at her last digit: half of 10000))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u16\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"سالن ۱۲ متر\",\"name\":\"طولِ سالن\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۸ متره\",\"name\":\"عرضِ سالن\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۲ متر در ۲ متر جا می‌خواد\",\"name\":\"جای هر میز\",\"value\":\"2\",\"value_span\":\"۲\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱ متر راهرو\",\"name\":\"راهرو\",\"value\":\"1\",\"value_span\":\"۱\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[{\"span\":\"۱ متر راهرو لازمه\",\"problem_ref\":\"new:1\"}],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲ ÷ ۲ = ۶\",\"expr\":\"$1/$2\",\"inputs\":[\"n1\",\"n3\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۸ ÷ ۲ = ۴\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n3\"],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۶ × ۴ = ۲۴ میز\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"c2\"],\"result\":\"24\",\"result_span\":\"۲۴\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۸ منهای ۱ = ۷\",\"expr\":\"$1-$2\",\"inputs\":[\"n2\",\"n4\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"۷ ÷ ۲ = ۳ و نیم\",\"expr\":\"$1/$2\",\"inputs\":[\"c4\",\"n3\"],\"result\":\"3.5\",\"result_span\":\"۳ و نیم\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"۶ × ۳ = ۱۸ میز\",\"expr\":\"$1*3\",\"inputs\":[\"c1\"],\"result\":\"18\",\"result_span\":\"۱۸\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس ۶ × ۳ = ۱۸ میز\",\"kind\":\"final\",\"value\":\"18\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c6\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u16",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "سالن ۱۲ متر",
+     "name": "طولِ سالن",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۸ متره",
+     "name": "عرضِ سالن",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۲ متر در ۲ متر جا می‌خواد",
+     "name": "جای هر میز",
+     "value": "2",
+     "value_span": "۲",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱ متر راهرو",
+     "name": "راهرو",
+     "value": "1",
+     "value_span": "۱",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [
+    {
+     "span": "۱ متر راهرو لازمه",
+     "problem_ref": "new:1"
+    }
+   ],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲ ÷ ۲ = ۶",
+    "expr": "$1/$2",
+    "inputs": [
+     "n1",
+     "n3"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۸ ÷ ۲ = ۴",
+    "expr": "$1/$2",
+    "inputs": [
+     "n2",
+     "n3"
+    ],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۶ × ۴ = ۲۴ میز",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "c2"
+    ],
+    "result": "24",
+    "result_span": "۲۴",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۸ منهای ۱ = ۷",
+    "expr": "$1-$2",
+    "inputs": [
+     "n2",
+     "n4"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "۷ ÷ ۲ = ۳ و نیم",
+    "expr": "$1/$2",
+    "inputs": [
+     "c4",
+     "n3"
+    ],
+    "result": "3.5",
+    "result_span": "۳ و نیم",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c6",
+    "span": "۶ × ۳ = ۱۸ میز",
+    "expr": "$1*3",
+    "inputs": [
+     "c1"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس ۶ × ۳ = ۱۸ میز",
+    "kind": "final",
+    "value": "18",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c6"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t16_1",
+   "kind": "NewProblem",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#new:1",
+    "statement": "چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_2",
+   "kind": "Datum",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "سالن ۱۲ متر",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#n1",
+    "name": "طولِ سالن",
+    "value": "12",
+    "unit": "متر",
+    "value_span": "۱۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_3",
+   "kind": "Datum",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۸ متره",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#n2",
+    "name": "عرضِ سالن",
+    "value": "8",
+    "unit": "متر",
+    "value_span": "۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_4",
+   "kind": "Datum",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۲ متر در ۲ متر جا می‌خواد",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#n3",
+    "name": "جای هر میز",
+    "value": "2",
+    "unit": "متر",
+    "value_span": "۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_5",
+   "kind": "Datum",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۱ متر راهرو",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#n4",
+    "name": "راهرو",
+    "value": "1",
+    "unit": "متر",
+    "value_span": "۱",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_6",
+   "kind": "Calc",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۱۲ ÷ ۲ = ۶",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#c1",
+    "expr": "$1/$2",
+    "inputs": [
+     "t16#n1",
+     "t16#n3"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t16#n1",
+     "t16#n3"
+    ],
+    "result": "6",
+    "expr": "$1/$2",
+    "vals": [
+     "12",
+     "2"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_7",
+   "kind": "Calc",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۸ ÷ ۲ = ۴",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#c2",
+    "expr": "$1/$2",
+    "inputs": [
+     "t16#n2",
+     "t16#n3"
+    ],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t16#n2",
+     "t16#n3"
+    ],
+    "result": "4",
+    "expr": "$1/$2",
+    "vals": [
+     "8",
+     "2"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_8",
+   "kind": "Calc",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۶ × ۴ = ۲۴ میز",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#c3",
+    "expr": "$1*$2",
+    "inputs": [
+     "t16#c1",
+     "t16#c2"
+    ],
+    "result": "24",
+    "result_span": "۲۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t16#c1",
+     "t16#c2"
+    ],
+    "result": "24",
+    "expr": "$1*$2",
+    "vals": [
+     "6",
+     "4"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_9",
+   "kind": "Calc",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۸ منهای ۱ = ۷",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#c4",
+    "expr": "$1-$2",
+    "inputs": [
+     "t16#n2",
+     "t16#n4"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t16#n2",
+     "t16#n4"
+    ],
+    "result": "7",
+    "expr": "$1-$2",
+    "vals": [
+     "8",
+     "1"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_10",
+   "kind": "Calc",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۷ ÷ ۲ = ۳ و نیم",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#c5",
+    "expr": "$1/$2",
+    "inputs": [
+     "t16#c4",
+     "t16#n3"
+    ],
+    "result": "3.5",
+    "result_span": "۳ و نیم",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t16#c4",
+     "t16#n3"
+    ],
+    "result": "3.5",
+    "expr": "$1/$2",
+    "vals": [
+     "7",
+     "2"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_11",
+   "kind": "Calc",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۶ × ۳ = ۱۸ میز",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#c6",
+    "expr": "$1*3",
+    "inputs": [
+     "t16#c1"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t16#c1"
+    ],
+    "result": "18",
+    "expr": "$1*3",
+    "vals": [
+     "6"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_12",
+   "kind": "Result",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "پس ۶ × ۳ = ۱۸ میز",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#r1",
+    "kind": "final",
+    "value": "18",
+    "step": "",
+    "text": "پس ۶ × ۳ = ۱۸ میز",
+    "calc_id": "t16#c6"
+   },
+   "derive": {
+    "inputs": [
+     "t16#c6"
+    ],
+    "result": "18",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t16_13",
+   "kind": "Part",
+   "at": "2026-10-25T20:27:47.072Z",
+   "src_msg": "u16",
+   "span": "۱ متر راهرو لازمه",
+   "problem_id": "t16#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#pt1",
+    "role": "condition",
+    "text": "۱ متر راهرو لازمه"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

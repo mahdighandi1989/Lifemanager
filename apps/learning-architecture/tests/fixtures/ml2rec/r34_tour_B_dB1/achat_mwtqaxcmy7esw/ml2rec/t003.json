@@ -1,0 +1,171 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcmy7esw",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-11-23T20:39:25.101Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "آره."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. من ۴۵ سالمه و معلمِ ریاضیِ پایه‌ی نهمم. می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه. پنجشنبه یه آزمونِ کوتاه می‌گیرم."
+   },
+   {
+    "id": "u2",
+    "text": "داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم."
+   }
+  ],
+  "reply": "باشد. حالا بگو در معادلهٔ درجهٔ دو بچه‌ها بیشتر کجا لغزش دارند — تجزیه، فرمولِ دلتا یا علامت‌ها؟ مرور را دقیقاً روی همان می‌چینیم.",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-26"
+    },
+    {
+     "id": "t2#pl1",
+     "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+     "when": "2026-11-28"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

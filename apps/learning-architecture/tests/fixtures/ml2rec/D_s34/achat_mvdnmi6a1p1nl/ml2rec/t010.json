@@ -1,0 +1,191 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi6a1p1nl",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-10-26T10:01:50.258Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-26",
+   "jalali": "1405-08-04",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "دیروز کلاً یادم رفت. امروز ۲۰ دقیقه کار کردم و برنامهٔ فیزیکی رو با دیاگرام تطبیق دادم؛ شب که نگاه کردم دیدم جلو رفتم."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "[اصلاحِ پیامِ قبلی] «دو تا اسکیس زدم» ⇐ «یه اسکیس زدم و دومی رو نصفه ول کردم» — متنِ درستِ پیامم: «یه اسکیس زدم و دومی رو نصفه ول کردم ولی اینا خیلی ناچیزن، پروژه هنوز سر جاشه.»"
+   },
+   {
+    "id": "u9",
+    "text": "می‌خوام هر روز صبح ۲۰ دقیقه روی پروژه کار کنم و شب ببینم چقدر جلو رفتم؛ یه پرونده براش باز کن که پیگیرش باشم."
+   }
+  ],
+  "reply": "امروز همان حلقه کامل شد: صبح ۲۰ دقیقه کار — تطبیقِ برنامهٔ فیزیکی با دیاگرام — و شب نگاه و دیدنِ پیشرفت. یک روز فراموشی هم بخشی از داده است، نه شکست: دیروز چه چیزی فرق داشت که یادت رفت؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t3#k1",
+     "target": "t2#pl1",
+     "old": "2026-10-19",
+     "fix": "2026-10-20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t8#k1",
+     "target": "",
+     "old": "دو تا اسکیس زدم",
+     "fix": "یه اسکیس زدم و دومی رو نصفه ول کردم",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز ۲۰ دقیقه کار کردم و برنامهٔ فیزیکی رو با دیاگرام تطبیق دادم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-10-26\"},\"problem_ref\":\"none\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز ۲۰ دقیقه کار کردم و برنامهٔ فیزیکی رو با دیاگرام تطبیق دادم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-26"
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Past",
+   "at": "2026-10-26T10:01:50.258Z",
+   "src_msg": "u10",
+   "span": "امروز ۲۰ دقیقه کار کردم و برنامهٔ فیزیکی رو با دیاگرام تطبیق دادم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-10-26",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

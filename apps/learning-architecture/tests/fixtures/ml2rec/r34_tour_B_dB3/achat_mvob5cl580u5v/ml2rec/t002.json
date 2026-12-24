@@ -1,0 +1,199 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl580u5v",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-10-25T20:56:27.813Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "آره، فردا و پس‌فردا. ۱۵ آذر هم درسته. بیشتر تو تابع‌های جست‌وجو مثلِ VLOOKUP گیر می‌کنم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. ۵۲ سالمه و کارمندِ اداره‌م. آزمونِ ارتقای شغلیم ۱۵ آذره و بخشِ اکسلش برام سخته: تو آزمونِ نمونه از ۲۰ سؤال فقط ۹ تا رو درست زدم و می‌خوام تا آزمون به ۱۶ برسم. اینم بگم: فردا بانک. پس‌فردا هم باید به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه."
+   }
+  ],
+  "reply": "پس گره روشن است: تابع‌های جست‌وجو، مثلِ VLOOKUP. وقتی VLOOKUP را می‌نویسی، کجایش گیر می‌کنی — نمی‌دانی کدام ستون را بدهی، یا نتیجه خطا می‌دهد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqcwof",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "بانک",
+     "when": "2026-10-26"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه",
+     "date": "2026-10-27"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqcwof",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u2\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqcwof\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"answers\":[],\"prereq\":[{\"concept\":\"تابع‌های جست‌وجوی اکسل (VLOOKUP)\",\"step_id\":\"\",\"span\":\"بیشتر تو تابع‌های جست‌وجو مثلِ VLOOKUP گیر می‌کنم\",\"parent\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"}],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqcwof",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvob5jqcwof"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "answers": [],
+  "prereq": [
+   {
+    "concept": "تابع‌های جست‌وجوی اکسل (VLOOKUP)",
+    "step_id": "",
+    "span": "بیشتر تو تابع‌های جست‌وجو مثلِ VLOOKUP گیر می‌کنم",
+    "parent": "",
+    "problem_ref": "pb_l_mvob5jqcwof"
+   }
+  ],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Prereq",
+   "at": "2026-10-25T20:56:27.813Z",
+   "src_msg": "u2",
+   "span": "بیشتر تو تابع‌های جست‌وجو مثلِ VLOOKUP گیر می‌کنم",
+   "problem_id": "pb_l_mvob5jqcwof",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "concept": "تابع‌های جست‌وجوی اکسل (VLOOKUP)",
+    "step_id": "",
+    "parent": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

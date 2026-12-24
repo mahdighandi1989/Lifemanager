@@ -1,0 +1,262 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi7chfkwx",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-10-27T10:01:39.773Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-27",
+   "jalali": "1405-08-05",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "حالا دو مسیر داریم و هر هفته یکی رو عوض می‌کنیم؛ این هفته پیمانکار و یه جایزهٔ ماهانه هم گذاشتیم برای کوچهٔ برتر. خوبه دیگه؟"
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "مهلتش هم ۱۵ آبانه."
+   },
+   {
+    "id": "u5",
+    "text": "یادم اومد محلهٔ ولیعصر همین طرح رو موفق اجرا کرده. ولی نمی‌دونم چطور از اون استفاده کنم، محلهٔ اونا فرق داره."
+   }
+  ],
+  "reply": "دو مسیر داشتن، همان «دو زه برای یک کمان» است و خوب؛ ولی «خوبه» را خودِ هدفتان داوری می‌کند، نه من. هدف را گم نکنید — طرح باید پس از ماهِ اول هم بماند؛ جایزهٔ ماهانهٔ کوچهٔ برتر به کدام‌یک از آن دو علتِ شکست — نبودنِ مسئولِ جمع‌آوری یا رفتنِ سطل‌ها و دلسردی — جواب می‌دهد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdno119ezm",
+     "title": "تفکیکِ زبالهٔ محله که بماند",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "این بار چه کنیم که بمونه؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "طرح سوم رو اجرا کنیم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t3#dl1",
+     "what": "طرحِ سوم رو باید کتبی به شورایاری بدم",
+     "date": "2026-11-06"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t3#dl1",
+     "old": "",
+     "fix": "2026-11-06",
+     "msg_id": "u4"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvdno119ezm",
+     "text": "با شهرداری قرار کتبی جمع‌آوری جدا رو امضا می‌کنیم و جمعه داوطلب‌ها جمع می‌کنن."
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdno119ezm\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"plans\":[{\"span\":\"هر هفته یکی رو عوض می‌کنیم\",\"what_span\":\"یکی رو عوض می‌کنیم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"repeat\":{\"per\":\"week\",\"n\":1},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"این هفته پیمانکار و یه جایزهٔ ماهانه هم گذاشتیم برای کوچهٔ برتر\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"pb_l_mvdno119ezm\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdno119ezm\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdno119ezm",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdno119ezm"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "plans": [
+   {
+    "span": "هر هفته یکی رو عوض می‌کنیم",
+    "what_span": "یکی رو عوض می‌کنیم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "week",
+     "n": 1
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvdno119ezm",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "این هفته پیمانکار و یه جایزهٔ ماهانه هم گذاشتیم برای کوچهٔ برتر",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "pb_l_mvdno119ezm"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdno119ezm"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Plan",
+   "at": "2026-10-27T10:01:39.773Z",
+   "src_msg": "u6",
+   "span": "هر هفته یکی رو عوض می‌کنیم",
+   "problem_id": "pb_l_mvdno119ezm",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl1",
+    "text": "یکی رو عوض می‌کنیم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "week",
+     "n": 1
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t6_2",
+   "kind": "Past",
+   "at": "2026-10-27T10:01:39.773Z",
+   "src_msg": "u6",
+   "span": "این هفته پیمانکار و یه جایزهٔ ماهانه هم گذاشتیم برای کوچهٔ برتر",
+   "problem_id": "pb_l_mvdno119ezm",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

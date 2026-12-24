@@ -1,0 +1,420 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi8z7j9u7",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-18T10:00:46.159Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر، یعنی حدودِ ۲ کیلومتر. منطقی‌تره! قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم. درسم اینه: اول واحدها رو یکی کن، بعد ضرب کن."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "نه، نمی‌خونن… یکی ساعته یکی ثانیه. ولی نمی‌دونم کیلومتر بر ساعت رو چطوری به یه چیزِ دیگه تبدیل کنم. تو کتاب تبدیلِ واحد بود ولی من اون جلسه نبودم."
+   },
+   {
+    "id": "u3",
+    "text": "یه ساعت ۶۰ دقیقه، هر دقیقه ۶۰ ثانیه، پس ۳۶۰۰ ثانیه. کیلومتر هم ۱۰۰۰ متره. پس ۱۲۲۴ کیلومتر میشه ۱۲۲۴۰۰۰ متر تو ۳۶۰۰ ثانیه… تقسیم کنم: ۱۲۲۴۰۰۰ ÷ ۳۶۰۰ = ۳۴۰. یعنی صوت ثانیه‌ای ۳۴۰ متر میره؟"
+   }
+  ],
+  "reply": "۳۴۰ × ۶ = ۲۰۴۰ متر، حدودِ ۲ کیلومتر — و این بار عدد با حسِ تو هم می‌خواند. درست هم دیدی خطا کجا بود: ساعت با ثانیه قاطی شده بود، و درسِ «اول واحدها رو یکی کن، بعد ضرب کن» را خودت گفتی. حل و درست را به صفحه می‌دهم؛ از پرسش‌های امروز کدام بیشتر کمکت کرد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnnow94c0",
+     "title": "فاصلهٔ رعد و برق",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "برق رو دیدم و ۶ ثانیه بعد صداش اومد",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "پس طوفان ۷۳۴۴ متر دور بوده؟"
+    },
+    {
+     "id": "t3#g1",
+     "text": "یعنی صوت ثانیه‌ای ۳۴۰ متر میره؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "فاصلهٔ زمانیِ برق تا صدا",
+     "value": "6",
+     "unit": "ثانیه",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "سرعتِ صوت",
+     "value": "1224",
+     "unit": "کیلومتر بر ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲۲۴"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "7344",
+     "result_span": "۷۳۴۴"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "60*60",
+     "inputs": [],
+     "result": "3600",
+     "result_span": "۳۶۰۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1*1000",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "1224000",
+     "result_span": "۱۲۲۴۰۰۰"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/$2",
+     "inputs": [
+      "t3#c2",
+      "t3#c1"
+     ],
+     "result": "340",
+     "result_span": "۳۴۰"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [
+    {
+     "id": "pq1",
+     "concept": "تبدیلِ واحدِ سرعت از کیلومتر بر ساعت به متر بر ثانیه"
+    }
+   ],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر\",\"expr\":\"$1*$2\",\"inputs\":[\"t3#c3\",\"t1#n1\"],\"result\":\"2040\",\"result_span\":\"۲۰۴۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"یعنی حدودِ ۲ کیلومتر\",\"expr\":\"$1/1000\",\"inputs\":[\"c1\"],\"result\":\"2\",\"result_span\":\"۲\",\"approx\":true,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"حدودِ\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر\",\"kind\":\"final\",\"value\":\"2040\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t1#g1\",\"res\":\"refuted\",\"span\":\"قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم\"},{\"guess_id\":\"t3#g1\",\"res\":\"confirmed\",\"span\":\"۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر، یعنی حدودِ ۲ کیلومتر. منطقی‌تره!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"اول واحدها رو یکی کن، بعد ضرب کن\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر",
+    "expr": "$1*$2",
+    "inputs": [
+     "t3#c3",
+     "t1#n1"
+    ],
+    "result": "2040",
+    "result_span": "۲۰۴۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "یعنی حدودِ ۲ کیلومتر",
+    "expr": "$1/1000",
+    "inputs": [
+     "c1"
+    ],
+    "result": "2",
+    "result_span": "۲",
+    "approx": true,
+    "problem_ref": "t1#new:1",
+    "approx_span": "حدودِ",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر",
+    "kind": "final",
+    "value": "2040",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t1#g1",
+    "res": "refuted",
+    "span": "قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم"
+   },
+   {
+    "guess_id": "t3#g1",
+    "res": "confirmed",
+    "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر، یعنی حدودِ ۲ کیلومتر. منطقی‌تره!"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "اول واحدها رو یکی کن، بعد ضرب کن",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Calc",
+   "at": "2026-10-18T10:00:46.159Z",
+   "src_msg": "u4",
+   "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t3#c3",
+     "t1#n1"
+    ],
+    "result": "2040",
+    "result_span": "۲۰۴۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t3#c3",
+     "t1#n1"
+    ],
+    "result": "2040",
+    "expr": "$1*$2",
+    "vals": [
+     "340",
+     "6"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Calc",
+   "at": "2026-10-18T10:00:46.159Z",
+   "src_msg": "u4",
+   "span": "یعنی حدودِ ۲ کیلومتر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c2",
+    "expr": "$1/1000",
+    "inputs": [
+     "t4#c1"
+    ],
+    "result": "2",
+    "result_span": "۲",
+    "approx": true,
+    "approx_span": "حدودِ",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t4#c1"
+    ],
+    "result": "2",
+    "expr": "$1/1000",
+    "vals": [
+     "2040"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_3",
+   "kind": "Result",
+   "at": "2026-10-18T10:00:46.159Z",
+   "src_msg": "u4",
+   "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#r1",
+    "kind": "final",
+    "value": "2040",
+    "step": "",
+    "text": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر",
+    "calc_id": "t4#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t4#c1"
+    ],
+    "result": "2040",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_4",
+   "kind": "GuessRes",
+   "at": "2026-10-18T10:00:46.159Z",
+   "src_msg": "u4",
+   "span": "قبلاً ۷۳۴۴ درآورده بودم چون ساعت رو با ثانیه قاطی کرده بودم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "guess_id": "t1#g1",
+    "res": "refuted"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t4_5",
+   "kind": "GuessRes",
+   "at": "2026-10-18T10:00:46.159Z",
+   "src_msg": "u4",
+   "span": "۳۴۰ ضربدر ۶ میشه ۲۰۴۰ متر، یعنی حدودِ ۲ کیلومتر. منطقی‌تره!",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "guess_id": "t3#g1",
+    "res": "confirmed"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t4_6",
+   "kind": "Lesson",
+   "at": "2026-10-18T10:00:46.159Z",
+   "src_msg": "u4",
+   "span": "اول واحدها رو یکی کن، بعد ضرب کن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {},
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,504 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq0pl74to",
+ "turn": 26,
+ "msg_id": "u26",
+ "at": "2026-10-23T09:01:40.990Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-23",
+   "jalali": "1405-08-01",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u26",
+   "text": "الف‌ب، الف‌ج، الف‌د، ب‌ج، ب‌د، ج‌د — ۶ تا. آها، همون کارِ دست‌دادن‌هاست: ۴ × ۳ ÷ ۲ = ۶. پس برای سه‌نفره‌ها: ۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰، چون هر گروهِ سه‌نفره ۶ بار شمرده می‌شه. فکر کنم ترکیب رو فهمیدم."
+  },
+  "prev": [
+   {
+    "id": "u24",
+    "text": "یه چیزی دربارهٔ همین برگه‌ها: دو تا کمبود ثبت کردی. از کجا بفهمم ساخته شدن؟ خودم باید هی بیام چک کنم یا این‌جا خودش خبر می‌ده و برمی‌گردیم سرش؟"
+   },
+   {
+    "id": "u25",
+    "text": "برگردیم به مسئلهٔ «دست‌دادن‌های مهمانی»: حالا می‌خوام بدونم تو همون مهمونیِ ۱۲ نفره چند تا گروهِ سه‌نفره می‌شه ساخت. شنیدم با «ترکیب» حساب می‌شه ولی ترکیب رو اصلاً بلد نیستم. این یعنی ریاضیم ضعیفه؟"
+   }
+  ],
+  "reply": "آفرین — ترکیب را خودت از دست‌دادن‌ها ساختی: ۲۲۰ گروهِ سه‌نفره. حساس‌ترین گام «هر گروه ۶ بار شمرده می‌شه» است؛ آن ۶ از کجا می‌آید؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdlj8dq6oy",
+     "title": "جلسهٔ هفتگیِ ۴۵ دقیقه‌ای",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvdlilp3m2h",
+     "title": "دست‌دادن‌های مهمانی",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvaqmwa6icd",
+     "title": "ماندن یا رفتن از تیم",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "تو یه مهمونیِ ۱۰ نفره هر کس با هر کس دقیقاً یه بار دست داده. چند تا دست‌دادن شده؟ و اگه n نفر باشن چی؟",
+     "focused": false
+    },
+    {
+     "id": "t4#new:1",
+     "title": "یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم",
+     "focused": false
+    },
+    {
+     "id": "t16#new:1",
+     "title": "برای تیم یه جلسهٔ هفتگیِ ۴۵ دقیقه‌ای می‌خوام که ۶ نفر هر کدوم ۵ دقیقه گزارش بدن و بقیه‌ش بحث باشه",
+     "focused": false
+    },
+    {
+     "id": "t25#new:1",
+     "title": "تو همون مهمونیِ ۱۲ نفره چند تا گروهِ سه‌نفره می‌شه ساخت",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t18#pl1",
+     "text": "این عادت رو که «قبل از هر تصمیم پیش‌بینی با درصد بنویسم و بعد بسنجم» واقعاً جا بندازم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدسِ اولم ۱۰۰ بود"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ نفره"
+    },
+    {
+     "id": "t7#n1",
+     "name": "کاربرانِ فعالِ کنونی",
+     "value": "6000",
+     "unit": "کاربر",
+     "problem_id": "pb_l_mvaqmwa6icd",
+     "value_span": "۶ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "رشدِ ماهانه",
+     "value": "5",
+     "unit": "٪",
+     "problem_id": "pb_l_mvaqmwa6icd",
+     "value_span": "۵"
+    },
+    {
+     "id": "t16#n1",
+     "name": "طولِ جلسه",
+     "value": "45",
+     "unit": "دقیقه",
+     "problem_id": "t16#new:1",
+     "value_span": "۴۵"
+    },
+    {
+     "id": "t16#n2",
+     "name": "تعدادِ گزارش‌دهنده‌ها",
+     "value": "6",
+     "unit": "نفر",
+     "problem_id": "t16#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t16#n3",
+     "name": "زمانِ هر گزارش",
+     "value": "5",
+     "unit": "دقیقه",
+     "problem_id": "t16#new:1",
+     "value_span": "۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "3*3",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "3*2",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "45",
+     "result_span": "۴۵",
+     "replaced_by": "t14#c1"
+    },
+    {
+     "id": "t14#c1",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "66",
+     "result_span": "۶۶"
+    },
+    {
+     "id": "t15#c1",
+     "expr": "1+2+3+4+5+6+7+8+9+10+11",
+     "inputs": [],
+     "result": "66",
+     "result_span": "۶۶"
+    },
+    {
+     "id": "t16#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t16#n2",
+      "t16#n3"
+     ],
+     "result": "30",
+     "result_span": "۳۰"
+    },
+    {
+     "id": "t16#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t16#n1",
+      "t16#c1"
+     ],
+     "result": "15",
+     "result_span": "۲۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t1#n1",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t17#k1",
+     "target": "t16#c2",
+     "old": "25",
+     "fix": "15",
+     "msg_id": "u17"
+    }
+   ],
+   "steps": [],
+   "prereqs": [
+    {
+     "id": "pq1",
+     "concept": "ترکیب (انتخابِ k از n بی ترتیب)"
+    }
+   ],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «۴۵ − ۳۰ = ۲۵» computed as you meant ($1-$2 = 15 ≠ 25 (not its rounding at her last digit: half of 1))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [
+    {
+     "id": "t21#h1",
+     "field": "plans",
+     "span": "تا جمعه با اون همکارم که قراره جانشینم بشه حرف می‌زنم",
+     "options": [
+      "امروز (جمعه)",
+      "جمعهٔ بعد"
+     ],
+     "msg_id": "u21"
+    }
+   ],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «۴۵ − ۳۰ = ۲۵» computed as you meant ($1-$2 = 15 ≠ 25 (not its rounding at her last digit: half of 1))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u26\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t25#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t25#new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ × ۳ ÷ ۲ = ۶\",\"expr\":\"4*3/2\",\"inputs\":[],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"problem_ref\":\"t25#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰\",\"expr\":\"$1*($1-1)*($1-2)/6\",\"inputs\":[\"t1#n1\"],\"result\":\"220\",\"result_span\":\"۲۲۰\",\"approx\":false,\"problem_ref\":\"t25#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس برای سه‌نفره‌ها: ۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰\",\"kind\":\"final\",\"value\":\"220\",\"problem_ref\":\"t25#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[{\"span\":\"الف‌ب، الف‌ج، الف‌د، ب‌ج، ب‌د، ج‌د — ۶ تا. آها، همون کارِ دست‌دادن‌هاست: ۴ × ۳ ÷ ۲ = ۶\",\"problem_ref\":\"t25#new:1\"}],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t25#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t25#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t25#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t25#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u26",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t25#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t25#new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ × ۳ ÷ ۲ = ۶",
+    "expr": "4*3/2",
+    "inputs": [],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "problem_ref": "t25#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰",
+    "expr": "$1*($1-1)*($1-2)/6",
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "220",
+    "result_span": "۲۲۰",
+    "approx": false,
+    "problem_ref": "t25#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس برای سه‌نفره‌ها: ۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰",
+    "kind": "final",
+    "value": "220",
+    "problem_ref": "t25#new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "الف‌ب، الف‌ج، الف‌د، ب‌ج، ب‌د، ج‌د — ۶ تا. آها، همون کارِ دست‌دادن‌هاست: ۴ × ۳ ÷ ۲ = ۶",
+    "problem_ref": "t25#new:1"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t25#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t25#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t25#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t25#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t26_1",
+   "kind": "Calc",
+   "at": "2026-10-23T09:01:40.990Z",
+   "src_msg": "u26",
+   "span": "۴ × ۳ ÷ ۲ = ۶",
+   "problem_id": "t25#new:1",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {
+    "rid": "t26#c1",
+    "expr": "4*3/2",
+    "inputs": [],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "6",
+    "expr": "4*3/2",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t26_2",
+   "kind": "Calc",
+   "at": "2026-10-23T09:01:40.990Z",
+   "src_msg": "u26",
+   "span": "۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰",
+   "problem_id": "t25#new:1",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {
+    "rid": "t26#c2",
+    "expr": "$1*($1-1)*($1-2)/6",
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "220",
+    "result_span": "۲۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "220",
+    "expr": "$1*($1-1)*($1-2)/6",
+    "vals": [
+     "12"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t26_3",
+   "kind": "Result",
+   "at": "2026-10-23T09:01:40.990Z",
+   "src_msg": "u26",
+   "span": "پس برای سه‌نفره‌ها: ۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰",
+   "problem_id": "t25#new:1",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {
+    "rid": "t26#r1",
+    "kind": "final",
+    "value": "220",
+    "step": "",
+    "text": "پس برای سه‌نفره‌ها: ۱۲ × ۱۱ × ۱۰ ÷ ۶ = ۲۲۰",
+    "calc_id": "t26#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t26#c2"
+    ],
+    "result": "220",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t26_4",
+   "kind": "Check",
+   "at": "2026-10-23T09:01:40.990Z",
+   "src_msg": "u26",
+   "span": "الف‌ب، الف‌ج، الف‌د، ب‌ج، ب‌د، ج‌د — ۶ تا. آها، همون کارِ دست‌دادن‌هاست: ۴ × ۳ ÷ ۲ = ۶",
+   "problem_id": "t25#new:1",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {},
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

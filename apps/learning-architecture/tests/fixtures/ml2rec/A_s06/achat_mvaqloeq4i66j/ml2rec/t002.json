@@ -1,0 +1,152 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqloeq4i66j",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-10-16T09:00:25.775Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "آره ثبتش کن."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه. سه روزه لاگ اضافه می‌کنم، کد رو عوض می‌کنم، deploy می‌کنم، منتظر می‌مونم. هیچی. دیگه نمی‌دونم چی رو امتحان کنم. ۹ تا تغییر دادم: timeout، retry، قفل دیتابیس، ... تغییر دهم چی باشه؟"
+   }
+  ],
+  "reply": "ثبتش می‌کنم و صفحه‌اش را باز می‌کنم. حالا به مجهول نگاه کن: در یک مورد از این دوباره‌ثبت‌شدن‌ها، دو رکورد در چه چیزی یکی‌اند و در چه چیزی فرق دارند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqma5cii0",
+     "title": "پرداختِ دوباره ثبت‌شده",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "پیدا کردنِ علتِ ثبتِ دوبارهٔ پرداخت"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u2\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

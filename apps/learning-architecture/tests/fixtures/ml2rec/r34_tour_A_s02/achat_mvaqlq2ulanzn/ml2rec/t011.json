@@ -1,0 +1,630 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq2ulanzn",
+ "turn": 11,
+ "msg_id": "u11",
+ "at": "2026-10-24T09:04:28.614Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-24",
+   "jalali": "1405-08-02",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u11",
+   "text": "لولهٔ سومم ۳٫۹ متریه: ۳٫۹۷ − ۳٫۹ = ۰٫۷ متر = ۷ سانت جا داره. بارگیری هم ۱۴۰۵/۹/۱۲ ـه و نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد."
+  },
+  "prev": [
+   {
+    "id": "u9",
+    "text": "دوباره حساب کردم: sqrt(3.2^2 + 1.8^2 + 1.5^2) ≈ 3.97 — از ۴ کمتره، پس با ارتفاع ۱۵۰ سانت لوله جا نمیشه."
+   },
+   {
+    "id": "u10",
+    "text": "یه لولهٔ کوتاه‌تر هم دارم، ۳٫۹۵ متری. خودم حساب کردم: ۳٫۲² = ۱۰٫۲۴، با ۱٫۸² میشه ۱۳٫۴۸، با ۱٫۵² میشه ۱۵٫۷۳. ۱۵۰ سانت = ۱٫۵ متر. قطر = sqrt(15.73) ≈ ۳٫۹۷ و ۳٫۹۷ − ۳٫۹۵ = ۰٫۰۲ متر = ۲ سانت جا دارم."
+   }
+  ],
+  "reply": "تفریقِ این لوله را یک بار دیگر ببین: ۳٫۹۷ منهای ۳٫۹ چند متر است، و آن به سانت چند می‌شود؟ روزِ بارگیری را هم نگه می‌دارم.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm85o7sk",
+     "title": "لولهٔ ۴ متری در بارِ وانت",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه لوله‌ی صاف ۴ متری دارم، بار وانتم ۳.۲ متر طول، ۱.۸ عرض، ۱.۶ ارتفاع داره. جا میشه یا نه؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "پس جا نمیشه. درسته؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ لوله",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n2",
+     "name": "طولِ بار",
+     "value": "3.2",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۳.۲"
+    },
+    {
+     "id": "t1#n3",
+     "name": "عرضِ بار",
+     "value": "1.8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱.۸"
+    },
+    {
+     "id": "t1#n4",
+     "name": "ارتفاعِ بار",
+     "value": "150",
+     "unit": "سانت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵۰ سانته"
+    },
+    {
+     "id": "t8#n1",
+     "name": "ارتفاعِ بار",
+     "value": "150",
+     "unit": "سانت",
+     "problem_id": "pb_l_mvaqm85o7sk",
+     "value_span": "۱۵۰"
+    },
+    {
+     "id": "t10#n1",
+     "name": "طولِ لولهٔ کوتاه‌تر",
+     "value": "3.95",
+     "unit": "متر",
+     "problem_id": "pb_l_mvaqm85o7sk",
+     "value_span": "۳٫۹۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "($1^2+$2^2)^0.5",
+     "inputs": [
+      "t1#n2",
+      "t1#n3"
+     ],
+     "result": "3.67",
+     "result_span": "3.67"
+    },
+    {
+     "id": "t7#c1",
+     "expr": "($1^2+$2^2)^0.5",
+     "inputs": [
+      "t4#c1",
+      "t1#n4"
+     ],
+     "result": "4.005",
+     "result_span": "4.005",
+     "replaced_by": "t9#c1"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "($1^2+$2^2+($3/100)^2)^0.5",
+     "inputs": [
+      "t1#n2",
+      "t1#n3",
+      "t8#n1"
+     ],
+     "result": "3.97",
+     "result_span": "3.97"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1^2",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "10.24",
+     "result_span": "۱۰٫۲۴"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "$1+$2^2",
+     "inputs": [
+      "t10#c1",
+      "t1#n3"
+     ],
+     "result": "13.48",
+     "result_span": "۱۳٫۴۸"
+    },
+    {
+     "id": "t10#c3",
+     "expr": "$1/100",
+     "inputs": [
+      "t8#n1"
+     ],
+     "result": "1.5",
+     "result_span": "۱٫۵"
+    },
+    {
+     "id": "t10#c4",
+     "expr": "$1+$2^2",
+     "inputs": [
+      "t10#c2",
+      "t10#c3"
+     ],
+     "result": "15.73",
+     "result_span": "۱۵٫۷۳"
+    },
+    {
+     "id": "t10#c5",
+     "expr": "$1^0.5",
+     "inputs": [
+      "t10#c4"
+     ],
+     "result": "3.97",
+     "result_span": "۳٫۹۷"
+    },
+    {
+     "id": "t10#c6",
+     "expr": "$1-$2",
+     "inputs": [
+      "t10#c5",
+      "t10#n1"
+     ],
+     "result": "0.02",
+     "result_span": "۰٫۰۲"
+    },
+    {
+     "id": "t10#c7",
+     "expr": "$1*100",
+     "inputs": [
+      "t10#c6"
+     ],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#n4",
+     "old": "1.6",
+     "fix": "150",
+     "msg_id": "u8",
+     "old_unit": "",
+     "fix_unit": "سانت"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «sqrt(3.67^2 + 1.6^2) ≈ 4.005» computed as you meant (($1^2+$2^2)^0.5 = 4.003610870202048 ≠ 4.005 (not its rounding at her last digit: half of 0.001))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "goal": "لولهٔ صافِ ۴ متری در بارِ ۳٫۲ × ۱٫۸ × ۱٫۶ جا می‌شود؟",
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «sqrt(3.67^2 + 1.6^2) ≈ 4.005» computed as you meant (($1^2+$2^2)^0.5 = 4.003610870202048 ≠ 4.005 (not its rounding at her last digit: half of 0.001))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"لولهٔ سومم ۳٫۹ متریه\",\"name\":\"طولِ لولهٔ سوم\",\"value\":\"3.9\",\"value_span\":\"۳٫۹\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۳٫۹۷ − ۳٫۹ = ۰٫۷ متر\",\"expr\":\"$1-$2\",\"inputs\":[\"t10#c5\",\"n1\"],\"result\":\"0.7\",\"result_span\":\"۰٫۷\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۰٫۷ متر = ۷ سانت\",\"expr\":\"$1*100\",\"inputs\":[\"c1\"],\"result\":\"7\",\"result_span\":\"۷\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۷ سانت جا داره\",\"kind\":\"final\",\"value\":\"7\",\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"بارگیری هم ۱۴۰۵/۹/۱۲ ـه\",\"what_span\":\"بارگیری\",\"when\":{\"span\":\"۱۴۰۵/۹/۱۲\",\"hour\":\"\",\"iso\":\"2026-12-03\"},\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[{\"span\":\"نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"pb_l_mvaqm85o7sk\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm85o7sk",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "لولهٔ سومم ۳٫۹ متریه",
+     "name": "طولِ لولهٔ سوم",
+     "value": "3.9",
+     "value_span": "۳٫۹",
+     "unit": "متر",
+     "problem_ref": "pb_l_mvaqm85o7sk",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqm85o7sk"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر",
+    "expr": "$1-$2",
+    "inputs": [
+     "t10#c5",
+     "n1"
+    ],
+    "result": "0.7",
+    "result_span": "۰٫۷",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۰٫۷ متر = ۷ سانت",
+    "expr": "$1*100",
+    "inputs": [
+     "c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۷ سانت جا داره",
+    "kind": "final",
+    "value": "7",
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "بارگیری هم ۱۴۰۵/۹/۱۲ ـه",
+    "what_span": "بارگیری",
+    "when": {
+     "span": "۱۴۰۵/۹/۱۲",
+     "hour": "",
+     "iso": "2026-12-03"
+    },
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "pb_l_mvaqm85o7sk"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t11_1",
+   "kind": "Datum",
+   "at": "2026-10-24T09:04:28.614Z",
+   "src_msg": "u11",
+   "span": "لولهٔ سومم ۳٫۹ متریه",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "rid": "t11#n1",
+    "name": "طولِ لولهٔ سوم",
+    "value": "3.9",
+    "unit": "متر",
+    "value_span": "۳٫۹",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t11_2",
+   "kind": "Calc",
+   "at": "2026-10-24T09:04:28.614Z",
+   "src_msg": "u11",
+   "span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "rid": "t11#c1",
+    "expr": "$1-$2",
+    "inputs": [
+     "t10#c5",
+     "t11#n1"
+    ],
+    "result": "0.7",
+    "result_span": "۰٫۷",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t10#c5",
+     "t11#n1"
+    ],
+    "result": "0.7",
+    "expr": "$1-$2",
+    "vals": [
+     "3.97",
+     "3.9"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t11_3",
+   "kind": "Calc",
+   "at": "2026-10-24T09:04:28.614Z",
+   "src_msg": "u11",
+   "span": "۰٫۷ متر = ۷ سانت",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "rid": "t11#c2",
+    "expr": "$1*100",
+    "inputs": [
+     "t11#c1"
+    ],
+    "result": "7",
+    "result_span": "۷",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t11#c1"
+    ],
+    "result": "7",
+    "expr": "$1*100",
+    "vals": [
+     "0.7"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t11_4",
+   "kind": "Result",
+   "at": "2026-10-24T09:04:28.614Z",
+   "src_msg": "u11",
+   "span": "۷ سانت جا داره",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "rid": "t11#r1",
+    "kind": "final",
+    "value": "7",
+    "step": "",
+    "text": "۷ سانت جا داره",
+    "calc_id": "t11#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t11#c2"
+    ],
+    "result": "7",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t11_5",
+   "kind": "Deadline",
+   "at": "2026-10-24T09:04:28.614Z",
+   "src_msg": "u11",
+   "span": "بارگیری هم ۱۴۰۵/۹/۱۲ ـه",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "rid": "t11#dl1",
+    "what": "بارگیری",
+    "when": {
+     "span": "۱۴۰۵/۹/۱۲",
+     "hour": "",
+     "iso": "2026-12-03",
+     "by": "page"
+    },
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t11_6",
+   "kind": "Past",
+   "at": "2026-10-24T09:04:28.614Z",
+   "src_msg": "u11",
+   "span": "نمرهٔ آزمونِ گواهینامه‌م ۱۸ از ۲۰ شد",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "round",
+   "field": "calc",
+   "i": "c1",
+   "span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر",
+   "src_msg": "u11",
+   "why": "$1-$2 = 0.07000000000000028 ≠ 0.7 (not its rounding at her last digit: half of 0.1)"
+  },
+  {
+   "kind": "round",
+   "field": "calc",
+   "i": "c2",
+   "span": "۰٫۷ متر = ۷ سانت",
+   "src_msg": "u11",
+   "why": "$1*100 = 70 ≠ 7 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "round",
+  "field": "calc",
+  "key": "u11|round|calc|c1",
+  "options": [
+   "yes",
+   "no",
+   "value",
+   "skip"
+  ],
+  "irreversible": false,
+  "effect": {
+   "field": "calc",
+   "i": "c1",
+   "src_msg": "u11",
+   "why": "$1-$2 = 0.07000000000000028 ≠ 0.7 (not its rounding at her last digit: half of 0.1)"
+  },
+  "vars": {
+   "span": "۳٫۹۷ − ۳٫۹ = ۰٫۷ متر",
+   "options": [],
+   "why": "$1-$2 = 0.07000000000000028 ≠ 0.7 (not its rounding at her last digit: half of 0.1)"
+  },
+  "src": "ev49",
+  "id": "q_round_2",
+  "seq": 2,
+  "born": 11,
+  "bornTurn": "u11",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u11",
+    "n": 11,
+    "k": 2
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

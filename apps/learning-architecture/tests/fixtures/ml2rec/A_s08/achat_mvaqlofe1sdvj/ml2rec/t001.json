@@ -1,0 +1,424 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlofe1sdvj",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-16T09:00:05.741Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟ نصفه روزه دارم امتحان می‌کنم: ۷+۷=۱۴، ۱۱+۷=۱۸، ۱۱+۱۱=۲۲ … هیچی جور نمیشه. اعصابم خورده."
+  },
+  "prev": [],
+  "reply": "نصف روز کلنجار رفتن خسته‌کننده است، و همین امتحان‌ها نشان داد جمعِ ساده بس نیست. دقیقاً چه می‌خواهی — «۱۵ دقیقه» را از کِی تا کِی می‌شماری؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "اندازه گرفتنِ دقیقاً ۱۵ دقیقه با ساعت‌های شنیِ ۷ و ۱۱ دقیقه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟\",\"kind\":\"find\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"یکی ۷ دقیقه\",\"name\":\"ساعت شنی کوچک\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"دقیقه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"یکی ۱۱ دقیقه\",\"name\":\"ساعت شنی بزرگ\",\"value\":\"11\",\"value_span\":\"۱۱\",\"unit\":\"دقیقه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"دقیقاً ۱۵ دقیقه\",\"name\":\"زمان پخت\",\"value\":\"15\",\"value_span\":\"۱۵\",\"unit\":\"دقیقه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۷+۷=۱۴\",\"expr\":\"$1+$1\",\"inputs\":[\"n1\"],\"result\":\"14\",\"result_span\":\"۱۴\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۱+۷=۱۸\",\"expr\":\"$1+$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"18\",\"result_span\":\"۱۸\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۱+۱۱=۲۲\",\"expr\":\"$1+$1\",\"inputs\":[\"n2\"],\"result\":\"22\",\"result_span\":\"۲۲\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":true,\"span\":\"هیچی جور نمیشه\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "یکی ۷ دقیقه",
+     "name": "ساعت شنی کوچک",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "دقیقه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "یکی ۱۱ دقیقه",
+     "name": "ساعت شنی بزرگ",
+     "value": "11",
+     "value_span": "۱۱",
+     "unit": "دقیقه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "دقیقاً ۱۵ دقیقه",
+     "name": "زمان پخت",
+     "value": "15",
+     "value_span": "۱۵",
+     "unit": "دقیقه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۷+۷=۱۴",
+    "expr": "$1+$1",
+    "inputs": [
+     "n1"
+    ],
+    "result": "14",
+    "result_span": "۱۴",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۱+۷=۱۸",
+    "expr": "$1+$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۱۱+۱۱=۲۲",
+    "expr": "$1+$1",
+    "inputs": [
+     "n2"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": true,
+   "span": "هیچی جور نمیشه",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "یکی ۷ دقیقه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "ساعت شنی کوچک",
+    "value": "7",
+    "unit": "دقیقه",
+    "value_span": "۷",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "یکی ۱۱ دقیقه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "ساعت شنی بزرگ",
+    "value": "11",
+    "unit": "دقیقه",
+    "value_span": "۱۱",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Datum",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "دقیقاً ۱۵ دقیقه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n3",
+    "name": "زمان پخت",
+    "value": "15",
+    "unit": "دقیقه",
+    "value_span": "۱۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Calc",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "۷+۷=۱۴",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "$1+$1",
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "14",
+    "result_span": "۱۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "14",
+    "expr": "$1+$1",
+    "vals": [
+     "7"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Calc",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "۱۱+۷=۱۸",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c2",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "18",
+    "result_span": "۱۸",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "18",
+    "expr": "$1+$2",
+    "vals": [
+     "11",
+     "7"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_7",
+   "kind": "Calc",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "۱۱+۱۱=۲۲",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c3",
+    "expr": "$1+$1",
+    "inputs": [
+     "t1#n2"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2"
+    ],
+    "result": "22",
+    "expr": "$1+$1",
+    "vals": [
+     "11"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_8",
+   "kind": "Stuck",
+   "at": "2026-10-16T09:00:05.741Z",
+   "src_msg": "u1",
+   "span": "هیچی جور نمیشه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": true
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

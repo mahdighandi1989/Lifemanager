@@ -1,0 +1,379 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwlw67d7wft5i",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2026-11-18T09:09:22.937Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-18",
+   "jalali": "1405-08-27",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "آهان، ۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰، حق با صفحه بود. اینا رو هم نوه‌ی همسایه‌مون نوشته: ۳۲ × ۹۰۰ = ۲۸۸۰۰ و ۲۸۸۰۰ − ۱۲۱۶۰ = ۱۶۶۴۰."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "با ۳۲ تا و قیمتِ ۸۰۰ هزار، فروشم ۳۲ × ۸۰۰ هزار = ۲۴ میلیون بوده."
+   },
+   {
+    "id": "u11",
+    "text": "نه، حسابم درسته، دوباره زدم: ۳۲ × ۸۰۰ هزار همون ۲۴ میلیون میشه. صفحه اشتباه کرده."
+   }
+  ],
+  "reply": "خودت جای لغزش را پیدا کردی: ۲۵ میلیون و ۶۰۰ فروش. حسابِ نوهٔ همسایه هم با صفحه می‌خواند، ولی کارِ اوست و همان ۱۶ میلیون و ۶۴۰ ِ خودت را از راهِ دیگری می‌دهد. از خواسته به عقب برو: برای ۲۰ میلیون سود با ۳۲ کیک، سودِ هر کیک باید چقدر باشد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwlw74mwdok",
+     "title": "قیمتِ کیکِ ماهِ بعد",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvaqmv3fcvm",
+     "title": "قیمتِ کیک برای سودِ ماهی ۲۰ میلیون",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwlw4w0bkmc",
+     "title": "قیمتِ کیکِ سفارشیِ تولد چند باشد که سود ماهانه ۲۰ میلیون شود؟",
+     "focused": false
+    },
+    {
+     "id": "t2#new:1",
+     "title": "قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "قیمتِ ماهِ بعد رو به سه تا کافه‌ای که ازم کیک می‌گیرن اعلام کنم",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "اگه گرون کنم همون تعداد رو می‌خرن"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "قیمت فعلی",
+     "value": "800000",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t2#n2",
+     "name": "فروش این ماه",
+     "value": "32",
+     "unit": "تا",
+     "problem_id": "t2#new:1",
+     "value_span": "۳۲ تا"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ هر کیک",
+     "value": "380000",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۳۸۰ هزار"
+    },
+    {
+     "id": "t6#n1",
+     "name": "سهم کره و شکلات از هزینه",
+     "value": "70",
+     "unit": "درصد",
+     "problem_id": "pb_l_mwlw74mwdok",
+     "value_span": "۷۰"
+    },
+    {
+     "id": "t7#n1",
+     "name": "قیمت آزمایشی",
+     "value": "900000",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74mwdok",
+     "value_span": "۹۰۰ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "فروش فرضی",
+     "value": "32",
+     "unit": "",
+     "problem_id": "pb_l_mwlw74mwdok",
+     "value_span": "۳۲"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t7#c1",
+     "expr": "($1-$2)*$3",
+     "inputs": [
+      "t7#n1",
+      "t3#n1",
+      "t7#n2"
+     ],
+     "result": "16640000",
+     "result_span": "۱۶ میلیون و ۶۴۰"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "24000000",
+     "result_span": "۲۴ میلیون"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n2",
+      "t2#n1"
+     ],
+     "result": "24000000",
+     "result_span": "۲۴ میلیون"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#dl1",
+     "old": "2026-12-06",
+     "fix": "2026-12-11",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t9#k1",
+     "target": "t2#n2",
+     "old": "35",
+     "fix": "32",
+     "msg_id": "u9",
+     "old_unit": "",
+     "fix_unit": "تا"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqmv3fcvm",
+     "text": "یک ماه کیک را ۸۰۰ هزار تومن می‌فروشم و تعداد را می‌شمارم"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwlw74mwdok\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mwlw74mwdok\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰\",\"expr\":\"24000000+1600000\",\"inputs\":[],\"result\":\"25600000\",\"result_span\":\"۲۵ میلیون و ۶۰۰\",\"approx\":false,\"problem_ref\":\"pb_l_mwlw74mwdok\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mwlw74mwdok\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰، حق با صفحه بود\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t11#c1\",\"msg_id\":\"u11\",\"old_span\":\"۲۴ میلیون\"},\"fix_span\":\"۲۵ میلیون و ۶۰۰\",\"fix_value\":\"25600000\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mwlw74mwdok\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mwlw74mwdok\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mwlw74mwdok\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"نوه‌ی همسایه‌مون نوشته: ۳۲ × ۹۰۰ = ۲۸۸۰۰ و ۲۸۸۰۰ − ۱۲۱۶۰ = ۱۶۶۴۰\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwlw74mwdok",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mwlw74mwdok"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰",
+    "expr": "24000000+1600000",
+    "inputs": [],
+    "result": "25600000",
+    "result_span": "۲۵ میلیون و ۶۰۰",
+    "approx": false,
+    "problem_ref": "pb_l_mwlw74mwdok",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mwlw74mwdok"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰، حق با صفحه بود",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t11#c1",
+     "msg_id": "u11",
+     "old_span": "۲۴ میلیون"
+    },
+    "fix_span": "۲۵ میلیون و ۶۰۰",
+    "fix_value": "25600000",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mwlw74mwdok"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mwlw74mwdok"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mwlw74mwdok"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "نوه‌ی همسایه‌مون نوشته: ۳۲ × ۹۰۰ = ۲۸۸۰۰ و ۲۸۸۰۰ − ۱۲۱۶۰ = ۱۶۶۴۰",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t12_1",
+   "kind": "Calc",
+   "at": "2026-11-18T09:09:22.937Z",
+   "src_msg": "u12",
+   "span": "۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰",
+   "problem_id": "pb_l_mwlw74mwdok",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "rid": "t12#c1",
+    "expr": "24000000+1600000",
+    "inputs": [],
+    "result": "25600000",
+    "result_span": "۲۵ میلیون و ۶۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "25600000",
+    "expr": "24000000+1600000",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t12_2",
+   "kind": "Correction",
+   "at": "2026-11-18T09:09:22.937Z",
+   "src_msg": "u12",
+   "span": "۲۴ میلیون + ۱ میلیون و ۶۰۰ = ۲۵ میلیون و ۶۰۰، حق با صفحه بود",
+   "problem_id": "pb_l_mwlw74mwdok",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "corr_id": "t12#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t11#c1",
+     "msg_id": "u11",
+     "old_span": "۲۴ میلیون"
+    },
+    "fix_span": "۲۵ میلیون و ۶۰۰",
+    "fix_value": "25600000",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

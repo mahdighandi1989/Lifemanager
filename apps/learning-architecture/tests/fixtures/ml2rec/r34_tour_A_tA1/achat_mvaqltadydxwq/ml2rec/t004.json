@@ -1,0 +1,418 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqltadydxwq",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-16T09:01:14.047Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "از بابام پرسیدم: تابستون هر درختچه رو هر ۵ روز یه سطلِ ۱۰ لیتری آب می‌ده، یعنی روزی ۲ لیتر — پس حدسم برای درختچه درست بود. گلدون‌ها رو هر روز یه لیوان می‌ده، حدودِ ۲۵۰ سی‌سی، پس نیم لیتر زیاد بود."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "آره ثبتش کن. کلش اینه: یه سامانهٔ خودکار که ده روز بدونِ برق شهری، هر روز به هر درختچه و گلدون آبِ کافی بده و خراب نشه."
+   },
+   {
+    "id": "u3",
+    "text": "بخش‌ها: ۱) هر درختچه روزی چقدر آب می‌خواد — فکر کنم ۲ لیتر، گلدون‌ها نیم لیتر؛ اینو می‌تونم بپرسم یا اندازه بگیرم. ۲) مخزن چقدر باشه — بلدم حساب کنم. ۳) پمپِ ۱۲ ولتی روزی چند دقیقه روشن باشه — بلدم اگه دبیِ پمپ رو بدونم. ۴) پنل و باتری چقدر — یه کم بلدم. ۵) سیم‌کشیِ ۱۲ ولت و پمپ کنارِ آب تو حیاط، زیرِ بارون، ایمنه؟ اینو اصلاً نمی‌دونم چطور بسنجم. ۶) اگه بخوام بفروشم، کسی قبلاً همینو ساخته یا ثبت اختراع کرده؟ اینم نمی‌دونم از کجا بفهمم."
+   }
+  ],
+  "reply": "پرسیدن از پدرت شاهدِ خوبی بود: ۱۰ لیتر هر ۵ روز یعنی روزی ۲ لیتر برای هر درختچه، و گلدان‌ها روزی ۲۵۰ سی‌سی — حدسِ گلدان را خودت پایین آوردی. حالا تکهٔ ۲: با این عددها، مخزن برای ده روز چند لیتر باید باشد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm584unk",
+     "title": "کیتِ آبیاریِ خورشیدی",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه کیتِ آبیاریِ قطره‌ایِ خورشیدی برای باغچهٔ پدر و مادرم تو روستا، که وقتی ده روز می‌رن مسافرت، ۱۲ تا درختچه و ۱۰ تا گلدون خشک نشن",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "فکر کنم ۲ لیتر"
+    },
+    {
+     "id": "t3#g2",
+     "text": "گلدون‌ها نیم لیتر"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "روزهای مسافرت",
+     "value": "10",
+     "unit": "روز",
+     "problem_id": "t1#new:1",
+     "value_span": "ده"
+    },
+    {
+     "id": "t1#n2",
+     "name": "تعدادِ درختچه‌ها",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t1#n3",
+     "name": "تعدادِ گلدان‌ها",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] سنجشِ ایمنیِ برقیِ دستگاهِ کم‌ولتاژ در فضای باز و کنارِ آب — قلمروِ سامانه‌ها (یادگیری، ذهن، حلِ مسئ…"
+    }
+   ],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm584unk\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"هر ۵ روز\",\"name\":\"فاصلهٔ آب‌دادنِ درختچه\",\"value\":\"5\",\"value_span\":\"۵\",\"unit\":\"روز\",\"problem_ref\":\"pb_l_mvaqm584unk\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"یه سطلِ ۱۰ لیتری\",\"name\":\"آبِ هر نوبتِ درختچه\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"لیتر\",\"problem_ref\":\"pb_l_mvaqm584unk\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"حدودِ ۲۵۰ سی‌سی\",\"name\":\"آبِ روزانهٔ هر گلدان\",\"value\":\"250\",\"value_span\":\"۲۵۰\",\"unit\":\"سی‌سی\",\"problem_ref\":\"pb_l_mvaqm584unk\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm584unk\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"یعنی روزی ۲ لیتر\",\"expr\":\"$1/$2\",\"inputs\":[\"n2\",\"n1\"],\"result\":\"2\",\"result_span\":\"۲\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm584unk\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm584unk\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"از بابام پرسیدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"pb_l_mvaqm584unk\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"confirmed\",\"span\":\"پس حدسم برای درختچه درست بود\"},{\"guess_id\":\"t3#g2\",\"res\":\"refuted\",\"span\":\"پس نیم لیتر زیاد بود\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm584unk\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm584unk\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm584unk\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm584unk",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "هر ۵ روز",
+     "name": "فاصلهٔ آب‌دادنِ درختچه",
+     "value": "5",
+     "value_span": "۵",
+     "unit": "روز",
+     "problem_ref": "pb_l_mvaqm584unk",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "یه سطلِ ۱۰ لیتری",
+     "name": "آبِ هر نوبتِ درختچه",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "لیتر",
+     "problem_ref": "pb_l_mvaqm584unk",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "حدودِ ۲۵۰ سی‌سی",
+     "name": "آبِ روزانهٔ هر گلدان",
+     "value": "250",
+     "value_span": "۲۵۰",
+     "unit": "سی‌سی",
+     "problem_ref": "pb_l_mvaqm584unk",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqm584unk"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "یعنی روزی ۲ لیتر",
+    "expr": "$1/$2",
+    "inputs": [
+     "n2",
+     "n1"
+    ],
+    "result": "2",
+    "result_span": "۲",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm584unk",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqm584unk"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "از بابام پرسیدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "pb_l_mvaqm584unk"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t3#g1",
+    "res": "confirmed",
+    "span": "پس حدسم برای درختچه درست بود"
+   },
+   {
+    "guess_id": "t3#g2",
+    "res": "refuted",
+    "span": "پس نیم لیتر زیاد بود"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqm584unk"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqm584unk"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqm584unk"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Datum",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "هر ۵ روز",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#n1",
+    "name": "فاصلهٔ آب‌دادنِ درختچه",
+    "value": "5",
+    "unit": "روز",
+    "value_span": "۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Datum",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "یه سطلِ ۱۰ لیتری",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#n2",
+    "name": "آبِ هر نوبتِ درختچه",
+    "value": "10",
+    "unit": "لیتر",
+    "value_span": "۱۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_3",
+   "kind": "Datum",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "حدودِ ۲۵۰ سی‌سی",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#n3",
+    "name": "آبِ روزانهٔ هر گلدان",
+    "value": "250",
+    "unit": "سی‌سی",
+    "value_span": "۲۵۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_4",
+   "kind": "Calc",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "یعنی روزی ۲ لیتر",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c1",
+    "expr": "$1/$2",
+    "inputs": [
+     "t4#n2",
+     "t4#n1"
+    ],
+    "result": "2",
+    "result_span": "۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t4#n2",
+     "t4#n1"
+    ],
+    "result": "2",
+    "expr": "$1/$2",
+    "vals": [
+     "10",
+     "5"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_5",
+   "kind": "Past",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "از بابام پرسیدم",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_6",
+   "kind": "GuessRes",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "پس حدسم برای درختچه درست بود",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "guess_id": "t3#g1",
+    "res": "confirmed"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t4_7",
+   "kind": "GuessRes",
+   "at": "2026-10-16T09:01:14.047Z",
+   "src_msg": "u4",
+   "span": "پس نیم لیتر زیاد بود",
+   "problem_id": "pb_l_mvaqm584unk",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "guess_id": "t3#g2",
+    "res": "refuted"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

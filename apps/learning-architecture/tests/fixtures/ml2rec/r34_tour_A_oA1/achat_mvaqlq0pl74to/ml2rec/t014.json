@@ -1,0 +1,401 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq0pl74to",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-10-18T09:00:35.572Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "گزینهٔ رفتن ضعیف شد: ۳۰٪ حقوقِ بیشتر تو شرکتی که داره کوچیک می‌شه ارزشِ ریسک نداره. فعلاً می‌مونم، ولی پنج‌شنبه رسماً جواب می‌دم. حالا برگردیم به دست‌دادن‌ها: برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶."
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "پیش‌بینیم: گزارشِ مالیشون باثباته، حدودِ ۷۰٪ مطمئنم. تا یکشنبه با اون دو نفر حرف می‌زنم و گزارش رو می‌خونم، بعد برمی‌گردم."
+   },
+   {
+    "id": "u13",
+    "text": "برگشتم. با هر دو نفر حرف زدم و گزارش رو خوندم: دو فصلِ آخر زیان دادن و یکیشون گفت تیمش نصف شده. پس پیش‌بینیم غلط بود."
+   }
+  ],
+  "reply": "تصمیمت را با داده‌ای که خودت جمع کردی گرفتی، و جوابِ رسمیِ پنج‌شنبه همان برنامهٔ قبلی است. ۶۶ هم درست است — همان که باید جای آن «۵۴» ِ نادرست بنشیند. از راهِ دیگری هم به ۶۶ می‌رسی، مثلاً با شمردنِ دست‌هایی که هر نفر به نفرهای بعد از خودش می‌دهد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqmwa6icd",
+     "title": "ماندن یا رفتن از تیم",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "تو یه مهمونیِ ۱۰ نفره هر کس با هر کس دقیقاً یه بار دست داده. چند تا دست‌دادن شده؟ و اگه n نفر باشن چی؟",
+     "focused": false
+    },
+    {
+     "id": "t4#new:1",
+     "title": "یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t4#dl1",
+     "what": "جواب بدم",
+     "date": "2026-10-22"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدسِ اولم ۱۰۰ بود"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ نفره"
+    },
+    {
+     "id": "t7#n1",
+     "name": "کاربرانِ فعالِ کنونی",
+     "value": "6000",
+     "unit": "کاربر",
+     "problem_id": "pb_l_mvaqmwa6icd",
+     "value_span": "۶ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "رشدِ ماهانه",
+     "value": "5",
+     "unit": "٪",
+     "problem_id": "pb_l_mvaqmwa6icd",
+     "value_span": "۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "3*3",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "3*2",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "45",
+     "result_span": "۴۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t1#n1",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u6"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmwa6icd\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۲ × ۱۱ ÷ ۲ = ۶۶\",\"expr\":\"$1*($1-1)/2\",\"inputs\":[\"t1#n1\"],\"result\":\"66\",\"result_span\":\"۶۶\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"t3#c4\"}],\"results\":[{\"span\":\"فعلاً می‌مونم\",\"kind\":\"final\",\"value\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\",\"step\":\"\",\"calc_id\":\"\"},{\"span\":\"برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶\",\"kind\":\"final\",\"value\":\"66\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"plans\":[{\"span\":\"پنج‌شنبه رسماً جواب می‌دم\",\"what_span\":\"رسماً جواب می‌دم\",\"when\":{\"span\":\"پنج‌شنبه\",\"hour\":\"\",\"iso\":\"2026-10-22\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqmwa6icd",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqmwa6icd"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲ × ۱۱ ÷ ۲ = ۶۶",
+    "expr": "$1*($1-1)/2",
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "66",
+    "result_span": "۶۶",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": "t3#c4"
+   }
+  ],
+  "results": [
+   {
+    "span": "فعلاً می‌مونم",
+    "kind": "final",
+    "value": "",
+    "problem_ref": "pb_l_mvaqmwa6icd",
+    "step": "",
+    "calc_id": ""
+   },
+   {
+    "span": "برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶",
+    "kind": "final",
+    "value": "66",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "plans": [
+   {
+    "span": "پنج‌شنبه رسماً جواب می‌دم",
+    "what_span": "رسماً جواب می‌دم",
+    "when": {
+     "span": "پنج‌شنبه",
+     "hour": "",
+     "iso": "2026-10-22"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvaqmwa6icd",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t14_1",
+   "kind": "Calc",
+   "at": "2026-10-18T09:00:35.572Z",
+   "src_msg": "u14",
+   "span": "۱۲ × ۱۱ ÷ ۲ = ۶۶",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#c1",
+    "expr": "$1*($1-1)/2",
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "66",
+    "result_span": "۶۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": "t3#c4"
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1"
+    ],
+    "result": "66",
+    "expr": "$1*($1-1)/2",
+    "vals": [
+     "12"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t14_2",
+   "kind": "Result",
+   "at": "2026-10-18T09:00:35.572Z",
+   "src_msg": "u14",
+   "span": "فعلاً می‌مونم",
+   "problem_id": "pb_l_mvaqmwa6icd",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#r1",
+    "kind": "final",
+    "value": "",
+    "step": "",
+    "text": "فعلاً می‌مونم",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t14_3",
+   "kind": "Result",
+   "at": "2026-10-18T09:00:35.572Z",
+   "src_msg": "u14",
+   "span": "برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#r2",
+    "kind": "final",
+    "value": "66",
+    "step": "",
+    "text": "برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶",
+    "calc_id": "t14#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t14#c1"
+    ],
+    "result": "66",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t14_4",
+   "kind": "Plan",
+   "at": "2026-10-18T09:00:35.572Z",
+   "src_msg": "u14",
+   "span": "پنج‌شنبه رسماً جواب می‌دم",
+   "problem_id": "pb_l_mvaqmwa6icd",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "rid": "t14#pl1",
+    "text": "رسماً جواب می‌دم",
+    "when": {
+     "span": "پنج‌شنبه",
+     "hour": "",
+     "iso": "2026-10-22",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

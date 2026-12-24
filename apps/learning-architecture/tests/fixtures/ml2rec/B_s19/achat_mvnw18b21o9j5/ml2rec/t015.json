@@ -1,0 +1,303 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvnw18b21o9j5",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-12-29T13:59:35.865Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "همون ۱۵ اسفند درسته؛ هفته‌ها رو اشتباه شمرده بودم."
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "دیروز یکشنبه رفتم باشگاه! خسته شدم ولی رفتم، همون که پیش‌بینی کرده بودم."
+   },
+   {
+    "id": "u14",
+    "text": "یه چیز از همون روزِ اول رو درست کنم: اون موقع اشتباه حساب کرده بودم — از اون روز ۱۸ هفته تا عروسی بود نه ۱۶؛ عروسی ۱۵ اسفنده."
+   }
+  ],
+  "reply": "خوب — ۱۵ اسفند می‌ماند. در صفحه هم چند جای دیگر که هنوز «۱۶» دارند (فرمِ فهم، داده، طرح و خواستهٔ بالای گفت‌وگو) منتظرِ «بله» ِ خودت‌اند. با این ۱۸ هفته، چیزی از برنامهٔ نیمهٔ دوم را عوض می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvnw1qnooeq",
+     "title": "۸ کیلو تا عروسیِ برادرم",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "۱۶ هفته تا عروسی برادرم مونده، می‌خوام ۸ کیلو کم کنم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "هفته‌ای سه بار باشگاه می‌رم",
+     "when": "2026-12-27",
+     "hour": "18"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "عروسی برادرم",
+     "date": "2027-03-06"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "هفته‌های مانده تا عروسی",
+     "value": "18",
+     "unit": "هفته",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۸ هفته"
+    },
+    {
+     "id": "t1#n2",
+     "name": "کاهش وزنِ هدف",
+     "value": "8",
+     "unit": "کیلو",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t3#n1",
+     "name": "وزنِ اضافه‌شده در مهمانی",
+     "value": "0.5",
+     "unit": "کیلو",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "value_span": "نیم کیلو"
+    },
+    {
+     "id": "t4#n1",
+     "name": "وزن هفتهٔ ۰",
+     "value": "78",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "value_span": "۷۸"
+    },
+    {
+     "id": "t4#n2",
+     "name": "وزن هفتهٔ ۲",
+     "value": "77.2",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "value_span": "۷۷٫۲"
+    },
+    {
+     "id": "t4#n3",
+     "name": "وزن هفتهٔ ۴",
+     "value": "76.5",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "value_span": "۷۶٫۵"
+    },
+    {
+     "id": "t4#n4",
+     "name": "وزن هفتهٔ ۶",
+     "value": "75.1",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "value_span": "۷۵٫۱"
+    },
+    {
+     "id": "t4#n5",
+     "name": "وزن هفتهٔ ۸",
+     "value": "74.5",
+     "unit": "",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "value_span": "۷۴٫۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t4#n1",
+      "t4#n5"
+     ],
+     "result": "4",
+     "result_span": "۴",
+     "replaced_by": "t5#c1"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t4#n1",
+      "t4#n5"
+     ],
+     "result": "3.5",
+     "result_span": "۳٫۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t5#k1",
+     "target": "t4#n5",
+     "old": "74",
+     "fix": "74.5",
+     "msg_id": "u5"
+    },
+    {
+     "id": "t10#k1",
+     "target": "t6#pl1",
+     "old": "2026-12-26",
+     "fix": "2026-12-27",
+     "msg_id": "u10"
+    },
+    {
+     "id": "t11#k1",
+     "target": "t3#n1",
+     "old": "1",
+     "fix": "0.5",
+     "msg_id": "u11"
+    },
+    {
+     "id": "t14#k1",
+     "target": "t1#n1",
+     "old": "16",
+     "fix": "18",
+     "msg_id": "u14"
+    },
+    {
+     "id": "t14#k2",
+     "target": "t1#dl1",
+     "old": "2027-02-14",
+     "fix": "2027-03-06",
+     "msg_id": "u14"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "text": "این هفته و هفتهٔ بعد سه شب در هفته شامِ سبک تا ساعتِ ۸، و در مهمانیِ هفتهٔ دوم یک بشقابِ کوچک"
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvnw1qnooeq",
+     "text": "هر عصر نیم ساعت پیاده‌روی"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "۱۶ هفته تا عروسی برادرم، ۸ کیلو کم کردن"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvnw1qnooeq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvnw1qnooeq\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvnw1qnooeq\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvnw1qnooeq\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvnw1qnooeq\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvnw1qnooeq\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvnw1qnooeq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvnw1qnooeq"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvnw1qnooeq"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvnw1qnooeq"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvnw1qnooeq"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvnw1qnooeq"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

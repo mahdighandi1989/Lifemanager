@@ -36,7 +36,12 @@ The ML2 path stays behind APP.Q31.ML2 / ML2_SHADOW (default OFF). Key: injected 
 7. DONE — every harmful item of both new runs read: `reports/fix35/ml2b2_harmful.json` (eval 117 = span-boundary 80 / disputed label 22
    / real 15; r34 71 = 51 / disputed reference 14 / real 5 / page gap 1). Tools: `S/b2/` hclass.js, foldeff*.js (the fold decides «same
    effect» for retracts), mkclass.js, oldreal.js (the fate of each b1 real error), compare.js.
-8. RUNNING — re-capture of all 34 runs with the FINAL build (`S/b2/cap`, jobs 2; an earlier capture made with the pre-Q4c-widening build
-   was stopped and deleted). Next: `ml2_rec.js fix --runs <all> --from S/b2/cap`, `check`, test_ml2_replay (BLESS only after reading).
+8. DONE — re-capture of all 34 runs with the final build (`S/b2/cap`, 663 turns; drops: A_s08 2 (Q4d: her said-fix of her final
+   answer «۱۳ ⇒ ۱۴», then the take-back of it), D_s38 1 (Q4d), B_nB1 1, B_pwB2 1; asks: B_dB1 t14 (Q4c: «آزمون رو امروز گرفتم», two quiz
+   plans)); `fix` ⇒ tests/fixtures/ml2rec/ (new session dirs; author.json / CLASS.json / DIFF.json kept); `check` 663/0 bad; `refresh --dry`
+   0 changes. Context differences against the x5 records are the expected ones (Q2 unit pair in corrections; b1's G10/G11/G14/G15 and
+   bind35's page forecasts, which b1 never re-captured into the contexts). Coach replies identical (3 runs keep 1 unmatched reply, as before).
+9. RUNNING — test_ml2_replay and test_ml2_shadow (logs S/b2/replay.log, shadow.log); coachctx NO ERRORS.
 
-## State: IN PROGRESS — next: step 8, then gates and docs (WORKLOG 215, PROGRESS 212, HANDBOOK §12 150, AUDIT_LOG, experiences).
+## State: IN PROGRESS — next: read the replay diffs (BLESS only after reading), gates, docs (drafts in S/b2/worklog215.md, hb150.txt,
+## pr212.txt, audit.md), hand-back.

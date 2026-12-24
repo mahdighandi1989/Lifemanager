@@ -1,0 +1,235 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcmy7esw",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-11-23T20:39:13.719Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. من ۴۵ سالمه و معلمِ ریاضیِ پایه‌ی نهمم. می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه. پنجشنبه یه آزمونِ کوتاه می‌گیرم."
+   }
+  ],
+  "reply": "پس گرهٔ اصلی معادلهٔ درجهٔ دو است؛ مرور را باید روی همان متمرکز کرد. صحبت با مدیر دربارهٔ ساعتِ اضافه را هم برای شنبه یادداشت می‌کنم. در معادلهٔ درجهٔ دو، بچه‌ها بیشتر کجا اشتباه می‌کنند — تجزیه، فرمولِ دلتا، یا علامت‌ها؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-26"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u2\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نمره‌ی آزمونِ مهر میانگین ۱۲ بود\",\"name\":\"میانگینِ آزمونِ مهر\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[{\"span\":\"شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم\",\"what_span\":\"با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم\",\"when\":{\"span\":\"شنبه\",\"hour\":\"\",\"iso\":\"2026-11-28\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"t1#new:1\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "نمره‌ی آزمونِ مهر میانگین ۱۲ بود",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [
+   {
+    "span": "شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+    "what_span": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+    "when": {
+     "span": "شنبه",
+     "hour": "",
+     "iso": "2026-11-28"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "t1#new:1",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Datum",
+   "at": "2026-11-23T20:39:13.719Z",
+   "src_msg": "u2",
+   "span": "نمره‌ی آزمونِ مهر میانگین ۱۲ بود",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#n1",
+    "name": "میانگینِ آزمونِ مهر",
+    "value": "12",
+    "unit": "",
+    "value_span": "۱۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Plan",
+   "at": "2026-11-23T20:39:13.719Z",
+   "src_msg": "u2",
+   "span": "شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#pl1",
+    "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+    "when": {
+     "span": "شنبه",
+     "hour": "",
+     "iso": "2026-11-28",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

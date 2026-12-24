@@ -1,0 +1,719 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq2ulanzn",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-10-24T09:07:12.436Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-24",
+   "jalali": "1405-08-02",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "هزینه‌ی سفر هم حساب کردم: بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰. سهمِ کمکی ۳ × ۴ = ۱۰ درصد. نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰."
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "اگه بار رو سه قسمت کنم: ۴ تقسیم بر ۳ = ۱٫۳۳ متر هر تکه، ۸ ÷ ۳ = ۳ تا میله برای هر تکه. نسبتِ طول به عرضِ بار هم ۱۳/۱۲ = ۱ میشه."
+   },
+   {
+    "id": "u14",
+    "text": "آره گرد کردم، دو و خرده‌ای، یعنی ۲٫۶۷ میشه که سه تا میله لازمه. اون نسبت هم ۱۳/۱۲ = ۱٫۰۸ ـه."
+   }
+  ],
+  "reply": "جمعِ بنزین و عوارض جور است. سهمِ کمکی را یک بار دیگر ضرب کن: ۳ × ۴ چند درصد می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm85o7sk",
+     "title": "لولهٔ ۴ متری در بارِ وانت",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه لوله‌ی صاف ۴ متری دارم، بار وانتم ۳.۲ متر طول، ۱.۸ عرض، ۱.۶ ارتفاع داره. جا میشه یا نه؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t11#dl1",
+     "what": "بارگیری",
+     "date": "2026-12-03"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "پس جا نمیشه. درسته؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ لوله",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n2",
+     "name": "طولِ بار",
+     "value": "3.2",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۳.۲"
+    },
+    {
+     "id": "t1#n3",
+     "name": "عرضِ بار",
+     "value": "1.8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱.۸"
+    },
+    {
+     "id": "t1#n4",
+     "name": "ارتفاعِ بار",
+     "value": "150",
+     "unit": "سانت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵۰ سانته"
+    },
+    {
+     "id": "t8#n1",
+     "name": "ارتفاعِ بار",
+     "value": "150",
+     "unit": "سانت",
+     "problem_id": "pb_l_mvaqm85o7sk",
+     "value_span": "۱۵۰"
+    },
+    {
+     "id": "t10#n1",
+     "name": "طولِ لولهٔ کوتاه‌تر",
+     "value": "3.95",
+     "unit": "متر",
+     "problem_id": "pb_l_mvaqm85o7sk",
+     "value_span": "۳٫۹۵"
+    },
+    {
+     "id": "t11#n1",
+     "name": "طولِ لولهٔ سوم",
+     "value": "3.9",
+     "unit": "متر",
+     "problem_id": "pb_l_mvaqm85o7sk",
+     "value_span": "۳٫۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t7#c1",
+     "expr": "($1^2+$2^2)^0.5",
+     "inputs": [
+      "t4#c1",
+      "t1#n4"
+     ],
+     "result": "4.005",
+     "result_span": "4.005",
+     "replaced_by": "t9#c1"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "($1^2+$2^2+($3/100)^2)^0.5",
+     "inputs": [
+      "t1#n2",
+      "t1#n3",
+      "t8#n1"
+     ],
+     "result": "3.97",
+     "result_span": "3.97"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1^2",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "10.24",
+     "result_span": "۱۰٫۲۴"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "$1+$2^2",
+     "inputs": [
+      "t10#c1",
+      "t1#n3"
+     ],
+     "result": "13.48",
+     "result_span": "۱۳٫۴۸"
+    },
+    {
+     "id": "t10#c3",
+     "expr": "$1/100",
+     "inputs": [
+      "t8#n1"
+     ],
+     "result": "1.5",
+     "result_span": "۱٫۵"
+    },
+    {
+     "id": "t10#c4",
+     "expr": "$1+$2^2",
+     "inputs": [
+      "t10#c2",
+      "t10#c3"
+     ],
+     "result": "15.73",
+     "result_span": "۱۵٫۷۳"
+    },
+    {
+     "id": "t10#c5",
+     "expr": "$1^0.5",
+     "inputs": [
+      "t10#c4"
+     ],
+     "result": "3.97",
+     "result_span": "۳٫۹۷"
+    },
+    {
+     "id": "t10#c6",
+     "expr": "$1-$2",
+     "inputs": [
+      "t10#c5",
+      "t10#n1"
+     ],
+     "result": "0.02",
+     "result_span": "۰٫۰۲"
+    },
+    {
+     "id": "t10#c7",
+     "expr": "$1*100",
+     "inputs": [
+      "t10#c6"
+     ],
+     "result": "2",
+     "result_span": "۲"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t10#c5",
+      "t11#n1"
+     ],
+     "result": "0.07",
+     "result_span": "۰٫۷"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "$1*100",
+     "inputs": [
+      "t11#c1"
+     ],
+     "result": "7",
+     "result_span": "۷"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "4/3",
+     "inputs": [],
+     "result": "1.33",
+     "result_span": "۱٫۳۳"
+    },
+    {
+     "id": "t13#c2",
+     "expr": "8/3",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳",
+     "replaced_by": "t14#c1"
+    },
+    {
+     "id": "t13#c3",
+     "expr": "13/12",
+     "inputs": [],
+     "result": "1",
+     "result_span": "۱",
+     "replaced_by": "t14#c2"
+    },
+    {
+     "id": "t14#c1",
+     "expr": "8/3",
+     "inputs": [],
+     "result": "2.67",
+     "result_span": "۲٫۶۷"
+    },
+    {
+     "id": "t14#c2",
+     "expr": "13/12",
+     "inputs": [],
+     "result": "1.08",
+     "result_span": "۱٫۰۸"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#n4",
+     "old": "1.6",
+     "fix": "150",
+     "msg_id": "u8",
+     "old_unit": "",
+     "fix_unit": "سانت"
+    },
+    {
+     "id": "t12#k1",
+     "target": "t11#c1",
+     "old": "0.7",
+     "fix": "0.07",
+     "msg_id": "u12"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «sqrt(3.67^2 + 1.6^2) ≈ 4.005» computed as you meant (($1^2+$2^2)^0.5 = 4.003610870202048 ≠ 4.005 (not its rounding at her last digit: half of 0.001))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_round_2",
+     "kind": "round",
+     "text": "page question: is your line «۳٫۹۷ − ۳٫۹ = ۰٫۷ متر» computed as you meant ($1-$2 = 0.07000000000000028 ≠ 0.7 (not its rounding at her last digit: half of 0.1))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_round_3",
+     "kind": "round",
+     "text": "page question: is your line «۰٫۷ متر = ۷ سانت» computed as you meant ($1*100 = 70 ≠ 7 (not its rounding at her last digit: half of 1))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "goal": "لولهٔ صافِ ۴ متری در بارِ ۳٫۲ × ۱٫۸ × ۱٫۶ جا می‌شود؟",
+   "last_question": {
+    "id": "q_round_3",
+    "kind": "round",
+    "text": "page question: is your line «۰٫۷ متر = ۷ سانت» computed as you meant ($1*100 = 70 ≠ 7 (not its rounding at her last digit: half of 1))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"بنزین ۴ میلیون و ۲۰۰\",\"name\":\"هزینهٔ بنزین\",\"value\":\"4200000\",\"value_span\":\"۴ میلیون و ۲۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"عوارض ۱ میلیون و ۵۰۰\",\"name\":\"عوارض\",\"value\":\"1500000\",\"value_span\":\"۱ میلیون و ۵۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"کرایه‌ی ۲۸۰۰\",\"name\":\"کرایه\",\"value\":\"2800\",\"value_span\":\"۲۸۰۰\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"5700000\",\"result_span\":\"۵ میلیون و ۷۰۰\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"سهمِ کمکی ۳ × ۴ = ۱۰ درصد\",\"expr\":\"3*4\",\"inputs\":[],\"result\":\"10\",\"result_span\":\"۱۰\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰\",\"expr\":\"$1/2\",\"inputs\":[\"n3\"],\"result\":\"1400\",\"result_span\":\"۱۴۰۰\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"plans\":[{\"span\":\"نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم\",\"what_span\":\"نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqm85o7sk\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm85o7sk",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "بنزین ۴ میلیون و ۲۰۰",
+     "name": "هزینهٔ بنزین",
+     "value": "4200000",
+     "value_span": "۴ میلیون و ۲۰۰",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm85o7sk",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "عوارض ۱ میلیون و ۵۰۰",
+     "name": "عوارض",
+     "value": "1500000",
+     "value_span": "۱ میلیون و ۵۰۰",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm85o7sk",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "کرایه‌ی ۲۸۰۰",
+     "name": "کرایه",
+     "value": "2800",
+     "value_span": "۲۸۰۰",
+     "unit": "",
+     "problem_ref": "pb_l_mvaqm85o7sk",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqm85o7sk"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+    "expr": "$1+$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "5700000",
+    "result_span": "۵ میلیون و ۷۰۰",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "سهمِ کمکی ۳ × ۴ = ۱۰ درصد",
+    "expr": "3*4",
+    "inputs": [],
+    "result": "10",
+    "result_span": "۱۰",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰",
+    "expr": "$1/2",
+    "inputs": [
+     "n3"
+    ],
+    "result": "1400",
+    "result_span": "۱۴۰۰",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "plans": [
+   {
+    "span": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم",
+    "what_span": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvaqm85o7sk",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqm85o7sk"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t15_1",
+   "kind": "Datum",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "بنزین ۴ میلیون و ۲۰۰",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#n1",
+    "name": "هزینهٔ بنزین",
+    "value": "4200000",
+    "unit": "",
+    "value_span": "۴ میلیون و ۲۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t15_2",
+   "kind": "Datum",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "عوارض ۱ میلیون و ۵۰۰",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#n2",
+    "name": "عوارض",
+    "value": "1500000",
+    "unit": "",
+    "value_span": "۱ میلیون و ۵۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t15_3",
+   "kind": "Datum",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "کرایه‌ی ۲۸۰۰",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#n3",
+    "name": "کرایه",
+    "value": "2800",
+    "unit": "",
+    "value_span": "۲۸۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t15_4",
+   "kind": "Calc",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#c1",
+    "expr": "$1+$2",
+    "inputs": [
+     "t15#n1",
+     "t15#n2"
+    ],
+    "result": "5700000",
+    "result_span": "۵ میلیون و ۷۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t15#n1",
+     "t15#n2"
+    ],
+    "result": "5700000",
+    "expr": "$1+$2",
+    "vals": [
+     "4200000",
+     "1500000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t15_5",
+   "kind": "Calc",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "سهمِ کمکی ۳ × ۴ = ۱۰ درصد",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#c2",
+    "expr": "3*4",
+    "inputs": [],
+    "result": "10",
+    "result_span": "۱۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "10",
+    "expr": "3*4",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t15_6",
+   "kind": "Calc",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#c3",
+    "expr": "$1/2",
+    "inputs": [
+     "t15#n3"
+    ],
+    "result": "1400",
+    "result_span": "۱۴۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t15#n3"
+    ],
+    "result": "1400",
+    "expr": "$1/2",
+    "vals": [
+     "2800"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t15_7",
+   "kind": "Plan",
+   "at": "2026-10-24T09:07:12.436Z",
+   "src_msg": "u15",
+   "span": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم",
+   "problem_id": "pb_l_mvaqm85o7sk",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#pl1",
+    "text": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c2",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: 3*4 = 12 ≠ 10 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

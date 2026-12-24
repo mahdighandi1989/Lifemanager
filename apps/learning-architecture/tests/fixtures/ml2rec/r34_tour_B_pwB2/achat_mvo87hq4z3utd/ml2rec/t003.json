@@ -1,0 +1,855 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvo87hq4z3utd",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-25T19:34:49.295Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "راست میگی، اگه برم کی بهش سر بزنه… قبول. وزن‌ها هم جمعشون ۱۱۰ بود، درستش می‌کنم: حقوق ۳۰، مسکن ۲۰، مدرسه ۲۰، رفت‌وآمد ۱۰، مراقبت از مادر ۲۰؛ جمع ۱۰۰. نمره‌ی مادر: شیراز ۲، تهران ۹."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. یه تصمیمِ بزرگ دارم و خودم تا یه جایی جلو رفتم، می‌خوام ببینی درست رفتم یا نه. یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم، با خانمم و دو تا بچه‌ی ۱۲ و ۸ ساله. مادرم ۷۴ سالشه و دو تا کوچه اون‌ورتر از ما تو تهران تنها زندگی می‌کنه؛ هفته‌ای سه بار بهش سر می‌زنم و خریدهاش با منه.\nکاری که کردم:\n۱. معیارها رو نوشتم: حقوق، هزینه‌ی مسکن، مدرسه‌ی بچه‌ها، رفت‌وآمد.\n۲. وزن دادم: حقوق ۴۰٪، مسکن ۳۰٪، مدرسه ۲۵٪، رفت‌وآمد ۱۵٪.\n۳. به هر گزینه از ۱۰ نمره دادم: شیراز — حقوق ۹، مسکن ۸، مدرسه ۶، رفت‌وآمد ۸. تهران — حقوق ۶، مسکن ۴، مدرسه ۸، رفت‌وآمد ۳.\n۴. جمعِ وزنی: شیراز = ۰٫۴×۹ + ۰٫۳×۸ + ۰٫۲۵×۶ + ۰٫۱۵×۸ = ۳٫۶ + ۲٫۴ + ۱٫۵ + ۱٫۲ = ۸٫۷؛ تهران = ۲٫۴ + ۱٫۲ + ۲ + ۰٫۴۵ = ۶٫۰۵.\n۵. پس شیراز، با اختلافِ زیاد. تا آخرِ ماه باید جواب بدم. درسته؟"
+   },
+   {
+    "id": "u2",
+    "text": "مادرم معیار نیست، اون یه موضوعِ جداست؛ تصمیمِ کاری رو با عدد می‌گیرم. چرا میگی معیارِ جاافتاده‌ست؟"
+   }
+  ],
+  "reply": "حالا گام‌های ۱ تا ۳ کامل‌اند: پنج معیار، وزن‌هایی که جمعشان ۱۰۰ است، و نمرهٔ مادر برای هر دو شهر. گامِ ۴ را با همین‌ها دوباره حساب کن: جمعِ وزنیِ شیراز و تهران چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "جواب بدم",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وزنِ حقوق",
+     "value": "40",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۰"
+    },
+    {
+     "id": "t1#n2",
+     "name": "وزنِ مسکن",
+     "value": "30",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "وزنِ مدرسه",
+     "value": "25",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۵"
+    },
+    {
+     "id": "t1#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "15",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵"
+    },
+    {
+     "id": "t1#n5",
+     "name": "نمرهٔ حقوقِ شیراز",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    },
+    {
+     "id": "t1#n6",
+     "name": "نمرهٔ مسکنِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n7",
+     "name": "نمرهٔ مدرسهٔ شیراز",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n8",
+     "name": "نمرهٔ رفت‌وآمدِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n9",
+     "name": "نمرهٔ حقوقِ تهران",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n10",
+     "name": "نمرهٔ مسکنِ تهران",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n11",
+     "name": "نمرهٔ مدرسهٔ تهران",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n12",
+     "name": "نمرهٔ رفت‌وآمدِ تهران",
+     "value": "3",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n5",
+      "t1#n2",
+      "t1#n6",
+      "t1#n3",
+      "t1#n7",
+      "t1#n4",
+      "t1#n8"
+     ],
+     "result": "8.7",
+     "result_span": "۸٫۷"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n9",
+      "t1#n2",
+      "t1#n10",
+      "t1#n3",
+      "t1#n11",
+      "t1#n4",
+      "t1#n12"
+     ],
+     "result": "6.05",
+     "result_span": "۶٫۰۵"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"to\",\"span\":\"راست میگی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"حقوق ۳۰\",\"name\":\"وزنِ حقوق\",\"value\":\"30\",\"value_span\":\"۳۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n1\"},{\"id\":\"n2\",\"span\":\"مسکن ۲۰\",\"name\":\"وزنِ مسکن\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n2\"},{\"id\":\"n3\",\"span\":\"مدرسه ۲۰\",\"name\":\"وزنِ مدرسه\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n3\"},{\"id\":\"n4\",\"span\":\"رفت‌وآمد ۱۰\",\"name\":\"وزنِ رفت‌وآمد\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"t1#n4\"},{\"id\":\"n5\",\"span\":\"مراقبت از مادر ۲۰\",\"name\":\"وزنِ مراقبت از مادر\",\"value\":\"20\",\"value_span\":\"۲۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"شیراز ۲\",\"name\":\"نمرهٔ مادرِ شیراز\",\"value\":\"2\",\"value_span\":\"۲\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n7\",\"span\":\"تهران ۹\",\"name\":\"نمرهٔ مادرِ تهران\",\"value\":\"9\",\"value_span\":\"۹\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"وزن‌ها هم جمعشون ۱۱۰ بود\",\"expr\":\"$1+$2+$3+$4\",\"inputs\":[\"t1#n1\",\"t1#n2\",\"t1#n3\",\"t1#n4\"],\"result\":\"110\",\"result_span\":\"۱۱۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"جمع ۱۰۰\",\"expr\":\"$1+$2+$3+$4+$5\",\"inputs\":[\"n1\",\"n2\",\"n3\",\"n4\",\"n5\"],\"result\":\"100\",\"result_span\":\"۱۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"حقوق ۳۰\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n1\",\"msg_id\":\"u1\",\"old_span\":\"حقوق ۴۰٪\"},\"fix_span\":\"حقوق ۳۰\",\"fix_value\":\"30\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}},{\"span\":\"مسکن ۲۰\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n2\",\"msg_id\":\"u1\",\"old_span\":\"مسکن ۳۰٪\"},\"fix_span\":\"مسکن ۲۰\",\"fix_value\":\"20\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}},{\"span\":\"مدرسه ۲۰\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n3\",\"msg_id\":\"u1\",\"old_span\":\"مدرسه ۲۵٪\"},\"fix_span\":\"مدرسه ۲۰\",\"fix_value\":\"20\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}},{\"span\":\"رفت‌وآمد ۱۰\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t1#n4\",\"msg_id\":\"u1\",\"old_span\":\"رفت‌وآمد ۱۵٪\"},\"fix_span\":\"رفت‌وآمد ۱۰\",\"fix_value\":\"10\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "to",
+   "span": "راست میگی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "حقوق ۳۰",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "value_span": "۳۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n1"
+    },
+    {
+     "id": "n2",
+     "span": "مسکن ۲۰",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n2"
+    },
+    {
+     "id": "n3",
+     "span": "مدرسه ۲۰",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n3"
+    },
+    {
+     "id": "n4",
+     "span": "رفت‌وآمد ۱۰",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": "t1#n4"
+    },
+    {
+     "id": "n5",
+     "span": "مراقبت از مادر ۲۰",
+     "name": "وزنِ مراقبت از مادر",
+     "value": "20",
+     "value_span": "۲۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "شیراز ۲",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "2",
+     "value_span": "۲",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n7",
+     "span": "تهران ۹",
+     "name": "نمرهٔ مادرِ تهران",
+     "value": "9",
+     "value_span": "۹",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "وزن‌ها هم جمعشون ۱۱۰ بود",
+    "expr": "$1+$2+$3+$4",
+    "inputs": [
+     "t1#n1",
+     "t1#n2",
+     "t1#n3",
+     "t1#n4"
+    ],
+    "result": "110",
+    "result_span": "۱۱۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "جمع ۱۰۰",
+    "expr": "$1+$2+$3+$4+$5",
+    "inputs": [
+     "n1",
+     "n2",
+     "n3",
+     "n4",
+     "n5"
+    ],
+    "result": "100",
+    "result_span": "۱۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "حقوق ۳۰",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n1",
+     "msg_id": "u1",
+     "old_span": "حقوق ۴۰٪"
+    },
+    "fix_span": "حقوق ۳۰",
+    "fix_value": "30",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   },
+   {
+    "span": "مسکن ۲۰",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n2",
+     "msg_id": "u1",
+     "old_span": "مسکن ۳۰٪"
+    },
+    "fix_span": "مسکن ۲۰",
+    "fix_value": "20",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   },
+   {
+    "span": "مدرسه ۲۰",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n3",
+     "msg_id": "u1",
+     "old_span": "مدرسه ۲۵٪"
+    },
+    "fix_span": "مدرسه ۲۰",
+    "fix_value": "20",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   },
+   {
+    "span": "رفت‌وآمد ۱۰",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n4",
+     "msg_id": "u1",
+     "old_span": "رفت‌وآمد ۱۵٪"
+    },
+    "fix_span": "رفت‌وآمد ۱۰",
+    "fix_value": "10",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Register",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "راست میگی",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "حقوق ۳۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n1",
+    "name": "وزنِ حقوق",
+    "value": "30",
+    "unit": "",
+    "value_span": "۳۰",
+    "replaces": "t1#n1",
+    "fixed_by": "retract"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_3",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "مسکن ۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n2",
+    "name": "وزنِ مسکن",
+    "value": "20",
+    "unit": "",
+    "value_span": "۲۰",
+    "replaces": "t1#n2",
+    "fixed_by": "retract"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_4",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "مدرسه ۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n3",
+    "name": "وزنِ مدرسه",
+    "value": "20",
+    "unit": "",
+    "value_span": "۲۰",
+    "replaces": "t1#n3",
+    "fixed_by": "retract"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_5",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "رفت‌وآمد ۱۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n4",
+    "name": "وزنِ رفت‌وآمد",
+    "value": "10",
+    "unit": "",
+    "value_span": "۱۰",
+    "replaces": "t1#n4",
+    "fixed_by": "retract"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_6",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "مراقبت از مادر ۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n5",
+    "name": "وزنِ مراقبت از مادر",
+    "value": "20",
+    "unit": "",
+    "value_span": "۲۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_7",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "شیراز ۲",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n6",
+    "name": "نمرهٔ مادرِ شیراز",
+    "value": "2",
+    "unit": "",
+    "value_span": "۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_8",
+   "kind": "Datum",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "تهران ۹",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n7",
+    "name": "نمرهٔ مادرِ تهران",
+    "value": "9",
+    "unit": "",
+    "value_span": "۹",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_9",
+   "kind": "Calc",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "وزن‌ها هم جمعشون ۱۱۰ بود",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c1",
+    "expr": "$1+$2+$3+$4",
+    "inputs": [
+     "t1#n1",
+     "t1#n2",
+     "t1#n3",
+     "t1#n4"
+    ],
+    "result": "110",
+    "result_span": "۱۱۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1",
+     "t1#n2",
+     "t1#n3",
+     "t1#n4"
+    ],
+    "result": "110",
+    "expr": "$1+$2+$3+$4",
+    "vals": [
+     "40",
+     "30",
+     "25",
+     "15"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_11",
+   "kind": "Correction",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "حقوق ۳۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "corr_id": "t3#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n1",
+     "msg_id": "u1",
+     "old_span": "حقوق ۴۰٪"
+    },
+    "fix_span": "حقوق ۳۰",
+    "fix_value": "30",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_12",
+   "kind": "Correction",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "مسکن ۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "corr_id": "t3#k2",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n2",
+     "msg_id": "u1",
+     "old_span": "مسکن ۳۰٪"
+    },
+    "fix_span": "مسکن ۲۰",
+    "fix_value": "20",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_13",
+   "kind": "Correction",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "مدرسه ۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "corr_id": "t3#k3",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n3",
+     "msg_id": "u1",
+     "old_span": "مدرسه ۲۵٪"
+    },
+    "fix_span": "مدرسه ۲۰",
+    "fix_value": "20",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_14",
+   "kind": "Correction",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "رفت‌وآمد ۱۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "corr_id": "t3#k4",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t1#n4",
+     "msg_id": "u1",
+     "old_span": "رفت‌وآمد ۱۵٪"
+    },
+    "fix_span": "رفت‌وآمد ۱۰",
+    "fix_value": "10",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_10",
+   "kind": "Calc",
+   "at": "2026-10-25T19:34:49.295Z",
+   "src_msg": "u3",
+   "span": "جمع ۱۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c2",
+    "expr": "$1+$2+$3+$4+$5",
+    "inputs": [
+     "t3#n1",
+     "t3#n2",
+     "t3#n3",
+     "t3#n4",
+     "t3#n5"
+    ],
+    "result": "100",
+    "result_span": "۱۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t3#n1",
+     "t3#n2",
+     "t3#n3",
+     "t3#n4",
+     "t3#n5"
+    ],
+    "result": "100",
+    "expr": "$1+$2+$3+$4+$5",
+    "vals": [
+     "30",
+     "20",
+     "20",
+     "10",
+     "20"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

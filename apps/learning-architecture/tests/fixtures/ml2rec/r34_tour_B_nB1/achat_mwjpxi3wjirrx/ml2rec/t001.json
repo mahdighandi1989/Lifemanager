@@ -1,0 +1,535 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwjpxi3wjirrx",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-11-16T20:30:55.730Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "سلام. می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم. خودم تا اینجا حساب کردم: سالن ۶ متر در ۵ متر = ۳۰ مترمربع. هر کارتنِ سرامیک ۱٫۵ مترمربعه، پس ۳۰ ÷ ۱٫۵ = ۲۰ کارتن. ۱۰ درصد اضافه برای برش: ۲۰ + ۲ = ۲۲ کارتن. هر کارتن ۴۵۰ هزار تومنه: ۲۲ × ۴۵۰ = ۹۸۰۰ هزار تومن. تا اینجا درسته؟"
+  },
+  "prev": [],
+  "reply": "حسابِ مرتبی است: ۳۰ مترمربع، ۲۰ کارتن، و با ۱۰٪ اضافه ۲۲ کارتن — هر سه درست. فقط ضربِ آخر را دوباره بزن: ۲۲ × ۴۵۰ واقعاً ۹۸۰۰ هزار می‌شود؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"۶ متر\",\"name\":\"طولِ سالن\",\"value\":\"6\",\"value_span\":\"۶\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۵ متر\",\"name\":\"عرضِ سالن\",\"value\":\"5\",\"value_span\":\"۵\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"هر کارتنِ سرامیک ۱٫۵ مترمربعه\",\"name\":\"مساحتِ هر کارتن\",\"value\":\"1.5\",\"value_span\":\"۱٫۵\",\"unit\":\"مترمربع\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"۱۰ درصد اضافه برای برش\",\"name\":\"اضافهٔ برش\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"درصد\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"هر کارتن ۴۵۰ هزار تومنه\",\"name\":\"قیمتِ هر کارتن\",\"value\":\"450000\",\"value_span\":\"۴۵۰ هزار\",\"unit\":\"تومن\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"سالن ۶ متر در ۵ متر = ۳۰ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"30\",\"result_span\":\"۳۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۳۰ ÷ ۱٫۵ = ۲۰ کارتن\",\"expr\":\"$1/$2\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"20\",\"result_span\":\"۲۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۰ + ۲ = ۲۲ کارتن\",\"expr\":\"$1+$1*$2/100\",\"inputs\":[\"c2\",\"n4\"],\"result\":\"22\",\"result_span\":\"۲۲\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۲ × ۴۵۰ = ۹۸۰۰ هزار تومن\",\"expr\":\"$1*$2\",\"inputs\":[\"c3\",\"n5\"],\"result\":\"9800000\",\"result_span\":\"۹۸۰۰ هزار\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۶ متر",
+     "name": "طولِ سالن",
+     "value": "6",
+     "value_span": "۶",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۵ متر",
+     "name": "عرضِ سالن",
+     "value": "5",
+     "value_span": "۵",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "هر کارتنِ سرامیک ۱٫۵ مترمربعه",
+     "name": "مساحتِ هر کارتن",
+     "value": "1.5",
+     "value_span": "۱٫۵",
+     "unit": "مترمربع",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱۰ درصد اضافه برای برش",
+     "name": "اضافهٔ برش",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "درصد",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "هر کارتن ۴۵۰ هزار تومنه",
+     "name": "قیمتِ هر کارتن",
+     "value": "450000",
+     "value_span": "۴۵۰ هزار",
+     "unit": "تومن",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "سالن ۶ متر در ۵ متر = ۳۰ مترمربع",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "30",
+    "result_span": "۳۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۳۰ ÷ ۱٫۵ = ۲۰ کارتن",
+    "expr": "$1/$2",
+    "inputs": [
+     "c1",
+     "n3"
+    ],
+    "result": "20",
+    "result_span": "۲۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۲۰ + ۲ = ۲۲ کارتن",
+    "expr": "$1+$1*$2/100",
+    "inputs": [
+     "c2",
+     "n4"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۲۲ × ۴۵۰ = ۹۸۰۰ هزار تومن",
+    "expr": "$1*$2",
+    "inputs": [
+     "c3",
+     "n5"
+    ],
+    "result": "9800000",
+    "result_span": "۹۸۰۰ هزار",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "۶ متر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "طولِ سالن",
+    "value": "6",
+    "unit": "متر",
+    "value_span": "۶",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "۵ متر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "عرضِ سالن",
+    "value": "5",
+    "unit": "متر",
+    "value_span": "۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Datum",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "هر کارتنِ سرامیک ۱٫۵ مترمربعه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n3",
+    "name": "مساحتِ هر کارتن",
+    "value": "1.5",
+    "unit": "مترمربع",
+    "value_span": "۱٫۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Datum",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "۱۰ درصد اضافه برای برش",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n4",
+    "name": "اضافهٔ برش",
+    "value": "10",
+    "unit": "درصد",
+    "value_span": "۱۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Datum",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "هر کارتن ۴۵۰ هزار تومنه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n5",
+    "name": "قیمتِ هر کارتن",
+    "value": "450000",
+    "unit": "تومن",
+    "value_span": "۴۵۰ هزار",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_7",
+   "kind": "Calc",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "سالن ۶ متر در ۵ متر = ۳۰ مترمربع",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "30",
+    "result_span": "۳۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "30",
+    "expr": "$1*$2",
+    "vals": [
+     "6",
+     "5"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_8",
+   "kind": "Calc",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "۳۰ ÷ ۱٫۵ = ۲۰ کارتن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c2",
+    "expr": "$1/$2",
+    "inputs": [
+     "t1#c1",
+     "t1#n3"
+    ],
+    "result": "20",
+    "result_span": "۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c1",
+     "t1#n3"
+    ],
+    "result": "20",
+    "expr": "$1/$2",
+    "vals": [
+     "30",
+     "1.5"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_9",
+   "kind": "Calc",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "۲۰ + ۲ = ۲۲ کارتن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c3",
+    "expr": "$1+$1*$2/100",
+    "inputs": [
+     "t1#c2",
+     "t1#n4"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c2",
+     "t1#n4"
+    ],
+    "result": "22",
+    "expr": "$1+$1*$2/100",
+    "vals": [
+     "20",
+     "10"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_10",
+   "kind": "Calc",
+   "at": "2026-11-16T20:30:55.730Z",
+   "src_msg": "u1",
+   "span": "۲۲ × ۴۵۰ = ۹۸۰۰ هزار تومن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c4",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#c3",
+     "t1#n5"
+    ],
+    "result": "9800000",
+    "result_span": "۹۸۰۰ هزار",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c3",
+     "t1#n5"
+    ],
+    "result": "9800000",
+    "expr": "$1*$2",
+    "vals": [
+     "22",
+     "450000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c4",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1*$2 = 9900000 ≠ 9800000 (not its rounding at her last digit: half of 100000)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

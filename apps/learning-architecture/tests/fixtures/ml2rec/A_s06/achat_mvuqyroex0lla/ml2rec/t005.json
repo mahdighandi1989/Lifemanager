@@ -1,0 +1,523 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvuqyroex0lla",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-10-30T09:07:23.210Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد، پس ۴۰۰ می‌مونه. راستی نصفش هم میشه ۳۰۰ تا."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "۷ تا سرور داریم، هر کدوم ۶ تا worker، ۶ × ۷ = ۴۲ worker، از ۵۰ تا لایسنسی که داریم ۷ تا می‌مونه. هر worker دقیقه‌ای ۳ × ۸۰۰ = ۲۴۰۰ پیام می‌گیره، نصفش میشه ۱۲۰۰. تو کانفیگ m = 10 گذاشتم و پیکِ شب یعنی ۳۷٪ ترافیکِ روز."
+   },
+   {
+    "id": "u4",
+    "text": "آره ۸ تا می‌مونه، ببخشید. ۴ × ۲۵۰ = ۱۰۰۰ مگ رم برای هر نود، پس ۸ گیگ اضافه میاد. بودجه‌مون ۲ میلیون و ۵۰۰ هست، سرورِ تازه ۳ میلیون و ۱۰۰ میشه، ۶۰۰ کم دارم. ۴ میلیون داشتم، ۲ تا لپ‌تاپِ ۱ میلیون و ۸۰۰ خریدم، ۵۰۰ می‌مونه. ۱۲ تا تیکت داشتیم، ۱۲ تاش رو بستم، هیچی نمی‌مونه. ۱۰ تا تست نوشتم، ۶ تاش امروز اجرا شد، ۴ تا هم برای فردا می‌مونه."
+   }
+  ],
+  "reply": "۴ میلیون منهای ۳ میلیون و ۶۰۰ همان ۴۰۰ هزار است — درست. ولی «نصفش ۳۰۰» با ۴۰۰ نمی‌خواند؛ نصفِ ۴۰۰ را دوباره ببین؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqma5cii0",
+     "title": "پرداختِ دوباره ثبت‌شده",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سرورِ صف‌مون شب‌ها کند میشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ورودی صف",
+     "value": "200",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰۰"
+    },
+    {
+     "id": "t2#n1",
+     "name": "ظرفیت صف",
+     "value": "5400000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t2#n2",
+     "name": "پیام‌های در صف",
+     "value": "2880000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۸۸۰"
+    },
+    {
+     "id": "t3#n1",
+     "name": "سرورها",
+     "value": "7",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t3#n2",
+     "name": "worker هر سرور",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t3#n3",
+     "name": "لایسنس‌ها",
+     "value": "50",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰"
+    },
+    {
+     "id": "t3#n4",
+     "name": "m در کانفیگ",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "10"
+    },
+    {
+     "id": "t3#n5",
+     "name": "پیک شب نسبت به روز",
+     "value": "37",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۷"
+    },
+    {
+     "id": "t4#n1",
+     "name": "بودجه",
+     "value": "2500000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t4#n2",
+     "name": "قیمت سرور تازه",
+     "value": "3100000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳ میلیون و ۱۰۰"
+    },
+    {
+     "id": "t4#n3",
+     "name": "پول",
+     "value": "4000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴ میلیون"
+    },
+    {
+     "id": "t4#n4",
+     "name": "قیمت هر لپ‌تاپ",
+     "value": "1800000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱ میلیون و ۸۰۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*3600",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "720000",
+     "result_span": "۷۲۰۰۰۰"
+    },
+    {
+     "id": "t2#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n1",
+      "t2#n2"
+     ],
+     "result": "2520000",
+     "result_span": "۲ میلیون و ۵۲۰"
+    },
+    {
+     "id": "t2#c2",
+     "expr": "$1/2",
+     "inputs": [
+      "t2#c1"
+     ],
+     "result": "1300000",
+     "result_span": "۱ میلیون و ۳۰۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t3#n2",
+      "t3#n1"
+     ],
+     "result": "42",
+     "result_span": "۴۲"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t3#n3",
+      "t3#c1"
+     ],
+     "result": "8",
+     "result_span": "۷"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "3*800",
+     "inputs": [],
+     "result": "2400",
+     "result_span": "۲۴۰۰"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c3"
+     ],
+     "result": "1200",
+     "result_span": "۱۲۰۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "4*250",
+     "inputs": [],
+     "result": "1000",
+     "result_span": "۱۰۰۰"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$2-$1",
+     "inputs": [
+      "t4#n1",
+      "t4#n2"
+     ],
+     "result": "600000",
+     "result_span": "۶۰۰"
+    },
+    {
+     "id": "t4#c3",
+     "expr": "$1-2*$2",
+     "inputs": [
+      "t4#n3",
+      "t4#n4"
+     ],
+     "result": "500",
+     "result_span": "۵۰۰"
+    },
+    {
+     "id": "t4#c4",
+     "expr": "12-12",
+     "inputs": [],
+     "result": "0"
+    },
+    {
+     "id": "t4#c5",
+     "expr": "10-6",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t3#c2",
+     "old": "7",
+     "fix": "8",
+     "msg_id": "u4"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد\",\"expr\":\"2*$1\",\"inputs\":[\"t4#n4\"],\"result\":\"3600000\",\"result_span\":\"۳ میلیون و ۶۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"پس ۴۰۰ می‌مونه\",\"expr\":\"$1-$2\",\"inputs\":[\"t4#n3\",\"c1\"],\"result\":\"400\",\"result_span\":\"۴۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"t4#c3\"},{\"id\":\"c3\",\"span\":\"نصفش هم میشه ۳۰۰ تا\",\"expr\":\"$1/2\",\"inputs\":[\"c2\"],\"result\":\"300\",\"result_span\":\"۳۰۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد",
+    "expr": "2*$1",
+    "inputs": [
+     "t4#n4"
+    ],
+    "result": "3600000",
+    "result_span": "۳ میلیون و ۶۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "پس ۴۰۰ می‌مونه",
+    "expr": "$1-$2",
+    "inputs": [
+     "t4#n3",
+     "c1"
+    ],
+    "result": "400",
+    "result_span": "۴۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": "t4#c3"
+   },
+   {
+    "id": "c3",
+    "span": "نصفش هم میشه ۳۰۰ تا",
+    "expr": "$1/2",
+    "inputs": [
+     "c2"
+    ],
+    "result": "300",
+    "result_span": "۳۰۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Calc",
+   "at": "2026-10-30T09:07:23.210Z",
+   "src_msg": "u5",
+   "span": "لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#c1",
+    "expr": "2*$1",
+    "inputs": [
+     "t4#n4"
+    ],
+    "result": "3600000",
+    "result_span": "۳ میلیون و ۶۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t4#n4"
+    ],
+    "result": "3600000",
+    "expr": "2*$1",
+    "vals": [
+     "1800000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "Calc",
+   "at": "2026-10-30T09:07:23.210Z",
+   "src_msg": "u5",
+   "span": "پس ۴۰۰ می‌مونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#c2",
+    "expr": "$1-$2",
+    "inputs": [
+     "t4#n3",
+     "t5#c1"
+    ],
+    "result": "400000",
+    "result_span": "۴۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": "t4#c3",
+    "said": "400",
+    "carried": 1000
+   },
+   "derive": {
+    "inputs": [
+     "t4#n3",
+     "t5#c1"
+    ],
+    "result": "400000",
+    "expr": "$1-$2",
+    "vals": [
+     "4000000",
+     "3600000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t5_3",
+   "kind": "Calc",
+   "at": "2026-10-30T09:07:23.210Z",
+   "src_msg": "u5",
+   "span": "نصفش هم میشه ۳۰۰ تا",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#c3",
+    "expr": "$1/2",
+    "inputs": [
+     "t5#c2"
+    ],
+    "result": "300",
+    "result_span": "۳۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t5#c2"
+    ],
+    "result": "300",
+    "expr": "$1/2",
+    "vals": [
+     "400000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c3",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: $1/2 = 200000 ≠ 300 (not its rounding at her last digit: half of 1)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

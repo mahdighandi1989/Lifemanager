@@ -1,0 +1,493 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvuqyroex0lla",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-10-30T09:07:51.563Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "برنامه‌م اینه: پس‌فردا workerهای هر سرور رو از ۶ به ۸ می‌رسونم؛ اگه ۸ تا باشن، ۷ × ۸ = ۵۶ worker میشه که از ۵۰ لایسنس بیشتره."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "لپ‌تاپ‌ها روی هم ۳ میلیون و ۶۰۰ شد، پس ۴۰۰ می‌مونه. راستی نصفش هم میشه ۳۰۰ تا."
+   },
+   {
+    "id": "u6",
+    "text": "ظرفیتِ دیسکِ سرور ۵۰۰ گیگه. یه سؤال هم دارم: این همه حساب که این‌جا می‌کنم تو پرونده‌م ثبت میشه؟ از کجا بدونم کدومش درست بوده؟"
+   }
+  ],
+  "reply": "حسابت درست است و خودت تضاد را دیدی: ۵۶ worker با ۵۰ لایسنس جور نیست. روزِ برنامه را صفحه زیرِ همین پیام می‌پرسد. پیش از پس‌فردا: لایسنس بیشتر می‌گیری یا شمارِ سرورها را کم می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqma5cii0",
+     "title": "پرداختِ دوباره ثبت‌شده",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سرورِ صف‌مون شب‌ها کند میشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ورودی صف",
+     "value": "200",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰۰"
+    },
+    {
+     "id": "t2#n1",
+     "name": "ظرفیت صف",
+     "value": "5400000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t2#n2",
+     "name": "پیام‌های در صف",
+     "value": "2880000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۸۸۰"
+    },
+    {
+     "id": "t3#n1",
+     "name": "سرورها",
+     "value": "7",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t3#n2",
+     "name": "worker هر سرور",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t3#n3",
+     "name": "لایسنس‌ها",
+     "value": "50",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰"
+    },
+    {
+     "id": "t3#n4",
+     "name": "m در کانفیگ",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "10"
+    },
+    {
+     "id": "t3#n5",
+     "name": "پیک شب نسبت به روز",
+     "value": "37",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۷"
+    },
+    {
+     "id": "t4#n1",
+     "name": "بودجه",
+     "value": "2500000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t4#n2",
+     "name": "قیمت سرور تازه",
+     "value": "3100000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳ میلیون و ۱۰۰"
+    },
+    {
+     "id": "t4#n3",
+     "name": "پول",
+     "value": "4000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴ میلیون"
+    },
+    {
+     "id": "t4#n4",
+     "name": "قیمت هر لپ‌تاپ",
+     "value": "1800000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱ میلیون و ۸۰۰"
+    },
+    {
+     "id": "t6#n1",
+     "name": "ظرفیت دیسک",
+     "value": "500",
+     "unit": "گیگ",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*3600",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "720000",
+     "result_span": "۷۲۰۰۰۰"
+    },
+    {
+     "id": "t2#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n1",
+      "t2#n2"
+     ],
+     "result": "2520000",
+     "result_span": "۲ میلیون و ۵۲۰"
+    },
+    {
+     "id": "t2#c2",
+     "expr": "$1/2",
+     "inputs": [
+      "t2#c1"
+     ],
+     "result": "1300000",
+     "result_span": "۱ میلیون و ۳۰۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t3#n2",
+      "t3#n1"
+     ],
+     "result": "42",
+     "result_span": "۴۲"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t3#n3",
+      "t3#c1"
+     ],
+     "result": "8",
+     "result_span": "۷"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "3*800",
+     "inputs": [],
+     "result": "2400",
+     "result_span": "۲۴۰۰"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c3"
+     ],
+     "result": "1200",
+     "result_span": "۱۲۰۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "4*250",
+     "inputs": [],
+     "result": "1000",
+     "result_span": "۱۰۰۰"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$2-$1",
+     "inputs": [
+      "t4#n1",
+      "t4#n2"
+     ],
+     "result": "600000",
+     "result_span": "۶۰۰"
+    },
+    {
+     "id": "t4#c3",
+     "expr": "$1-2*$2",
+     "inputs": [
+      "t4#n3",
+      "t4#n4"
+     ],
+     "result": "500",
+     "result_span": "۵۰۰",
+     "replaced_by": "t5#c2"
+    },
+    {
+     "id": "t4#c4",
+     "expr": "12-12",
+     "inputs": [],
+     "result": "0"
+    },
+    {
+     "id": "t4#c5",
+     "expr": "10-6",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "2*$1",
+     "inputs": [
+      "t4#n4"
+     ],
+     "result": "3600000",
+     "result_span": "۳ میلیون و ۶۰۰"
+    },
+    {
+     "id": "t5#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t4#n3",
+      "t5#c1"
+     ],
+     "result": "400000",
+     "result_span": "۴۰۰"
+    },
+    {
+     "id": "t5#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t5#c2"
+     ],
+     "result": "300",
+     "result_span": "۳۰۰"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t3#c2",
+     "old": "7",
+     "fix": "8",
+     "msg_id": "u4"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۷ × ۸ = ۵۶ worker\",\"expr\":\"7*8\",\"inputs\":[],\"result\":\"56\",\"result_span\":\"۵۶\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[{\"span\":\"پس‌فردا workerهای هر سرور رو از ۶ به ۸ می‌رسونم\",\"what_span\":\"workerهای هر سرور رو از ۶ به ۸ می‌رسونم\",\"when\":{\"span\":\"پس‌فردا\",\"hour\":\"\",\"iso\":\"2026-11-01\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"t1#new:1\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۷ × ۸ = ۵۶ worker",
+    "expr": "7*8",
+    "inputs": [],
+    "result": "56",
+    "result_span": "۵۶",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [
+   {
+    "span": "پس‌فردا workerهای هر سرور رو از ۶ به ۸ می‌رسونم",
+    "what_span": "workerهای هر سرور رو از ۶ به ۸ می‌رسونم",
+    "when": {
+     "span": "پس‌فردا",
+     "hour": "",
+     "iso": "2026-11-01"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "t1#new:1",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Calc",
+   "at": "2026-10-30T09:07:51.563Z",
+   "src_msg": "u7",
+   "span": "۷ × ۸ = ۵۶ worker",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#c1",
+    "expr": "7*8",
+    "inputs": [],
+    "result": "56",
+    "result_span": "۵۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "56",
+    "expr": "7*8",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t7_2",
+   "kind": "Plan",
+   "at": "2026-10-30T09:07:51.563Z",
+   "src_msg": "u7",
+   "span": "پس‌فردا workerهای هر سرور رو از ۶ به ۸ می‌رسونم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#pl1",
+    "text": "workerهای هر سرور رو از ۶ به ۸ می‌رسونم",
+    "when": {
+     "span": "پس‌فردا",
+     "hour": "",
+     "iso": "2026-11-01",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

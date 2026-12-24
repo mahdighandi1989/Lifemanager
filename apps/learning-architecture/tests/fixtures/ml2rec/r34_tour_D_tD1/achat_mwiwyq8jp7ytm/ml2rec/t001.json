@@ -1,0 +1,840 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwiwyq8jp7ytm",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-11-16T07:00:04.054Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "سلام. می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم. خودم تا یه جایی حساب کردم:\nگام ۱: پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع.\nگام ۲: با ۱۰ درصد پرت، ۲۰ × ۱٫۱ = ۲۲ مترمربع پارکت لازمه.\nگام ۳: هر مترمربع ۸۵۰ هزار تومنه، پس ۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن.\nگام ۴: دستمزدِ نصب متری ۱۵۰ هزار: ۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن.\nگام ۵: جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون؛ پس‌اندازم ۱۸ میلیونه، پس ۴ میلیون و ۷۰۰ کم دارم.\nگام ۶: اگه ۵ میلیون وام بگیرم با سودِ ۲۳ درصد و ۱۲ قسط، قسطش رو هنوز حساب نکردم."
+  },
+  "prev": [],
+  "reply": "کارِ مرتبی است. گام ۱، ۲ و ۴ درست‌اند؛ گام ۳ هم درست است، فقط «۱۸ میلیون و ۷۰۰ تومن» را «۱۸ میلیون و ۷۰۰ هزار تومن» بنویس تا بعداً گمراهت نکند. گام ۵ اما یک جا لغزیده: جمعِ ۱۸٫۷ و ۳ را یک بار دیگر با دقت حساب کن — چند می‌شود؟ گام ۶ را بعد از آن با هم می‌رویم.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"پذیرایی ۵ متر\",\"name\":\"طولِ پذیرایی\",\"value\":\"5\",\"value_span\":\"۵\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۴ متر = ۲۰ مترمربع\",\"name\":\"عرضِ پذیرایی\",\"value\":\"4\",\"value_span\":\"۴\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"با ۱۰ درصد پرت\",\"name\":\"پرت\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"درصد\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"هر مترمربع ۸۵۰ هزار تومنه\",\"name\":\"قیمتِ هر مترمربع پارکت\",\"value\":\"850000\",\"value_span\":\"۸۵۰ هزار\",\"unit\":\"تومن\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"دستمزدِ نصب متری ۱۵۰ هزار\",\"name\":\"دستمزدِ نصب\",\"value\":\"150000\",\"value_span\":\"۱۵۰ هزار\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n6\",\"span\":\"پس‌اندازم ۱۸ میلیونه\",\"name\":\"پس‌انداز\",\"value\":\"18000000\",\"value_span\":\"۱۸ میلیونه\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n7\",\"span\":\"۵ میلیون وام\",\"name\":\"وام\",\"value\":\"5000000\",\"value_span\":\"۵ میلیون\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n8\",\"span\":\"سودِ ۲۳ درصد\",\"name\":\"سودِ وام\",\"value\":\"23\",\"value_span\":\"۲۳\",\"unit\":\"درصد\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n9\",\"span\":\"۱۲ قسط\",\"name\":\"تعدادِ قسط\",\"value\":\"12\",\"value_span\":\"۱۲\",\"unit\":\"قسط\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع\",\"expr\":\"$1*$2\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"20\",\"result_span\":\"۲۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۲۰ × ۱٫۱ = ۲۲ مترمربع\",\"expr\":\"$1*(1+$2/100)\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"22\",\"result_span\":\"۲۲\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن\",\"expr\":\"$1*$2\",\"inputs\":[\"c2\",\"n4\"],\"result\":\"18700000\",\"result_span\":\"۱۸ میلیون و ۷۰۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن\",\"expr\":\"$1*$2\",\"inputs\":[\"c1\",\"n5\"],\"result\":\"3000000\",\"result_span\":\"۳۰۰۰ هزار\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c5\",\"span\":\"جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون\",\"expr\":\"$1+$2\",\"inputs\":[\"c3\",\"c4\"],\"result\":\"22700000\",\"result_span\":\"۲۲٫۷ میلیون\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c6\",\"span\":\"پس ۴ میلیون و ۷۰۰ کم دارم\",\"expr\":\"$1-$2\",\"inputs\":[\"c5\",\"n6\"],\"result\":\"4700000\",\"result_span\":\"۴ میلیون و ۷۰۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس ۴ میلیون و ۷۰۰ کم دارم\",\"kind\":\"partial\",\"value\":\"4700000\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c6\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "پذیرایی ۵ متر",
+     "name": "طولِ پذیرایی",
+     "value": "5",
+     "value_span": "۵",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۴ متر = ۲۰ مترمربع",
+     "name": "عرضِ پذیرایی",
+     "value": "4",
+     "value_span": "۴",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "با ۱۰ درصد پرت",
+     "name": "پرت",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "درصد",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "هر مترمربع ۸۵۰ هزار تومنه",
+     "name": "قیمتِ هر مترمربع پارکت",
+     "value": "850000",
+     "value_span": "۸۵۰ هزار",
+     "unit": "تومن",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "دستمزدِ نصب متری ۱۵۰ هزار",
+     "name": "دستمزدِ نصب",
+     "value": "150000",
+     "value_span": "۱۵۰ هزار",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n6",
+     "span": "پس‌اندازم ۱۸ میلیونه",
+     "name": "پس‌انداز",
+     "value": "18000000",
+     "value_span": "۱۸ میلیونه",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n7",
+     "span": "۵ میلیون وام",
+     "name": "وام",
+     "value": "5000000",
+     "value_span": "۵ میلیون",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n8",
+     "span": "سودِ ۲۳ درصد",
+     "name": "سودِ وام",
+     "value": "23",
+     "value_span": "۲۳",
+     "unit": "درصد",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n9",
+     "span": "۱۲ قسط",
+     "name": "تعدادِ قسط",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "قسط",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "20",
+    "result_span": "۲۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۲۰ × ۱٫۱ = ۲۲ مترمربع",
+    "expr": "$1*(1+$2/100)",
+    "inputs": [
+     "c1",
+     "n3"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن",
+    "expr": "$1*$2",
+    "inputs": [
+     "c2",
+     "n4"
+    ],
+    "result": "18700000",
+    "result_span": "۱۸ میلیون و ۷۰۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن",
+    "expr": "$1*$2",
+    "inputs": [
+     "c1",
+     "n5"
+    ],
+    "result": "3000000",
+    "result_span": "۳۰۰۰ هزار",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c5",
+    "span": "جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون",
+    "expr": "$1+$2",
+    "inputs": [
+     "c3",
+     "c4"
+    ],
+    "result": "22700000",
+    "result_span": "۲۲٫۷ میلیون",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c6",
+    "span": "پس ۴ میلیون و ۷۰۰ کم دارم",
+    "expr": "$1-$2",
+    "inputs": [
+     "c5",
+     "n6"
+    ],
+    "result": "4700000",
+    "result_span": "۴ میلیون و ۷۰۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس ۴ میلیون و ۷۰۰ کم دارم",
+    "kind": "partial",
+    "value": "4700000",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c6"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "NewProblem",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "پذیرایی ۵ متر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "طولِ پذیرایی",
+    "value": "5",
+    "unit": "متر",
+    "value_span": "۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "۴ متر = ۲۰ مترمربع",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "عرضِ پذیرایی",
+    "value": "4",
+    "unit": "متر",
+    "value_span": "۴",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "با ۱۰ درصد پرت",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n3",
+    "name": "پرت",
+    "value": "10",
+    "unit": "درصد",
+    "value_span": "۱۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "هر مترمربع ۸۵۰ هزار تومنه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n4",
+    "name": "قیمتِ هر مترمربع پارکت",
+    "value": "850000",
+    "unit": "تومن",
+    "value_span": "۸۵۰ هزار",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "دستمزدِ نصب متری ۱۵۰ هزار",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n5",
+    "name": "دستمزدِ نصب",
+    "value": "150000",
+    "unit": "",
+    "value_span": "۱۵۰ هزار",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_7",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "پس‌اندازم ۱۸ میلیونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n6",
+    "name": "پس‌انداز",
+    "value": "18000000",
+    "unit": "",
+    "value_span": "۱۸ میلیونه",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_8",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "۵ میلیون وام",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n7",
+    "name": "وام",
+    "value": "5000000",
+    "unit": "",
+    "value_span": "۵ میلیون",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_9",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "سودِ ۲۳ درصد",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n8",
+    "name": "سودِ وام",
+    "value": "23",
+    "unit": "درصد",
+    "value_span": "۲۳",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_10",
+   "kind": "Datum",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "۱۲ قسط",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n9",
+    "name": "تعدادِ قسط",
+    "value": "12",
+    "unit": "قسط",
+    "value_span": "۱۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_11",
+   "kind": "Calc",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "پذیرایی ۵ متر در ۴ متر = ۲۰ مترمربع",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "20",
+    "result_span": "۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1",
+     "t1#n2"
+    ],
+    "result": "20",
+    "expr": "$1*$2",
+    "vals": [
+     "5",
+     "4"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_12",
+   "kind": "Calc",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "۲۰ × ۱٫۱ = ۲۲ مترمربع",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c2",
+    "expr": "$1*(1+$2/100)",
+    "inputs": [
+     "t1#c1",
+     "t1#n3"
+    ],
+    "result": "22",
+    "result_span": "۲۲",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c1",
+     "t1#n3"
+    ],
+    "result": "22",
+    "expr": "$1*(1+$2/100)",
+    "vals": [
+     "20",
+     "10"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_13",
+   "kind": "Calc",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "۲۲ × ۸۵۰ هزار = ۱۸ میلیون و ۷۰۰ تومن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c3",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#c2",
+     "t1#n4"
+    ],
+    "result": "18700000",
+    "result_span": "۱۸ میلیون و ۷۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c2",
+     "t1#n4"
+    ],
+    "result": "18700000",
+    "expr": "$1*$2",
+    "vals": [
+     "22",
+     "850000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_14",
+   "kind": "Calc",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "۲۰ × ۱۵۰ = ۳۰۰۰ هزار تومن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c4",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#c1",
+     "t1#n5"
+    ],
+    "result": "3000000",
+    "result_span": "۳۰۰۰ هزار",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c1",
+     "t1#n5"
+    ],
+    "result": "3000000",
+    "expr": "$1*$2",
+    "vals": [
+     "20",
+     "150000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_15",
+   "kind": "Calc",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c5",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#c3",
+     "t1#c4"
+    ],
+    "result": "22700000",
+    "result_span": "۲۲٫۷ میلیون",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c3",
+     "t1#c4"
+    ],
+    "result": "22700000",
+    "expr": "$1+$2",
+    "vals": [
+     "18700000",
+     "3000000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_16",
+   "kind": "Calc",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "پس ۴ میلیون و ۷۰۰ کم دارم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c6",
+    "expr": "$1-$2",
+    "inputs": [
+     "t1#c5",
+     "t1#n6"
+    ],
+    "result": "4700000",
+    "result_span": "۴ میلیون و ۷۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c5",
+     "t1#n6"
+    ],
+    "result": "4700000",
+    "expr": "$1-$2",
+    "vals": [
+     "22700000",
+     "18000000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_17",
+   "kind": "Result",
+   "at": "2026-11-16T07:00:04.054Z",
+   "src_msg": "u1",
+   "span": "پس ۴ میلیون و ۷۰۰ کم دارم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#r1",
+    "kind": "partial",
+    "value": "4700000",
+    "step": "",
+    "text": "پس ۴ میلیون و ۷۰۰ کم دارم",
+    "calc_id": "t1#c6"
+   },
+   "derive": {
+    "inputs": [
+     "t1#c6"
+    ],
+    "result": "4700000",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "round",
+   "field": "calc",
+   "i": "c5",
+   "span": "جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون",
+   "src_msg": "u1",
+   "why": "$1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000)"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "round",
+  "field": "calc",
+  "key": "u1|round|calc|c5",
+  "options": [
+   "yes",
+   "no",
+   "value",
+   "skip"
+  ],
+  "irreversible": false,
+  "effect": {
+   "field": "calc",
+   "i": "c5",
+   "src_msg": "u1",
+   "why": "$1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000)"
+  },
+  "vars": {
+   "span": "جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون",
+   "options": [],
+   "why": "$1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000)"
+  },
+  "src": "ev49",
+  "id": "q_round_1",
+  "seq": 1,
+  "born": 1,
+  "bornTurn": "u1",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u1",
+    "n": 1,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,279 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0kzd6iy5hs9",
+ "turn": 19,
+ "msg_id": "u19",
+ "at": "2026-10-25T20:30:35.707Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u19",
+   "text": "این قاعده که عددِ کهنه رو بی «آره»ِ من عوض نمی‌کنی، کجا نوشته شده؟ قاعده‌اش کجاست؟"
+  },
+  "prev": [
+   {
+    "id": "u17",
+    "text": "یه اصلاحِ کوچیک: اون هفته کتاب ۴ ساعت شد، نه ۵."
+   },
+   {
+    "id": "u18",
+    "text": "آره، همون ۱۰۴ درسته."
+   }
+  ],
+  "reply": "این یکی از قاعده‌های خودِ صفحه است، نه قولِ من: عددِ ساخته‌شده از داده‌ای که اصلاح شد «کهنه» نشان داده می‌شود با پیشنهادِ بازحساب، و بی «آره» ِ تو بازنویسی نمی‌شود — همان که امروز با ۱۳۰ ⇒ ۱۰۴ دیدی. صادقانه بگویم: متنِ کاملِ قاعده‌ها در همین نوبت جلوی من نیامده تا جایش را دقیق نشانت بدهم؛ شاهدش همان سطرِ صفحه زیرِ اصلاحت است. می‌خواهی جای فهرستِ قاعده‌ها را در «🧭 این برنامه چیست؟» نشانت بدهم؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0l0fyhqsm",
+     "title": "سه پروژه و ۱۵ ساعت در هفته",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "۶ ساعت کتاب، ۳ ساعت اپ، ۱ ساعت دوره",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t11#g1",
+     "text": "اصلاً شاید به‌جای ترتیب، هر سه رو هم‌زمان پیش ببرم، هر روز یه کم؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ آزادِ هفتگی",
+     "value": "12",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ ساعته"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وقتِ آزادِ هفته‌های بد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t7#n1",
+     "name": "ساعتِ ماندهٔ کتاب",
+     "value": "140",
+     "unit": "ساعت",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۴۰ ساعته"
+    },
+    {
+     "id": "t14#n1",
+     "name": "ساعتِ واقعیِ کتاب در هفته",
+     "value": "4",
+     "unit": "ساعت",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۴ ساعت"
+    },
+    {
+     "id": "t14#n2",
+     "name": "صفحه‌های هفتهٔ اول",
+     "value": "18",
+     "unit": "صفحه",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۸"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t15#c1",
+     "expr": "$1*26",
+     "inputs": [
+      "t14#n1"
+     ],
+     "result": "130",
+     "result_span": "۱۳۰",
+     "replaced_by": "t18#c1"
+    },
+    {
+     "id": "t15#c2",
+     "expr": "6*26",
+     "inputs": [],
+     "result": "156",
+     "result_span": "۱۵۶"
+    },
+    {
+     "id": "t18#c1",
+     "expr": "$1*26",
+     "inputs": [
+      "t14#n1"
+     ],
+     "result": "104",
+     "result_span": "۱۰۴"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "t1#n1",
+     "old": "15",
+     "fix": "12",
+     "msg_id": "u7"
+    },
+    {
+     "id": "t14#k1",
+     "target": "t7#n1",
+     "old": "120",
+     "fix": "140",
+     "msg_id": "u14"
+    },
+    {
+     "id": "t17#k1",
+     "target": "t14#n1",
+     "old": "5",
+     "fix": "4",
+     "msg_id": "u17"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] نشان دادنِ «از کدام پیام» کنارِ هر نقطهٔ نقشهٔ مسیر — بقیهٔ صفحهٔ «معماری یادگیری» (نماها، فر…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "با ۱۲ ساعت در هفته، کدوم پروژه اول و با چه سهمی، که شش ماه دیگه دست‌کم یکیش واقعاً تموم شده باشه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u19\",\"register\":{\"value\":\"to\",\"span\":\"عوض نمی‌کنی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u19",
+  "register": {
+   "value": "to",
+   "span": "عوض نمی‌کنی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t19_1",
+   "kind": "Register",
+   "at": "2026-10-25T20:30:35.707Z",
+   "src_msg": "u19",
+   "span": "عوض نمی‌کنی",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t19",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,368 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mxa8re6dmayd2",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-12-06T10:01:01.516Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-06",
+   "jalali": "1405-09-15",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "مقایسه کردم: شیراز تبلیغ نداشت (فیلتر جغرافیایی کمپین)، فروش آبانش ۲۶٪ رشد کرد؛ شهرهای دارای تبلیغ میانگین ۳۱٪. پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد. داوری قطعی هم گفت سقف ۶۶.۷٪ و من ۷۵٪ بیش‌اطمینان بودم. پرونده رو بستم. حالا متن کوتاه گزارش به مدیرعامل رو کمکم کن، صادق باشه."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "شاید بلک فرایدی؟ ولی ما تو آبان تخفیف خاصی نداشتیم. نمی‌دونم واقعاً. این فایل فروش ۲۴ ماه اخیره، اگه به درد می‌خوره."
+   },
+   {
+    "id": "u4",
+    "text": "دیدمش… وای! آبان پارسال هم از ۵۲۰ رفت ۶۵۰، یعنی ۲۵٪ رشد، بدون هیچ تبلیغی! انگار فصلیه، اسفند هم همیشه اوجه. پس شاید تبلیغ فقط یه کم اضافه کرده؟"
+   }
+  ],
+  "reply": "مقایسهٔ شیراز همان آزمونِ درست بود: هم‌فصل، فقط بی‌تبلیغ — ۳۱ − ۲۶ یعنی حدودِ ۵ واحد درصد اثرِ خالص. برای متنِ صادق، این اسکلت را با عددهای خودت پر کن: (۱) فروشِ آبان ۳۰٪ بالا رفت، ولی آبانِ پارسال بی‌تبلیغ هم ۲۵٪ رشد داشت — بیشترِ رشد فصلی است. (۲) شیرازِ بی‌تبلیغ ۲۶٪، شهرهای با تبلیغ ۳۱٪ ⇒ اثرِ تبلیغ حدودِ ۵ واحد درصد. (۳) پیشنهاد: … . خطِ سوم تصمیمِ خودِ توست: با اثرِ ۵ واحدی، به مدیرعامل چه پیشنهاد می‌کنی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "به مدیرعامل گزارش بدم",
+     "date": "2026-12-10"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "شاید بلک فرایدی؟"
+    },
+    {
+     "id": "t4#g1",
+     "text": "شاید تبلیغ فقط یه کم اضافه کرده؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "فروش مهرِ پارسال",
+     "value": "520",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۵۲۰"
+    },
+    {
+     "id": "t4#n2",
+     "name": "فروش آبانِ پارسال",
+     "value": "650",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۶۵۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "($2-$1)/$1*100",
+     "inputs": [
+      "t4#n1",
+      "t4#n2"
+     ],
+     "result": "25",
+     "result_span": "۲۵"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"فروش آبانش ۲۶٪ رشد کرد\",\"name\":\"رشد شیرازِ بی‌تبلیغ\",\"value\":\"26\",\"value_span\":\"۲۶\",\"unit\":\"٪\",\"problem_ref\":\"none\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"شهرهای دارای تبلیغ میانگین ۳۱٪\",\"name\":\"رشد شهرهای با تبلیغ\",\"value\":\"31\",\"value_span\":\"۳۱\",\"unit\":\"٪\",\"problem_ref\":\"none\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"حدود ۵ واحد درصد\",\"expr\":\"$2-$1\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"5\",\"result_span\":\"۵\",\"approx\":true,\"problem_ref\":\"none\",\"approx_span\":\"حدود\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد\",\"kind\":\"final\",\"value\":\"5\",\"problem_ref\":\"none\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t4#g1\",\"res\":\"confirmed\",\"span\":\"پس اثر هست ولی کوچیک‌تره\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"داوری قطعی هم گفت سقف ۶۶.۷٪ و من ۷۵٪ بیش‌اطمینان بودم\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "فروش آبانش ۲۶٪ رشد کرد",
+     "name": "رشد شیرازِ بی‌تبلیغ",
+     "value": "26",
+     "value_span": "۲۶",
+     "unit": "٪",
+     "problem_ref": "none",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "شهرهای دارای تبلیغ میانگین ۳۱٪",
+     "name": "رشد شهرهای با تبلیغ",
+     "value": "31",
+     "value_span": "۳۱",
+     "unit": "٪",
+     "problem_ref": "none",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "حدود ۵ واحد درصد",
+    "expr": "$2-$1",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "5",
+    "result_span": "۵",
+    "approx": true,
+    "problem_ref": "none",
+    "approx_span": "حدود",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد",
+    "kind": "final",
+    "value": "5",
+    "problem_ref": "none",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t4#g1",
+    "res": "confirmed",
+    "span": "پس اثر هست ولی کوچیک‌تره"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "داوری قطعی هم گفت سقف ۶۶.۷٪ و من ۷۵٪ بیش‌اطمینان بودم",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Datum",
+   "at": "2026-12-06T10:01:01.516Z",
+   "src_msg": "u5",
+   "span": "فروش آبانش ۲۶٪ رشد کرد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#n1",
+    "name": "رشد شیرازِ بی‌تبلیغ",
+    "value": "26",
+    "unit": "٪",
+    "value_span": "۲۶",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "Datum",
+   "at": "2026-12-06T10:01:01.516Z",
+   "src_msg": "u5",
+   "span": "شهرهای دارای تبلیغ میانگین ۳۱٪",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#n2",
+    "name": "رشد شهرهای با تبلیغ",
+    "value": "31",
+    "unit": "٪",
+    "value_span": "۳۱",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t5_3",
+   "kind": "Calc",
+   "at": "2026-12-06T10:01:01.516Z",
+   "src_msg": "u5",
+   "span": "حدود ۵ واحد درصد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#c1",
+    "expr": "$2-$1",
+    "inputs": [
+     "t5#n1",
+     "t5#n2"
+    ],
+    "result": "5",
+    "result_span": "۵",
+    "approx": true,
+    "approx_span": "حدود",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t5#n1",
+     "t5#n2"
+    ],
+    "result": "5",
+    "expr": "$2-$1",
+    "vals": [
+     "26",
+     "31"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t5_4",
+   "kind": "Result",
+   "at": "2026-12-06T10:01:01.516Z",
+   "src_msg": "u5",
+   "span": "پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#r1",
+    "kind": "final",
+    "value": "5",
+    "step": "",
+    "text": "پس اثر هست ولی کوچیک‌تره، حدود ۵ واحد درصد",
+    "calc_id": "t5#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t5#c1"
+    ],
+    "result": "5",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t5_5",
+   "kind": "GuessRes",
+   "at": "2026-12-06T10:01:01.516Z",
+   "src_msg": "u5",
+   "span": "پس اثر هست ولی کوچیک‌تره",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "guess_id": "t4#g1",
+    "res": "confirmed"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

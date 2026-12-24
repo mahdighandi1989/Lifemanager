@@ -1,0 +1,628 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwiwyq8jp7ytm",
+ "turn": 20,
+ "msg_id": "u20",
+ "at": "2026-11-16T07:05:48.210Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u20",
+   "text": "حسابِ کابینتِ آشپزخونه رو هم کردم:\nکابینتِ پایین ۴ میلیون و ۲۰۰ + بالا ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰.\nسینک ۲ میلیون و ۶۰۰ + شیرآلات ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰.\nاز پیش‌پرداخت ۵۰۰ کارمزدِ کارت کم شد: ۳ میلیون و ۵۰۰ − ۵۰۰ = ۳ میلیون.\nلولا و دستگیره ۱۲ هزار و ۵۰۰ + ۷ هزار و ۵۰۰ = ۲۰ هزار."
+  },
+  "prev": [
+   {
+    "id": "u18",
+    "text": "برگردیم به پارکت. کنارِ هر حسابِ من ✓ یا ✗ ِ صفحه کجا دیده میشه؟ و اگه صفحه یه حسابِ درستم رو غلط بخونه، از کجا بفهمم تقصیرِ صفحه‌ست نه من؟"
+   },
+   {
+    "id": "u19",
+    "text": "اون اصلاحِ ۱۰ به ۱۲ درصد به همهٔ گام‌های قبلیم رسید؟ حکم‌های قبلیِ گام‌ها کجا رفتن؟"
+   }
+  ],
+  "reply": "سه تا از چهار حساب درست است: کابینتِ پایین و بالا ۵ میلیون و ۷۰۰ هزار، پیش‌پرداخت پس از کارمزد ۳ میلیون، و لولا و دستگیره ۲۰ هزار. یکی لغزیده: سینک و شیرآلات. ۲ میلیون و ۶۰۰ و ۱ میلیون و ۷۰۰ را یک بار دیگر، اول میلیون‌ها و بعد هزارها، جمع بزن — چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwix3qe601y",
+     "title": "گازسوز کردنِ ماشین",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwiwzxkv3ft",
+     "title": "پارکتِ پذیرایی",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+     "focused": false
+    },
+    {
+     "id": "t16#new:1",
+     "title": "ماشینم ماهی ۴۰۰ کیلومتر کار می‌کنه و می‌خوام بفهمم گازسوز کردنش می‌صرفه یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "قیمت رو باید دوباره از فروشنده بپرسم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t14#dl1",
+     "what": "نصب",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t15#fc1",
+     "text": "پارکت تا آخرِ آذر نصب میشه",
+     "p": 80
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ پذیرایی",
+     "value": "5.5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵٫۵ متره"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ پذیرایی",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n3",
+     "name": "پرت",
+     "value": "12",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ درصد"
+    },
+    {
+     "id": "t1#n4",
+     "name": "قیمتِ هر مترمربع پارکت",
+     "value": "850000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۵۰ هزار"
+    },
+    {
+     "id": "t1#n5",
+     "name": "دستمزدِ نصب",
+     "value": "150000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵۰ هزار"
+    },
+    {
+     "id": "t1#n6",
+     "name": "پس‌انداز",
+     "value": "18000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۸ میلیونه"
+    },
+    {
+     "id": "t1#n7",
+     "name": "وام",
+     "value": "5000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون"
+    },
+    {
+     "id": "t1#n8",
+     "name": "سودِ وام",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳"
+    },
+    {
+     "id": "t1#n9",
+     "name": "تعدادِ قسط",
+     "value": "12",
+     "unit": "قسط",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t10#n1",
+     "name": "چسب و زیرسازی",
+     "value": "1200000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxkv3ft",
+     "value_span": "۱۲۰۰ هزار"
+    },
+    {
+     "id": "t11#n1",
+     "name": "قیمتِ هر متر قرنیز",
+     "value": "160000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxkv3ft",
+     "value_span": "۱۶۰ هزار"
+    },
+    {
+     "id": "t16#n1",
+     "name": "کارکردِ ماهانه",
+     "value": "400",
+     "unit": "کیلومتر",
+     "problem_id": "t16#new:1",
+     "value_span": "۴۰۰"
+    },
+    {
+     "id": "t17#n1",
+     "name": "جمع کردنِ موکت",
+     "value": "500000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxkv3ft",
+     "value_span": "۵۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n5"
+     ],
+     "result": "3000000",
+     "result_span": "۳۰۰۰ هزار"
+    },
+    {
+     "id": "t1#c5",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#c3",
+      "t1#c4"
+     ],
+     "result": "22700000",
+     "result_span": "۲۲٫۷ میلیون"
+    },
+    {
+     "id": "t1#c6",
+     "expr": "$1-$2",
+     "inputs": [
+      "t1#c5",
+      "t1#n6"
+     ],
+     "result": "4700000",
+     "result_span": "۴ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1*(1+$2/100)",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "22.4",
+     "result_span": "۲۲٫۴"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "22",
+     "result_span": "۲۲"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "2*($1+$2)",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "$1*$2",
+     "inputs": [
+      "t11#c1",
+      "t11#n1"
+     ],
+     "result": "2880000",
+     "result_span": "۲ میلیون و ۸۸۰"
+    },
+    {
+     "id": "t11#c3",
+     "expr": "$1*$2",
+     "inputs": [
+      "t11#c1",
+      "t1#n5"
+     ],
+     "result": "2600000",
+     "result_span": "۲ میلیون و ۶۰۰"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "(15^2+8^2)^0.5",
+     "inputs": [],
+     "result": "17",
+     "result_span": "۱۷"
+    },
+    {
+     "id": "t12#c2",
+     "expr": "(12^2+9^2)^0.5",
+     "inputs": [],
+     "result": "16",
+     "result_span": "۱۶"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "3*4",
+     "inputs": [],
+     "result": "14",
+     "result_span": "۱۴"
+    },
+    {
+     "id": "t13#c2",
+     "expr": "2500000+1000000",
+     "inputs": [],
+     "result": "3500000",
+     "result_span": "۳ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t13#c3",
+     "expr": "8*3",
+     "inputs": [],
+     "result": "24",
+     "result_span": "۲۴"
+    },
+    {
+     "id": "t13#c4",
+     "expr": "$1/3",
+     "inputs": [
+      "t3#c1"
+     ],
+     "result": "7.5",
+     "result_span": "۷٫۵"
+    },
+    {
+     "id": "t13#c5",
+     "expr": "10*11/2",
+     "inputs": [],
+     "result": "55",
+     "result_span": "۵۵"
+    },
+    {
+     "id": "t13#c6",
+     "expr": "2*10*11/2",
+     "inputs": [],
+     "result": "100",
+     "result_span": "۱۰۰"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#n3",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t5#k1",
+     "target": "t1#n1",
+     "old": "5",
+     "fix": "5.5",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون» computed as you meant ($1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون» computed as you meant ($1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u20\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"کابینتِ پایین ۴ میلیون و ۲۰۰ + بالا ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰\",\"expr\":\"4200000+1500000\",\"inputs\":[],\"result\":\"5700000\",\"result_span\":\"۵ میلیون و ۷۰۰\",\"approx\":false,\"problem_ref\":\"none\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"سینک ۲ میلیون و ۶۰۰ + شیرآلات ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰\",\"expr\":\"2600000+1700000\",\"inputs\":[],\"result\":\"3300000\",\"result_span\":\"۳ میلیون و ۳۰۰\",\"approx\":false,\"problem_ref\":\"none\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۳ میلیون و ۵۰۰ − ۵۰۰ = ۳ میلیون\",\"expr\":\"3500000-500000\",\"inputs\":[],\"result\":\"3000000\",\"result_span\":\"۳ میلیون\",\"approx\":false,\"problem_ref\":\"none\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c4\",\"span\":\"لولا و دستگیره ۱۲ هزار و ۵۰۰ + ۷ هزار و ۵۰۰ = ۲۰ هزار\",\"expr\":\"12500+7500\",\"inputs\":[],\"result\":\"20000\",\"result_span\":\"۲۰ هزار\",\"approx\":false,\"problem_ref\":\"none\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u20",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "کابینتِ پایین ۴ میلیون و ۲۰۰ + بالا ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+    "expr": "4200000+1500000",
+    "inputs": [],
+    "result": "5700000",
+    "result_span": "۵ میلیون و ۷۰۰",
+    "approx": false,
+    "problem_ref": "none",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "سینک ۲ میلیون و ۶۰۰ + شیرآلات ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰",
+    "expr": "2600000+1700000",
+    "inputs": [],
+    "result": "3300000",
+    "result_span": "۳ میلیون و ۳۰۰",
+    "approx": false,
+    "problem_ref": "none",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۳ میلیون و ۵۰۰ − ۵۰۰ = ۳ میلیون",
+    "expr": "3500000-500000",
+    "inputs": [],
+    "result": "3000000",
+    "result_span": "۳ میلیون",
+    "approx": false,
+    "problem_ref": "none",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c4",
+    "span": "لولا و دستگیره ۱۲ هزار و ۵۰۰ + ۷ هزار و ۵۰۰ = ۲۰ هزار",
+    "expr": "12500+7500",
+    "inputs": [],
+    "result": "20000",
+    "result_span": "۲۰ هزار",
+    "approx": false,
+    "problem_ref": "none",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t20_1",
+   "kind": "Calc",
+   "at": "2026-11-16T07:05:48.210Z",
+   "src_msg": "u20",
+   "span": "کابینتِ پایین ۴ میلیون و ۲۰۰ + بالا ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t20",
+   "payload": {
+    "rid": "t20#c1",
+    "expr": "4200000+1500000",
+    "inputs": [],
+    "result": "5700000",
+    "result_span": "۵ میلیون و ۷۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "5700000",
+    "expr": "4200000+1500000",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t20_2",
+   "kind": "Calc",
+   "at": "2026-11-16T07:05:48.210Z",
+   "src_msg": "u20",
+   "span": "سینک ۲ میلیون و ۶۰۰ + شیرآلات ۱ میلیون و ۷۰۰ = ۳ میلیون و ۳۰۰",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t20",
+   "payload": {
+    "rid": "t20#c2",
+    "expr": "2600000+1700000",
+    "inputs": [],
+    "result": "3300000",
+    "result_span": "۳ میلیون و ۳۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "3300000",
+    "expr": "2600000+1700000",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t20_3",
+   "kind": "Calc",
+   "at": "2026-11-16T07:05:48.210Z",
+   "src_msg": "u20",
+   "span": "۳ میلیون و ۵۰۰ − ۵۰۰ = ۳ میلیون",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t20",
+   "payload": {
+    "rid": "t20#c3",
+    "expr": "3500000-500000",
+    "inputs": [],
+    "result": "3000000",
+    "result_span": "۳ میلیون",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "3000000",
+    "expr": "3500000-500000",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t20_4",
+   "kind": "Calc",
+   "at": "2026-11-16T07:05:48.210Z",
+   "src_msg": "u20",
+   "span": "لولا و دستگیره ۱۲ هزار و ۵۰۰ + ۷ هزار و ۵۰۰ = ۲۰ هزار",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t20",
+   "payload": {
+    "rid": "t20#c4",
+    "expr": "12500+7500",
+    "inputs": [],
+    "result": "20000",
+    "result_span": "۲۰ هزار",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "20000",
+    "expr": "12500+7500",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "calc",
+   "i": "c2",
+   "reason": "a wrong line kept with her numbers (ok:false); it feeds no result or verdict, so no question: 2600000+1700000 = 4300000 ≠ 3300000 (not its rounding at her last digit: half of 100000)"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

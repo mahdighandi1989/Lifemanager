@@ -1,0 +1,385 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcmy7esw",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-11-23T20:42:15.887Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "نه، وسطِ ماه یعنی حدودِ ۱۵ دی. عید هم یه برنامه‌ی تمرینِ خونه بهشون می‌دم. آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "آره. بعد از عید هم دوره‌ی دوم رو شروع می‌کنم."
+   },
+   {
+    "id": "u9",
+    "text": "نه، منظورم بعد از عیدِ نوروزه. وسطِ ماه هم یه آزمونِ دیگه می‌گیرم."
+   }
+  ],
+  "reply": "پس آزمونِ دوم حدودِ ۱۵ دی، و برای عید تمرینِ خانه. هدفِ آخرِ سال هم بلندتر است: همه دست‌کم ۱۵ — یعنی نه فقط میانگین، بلکه ضعیف‌ترین دانش‌آموزان. با این هدف، در هشت جلسه چند جلسه را به معادلهٔ درجهٔ دو می‌دهی و برای ضعیف‌ترها چه می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-29"
+    },
+    {
+     "id": "t2#pl1",
+     "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+     "when": "2026-11-30"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "نمره‌ها رو جمع می‌زنم",
+     "when": "2026-12-22"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "دوره‌ی دوم رو شروع می‌کنم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t4#n1",
+     "name": "جلسه‌های مانده تا امتحان",
+     "value": "8",
+     "unit": "جلسه",
+     "problem_id": "t1#new:1",
+     "value_span": "هشت"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t1#pl1",
+     "old": "2026-11-26",
+     "fix": "2026-11-29",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t5#k1",
+     "target": "t2#pl1",
+     "old": "2026-11-28",
+     "fix": "2026-11-30",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t7#h1",
+     "field": "plans",
+     "span": "آخرِ سال هم گزارشِ کلاس رو به اداره می‌دم",
+     "options": [
+      "پایانِ سالِ شمسی (۲۹ اسفند)",
+      "پایانِ سالِ تحصیلی"
+     ],
+     "msg_id": "u7"
+    },
+    {
+     "id": "t9#h1",
+     "field": "plans",
+     "span": "وسطِ ماه هم یه آزمونِ دیگه می‌گیرم",
+     "options": [
+      "وسطِ همین ماه (۱۵ آذر)",
+      "وسطِ ماهِ بعد (۱۵ دی)"
+     ],
+     "msg_id": "u9"
+    }
+   ],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[{\"span\":\"وسطِ ماه هم یه آزمونِ دیگه می‌گیرم\",\"what_span\":\"یه آزمونِ دیگه می‌گیرم\",\"when\":{\"span\":\"حدودِ ۱۵ دی\",\"hour\":\"\",\"iso\":\"2027-01-05\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"t1#new:1\",\"held_id\":\"t9#h1\"},{\"span\":\"عید هم یه برنامه‌ی تمرینِ خونه بهشون می‌دم\",\"what_span\":\"یه برنامه‌ی تمرینِ خونه بهشون می‌دم\",\"when\":{\"span\":\"عید\",\"hour\":\"\",\"iso\":\"unresolved\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"t1#new:1\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"goal_update\",\"span\":\"آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن\",\"options\":[\"هدفِ اصلیِ تازه به جای میانگینِ ۱۵ تا نوبتِ اول\",\"هدفِ دومِ بلندمدت کنارِ هدفِ اصلی\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [
+   {
+    "span": "وسطِ ماه هم یه آزمونِ دیگه می‌گیرم",
+    "what_span": "یه آزمونِ دیگه می‌گیرم",
+    "when": {
+     "span": "حدودِ ۱۵ دی",
+     "hour": "",
+     "iso": "2027-01-05"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "t1#new:1",
+    "held_id": "t9#h1"
+   },
+   {
+    "span": "عید هم یه برنامه‌ی تمرینِ خونه بهشون می‌دم",
+    "what_span": "یه برنامه‌ی تمرینِ خونه بهشون می‌دم",
+    "when": {
+     "span": "عید",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "t1#new:1",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "goal_update",
+    "span": "آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن",
+    "options": [
+     "هدفِ اصلیِ تازه به جای میانگینِ ۱۵ تا نوبتِ اول",
+     "هدفِ دومِ بلندمدت کنارِ هدفِ اصلی"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Plan",
+   "at": "2026-11-23T20:42:15.887Z",
+   "src_msg": "u9",
+   "span": "وسطِ ماه هم یه آزمونِ دیگه می‌گیرم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#pl1",
+    "text": "یه آزمونِ دیگه می‌گیرم",
+    "when": {
+     "span": "حدودِ ۱۵ دی",
+     "hour": "",
+     "iso": "2027-01-05",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "held_id": "t9#h1",
+    "when_msg": "u10"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_2",
+   "kind": "Plan",
+   "at": "2026-11-23T20:42:15.887Z",
+   "src_msg": "u10",
+   "span": "عید هم یه برنامه‌ی تمرینِ خونه بهشون می‌دم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#pl2",
+    "text": "یه برنامه‌ی تمرینِ خونه بهشون می‌دم",
+    "when": {
+     "span": "عید",
+     "hour": "",
+     "iso": "unresolved",
+     "by": "coach"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "goal_update",
+   "span": "آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن",
+   "options": [
+    "هدفِ اصلیِ تازه به جای میانگینِ ۱۵ تا نوبتِ اول",
+    "هدفِ دومِ بلندمدت کنارِ هدفِ اصلی"
+   ],
+   "src_msg": "u10",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "goal_update",
+  "key": "u10|which|goal_update|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "goal_update",
+   "i": "",
+   "src_msg": "u10",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن",
+   "options": [
+    "هدفِ اصلیِ تازه به جای میانگینِ ۱۵ تا نوبتِ اول",
+    "هدفِ دومِ بلندمدت کنارِ هدفِ اصلی"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_1",
+  "seq": 1,
+  "born": 10,
+  "bornTurn": "u10",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u10",
+    "n": 10,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

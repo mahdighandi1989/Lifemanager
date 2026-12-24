@@ -1,0 +1,491 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwiwyq8jp7ytm",
+ "turn": 26,
+ "msg_id": "u26",
+ "at": "2026-11-16T07:07:01.319Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u26",
+   "text": "قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه."
+  },
+  "prev": [
+   {
+    "id": "u24",
+    "text": "زمانِ کار: ۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت، ۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت. ۲۲ ÷ ۷ ≈ ۳٫۱۴ روز و ۲۰ ÷ ۷ ≈ ۲٫۸۷ روز."
+   },
+   {
+    "id": "u25",
+    "text": "فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده. داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل. داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰. مامانم کمکم کرد ۴ × ۳۰۰ = ۱۲۰۰ رو حساب کنم. اوستا گفت روزی ۷ مترمربع نصب می‌کنه، پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه."
+   }
+  ],
+  "reply": "اصلاحِ قیمتِ قرنیز را می‌فرستم: متری ۱۷۰ هزار، نه ۱۶۰. با همان دورِ پذیرایی که حساب کردی، هزینهٔ قرنیز چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwix3qe601y",
+     "title": "گازسوز کردنِ ماشین",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwiwzxkv3ft",
+     "title": "پارکتِ پذیرایی",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+     "focused": false
+    },
+    {
+     "id": "t16#new:1",
+     "title": "ماشینم ماهی ۴۰۰ کیلومتر کار می‌کنه و می‌خوام بفهمم گازسوز کردنش می‌صرفه یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "قیمت رو باید دوباره از فروشنده بپرسم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t14#dl1",
+     "what": "نصب",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t15#fc1",
+     "text": "پارکت تا آخرِ آذر نصب میشه",
+     "p": 80
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ پذیرایی",
+     "value": "5.5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵٫۵ متره"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ پذیرایی",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n3",
+     "name": "پرت",
+     "value": "12",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ درصد"
+    },
+    {
+     "id": "t1#n4",
+     "name": "قیمتِ هر مترمربع پارکت",
+     "value": "850000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۵۰ هزار"
+    },
+    {
+     "id": "t1#n5",
+     "name": "دستمزدِ نصب",
+     "value": "150000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵۰ هزار"
+    },
+    {
+     "id": "t1#n6",
+     "name": "پس‌انداز",
+     "value": "18000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۸ میلیونه"
+    },
+    {
+     "id": "t1#n7",
+     "name": "وام",
+     "value": "5000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون"
+    },
+    {
+     "id": "t1#n8",
+     "name": "سودِ وام",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳"
+    },
+    {
+     "id": "t1#n9",
+     "name": "تعدادِ قسط",
+     "value": "12",
+     "unit": "قسط",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t10#n1",
+     "name": "چسب و زیرسازی",
+     "value": "1200000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxkv3ft",
+     "value_span": "۱۲۰۰ هزار"
+    },
+    {
+     "id": "t11#n1",
+     "name": "قیمتِ هر متر قرنیز",
+     "value": "160000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxkv3ft",
+     "value_span": "۱۶۰ هزار"
+    },
+    {
+     "id": "t16#n1",
+     "name": "کارکردِ ماهانه",
+     "value": "400",
+     "unit": "کیلومتر",
+     "problem_id": "t16#new:1",
+     "value_span": "۴۰۰"
+    },
+    {
+     "id": "t17#n1",
+     "name": "جمع کردنِ موکت",
+     "value": "500000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxkv3ft",
+     "value_span": "۵۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t20#c4",
+     "expr": "12500+7500",
+     "inputs": [],
+     "result": "20000",
+     "result_span": "۲۰ هزار"
+    },
+    {
+     "id": "t22#c1",
+     "expr": "1200000+800000",
+     "inputs": [],
+     "result": "2000000",
+     "result_span": "۲ میلیون"
+    },
+    {
+     "id": "t22#c2",
+     "expr": "2300000+400000",
+     "inputs": [],
+     "result": "3000000",
+     "result_span": "۳ میلیون"
+    },
+    {
+     "id": "t23#c1",
+     "expr": "18-12",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t23#c2",
+     "expr": "4+5",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t23#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t23#c1",
+      "t23#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t23#c4",
+     "expr": "25%4",
+     "inputs": [],
+     "result": "1",
+     "result_span": "۱"
+    },
+    {
+     "id": "t23#c5",
+     "expr": "26%4",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t23#c6",
+     "expr": "20-16",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t23#c7",
+     "expr": "30-25",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t24#c1",
+     "expr": "15/2",
+     "inputs": [],
+     "result": "7.5",
+     "result_span": "۷ و ۵ دهم"
+    },
+    {
+     "id": "t24#c2",
+     "expr": "10/4",
+     "inputs": [],
+     "result": "2.4",
+     "result_span": "۲ و ۴ دهم"
+    },
+    {
+     "id": "t24#c3",
+     "expr": "22/7",
+     "inputs": [],
+     "result": "3.14",
+     "result_span": "۳٫۱۴"
+    },
+    {
+     "id": "t24#c4",
+     "expr": "20/7",
+     "inputs": [],
+     "result": "2.87",
+     "result_span": "۲٫۸۷"
+    },
+    {
+     "id": "t25#c1",
+     "expr": "4*300",
+     "inputs": [],
+     "result": "1200",
+     "result_span": "۱۲۰۰"
+    },
+    {
+     "id": "t25#c2",
+     "expr": "22/7",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#n3",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t5#k1",
+     "target": "t1#n1",
+     "old": "5",
+     "fix": "5.5",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون» computed as you meant ($1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون» computed as you meant ($1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u26\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxkv3ft\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mwiwzxkv3ft\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mwiwzxkv3ft\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t11#n1\",\"msg_id\":\"\",\"old_span\":\"۱۶۰\"},\"fix_span\":\"۱۷۰\",\"fix_value\":\"170\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mwiwzxkv3ft\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mwiwzxkv3ft\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mwiwzxkv3ft\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u26",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxkv3ft",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mwiwzxkv3ft"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mwiwzxkv3ft"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t11#n1",
+     "msg_id": "",
+     "old_span": "۱۶۰"
+    },
+    "fix_span": "۱۷۰",
+    "fix_value": "170",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mwiwzxkv3ft"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mwiwzxkv3ft"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mwiwzxkv3ft"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t26_1",
+   "kind": "Correction",
+   "at": "2026-11-16T07:07:01.319Z",
+   "src_msg": "u26",
+   "span": "قیمتِ قرنیز متری ۱۶۰ نیست، ۱۷۰ ـه",
+   "problem_id": "pb_l_mwiwzxkv3ft",
+   "by": "extractor@shadow",
+   "run": "t26",
+   "payload": {
+    "corr_id": "t26#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t11#n1",
+     "msg_id": "",
+     "old_span": "۱۶۰"
+    },
+    "fix_span": "۱۷۰",
+    "fix_value": "170000",
+    "fix_expr": "",
+    "when": null,
+    "rests": [],
+    "said": "170"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

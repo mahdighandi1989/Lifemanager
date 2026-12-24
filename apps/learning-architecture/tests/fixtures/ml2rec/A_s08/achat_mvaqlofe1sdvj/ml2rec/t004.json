@@ -1,0 +1,311 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlofe1sdvj",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-16T09:00:39.484Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "خب... ۴ دقیقه رو میشه! وقتی ۷ تموم شد، ۱۱ هنوز ۴ دقیقه داره. ۱۵ = ۱۱ + ۴! پس اول هر دو رو برمی‌گردونم، ۷ که تموم شد تخم‌مرغ رو می‌ذارم … نه صبر کن. ۴ = ۱۱ − ۷."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "نه... نمی‌دونم."
+   },
+   {
+    "id": "u3",
+    "text": "..."
+   }
+  ],
+  "reply": "ایدهٔ کلیدی را خودت یافتی: ۴ = ۱۱ − ۷ و ۱۵ = ۱۱ + ۴. حالا گام‌ها را به ترتیب بنویس — تخم‌مرغ دقیقاً کِی در آب می‌رود و کدام ساعت کِی برمی‌گردد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ساعت شنی کوچک",
+     "value": "7",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t1#n2",
+     "name": "ساعت شنی بزرگ",
+     "value": "11",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۱"
+    },
+    {
+     "id": "t1#n3",
+     "name": "زمان پخت",
+     "value": "15",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1+$1",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "14",
+     "result_span": "۱۴"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1+$1",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "22",
+     "result_span": "۲۲"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "اندازه گرفتنِ دقیقاً ۱۵ دقیقه با ساعت‌های شنیِ ۷ و ۱۱ دقیقه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ = ۱۱ − ۷\",\"expr\":\"$1-$2\",\"inputs\":[\"t1#n2\",\"t1#n1\"],\"result\":\"4\",\"result_span\":\"۴\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۵ = ۱۱ + ۴\",\"expr\":\"$1+$2\",\"inputs\":[\"t1#n2\",\"c1\"],\"result\":\"15\",\"result_span\":\"۱۵\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ = ۱۱ − ۷",
+    "expr": "$1-$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۵ = ۱۱ + ۴",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#n2",
+     "c1"
+    ],
+    "result": "15",
+    "result_span": "۱۵",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Calc",
+   "at": "2026-10-16T09:00:39.484Z",
+   "src_msg": "u4",
+   "span": "۴ = ۱۱ − ۷",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c1",
+    "expr": "$1-$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "4",
+    "result_span": "۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2",
+     "t1#n1"
+    ],
+    "result": "4",
+    "expr": "$1-$2",
+    "vals": [
+     "11",
+     "7"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Calc",
+   "at": "2026-10-16T09:00:39.484Z",
+   "src_msg": "u4",
+   "span": "۱۵ = ۱۱ + ۴",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c2",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#n2",
+     "t4#c1"
+    ],
+    "result": "15",
+    "result_span": "۱۵",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2",
+     "t4#c1"
+    ],
+    "result": "15",
+    "expr": "$1+$2",
+    "vals": [
+     "11",
+     "4"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,235 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcmy7esw",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-11-23T20:41:39.276Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "باشه. آخرِ سال هم گزارشِ کلاس رو به اداره می‌دم."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «دوشنبه» — متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. دوشنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»"
+   },
+   {
+    "id": "u6",
+    "text": "آره، درسته. سرِ برج هم نمره‌ها رو جمع می‌زنم."
+   }
+  ],
+  "reply": "گزارشِ آخرِ سال را هم یادداشت می‌کنم. برگردیم به خودِ برنامه: از هشت جلسه، چند جلسه را به معادلهٔ درجهٔ دو می‌دهی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-29"
+    },
+    {
+     "id": "t2#pl1",
+     "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+     "when": "2026-11-30"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "نمره‌ها رو جمع می‌زنم",
+     "when": "2026-12-22"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t4#n1",
+     "name": "جلسه‌های مانده تا امتحان",
+     "value": "8",
+     "unit": "جلسه",
+     "problem_id": "t1#new:1",
+     "value_span": "هشت"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t1#pl1",
+     "old": "2026-11-26",
+     "fix": "2026-11-29",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t5#k1",
+     "target": "t2#pl1",
+     "old": "2026-11-28",
+     "fix": "2026-11-30",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"plans\",\"span\":\"آخرِ سال هم گزارشِ کلاس رو به اداره می‌دم\",\"options\":[\"پایانِ سالِ شمسی (۲۹ اسفند)\",\"پایانِ سالِ تحصیلی\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "plans",
+    "span": "آخرِ سال هم گزارشِ کلاس رو به اداره می‌دم",
+    "options": [
+     "پایانِ سالِ شمسی (۲۹ اسفند)",
+     "پایانِ سالِ تحصیلی"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Hold",
+   "at": "2026-11-23T20:41:39.276Z",
+   "src_msg": "u7",
+   "span": "آخرِ سال هم گزارشِ کلاس رو به اداره می‌دم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#h1",
+    "field": "plans",
+    "options": [
+     "پایانِ سالِ شمسی (۲۹ اسفند)",
+     "پایانِ سالِ تحصیلی"
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "plans",
+   "reason": "uncertain: a quiet hold — nothing booked, no page question (the coach may ask); kept as a held item"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

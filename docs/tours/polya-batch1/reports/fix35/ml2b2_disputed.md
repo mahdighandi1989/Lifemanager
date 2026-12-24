@@ -405,3 +405,25 @@ relabel, keep, or a contract change. Groups with one rule: go13 parameter-only g
 - model side: retract target said: she withdraws her objection «… قبول ندارم؛ نشد» — a said-text fix is one valid shape; a verdict re-flip has no dedicated kind
 - b1 reading: she withdraws her objection to a verdict («همون درسته، شد»); a said-text fix is one valid shape
 
+## Addendum — disputed cases first seen in the ml2-b2 runs (3)
+
+Found while reading every harmful item of `gemini-3.5-flash.b2` / `….r34b2` (`ml2b2_harmful.json`). Nothing relabelled; same format.
+
+### A1. `calc_stale-f2_034` — retract
+- her message: «آخ، جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵.»
+- label: `{"target":{"kind":"calc","id":"cl_prev"},"fix_span":"۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵","fix_value":"187.5","fix_expr":""}`
+- model: the same target and value with `fix_expr` «1062.5-875»
+- label side: a value fix of the line (fix_value only)
+- model side: ml2.x2 changelog — `retract[].fix_expr` = a fix of the derivation («she corrects the operation, not only the number»); she says she wrote the operands swapped. Through the fold the label's item is REFUSED as a no-op (the stored result is already 187.5; the line 875 − 1062.5 stays ✗), the model's makes the line ✓
+- note: the model writes the expr with literals instead of the line's own `$1`/`$2` (contract: «over the target calc's own inputs») — the input edge for staleness is lost; that flaw is the model's either way
+
+### A2. `r31_dates-move01` — retract
+- her message: «آهان، ۲۱۶ میلیون، هزار رو اشتباه نوشتم. راستی امضا رو جمعهٔ بعد بذار، این جمعه صاحبخونه نیست.»
+- label: a plan-text fix of `pl_sign` («جمعهٔ بعد»), no `when`
+- model: the same plan with `when` {«جمعهٔ بعد», 2026-12-11} (calendar-checked)
+- label side / model side: as cases 16–18 and 20 (ml2.x2 `retract[].when` for a fix of a plan's day)
+
+### A3. `r34_tour_B_dB1-achat_mwtqaxcg1s234-t016` — plan_done
+- her message: «نه، اون شنبه گذشت؛ با مدیر شنبه‌ی پیش صحبت کردم و قبول کرد. …» (today Sunday 2026-11-29)
+- reference: the close with when «شنبه‌ی پیش» = 2026-11-28; model: the same close with 2026-11-21
+- label side / model side: both readings of «شنبه‌ی پیش» pass V50.whenCheck (yesterday's Saturday or the one before); by design §3.4 two readings that stay possible ⇒ ONE closed question — neither side follows it (same shape as r34 case 5, dB1 t005)

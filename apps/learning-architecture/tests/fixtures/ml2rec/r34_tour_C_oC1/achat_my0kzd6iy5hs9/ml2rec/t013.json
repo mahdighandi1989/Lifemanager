@@ -1,0 +1,255 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0kzd6iy5hs9",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2026-10-18T20:27:47.639Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها."
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "فرم‌ها رو تأیید کردم؛ ردیف‌های «از گفت‌وگو» آماده بودن و فقط دو سه تا سؤالِ تازه پرسید که واقعاً نگفته بودم — منصفانه بود. اون پیشنهادی که برای سازنده‌ها ثبت کردی به گام‌های مسئلهٔ من که ربطی نداره، نه؟ حالا یه فکرِ دیگه: اصلاً شاید به‌جای ترتیب، هر سه رو هم‌زمان پیش ببرم، هر روز یه کم؟"
+   },
+   {
+    "id": "u12",
+    "text": "نشونه: صفحه‌های کتاب در هفته. پارسال هم‌زمانی رو امتحان کردم و هیچ‌کدوم جلو نرفت — پس عملاً ردش کردم. برمی‌گردم به ترتیب. سه تا سؤالِ دیگه: اگه یه چیزی که لازم دارم تو این سامانه نباشه چی میشه — ساخته میشه و خودت می‌فهمی؟ اگه اینترنت نباشه، این کار می‌کنه؟ و داریم یه مدلِ محلیِ خودمون هم می‌سازیم؟"
+   }
+  ],
+  "reply": "قرارِ خوبی است: جمعه با تعدادِ صفحه‌ها برمی‌گردی و همان را با پیش‌بینی‌ات می‌سنجیم.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0l0fyhqsm",
+     "title": "سه پروژه و ۱۵ ساعت در هفته",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "۶ ساعت کتاب، ۳ ساعت اپ، ۱ ساعت دوره",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t11#g1",
+     "text": "اصلاً شاید به‌جای ترتیب، هر سه رو هم‌زمان پیش ببرم، هر روز یه کم؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ آزادِ هفتگی",
+     "value": "12",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ ساعته"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وقتِ آزادِ هفته‌های بد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t7#n1",
+     "name": "ساعتِ ماندهٔ کتاب",
+     "value": "120",
+     "unit": "ساعت",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۲۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "t1#n1",
+     "old": "15",
+     "fix": "12",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] نشان دادنِ «از کدام پیام» کنارِ هر نقطهٔ نقشهٔ مسیر — بقیهٔ صفحهٔ «معماری یادگیری» (نماها، فر…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "با ۱۲ ساعت در هفته، کدوم پروژه اول و با چه سهمی، که شش ماه دیگه دست‌کم یکیش واقعاً تموم شده باشه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fyhqsm\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"plans\":[{\"span\":\"جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها\",\"what_span\":\"برمی‌گردم، با تعدادِ صفحه‌ها\",\"when\":{\"span\":\"جمعهٔ بعد\",\"hour\":\"\",\"iso\":\"2026-10-23\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0l0fyhqsm",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_my0l0fyhqsm"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "plans": [
+   {
+    "span": "جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها",
+    "what_span": "برمی‌گردم، با تعدادِ صفحه‌ها",
+    "when": {
+     "span": "جمعهٔ بعد",
+     "hour": "",
+     "iso": "2026-10-23"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_my0l0fyhqsm",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Plan",
+   "at": "2026-10-18T20:27:47.639Z",
+   "src_msg": "u13",
+   "span": "جمعهٔ بعد برمی‌گردم، با تعدادِ صفحه‌ها",
+   "problem_id": "pb_l_my0l0fyhqsm",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#pl1",
+    "text": "برمی‌گردم، با تعدادِ صفحه‌ها",
+    "when": {
+     "span": "جمعهٔ بعد",
+     "hour": "",
+     "iso": "2026-10-23",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,229 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqloeq4i66j",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-26T09:00:09.566Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-26",
+   "jalali": "1405-08-04",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "تموم شد، یک هفته تکرار نشده. بازنگری چی کار کنم؟"
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "آره ثبتش کن."
+   },
+   {
+    "id": "u3",
+    "text": "داده: دو رکورد پرداخت با یک order_id، با فاصلهٔ حدود ۳۰ ثانیه، و idempotency-key هاشون متفاوته. نمی‌دونم چی‌کار کنم."
+   }
+  ],
+  "reply": "یک هفته بی‌تکرار خبرِ خوبی است، ولی برای باگی که هفته‌ای یک بار می‌آمد، یک هفته هنوز کم است. در بازنگری بگو: علت دقیقاً چه بود و با چه وارسی‌ای می‌دانی همان را بستی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqma5cii0",
+     "title": "پرداختِ دوباره ثبت‌شده",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه باگ دارم که هفته‌ای یه بار پرداخت دوبار ثبت میشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t3#n1",
+     "name": "دو رکورد با یک order_id",
+     "value": "",
+     "unit": "",
+     "problem_id": "pb_l_mvaqma5cii0"
+    },
+    {
+     "id": "t3#n2",
+     "name": "فاصلهٔ دو رکورد",
+     "value": "30",
+     "unit": "ثانیه",
+     "problem_id": "pb_l_mvaqma5cii0",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t3#n3",
+     "name": "idempotency-key",
+     "value": "",
+     "unit": "",
+     "problem_id": "pb_l_mvaqma5cii0"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "پیدا کردنِ علتِ ثبتِ دوبارهٔ پرداخت"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqma5cii0\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqma5cii0\"}},\"calc\":[],\"results\":[{\"span\":\"تموم شد\",\"kind\":\"final\",\"value\":\"\",\"problem_ref\":\"pb_l_mvaqma5cii0\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[{\"span\":\"یک هفته تکرار نشده\",\"problem_ref\":\"pb_l_mvaqma5cii0\"}],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqma5cii0\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqma5cii0\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqma5cii0\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqma5cii0\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqma5cii0",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqma5cii0"
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "تموم شد",
+    "kind": "final",
+    "value": "",
+    "problem_ref": "pb_l_mvaqma5cii0",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "یک هفته تکرار نشده",
+    "problem_ref": "pb_l_mvaqma5cii0"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqma5cii0"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqma5cii0"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqma5cii0"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqma5cii0"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Result",
+   "at": "2026-10-26T09:00:09.566Z",
+   "src_msg": "u4",
+   "span": "تموم شد",
+   "problem_id": "pb_l_mvaqma5cii0",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#r1",
+    "kind": "final",
+    "value": "",
+    "step": "",
+    "text": "تموم شد",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Check",
+   "at": "2026-10-26T09:00:09.566Z",
+   "src_msg": "u4",
+   "span": "یک هفته تکرار نشده",
+   "problem_id": "pb_l_mvaqma5cii0",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {},
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

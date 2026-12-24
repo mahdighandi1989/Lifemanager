@@ -1,0 +1,177 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwrhqq1z7wddt",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-11-22T07:03:51.917Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-22",
+   "jalali": "1405-09-01",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "یه سؤالِ کوچیک: ۷ × ۸ = ۵۶ بود دیگه؟"
+  },
+  "prev": [],
+  "reply": "بله، ۷ × ۸ = ۵۶. اگر بخواهی خودت هم مطمئن شوی: ۷ × ۸ همان ۷ × ۱۰ منهای ۷ × ۲ است — ۷۰ − ۱۴. این حساب برای چه کاری است؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "dl_mwiwzcrnguneg",
+     "what": "پس‌فردا هم کارتن‌ها رو می‌خرم",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "dl_mwix0fjuge053",
+     "what": "عید که شد میریم خونهٔ مادرم",
+     "date": "2027-03-21"
+    },
+    {
+     "id": "dl_mwiwzcrmyb511",
+     "what": "فردا با شرکتِ باربری تماس می‌گیرم",
+     "date": "2026-11-17"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "fc_mwix1w7ssm1sv",
+     "text": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+     "p": 80
+    },
+    {
+     "id": "fc_mwix1w7suq960",
+     "text": "هیچ ظرفی نمی‌شکنه",
+     "p": 60
+    },
+    {
+     "id": "fc_mwix0mltheqko",
+     "text": "صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه",
+     "p": 50
+    },
+    {
+     "id": "fc_mwix1b8n2q7kc",
+     "text": "گاز به موقع وصل میشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"۷ × ۸ = ۵۶ بود دیگه؟\",\"kind\":\"aside\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "۷ × ۸ = ۵۶ بود دیگه؟",
+    "kind": "aside"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

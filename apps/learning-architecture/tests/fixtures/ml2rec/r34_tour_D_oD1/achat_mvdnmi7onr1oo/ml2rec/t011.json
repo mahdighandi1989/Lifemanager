@@ -1,0 +1,347 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi7onr1oo",
+ "turn": 11,
+ "msg_id": "u11",
+ "at": "2026-10-19T10:05:57.123Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-19",
+   "jalali": "1405-07-27",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u11",
+   "text": "سلام. دیروز عصر آزمون رو انجام دادم: از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت. پیش‌بینیم ۱ بود، شد ۳. هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود. یادت مونده دیروز چی گفتیم؟"
+  },
+  "prev": [
+   {
+    "id": "u9",
+    "text": "اون روشِ پیدا کردنِ پله که گفتی تو سامانه نبود و برگه‌ش ثبت شد — الان دیگه هست؟ از کجا بفهمم همونه که من لازم داشتم؟ و یه چیزِ دیگه: تو به یه مدلِ خاص وابسته‌ای؟ اگه فردا مدلت عوض شه، این روش و حرف‌هات عوض میشه؟"
+   },
+   {
+    "id": "u10",
+    "text": "یه سؤالِ دیگه که مدتیه تو ذهنمه: شنیدم قراره یه کتابِ همراه برای همین روش‌ها نوشته بشه. مادرم ۷۰ سالشه و نوه‌م ۹ سالشه؛ اون کتاب برای سنِ اونا هم قابل‌فهمه؟ با مثال و کار کردن یاد میده یا فقط متنه؟ الان کجاست، می‌تونم ببینمش؟"
+   }
+  ],
+  "reply": "یادم هست: دیروز طرحِ زیرمسئلهٔ ۲ را با پنجرهٔ پایداریِ ۲ ثانیه ساختی، پیش‌بینی کردی حداکثر ۱ هشدارِ اشتباه بیاید، وزنِ قرص را ۰٫۲۵ گرم اصلاح کردی، و باتری را برای بعد گذاشتیم. آزمونت حالا جواب داد: ۳ هشدارِ اشتباه در ۲۰ بار، همه هنگامِ باز و بسته کردنِ خیلی سریع؛ پس پنجرهٔ ۲ ثانیه کوتاه بود، نه کلِ روش. پنجره و آستانه را چطور عوض می‌کنی که همان ۲۰ بارِ با قرص هم از دست نرود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnni8hjmu",
+     "title": "قرص‌دانِ هوشمندِ مادر",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه قرص‌دونِ هوشمند برای مادرم که از روی وزن بفهمه قرصش رو خورده یا نه، و اگه تا ساعت ۱۰ نخورده بود به من پیام بده",
+     "focused": false
+    },
+    {
+     "id": "t6#new:1",
+     "title": "ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "امتحان می‌کنم",
+     "when": "2026-10-18"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟"
+    },
+    {
+     "id": "t6#g1",
+     "text": "پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "دقتِ ترازو",
+     "value": "0.01",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۱"
+    },
+    {
+     "id": "t2#n2",
+     "name": "نویزِ ترازو",
+     "value": "0.05",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۵"
+    },
+    {
+     "id": "t2#n3",
+     "name": "وزنِ هر قرص",
+     "value": "0.25",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۲۵ گرمه"
+    },
+    {
+     "id": "t2#n4",
+     "name": "خانه‌های قرص‌دان",
+     "value": "7",
+     "unit": "خونه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t2#n3",
+      "t2#n2"
+     ],
+     "result": "6",
+     "result_span": "۶",
+     "replaced_by": "t8#c1"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t2#n3",
+      "t2#n2"
+     ],
+     "result": "5",
+     "result_span": "۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "t2#n3",
+     "old": "0.3",
+     "fix": "0.25",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] آشکارسازیِ پلهٔ ماندگار در سیگنالِ نویزی و لغزانِ حسگر — قلمروِ سامانه‌ها (یادگیری، ذهن، حلِ مسئ…"
+    },
+    {
+     "n": 102,
+     "title": "[دستیار · کمبودِ سامانه] کتابِ همراهِ روش‌ها: کجاست و برای سالمند و کودک چطور است — منبع‌های بیرونی و پوششِ آن‌ها در سامانه…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "بدانم مادرم قرصِ امروزش را برداشته یا نه، فقط از روی وزنِ قرص‌دان، بی دوربین"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"دیروز عصر آزمون رو انجام دادم\",\"when\":{\"span\":\"دیروز عصر\",\"hour\":\"\",\"iso\":\"2026-10-18\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t6#g1\",\"res\":\"refuted\",\"span\":\"پیش‌بینیم ۱ بود، شد ۳\"},{\"guess_id\":\"t5#g1\",\"res\":\"refuted\",\"span\":\"هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni8hjmu",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [
+   {
+    "span": "از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "span": "دیروز عصر آزمون رو انجام دادم",
+    "when": {
+     "span": "دیروز عصر",
+     "hour": "",
+     "iso": "2026-10-18"
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t6#g1",
+    "res": "refuted",
+    "span": "پیش‌بینیم ۱ بود، شد ۳"
+   },
+   {
+    "guess_id": "t5#g1",
+    "res": "refuted",
+    "span": "هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t11_1",
+   "kind": "Check",
+   "at": "2026-10-19T10:05:57.123Z",
+   "src_msg": "u11",
+   "span": "از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {},
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t11_2",
+   "kind": "PlanDone",
+   "at": "2026-10-19T10:05:57.123Z",
+   "src_msg": "u11",
+   "span": "دیروز عصر آزمون رو انجام دادم",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "when": {
+     "span": "دیروز عصر",
+     "hour": "",
+     "iso": "2026-10-18",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t11_3",
+   "kind": "GuessRes",
+   "at": "2026-10-19T10:05:57.123Z",
+   "src_msg": "u11",
+   "span": "پیش‌بینیم ۱ بود، شد ۳",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "guess_id": "t6#g1",
+    "res": "refuted"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t11_4",
+   "kind": "GuessRes",
+   "at": "2026-10-19T10:05:57.123Z",
+   "src_msg": "u11",
+   "span": "هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "guess_id": "t5#g1",
+    "res": "refuted"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

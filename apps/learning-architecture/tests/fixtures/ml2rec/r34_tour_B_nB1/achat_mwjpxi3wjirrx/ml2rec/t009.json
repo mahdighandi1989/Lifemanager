@@ -1,0 +1,622 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwjpxi3wjirrx",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2026-11-16T20:32:39.923Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "یه مسئله‌ی جدا هم دارم: قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم. ۵ تا ۶۰ تا میشه ۳۰۰ سانت، پس ۵ تا در یه ردیف. ۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "آره، همون ۲۰٫۸۳ درسته. ولی ۲۲٫۸۳ نه، ۲۲٫۸۳ نیست — ۱۰ درصدِ ۲۰٫۸۳ میشه ۲٫۰۸، پس ۲۲٫۹۱. راستی ۷ × ۸ = ۵۶ بود دیگه؟"
+   },
+   {
+    "id": "u8",
+    "text": "۲۳ کارتن می‌خرم. یه اصلاح هم بکنم: قیمتِ هر کارتن ۴۸۰ هزاره نه ۴۵۰. حالا کلِ سرامیک چقدر میشه؟ ملات هم: ۲۱٫۶ مترمکعب خاک‌برداری، با ۲ مترمکعب اضافه میشه ۲۴٫۶ مترمکعب. و ۱۱۰۴۰ هزار ÷ ۲۳ = ۴۶۰ هزار برای هر کارتن با نصب."
+   }
+  ],
+  "reply": "این را جدا نگه می‌داریم. از پهنا حسابت درست است: ۵ × ۶۰ = ۳۰۰ سانت، یعنی ۵ قفسه در یک ردیف. ولی «۴ ردیف» را از کجا آوردی — ارتفاعِ دیوار و ارتفاعِ هر قفسه چقدر است؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "نصفش رو الان می‌دم",
+     "when": "2026-11-16"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "۲۳ کارتن می‌خرم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t5#fc1",
+     "text": "۲۲ کارتن بسه",
+     "p": 80
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ سالن",
+     "value": "6",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ سالن",
+     "value": "5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مساحتِ هر کارتن",
+     "value": "1.44",
+     "unit": "مترمربع",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۴۴ مترمربعه"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اضافهٔ برش",
+     "value": "10",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "قیمتِ هر کارتن",
+     "value": "480000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۸۰ هزاره"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ چسب",
+     "value": "2800000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۸۰۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "تخفیفِ چسب",
+     "value": "500000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "30",
+     "result_span": "۳۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "20",
+     "result_span": "۲۰",
+     "replaced_by": "t7#c1"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1+$1*$2/100",
+     "inputs": [
+      "t1#c2",
+      "t1#n4"
+     ],
+     "result": "22",
+     "result_span": "۲۲",
+     "replaced_by": "t7#c3"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#c3",
+      "t1#n5"
+     ],
+     "result": "9900000",
+     "result_span": "۹۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#c4",
+      "t3#n1"
+     ],
+     "result": "12700000",
+     "result_span": "۱۲ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#n1"
+     ],
+     "result": "1400000",
+     "result_span": "۱ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t3#n1",
+      "t3#n2"
+     ],
+     "result": "2300000",
+     "result_span": "۲ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "(15^2+8^2)^0.5",
+     "inputs": [],
+     "result": "17",
+     "result_span": "۱۷"
+    },
+    {
+     "id": "t7#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "20.83",
+     "result_span": "۲۰٫۸۳"
+    },
+    {
+     "id": "t7#c2",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t7#c1",
+      "t1#n4"
+     ],
+     "result": "2.08",
+     "result_span": "۲٫۰۸"
+    },
+    {
+     "id": "t7#c3",
+     "expr": "$1+$2",
+     "inputs": [
+      "t7#c1",
+      "t7#c2"
+     ],
+     "result": "22.91",
+     "result_span": "۲۲٫۹۱"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "21.6+2",
+     "inputs": [],
+     "result": "24.6",
+     "result_span": "۲۴٫۶"
+    },
+    {
+     "id": "t8#c2",
+     "expr": "11040000/23",
+     "inputs": [],
+     "result": "460000",
+     "result_span": "۴۶۰ هزار"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#c4",
+     "old": "9800000",
+     "fix": "9900000",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t4#k1",
+     "target": "t3#c3",
+     "old": "2500000",
+     "fix": "2300000",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t6#k1",
+     "target": "t1#n3",
+     "old": "1.5",
+     "fix": "1.44",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t1#n5",
+     "old": "450000",
+     "fix": "480000",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"دیوار ۳ متره\",\"name\":\"پهنای دیوار\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"متر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"هر قفسه ۶۰ سانت پهنا داره\",\"name\":\"پهنای هر قفسه\",\"value\":\"60\",\"value_span\":\"۶۰\",\"unit\":\"سانت\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۵ تا ۶۰ تا میشه ۳۰۰ سانت\",\"expr\":\"5*$1\",\"inputs\":[\"n2\"],\"result\":\"300\",\"result_span\":\"۳۰۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه\",\"expr\":\"4*5\",\"inputs\":[],\"result\":\"20\",\"result_span\":\"۲۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس ۵ تا در یه ردیف\",\"kind\":\"partial\",\"value\":\"5\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"\"},{\"span\":\"۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه\",\"kind\":\"partial\",\"value\":\"20\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "دیوار ۳ متره",
+     "name": "پهنای دیوار",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "متر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "هر قفسه ۶۰ سانت پهنا داره",
+     "name": "پهنای هر قفسه",
+     "value": "60",
+     "value_span": "۶۰",
+     "unit": "سانت",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۵ تا ۶۰ تا میشه ۳۰۰ سانت",
+    "expr": "5*$1",
+    "inputs": [
+     "n2"
+    ],
+    "result": "300",
+    "result_span": "۳۰۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه",
+    "expr": "4*5",
+    "inputs": [],
+    "result": "20",
+    "result_span": "۲۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس ۵ تا در یه ردیف",
+    "kind": "partial",
+    "value": "5",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": ""
+   },
+   {
+    "span": "۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه",
+    "kind": "partial",
+    "value": "20",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "NewProblem",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#new:1",
+    "statement": "قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Datum",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "دیوار ۳ متره",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n1",
+    "name": "پهنای دیوار",
+    "value": "3",
+    "unit": "متر",
+    "value_span": "۳",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_3",
+   "kind": "Datum",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "هر قفسه ۶۰ سانت پهنا داره",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n2",
+    "name": "پهنای هر قفسه",
+    "value": "60",
+    "unit": "سانت",
+    "value_span": "۶۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_4",
+   "kind": "Calc",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "۵ تا ۶۰ تا میشه ۳۰۰ سانت",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c1",
+    "expr": "5*$1",
+    "inputs": [
+     "t9#n2"
+    ],
+    "result": "300",
+    "result_span": "۳۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#n2"
+    ],
+    "result": "300",
+    "expr": "5*$1",
+    "vals": [
+     "60"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_5",
+   "kind": "Calc",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c2",
+    "expr": "4*5",
+    "inputs": [],
+    "result": "20",
+    "result_span": "۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "20",
+    "expr": "4*5",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_6",
+   "kind": "Result",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "پس ۵ تا در یه ردیف",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#r1",
+    "kind": "partial",
+    "value": "5",
+    "step": "",
+    "text": "پس ۵ تا در یه ردیف",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_7",
+   "kind": "Result",
+   "at": "2026-11-16T20:32:39.923Z",
+   "src_msg": "u9",
+   "span": "۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#r2",
+    "kind": "partial",
+    "value": "20",
+    "step": "",
+    "text": "۴ ردیف و ۵ ستون میشه ۲۰ تا قفسه",
+    "calc_id": "t9#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t9#c2"
+    ],
+    "result": "20",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

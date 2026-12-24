@@ -1,0 +1,222 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwlw67d7wft5i",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-11-18T09:01:39.557Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-18",
+   "jalali": "1405-08-27",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "هزینهٔ مواد هم رفته بالا: هر کیک الان ۳۸۰ هزار تموم میشه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. یه کارِ تازه: باید تا ۱۵ آذر قیمتِ ماهِ بعد رو به سه تا کافه‌ای که ازم کیک می‌گیرن اعلام کنم. یادم بنداز."
+   },
+   {
+    "id": "u2",
+    "text": "کلش اینه: قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه. قیمتِ فعلیم ۸۰۰ هزاره و این ماه ۳۵ تا فروختم."
+   }
+  ],
+  "reply": "پس هزینه از ۳۰۰ به ۳۸۰ هزار رسیده و این مسئلهٔ ماهِ بعد، با داده‌های تازه، مسئلهٔ تازه‌ای است؛ می‌شود آن را هم در «🔭 مسئلهٔ حل‌نشدهٔ خودم» ثبت کرد. ثبتش کنم؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqmv3fcvm",
+     "title": "قیمتِ کیک برای سودِ ماهی ۲۰ میلیون",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwlw4w0bkmc",
+     "title": "قیمتِ کیکِ سفارشیِ تولد چند باشد که سود ماهانه ۲۰ میلیون شود؟",
+     "focused": false
+    },
+    {
+     "id": "t2#new:1",
+     "title": "قیمتِ ماهِ بعد رو طوری بذارم که سودِ ماهانه به ۲۰ میلیون نزدیک بشه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "قیمتِ ماهِ بعد رو به سه تا کافه‌ای که ازم کیک می‌گیرن اعلام کنم",
+     "date": "2026-12-06"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "قیمت فعلی",
+     "value": "800000",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t2#n2",
+     "name": "فروش این ماه",
+     "value": "35",
+     "unit": "",
+     "problem_id": "t2#new:1",
+     "value_span": "۳۵"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqmv3fcvm",
+     "text": "یک ماه کیک را ۸۰۰ هزار تومن می‌فروشم و تعداد را می‌شمارم"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t2#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"هر کیک الان ۳۸۰ هزار تموم میشه\",\"name\":\"هزینهٔ هر کیک\",\"value\":\"380000\",\"value_span\":\"۳۸۰ هزار\",\"unit\":\"\",\"problem_ref\":\"t2#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t2#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t2#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t2#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t2#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t2#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t2#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "هر کیک الان ۳۸۰ هزار تموم میشه",
+     "name": "هزینهٔ هر کیک",
+     "value": "380000",
+     "value_span": "۳۸۰ هزار",
+     "unit": "",
+     "problem_ref": "t2#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t2#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t2#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t2#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t2#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t2#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Datum",
+   "at": "2026-11-18T09:01:39.557Z",
+   "src_msg": "u3",
+   "span": "هر کیک الان ۳۸۰ هزار تموم میشه",
+   "problem_id": "t2#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#n1",
+    "name": "هزینهٔ هر کیک",
+    "value": "380000",
+    "unit": "",
+    "value_span": "۳۸۰ هزار",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

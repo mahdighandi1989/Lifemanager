@@ -1,0 +1,237 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq0pl74to",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2026-10-16T09:01:36.884Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-16",
+   "jalali": "1405-07-24",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "از ۸ ماهِ گذشته، تقریباً ثابت. یه سؤال: کجا می‌تونم همهٔ قدم‌هایی که تو این دو تا مسئله برداشتم — حدسا، اصلاحا، تصمیما — رو یه جا ببینم؟"
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "یعنی محصولی که ساختیم به ۱۰ هزار کاربرِ فعال برسه و یکی از بچه‌ها بتونه جای من رو بگیره. راستی یه چیزی: اون مهمونی ۱۲ نفره بود، نه ۱۰. هر جا ۱۰ نوشتی درستش کن."
+   },
+   {
+    "id": "u7",
+    "text": "مهم‌ترین داده: الان ۶ هزار کاربرِ فعال داریم و ماهی حدودِ ۵٪ رشد می‌کنیم. قبلش بگو: اون اصلاحِ ۱۲ نفر واقعاً همه جا نشست؟ اون ۴۵ چی شد، و خواستهٔ سنجاق‌شدهٔ سشن که هنوز ۱۰ نوشته؟"
+   }
+  ],
+  "reply": "هر مسئله یک «📜 پروندهٔ کامل» دارد که همهٔ حدس‌ها، اصلاح‌ها (با تاریخچه) و تصمیم‌هایش را به ترتیبِ زمان نگه می‌دارد، و «🧭 نقشهٔ مسیرِ مسئله» همان را روی یک خط از صورت تا مقصد نشان می‌دهد؛ هر دو از صفحهٔ همان مسئله باز می‌شوند. کدام را اول ببینیم؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqmwa6icd",
+     "title": "ماندن یا رفتن از تیم",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "تو یه مهمونیِ ۱۰ نفره هر کس با هر کس دقیقاً یه بار دست داده. چند تا دست‌دادن شده؟ و اگه n نفر باشن چی؟",
+     "focused": false
+    },
+    {
+     "id": "t4#new:1",
+     "title": "یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t4#dl1",
+     "what": "جواب بدم",
+     "date": "2026-10-22"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدسِ اولم ۱۰۰ بود"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ نفره"
+    },
+    {
+     "id": "t7#n1",
+     "name": "کاربرانِ فعالِ کنونی",
+     "value": "6000",
+     "unit": "کاربر",
+     "problem_id": "pb_l_mvaqmwa6icd",
+     "value_span": "۶ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "رشدِ ماهانه",
+     "value": "5",
+     "unit": "٪",
+     "problem_id": "pb_l_mvaqmwa6icd",
+     "value_span": "۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "3*3",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "3*2",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "45",
+     "result_span": "۴۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t1#n1",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u6"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqmwa6icd\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqmwa6icd\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqmwa6icd",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqmwa6icd"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqmwa6icd"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

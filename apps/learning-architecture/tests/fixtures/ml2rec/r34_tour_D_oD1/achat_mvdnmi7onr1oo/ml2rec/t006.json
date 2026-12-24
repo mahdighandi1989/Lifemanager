@@ -1,0 +1,310 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi7onr1oo",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-10-18T10:04:00.694Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "امروز عصر امتحان می‌کنم: ۲۰ بار در رو باز و بسته می‌کنم بی‌اینکه قرصی بردارم، و ۲۰ بار هر بار یه قرص برمی‌دارم؛ پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد. راستی یه چیزِ دیگه: همین روش رو میشه برای باتری ماشینم هم زد؟ ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "۰٫۳ تقسیم بر ۰٫۰۵ میشه ۶ برابرِ نویز. اگه نویز تقریباً گاوسی باشه، پله‌ای به اندازهٔ ۶ سیگما رو راحت میشه دید؛ تازه اگه ۱۰ نمونه رو میانگین بگیرم نویز √۱۰ برابر کم میشه. پس زیرمسئلهٔ ۱ حله. ولی زیرمسئلهٔ ۲ رو نمی‌دونم؛ یه روشِ درست می‌خوام نه حدس. این جور کار — پیدا کردنِ یه پله تو سیگنالی که نویز داره و آروم هم می‌لغزه — تو این سامانه جایی داره؟ یا فقط می‌گی «یه چیزی پیدا می‌کنیم»؟"
+   },
+   {
+    "id": "u5",
+    "text": "دیدم ابزارِ «آشکارسازیِ تغییرِ ماندگار (پله)» اومد، خوندمش. برگردیم سرِ همون گامِ زیرمسئلهٔ ۲: طبقِ همین روش، وزنِ پایدارِ قبل از باز کردنِ در رو با وزنِ پایدارِ بعد از بستنش مقایسه می‌کنم — مثلِ ترازوی نانوایی که عدد رو وقتی ثابت نشون میده که چند ثانیه تغییرش از یه حدی کمتر باشه؛ جهشِ وسطش اصلاً حساب نمیشه. پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟"
+   }
+  ],
+  "reply": "آزمایشِ خوبی است: ۲۰ بار بی‌قرص برای هشدارِ اشتباه و ۲۰ بار با قرص برای ازدست‌رفته‌ها، و پیش‌بینیِ «حداکثر ۱» را هم پیش از آزمون نوشتی. باتریِ ماشین هم از همین جنس است — پله یا لغزشِ آرام در سریِ ولتاژ — ولی مسئلهٔ دیگری است با داده‌های خودش. می‌خواهی آن را جدا، به‌عنوانِ مسئلهٔ تازه، نگه داریم تا قاطیِ قرص‌دان نشود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnni8hjmu",
+     "title": "قرص‌دانِ هوشمندِ مادر",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه قرص‌دونِ هوشمند برای مادرم که از روی وزن بفهمه قرصش رو خورده یا نه، و اگه تا ساعت ۱۰ نخورده بود به من پیام بده",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "دقتِ ترازو",
+     "value": "0.01",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۱"
+    },
+    {
+     "id": "t2#n2",
+     "name": "نویزِ ترازو",
+     "value": "0.05",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۵"
+    },
+    {
+     "id": "t2#n3",
+     "name": "وزنِ هر قرص",
+     "value": "0.3",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۳"
+    },
+    {
+     "id": "t2#n4",
+     "name": "خانه‌های قرص‌دان",
+     "value": "7",
+     "unit": "خونه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t2#n3",
+      "t2#n2"
+     ],
+     "result": "6",
+     "result_span": "۶"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] آشکارسازیِ پلهٔ ماندگار در سیگنالِ نویزی و لغزانِ حسگر — قلمروِ سامانه‌ها (یادگیری، ذهن، حلِ مسئ…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "بدانم مادرم قرصِ امروزش را برداشته یا نه، فقط از روی وزنِ قرص‌دان، بی دوربین"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"plans\":[{\"span\":\"امروز عصر امتحان می‌کنم: ۲۰ بار در رو باز و بسته می‌کنم بی‌اینکه قرصی بردارم، و ۲۰ بار هر بار یه قرص برمی‌دارم\",\"what_span\":\"امتحان می‌کنم\",\"when\":{\"span\":\"امروز عصر\",\"hour\":\"\",\"iso\":\"2026-10-18\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"t5#g1\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni8hjmu",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "plans": [
+   {
+    "span": "امروز عصر امتحان می‌کنم: ۲۰ بار در رو باز و بسته می‌کنم بی‌اینکه قرصی بردارم، و ۲۰ بار هر بار یه قرص برمی‌دارم",
+    "what_span": "امتحان می‌کنم",
+    "when": {
+     "span": "امروز عصر",
+     "hour": "",
+     "iso": "2026-10-18"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "t5#g1",
+    "step_id": "",
+    "problem_ref": "pb_l_mvdnni8hjmu",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "NewProblem",
+   "at": "2026-10-18T10:04:00.694Z",
+   "src_msg": "u6",
+   "span": "ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه",
+   "problem_id": "t6#new:1",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#new:1",
+    "statement": "ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t6_2",
+   "kind": "Plan",
+   "at": "2026-10-18T10:04:00.694Z",
+   "src_msg": "u6",
+   "span": "امروز عصر امتحان می‌کنم: ۲۰ بار در رو باز و بسته می‌کنم بی‌اینکه قرصی بردارم، و ۲۰ بار هر بار یه قرص برمی‌دارم",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl1",
+    "text": "امتحان می‌کنم",
+    "when": {
+     "span": "امروز عصر",
+     "hour": "",
+     "iso": "2026-10-18",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "t5#g1",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t6_3",
+   "kind": "Guess",
+   "at": "2026-10-18T10:04:00.694Z",
+   "src_msg": "u6",
+   "span": "پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#g1",
+    "text": "پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,256 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl580u5v",
+ "turn": 24,
+ "msg_id": "u24",
+ "at": "2026-11-22T21:01:56.550Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-22",
+   "jalali": "1405-09-01",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u24",
+   "text": "سلام، امروز اولِ آذره. سرِ برج باید اجاره رو بدم و قسطِ بیمه‌ی عمر رو هم بدم."
+  },
+  "prev": [
+   {
+    "id": "u22",
+    "text": "دستیار، تو از کجا می‌فهمی یه جمله‌م پیش‌بینیه یا داده؟"
+   },
+   {
+    "id": "u23",
+    "text": "سلام. ۲۰ آبان رفتم بانک و قسطِ وام رو دادم. کلاسِ پیشرفته‌ی اکسل دو دوره داره، اولیش ۱ اردیبهشت."
+   }
+  ],
+  "reply": "اجاره و قسطِ بیمهٔ عمر را یادداشت می‌کنم. امروز خودش اولِ آذر است — «سرِ برج» یعنی همین امروز، یا اولِ ماهِ بعد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqcwof",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t12#dl1",
+     "what": "جلسه‌ی رفعِ اشکالِ اکسل با همکارم",
+     "date": "2026-11-03"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    },
+    {
+     "id": "t14#fc2",
+     "text": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqcwof",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t10#k1",
+     "target": "t1#dl2",
+     "old": "2026-10-27",
+     "fix": "2026-10-29",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u24\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"deadlines\",\"span\":\"سرِ برج باید اجاره رو بدم و قسطِ بیمه‌ی عمر رو هم بدم\",\"options\":[\"امروز (۱ آذر)\",\"اولِ ماهِ بعد (۱ دی)\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u24",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "deadlines",
+    "span": "سرِ برج باید اجاره رو بدم و قسطِ بیمه‌ی عمر رو هم بدم",
+    "options": [
+     "امروز (۱ آذر)",
+     "اولِ ماهِ بعد (۱ دی)"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t24_1",
+   "kind": "Hold",
+   "at": "2026-11-22T21:01:56.550Z",
+   "src_msg": "u24",
+   "span": "سرِ برج باید اجاره رو بدم و قسطِ بیمه‌ی عمر رو هم بدم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t24",
+   "payload": {
+    "rid": "t24#h1",
+    "field": "deadlines",
+    "options": [
+     "امروز (۱ آذر)",
+     "اولِ ماهِ بعد (۱ دی)"
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "deadlines",
+   "reason": "uncertain: a quiet hold — nothing booked, no page question (the coach may ask); kept as a held item"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

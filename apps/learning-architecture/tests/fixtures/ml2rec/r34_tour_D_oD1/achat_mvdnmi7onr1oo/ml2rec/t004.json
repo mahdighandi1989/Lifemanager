@@ -1,0 +1,320 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi7onr1oo",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-18T10:00:51.833Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "۰٫۳ تقسیم بر ۰٫۰۵ میشه ۶ برابرِ نویز. اگه نویز تقریباً گاوسی باشه، پله‌ای به اندازهٔ ۶ سیگما رو راحت میشه دید؛ تازه اگه ۱۰ نمونه رو میانگین بگیرم نویز √۱۰ برابر کم میشه. پس زیرمسئلهٔ ۱ حله. ولی زیرمسئلهٔ ۲ رو نمی‌دونم؛ یه روشِ درست می‌خوام نه حدس. این جور کار — پیدا کردنِ یه پله تو سیگنالی که نویز داره و آروم هم می‌لغزه — تو این سامانه جایی داره؟ یا فقط می‌گی «یه چیزی پیدا می‌کنیم»؟"
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "یه جمله: می‌خوام بدونم «مادرم قرصِ امروزش رو برداشته یا نه»، فقط از روی وزنِ قرص‌دون، بی دوربین. داده‌هام: ترازوی دیجیتالِ کوچیک با سنسور لودسل که دقتش ۰٫۰۱ گرمه ولی نویزش حدود ۰٫۰۵ گرمه؛ هر قرص ۰٫۳ گرمه؛ قرص‌دون ۷ خونه داره. شرط: ارزون، بی دوربین، و مادرم هیچ کار اضافه‌ای نکنه. این چیزایی که گفتم یه جا ثبت میشه که بعداً ببینم؟"
+   },
+   {
+    "id": "u3",
+    "text": "آره، تو 🔭 بسازش. نامعلوم‌ها: یکی اینکه ۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه؛ اون یکی سخت‌تره: وقتی مادرم درِ قرص‌دون رو باز و بسته می‌کنه یا قرص‌دون رو جابه‌جا می‌کنه، وزن یه لحظه می‌پره؛ و با گرم و سرد شدنِ اتاق هم آروم آروم عوض میشه (دریفت). چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟"
+   }
+  ],
+  "reply": "حسابِ زیرمسئلهٔ ۱ می‌خواند: پله شش برابرِ نویز است و میانگینِ ۱۰ نمونه نویز را حدودِ √۱۰ برابر کم می‌کند. برای زیرمسئلهٔ ۲ صادقانه: این سامانه جای مشخصی برایش ندارد — «استدلالِ آماری» نمونه‌گیری و بازگشت به میانگین است و تکنیکِ «تمایزِ سیگنال از نویز» برای ادعا و خبر؛ هیچ‌کدام روشِ جدا کردنِ پلهٔ ماندگار از پرشِ گذرا و لغزشِ آرام را ندارد. برگه‌ای برای ساختنش بررسی می‌کنم و همین گام منتظرِ آن می‌ماند؛ تا برسد، کدام بخشِ دیگرِ نقشه را جلو می‌بری؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnni8hjmu",
+     "title": "قرص‌دانِ هوشمندِ مادر",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه قرص‌دونِ هوشمند برای مادرم که از روی وزن بفهمه قرصش رو خورده یا نه، و اگه تا ساعت ۱۰ نخورده بود به من پیام بده",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "دقتِ ترازو",
+     "value": "0.01",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۱"
+    },
+    {
+     "id": "t2#n2",
+     "name": "نویزِ ترازو",
+     "value": "0.05",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۵"
+    },
+    {
+     "id": "t2#n3",
+     "name": "وزنِ هر قرص",
+     "value": "0.3",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۳"
+    },
+    {
+     "id": "t2#n4",
+     "name": "خانه‌های قرص‌دان",
+     "value": "7",
+     "unit": "خونه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "بدانم مادرم قرصِ امروزش را برداشته یا نه، فقط از روی وزنِ قرص‌دان، بی دوربین"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۰٫۳ تقسیم بر ۰٫۰۵ میشه ۶\",\"expr\":\"$1/$2\",\"inputs\":[\"t2#n3\",\"t2#n2\"],\"result\":\"6\",\"result_span\":\"۶\",\"approx\":false,\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس زیرمسئلهٔ ۱ حله\",\"kind\":\"partial\",\"value\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":true,\"span\":\"ولی زیرمسئلهٔ ۲ رو نمی‌دونم\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"answers\":[],\"prereq\":[{\"concept\":\"آشکارسازیِ پله در سیگنالِ نویزی و لغزان\",\"step_id\":\"\",\"span\":\"پیدا کردنِ یه پله تو سیگنالی که نویز داره و آروم هم می‌لغزه\",\"parent\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"اگه نویز تقریباً گاوسی باشه، پله‌ای به اندازهٔ ۶ سیگما رو راحت میشه دید\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni8hjmu",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۰٫۳ تقسیم بر ۰٫۰۵ میشه ۶",
+    "expr": "$1/$2",
+    "inputs": [
+     "t2#n3",
+     "t2#n2"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "problem_ref": "pb_l_mvdnni8hjmu",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس زیرمسئلهٔ ۱ حله",
+    "kind": "partial",
+    "value": "",
+    "problem_ref": "pb_l_mvdnni8hjmu",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": true,
+   "span": "ولی زیرمسئلهٔ ۲ رو نمی‌دونم",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "answers": [],
+  "prereq": [
+   {
+    "concept": "آشکارسازیِ پله در سیگنالِ نویزی و لغزان",
+    "step_id": "",
+    "span": "پیدا کردنِ یه پله تو سیگنالی که نویز داره و آروم هم می‌لغزه",
+    "parent": "",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  ],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه نویز تقریباً گاوسی باشه، پله‌ای به اندازهٔ ۶ سیگما رو راحت میشه دید",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Calc",
+   "at": "2026-10-18T10:00:51.833Z",
+   "src_msg": "u4",
+   "span": "۰٫۳ تقسیم بر ۰٫۰۵ میشه ۶",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c1",
+    "expr": "$1/$2",
+    "inputs": [
+     "t2#n3",
+     "t2#n2"
+    ],
+    "result": "6",
+    "result_span": "۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t2#n3",
+     "t2#n2"
+    ],
+    "result": "6",
+    "expr": "$1/$2",
+    "vals": [
+     "0.3",
+     "0.05"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Result",
+   "at": "2026-10-18T10:00:51.833Z",
+   "src_msg": "u4",
+   "span": "پس زیرمسئلهٔ ۱ حله",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#r1",
+    "kind": "partial",
+    "value": "",
+    "step": "",
+    "text": "پس زیرمسئلهٔ ۱ حله",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_3",
+   "kind": "Stuck",
+   "at": "2026-10-18T10:00:51.833Z",
+   "src_msg": "u4",
+   "span": "ولی زیرمسئلهٔ ۲ رو نمی‌دونم",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "value": true
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_4",
+   "kind": "Prereq",
+   "at": "2026-10-18T10:00:51.833Z",
+   "src_msg": "u4",
+   "span": "پیدا کردنِ یه پله تو سیگنالی که نویز داره و آروم هم می‌لغزه",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "concept": "آشکارسازیِ پله در سیگنالِ نویزی و لغزان",
+    "step_id": "",
+    "parent": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

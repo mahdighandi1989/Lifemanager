@@ -1,0 +1,235 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi7onr1oo",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-18T10:00:31.888Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "آره، تو 🔭 بسازش. نامعلوم‌ها: یکی اینکه ۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه؛ اون یکی سخت‌تره: وقتی مادرم درِ قرص‌دون رو باز و بسته می‌کنه یا قرص‌دون رو جابه‌جا می‌کنه، وزن یه لحظه می‌پره؛ و با گرم و سرد شدنِ اتاق هم آروم آروم عوض میشه (دریفت). چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟"
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. یه ایده دارم: یه قرص‌دونِ هوشمند برای مادرم که از روی وزن بفهمه قرصش رو خورده یا نه، و اگه تا ساعت ۱۰ نخورده بود به من پیام بده. می‌خوام از ایده برسم به یه نقشهٔ واقعی که بشه ساختش. راستی قبلش بگو: این سامانه اصلاً برای این‌جور کارها ساخته شده یا فقط برای مسئله‌های ریاضی؟"
+   },
+   {
+    "id": "u2",
+    "text": "یه جمله: می‌خوام بدونم «مادرم قرصِ امروزش رو برداشته یا نه»، فقط از روی وزنِ قرص‌دون، بی دوربین. داده‌هام: ترازوی دیجیتالِ کوچیک با سنسور لودسل که دقتش ۰٫۰۱ گرمه ولی نویزش حدود ۰٫۰۵ گرمه؛ هر قرص ۰٫۳ گرمه؛ قرص‌دون ۷ خونه داره. شرط: ارزون، بی دوربین، و مادرم هیچ کار اضافه‌ای نکنه. این چیزایی که گفتم یه جا ثبت میشه که بعداً ببینم؟"
+   }
+  ],
+  "reply": "در 🔭 می‌سازمش. دو نامعلومت روشن‌اند: دیده‌شدنِ ۰٫۳ گرم در دلِ نویز، و جدا کردنِ پلهٔ واقعی از پرشِ در و لغزشِ آرامِ دما. یکی‌یکی؛ کدام را اول برمی‌داری و با کدام داده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnni8hjmu",
+     "title": "قرص‌دانِ هوشمندِ مادر",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه قرص‌دونِ هوشمند برای مادرم که از روی وزن بفهمه قرصش رو خورده یا نه، و اگه تا ساعت ۱۰ نخورده بود به من پیام بده",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "دقتِ ترازو",
+     "value": "0.01",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۱"
+    },
+    {
+     "id": "t2#n2",
+     "name": "نویزِ ترازو",
+     "value": "0.05",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۵"
+    },
+    {
+     "id": "t2#n3",
+     "name": "وزنِ هر قرص",
+     "value": "0.3",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۳"
+    },
+    {
+     "id": "t2#n4",
+     "name": "خانه‌های قرص‌دان",
+     "value": "7",
+     "unit": "خونه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "بدانم مادرم قرصِ امروزش را برداشته یا نه، فقط از روی وزنِ قرص‌دان، بی دوربین"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni8hjmu\",\"new_problems\":[],\"parts\":{\"unknown\":[{\"span\":\"۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},{\"span\":\"چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdnni8hjmu\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni8hjmu",
+  "new_problems": [],
+  "parts": {
+   "unknown": [
+    {
+     "span": "۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه",
+     "problem_ref": "pb_l_mvdnni8hjmu"
+    },
+    {
+     "span": "چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟",
+     "problem_ref": "pb_l_mvdnni8hjmu"
+    }
+   ],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdnni8hjmu"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdnni8hjmu"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Part",
+   "at": "2026-10-18T10:00:31.888Z",
+   "src_msg": "u3",
+   "span": "۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt1",
+    "role": "unknown",
+    "text": "۰٫۳ گرم از دلِ نویز قابل تشخیصه یا نه"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Part",
+   "at": "2026-10-18T10:00:31.888Z",
+   "src_msg": "u3",
+   "span": "چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟",
+   "problem_id": "pb_l_mvdnni8hjmu",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt2",
+    "role": "unknown",
+    "text": "چطوری بفهمم یه پلهٔ واقعیِ ۰٫۳ گرمی بوده؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

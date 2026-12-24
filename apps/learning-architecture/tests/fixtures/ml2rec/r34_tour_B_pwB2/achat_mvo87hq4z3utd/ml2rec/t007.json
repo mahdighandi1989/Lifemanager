@@ -1,0 +1,516 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvo87hq4z3utd",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-10-25T19:35:42.472Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "یه چیزی رو پس می‌گیرم: اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود؛ حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "گامِ ۴ رو که قبول کردی، خوبه. ولی حکمِ گامِ ۵ رو قبول ندارم: شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه."
+   },
+   {
+    "id": "u6",
+    "text": "نه، بس نیست! نمره‌ی ۲ برای مادر رو از خودم درآوردم؛ باید با خودش حرف بزنم."
+   }
+  ],
+  "reply": "باشد — پس‌گرفتنت را برای صفحه فرستادم: حکمِ گامِ ۵ همان می‌ماند، یعنی «با اختلافِ زیاد» درست نبود. حالا مهم‌ترین گام پیشِ روی توست: گفت‌وگو با مادرت. کی و چطور می‌خواهی این را با او در میان بگذاری؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "با خودش حرف بزنم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "جواب بدم",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "حقوق ۳۰"
+    },
+    {
+     "id": "t1#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "مسکن ۲۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "مدرسه ۲۰"
+    },
+    {
+     "id": "t1#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "رفت‌وآمد ۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "نمرهٔ حقوقِ شیراز",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    },
+    {
+     "id": "t1#n6",
+     "name": "نمرهٔ مسکنِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n7",
+     "name": "نمرهٔ مدرسهٔ شیراز",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n8",
+     "name": "نمرهٔ رفت‌وآمدِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n9",
+     "name": "نمرهٔ حقوقِ تهران",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n10",
+     "name": "نمرهٔ مسکنِ تهران",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n11",
+     "name": "نمرهٔ مدرسهٔ تهران",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n12",
+     "name": "نمرهٔ رفت‌وآمدِ تهران",
+     "value": "3",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t3#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t3#n5",
+     "name": "وزنِ مراقبت از مادر",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n6",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "2",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t3#n7",
+     "name": "نمرهٔ مادرِ تهران",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n5",
+      "t1#n2",
+      "t1#n6",
+      "t1#n3",
+      "t1#n7",
+      "t1#n4",
+      "t1#n8"
+     ],
+     "result": "8.7",
+     "result_span": "۸٫۷",
+     "replaced_by": "t4#c1"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n9",
+      "t1#n2",
+      "t1#n10",
+      "t1#n3",
+      "t1#n11",
+      "t1#n4",
+      "t1#n12"
+     ],
+     "result": "6.05",
+     "result_span": "۶٫۰۵",
+     "replaced_by": "t4#c2"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2+$3+$4",
+     "inputs": [
+      "t1#n1",
+      "t1#n2",
+      "t1#n3",
+      "t1#n4"
+     ],
+     "result": "110",
+     "result_span": "۱۱۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1+$2+$3+$4+$5",
+     "inputs": [
+      "t3#n1",
+      "t3#n2",
+      "t3#n3",
+      "t3#n4",
+      "t3#n5"
+     ],
+     "result": "100",
+     "result_span": "۱۰۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n5",
+      "t3#n2",
+      "t1#n6",
+      "t3#n3",
+      "t1#n7",
+      "t3#n4",
+      "t1#n8",
+      "t3#n5",
+      "t3#n6"
+     ],
+     "result": "6.7",
+     "result_span": "۶٫۷"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n9",
+      "t3#n2",
+      "t1#n10",
+      "t3#n3",
+      "t1#n11",
+      "t3#n4",
+      "t1#n12",
+      "t3#n5",
+      "t3#n7"
+     ],
+     "result": "6.3",
+     "result_span": "۶٫۳"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t3#k1",
+     "target": "t1#n1",
+     "old": "40",
+     "fix": "30",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#k2",
+     "target": "t1#n2",
+     "old": "30",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#k3",
+     "target": "t1#n3",
+     "old": "25",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#k4",
+     "target": "t1#n4",
+     "old": "15",
+     "fix": "10",
+     "msg_id": "u3"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود\",\"mode\":\"fix\",\"target\":{\"kind\":\"said\",\"id\":\"\",\"msg_id\":\"u5\",\"old_span\":\"حکمِ گامِ ۵ رو قبول ندارم\"},\"fix_span\":\"حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u5",
+     "old_span": "حکمِ گامِ ۵ رو قبول ندارم"
+    },
+    "fix_span": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
+  }
+ ],
+ "asks": [
+  {
+   "kind": "recheck",
+   "field": "retract",
+   "i": 0,
+   "span": "",
+   "src_msg": "u7",
+   "why": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "recheck",
+  "field": "retract",
+  "key": "u7|recheck|retract|0",
+  "options": [
+   "yes",
+   "no",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "retract",
+   "i": "0",
+   "src_msg": "u7",
+   "why": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
+  },
+  "vars": {
+   "span": "",
+   "options": [],
+   "why": "the target is her final answer (t5#r1 «شیراز هنوز جلوتره، ۶٫۷ از ۶٫۳ بیشتره دیگه؛ نتیجه‌م همونه», store) — a take-back of an answer is kind ans, not said"
+  },
+  "src": "ev49",
+  "id": "q_recheck_1",
+  "seq": 1,
+  "born": 7,
+  "bornTurn": "u7",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u7",
+    "n": 7,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

@@ -1,0 +1,405 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvnvl95vphxma",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2026-11-02T13:44:30.260Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-02",
+   "jalali": "1405-08-11",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "راستی عمقِ مخزن رو ۱٫۵ متر نوشتم، ولی بنّا امروز گفت بیشتر از ۱۲۰ سانت نمی‌تونه بکنه، زیرش سنگه."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "ببخشید، یه اصلاح: ضریبِ جمع‌آوری رو ۰٫۷ گفتم ولی برای بامِ ایزوگامی ۰٫۷۵ ـه نه ۰٫۷. با این حساب مخزنِ ۲۰ مترمکعبی هنوز کافیه؟"
+   },
+   {
+    "id": "u11",
+    "text": "کفِ مخزن رو هم حساب کردم: ۳ متر در ۴ متر = ۱۲ مترمربع، با عمقِ ۱٫۵ متر حجمش ۱۲ × ۱٫۵ = ۱۸ متر مکعب میشه. اگه جا کم بود و کف رو ۲٫۵ متر در ۴ متر بگیرم = ۱۲ مترمربع، همون ۱۸ مترمکعب میشه. تبخیرِ تابستون هم حدودِ ۲۰ درصده: ۲۰ درصدِ ۱۸ مترمکعب = ۳٫۶ مترمکعب."
+   }
+  ],
+  "reply": "این دادهٔ واقعیِ تازه را برای صفحه فرستادم تا عمق ۱۲۰ سانتی‌متر شود — دقت کن که واحدش با بقیه فرق دارد. با کفِ ۳ در ۴ و عمقِ ۱۲۰ سانتی‌متر، حجمِ مخزن به مترمکعب چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvnvlwlcj3c",
+     "title": "اندازهٔ مخزنِ آبِ باران برای باغ پسته",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "مخزن چقدر بزرگ بسازم؟ بتنی بسازم یا پلاستیکی بخرم؟ کجا بذارم؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t5#pl1",
+     "text": "یه مخزن بتنی ۱۷ مترمکعبی کنار دیوار شمالی انبار می‌سازم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "مساحت بام",
+     "value": "180",
+     "unit": "m^2",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۱۸۰"
+    },
+    {
+     "id": "t4#n2",
+     "name": "بارش",
+     "value": "0.12",
+     "unit": "m",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "0.12"
+    },
+    {
+     "id": "t5#n1",
+     "name": "ضریب جمع‌آوری",
+     "value": "0.75",
+     "unit": "",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۰٫۷۵"
+    },
+    {
+     "id": "t9#n1",
+     "name": "قیمت مخزن پلاستیکی ۱۰ مترمکعبی",
+     "value": "18000000",
+     "unit": "",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۱۸ میلیون"
+    },
+    {
+     "id": "t9#n2",
+     "name": "قیمت مخزن بتنی ۲۰ مترمکعبی",
+     "value": "25000000",
+     "unit": "",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۲۵ میلیون"
+    },
+    {
+     "id": "t11#n1",
+     "name": "طول کف",
+     "value": "3",
+     "unit": "متر",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۳"
+    },
+    {
+     "id": "t11#n2",
+     "name": "عرض کف",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۴"
+    },
+    {
+     "id": "t11#n3",
+     "name": "عمق مخزن",
+     "value": "1.5",
+     "unit": "متر",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۱٫۵"
+    },
+    {
+     "id": "t11#n4",
+     "name": "طول کف (اگر جا کم بود)",
+     "value": "2.5",
+     "unit": "متر",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۲٫۵"
+    },
+    {
+     "id": "t11#n5",
+     "name": "تبخیر تابستان",
+     "value": "20",
+     "unit": "درصد",
+     "problem_id": "pb_l_mvnvlwlcj3c",
+     "value_span": "۲۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t4#n1",
+      "t4#n2"
+     ],
+     "result": "24",
+     "result_span": "24"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t4#c1",
+      "t5#n1"
+     ],
+     "result": "19.2",
+     "result_span": "۱۹.۲",
+     "replaced_by": "t6#c1"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t4#c1",
+      "t5#n1"
+     ],
+     "result": "16.8",
+     "result_span": "۱۶.۸"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "2*$1",
+     "inputs": [
+      "t9#n1"
+     ],
+     "result": "36000000",
+     "result_span": "۳۶ میلیون"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t11#n1",
+      "t11#n2"
+     ],
+     "result": "12",
+     "result_span": "۱۲"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "$1*$2",
+     "inputs": [
+      "t11#c1",
+      "t11#n3"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t11#c3",
+     "expr": "$1*$2",
+     "inputs": [
+      "t11#n4",
+      "t11#n2"
+     ],
+     "result": "12",
+     "result_span": "۱۲"
+    },
+    {
+     "id": "t11#c4",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t11#n5",
+      "t11#c2"
+     ],
+     "result": "3.6",
+     "result_span": "۳٫۶"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t5#n1",
+     "old": "0.8",
+     "fix": "0.7",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t6#k2",
+     "target": "t5#pl1",
+     "old": "۲۰",
+     "fix": "۱۷",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t7#k1",
+     "target": "t4#n1",
+     "old": "200",
+     "fix": "180",
+     "msg_id": "u7"
+    },
+    {
+     "id": "t10#k1",
+     "target": "t5#n1",
+     "old": "0.7",
+     "fix": "0.75",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u12\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvnvlwlcj3c\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvnvlwlcj3c\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvnvlwlcj3c\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"عمقِ مخزن رو ۱٫۵ متر نوشتم، ولی بنّا امروز گفت بیشتر از ۱۲۰ سانت نمی‌تونه بکنه\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t11#n3\",\"msg_id\":\"u11\",\"old_span\":\"۱٫۵\"},\"fix_span\":\"۱۲۰ سانت\",\"fix_value\":\"120\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvnvlwlcj3c\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvnvlwlcj3c\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvnvlwlcj3c\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvnvlwlcj3c",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvnvlwlcj3c"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvnvlwlcj3c"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "عمقِ مخزن رو ۱٫۵ متر نوشتم، ولی بنّا امروز گفت بیشتر از ۱۲۰ سانت نمی‌تونه بکنه",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t11#n3",
+     "msg_id": "u11",
+     "old_span": "۱٫۵"
+    },
+    "fix_span": "۱۲۰ سانت",
+    "fix_value": "120",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvnvlwlcj3c"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvnvlwlcj3c"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvnvlwlcj3c"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t12_1",
+   "kind": "Correction",
+   "at": "2026-11-02T13:44:30.260Z",
+   "src_msg": "u12",
+   "span": "عمقِ مخزن رو ۱٫۵ متر نوشتم، ولی بنّا امروز گفت بیشتر از ۱۲۰ سانت نمی‌تونه بکنه",
+   "problem_id": "pb_l_mvnvlwlcj3c",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "corr_id": "t12#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t11#n3",
+     "msg_id": "u11",
+     "old_span": "۱٫۵"
+    },
+    "fix_span": "۱۲۰ سانت",
+    "fix_value": "120",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

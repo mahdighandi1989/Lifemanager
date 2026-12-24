@@ -1,0 +1,282 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq2fuon25",
+ "turn": 16,
+ "msg_id": "u16",
+ "at": "2026-11-12T09:00:33.014Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-12",
+   "jalali": "1405-08-21",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u16",
+   "text": "امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم؛ چهار مربع و لانهٔ کبوتری یادم بود ولی این‌که چرا قطر بیشترین فاصله‌ست و مرز رو یادم رفته بود — حدود ۴۵ درصد."
+  },
+  "prev": [
+   {
+    "id": "u14",
+    "text": "اشتباه کردم که دیشب تا دیروقت بیدار موندم، امروز خسته‌ام. معلمم هم گفت «اشتباه گفتی، ۱۲ نقطه لازمه»، ولی من مطمئن نیستم حق با اون باشه."
+   },
+   {
+    "id": "u15",
+    "text": "یه اصلاح دربارهٔ حدسم: گفتم بیشترین فاصله توی مثلثِ ضلع ۱ ارتفاعشه یعنی √۳/۲ — اشتباه گفتم؛ بیشترین فاصله خودِ ضلعه، یعنی ۱."
+   }
+  ],
+  "reply": "بازیابیِ بی‌نگاهت را با همان ۴۵ درصد در پروندهٔ تمرین ثبت کردم: اسکلت را داشتی، چرایی‌ها افتاده بود. نوبتِ بعد اول همان دو تکه را از حافظه بنویس: چرا قطر بیشترین فاصله است و نقطهٔ روی مرز چه می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvggddf598o",
+     "title": "نه نقطه در مثلثِ متساوی‌الاضلاع",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvc62j03g3k",
+     "title": "اگر ۴ نقطه باشد، حکم هنوز درست است؟",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvggd62nu8d",
+     "title": "با شش نقطه و فاصلهٔ کوچک‌تر چه؟",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvaqme38rcy",
+     "title": "پنج نقطه در مربعِ واحد",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "ثابت کنید از هر ۵ نقطه داخل یک مربع به ضلع ۱، دو تا هستند که فاصله‌شان حداکثر √۲/۲ است.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t10#pl1",
+     "text": "برهانِ کاملشو می‌نویسم",
+     "when": "2026-10-22"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "فکر کنم حل شد"
+    },
+    {
+     "id": "t9#g1",
+     "text": "بیشترین فاصلهٔ دو نقطه توی مثلثِ ضلع ۱ می‌شه ارتفاعش، یعنی √۳/۲"
+    }
+   ],
+   "data": [
+    {
+     "id": "t7#n1",
+     "name": "تعدادِ نقطه‌ها",
+     "value": "10",
+     "unit": "نقطه",
+     "problem_id": "pb_l_mvggddf598o",
+     "value_span": "۱۰ نقطه"
+    },
+    {
+     "id": "t7#n2",
+     "name": "ضلعِ مثلث",
+     "value": "3",
+     "unit": "",
+     "problem_id": "pb_l_mvggddf598o",
+     "value_span": "۳"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t7#n1",
+     "old": "9",
+     "fix": "10",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t13#k1",
+     "target": "t10#pl1",
+     "old": "2026-10-21",
+     "fix": "2026-10-22",
+     "msg_id": "u13"
+    },
+    {
+     "id": "t15#k1",
+     "target": "t9#g1",
+     "old": "ارتفاعشه یعنی √۳/۲",
+     "fix": "خودِ ضلعه، یعنی ۱",
+     "msg_id": "u15"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvc62j03g3k",
+     "text": "چهار نقطه در چهار گوشه: کمترین فاصله ضلع است یعنی ۱، و ۱ > √۲/۲ ≈ ۰٫۷۱؛ پس هیچ دو نقطه‌ای فاصلهٔ حداکثر √۲/۲ ندارند — حکم برای ۴ نقطه نادرست است"
+    },
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "مربع را با دو خط وسط به چهار مربعِ کوچک با ضلع 1/2 تقسیم می‌کنم؛ قطرِ هر کدام sqrt((1/2)^2 + (1/2)^2) = sqrt(2)/2"
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "پنج نقطه در چهار مربعِ کوچک‌اند، پس دست‌کم دو نقطه در یک مربعِ کوچک می‌افتند"
+    },
+    {
+     "id": "ls3",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "فاصلهٔ دو نقطه درونِ یک مربع از قطرِ آن بیشتر نیست، پس ≤ √۲/۲"
+    },
+    {
+     "id": "ls4",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "مربع‌های کوچک را بسته می‌گیرم (با مرزشان)؛ نقطهٔ روی خطِ مشترک را به یکی از آن‌ها می‌دهم — هر نقطه دست‌کم در یک مربعِ بسته است"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u16\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqme38rcy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqme38rcy\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvaqme38rcy\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-11-12\"},\"problem_ref\":\"pb_l_mvaqme38rcy\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqme38rcy\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvaqme38rcy\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvaqme38rcy\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u16",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqme38rcy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvaqme38rcy"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvaqme38rcy"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-12"
+    },
+    "problem_ref": "pb_l_mvaqme38rcy"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqme38rcy"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvaqme38rcy"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvaqme38rcy"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t16_1",
+   "kind": "Past",
+   "at": "2026-11-12T09:00:33.014Z",
+   "src_msg": "u16",
+   "span": "امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم",
+   "problem_id": "pb_l_mvaqme38rcy",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-12",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

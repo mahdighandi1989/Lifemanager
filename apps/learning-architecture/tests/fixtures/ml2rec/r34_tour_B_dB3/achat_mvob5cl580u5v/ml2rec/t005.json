@@ -1,0 +1,284 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl580u5v",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-10-25T20:56:58.838Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "۸۰ درصد مطمئنم شنبه جدولِ محوری رو یاد می‌گیرم و ۶۰ درصد که نمودارها رو هم."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "پیش‌بینیم: فکر کنم ۷۰ درصد تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم. شاید ۴۰٪ فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه. دوره‌ی آنلاینِ اکسل با ۲۰٪ تخفیف میشه ۸۰۰ هزار: ۱ میلیون × ۰٫۸ = ۸۰۰ هزار. سؤالای نمونه ۱۰ درصد پرت دارن، یعنی ۲ تا از ۲۰ تا."
+   },
+   {
+    "id": "u4",
+    "text": "آره، پنجشنبه درسته."
+   }
+  ],
+  "reply": "هر دو را جدا ثبت می‌کنم: «شنبه جدولِ محوری رو یاد می‌گیرم» ۸۰٪ و «نمودارها رو هم یاد می‌گیرم» ۶۰٪. جدولِ محوری و نمودار خوب‌اند، ولی گره‌ات VLOOKUP بود — در آن کجا گیر می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqcwof",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "بانک",
+     "when": "2026-10-26"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "به بیمه زنگ بزنم که بیمه‌ی ماشین رو تمدید کنه",
+     "date": "2026-10-27"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تو آزمونِ نمونه‌ی پنجشنبه ۱۲ تا رو درست می‌زنم",
+     "p": 70
+    },
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqcwof",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqcwof\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"شنبه جدولِ محوری رو یاد می‌گیرم\",\"p\":80,\"p_span\":\"۸۰ درصد مطمئنم\",\"due\":{\"span\":\"شنبه\",\"hour\":\"\",\"iso\":\"2026-10-31\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"},\"problem_ref\":\"pb_l_mvob5jqcwof\"},{\"span\":\"نمودارها رو هم\",\"p\":60,\"p_span\":\"۶۰ درصد\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"},\"problem_ref\":\"pb_l_mvob5jqcwof\"}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvob5jqcwof\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqcwof",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvob5jqcwof"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "شنبه جدولِ محوری رو یاد می‌گیرم",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "شنبه",
+     "hour": "",
+     "iso": "2026-10-31"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "pb_l_mvob5jqcwof"
+   },
+   {
+    "span": "نمودارها رو هم",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "pb_l_mvob5jqcwof"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvob5jqcwof"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Forecast",
+   "at": "2026-10-25T20:56:58.838Z",
+   "src_msg": "u5",
+   "span": "شنبه جدولِ محوری رو یاد می‌گیرم",
+   "problem_id": "pb_l_mvob5jqcwof",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#fc1",
+    "q": "شنبه جدولِ محوری رو یاد می‌گیرم",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "شنبه",
+     "hour": "",
+     "iso": "2026-10-31",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "Forecast",
+   "at": "2026-10-25T20:56:58.838Z",
+   "src_msg": "u5",
+   "span": "نمودارها رو هم",
+   "problem_id": "pb_l_mvob5jqcwof",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#fc2",
+    "q": "نمودارها رو هم",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

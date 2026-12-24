@@ -1,0 +1,212 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0kzd6iy5hs9",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2026-10-18T20:25:36.558Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "به اپ. حالا یه چیزی می‌خوام ببینم: گفتی یه «نقشهٔ مسیر» داره که از کجا شروع کردم و الان کجام. نشونم بده. و بگو اون اصلاحِ ۱۵ به ۱۲ کجای نقشه‌ست."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "روی ۱۰، که اگه هفته‌ی بد بود هم عقب نیفتم. اولویت هم: کتاب اول، چون ویراستار منتظره؛ اپ دوم؛ دوره سوم. پس هفته‌ای ۶ ساعت کتاب، ۳ ساعت اپ، ۱ ساعت دوره."
+   },
+   {
+    "id": "u7",
+    "text": "حدود ۱۲۰ ساعت مونده، پس بسه. ولی صبر کن، یه اصلاح: اول گفتم «هفته‌ای ۱۵ ساعت وقتِ آزاد» — اشتباه گفتم، واقعیش ۱۲ ساعته. ببینم دنبالش چی عوض میشه، همون‌طور که گفتی."
+   }
+  ],
+  "reply": "نقشهٔ مسیرِ همین مسئله را باز می‌کنم: از مبدأ (صورت) تا مقصد، با جایی که الان هستی؛ اصلاحِ ۱۵ به ۱۲ هم روی همان خط به‌شکلِ یک «برگشت» دیده می‌شود. فعلاً صورتِ مسئله و دو پیش‌نویس هنوز ۱۵ دارند تا خودت «بله» بزنی.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0l0fyhqsm",
+     "title": "سه پروژه و ۱۵ ساعت در هفته",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "۶ ساعت کتاب، ۳ ساعت اپ، ۱ ساعت دوره",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ آزادِ هفتگی",
+     "value": "12",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ ساعته"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وقتِ آزادِ هفته‌های بد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t7#n1",
+     "name": "ساعتِ ماندهٔ کتاب",
+     "value": "120",
+     "unit": "ساعت",
+     "problem_id": "pb_l_my0l0fyhqsm",
+     "value_span": "۱۲۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "t1#n1",
+     "old": "15",
+     "fix": "12",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "ترتیب و تقسیمِ ۱۲ ساعتِ آزادِ هفته میانِ سه پروژه: کتاب، اپ و دورهٔ آموزشی"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u8\",\"register\":{\"value\":\"to\",\"span\":\"نشونم بده\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_my0l0fyhqsm\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_my0l0fyhqsm\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "to",
+   "span": "نشونم بده"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0l0fyhqsm",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_my0l0fyhqsm"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_my0l0fyhqsm"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Register",
+   "at": "2026-10-18T20:25:36.558Z",
+   "src_msg": "u8",
+   "span": "نشونم بده",
+   "problem_id": "pb_l_my0l0fyhqsm",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

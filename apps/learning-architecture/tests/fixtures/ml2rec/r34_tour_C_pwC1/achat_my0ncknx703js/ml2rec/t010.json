@@ -1,0 +1,641 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0ncknx703js",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-10-21T21:35:08.169Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-21",
+   "jalali": "1405-07-29",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "پس با ۲٫۵ هکتار: پمپ باید ۱۲۵ متر مکعب رو تو ۸ ساعت بده، یعنی ۱۵٫۶ متر مکعب در ساعت؛ توانِ آبی ≈ ۱۷۰۰ وات، با راندمانِ ۵۵٪ ≈ ۳۱۰۰ وات؛ انرژی ≈ ۲۴٫۸ کیلووات‌ساعت؛ ÷ ۲٫۱ ≈ ۱۱٫۸ ⇒ ۱۲ پنل. گامِ ۴ هم هنوز منتظرِ برگه‌ست. جمع‌بندی کن تا کجا رسیدم."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "یه اصلاح: روزِ اول گفتم باغ ۲ هکتاره — اشتباه گفتم، ۲٫۵ هکتاره."
+   },
+   {
+    "id": "u9",
+    "text": "حالا یعنی همه‌ی حساب‌ها، فرم‌ها و مقصدِ نقشه با این عوض شد؟ نیازِ آبی الان باید ۱۲۵ متر مکعب باشه، نه؟"
+   }
+  ],
+  "reply": "همهٔ عددها را وارسی کردم و درست است. جمع‌بندی: گامِ ۱ — ۱۲۵ متر مکعب در روز ✓. گامِ ۲ — ۱۵٫۶ متر مکعب در ساعت، توانِ آبی ≈ ۱۷۰۰ وات و با بازدهِ ۵۵٪ ≈ ۳۱۰۰ وات ✓. گامِ ۳ — ۲۴٫۸ کیلووات‌ساعت در روز ÷ ۲٫۱ ⇒ ۱۲ پنل ✓. گامِ ۴ — زمان‌بندی با آبِ شور، منتظرِ برگهٔ #۱۰۱. پیش از برگه، یک گامِ کوچک از خودت: حسگرِ رطوبت به‌تنهایی شوریِ خاک را می‌بیند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0ndhh7geg",
+     "title": "آبیاری قطره‌ای با پمپ خورشیدی",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "آبیاری قطره‌ای با پمپ خورشیدی که خودش تصمیم بگیره کی آبیاری کنه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه حسگرِ رطوبتِ خاک می‌ذارم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مساحتِ باغ",
+     "value": "2.5",
+     "unit": "هکتار",
+     "problem_id": "t1#new:1",
+     "value_span": "۲٫۵ هکتاره"
+    },
+    {
+     "id": "t1#n2",
+     "name": "نیازِ روزانهٔ آب",
+     "value": "5",
+     "unit": "میلی‌متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "عمقِ آب",
+     "value": "40",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۰"
+    },
+    {
+     "id": "t1#n4",
+     "name": "ساعتِ پمپاژ",
+     "value": "8",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n5",
+     "name": "شوریِ آبِ چاه",
+     "value": "6",
+     "unit": "دسی‌زیمنس",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t2#n1",
+     "name": "راندمانِ پمپ",
+     "value": "55",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۵"
+    },
+    {
+     "id": "t3#n1",
+     "name": "ساعتِ آفتاب",
+     "value": "6",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t3#n2",
+     "name": "توانِ هر پنل",
+     "value": "350",
+     "unit": "وات",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۵۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*10000*$2/1000",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "100",
+     "result_span": "۱۰۰",
+     "replaced_by": "t9#c1"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n4"
+     ],
+     "result": "12.5",
+     "result_span": "۱۲٫۵"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "1000*9.8*($1/3600)*$2",
+     "inputs": [
+      "t1#c2",
+      "t1#n3"
+     ],
+     "result": "1360",
+     "result_span": "۱۳۶۰"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "4*350",
+     "inputs": [],
+     "result": "1400",
+     "result_span": "۱۴۰۰"
+    },
+    {
+     "id": "t2#c1",
+     "expr": "$1/($2/100)",
+     "inputs": [
+      "t1#c3",
+      "t2#n1"
+     ],
+     "result": "2470",
+     "result_span": "۲۴۷۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1*$2/1000",
+     "inputs": [
+      "t2#c1",
+      "t1#n4"
+     ],
+     "result": "19.8",
+     "result_span": "۱۹٫۸"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1*$2/1000",
+     "inputs": [
+      "t3#n2",
+      "t3#n1"
+     ],
+     "result": "2.1",
+     "result_span": "۲٫۱"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/$2",
+     "inputs": [
+      "t3#c1",
+      "t3#c2"
+     ],
+     "result": "9.4",
+     "result_span": "۹٫۴"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "$1*10000*$2/1000",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "125",
+     "result_span": "۱۲۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t1#n1",
+     "old": "2",
+     "fix": "2.5",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] دانشِ آبیاری با آبِ شور برای گامِ ۴ ِ مسئلهٔ زنده — قلمروِ سامانه‌ها (یادگیری، ذهن، حلِ مسئ…"
+    },
+    {
+     "n": 102,
+     "title": "[دستیار · کمبودِ سامانه] خبر دادن وقتی ابزارِ پاسخِ برگه ساخته شده ولی هنوز آزموده نشده — بقیهٔ صفحهٔ «معماری یادگیری» (نماها، فر…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "طراحیِ آبیاریِ قطره‌ایِ خورشیدی برای باغِ پستهٔ ۲٫۵ هکتاری (عمقِ ۴۰ متر، آبِ شور)"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u10\",\"register\":{\"value\":\"to\",\"span\":\"جمع‌بندی کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_my0ndhh7geg\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0ndhh7geg\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۵٫۶ متر مکعب در ساعت\",\"expr\":\"$1/$2\",\"inputs\":[\"t9#c1\",\"t1#n4\"],\"result\":\"15.6\",\"result_span\":\"۱۵٫۶\",\"approx\":false,\"problem_ref\":\"pb_l_my0ndhh7geg\",\"approx_span\":\"\",\"replaces\":\"t1#c2\"},{\"id\":\"c2\",\"span\":\"توانِ آبی ≈ ۱۷۰۰ وات\",\"expr\":\"1000*9.8*($1/3600)*$2\",\"inputs\":[\"c1\",\"t1#n3\"],\"result\":\"1700\",\"result_span\":\"۱۷۰۰\",\"approx\":true,\"problem_ref\":\"pb_l_my0ndhh7geg\",\"approx_span\":\"≈\",\"replaces\":\"t1#c3\"},{\"id\":\"c3\",\"span\":\"با راندمانِ ۵۵٪ ≈ ۳۱۰۰ وات\",\"expr\":\"$1/($2/100)\",\"inputs\":[\"c2\",\"t2#n1\"],\"result\":\"3100\",\"result_span\":\"۳۱۰۰\",\"approx\":true,\"problem_ref\":\"pb_l_my0ndhh7geg\",\"approx_span\":\"≈\",\"replaces\":\"t2#c1\"},{\"id\":\"c4\",\"span\":\"انرژی ≈ ۲۴٫۸ کیلووات‌ساعت\",\"expr\":\"$1*$2/1000\",\"inputs\":[\"c3\",\"t1#n4\"],\"result\":\"24.8\",\"result_span\":\"۲۴٫۸\",\"approx\":true,\"problem_ref\":\"pb_l_my0ndhh7geg\",\"approx_span\":\"≈\",\"replaces\":\"t3#c1\"},{\"id\":\"c5\",\"span\":\"÷ ۲٫۱ ≈ ۱۱٫۸\",\"expr\":\"$1/$2\",\"inputs\":[\"c4\",\"t3#c2\"],\"result\":\"11.8\",\"result_span\":\"۱۱٫۸\",\"approx\":true,\"problem_ref\":\"pb_l_my0ndhh7geg\",\"approx_span\":\"≈\",\"replaces\":\"t3#c3\"}],\"results\":[{\"span\":\"÷ ۲٫۱ ≈ ۱۱٫۸ ⇒ ۱۲ پنل\",\"kind\":\"partial\",\"value\":\"12\",\"problem_ref\":\"pb_l_my0ndhh7geg\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_my0ndhh7geg\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0ndhh7geg\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_my0ndhh7geg\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_my0ndhh7geg\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "to",
+   "span": "جمع‌بندی کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0ndhh7geg",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_my0ndhh7geg"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۵٫۶ متر مکعب در ساعت",
+    "expr": "$1/$2",
+    "inputs": [
+     "t9#c1",
+     "t1#n4"
+    ],
+    "result": "15.6",
+    "result_span": "۱۵٫۶",
+    "approx": false,
+    "problem_ref": "pb_l_my0ndhh7geg",
+    "approx_span": "",
+    "replaces": "t1#c2"
+   },
+   {
+    "id": "c2",
+    "span": "توانِ آبی ≈ ۱۷۰۰ وات",
+    "expr": "1000*9.8*($1/3600)*$2",
+    "inputs": [
+     "c1",
+     "t1#n3"
+    ],
+    "result": "1700",
+    "result_span": "۱۷۰۰",
+    "approx": true,
+    "problem_ref": "pb_l_my0ndhh7geg",
+    "approx_span": "≈",
+    "replaces": "t1#c3"
+   },
+   {
+    "id": "c3",
+    "span": "با راندمانِ ۵۵٪ ≈ ۳۱۰۰ وات",
+    "expr": "$1/($2/100)",
+    "inputs": [
+     "c2",
+     "t2#n1"
+    ],
+    "result": "3100",
+    "result_span": "۳۱۰۰",
+    "approx": true,
+    "problem_ref": "pb_l_my0ndhh7geg",
+    "approx_span": "≈",
+    "replaces": "t2#c1"
+   },
+   {
+    "id": "c4",
+    "span": "انرژی ≈ ۲۴٫۸ کیلووات‌ساعت",
+    "expr": "$1*$2/1000",
+    "inputs": [
+     "c3",
+     "t1#n4"
+    ],
+    "result": "24.8",
+    "result_span": "۲۴٫۸",
+    "approx": true,
+    "problem_ref": "pb_l_my0ndhh7geg",
+    "approx_span": "≈",
+    "replaces": "t3#c1"
+   },
+   {
+    "id": "c5",
+    "span": "÷ ۲٫۱ ≈ ۱۱٫۸",
+    "expr": "$1/$2",
+    "inputs": [
+     "c4",
+     "t3#c2"
+    ],
+    "result": "11.8",
+    "result_span": "۱۱٫۸",
+    "approx": true,
+    "problem_ref": "pb_l_my0ndhh7geg",
+    "approx_span": "≈",
+    "replaces": "t3#c3"
+   }
+  ],
+  "results": [
+   {
+    "span": "÷ ۲٫۱ ≈ ۱۱٫۸ ⇒ ۱۲ پنل",
+    "kind": "partial",
+    "value": "12",
+    "problem_ref": "pb_l_my0ndhh7geg",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_my0ndhh7geg"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_my0ndhh7geg"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_my0ndhh7geg"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_my0ndhh7geg"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Register",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "جمع‌بندی کن",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t10_2",
+   "kind": "Calc",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "۱۵٫۶ متر مکعب در ساعت",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c1",
+    "expr": "$1/$2",
+    "inputs": [
+     "t9#c1",
+     "t1#n4"
+    ],
+    "result": "15.6",
+    "result_span": "۱۵٫۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": "t1#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t9#c1",
+     "t1#n4"
+    ],
+    "result": "15.6",
+    "expr": "$1/$2",
+    "vals": [
+     "125",
+     "8"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_3",
+   "kind": "Calc",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "توانِ آبی ≈ ۱۷۰۰ وات",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c2",
+    "expr": "1000*9.8*($1/3600)*$2",
+    "inputs": [
+     "t10#c1",
+     "t1#n3"
+    ],
+    "result": "1700",
+    "result_span": "۱۷۰۰",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": "t1#c3"
+   },
+   "derive": {
+    "inputs": [
+     "t10#c1",
+     "t1#n3"
+    ],
+    "result": "1700",
+    "expr": "1000*9.8*($1/3600)*$2",
+    "vals": [
+     "15.6",
+     "40"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_4",
+   "kind": "Calc",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "با راندمانِ ۵۵٪ ≈ ۳۱۰۰ وات",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c3",
+    "expr": "$1/($2/100)",
+    "inputs": [
+     "t10#c2",
+     "t2#n1"
+    ],
+    "result": "3100",
+    "result_span": "۳۱۰۰",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": "t2#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t10#c2",
+     "t2#n1"
+    ],
+    "result": "3100",
+    "expr": "$1/($2/100)",
+    "vals": [
+     "1700",
+     "55"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_5",
+   "kind": "Calc",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "انرژی ≈ ۲۴٫۸ کیلووات‌ساعت",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c4",
+    "expr": "$1*$2/1000",
+    "inputs": [
+     "t10#c3",
+     "t1#n4"
+    ],
+    "result": "24.8",
+    "result_span": "۲۴٫۸",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": "t3#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t10#c3",
+     "t1#n4"
+    ],
+    "result": "24.8",
+    "expr": "$1*$2/1000",
+    "vals": [
+     "3100",
+     "8"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_6",
+   "kind": "Calc",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "÷ ۲٫۱ ≈ ۱۱٫۸",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c5",
+    "expr": "$1/$2",
+    "inputs": [
+     "t10#c4",
+     "t3#c2"
+    ],
+    "result": "11.8",
+    "result_span": "۱۱٫۸",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": "t3#c3"
+   },
+   "derive": {
+    "inputs": [
+     "t10#c4",
+     "t3#c2"
+    ],
+    "result": "11.8",
+    "expr": "$1/$2",
+    "vals": [
+     "24.8",
+     "2.1"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_7",
+   "kind": "Result",
+   "at": "2026-10-21T21:35:08.169Z",
+   "src_msg": "u10",
+   "span": "÷ ۲٫۱ ≈ ۱۱٫۸ ⇒ ۱۲ پنل",
+   "problem_id": "pb_l_my0ndhh7geg",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#r1",
+    "kind": "partial",
+    "value": "12",
+    "step": "",
+    "text": "÷ ۲٫۱ ≈ ۱۱٫۸ ⇒ ۱۲ پنل",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

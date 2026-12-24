@@ -1,0 +1,428 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlofe1sdvj",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-10-25T09:06:42.555Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "آهان راست میگی، معمام ۱۳ دقیقه می‌خواست؛ ۱۴ فقط جمعِ دو تا ساعته. همون ۱۳ درست بود."
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "برگردیم به معمای ۷ و ۱۱: اگه تخم‌مرغ ۱۸ دقیقه بخواد چی؟ ۷ + ۱۱ = ۱۸، پس هر دو رو پشتِ سرِ هم."
+   },
+   {
+    "id": "u14",
+    "text": "نه، جوابم عوض شد: معمای خودم با ساعت‌های ۵ و ۹ نمیشه ۱۳، میشه ۱۴ دقیقه، چون ۹ + ۵ = ۱۴."
+   }
+  ],
+  "reply": "برگشتن به «۱۳» را فرستادم؛ صفحه نتیجه‌اش را می‌گوید. تشخیصت دقیق است: ۱۴ جمعِ دو ساعت است و ۱۳ پاسخِ معمایت. صفحه نوبتِ پیش «حل شد» ِ هر دو معما را کنار گذاشته بود؛ اگر برنگشت، از پروندهٔ هر کدام دوباره ببندیمش.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdlhnm6pol",
+     "title": "ساعت‌های شنی ۵ و ۹ برای ۱۳ دقیقه",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvc61rc708a",
+     "title": "ساعت‌های شنی ۷ و ۱۱ برای ۱۵ دقیقه",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "فقط دوتا ساعت شنی داریم، یکی ۷ دقیقه یکی ۱۱ دقیقه. تخم‌مرغ باید دقیقاً ۱۵ دقیقه بپزه. چطوری؟",
+     "focused": false
+    },
+    {
+     "id": "t8#new:1",
+     "title": "ساعت‌های ۵ و ۹ دقیقه، چطوری ۱۳ دقیقه؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ساعت شنی کوچک",
+     "value": "7",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t1#n2",
+     "name": "ساعت شنی بزرگ",
+     "value": "11",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۱"
+    },
+    {
+     "id": "t1#n3",
+     "name": "زمان پخت",
+     "value": "15",
+     "unit": "دقیقه",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1+$1",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "22",
+     "result_span": "۲۲"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#n2",
+      "t4#c1"
+     ],
+     "result": "15",
+     "result_span": "۱۵"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1+$2",
+     "inputs": [
+      "t4#c1",
+      "t1#n2"
+     ],
+     "result": "15",
+     "result_span": "۱۵"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "9-5",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t8#c2",
+     "expr": "9+$1",
+     "inputs": [
+      "t8#c1"
+     ],
+     "result": "13",
+     "result_span": "۱۳"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "7+11",
+     "inputs": [],
+     "result": "17",
+     "result_span": "۱۷",
+     "replaced_by": "t13#c1"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "294300/48",
+     "inputs": [],
+     "result": "6131",
+     "result_span": "۶۱۳۱"
+    },
+    {
+     "id": "t10#c3",
+     "expr": "$1/60",
+     "inputs": [
+      "t10#c2"
+     ],
+     "result": "102",
+     "result_span": "۱۰۲"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "7*2",
+     "inputs": [],
+     "result": "14",
+     "result_span": "۱۴"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "15-$1",
+     "inputs": [
+      "t11#c1"
+     ],
+     "result": "1",
+     "result_span": "۱"
+    },
+    {
+     "id": "t11#c3",
+     "expr": "11+11",
+     "inputs": [],
+     "result": "22",
+     "result_span": "۲۲"
+    },
+    {
+     "id": "t11#c4",
+     "expr": "$1-15",
+     "inputs": [
+      "t11#c3"
+     ],
+     "result": "7",
+     "result_span": "۸"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "7+11",
+     "inputs": [],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t14#c1",
+     "expr": "9+5",
+     "inputs": [],
+     "result": "14",
+     "result_span": "۱۴"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t12#k1",
+     "target": "t11#c4",
+     "old": "8",
+     "fix": "7",
+     "msg_id": "u12"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_recheck_1",
+     "kind": "recheck",
+     "text": "page question: the page could not check «» (the target is her final answer (t8#r1 «حلش کردم: ۹−۵=۴، بعد ۹+۴=۱۳», store) — a take-back of an answer is kind ans, not ) — is it right?",
+     "options": [
+      "yes",
+      "no",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "goal": "اندازه گرفتنِ دقیقاً ۱۵ دقیقه با ساعت‌های شنیِ ۷ و ۱۱ دقیقه",
+   "last_question": {
+    "id": "q_recheck_1",
+    "kind": "recheck",
+    "text": "page question: the page could not check «» (the target is her final answer (t8#r1 «حلش کردم: ۹−۵=۴، بعد ۹+۴=۱۳», store) — a take-back of an answer is kind ans, not ) — is it right?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdlhnm6pol\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdlhnm6pol\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"pb_l_mvdlhnm6pol\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"معمام ۱۳ دقیقه می‌خواست؛ ۱۴ فقط جمعِ دو تا ساعته. همون ۱۳ درست بود\",\"mode\":\"undo\",\"target\":{\"kind\":\"correction\",\"id\":\"t14#k1\",\"msg_id\":\"u14\",\"old_span\":\"۱۴\"},\"fix_span\":\"همون ۱۳ درست بود\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdlhnm6pol\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"pb_l_mvdlhnm6pol\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"pb_l_mvdlhnm6pol\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdlhnm6pol",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "pb_l_mvdlhnm6pol"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "pb_l_mvdlhnm6pol"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "معمام ۱۳ دقیقه می‌خواست؛ ۱۴ فقط جمعِ دو تا ساعته. همون ۱۳ درست بود",
+    "mode": "undo",
+    "target": {
+     "kind": "correction",
+     "id": "t14#k1",
+     "msg_id": "u14",
+     "old_span": "۱۴"
+    },
+    "fix_span": "همون ۱۳ درست بود",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "pb_l_mvdlhnm6pol"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "pb_l_mvdlhnm6pol"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "pb_l_mvdlhnm6pol"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "retract[0].target.id not in context.open.corrections: t14#k1"
+  }
+ ],
+ "asks": [
+  {
+   "kind": "recheck",
+   "field": "retract",
+   "i": 0,
+   "span": "",
+   "src_msg": "u15",
+   "why": "retract[0].target.id not in context.open.corrections: t14#k1"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "recheck",
+  "field": "retract",
+  "key": "u15|recheck|retract|0",
+  "options": [
+   "yes",
+   "no",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "retract",
+   "i": "0",
+   "src_msg": "u15",
+   "why": "retract[0].target.id not in context.open.corrections: t14#k1"
+  },
+  "vars": {
+   "span": "",
+   "options": [],
+   "why": "retract[0].target.id not in context.open.corrections: t14#k1"
+  },
+  "src": "ev49",
+  "id": "q_recheck_2",
+  "seq": 2,
+  "born": 15,
+  "bornTurn": "u15",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u15",
+    "n": 15,
+    "k": 2
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}

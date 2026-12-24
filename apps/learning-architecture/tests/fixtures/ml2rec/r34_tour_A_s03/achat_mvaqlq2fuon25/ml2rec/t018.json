@@ -1,0 +1,330 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq2fuon25",
+ "turn": 18,
+ "msg_id": "u18",
+ "at": "2026-11-19T09:05:40.520Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-19",
+   "jalali": "1405-08-28",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u18",
+   "text": "آهان، ۱۰ × ۱۱ / ۲ = ۵۵ میشه. ولی اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه، پس جمعِ ۱ تا ۱۰۰ با دستورِ n(n+1)/2 = ۵۰۵۰ هم درسته."
+  },
+  "prev": [
+   {
+    "id": "u16",
+    "text": "امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم؛ چهار مربع و لانهٔ کبوتری یادم بود ولی این‌که چرا قطر بیشترین فاصله‌ست و مرز رو یادم رفته بود — حدود ۴۵ درصد."
+   },
+   {
+    "id": "u17",
+    "text": "یه چیزِ کناری: برای تمرینِ جمع نوشتم ۱ + ۲ + … + ۲۰ = ۲۱۰ و ۱ + ۲ + … + ۱۰ = ۵۰. مساحتِ دایرهٔ شعاع ۲ هم π × ۲² = ۱۲٫۵۶ و ۱/۲ + ۱/۳ = ۵/۶. تازه ۱۷ ≡ ۲ (mod ۵) و اگه 2x + 3 = 11 باشه x = 4."
+   }
+  ],
+  "reply": "درست است: ۵۵؛ اصلاحِ «۵۰» به «۵۵» را فرستادم. حالا برگردیم به مثلث: با «بیشترین فاصله ۱» برهانِ ۱۰ نقطه‌ات کامل است، یا جایی هنوز باید وارسی شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvggddf598o",
+     "title": "نه نقطه در مثلثِ متساوی‌الاضلاع",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mvc62j03g3k",
+     "title": "اگر ۴ نقطه باشد، حکم هنوز درست است؟",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvggd62nu8d",
+     "title": "با شش نقطه و فاصلهٔ کوچک‌تر چه؟",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvaqme38rcy",
+     "title": "پنج نقطه در مربعِ واحد",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "ثابت کنید از هر ۵ نقطه داخل یک مربع به ضلع ۱، دو تا هستند که فاصله‌شان حداکثر √۲/۲ است.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t10#pl1",
+     "text": "برهانِ کاملشو می‌نویسم",
+     "when": "2026-10-22"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "فکر کنم حل شد"
+    },
+    {
+     "id": "t9#g1",
+     "text": "بیشترین فاصلهٔ دو نقطه توی مثلثِ ضلع ۱ می‌شه ارتفاعش، یعنی √۳/۲"
+    }
+   ],
+   "data": [
+    {
+     "id": "t7#n1",
+     "name": "تعدادِ نقطه‌ها",
+     "value": "10",
+     "unit": "نقطه",
+     "problem_id": "pb_l_mvggddf598o",
+     "value_span": "۱۰ نقطه"
+    },
+    {
+     "id": "t7#n2",
+     "name": "ضلعِ مثلث",
+     "value": "3",
+     "unit": "",
+     "problem_id": "pb_l_mvggddf598o",
+     "value_span": "۳"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t17#c1",
+     "expr": "20*21/2",
+     "inputs": [],
+     "result": "210",
+     "result_span": "۲۱۰"
+    },
+    {
+     "id": "t17#c2",
+     "expr": "10*11/2",
+     "inputs": [],
+     "result": "50",
+     "result_span": "۵۰"
+    },
+    {
+     "id": "t17#c3",
+     "expr": "17%5",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#k1",
+     "target": "t7#n1",
+     "old": "9",
+     "fix": "10",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t13#k1",
+     "target": "t10#pl1",
+     "old": "2026-10-21",
+     "fix": "2026-10-22",
+     "msg_id": "u13"
+    },
+    {
+     "id": "t15#k1",
+     "target": "t9#g1",
+     "old": "ارتفاعشه یعنی √۳/۲",
+     "fix": "خودِ ضلعه، یعنی ۱",
+     "msg_id": "u15"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvc62j03g3k",
+     "text": "چهار نقطه در چهار گوشه: کمترین فاصله ضلع است یعنی ۱، و ۱ > √۲/۲ ≈ ۰٫۷۱؛ پس هیچ دو نقطه‌ای فاصلهٔ حداکثر √۲/۲ ندارند — حکم برای ۴ نقطه نادرست است"
+    },
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "مربع را با دو خط وسط به چهار مربعِ کوچک با ضلع 1/2 تقسیم می‌کنم؛ قطرِ هر کدام sqrt((1/2)^2 + (1/2)^2) = sqrt(2)/2"
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "پنج نقطه در چهار مربعِ کوچک‌اند، پس دست‌کم دو نقطه در یک مربعِ کوچک می‌افتند"
+    },
+    {
+     "id": "ls3",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "فاصلهٔ دو نقطه درونِ یک مربع از قطرِ آن بیشتر نیست، پس ≤ √۲/۲"
+    },
+    {
+     "id": "ls4",
+     "problem_id": "pb_l_mvaqme38rcy",
+     "text": "مربع‌های کوچک را بسته می‌گیرم (با مرزشان)؛ نقطهٔ روی خطِ مشترک را به یکی از آن‌ها می‌دهم — هر نقطه دست‌کم در یک مربعِ بسته است"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u18\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۱۰ × ۱۱ / ۲ = ۵۵ میشه\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t17#c2\",\"msg_id\":\"u17\",\"old_span\":\"۵۰\"},\"fix_span\":\"۵۵\",\"fix_value\":\"55\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u18",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "۱۰ × ۱۱ / ۲ = ۵۵ میشه",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t17#c2",
+     "msg_id": "u17",
+     "old_span": "۵۰"
+    },
+    "fix_span": "۵۵",
+    "fix_value": "55",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه ۱ + ۲ + … + ۱۰۰ = ۵۰۵۰ باشه",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t18_1",
+   "kind": "Correction",
+   "at": "2026-11-19T09:05:40.520Z",
+   "src_msg": "u18",
+   "span": "۱۰ × ۱۱ / ۲ = ۵۵ میشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t18",
+   "payload": {
+    "corr_id": "t18#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t17#c2",
+     "msg_id": "u17",
+     "old_span": "۵۰"
+    },
+    "fix_span": "۵۵",
+    "fix_value": "55",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:4794a35a05"
+}
