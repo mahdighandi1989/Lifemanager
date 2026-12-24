@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"dossier\",__ID(0));const t=document.getElementById(\"main\").innerText;const L=t.split(\"\\n\").filter(l=>/کارِ پیشینِ تو|ازسرگیری|کهنه|دوباره حساب/.test(l));return L.slice(-6).join(\"\\n\")})()"}

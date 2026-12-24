@@ -1,0 +1,1 @@
+{"eval": "(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms));const R=JSON.parse(localStorage.getItem('mla.records.v1')||'{}');const L=Object.values(R).filter(r=>r&&r.type==='eprob'&&r.live).map(r=>[r.p.id,r.p.title]);const s=APP.ASSIST.cur();return JSON.stringify({L,lprob:s&&s.lprob,log:(s&&s.lprobLog||[]).map(x=>x.p)})})()"}

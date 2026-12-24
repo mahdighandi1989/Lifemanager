@@ -1,0 +1,1 @@
+{"eval": "(()=>JSON.stringify((APP.ASSIST.cur().msgs||[]).filter(m=>m.role===\"sys\").slice(-6).map(m=>m.text)))()", "new": "arm g/h"}

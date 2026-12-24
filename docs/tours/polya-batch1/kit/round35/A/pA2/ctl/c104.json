@@ -1,0 +1,1 @@
+{"eval":"(()=>{const s=APP.ASSIST.cur();return s.msgs.slice(-5).map(m=>m.role[0]+\": \"+m.text.slice(0,300)).join(\"\\n\")})()"}
