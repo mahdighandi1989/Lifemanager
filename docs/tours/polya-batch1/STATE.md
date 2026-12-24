@@ -843,3 +843,4 @@
   - Next: the independent classifier (runners/FILTER35.md, output S/f35/merge35_filter.md), then RUNNER35.
 - 2026-12-24T17:25Z checkpoint: FILTER35 classifier — builds verified by md5 (stale35/take35/bind35/merged = the fixers' pages); 3 per-fixer r31 dumps running since 17:10Z, then M35OFF; resume card S/f35/RESUME.md. Disk 7.2G.
 - 2026-12-24T18:31Z checkpoint: FILTER35 — per-fixer dumps D_stale35/D_take35/D_bind35 112/112 each; D_M35OFF starting; classification next. Early reading: the 3 fewer questions to her look like noise removed, not needs dropped (to be confirmed). Disk 6.9G.
+- 2026-12-24T19:36Z checkpoint: FILTER35 — first pass vs 3 fixers: 0 unexplained beyond the page-path ENVIRONMENT turns; questions 259⇒256 all from bind35, judged intended or not lost by the need map (to be confirmed). D_M35OFF 88/112, then the final classification. Disk 7.0G.
