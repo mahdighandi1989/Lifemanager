@@ -688,3 +688,13 @@ Three runs showed «solved — look back» after messages that were not answers:
 - Keep a value history per datum with validity windows, and evaluate every recomputation with the current value of each input.
 - When a user resolves a "stale" flag by rewriting the record, record the link the rewrite implies — otherwise the next change of the same input silently misses it.
 - Scope every bulk "withdraw" to the records its own cause created.
+
+## Update 2026-12-24 — binding: an answer belongs to the question she saw, a record to the id the model named (Pólya R35 «bind35»)
+- **Challenge.** Round 34 regressed on binding: one «آره، فردا و پس‌فردا» booked an older unanswered call; an instalment report closed a ten-month plan because the page created a «روزش گذشت — انجام شد؟» row in the same turn and treated her message as its answer; the model was shown only six of seven open plans, so the page matched «آزمون» to the wrong plan; «عوض بشه» inside an unrelated conditional question became «بله» to a copy ask; an unnamed «نه» rejected a tool she never saw.
+- **What worked.** (1) R3 made concrete: a reply answers the page's closed question only if that question was *shown in chat before her message* with no message of hers in between — a record flag or a Today row is not a question she saw. (2) Show the model every candidate it is asked to bind (all due plans), record which ids it saw, and never second-guess an id the model saw and did not report. (3) When the model reports a value in her words (plan.same + date, a forecast spelled out from an ellipsis, a goal that is a question), verify each word/number against *her* messages and book; when two of her readings conflict, ask one closed question. (4) Quarantine each old deciding path behind its own flag; two-sided tests must switch on every flag that independently blocks the old failure (A34-24 needed both the sweep and the shown-ids flag).
+- **What bit us.** Diagnosing which of five «انجام شد» paths fired was only possible with a stack-trace copy of the built page (`new Error().stack` pushed into `window`) replayed to the exact step — reading the code alone pointed at the wrong path twice.
+
+### How to Apply Elsewhere
+- Track which questions were actually displayed to the user and treat a short reply as an answer only to the latest displayed one.
+- When a model is asked to link an utterance to a record, give it all eligible records with ids, log what it saw, and let silence on a seen id mean "not this one".
+- Verify model-constructed text token by token against the user's own words instead of demanding verbatim quotes; ask once when the user's own words support two readings.

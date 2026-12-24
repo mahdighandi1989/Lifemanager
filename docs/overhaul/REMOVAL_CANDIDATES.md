@@ -670,4 +670,15 @@ Flag ON = the old behaviour returns; default false = new behaviour. Two-sided ch
 | `Q31.DS34_NOOP` | a27 `AS.ds34` (parts 1, 2, 4) in `regStore25`, `chLine20` fallback, the ownLog `put` pair fallback; a40 `noop34` in `cleanEv` | showed no-op correction pairs (equal sides, both empty, «باز» (اصلاح شد ⇐ «») of a 🎯 verdict row, «تا ۹۰» ⇐ «تا ۹۰», «وارسی شد …» ⇐ same), repeated correction items, ««…»», and a real removal as a bare «—» (اصلاح شد ⇐ «day») (now a labelled row) | B33·D6, B32·D19, B28·D15, D30-9 |
 | `Q31.DS34_TECH` | a27 `AS.ds34` part 3; a38 step card `st.when` | showed «ثبت نشد: «pid» …» (a model-facing field name) and a raw ISO date on the 🔭 step card | B33·D14, C32-2b, C28-22 |
 | `Q31.DS34_REG` | a27 register acceptance (sign check of her message), `regIn` young-veto + her-word count fallback, `AS.replyCheck` pronoun guard; a38 `lab34` | the page guessed «تو/شما» from her words, vetoed the model's `register` without a sign, and asked the coach to rewrite replies by word patterns on its reply | A31-3, B32·D1, C31-15, C33-6 |
+| `Q31.BD35_GOAL` | a27 `goalOk33` | refused every goal_update text with «؟» (her goal is often a question) and checked new numbers only against her last message | B34·D3, C34-8 |
+| `Q31.BD35_FCB` | a41 `PR.fcast33` (`PR.built35`) | dropped a second forecast the model wrote out in full from her elliptical sentence («… و ۶۰ درصد که تا ۱۰ آذر برسه») | R34-D-10, B33·D12 |
+| `Q31.BD35_R3` | a41 `PR.doneFromHer28` (R3 «روزش گذشت» answer), `ask33` repeat guard | closed a plan from a «روزش گذشت — انجام شد؟» row created in the same turn (never shown to her), and asked the same unanswered «انجام شد؟» again | C33-17 |
+| `Q31.BD35_YES` | a41 `PR.dateAnswer` multi-day «آره» | a multi-day «آره» to the newest question also booked older unanswered questions on the same days | C31-25 |
+| `Q31.BD35_PD` | a41 `sweepDone35` | the day item of a plan closed by the model's plan_done stayed open and got «… انجام شد؟» | A34-24 |
+| `Q31.BD35_SHOWN` | a27 open-plan list (`.slice(-6)`), a41 done suggestions | showed the model only the last six open plans and suggested by word overlap a plan the model had seen by id and not closed | B34·D12, A34-24 |
+| `Q31.BD35_SAME` | a41 `PR.sameWhen35` (from a27 `plan18`) | dropped a model plan.same with a date verified in her words (no booking, no question) | B34·D14 |
+| `Q31.BD35_CA` | a38 `A.liveCopyChat` | read «عوض بشه» inside a conditional question about something else, any number of messages later, as «بله» to «این‌جا هم عوض شود؟» | A34-26 |
+| `Q31.BD35_ARR` | a44 tool-loop page reader (`sysLines`) | applied her unnamed «نه» to every arrived tool, also tools she never saw | A34-31 |
+| `Q31.BD35_ORD` | a45 `named26FromList` ordinal frame | bound «مسئلهٔ دوم (…)» to the page list's second problem even when her words named another one | R34-D-1 |
+| `Q31.BD35_OTHER` | a45 `named26FromList` | read «یه X ِ دیگه» (another X) as naming the existing X | R34-D-17 |
 Status: code kept, flags false. Delete only with the owner's approval.
