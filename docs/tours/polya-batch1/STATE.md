@@ -858,3 +858,14 @@
 - 2026-12-24T20:41Z checkpoint: round 35 DONE counts so far: A 3, B 12, C 6, D 0 (D just started). The filter's attribution dumps S/f35/D_* were freed (the report is in reports/fix35).
 - 2026-12-24T21:47Z checkpoint: round 35 so far: A 7 DONE, B 25, C 13. D has played 29 scenarios (progress.log END lines) and writes DONE at the end; 4 reruns are queued (s32–s35). Disk 8.6G.
 - 2026-12-24T22:53Z checkpoint: round 35 — A 14 DONE, B 34, C 17, D 41 END lines; no hand-back yet. Disk 7.3G.
+- 2026-12-24 ~23:xxZ **ROUND 35 · GROUP B HANDED BACK** (`reports/round35B_handback.md`).
+  - **PASS 7/34** (r34: 5): aB1, aB2f, aB3x, aB3y, s13, s18, tB1x. S1 0.
+  - Buckets: ≤9 5/12, 10–14 1/9, ≥15 1/13.
+  - Fresh 443/443. Questions 94/85/8 (r34: 98/87/11).
+  - **Must-check:** B34·D9 FIXED; B34·D11 STILL (the 🧭 «حل به نتیجه رسید» bar on an unsolved problem); B34·D14 FIXED in dB2, S3 in dB3.
+  - **New regressions (block main):**
+    - B35·D2: nB1 p11, «آره» plus another dated plan ⇒ nothing booked; a41 date-answer reader.
+    - B33·D21 REOPENED: oB1 p26, «ثبت نکن» closes the wrong date ask.
+  - New non-regression ids: B35·D1 (accept28 double ask), B35·D3 (a 🎯 quote that contains its own % is dropped silently).
+  - Arm (m): `prob` is ignored, because it is not in the contract the coach sees.
+  - The runner said the stop rule is not met; that is a per-group misreading. The rule is the 4-group total, so the running total is B 7.
