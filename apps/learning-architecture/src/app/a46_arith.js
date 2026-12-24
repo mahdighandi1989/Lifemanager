@@ -1725,18 +1725,19 @@
         mark = "⟳ کهنه"; txt = "«" + c.span + "»" + (her ? " — نتیجهٔ او " + her : "") + " — یکی از ورودی‌هایش بعداً اصلاح شد" + (c.stale.frag || c.stale.fix ? " («" + fa(c.stale.frag) + "» شد «" + fa(c.stale.fix) + "»)" : "") + "؛ این سطر دیگر با داده‌اش نمی‌خواند";
         if (ml2Num(re.re)) coach = "با ورودیِ تازه " + ml2Num(re.re) + " می‌شود";
       } else if (her === "") { mark = "·"; txt = "«" + c.span + "» — نتیجه‌ای ننوشته"; good = true; if (ml2Num(c.value)) coach = "مقدارِ صفحه " + ml2Num(c.value); }
+      else if (c.unjudged) { mark = "·"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " — یکی از ورودی‌هایش در دفترِ صفحه ثبت نشده، پس صفحه این سطر را داوری نکرده (نه درست خوانده، نه غلط)"; good = true; }   // ml2-b4 (ML2_STU)
       else if (!c.ok) { mark = "✗"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " نمی‌خواند" + (down.length ? "" : "؛ به نتیجهٔ اعلام‌شده‌ای نرسیده و صفحه دربارهٔ آن چیزی نپرسیده"); if (ml2Num(c.value)) coach = "مقدارِ درست " + ml2Num(c.value); }
       else if (c.exact === false || c.rounded) { mark = "≈"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " گردِ درست است (صفحه آن را پذیرفته؛ غلط نخوان و دوباره نپرس)"; good = true; if (ml2Num(c.value)) coach = "مقدارِ دقیق " + ml2Num(c.value); }
       else { mark = "✓"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " دقیق می‌خواند"; good = true; }
       var L = [mark + " " + txt + " (" + when + ")" + (coach ? " — فقط برای مربی: " + coach + " (عددِ درست را لو نده" + (mark === "✓" || mark === "≈" || mark === "·" ? ")" : "؛ بگذار خودش همین تکه را دوباره حساب کند)") : "")];
-      on.forEach(function (r) { var sr = r.stale ? "⟳ کهنه — سطری که رویش بنا شده عوض شده" : !c.ok && her !== "" ? "روی همین ✗ بنا شده" : "روی همین سطر بنا شده"; if (r.stale || (!c.ok && her !== "")) good = false;
+      on.forEach(function (r) { var bad = !c.ok && !c.unjudged && her !== "", sr = r.stale ? "⟳ کهنه — سطری که رویش بنا شده عوض شده" : bad ? "روی همین ✗ بنا شده" : "روی همین سطر بنا شده"; if (r.stale || bad) good = false;
         L.push("  ↳ نتیجهٔ اعلام‌شدهٔ او «" + (r.span || r.text || fa(r.value)) + "» — " + sr); });
       items.push({ i: i, good: good, lines: L });
     });
     var dropped = 0;
     while (items.length > cap) { var k = -1; for (var j = 0; j < items.length; j++) if (items[j].good) { k = j; break; } if (k < 0) k = 0; items.splice(k, 1); dropped++; }
     var out = []; items.forEach(function (it) { it.lines.forEach(function (l) { out.push(l); }); });
-    return { lines: out, dropped: dropped };
+    var res = { lines: out, dropped: dropped }; if (C.some(function (c) { return c && c.unjudged; })) res.unjudged = true; return res;
   };
   ST.ml2CoachBlock = function (s) {
     if (!(A.Q31 && A.Q31.ML2)) return "";
@@ -1745,6 +1746,7 @@
     var out = ["# حساب‌های ثبت‌شده (از دفترِ صفحه، نه از متنِ خام: سطرهای حسابِ خودِ او در همین پیام و پیام‌های پیشین، با حکمِ ذخیره‌شده)"];
     r.lines.forEach(function (l) { out.push("- زمینه (نه پرسشِ دوم): " + l); });
     if (r.dropped) out.push("- زمینه (نه پرسشِ دوم): (" + fa(String(r.dropped)) + " سطرِ قدیمی‌ترِ دیگر برای کوتاهی نیامد)");
+    if (r.unjudged) out.push("- زمینه (نه پرسشِ دوم): «·» با «ثبت نشده» یعنی صفحه آن سطر را داوری نکرده؛ آن را غلط نخوان و او را دنبالِ لغزش نفرست");   // ml2-b4 (ML2_STU)
     out.push("- زمینه (نه پرسشِ دوم): «فقط برای مربی» را به او نگو — عددِ درست را لو نده؛ دربارهٔ ✗ بگذار خودش همان تکه را دوباره حساب کند و جای لغزش را بیابد؛ «≈» گردِ درست است، آن را غلط نخوان؛ «⟳ کهنه» یعنی داده‌اش بعداً عوض شد — بگذار خودش با عددِ تازه دوباره حساب کند. این فهرست فقط حساب است، نه داوریِ خودِ گام.");
     return out.join("\n");
   };

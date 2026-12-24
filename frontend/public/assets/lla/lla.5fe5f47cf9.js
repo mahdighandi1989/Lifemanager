@@ -67639,18 +67639,19 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         mark = "⟳ کهنه"; txt = "«" + c.span + "»" + (her ? " — نتیجهٔ او " + her : "") + " — یکی از ورودی‌هایش بعداً اصلاح شد" + (c.stale.frag || c.stale.fix ? " («" + fa(c.stale.frag) + "» شد «" + fa(c.stale.fix) + "»)" : "") + "؛ این سطر دیگر با داده‌اش نمی‌خواند";
         if (ml2Num(re.re)) coach = "با ورودیِ تازه " + ml2Num(re.re) + " می‌شود";
       } else if (her === "") { mark = "·"; txt = "«" + c.span + "» — نتیجه‌ای ننوشته"; good = true; if (ml2Num(c.value)) coach = "مقدارِ صفحه " + ml2Num(c.value); }
+      else if (c.unjudged) { mark = "·"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " — یکی از ورودی‌هایش در دفترِ صفحه ثبت نشده، پس صفحه این سطر را داوری نکرده (نه درست خوانده، نه غلط)"; good = true; }   // ml2-b4 (ML2_STU)
       else if (!c.ok) { mark = "✗"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " نمی‌خواند" + (down.length ? "" : "؛ به نتیجهٔ اعلام‌شده‌ای نرسیده و صفحه دربارهٔ آن چیزی نپرسیده"); if (ml2Num(c.value)) coach = "مقدارِ درست " + ml2Num(c.value); }
       else if (c.exact === false || c.rounded) { mark = "≈"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " گردِ درست است (صفحه آن را پذیرفته؛ غلط نخوان و دوباره نپرس)"; good = true; if (ml2Num(c.value)) coach = "مقدارِ دقیق " + ml2Num(c.value); }
       else { mark = "✓"; txt = "«" + c.span + "» — نتیجهٔ او " + her + " دقیق می‌خواند"; good = true; }
       var L = [mark + " " + txt + " (" + when + ")" + (coach ? " — فقط برای مربی: " + coach + " (عددِ درست را لو نده" + (mark === "✓" || mark === "≈" || mark === "·" ? ")" : "؛ بگذار خودش همین تکه را دوباره حساب کند)") : "")];
-      on.forEach(function (r) { var sr = r.stale ? "⟳ کهنه — سطری که رویش بنا شده عوض شده" : !c.ok && her !== "" ? "روی همین ✗ بنا شده" : "روی همین سطر بنا شده"; if (r.stale || (!c.ok && her !== "")) good = false;
+      on.forEach(function (r) { var bad = !c.ok && !c.unjudged && her !== "", sr = r.stale ? "⟳ کهنه — سطری که رویش بنا شده عوض شده" : bad ? "روی همین ✗ بنا شده" : "روی همین سطر بنا شده"; if (r.stale || bad) good = false;
         L.push("  ↳ نتیجهٔ اعلام‌شدهٔ او «" + (r.span || r.text || fa(r.value)) + "» — " + sr); });
       items.push({ i: i, good: good, lines: L });
     });
     var dropped = 0;
     while (items.length > cap) { var k = -1; for (var j = 0; j < items.length; j++) if (items[j].good) { k = j; break; } if (k < 0) k = 0; items.splice(k, 1); dropped++; }
     var out = []; items.forEach(function (it) { it.lines.forEach(function (l) { out.push(l); }); });
-    return { lines: out, dropped: dropped };
+    var res = { lines: out, dropped: dropped }; if (C.some(function (c) { return c && c.unjudged; })) res.unjudged = true; return res;
   };
   ST.ml2CoachBlock = function (s) {
     if (!(A.Q31 && A.Q31.ML2)) return "";
@@ -67659,6 +67660,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var out = ["# حساب‌های ثبت‌شده (از دفترِ صفحه، نه از متنِ خام: سطرهای حسابِ خودِ او در همین پیام و پیام‌های پیشین، با حکمِ ذخیره‌شده)"];
     r.lines.forEach(function (l) { out.push("- زمینه (نه پرسشِ دوم): " + l); });
     if (r.dropped) out.push("- زمینه (نه پرسشِ دوم): (" + fa(String(r.dropped)) + " سطرِ قدیمی‌ترِ دیگر برای کوتاهی نیامد)");
+    if (r.unjudged) out.push("- زمینه (نه پرسشِ دوم): «·» با «ثبت نشده» یعنی صفحه آن سطر را داوری نکرده؛ آن را غلط نخوان و او را دنبالِ لغزش نفرست");   // ml2-b4 (ML2_STU)
     out.push("- زمینه (نه پرسشِ دوم): «فقط برای مربی» را به او نگو — عددِ درست را لو نده؛ دربارهٔ ✗ بگذار خودش همان تکه را دوباره حساب کند و جای لغزش را بیابد؛ «≈» گردِ درست است، آن را غلط نخوان؛ «⟳ کهنه» یعنی داده‌اش بعداً عوض شد — بگذار خودش با عددِ تازه دوباره حساب کند. این فهرست فقط حساب است، نه داوریِ خودِ گام.");
     return out.join("\n");
   };
@@ -68180,7 +68182,21 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                 parameter: the goal text takes her words only;
        ML2_A4   a day word inside an edit resolves against the edited message's time (context.prev[].at); a bare weekday said on that
                 same weekday (today / seven days on) ⇒ nothing booked for it and ONE closed «which?» question */
-  EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false };
+  /* ml2-b4 (coordinator brief ML2B4: the FC pilot and the ST «unjudged» rule), each behind its own flag, OFF by default:
+       ML2_A11     a PART of a forecast reported (V50.shares: «half of it», «one of them») while the forecast's period may still be open
+                   (no due before today in its context row) settles nothing: the verdict is held, ONE closed hit / miss question —
+                   none when the coach's reply already asks; after its period, a part met is a miss (a hit is refused: one question);
+       ML2_A13     one close / verdict per target in one output: a second plan_done / deadline_done of the same id, or a second
+                   fcast_verdict of the same forecast, is no second record (skipped, no question); beside an answer to the page
+                   question shown right before, the direct item stays the record (a bound answer applies nothing in the store) and
+                   the fold refuses any later second close of the same target;
+       ML2_FCKEEP  a forecast she states is never silently lost: an uncertain forecast holds only the forecast items it overlaps
+                   (not every forecast of the message), an uncertain forecast with fewer than two readings asks ONE «how sure?»
+                   question (none when the coach's reply asks) instead of a quiet hold, and a due the model calls «unresolved»
+                   that the page's calendar reads as exactly one day is booked on that day (the page's reading);
+       ML2_STU     a calc judged on an input that has no value in the store (her datum was dropped by the verifier, or never
+                   booked) is UNJUDGED (calc.unjudged) — the coach block shows «·», never ✗, and the shadow counts no wrong line */
+  EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false };
   function flagOn(n) { return EV.FLAGS[n] === true || !!(A && A.Q31 && A.Q31[n] === true); }
   EV.flagOn = flagOn;
   /* contract ml2.x5 (ml2-gaps, STATE ruling 2 of «ml2-s5 DONE»): a quiet hold of these fields is KEPT as a Hold event with its own src_msg and
@@ -68311,7 +68327,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var unc = {}; (out.uncertain || []).forEach(function (u) {
       var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true; if (f === "parts") unc["parts.data"] = true;
       if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
-      else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
+      else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: her stated forecast is never a quiet hold
+        var rA = V.asks(str(ctx.reply));
+        skipped.push({ field: "fcast", reason: "uncertain forecast held (FCKEEP): nothing booked; " + (rA ? "the coach's reply already asks — no page question" : "ONE «how sure?» question") });
+        if (!rA) asks.push({ kind: "which", field: "fcast", span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "an uncertain forecast she stated (held, never dropped)" });
+      } else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
         if (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span && !own(bad, "uncertain#")) holds.push(u); }
     });
     var defPid = unc.problem_ref ? "" : pref(out.problem_ref);
@@ -68330,9 +68350,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     }
     /* each(field, list, fn): skip a field the extractor marked uncertain; drop an item a V50 check failed; fn returns a reason to drop, or "" */
     function held(field, x) { return !!unc.problem_ref && ((EV.PROBLEM_BOUND.indexOf(field) >= 0 && pref(x && x.problem_ref) === "") || (EV.PROBLEM_BOUND_X6.indexOf(field) >= 0 && str(x && x.problem_ref) === "")); }
+    /* ml2-b4 (FCKEEP): an uncertain forecast holds the forecast items its span overlaps, not every forecast of the message */
+    var uncSpans = {}; (out.uncertain || []).forEach(function (u) { (uncSpans[u.field] = uncSpans[u.field] || []).push(str(u.span)); });
+    function uncHolds(field, x) {
+      if (!(field === "fcast" && flagOn("ML2_FCKEEP"))) return true;
+      var L = uncSpans.fcast || [], sp = str(x && x.span); if (!sp || L.some(function (u) { return !u; })) return true;
+      return L.some(function (u) { return V.spanIn(u, sp) || V.spanIn(sp, u); });
+    }
     function each(field, list, fn) {
-      if (unc[field]) { if ((list || []).length) skipped.push({ field: field, reason: "uncertain: nothing booked" }); return; }
+      if (unc[field] && (list || []).every(function (x) { return uncHolds(field, x); })) { if ((list || []).length) skipped.push({ field: field, reason: "uncertain: nothing booked" }); return; }
+      if (unc[field]) list = (list || []).map(function (x, i) { if (!uncHolds(field, x)) return x; skipped.push({ field: field, i: i, reason: "uncertain: nothing booked (FCKEEP: this item overlaps the uncertain span)" }); return null; });
       (list || []).forEach(function (x, i) {
+        if (x === null) return;
         if (held(field, x)) { skipped.push({ field: field, i: i, reason: "held: waits for the «which problem» answer" }); return; }
         var b = bad[field + "#" + i] || bad[field + "#"]; if (b) { drop(field, i, b, x); return; } var r = fn(x, i); if (r) drop(field, i, r, x);
       });
@@ -68479,7 +68508,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       asks.push({ kind: "which", field: field, i: String(i), span: str(span), options: [me.text].concat(riv), src_msg: mid, why: "her words fit more than one open record" });
       return true;
     }
+    /* ml2-b4 (ML2_A13): one close / verdict per target in one output — the first item is the record, a second one of the same id books
+       nothing (no question: the target is closed by the first) */
+    var closeSeen = {};
+    function secondClose(field, i, id) {
+      if (!flagOn("ML2_A13")) return false; var k = field + "|" + str(id); if (!str(id)) return false;
+      if (!own(closeSeen, k)) { closeSeen[k] = i; return false; }
+      skipped.push({ field: field, i: i, reason: "A13: a second close of " + str(id) + " in one output (item " + closeSeen[k] + " is the record) — nothing booked, no question" }); return true;
+    }
     each("plan_done", out.plan_done, function (p, i) {
+      if (secondClose("plan_done", i, p.plan_id)) return "";
       if (fitsTwo("plan_done", i, p.span, p.plan_id)) return "";
       var w = closeWhen(p.when, "plan_done", i); if (w) return w;
       push("PlanDone", { span: p.span, payload: { plan_id: p.plan_id, done: p.done !== false, when: whenOf(p.when) } }); closed.push(str(p.span)); return "";
@@ -68491,6 +68529,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       push("Deadline", Object.assign({ span: d.span, payload: pd }, hs ? { src_msg: hs.src_msg } : {}), d.problem_ref); return "";
     });
     each("deadline_done", out.deadline_done, function (d, i) {
+      if (secondClose("deadline_done", i, d.deadline_id)) return "";
       if (fitsTwo("deadline_done", i, d.span, d.deadline_id)) return "";
       var w = closeWhen(d.when, "deadline_done", i); if (w) return w;
       push("DeadlineDone", { span: d.span, payload: { deadline_id: d.deadline_id, how: d.how === "cancelled" ? "cancelled" : "done", when: whenOf(d.when), outcome: str(d.outcome && d.outcome.span) } }); closed.push(str(d.span)); return "";
@@ -68503,6 +68542,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     });
     each("fcast", out.fcast, function (f, i) {
       if (!V.pOk(f.p, f.p_span, f.span)) return "p " + f.p + " is not a confidence reading outside the outcome";
+      /* ml2-b4 (FCKEEP, f29_183): «unresolved» is no competing day — when the page's calendar reads her due as exactly one day, that day is booked */
+      if (flagOn("ML2_FCKEEP") && f.due && f.due.span && str(f.due.iso) === "unresolved" && G) { var rr = V.whenCheck(f.due, base, G);
+        if (rr.inGrammar && !rr.ok && (rr.isos || []).length === 1) { f = Object.assign({}, f, { due: Object.assign({}, f.due, { iso: rr.isos[0] }) }); skipped.push({ field: "fcast", i: i, reason: "due «" + f.due.span + "» read by the page's calendar as " + rr.isos[0] + " (the model said unresolved)" }); } }
       var w = whenOk(f.due, "fcast", i); if (w) return w;
       /* ml2.x5 (ruling 5): a forecast told together with its outcome — booked settled at once; the outcome span is checked like every span */
       var oc = f.outcome || {}; if (!!str(oc.span) !== !!str(oc.verdict)) return "an outcome needs both her words and a verdict (outcome.span / outcome.verdict)";
@@ -68516,8 +68558,20 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        is neither hit nor miss by its words. No verdict is booked; settling is irreversible ⇒ ONE closed question. Her confidence restated
        («that 70 percent forecast of mine») is the forecast's p, not an outcome number. An exact or bounded forecast is compared by the model as before */
     var fcOf = {}; ((ctx.open || {}).fcasts || []).forEach(function (x) { if (x && x.id != null) fcOf[str(x.id)] = x; });
-    each("fcast_verdict", out.fcast_verdict, function (f) {
+    var replyAsks0 = V.asks(str(ctx.reply));
+    each("fcast_verdict", out.fcast_verdict, function (f, i) {
       if (!f.span) return "a settle needs her words";
+      if (secondClose("fcast_verdict", i, f.fc_id)) return "";
+      /* ml2-b4 (ML2_A11, un13): a PART of the forecast reported (V50.shares) settles nothing while its period may still be open — no due
+         before today in its context row (a forecast without a due may still be open). Held: ONE closed hit / miss question, none when the
+         coach's reply already asks. After the period, a part met is a miss: a hit on a part is refused (irreversible ⇒ one question) */
+      if (flagOn("ML2_A11")) { var sh = V.shares(f.span);
+        if (sh.length) { var fr0 = fcOf[str(f.fc_id)] || {}, due0 = str(fr0.due), over = due0.length === 10 && due0.charAt(4) === "-" && due0.charAt(7) === "-" && !!today && due0 < today;
+          if (!over) { skipped.push({ field: "fcast_verdict", i: i, reason: "A11: «" + sh.join(" ") + "» is a part of «" + V.fcText(ctx, f.fc_id) + "» and its period may still be open — held, nothing settled" + (replyAsks0 ? "; the coach's reply already asks — no page question" : "") });
+            if (!replyAsks0) asks.push({ kind: "which", field: "fcast_verdict", i: i, span: str(f.span), options: ["hit", "miss"], src_msg: mid, why: "A11: a part of the forecast while its period may be open (held)" });
+            return ""; }
+          if (str(f.outcome) === "hit") return "A11: «" + sh.join(" ") + "» is only a part of «" + V.fcText(ctx, f.fc_id) + "» after its period — a part met is a miss, not a hit";
+        } }
       if (str(f.approx_span)) {
         var fc = fcOf[str(f.fc_id)] || {}, ft = V.fcText(ctx, f.fc_id), pp = fc.p == null ? NaN : Number(fc.p), fn = V.readings(ft);
         var on = V.readings(f.span).filter(function (x) { return !(isFinite(pp) && (V.numEq(x, pp) || V.numEq(x, pp / 100))); });
@@ -68867,7 +68921,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         case "Calc":
           /* ruling Q1 (ml2-gaps2): judged on the values she HAD (derive.vals); an input with no value then, or an event without vals (an open
              record, an older recording), is judged on its value now */
-          var ins = (e.derive.inputs || []).map(str), wv = writeVals(e), cc = V.calcCheck({ expr: e.derive.expr, result: str(p.result), result_span: str(p.result_span), approx: !!p.approx }, ins.map(function (I, k) { return wv && wv[k] !== "" ? num(wv[k]) : valOf(I); }));
+          var ins = (e.derive.inputs || []).map(str), wv = writeVals(e), iv = ins.map(function (I, k) { return wv && wv[k] !== "" ? num(wv[k]) : valOf(I); }), cc = V.calcCheck({ expr: e.derive.expr, result: str(p.result), result_span: str(p.result_span), approx: !!p.approx }, iv);
           if (p.replaces) {   // she re-derives an open calc (ml2.x2): what was computed from the old line is stale
             /* ruling 4 (ml2-gaps): the replaced line is NOT rewritten — it keeps its own expr, inputs, result and verdict, marked replacedBy;
                its dependents go stale (its value changed for them: ver, not der) and their re-value follows the live line */
@@ -68878,6 +68932,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           }
           x = { id: p.rid, expr: e.derive.expr, inputs: ins, result: str(p.result), value: cc.value == null ? "" : fmt(cc.value), ok: !!cc.ok, exact: str(p.result) === "" ? !!cc.ok : cc.value != null && V.numEq(cc.value, num(p.result)), rounded: !!cc.rounded, approx: !!p.approx, problem_id: e.problem_id, span: e.span, src_msg: e.src_msg, at: e.at, corr: [] };
           if (p.result_span) x.result_span = str(p.result_span); if (p.said) { x.said = str(p.said); x.carried = Number(p.carried); }   // 3b: her written number and the scale carried from her operands
+          /* ml2-b4 (ML2_STU): judged on an input with no value in the store (her datum dropped by the verifier, or never booked) ⇒ unjudged, never ✗ */
+          if (flagOn("ML2_STU") && !cc.ok && iv.some(function (v) { return !isFinite(v); })) { x.unjudged = true; x.missing = ins.filter(function (I, k) { return !isFinite(iv[k]); }); }
           put("calcs", p.rid, x); node(p.rid, ins, i); if (wv) wrote[p.rid] = { vals: wv, i: i, at: e.at }; break;
         case "Plan":
           if (p.same_as && rec("plans", p.same_as)) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "the same plan said again (" + p.same_as + ")", target: p.same_as }); return; }
@@ -69065,7 +69121,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     DIGITS: "\u06F0\u06F9\u0660\u0669",
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
     TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF|?\u061F",
-    NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
+    NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی poss=ش,اش,شون,شان|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
     UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر|perin=در|label=مسئله,مساله,سوال,سؤال,تمرین,فصل,گام,درس,صفحه,بخش,قسمت,بند",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند ; ژانویه فوریه مارس آوریل/آپریل مه ژوئن ژوئیه/جولای اوت/آگوست سپتامبر اکتبر نوامبر دسامبر",
@@ -69269,6 +69325,25 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return out;
   }
   V.readingsDetailed = detailed;
+  /* ml2-b4 (coordinator ruling A11, used only behind ML2_A11): does her span name a PART of something — a share? Closed classes only:
+     a number word, an ordinal fraction or the percent word carrying a third-person possessive clitic (NUMWORDS «poss»: «of it / of them»),
+     (an ordinal only from the second on: the first-of-it reads as «at first»), or a fraction word of the numeral table (a unit word below 1) that is not the fraction of a mixed number (not right after the joiner).
+     ⇒ the words that do it (empty: no share). Grammar, not a lexicon: the clitic class is the language's closed pronoun set */
+  var POSS = (NWK.poss || "").split(",").map(norm).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+  V.shares = function (span) {
+    var tk = tokens(norm(span)), out = [];
+    tk.forEach(function (t, k) {
+      if (t.k !== "w") return;
+      var w = t.v, prev = k > 0 ? tk[k - 1] : null;
+      for (var i = 0; i < POSS.length; i++) {
+        var c = POSS[i]; if (w.length <= c.length || w.slice(-c.length) !== c) continue;
+        var b = w.slice(0, -c.length), bi = wordItems(b);
+        if (UNIT_PCT[b] || (bi && bi.length && bi.every(function (x) { return x.k === "n" || (x.k === "o" && x.v >= 2) || x.k === "j" || x.k === "s"; }))) { out.push(t.v); return; }
+      }
+      if (Object.prototype.hasOwnProperty.call(UNITW, w) && UNITW[w] > 0 && UNITW[w] < 1 && !(prev && prev.k === "w" && prev.v === JOIN)) out.push(t.v);
+    });
+    return out;
+  };
   V.readings = function (span) { return detailed(span).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; }); };
   V.hasReading = function (span, v) { var n = Number(v); return detailed(span).some(function (r) { return NUMEQ(r.v, n); }); };
   /* ---------- the carried scale (ml2-gaps, STATE ruling 3b of «ml2-s5 DONE»): a closed-class grammar rule, never a word list ----------
@@ -70290,7 +70365,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     });
     ["calcs", "plans", "results", "steps"].forEach(function (v) { (state[v] || []).forEach(function (r) { if (r.stale) F(out.ST, "stale:" + v + ":" + r.id, "stale|" + key(r.span || r.text || r.quote), {}, pv(r, "shadow." + v + "#" + r.id)); }); });
     /* ml2-gaps (ruling 3c): the ✗ of her lines in the store (a line with her result that does not compute, ok:false) */
-    (state.calcs || []).forEach(function (c) { if (c.result !== "" && c.result != null && !c.ok) F(out.ST, "wrong:" + c.id, "wrong|" + key(c.span), {}, pv(c, "shadow.calcs#" + c.id)); });
+    (state.calcs || []).forEach(function (c) { if (c.result !== "" && c.result != null && !c.ok && !c.unjudged) F(out.ST, "wrong:" + c.id, "wrong|" + key(c.span), {}, pv(c, "shadow.calcs#" + c.id)); });
     return out;
   };
   /* the turn's own events (STORY, STAGE, LOOP) */

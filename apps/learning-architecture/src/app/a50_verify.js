@@ -35,7 +35,7 @@
     DIGITS: "\u06F0\u06F9\u0660\u0669",
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
     TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF|?\u061F",
-    NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
+    NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی poss=ش,اش,شون,شان|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
     UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر|perin=در|label=مسئله,مساله,سوال,سؤال,تمرین,فصل,گام,درس,صفحه,بخش,قسمت,بند",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
     MONTHS: "فروردین اردی|بهشت خرداد تیر مرداد/امرداد شهریور مهر آبان آذر دی بهمن اسفند ; ژانویه فوریه مارس آوریل/آپریل مه ژوئن ژوئیه/جولای اوت/آگوست سپتامبر اکتبر نوامبر دسامبر",
@@ -239,6 +239,25 @@
     return out;
   }
   V.readingsDetailed = detailed;
+  /* ml2-b4 (coordinator ruling A11, used only behind ML2_A11): does her span name a PART of something — a share? Closed classes only:
+     a number word, an ordinal fraction or the percent word carrying a third-person possessive clitic (NUMWORDS «poss»: «of it / of them»),
+     (an ordinal only from the second on: the first-of-it reads as «at first»), or a fraction word of the numeral table (a unit word below 1) that is not the fraction of a mixed number (not right after the joiner).
+     ⇒ the words that do it (empty: no share). Grammar, not a lexicon: the clitic class is the language's closed pronoun set */
+  var POSS = (NWK.poss || "").split(",").map(norm).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
+  V.shares = function (span) {
+    var tk = tokens(norm(span)), out = [];
+    tk.forEach(function (t, k) {
+      if (t.k !== "w") return;
+      var w = t.v, prev = k > 0 ? tk[k - 1] : null;
+      for (var i = 0; i < POSS.length; i++) {
+        var c = POSS[i]; if (w.length <= c.length || w.slice(-c.length) !== c) continue;
+        var b = w.slice(0, -c.length), bi = wordItems(b);
+        if (UNIT_PCT[b] || (bi && bi.length && bi.every(function (x) { return x.k === "n" || (x.k === "o" && x.v >= 2) || x.k === "j" || x.k === "s"; }))) { out.push(t.v); return; }
+      }
+      if (Object.prototype.hasOwnProperty.call(UNITW, w) && UNITW[w] > 0 && UNITW[w] < 1 && !(prev && prev.k === "w" && prev.v === JOIN)) out.push(t.v);
+    });
+    return out;
+  };
   V.readings = function (span) { return detailed(span).map(function (r) { return r.v; }).sort(function (a, b) { return a - b; }); };
   V.hasReading = function (span, v) { var n = Number(v); return detailed(span).some(function (r) { return NUMEQ(r.v, n); }); };
   /* ---------- the carried scale (ml2-gaps, STATE ruling 3b of «ml2-s5 DONE»): a closed-class grammar rule, never a word list ----------

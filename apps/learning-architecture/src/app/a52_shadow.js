@@ -300,7 +300,7 @@
     });
     ["calcs", "plans", "results", "steps"].forEach(function (v) { (state[v] || []).forEach(function (r) { if (r.stale) F(out.ST, "stale:" + v + ":" + r.id, "stale|" + key(r.span || r.text || r.quote), {}, pv(r, "shadow." + v + "#" + r.id)); }); });
     /* ml2-gaps (ruling 3c): the ✗ of her lines in the store (a line with her result that does not compute, ok:false) */
-    (state.calcs || []).forEach(function (c) { if (c.result !== "" && c.result != null && !c.ok) F(out.ST, "wrong:" + c.id, "wrong|" + key(c.span), {}, pv(c, "shadow.calcs#" + c.id)); });
+    (state.calcs || []).forEach(function (c) { if (c.result !== "" && c.result != null && !c.ok && !c.unjudged) F(out.ST, "wrong:" + c.id, "wrong|" + key(c.span), {}, pv(c, "shadow.calcs#" + c.id)); });
     return out;
   };
   /* the turn's own events (STORY, STAGE, LOOP) */
