@@ -19,4 +19,13 @@ The ML2 path stays behind APP.Q31.ML2 / ML2_SHADOW (default OFF). Key: injected 
    a52 (corrections carry the unit pair; Q51 binds only the booked answers), schema x6, scorer upgrade, expand/fill.
    `tests/test_ml2_b2.js`: 41 checks; on ml2-b1 sources (LLA_SRC=S/b2/oldsrc) 21 red; on ml2-b2 41/41.
 
-## State: IN PROGRESS — next: run the other ML2 tests, commit, then the re-record (Q5/Q6).
+3. DONE 15f0bdf7 + ba240f29 — the code above; other ML2 tests adapted to x6 (extract: x6 slots, x5 rejected, prompt still < 9000 chars;
+   real_arm / score: version; b1 prov: an x6 part names its problem); `reports/fix35/ml2b2_disputed.md` written (41 cases, nothing relabelled).
+4. DONE — Q6: `ml2_rec.js refresh --cap DIR [--fxr DIR]` writes dropped / asks only from a byte-identical capture output, logs each write
+   (`_refresh_writes.jsonl`); test_ml2_b2 q6 (3 red on the b1 ml2_rec.js). `fix` keeps DIFF.json. Old records quarantined:
+   `tests/fixtures/ml2rec_x5/` (663 records + README). eval nonEmpty: an item's problem_ref alone is no content.
+5. RUNNING — re-capture of all 34 runs under x6 (`S/b2/cap`, jobs 2, log `S/b2/cap.log`); real arm 986 ⇒ `recorded/gemini-3.5-flash.b2/`
+   (log `S/b2/run986.log`); real arm 465 r34 on the QUARANTINED x5 contexts (same inputs and ids as b1's r34 run) ⇒ `….r34b2/`
+   (log `S/b2/runr34.log`). Resumable: re-run the same command (recorded ids are skipped).
+
+## State: IN PROGRESS — next: when the capture ends, `ml2_rec.js fix --runs <all> --from S/b2/cap`, check, replay test (BLESS after reading).

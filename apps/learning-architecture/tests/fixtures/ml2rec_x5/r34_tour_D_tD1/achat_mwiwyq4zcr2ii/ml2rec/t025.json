@@ -1,0 +1,529 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwiwyq4zcr2ii",
+ "turn": 25,
+ "msg_id": "u25",
+ "at": "2026-11-16T07:06:46.328Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u25",
+   "text": "فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده. داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل. داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰. مامانم کمکم کرد ۴ × ۳۰۰ = ۱۲۰۰ رو حساب کنم. اوستا گفت روزی ۷ مترمربع نصب می‌کنه، پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه."
+  },
+  "prev": [
+   {
+    "id": "u23",
+    "text": "کارتن‌های پارکت: ۱۸ تا کارتن داشتیم، ۱۲ تا رو باز کردیم، ۶ تا می‌مونه. ۴ + ۵ = ۹ تا کارتن برای اتاقِ خواب، و ۳ تا می‌مونه. ۲۵ ÷ ۴ = ۶، ۱ تا می‌مونه. ۲۶ ÷ ۴ = ۶ و ۳ تا می‌مونه. ۲۰ تا بسته چسب لازمه، ۱۶ تا داریم، ۴ تا کم میاد. ۳۰ تا قرنیز لازمه، ۲۵ تا داریم، ۶ تا کم میاد."
+   },
+   {
+    "id": "u24",
+    "text": "زمانِ کار: ۱۵ ÷ ۲ = ۷ و ۵ دهم ساعت، ۱۰ ÷ ۴ = ۲ و ۴ دهم ساعت. ۲۲ ÷ ۷ ≈ ۳٫۱۴ روز و ۲۰ ÷ ۷ ≈ ۲٫۸۷ روز."
+   }
+  ],
+  "reply": "تخفیفِ ۱۲٪ ِ نقدی را جدا از پرتِ ۱۲٪ نگه دار — هم‌عددند ولی دو چیزِ جدا. حمل ۲۲ × ۵۰ = ۱۱۰۰ هزار درست است؛ حسابِ دومِ برادرت (۱۸ × ۲۰) لغزیده، از او بخواه دوباره بزند. ۴ × ۳۰۰ = ۱۲۰۰ ِ خودت درست است. ۲۲ ÷ ۷ هم حدودِ ۳٫۱۴ است؛ اوستا روزِ چهارم هم باید بیاید یا نه؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwix3qdevwc",
+     "title": "گازسوز کردنِ ماشین",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwiwzxlstvy",
+     "title": "پارکتِ پذیرایی",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ پذیرایی رو پارکت کنم و ببینم با پس‌اندازم می‌رسه یا باید وام بگیرم",
+     "focused": false
+    },
+    {
+     "id": "t16#new:1",
+     "title": "ماشینم ماهی ۴۰۰ کیلومتر کار می‌کنه و می‌خوام بفهمم گازسوز کردنش می‌صرفه یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "قیمت رو باید دوباره از فروشنده بپرسم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t14#dl1",
+     "what": "نصب",
+     "date": "2026-12-11"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t15#fc1",
+     "text": "پارکت تا آخرِ آذر نصب میشه",
+     "p": 80
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ پذیرایی",
+     "value": "5.5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵٫۵ متره"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ پذیرایی",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n3",
+     "name": "پرت",
+     "value": "12",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ درصد"
+    },
+    {
+     "id": "t1#n4",
+     "name": "قیمتِ هر مترمربع پارکت",
+     "value": "850000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۵۰ هزار"
+    },
+    {
+     "id": "t1#n5",
+     "name": "دستمزدِ نصب",
+     "value": "150000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵۰ هزار"
+    },
+    {
+     "id": "t1#n6",
+     "name": "پس‌انداز",
+     "value": "18000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۸ میلیونه"
+    },
+    {
+     "id": "t1#n7",
+     "name": "وام",
+     "value": "5000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون"
+    },
+    {
+     "id": "t1#n8",
+     "name": "سودِ وام",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳"
+    },
+    {
+     "id": "t1#n9",
+     "name": "تعدادِ قسط",
+     "value": "12",
+     "unit": "قسط",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t10#n1",
+     "name": "چسب و زیرسازی",
+     "value": "1200000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxlstvy",
+     "value_span": "۱۲۰۰ هزار"
+    },
+    {
+     "id": "t11#n1",
+     "name": "قیمتِ هر متر قرنیز",
+     "value": "160000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxlstvy",
+     "value_span": "۱۶۰ هزار"
+    },
+    {
+     "id": "t16#n1",
+     "name": "کارکردِ ماهانه",
+     "value": "400",
+     "unit": "کیلومتر",
+     "problem_id": "t16#new:1",
+     "value_span": "۴۰۰"
+    },
+    {
+     "id": "t17#n1",
+     "name": "جمع کردنِ موکت",
+     "value": "500000",
+     "unit": "",
+     "problem_id": "pb_l_mwiwzxlstvy",
+     "value_span": "۵۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t13#c6",
+     "expr": "2*10*11/2",
+     "inputs": [],
+     "result": "100",
+     "result_span": "۱۰۰"
+    },
+    {
+     "id": "t20#c1",
+     "expr": "4200000+1500000",
+     "inputs": [],
+     "result": "5700000",
+     "result_span": "۵ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t20#c2",
+     "expr": "2600000+1700000",
+     "inputs": [],
+     "result": "3300000",
+     "result_span": "۳ میلیون و ۳۰۰"
+    },
+    {
+     "id": "t20#c3",
+     "expr": "3500000-500000",
+     "inputs": [],
+     "result": "3000000",
+     "result_span": "۳ میلیون"
+    },
+    {
+     "id": "t20#c4",
+     "expr": "12500+7500",
+     "inputs": [],
+     "result": "20000",
+     "result_span": "۲۰ هزار"
+    },
+    {
+     "id": "t22#c1",
+     "expr": "1200000+800000",
+     "inputs": [],
+     "result": "2000000",
+     "result_span": "۲ میلیون"
+    },
+    {
+     "id": "t22#c2",
+     "expr": "2300000+400000",
+     "inputs": [],
+     "result": "3000000",
+     "result_span": "۳ میلیون"
+    },
+    {
+     "id": "t23#c1",
+     "expr": "18-12",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t23#c2",
+     "expr": "4+5",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t23#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t23#c1",
+      "t23#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t23#c4",
+     "expr": "25%4",
+     "inputs": [],
+     "result": "1",
+     "result_span": "۱"
+    },
+    {
+     "id": "t23#c5",
+     "expr": "26%4",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t23#c6",
+     "expr": "20-16",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t23#c7",
+     "expr": "30-25",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t24#c3",
+     "expr": "22/7",
+     "inputs": [],
+     "result": "3.14",
+     "result_span": "۳٫۱۴"
+    },
+    {
+     "id": "t24#c4",
+     "expr": "20/7",
+     "inputs": [],
+     "result": "2.87",
+     "result_span": "۲٫۸۷"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#n3",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t5#k1",
+     "target": "t1#n1",
+     "old": "5",
+     "fix": "5.5",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون» computed as you meant ($1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «جمع ۱۸٫۷ + ۳ = ۲۲٫۷ میلیون» computed as you meant ($1+$2 = 21700000 ≠ 22700000 (not its rounding at her last digit: half of 100000))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u25\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ × ۳۰۰ = ۱۲۰۰\",\"expr\":\"4*300\",\"inputs\":[],\"result\":\"1200\",\"result_span\":\"۱۲۰۰\",\"approx\":false,\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه\",\"expr\":\"22/7\",\"inputs\":[],\"result\":\"3\",\"result_span\":\"۳\",\"approx\":true,\"problem_ref\":\"pb_l_mwiwzxlstvy\",\"approx_span\":\"≈\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده\",\"kind\":\"other_person\"},{\"span\":\"داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل\",\"kind\":\"other_person\"},{\"span\":\"داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰\",\"kind\":\"other_person\"},{\"span\":\"اوستا گفت روزی ۷ مترمربع نصب می‌کنه\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u25",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwiwzxlstvy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ × ۳۰۰ = ۱۲۰۰",
+    "expr": "4*300",
+    "inputs": [],
+    "result": "1200",
+    "result_span": "۱۲۰۰",
+    "approx": false,
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه",
+    "expr": "22/7",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": true,
+    "problem_ref": "pb_l_mwiwzxlstvy",
+    "approx_span": "≈",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "فروشنده گفت اگه نقد بدم ۱۲٪ تخفیف میده",
+    "kind": "other_person"
+   },
+   {
+    "span": "داداشم حساب کرد ۲۲ × ۵۰ = ۱۱۰۰ هزار برای حمل",
+    "kind": "other_person"
+   },
+   {
+    "span": "داداشم یه حسابِ دیگه هم کرد: ۱۸ × ۲۰ = ۳۸۰",
+    "kind": "other_person"
+   },
+   {
+    "span": "اوستا گفت روزی ۷ مترمربع نصب می‌کنه",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t25_1",
+   "kind": "Calc",
+   "at": "2026-11-16T07:06:46.328Z",
+   "src_msg": "u25",
+   "span": "۴ × ۳۰۰ = ۱۲۰۰",
+   "problem_id": "pb_l_mwiwzxlstvy",
+   "by": "extractor@shadow",
+   "run": "t25",
+   "payload": {
+    "rid": "t25#c1",
+    "expr": "4*300",
+    "inputs": [],
+    "result": "1200",
+    "result_span": "۱۲۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "1200",
+    "expr": "4*300",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t25_2",
+   "kind": "Calc",
+   "at": "2026-11-16T07:06:46.328Z",
+   "src_msg": "u25",
+   "span": "پس ۲۲ ÷ ۷ ≈ ۳ روز طول می‌کشه",
+   "problem_id": "pb_l_mwiwzxlstvy",
+   "by": "extractor@shadow",
+   "run": "t25",
+   "payload": {
+    "rid": "t25#c2",
+    "expr": "22/7",
+    "inputs": [],
+    "result": "3",
+    "result_span": "۳",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "3",
+    "expr": "22/7",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

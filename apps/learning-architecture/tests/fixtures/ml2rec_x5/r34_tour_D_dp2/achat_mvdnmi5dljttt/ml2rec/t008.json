@@ -1,0 +1,335 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi5dljttt",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2026-10-20T10:01:53.665Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-20",
+   "jalali": "1405-07-28",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "هیچی، قاطی کردم؛ همون ۲۰۰ درسته."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "سلام. امروز معلم یه سؤال داد: ماشین با سرعتِ ۷۲ کیلومتر بر ساعت میره، تو ۱۰ ثانیه چند متر میره؟ خودم: ۷۲۰۰۰ ÷ ۳۶۰۰ = ۲۰ متر بر ثانیه، ضربدر ۱۰ میشه ۲۰۰ متر. این بار اول واحد رو درست کردم!"
+   },
+   {
+    "id": "u7",
+    "text": "نه، جوابم عوض شد، ۲۲۰ متره."
+   }
+  ],
+  "reply": "باشه، پس‌گرفتنش را فرستادم تا همان ۲۰۰ متر برگردد؛ ۲۰ × ۱۰ همان ۲۰۰ است. هر وقت جوابی را عوض می‌کنی، اول همان حساب را یک بار دیگر بنویس — با واحدش.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnnotuuhs",
+     "title": "فاصلهٔ رعد و برق",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "برق رو دیدم و ۶ ثانیه بعد صداش اومد",
+     "focused": false
+    },
+    {
+     "id": "t6#new:1",
+     "title": "ماشین با سرعتِ ۷۲ کیلومتر بر ساعت میره، تو ۱۰ ثانیه چند متر میره؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "پس طوفان ۷۳۴۴ متر دور بوده؟"
+    },
+    {
+     "id": "t3#g1",
+     "text": "یعنی صوت ثانیه‌ای ۳۴۰ متر میره؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "فاصلهٔ زمانیِ برق تا صدا",
+     "value": "6",
+     "unit": "ثانیه",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "سرعتِ صوت",
+     "value": "1224",
+     "unit": "کیلومتر بر ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲۲۴"
+    },
+    {
+     "id": "t6#n1",
+     "name": "سرعتِ ماشین",
+     "value": "72",
+     "unit": "کیلومتر بر ساعت",
+     "problem_id": "t6#new:1",
+     "value_span": "۷۲"
+    },
+    {
+     "id": "t6#n2",
+     "name": "زمان",
+     "value": "10",
+     "unit": "ثانیه",
+     "problem_id": "t6#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n1"
+     ],
+     "result": "7344",
+     "result_span": "۷۳۴۴"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "60*60",
+     "inputs": [],
+     "result": "3600",
+     "result_span": "۳۶۰۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1*1000",
+     "inputs": [
+      "t1#n2"
+     ],
+     "result": "1224000",
+     "result_span": "۱۲۲۴۰۰۰"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/$2",
+     "inputs": [
+      "t3#c2",
+      "t3#c1"
+     ],
+     "result": "340",
+     "result_span": "۳۴۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t3#c3",
+      "t1#n1"
+     ],
+     "result": "2040",
+     "result_span": "۲۰۴۰"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/1000",
+     "inputs": [
+      "t4#c1"
+     ],
+     "result": "2",
+     "result_span": "۲"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "$1*1000/3600",
+     "inputs": [
+      "t6#n1"
+     ],
+     "result": "20",
+     "result_span": "۲۰"
+    },
+    {
+     "id": "t6#c2",
+     "expr": "$1*$2",
+     "inputs": [
+      "t6#c1",
+      "t6#n2"
+     ],
+     "result": "200",
+     "result_span": "۲۰۰"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [
+    {
+     "id": "pq1",
+     "concept": "تبدیلِ واحدِ سرعت از کیلومتر بر ساعت به متر بر ثانیه"
+    }
+   ],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_corr_1",
+     "kind": "corr",
+     "text": "page question: the fix «نه، جوابم عوض شد، ۲۲۰ متره» cannot be applied (the fix does not follow from its inputs: $1*$2 = 200 ≠ 220 (not its rounding at her last digit: half of 1)) — what did you mean?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_corr_1",
+    "kind": "corr",
+    "text": "page question: the fix «نه، جوابم عوض شد، ۲۲۰ متره» cannot be applied (the fix does not follow from its inputs: $1*$2 = 200 ≠ 220 (not its rounding at her last digit: half of 1)) — what did you mean?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t6#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[{\"question_id\":\"q_corr_1\",\"value\":\"no\",\"value_span\":\"\",\"span\":\"هیچی، قاطی کردم؛ همون ۲۰۰ درسته\"}],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t6#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_corr_1",
+    "value": "no",
+    "value_span": "",
+    "span": "هیچی، قاطی کردم؛ همون ۲۰۰ درسته"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Answer",
+   "at": "2026-10-20T10:01:53.665Z",
+   "src_msg": "u8",
+   "span": "هیچی، قاطی کردم؛ همون ۲۰۰ درسته",
+   "problem_id": "t6#new:1",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "question_id": "q_corr_1",
+    "value": "no",
+    "value_span": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [
+  {
+   "question_id": "q_corr_1",
+   "kind": "corr",
+   "field": "retract",
+   "value": "no",
+   "value_span": "",
+   "span": "هیچی، قاطی کردم؛ همون ۲۰۰ درسته",
+   "effect": {
+    "field": "retract",
+    "ev": "ev_t7_1",
+    "target": "t6#c2",
+    "src_msg": "u7",
+    "why": "the fix does not follow from its inputs: $1*$2 = 200 ≠ 220 (not its rounding at her last digit: half of 1)"
+   }
+  }
+ ],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

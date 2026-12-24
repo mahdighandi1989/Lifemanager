@@ -1,0 +1,248 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl3bzm8j",
+ "turn": 19,
+ "msg_id": "u19",
+ "at": "2026-11-07T21:00:37.099Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-07",
+   "jalali": "1405-08-16",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u19",
+   "text": "اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد."
+  },
+  "prev": [
+   {
+    "id": "u17",
+    "text": "شنبه‌ست. جدولِ محوری رو یاد گرفتم ولی نمودارها نه. فردا بانک."
+   },
+   {
+    "id": "u18",
+    "text": "سلام. نمونه‌ی امروز رو دادم، ۱۴ شد."
+   }
+  ],
+  "reply": "باشد، به گفتهٔ خودت «حدودِ ۱۳٫۵» نشد، چون بالاتر رفت — ثبت می‌شود. حالا برای دو نمرهٔ آخر: آن ۶ سؤالِ غلطِ امروز بیشتر از کدام بخش بودند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqlmnh",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [
+    {
+     "id": "t17#pl1",
+     "text": "بانک",
+     "when": "2026-11-01"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t12#dl1",
+     "what": "جلسه‌ی رفعِ اشکالِ اکسل با همکارم",
+     "date": "2026-11-03"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    },
+    {
+     "id": "t14#fc1",
+     "text": "نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه",
+     "p": 60
+    },
+    {
+     "id": "t14#fc2",
+     "text": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqlmnh",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t10#k1",
+     "target": "t1#dl2",
+     "old": "2026-10-27",
+     "fix": "2026-10-29",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u19\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t14#fc1\",\"outcome\":\"miss\",\"span\":\"اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u19",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t14#fc1",
+    "outcome": "miss",
+    "span": "اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t19_1",
+   "kind": "Verdict",
+   "at": "2026-11-07T21:00:37.099Z",
+   "src_msg": "u19",
+   "span": "اون پیش‌بینیِ حدودِ ۱۳٫۵ نشد، چون ۱۴ شد",
+   "problem_id": "pb_l_mvob5jqlmnh",
+   "by": "extractor@shadow",
+   "run": "t19",
+   "payload": {
+    "fc_id": "t14#fc1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

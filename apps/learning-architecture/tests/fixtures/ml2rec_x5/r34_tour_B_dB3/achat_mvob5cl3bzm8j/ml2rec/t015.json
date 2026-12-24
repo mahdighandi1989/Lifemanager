@@ -1,0 +1,228 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl3bzm8j",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-10-29T20:59:37.363Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-29",
+   "jalali": "1405-08-07",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "جلسه با همکارم همون سه‌شنبه ۱۲ آبانه."
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "ببخشید، پیامِ قبلیم نرفته بود: جلسه‌ی رفعِ اشکالِ اکسل با همکارم افتاد سه‌شنبه‌ی هفته‌ی بعد، ۱۴ آبان."
+   },
+   {
+    "id": "u14",
+    "text": "سلام، امروز پنجشنبه‌ست. آزمونِ نمونه رو دادم: ۱۲ تا درست شد! به بیمه هم زنگ زدم و تمدید شد. پیش‌بینیِ بعدی: ۶۰ درصد مطمئنم نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه. احتمالاً بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم، ۵۰ درصد."
+   }
+  ],
+  "reply": "باشد، جلسه با همکارت سه‌شنبه ۱۲ آبان. حالا که از ۹ به ۱۲ رسیدی، کدام سؤال‌ها را این بار درست زدی که پیش‌تر غلط بود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqlmnh",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t12#dl1",
+     "what": "جلسه‌ی رفعِ اشکالِ اکسل با همکارم",
+     "date": "2026-11-03"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    },
+    {
+     "id": "t5#fc1",
+     "text": "شنبه جدولِ محوری رو یاد می‌گیرم",
+     "p": 80
+    },
+    {
+     "id": "t5#fc2",
+     "text": "نمودارها رو هم",
+     "p": 60
+    },
+    {
+     "id": "t14#fc1",
+     "text": "نمونه‌ی شنبه ۱۶ آبان حدودِ ۱۳٫۵ میشه",
+     "p": 60
+    },
+    {
+     "id": "t14#fc2",
+     "text": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqlmnh",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t10#k1",
+     "target": "t1#dl2",
+     "old": "2026-10-27",
+     "fix": "2026-10-29",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvob5jqlmnh\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvob5jqlmnh",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

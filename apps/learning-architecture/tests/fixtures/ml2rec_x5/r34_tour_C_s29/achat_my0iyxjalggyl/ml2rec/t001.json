@@ -1,0 +1,295 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0iyxjalggyl",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-18T19:27:52.392Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "۴۰ متر لبه‌ی سنگی دارم برای یه باغچه‌ی چهارضلعی. بزرگ‌ترین باغچه چه شکلیه؟ به نظرم مستطیل باریک و بلند چون جای گل بیشتر داره؛ مثلاً ۱×۱۹ که 2(1+19) = 40 میشه. بعد هم می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟ اول باغچه رو ثبت کن."
+  },
+  "prev": [],
+  "reply": "باغچه را ثبت کردم در «🔭 مسئلهٔ حل‌نشدهٔ خودم»؛ حوض را برای بعد نگه می‌دارم. حسابِ مثالت درست است: ۲(۱ + ۱۹) = ۴۰ و مساحتش ۱۹ متر مربع. «مستطیلِ باریک» فعلاً حدس است؛ چطور می‌آزمایی‌اش — مثلاً ۵ × ۱۵ و ۱۰ × ۱۰ هم ۴۰ متر لبه دارند، مساحتشان چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0iz7e8f26",
+     "title": "بزرگ‌ترین باغچهٔ چهارضلعی با ۴۰ متر لبه",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "بزرگ‌ترین باغچهٔ چهارضلعی با ۴۰ متر لبهٔ سنگی چه شکلی است؟ (بعد: مرکزِ حوضِ مماس بر سه مسیر)"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"اول باغچه رو ثبت کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_my0iz7e8f26\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟\",\"kind\":\"find\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[\"بزرگ‌ترین باغچه چه شکلیه؟\"],\"data\":[{\"id\":\"n1\",\"span\":\"۴۰ متر لبه‌ی سنگی\",\"name\":\"طولِ لبهٔ سنگی\",\"value\":\"40\",\"value_span\":\"۴۰\",\"unit\":\"متر\",\"problem_ref\":\"pb_l_my0iz7e8f26\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"2(1+19) = 40\",\"expr\":\"2*(1+19)\",\"inputs\":[],\"result\":\"40\",\"result_span\":\"40\",\"approx\":false,\"problem_ref\":\"pb_l_my0iz7e8f26\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"به نظرم مستطیل باریک و بلند چون جای گل بیشتر داره\",\"problem_ref\":\"pb_l_my0iz7e8f26\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "to",
+   "span": "اول باغچه رو ثبت کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_my0iz7e8f26",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [
+    "بزرگ‌ترین باغچه چه شکلیه؟"
+   ],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۴۰ متر لبه‌ی سنگی",
+     "name": "طولِ لبهٔ سنگی",
+     "value": "40",
+     "value_span": "۴۰",
+     "unit": "متر",
+     "problem_ref": "pb_l_my0iz7e8f26",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "2(1+19) = 40",
+    "expr": "2*(1+19)",
+    "inputs": [],
+    "result": "40",
+    "result_span": "40",
+    "approx": false,
+    "problem_ref": "pb_l_my0iz7e8f26",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "به نظرم مستطیل باریک و بلند چون جای گل بیشتر داره",
+    "problem_ref": "pb_l_my0iz7e8f26"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Register",
+   "at": "2026-10-18T19:27:52.392Z",
+   "src_msg": "u1",
+   "span": "اول باغچه رو ثبت کن",
+   "problem_id": "pb_l_my0iz7e8f26",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "NewProblem",
+   "at": "2026-10-18T19:27:52.392Z",
+   "src_msg": "u1",
+   "span": "می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "می‌خوام یه حوض گرد بذارم که به سه تا مسیر باغ مماس باشه، جای مرکزشو چطوری پیدا کنم؟",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-18T19:27:52.392Z",
+   "src_msg": "u1",
+   "span": "۴۰ متر لبه‌ی سنگی",
+   "problem_id": "pb_l_my0iz7e8f26",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "طولِ لبهٔ سنگی",
+    "value": "40",
+    "unit": "متر",
+    "value_span": "۴۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Calc",
+   "at": "2026-10-18T19:27:52.392Z",
+   "src_msg": "u1",
+   "span": "2(1+19) = 40",
+   "problem_id": "pb_l_my0iz7e8f26",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "2*(1+19)",
+    "inputs": [],
+    "result": "40",
+    "result_span": "40",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "40",
+    "expr": "2*(1+19)",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Guess",
+   "at": "2026-10-18T19:27:52.392Z",
+   "src_msg": "u1",
+   "span": "به نظرم مستطیل باریک و بلند چون جای گل بیشتر داره",
+   "problem_id": "pb_l_my0iz7e8f26",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#g1",
+    "text": "به نظرم مستطیل باریک و بلند چون جای گل بیشتر داره"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Part",
+   "at": "2026-10-18T19:27:52.392Z",
+   "src_msg": "u1",
+   "span": "بزرگ‌ترین باغچه چه شکلیه؟",
+   "problem_id": "pb_l_my0iz7e8f26",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#pt1",
+    "role": "unknown",
+    "text": "بزرگ‌ترین باغچه چه شکلیه؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

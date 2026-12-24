@@ -1,0 +1,308 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcg1s234",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-11-29T20:43:31.607Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-29",
+   "jalali": "1405-09-08",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "سلام. آزمون رو امروز گرفتم: میانگین شد ۱۳٫۲!"
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "همین امروز. احتمالش ۶۰ درصده که هیچ‌کس زیرِ ۱۰ نگیره. تقریباً مطمئنم بچه‌ها از آزمونِ کوتاه استقبال می‌کنن. پارسال ۹۰ درصد مطمئن بودم همه قبول میشن و نشد. مدیرمون هم میگه ۸۰ درصد مطمئنه کلاس به ۱۵ می‌رسه."
+   },
+   {
+    "id": "u13",
+    "text": "نه، هنوز آزمون رو نگرفتم. ۶۵ درصد. میانگینِ ۱۳ رو هم الان ۸۰ درصد مطمئنم، نه ۷۰."
+   }
+  ],
+  "reply": "آفرین — ۱۳٫۲! پیش‌بینیِ «میانگینِ آزمونِ یکشنبه به ۱۳ می‌رسه» به گفتهٔ خودت «شد». آن یکی، «هیچ‌کس زیرِ ۱۰ نگیره»، هنوز از این عدد معلوم نیست: پایین‌ترین نمرهٔ کلاس چند شد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-29"
+    },
+    {
+     "id": "t2#pl1",
+     "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+     "when": "2026-11-30"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "نمره‌ها رو جمع می‌زنم",
+     "when": "2026-12-22"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "دوره‌ی دوم رو شروع می‌کنم",
+     "when": "unresolved"
+    },
+    {
+     "id": "t10#pl1",
+     "text": "یه آزمونِ دیگه می‌گیرم",
+     "when": "2027-01-05"
+    },
+    {
+     "id": "t10#pl2",
+     "text": "یه برنامه‌ی تمرینِ خونه بهشون می‌دم",
+     "when": "unresolved"
+    },
+    {
+     "id": "t12#pl1",
+     "text": "برگه‌های آزمونِ قبلی رو تصحیح می‌کنم",
+     "when": "2026-11-27"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t11#fc1",
+     "text": "میانگینِ آزمونِ یکشنبه به ۱۳ می‌رسه",
+     "p": 80
+    },
+    {
+     "id": "t12#fc1",
+     "text": "هیچ‌کس زیرِ ۱۰ نگیره",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t4#n1",
+     "name": "جلسه‌های مانده تا امتحان",
+     "value": "8",
+     "unit": "جلسه",
+     "problem_id": "t1#new:1",
+     "value_span": "هشت"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t1#pl1",
+     "old": "2026-11-26",
+     "fix": "2026-11-29",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t5#k1",
+     "target": "t2#pl1",
+     "old": "2026-11-28",
+     "fix": "2026-11-30",
+     "msg_id": "u5"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن»? options: هدفِ اصلیِ تازه به جای میانگینِ ۱۵ تا نوبتِ اول | هدفِ دومِ بلندمدت کنارِ هدفِ اصلی",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [
+    {
+     "id": "t7#h1",
+     "field": "plans",
+     "span": "آخرِ سال هم گزارشِ کلاس رو به اداره می‌دم",
+     "options": [
+      "پایانِ سالِ شمسی (۲۹ اسفند)",
+      "پایانِ سالِ تحصیلی"
+     ],
+     "msg_id": "u7"
+    }
+   ],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه",
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «آخرِ سالِ تحصیلی می‌خوام همه حداقل ۱۵ شده باشن»? options: هدفِ اصلیِ تازه به جای میانگینِ ۱۵ تا نوبتِ اول | هدفِ دومِ بلندمدت کنارِ هدفِ اصلی"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t1#pl1\",\"done\":true,\"span\":\"آزمون رو امروز گرفتم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-11-29\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t11#fc1\",\"outcome\":\"hit\",\"span\":\"میانگین شد ۱۳٫۲\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t1#pl1",
+    "done": true,
+    "span": "آزمون رو امروز گرفتم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-29"
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t11#fc1",
+    "outcome": "hit",
+    "span": "میانگین شد ۱۳٫۲"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t14_1",
+   "kind": "PlanDone",
+   "at": "2026-11-29T20:43:31.607Z",
+   "src_msg": "u14",
+   "span": "آزمون رو امروز گرفتم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "plan_id": "t1#pl1",
+    "done": true,
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-29",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t14_2",
+   "kind": "Verdict",
+   "at": "2026-11-29T20:43:31.607Z",
+   "src_msg": "u14",
+   "span": "میانگین شد ۱۳٫۲",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t14",
+   "payload": {
+    "fc_id": "t11#fc1",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

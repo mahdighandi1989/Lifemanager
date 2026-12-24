@@ -115,7 +115,7 @@ function nonEmpty(f, v) {
   if (f === 'cause') return v.kind !== '';
   if (f === 'rhythm') return v.per !== '';
   if (f === 'parts') return v.unknown.length + v.data.length + v.conditions.length > 0 || (typeof v.whole === 'string' ? v.whole : (v.whole || {}).span || '') !== '';
-  if (v && typeof v === 'object') return Object.values(v).some(x => x !== '' && x !== null && x !== false && x !== 0);
+  if (v && typeof v === 'object') return Object.keys(v).some(k => k !== 'problem_ref' && v[k] !== '' && v[k] !== null && v[k] !== false && v[k] !== 0);   // ml2.x6: an item's problem alone is no content
   return !!v;
 }
 function checkCase(file, c, seen) {

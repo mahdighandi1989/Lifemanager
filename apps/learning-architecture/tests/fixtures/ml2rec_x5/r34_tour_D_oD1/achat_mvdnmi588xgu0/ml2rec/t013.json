@@ -1,0 +1,347 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi588xgu0",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2026-10-19T10:06:27.183Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-19",
+   "jalali": "1405-07-27",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "پیش‌بینیم: صفر یا یک هشدارِ اشتباه، ۸۰ درصد مطمئنم. تا پس‌فردا انجامش میدم. حالا برای امروز کافیه؛ یه خلاصه بده: این ایده تا کجا اومده، چی حل شد و چی منتظره؟"
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "سلام. دیروز عصر آزمون رو انجام دادم: از ۲۰ بارِ بی‌قرص، ۳ بار اشتباهی هشدار داد؛ از ۲۰ بارِ با قرص، همه رو درست گرفت. پیش‌بینیم ۱ بود، شد ۳. هر سه بار وقتی بود که در رو خیلی سریع باز و بسته کردم و پنجرهٔ ۲ ثانیه‌ای هنوز پایدار نشده بود. یادت مونده دیروز چی گفتیم؟"
+   },
+   {
+    "id": "u12",
+    "text": "این که کلیه! دقیق بگو کجای این سامانه ثبت شده که دیروز پیش‌بینیم ۱ بود و شد ۳؟ می‌خوام ببینم. بعد جواب سؤالت: پنجره رو ۴ ثانیه می‌کنم و شرط می‌ذارم که تو کلِ پنجره تغییر کمتر از ۰٫۰۵ گرم باشه."
+   }
+  ],
+  "reply": "پیش‌بینی‌ات را این بار با ۸۰٪ به «🎯» می‌دهم تا پس‌فردا داوری شود. خلاصهٔ تا امروز: خواسته — بدانی مادرت قرصِ امروز را برداشته یا نه، فقط از وزن. حل شده: زیرمسئلهٔ ۱ (پله ۵ برابرِ نویز، با قرصِ ۰٫۲۵ گرمی). در کار: زیرمسئلهٔ ۲ — روشِ پنجرهٔ پایداری از حوزهٔ تازه؛ آزمونِ اول با ۲ ثانیه ۳ هشدارِ اشتباه داد، آزمونِ دوم با ۴ ثانیه تا پس‌فردا. منتظر: برگهٔ #۱۰۲ (کتابِ همراه) و مسئلهٔ باتری که خواستی بعداً ثبت شود. پیامِ ساعتِ ۱۰ هنوز شروع نشده.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnni92puq",
+     "title": "قرص‌دانِ هوشمندِ مادر",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه قرص‌دونِ هوشمند برای مادرم که از روی وزن بفهمه قرصش رو خورده یا نه، و اگه تا ساعت ۱۰ نخورده بود به من پیام بده",
+     "focused": false
+    },
+    {
+     "id": "t6#new:1",
+     "title": "ولتاژش شب‌ها یه کم افت می‌کنه و نمی‌دونم مصرفِ پنهان داره یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t12#pl1",
+     "text": "پنجره رو ۴ ثانیه می‌کنم و شرط می‌ذارم که تو کلِ پنجره تغییر کمتر از ۰٫۰۵ گرم باشه",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t5#g1",
+     "text": "پنجره رو ۲ ثانیه می‌ذارم. لغزشِ دما هم آرومه، پس با خط‌مبنای متحرک کمش می‌کنم. درسته؟"
+    },
+    {
+     "id": "t6#g1",
+     "text": "پیش‌بینیم اینه که حداکثر ۱ هشدارِ اشتباه بیاد"
+    }
+   ],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "دقتِ ترازو",
+     "value": "0.01",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۱"
+    },
+    {
+     "id": "t2#n2",
+     "name": "نویزِ ترازو",
+     "value": "0.05",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۰۵"
+    },
+    {
+     "id": "t2#n3",
+     "name": "وزنِ هر قرص",
+     "value": "0.25",
+     "unit": "گرم",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۲۵ گرمه"
+    },
+    {
+     "id": "t2#n4",
+     "name": "خانه‌های قرص‌دان",
+     "value": "7",
+     "unit": "خونه",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t2#n3",
+      "t2#n2"
+     ],
+     "result": "6",
+     "result_span": "۶",
+     "replaced_by": "t8#c1"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t2#n3",
+      "t2#n2"
+     ],
+     "result": "5",
+     "result_span": "۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "t2#n3",
+     "old": "0.3",
+     "fix": "0.25",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [
+    {
+     "n": 101,
+     "title": "[دستیار · کمبودِ سامانه] آشکارسازیِ پلهٔ ماندگار در سیگنالِ نویزی و لغزانِ حسگر — قلمروِ سامانه‌ها (یادگیری، ذهن، حلِ مسئ…"
+    },
+    {
+     "n": 102,
+     "title": "[دستیار · کمبودِ سامانه] کتابِ همراهِ روش‌ها: کجاست و برای سالمند و کودک چطور است — منبع‌های بیرونی و پوششِ آن‌ها در سامانه…"
+    }
+   ],
+   "questions": [],
+   "held": [],
+   "goal": "بدانم مادرم قرصِ امروزش را برداشته یا نه، فقط از روی وزنِ قرص‌دان، بی دوربین"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"to\",\"span\":\"یه خلاصه بده\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdnni92puq\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"تا پس‌فردا انجامش میدم\",\"what_span\":\"انجامش میدم\",\"when\":{\"span\":\"تا پس‌فردا\",\"hour\":\"\",\"iso\":\"2026-10-21\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvdnni92puq\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"صفر یا یک هشدارِ اشتباه\",\"p\":80,\"p_span\":\"۸۰ درصد مطمئنم\",\"due\":{\"span\":\"تا پس‌فردا\",\"hour\":\"\",\"iso\":\"2026-10-21\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u13",
+  "register": {
+   "value": "to",
+   "span": "یه خلاصه بده"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdnni92puq",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "تا پس‌فردا انجامش میدم",
+    "what_span": "انجامش میدم",
+    "when": {
+     "span": "تا پس‌فردا",
+     "hour": "",
+     "iso": "2026-10-21"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvdnni92puq",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "صفر یا یک هشدارِ اشتباه",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "تا پس‌فردا",
+     "hour": "",
+     "iso": "2026-10-21"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Register",
+   "at": "2026-10-19T10:06:27.183Z",
+   "src_msg": "u13",
+   "span": "یه خلاصه بده",
+   "problem_id": "pb_l_mvdnni92puq",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t13_2",
+   "kind": "Plan",
+   "at": "2026-10-19T10:06:27.183Z",
+   "src_msg": "u13",
+   "span": "تا پس‌فردا انجامش میدم",
+   "problem_id": "pb_l_mvdnni92puq",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#pl1",
+    "text": "انجامش میدم",
+    "when": {
+     "span": "تا پس‌فردا",
+     "hour": "",
+     "iso": "2026-10-21",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t13_3",
+   "kind": "Forecast",
+   "at": "2026-10-19T10:06:27.183Z",
+   "src_msg": "u13",
+   "span": "صفر یا یک هشدارِ اشتباه",
+   "problem_id": "pb_l_mvdnni92puq",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#fc1",
+    "q": "صفر یا یک هشدارِ اشتباه",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "تا پس‌فردا",
+     "hour": "",
+     "iso": "2026-10-21",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

@@ -1,0 +1,231 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0kzd6k20mk1",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-18T20:24:11.902Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "سلام. یه مسئلهٔ واقعی دارم ولی اول یه سؤال: اگه من اینجا یه چیزی رو اشتباه بگم و پنج پیام بعد اصلاحش کنم، همه‌چیزی که ازش ساختی دنبالش عوض میشه؟ یا باید خودم همه‌جا رو درست کنم؟ مسئله‌م اینه: سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم."
+  },
+  "prev": [],
+  "reply": "لازم نیست خودت همه‌جا را درست کنی: وقتی داده‌ای را اصلاح کنی، صفحه همان جمله را عوض می‌کند و هر عددی که از آن ساخته شده بود «کهنه» نشان می‌دهد، با پیشنهادِ بازحساب‌شده؛ ولی بی «آره» ِ خودت چیزی را بازنویسی نمی‌کند. حالا مسئله‌ات: کلِ آن را در یک جمله بگو — آخرِ کار دقیقاً به چه چیزی می‌خواهی برسی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "ترتیب و تقسیمِ ۱۵ ساعتِ آزادِ هفته میانِ سه پروژه: کتاب، اپ و دورهٔ آموزشی"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"ازش ساختی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[\"ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم\"],\"data\":[{\"id\":\"n1\",\"span\":\"هفته‌ای ۱۵ ساعت وقتِ آزاد\",\"name\":\"وقتِ آزادِ هفتگی\",\"value\":\"15\",\"value_span\":\"۱۵\",\"unit\":\"ساعت\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"اگه من اینجا یه چیزی رو اشتباه بگم و پنج پیام بعد اصلاحش کنم\",\"kind\":\"hypothetical\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "to",
+   "span": "ازش ساختی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [
+    "ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم"
+   ],
+   "data": [
+    {
+     "id": "n1",
+     "span": "هفته‌ای ۱۵ ساعت وقتِ آزاد",
+     "name": "وقتِ آزادِ هفتگی",
+     "value": "15",
+     "value_span": "۱۵",
+     "unit": "ساعت",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه من اینجا یه چیزی رو اشتباه بگم و پنج پیام بعد اصلاحش کنم",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Register",
+   "at": "2026-10-18T20:24:11.902Z",
+   "src_msg": "u1",
+   "span": "ازش ساختی",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "NewProblem",
+   "at": "2026-10-18T20:24:11.902Z",
+   "src_msg": "u1",
+   "span": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-18T20:24:11.902Z",
+   "src_msg": "u1",
+   "span": "هفته‌ای ۱۵ ساعت وقتِ آزاد",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "وقتِ آزادِ هفتگی",
+    "value": "15",
+    "unit": "ساعت",
+    "value_span": "۱۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Part",
+   "at": "2026-10-18T20:24:11.902Z",
+   "src_msg": "u1",
+   "span": "ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#pt1",
+    "role": "unknown",
+    "text": "ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

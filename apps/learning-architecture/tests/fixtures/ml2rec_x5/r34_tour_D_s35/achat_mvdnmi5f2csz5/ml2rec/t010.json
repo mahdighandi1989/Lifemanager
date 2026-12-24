@@ -1,0 +1,275 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi5f2csz5",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-10-27T10:02:30.676Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-27",
+   "jalali": "1405-08-05",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "راستش نه، جایزه به هیچ‌کدوم از دو علت ربط نداره؛ هدف رو داشتم گم می‌کردم. جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "نه، شنبه نه — یکشنبه؛ شنبه مسجد مراسم داره."
+   },
+   {
+    "id": "u9",
+    "text": "یکی از اعضای شورا گفت «اشتباه کردید که سطل‌ها رو بیرون گذاشتید»، ولی به نظرم مشکل سطل نبود."
+   }
+  ],
+  "reply": "خودتان دیدید که جایزه به هیچ‌کدام از دو علت جواب نمی‌داد، و برگشتید سرِ هدف؛ این همان «پیش از جستن، نگاه کردن» است. مسئولِ کوچه مستقیم به علتِ شکستِ اول جواب می‌دهد. در جلسهٔ یکشنبه از کجا می‌فهمید هر مسئولِ کوچه واقعاً پای تحویلِ کیسه‌ها می‌ماند، نه فقط در روزِ جلسه؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdno12lo51",
+     "title": "تفکیکِ زبالهٔ محله که بماند",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "این بار چه کنیم که بمونه؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "طرح سوم رو اجرا کنیم",
+     "when": "unresolved"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "یکی رو عوض می‌کنیم",
+     "when": ""
+    },
+    {
+     "id": "t7#pl1",
+     "text": "با مسئولای کوچه‌ها جلسه می‌ذارم",
+     "when": "2026-11-01"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t3#dl1",
+     "what": "طرحِ سوم رو باید کتبی به شورایاری بدم",
+     "date": "2026-11-06"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t9#g1",
+     "text": "به نظرم مشکل سطل نبود"
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t3#dl1",
+     "old": "",
+     "fix": "2026-11-06",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t7#pl1",
+     "old": "2026-10-31",
+     "fix": "2026-11-01",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvdno12lo51",
+     "text": "با شهرداری قرار کتبی جمع‌آوری جدا رو امضا می‌کنیم و جمعه داوطلب‌ها جمع می‌کنن."
+    },
+    {
+     "id": "ls2",
+     "problem_id": "pb_l_mvdno12lo51",
+     "text": "این هفته مسیر رو عوض می‌کنیم: پیمانکار جمع می‌کنه و برای کوچهٔ برتر جایزهٔ ماهانه می‌ذاریم."
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvdno12lo51\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[{\"step_id\":\"ls2\",\"done\":\"no\",\"span\":\"جایزه رو برمی‌دارم\"}],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه\",\"what_span\":\"جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mvdno12lo51\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvdno12lo51",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [
+   {
+    "step_id": "ls2",
+    "done": "no",
+    "span": "جایزه رو برمی‌دارم"
+   }
+  ],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه",
+    "what_span": "جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mvdno12lo51",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Step",
+   "at": "2026-10-27T10:02:30.676Z",
+   "src_msg": "u10",
+   "span": "جایزه رو برمی‌دارم",
+   "problem_id": "pb_l_mvdno12lo51",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "step_id": "ls2",
+    "done": "no",
+    "text": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t10_2",
+   "kind": "Plan",
+   "at": "2026-10-27T10:02:30.676Z",
+   "src_msg": "u10",
+   "span": "جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه",
+   "problem_id": "pb_l_mvdno12lo51",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#pl1",
+    "text": "جایزه رو برمی‌دارم و می‌چسبم به مسئول کوچه",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

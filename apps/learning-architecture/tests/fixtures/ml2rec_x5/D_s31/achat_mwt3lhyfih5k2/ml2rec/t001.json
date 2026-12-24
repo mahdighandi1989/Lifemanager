@@ -1,0 +1,198 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwt3lhyfih5k2",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-11-23T10:03:26.031Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "یه پیش‌بینیِ تازه هم کرده بودم: «برای جمع ۳۰ بهترین تعداد جزء ۱۱ است» با ۷۰٪ اطمینان — امروز حساب کردم، درست بود."
+  },
+  "prev": [],
+  "reply": "حسابت درست درآمد: ۳۰ ÷ e حدودِ ۱۱ است، و (۳۰/۱۱)^۱۱ ≈ ۶۲٬۳۰۰ هم از ۳^۱۰ = ۵۹٬۰۴۹ (ده جزء) بیشتر است هم از ۲٫۵^۱۲ ≈ ۵۹٬۶۰۵ (دوازده جزء) — پس پیش‌بینیِ ۷۰ درصدی‌ات درست بود. گامِ بعدیِ خودت چیست: همین را برای هر جمعِ دلخواه به یک قاعده تبدیل می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdnolshchc",
+     "title": "بیشترین حاصل‌ضرب با جمعِ ۱۰",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[{\"span\":\"امروز حساب کردم، درست بود\",\"problem_ref\":\"none\"}],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"برای جمع ۳۰ بهترین تعداد جزء ۱۱ است\",\"p\":70,\"p_span\":\"۷۰٪\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"امروز حساب کردم، درست بود\",\"verdict\":\"hit\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [
+   {
+    "span": "امروز حساب کردم، درست بود",
+    "problem_ref": "none"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "برای جمع ۳۰ بهترین تعداد جزء ۱۱ است",
+    "p": 70,
+    "p_span": "۷۰٪",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "امروز حساب کردم، درست بود",
+     "verdict": "hit"
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Check",
+   "at": "2026-11-23T10:03:26.031Z",
+   "src_msg": "u1",
+   "span": "امروز حساب کردم، درست بود",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {},
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "Forecast",
+   "at": "2026-11-23T10:03:26.031Z",
+   "src_msg": "u1",
+   "span": "برای جمع ۳۰ بهترین تعداد جزء ۱۱ است",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#fc1",
+    "q": "برای جمع ۳۰ بهترین تعداد جزء ۱۱ است",
+    "p": 70,
+    "p_span": "۷۰٪",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "outcome": {
+     "span": "امروز حساب کردم، درست بود",
+     "verdict": "hit"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

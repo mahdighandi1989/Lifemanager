@@ -1,0 +1,276 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0m7s1ds7rre",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-18T20:59:15.562Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "باشه، قبل از این‌که حساب کنم، حدسم اینه که جواب حدودِ ۵۰٪ باشه. ۸۰ درصد مطمئنم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام، من مریمم، ۳۴ سالمه و حسابدارم. سه تا چیز ذهنمو مشغول کرده:\n۱) یه مسئلهٔ آمار تو دورهٔ آنلاینم: «یه بیماری تو ۱٪ مردم هست. آزمایشش ۹۰٪ بیمارها رو درست مثبت نشون میده و ۹٪ آدمای سالم رو اشتباهی مثبت. اگه جوابِ آزمایشِ کسی مثبت باشه، احتمالِ این‌که واقعاً بیمار باشه چقدره؟» خودم این‌جوری رفتم: گام ۱: از ۱۰۰۰ نفر، ۱۰ نفر بیمارن. گام ۲: از اون ۱۰ نفر، ۹ نفر مثبت میشن. گام ۳: پس احتمال ۹۰٪ـه. گام ۴: سالم‌ها ۹۹۰ نفرن و ۹٪شون میشه حدودِ ۸۹ نفر، ولی نمی‌دونم با این عدد چی کار کنم.\n۲) کلاً من استعدادِ ریاضی ندارم، از بچگی همین بوده.\n۳) تو اخبار خوندم «یه پژوهش نشون داده کسایی که شبی ۶ ساعت می‌خوابن به اندازهٔ ۸ ساعتی‌ها سرحالن» — می‌خوام بدونم درسته یا نه."
+   },
+   {
+    "id": "u2",
+    "text": "اول مسئله. ولی گامِ ۳ چرا غلطه؟ آزمایش ۹۰٪ درست میگه دیگه، پس احتمال ۹۰٪ـه!"
+   }
+  ],
+  "reply": "حدس پیش از حساب، با درجهٔ اطمینان، کارِ خوبی است؛ صفحه آن را در دفترِ پیش‌بینی نگه می‌دارد تا بعد ببینی چقدر به حسِ خودت می‌شود تکیه کرد. حالا چطور می‌آزمایی‌اش — با همان ۹ و ۸۹، کسرِ «بیمارِ مثبت از کلِ مثبت‌ها» چه می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "یه بیماری تو ۱٪ مردم هست. آزمایشش ۹۰٪ بیمارها رو درست مثبت نشون میده و ۹٪ آدمای سالم رو اشتباهی مثبت. اگه جوابِ آزمایشِ کسی مثبت باشه، احتمالِ این‌که واقعاً بیمار باشه چقدره؟",
+     "focused": false
+    },
+    {
+     "id": "t1#new:2",
+     "title": "یه پژوهش نشون داده کسایی که شبی ۶ ساعت می‌خوابن به اندازهٔ ۸ ساعتی‌ها سرحالن",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شیوعِ بیماری",
+     "value": "1",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۱"
+    },
+    {
+     "id": "t1#n2",
+     "name": "حساسیتِ آزمایش",
+     "value": "90",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۹۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مثبتِ کاذب",
+     "value": "9",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "1000*$1/100",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "10",
+     "result_span": "۱۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t1#c1",
+      "t1#n2"
+     ],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "1000-$1",
+     "inputs": [
+      "t1#c1"
+     ],
+     "result": "990",
+     "result_span": "۹۹۰"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t1#c3",
+      "t1#n3"
+     ],
+     "result": "89",
+     "result_span": "۸۹"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "احتمالِ بیمار بودن وقتی آزمایش مثبت است (شیوع ۱٪، حساسیت ۹۰٪، مثبتِ کاذب ۹٪)"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"جواب حدودِ ۵۰٪ باشه\",\"p\":80,\"p_span\":\"۸۰ درصد مطمئنم\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"حدسم اینه که جواب حدودِ ۵۰٪ باشه\",\"problem_ref\":\"t1#new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "جواب حدودِ ۵۰٪ باشه",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "حدسم اینه که جواب حدودِ ۵۰٪ باشه",
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Forecast",
+   "at": "2026-10-18T20:59:15.562Z",
+   "src_msg": "u3",
+   "span": "جواب حدودِ ۵۰٪ باشه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#fc1",
+    "q": "جواب حدودِ ۵۰٪ باشه",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Guess",
+   "at": "2026-10-18T20:59:15.562Z",
+   "src_msg": "u3",
+   "span": "حدسم اینه که جواب حدودِ ۵۰٪ باشه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#g1",
+    "text": "حدسم اینه که جواب حدودِ ۵۰٪ باشه"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

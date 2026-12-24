@@ -1,0 +1,273 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwrhqw9c96j1k",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-11-22T07:05:18.136Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-22",
+   "jalali": "1405-09-01",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "۶۰"
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "احتمالش ۴۰ درصده که جمعه بارون بیاد و بار زدن عقب بیفته."
+   },
+   {
+    "id": "u9",
+    "text": "مطمئنم کامیون همه‌ش رو یه سرویسه می‌بره."
+   }
+  ],
+  "reply": "پس «کامیون همه را یک سرویسه می‌برد» با ۶۰٪ — باز «مطمئن» در عدد کمتر درآمد. ثبتش می‌کنم. چند کارتن فکر می‌کنی می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "برای جشنِ تولدِ دخترم ۱۲ نفر میان، هر نفر ۳۵۰ هزار تومن غذا",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "به شرکتِ گاز زنگ می‌زنم",
+     "when": "2026-11-23"
+    },
+    {
+     "id": "t2#pl2",
+     "text": "به مدرسهٔ دخترم زنگ می‌زنم",
+     "when": "2026-11-24"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "فرش‌ها رو می‌دم قالیشویی",
+     "when": "2027-01-05"
+    },
+    {
+     "id": "t7#pl1",
+     "text": "کولر رو جمع می‌کنم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "dl_mwiwzcsa2bj5h",
+     "what": "پس‌فردا هم کارتن‌ها رو می‌خرم",
+     "date": "2026-11-18"
+    },
+    {
+     "id": "dl_mwix0fljg92cp",
+     "what": "عید که شد میریم خونهٔ مادرم",
+     "date": "2027-03-21"
+    },
+    {
+     "id": "dl_mwiwzcs9b8kkm",
+     "what": "فردا با شرکتِ باربری تماس می‌گیرم",
+     "date": "2026-11-17"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "fc_mwix1wbfqs1jt",
+     "text": "هیچ ظرفی نمی‌شکنه",
+     "p": 60
+    },
+    {
+     "id": "fc_mwix1wbebvxlu",
+     "text": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+     "p": 80
+    },
+    {
+     "id": "fc_mwix0mnwmsyv5",
+     "text": "صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه",
+     "p": 50
+    },
+    {
+     "id": "fc_mwix1bb9fgywf",
+     "text": "گاز به موقع وصل میشه",
+     "p": 60
+    },
+    {
+     "id": "t8#fc1",
+     "text": "جمعه بارون بیاد و بار زدن عقب بیفته",
+     "p": 40
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t1#n2",
+     "name": "غذای هر نفر",
+     "value": "350000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۵۰ هزار"
+    },
+    {
+     "id": "t1#n3",
+     "name": "بودجه",
+     "value": "5000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵ میلیون"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "4200000",
+     "result_span": "۴۲۰۰ هزار"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به شرکتِ گاز | زنگ به مدرسهٔ دخترم"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"۶۰\",\"kind\":\"aside\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "۶۰",
+    "kind": "aside"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

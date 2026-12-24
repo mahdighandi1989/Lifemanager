@@ -1,0 +1,491 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwjpxi36x7db3",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-11-17T20:34:43.652Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-17",
+   "jalali": "1405-08-26",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "فکر کنم ۲۳ تا مصرف بشه و یکی بمونه؛ احتمالش ۷۰ درصده. داداشم ولی گفت ۹۰ درصد مطمئنه که همه‌ی ۲۴ تا مصرف میشه."
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "یخچال یه جا رو می‌گیره، پس ۱۹ تا قفسه. نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم."
+   },
+   {
+    "id": "u14",
+    "text": "برگردیم به سرامیکِ کف: ۲۴ کارتن می‌گیرم چون نصاب گفت. ۲۴ × ۴۸۰ = ۱۱۵۲۰ هزار. یعنی تقریباً ۱۱٫۵ میلیون."
+   }
+  ],
+  "reply": "پیش‌بینی‌ات ثبت می‌شود: «۲۳ تا مصرف بشه و یکی بمونه» با ۷۰ درصد. نودِ داداشت نظرِ اوست و جدا می‌ماند. روزِ نصب که گذشت، با شمردنِ کارتن‌های مانده می‌سنجیم کدام درست درآمد. تا شنبه چیزِ دیگری هم هست که بخواهی پیش‌بینی کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwjq15ruu1j",
+     "title": "سرامیکِ کفِ کافه",
+     "focused": true
+    },
+    {
+     "id": "pb_l_mwjq15rz2mb",
+     "title": "قفسه‌های آشپزخانهٔ کافه",
+     "focused": false
+    },
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+     "focused": false
+    },
+    {
+     "id": "t9#new:1",
+     "title": "قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "نصفش رو الان می‌دم",
+     "when": "2026-11-16"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "۲۳ کارتن می‌خرم",
+     "when": ""
+    },
+    {
+     "id": "t11#pl1",
+     "text": "سفارش رو",
+     "when": "2026-12-06"
+    },
+    {
+     "id": "t14#pl1",
+     "text": "۲۴ کارتن می‌گیرم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t10#dl1",
+     "what": "نصبِ سرامیک",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t5#fc1",
+     "text": "۲۲ کارتن بسه",
+     "p": 80
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ سالن",
+     "value": "6",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ سالن",
+     "value": "5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مساحتِ هر کارتن",
+     "value": "1.44",
+     "unit": "مترمربع",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۴۴ مترمربعه"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اضافهٔ برش",
+     "value": "10",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "قیمتِ هر کارتن",
+     "value": "480000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۸۰ هزاره"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ چسب",
+     "value": "2800000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۸۰۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "تخفیفِ چسب",
+     "value": "500000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰۰ هزار"
+    },
+    {
+     "id": "t9#n1",
+     "name": "پهنای دیوار",
+     "value": "3",
+     "unit": "متر",
+     "problem_id": "t9#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t9#n2",
+     "name": "پهنای هر قفسه",
+     "value": "60",
+     "unit": "سانت",
+     "problem_id": "t9#new:1",
+     "value_span": "۶۰"
+    },
+    {
+     "id": "t10#n2",
+     "name": "ارتفاعِ هر ردیف",
+     "value": "60",
+     "unit": "سانت",
+     "problem_id": "t9#new:1",
+     "value_span": "۶۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#c3",
+      "t1#n5"
+     ],
+     "result": "9900000",
+     "result_span": "۹۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#c4",
+      "t3#n1"
+     ],
+     "result": "12700000",
+     "result_span": "۱۲ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#n1"
+     ],
+     "result": "1400000",
+     "result_span": "۱ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t3#n1",
+      "t3#n2"
+     ],
+     "result": "2300000",
+     "result_span": "۲ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "(15^2+8^2)^0.5",
+     "inputs": [],
+     "result": "17",
+     "result_span": "۱۷"
+    },
+    {
+     "id": "t7#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "20.83",
+     "result_span": "۲۰٫۸۳"
+    },
+    {
+     "id": "t7#c2",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t7#c1",
+      "t1#n4"
+     ],
+     "result": "2.08",
+     "result_span": "۲٫۰۸"
+    },
+    {
+     "id": "t7#c3",
+     "expr": "$1+$2",
+     "inputs": [
+      "t7#c1",
+      "t7#c2"
+     ],
+     "result": "22.91",
+     "result_span": "۲۲٫۹۱"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "21.6+2",
+     "inputs": [],
+     "result": "24.6",
+     "result_span": "۲۴٫۶"
+    },
+    {
+     "id": "t8#c2",
+     "expr": "11040000/23",
+     "inputs": [],
+     "result": "460000",
+     "result_span": "۴۶۰ هزار"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "5*$1",
+     "inputs": [
+      "t9#n2"
+     ],
+     "result": "300",
+     "result_span": "۳۰۰"
+    },
+    {
+     "id": "t9#c2",
+     "expr": "4*5",
+     "inputs": [],
+     "result": "20",
+     "result_span": "۲۰"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*100/$2",
+     "inputs": [
+      "t10#n1",
+      "t10#n2"
+     ],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "$1-1",
+     "inputs": [
+      "t9#c2"
+     ],
+     "result": "19",
+     "result_span": "۱۹"
+    },
+    {
+     "id": "t14#c1",
+     "expr": "24*$1",
+     "inputs": [
+      "t1#n5"
+     ],
+     "result": "11520000",
+     "result_span": "۱۱۵۲۰ هزار"
+    },
+    {
+     "id": "t14#c2",
+     "expr": "$1",
+     "inputs": [
+      "t14#c1"
+     ],
+     "result": "11500000",
+     "result_span": "۱۱٫۵ میلیون"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#c4",
+     "old": "9800000",
+     "fix": "9900000",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t4#k1",
+     "target": "t3#c3",
+     "old": "2500000",
+     "fix": "2300000",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t6#k1",
+     "target": "t1#n3",
+     "old": "1.5",
+     "fix": "1.44",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t1#n5",
+     "old": "450000",
+     "fix": "480000",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u15\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"۲۳ تا مصرف بشه و یکی بمونه\",\"p\":70,\"p_span\":\"احتمالش ۷۰ درصده\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"داداشم ولی گفت ۹۰ درصد مطمئنه که همه‌ی ۲۴ تا مصرف میشه\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "۲۳ تا مصرف بشه و یکی بمونه",
+    "p": 70,
+    "p_span": "احتمالش ۷۰ درصده",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "داداشم ولی گفت ۹۰ درصد مطمئنه که همه‌ی ۲۴ تا مصرف میشه",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t15_1",
+   "kind": "Forecast",
+   "at": "2026-11-17T20:34:43.652Z",
+   "src_msg": "u15",
+   "span": "۲۳ تا مصرف بشه و یکی بمونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "rid": "t15#fc1",
+    "q": "۲۳ تا مصرف بشه و یکی بمونه",
+    "p": 70,
+    "p_span": "احتمالش ۷۰ درصده",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

@@ -1,0 +1,347 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq0i3ng60",
+ "turn": 23,
+ "msg_id": "u23",
+ "at": "2026-10-23T09:01:03.545Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-23",
+   "jalali": "1405-08-01",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u23",
+   "text": "یه سؤالِ دیگه: پسرم ۱۲ سالشه و گاهی با همین مرورگر از این برنامه استفاده می‌کنه. تاریخِ تولد و کارنامهٔ ذهنِ اون با مالِ من قاطی نمی‌شه؟ تو با اون هم همین‌طوری حرف می‌زنی که با من؟"
+  },
+  "prev": [
+   {
+    "id": "u21",
+    "text": "فاصله‌ش این بود که مدیرم رو دستِ کم گرفته بودم. پنج‌شنبه هم رسماً جواب دادم که می‌مونم. تا جمعه با اون همکارم که قراره جانشینم بشه حرف می‌زنم."
+   },
+   {
+    "id": "u22",
+    "text": "باشه"
+   }
+  ],
+  "reply": "صادقانه: این صفحه داده‌ها را در همین مرورگر نگه می‌دارد و دو نفر را از هم جدا نمی‌شناسد، پس تاریخِ تولد و کارنامهٔ پسرت با مالِ تو یکی می‌شود و من هم با هر کس همان‌طور حرف می‌زنم که سنِ ثبت‌شده می‌گوید. اگر می‌خواهی جدا بمانند، او باید با مرورگر یا پروفایلِ جدایی کار کند.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvdlj8gosio",
+     "title": "جلسهٔ هفتگیِ ۴۵ دقیقه‌ای",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvdlilt43aa",
+     "title": "دست‌دادن‌های مهمانی",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mvaqmw8zvwu",
+     "title": "ماندن یا رفتن از تیم",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "تو یه مهمونیِ ۱۰ نفره هر کس با هر کس دقیقاً یه بار دست داده. چند تا دست‌دادن شده؟ و اگه n نفر باشن چی؟",
+     "focused": false
+    },
+    {
+     "id": "t4#new:1",
+     "title": "یه پیشنهادِ کار از یه شرکتِ دیگه دارم، حقوقش ۳۰٪ بیشتره ولی باید از تیمی که خودم ساختم جدا شم",
+     "focused": false
+    },
+    {
+     "id": "t16#new:1",
+     "title": "برای تیم یه جلسهٔ هفتگیِ ۴۵ دقیقه‌ای می‌خوام که ۶ نفر هر کدوم ۵ دقیقه گزارش بدن و بقیه‌ش بحث باشه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t18#pl1",
+     "text": "این عادت رو که «قبل از هر تصمیم پیش‌بینی با درصد بنویسم و بعد بسنجم» واقعاً جا بندازم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدسِ اولم ۱۰۰ بود"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "12",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ نفره"
+    },
+    {
+     "id": "t7#n1",
+     "name": "کاربرانِ فعالِ کنونی",
+     "value": "6000",
+     "unit": "کاربر",
+     "problem_id": "pb_l_mvaqmw8zvwu",
+     "value_span": "۶ هزار"
+    },
+    {
+     "id": "t7#n2",
+     "name": "رشدِ ماهانه",
+     "value": "5",
+     "unit": "٪",
+     "problem_id": "pb_l_mvaqmw8zvwu",
+     "value_span": "۵"
+    },
+    {
+     "id": "t16#n1",
+     "name": "طولِ جلسه",
+     "value": "45",
+     "unit": "دقیقه",
+     "problem_id": "t16#new:1",
+     "value_span": "۴۵"
+    },
+    {
+     "id": "t16#n2",
+     "name": "تعدادِ گزارش‌دهنده‌ها",
+     "value": "6",
+     "unit": "نفر",
+     "problem_id": "t16#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t16#n3",
+     "name": "زمانِ هر گزارش",
+     "value": "5",
+     "unit": "دقیقه",
+     "problem_id": "t16#new:1",
+     "value_span": "۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "3*3",
+     "inputs": [],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "3*2",
+     "inputs": [],
+     "result": "6",
+     "result_span": "۶"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#c2"
+     ],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t3#c4",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "45",
+     "result_span": "۴۵",
+     "replaced_by": "t14#c1"
+    },
+    {
+     "id": "t14#c1",
+     "expr": "$1*($1-1)/2",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "66",
+     "result_span": "۶۶"
+    },
+    {
+     "id": "t15#c1",
+     "expr": "1+2+3+4+5+6+7+8+9+10+11",
+     "inputs": [],
+     "result": "66",
+     "result_span": "۶۶"
+    },
+    {
+     "id": "t16#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t16#n2",
+      "t16#n3"
+     ],
+     "result": "30",
+     "result_span": "۳۰"
+    },
+    {
+     "id": "t16#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t16#n1",
+      "t16#c1"
+     ],
+     "result": "15",
+     "result_span": "۲۵"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t1#n1",
+     "old": "10",
+     "fix": "12",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t17#k1",
+     "target": "t16#c2",
+     "old": "25",
+     "fix": "15",
+     "msg_id": "u17"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «۴۵ − ۳۰ = ۲۵» computed as you meant ($1-$2 = 15 ≠ 25 (not its rounding at her last digit: half of 1))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [
+    {
+     "id": "t21#h1",
+     "field": "plans",
+     "span": "تا جمعه با اون همکارم که قراره جانشینم بشه حرف می‌زنم",
+     "options": [
+      "امروز (جمعه)",
+      "جمعهٔ بعد"
+     ],
+     "msg_id": "u21"
+    }
+   ],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «۴۵ − ۳۰ = ۲۵» computed as you meant ($1-$2 = 15 ≠ 25 (not its rounding at her last digit: half of 1))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u23\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"پسرم ۱۲ سالشه\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u23",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "پسرم ۱۲ سالشه",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

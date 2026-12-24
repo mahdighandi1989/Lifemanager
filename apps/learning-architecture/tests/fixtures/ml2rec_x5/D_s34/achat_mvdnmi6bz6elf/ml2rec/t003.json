@@ -1,0 +1,206 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi6bz6elf",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-18T10:00:24.641Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "نه ببخشید، اشتباه گفتم: فردا صبح کلاس دارم. منظورم پس‌فردا صبح بود، همون ۲۰ دقیقه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سه ماهه پروژه‌ی پایانی رو شروع نکردم. هر روز لپ‌تاپ رو باز می‌کنم و می‌بندم. احساس می‌کنم اصلاً استعدادشو ندارم. فکر کنم باید انصراف بدم."
+   },
+   {
+    "id": "u2",
+    "text": "نمی‌دونم... فقط دلسردم. شاید یه اسکیس سایت. فقط یه اسکیس دستی از زمین پروژه، فردا صبح ۲۰ دقیقه."
+   }
+  ],
+  "reply": "اصلاحت را فرستادم: همان اسکیسِ ۲۰ دقیقه‌ای، پس‌فردا صبح به‌جای فردا. پیش از آن روز: فکر می‌کنی پایانِ آن ۲۰ دقیقه چه چیزی روی کاغذ خواهد بود؟",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "یه اسکیس دستی از زمین پروژه",
+     "when": "2026-10-19"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"منظورم پس‌فردا صبح بود\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t2#pl1\",\"msg_id\":\"u2\",\"old_span\":\"فردا صبح\"},\"fix_span\":\"پس‌فردا صبح\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"پس‌فردا\",\"hour\":\"\",\"iso\":\"2026-10-20\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"فردا صبح کلاس دارم\",\"kind\":\"aside\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "منظورم پس‌فردا صبح بود",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t2#pl1",
+     "msg_id": "u2",
+     "old_span": "فردا صبح"
+    },
+    "fix_span": "پس‌فردا صبح",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "پس‌فردا",
+     "hour": "",
+     "iso": "2026-10-20"
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "فردا صبح کلاس دارم",
+    "kind": "aside"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Correction",
+   "at": "2026-10-18T10:00:24.641Z",
+   "src_msg": "u3",
+   "span": "منظورم پس‌فردا صبح بود",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "corr_id": "t3#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t2#pl1",
+     "msg_id": "u2",
+     "old_span": "فردا صبح"
+    },
+    "fix_span": "پس‌فردا صبح",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "پس‌فردا",
+     "hour": "",
+     "iso": "2026-10-20",
+     "by": "page"
+    },
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

@@ -1,0 +1,437 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0m7s1ds7rre",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-18T20:59:25.204Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "حساب کردم: کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر، از این‌ها فقط ۹ نفر واقعاً بیمارن ⇒ ۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪. حدسم کاملاً غلط بود! ثبتش کن."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "اول مسئله. ولی گامِ ۳ چرا غلطه؟ آزمایش ۹۰٪ درست میگه دیگه، پس احتمال ۹۰٪ـه!"
+   },
+   {
+    "id": "u3",
+    "text": "باشه، قبل از این‌که حساب کنم، حدسم اینه که جواب حدودِ ۵۰٪ باشه. ۸۰ درصد مطمئنم."
+   }
+  ],
+  "reply": "حسابت درست است: از ۹۸٫۱ مثبت فقط ۹ نفر بیمارند، یعنی حدودِ ۹٫۲٪ — و همین گامِ ۳ ِ درست است. این‌که حدسِ ۵۰٪ با ۸۰٪ اطمینان این‌قدر دور بود، خودش درسِ مهمی است: مثبت‌های کاذبِ زیادِ سالم‌ها جواب را پایین می‌کشند. مسئله را با همین حل در «🔭 مسئله‌های من» گذاشتم. گامِ ۳ را حالا به زبانِ خودت چطور می‌نویسی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_my0m8zpmhdi",
+     "title": "احتمالِ بیماری با جوابِ مثبت",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه بیماری تو ۱٪ مردم هست. آزمایشش ۹۰٪ بیمارها رو درست مثبت نشون میده و ۹٪ آدمای سالم رو اشتباهی مثبت. اگه جوابِ آزمایشِ کسی مثبت باشه، احتمالِ این‌که واقعاً بیمار باشه چقدره؟",
+     "focused": false
+    },
+    {
+     "id": "t1#new:2",
+     "title": "یه پژوهش نشون داده کسایی که شبی ۶ ساعت می‌خوابن به اندازهٔ ۸ ساعتی‌ها سرحالن",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "جواب حدودِ ۵۰٪ باشه",
+     "p": 80
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "حدسم اینه که جواب حدودِ ۵۰٪ باشه"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شیوعِ بیماری",
+     "value": "1",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۱"
+    },
+    {
+     "id": "t1#n2",
+     "name": "حساسیتِ آزمایش",
+     "value": "90",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۹۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مثبتِ کاذب",
+     "value": "9",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "1000*$1/100",
+     "inputs": [
+      "t1#n1"
+     ],
+     "result": "10",
+     "result_span": "۱۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t1#c1",
+      "t1#n2"
+     ],
+     "result": "9",
+     "result_span": "۹"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "1000-$1",
+     "inputs": [
+      "t1#c1"
+     ],
+     "result": "990",
+     "result_span": "۹۹۰"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t1#c3",
+      "t1#n3"
+     ],
+     "result": "89",
+     "result_span": "۸۹"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "احتمالِ بیمار بودن وقتی آزمایش مثبت است (شیوع ۱٪، حساسیت ۹۰٪، مثبتِ کاذب ۹٪)"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"to\",\"span\":\"ثبتش کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر\",\"expr\":\"$1+$2*$3/100\",\"inputs\":[\"t1#c2\",\"t1#c3\",\"t1#n3\"],\"result\":\"98.1\",\"result_span\":\"۹۸٫۱\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪\",\"expr\":\"$1/$2*100\",\"inputs\":[\"t1#c2\",\"c1\"],\"result\":\"9.2\",\"result_span\":\"۹٫۲\",\"approx\":true,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"≈\",\"replaces\":\"\"}],\"results\":[{\"span\":\"از این‌ها فقط ۹ نفر واقعاً بیمارن ⇒ ۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪\",\"kind\":\"final\",\"value\":\"9.2\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fc1\",\"outcome\":\"miss\",\"span\":\"حدسم کاملاً غلط بود!\"}],\"guess\":[],\"guess_res\":[{\"guess_id\":\"t3#g1\",\"res\":\"refuted\",\"span\":\"حدسم کاملاً غلط بود!\"}],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "to",
+   "span": "ثبتش کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر",
+    "expr": "$1+$2*$3/100",
+    "inputs": [
+     "t1#c2",
+     "t1#c3",
+     "t1#n3"
+    ],
+    "result": "98.1",
+    "result_span": "۹۸٫۱",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+    "expr": "$1/$2*100",
+    "inputs": [
+     "t1#c2",
+     "c1"
+    ],
+    "result": "9.2",
+    "result_span": "۹٫۲",
+    "approx": true,
+    "problem_ref": "t1#new:1",
+    "approx_span": "≈",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "از این‌ها فقط ۹ نفر واقعاً بیمارن ⇒ ۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+    "kind": "final",
+    "value": "9.2",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fc1",
+    "outcome": "miss",
+    "span": "حدسم کاملاً غلط بود!"
+   }
+  ],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t3#g1",
+    "res": "refuted",
+    "span": "حدسم کاملاً غلط بود!"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Register",
+   "at": "2026-10-18T20:59:25.204Z",
+   "src_msg": "u4",
+   "span": "ثبتش کن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Calc",
+   "at": "2026-10-18T20:59:25.204Z",
+   "src_msg": "u4",
+   "span": "کلِ مثبت‌ها ۹ + ۸۹٫۱ = ۹۸٫۱ نفر",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c1",
+    "expr": "$1+$2*$3/100",
+    "inputs": [
+     "t1#c2",
+     "t1#c3",
+     "t1#n3"
+    ],
+    "result": "98.1",
+    "result_span": "۹۸٫۱",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c2",
+     "t1#c3",
+     "t1#n3"
+    ],
+    "result": "98.1",
+    "expr": "$1+$2*$3/100",
+    "vals": [
+     "9",
+     "990",
+     "9"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_3",
+   "kind": "Calc",
+   "at": "2026-10-18T20:59:25.204Z",
+   "src_msg": "u4",
+   "span": "۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c2",
+    "expr": "$1/$2*100",
+    "inputs": [
+     "t1#c2",
+     "t4#c1"
+    ],
+    "result": "9.2",
+    "result_span": "۹٫۲",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c2",
+     "t4#c1"
+    ],
+    "result": "9.2",
+    "expr": "$1/$2*100",
+    "vals": [
+     "9",
+     "98.1"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_4",
+   "kind": "Result",
+   "at": "2026-10-18T20:59:25.204Z",
+   "src_msg": "u4",
+   "span": "از این‌ها فقط ۹ نفر واقعاً بیمارن ⇒ ۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#r1",
+    "kind": "final",
+    "value": "9.2",
+    "step": "",
+    "text": "از این‌ها فقط ۹ نفر واقعاً بیمارن ⇒ ۹ ÷ ۹۸٫۱ ≈ ۹٫۲٪",
+    "calc_id": "t4#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t4#c2"
+    ],
+    "result": "9.2",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_5",
+   "kind": "Verdict",
+   "at": "2026-10-18T20:59:25.204Z",
+   "src_msg": "u4",
+   "span": "حدسم کاملاً غلط بود!",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "fc_id": "t3#fc1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t4_6",
+   "kind": "GuessRes",
+   "at": "2026-10-18T20:59:25.204Z",
+   "src_msg": "u4",
+   "span": "حدسم کاملاً غلط بود!",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "guess_id": "t3#g1",
+    "res": "refuted"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

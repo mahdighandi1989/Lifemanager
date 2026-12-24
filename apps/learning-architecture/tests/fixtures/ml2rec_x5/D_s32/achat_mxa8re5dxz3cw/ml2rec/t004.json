@@ -1,0 +1,287 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mxa8re5dxz3cw",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-12-05T10:00:37.474Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-05",
+   "jalali": "1405-09-14",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "دیدمش… وای! آبان پارسال هم از ۵۲۰ رفت ۶۵۰، یعنی ۲۵٪ رشد، بدون هیچ تبلیغی! انگار فصلیه، اسفند هم همیشه اوجه. پس شاید تبلیغ فقط یه کم اضافه کرده؟"
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "خب معلومه که از تبلیغه دیگه! قبلش این‌جوری نبود. ولی باشه، می‌خوام مطمئن باشم چون اگه بودجه دو برابر بشه و جواب نده، پای منه."
+   },
+   {
+    "id": "u3",
+    "text": "شاید بلک فرایدی؟ ولی ما تو آبان تخفیف خاصی نداشتیم. نمی‌دونم واقعاً. این فایل فروش ۲۴ ماه اخیره، اگه به درد می‌خوره."
+   }
+  ],
+  "reply": "حسابت درست است: از ۵۲۰ به ۶۵۰ یعنی ۱۳۰ تا، ۲۵٪ — و این را خودت پیدا کردی، نه گزارشِ کمپین. «تبلیغ فقط یه کم اضافه کرده» حالا حدسِ تازهٔ توست: امسال کجا یا چه چیزی را می‌توانی کنارِ هم بگذاری که فصل در هر دو یکی باشد و فقط تبلیغ فرق کند؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "به مدیرعامل گزارش بدم",
+     "date": "2026-12-10"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "شاید بلک فرایدی؟"
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"آبان پارسال هم از ۵۲۰\",\"name\":\"فروش مهرِ پارسال\",\"value\":\"520\",\"value_span\":\"۵۲۰\",\"unit\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"رفت ۶۵۰\",\"name\":\"فروش آبانِ پارسال\",\"value\":\"650\",\"value_span\":\"۶۵۰\",\"unit\":\"\",\"problem_ref\":\"none\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"از ۵۲۰ رفت ۶۵۰، یعنی ۲۵٪ رشد\",\"expr\":\"($2-$1)/$1*100\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"25\",\"result_span\":\"۲۵\",\"approx\":false,\"problem_ref\":\"none\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"شاید تبلیغ فقط یه کم اضافه کرده؟\",\"problem_ref\":\"none\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "آبان پارسال هم از ۵۲۰",
+     "name": "فروش مهرِ پارسال",
+     "value": "520",
+     "value_span": "۵۲۰",
+     "unit": "",
+     "problem_ref": "none",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "رفت ۶۵۰",
+     "name": "فروش آبانِ پارسال",
+     "value": "650",
+     "value_span": "۶۵۰",
+     "unit": "",
+     "problem_ref": "none",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "از ۵۲۰ رفت ۶۵۰، یعنی ۲۵٪ رشد",
+    "expr": "($2-$1)/$1*100",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "25",
+    "result_span": "۲۵",
+    "approx": false,
+    "problem_ref": "none",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "شاید تبلیغ فقط یه کم اضافه کرده؟",
+    "problem_ref": "none"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Datum",
+   "at": "2026-12-05T10:00:37.474Z",
+   "src_msg": "u4",
+   "span": "آبان پارسال هم از ۵۲۰",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#n1",
+    "name": "فروش مهرِ پارسال",
+    "value": "520",
+    "unit": "",
+    "value_span": "۵۲۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Datum",
+   "at": "2026-12-05T10:00:37.474Z",
+   "src_msg": "u4",
+   "span": "رفت ۶۵۰",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#n2",
+    "name": "فروش آبانِ پارسال",
+    "value": "650",
+    "unit": "",
+    "value_span": "۶۵۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t4_3",
+   "kind": "Calc",
+   "at": "2026-12-05T10:00:37.474Z",
+   "src_msg": "u4",
+   "span": "از ۵۲۰ رفت ۶۵۰، یعنی ۲۵٪ رشد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#c1",
+    "expr": "($2-$1)/$1*100",
+    "inputs": [
+     "t4#n1",
+     "t4#n2"
+    ],
+    "result": "25",
+    "result_span": "۲۵",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t4#n1",
+     "t4#n2"
+    ],
+    "result": "25",
+    "expr": "($2-$1)/$1*100",
+    "vals": [
+     "520",
+     "650"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t4_4",
+   "kind": "Guess",
+   "at": "2026-12-05T10:00:37.474Z",
+   "src_msg": "u4",
+   "span": "شاید تبلیغ فقط یه کم اضافه کرده؟",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#g1",
+    "text": "شاید تبلیغ فقط یه کم اضافه کرده؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

@@ -1,0 +1,236 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvob5cl3bzm8j",
+ "turn": 22,
+ "msg_id": "u22",
+ "at": "2026-11-07T21:01:31.992Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-07",
+   "jalali": "1405-08-16",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u22",
+   "text": "دستیار، تو از کجا می‌فهمی یه جمله‌م پیش‌بینیه یا داده؟"
+  },
+  "prev": [
+   {
+    "id": "u20",
+    "text": "یه سؤال از خودِ سامانه: این صفحه پیش‌بینی‌هام رو کجا نگه می‌داره؟ کجای پرونده‌م ببینم؟"
+   },
+   {
+    "id": "u21",
+    "text": "قاعده‌اش کجا نوشته که وقتی دو تا تماس دارم و فقط میگم «زنگ زدم» باید بپرسه کدوم؟"
+   }
+  ],
+  "reply": "از زمانِ فعل و درصدِ خودت: جمله‌ای که دربارهٔ آینده است و نتیجه‌اش بعداً «شد» یا «نشد» می‌شود — مثلِ «نمونه‌ی شنبه حدودِ ۱۳٫۵ میشه» — پیش‌بینی است، و عددِ «… درصد مطمئنم» اطمینانش. جمله‌ای که چیزی را که رخ داده می‌گوید — «۱۴ شد» — داده است. فقط پیش‌بینیِ خودت در دفتر می‌نشیند، نه حدسِ دیگران؛ و اگر درصد را نگویی، باید بپرسد، نه این‌که خودش عدد بگذارد.",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvob5jqlmnh",
+     "title": "اکسلِ آزمونِ ارتقا از ۹ به ۱۶",
+     "focused": true
+    }
+   ],
+   "plans": [
+    {
+     "id": "t17#pl1",
+     "text": "بانک",
+     "when": "2026-11-01"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ ارتقای شغلیم",
+     "date": "2026-12-06"
+    },
+    {
+     "id": "t12#dl1",
+     "what": "جلسه‌ی رفعِ اشکالِ اکسل با همکارم",
+     "date": "2026-11-03"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc2",
+     "text": "فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه",
+     "p": 40
+    },
+    {
+     "id": "t14#fc2",
+     "text": "بالاخره یه روز تابع‌های آرایه‌ای رو هم یاد می‌گیرم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "درست‌های آزمونِ نمونه",
+     "value": "9",
+     "unit": "",
+     "problem_id": "pb_l_mvob5jqlmnh",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "1000000*0.8",
+     "inputs": [],
+     "result": "800000",
+     "result_span": "۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "10/100*20",
+     "inputs": [],
+     "result": "2",
+     "result_span": "۲"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t10#k1",
+     "target": "t1#dl2",
+     "old": "2026-10-27",
+     "fix": "2026-10-29",
+     "msg_id": "u10"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به داروخانه | زنگ به بیمه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u22\",\"register\":{\"value\":\"to\",\"span\":\"تو از کجا می‌فهمی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u22",
+  "register": {
+   "value": "to",
+   "span": "تو از کجا می‌فهمی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t22_1",
+   "kind": "Register",
+   "at": "2026-11-07T21:01:31.992Z",
+   "src_msg": "u22",
+   "span": "تو از کجا می‌فهمی",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t22",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

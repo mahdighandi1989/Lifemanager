@@ -1,0 +1,703 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvoa0a5gf2sis",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-10-25T20:25:48.534Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "جمعِ کلِ خرج‌ها اگه همه رو بگیرم: ۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰. عکاس ۲ میلیون و ۱۰۰ و موزیک ۱ میلیون و ۲۰۰ ـه. ولی ۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰ از بودجه بیشتره."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "آره، ۵۰ منهای ۴۲ میشه ۸، پس ۸ تا برش می‌مونه. حالا کیک و گل: کیک ۱ میلیون و ۱۰۰، گل ۶۰۰ هزار؛ ۱ میلیون و ۱۰۰ + ۶۰۰ هزار = ۱ میلیون و ۷۰۰. از ۱ میلیون و ۶۰۰، ۱۰۰ هزار کم دارم. کیک بسته به طرح از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ ـه؛ من گرون‌ترش رو حساب کردم."
+   },
+   {
+    "id": "u6",
+    "text": "۳۰ تا ظرفِ یه‌بار مصرف خریدم و هر ۳۰ تا رو چیدیم، هیچی نمی‌مونه. ۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه. میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم. سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار."
+   }
+  ],
+  "reply": "جمعِ ۱۷ میلیون و ۱۲۰ با همین عددها درست است، ولی دو چیز را نگاه کن. یکی: ۳۶۰ هزارِ پارچه یک بار جدا آمده و یک بار درونِ ۴۰۰ هزارِ رومیزی — دو بار شمرده شده. دیگری: تفریقِ آخرت، ۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون، را دوباره بزن. با این دو، کسریِ واقعی چقدر می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t2#dl1",
+     "what": "نصفش رو الان بدین",
+     "date": "2026-10-25"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "بودجه",
+     "value": "12000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲ میلیونه"
+    },
+    {
+     "id": "t1#n2",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "25",
+     "unit": "نفر",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "غذای هر نفر",
+     "value": "320000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۲۰ هزار"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اجارهٔ سالن",
+     "value": "2400000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t2#n1",
+     "name": "تعدادِ میزها",
+     "value": "6",
+     "unit": "میز",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t2#n2",
+     "name": "برشِ هر میز",
+     "value": "7",
+     "unit": "برش",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t2#n3",
+     "name": "برش‌های کیک",
+     "value": "50",
+     "unit": "برش",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰"
+    },
+    {
+     "id": "t2#n4",
+     "name": "بطری‌های نوشابه",
+     "value": "12",
+     "unit": "بطری",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t2#n5",
+     "name": "حجمِ هر بطری",
+     "value": "1.5",
+     "unit": "لیتر",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۵"
+    },
+    {
+     "id": "t2#n6",
+     "name": "شیرینی",
+     "value": "2",
+     "unit": "کیلو",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t2#n7",
+     "name": "قیمتِ هر کیلو شیرینی",
+     "value": "480000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۸۰ هزار"
+    },
+    {
+     "id": "t5#n1",
+     "name": "قیمتِ کیک",
+     "value": "1100000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱ میلیون و ۱۰۰"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قیمتِ گل",
+     "value": "600000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n2",
+      "t1#n3"
+     ],
+     "result": "8000000",
+     "result_span": "۸ میلیون"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n4"
+     ],
+     "result": "10400000",
+     "result_span": "۱۰ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t1#n1",
+      "t1#c2"
+     ],
+     "result": "1600000",
+     "result_span": "۲ میلیون و ۶۰۰"
+    },
+    {
+     "id": "t2#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n1",
+      "t2#n2"
+     ],
+     "result": "42",
+     "result_span": "۴۲"
+    },
+    {
+     "id": "t2#c2",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n3",
+      "t2#c1"
+     ],
+     "result": "7",
+     "result_span": "۷",
+     "replaced_by": "t5#c1"
+    },
+    {
+     "id": "t2#c3",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n4",
+      "t2#n5"
+     ],
+     "result": "18",
+     "result_span": "۱۸"
+    },
+    {
+     "id": "t2#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t2#n6",
+      "t2#n7"
+     ],
+     "result": "960000",
+     "result_span": "۹۶۰ هزار"
+    },
+    {
+     "id": "t2#c5",
+     "expr": "$1/2",
+     "inputs": [
+      "t2#c4"
+     ],
+     "result": "480000",
+     "result_span": "۴۸۰ هزار"
+    },
+    {
+     "id": "t2#c6",
+     "expr": "$1/2",
+     "inputs": [
+      "t1#n4"
+     ],
+     "result": "1300000",
+     "result_span": "۱ میلیون و ۳۰۰"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "18+7",
+     "inputs": [],
+     "result": "25",
+     "result_span": "۲۵"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t2#n3",
+      "t2#c1"
+     ],
+     "result": "8",
+     "result_span": "۸"
+    },
+    {
+     "id": "t5#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t5#n1",
+      "t5#n2"
+     ],
+     "result": "1700000",
+     "result_span": "۱ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t5#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t5#c2",
+      "t1#c3"
+     ],
+     "result": "100000",
+     "result_span": "۱۰۰ هزار"
+    },
+    {
+     "id": "t6#c2",
+     "expr": "10-6",
+     "inputs": [],
+     "result": "4",
+     "result_span": "۴"
+    },
+    {
+     "id": "t6#c3",
+     "expr": "5-3",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳"
+    },
+    {
+     "id": "t6#c4",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#n4",
+      "t1#n2"
+     ],
+     "result": "96000",
+     "result_span": "۹۶ هزار"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#c3",
+     "old": "2600000",
+     "fix": "1600000",
+     "msg_id": "u2"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰» computed as you meant ($1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_round_1",
+    "kind": "round",
+    "text": "page question: is your line «۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰» computed as you meant ($1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"عکاس ۲ میلیون و ۱۰۰\",\"name\":\"عکاس\",\"value\":\"2100000\",\"value_span\":\"۲ میلیون و ۱۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"موزیک ۱ میلیون و ۲۰۰\",\"name\":\"موزیک\",\"value\":\"1200000\",\"value_span\":\"۱ میلیون و ۲۰۰\",\"unit\":\"\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰\",\"expr\":\"$1+$2+$3+$4+$5+400000+360000+$6+$7\",\"inputs\":[\"t1#c1\",\"t1#n4\",\"t5#n1\",\"t5#n2\",\"t2#c4\",\"n1\",\"n2\"],\"result\":\"17120000\",\"result_span\":\"۱۷ میلیون و ۱۲۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰\",\"expr\":\"$1-$2\",\"inputs\":[\"c1\",\"t1#n1\"],\"result\":\"4120000\",\"result_span\":\"۴ میلیون و ۱۲۰\",\"approx\":false,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۴ میلیون و ۱۲۰ از بودجه بیشتره\",\"kind\":\"partial\",\"value\":\"4120000\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "عکاس ۲ میلیون و ۱۰۰",
+     "name": "عکاس",
+     "value": "2100000",
+     "value_span": "۲ میلیون و ۱۰۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "موزیک ۱ میلیون و ۲۰۰",
+     "name": "موزیک",
+     "value": "1200000",
+     "value_span": "۱ میلیون و ۲۰۰",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰",
+    "expr": "$1+$2+$3+$4+$5+400000+360000+$6+$7",
+    "inputs": [
+     "t1#c1",
+     "t1#n4",
+     "t5#n1",
+     "t5#n2",
+     "t2#c4",
+     "n1",
+     "n2"
+    ],
+    "result": "17120000",
+    "result_span": "۱۷ میلیون و ۱۲۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰",
+    "expr": "$1-$2",
+    "inputs": [
+     "c1",
+     "t1#n1"
+    ],
+    "result": "4120000",
+    "result_span": "۴ میلیون و ۱۲۰",
+    "approx": false,
+    "problem_ref": "t1#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۴ میلیون و ۱۲۰ از بودجه بیشتره",
+    "kind": "partial",
+    "value": "4120000",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Datum",
+   "at": "2026-10-25T20:25:48.534Z",
+   "src_msg": "u7",
+   "span": "عکاس ۲ میلیون و ۱۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#n1",
+    "name": "عکاس",
+    "value": "2100000",
+    "unit": "",
+    "value_span": "۲ میلیون و ۱۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t7_2",
+   "kind": "Datum",
+   "at": "2026-10-25T20:25:48.534Z",
+   "src_msg": "u7",
+   "span": "موزیک ۱ میلیون و ۲۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#n2",
+    "name": "موزیک",
+    "value": "1200000",
+    "unit": "",
+    "value_span": "۱ میلیون و ۲۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t7_3",
+   "kind": "Calc",
+   "at": "2026-10-25T20:25:48.534Z",
+   "src_msg": "u7",
+   "span": "۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#c1",
+    "expr": "$1+$2+$3+$4+$5+400000+360000+$6+$7",
+    "inputs": [
+     "t1#c1",
+     "t1#n4",
+     "t5#n1",
+     "t5#n2",
+     "t2#c4",
+     "t7#n1",
+     "t7#n2"
+    ],
+    "result": "17120000",
+    "result_span": "۱۷ میلیون و ۱۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c1",
+     "t1#n4",
+     "t5#n1",
+     "t5#n2",
+     "t2#c4",
+     "t7#n1",
+     "t7#n2"
+    ],
+    "result": "17120000",
+    "expr": "$1+$2+$3+$4+$5+400000+360000+$6+$7",
+    "vals": [
+     "8000000",
+     "2400000",
+     "1100000",
+     "600000",
+     "960000",
+     "2100000",
+     "1200000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t7_4",
+   "kind": "Calc",
+   "at": "2026-10-25T20:25:48.534Z",
+   "src_msg": "u7",
+   "span": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#c2",
+    "expr": "$1-$2",
+    "inputs": [
+     "t7#c1",
+     "t1#n1"
+    ],
+    "result": "4120000",
+    "result_span": "۴ میلیون و ۱۲۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t7#c1",
+     "t1#n1"
+    ],
+    "result": "4120000",
+    "expr": "$1-$2",
+    "vals": [
+     "17120000",
+     "12000000"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t7_5",
+   "kind": "Result",
+   "at": "2026-10-25T20:25:48.534Z",
+   "src_msg": "u7",
+   "span": "۴ میلیون و ۱۲۰ از بودجه بیشتره",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "rid": "t7#r1",
+    "kind": "partial",
+    "value": "4120000",
+    "step": "",
+    "text": "۴ میلیون و ۱۲۰ از بودجه بیشتره",
+    "calc_id": "t7#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t7#c2"
+    ],
+    "result": "4120000",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "round",
+   "field": "calc",
+   "i": "c2",
+   "span": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰",
+   "src_msg": "u7",
+   "why": "$1-$2 = 5120000 ≠ 4120000 (not its rounding at her last digit: half of 10000)"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "round",
+  "field": "calc",
+  "key": "u7|round|calc|c2",
+  "options": [
+   "yes",
+   "no",
+   "value",
+   "skip"
+  ],
+  "irreversible": false,
+  "effect": {
+   "field": "calc",
+   "i": "c2",
+   "src_msg": "u7",
+   "why": "$1-$2 = 5120000 ≠ 4120000 (not its rounding at her last digit: half of 10000)"
+  },
+  "vars": {
+   "span": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰",
+   "options": [],
+   "why": "$1-$2 = 5120000 ≠ 4120000 (not its rounding at her last digit: half of 10000)"
+  },
+  "src": "ev49",
+  "id": "q_round_2",
+  "seq": 2,
+  "born": 7,
+  "bornTurn": "u7",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u7",
+    "n": 7,
+    "k": 2
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

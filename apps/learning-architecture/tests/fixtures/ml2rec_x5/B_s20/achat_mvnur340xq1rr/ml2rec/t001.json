@@ -1,0 +1,350 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvnur340xq1rr",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-25T13:17:16.801Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "۸ ماهه می‌خوام نشون بدم یه شبکه‌ی خاص با ۳ نوع نورون (E، I، PV) نوسان گاما تولید می‌کنه یا نه. شبیه‌سازی‌ها گاهی آره گاهی نه. استادم میگه «یه ایده بده». دیگه فکرم کار نمی‌کنه. ببین، g_EE رو ۰.۸ گذاشتم، τ_I رو ۸ میلی‌ثانیه، τ_PV ۳ میلی‌ثانیه، تأخیر سیناپسی ۱.۵، نویز ورودی پواسون ۲۰۰۰ هرتز، و وقتی g_PV-E از ۱.۲ بیشتر می‌شه گاهی..."
+  },
+  "prev": [],
+  "reply": "هشت ماه با یک پرسشِ باز ماندن خسته‌کننده است، و این‌که الان در جزئیات غرقی نشانهٔ کم‌توانی نیست. بیا لحظه‌ای پارامترها را کنار بگذاریم: کلِ مسئله را در یک جمله و به زبانِ خودت می‌گویی — دقیقاً چه چیزی را می‌خواهی نشان بدهی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"to\",\"span\":\"ببین\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"می‌خوام نشون بدم یه شبکه‌ی خاص با ۳ نوع نورون (E، I، PV) نوسان گاما تولید می‌کنه یا نه\",\"kind\":\"prove\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"g_EE رو ۰.۸ گذاشتم\",\"name\":\"g_EE\",\"value\":\"0.8\",\"value_span\":\"۰.۸\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"τ_I رو ۸ میلی‌ثانیه\",\"name\":\"τ_I\",\"value\":\"8\",\"value_span\":\"۸\",\"unit\":\"میلی‌ثانیه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"τ_PV ۳ میلی‌ثانیه\",\"name\":\"τ_PV\",\"value\":\"3\",\"value_span\":\"۳\",\"unit\":\"میلی‌ثانیه\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"تأخیر سیناپسی ۱.۵\",\"name\":\"تأخیر سیناپسی\",\"value\":\"1.5\",\"value_span\":\"۱.۵\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n5\",\"span\":\"نویز ورودی پواسون ۲۰۰۰ هرتز\",\"name\":\"نویز ورودی پواسون\",\"value\":\"2000\",\"value_span\":\"۲۰۰۰\",\"unit\":\"هرتز\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":true,\"span\":\"دیگه فکرم کار نمی‌کنه\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"استادم میگه «یه ایده بده»\",\"kind\":\"quoted\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "to",
+   "span": "ببین"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "می‌خوام نشون بدم یه شبکه‌ی خاص با ۳ نوع نورون (E، I، PV) نوسان گاما تولید می‌کنه یا نه",
+    "kind": "prove",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "g_EE رو ۰.۸ گذاشتم",
+     "name": "g_EE",
+     "value": "0.8",
+     "value_span": "۰.۸",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "τ_I رو ۸ میلی‌ثانیه",
+     "name": "τ_I",
+     "value": "8",
+     "value_span": "۸",
+     "unit": "میلی‌ثانیه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "τ_PV ۳ میلی‌ثانیه",
+     "name": "τ_PV",
+     "value": "3",
+     "value_span": "۳",
+     "unit": "میلی‌ثانیه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "تأخیر سیناپسی ۱.۵",
+     "name": "تأخیر سیناپسی",
+     "value": "1.5",
+     "value_span": "۱.۵",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n5",
+     "span": "نویز ورودی پواسون ۲۰۰۰ هرتز",
+     "name": "نویز ورودی پواسون",
+     "value": "2000",
+     "value_span": "۲۰۰۰",
+     "unit": "هرتز",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": true,
+   "span": "دیگه فکرم کار نمی‌کنه"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "استادم میگه «یه ایده بده»",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Register",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "ببین",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "NewProblem",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "می‌خوام نشون بدم یه شبکه‌ی خاص با ۳ نوع نورون (E، I، PV) نوسان گاما تولید می‌کنه یا نه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "می‌خوام نشون بدم یه شبکه‌ی خاص با ۳ نوع نورون (E، I، PV) نوسان گاما تولید می‌کنه یا نه",
+    "kind": "prove",
+    "nat": "objective",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "g_EE رو ۰.۸ گذاشتم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "g_EE",
+    "value": "0.8",
+    "unit": "",
+    "value_span": "۰.۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Datum",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "τ_I رو ۸ میلی‌ثانیه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "τ_I",
+    "value": "8",
+    "unit": "میلی‌ثانیه",
+    "value_span": "۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Datum",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "τ_PV ۳ میلی‌ثانیه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n3",
+    "name": "τ_PV",
+    "value": "3",
+    "unit": "میلی‌ثانیه",
+    "value_span": "۳",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Datum",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "تأخیر سیناپسی ۱.۵",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n4",
+    "name": "تأخیر سیناپسی",
+    "value": "1.5",
+    "unit": "",
+    "value_span": "۱.۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_7",
+   "kind": "Datum",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "نویز ورودی پواسون ۲۰۰۰ هرتز",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n5",
+    "name": "نویز ورودی پواسون",
+    "value": "2000",
+    "unit": "هرتز",
+    "value_span": "۲۰۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t1_8",
+   "kind": "Stuck",
+   "at": "2026-10-25T13:17:16.801Z",
+   "src_msg": "u1",
+   "span": "دیگه فکرم کار نمی‌کنه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "value": true
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

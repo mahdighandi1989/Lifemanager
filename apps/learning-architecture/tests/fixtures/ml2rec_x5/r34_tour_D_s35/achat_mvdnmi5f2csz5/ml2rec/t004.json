@@ -1,0 +1,213 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi5f2csz5",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-10-18T10:00:55.529Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "مهلتش هم ۱۵ آبانه."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "بار اول کسی مسئول جمع‌آوری کیسه‌های جدا نبود، شهرداری همه رو قاطی برد. بار دوم سطل‌ها رو دزدیدن و مردم دلسرد شدن. حالا می‌خوام فوراً طرح سوم رو اجرا کنیم تا هوا گرم نشده!"
+   },
+   {
+    "id": "u3",
+    "text": "طرحِ سوم رو باید کتبی به شورایاری بدم تا تصویبش کنن."
+   }
+  ],
+  "reply": "پس تا ۱۵ آبان حدودِ نوزده روز وقت دارید؛ برای یک طرحِ کتبیِ سنجیده کافی است، به شرطی که با عجله دوباره همان دو خطا تکرار نشود. پیش‌تر مسئله‌ای شبیهِ این — در محلهٔ خودتان یا جای دیگر — دیده‌اید که جواب داده باشد و چیزی از آن به کار بیاید؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این بار چه کنیم که بمونه؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "طرح سوم رو اجرا کنیم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t3#dl1",
+     "what": "طرحِ سوم رو باید کتبی به شورایاری بدم",
+     "date": ""
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"مهلتش هم ۱۵ آبانه\",\"mode\":\"fix\",\"target\":{\"kind\":\"deadline\",\"id\":\"t3#dl1\",\"msg_id\":\"\",\"old_span\":\"\"},\"fix_span\":\"۱۵ آبانه\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"۱۵ آبانه\",\"hour\":\"\",\"iso\":\"2026-11-06\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "مهلتش هم ۱۵ آبانه",
+    "mode": "fix",
+    "target": {
+     "kind": "deadline",
+     "id": "t3#dl1",
+     "msg_id": "",
+     "old_span": ""
+    },
+    "fix_span": "۱۵ آبانه",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "۱۵ آبانه",
+     "hour": "",
+     "iso": "2026-11-06"
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Correction",
+   "at": "2026-10-18T10:00:55.529Z",
+   "src_msg": "u4",
+   "span": "مهلتش هم ۱۵ آبانه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "corr_id": "t4#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "deadline",
+     "id": "t3#dl1",
+     "msg_id": "",
+     "old_span": ""
+    },
+    "fix_span": "۱۵ آبانه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "۱۵ آبانه",
+     "hour": "",
+     "iso": "2026-11-06",
+     "by": "coach"
+    },
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

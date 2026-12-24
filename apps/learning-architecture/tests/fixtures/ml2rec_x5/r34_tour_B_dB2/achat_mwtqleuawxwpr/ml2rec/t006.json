@@ -1,0 +1,345 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqleuawxwpr",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-11-23T20:48:48.298Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "آره، مقاله‌های خوب یه جمله‌ی ربط اولِ هر پاراگراف دارن که به پاراگرافِ قبلی اشاره می‌کنه. طرحم: هر روز یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم. فردا هم به بانک زنگ می‌زنم برای پولِ ثبت‌نام، پس‌فردا هم به صاحب‌خونه زنگ می‌زنم برای تمدید."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "تو آزمونِ آزمایشیِ شنبه هم مطمئنم رایتینگم حدودِ ۶٫۵ میشه."
+   },
+   {
+    "id": "u5",
+    "text": "نه، اون تاریخ رو نمی‌خوام؛ شنبه آزمونِ آزمایشیه و فقط نمره‌ش رو پیش‌بینی کردم. معیاری که کم میارم انسجامه: پاراگراف‌هام به هم وصل نمیشن و استادم هم همینو گفته."
+   }
+  ],
+  "reply": "طرحت مستقیم روی گره است: هر روز یک تسکِ ۲ و بازنویسیِ فقط جملهٔ اولِ پاراگراف‌ها. زنگِ بانک برای فردا و زنگِ صاحب‌خانه برای پس‌فردا را هم یادداشت می‌کنم. برای این‌که بدانی بازنویسی بهتر شده، چه نشانه‌ای را در نوشته‌ات نگاه می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwtqlko9m7e",
+     "title": "رایتینگِ آیلتس از ۶ به ۷",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ آیلتسم",
+     "date": "2027-01-05"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "با استادم جلسه دارم",
+     "date": "2026-11-26"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "ریدینگ ۷ میشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fc2",
+     "text": "لیسنینگ ۷٫۵ بشه",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ مانده",
+     "value": "6",
+     "unit": "هفته",
+     "problem_id": "pb_l_mwtqlko9m7e",
+     "value_span": "۶"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#dl1",
+     "old": "unresolved",
+     "fix": "2027-01-05",
+     "msg_id": "u2"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[{\"span\":\"هر روز یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم\",\"what_span\":\"یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"repeat\":{\"per\":\"day\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"held_id\":\"\"},{\"span\":\"فردا هم به بانک زنگ می‌زنم برای پولِ ثبت‌نام\",\"what_span\":\"به بانک زنگ می‌زنم برای پولِ ثبت‌نام\",\"when\":{\"span\":\"فردا\",\"hour\":\"\",\"iso\":\"2026-11-24\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"held_id\":\"\"},{\"span\":\"پس‌فردا هم به صاحب‌خونه زنگ می‌زنم برای تمدید\",\"what_span\":\"به صاحب‌خونه زنگ می‌زنم برای تمدید\",\"when\":{\"span\":\"پس‌فردا\",\"hour\":\"\",\"iso\":\"2026-11-25\"},\"repeat\":{\"per\":\"\",\"n\":0},\"same_as\":\"\",\"on_guess\":\"\",\"step_id\":\"\",\"problem_ref\":\"none\",\"held_id\":\"\"}],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"هر روز\",\"per\":\"day\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [
+   {
+    "span": "هر روز یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم",
+    "what_span": "یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "day",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "held_id": ""
+   },
+   {
+    "span": "فردا هم به بانک زنگ می‌زنم برای پولِ ثبت‌نام",
+    "what_span": "به بانک زنگ می‌زنم برای پولِ ثبت‌نام",
+    "when": {
+     "span": "فردا",
+     "hour": "",
+     "iso": "2026-11-24"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "pb_l_mwtqlko9m7e",
+    "held_id": ""
+   },
+   {
+    "span": "پس‌فردا هم به صاحب‌خونه زنگ می‌زنم برای تمدید",
+    "what_span": "به صاحب‌خونه زنگ می‌زنم برای تمدید",
+    "when": {
+     "span": "پس‌فردا",
+     "hour": "",
+     "iso": "2026-11-25"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "none",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "هر روز",
+   "per": "day",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Plan",
+   "at": "2026-11-23T20:48:48.298Z",
+   "src_msg": "u6",
+   "span": "هر روز یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl1",
+    "text": "یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "day",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t6_2",
+   "kind": "Plan",
+   "at": "2026-11-23T20:48:48.298Z",
+   "src_msg": "u6",
+   "span": "فردا هم به بانک زنگ می‌زنم برای پولِ ثبت‌نام",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl2",
+    "text": "به بانک زنگ می‌زنم برای پولِ ثبت‌نام",
+    "when": {
+     "span": "فردا",
+     "hour": "",
+     "iso": "2026-11-24",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t6_3",
+   "kind": "Plan",
+   "at": "2026-11-23T20:48:48.298Z",
+   "src_msg": "u6",
+   "span": "پس‌فردا هم به صاحب‌خونه زنگ می‌زنم برای تمدید",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#pl3",
+    "text": "به صاحب‌خونه زنگ می‌زنم برای تمدید",
+    "when": {
+     "span": "پس‌فردا",
+     "hour": "",
+     "iso": "2026-11-25",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t6_4",
+   "kind": "Rhythm",
+   "at": "2026-11-23T20:48:48.298Z",
+   "src_msg": "u6",
+   "span": "هر روز",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "per": "day",
+    "n": 0
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

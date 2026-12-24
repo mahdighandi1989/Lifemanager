@@ -1,0 +1,536 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwjpxi36x7db3",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2026-11-16T20:33:57.201Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "یخچال یه جا رو می‌گیره، پس ۱۹ تا قفسه. نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم."
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "آره. برای قفسه‌ها، با نقشه‌ی آشپزخونه وارسی می‌کنم: اگه ۵ × x = ۳۰۰ باشه x همون ۶۰ ـه، پس جور درمیاد. سفارش رو تا ۱۴۰۵/۹/۱۵ می‌دم. نقشه رو هم معمارمون ۱۸ از ۲۰ نمره داد 😄"
+   },
+   {
+    "id": "u12",
+    "text": "آره، ۱۵ آذر درسته. یه کاری هم بکن: هر دو تا مسئله رو، کف و قفسه‌ها، توی «مسئله‌های من» جدا ثبت کن که پرونده‌ی خودشون رو داشته باشن."
+   }
+  ],
+  "reply": "قفسه‌ها: با جای یخچال، ۲۰ − ۱ = ۱۹ قفسه — درست. دربارهٔ کف، حرفِ نصاب با حسابِ خودت جور است: ۲۲٫۹۱ کارتن یعنی ۲۳ کارتن تقریباً بی هیچ ذخیره‌ای. خودت چه تصمیم می‌گیری — ۲۳ یا ۲۴ کارتن؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwjq15ruu1j",
+     "title": "سرامیکِ کفِ کافه",
+     "focused": false
+    },
+    {
+     "id": "pb_l_mwjq15rz2mb",
+     "title": "قفسه‌های آشپزخانهٔ کافه",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+     "focused": false
+    },
+    {
+     "id": "t9#new:1",
+     "title": "قفسه‌های آشپزخونه‌ی کافه. دیوار ۳ متره و هر قفسه ۶۰ سانت پهنا داره؛ می‌خوام بدونم چند تا قفسه کنارِ هم جا میشه و چند ردیف بذارم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "نصفش رو الان می‌دم",
+     "when": "2026-11-16"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "۲۳ کارتن می‌خرم",
+     "when": ""
+    },
+    {
+     "id": "t11#pl1",
+     "text": "سفارش رو",
+     "when": "2026-12-06"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t10#dl1",
+     "what": "نصبِ سرامیک",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t5#fc1",
+     "text": "۲۲ کارتن بسه",
+     "p": 80
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ سالن",
+     "value": "6",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ سالن",
+     "value": "5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مساحتِ هر کارتن",
+     "value": "1.44",
+     "unit": "مترمربع",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۴۴ مترمربعه"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اضافهٔ برش",
+     "value": "10",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "قیمتِ هر کارتن",
+     "value": "480000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۸۰ هزاره"
+    },
+    {
+     "id": "t3#n1",
+     "name": "هزینهٔ چسب",
+     "value": "2800000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲ میلیون و ۸۰۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "تخفیفِ چسب",
+     "value": "500000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۵۰۰ هزار"
+    },
+    {
+     "id": "t9#n1",
+     "name": "پهنای دیوار",
+     "value": "3",
+     "unit": "متر",
+     "problem_id": "t9#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t9#n2",
+     "name": "پهنای هر قفسه",
+     "value": "60",
+     "unit": "سانت",
+     "problem_id": "t9#new:1",
+     "value_span": "۶۰"
+    },
+    {
+     "id": "t10#n2",
+     "name": "ارتفاعِ هر ردیف",
+     "value": "60",
+     "unit": "سانت",
+     "problem_id": "t9#new:1",
+     "value_span": "۶۰"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "30",
+     "result_span": "۳۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "20",
+     "result_span": "۲۰",
+     "replaced_by": "t7#c1"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1+$1*$2/100",
+     "inputs": [
+      "t1#c2",
+      "t1#n4"
+     ],
+     "result": "22",
+     "result_span": "۲۲",
+     "replaced_by": "t7#c3"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#c3",
+      "t1#n5"
+     ],
+     "result": "9900000",
+     "result_span": "۹۸۰۰ هزار"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2",
+     "inputs": [
+      "t1#c4",
+      "t3#n1"
+     ],
+     "result": "12700000",
+     "result_span": "۱۲ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1/2",
+     "inputs": [
+      "t3#n1"
+     ],
+     "result": "1400000",
+     "result_span": "۱ میلیون و ۴۰۰"
+    },
+    {
+     "id": "t3#c3",
+     "expr": "$1-$2",
+     "inputs": [
+      "t3#n1",
+      "t3#n2"
+     ],
+     "result": "2300000",
+     "result_span": "۲ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t5#c1",
+     "expr": "(15^2+8^2)^0.5",
+     "inputs": [],
+     "result": "17",
+     "result_span": "۱۷"
+    },
+    {
+     "id": "t7#c1",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "20.83",
+     "result_span": "۲۰٫۸۳"
+    },
+    {
+     "id": "t7#c2",
+     "expr": "$1*$2/100",
+     "inputs": [
+      "t7#c1",
+      "t1#n4"
+     ],
+     "result": "2.08",
+     "result_span": "۲٫۰۸"
+    },
+    {
+     "id": "t7#c3",
+     "expr": "$1+$2",
+     "inputs": [
+      "t7#c1",
+      "t7#c2"
+     ],
+     "result": "22.91",
+     "result_span": "۲۲٫۹۱"
+    },
+    {
+     "id": "t8#c1",
+     "expr": "21.6+2",
+     "inputs": [],
+     "result": "24.6",
+     "result_span": "۲۴٫۶"
+    },
+    {
+     "id": "t8#c2",
+     "expr": "11040000/23",
+     "inputs": [],
+     "result": "460000",
+     "result_span": "۴۶۰ هزار"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "5*$1",
+     "inputs": [
+      "t9#n2"
+     ],
+     "result": "300",
+     "result_span": "۳۰۰"
+    },
+    {
+     "id": "t9#c2",
+     "expr": "4*5",
+     "inputs": [],
+     "result": "20",
+     "result_span": "۲۰"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "$1*100/$2",
+     "inputs": [
+      "t10#n1",
+      "t10#n2"
+     ],
+     "result": "4",
+     "result_span": "۴"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#c4",
+     "old": "9800000",
+     "fix": "9900000",
+     "msg_id": "u2"
+    },
+    {
+     "id": "t4#k1",
+     "target": "t3#c3",
+     "old": "2500000",
+     "fix": "2300000",
+     "msg_id": "u4"
+    },
+    {
+     "id": "t6#k1",
+     "target": "t1#n3",
+     "old": "1.5",
+     "fix": "1.44",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t1#n5",
+     "old": "450000",
+     "fix": "480000",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t9#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"یخچال یه جا رو می‌گیره، پس ۱۹ تا قفسه\",\"expr\":\"$1-1\",\"inputs\":[\"t9#c2\"],\"result\":\"19\",\"result_span\":\"۱۹\",\"approx\":false,\"problem_ref\":\"t9#new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"پس ۱۹ تا قفسه\",\"kind\":\"final\",\"value\":\"19\",\"problem_ref\":\"t9#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t9#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "یخچال یه جا رو می‌گیره، پس ۱۹ تا قفسه",
+    "expr": "$1-1",
+    "inputs": [
+     "t9#c2"
+    ],
+    "result": "19",
+    "result_span": "۱۹",
+    "approx": false,
+    "problem_ref": "t9#new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس ۱۹ تا قفسه",
+    "kind": "final",
+    "value": "19",
+    "problem_ref": "t9#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "نصاب هم امروز گفت برای کف ۲۳ کارتن کمه و ۲۴ تا بگیرم",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Calc",
+   "at": "2026-11-16T20:33:57.201Z",
+   "src_msg": "u13",
+   "span": "یخچال یه جا رو می‌گیره، پس ۱۹ تا قفسه",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#c1",
+    "expr": "$1-1",
+    "inputs": [
+     "t9#c2"
+    ],
+    "result": "19",
+    "result_span": "۱۹",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#c2"
+    ],
+    "result": "19",
+    "expr": "$1-1",
+    "vals": [
+     "20"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t13_2",
+   "kind": "Result",
+   "at": "2026-11-16T20:33:57.201Z",
+   "src_msg": "u13",
+   "span": "پس ۱۹ تا قفسه",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#r1",
+    "kind": "final",
+    "value": "19",
+    "step": "",
+    "text": "پس ۱۹ تا قفسه",
+    "calc_id": "t13#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t13#c1"
+    ],
+    "result": "19",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

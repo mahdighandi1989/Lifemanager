@@ -1,0 +1,212 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0kzd6k20mk1",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-18T20:24:38.326Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "کتاب: دست‌نوشتهٔ کامل که بدم ویراستار. اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن. دوره: ۸ جلسهٔ ضبط‌شده. ولی یه چیزی: هر چی تا الان گفتیم و پر کردیم یه جا هست که همه رو یکجا ببینم؟ نمی‌خوام لای گفت‌وگو گم بشه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. یه مسئلهٔ واقعی دارم ولی اول یه سؤال: اگه من اینجا یه چیزی رو اشتباه بگم و پنج پیام بعد اصلاحش کنم، همه‌چیزی که ازش ساختی دنبالش عوض میشه؟ یا باید خودم همه‌جا رو درست کنم؟ مسئله‌م اینه: سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم."
+   },
+   {
+    "id": "u2",
+    "text": "یه جمله؟ «با ۱۵ ساعت در هفته، کدوم پروژه اول و با چه سهمی، که شش ماه دیگه دست‌کم یکیش واقعاً تموم شده باشه.» ولی صبر کن — این «یه جمله» رو که الان گفتی از کجا آوردی؟ یه قاعده‌ست تو سامانه یا خودت ساختی؟ وصله به چیزی؟"
+   }
+  ],
+  "reply": "هست: «📜 پروندهٔ کامل» ِ همین گفت‌وگو همه‌چیز را به ترتیبِ زمان یکجا نشان می‌دهد، هر سطر با پیامی که از آن آمده. بازش می‌کنم. و تعریفِ «تمام شدن» ِ هر سه پروژه را هم که گفتی کنارِ داده‌ها نگه داشتم.",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "سه تا پروژه دارم — یه کتاب، یه اپ، یه دورهٔ آموزشی — و هفته‌ای ۱۵ ساعت وقتِ آزاد. نمی‌دونم ترتیبشون چی باشه و ساعت‌ها رو چطوری تقسیم کنم.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ آزادِ هفتگی",
+     "value": "15",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "ترتیب و تقسیمِ ۱۵ ساعتِ آزادِ هفته میانِ سه پروژه: کتاب، اپ و دورهٔ آموزشی"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[\"کتاب: دست‌نوشتهٔ کامل که بدم ویراستار\",\"اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن\",\"دوره: ۸ جلسهٔ ضبط‌شده\"],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [
+    "کتاب: دست‌نوشتهٔ کامل که بدم ویراستار",
+    "اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن",
+    "دوره: ۸ جلسهٔ ضبط‌شده"
+   ],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Part",
+   "at": "2026-10-18T20:24:38.326Z",
+   "src_msg": "u3",
+   "span": "کتاب: دست‌نوشتهٔ کامل که بدم ویراستار",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt1",
+    "role": "condition",
+    "text": "کتاب: دست‌نوشتهٔ کامل که بدم ویراستار"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Part",
+   "at": "2026-10-18T20:24:38.326Z",
+   "src_msg": "u3",
+   "span": "اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt2",
+    "role": "condition",
+    "text": "اپ: نسخه‌ای که ۱۰ نفر واقعاً استفاده کنن"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t3_3",
+   "kind": "Part",
+   "at": "2026-10-18T20:24:38.326Z",
+   "src_msg": "u3",
+   "span": "دوره: ۸ جلسهٔ ضبط‌شده",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pt3",
+    "role": "condition",
+    "text": "دوره: ۸ جلسهٔ ضبط‌شده"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

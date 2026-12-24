@@ -1,0 +1,304 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwjpxi36x7db3",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-11-16T20:31:07.352Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "آهان، ۲۲ × ۴۵۰ = ۹۹۰۰ هزار، یعنی ۹ میلیون و ۹۰۰. راستی امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم برای صبحونه‌ی کافه 😄"
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم. خودم تا اینجا حساب کردم: سالن ۶ متر در ۵ متر = ۳۰ مترمربع. هر کارتنِ سرامیک ۱٫۵ مترمربعه، پس ۳۰ ÷ ۱٫۵ = ۲۰ کارتن. ۱۰ درصد اضافه برای برش: ۲۰ + ۲ = ۲۲ کارتن. هر کارتن ۴۵۰ هزار تومنه: ۲۲ × ۴۵۰ = ۹۸۰۰ هزار تومن. تا اینجا درسته؟"
+   }
+  ],
+  "reply": "درست شد: ۹ میلیون و ۹۰۰. 😄 حالا که هزینهٔ سرامیک را داری، چه هزینه‌های دیگری برای کفِ سالن می‌ماند — چسب، دستمزد، یا چیزِ دیگر؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام کفِ سالنِ کافه‌م رو سرامیک کنم",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ سالن",
+     "value": "6",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n2",
+     "name": "عرضِ سالن",
+     "value": "5",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "مساحتِ هر کارتن",
+     "value": "1.5",
+     "unit": "مترمربع",
+     "problem_id": "t1#new:1",
+     "value_span": "۱٫۵"
+    },
+    {
+     "id": "t1#n4",
+     "name": "اضافهٔ برش",
+     "value": "10",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "قیمتِ هر کارتن",
+     "value": "450000",
+     "unit": "تومن",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۵۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "30",
+     "result_span": "۳۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n3"
+     ],
+     "result": "20",
+     "result_span": "۲۰"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "$1+$1*$2/100",
+     "inputs": [
+      "t1#c2",
+      "t1#n4"
+     ],
+     "result": "22",
+     "result_span": "۲۲"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "$1*$2",
+     "inputs": [
+      "t1#c3",
+      "t1#n5"
+     ],
+     "result": "9800000",
+     "result_span": "۹۸۰۰ هزار"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u2\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم برای صبحونه‌ی کافه\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2026-11-16\"}}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"۲۲ × ۴۵۰ = ۹۹۰۰ هزار، یعنی ۹ میلیون و ۹۰۰\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t1#c4\",\"msg_id\":\"u1\",\"old_span\":\"۹۸۰۰ هزار\"},\"fix_span\":\"۹۹۰۰ هزار\",\"fix_value\":\"9900000\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم برای صبحونه‌ی کافه",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-16"
+    }
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "۲۲ × ۴۵۰ = ۹۹۰۰ هزار، یعنی ۹ میلیون و ۹۰۰",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t1#c4",
+     "msg_id": "u1",
+     "old_span": "۹۸۰۰ هزار"
+    },
+    "fix_span": "۹۹۰۰ هزار",
+    "fix_value": "9900000",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Past",
+   "at": "2026-11-16T20:31:07.352Z",
+   "src_msg": "u2",
+   "span": "امروز ۲ × ۳ = ۶ تا تخم‌مرغ خریدیم برای صبحونه‌ی کافه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2026-11-16",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Correction",
+   "at": "2026-11-16T20:31:07.352Z",
+   "src_msg": "u2",
+   "span": "۲۲ × ۴۵۰ = ۹۹۰۰ هزار، یعنی ۹ میلیون و ۹۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "corr_id": "t2#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t1#c4",
+     "msg_id": "u1",
+     "old_span": "۹۸۰۰ هزار"
+    },
+    "fix_span": "۹۹۰۰ هزار",
+    "fix_value": "9900000",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

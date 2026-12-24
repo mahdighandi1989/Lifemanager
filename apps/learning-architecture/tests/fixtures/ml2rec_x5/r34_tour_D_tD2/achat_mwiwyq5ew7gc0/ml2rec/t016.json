@@ -1,0 +1,276 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwiwyq5ew7gc0",
+ "turn": 16,
+ "msg_id": "u16",
+ "at": "2026-11-16T07:02:25.203Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-16",
+   "jalali": "1405-08-25",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u16",
+   "text": "۸۰ درصد مطمئنم کارگرها کمتر از ۵ ساعت کار می‌کنن و ۶۰ درصد مطمئنم هیچ ظرفی نمی‌شکنه."
+  },
+  "prev": [
+   {
+    "id": "u14",
+    "text": "دیروز ۹۰ درصد مطمئن بودم خونه رو ارزون‌تر پیدا می‌کنم. مشاورِ املاک هم گفت ۸۰ درصد مطمئنه صاحبخونهٔ جدید اجاره رو بالا نمی‌بره."
+   },
+   {
+    "id": "u15",
+    "text": "حالا که فکر می‌کنم صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه رو ۵۰ درصد می‌دم."
+   }
+  ],
+  "reply": "دو پیش‌بینیِ جدا با دو درصدِ خودت: کارگرها کمتر از ۵ ساعت کار می‌کنند (۸۰٪) و هیچ ظرفی نمی‌شکند (۶۰٪)؛ هر دو را ثبت می‌کنم و روزِ اسباب‌کشی داوری می‌شوند. برای این‌که ظرفی نشکند، چه می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "ماهِ دیگه باید اسباب‌کشی کنم و می‌خوام برنامه‌ش رو درست بچینم که هیچی جا نمونه: کارتن، کارگر، قطع و وصلِ گاز و تسویه با صاحبخونه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "با شرکتِ باربری تماس می‌گیرم",
+     "when": "2026-11-17"
+    },
+    {
+     "id": "t2#pl2",
+     "text": "کارتن‌ها رو می‌خرم",
+     "when": "2026-11-18"
+    },
+    {
+     "id": "t4#pl1",
+     "text": "می‌رم بنگاه که قرارداد رو تسویه کنم",
+     "when": "2026-11-21"
+    },
+    {
+     "id": "t6#pl1",
+     "text": "قسطِ آخرِ اجاره رو",
+     "when": "2026-11-22"
+    },
+    {
+     "id": "t6#pl2",
+     "text": "رنگ‌کاریِ خونهٔ تازه",
+     "when": "unresolved"
+    },
+    {
+     "id": "t7#pl1",
+     "text": "گاز رو قطع می‌کنم",
+     "when": "2026-11-22"
+    },
+    {
+     "id": "t7#pl2",
+     "text": "میریم خونهٔ مادرم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "اسباب‌کشی",
+     "date": "unresolved"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t9#fc1",
+     "text": "صاحبخونه تا آخرِ آذر ودیعه رو جور می‌کنه",
+     "p": 50
+    },
+    {
+     "id": "t10#fc1",
+     "text": "باربری قیمت رو بالای ۸ میلیون بده",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u16\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"کارگرها کمتر از ۵ ساعت کار می‌کنن\",\"p\":80,\"p_span\":\"۸۰ درصد مطمئنم\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}},{\"span\":\"هیچ ظرفی نمی‌شکنه\",\"p\":60,\"p_span\":\"۶۰ درصد مطمئنم\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":\"\"}}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u16",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   },
+   {
+    "span": "هیچ ظرفی نمی‌شکنه",
+    "p": 60,
+    "p_span": "۶۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    }
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t16_1",
+   "kind": "Forecast",
+   "at": "2026-11-16T07:02:25.203Z",
+   "src_msg": "u16",
+   "span": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#fc1",
+    "q": "کارگرها کمتر از ۵ ساعت کار می‌کنن",
+    "p": 80,
+    "p_span": "۸۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t16_2",
+   "kind": "Forecast",
+   "at": "2026-11-16T07:02:25.203Z",
+   "src_msg": "u16",
+   "span": "هیچ ظرفی نمی‌شکنه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "rid": "t16#fc2",
+    "q": "هیچ ظرفی نمی‌شکنه",
+    "p": 60,
+    "p_span": "۶۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

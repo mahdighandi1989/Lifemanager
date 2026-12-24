@@ -1,0 +1,212 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlodsbn4y9",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-10-25T09:01:21.650Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "خواهرم امروز گفت «اشتباه گفتی، سهم‌ها رو باید با قیمتِ روز حساب کنیم نه ۱۱ میلیارد». نمی‌دونم حق با اونه یا نه."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "ببخشید، اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه — پنجشنبه برادرم سرِ کاره."
+   },
+   {
+    "id": "u9",
+    "text": "راستش اشتباه کردم که دیروز سرِ برادرم داد زدم؛ امروز زنگ زدم و ازش عذرخواهی کردم."
+   }
+  ],
+  "reply": "حرفِ خواهرت ادعایی است که می‌شود سنجید، نه پذیرفت یا رد کرد. «قیمتِ روز» یعنی دقیقاً چه — همان کارشناسیِ ۱۱ میلیارد، یا قیمتی در روزی که سهم پرداخت می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm6vr20f",
+     "title": "خانهٔ پدری و چهار وارث",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "خونه‌ی پدری رو هیچ‌کس نمی‌خواد بفروشه، هر کدوم سهم مساوی می‌خوایم، خواهرم می‌خواد خودش توش زندگی کنه، برادرم پول نقد می‌خواد همین امسال. یه راه‌حل بده که همه راضی باشن",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t7#pl1",
+     "text": "یه جلسهٔ کوتاه با خواهر و برادرم بذارم، این بار فقط دربارهٔ زمانِ پرداختِ سهمِ برادرم",
+     "when": "2026-10-31"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "شمار وارث‌ها",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "چهار"
+    },
+    {
+     "id": "t3#n1",
+     "name": "ارزش خانه",
+     "value": "11000000000",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm6vr20f",
+     "value_span": "۱۱ میلیارد"
+    },
+    {
+     "id": "t3#n2",
+     "name": "پس‌انداز خواهر",
+     "value": "",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm6vr20f"
+    },
+    {
+     "id": "t3#n3",
+     "name": "نیاز برادر",
+     "value": "",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm6vr20f"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t6#k1",
+     "target": "t3#n1",
+     "old": "8000000000",
+     "fix": "11000000000",
+     "msg_id": "u6"
+    },
+    {
+     "id": "t8#k1",
+     "target": "t7#pl1",
+     "old": "2026-10-29",
+     "fix": "2026-10-31",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [
+    {
+     "id": "ls1",
+     "problem_id": "pb_l_mvaqm6vr20f",
+     "text": "جلسهٔ خانوادگی جمعه: دو راه را می‌گویم و می‌پرسم برادر با پرداختِ دوساله کنار می‌آید"
+    }
+   ],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "راهی برای خانهٔ پدری که خواسته‌های چهار وارث را با هم برآورد"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm6vr20f\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[{\"span\":\"خواهرم امروز گفت «اشتباه گفتی، سهم‌ها رو باید با قیمتِ روز حساب کنیم نه ۱۱ میلیارد»\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm6vr20f",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "خواهرم امروز گفت «اشتباه گفتی، سهم‌ها رو باید با قیمتِ روز حساب کنیم نه ۱۱ میلیارد»",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

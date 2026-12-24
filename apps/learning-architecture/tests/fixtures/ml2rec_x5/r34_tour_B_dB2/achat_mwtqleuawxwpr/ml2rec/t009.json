@@ -1,0 +1,287 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqleuawxwpr",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2026-11-24T20:50:06.576Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-24",
+   "jalali": "1405-09-03",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "به بانک. صاحب‌خونه بمونه برای فردا. ایمیلِ استاد رو هم دیروز زدم."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "آره، فردا و پس‌فردا. نشانه‌ش اینه که استادم دیگه نگه «پرش داری». امروز هم یه ایمیل به استادم می‌زنم که جلسه‌ی پنجشنبه رو تأیید کنه."
+   },
+   {
+    "id": "u8",
+    "text": "روی پاراگرافِ دوم. سلام، امروز سه‌شنبه‌ست. زنگ زدم."
+   }
+  ],
+  "reply": "خوب، زنگِ بانک انجام شد و ایمیلِ استاد هم دیروز رفت — هر دو را بسته می‌کنم؛ زنگِ صاحب‌خانه برای فردا می‌ماند. برگردیم به پاراگرافِ دوم: جملهٔ اولش را که بازنویسی کردی، به کدام حرفِ پاراگرافِ اول اشاره می‌کند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwtqlko9m7e",
+     "title": "رایتینگِ آیلتس از ۶ به ۷",
+     "focused": true
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "یه تسک ۲ رایتینگ می‌نویسم و فقط جمله‌ی اولِ پاراگراف‌ها رو بازنویسی می‌کنم",
+     "when": ""
+    },
+    {
+     "id": "t6#pl2",
+     "text": "به بانک زنگ می‌زنم برای پولِ ثبت‌نام",
+     "when": "2026-11-24"
+    },
+    {
+     "id": "t6#pl3",
+     "text": "به صاحب‌خونه زنگ می‌زنم برای تمدید",
+     "when": "2026-11-25"
+    },
+    {
+     "id": "t7#pl1",
+     "text": "یه ایمیل به استادم می‌زنم که جلسه‌ی پنجشنبه رو تأیید کنه",
+     "when": "2026-11-23"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ آیلتسم",
+     "date": "2027-01-05"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "با استادم جلسه دارم",
+     "date": "2026-11-26"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "ریدینگ ۷ میشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fc2",
+     "text": "لیسنینگ ۷٫۵ بشه",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ مانده",
+     "value": "6",
+     "unit": "هفته",
+     "problem_id": "pb_l_mwtqlko9m7e",
+     "value_span": "۶"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#dl1",
+     "old": "unresolved",
+     "fix": "2027-01-05",
+     "msg_id": "u2"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «زنگ زدم»? options: زنگ به بانک | زنگ به صاحب‌خانه",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «زنگ زدم»? options: زنگ به بانک | زنگ به صاحب‌خانه"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t6#pl2\",\"done\":true,\"span\":\"به بانک\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}},{\"plan_id\":\"t7#pl1\",\"done\":true,\"span\":\"ایمیلِ استاد رو هم دیروز زدم\",\"when\":{\"span\":\"دیروز\",\"hour\":\"\",\"iso\":\"2026-11-23\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t6#pl2",
+    "done": true,
+    "span": "به بانک",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   },
+   {
+    "plan_id": "t7#pl1",
+    "done": true,
+    "span": "ایمیلِ استاد رو هم دیروز زدم",
+    "when": {
+     "span": "دیروز",
+     "hour": "",
+     "iso": "2026-11-23"
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "PlanDone",
+   "at": "2026-11-24T20:50:06.576Z",
+   "src_msg": "u9",
+   "span": "به بانک",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "plan_id": "t6#pl2",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "PlanDone",
+   "at": "2026-11-24T20:50:06.576Z",
+   "src_msg": "u9",
+   "span": "ایمیلِ استاد رو هم دیروز زدم",
+   "problem_id": "pb_l_mwtqlko9m7e",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "plan_id": "t7#pl1",
+    "done": true,
+    "when": {
+     "span": "دیروز",
+     "hour": "",
+     "iso": "2026-11-23",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

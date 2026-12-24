@@ -1,0 +1,688 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvo87hpyedkow",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2026-10-28T19:36:20.340Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-28",
+   "jalali": "1405-08-06",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "سلام، برگشتم. با خانمم حرف زدم، گفت اگه مادرم بیاد شیراز مشکلی نداره. مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم. پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲. شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷؛ تهران همون ۶٫۳."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "یه چیزی رو پس می‌گیرم: اون «قبول ندارم» که درباره‌ی گامِ ۵ گفتم اشتباهی بود؛ حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود."
+   },
+   {
+    "id": "u8",
+    "text": "اینو مسئله‌ی خودم ثبت کن؛ امشب با خانمم و فردا با مادرم حرف می‌زنم و برمی‌گردم."
+   }
+  ],
+  "reply": "دو گفت‌وگوی خوب، و حدست دربارهٔ مادرت با خودِ او آزموده شد: ۲ نبود، با آن طرح ۷ است. حسابِ تازه‌ات درست است: ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷ در برابرِ ۶٫۳. پیش از تصمیمِ نهایی یک وارسی: اگر «امتحانش می‌کنم» ِ مادرت کمی بدتر از انتظار پیش برود — مثلاً نمره‌اش ۵ باشد — شیراز هنوز جلوتر است؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvo8a944jyy",
+     "title": "شیراز یا تهران",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t6#pl1",
+     "text": "با خودش حرف بزنم",
+     "when": ""
+    },
+    {
+     "id": "t8#pl1",
+     "text": "با خانمم",
+     "when": "2026-10-25"
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "جواب بدم",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t1#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t1#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "نمرهٔ حقوقِ شیراز",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    },
+    {
+     "id": "t1#n6",
+     "name": "نمرهٔ مسکنِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n7",
+     "name": "نمرهٔ مدرسهٔ شیراز",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n8",
+     "name": "نمرهٔ رفت‌وآمدِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n9",
+     "name": "نمرهٔ حقوقِ تهران",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n10",
+     "name": "نمرهٔ مسکنِ تهران",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n11",
+     "name": "نمرهٔ مدرسهٔ تهران",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n12",
+     "name": "نمرهٔ رفت‌وآمدِ تهران",
+     "value": "3",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t3#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t3#n5",
+     "name": "وزنِ مراقبت از مادر",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n6",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "2",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t3#n7",
+     "name": "نمرهٔ مادرِ تهران",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n5",
+      "t1#n2",
+      "t1#n6",
+      "t1#n3",
+      "t1#n7",
+      "t1#n4",
+      "t1#n8"
+     ],
+     "result": "8.7",
+     "result_span": "۸٫۷",
+     "replaced_by": "t4#c1"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n9",
+      "t1#n2",
+      "t1#n10",
+      "t1#n3",
+      "t1#n11",
+      "t1#n4",
+      "t1#n12"
+     ],
+     "result": "6.05",
+     "result_span": "۶٫۰۵",
+     "replaced_by": "t4#c2"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2+$3+$4",
+     "inputs": [
+      "t1#n1",
+      "t1#n2",
+      "t1#n3",
+      "t1#n4"
+     ],
+     "result": "110",
+     "result_span": "۱۱۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1+$2+$3+$4+$5",
+     "inputs": [
+      "t3#n1",
+      "t3#n2",
+      "t3#n3",
+      "t3#n4",
+      "t3#n5"
+     ],
+     "result": "100",
+     "result_span": "۱۰۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n5",
+      "t3#n2",
+      "t1#n6",
+      "t3#n3",
+      "t1#n7",
+      "t3#n4",
+      "t1#n8",
+      "t3#n5",
+      "t3#n6"
+     ],
+     "result": "6.7",
+     "result_span": "۶٫۷"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n9",
+      "t3#n2",
+      "t1#n10",
+      "t3#n3",
+      "t1#n11",
+      "t3#n4",
+      "t1#n12",
+      "t3#n5",
+      "t3#n7"
+     ],
+     "result": "6.3",
+     "result_span": "۶٫۳"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t3#n1",
+     "target": "t1#n1",
+     "old": "40",
+     "fix": "30",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n2",
+     "target": "t1#n2",
+     "old": "30",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n3",
+     "target": "t1#n3",
+     "old": "25",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n4",
+     "target": "t1#n4",
+     "old": "15",
+     "fix": "10",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t7#k1",
+     "target": "",
+     "old": "حکمِ گامِ ۵ رو قبول ندارم",
+     "fix": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a944jyy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"نمره‌ی مادر برای شیراز میشه ۷\",\"name\":\"نمرهٔ مادرِ شیراز\",\"value\":\"7\",\"value_span\":\"۷\",\"unit\":\"\",\"problem_ref\":\"pb_l_mvo8a944jyy\",\"replaces\":\"t3#n6\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷\",\"expr\":\"$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10\",\"inputs\":[\"t3#n1\",\"t1#n5\",\"t3#n2\",\"t1#n6\",\"t3#n3\",\"t1#n7\",\"t3#n4\",\"t1#n8\",\"t3#n5\",\"n1\"],\"result\":\"7.7\",\"result_span\":\"۷٫۷\",\"approx\":false,\"problem_ref\":\"pb_l_mvo8a944jyy\",\"approx_span\":\"\",\"replaces\":\"t4#c1\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t8#pl1\",\"done\":true,\"span\":\"با خانمم حرف زدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}},{\"plan_id\":\"t6#pl1\",\"done\":true,\"span\":\"مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲\",\"mode\":\"fix\",\"target\":{\"kind\":\"datum\",\"id\":\"t3#n6\",\"msg_id\":\"\",\"old_span\":\"۲\"},\"fix_span\":\"۷\",\"fix_value\":\"7\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvo8a944jyy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "نمره‌ی مادر برای شیراز میشه ۷",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "7",
+     "value_span": "۷",
+     "unit": "",
+     "problem_ref": "pb_l_mvo8a944jyy",
+     "replaces": "t3#n6"
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷",
+    "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+    "inputs": [
+     "t3#n1",
+     "t1#n5",
+     "t3#n2",
+     "t1#n6",
+     "t3#n3",
+     "t1#n7",
+     "t3#n4",
+     "t1#n8",
+     "t3#n5",
+     "n1"
+    ],
+    "result": "7.7",
+    "result_span": "۷٫۷",
+    "approx": false,
+    "problem_ref": "pb_l_mvo8a944jyy",
+    "approx_span": "",
+    "replaces": "t4#c1"
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t8#pl1",
+    "done": true,
+    "span": "با خانمم حرف زدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   },
+   {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "span": "مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t3#n6",
+     "msg_id": "",
+     "old_span": "۲"
+    },
+    "fix_span": "۷",
+    "fix_value": "7",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "Datum",
+   "at": "2026-10-28T19:36:20.340Z",
+   "src_msg": "u9",
+   "span": "نمره‌ی مادر برای شیراز میشه ۷",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n1",
+    "name": "نمرهٔ مادرِ شیراز",
+    "value": "7",
+    "unit": "",
+    "value_span": "۷",
+    "replaces": "t3#n6",
+    "fixed_by": "retract"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_5",
+   "kind": "Correction",
+   "at": "2026-10-28T19:36:20.340Z",
+   "src_msg": "u9",
+   "span": "پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "corr_id": "t9#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "datum",
+     "id": "t3#n6",
+     "msg_id": "",
+     "old_span": "۲"
+    },
+    "fix_span": "۷",
+    "fix_value": "7",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Calc",
+   "at": "2026-10-28T19:36:20.340Z",
+   "src_msg": "u9",
+   "span": "شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c1",
+    "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+    "inputs": [
+     "t3#n1",
+     "t1#n5",
+     "t3#n2",
+     "t1#n6",
+     "t3#n3",
+     "t1#n7",
+     "t3#n4",
+     "t1#n8",
+     "t3#n5",
+     "t9#n1"
+    ],
+    "result": "7.7",
+    "result_span": "۷٫۷",
+    "approx": false,
+    "approx_span": "",
+    "replaces": "t4#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t3#n1",
+     "t1#n5",
+     "t3#n2",
+     "t1#n6",
+     "t3#n3",
+     "t1#n7",
+     "t3#n4",
+     "t1#n8",
+     "t3#n5",
+     "t9#n1"
+    ],
+    "result": "7.7",
+    "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+    "vals": [
+     "30",
+     "9",
+     "20",
+     "8",
+     "20",
+     "6",
+     "10",
+     "8",
+     "20",
+     "7"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_3",
+   "kind": "PlanDone",
+   "at": "2026-10-28T19:36:20.340Z",
+   "src_msg": "u9",
+   "span": "با خانمم حرف زدم",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "plan_id": "t8#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t9_4",
+   "kind": "PlanDone",
+   "at": "2026-10-28T19:36:20.340Z",
+   "src_msg": "u9",
+   "span": "مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم",
+   "problem_id": "pb_l_mvo8a944jyy",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "plan_id": "t6#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

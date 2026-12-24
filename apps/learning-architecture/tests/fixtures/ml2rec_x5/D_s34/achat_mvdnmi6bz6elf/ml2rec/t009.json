@@ -1,0 +1,186 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi6bz6elf",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2026-10-22T10:01:25.980Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-22",
+   "jalali": "1405-07-30",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "می‌خوام هر روز صبح ۲۰ دقیقه روی پروژه کار کنم و شب ببینم چقدر جلو رفتم؛ یه پرونده براش باز کن که پیگیرش باشم."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "استادم هم گفت «اشتباه کردی که سایت رو اول کشیدی»، ولی به نظرم برای من شروعِ درستی بود."
+   },
+   {
+    "id": "u8",
+    "text": "[اصلاحِ پیامِ قبلی] «دو تا اسکیس زدم» ⇐ «یه اسکیس زدم و دومی رو نصفه ول کردم» — متنِ درستِ پیامم: «یه اسکیس زدم و دومی رو نصفه ول کردم ولی اینا خیلی ناچیزن، پروژه هنوز سر جاشه.»"
+   }
+  ],
+  "reply": "پرونده‌ای برای همین عادت باز می‌کنم — «حلقه‌های بازخوردِ سریع»: صبح ۲۰ دقیقه کار، شب یک نگاهِ کوتاه به این‌که چقدر جلو رفتی. شب‌ها فقط یک خط بنویس: امروز چه کردم و فردا صبح از کجا شروع می‌کنم؛ همین خط‌ها نشان می‌دهد عادت می‌گیرد یا نه.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t3#k1",
+     "target": "t2#pl1",
+     "old": "2026-10-19",
+     "fix": "2026-10-20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t8#k1",
+     "target": "",
+     "old": "دو تا اسکیس زدم",
+     "fix": "یه اسکیس زدم و دومی رو نصفه ول کردم",
+     "msg_id": "u8"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u9\",\"register\":{\"value\":\"to\",\"span\":\"یه پرونده براش باز کن\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"هر روز صبح ۲۰ دقیقه روی پروژه کار کنم\",\"per\":\"day\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u9",
+  "register": {
+   "value": "to",
+   "span": "یه پرونده براش باز کن"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "هر روز صبح ۲۰ دقیقه روی پروژه کار کنم",
+   "per": "day",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "Register",
+   "at": "2026-10-22T10:01:25.980Z",
+   "src_msg": "u9",
+   "span": "یه پرونده براش باز کن",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Rhythm",
+   "at": "2026-10-22T10:01:25.980Z",
+   "src_msg": "u9",
+   "span": "هر روز صبح ۲۰ دقیقه روی پروژه کار کنم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "per": "day",
+    "n": 0
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:8fde726bff"
+}

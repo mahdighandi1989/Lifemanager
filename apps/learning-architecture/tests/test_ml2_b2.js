@@ -11,6 +11,7 @@
 //   q4d     a take-back of her final answer is kind ans, never a said-text fix — decided by the store (r29_079, inf_04 shapes)
 //   x6      contract ml2.x6: every report item carries its own problem_ref; a part is {span, problem_ref}; fcast_verdict.approx_span is
 //           checked inside the forecast's text; a recorded ml2.x5 output still reads
+//   q6      ml2_rec.js refresh --cap: dropped / asks written ONLY from a scratch re-capture with a byte-identical output, each write logged
 //   prompt  the boundary lines of the four rulings are in X48.GUIDE (generic English; no eval message)
 // Exit code 1 on any failure; prints «NO ERRORS» otherwise.
 'use strict';
@@ -167,6 +168,35 @@ guard('x6', () => {
   ok(V.checkSpans({ fcast_verdict: [{ fc_id: 'fc1', outcome: 'hit', span: 'شد', approx_span: 'حدودِ' }] }, { msg: { id: 'm', text: 'شد' }, open: { fcasts: [{ id: 'fc1', text: 'حدودِ ۵۰ تا' }] } }).length === 0, 'V50: a verdict\'s approx_span is a span of the forecast\'s text, not of her message');
   const Sc = require('./ml2_score.js'), up = Sc.upgrade ? Sc.upgrade(x5) : null;
   ok(up && up.v === 'ml2.x6' && J(up.parts.unknown) === J([{ span: 'خواسته‌ش طولِ ضلعه', problem_ref: 'p1' }]) && up.stuck.problem_ref === 'p1', 'the scorer upgrades a recorded ml2.x5 output by the changelog (to score an old run with the new verifier)');
+});
+
+/* ================= q6 ================= */
+guard('q6', () => {
+  const os = require('os'), RC = require('./ml2_rec.js');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ml2b2q6_')), T = path.join(tmp, 'fx'), C = path.join(tmp, 'cap');
+  const ctx = { today: { iso: TODAY, jalali: '', weekday: '' }, msg: { id: 'u1', text: 'زنگ زدم.' }, prev: [], reply: '',
+    open: { problems: P1, plans: [{ id: 'pl_bank', text: 'به بانک زنگ بزنم', when: '' }, { id: 'pl_home', text: 'به صاحبخونه زنگ بزنم', when: '' }] } };
+  const out = RC.fullOut(ctx, { problem_ref: 'p1', plan_done: [{ plan_id: 'pl_bank', done: true, span: 'زنگ زدم', when: { span: '', hour: '', iso: '' } }] });
+  const rec = (o, dropped, asks) => ({ v: 'ml2rec.v1', sid: 's_a', turn: 1, msg_id: 'u1', at: AT(9), model: RC.BY, by: RC.BY, xv: 'ml2.x6', ctx, tries: [], ok: true, out: o, events: [], dropped, asks, skipped: [], ms: 0, usage: null });
+  const put = (root, sid, r) => { const d = path.join(root, 'X_r', sid, 'ml2rec'); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(path.join(d, 't001.json'), JSON.stringify(r)); return path.join(d, 't001.json'); };
+  const f = put(T, 's_a', rec(out, [], []));
+  const EVr = EV.fromExtract(out, ctx, { at: AT(9), by: 'extractor@shadow', run: 't1', log: [] });   // what the page makes of it now (no calendar needed: no day)
+  const log0 = console.log; let lines = []; console.log = (...a) => lines.push(a.join(' '));
+  try {
+    put(C, 's_other', rec(Object.assign({}, out, { problem_ref: 'none' }), JSON.parse(J(EVr.dropped)), JSON.parse(J(EVr.asks))));
+    RC.refresh({ fxr: T, cap: C, runs: 'X_r', src: SRC });
+    let r = JSON.parse(fs.readFileSync(f, 'utf8'));
+    ok(!r.asks.length && lines.some(l => /NOT WRITTEN \(re-capture: the capture's output differs\)/.test(l)), 'a capture whose output is not byte-identical writes nothing (printed: NOT WRITTEN)');
+    lines = []; put(C, 's_other', rec(out, JSON.parse(J(EVr.dropped)), JSON.parse(J(EVr.asks))));
+    RC.refresh({ fxr: T, cap: C, runs: 'X_r', src: SRC });
+    r = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const wl = fs.existsSync(path.join(T, '_refresh_writes.jsonl')) ? fs.readFileSync(path.join(T, '_refresh_writes.jsonl'), 'utf8').trim().split('\n').map(x => JSON.parse(x)) : [];
+    ok(J(r.asks) === J(JSON.parse(J(EVr.asks))) && r.asks.length === 1 && lines.some(l => /WRITTEN \(capture: byte-identical output\)/.test(l)) && wl.length === 1 && wl[0].turn === 1 && wl[0].run === 'X_r',
+      'a byte-identical capture output with the same asks ⇒ dropped / asks written, printed and logged (_refresh_writes.jsonl)');
+    lines = []; fs.writeFileSync(f, JSON.stringify(rec(out, [], []))); fs.rmSync(C, { recursive: true, force: true });
+    RC.refresh({ fxr: T, runs: 'X_r', src: SRC }); r = JSON.parse(fs.readFileSync(f, 'utf8'));
+    ok(!r.asks.length && lines.some(l => /NOT WRITTEN \(re-capture\)/.test(l)), 'two-sided: without --cap nothing of dropped / asks is written (as before)');
+  } finally { console.log = log0; fs.rmSync(tmp, { recursive: true, force: true }); }
 });
 
 /* ================= prompt ================= */
