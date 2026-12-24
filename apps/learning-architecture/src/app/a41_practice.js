@@ -4514,7 +4514,8 @@
     if (it0 && P0) { (P0.lapsed = P0.lapsed || []).push({ what: it0.what, date: it0.date, why: "replaced", at: nowISO() }); P0.items = (P0.items || []).filter(function (z) { return z !== it0; }); if (!P0.items.length) P0.state = "lapsed"; }
     var cur35 = String(q.when || ""); if (q.state === "expired") q.state = "open";
     (q.whenHist = q.whenHist || []).push({ was: cur35, at: nowISO(), why: "همان برنامه با روزِ تازه، به گفتهٔ خودش — روزِ تازه پرسیده شد", msg: at || "" }); q.when = "next-session"; delete q.dateBy; delete q.askKey; delete q.gAskKey; delete q.whenAsk; delete q.whenPend; q.dateAsk = true;
-    var it35 = alt ? { what: String(ut || q.text), date: w, amb: true, wd: "", opts: [w, alt].sort(), was: cur35, plan: q.id } : { what: String(ut || q.text), date: w, src: "her", was: cur35, plan: q.id };
+    var was35 = /^\d{4}-\d\d-\d\d$/.test(cur35) ? cur35 : undefined;   /* «به‌جای …» فقط برای روزِ واقعی (نه «next-session» ⇒ Invalid Date) */
+    var it35 = alt ? { what: String(ut || q.text), date: w, amb: true, wd: "", opts: [w, alt].sort(), was: was35, plan: q.id } : { what: String(ut || q.text), date: w, src: "her", was: was35, plan: q.id };
     s0._re26 = (s0._re26 || []).concat([it35]); return "ask"; };
   /* C58 بر ثبت‌شده‌ها (بانکِ R27 #107، B27·D10): ✏️ ِ روزِ پیامی که برنامه یا موعدش با «آره» ثبت شده بود ⇒ همان یک راه (rebook27). بدنهٔ پیشین (که خودش می‌بست و
      پس از جابه‌جاییِ اصلاحگر سطرِ دومِ تاریخچه می‌ساخت) قرنطینه است: PR.R27_QUARANTINE.editBooked27a (docs/overhaul/REMOVAL_CANDIDATES.md) */
