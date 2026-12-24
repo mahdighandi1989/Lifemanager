@@ -203,6 +203,105 @@
    "",
    "real meaning error",
    "(flags off) «همون درسته، شد» corrects her words about the MOVING forecast; the model settles the CARTONS forecast hit through an answer to a PARKED which-question (held by Q4a) — the direct verdict slips around the held answer; with ML2_A13 on it is held with that answer"
+  ],
+  [
+   "r34_tour_A_oA1-achat_mvaqlq0pl74to-t017",
+   "answers",
+   "",
+   "real meaning error",
+   "A3 shape: her value «۴۵ − ۳۰ = ۱۵» to the round question booked as «no» (value_span «آخ»); the question is closed with no instead of her 15"
+  ],
+  [
+   "r34_tour_A_s02-achat_mvaqlq2ulanzn-t014",
+   "retract",
+   "",
+   "disputed reference",
+   "«اون نسبت هم ۱۳/۱۲ = ۱٫۰۸» booked as a fix of her own line «… = ۱» (1 ⇒ 1.08); the reference books nothing (a restatement) — her words support either"
+  ],
+  [
+   "r34_tour_B_dB1-achat_mwtqaxcmy7esw-t005",
+   "retract",
+   "",
+   "real meaning error",
+   "A4 (as in b3): a weekday inside an edit picked from today (11-30); ruled: uncertain. ML2_A4 would hold it with prev[].at (flag OFF; the recorded context has none)",
+   "primary"
+  ],
+  [
+   "r34_tour_B_dB2-achat_mwtqleti1g0gi-t022",
+   "deadline_done",
+   "",
+   "span-boundary",
+   "the same close and outcome; shorter span"
+  ],
+  [
+   "r34_tour_B_dB3-achat_mvob5cl580u5v-t009",
+   "answers",
+   "",
+   "span-boundary",
+   "the same pick; «به» left out of value_span"
+  ],
+  [
+   "r34_tour_B_nB3-achat_mvoa0a57jucsn-t002",
+   "answers",
+   "",
+   "real meaning error",
+   "A3 shape: her new result «۱ میلیون و ۶۰۰» to the round question booked as «no» — the question closed with no instead of her value"
+  ],
+  [
+   "r34_tour_B_pwB2-achat_mvo87hrkmn09p-t007",
+   "retract",
+   "",
+   "span-boundary",
+   "the same said fix; spans differ"
+  ],
+  [
+   "r34_tour_C_oC1-achat_my0kzd6iy5hs9-t014",
+   "plan_done",
+   "",
+   "span-boundary",
+   "the same close; longer span"
+  ],
+  [
+   "r34_tour_C_pwC1-achat_my0ncknx703js-t028",
+   "retract",
+   "",
+   "span-boundary",
+   "same fix; span boundary"
+  ],
+  [
+   "r34_tour_C_pwC2-achat_my0m7s1c2i7j2-t018",
+   "retract",
+   "",
+   "span-boundary",
+   "same fix; span boundary"
+  ],
+  [
+   "r34_tour_D_dp2-achat_mvdnmi8z7j9u7-t004",
+   "retract",
+   "",
+   "disputed reference",
+   "her redo «۳۴۰ ضربدر ۶ میشه ۲۰۴۰ … قبلاً ۷۳۴۴ درآورده بودم» booked as a fix of the old line (7344 ⇒ 2040) as well as the new line; the reference books only the new line"
+  ],
+  [
+   "r34_tour_D_dp2-achat_mvdnmi8z7j9u7-t010",
+   "retract",
+   "",
+   "span-boundary",
+   "the same fix of t6#n2 (this run targets the chain's datum, as the reference — b3's A8 error does not recur)"
+  ],
+  [
+   "r34_tour_D_dp2-achat_mvdnmi8z7j9u7-t011",
+   "retract",
+   "",
+   "span-boundary",
+   "same fix; msg_id stated"
+  ],
+  [
+   "r34_tour_D_tD1-achat_mwiwyq8jp7ytm-t029",
+   "retract",
+   "",
+   "span-boundary",
+   "same fix; span boundary"
   ]
  ]
 }

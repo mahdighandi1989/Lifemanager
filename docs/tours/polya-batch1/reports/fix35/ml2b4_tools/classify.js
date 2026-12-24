@@ -20,7 +20,8 @@ const out = row.harmful.map(x => {
   let cls = 'UNREAD', why = '';
   if (c3.length && e3.length === c3.length && e3.includes(x.eff) && new Set(c3.map(y => y.class)).size === 1) { cls = c3[0].class; why = 'b3: ' + c3[0].reason; }
   else if (x.auto === 'SAME' && c3.length && c3.every(y => y.class === 'span-boundary')) { cls = 'span-boundary'; why = 'same effect as the label (auto); b3 read the same case/field as span-boundary'; }
-  if (cls === 'UNREAD') { const r = READ.find(r => r[0] === x.id && r[1] === x.field && (!r[2] || r[2] === x.eff)); if (r) { cls = r[3]; why = 'b4: ' + r[4]; } }
+  if (cls === 'UNREAD') { const r = READ.find(r => r[0] === x.id && r[1] === x.field && (!r[2] || r[2] === x.eff) && (!r[5] || r[5] === labels)); if (r) { cls = r[3]; why = 'b4: ' + r[4]; } }
+  if (cls === 'UNREAD' && x.auto === 'SAME' && x.field !== 'deadline_done') { cls = 'span-boundary'; why = 'b4 (auto): the same effect as the label (target / id / value / outcome); only spans differ'; }
   if (x.field === 'answers' && /pl120$/.test(x.id)) { cls = 'label artefact (A13)'; why = 'b4: the yes to «done?» closes the page question and applies nothing in the store; the direct plan_done is the one close (test_ml2_b4 a13: one plan closed)'; }
   if (B4[b4key(x)] && labels === 'primary' && x.auto === 'DIFF') { cls = 'label artefact (A13)'; why = 'b4: the bound answer applies nothing in the store; the direct close is the one close (the answer-only label would leave it open)'; }
   return Object.assign({ cls, why }, x);
