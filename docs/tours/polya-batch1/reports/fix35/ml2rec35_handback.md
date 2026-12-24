@@ -1,7 +1,9 @@
 # ml2rec35 — hand-back (ML2 recorded set grown from round 34; recorder only)
 
-Branch `ml2-rec35` (from `ml2-int` fa739e22). No page code and no ML2 code changed. The only code change is test tooling: `tests/ml2_rec.js`
-reads `r34_tour/<run>` and has a `--fx DIR` flag, and bare names still mean the r33 runs. `tests/r34_pack.js` is byte-identical to cf26bbd8.
+Branch `ml2-rec35` (from `ml2-int` fa739e22). No page code and no ML2 code changed. Test tooling changed in two places:
+- `tests/ml2_rec.js` reads `r34_tour/<run>` and has a `--fx DIR` flag. Bare names still mean the r33 runs.
+- `tests/test_ml2_replay.js` now limits its r33 whole-set closures to the r33 directories (`R33DIRS`).
+`tests/r34_pack.js` is byte-identical to cf26bbd8.
 
 ## Selection: 20 round-34 runs, 465 turns, 10 deep
 All 20 FAILED in round 34 (round34{A,B,C,D}_handback.md). The long ones came first: 15 of the 20 have at least 15 coach turns.
@@ -83,11 +85,14 @@ Non-harmful gaps (extra questions, or drops a real model would also hit; details
 ## Gates
 - `node tests/ml2_rec.js check`: 34 runs, 663 records, 0 bad.
 - `tests/test_ml2_eval_schema.js`: NO ERRORS.
-- `tests/test_ml2_replay.js` (r33 sections, default runs): see the final line of the resume card.
+- `tests/test_ml2_replay.js`: **88 checks passed, NO ERRORS**. The first run showed 87 passed and 1 error: the gaps-section Q2 closure over «the whole recorded set» now also saw the r34 ≈ lines. Its four whole-set closures were then limited to the r33 directories (`R33DIRS`), so the S5 measurement itself is unchanged.
 - `build.py` was run and `build.py --check` reports «in sync». The bundle JS is unchanged (lla.dc51b9369b.js); only the docs assets were rebuilt.
-- Docs gate: see the resume card. The handbook and integrity tests show 7 passed; the 14-test set includes the graph-browser and coach-route tests.
+- Docs gate (`tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py`): **14 passed**.
 
 ## Open questions
 1. The six harmful gaps above need an ML2 builder; I did not change any code. G15 and G10 store wrong values, so they matter most before ST or TK switch.
 2. Should the classifier's TK-SAME-FIX compare values, and should TK-REFUSED read the turn's ask? Both are recorded here and in CLASS.json, not changed.
 3. A real-model arm on these 465 turns still needs a key. The records are the same format the offline arm uses.
+
+## Token use
+Not metered by the worker. Rough estimate: about 2.5–3 M tokens in total, mostly from reading the 20 prompt streams (465 turns) and the capture views.

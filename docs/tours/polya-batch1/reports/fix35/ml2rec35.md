@@ -25,10 +25,11 @@ All FAILED in round 34 (round34{A,B,C,D}_handback.md), most ≥ 15 coach turns.
    side-effect 442 (8 harmful = named gaps G2×3, G7, G10×2, G14, G15), environment 10, unexplained 0; agree 295 (table: ml2rec35_tally.txt).
 5. gates: check 663/0 bad; eval_schema NO ERRORS; build + --check in sync; docs gate (handbook + supervisor_ownership) 14 passed;
    test_ml2_replay first run: 87 passed + 1 error (gaps Q2 «whole recorded set» closure now saw the r34 ≈ lines) ⇒ the four whole-set
-   closures of its gaps section restricted to the r33 directories (R33DIRS; r33 behaviour unchanged) ⇒ ONLY=gaps NO ERRORS; full re-run RUNNING
-   (S/ml2rec35/gate_replay2.log). Official replay = capture on B_dB1, D_dp2, C_pwC2 (0 entry differences). DONE docs (WORKLOG 212, PROGRESS 209, HANDBOOK §12 147, AUDIT_LOG); hand-back.
+   closures of its gaps section restricted to the r33 directories (R33DIRS; r33 behaviour unchanged) ⇒ ONLY=gaps NO ERRORS; full re-run 88 checks NO ERRORS. Official replay = capture on B_dB1, D_dp2, C_pwC2 (0 entry differences). DONE docs (WORKLOG 212, PROGRESS 209, HANDBOOK §12 147, AUDIT_LOG); hand-back.
 
-## Next step
+## State: DONE — handed back (ml2rec35_handback.md)
+
+## Next step (none for this worker)
 Final capture of all 20 (one dir), `ml2_rec.js fix`, `check`, tally (tally.js over <cap>/_diff), explain unexplained, harmful list; then gates, docs.
 (old) Author the not-yet-authored runs (view: S/ml2tools/view.js S/ml2rec35/cap1/r34_tour_<run>); capture each
 (`node tests/ml2_rec.js capture --runs r34_tour/<run> --out S/ml2rec35/c_<run>`), fix drops that are authoring errors, record real gaps.
