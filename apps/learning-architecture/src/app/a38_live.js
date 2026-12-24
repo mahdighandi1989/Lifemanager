@@ -5533,7 +5533,7 @@
      (der33) دارد مثلِ پیش. قرنطینهٔ راهِ پیشین: Q31.S35_ANS. */
   function ansRes35(o) { return !!o && String(o.what || "") === "ans" && !(A.Q31 && A.Q31.S35_ANS); }
   A.liveAnsRes35 = ansRes35;
-  function staleMark(pid, D, base) { var rg31 = base && base.fix31 ? range31(base.fix31) : null;
+  function staleMark(pid, D, base) { D = amt35(D); var rg31 = base && base.fix31 ? range31(base.fix31) : null;   // دورِ ۳۵ (A34-33)
     if (rg31 && D && !D.parts && !range31(D.o)) { try { var r31 = rangeMark31(pid, D, base, rg31); if (r31) return r31; } catch (e31) { console.warn(e31); } }
     /* بازه به جای بازه: دو جفت (سرِ پایین، سرِ بالا) */
     var ro31 = D && !D.parts ? range31(D.o) : null, rn31 = D && !D.parts ? range31(D.n) : null;
@@ -6083,7 +6083,15 @@
   function numParts0(D) { return (D.parts && D.parts.length ? D.parts.map(function (p) { return { o: p.win || p.o, n: p.winN || p.n, o0: p.o, at29: p.at29 || "", since29: p.since29 || "", cl29: p.cl29 || "", cid31: p.cid31 || "", oth31: !!p.oth31, h33: !!p.h33, from35: p.from35 || "", src35: p.src35 || "" }; }) : [{ o: D.win && D.winN ? D.win : D.o, n: D.win && D.winN ? D.winN : D.n, o0: D.o, cl29: D.cl29 || "" }]); }
   /* دورِ ۳۵ (stale35، A34-33 A s01 p71 «اجاره‌ی الان ۱۸ میلیون نیست، ۱۸ میلیون و ۵۰۰»): «۱۸ میلیون» ⇒ «۱۸ میلیون و ۵۰۰» یک مبلغ است (خوانندهٔ مبلغ، numPair30)، ولی شمارِ رقم‌ها (۱ در برابرِ ۲)
      آن را «اصلاحِ غیرعددی» می‌خواند ⇒ موتورِ کهنگی اصلاً اجرا نشد و «۱۸ × ۱٫۲۲ = ۲۱٫۹۶»، «۲۱۶»، «۶۰ − ۱۸ − ۱۲ = ۳۰» هیچ‌کدام کهنه نشدند. جفتِ مبلغِ خوانده‌شده هم اصلاحِ عددی است. قرنطینه: Q31.S35_AMT. */
-  function isNumD(D) { return !!D && numParts0(D).every(function (p) { return !!numPair(p.o, p.n) || (!!multVals(p.o0 || p.o) && !!multVals(p.n)) || (!(A.Q31 && A.Q31.S35_AMT) && !!numPair30(p.o, p.n)); }); }   // دورِ ۲۳ (Q4، B·D3 s11): «۱۰×۱۰ ⇐ ۸×۸» هم اصلاحِ عددی است (به معنا، نه نوشتار)
+  function isNumD(D) { return !!D && numParts0(D).every(function (p) { return !!numPair(p.o, p.n) || (!!multVals(p.o0 || p.o) && !!multVals(p.n)); }); }
+  /* (ادامهٔ بالا) راه: جفتِ مبلغ به همان بزرگیِ نوشتهٔ پیشین بازنوشته می‌شود — «۱۸ میلیون» ⇒ «۱۸ میلیون و ۵۰۰» = «۱۸ میلیون» ⇒ «۱۸٫۵ میلیون» (بزرگی از واژهٔ کنارِ همان عدد در نوشتهٔ پیشین؛
+     بی واژهٔ بزرگی یا با چند عدد ⇒ دست نمی‌خورد). فقط شکلِ نوشتن، نه معنا: مقدارِ تازه همان مبلغ است. */
+  function amt35(D) { try { if (!D || D.parts || (A.Q31 && A.Q31.S35_AMT) || numPair(D.o, D.n)) return D; var O = occs24(String(D.o)).filter(function (x) { return !x.word; }), N = occs24(String(D.n)).filter(function (x) { return !x.word; });
+      if (O.length !== 1 || N.length !== 1) return D; var MW = { 1000: "هزار", 1000000: "میلیون", 1000000000: "میلیارد" }, m = 0, w0 = "";
+      if (O[0].cmp30) { m = O[0].mag30 || 0; w0 = MW[m] || ""; } else { var w = MAG31.exec(String(D.o).slice(O[0].e)); if (w) { m = magV27(w[1]); w0 = w[1]; } } if (!m || !w0) return D;
+      var nv = N[0].v * (N[0].mag30 || (MAG31.exec(String(D.n).slice(N[0].e)) ? magV27(MAG31.exec(String(D.n).slice(N[0].e))[1]) : 1)); if (!isFinite(nv) || veq(nv, O[0].v * m)) return D;
+      var f = function (v) { return fmtNum(v, { fa: true }).replace(/\./g, "٫"); }, o2 = (O[0].cmp30 ? f(O[0].v) : String(D.o).slice(O[0].s, O[0].e)) + " " + w0, n2 = f(nv / m) + " " + w0; return numPair(o2, n2) ? Object.assign({}, D, { o: o2, n: n2, amt35: { o: D.o, n: D.n } }) : D; } catch (e) { return D; } }
+  A.liveAmt35 = amt35;   // دورِ ۲۳ (Q4، B·D3 s11): «۱۰×۱۰ ⇐ ۸×۸» هم اصلاحِ عددی است (به معنا، نه نوشتار)
   /* عددِ تنها: تکهٔ پیشین فقط یک عدد است (بی واحد، بی همسایه) */
   function loneNumD(D) { return !!D && numParts0(D).every(function (p) { var t = txt(p.o); return /^[\d.٫\/]+$/.test(nz(t)) || (RT_NUMW.indexOf(nz(t)) >= 0); }); }
   /* نسخهٔ v با مقدارِ تازه — فقط عددهایی که همان واقعیت‌اند: هم‌مقدار در همان خانوادهٔ واحد (با تبدیل)، یا بی واحد ولی با همسایهٔ مشترک (واژه یا عدد) با جای همان عدد در پیامِ او */
@@ -6413,7 +6421,7 @@
   function sameDatum26(v, D, clause, ctxTexts) { try { var RC = (ctxTexts || []).filter(function (t) { return txt(t) && nz(t) !== nz(v); }).map(function (t, i) { return { k: "msg:x" + i, t: String(t), zone: "ctx" }; }).concat([{ k: "x", t: String(v), zone: "role" }]), info = {};
       staleCore25(RC, D, null, { clause: clause || "", info: info, noCtx: true }); return (info.occ || []).some(function (o) { return o.rk === "x" && o.root && o.root.st === "old"; }); } catch (e) { return true; } }
   /* دورِ ۲۶ (Q2): فهرستِ کهنگیِ یک مسئلهٔ گفت‌وگو (بی رکوردِ زنده) — صورتِ گفت‌وگو (داده)، پیام‌های خودش (زمینه)، نتیجه‌ها/برنامه‌ها/ثبت‌های «از گفت‌وگو» (رکورد). فقط سطرِ نتیجه؛ کارتِ صفحه ندارد. */
-  A.liveSessStale = function (sid, D, o) { try { o = o || {}; var se = S.get(sid);
+  A.liveSessStale = function (sid, D, o) { try { o = o || {}; var se = S.get(sid); D = amt35(D);   // دورِ ۳۵ (A34-33)
       /* دورِ ۳۳ (stale33، C33-15 pwC1 p36: «۴۰ + ۱۲ = ۵۲» ِ ۴۰ پیام پیش از «پمپِ برادرم ساعتی ۱۲ …» با رقم بسته شد): ترتیبِ نوشتن (زمانِ هر نوشته) همیشه — نه فقط کنارِ مسئلهٔ زنده (ord31).
          نوشته‌ای که پیش از نخستین پیامِ داده آمد از آن ساخته نشده است؛ این وارسیِ رکورد است (زمان)، نه معنا. قرنطینهٔ راهِ پیشینِ بی‌زمان: Q31.S33_ORD. */
       var ORD33 = !!o.ord31 || !(A.Q31 && A.Q31.S33_ORD);
