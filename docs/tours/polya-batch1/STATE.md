@@ -835,3 +835,9 @@
 - 2026-12-24 ml2-r3 HANDED BACK (652e0928, no code change): FC READY per ruling 5. Run 3 has 0 real irreversible FC errors on eval and r34, on both label sets, flags A11/A13/FCKEEP on; that is two consecutive runs on unchanged 496e5d7c. Closed questions: net 0. The ML2FC mini-tour (runners/ML2FC_TOUR.md) runs AFTER the round-35 live tour. It must watch: tD2 t16 (a non-exact span is dropped silently while the coach says it is booked; filed R35-FCSPAN for the next ML2 builder), and nB1 t16 / f28_160 (model omits a forecast). New TK error eval f2_070 goes to the TK builder. Next: wait for merge35 → classifier → RUNNER35.
 - 2026-12-24T15:19Z checkpoint: merge35 18ec0ee3 — part (a) DONE, all 40 page tests exit=0 (ALLDONE); part (b) BASEtoday dump in progress (68 files), NEW112 not yet. ml2-r3 652e0928 done (FC READY). Disk 8.0G.
 - 2026-12-24T16:22Z checkpoint: merge35 0ade8e1b — part (a) done 40/40; part (b) BASEtoday 112/112 done, NEW112 54/112, diff.md not yet. Disk 7.9G.
+- 2026-12-24 merge35 HANDED BACK. Code head is 0550c4c6 and the tip is 896334cf, pushed.
+  - Two interaction fixes: the M35_TBASK flag for take35 × stale35 A33-8, and r32_ask's old side using BD35_CA.
+  - Pass 2: 39/39 page tests green; `build.py --check` in sync; docs gate 14/14.
+  - Dumps: BASEtoday and NEW112 are 112/112 each. The diff has 1,108 changed turns in 39 runs. Closed questions 259 → 256.
+  - Card: reports/fix35/merge35.md.
+  - Next: the independent classifier (runners/FILTER35.md, output S/f35/merge35_filter.md), then RUNNER35.
