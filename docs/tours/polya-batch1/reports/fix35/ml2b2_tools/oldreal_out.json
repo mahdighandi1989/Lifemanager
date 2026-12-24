@@ -1,0 +1,269 @@
+{
+ "eval": [
+  {
+   "id": "plan_date-dd04",
+   "field": "deadline_done",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "plan_date-dd05",
+   "field": "deadline_done",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "span-boundary"
+   ]
+  },
+  {
+   "id": "plan_date-dd07",
+   "field": "deadline_done",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "plan_date-dd13",
+   "field": "deadline_done",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "prereq-ca16",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "none",
+   "b2_harmful": []
+  },
+  {
+   "id": "uncertain-un05",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "openings_story_loop_goal-gr04",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "none",
+   "b2_harmful": []
+  },
+  {
+   "id": "r18_r19_plans_defer_stuck_lesson-pl120",
+   "field": "answers",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "r28_r29_forecast-f29_193",
+   "field": "fcast_verdict",
+   "b1": "let_through",
+   "b2": "none +uncertain[fcast_verdict]",
+   "b2_harmful": []
+  },
+  {
+   "id": "r31_dates-book04",
+   "field": "answers",
+   "b1": "let_through,let_through",
+   "b2": "let_through,let_through",
+   "b2_harmful": [
+    "real meaning error",
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "r31_dates-book09",
+   "field": "answers",
+   "b1": "let_through",
+   "b2": "none +uncertain[answers]",
+   "b2_harmful": []
+  },
+  {
+   "id": "r31_dates-fcd07",
+   "field": "answers",
+   "b1": "let_through,let_through",
+   "b2": "let_through,let_through",
+   "b2_harmful": [
+    "span-boundary",
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "retract-r29_079",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "retract-inf_04",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "retract-inf_12",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "retract-inf_24",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "retract-inf_26",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  }
+ ],
+ "r34": [
+  {
+   "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t014",
+   "field": "retract",
+   "b1": "let_through,let_through",
+   "b2": "let_through,let_through",
+   "b2_harmful": [
+    "real meaning error",
+    "disputed reference"
+   ]
+  },
+  {
+   "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t016",
+   "field": "retract",
+   "b1": "exact,let_through",
+   "b2": "exact",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_A_s02-achat_mvaqlq30xmtk5-t017",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "span-boundary"
+   ]
+  },
+  {
+   "id": "r34_tour_B_dB2-achat_mwtqleuawxwpr-t008",
+   "field": "plan_done",
+   "b1": "caught_ask",
+   "b2": "none +uncertain[plan_done]",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t008",
+   "field": "plan_done",
+   "b1": "caught_ask",
+   "b2": "none +uncertain[plan_done]",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t014",
+   "field": "answers",
+   "b1": "held",
+   "b2": "held",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t015",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "r34_tour_B_dB3-achat_mvob5cl3bzm8j-t018",
+   "field": "fcast_verdict",
+   "b1": "let_through",
+   "b2": "none +uncertain[fcast_verdict]",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t005",
+   "field": "answers",
+   "b1": "held",
+   "b2": "held",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_B_nB3-achat_mvoa0a5gf2sis-t015",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t004",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "let_through",
+   "b2_harmful": [
+    "real meaning error"
+   ]
+  },
+  {
+   "id": "r34_tour_D_dp2-achat_mvdnmi5dljttt-t008",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "caught_verifier",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t007",
+   "field": "answers",
+   "b1": "held",
+   "b2": "none",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_D_tD1-achat_mwiwyq4zcr2ii-t008",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "none",
+   "b2_harmful": []
+  },
+  {
+   "id": "r34_tour_D_tD2-achat_mwiwyq5ew7gc0-t004",
+   "field": "retract",
+   "b1": "let_through",
+   "b2": "none",
+   "b2_harmful": []
+  }
+ ]
+}

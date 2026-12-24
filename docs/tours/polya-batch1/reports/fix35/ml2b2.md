@@ -46,8 +46,7 @@ The ML2 path stays behind APP.Q31.ML2 / ML2_SHADOW (default OFF). Key: injected 
    (`S/b2/cap2`; `refresh --cap` dry-run would write exactly t7 from it — byte-identical output — but t8+ contexts moved, so `fix`),
    `refresh` (stamps), check 663/0. Docs: WORKLOG 215, PROGRESS 212, HANDBOOK §12 150, design §4.1 + §6.1, AUDIT_LOG,
    REMOVAL_CANDIDATES (ml2rec_x5), experiences Update, disputed file addenda (A1–A3 new disputed, B1–B2 recorded references vs Q4d).
-10. RUNNING — final browser gates on the final build (replay, shadow, coachctx; logs S/b2/replay2.log, shadow2.log, coachctx2.log).
-    Plain gates already green: b2 48, b1 32, store 6685, verify 621, ask 126, score 125, eval_schema, extract 53, real_arm 45;
-    build --check in sync; docs gate 14.
+10. DONE — final browser gates on the final build: replay 88, shadow 76, coachctx 41 — NO ERRORS. Tools kept in `ml2b2_tools/`;
+    hand-back `ml2b2_handback.md`.
 
-## State: IN PROGRESS — next: the three browser gates, then the hand-back.
+## State: DONE — handed back

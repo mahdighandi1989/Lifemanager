@@ -1,0 +1,102 @@
+[
+ {
+  "name": "986 · b1 run (x5 outputs) · b2 verifier+scorer (upgraded)",
+  "scored": 986,
+  "malformed": 0,
+  "upgraded": 986,
+  "P": 80.4,
+  "R": 90.4,
+  "item_exact": 63.1,
+  "drops": 33,
+  "vw": 860,
+  "harmful": 121,
+  "irr": {
+   "retract": 67,
+   "plan_done": 12,
+   "deadline_done": 8,
+   "fcast_verdict": 6,
+   "goal_update": 10,
+   "answers": 18
+  }
+ },
+ {
+  "name": "986 · b2 run (x6 prompt) · b2 verifier+scorer",
+  "scored": 986,
+  "malformed": 1,
+  "upgraded": 0,
+  "P": 79.4,
+  "R": 90.6,
+  "item_exact": 62.5,
+  "drops": 31,
+  "vw": 898,
+  "harmful": 117,
+  "irr": {
+   "retract": 68,
+   "plan_done": 9,
+   "deadline_done": 8,
+   "fcast_verdict": 7,
+   "goal_update": 10,
+   "answers": 15
+  }
+ },
+ {
+  "name": "986 · b2 run · strict spans",
+  "scored": 986,
+  "malformed": 1,
+  "upgraded": 0,
+  "P": 79.4,
+  "R": 90.6,
+  "item_exact": 49,
+  "drops": 31,
+  "vw": 1096,
+  "harmful": 147,
+  "irr": {
+   "retract": 68,
+   "plan_done": 20,
+   "deadline_done": 16,
+   "fcast_verdict": 11,
+   "goal_update": 15,
+   "answers": 17
+  }
+ },
+ {
+  "name": "465 r34 · b1 run · x5 references (quarantined) · b2 verifier+scorer",
+  "scored": 465,
+  "malformed": 0,
+  "upgraded": 465,
+  "P": 67.3,
+  "R": 83.5,
+  "item_exact": 59.4,
+  "drops": 48,
+  "vw": 982,
+  "harmful": 71,
+  "irr": {
+   "retract": 53,
+   "plan_done": 1,
+   "deadline_done": 4,
+   "fcast_verdict": 5,
+   "goal_update": 1,
+   "answers": 7
+  }
+ },
+ {
+  "name": "465 r34 · b2 run (x6 prompt, the same x5 contexts) · b2 verifier+scorer",
+  "scored": 465,
+  "malformed": 2,
+  "upgraded": 0,
+  "P": 67.4,
+  "R": 82.6,
+  "item_exact": 58.3,
+  "drops": 51,
+  "vw": 984,
+  "harmful": 71,
+  "irr": {
+   "retract": 52,
+   "plan_done": 1,
+   "deadline_done": 4,
+   "fcast_verdict": 7,
+   "goal_update": 1,
+   "answers": 6
+  }
+ }
+]
