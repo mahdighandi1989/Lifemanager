@@ -57,6 +57,12 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await two('A_s09', '۳۲ تا نفروختم', 'A_s09', [], (L) => a345(L).forEach(x => chk(x[0], x[1])));
   await two('A_s09', '۳۲ تا نفروختم', 'A_s09_q', ['S35_ORPH', 'S35_LAB'], (L) => { const r = a345(L); chk(!r[0][0], '[S35_ORPH on] two-sided: the old recompute «۱۶۶۴۰ ⇒ ۱۷۵۴۰» again'); chk(!r[2][0], '[S35_LAB on] two-sided: the old label «از «۳۵ تا»» again'); });
 
+  // ===== A34-33 (S2) — A s01 «یه اصلاح: اجاره‌ی الان ۱۸ میلیون نیست، ۱۸ میلیون و ۵۰۰.» (مبلغ با دو گروهِ رقم: «۱۸ میلیون» ⇒ «۱۸ میلیون و ۵۰۰») =====
+  //  «۱۸ × ۱٫۲۲ = ۲۱٫۹۶»، «۲۱٫۹۶ / ۶۰ = ۰٫۳۷» (پیامِ منبع، پس از جملهٔ داده) و «۶۰ − ۱۸ − ۱۲ = ۳۰» (پیامِ بعدی) از ۱۸ ساخته شده‌اند ⇒ کهنه با پیشنهادِ درست (۱۸٫۵ × ۱٫۲۲ = ۲۲٫۵۷؛ ۲۲٫۵۷ / ۶۰ ≈ ۰٫۳۸؛ ۶۰ − ۱۸٫۵ − ۱۲ = ۲۹٫۵).
+  const a3433 = (L) => [[/عددهای حساب‌شده از «۱۸ میلیون»/.test(L) && /۲۱٫۹۶ ⇒ ۲۲٫۵۷/.test(L) && /۰٫۳۷ ⇒ ≈ ۰٫۳۸/.test(L) && /۳۰ میلیون ⇒ ۲۹ میلیون و ۵۰۰/.test(L), 'A34-33 (A s01): the rent correction 18 ⇒ 18.5 million marks 21.96, 0.37 and 30 stale with the right proposals :: ' + JSON.stringify(L.slice(0, 600))]];
+  await two('A_s01', 'یه اصلاح: اجاره‌ی الان', 'A_s01', [], (L) => a3433(L).forEach(x => chk(x[0], x[1])));
+  await two('A_s01', 'یه اصلاح: اجاره‌ی الان', 'A_s01_q', ['S35_AMT'], (L) => chk(!a3433(L)[0][0], '[S35_AMT on] two-sided: the digit-count gate skips the engine again (nothing stale)'));
+
   await b.close();
   console.log('ran: ' + ran.join(', '));
   if (errors.length) { console.log('ERRORS (' + errors.length + '):\n- ' + errors.join('\n- ')); process.exit(1); }
