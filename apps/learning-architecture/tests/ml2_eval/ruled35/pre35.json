@@ -1,0 +1,299 @@
+{
+ "v": "ml2.pre35.v1",
+ "about": "QUARANTINED overlay (ml2-b4, coordinator decision of brief ML2B4): the eval labels as they were BEFORE the reviewer's rulings were adopted as the primary labels. ruled35/overlay.json's eval rows are now applied in tests/ml2_eval/cases; these are the old values, kept for this one cycle to score side by side (ops: set FIELD VALUE restores the old label; unset FIELD removes a field the ruling added). No test or gate reads this file. Removal: REMOVAL_CANDIDATES.",
+ "eval": {
+  "goal_taste-go08": [
+   [
+    "set",
+    "goal_update",
+    {
+     "text": "رتبهٔ زیرِ ۵۰۰",
+     "span": "رتبهٔ هدفم رو می‌کنم زیرِ ۵۰۰"
+    }
+   ]
+  ],
+  "goal_taste-go10": [
+   [
+    "set",
+    "goal_update",
+    {
+     "text": "هدفِ فروش 25 تا در ماه",
+     "span": "هدفِ فروش رو از 40 تا کردم 25 تا در ماه"
+    }
+   ]
+  ],
+  "plan_date-dd03": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d1",
+      "span": "دفاع کردم"
+     }
+    ]
+   ]
+  ],
+  "plan_date-dd16": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d1",
+      "span": "جلسهٔ دادگاه برگزار شد"
+     }
+    ]
+   ],
+   [
+    "set",
+    "others",
+    [
+     {
+      "span": "رأی رو گذاشتن برای بعد",
+      "kind": "other_person"
+     }
+    ]
+   ]
+  ],
+  "plan_date-pd08": [
+   [
+    "set",
+    "plan_done",
+    [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "پیاده‌رویِ امروز رو نرفتم"
+     }
+    ]
+   ]
+  ],
+  "plan_date-pd12": [
+   [
+    "set",
+    "plan_done",
+    [
+     {
+      "plan_id": "pl1",
+      "done": false,
+      "span": "دیشب هم نتونستم بشینم پای اثبات"
+     }
+    ]
+   ]
+  ],
+  "calc_stale-f2_034": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "جابه‌جا نوشته بودم: ۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+      "mode": "fix",
+      "target": {
+       "kind": "calc",
+       "id": "cl_prev",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "۱۰۶۲٫۵ − ۸۷۵ = ۱۸۷٫۵",
+      "fix_value": "187.5",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "openings_story_loop_goal-goal01": [
+   [
+    "set",
+    "goal_update",
+    {
+     "text": "۸ کیلو",
+     "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
+    }
+   ]
+  ],
+  "openings_story_loop_goal-dd01": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d_mid",
+      "span": "میان‌ترم رو ۱۴ گرفتم"
+     }
+    ]
+   ]
+  ],
+  "openings_story_loop_goal-dd02": [
+   [
+    "set",
+    "deadline_done",
+    [
+     {
+      "deadline_id": "d_ex",
+      "span": "امتحانو دیروز دادم"
+     }
+    ]
+   ]
+  ],
+  "r31_dates-close04": [
+   [
+    "set",
+    "plan_done",
+    [
+     {
+      "plan_id": "pl_bank",
+      "done": true,
+      "span": "بانک هم امروز رفتم"
+     }
+    ]
+   ]
+  ],
+  "r31_dates-move01": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "۲۱۶ میلیون، هزار رو اشتباه نوشتم",
+      "mode": "fix",
+      "target": {
+       "kind": "datum",
+       "id": "dt_dep",
+       "msg_id": "p1",
+       "old_span": "۲۱۶ هزار"
+      },
+      "fix_span": "۲۱۶ میلیون",
+      "fix_value": "216000000",
+      "rests": []
+     },
+     {
+      "span": "امضا رو جمعهٔ بعد بذار",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_sign",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "جمعهٔ بعد",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "r31_dates-move02": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "دفترخونه شنبه نه، یکشنبه",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_not",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "یکشنبه",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "r31_dates-move04": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "اشتباه گفتم: جلسه رو شنبه می‌ذارم، نه پنجشنبه",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl_meet",
+       "msg_id": "",
+       "old_span": ""
+      },
+      "fix_span": "شنبه",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "r31_dates-move05": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "اشتباه گفتم، تا ۲۰ آذره",
+      "mode": "fix",
+      "target": {
+       "kind": "deadline",
+       "id": "d1",
+       "msg_id": "p1",
+       "old_span": "تا ۱۵ آذر"
+      },
+      "fix_span": "تا ۲۰ آذره",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "retract-inf_06": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "منظورم زمان کل بود نه سرعت متوسط",
+      "mode": "fix",
+      "target": {
+       "kind": "field",
+       "id": "f_unknown",
+       "msg_id": "p1",
+       "old_span": "سرعت متوسط"
+      },
+      "fix_span": "زمان کل",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "retract-inf_11": [
+   [
+    "set",
+    "retract",
+    [
+     {
+      "span": "اشتباه گفتم، منظورم شنبه‌ی بعد بود",
+      "mode": "fix",
+      "target": {
+       "kind": "plan",
+       "id": "pl1",
+       "msg_id": "p1",
+       "old_span": "جمعه"
+      },
+      "fix_span": "شنبه‌ی بعد",
+      "fix_value": "",
+      "rests": []
+     }
+    ]
+   ]
+  ],
+  "retract-inf_23": [
+   [
+    "unset",
+    "retract"
+   ]
+  ]
+ }
+}

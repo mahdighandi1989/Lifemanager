@@ -1,8 +1,9 @@
 {
  "v": "ml2.ruled35.v1",
- "about": "QUARANTINED overlay — the independent reviewer's rulings (docs/tours/polya-batch1/reports/fix35/ml2_disputed_rulings.md, fdc88510) applied OVER the current labels for side-by-side scoring only. The current labels (tests/ml2_eval/cases, tests/fixtures/ml2rec) are never overwritten; no gate reads this file. KEEP rows are not listed; A_s08 t14/t15 and D_s38 t5 (the Q4d references) are outside the 465 r34 set and not listed. r34 keys are <tour>:<turn> (session ids differ between the x5 and x6 captures; msg_has picks the session when a tour has two).",
+ "about": "ml2-b4 (coordinator decision of brief ML2B4): the reviewer's rulings are the PRIMARY labels from the b4 run on. The eval rows are APPLIED in tests/ml2_eval/cases (kept below under eval_applied as the record of what was applied; the old values are the quarantined pre35.json). The r34 rows stay an overlay applied by the scorer tools to the r34 reference: that reference is the runner-authored output in tests/fixtures/ml2rec, which also drives the page replay, so it is not rewritten. Earlier note: QUARANTINED overlay — the independent reviewer's rulings (docs/tours/polya-batch1/reports/fix35/ml2_disputed_rulings.md, fdc88510) applied OVER the current labels for side-by-side scoring only. The current labels (tests/ml2_eval/cases, tests/fixtures/ml2rec) are never overwritten; no gate reads this file. KEEP rows are not listed; A_s08 t14/t15 and D_s38 t5 (the Q4d references) are outside the 465 r34 set and not listed. r34 keys are <tour>:<turn> (session ids differ between the x5 and x6 captures; msg_has picks the session when a tour has two).",
  "ops": "set FIELD VALUE: the field's label becomes VALUE · merge FIELD I OBJ: item I gets OBJ's keys · keep FIELD MATCH: only the items matching MATCH stay · either FIELD I KEY VALUES: BOTH-ACCEPTABLE — the label takes the output's value when it is one of VALUES",
- "eval": {
+ "eval": {},
+ "eval_applied": {
   "goal_taste-go08": [
    [
     "set",

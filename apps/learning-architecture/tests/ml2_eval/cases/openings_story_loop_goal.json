@@ -2002,7 +2002,7 @@
    },
    "expect": {
     "goal_update": {
-     "text": "۸ کیلو",
+     "text": "می‌خوام ۸ کیلو کم کنم",
      "span": "هدفم ۶ کیلو نیست، ۸ کیلوئه"
     },
     "retract": [
@@ -2264,7 +2264,16 @@
     "deadline_done": [
      {
       "deadline_id": "d_mid",
-      "span": "میان‌ترم رو ۱۴ گرفتم"
+      "how": "done",
+      "span": "میان‌ترم رو ۱۴ گرفتم",
+      "when": {
+       "span": "",
+       "hour": "",
+       "iso": ""
+      },
+      "outcome": {
+       "span": "۱۴ گرفتم"
+      }
      }
     ]
    }
@@ -2298,7 +2307,16 @@
     "deadline_done": [
      {
       "deadline_id": "d_ex",
-      "span": "امتحانو دیروز دادم"
+      "how": "done",
+      "span": "امتحانو دیروز دادم",
+      "when": {
+       "span": "دیروز",
+       "hour": "",
+       "iso": "2026-10-18"
+      },
+      "outcome": {
+       "span": ""
+      }
      }
     ]
    }

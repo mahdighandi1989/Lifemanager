@@ -298,7 +298,10 @@ function oracleStale(log, fold) {
 const P = { P1: 0, P2a: 0, P2b: 0, P3: 0, P4: 0, P5: 0 };
 function noNoop(st) {
   const rows = [].concat(...[].concat(st.data, st.calcs, st.plans, st.guesses, st.steps, st.deadlines, st.fcasts).map(x => x.corr || [])).concat(st.corrections);
-  return rows.every(r => r.new !== '' && r.new != null && r.old !== '' && r.old != null && r.old !== r['new'] && !(r.old !== '' && !isNaN(Number(r.old)) && !isNaN(Number(r['new'])) && V.numEq(Number(r.old), Number(r['new']))));
+  /* ml2-b4: a fix of the OPERATION with the same result (fix_expr: «I swapped the operands», calc_stale-f2_034 under the adopted ruled label)
+     changes the line's expression and verdict — its record row carries expr {old, new}; it and its corrections row (same event) are no no-op */
+  const exprFix = new Set(rows.filter(r => r.expr && r.expr.old !== r.expr.new).map(r => r.by));
+  return rows.every(r => exprFix.has(r.by) || (r.new !== '' && r.new != null && r.old !== '' && r.old != null && r.old !== r['new'] && !(r.old !== '' && !isNaN(Number(r.old)) && !isNaN(Number(r['new'])) && V.numEq(Number(r.old), Number(r['new'])))));
 }
 const N_RANDOM = Number(process.env.LLA_ML2_N || 400);
 for (let t = 0; t < N_RANDOM; t++) {
