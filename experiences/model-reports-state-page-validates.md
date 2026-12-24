@@ -19,6 +19,7 @@ updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
 updated_at: "2026-12-24T12:00:00Z"
+updated_at: "2026-12-24T15:00:00Z"
 updated_at: "2026-12-23T21:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
 updated_at: "2026-12-24T09:00:00Z"
@@ -1017,3 +1018,19 @@ Three runs showed «solved — look back» after messages that were not answers:
 2. Derive state transitions (solved ⇒ open) from the stored records; treat the model's side-effect list as optional.
 3. Keep reviewer relabels as a quarantined overlay until the owner adopts them; report both scores.
 4. Put each contract ruling that is not yet settled behind its own default-off flag, tested two-sided.
+
+## Update 2026-12-24 — a per-field «uncertain» that swallowed good items, a wrong line on a missing value, and an answer path that applies nothing (Pólya «ml2-b4»)
+
+**What happened.** The fourth builder prepared the forecast family as the pilot switch. Reading the five «unbooked» forecasts one by one showed that two were not the model's fault: one uncertain forecast in a message made the checker hold EVERY forecast of that message, so a clear «80 % sure» next to it was lost. Another was a due the model called «unresolved» while the page's own calendar read exactly one day. On the arithmetic side, most false ✗ came from a calc judged on an input the checker had dropped: the line was judged on a missing value. And a rule worded «the answer to the shown question carries the close» could not be the page's behaviour, because the bound answer only records itself; the store close comes from the direct item.
+
+**Pitfalls.**
+- A hold keyed by field is too wide. Key it by the item the uncertainty overlaps.
+- «Not judged» is not «wrong». A check that runs on a missing input must say so, or the user is sent to hunt for a slip that does not exist.
+- Before you rule that an effect goes «through the answer only», check that the answer path applies that effect. If it does not, the ruling silently drops the effect.
+- A share word in a long span can be about something else («one of them said his team halved»). Require the claim itself to have parts.
+
+### How to Apply Elsewhere
+1. Scope every «uncertain» hold to the items it overlaps; never let one doubtful item silence the clear ones beside it.
+2. Give a check three outcomes — right, wrong, not judged — and show «not judged» whenever an input has no value.
+3. Treat a model's «unresolved» as no reading: if the deterministic grammar has exactly one, use it.
+4. Trace each closed-answer path to the store before writing a label rule that depends on it.
