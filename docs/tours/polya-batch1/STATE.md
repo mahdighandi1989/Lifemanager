@@ -882,3 +882,12 @@
     - R34-D-8 STILL.
   - **R35-REC:** recurring plans cannot be recorded; gap sheet #101 filed.
   - **Running total: B 7 + D 12 = 19.** Waiting for A and C.
+- 2026-12-25 **ROUND 35 · GROUP C HANDED BACK** (`reports/round35C_handback.md`).
+  - **PASS 6/21** (r34: 5): s24, s27, s28, s21, tC1, tC1t. S1 0; S2 rows 17 (r34: 18); S3 rows 53 (r34: 44).
+  - Fresh 443/443. Questions 81/73/8 (r34: 82/73/9).
+  - **Must-checks:** C31-25 FIXED; C25-8 STILL S2 (s23 p5); C33-17 CHANGED S2⇒S3.
+  - **New S3 regressions (block main):** C35-9 (aC3 p42, contradictory bank ask), C35-5 (s22 p25, a ✏️ edit to a past day leaves the plan undated, no ask), C31-45 reopened (s25).
+  - C35-10 (S2): the page accepted a retract.msg quoting the current message, which is a verify gap.
+  - Arm (m): FAIL, `prob` is ignored.
+  - R35-REC: a monthly plan is treated as a single day.
+  - **Running total: B 7 + D 12 + C 6 = 25.** Waiting for A; the stop rule needs > 26.
