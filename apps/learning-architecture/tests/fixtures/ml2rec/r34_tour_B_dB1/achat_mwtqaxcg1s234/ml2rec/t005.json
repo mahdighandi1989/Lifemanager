@@ -1,0 +1,237 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcg1s234",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-11-23T20:40:40.631Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "[اصلاحِ پیامِ قبلی] «شنبه» ⇐ «دوشنبه» — متنِ درستِ پیامم: «داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. دوشنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم.»"
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "آره."
+   },
+   {
+    "id": "u4",
+    "text": "هشت جلسه تا امتحان دارم. آزمون رو پنجشنبه نه، یکشنبه می‌گیرم."
+   }
+  ],
+  "reply": "باشد، صحبت با مدیر دوشنبه است نه شنبه. حالا بگو در معادلهٔ درجهٔ دو بچه‌ها بیشتر کجا لغزش دارند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-29"
+    },
+    {
+     "id": "t2#pl1",
+     "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+     "when": "2026-11-28"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    },
+    {
+     "id": "t4#n1",
+     "name": "جلسه‌های مانده تا امتحان",
+     "value": "8",
+     "unit": "جلسه",
+     "problem_id": "t1#new:1",
+     "value_span": "هشت"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t4#k1",
+     "target": "t1#pl1",
+     "old": "2026-11-26",
+     "fix": "2026-11-29",
+     "msg_id": "u4"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"«شنبه» ⇐ «دوشنبه»\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t2#pl1\",\"msg_id\":\"\",\"old_span\":\"شنبه\"},\"fix_span\":\"دوشنبه\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"دوشنبه\",\"hour\":\"\",\"iso\":\"2026-11-30\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "«شنبه» ⇐ «دوشنبه»",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t2#pl1",
+     "msg_id": "",
+     "old_span": "شنبه"
+    },
+    "fix_span": "دوشنبه",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "دوشنبه",
+     "hour": "",
+     "iso": "2026-11-30"
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Correction",
+   "at": "2026-11-23T20:40:40.631Z",
+   "src_msg": "u5",
+   "span": "«شنبه» ⇐ «دوشنبه»",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "corr_id": "t5#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t2#pl1",
+     "msg_id": "",
+     "old_span": "شنبه"
+    },
+    "fix_span": "دوشنبه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "دوشنبه",
+     "hour": "",
+     "iso": "2026-11-30",
+     "by": "page"
+    },
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

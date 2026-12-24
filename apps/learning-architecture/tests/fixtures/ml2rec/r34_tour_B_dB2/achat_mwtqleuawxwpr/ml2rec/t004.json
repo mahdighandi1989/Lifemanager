@@ -1,0 +1,182 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqleuawxwpr",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-11-23T20:47:42.695Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "تو آزمونِ آزمایشیِ شنبه هم مطمئنم رایتینگم حدودِ ۶٫۵ میشه."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "آره، پنجشنبه درسته. آزمون هم: وسطِ ماهِ دیگه یعنی حدودِ ۱۵ دی."
+   },
+   {
+    "id": "u3",
+    "text": "پیش‌بینیم: ۷۰ درصد مطمئنم ریدینگ ۷ میشه و ۵۰ درصد که لیسنینگ ۷٫۵ بشه."
+   }
+  ],
+  "reply": "آزمایشیِ شنبه فرصتِ خوبی است تا ببینی کجا هستی. ولی برای این‌که شش هفته هدر نرود، باید گره را بدانی: در بازخوردهای قبلی، کدام معیارِ رایتینگ پایین‌تر بوده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mwtqlko9m7e",
+     "title": "رایتینگِ آیلتس از ۶ به ۷",
+     "focused": true
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "آزمونِ آیلتسم",
+     "date": "2027-01-05"
+    },
+    {
+     "id": "t1#dl2",
+     "what": "با استادم جلسه دارم",
+     "date": "2026-11-26"
+    }
+   ],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "ریدینگ ۷ میشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fc2",
+     "text": "لیسنینگ ۷٫۵ بشه",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وقتِ مانده",
+     "value": "6",
+     "unit": "هفته",
+     "problem_id": "pb_l_mwtqlko9m7e",
+     "value_span": "۶"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t2#k1",
+     "target": "t1#dl1",
+     "old": "unresolved",
+     "fix": "2027-01-05",
+     "msg_id": "u2"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mwtqlko9m7e\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mwtqlko9m7e",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

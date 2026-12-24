@@ -1,0 +1,19 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/B_dB2",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "آره مقالههای خوب یه جملهی ربط اول هر پار|LOOP|only_ml2|rhythm": {
+   "class": "intended",
+   "why": "rhythm[] (contract x2): «هر روز» is a practice rhythm (per day, n 0); the old engine has no rhythm projection on this turn"
+  },
+  "سلام امروز شنبهست. آزمون آزمایشی رو دادم|DATE|only_old|plan|پسفردا هم به صاحبخونه زنگ میزنم برای تمدید": {
+   "class": "side-effect",
+   "why": "the old engine moves an unclosed plan whose day passed to state «expired»; the store keeps it open with its past day (overdue by date) — two projections of one plan, no decision about her words"
+  },
+  "راستی جلسه با استادم سهشنبهی هفتهی بعد 1|DATE|only_old|plan|وسط ماه هم کارگر میاد برای تعمیر بخاری": {
+   "class": "intended",
+   "why": "«وسطِ ماه هم کارگر میاد» is held as uncertain (this month / next) — nothing booked until she gives the day (contract «uncertain»); the old engine booked a dateless plan of someone else's visit"
+  }
+ }
+}

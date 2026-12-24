@@ -1,0 +1,547 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvoa0a5gf2sis",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-10-25T20:24:20.070Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-25",
+   "jalali": "1405-08-03",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "سلام. ۴۱ سالمه. برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه. تا اینجا خودم حساب کردم: مهمون‌ها ۲۵ نفرن، غذا نفری ۳۲۰ هزار: ۲۵ × ۳۲۰ هزار = ۸ میلیون. سالن ۲ میلیون و ۴۰۰ ـه. پس ۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰. ۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰ برای کیک و گل."
+  },
+  "prev": [],
+  "reply": "جشنِ قشنگی است. حسابت تا جمعِ هزینه‌ها درست است: ۲۵ × ۳۲۰ هزار = ۸ میلیون، و با سالن ۱۰ میلیون و ۴۰۰. فقط گامِ آخر را دوباره بزن: ۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ واقعاً ۲ میلیون و ۶۰۰ می‌شود؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":41,\"span\":\"۴۱ سالمه\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[\"برای کیک و گل پول می‌مونه یا نه\"],\"data\":[{\"id\":\"n1\",\"span\":\"بودجه‌م ۱۲ میلیونه\",\"name\":\"بودجه\",\"value\":\"12000000\",\"value_span\":\"۱۲ میلیونه\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"مهمون‌ها ۲۵ نفرن\",\"name\":\"تعدادِ مهمان‌ها\",\"value\":\"25\",\"value_span\":\"۲۵\",\"unit\":\"نفر\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"غذا نفری ۳۲۰ هزار\",\"name\":\"غذای هر نفر\",\"value\":\"320000\",\"value_span\":\"۳۲۰ هزار\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"سالن ۲ میلیون و ۴۰۰ ـه\",\"name\":\"اجارهٔ سالن\",\"value\":\"2400000\",\"value_span\":\"۲ میلیون و ۴۰۰\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۲۵ × ۳۲۰ هزار = ۸ میلیون\",\"expr\":\"$1*$2\",\"inputs\":[\"n2\",\"n3\"],\"result\":\"8000000\",\"result_span\":\"۸ میلیون\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰\",\"expr\":\"$1+$2\",\"inputs\":[\"c1\",\"n4\"],\"result\":\"10400000\",\"result_span\":\"۱۰ میلیون و ۴۰۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c3\",\"span\":\"۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰\",\"expr\":\"$1-$2\",\"inputs\":[\"n1\",\"c2\"],\"result\":\"2600000\",\"result_span\":\"۲ میلیون و ۶۰۰\",\"approx\":false,\"problem_ref\":\"new:1\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۲ میلیون و ۶۰۰ برای کیک و گل\",\"kind\":\"partial\",\"value\":\"2600000\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c3\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": 41,
+   "span": "۴۱ سالمه"
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [
+    "برای کیک و گل پول می‌مونه یا نه"
+   ],
+   "data": [
+    {
+     "id": "n1",
+     "span": "بودجه‌م ۱۲ میلیونه",
+     "name": "بودجه",
+     "value": "12000000",
+     "value_span": "۱۲ میلیونه",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "مهمون‌ها ۲۵ نفرن",
+     "name": "تعدادِ مهمان‌ها",
+     "value": "25",
+     "value_span": "۲۵",
+     "unit": "نفر",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "غذا نفری ۳۲۰ هزار",
+     "name": "غذای هر نفر",
+     "value": "320000",
+     "value_span": "۳۲۰ هزار",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "سالن ۲ میلیون و ۴۰۰ ـه",
+     "name": "اجارهٔ سالن",
+     "value": "2400000",
+     "value_span": "۲ میلیون و ۴۰۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۲۵ × ۳۲۰ هزار = ۸ میلیون",
+    "expr": "$1*$2",
+    "inputs": [
+     "n2",
+     "n3"
+    ],
+    "result": "8000000",
+    "result_span": "۸ میلیون",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰",
+    "expr": "$1+$2",
+    "inputs": [
+     "c1",
+     "n4"
+    ],
+    "result": "10400000",
+    "result_span": "۱۰ میلیون و ۴۰۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰",
+    "expr": "$1-$2",
+    "inputs": [
+     "n1",
+     "c2"
+    ],
+    "result": "2600000",
+    "result_span": "۲ میلیون و ۶۰۰",
+    "approx": false,
+    "problem_ref": "new:1",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۲ میلیون و ۶۰۰ برای کیک و گل",
+    "kind": "partial",
+    "value": "2600000",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c3"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Age",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "۴۱ سالمه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "years": 41
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_2",
+   "kind": "NewProblem",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#new:1",
+    "statement": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_3",
+   "kind": "Datum",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "بودجه‌م ۱۲ میلیونه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n1",
+    "name": "بودجه",
+    "value": "12000000",
+    "unit": "",
+    "value_span": "۱۲ میلیونه",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_4",
+   "kind": "Datum",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "مهمون‌ها ۲۵ نفرن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n2",
+    "name": "تعدادِ مهمان‌ها",
+    "value": "25",
+    "unit": "نفر",
+    "value_span": "۲۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_5",
+   "kind": "Datum",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "غذا نفری ۳۲۰ هزار",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n3",
+    "name": "غذای هر نفر",
+    "value": "320000",
+    "unit": "",
+    "value_span": "۳۲۰ هزار",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_6",
+   "kind": "Datum",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "سالن ۲ میلیون و ۴۰۰ ـه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#n4",
+    "name": "اجارهٔ سالن",
+    "value": "2400000",
+    "unit": "",
+    "value_span": "۲ میلیون و ۴۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_7",
+   "kind": "Calc",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "۲۵ × ۳۲۰ هزار = ۸ میلیون",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t1#n2",
+     "t1#n3"
+    ],
+    "result": "8000000",
+    "result_span": "۸ میلیون",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n2",
+     "t1#n3"
+    ],
+    "result": "8000000",
+    "expr": "$1*$2",
+    "vals": [
+     "25",
+     "320000"
+    ]
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_8",
+   "kind": "Calc",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c2",
+    "expr": "$1+$2",
+    "inputs": [
+     "t1#c1",
+     "t1#n4"
+    ],
+    "result": "10400000",
+    "result_span": "۱۰ میلیون و ۴۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c1",
+     "t1#n4"
+    ],
+    "result": "10400000",
+    "expr": "$1+$2",
+    "vals": [
+     "8000000",
+     "2400000"
+    ]
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_9",
+   "kind": "Calc",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#c3",
+    "expr": "$1-$2",
+    "inputs": [
+     "t1#n1",
+     "t1#c2"
+    ],
+    "result": "2600000",
+    "result_span": "۲ میلیون و ۶۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#n1",
+     "t1#c2"
+    ],
+    "result": "2600000",
+    "expr": "$1-$2",
+    "vals": [
+     "12000000",
+     "10400000"
+    ]
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_10",
+   "kind": "Result",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "۲ میلیون و ۶۰۰ برای کیک و گل",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#r1",
+    "kind": "partial",
+    "value": "2600000",
+    "step": "",
+    "text": "۲ میلیون و ۶۰۰ برای کیک و گل",
+    "calc_id": "t1#c3"
+   },
+   "derive": {
+    "inputs": [
+     "t1#c3"
+    ],
+    "result": "2600000",
+    "expr": ""
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t1_11",
+   "kind": "Part",
+   "at": "2026-10-25T20:24:20.070Z",
+   "src_msg": "u1",
+   "span": "برای کیک و گل پول می‌مونه یا نه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#pt1",
+    "role": "unknown",
+    "text": "برای کیک و گل پول می‌مونه یا نه"
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "round",
+   "field": "calc",
+   "i": "c3",
+   "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰",
+   "src_msg": "u1",
+   "why": "$1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000)"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "round",
+  "field": "calc",
+  "key": "u1|round|calc|c3",
+  "options": [
+   "yes",
+   "no",
+   "value",
+   "skip"
+  ],
+  "irreversible": false,
+  "effect": {
+   "field": "calc",
+   "i": "c3",
+   "src_msg": "u1",
+   "why": "$1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000)"
+  },
+  "vars": {
+   "span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰",
+   "options": [],
+   "why": "$1-$2 = 1600000 ≠ 2600000 (not its rounding at her last digit: half of 100000)"
+  },
+  "src": "ev49",
+  "id": "q_round_1",
+  "seq": 1,
+  "born": 1,
+  "bornTurn": "u1",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u1",
+    "n": 1,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

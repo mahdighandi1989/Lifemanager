@@ -1,0 +1,32 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/D_dp2",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "هیچی قاطی کردم همون 200 درسته.|TK|only_old|corr|200 متر=>220 متر": {
+   "class": "intended",
+   "why": "ML2 never applied her fix 200 ⇒ 220 (it does not follow from the line's inputs; one question q_corr_1 at t7); her «هیچی، قاطی کردم؛ همون ۲۰۰ درسته» is the answer no to that question, not an undo"
+  },
+  "هیچی قاطی کردم همون 200 درسته.|TK|only_old|undo|220 متر": {
+   "class": "intended",
+   "why": "see the corr entry of this turn: nothing to undo in the store, she answered the open question instead"
+  },
+  "هیچی قاطی کردم همون 200 درسته.|LOOP|only_ml2|answer|corr": {
+   "class": "intended",
+   "why": "answers[] by question_id q_corr_1 (value no): the fix 220 stays unapplied"
+  },
+  "نه جوابم عوض شد 220 متره.|TK|only_old|corr|200 متر=>220 متر": {
+   "class": "intended",
+   "why": "the store refuses a fix that does not follow from the line's own inputs (20 × 10 ≠ 220) and asks ONE question (q_corr_1, the ask of this turn); the classifier's TK-REFUSED rule did not see that ask. Her next message withdraws the fix"
+  },
+  "نه جوابم عوض شد 220 متره.|TK|only_old|corr|ضربدر 10 میشه 200 متر=>220 متره": {
+   "class": "intended",
+   "why": "the store refuses a fix that does not follow from the line's own inputs (20 × 10 ≠ 220) and asks ONE question (q_corr_1, the ask of this turn); the classifier's TK-REFUSED rule did not see that ask. Her next message withdraws the fix"
+  },
+  "سرعتش هم 72 کیلومتر بر ساعت نبود 25 متر |TK|only_old|corr|72 کیلومتر بر ساعت=>25 متر بر ثانیه": {
+   "class": "side-effect",
+   "why": "named ML2 gap G10: the retract («۲۵ متر بر ثانیه», several units) is held with a question, but her data[] item with replaces is applied to t6#n1 with its OLD unit ⇒ the store holds 25 کیلومتر بر ساعت while the question is open",
+   "harm": "gap: G10 a datum restated in another unit is stored with the old unit (25 km/h)"
+  }
+ }
+}

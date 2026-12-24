@@ -1,0 +1,522 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvo87hpyedkow",
+ "turn": 11,
+ "msg_id": "u11",
+ "at": "2026-10-30T19:36:53.862Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-30",
+   "jalali": "1405-08-08",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u11",
+   "text": "تا جمعه به مدیرِ شیراز جواب می‌دم."
+  },
+  "prev": [
+   {
+    "id": "u9",
+    "text": "سلام، برگشتم. با خانمم حرف زدم، گفت اگه مادرم بیاد شیراز مشکلی نداره. مادرم اولش نه گفت، ولی وقتی گفتم یه خونه‌ی کوچیک دو کوچه اون‌ورتر براش می‌گیریم و خواهرم هم ماهی یه بار میاد، گفت امتحانش می‌کنم. پس نمره‌ی مادر برای شیراز میشه ۷ نه ۲. شیراز = ۲٫۷ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۱٫۴ = ۷٫۷؛ تهران همون ۶٫۳."
+   },
+   {
+    "id": "u10",
+    "text": "وارسی کردم: اگه وزنِ مادر رو حتی ۳۰ بگیرم و از حقوق کم کنم، شیراز = ۰٫۲×۹ + ۰٫۲×۸ + ۰٫۲×۶ + ۰٫۱×۸ + ۰٫۳×۷ = ۱٫۸ + ۱٫۶ + ۱٫۲ + ۰٫۸ + ۲٫۱ = ۷٫۵ و تهران = ۱٫۲ + ۰٫۸ + ۱٫۶ + ۰٫۳ + ۲٫۷ = ۶٫۶. باز شیراز. تصمیمم: قبول می‌کنم، به شرطی که خونه‌ی مادرم جور بشه. درسم: اول بپرسم چه کسی جز خودم از این تصمیم اثر می‌گیره، بعد معیار بنویسم."
+   }
+  ],
+  "reply": "خوب است. فقط یک چیز را روشن کنیم چون امروز خودش جمعه است: منظورت همین امروز است، یا جمعهٔ هفتهٔ بعد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvo8a944jyy",
+     "title": "شیراز یا تهران",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه پیشنهادِ کار تو شیراز دارم که حقوقش ۴۰٪ بیشتره؛ الان تهرانیم",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [
+    {
+     "id": "t1#dl1",
+     "what": "جواب بدم",
+     "date": "2026-11-21"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t1#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t1#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t1#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "٪",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t1#n5",
+     "name": "نمرهٔ حقوقِ شیراز",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    },
+    {
+     "id": "t1#n6",
+     "name": "نمرهٔ مسکنِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n7",
+     "name": "نمرهٔ مدرسهٔ شیراز",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n8",
+     "name": "نمرهٔ رفت‌وآمدِ شیراز",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n9",
+     "name": "نمرهٔ حقوقِ تهران",
+     "value": "6",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    },
+    {
+     "id": "t1#n10",
+     "name": "نمرهٔ مسکنِ تهران",
+     "value": "4",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n11",
+     "name": "نمرهٔ مدرسهٔ تهران",
+     "value": "8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n12",
+     "name": "نمرهٔ رفت‌وآمدِ تهران",
+     "value": "3",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t3#n1",
+     "name": "وزنِ حقوق",
+     "value": "30",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۳۰"
+    },
+    {
+     "id": "t3#n2",
+     "name": "وزنِ مسکن",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n3",
+     "name": "وزنِ مدرسه",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n4",
+     "name": "وزنِ رفت‌وآمد",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    },
+    {
+     "id": "t3#n5",
+     "name": "وزنِ مراقبت از مادر",
+     "value": "20",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۰"
+    },
+    {
+     "id": "t3#n6",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "7",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۷"
+    },
+    {
+     "id": "t3#n7",
+     "name": "نمرهٔ مادرِ تهران",
+     "value": "9",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۹"
+    },
+    {
+     "id": "t9#n1",
+     "name": "نمرهٔ مادرِ شیراز",
+     "value": "7",
+     "unit": "",
+     "problem_id": "pb_l_mvo8a944jyy",
+     "value_span": "۷"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n5",
+      "t1#n2",
+      "t1#n6",
+      "t1#n3",
+      "t1#n7",
+      "t1#n4",
+      "t1#n8"
+     ],
+     "result": "8.7",
+     "result_span": "۸٫۷",
+     "replaced_by": "t4#c1"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8",
+     "inputs": [
+      "t1#n1",
+      "t1#n9",
+      "t1#n2",
+      "t1#n10",
+      "t1#n3",
+      "t1#n11",
+      "t1#n4",
+      "t1#n12"
+     ],
+     "result": "6.05",
+     "result_span": "۶٫۰۵",
+     "replaced_by": "t4#c2"
+    },
+    {
+     "id": "t3#c1",
+     "expr": "$1+$2+$3+$4",
+     "inputs": [
+      "t1#n1",
+      "t1#n2",
+      "t1#n3",
+      "t1#n4"
+     ],
+     "result": "110",
+     "result_span": "۱۱۰"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "$1+$2+$3+$4+$5",
+     "inputs": [
+      "t3#n1",
+      "t3#n2",
+      "t3#n3",
+      "t3#n4",
+      "t3#n5"
+     ],
+     "result": "100",
+     "result_span": "۱۰۰"
+    },
+    {
+     "id": "t4#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n5",
+      "t3#n2",
+      "t1#n6",
+      "t3#n3",
+      "t1#n7",
+      "t3#n4",
+      "t1#n8",
+      "t3#n5",
+      "t3#n6"
+     ],
+     "result": "6.7",
+     "result_span": "۶٫۷",
+     "replaced_by": "t9#c1"
+    },
+    {
+     "id": "t4#c2",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n9",
+      "t3#n2",
+      "t1#n10",
+      "t3#n3",
+      "t1#n11",
+      "t3#n4",
+      "t1#n12",
+      "t3#n5",
+      "t3#n7"
+     ],
+     "result": "6.3",
+     "result_span": "۶٫۳"
+    },
+    {
+     "id": "t9#c1",
+     "expr": "$1/100*$2+$3/100*$4+$5/100*$6+$7/100*$8+$9/100*$10",
+     "inputs": [
+      "t3#n1",
+      "t1#n5",
+      "t3#n2",
+      "t1#n6",
+      "t3#n3",
+      "t1#n7",
+      "t3#n4",
+      "t1#n8",
+      "t3#n5",
+      "t9#n1"
+     ],
+     "result": "7.7",
+     "result_span": "۷٫۷"
+    },
+    {
+     "id": "t10#c1",
+     "expr": "0.2*9+0.2*8+0.2*6+0.1*8+0.3*7",
+     "inputs": [],
+     "result": "7.5",
+     "result_span": "۷٫۵"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "0.2*6+0.2*4+0.2*8+0.1*3+0.3*9",
+     "inputs": [],
+     "result": "6.6",
+     "result_span": "۶٫۶"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t3#n1",
+     "target": "t1#n1",
+     "old": "40",
+     "fix": "30",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n2",
+     "target": "t1#n2",
+     "old": "30",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n3",
+     "target": "t1#n3",
+     "old": "25",
+     "fix": "20",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t3#n4",
+     "target": "t1#n4",
+     "old": "15",
+     "fix": "10",
+     "msg_id": "u3"
+    },
+    {
+     "id": "t7#k1",
+     "target": "",
+     "old": "حکمِ گامِ ۵ رو قبول ندارم",
+     "fix": "حکمِ اولت درست بود، «با اختلافِ زیاد» غلط بود",
+     "msg_id": "u7"
+    },
+    {
+     "id": "t9#n1",
+     "target": "t3#n6",
+     "old": "2",
+     "fix": "7",
+     "msg_id": "u9"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u11\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvo8a944jyy\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"plans\",\"span\":\"تا جمعه به مدیرِ شیراز جواب می‌دم\",\"options\":[\"امروز (جمعه، ۸ آبان)\",\"جمعهٔ بعد (۱۵ آبان)\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvo8a944jyy",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "plans",
+    "span": "تا جمعه به مدیرِ شیراز جواب می‌دم",
+    "options": [
+     "امروز (جمعه، ۸ آبان)",
+     "جمعهٔ بعد (۱۵ آبان)"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t11_1",
+   "kind": "Hold",
+   "at": "2026-10-30T19:36:53.862Z",
+   "src_msg": "u11",
+   "span": "تا جمعه به مدیرِ شیراز جواب می‌دم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t11",
+   "payload": {
+    "rid": "t11#h1",
+    "field": "plans",
+    "options": [
+     "امروز (جمعه، ۸ آبان)",
+     "جمعهٔ بعد (۱۵ آبان)"
+    ]
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "plans",
+   "reason": "uncertain: a quiet hold — nothing booked, no page question (the coach may ask); kept as a held item"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

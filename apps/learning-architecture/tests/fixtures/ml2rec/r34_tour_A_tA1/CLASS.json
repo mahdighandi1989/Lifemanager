@@ -1,0 +1,23 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/A_tA1",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "امروز یه ساعت روشنش گذاشتم باتری فقط ولر|LOOP|only_ml2|sys|102": {
+   "class": "intended",
+   "why": "sys[] from her own words («همون نیست که می‌خواستم» ⇒ not_fit on sheet #102) replaces the old sheet arbiter (design §5.2, LOOP); the old engine booked no sheet verdict on this turn"
+  },
+  "نه اینم نیست.|LOOP|only_ml2|sys|102": {
+   "class": "intended",
+   "why": "sys[] from her words («نه، اینم نیست.» ⇒ not_fit #102); the old engine read no sheet verdict here"
+  },
+  "ببخشید اشتباه گفتم. دوباره نگاه کردم — ه|LOOP|only_ml2|sys|102": {
+   "class": "intended",
+   "why": "sys[] from her words («دوباره نگاه کردم — همون بود» ⇒ fit #102, after her take-back of t11); the old engine read no verdict"
+  },
+  "با پرسشهای همون حوزه گشتم تو Google Pate|LOOP|only_old|sys|102": {
+   "class": "intended",
+   "why": "the old engine booked «done_other_way» on #102 where she searched WITH the fitted tool's questions («با پرسش‌های همون حوزه گشتم») — not another way; ML2 books nothing new (the fit was t12)"
+  }
+ }
+}

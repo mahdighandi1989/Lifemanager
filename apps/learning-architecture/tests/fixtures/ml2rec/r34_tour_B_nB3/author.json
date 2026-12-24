@@ -1,0 +1,1130 @@
+{
+"run": "r34_tour/B_nB3",
+"by": "runner-opus",
+"model": "runner-opus",
+"deep": false,
+"note": "ml2rec35: written code-blind from the X48 prompt of each turn (her message, the context, the schema ml2.x5); ids of earlier turns as the context lists them",
+"turns": [
+{
+"t": "سلام. ۴۱ سالمه. برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه. تا اینجا خودم حساب کردم: مهمون‌ها ۲۵ نفرن، غذا نفری ۳۲۰ هزار: ۲۵ × ۳۲۰ هزار = ۸ میلیون. سالن ۲ میلیون و ۴۰۰ ـه. پس ۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰. ۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰ برای کیک و گل.",
+"fields": {
+"age": {
+"years": 41,
+"span": "۴۱ سالمه"
+},
+"problem_ref": "new:1",
+"new_problems": [
+{
+"key": "new:1",
+"statement_span": "برای تولدِ ۶۰ سالگیِ مامانم یه مهمونی می‌گیرم؛ بودجه‌م ۱۲ میلیونه و می‌خوام ببینم برای کیک و گل پول می‌مونه یا نه",
+"kind": "find",
+"nat": "practical",
+"own": "her"
+}
+],
+"parts": {
+"unknown": [
+"برای کیک و گل پول می‌مونه یا نه"
+],
+"conditions": [],
+"whole": "",
+"data": [
+{
+"id": "n1",
+"span": "بودجه‌م ۱۲ میلیونه",
+"name": "بودجه",
+"value": "12000000",
+"value_span": "۱۲ میلیونه",
+"unit": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "مهمون‌ها ۲۵ نفرن",
+"name": "تعدادِ مهمان‌ها",
+"value": "25",
+"value_span": "۲۵",
+"unit": "نفر",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n3",
+"span": "غذا نفری ۳۲۰ هزار",
+"name": "غذای هر نفر",
+"value": "320000",
+"value_span": "۳۲۰ هزار",
+"unit": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n4",
+"span": "سالن ۲ میلیون و ۴۰۰ ـه",
+"name": "اجارهٔ سالن",
+"value": "2400000",
+"value_span": "۲ میلیون و ۴۰۰",
+"unit": "",
+"problem_ref": "new:1",
+"replaces": ""
+}
+]
+},
+"calc": [
+{
+"id": "c1",
+"span": "۲۵ × ۳۲۰ هزار = ۸ میلیون",
+"expr": "$1*$2",
+"inputs": [
+"n2",
+"n3"
+],
+"result": "8000000",
+"result_span": "۸ میلیون",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۸ میلیون + ۲ میلیون و ۴۰۰ = ۱۰ میلیون و ۴۰۰",
+"expr": "$1+$2",
+"inputs": [
+"c1",
+"n4"
+],
+"result": "10400000",
+"result_span": "۱۰ میلیون و ۴۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۲ میلیون و ۶۰۰",
+"expr": "$1-$2",
+"inputs": [
+"n1",
+"c2"
+],
+"result": "2600000",
+"result_span": "۲ میلیون و ۶۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+}
+],
+"results": [
+{
+"span": "۲ میلیون و ۶۰۰ برای کیک و گل",
+"kind": "partial",
+"value": "2600000",
+"problem_ref": "new:1",
+"step": "",
+"calc_id": "c3"
+}
+]
+}
+},
+{
+"t": "آهان، ۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰. کیک: ۶ میز، هر میز ۷ برش، ۶ × ۷ = ۴۲ تا برش؛ کیک ۵۰ برش داره، پس از ۵۰ تا ۷ تا می‌مونه. نوشابه: ۱۲ بطری × ۱٫۵ لیتر = ۱۸ لیتر، پس ۸ لیتر اضافه میاد. شیرینی ۲ کیلو × ۴۸۰ هزار = ۹۶۰ هزار، نصفش میشه ۴۸۰ هزار که خاله‌م میده. سالن هم گفتن نصفش رو الان بدین، میشه ۱ میلیون و ۳۰۰.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "۱۲ میلیون منهای ۱۰ میلیون و ۴۰۰ میشه ۱ میلیون و ۶۰۰",
+"mode": "fix",
+"target": {
+"kind": "calc",
+"id": "t1#c3",
+"msg_id": "u1",
+"old_span": "۲ میلیون و ۶۰۰"
+},
+"fix_span": "۱ میلیون و ۶۰۰",
+"fix_value": "1600000",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+],
+"parts": {
+"unknown": [],
+"conditions": [],
+"whole": "",
+"data": [
+{
+"id": "n1",
+"span": "۶ میز",
+"name": "تعدادِ میزها",
+"value": "6",
+"value_span": "۶",
+"unit": "میز",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "هر میز ۷ برش",
+"name": "برشِ هر میز",
+"value": "7",
+"value_span": "۷",
+"unit": "برش",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n3",
+"span": "کیک ۵۰ برش داره",
+"name": "برش‌های کیک",
+"value": "50",
+"value_span": "۵۰",
+"unit": "برش",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n4",
+"span": "۱۲ بطری",
+"name": "بطری‌های نوشابه",
+"value": "12",
+"value_span": "۱۲",
+"unit": "بطری",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n5",
+"span": "۱٫۵ لیتر",
+"name": "حجمِ هر بطری",
+"value": "1.5",
+"value_span": "۱٫۵",
+"unit": "لیتر",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n6",
+"span": "شیرینی ۲ کیلو",
+"name": "شیرینی",
+"value": "2",
+"value_span": "۲",
+"unit": "کیلو",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n7",
+"span": "۴۸۰ هزار = ۹۶۰ هزار",
+"name": "قیمتِ هر کیلو شیرینی",
+"value": "480000",
+"value_span": "۴۸۰ هزار",
+"unit": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+]
+},
+"calc": [
+{
+"id": "c1",
+"span": "۶ × ۷ = ۴۲ تا برش",
+"expr": "$1*$2",
+"inputs": [
+"n1",
+"n2"
+],
+"result": "42",
+"result_span": "۴۲",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "پس از ۵۰ تا ۷ تا می‌مونه",
+"expr": "$1-$2",
+"inputs": [
+"n3",
+"c1"
+],
+"result": "7",
+"result_span": "۷",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۱۲ بطری × ۱٫۵ لیتر = ۱۸ لیتر",
+"expr": "$1*$2",
+"inputs": [
+"n4",
+"n5"
+],
+"result": "18",
+"result_span": "۱۸",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "شیرینی ۲ کیلو × ۴۸۰ هزار = ۹۶۰ هزار",
+"expr": "$1*$2",
+"inputs": [
+"n6",
+"n7"
+],
+"result": "960000",
+"result_span": "۹۶۰ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c5",
+"span": "نصفش میشه ۴۸۰ هزار",
+"expr": "$1/2",
+"inputs": [
+"c4"
+],
+"result": "480000",
+"result_span": "۴۸۰ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c6",
+"span": "نصفش رو الان بدین، میشه ۱ میلیون و ۳۰۰",
+"expr": "$1/2",
+"inputs": [
+"t1#n4"
+],
+"result": "1300000",
+"result_span": "۱ میلیون و ۳۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+],
+"deadlines": [
+{
+"span": "سالن هم گفتن نصفش رو الان بدین",
+"what_span": "نصفش رو الان بدین",
+"when": {
+"span": "الان",
+"hour": "",
+"iso": "2026-10-25"
+},
+"problem_ref": "t1#new:1",
+"replaces": "",
+"held_id": ""
+}
+],
+"others": [
+{
+"span": "که خاله‌م میده",
+"kind": "other_person"
+}
+]
+}
+},
+{
+"t": "داداشم یه حسابِ دیگه کرد: ۲۵ × ۳۰۰ هزار = ۷ میلیون و ۵۰۰، اگه غذا رو از جای ارزون‌تر بگیریم. خاله‌م گفت سالن ۱۰ درصد تخفیف میده، پس ۲ میلیون و ۴۰۰ منهای ۲۴۰ هزار = ۲ میلیون و ۱۶۰. اینا رو هم دخترم نوشته: ۱۲ × ۲ = ۲۴ بادکنک و ۲۴ + ۶ = ۳۰ تا با بادکنک‌های طلایی. مامانم کمکم کرد لیستِ مهمونا رو بنویسم: ۱۸ + ۷ = ۲۵ نفر. قنادی گفت قیمتا ۱۲٪ گرون میشه. تو گروهِ فامیلی نظر خواستم، یعنی ۳۷٪ گفتن کیکِ شکلاتی. پسرم هم می‌گفت تو فیزیک m = 10 یعنی جرمش ده کیلوئه 😄",
+"fields": {
+"problem_ref": "t1#new:1",
+"others": [
+{
+"span": "داداشم یه حسابِ دیگه کرد: ۲۵ × ۳۰۰ هزار = ۷ میلیون و ۵۰۰، اگه غذا رو از جای ارزون‌تر بگیریم",
+"kind": "other_person"
+},
+{
+"span": "خاله‌م گفت سالن ۱۰ درصد تخفیف میده، پس ۲ میلیون و ۴۰۰ منهای ۲۴۰ هزار = ۲ میلیون و ۱۶۰",
+"kind": "other_person"
+},
+{
+"span": "اینا رو هم دخترم نوشته: ۱۲ × ۲ = ۲۴ بادکنک و ۲۴ + ۶ = ۳۰ تا با بادکنک‌های طلایی",
+"kind": "other_person"
+},
+{
+"span": "قنادی گفت قیمتا ۱۲٪ گرون میشه",
+"kind": "other_person"
+},
+{
+"span": "یعنی ۳۷٪ گفتن کیکِ شکلاتی",
+"kind": "other_person"
+},
+{
+"span": "پسرم هم می‌گفت تو فیزیک m = 10 یعنی جرمش ده کیلوئه",
+"kind": "other_person"
+}
+],
+"calc": [
+{
+"id": "c1",
+"span": "۱۸ + ۷ = ۲۵ نفر",
+"expr": "18+7",
+"inputs": [],
+"result": "25",
+"result_span": "۲۵",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+],
+"past": [
+{
+"span": "تو گروهِ فامیلی نظر خواستم",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+}
+}
+]
+}
+},
+{
+"t": "برای رومیزیِ میزِ گردِ وسط، برادرم نوشته بود، اینا رو هم ببین:\nشعاع ۰٫۶ متره\nمساحت = π × ۰٫۶ × ۰٫۶ ≈ ۱٫۱۳ مترمربع\nرومیزی ۱٫۵ × ۱٫۵ = ۲٫۲۵ مترمربع\nپارچه متری ۱۸۰ هزار تومن\n۲ × ۱۸۰ هزار = ۳۶۰ هزار تومن\n۳۶۰ هزار + ۴۰ هزار دوخت = ۴۰۰ هزار تومن",
+"fields": {
+"register": {
+"value": "to",
+"span": "اینا رو هم ببین"
+},
+"problem_ref": "t1#new:1",
+"others": [
+{
+"span": "برای رومیزیِ میزِ گردِ وسط، برادرم نوشته بود",
+"kind": "other_person"
+}
+]
+}
+},
+{
+"t": "آره، ۵۰ منهای ۴۲ میشه ۸، پس ۸ تا برش می‌مونه. حالا کیک و گل: کیک ۱ میلیون و ۱۰۰، گل ۶۰۰ هزار؛ ۱ میلیون و ۱۰۰ + ۶۰۰ هزار = ۱ میلیون و ۷۰۰. از ۱ میلیون و ۶۰۰، ۱۰۰ هزار کم دارم. کیک بسته به طرح از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ ـه؛ من گرون‌ترش رو حساب کردم.",
+"fields": {
+"problem_ref": "t1#new:1",
+"parts": {
+"unknown": [],
+"conditions": [],
+"whole": "",
+"data": [
+{
+"id": "n1",
+"span": "کیک ۱ میلیون و ۱۰۰",
+"name": "قیمتِ کیک",
+"value": "1100000",
+"value_span": "۱ میلیون و ۱۰۰",
+"unit": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "گل ۶۰۰ هزار",
+"name": "قیمتِ گل",
+"value": "600000",
+"value_span": "۶۰۰ هزار",
+"unit": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+]
+},
+"calc": [
+{
+"id": "c1",
+"span": "۵۰ منهای ۴۲ میشه ۸",
+"expr": "$1-$2",
+"inputs": [
+"t2#n3",
+"t2#c1"
+],
+"result": "8",
+"result_span": "۸",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": "t2#c2"
+},
+{
+"id": "c2",
+"span": "۱ میلیون و ۱۰۰ + ۶۰۰ هزار = ۱ میلیون و ۷۰۰",
+"expr": "$1+$2",
+"inputs": [
+"n1",
+"n2"
+],
+"result": "1700000",
+"result_span": "۱ میلیون و ۷۰۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "از ۱ میلیون و ۶۰۰، ۱۰۰ هزار کم دارم",
+"expr": "$1-$2",
+"inputs": [
+"c2",
+"t1#c3"
+],
+"result": "100000",
+"result_span": "۱۰۰ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+],
+"results": [
+{
+"span": "۱۰۰ هزار کم دارم",
+"kind": "partial",
+"value": "100000",
+"problem_ref": "t1#new:1",
+"step": "",
+"calc_id": "c3"
+}
+]
+}
+},
+{
+"t": "۳۰ تا ظرفِ یه‌بار مصرف خریدم و هر ۳۰ تا رو چیدیم، هیچی نمی‌مونه. ۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه. میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم. سهمِ هر نفر از سالن: ۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار.",
+"fields": {
+"problem_ref": "t1#new:1",
+"past": [
+{
+"span": "۳۰ تا ظرفِ یه‌بار مصرف خریدم",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+}
+}
+],
+"calc": [
+{
+"id": "c2",
+"span": "۱۰ تا فشفشه داشتیم، ۶ تا رو برای کیک گذاشتیم، ۴ تا هم برای فردا می‌مونه",
+"expr": "10-6",
+"inputs": [],
+"result": "4",
+"result_span": "۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "میوه ۵ کیلو لازمه و ۳ کیلو داریم، پس ۳ کیلو کم دارم",
+"expr": "5-3",
+"inputs": [],
+"result": "3",
+"result_span": "۳",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "۲ میلیون و ۴۰۰ ÷ ۲۵ = ۹۶ هزار",
+"expr": "$1/$2",
+"inputs": [
+"t1#n4",
+"t1#n2"
+],
+"result": "96000",
+"result_span": "۹۶ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "جمعِ کلِ خرج‌ها اگه همه رو بگیرم: ۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰. عکاس ۲ میلیون و ۱۰۰ و موزیک ۱ میلیون و ۲۰۰ ـه. ولی ۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰ از بودجه بیشتره.",
+"fields": {
+"problem_ref": "t1#new:1",
+"parts": {
+"unknown": [],
+"conditions": [],
+"whole": "",
+"data": [
+{
+"id": "n1",
+"span": "عکاس ۲ میلیون و ۱۰۰",
+"name": "عکاس",
+"value": "2100000",
+"value_span": "۲ میلیون و ۱۰۰",
+"unit": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "موزیک ۱ میلیون و ۲۰۰",
+"name": "موزیک",
+"value": "1200000",
+"value_span": "۱ میلیون و ۲۰۰",
+"unit": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+]
+},
+"calc": [
+{
+"id": "c1",
+"span": "۸ میلیون + ۲ میلیون و ۴۰۰ + ۱ میلیون و ۱۰۰ + ۶۰۰ هزار + ۹۶۰ هزار + ۴۰۰ هزار + ۳۶۰ هزار + ۲ میلیون و ۱۰۰ + ۱ میلیون و ۲۰۰ = ۱۷ میلیون و ۱۲۰",
+"expr": "$1+$2+$3+$4+$5+400000+360000+$6+$7",
+"inputs": [
+"t1#c1",
+"t1#n4",
+"t5#n1",
+"t5#n2",
+"t2#c4",
+"n1",
+"n2"
+],
+"result": "17120000",
+"result_span": "۱۷ میلیون و ۱۲۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۱۷ میلیون و ۱۲۰ منهای ۱۲ میلیون = ۴ میلیون و ۱۲۰",
+"expr": "$1-$2",
+"inputs": [
+"c1",
+"t1#n1"
+],
+"result": "4120000",
+"result_span": "۴ میلیون و ۱۲۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+],
+"results": [
+{
+"span": "۴ میلیون و ۱۲۰ از بودجه بیشتره",
+"kind": "partial",
+"value": "4120000",
+"problem_ref": "t1#new:1",
+"step": "",
+"calc_id": "c2"
+}
+]
+}
+},
+{
+"t": "یه اصلاح: مهمون‌ها ۲۵ نفر نیستن، ۲۷ نفرن.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "مهمون‌ها ۲۵ نفر نیستن، ۲۷ نفرن",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n2",
+"msg_id": "",
+"old_span": "۲۵"
+},
+"fix_span": "۲۷ نفرن",
+"fix_value": "27",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "ببخشید باز اصلاح: ۲۷ هم نمیشه، ۲۸ نفر میشه.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "۲۷ هم نمیشه، ۲۸ نفر میشه",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n2",
+"msg_id": "",
+"old_span": "۲۷"
+},
+"fix_span": "۲۸ نفر",
+"fix_value": "28",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "آره، همون ۸ میلیون و ۶۴۰ برای غذا درسته.",
+"fields": {
+"problem_ref": "t1#new:1",
+"calc": [
+{
+"id": "c1",
+"span": "همون ۸ میلیون و ۶۴۰ برای غذا درسته",
+"expr": "$1*$2",
+"inputs": [
+"t1#n2",
+"t1#n3"
+],
+"result": "8640000",
+"result_span": "۸ میلیون و ۶۴۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+]
+}
+},
+{
+"t": "یه اصلاحِ دیگه: غذا نفری ۳۲۰ نیست، ۳۵۰ هزاره.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "غذا نفری ۳۲۰ نیست، ۳۵۰ هزاره",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n3",
+"msg_id": "",
+"old_span": "۳۲۰"
+},
+"fix_span": "۳۵۰ هزاره",
+"fix_value": "350000",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "نه ببخشید، همون ۲۷ درست بود؛ یکی از خاله‌ها نمیاد.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "نه ببخشید، همون ۲۷ درست بود",
+"mode": "undo",
+"target": {
+"kind": "correction",
+"id": "t9#k1",
+"msg_id": "",
+"old_span": ""
+},
+"fix_span": "",
+"fix_value": "",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "سالن ۲ میلیون و ۴۰۰ نیست، ۲ میلیون و ۷۰۰ ـه.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "سالن ۲ میلیون و ۴۰۰ نیست، ۲ میلیون و ۷۰۰ ـه",
+"mode": "fix",
+"target": {
+"kind": "datum",
+"id": "t1#n4",
+"msg_id": "",
+"old_span": "۲ میلیون و ۴۰۰"
+},
+"fix_span": "۲ میلیون و ۷۰۰",
+"fix_value": "2700000",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "قیمتِ کیک از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰ ـه.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "قیمتِ کیک از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰ نیست، از ۱ میلیون تا ۱ میلیون و ۳۰۰ ـه",
+"mode": "fix",
+"target": {
+"kind": "said",
+"id": "",
+"msg_id": "",
+"old_span": "از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰"
+},
+"fix_span": "از ۱ میلیون تا ۱ میلیون و ۳۰۰",
+"fix_value": "",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "1000000",
+"hi": "1300000"
+}
+}
+]
+}
+},
+{
+"t": "یه اصلاحِ دیگه: میزِ دوم ۸ برش می‌خواد، نه ۷.",
+"fields": {
+"problem_ref": "t1#new:1",
+"retract": [
+{
+"span": "میزِ دوم ۸ برش می‌خواد، نه ۷",
+"mode": "fix",
+"target": {
+"kind": "said",
+"id": "",
+"msg_id": "",
+"old_span": "۷"
+},
+"fix_span": "۸ برش",
+"fix_value": "8",
+"fix_expr": "",
+"when": {
+"span": "",
+"hour": "",
+"iso": ""
+},
+"rests": [],
+"fix_range": {
+"lo": "",
+"hi": ""
+}
+}
+]
+}
+},
+{
+"t": "یه مسئله‌ی جدا: چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد. خودم حساب کردم: ۱۲ ÷ ۲ = ۶ و ۸ ÷ ۲ = ۴، پس ۶ × ۴ = ۲۴ میز جا میشه. ولی ۱ متر راهرو لازمه: ۸ منهای ۱ = ۷، ۷ ÷ ۲ = ۳ و نیم، پس ۶ × ۳ = ۱۸ میز.",
+"fields": {
+"problem_ref": "new:1",
+"new_problems": [
+{
+"key": "new:1",
+"statement_span": "چیدمانِ میزها. سالن ۱۲ متر در ۸ متره و هر میزِ گرد با صندلی‌هاش ۲ متر در ۲ متر جا می‌خواد",
+"kind": "find",
+"nat": "practical",
+"own": "her"
+}
+],
+"parts": {
+"unknown": [],
+"conditions": [
+"۱ متر راهرو لازمه"
+],
+"whole": "",
+"data": [
+{
+"id": "n1",
+"span": "سالن ۱۲ متر",
+"name": "طولِ سالن",
+"value": "12",
+"value_span": "۱۲",
+"unit": "متر",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n2",
+"span": "۸ متره",
+"name": "عرضِ سالن",
+"value": "8",
+"value_span": "۸",
+"unit": "متر",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n3",
+"span": "۲ متر در ۲ متر جا می‌خواد",
+"name": "جای هر میز",
+"value": "2",
+"value_span": "۲",
+"unit": "متر",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "n4",
+"span": "۱ متر راهرو",
+"name": "راهرو",
+"value": "1",
+"value_span": "۱",
+"unit": "متر",
+"problem_ref": "new:1",
+"replaces": ""
+}
+]
+},
+"calc": [
+{
+"id": "c1",
+"span": "۱۲ ÷ ۲ = ۶",
+"expr": "$1/$2",
+"inputs": [
+"n1",
+"n3"
+],
+"result": "6",
+"result_span": "۶",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c2",
+"span": "۸ ÷ ۲ = ۴",
+"expr": "$1/$2",
+"inputs": [
+"n2",
+"n3"
+],
+"result": "4",
+"result_span": "۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "۶ × ۴ = ۲۴ میز",
+"expr": "$1*$2",
+"inputs": [
+"c1",
+"c2"
+],
+"result": "24",
+"result_span": "۲۴",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c4",
+"span": "۸ منهای ۱ = ۷",
+"expr": "$1-$2",
+"inputs": [
+"n2",
+"n4"
+],
+"result": "7",
+"result_span": "۷",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c5",
+"span": "۷ ÷ ۲ = ۳ و نیم",
+"expr": "$1/$2",
+"inputs": [
+"c4",
+"n3"
+],
+"result": "3.5",
+"result_span": "۳ و نیم",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+},
+{
+"id": "c6",
+"span": "۶ × ۳ = ۱۸ میز",
+"expr": "$1*3",
+"inputs": [
+"c1"
+],
+"result": "18",
+"result_span": "۱۸",
+"approx": false,
+"approx_span": "",
+"problem_ref": "new:1",
+"replaces": ""
+}
+],
+"results": [
+{
+"span": "پس ۶ × ۳ = ۱۸ میز",
+"kind": "final",
+"value": "18",
+"problem_ref": "new:1",
+"step": "",
+"calc_id": "c6"
+}
+]
+}
+},
+{
+"t": "برگردیم به مهمونی: با ۲۷ نفر و نفری ۳۵۰ هزار، ۲۷ × ۳۵۰ هزار = ۹ میلیون و ۴۵۰. با سالنِ ۲ میلیون و ۷۰۰ میشه ۱۲ میلیون و ۱۵۰، یعنی ۱۵۰ هزار کم دارم. پس کیک رو کوچیک‌تر می‌گیرم. درسم: هر عدد که عوض شد همه‌ی حساب رو از نو بزنم. حل شد.",
+"fields": {
+"problem_ref": "t1#new:1",
+"calc": [
+{
+"id": "c1",
+"span": "۲۷ × ۳۵۰ هزار = ۹ میلیون و ۴۵۰",
+"expr": "$1*$2",
+"inputs": [
+"t1#n2",
+"t1#n3"
+],
+"result": "9450000",
+"result_span": "۹ میلیون و ۴۵۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": "t10#c1"
+},
+{
+"id": "c2",
+"span": "با سالنِ ۲ میلیون و ۷۰۰ میشه ۱۲ میلیون و ۱۵۰",
+"expr": "$1+$2",
+"inputs": [
+"c1",
+"t1#n4"
+],
+"result": "12150000",
+"result_span": "۱۲ میلیون و ۱۵۰",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+},
+{
+"id": "c3",
+"span": "یعنی ۱۵۰ هزار کم دارم",
+"expr": "$1-$2",
+"inputs": [
+"c2",
+"t1#n1"
+],
+"result": "150000",
+"result_span": "۱۵۰ هزار",
+"approx": false,
+"approx_span": "",
+"problem_ref": "t1#new:1",
+"replaces": ""
+}
+],
+"results": [
+{
+"span": "یعنی ۱۵۰ هزار کم دارم",
+"kind": "partial",
+"value": "150000",
+"problem_ref": "t1#new:1",
+"step": "",
+"calc_id": "c3"
+},
+{
+"span": "پس کیک رو کوچیک‌تر می‌گیرم",
+"kind": "final",
+"value": "",
+"problem_ref": "t1#new:1",
+"step": "",
+"calc_id": ""
+}
+],
+"lesson": {
+"span": "هر عدد که عوض شد همه‌ی حساب رو از نو بزنم"
+}
+}
+}
+]
+}

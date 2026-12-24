@@ -1,0 +1,21 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/D_tD2",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "60 درصد.|FC|only_old|fcast|گاز به موقع وصل میشه": {
+   "class": "side-effect",
+   "why": "named ML2 gap G2: «۶۰ درصد.» answers the coach's request for a number for the previous message's forecast — no slot",
+   "harm": "gap: G2 a confidence answered one message later is never booked"
+  },
+  "60|FC|only_old|fcast|کامیون همهش رو یه سرویسه میبره": {
+   "class": "side-effect",
+   "why": "named ML2 gap G2: «۶۰» answers the request for a number for «کامیون همه‌ش رو یه سرویسه می‌بره» — no slot",
+   "harm": "gap: G2 a confidence answered one message later is never booked"
+  },
+  "درست درومد.|FC|only_old|fcast|باربری قیمت رو بالای 8 میلیون بده": {
+   "class": "intended",
+   "why": "ML2 settled this forecast at t17 from her stated outcome («قیمت رو ۹ میلیون داد» > ۸ میلیون); the old engine settles it on «درست درومد» at t18"
+  }
+ }
+}

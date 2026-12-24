@@ -1,0 +1,359 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my0ncknf2u42a",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-10-18T21:30:48.609Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "آره راست میگی، راندمان! پمپ‌های خورشیدی حدودِ ۵۰ تا ۶۰ درصدن. با ۵۵٪ میشه ۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سلام. کیوانم، ۳۸ سالمه، مهندس مکانیکم و باغ پستهٔ خانوادگی‌مون تو رفسنجانه. یه ایده دارم و یه بخشش رو خودم جلو بردم؛ می‌خوام ببینی تا کجا درسته و بقیه‌ش رو با هم ببریم.\nایده: آبیاری قطره‌ای با پمپ خورشیدی که خودش تصمیم بگیره کی آبیاری کنه.\nگام ۱ — نیاز آبی: باغ ۲ هکتاره و نیاز روزانهٔ درخت‌ها تو تابستون حدود ۵ میلی‌متره. پس ۲۰۰۰۰ متر مربع × ۰٫۰۰۵ متر = ۱۰۰ متر مکعب در روز.\nگام ۲ — توانِ پمپ: آب از عمقِ ۴۰ متری میاد و می‌خوام تو ۸ ساعت پمپ کنم، یعنی دبی ۱۲٫۵ متر مکعب در ساعت. توان = ρgQH = ۱۰۰۰ × ۹٫۸ × (۱۲٫۵/۳۶۰۰) × ۴۰ ≈ ۱۳۶۰ وات.\nگام ۳ — پنل: پس ۴ تا پنلِ ۳۵۰ واتی (۱۴۰۰ وات) کافیه.\nگام ۴ — مغزِ سیستم: یه حسگرِ رطوبتِ خاک می‌ذارم و یه قاعده که وقتی رطوبت از یه حدی پایین‌تر رفت آبیاری کنه. ولی آبِ چاهِ ما شوره (EC حدودِ ۶ دسی‌زیمنس) و نمی‌دونم با آبِ شور کی و چقدر باید آبیاری کنم که نمک دورِ ریشه جمع نشه. این‌جا گیرم."
+   }
+  ],
+  "reply": "درست است: با ۵۵٪، حدودِ ۲۴۷۰ وات از برق لازم است — گامِ ۲ کامل شد. حالا گامِ ۳: پنل‌ها ۸ ساعت با توانِ اسمی کار نمی‌کنند. اگر روزانه حدودِ ۶ ساعت آفتابِ مؤثر داشته باشی، انرژیِ روزانهٔ پمپ (۲۴۷۰ وات × ۸ ساعت) را با چند پنلِ ۳۵۰ واتی تأمین می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "آبیاری قطره‌ای با پمپ خورشیدی که خودش تصمیم بگیره کی آبیاری کنه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه حسگرِ رطوبتِ خاک می‌ذارم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مساحتِ باغ",
+     "value": "2",
+     "unit": "هکتار",
+     "problem_id": "t1#new:1",
+     "value_span": "۲"
+    },
+    {
+     "id": "t1#n2",
+     "name": "نیازِ روزانهٔ آب",
+     "value": "5",
+     "unit": "میلی‌متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۵"
+    },
+    {
+     "id": "t1#n3",
+     "name": "عمقِ آب",
+     "value": "40",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۰"
+    },
+    {
+     "id": "t1#n4",
+     "name": "ساعتِ پمپاژ",
+     "value": "8",
+     "unit": "ساعت",
+     "problem_id": "t1#new:1",
+     "value_span": "۸"
+    },
+    {
+     "id": "t1#n5",
+     "name": "شوریِ آبِ چاه",
+     "value": "6",
+     "unit": "دسی‌زیمنس",
+     "problem_id": "t1#new:1",
+     "value_span": "۶"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t1#c1",
+     "expr": "$1*10000*$2/1000",
+     "inputs": [
+      "t1#n1",
+      "t1#n2"
+     ],
+     "result": "100",
+     "result_span": "۱۰۰"
+    },
+    {
+     "id": "t1#c2",
+     "expr": "$1/$2",
+     "inputs": [
+      "t1#c1",
+      "t1#n4"
+     ],
+     "result": "12.5",
+     "result_span": "۱۲٫۵"
+    },
+    {
+     "id": "t1#c3",
+     "expr": "1000*9.8*($1/3600)*$2",
+     "inputs": [
+      "t1#c2",
+      "t1#n3"
+     ],
+     "result": "1360",
+     "result_span": "۱۳۶۰"
+    },
+    {
+     "id": "t1#c4",
+     "expr": "4*350",
+     "inputs": [],
+     "result": "1400",
+     "result_span": "۱۴۰۰"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "طراحیِ آبیاریِ قطره‌ایِ خورشیدی برای باغِ پستهٔ ۲ هکتاری (عمقِ ۴۰ متر، آبِ شور)"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u2\",\"register\":{\"value\":\"to\",\"span\":\"راست میگی\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"با ۵۵٪\",\"name\":\"راندمانِ پمپ\",\"value\":\"55\",\"value_span\":\"۵۵\",\"unit\":\"٪\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات\",\"expr\":\"$1/($2/100)\",\"inputs\":[\"t1#c3\",\"n1\"],\"result\":\"2470\",\"result_span\":\"۲۴۷۰\",\"approx\":true,\"problem_ref\":\"t1#new:1\",\"approx_span\":\"≈\",\"replaces\":\"\"}],\"results\":[{\"span\":\"با ۵۵٪ میشه ۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات\",\"kind\":\"partial\",\"value\":\"2470\",\"problem_ref\":\"t1#new:1\",\"step\":\"\",\"calc_id\":\"c1\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u2",
+  "register": {
+   "value": "to",
+   "span": "راست میگی"
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "با ۵۵٪",
+     "name": "راندمانِ پمپ",
+     "value": "55",
+     "value_span": "۵۵",
+     "unit": "٪",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات",
+    "expr": "$1/($2/100)",
+    "inputs": [
+     "t1#c3",
+     "n1"
+    ],
+    "result": "2470",
+    "result_span": "۲۴۷۰",
+    "approx": true,
+    "problem_ref": "t1#new:1",
+    "approx_span": "≈",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "با ۵۵٪ میشه ۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات",
+    "kind": "partial",
+    "value": "2470",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": "c1"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Register",
+   "at": "2026-10-18T21:30:48.609Z",
+   "src_msg": "u2",
+   "span": "راست میگی",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "value": "to"
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Datum",
+   "at": "2026-10-18T21:30:48.609Z",
+   "src_msg": "u2",
+   "span": "با ۵۵٪",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#n1",
+    "name": "راندمانِ پمپ",
+    "value": "55",
+    "unit": "٪",
+    "value_span": "۵۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t2_3",
+   "kind": "Calc",
+   "at": "2026-10-18T21:30:48.609Z",
+   "src_msg": "u2",
+   "span": "۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#c1",
+    "expr": "$1/($2/100)",
+    "inputs": [
+     "t1#c3",
+     "t2#n1"
+    ],
+    "result": "2470",
+    "result_span": "۲۴۷۰",
+    "approx": true,
+    "approx_span": "≈",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t1#c3",
+     "t2#n1"
+    ],
+    "result": "2470",
+    "expr": "$1/($2/100)",
+    "vals": [
+     "1360",
+     "55"
+    ]
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t2_4",
+   "kind": "Result",
+   "at": "2026-10-18T21:30:48.609Z",
+   "src_msg": "u2",
+   "span": "با ۵۵٪ میشه ۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#r1",
+    "kind": "partial",
+    "value": "2470",
+    "step": "",
+    "text": "با ۵۵٪ میشه ۱۳۶۰ ÷ ۰٫۵۵ ≈ ۲۴۷۰ وات",
+    "calc_id": "t2#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t2#c1"
+    ],
+    "result": "2470",
+    "expr": ""
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

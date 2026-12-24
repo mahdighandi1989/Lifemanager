@@ -1,0 +1,25 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/D_tD1",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "بی اسم قلمها بنویسم 4 میلیون و 200 + 1 م|ST|only_old|wrong|2 میلیون و 600 + 1 میلیون و 700 = 3 میلیون و 300": {
+   "class": "side-effect",
+   "why": "her restatement of the same two sums: the recorded output keeps one record per line (t20#c2 stays ✗), the old engine marks the restated line again"
+  },
+  "زمان کار 15 ÷ 2 = 7 و 5 دهم ساعت 10 ÷ 4 |ST|only_old|wrong|10 / 4 = 2 و 4 دهم": {
+   "class": "side-effect",
+   "why": "named ML2 gap G14: «۲ و ۴ دهم» (2.4 in words) is not a numeral reading, the calc drops — her wrong line 10 ÷ 4 = 2.4 is never marked ✗",
+   "harm": "gap: G14 a decimal in words drops her line, its error is never shown"
+  },
+  "زمان کار 15 ÷ 2 = 7 و 5 دهم ساعت 10 ÷ 4 |ST|only_old|wrong|20 / 7 = 2.87": {
+   "class": "side-effect",
+   "why": "the same wrong line keyed two ways: the old engine «expr = said» («20 / 7 = 2.87»), the shadow her span («۲۰ ÷ ۷ ≈ ۲٫۸۷ روز», ok:false, no question since it feeds nothing) — both mark it ✗"
+  },
+  "قیمت قرنیز متری 160 نیست 170 ه.|TK|only_old|corr|متری 160 هزار=>170": {
+   "class": "side-effect",
+   "why": "named ML2 gap G15: the TK-SAME-FIX rule compares the fix text («۱۷۰»), but the values differ — the old engine stores 170 000 (the datum's «هزار» carried), the store 170 (a bare fix of a scaled datum carries no scale; fix_value 170 000 is refused as «not a reading of «۱۷۰»»)",
+   "harm": "gap: G15 a bare corrected number loses the datum's scale (قرنیز 160 000 ⇒ 170)"
+  }
+ }
+}

@@ -1,0 +1,252 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mwtqaxcg1s234",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-11-23T20:39:45.728Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-11-23",
+   "jalali": "1405-09-02",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "هشت جلسه تا امتحان دارم. آزمون رو پنجشنبه نه، یکشنبه می‌گیرم."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "داده‌ها: نمره‌ی آزمونِ مهر میانگین ۱۲ بود؛ بیشتر توی معادله‌ی درجه دو می‌پرن. شنبه هم با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم."
+   },
+   {
+    "id": "u3",
+    "text": "آره."
+   }
+  ],
+  "reply": "باشد، آزمون را یکشنبه می‌گذارم نه پنجشنبه. هشت جلسه برای جبرانِ ۳ نمره زمانِ کمی نیست، به شرطِ این‌که دقیق روی گره کار کنی. پس هنوز بگو: در معادلهٔ درجهٔ دو بیشتر کجا لغزش دارند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام یه برنامه‌ی مرور بچینم که تا امتحانِ نوبتِ اول میانگینِ کلاس از ۱۲ به ۱۵ برسه",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t1#pl1",
+     "text": "یه آزمونِ کوتاه می‌گیرم",
+     "when": "2026-11-26"
+    },
+    {
+     "id": "t2#pl1",
+     "text": "با مدیر درباره‌ی ساعتِ اضافه حرف می‌زنم",
+     "when": "2026-11-28"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t2#n1",
+     "name": "میانگینِ آزمونِ مهر",
+     "value": "12",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۲"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "میانگینِ کلاس تا امتحانِ نوبتِ اول از ۱۲ به ۱۵ برسه"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"هشت جلسه تا امتحان دارم\",\"name\":\"جلسه‌های مانده تا امتحان\",\"value\":\"8\",\"value_span\":\"هشت\",\"unit\":\"جلسه\",\"problem_ref\":\"t1#new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"آزمون رو پنجشنبه نه، یکشنبه می‌گیرم\",\"mode\":\"fix\",\"target\":{\"kind\":\"plan\",\"id\":\"t1#pl1\",\"msg_id\":\"\",\"old_span\":\"پنجشنبه\"},\"fix_span\":\"یکشنبه\",\"fix_value\":\"\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"یکشنبه\",\"hour\":\"\",\"iso\":\"2026-11-29\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "هشت جلسه تا امتحان دارم",
+     "name": "جلسه‌های مانده تا امتحان",
+     "value": "8",
+     "value_span": "هشت",
+     "unit": "جلسه",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t1#pl1",
+     "msg_id": "",
+     "old_span": "پنجشنبه"
+    },
+    "fix_span": "یکشنبه",
+    "fix_value": "",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "یکشنبه",
+     "hour": "",
+     "iso": "2026-11-29"
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Datum",
+   "at": "2026-11-23T20:39:45.728Z",
+   "src_msg": "u4",
+   "span": "هشت جلسه تا امتحان دارم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#n1",
+    "name": "جلسه‌های مانده تا امتحان",
+    "value": "8",
+    "unit": "جلسه",
+    "value_span": "هشت",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Correction",
+   "at": "2026-11-23T20:39:45.728Z",
+   "src_msg": "u4",
+   "span": "آزمون رو پنجشنبه نه، یکشنبه می‌گیرم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "corr_id": "t4#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "plan",
+     "id": "t1#pl1",
+     "msg_id": "",
+     "old_span": "پنجشنبه"
+    },
+    "fix_span": "یکشنبه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "یکشنبه",
+     "hour": "",
+     "iso": "2026-11-29",
+     "by": "page"
+    },
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

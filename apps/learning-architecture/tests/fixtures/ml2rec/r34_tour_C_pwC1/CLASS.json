@@ -1,0 +1,11 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/C_pwC1",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "نه این همون چیزی نیست که برای آبیاری با |LOOP|only_ml2|sys|101": {
+   "class": "intended",
+   "why": "sys[] from her words («این همون چیزی نیست که برای آبیاری با آبِ شور می‌خواستم» ⇒ not_fit #101); the old engine read no verdict"
+  }
+ }
+}

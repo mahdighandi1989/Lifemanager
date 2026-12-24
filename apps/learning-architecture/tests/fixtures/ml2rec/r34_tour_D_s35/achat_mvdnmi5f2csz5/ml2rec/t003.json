@@ -1,0 +1,186 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvdnmi5f2csz5",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-10-18T10:00:38.822Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-18",
+   "jalali": "1405-07-26",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "طرحِ سوم رو باید کتبی به شورایاری بدم تا تصویبش کنن."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "دو بار طرح تفکیک زباله تو محله رو اجرا کردیم، هر دو بار بعد از یک ماه ول شد. به قول قدیمی‌ها «آب که از سر گذشت چه یک وجب چه صد وجب». این بار چه کنیم که بمونه؟"
+   },
+   {
+    "id": "u2",
+    "text": "بار اول کسی مسئول جمع‌آوری کیسه‌های جدا نبود، شهرداری همه رو قاطی برد. بار دوم سطل‌ها رو دزدیدن و مردم دلسرد شدن. حالا می‌خوام فوراً طرح سوم رو اجرا کنیم تا هوا گرم نشده!"
+   }
+  ],
+  "reply": "پس خروجیِ این کار یک طرحِ کتبی است که باید تصویب شود؛ جایش «🔭 مسئلهٔ حل‌نشدهٔ خودم» است تا فهم، طرح و گام‌هایش بماند و موعدش در «امروز» برگردد. فرمش را باز می‌کنم و ساختنش با خودتان. شورایاری این طرحِ کتبی را تا کی می‌خواهد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این بار چه کنیم که بمونه؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t2#pl1",
+     "text": "طرح سوم رو اجرا کنیم",
+     "when": "unresolved"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":\"\"},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[{\"span\":\"طرحِ سوم رو باید کتبی به شورایاری بدم تا تصویبش کنن\",\"what_span\":\"طرحِ سوم رو باید کتبی به شورایاری بدم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"t1#new:1\",\"replaces\":\"\",\"held_id\":\"\"}],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [
+   {
+    "span": "طرحِ سوم رو باید کتبی به شورایاری بدم تا تصویبش کنن",
+    "what_span": "طرحِ سوم رو باید کتبی به شورایاری بدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "t1#new:1",
+    "replaces": "",
+    "held_id": ""
+   }
+  ],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Deadline",
+   "at": "2026-10-18T10:00:38.822Z",
+   "src_msg": "u3",
+   "span": "طرحِ سوم رو باید کتبی به شورایاری بدم تا تصویبش کنن",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#dl1",
+    "what": "طرحِ سوم رو باید کتبی به شورایاری بدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}

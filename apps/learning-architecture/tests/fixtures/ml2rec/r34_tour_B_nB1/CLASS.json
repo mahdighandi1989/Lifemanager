@@ -1,0 +1,20 @@
+{
+ "v": "ml2.class.v1",
+ "run": "r34_tour/B_nB1",
+ "note": "ml2rec35: entries read by hand: key = her message (normalized, first 40 characters) | family | kind | key",
+ "entries": {
+  "سلام امروز شنبهست و نصب تموم شد تا ساعت |DATE|only_old|plan|نصب سرامیک افتاد برای شنبه": {
+   "class": "side-effect",
+   "why": "«نصبِ سرامیک افتاد برای شنبه» is an appointment: ML2 books a deadline (t10#dl1) and closes it as deadline_done; the old engine keeps it as a plan marked done — different record kinds for one event"
+  },
+  "شد. پیشبینی 23 کارتن درست درومد شکستن کا|FC|only_old|fcast|23 تا مصرف بشه و یکی بمونه": {
+   "class": "intended",
+   "why": "ML2 settled this forecast one turn earlier (t17) from her stated outcome «۲۳ کارتن مصرف شد و یکی موند»; the old engine settles it on her verdict words of t18"
+  },
+  "شد. پیشبینی 23 کارتن درست درومد شکستن کا|FC|only_old|fcast|کاشیها بشکنن یکیدوتا": {
+   "class": "side-effect",
+   "why": "named ML2 gap G7: uncertain[] is per field, so the ambiguous forecast of t16 blocked this clear one («احتمالش ۵۰ درصده که کاشی‌ها بشکنن») — never booked",
+   "harm": "gap: G7 a clear forecast lost because another forecast of the same message was uncertain"
+  }
+ }
+}

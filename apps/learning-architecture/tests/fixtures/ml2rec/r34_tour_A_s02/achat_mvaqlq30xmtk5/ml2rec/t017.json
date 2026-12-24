@@ -1,0 +1,621 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_mvaqlq30xmtk5",
+ "turn": 17,
+ "msg_id": "u17",
+ "at": "2026-10-24T09:07:30.395Z",
+ "model": "runner-opus",
+ "by": "runner-opus",
+ "xv": "ml2.x5",
+ "ctx": {
+  "today": {
+   "iso": "2026-10-24",
+   "jalali": "1405-08-02",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u17",
+   "text": "آره ۱۲ درصد بود. ۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون هم برای تعمیر می‌مونه. لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰، ولی بار ۱۰ درصد پرت داره."
+  },
+  "prev": [
+   {
+    "id": "u15",
+    "text": "هزینه‌ی سفر هم حساب کردم: بنزین ۴ میلیون و ۲۰۰ + عوارض ۱ میلیون و ۵۰۰ = ۵ میلیون و ۷۰۰. سهمِ کمکی ۳ × ۴ = ۱۰ درصد. نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم، یعنی ۱۴۰۰."
+   },
+   {
+    "id": "u16",
+    "text": "منظورم ۲ میلیون و ۸۰۰ هزار بود، پس ۱۴۰۰ هزار تومن."
+   }
+  ],
+  "reply": "خودت ۱۲ درصد را پیدا کردی؛ اصلاحِ «۱۰ درصد» به «۱۲ درصد» را فرستادم. تخفیفِ لاستیک هم درست حساب شده. آن ۱۰ درصد پرتِ بار را در کدام حساب می‌آوری؟",
+  "open": {
+   "problems": [
+    {
+     "id": "pb_l_mvaqm86kcn5",
+     "title": "لولهٔ ۴ متری در بارِ وانت",
+     "focused": true
+    },
+    {
+     "id": "t1#new:1",
+     "title": "یه لوله‌ی صاف ۴ متری دارم، بار وانتم ۳.۲ متر طول، ۱.۸ عرض، ۱.۶ ارتفاع داره. جا میشه یا نه؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t15#pl1",
+     "text": "نصفِ کرایه‌ی ۲۸۰۰ رو جلو می‌گیرم",
+     "when": ""
+    }
+   ],
+   "deadlines": [
+    {
+     "id": "t11#dl1",
+     "what": "بارگیری",
+     "date": "2026-12-03"
+    }
+   ],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t3#g1",
+     "text": "پس جا نمیشه. درسته؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "طولِ لوله",
+     "value": "4",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۴"
+    },
+    {
+     "id": "t1#n2",
+     "name": "طولِ بار",
+     "value": "3.2",
+     "unit": "متر",
+     "problem_id": "t1#new:1",
+     "value_span": "۳.۲"
+    },
+    {
+     "id": "t1#n3",
+     "name": "عرضِ بار",
+     "value": "1.8",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱.۸"
+    },
+    {
+     "id": "t1#n4",
+     "name": "ارتفاعِ بار",
+     "value": "150",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۵۰"
+    },
+    {
+     "id": "t8#n1",
+     "name": "ارتفاعِ بار",
+     "value": "150",
+     "unit": "سانت",
+     "problem_id": "pb_l_mvaqm86kcn5",
+     "value_span": "۱۵۰"
+    },
+    {
+     "id": "t10#n1",
+     "name": "طولِ لولهٔ کوتاه‌تر",
+     "value": "3.95",
+     "unit": "متر",
+     "problem_id": "pb_l_mvaqm86kcn5",
+     "value_span": "۳٫۹۵"
+    },
+    {
+     "id": "t11#n1",
+     "name": "طولِ لولهٔ سوم",
+     "value": "3.9",
+     "unit": "متر",
+     "problem_id": "pb_l_mvaqm86kcn5",
+     "value_span": "۳٫۹"
+    },
+    {
+     "id": "t15#n1",
+     "name": "هزینهٔ بنزین",
+     "value": "4200000",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm86kcn5",
+     "value_span": "۴ میلیون و ۲۰۰"
+    },
+    {
+     "id": "t15#n2",
+     "name": "عوارض",
+     "value": "1500000",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm86kcn5",
+     "value_span": "۱ میلیون و ۵۰۰"
+    },
+    {
+     "id": "t15#n3",
+     "name": "کرایه",
+     "value": "2800000",
+     "unit": "",
+     "problem_id": "pb_l_mvaqm86kcn5",
+     "value_span": "۲ میلیون و ۸۰۰ هزار"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t10#c3",
+     "expr": "$1/100",
+     "inputs": [
+      "t8#n1"
+     ],
+     "result": "1.5",
+     "result_span": "۱٫۵"
+    },
+    {
+     "id": "t10#c4",
+     "expr": "$1+$2^2",
+     "inputs": [
+      "t10#c2",
+      "t10#c3"
+     ],
+     "result": "15.73",
+     "result_span": "۱۵٫۷۳"
+    },
+    {
+     "id": "t10#c5",
+     "expr": "$1^0.5",
+     "inputs": [
+      "t10#c4"
+     ],
+     "result": "3.97",
+     "result_span": "۳٫۹۷"
+    },
+    {
+     "id": "t10#c6",
+     "expr": "$1-$2",
+     "inputs": [
+      "t10#c5",
+      "t10#n1"
+     ],
+     "result": "0.02",
+     "result_span": "۰٫۰۲"
+    },
+    {
+     "id": "t10#c7",
+     "expr": "$1*100",
+     "inputs": [
+      "t10#c6"
+     ],
+     "result": "2",
+     "result_span": "۲"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "$1-$2",
+     "inputs": [
+      "t10#c5",
+      "t11#n1"
+     ],
+     "result": "0.07",
+     "result_span": "۰٫۷"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "$1*100",
+     "inputs": [
+      "t11#c1"
+     ],
+     "result": "7",
+     "result_span": "۷"
+    },
+    {
+     "id": "t13#c1",
+     "expr": "4/3",
+     "inputs": [],
+     "result": "1.33",
+     "result_span": "۱٫۳۳"
+    },
+    {
+     "id": "t13#c2",
+     "expr": "8/3",
+     "inputs": [],
+     "result": "3",
+     "result_span": "۳",
+     "replaced_by": "t14#c1"
+    },
+    {
+     "id": "t13#c3",
+     "expr": "13/12",
+     "inputs": [],
+     "result": "1",
+     "result_span": "۱",
+     "replaced_by": "t14#c2"
+    },
+    {
+     "id": "t14#c1",
+     "expr": "8/3",
+     "inputs": [],
+     "result": "2.67",
+     "result_span": "۲٫۶۷"
+    },
+    {
+     "id": "t14#c2",
+     "expr": "13/12",
+     "inputs": [],
+     "result": "1.08",
+     "result_span": "۱٫۰۸"
+    },
+    {
+     "id": "t15#c1",
+     "expr": "$1+$2",
+     "inputs": [
+      "t15#n1",
+      "t15#n2"
+     ],
+     "result": "5700000",
+     "result_span": "۵ میلیون و ۷۰۰"
+    },
+    {
+     "id": "t15#c2",
+     "expr": "3*4",
+     "inputs": [],
+     "result": "10",
+     "result_span": "۱۰"
+    },
+    {
+     "id": "t15#c3",
+     "expr": "$1/2",
+     "inputs": [
+      "t15#n3"
+     ],
+     "result": "1400",
+     "result_span": "۱۴۰۰",
+     "replaced_by": "t16#c1"
+    },
+    {
+     "id": "t16#c1",
+     "expr": "$1/2",
+     "inputs": [
+      "t15#n3"
+     ],
+     "result": "1400000",
+     "result_span": "۱۴۰۰ هزار"
+    }
+   ],
+   "corrections": [
+    {
+     "id": "t8#n1",
+     "target": "t1#n4",
+     "old": "1.6",
+     "fix": "150",
+     "msg_id": "u8"
+    },
+    {
+     "id": "t12#k1",
+     "target": "t11#c1",
+     "old": "0.7",
+     "fix": "0.07",
+     "msg_id": "u12"
+    },
+    {
+     "id": "t16#k1",
+     "target": "t15#n3",
+     "old": "2800",
+     "fix": "2800000",
+     "msg_id": "u16"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_round_1",
+     "kind": "round",
+     "text": "page question: is your line «sqrt(3.67^2 + 1.6^2) ≈ 4.005» computed as you meant (($1^2+$2^2)^0.5 = 4.003610870202048 ≠ 4.005 (not its rounding at her last digit: half of 0.001))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_round_2",
+     "kind": "round",
+     "text": "page question: is your line «۳٫۹۷ − ۳٫۹ = ۰٫۷ متر» computed as you meant ($1-$2 = 0.07000000000000028 ≠ 0.7 (not its rounding at her last digit: half of 0.1))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_round_3",
+     "kind": "round",
+     "text": "page question: is your line «۰٫۷ متر = ۷ سانت» computed as you meant ($1*100 = 70 ≠ 7 (not its rounding at her last digit: half of 1))?",
+     "options": [
+      "yes",
+      "no",
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "goal": "لولهٔ صافِ ۴ متری در بارِ ۳٫۲ × ۱٫۸ × ۱٫۶ جا می‌شود؟",
+   "last_question": {
+    "id": "q_round_3",
+    "kind": "round",
+    "text": "page question: is your line «۰٫۷ متر = ۷ سانت» computed as you meant ($1*100 = 70 ≠ 7 (not its rounding at her last digit: half of 1))?"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x5\",\"msg_id\":\"u17\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":\"\",\"span\":\"\"},\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[{\"id\":\"n1\",\"span\":\"بار ۱۰ درصد پرت داره\",\"name\":\"پرتِ بار\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"درصد\",\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":\"\"},\"calc\":[{\"id\":\"c1\",\"span\":\"۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون\",\"expr\":\"$1-200000\",\"inputs\":[\"t15#n1\"],\"result\":\"4000000\",\"result_span\":\"۴ میلیون\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"approx_span\":\"\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰\",\"expr\":\"3000000*(1-20/100)\",\"inputs\":[],\"result\":\"2400000\",\"result_span\":\"۲ میلیون و ۴۰۰\",\"approx\":false,\"problem_ref\":\"pb_l_mvaqm86kcn5\",\"approx_span\":\"\",\"replaces\":\"\"}],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"آره ۱۲ درصد بود\",\"mode\":\"fix\",\"target\":{\"kind\":\"calc\",\"id\":\"t15#c2\",\"msg_id\":\"u15\",\"old_span\":\"۱۰ درصد\"},\"fix_span\":\"۱۲ درصد\",\"fix_value\":\"12\",\"rests\":[],\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":\"\",\"span\":\"\"},\"best_q\":{\"span\":\"\"},\"lesson\":{\"span\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":\"\",\"span\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":\"\",\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x5",
+  "msg_id": "u17",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "pb_l_mvaqm86kcn5",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "بار ۱۰ درصد پرت داره",
+     "name": "پرتِ بار",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "درصد",
+     "problem_ref": "pb_l_mvaqm86kcn5",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": ""
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون",
+    "expr": "$1-200000",
+    "inputs": [
+     "t15#n1"
+    ],
+    "result": "4000000",
+    "result_span": "۴ میلیون",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "approx_span": "",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰",
+    "expr": "3000000*(1-20/100)",
+    "inputs": [],
+    "result": "2400000",
+    "result_span": "۲ میلیون و ۴۰۰",
+    "approx": false,
+    "problem_ref": "pb_l_mvaqm86kcn5",
+    "approx_span": "",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "آره ۱۲ درصد بود",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t15#c2",
+     "msg_id": "u15",
+     "old_span": "۱۰ درصد"
+    },
+    "fix_span": "۱۲ درصد",
+    "fix_value": "12",
+    "rests": [],
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": ""
+  },
+  "lesson": {
+   "span": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t17_1",
+   "kind": "Datum",
+   "at": "2026-10-24T09:07:30.395Z",
+   "src_msg": "u17",
+   "span": "بار ۱۰ درصد پرت داره",
+   "problem_id": "pb_l_mvaqm86kcn5",
+   "by": "extractor@shadow",
+   "run": "t17",
+   "payload": {
+    "rid": "t17#n1",
+    "name": "پرتِ بار",
+    "value": "10",
+    "unit": "درصد",
+    "value_span": "۱۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t17_4",
+   "kind": "Correction",
+   "at": "2026-10-24T09:07:30.395Z",
+   "src_msg": "u17",
+   "span": "آره ۱۲ درصد بود",
+   "problem_id": "pb_l_mvaqm86kcn5",
+   "by": "extractor@shadow",
+   "run": "t17",
+   "payload": {
+    "corr_id": "t17#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "calc",
+     "id": "t15#c2",
+     "msg_id": "u15",
+     "old_span": "۱۰ درصد"
+    },
+    "fix_span": "۱۲ درصد",
+    "fix_value": "12",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null
+  },
+  {
+   "id": "ev_t17_2",
+   "kind": "Calc",
+   "at": "2026-10-24T09:07:30.395Z",
+   "src_msg": "u17",
+   "span": "۴ میلیون و ۲۰۰ − ۲۰۰ = ۴ میلیون",
+   "problem_id": "pb_l_mvaqm86kcn5",
+   "by": "extractor@shadow",
+   "run": "t17",
+   "payload": {
+    "rid": "t17#c1",
+    "expr": "$1-200000",
+    "inputs": [
+     "t15#n1"
+    ],
+    "result": "4000000",
+    "result_span": "۴ میلیون",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t15#n1"
+    ],
+    "result": "4000000",
+    "expr": "$1-200000",
+    "vals": [
+     "4200000"
+    ]
+   },
+   "supersedes": null
+  },
+  {
+   "id": "ev_t17_3",
+   "kind": "Calc",
+   "at": "2026-10-24T09:07:30.395Z",
+   "src_msg": "u17",
+   "span": "لاستیک‌ها با ۲۰٪ تخفیف ۳ میلیون میشه ۲ میلیون و ۴۰۰",
+   "problem_id": "pb_l_mvaqm86kcn5",
+   "by": "extractor@shadow",
+   "run": "t17",
+   "payload": {
+    "rid": "t17#c2",
+    "expr": "3000000*(1-20/100)",
+    "inputs": [],
+    "result": "2400000",
+    "result_span": "۲ میلیون و ۴۰۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "2400000",
+    "expr": "3000000*(1-20/100)",
+    "vals": []
+   },
+   "supersedes": null
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 0,
+ "usage": null,
+ "evv": "a49:2ed90f1d19"
+}
