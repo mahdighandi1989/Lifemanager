@@ -4,7 +4,10 @@
 - Branch `merge35` (worktree S/wt_merge35, S = the session scratchpad), from work branch f888950d. Pushed: `merge35` only.
 - Code head (merge of all three): 961bd556, bundle `lla.a8f4355845.js`.
 - **Step 1–2 DONE** (merges + conflicts + docs + build `--check` in sync + docs gate 14 passed).
-- **Next step:** part (a) page tests on the merged build, detached, ≤ 3 jobs, logs `S/m35/T_<test>.log`; then part (b) dumps `S/m35/NEW112` and `S/m35/BASEtoday` (a94f8a8b), diff into `S/m35/diff.md`.
+- **Step 3 (part a) RUNNING:** runner `S/m35/runa.sh` (results `S/m35/runa.res`, logs `S/m35/T_<test>.log`), on the merged dist (copy `S/m35/new.html`, md5 74cfe7b6…).
+  **RED found:** `test_tour1_r35_take` — A33-8 (A_s02 p21) and its TK35_TBFIRST two-sided check: merged page asks «❓ اصلاحِ «۲ تا میله» به «۳ تا میله»؟» instead of the take-back. Being bisected with `S/m35/probe_s02.js` on intermediate builds `S/m35/i_st` (stale35+take35 = 71e630fe) and `S/m35/i_tb` (take35+bind35 merge-tree) and with each fixer's flags on (`S/m35/probe1.out`).
+  If resuming: re-run the red test after the fix with `ONLY=A_s02,A_s02_p20,A_s02_TK35_TBFIRST`, then the full test list in runa.sh, then part (b).
+- Part (b) prepared: base build `S/m35/basetree` (git archive a94f8a8b + build.py; dist md5 c6013651… = stale35 base.html = merge34 dist), `S/m35/base.html`; qcount `S/m35/qcount.js` (merge34 method on the merge35 harness). Harness `tour1_r31_fullreplay.js` + `lla_boot.js` + r31 fixtures unchanged since a94f8a8b.
 
 ## Merges (each `--no-ff --no-commit`, then committed)
 | commit | merged | conflicts |
@@ -28,7 +31,14 @@
 - `build.py --check`: in sync. Docs gate: 14 passed.
 
 ## Part (a) page tests
-(pending)
+| test | result |
+|---|---|
+| r31_bind_oracle | green 373/373 |
+| r35_bind35 | NO ERRORS (1719 s) |
+| r32_corr | OK 17 runs (4062 s) |
+| r35_stale35 | NO ERRORS 12 replays (2617 s) |
+| r35_take | **RED** 2 errors: A33-8 (A_s02 p21) + TK35_TBFIRST on (4168 s) |
+| others | running |
 
 ## Part (b) dumps
 (pending)
