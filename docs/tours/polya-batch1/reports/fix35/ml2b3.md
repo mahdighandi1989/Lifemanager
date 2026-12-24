@@ -36,6 +36,10 @@ all red-first in `tests/test_ml2_b3.js` with look-alikes. 6 real arm: 986 + 465 
    ruled labels harmful 71. Every harmful item read (S/b3/hR34*.json): current 73 = span-boundary 53 + disputed 11 + real 8 + contract
    gap (A6) 1; ruled 71 = 55 + 2 + 13 (incl. 3 A13 duplicate closes) + 1. pwC1 t032: the fix now reads as m³/h (Q4), the store asks
    one question (the t31 datum was stored as «متر مکعب»).
-6. IN PROGRESS — 986 run ⇒ `recorded/gemini-3.5-flash.b3/` (S/b3/run986.log). Replay: 87 + 1 «stale recording» (a49 hash) —
+6. DONE — 986 run ⇒ `recorded/gemini-3.5-flash.b3/` (0 malformed, 16 retried; one ECONNRESET stop at 895, resumed — the stopped
+   run records nothing it did not finish). Tokens 4 234 048 (in 2 384 982 / out 498 192 / thoughts 1 350 874). Every harmful item
+   read: `reports/fix35/ml2b3_harmful.json` (tools `ml2b3_tools/` hclass, foldeff, mkclass, compare, tokens, foldone).
+   eval current 113 = SB 77 + DL 21 + real 15; ruled 102 = 84 + 2 + 16. r34 current 73 = 52 + DL 9 + DR 2 + real 8 + gap 1 + A6 1;
+   ruled 71 = 54 + DR 2 + real 13 + 1 + 1. Replay after refresh: running (S/b3/replay2.log). Replay: 87 + 1 «stale recording» (a49 hash) —
    `ml2_rec.js refresh --dry` changes ONE record: D_s31 t5 «پس جوابم غلط بود» (said, no target, no fix) ⇒ held (Q3), no page question
    (the coach's reply asks). Refresh to be written after shadow/coachctx finish, then replay again.
