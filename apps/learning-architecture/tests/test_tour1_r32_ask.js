@@ -26,7 +26,7 @@ const FILE = require('./lla_boot.js').FILE;
      پاسخِ ضبط‌شدهٔ مدل در این fixture ِ دورِ ۳۲ پیش از آن فیلد است و سنجاق را بازنگفت ⇒ دوسویه: با Q31.TK33_PIN (راهِ پیشین) همان انتظارِ ask32 می‌گذرد؛ بی آن، صفحه دربارهٔ سنجاق
      نمی‌پرسد و سنجاق را خودش «۱۸» نمی‌کند (حکمِ «۱۹» با گزارشِ مدل در تورِ زنده). */
   K.B32_D11_B_s19 = async () => { const fin = () => { const s = APP.ASSIST.cur(); return { pinned: s.pinned, ca: (s.copyAsk || []).map(q => [q.state, q.new, q.label || '']), echo: s.msgs.filter(m => m.k32 === 'copy').map(m => m.text) }; };
-    const R0 = await run('B_s19', 89, fin, ['TK33_PIN']);
+    const R0 = await run('B_s19', 89, fin, ['TK33_PIN', 'BD35_CA']);   // merge35: راهِ پیشینِ سنجاق از جوابِ «عوض کن، ولی …» به پرسشِ copy هم می‌خواند — bind35 (BD35_CA) آن خواندن را بست
     const okOld = R0.x && /۱۹ هفته/.test(R0.x.pinned) && !/۱۸ هفته/.test(R0.x.pinned) && R0.x.echo.length === 1 && /به گفتهٔ خودت/.test(R0.x.echo[0]);
     const R = await run('B_s19', 89, fin);
     const okNew = R.x && !R.x.ca.some(q => /سنجاق/.test(q[2])) && !/۱۸ هفته/.test(R.x.pinned) && !(R.x && /۱۹ هفته/.test(R.x.pinned) && R.x.echo.length === 1 && /به گفتهٔ خودت/.test(R.x.echo[0]));

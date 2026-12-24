@@ -74,7 +74,11 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await rp('A_s02', 235, async (R) => { const o = await LIVE(R), L = o.sys.join(' ');
     chk(/↩ اصلاحِ «۲ تا میله» را پس گرفتی/.test(L) && !/آزمودی و رد شد/.test(L), 'A33-8 (s02 p21): the take-back of the accepted correction is not vetoed by the refuted-guess guard; the record goes back to 3 :: ' + JSON.stringify(o.sys)); });
   await rp('A_s02', 235, async (R) => { const o = await LIVE(R);
-    chk(/آزمودی و رد شد/.test(o.sys.join(' ')), 'TK35_TBFIRST on: the guard vetoes the take-back again (old path) :: ' + JSON.stringify(o.sys)); }, 'A_s02_TK35_TBFIRST', ['TK35_TBFIRST']);
+    chk(/آزمودی و رد شد/.test(o.sys.join(' ')), 'TK35_TBFIRST on: the guard vetoes the take-back again (old path) :: ' + JSON.stringify(o.sys)); }, 'A_s02_TK35_TBFIRST', ['TK35_TBFIRST', 'S35_ANS']);
+  /* merge35: پس از stale35 (S35_ANS خاموش) نگهبانِ حدسِ ردشده دیگر نمی‌آید — راهِ پیشین (veto) فقط با هر دو پرچم برمی‌گردد (بالا)؛ پس‌گرفتنِ تأییدشدهٔ دفتر از نشانهٔ تنهای «sign»
+     هم می‌گذرد (پرچمِ ادغام M35_TBASK روشن ⇒ همان پرسشِ بستهٔ «❓ اصلاحِ … به …؟» ِ درختِ ادغامِ پیش از اصلاح) */
+  await rp('A_s02', 235, async (R) => { const o = await LIVE(R), L = o.sys.join(' ');
+    chk(/❓ اصلاحِ «۲ تا میله» به «۳ تا میله»؟/.test(L) && !/↩ اصلاحِ «۲ تا میله» را پس گرفتی/.test(L), 'M35_TBASK on: the closed ask comes back instead of the journal take-back (merged tree before merge35) :: ' + JSON.stringify(o.sys)); }, 'A_s02_M35_TBASK', ['M35_TBASK']);
 
   // ===== A34-35 — A s01 p70 «همون ۱۸ میلیون درست بود» پس از «۱۸ ⇐ ۱۸ میلیون و ۵۰۰ ⇐ ۱۹ میلیون» ⇒ صورت هم ۱۸، نه ۱۸٫۵ =====
   await rp('A_s01', 364, async (R) => { const o = await LIVE(R);   /* شبیه: پس از اصلاحِ دوم صورت ۱۹ میلیون است */
