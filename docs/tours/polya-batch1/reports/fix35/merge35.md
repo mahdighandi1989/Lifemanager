@@ -5,7 +5,8 @@
 - Code head (merge of all three): 961bd556, bundle `lla.a8f4355845.js`.
 - **Step 1–2 DONE** (merges + conflicts + docs + build `--check` in sync + docs gate 14 passed).
 - **Step 3 (part a), pass 1 DONE on 961bd556:** 37 of 39 green, 2 red (table below). Both bisected (see «Interaction fixes»), fixed in 0550c4c6 (bundle `lla.d85279f360.js`, dist copy `S/m35/new2.html` md5 c7e2fb5f…).
-- **Pass 2 RUNNING** on 0550c4c6: focused subsets first (`S/m35/a2/F_*.log`), then the full list again (`S/m35/runa2.sh`, results `S/m35/a2/runa.res`). If resuming: check `S/m35/a2/runa.res`; when all green ⇒ docs (WORKLOG 205 / PROGRESS 202 / §12 140 for the merge fix, REMOVAL_CANDIDATES M35_TBASK, AUDIT_LOG), then part (b).
+- **Pass 2 DONE on 0550c4c6 (= final code; docs d86d9a47 + sync, dist md5 c7e2fb5f… unchanged): 39/39 green + both focused subsets green.** Docs gate 14 passed, `--check` in sync.
+- **Step 4 (part b) RUNNING:** chain `S/m35/dumps.sh`: BASEtoday (a94f8a8b, `S/m35/base.html`) then NEW112 (`S/m35/new2.html`), each `--jobs 3`, logs `S/m35/BASEtoday.log` / `S/m35/NEW112.log`, chain log `S/m35/dumps.log`. Then: drift diff `S/m34/m34/NEW112` ⇒ `S/m35/BASEtoday` (`S/m35/drift.md`), main diff BASEtoday ⇒ NEW112 (`S/m35/diff.md`, NONREPRO excluded), question counts `node S/m35/qcount.js BASEtoday NEW112 S/m35/q.json`. If resuming mid-dump: delete only the unfinished dump dir and re-run its line of dumps.sh.
 - Part (b) prepared: base build `S/m35/basetree` (git archive a94f8a8b + build.py; dist md5 c6013651… = stale35 base.html = merge34 dist), `S/m35/base.html`; qcount `S/m35/qcount.js` (merge34 method on the merge35 harness). Harness `tour1_r31_fullreplay.js` + `lla_boot.js` + r31 fixtures unchanged since a94f8a8b.
 
 ## Merges (each `--no-ff --no-commit`, then committed)
@@ -42,6 +43,8 @@
 | correction r22 r23 r24 r25 r26 r26_acd r27 r28 r29 r30; banks r26–r29 | green |
 | arith r26–r31; arith replays r28 r29 r30 r31 r31_b; r31_propagate | green |
 | tests/test_ml2_*.js | none exist on this branch (ml2 tests live on the ml2-* branches) |
+
+**Pass 2 (after the merge fix, 0550c4c6):** every test above green — r35_take NO ERRORS (4386 s), r32_ask NO ERRORS (14/14), r35_stale35 12 replays, r35_bind35, r32_corr 17 runs, r34_disp 22 blocks, r33_stale 16, r33_take, r33_fcast, r33_bigint, bind_oracle 373/373, f8_pilot, r17_coach, correction r22–r30 + acd, banks r26–r29, arith r26–r31 + replays, r31_propagate 13. Logs `S/m35/a2/`.
 
 ## Interaction fixes (pass 1 reds)
 - **r35_take A33-8 = stale35 × take35.** Bisect: stale35+take35 (71e630fe) red, take35+bind35 (merge-tree) green; merged with all S35_* on green; S35_ANS alone on ⇒ green, S35_ORDRES / S35_AMT alone ⇒ red. Cause: with S35_ANS (default) the p20 answer correction no longer leaves the result «refuted», so the refuted-guess err that take35's `tbPre35` gate rode on (`R.err && !R.ask31`) never comes; the lone «sign» hint (her «باشه، پس ۳ تا میله» has no correction sign) makes the F8 closed ask «❓ اصلاحِ «۲ تا میله» به «۳ تا میله»؟» instead. Fix (a27 `retractRun20`): when the F8 confirm ask's hints are only «sign» and `tbPre35` (journal) confirms a take-back, the take-back path runs (take35's own principle: meaning guards incl. sign don't sit on a journal take-back); nothing restored ⇒ the same ask. Flag `Q31.M35_TBASK` (off) ⇒ the ask as before. Test: `test_tour1_r35_take.js` TK35_TBFIRST old path now `['TK35_TBFIRST','S35_ANS']` (the old veto needs both) + new two-sided check `A_s02_M35_TBASK`.
