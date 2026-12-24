@@ -8,7 +8,8 @@
 - [~] 3 fixes in src (a38, a27), flags S35_ANS / S35_ORDRES / S35_HELD / S35_PREV / S35_ORPH / S35_LAB; probes green for A34-13, A34-16, B34·D9, R34-D-13; A34-5 + A34-33 pending; test `tests/test_tour1_r35_stale35.js` written (not yet run)
 - [ ] 4 gates (bind_oracle, r33_*, r34_disp, r32_corr, build --check, docs gate), replay classification
 - [ ] 5 docs (WL202 / PR199 / §12 row 137, AUDIT_LOG, experiences) + hand-back
-- Code final at 3efc3245 (bundle `lla.2be16c48bc.js`; page copy S/stale35/new10.html). Docs committed 77e1242d (WL202 / PR199 / §12 row 137; docs gate 14 passed; `build.py --check` in sync).
-- Probes on new10: A34-13, A34-16, B34·D9, R34-D-13, A34-5, A34-33 ✓ (test green on new8 = same code minus C29-14/C32-7 bits: 12 replays NO ERRORS); C29-14 ✓ (s23 p12 «۱٫۷۵ ⇒ ≈ ۱٫۳۶» = 30/22); C32-5 p16 ✓ «۳ ⇒ ۳»; C32-5/7 p21, p22: no wrong number any more («۳» stale, no number — correct 4.8 / 5.33 not reached).
-- Running (queue S/stale35/QUEUE, worker q2.sh): r35 test on new10 (T_r35final.log), red run on base.html (T_r35base.log), then 24 gate tests (T_G_*.log); NEW dump S/stale35/NEW (dumpnew.sh). BASE dump done (S/stale35/BASE, 13 runs).
-- Next step: when the dump finishes: `LLA_FX_DIR=tests/fixtures/r34_tour node tests/tour1_r31_fullreplay.js diff S/stale35/BASE S/stale35/NEW --report S/stale35/diff.md`, classify every changed turn; count closed questions; fill the hand-back.
+- Code final at be756c4a (bundle `lla.f91812917b.js`; page copy S/stale35/new12.html). Disk-full window 01:37Z: all runs touching it were discarded and re-run (NEW dump, r35 test, gates); worktree clean, fsck clean.
+- Later fixes after the first full run: label never a whole clause (72023fdc, A_s04 «خاله‌م … ۶ نفریم» ⇒ «۶ نفر»); C1 number withheld only when its record holds another corrected input (be756c4a, bank R26 U7 «نیم کیلو» red on 72023fdc).
+- Done: red on base.html — 8 named checks red (T_r35base.log); BASE dump (13 runs); question counts (qcount.js).
+- Running: queue S/stale35/QUEUE — NEW dump on new12 (dumpnew4.log), r35 test (T_r35final.log), 24 gate tests (T_G_*.log).
+- Next step: when done: diff + `cls.js` per run, re-check classes; fill hand-back; docs gate; commit.
