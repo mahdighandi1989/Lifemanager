@@ -60407,14 +60407,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   PR.sweepDone35 = sweepDone35;
   /* merge36 (rulings36 §date36-2، r31_dates C211 «گزارش رو فرستادم»): ردیفِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» که صفحه پس از پیامِ پیشینِ او در «امروز» به او نشان داد
      (A.dueList ِ همین ردیف ساخته شد: صفحهٔ خانه، نمای ذهن) همان پرسشِ صفحه است، از هر سطحی که آمده — پس پیامِ بعدیِ او پاسخِ R3 به آن می‌تواند بود (seen35). ردیفی که از پیامِ
-     پیشینش به این سو نشان داده نشد (یا تازه در همین نوبت ساخته شد) پرسیده نشده است. زمانِ نشان‌دادن جدا از رکورد نگه داشته می‌شود (localStorage «lla.shown36»، بی S.put هنگامِ
+     پیشینش به این سو نشان داده نشد (یا تازه در همین نوبت ساخته شد) پرسیده نشده است. «آخرین پیامِ او هنگامِ نشان‌دادن» جدا از رکورد نگه داشته می‌شود (localStorage «lla.shown36»، بی S.put هنگامِ
      ساختنِ فهرست). قرنطینه: Q31.M36_R3 ⇒ فقط سطرِ گفت‌وگو (bind35). */
   var SH36K = "lla.shown36";
   function sh36Key(se, it) { var g = (it && it.gone31) || {}; return String((se && se.id) || "") + "|" + String((it && it.plan) || "") + "|" + nrm26(clip(String((it && it.what) || ""), 40)).slice(0, 24) + "|" + String(g.at || ""); }
   function sh36Get() { try { return JSON.parse(localStorage.getItem(SH36K) || "{}") || {}; } catch (e) { return {}; } }
-  function shown36(se, it) { if (Q31.M36_R3 || !se || !it || !it.gone31) return; try { var M = sh36Get(), k = sh36Key(se, it), L = M[k] || [], lu = userMsgs(se).slice(-1)[0], la = String((lu && lu.at) || ""), n = nowISO();
-    if (L.length && String(L[L.length - 1]) > la) return; L = L.concat([n]).slice(-4); M[k] = L; var ks = Object.keys(M); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (x) { delete M[x]; }); localStorage.setItem(SH36K, JSON.stringify(M)); } catch (e) { } }
-  function today36(s0, it, at, prevU) { if (Q31.M36_R3 || !it || !it.gone31) return false; var L = sh36Get()[sh36Key(s0, it)] || []; return L.some(function (x) { x = String(x || ""); return x < at && x > prevU && x > String(it.gone31.at || ""); }); }
+  function shown36(se, it) { if (Q31.M36_R3 || !se || !it || !it.gone31) return; try { var M = sh36Get(), k = sh36Key(se, it), L = M[k] || [], lu = userMsgs(se).slice(-1)[0], la = String((lu && lu.at) || "");
+    if (L.length && L[L.length - 1] === la) return; L = L.concat([la]).slice(-4); M[k] = L; var ks = Object.keys(M); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (x) { delete M[x]; }); localStorage.setItem(SH36K, JSON.stringify(M)); } catch (e) { } }
+  /* نشان داده شد «پس از پیامِ پیشینش و پیش از این پیام» = هنگامِ نشان‌دادن، آخرین پیامِ او همان پیامِ پیشین بود (نه مقایسهٔ ساعت: ساعتِ نشان‌دادن و پیام می‌توانند یک میلی‌ثانیه باشند) */
+  function today36(s0, it, at) { if (Q31.M36_R3 || !it || !it.gone31) return false; var U = userMsgs(s0).filter(function (m) { return String(m.at || "") < at; }), pu = U.length ? String(U[U.length - 1].at || "") : "";
+    return (sh36Get()[sh36Key(s0, it)] || []).indexOf(pu) >= 0; }
   PR.shown36 = shown36; PR.today36 = today36;
   PR.doneFromHer28 = function (s0) {
     var U = userMsgs(s0), m = U[U.length - 1]; if (!m || !s0) return false; var t = String(m.text || ""), at = String(m.at || ""); if (/^\s*\[/.test(t) || s0._dn28 === at) return false; s0._dn28 = at;
@@ -60474,7 +60476,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var seen35 = function (it) { if (!(it && it.gone31)) return false; if (Q31.BD35_R3) return true; if (!(String(it.gone31.at || "") < at)) return false;
       var M = s0.msgs || [], w = nrm26(clip(String(it.what || ""), 40)).slice(0, 24), lastAsk = -1, lastU = -1;
       M.forEach(function (x, i) { if (!x || String(x.at || "") >= at) return; if (x.role === "sys" && /گذشت/.test(String(x.text || "")) && /انجام شد؟/.test(String(x.text || "")) && w && nrm26(String(x.text || "")).indexOf(w) >= 0) lastAsk = i; if (x.role === "user" && !/^\s*\[/.test(String(x.text || ""))) lastU = i; });
-      return (lastAsk >= 0 && lastAsk > lastU) || today36(s0, it, at, lastU >= 0 ? String(M[lastU].at || "") : ""); };
+      return (lastAsk >= 0 && lastAsk > lastU) || today36(s0, it, at); };
     if (!Q31.TK33_DONE) { var ans33 = pick.filter(function (c) { return !c.sug33 && (c.ask && c.ask.it && seen35(c.ask.it)) || (!c.sug33 && c.q && pends26(s0).some(function (P) { return (P.items || []).some(function (it) { return it && it.plan === c.q.id && seen35(it); }); })); }); if (ans33.length) { ans33.forEach(function (c) { close29(s0, c, at, t); }); sysLine25(s0, "✓ به «" + clip(t, 30) + "» ِ خودت «انجام شد»: " + ans33.map(function (c) { return "«" + clip(c.what, 50) + "»"; }).join(" و ")); pick = pick.filter(function (c) { return ans33.indexOf(c) < 0; }); try { PR.planDlSync(s0); } catch (e) { } if (!pick.length) { stay29(s0, t, at); return true; } } }
     if (!Q31.TK33_DONE) { var cl33 = sentsOf25(t).map(function (z) { return String(z).split(/\s*[،,؛]\s*/); }).reduce(function (a, b) { return a.concat(b); }, []).filter(function (z) { return pick.some(function (c) { return did28(z, c.what); }); })[0] || t;
       ask33(s0, at, cl33, pick.map(function (c) { return c.q ? { k: "q", id: c.q.id, what: clip(c.what, 80) } : c.r ? { k: "r", id: c.r.id, what: clip(c.what, 80) } : { k: "ask", pmsg: String(c.ask.P.msg || ""), what: clip(c.what, 80), date: c.ask.it.date || "", plan: c.ask.it.plan || undefined }; }));
