@@ -2,8 +2,8 @@
 
 ## ▶ RESUME
 - **Branch / base:** `fix36-take36` (pushed), worktree `S/wt_take36`, from aaf3d561 (work-branch head, code = 682d62c7 merge35).
-- **State: CODE DONE (head 1b671b6e, pushed), FINAL GATE RUNNING** (`S/take36/gate1` then the banks in `S/take36/gate2`). `test_tour1_r36_take36.js` red on the base build (aaf3d561 + ownership.json) for every id, green on the head. Docs gate 14 passed; `build.py --check` in sync.
-- **Next:** read `S/take36/gate1/SUMMARY.txt` and `gate2/SUMMARY.txt`; any red ⇒ fix, re-run that test, push; then fill «Numbers» below and write `take36_handback.md`.
+- **State: DONE.** Code head 44b58042 (+ test case ab1a9fc0), pushed; every gate in «Numbers» green on it (r28_prior #221/#234 red identically on the base build — pre-existing). Hand-back: `take36_handback.md`.
+- **Next (coordinator):** merge with bind36/date36; renumber docs if needed (this branch uses WORKLOG 206 / PROGRESS 203 / §12 141 as FIX36 gave); answer the two ruling requests in the hand-back.
 - **If scratch is lost:** base build = `git archive aaf3d561 apps/learning-architecture | tar -x` into a scratch dir + `build.py` there (pass `LLA_FILE=<that dist>`); head = this branch's `build.py`.
 - Probe helpers (scratch, not needed to resume): `S/take36/probe.js NAME UPTO [expr.js]`, `S/take36/pstep.py G sid p…` (p number ⇒ fixture step).
 
@@ -79,5 +79,5 @@ Before the page said «چیزی ثبت نشده بود», asked a closed questio
 ### Banks (gate2, on 44b58042 + ab1a9fc0)
 correction r22–r25, r26 (+ acd: C26-37 «REOPENED-BY-QUARANTINE TK36_GUESS», named, expected; green with the flag), r26–r29 correction banks, r27–r30 correction; arith r25–r31; prior r25, r26, r27, r29, r30, r31; r31_propagate (13), r31_answer; bind_oracle 373/373 — all green.
 **r28_prior: 2 fails (bank #221, #234) — the same 2 fail on the base build (aaf3d561) ⇒ pre-existing, not from this branch.**
-Subsets re-run on 44b58042: r36 `C_s23`, `D_s36` (+ flags), r35_take `C_s23` (+ TK35_GUESS) — green.
+Re-run on 44b58042: r36 `C_s23`, `D_s36` (+ flags), r35_take `C_s23` (+ TK35_GUESS), r33_take, r33_stale (16 replays), r35_stale35 (12 replays) — green.
 

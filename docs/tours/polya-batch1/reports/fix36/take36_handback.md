@@ -31,7 +31,7 @@ A35-4 is not a code regression: the round-35 fixture replayed on the round-34 bu
 - Docs: WORKLOG 206, PROGRESS 203, HANDBOOK §12 row 141 (the numbers FIX36 gave); docs gate 14 passed; `build.py --check` in sync.
 - Gates on 1b671b6e: r36_take36 (25 blocks), r35_take, r35_stale35 (12 replays), r35_bind35, bind_oracle 373/373, r33_take, r33_stale (16 replays), r33_fcast, r33_bigint, r34_disp (22 blocks), r32_corr (17 runs), r32_ask, r17_coach, r31_f8_pilot — all green.
 - Banks on 44b58042: correction r22–r30 (+ banks, + acd), arith r25–r31, prior r25–r31, r31_propagate, r31_answer, bind_oracle — green, except **r28_prior #221/#234, which fail identically on the base build (pre-existing)**. r26 acd C26-37 is now two-sided on `TK36_GUESS` (the FIX36 ruling: a method-refuted guess stays refuted under a datum ✏️).
-- Re-run on 44b58042 after its guess-evidence change: r36 `C_s23`/`D_s36`, r35_take `C_s23`, r25_correction; r33_take and r33_stale (see report).
+- Re-run on 44b58042 after its guess-evidence change: r36 `C_s23`/`D_s36`, r35_take `C_s23`, r25_correction, r33_take, r33_stale (16 replays), r35_stale35 (12 replays) — all green.
 - Replay of the 10 round-35 runs (1740 turns; base with `docs/supervisor/ownership.json`, head 668da1bf; the 1b671b6e delta is covered by r35_take/r36): intended / side effect / environment, **0 unexplained** (table in the report).
 - Closed questions to her over the 10 replays: **58 ⇒ 53**, none added.
 
