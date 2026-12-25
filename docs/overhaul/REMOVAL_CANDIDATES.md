@@ -700,4 +700,5 @@ Context: runners/ML2B5.md item 8; design §7.1. With `APP.Q31.ML2_FC` on (defaul
 | `PR.predNews31` (the 🎯 news line of the old booking) | `a41_practice.js` afterTurnHook | `OLD_FC_NEWS` | `PR.fcNews` via a52 `SH.fcLines` |
 | ARB providers `settle` / `rejudge` (the old 🎯 closed questions) | `a47_answer.js` | `OLD_FC_ASK` | the Q51 FC question of the turn |
 | the forecast part of `STATE_X` in the coach prompt | `a27_tour.js` `STATE_X` (`STATE_X_NOFC` without it) | `OLD_FC_STATE` | — (the extractor reports forecasts) |
+| the coach's own `fcast_verdict` action and its two 🎯 prompt lines (ml2-b6, runners/ML2B6.md item 5) | `a41_practice.js` `AS.DO.fcast_verdict`, promptHooks «🎯 پیش‌بینی‌های بازِ / داوری‌های این گفت‌وگو» | `OLD_FC_COACH` | `fcast_verdict[]` of the extractor (one decider); a verdict the old action sets is marked `ml2.coach` so the store can still settle / reopen it |
 Status: quarantined behind the flags; nothing deleted. Delete only with the owner's approval, after the FC live re-run passes.

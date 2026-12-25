@@ -24,6 +24,7 @@ updated_at: "2026-12-23T21:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
 updated_at: "2026-12-24T09:00:00Z"
 updated_at: "2026-12-24T12:00:00Z"
+updated_at: "2026-12-25T19:00:00Z"
 merged_from: []
 ---
 
@@ -1055,3 +1056,26 @@ only punctuation, numerals or the calendar. A real-model probe on the same turns
 2. For every rule, assert on the real context builder that each field the rule reads is present.
 3. Put each guard where it belongs: missing facts into the context, meaning into the prompt, and only closed-class checks in the page.
 4. Before a switch, replay every recorded turn with it on, and probe the real model only on the turns the replay cannot fix.
+
+## Update 2026-12-25 — «the other side already asks» must mean the same question, and one decider means switching the old one off (Pólya «ml2-b6»)
+
+**What happened.** The forecast switch's second live run failed 8 of 12 scenarios. Five root causes were page-side and could be checked
+on the recorded turns. (1) The rule «no page question when the coach's reply asks» tested for any question mark, so a coach question about
+something else hid a question she needed. (2) A held, two-reading percent got only a notice, not the closed question. (3) Completing a held
+forecast took any percent of her fix as her confidence, and kept the reading she had just ruled out as the claim. (4) Her own stated
+tolerance was refused as «another number». (5) The coach's old verdict action still settled records beside the new store — two deciders —
+and its settles were then treated as her hand verdicts, so the store could never reopen them. Each got its own flag and a red test from
+the recorded turn. A real-model probe on the 20 turns whose context changed brought run 2 to 32 of 32 verdicts right, with no question on
+a turn where none was allowed and no needed question missing.
+
+**Pitfalls.**
+- «Already asked» is about the content of the question. A test for a question mark is a test for punctuation, not for the same question.
+- When the model writes a structured value (`fix_value`), take it from there. Re-reading numbers from its span undoes the model's decision.
+- A component you replace keeps acting until you switch it off. Its effects can also look like the user's own, which blocks the new owner.
+- Fixing an early turn changes the context of every later turn. The recorded outputs after it no longer fit, so probe those turns.
+
+### How to Apply Elsewhere
+1. Define «the other side already does X» by a checkable link to the same item: a quote of the user's words or one of the item's numbers.
+2. When a structured field and a free span disagree, the field is the model's statement. Use the span only to verify it.
+3. Under a switch, gate every old decider, including actions another agent sends. Mark what an old decider wrote so the new owner can still change it.
+4. After each fix, list the later turns whose context it changes, and re-run the model on those turns before claiming the result.
