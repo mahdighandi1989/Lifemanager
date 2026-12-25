@@ -1,0 +1,79 @@
+// ml2-b5 (runners/ML2B5.md item 9): the node replay of the recorded ML2FC live turns (docs/tours/polya-batch1/kit/ml2fc/run/<sid>/ml2rec)
+// through the page's OWN shadow path — a52 SH.context (the context builder, rebuilt from the replay's own store, so a fixed context row
+// shows) + SH.rebase (the recorded output's ids mapped to this context) + SH.step (EV49.fromExtract ⇒ log ⇒ fold ⇒ Q51 ask queue), the same
+// function the live turn calls. No model, no browser, no network: the model's recorded output of each turn is replayed as it was.
+// What the node cannot rebuild (the page's live problems, steps, prereqs, sheets, goal) is taken from the recorded context.
+//   node tests/ml2_fc_replay.js [--flags A,B,…] [--kit DIR] [--json OUT] [SID …]
+//   flags: a comma list of APP.Q31 names set true (default: the run's NEW set ML2_A11,ML2_A13,ML2_FCKEEP); «none» = every flag off.
+// Prints per scenario the turns with an FC effect / ask, the store's forecasts at the end, and a summary row; --json writes everything.
+'use strict';
+const fs = require('fs'), path = require('path'), vm = require('vm');
+const LLA = path.join(__dirname, '..'), SRC = path.join(fs.realpathSync(path.join(LLA, 'src')), 'app'), REPO = path.dirname(path.dirname(LLA));
+const KIT0 = path.join(REPO, 'docs', 'tours', 'polya-batch1', 'kit', 'ml2fc', 'run');
+const SIDS = ['s01', 'pwC2', 'tD2', 'oA1', 'dB2', 's20', 's31', 's28', 's32', 'oC1', 'dB3', 'nB1'];
+const copy = x => x == null ? x : JSON.parse(JSON.stringify(x));
+const isFC = f => /^fcast/.test(String(f || ''));
+
+function load(flags) {
+  const MT = fs.readFileSync(path.join(REPO, 'frontend', 'src', 'lib', 'llaBundle.js'), 'utf8'), manifest = JSON.parse(MT.slice(MT.indexOf('= ') + 2).trim().replace(/;$/, ''));
+  const bundle = fs.readFileSync(path.join(REPO, 'frontend', 'public', 'assets', 'lla', manifest.js), 'utf8');
+  const B0 = bundle.indexOf('/* ===== ML2_SCHEMA — GENERATED'), B1 = bundle.indexOf('/* ===== ML2_SCHEMA:END ===== */');
+  if (B0 < 0 || B1 < B0) throw new Error('the bundle carries no ML2_SCHEMA chunk (run build.py)');
+  const clock = { today: '1970-01-01', now: '1970-01-01T00:00:00Z' };
+  const APP = { Q31: {}, S: {}, h: () => '', fa: x => String(x), today: () => clock.today, nowISO: () => clock.now,
+    ASSIST: { msgId: m => 'u' + m.seq, promptHooks: [], afterTurnHooks: [], afterSysTurnHooks: [] } };
+  (flags || []).forEach(k => { APP.Q31[k] = true; });
+  const c = { APP, window: {}, console }; vm.createContext(c);
+  vm.runInContext(bundle.slice(B0, B1), c, { filename: 'ML2_SCHEMA' });
+  ['a43_age.js', 'a50_verify.js', 'a49_events.js', 'a51_ask.js', 'a48_extract.js', 'a52_shadow.js'].forEach(f => vm.runInContext(fs.readFileSync(path.join(SRC, f), 'utf8'), c, { filename: f }));
+  return { APP, clock, SH: APP.SH52, EV: APP.EV49, Q: APP.Q51, X: APP.X48 };
+}
+const KEEP = ['problems', 'steps', 'prereqs', 'sheets', 'goal'];   // page structure the node cannot rebuild
+
+function replay(sid, flags, kit) {
+  const M = load(flags), { SH, Q, clock } = M, D = path.join(kit || KIT0, sid, 'ml2rec');
+  const recs = fs.readdirSync(D).filter(f => /\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'))).sort((a, b) => a.turn - b.turn);
+  SH.reset(); const s = { id: sid, msgs: [] }, bx = SH.box(sid); bx.opened = true; bx.q51 = Q.empty();
+  const turns = [];
+  for (const r of recs) {
+    clock.today = r.ctx.today.iso; clock.now = r.at;
+    const um = { role: 'user', text: r.ctx.msg.text, seq: Number(String(r.msg_id).replace(/^u/, '')) || r.turn, at: r.at }; s.msgs.push(um);
+    const ctx = SH.context(s, um, r.ctx.reply, bx); KEEP.forEach(k => { if (Object.prototype.hasOwnProperty.call(r.ctx.open || {}, k)) ctx.open[k] = copy(r.ctx.open[k]); else delete ctx.open[k]; });
+    const T = { t: r.turn, msg: um.text, today: clock.today, ctxFc: copy(ctx.open.fcasts), ok: !!r.ok };
+    if (!r.ok) { turns.push(T); continue; }
+    let out = copy(r.out); out = SH.rebase(out, r.ctx, ctx); out.msg_id = ctx.msg.id;
+    const st = SH.step(bx, ctx, out, { at: r.at, run: 't' + r.turn, mid: ctx.msg.id });
+    const ask = st.asked[0] || null;
+    T.ask = ask ? { kind: ask.kind, field: ask.field, span: String((ask.vars || {}).span || ''), why: String((ask.vars || {}).why || (ask.effect || {}).why || '').slice(0, 160), fc: isFC(ask.field) || /fc/.test(String(((ask.effect || {}).target) || '')) } : null;
+    T.ev = st.x.events.filter(e => /Forecast|Verdict|Correction|FcReopen/.test(e.kind)).map(e => e.kind + ':' + (e.payload.fc_id || e.payload.rid || (e.payload.target || {}).id || '') + ':' + (e.payload.outcome || (e.payload.p != null ? e.payload.p : '')));
+    T.skip = st.x.skipped.filter(x => isFC(x.field) || /fc|A11|FC/.test(String(x.reason))).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
+    T.drop = st.x.dropped.filter(x => isFC(x.field)).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
+    T.bound = (st.qt ? st.qt.bound : []).map(b => b.question_id + '=' + b.value);
+    turns.push(T);
+  }
+  const fc = ((bx.state || {}).fcasts || []).map(f => ({ id: f.id, q: f.q, p: f.p, due: f.due, outcome: f.outcome || '', src: (f.src || {}).mid, reopen: f.reopened || undefined }));
+  const q51 = (bx.q51 || {}).qs || [];
+  return { sid, flags, turns, fc, asked: turns.filter(t => t.ask).length, askedFC: turns.filter(t => t.ask && t.ask.fc).length, waiting: q51.filter(q => q.status === 'wait').length };
+}
+
+const HIT = { hit: 'hit', miss: 'miss', '\u0634\u062f': 'hit', '\u0646\u0634\u062f': 'miss' };
+function calibOf(res) { return res.fc.filter(f => HIT[f.outcome]).map(f => [HIT[f.outcome], f.p]).sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1])); }
+function labelCalib(sid, kit) { try { const L = JSON.parse(fs.readFileSync(path.join(kit || KIT0, 'labels', sid + '.json'), 'utf8')); return (L.calib || []).map(c => [c[1], Math.round(c[2] * 100)]).sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1])); } catch (e) { return null; } }
+
+module.exports = { load, replay, calibOf, labelCalib, SIDS, KIT0 };
+
+if (require.main === module) {
+  const a = process.argv.slice(2), opt = { flags: ['ML2_A11', 'ML2_A13', 'ML2_FCKEEP'], kit: KIT0, json: '', sids: [] };
+  for (let i = 0; i < a.length; i++) { if (a[i] === '--flags') { const v = a[++i]; opt.flags = v === 'none' ? [] : v.split(',').filter(Boolean); } else if (a[i] === '--kit') opt.kit = a[++i]; else if (a[i] === '--json') opt.json = a[++i]; else opt.sids.push(a[i]); }
+  const all = [];
+  for (const sid of (opt.sids.length ? opt.sids : SIDS)) {
+    const R = replay(sid, opt.flags, opt.kit); all.push(R);
+    console.log('=== ' + sid + '  asks ' + R.asked + ' (FC ' + R.askedFC + ')  waiting ' + R.waiting);
+    R.turns.forEach(t => { if (!(t.ev && t.ev.length) && !t.ask && !(t.skip && t.skip.length) && !(t.drop && t.drop.length) && !(t.bound && t.bound.length)) return;
+      console.log(' t' + t.t + ' ' + (t.ev || []).join(' ') + (t.ask ? '  ASK ' + t.ask.kind + ':' + t.ask.field + ' «' + t.ask.span.slice(0, 50) + '»' : '') + ((t.bound || []).length ? '  BOUND ' + t.bound.join(',') : ''));
+      (t.skip || []).forEach(x => console.log('    skip ' + x)); (t.drop || []).forEach(x => console.log('    drop ' + x)); });
+    R.fc.forEach(f => console.log('  FC ' + f.id + ' p' + f.p + ' due ' + (f.due || '-') + ' ' + (f.outcome || 'open') + ' «' + String(f.q).slice(0, 50) + '»'));
+    const cs = calibOf(R), cl = labelCalib(sid, opt.kit); console.log('  calib store ' + JSON.stringify(cs) + ' | hand ' + JSON.stringify(cl) + (JSON.stringify(cs) === JSON.stringify(cl) ? '  = ✓' : '  ≠'));
+  }
+  if (opt.json) fs.writeFileSync(opt.json, JSON.stringify(all, null, 1));
+}

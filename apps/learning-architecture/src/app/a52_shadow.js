@@ -388,6 +388,24 @@
     diffs.forEach(function (e) { e.sid = s.id; e.turn = turn; e.msg_id = mid; e.at = at; if (extra) Object.keys(extra).forEach(function (k) { e[k] = extra[k]; }); pushEntry(e); });
     return diffs;
   }
+  /* ml2-b5: ONE verified extraction folded into a session's shadow box — the verifier (EV49.fromExtract), the log, the fold, and the ask queue
+     (S5: bind her answers by question_id, park the ignored, add this turn's candidates, ask at most one). The live turn (afterTurn) and the
+     node replay of recorded turns (tests/ml2_fc_replay.js) call this same function, so a replay runs the page's own code path.
+     meta = {at, run, mid}. ⇒ {x (fromExtract), fr (fold), qt (Q51.turn or null), asked: [the question asked this turn]} */
+  SH.step = function (bx, ctx, out, meta) {
+    meta = meta || {}; var at = str(meta.at), run = str(meta.run), mid = str(meta.mid || (ctx && ctx.msg && ctx.msg.id));
+    var x = EV().fromExtract(out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log });
+    x.events.forEach(function (e) { bx.log.push(e); });
+    var fr = fold(bx);
+    bx.unread = bx.unread.filter(function (u) { return u !== mid; });
+    var QQ = Q5(), qt = null, asked = [];
+    /* ml2-b2 (Q4a): only the answers the verifier booked (an Answer event) bind — a held answer (not the question shown right before) never */
+    var okQ = {}; x.events.forEach(function (e) { if (e.kind === "Answer") okQ[str((e.payload || {}).question_id)] = true; });
+    if (QQ) { qt = QQ.turn(bx.q51 || QQ.empty(), { turn: mid, answers: ((out && out.answers) || []).filter(function (a) { return own(okQ, str(a.question_id)); }), cands: QQ.fromEv(x, fr.state, {}) }); bx.q51 = qt.state; if (qt.ask) { asked = [qt.ask]; bx.lastAsk = { id: qt.ask.id, kind: qt.ask.kind, text: QQ.render(qt.ask, SH.QTEXT) }; } }
+    else asked = x.asks;
+    return { x: x, fr: fr, qt: qt, asked: asked };
+  };
+  SH.box = box;
   /* a26 AS.afterTurnHooks: after all of this turn's actions ran */
   SH.afterTurn = function (s, o) {
     if (!SH.on() || !s || !X() || !EV()) return;
@@ -418,17 +436,8 @@
           return;
         }
         seed(bx, at);
-        var x = EV().fromExtract(r.out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log });
-        x.events.forEach(function (e) { bx.log.push(e); });
+        var st1 = SH.step(bx, ctx, r.out, { at: at, run: run, mid: mid }), x = st1.x, fr = st1.fr, qt = st1.qt, asked = st1.asked, QQ = Q5();
         if (bx.log.length > SH.LIMIT.log) rec.logFull = true;
-        var fr = fold(bx);
-        bx.unread = bx.unread.filter(function (u) { return u !== mid; });
-        /* the ask queue (S5): bind her answers by question_id, park the ignored, add this turn's candidates, ask at most one */
-        var QQ = Q5(), qt = null, asked = [];
-        /* ml2-b2 (Q4a): only the answers the verifier booked (an Answer event) bind — a held answer (not the question shown right before) never */
-        var okQ = {}; x.events.forEach(function (e) { if (e.kind === "Answer") okQ[str((e.payload || {}).question_id)] = true; });
-        if (QQ) { qt = QQ.turn(bx.q51 || QQ.empty(), { turn: mid, answers: (r.out.answers || []).filter(function (a) { return own(okQ, str(a.question_id)); }), cands: QQ.fromEv(x, fr.state, {}) }); bx.q51 = qt.state; if (qt.ask) { asked = [qt.ask]; bx.lastAsk = { id: qt.ask.id, kind: qt.ask.kind, text: QQ.render(qt.ask, SH.QTEXT) }; } }
-        else asked = x.asks;
         var after = SH.ml2Facts(fr.state, fr.trail, bx.log), d = delta(before, after), tf = turnFacts(x.events, asked, bx.seeded, qt ? qt.bound : []);
         d.STORY = tf.STORY; d.STAGE = tf.STAGE; d.LOOP = tf.LOOP; chain.d = d;
         var diffs = compareAndLog(bx, s, turn, mid, at, old.facts, d);
