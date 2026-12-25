@@ -436,7 +436,9 @@
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
       var kind = !old ? "book" : "";
-      if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || "settle"; r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
+      var hers = !!(old && old.outcome && !(old.ml2 && old.ml2.outcome));   // a verdict she set by hand on the 🎯 page: the store never overwrites it
+      if (hers) { /* her own verdict stands */ }
+      else if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || "settle"; r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
       else if (r.ml2.outcome) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.outcome = false; kind = kind || "reopen"; }   // only a verdict the store wrote is reopened
       if (f.reopened) r.reopened = copy(f.reopened); if (f.outcomeHist) r.outcomeHist = copy(f.outcomeHist);
       if (old && !kind && (old.p !== r.p || old.due !== r.due)) kind = "update";
