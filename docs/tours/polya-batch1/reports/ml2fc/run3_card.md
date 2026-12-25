@@ -19,5 +19,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | s32 | done | 9 / 57768 | none | - |
 | oC1 | done | 5 / 23352 | none | - |
 | dB3 | done | 9 / 52110 | p9 (the coach's «ثبت می‌شوند» dropped) | - |
+| nB1 | done | 4 / 19964 | none | - |
 
-**Next step:** nB1 next (last); then hand back «PHASE 1 DONE».
+**Next step:** PHASE 1 DONE — wait for the coordinator's seal hash of ml2fc-label3; then phase 2 (score).
