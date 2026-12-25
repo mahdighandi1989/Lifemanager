@@ -21,4 +21,7 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | dB3 | done | 9 / 52110 | p9 (the coach's «ثبت می‌شوند» dropped) | - |
 | nB1 | done | 4 / 19964 | none | - |
 
-**Next step:** PHASE 1 DONE — wait for the coordinator's seal hash of ml2fc-label3; then phase 2 (score).
+**Next step:** PHASE 1 DONE (12/12 run, blind transcripts in kit/ml2fc/run3/blind/ and S/ml2fc3/blind/). Phase 2 starts only on the coordinator's message with the seal hash of ml2fc-label3: `git fetch origin ml2fc-label3`, check the seal commit hash, read labels read-only with tools/lab.sh <sid> (reads origin/ml2fc-label3:…/kit/ml2fc/run3/labels/<sid>.json — adjust the path to the sealed layout if it differs), score per ML2FC_TOUR §4 + ruling_b5 (+ addendum) + ruling_run2, two need maps, write reports/ml2fc/run3.md + run3_card.md, report deep PASS explicitly (loop guard).
+
+**Phase-1 totals (real usageMetadata, gemini-3.5-flash via the proxy, dummy header only):** scored runs 130 calls / 794 228 tokens, 0 failed; thrown-away tries (s01_try1–3 harness/replay faults, s20_try1 session shutdown) 38 calls / 226 669 ⇒ all calls 168 / 1 020 897.
+**Notes for scoring (observed, not scored):** s31 her t10 is sent twice (run-2 script: c11 = c12), so the blind file has her t10 and t11 with the same text; tD2 p17 has no go-action (run 2 had it), so no p18; coach_state.fcast removed from oA1 on (no-op under ML2_FC); pwC2 has 3 X48 own retries, s28 3, s31 1.
