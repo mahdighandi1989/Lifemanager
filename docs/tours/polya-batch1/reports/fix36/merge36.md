@@ -5,7 +5,7 @@
 - **Step 1–2 DONE:** bind36 df4af41d, date36 7a70f254, take36 3b4d5637 (head 1fc9d49e; src merged automatically; docs renumbered take36 208/205/143, ruling docs 209/206/144).
 - **Step 3 DONE:** (a) `M36_SHOWN`, (b) `M36_R3` (8bed7a85 + 3cf96476), (c) `kit/round36/D/tools/run36.js`; take36 items (c49b580a): rulings36 §take36-2 `M36_RETRY`, §take36-3 `M36_PSTMT`.
 - **Final code = c49b580a**, build `S/m36/h5.html` (bundle `lla.66242b3870.js`).
-- **Step 4 pass B running** on h5 (3 lanes, `S/m36/b1/status.txt`). Pass A (h1, without take36, 56 tests): 55 green; the one red (`test_tour1_r36_merge36`, flaky ms tie) was fixed in 3cf96476.
+- **Step 4 pass B running** on h5 (3 lanes, `S/m36/b1/status.txt`); so far green: r36_take36, r32_corr, r35_take, r35_bind35, r35_stale35, r34_disp. (Origin tip d35eab60 already contains 3b4d5637, 3cf96476 and c49b580a — they are its ancestors.) Pass A (h1, without take36, 56 tests): 55 green; the one red (`test_tour1_r36_merge36`, flaky ms tie) was fixed in 3cf96476.
 - **Next:** pass B all green ⇒ step 5 dumps (NEW from h5 into `S/m36/NEW112`, BASEtoday from `S/m36/base.html` = 682d62c7, md5 c7e2fb5f…), diff + question counts.
 
 ## take36 items (rulings36 §take36)
