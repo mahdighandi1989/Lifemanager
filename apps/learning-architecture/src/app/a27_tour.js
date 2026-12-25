@@ -3661,7 +3661,9 @@
        برای همین پیام خوانندهٔ الگوییِ صفحه (PR.predExplicit) کنار می‌رود: گزارشِ سنجیدهٔ مدل جای حدسِ صفحه است. */
     /* دورِ ۳۲ (dates32): کارِ گذشته از گزارشِ مدل (coach_state.past) — سنجش و نوشتن در a41 PR.pastAct32 */
     try { if (a.past && A.PR && A.PR.pastAct32) A.PR.pastAct32(s, Array.isArray(a.past) ? a.past : [a.past], ut, at, um); } catch (e32p) { console.warn(e32p); }
-    try { var FC32 = Array.isArray(a.fcast) ? a.fcast : a.fcast && typeof a.fcast === "object" ? [a.fcast] : [], ok32 = [];
+    /* ml2-b5 (the FC switch, runners/ML2B5.md item 8): with APP.Q31.ML2_FC the ML2 store is the truth for FC — the coach's fcast report books
+       nothing (Q31.OLD_FC_BOOK = true brings this old decider back beside it; REMOVAL_CANDIDATES «OLD_FC_*») */
+    if (!Q31.ML2_FC || Q31.OLD_FC_BOOK === true) try { var FC32 = Array.isArray(a.fcast) ? a.fcast : a.fcast && typeof a.fcast === "object" ? [a.fcast] : [], ok32 = [];
       /* دورِ ۳۳ (fcast33): سنجشِ تازه (PR.fcast33) — {id, p} برای عددِ تازهٔ 🎯 ِ باز، متنِ کوتاه بی ردِ طولی، دو مورد در یک پیام هر دو؛ به‌روزرسانی‌ها همان‌جا نوشته می‌شوند */
       var up33 = 0; if (FC32.length && A.PR && A.PR.bookPred && A.PR.fcast33) { var R33 = A.PR.fcast33(s, FC32, ut, at); ok32 = R33.book; up33 = R33.upd.length; }
       else if (FC32.length && A.PR && A.PR.bookPred && A.PR.fcastOk32) FC32.slice(0, 4).forEach(function (f) { var v = A.PR.fcastOk32(f, ut); if (v) ok32.push(v); });
@@ -3735,12 +3737,17 @@
     "taste {\"text\":\"…\"} = سلیقه‌اش دربارهٔ نوعِ مسئله، یا \"unknown\" اگر گفت نمی‌داند؛ register \"تو\"|\"شما\" = ضمیری که خودش با تو به کار برد؛ guess {\"text\":\"…\",\"q\":\"…\"} = مقدار/فرمول/ادعایی که به‌عنوانِ شاید درست پیش گذاشت، و q = همان جمله‌ای از همین پاسخِ خودت که این حدس را می‌آزماید، عیناً (اگر چنین جمله‌ای نیست، q نده)؛ past [{\"text\":\"…\",\"when\":\"…\"}] = کاری که خودش در همین پیام گفت پیش‌تر انجام داده (نه برنامه، نه کارِ دیگری): text = عینِ جمله/بندش، when = عینِ واژهٔ زمانش درونِ همان text («ماهِ پیش»، «دیروز»، «۲۰ آبان»)؛ fcast [{\"text\":\"…\",\"p\":N}] = پیش‌بینیِ خودش دربارهٔ آینده که در همین پیام اطمینانِ عددیِ خودش را دارد: text = عینِ خودِ پیامد از حرفش (بی درصدِ اطمینان، بی «مطمئنم/فکر کنم»، بی «الان»، بی دلیل/شرط/داده‌ای که کنارش گفت)، p = همان درصد — فقط اطمینانِ خودش، نه سهم یا نسبتی که جزوِ خودِ پیامد است («۷۰ درصدِ کارتن‌ها … بسته میشن» اطمینان نیست؛ اگر روشن نیست کدام است، fcast نده و یک بار بپرس)؛ عددِ تازه برای پیش‌بینیِ بازی که پیش‌تر ثبت شده ⇒ {\"id\":\"شناسهٔ همان 🎯\",\"p\":N} (نه موردِ تازه)؛ پیش‌بینی فقط از همین فیلد ثبت می‌شود و صفحه خودش از حرفش 🎯 نمی‌سازد؛ هر پیامد یک مورد (دو درصد در یک جمله ⇒ دو مورد، «هر دو رو ۷۰ درصد» ⇒ هر پیامد با ۷۰)؛ اطمینانِ دیگری که نقل کرد، گذشته، یا پرسش نه — صفحه نقل و عدد را با پیامش می‌سنجد و 🎯 را خودش ثبت می‌کند؛ check {\"msgs\":[\"تکه‌ای عینی از هر پیامِ خودش که وارسی در آن است\"]} = هنگامِ بستن؛ step {\"step\":\"شمارهٔ ۱‌پایه یا متنِ گام\",\"done\":\"yes|part|no\",\"what\":\"…\",\"match\":\"yes|part|no\"} = وقتی گفت گامی از مسئلهٔ زنده‌اش را انجام داد، تاحدی، یا نداد (نه قصدِ آینده)؛ result \"…\" = همراهِ said:[\"result\"]، عینِ نتیجه‌ای که در همین پیامش گفت (نتیجه‌ای که در پیامش نیست رد می‌شود)؛ guess_res {\"id\":\"gN\",\"res\":\"refuted|confirmed\"} = وقتی همین پیامش نتیجهٔ آزمودنِ حدسی را می‌گوید که پیش‌تر گفته بود؛ " +
     "retract {\"msg\":\"همان جمله/عبارتِ عینی از پیامِ پیشینِ خودش که اصلاح می‌کند\",\"key\":\"کدام واقعیت (guess:gN|plan:plN|datum:نام|step:N|ans|lesson|deadline:dN|field:شناسهٔ فیلدِ صفحه)\",\"what\":\"guess|plan|step|ans|said|fact|form|lesson\",\"fix\":\"عینِ مقدارِ درست از همین پیامش\",\"old\":\"(اختیاری) همان بخشِ نادرست درونِ msg\",\"rests\":[\"(اختیاری) نتیجه‌هایی که واقعاً بر همین داده بنا شده‌اند: verdict|solved|guess|suff؛ [] یعنی هیچ‌کدام (حکمی که برای هر مقداری برقرار است کنار نمی‌رود)\"]} = فقط وقتی خودش حرفِ پیشینِ خودش را اصلاح می‌کند («اشتباه گفتم/نوشتم»، «منظورم … بود»، «نه، … درسته»، «پس جوابم غلط بود»، «اون … رو اصلاح کن») — نه کارِ بیرونی که اشتباه کرد، نه ایده یا تصمیمِ تازه، نه اشتباهِ دیگری یا تو؛ صفحه می‌سنجد و فقط همان بخش (همان کلید) را عوض می‌کند (پیشین در تاریخچه می‌ماند) و نتیجه را در نوبتِ بعد در بلوکِ «اصلاحی که صفحه انجام داد/نپذیرفت» می‌گوید — تا آن نیامده نگو «عوض شد/درست شد».";
   AS.COACH_STATE_X = STATE_X;
+  /* ml2-b5 (the FC switch): STATE_X without its forecast part — the coach no longer reports forecasts (the extractor does); only with
+     APP.Q31.ML2_FC (and not Q31.OLD_FC_STATE). The part removed is exactly the «fcast [...] = …» clause, from its name to the next field (check) */
+  var FCX0 = STATE_X.indexOf("fcast [{\"text\""), FCX1 = STATE_X.indexOf("check {\"msgs\"");
+  var STATE_X_NOFC = FCX0 > 0 && FCX1 > FCX0 ? STATE_X.slice(0, FCX0) + STATE_X.slice(FCX1) : STATE_X;
+  AS.COACH_STATE_X_NOFC = STATE_X_NOFC;
   AS.promptFilters.push(function (outs, s, msg) {
     var out = outs.slice(), mt = String(msg || "").trim(), auto = /^\[سامانه/.test(mt);
     var hasRules = false; out = out.map(function (x) { if (/^# مسئلهٔ واقعیِ حل‌نشده/.test(x)) { hasRules = true; return liveRef(x); } return x; });
     if (hasRules && out.indexOf(LIVE_COMPACT) < 0) out.push(LIVE_COMPACT);
     if (auto || !s) return out;
-    out.push(STATE_X);
+    out.push(Q31.ML2_FC && Q31.OLD_FC_STATE !== true ? STATE_X_NOFC : STATE_X);
     /* RC5: پرسشِ بازنگری‌ای که دستیار در پاسخِ پیشین پرسید و او حالا پاسخ می‌دهد ⇒ «اگر پاسخ است، نگه دار» (ثبت با گزارشِ مدل) */
     try { var M = s.msgs || [], lastAi = null; for (var i = M.length - 1; i >= 0; i--) { if (M[i] && M[i].role === "ai") { lastAi = M[i]; break; } }
       var Lr = [];

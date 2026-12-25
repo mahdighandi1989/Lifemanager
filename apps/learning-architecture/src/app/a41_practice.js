@@ -4691,11 +4691,13 @@
     try { if (PR.doneFromHer28(s0)) d = true; } catch (e) { console.warn(e); }
     try { if (PR.guessOwnTest(s0)) d = true; } catch (e) { console.warn(e); }
     try { if (PR.herLater(s0, acts || [])) d = true; } catch (e) { console.warn(e); }
-    try { if (PR.predVerdict(s0)) d = true; } catch (e) { console.warn(e); }
-    try { var C0 = (s0 && s0.coach) || {}, n0 = (C0.preds || []).length; PR.predExplicit(s0); if (((s0 && s0.coach && s0.coach.preds) || []).length > n0) d = true; } catch (e) { console.warn(e); }
+    /* ml2-b5 (the FC switch): with APP.Q31.ML2_FC the old FC deciders on her words stay off — each comes back alone with its OLD_FC_* flag */
+    var Q5 = A.Q31 || {}, oldFC = function (n) { return !Q5.ML2_FC || Q5[n] === true; };
+    if (oldFC("OLD_FC_VERDICT")) try { if (PR.predVerdict(s0)) d = true; } catch (e) { console.warn(e); }
+    if (oldFC("OLD_FC_READ")) try { var C0 = (s0 && s0.coach) || {}, n0 = (C0.preds || []).length; PR.predExplicit(s0); if (((s0 && s0.coach && s0.coach.preds) || []).length > n0) d = true; } catch (e) { console.warn(e); }
     try { if (PR.datePend(s0)) d = true; } catch (e) { console.warn(e); }
     try { if (PR.planDlSync(s0)) d = true; } catch (e) { console.warn(e); }
-    try { if (PR.predNews31(s0)) d = true; } catch (e) { console.warn(e); }
+    if (oldFC("OLD_FC_NEWS")) try { if (PR.predNews31(s0)) d = true; } catch (e) { console.warn(e); }
     if (d && s0) S.put(s0);
   });
   /* دورِ ۳۱ (forecast، D31-20 tD2 p16/p36، tD4 p37/p38/p47): هر 🎯 ِ تازه‌ای که در همین نوبت ثبت شد سطرِ خبرِ خودش را دارد — با موعد یا بی موعد. پیش‌تر 🎯 ِ بی‌موعد فقط در دفتر بود
@@ -4707,6 +4709,25 @@
       y.news31 = true; did = true; var dd = f.due || y.due || "";
       sysLine25(s0, "🎯 ثبت شد در «🎯 دفترِ پیش‌بینی»: «" + clip(y.text, 70) + "» — " + (f.p != null ? "اطمینان " + fa(f.p) + "٪" : "بی عدد") + " · " + (dd ? "موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "بی موعد — هر وقت نتیجه‌اش معلوم شد بگو «شد» یا «نشد»") + "."); });
     return did; };
+
+  /* ml2-b5 (سوئیچِ FC، runners/ML2B5.md بندِ ۸): با APP.Q31.ML2_FC انبارهٔ ML2 حقیقتِ 🎯 است و a52 (SH.fcLines) فقط می‌گوید چه نوشت و کدام
+     پرسشِ بسته را می‌پرسد؛ واژه‌ها این‌جاست (a52 هیچ حرفِ فارسی ندارد). همان قالبِ خبرِ predNews31 برای ثبت؛ یک سطر برای هر رخداد، تکراری نه. */
+  PR.fcNews = function (s0, kind, r) {
+    if (!s0 || !r) return false; var M = s0.msgs || [], lastSys = M.slice(-12).filter(function (x) { return x && x.role === "sys"; }).map(function (x) { return String(x.text || ""); });
+    var q = clip(String(r.q || r.span || ""), 70), dd = r.due || "", t = "";
+    var OUT = function (o) { return o === "hit" ? "شد" : o === "miss" ? "نشد" : String(o || ""); };
+    if (kind === "book") t = "🎯 ثبت شد در «🎯 دفترِ پیش‌بینی»: «" + q + "» — " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + " · " + (dd ? "موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "بی موعد — هر وقت نتیجه‌اش معلوم شد بگو «شد» یا «نشد»") + ".";
+    else if (kind === "update") t = "🎯 «" + q + "» در همان ردیف: " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + (dd ? " · موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "") + ".";
+    else if (kind === "settle") t = "🎯 داوری ثبت شد: «" + q + "» ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — به گفتهٔ خودت: «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + ".";
+    else if (kind === "reopen") t = "🎯 داوریِ «" + q + "» کنار رفت — همان حرفی را که از آن داوری شده بود اصلاح کردی؛ این پیش‌بینی دوباره باز است.";
+    else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
+    else if (kind === "ask") { var sp = q ? "«" + q + "»" : "آخرین گزارشت";
+      if (r.kind === "fcast_p") t = "❓ 🎯 در " + sp + " کدام عدد اطمینانِ خودت است؟";
+      else if (r.kind === "recheck") t = "❓ 🎯 " + sp + " را نتوانستم داوری کنم — شد یا نشد؟";
+      else t = "❓ 🎯 " + sp + " — شد یا نشد؟"; }
+    if (!t || lastSys.indexOf(t) >= 0) return false;
+    sysLine25(s0, t); return true;
+  };
 
   /* «امروز» (لایهٔ آخر): قول‌های عقب‌افتادهٔ خودش از روزهای پیش، سپس ادغامِ «یک کار، یک سطر» */
   var rawDue23 = A.dueList;

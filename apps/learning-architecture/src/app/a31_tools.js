@@ -85,6 +85,8 @@
         if (!q.value.trim() || num(p.value) == null) { A.toast("پیش‌بینی و احتمال را بنویس.", "bad"); return; }
         S.put({ id: A.uid("fc"), type: "fcast", q: q.value.trim(), p: num(p.value), due: d.value || A.addDays(A.today(), 30), dim: dim.value }); A.render();
       } }, "ثبتِ پیش‌بینی")));
+    /* ml2-b5 (سوئیچِ FC، APP.Q31.ML2_FC): دفتر از انبارهٔ ML2 می‌خواند — اول انبارهٔ هر نشستِ در حافظه در رکوردهای 🎯 نوشته می‌شود (a52 SH.syncFC) */
+    var ML2FC = !!(A.Q31 && A.Q31.ML2_FC && A.SH52 && A.SH52.fcOn && A.SH52.fcOn()); if (ML2FC) { try { A.SH52.syncFC(); } catch (eS) { console.warn(eS); } }
     var all = S.all("fcast").sort(function (a, b) { return String(a.due || "").localeCompare(String(b.due || "")); }), br = A.fcastBrier(all);
     /* دورِ ۲۸ (forecast R4، C91؛ A28-35 oA1): 🎯 ِ داوری‌شده از فهرستِ «باز» بیرون می‌رود — زیرِ «داوری‌شده» با سرانجام و نقلِ خودش، و همان گزینه برای تغییرِ داوری (هیچ کنشی حذف نشد).
        پیش‌تر هر دو با یک «— هنوز — / شد / نشد» کنارِ هم بودند و 🎯 ِ «⇐ شد» باز دیده می‌شد. */
@@ -92,6 +94,7 @@
     var row = function (x) {
         /* پیش‌بینیِ گامِ «🔭 مسئلهٔ حل‌نشدهٔ خودم»: نتیجه را خودِ گام ثبت می‌کند (شد/نشد/تاحدی/انجام نشد) — این‌جا فقط نشان داده و به گام پیوند داده می‌شود تا دو جا ناهم‌خوان نشوند */
         var jd = judged(x), how = jd ? " ⇐ " + x.outcome + (x.judgedBy && x.judgedBy.quote ? " — به گفتهٔ خودت: «" + String(x.judgedBy.quote).slice(0, 80) + "»" : "") : "";
+        if (ML2FC && x.said) how = " (در حرفِ خودت: «" + String(x.said).slice(0, 140) + "»)" + how;   // ml2-b5: ادعای کوتاهِ ردیف با جملهٔ خودش (oA1 t4، pwC2 t3)
         if (x.live && x.live.pid) return h("li", { class: "row gap wrap fc-live" + (jd ? " fc-done" : " fc-open"), dir: "rtl" }, h("span", {}, x.q + " — " + (x.p != null ? fa(x.p) + "٪ · " : "") + (x.due ? "موعد " + A.fdate(x.due) : pend29(x) ? "موعدِ پیشنهادی " + A.fdate(pend29(x)) + " — از حرفِ خودت؛ منتظرِ «آره»ی تو در گفت‌وگو" : "بی موعد — داوری با گزارشِ خودت") + how),
           h("span", { class: "chip fc-liveout" }, x.outcome || "— هنوز —"), h("button", { class: "btn ghost sm fc-golive", type: "button", onclick: function () { A.go("lprob", x.live.pid, "exec"); } }, "🔭 نتیجه در گامِ همان مسئله"));
         return h("li", { class: "row gap wrap " + (jd ? "fc-done" : "fc-open") }, h("span", {}, x.q + " — " + (x.p != null ? fa(x.p) + "٪ · " : "") + (x.due ? "موعد " + A.fdate(x.due) : pend29(x) ? "موعدِ پیشنهادی " + A.fdate(pend29(x)) + " — از حرفِ خودت؛ منتظرِ «آره»ی تو در گفت‌وگو" : "بی موعد — داوری با گزارشِ خودت") + how),
@@ -101,6 +104,11 @@
     root.appendChild(h("section", { class: "card" }, h("h2", {}, "پیش‌بینی‌ها (" + fa(all.length) + ")" + (br ? " · Brier = " + fa(String(br.brier).replace(/(\d)\.(\d)/, "$1٫$2")) + " از " + fa(br.n) + " نتیجه" : "")),
       all.length ? h("div", {}, h("h3", { class: "fc-open-h" }, "باز (" + fa(openL.length) + ")"), openL.length ? h("ul", { class: "plain fc-openl" }, openL.map(row)) : h("p", { class: "small muted" }, "پیش‌بینیِ بازی نمانده."),
         doneL.length ? h("h3", { class: "fc-done-h" }, "داوری‌شده (" + fa(doneL.length) + ")") : null, doneL.length ? h("ul", { class: "plain fc-donel" }, doneL.map(row)) : null) : h("p", { class: "small muted" }, "هنوز پیش‌بینی‌ای ثبت نشده.")));
+    /* ml2-b5: حرف‌هایی که انباره نگه داشته و ثبت نکرده (اطمینان است یا سهم؟ عدد ندارد؟) — دیده می‌شوند، گم نمی‌شوند */
+    var HF = ML2FC && A.SH52.heldFC ? A.SH52.heldFC() : [];
+    if (HF.length) root.appendChild(h("section", { class: "card fc-held", dir: "rtl" }, h("h2", {}, "⏳ نگه‌داشته — ثبت نشده (" + fa(HF.length) + ")"),
+      h("p", { class: "small muted" }, "این‌ها را در گفت‌وگو گفتی ولی روشن نبود اطمینانِ خودت است یا چیزِ دیگر؛ اگر پیش‌بینی است، با عددش بگو."),
+      h("ul", { class: "plain fc-heldl" }, HF.map(function (y) { return h("li", {}, "«" + y.span + "»"); }))));
     return root;
   };
 

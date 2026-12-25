@@ -90,7 +90,30 @@
                    a fix of a forecast that names no forecast id (her objection to a settled verdict) is held as uncertain the same way;
        ML2_STU     a calc judged on an input that has no value in the store (her datum was dropped by the verifier, or never
                    booked) is UNJUDGED (calc.unjudged) — the coach block shows «·», never ✗, and the shadow counts no wrong line */
-  EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false };
+  /* ml2-b5 (coordinator brief ML2B5: the FC defects of the ML2FC live mini-tour, reports/ml2fc/run.md), each behind its own flag, OFF by default:
+       ML2_FCDUE   the shadow's context rows of open forecasts carry their due (a52 SH.open) — A11's after-due half reads it (s20 t7);
+       ML2_FCSURE  a verdict is only an outcome she STATES: a verdict whose words she asks (a question mark in its span or right after it,
+                   V50.askedIn) settles nothing — held, ONE hit / miss question unless the coach's reply asks (s01 t11); a HIT on a forecast
+                   whose words name a count of two or more, while its period is open (its due is today or later), whose words name nothing
+                   of that forecast (no word of it, none of its numbers, not its p) is a quiet hold (dB2 3b: nothing is lost before the due);
+                   the extractor is told the same (its boundary lines: an asked or hedged outcome ⇒ uncertain[fcast_verdict]; tD2 t9);
+       ML2_FCCAL   a forecast's due: a day the page's calendar reads as exactly ONE day is booked on that day even when the model wrote
+                   another (oA1 t3), and a period due («this week / month / year», «next week») is read the way the page's DATE readers
+                   read it (V50.periodDue: oA1 t4, s32 t1, dB2 t1);
+       ML2_FCASK   an uncertain[] forecast item (fcast / fcast_verdict / fcast_update) asks no page question when the coach's reply already
+                   asks — the rule A11, FCKEEP and Q3 follow; the uncertain path never consulted it (oA1 t2, dB3 t6);
+       ML2_FCTOL   her verdict on an approximate forecast with another number IS her ruling of the tolerance when that number is the one a
+                   page hit / miss question asked her about (dB3 t9): booked, and that question is closed by it;
+       ML2_FCOMIT  a percent she wrote in a message where she states forecasts, that no item of the output reads, is never silently lost: held
+                   as an uncertain forecast (a Hold, so the next contexts list it) — a quiet hold, no page question (s20 t2, s32 t1); the
+                   extractor is told that every stated confidence is an item, and that a bounded forecast is the model's own hit / miss
+                   (oA1 t8);
+       ML2_FCEV    a fix of her words that a settled forecast's verdict was taken from (its judgedBy quote, same message) reopens that
+                   verdict — the take36 TK36_FCEV equivalent on the ML2 path (tD2 t11): the forecast is open again with its history, ONE
+                   hit / miss question; a take-back of that fix restores the verdict (the fold without it). Also when the fix's rests name
+                   «verdict» for a forecast settled from that message. */
+  EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
+    ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false };
   function flagOn(n) { return EV.FLAGS[n] === true || !!(A && A.Q31 && A.Q31[n] === true); }
   EV.flagOn = flagOn;
   /* contract ml2.x5 (ml2-gaps, STATE ruling 2 of «ml2-s5 DONE»): a quiet hold of these fields is KEPT as a Hold event with its own src_msg and
@@ -220,11 +243,13 @@
     V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e); if (k && !own(bad, k)) bad[k] = e; });
     var unc = {}; (out.uncertain || []).forEach(function (u, ui) {
       var f = u.field === "data" ? "parts.data" : u.field; unc[f] = true; if (f === "parts") unc["parts.data"] = true;
-      if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
+      if (EV.asks(u) && flagOn("ML2_FCASK") && /^fcast/.test(str(u.field)) && V.asks(str(ctx.reply))) skipped.push({ field: u.field, i: "u" + ui, reason: "FCASK: uncertain " + u.field + " held — the coach's reply already asks, no page question" });
+      else if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
       else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: held as uncertain (a quiet hold, the coach may ask) — and ONLY this item (uncHolds)
         skipped.push({ field: "fcast", i: "u" + ui, reason: "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked for it, no page question (the coach may ask); the other forecasts of the message are booked" });
       } else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
         if (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span && !own(bad, "uncertain#")) holds.push(u); }
+      if (u.field === "fcast" && flagOn("ML2_FCOMIT") && u.span && !own(bad, "uncertain#")) holds.push(u);   // ml2-b5: an uncertain forecast is kept with its words (context.held)
     });
     var defPid = unc.problem_ref ? "" : pref(out.problem_ref);
     function pref(x) { x = str(x); return !x || x === "none" ? "" : x.indexOf("new:") === 0 ? run + "#" + x : x; }
@@ -450,6 +475,12 @@
       if (flagOn("ML2_FCKEEP") && !str(f.span)) {
         skipped.push({ field: "fcast", i: i, reason: "FCKEEP: a confidence «" + str(f.p_span) + "» with no claim of hers in this message — no wordless forecast; held as uncertain (a quiet hold: she answered the coach, who has it)" });
         return ""; }
+      /* ml2-b5 (ML2_FCCAL): a period due is read as the page's DATE readers read it (V50.periodDue); a day the calendar reads as ONE day is
+         booked on that day whatever the model wrote (oA1 t3: the model 2027-01-19, the page 2027-01-20 — the due is no longer dropped) */
+      var calBy = "";
+      if (flagOn("ML2_FCCAL") && f.due && f.due.span && G) { var pd = V.periodDue(f.due.span, base, G);
+        if (pd) { if (str(f.due.iso) !== pd) skipped.push({ field: "fcast", i: i, reason: "FCCAL: due «" + f.due.span + "» read by the page's calendar as " + pd + " (the model said " + str(f.due.iso) + ")" }); f = Object.assign({}, f, { due: Object.assign({}, f.due, { iso: pd }) }); calBy = "page"; }
+        else { var rc = V.whenCheck(f.due, base, G); if (rc.inGrammar && !rc.ok && (rc.isos || []).length === 1) { skipped.push({ field: "fcast", i: i, reason: "FCCAL: due «" + f.due.span + "» is " + rc.isos[0] + " by the page's calendar (the model said " + str(f.due.iso) + ") — the page's day is booked" }); f = Object.assign({}, f, { due: Object.assign({}, f.due, { iso: rc.isos[0] }) }); calBy = "page"; } } }
       /* ml2-b4 (FCKEEP, f29_183): «unresolved» is no competing day — when the page's calendar reads her due as exactly one day, that day is booked */
       if (flagOn("ML2_FCKEEP") && f.due && f.due.span && str(f.due.iso) === "unresolved" && G) { var rr = V.whenCheck(f.due, base, G);
         if (rr.inGrammar && !rr.ok && (rr.isos || []).length === 1) { f = Object.assign({}, f, { due: Object.assign({}, f.due, { iso: rr.isos[0] }) }); skipped.push({ field: "fcast", i: i, reason: "due «" + f.due.span + "» read by the page's calendar as " + rr.isos[0] + " (the model said unresolved)" }); } }
@@ -461,9 +492,25 @@
       /* ml2.x5 (ruling 5): a forecast told together with its outcome — booked settled at once; the outcome span is checked like every span */
       var oc = f.outcome || {}; if (!!str(oc.span) !== !!str(oc.verdict)) return "an outcome needs both her words and a verdict (outcome.span / outcome.verdict)";
       var pf = { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) };
+      if (calBy && pf.due.iso) pf.due.by = calBy;
       if (oc.verdict) pf.outcome = { span: str(oc.span), verdict: str(oc.verdict) };
       push("Forecast", { span: f.span, payload: pf }, f.problem_ref); return "";
     });
+    /* ml2-b5 (ML2_FCOMIT, s20 t2 / s32 t1 — the f28_160 class): in a message where she states forecasts (an fcast item, or an uncertain one),
+       a percent she wrote that NO booking item of the output reads (no span or p_span of any field but others[] holds that number — the model
+       filed both run cases as others[] «narration» / «aside») is never silently lost: held
+       as an uncertain forecast with its own segment of her message (a Hold, so the next contexts list it in held) — a quiet hold, no page
+       question (no rise in closed questions; the coach may ask). The page reads only numerals, the percent sign / word and punctuation */
+    if (flagOn("ML2_FCOMIT") && ((out.fcast || []).length || (out.uncertain || []).some(function (u) { return u && u.field === "fcast"; }))) {
+      /* the strings of every booking field (others[] is no booking: a look-alike the model set aside is still a percent no item books) */
+      var strsO = []; (function walk(v) { if (typeof v === "string") { if (v && V.spanIn(v, text)) strsO.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { if (k !== "others") walk(v[k]); }); })(out);
+      var seenO = {};
+      V.percents(text).forEach(function (pc) {
+        if (strsO.some(function (x) { return V.hasReading(x, pc.v); }) || seenO[pc.seg]) return; seenO[pc.seg] = true;
+        skipped.push({ field: "fcast", i: "omit", reason: "FCOMIT: «" + pc.seg + "» holds a percent (" + pc.v + ") that no item of this output reads — held as an uncertain forecast (a share or a confidence?); a quiet hold, kept with her words" });
+        if (!own(bad, "uncertain#")) holds.push({ field: "fcast", span: pc.seg, options: ["confidence", "share"] });
+      });
+    }
     each("fcast_update", out.fcast_update, function (f) { if (!V.pIn(f.p, f.p_span)) return "p is not a reading of p_span"; push("ForecastUpdate", { span: f.p_span, payload: { fc_id: f.fc_id, p: f.p, p_span: str(f.p_span) } }); return ""; });
     /* ml2-b2 (ruling Q4b, C120): an APPROXIMATE forecast (approx_span: the forecast's own sign of approximation, checked inside its text by
        V50.checkSpans) whose words give no tolerance cannot be settled by an outcome number that is not its number («about 50» against «53»)
@@ -471,6 +518,12 @@
        («that 70 percent forecast of mine») is the forecast's p, not an outcome number. An exact or bounded forecast is compared by the model as before */
     var fcOf = {}; ((ctx.open || {}).fcasts || []).forEach(function (x) { if (x && x.id != null) fcOf[str(x.id)] = x; });
     var replyAsks0 = V.asks(str(ctx.reply));
+    /* ml2-b5 (ML2_FCTOL): the open / parked page hit / miss question (kind which on a forecast verdict) whose quoted span holds one of these numbers */
+    function tolQ(nums) { var hit = "";
+      ((ctx.open || {}).questions || []).forEach(function (q) { if (hit || !q || str(q.kind) !== "which" || !(str(q.status) === "open" || str(q.status) === "parked")) return;
+        var t = str(q.text), a = t.indexOf("\u00ab"), b = t.indexOf("\u00bb", a + 1); if (a < 0 || b < 0 || !/hit/.test(t) || !/miss/.test(t)) return;
+        var rq = V.readings(t.slice(a + 1, b)); if (nums.some(function (x) { return rq.some(function (y) { return V.numEq(x, y); }); })) hit = str(q.id); });
+      return hit; }
     each("fcast_verdict", out.fcast_verdict, function (f, i) {
       if (!f.span) return "a settle needs her words";
       if (secondClose("fcast_verdict", i, f.fc_id, f.span)) return "";
@@ -486,11 +539,32 @@
             return ""; }
           if (str(f.outcome) === "hit") return "A11: «" + sh.join(" ") + "» is only a part of «" + V.fcText(ctx, f.fc_id) + "» after its period — a part met is a miss, not a hit";
         } }
+      /* ml2-b5 (ML2_FCSURE): a verdict is an outcome she STATES. (1) Words she ASKS («so it came out right, didn't it?» — a question mark in the
+         span or right after it, V50.askedIn: punctuation only) settle nothing: held, ONE hit / miss question unless the coach's reply asks.
+         (2) A HIT on a forecast whose words name a count of two or more, while its period is still open (its due is today or later), whose
+         words name nothing of that forecast (no word of it — V50.namesApart's word rule —, none of its numbers, not its p) is a quiet hold:
+         before the due nothing is lost by waiting, and the coach is in the conversation (dB2 3b «yes it came true!») */
+      if (flagOn("ML2_FCSURE")) {
+        if (V.askedIn(f.span, text)) { skipped.push({ field: "fcast_verdict", i: i, reason: "FCSURE: her words «" + str(f.span) + "» ask, they state no outcome — held, nothing settled" + (replyAsks0 ? "; the coach's reply already asks — no page question" : "") });
+          if (!replyAsks0) asks.push({ kind: "which", field: "fcast_verdict", i: i, span: str(f.span), options: ["hit", "miss"], src_msg: mid, why: "FCSURE: a verdict from her question (held)" });
+          return ""; }
+        if (str(f.outcome) === "hit") { var ftS = V.fcText(ctx, f.fc_id), cntS = V.readings(ftS).filter(function (v) { return v >= 2 && v === Math.floor(v); });
+          var frS = fcOf[str(f.fc_id)] || {}, dueS = str(frS.due), isoS = dueS.length === 10 && dueS.charAt(4) === "-" && dueS.charAt(7) === "-", openS = isoS && !!today && dueS >= today;
+          var pS = frS.p == null ? NaN : Number(frS.p), rdS = V.readings(f.span);
+          var namesS = rdS.some(function (v) { return V.readings(ftS).some(function (y) { return V.numEq(v, y); }) || (isFinite(pS) && (V.numEq(v, pS) || V.numEq(v, pS / 100))); }) || V.words(f.span).some(function (w) { return w.length >= 3 && V.words(ftS).some(function (x) { return x === w || (w.length >= 4 && x.length >= 4 && (x.indexOf(w) === 0 || w.indexOf(x) === 0)); }); });
+          if (cntS.length && openS && !namesS) { skipped.push({ field: "fcast_verdict", i: i, reason: "FCSURE: a hit «" + str(f.span) + "» that names nothing of «" + ftS + "» (a whole of several parts) while its period may still be open — a quiet hold, nothing settled" }); return ""; } }
+      }
       if (str(f.approx_span)) {
         var fc = fcOf[str(f.fc_id)] || {}, ft = V.fcText(ctx, f.fc_id), pp = fc.p == null ? NaN : Number(fc.p), fn = V.readings(ft);
         var on = V.readings(f.span).filter(function (x) { return !(isFinite(pp) && (V.numEq(x, pp) || V.numEq(x, pp / 100))); });
-        if (fn.length && on.length && !on.some(function (x) { return fn.some(function (y) { return V.numEq(x, y); }); }))
-          return "her outcome «" + f.span + "» for the approximate forecast «" + ft + "» («" + f.approx_span + "»): no tolerance in its words — hit or miss?";
+        if (fn.length && on.length && !on.some(function (x) { return fn.some(function (y) { return V.numEq(x, y); }); })) {
+          /* ml2-b5 (ML2_FCTOL, dB3 t9 «that 24 minutes also means it came true»): the number of her verdict is the one a page hit / miss question
+             (open or parked) asked her about — her verdict IS the ruling that question asked for: booked, and the question is closed by it */
+          var tq = flagOn("ML2_FCTOL") ? tolQ(on) : null;
+          if (!tq) return "her outcome «" + f.span + "» for the approximate forecast «" + ft + "» («" + f.approx_span + "»): no tolerance in its words — hit or miss?";
+          skipped.push({ field: "fcast_verdict", i: i, reason: "FCTOL: her verdict «" + f.span + "» rules on the number the page asked her about (" + tq + ") — booked, that question closed" });
+          push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome, answers_q: tq } }); return "";
+        }
       }
       push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome } }); return ""; });
     each("guess", out.guess, function (g, i) { push("Guess", { span: g.span, payload: { rid: run + "#g" + (i + 1), text: str(g.span) } }, g.problem_ref); return ""; });
@@ -694,6 +768,22 @@
       trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: why, target: str(target) });
       if (ask) st.asks.push({ kind: "corr", ev: e.id, target: str(target), span: e.span, src_msg: e.src_msg, why: why });
     }
+    /* ml2-b5 (ML2_FCEV — the take36 TK36_FCEV equivalent on the ML2 path, tD2 t11): her fix of words in a message that a SETTLED forecast's
+       verdict was taken from (judgedBy: the same message, and the fixed words and the verdict's words inside one another), or a fix whose rests
+       name «verdict» for a forecast settled from that message, reopens that verdict: the forecast is open again (its outcome kept in
+       outcomeHist, reopened = {by, old, fix}) and ONE closed hit / miss question asks her. Provenance is the quote recorded on the forecast,
+       never a word list. The fold is a pure replay, so a take-back of the fix (the fold without it) restores the verdict exactly */
+    function fcEv(e, t, p, nw) {
+      if (!flagOn("ML2_FCEV") || !t.msg_id) return;
+      var old2 = str(t.old_span), rv = (p.rests || []).indexOf("verdict") >= 0;
+      ORDER.fcasts.forEach(function (id) { var x = M.fcasts[id], jb = x && x.judgedBy; if (!x || !x.outcome || !jb || str(jb.mid) !== str(t.msg_id)) return;
+        var q = str(jb.quote), over = !!q && !!old2 && (V.spanIn(old2, q) || V.spanIn(q, old2)); if (!over && !rv) return;
+        (x.outcomeHist = x.outcomeHist || []).push({ outcome: x.outcome, at: x.outcomeAt, judgedBy: copy(jb), by: e.id, why: over ? "her words it was settled from were fixed" : "her fix's rests name the verdict" });
+        x.reopened = { by: e.id, at: e.at, old: old2, fix: str(nw), from: over ? "quote" : "rests" };
+        delete x.outcome; delete x.outcomeAt; delete x.judgedBy;
+        st.asks.push({ kind: "which", field: "fcast_verdict", ev: e.id, target: id, span: str(x.q), options: ["hit", "miss"], src_msg: e.src_msg, why: "FCEV: the verdict of «" + str(x.q) + "» was taken from her words «" + q + "», which she fixed — hit or miss?" });
+      });
+    }
     function applied(e, target, note) { trail.push({ ev: e.id, kind: e.kind, status: "applied", target: str(target), reason: note || "" }); story(e); }
     /* ml2.x5 (ruling 2): the completing item names the held item; the hold is resolved by it (kept, never erased) */
     function resolveHeld(hid, rid, e, x) { var h = rec("held", hid); x.held = str(hid); if (h && !h.resolved) h.resolved = { by: str(rid), at: e.at, ev: e.id, msg: str((e.payload || {}).when_msg || e.src_msg) }; }
@@ -812,11 +902,11 @@
           st.reopened.push({ result: fin ? str(fin.id) : "", problem_id: fin ? str(fin.problem_id) : str(e.problem_id), msg_id: str(t.msg_id), old: oldW, at: e.at, by: e.id, src_msg: e.src_msg, from: fin ? "store" : "model" });
           return applied(e, fin ? fin.id : t.msg_id, nw ? "her answer rewritten; the solved state reopens" : "her answer taken back; the solved state reopens");
         }
-        if (!nw) { if ((p.rests || []).length) { st.rejected.push({ kind: k, id: str(t.id), msg_id: str(t.msg_id), old: old2, at: e.at, by: e.id, rests: p.rests.slice() }); return applied(e, t.msg_id, "rejected by her words"); } return refuse(e, "no-op: the fix is empty", false, t.msg_id); }
+        if (!nw) { if ((p.rests || []).length) { st.rejected.push({ kind: k, id: str(t.id), msg_id: str(t.msg_id), old: old2, at: e.at, by: e.id, rests: p.rests.slice() }); fcEv(e, t, p, ""); return applied(e, t.msg_id, "rejected by her words"); } return refuse(e, "no-op: the fix is empty", false, t.msg_id); }
         if (!old2) return refuse(e, "no old span to correct", true, t.msg_id);
         if (V.norm(old2) === V.norm(nw)) return refuse(e, "no-op: the fix equals the old span", false, t.msg_id);
         st.said.push({ kind: k, id: str(t.id), msg_id: str(t.msg_id), old: old2, "new": nw, at: e.at, by: e.id, rests: (p.rests || []).slice() });
-        corrList(e, p, t, old2, nw); return applied(e, t.msg_id);
+        corrList(e, p, t, old2, nw); fcEv(e, t, p, nw); return applied(e, t.msg_id);
       }
       return refuse(e, "unsupported target kind " + k, true, t.id);
     }

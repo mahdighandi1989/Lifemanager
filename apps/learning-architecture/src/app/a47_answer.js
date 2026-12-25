@@ -113,7 +113,7 @@
     return L;
   });
   /* 🎯 سرانجام (a41): موضوع = واژه‌ای از متنِ پیش‌بینی، یا «پیش‌بینی/🎯» */
-  ARB.provide("settle", function (s, c) {
+  ARB.provide("settle", function (s, c) { var Q5 = A.Q31 || {}; if (Q5.ML2_FC && Q5.OLD_FC_ASK !== true) return [];   /* ml2-b5 (the FC switch): the old 🎯 questions stay off under APP.Q31.ML2_FC */
     var q = s && s.predAsk, pv = c.prev ? String(c.prev.at || "") : ""; if (!q || q.state !== "open") return [];
     return [{ kind: "settle", id: "predAsk", last: !!pv && String(q.msg || "") === pv, text: "🎯 «" + clip(q.sent, 60) + "» — شد یا نشد؟",
       named: function (t) { if (/پیش[‌\s]?بینی|🎯/.test(t) || /(?:^|[\s،,؛.])پس[\s‌]+(?:شد|نشد)(?![آ-ی])/.test(t)) return true; var W = String(q.sent || "").split(/\s+/).filter(function (w) { return w.length >= 4; }); if (W.some(function (w) { return t.indexOf(w) >= 0; })) return true;
@@ -164,7 +164,7 @@
   });
 
   /* دورِ ۳۲ (ask32، R32-D-13): پرسشِ بستهٔ «داوریِ ⟨…⟩ را به ⟨شد/نشد⟩ عوض کنم؟» (a41 rjAsk32 ⇒ coach.rj32): موضوع = «داوری»، «پیش‌بینی»، یا واژهٔ چهارحرفیِ نامِ همان 🎯 */
-  ARB.provide("rejudge", function (s, c) {
+  ARB.provide("rejudge", function (s, c) { var Q5 = A.Q31 || {}; if (Q5.ML2_FC && Q5.OLD_FC_ASK !== true) return [];   /* ml2-b5 (the FC switch) */
     var Q = s && s.coach && s.coach.rj32, pv = c.prev ? String(c.prev.at || "") : ""; if (!Q || Q.state !== "open") return [];
     if (c.um && String(c.um.at || "") === String(Q.msg || "")) return [];
     return [{ kind: "rejudge", id: "rj32", last: !!pv && String(Q.msg || "") === pv && !Q.parked, text: "🎯 " + clip(Q.lab, 60) + " — «" + Q.was + "» را به «" + Q.want + "» عوض کنم؟",

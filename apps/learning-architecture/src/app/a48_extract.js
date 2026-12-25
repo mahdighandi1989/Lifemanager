@@ -73,6 +73,22 @@
     "- retract: taking back her FINAL answer is target.kind ans (msg_id of that answer), never said.",
     "- defer: a request of hers for something the coach should produce or keep (a letter, a comparison table, a study timetable, a reading list, a reminder for Sunday) that context.reply does not deliver; an empty reply does not deliver it. ask_span = the request itself."
   ];
+  /* ml2-b5 (runners/ML2B5.md items 2 and 6): boundary lines added only behind their own flag (APP.Q31 / EV49.FLAGS, default off), so the
+     prompt is unchanged with the flags off. FCSURE: a verdict is an outcome she STATES (ML2FC run s01 t11, tD2 t9, dB2 3b); FCOMIT: no stated
+     confidence is left out, and a bounded forecast is the model's own hit / miss (s20 t2, s32 t1, oA1 t8 — the old line about an approximate
+     forecast was read as «any other number ⇒ no verdict») */
+  X.GUIDE_B5 = {
+    ML2_FCSURE: [
+      "- fcast_verdict: only an outcome she STATES. An outcome she asks about ('so it came true, didn't it?'), or hedges ('I think it failed', 'it seems not installed', 'no text yet, so probably not') => uncertain {field: fcast_verdict, options: [hit, miss]}, no verdict.",
+      "- fcast_verdict of a forecast of several parts ('both papers by the end of the month'): before its due (context.fcasts[].due) a part done settles nothing and a bare 'yes it came true' is no verdict; after its due, a part not done is a miss."
+    ],
+    ML2_FCOMIT: [
+      "- fcast: every confidence she states in this message is an item — a new fcast, an fcast_update, or an uncertain[fcast] when it may be a share; two forecasts in one message => two items; never leave one out. Her own forecast with a percent is never others[] (not narration, not an aside).",
+      "- fcast_verdict: a BOUNDED forecast ('at least 20 percent more', 'above 6.5', 'by Friday') is settled by you: an outcome inside the bound is a hit, outside a miss. Only an APPROXIMATE forecast ('about 50') with another number and no tolerance of hers is uncertain."
+    ]
+  };
+  function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};
+    Object.keys(X.GUIDE_B5).forEach(function (k) { if (Q[k] === true || F[k] === true) out = out.concat(X.GUIDE_B5[k]); }); return out; }
   X.idLines = function (ctx) {
     var o = (ctx && ctx.open) || {}, out = [];
     X.OPEN_KEYS.forEach(function (k) { var ids = (o[k] || []).map(function (x) { return str(x.id != null ? x.id : x.n); }).filter(Boolean); if (ids.length) out.push(k + ": " + ids.join(", ")); });
@@ -85,7 +101,7 @@
       "Rules: every field is required; empty means you looked and found none ([] / \"\" / null / \"none\" as declared). Every span is an EXACT substring of the message it belongs to (her current message unless a msg_id names another) — no paraphrase, no ellipsis. Refer to records only by the ids listed below, or by local ids of this output (n1, c1, new:1). A calc states its inputs and result; the page evaluates it. Rounding only with her own sign of approximation (approx_span). Two readings that stay possible ⇒ uncertain[] and nothing booked for that field. Never invent a number, a day or an id.",
       "v = \"" + S.v + "\"; msg_id = context.msg.id.",
       "Fields:"
-    ].concat(X.fieldLines(), ["Boundaries (generic examples; her messages are in her own language):"], X.GUIDE);
+    ].concat(X.fieldLines(), ["Boundaries (generic examples; her messages are in her own language):"], X.GUIDE, guideB5());
     var ids = X.idLines(ctx); sys.push(ids.length ? "Open ids you may reference:\n" + ids.join("\n") : "Open ids you may reference: none");
     (opts.examples || []).forEach(function (ex, i) { sys.push("Example " + (i + 1) + ": message " + JSON.stringify(ex.msg) + " ⇒ " + JSON.stringify(ex.expect)); });
     var user = "CONTEXT:\n" + JSON.stringify(ctx);

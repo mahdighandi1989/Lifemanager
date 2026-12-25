@@ -187,6 +187,9 @@
     });
     ((st && st.asks) || []).forEach(function (a) {
       if (!evs[a.ev]) return;   // an older refusal is already in the queue from its own turn
+      /* ml2-b5 (EV49 ML2_FCEV): a verdict the fold reopened asks ONE closed hit / miss question about that forecast (kind which, its own field) */
+      if (a.kind === "which") { out.push({ kind: "which", field: str(a.field), key: [str(a.src_msg), "which", str(a.field), str(a.ev), str(a.target)].join("|"), src: "ev49.fold",
+        vars: { span: str(a.span), options: (a.options || []).slice(), target: str(a.target), why: str(a.why) }, effect: { field: str(a.field), ev: str(a.ev), target: str(a.target), src_msg: str(a.src_msg), why: str(a.why) } }); return; }
       out.push({ kind: "corr", field: "retract", key: [str(a.src_msg), "corr", str(a.ev)].join("|"), src: "ev49.fold",
         vars: { span: str(a.span), target: str(a.target), why: str(a.why) }, effect: { field: "retract", ev: str(a.ev), target: str(a.target), src_msg: str(a.src_msg), why: str(a.why) } });
     });

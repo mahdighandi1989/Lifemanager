@@ -8,7 +8,7 @@
 // Prints per scenario the turns with an FC effect / ask, the store's forecasts at the end, and a summary row; --json writes everything.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
-const LLA = path.join(__dirname, '..'), SRC = path.join(fs.realpathSync(path.join(LLA, 'src')), 'app'), REPO = path.dirname(path.dirname(LLA));
+const LLA = path.join(__dirname, '..'), SRC = process.env.LLA_SRC ? path.resolve(process.env.LLA_SRC, 'app') : path.join(fs.realpathSync(path.join(LLA, 'src')), 'app'), REPO = path.dirname(path.dirname(LLA));   // LLA_SRC=<a checkout's src>: red-first against another source
 const KIT0 = path.join(REPO, 'docs', 'tours', 'polya-batch1', 'kit', 'ml2fc', 'run');
 const SIDS = ['s01', 'pwC2', 'tD2', 'oA1', 'dB2', 's20', 's31', 's28', 's32', 'oC1', 'dB3', 'nB1'];
 const copy = x => x == null ? x : JSON.parse(JSON.stringify(x));
@@ -33,7 +33,15 @@ const KEEP = ['problems', 'steps', 'prereqs', 'sheets', 'goal'];   // page struc
 function replay(sid, flags, kit) {
   const M = load(flags), { SH, Q, clock } = M, D = path.join(kit || KIT0, sid, 'ml2rec');
   const recs = fs.readdirSync(D).filter(f => /\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'))).sort((a, b) => a.turn - b.turn);
-  SH.reset(); const s = { id: sid, msgs: [] }, bx = SH.box(sid); bx.opened = true; bx.q51 = Q.empty();
+  SH.reset(); const s = { id: sid, msgs: [] }, bx = SH.box ? SH.box(sid) : (SH.S[sid] = { sid: sid, log: [], trail: [], state: null, turn: 0, failed: [], unread: [], seeded: {}, opened: false, q51: null, lastAsk: null, chain: null, q: null, before: null });
+  bx.opened = true; bx.q51 = Q.empty();
+  /* a source before ml2-b5 has no SH.step: the same job body as its afterTurn (red-first runs only) */
+  const step = SH.step || function (b, ctx, out, meta) { const EV = M.EV, x = EV.fromExtract(out, ctx, { at: meta.at, by: 'extractor@shadow', run: meta.run, G: M.APP.AGE, log: b.log });
+    x.events.forEach(e => b.log.push(e)); const fr = EV.fold(b.log, {}); b.state = fr.state; b.trail = fr.trail; b.unread = b.unread.filter(u => u !== meta.mid);
+    const okQ = {}; x.events.forEach(e => { if (e.kind === 'Answer') okQ[String((e.payload || {}).question_id)] = true; });
+    const qt = Q.turn(b.q51 || Q.empty(), { turn: meta.mid, answers: (out.answers || []).filter(a => okQ[String(a.question_id)]), cands: Q.fromEv(x, fr.state, {}) }); b.q51 = qt.state; let asked = [];
+    if (qt.ask) { asked = [qt.ask]; b.lastAsk = { id: qt.ask.id, kind: qt.ask.kind, text: Q.render(qt.ask, SH.QTEXT) }; }
+    return { x, fr, qt, asked }; };
   const turns = [];
   for (const r of recs) {
     clock.today = r.ctx.today.iso; clock.now = r.at;
@@ -41,8 +49,16 @@ function replay(sid, flags, kit) {
     const ctx = SH.context(s, um, r.ctx.reply, bx); KEEP.forEach(k => { if (Object.prototype.hasOwnProperty.call(r.ctx.open || {}, k)) ctx.open[k] = copy(r.ctx.open[k]); else delete ctx.open[k]; });
     const T = { t: r.turn, msg: um.text, today: clock.today, ctxFc: copy(ctx.open.fcasts), ok: !!r.ok };
     if (!r.ok) { turns.push(T); continue; }
-    let out = copy(r.out); out = SH.rebase(out, r.ctx, ctx); out.msg_id = ctx.msg.id;
-    const st = SH.step(bx, ctx, out, { at: r.at, run: 't' + r.turn, mid: ctx.msg.id });
+    /* the page's questions of the recording and of this replay are matched by their TEXT (a replay that asks fewer questions numbers them
+       otherwise); an answer to a question this replay never asked is left out — the model answers only the questions it is shown (a replay
+       approximation, listed in T.noQ) */
+    let out = copy(r.out); const qmap = {}, rq = (r.ctx.open || {}).questions || [], cq = ctx.open.questions || [];
+    rq.forEach(q => { const m = cq.find(x => x.text === q.text); if (m) qmap[q.id] = m.id; });
+    T.noQ = (out.answers || []).filter(a => !qmap[a.question_id]).map(a => a.question_id);
+    out.answers = (out.answers || []).filter(a => qmap[a.question_id]).map(a => Object.assign({}, a, { question_id: qmap[a.question_id] }));
+    const rctx = copy(r.ctx); rctx.open.questions = []; delete rctx.open.last_question;
+    out = SH.rebase(out, rctx, ctx); out.msg_id = ctx.msg.id;
+    const st = step(bx, ctx, out, { at: r.at, run: 't' + r.turn, mid: ctx.msg.id });
     const ask = st.asked[0] || null;
     T.ask = ask ? { kind: ask.kind, field: ask.field, span: String((ask.vars || {}).span || ''), why: String((ask.vars || {}).why || (ask.effect || {}).why || '').slice(0, 160), fc: isFC(ask.field) || /fc/.test(String(((ask.effect || {}).target) || '')) } : null;
     T.ev = st.x.events.filter(e => /Forecast|Verdict|Correction|FcReopen/.test(e.kind)).map(e => e.kind + ':' + (e.payload.fc_id || e.payload.rid || (e.payload.target || {}).id || '') + ':' + (e.payload.outcome || (e.payload.p != null ? e.payload.p : '')));
@@ -69,8 +85,8 @@ if (require.main === module) {
   for (const sid of (opt.sids.length ? opt.sids : SIDS)) {
     const R = replay(sid, opt.flags, opt.kit); all.push(R);
     console.log('=== ' + sid + '  asks ' + R.asked + ' (FC ' + R.askedFC + ')  waiting ' + R.waiting);
-    R.turns.forEach(t => { if (!(t.ev && t.ev.length) && !t.ask && !(t.skip && t.skip.length) && !(t.drop && t.drop.length) && !(t.bound && t.bound.length)) return;
-      console.log(' t' + t.t + ' ' + (t.ev || []).join(' ') + (t.ask ? '  ASK ' + t.ask.kind + ':' + t.ask.field + ' «' + t.ask.span.slice(0, 50) + '»' : '') + ((t.bound || []).length ? '  BOUND ' + t.bound.join(',') : ''));
+    R.turns.forEach(t => { if (!(t.ev && t.ev.length) && !t.ask && !(t.skip && t.skip.length) && !(t.drop && t.drop.length) && !(t.bound && t.bound.length) && !(t.noQ && t.noQ.length)) return;
+      console.log(' t' + t.t + ' ' + (t.ev || []).join(' ') + (t.ask ? '  ASK ' + t.ask.kind + ':' + t.ask.field + ' «' + t.ask.span.slice(0, 50) + '»' : '') + ((t.bound || []).length ? '  BOUND ' + t.bound.join(',') : '') + ((t.noQ || []).length ? '  (answer to an unasked ' + t.noQ.join(',') + ' left out)' : ''));
       (t.skip || []).forEach(x => console.log('    skip ' + x)); (t.drop || []).forEach(x => console.log('    drop ' + x)); });
     R.fc.forEach(f => console.log('  FC ' + f.id + ' p' + f.p + ' due ' + (f.due || '-') + ' ' + (f.outcome || 'open') + ' «' + String(f.q).slice(0, 50) + '»'));
     const cs = calibOf(R), cl = labelCalib(sid, opt.kit); console.log('  calib store ' + JSON.stringify(cs) + ' | hand ' + JSON.stringify(cl) + (JSON.stringify(cs) === JSON.stringify(cl) ? '  = ✓' : '  ≠'));

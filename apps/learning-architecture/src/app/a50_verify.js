@@ -34,7 +34,7 @@
     LETTERS: "\u064A\u06CC \u0649\u06CC \u0643\u06A9",
     DIGITS: "\u06F0\u06F9\u0660\u0669",
     STRIP: "\u200C\u200D\u0640\u064B-\u065F\u0670",
-    TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF|?\u061F",
+    TOKENIZER: "\u066B\u066C\u060C\u066A|\u0600-\u06FF|?\u061F|\u061B\u060C",
     NUMWORDS: "صفر=0 یک=1 یه=1 یکی=1 دو=2 سه=3 چهار=4 پنج=5 شش=6 شیش=6 هفت=7 هشت=8 نه=9 ده=10 یازده=11 دوازده=12 سیزده=13 چهارده=14 پانزده=15 پونزده=15 شانزده=16 شونزده=16 هفده=17 هیفده=17 هجده=18 هیجده=18 نوزده=19 بیست=20 سی=30 چهل=40 پنجاه=50 شصت=60 هفتاد=70 هشتاد=80 نود=90 صد=100 یکصد=100 دویست=200 سیصد=300 چهارصد=400 پانصد=500 پونصد=500 ششصد=600 شیشصد=600 هفتصد=700 هشتصد=800 نهصد=900 نیم=0.5 نصف=0.5 ربع=0.25|هزار=1e3 میلیون=1e6 ملیون=1e6 میلیارد=1e9 ملیارد=1e9|join=و dec=ممیز neg=منفی poss=ش,اش,شون,شان|ord=امین,مین,ام,م|سوم=3 سومین=3 اول=1",
     UNITS: "length=متر*1,سانتیمتر*0.01,سانتی متر*0.01,سانت*0.01,میلیمتر*0.001,میلی متر*0.001,کیلومتر*1000,اینچ*0.0254,km*1000,m*1,cm*0.01,mm*0.001|area=مترمربع*1,متر مربع*1,هکتار*10000,m2*1,km2*1000000,cm2*0.0001|volume=لیتر*1,میلیلیتر*0.001,میلی لیتر*0.001,سیسی*0.001,مترمکعب*1000,متر مکعب*1000,l*1,ml*0.001,cc*0.001|mass=گرم*1,کیلوگرم*1000,کیلو*1000,تن*1000000,میلیگرم*0.001,g*1,kg*1000,mg*0.001|time=ثانیه*1,دقیقه*60,ساعت*3600,روز*86400,هفته*604800,ماه*1~cal,سال*12~cal,min*60,h*3600,s*1|money=تومان*10,تومن*10,ریال*1,دلار,یورو,درهم|percent=درصد*1,٪*1,%*1|count=تا*1,عدد*1,نفر*1|suffix=ی,ه|per=بر|perin=در|label=مسئله,مساله,سوال,سؤال,تمرین,فصل,گام,درس,صفحه,بخش,قسمت,بند",
     WEEKDAYS: "شنبه یک|شنبه دو|شنبه سه|شنبه چهار|شنبه پنج|شنبه جمعه",
@@ -47,6 +47,10 @@
   /* ml2-b3 (ruling Q3): does a text ask a question (a question mark of the table)? — the coach's reply already asks */
   var QM_RE = new RegExp("[" + T.TOKENIZER.split("|")[2].replace(/[\]\\^-]/g, "\\$&") + "]");   // TOKENIZER's third section: the question marks (ml2-b3)
   V.asks = function (text) { return QM_RE.test(String(text == null ? "" : text)); };
+  /* ml2-b5: the sentence / clause marks — ASCII . ! ; , and a newline, the question marks (section 3) and TOKENIZER's fourth section (the
+     Arabic semicolon and comma); punctuation only */
+  var SM = T.TOKENIZER.split("|"), SENT_CH = (".!;,\n" + SM[2] + (SM[3] || "")).replace(/[\]\\^-]/g, "\\$&");
+  var END_RE = new RegExp("[" + SENT_CH.replace(/[,]/g, "").replace(SM[3] ? new RegExp("[" + SM[3].slice(1) + "]", "g") : /$^/, "") + "]"), SPLIT_RE = new RegExp("[" + SENT_CH + "]+");   // END: a sentence ends (no comma); SPLIT: a clause
 
   function words(s) { return String(s).split(/\s+/).filter(function (x) { return x !== ""; }); }
   function kv(s) { var o = {}; words(s).forEach(function (e) { var i = e.indexOf("="); o[e.slice(0, i)] = e.slice(i + 1); }); return o; }
@@ -634,6 +638,60 @@
   };
   /* ml2-b3 (coordinator ruling A4, used only behind APP.Q31.ML2_A4): a weekday said on that same weekday reads today AND seven days on (and
      seven days back) — the page's calendar gives them all; null when the span is not such a weekday. ⇒ the readings, sorted */
+  /* ml2-b5 (APP.Q31.ML2_FCCAL, used only for a FORECAST's due): a due named as a period of the calendar, read the way the page's own DATE
+     readers already read it — never a window invented here:
+       «this week» (the table's «this» word + «week»)  ⇒ the end of the Iranian week (the coming Friday; today when today is Friday) — the
+                                                        reading A.willWhen (a36) gives «the end of the week»;
+       «this month» / «this year»                       ⇒ the last day of the Jalali month / year — the day calReadings gives «the end of the
+                                                        month / year» (a forecast «this month» is judged when the month is over);
+       «next week» («week» + the table's «fwd» word)    ⇒ seven days on — A.willWhen's reading of «next week» (calReadings alone offers two
+                                                        days: the next Saturday and seven days on).
+     Only when the span is exactly that shape (at most one other word before it, which must not be a number or a calendar word: «until this
+     month»); ⇒ the ISO day, or "" (not such a span: the caller keeps its own rules). */
+  V.periodDue = function (span, today, G) {
+    G = G === undefined ? (A && A.AGE) : G;
+    if (!G || typeof G.j2g !== "function" || typeof G.g2j !== "function" || !/^\d{4}-\d\d-\d\d$/.test(String(today || ""))) return "";
+    var cells = tokens(norm(span).replace(FOLD_RE, FOLD.charAt(1))).filter(function (c) { return c.k === "w" || c.k === "num" || c.k === "lat"; });
+    if (cells.length < 2 || cells.length > 3) return "";
+    var a = cells[cells.length - 2], b = cells[cells.length - 1], pre = cells.length === 3 ? cells[0] : null;
+    if (pre && (pre.k !== "w" || isNumCell(pre) || V.calWord(pre.v))) return "";
+    var tj = G.g2j(today);
+    if (isW(a, CW["this"])) {
+      if (isW(b, CW.week)) { var fr = today; while (wdOf(fr) !== 5) fr = isoAdd(fr, 1); return fr; }
+      if (isW(b, CW.month) && !monthAt(cells, cells.length - 1)) return monthLast(G, tj[0], tj[1]);
+      if (isW(b, CW.year)) return isoAdd(G.j2g(tj[0] + 1, 1, 1), -1);
+      return "";
+    }
+    if (isW(a, CW.week) && isW(b, CW.fwd)) return isoAdd(today, 7);
+    return "";
+  };
+  /* ml2-b5 (APP.Q31.ML2_FCSURE): is her span ASKED, not stated? — the span holds a question mark of the table, or the first sentence mark after
+     the span in her message is one («…, so it came out right, didn't it?»). Punctuation only (TOKENIZER's question marks and the sentence marks
+     . ! ; and a newline); no word of hers is read. */
+  V.askedIn = function (span, text) {
+    var ns = norm(span), nt = norm(text); if (!ns) return false;
+    if (V.asks(ns)) return true;
+    var at = nt.indexOf(ns); if (at < 0) return false;
+    var rest = nt.slice(at + ns.length), m = END_RE.exec(rest);
+    return !!m && V.asks(m[0]);
+  };
+  /* ml2-b5 (APP.Q31.ML2_FCOMIT): the percents she wrote — every numeral directly followed by a percent sign or the unit table's percent word,
+     with the segment of her message that holds it (her own words between the sentence / clause marks . ! ? ; , and a newline — punctuation
+     only). ⇒ [{v, seg}] (seg is an exact substring of her text) */
+  V.percents = function (text) {
+    var raw = String(text == null ? "" : text), out = [];
+    raw.split(SPLIT_RE).forEach(function (seg) {
+      var tk = tokens(norm(seg));
+      tk.forEach(function (t, k) {
+        var isP = t.k === "pct" || (t.k === "w" && !!UNIT_PCT[t.v]); if (!isP || k === 0) return;
+        var j = k - 1; while (j > 0 && isNumCell(tk[j - 1])) j--;
+        if (!isNumCell(tk[k - 1]) && tk[k - 1].k !== "num") return;
+        var rs = V.readings(tk.slice(j, k).map(function (c) { return c.v; }).join(" "));
+        if (rs.length) { var s0 = seg.trim(); out.push({ v: rs[rs.length - 1], seg: s0 }); }
+      });
+    });
+    return out;
+  };
   V.sameWeekday = function (span, base, G) {
     var r; try { r = V.calReadings(span, base, G); } catch (e) { return null; }
     if (!r.inGrammar || r.isos.indexOf(base) < 0 || r.isos.indexOf(isoAdd(base, 7)) < 0) return null;

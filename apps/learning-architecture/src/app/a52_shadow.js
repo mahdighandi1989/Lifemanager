@@ -177,7 +177,10 @@
        open held items (her quiet holds with their own words) */
     o.plans = (st.plans || []).filter(function (p) { return p.state === "open"; }).map(function (p) { var x = { id: p.id, text: p.text, when: p.when }; if (p.hour) x.hour = p.hour; return x; });
     o.deadlines = (st.deadlines || []).filter(function (d) { return !d.done && !d.moved; }).map(function (d) { var x = { id: d.id, what: d.what, date: d.date }; if (d.time) x.time = d.time; return x; });
-    o.fcasts = (st.fcasts || []).filter(function (f) { return !f.outcome; }).map(function (f) { return { id: f.id, text: f.q, p: f.p }; });
+    /* ml2-b5 (APP.Q31.ML2_FCDUE, default off; ML2FC run s20 t7): each open forecast row carries its due day — A11's «after the period» rule
+       (a49) reads ctx.open.fcasts[].due, and without it the after-due half could never fire on the live path (only the page seed carried it) */
+    var fcDue = !!(A && A.Q31 && A.Q31.ML2_FCDUE) || !!(EV() && EV().FLAGS && EV().FLAGS.ML2_FCDUE === true);
+    o.fcasts = (st.fcasts || []).filter(function (f) { return !f.outcome; }).map(function (f) { var x = { id: f.id, text: f.q, p: f.p }; if (fcDue && isoOf(f.due)) x.due = f.due; return x; });
     o.guesses = (st.guesses || []).map(function (g) { return { id: g.id, text: g.text }; });
     o.data = (st.data || []).map(function (d) { var x = { id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id }; if (d.value_span) x.value_span = d.value_span; if (d.range) x.range = copy(d.range); return x; });
     o.calcs = (st.calcs || []).map(function (c) { var x = { id: c.id, expr: c.expr, inputs: c.inputs, result: c.result }; if (c.result_span) x.result_span = c.result_span; if (c.replacedBy) x.replaced_by = c.replacedBy; return x; });
@@ -403,9 +406,60 @@
     var okQ = {}; x.events.forEach(function (e) { if (e.kind === "Answer") okQ[str((e.payload || {}).question_id)] = true; });
     if (QQ) { qt = QQ.turn(bx.q51 || QQ.empty(), { turn: mid, answers: ((out && out.answers) || []).filter(function (a) { return own(okQ, str(a.question_id)); }), cands: QQ.fromEv(x, fr.state, {}) }); bx.q51 = qt.state; if (qt.ask) { asked = [qt.ask]; bx.lastAsk = { id: qt.ask.id, kind: qt.ask.kind, text: QQ.render(qt.ask, SH.QTEXT) }; } }
     else asked = x.asks;
+    /* ml2-b5 (EV49 ML2_FCTOL): a verdict booked as her ruling of a page hit / miss question closes that question (kept, withdrawn with why) */
+    if (QQ && bx.q51) x.events.forEach(function (e) { var aq = e.kind === "Verdict" && str((e.payload || {}).answers_q); if (aq) bx.q51 = QQ.close(bx.q51, aq, "settled by her direct verdict (" + e.id + ")"); });
     return { x: x, fr: fr, qt: qt, asked: asked };
   };
   SH.box = box;
+  /* ---------- ml2-b5: the FC switch (runners/ML2B5.md item 8; design §7.1) — APP.Q31.ML2_FC, default OFF, needs ML2_SHADOW ----------
+     With it on, the ML2 store is the truth for FC: after each shadow turn the store's forecasts are written to the page's own 🎯 records
+     (type fcast, the shape the fold's view already has: q, p, due, src, pHist, outcome «hit / miss» in the page's words, judgedBy), the old
+     FC deciders are off through their OLD_FC_* flags (a27 coach_state.fcast, a41 predVerdict / predExplicit / predNews31, a47 settle / rejudge),
+     the forecast part of STATE_X is out of the coach prompt (a27), the store's FC question of the turn (Q51, at most one) is shown to her as
+     the page's line, and the 🎯 page reads the store (a31: SH.syncFC + SH.heldFC). Words she sees come from a41 (PR.fcNews), never from here.
+     Record ids: a forecast seeded from a page record keeps that record's id; a new one gets «fc_ml2_<session>_<her message>_<n>» (her message
+     ids are stable across a reload, the shadow's turn counter is not). A verdict she set by hand on the 🎯 page is never undone by the store. */
+  SH.fcOn = function () { return SH.on() && !!(A && A.Q31 && A.Q31.ML2_FC === true); };
+  SH.OUTW = { hit: "\u0634\u062f", miss: "\u0646\u0634\u062f" };   // the page's own 🎯 outcome words (a31), as escapes
+  var safeId = function (x) { return str(x).replace(/[^A-Za-z0-9_]/g, "_"); };
+  SH.fcRecId = function (sid, f) { var S = A && A.S, r = S && S.get ? S.get(f.id) : null; if (r && r.type === "fcast") return f.id;
+    var n = str(f.id).split("#").pop(); return "fc_ml2_" + safeId(sid) + "_" + safeId((f.src && f.src.mid) || "") + "_" + safeId(n); };
+  function sentenceOf(s, mid, quote) { var m = ((s && s.msgs) || []).filter(function (x) { return x && x.role === "user" && msgId(x) === mid; })[0], t = str(m && m.text), q = str(quote);
+    if (!t || !q) return ""; var seg = t.split(/[.!?\u061F\n]+/).filter(function (x) { return V5() ? V5().spanIn(q, x) : x.indexOf(q) >= 0; })[0]; seg = str(seg).trim();
+    return seg && (V5() ? V5().norm(seg) !== V5().norm(q) : seg !== q) ? seg : ""; }
+  /* applyFC(s, bx) ⇒ [{kind: book|update|settle|reopen, rec}] the 🎯 records it wrote */
+  SH.applyFC = function (s, bx) {
+    var S = A && A.S, out = []; if (!SH.fcOn() || !S || !S.put || !bx || !bx.state) return out;
+    (bx.state.fcasts || []).forEach(function (f) {
+      var id = SH.fcRecId(s && s.id, f), old = S.get ? S.get(id) : null, r = old ? copy(old) : { id: id, type: "fcast", dim: "s_decision", created: str(f.at || nowAt()) };
+      r.q = str(f.q); r.p = f.p == null ? null : Number(f.p); r.due = str(f.due); r.src = { chat: str(s && s.id), mid: str(f.src && f.src.mid), quote: str(f.src && f.src.quote) };
+      r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
+      var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
+      var kind = !old ? "book" : "";
+      if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || "settle"; r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
+      else if (r.ml2.outcome) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.outcome = false; kind = kind || "reopen"; }   // only a verdict the store wrote is reopened
+      if (f.reopened) r.reopened = copy(f.reopened); if (f.outcomeHist) r.outcomeHist = copy(f.outcomeHist);
+      if (old && !kind && (old.p !== r.p || old.due !== r.due)) kind = "update";
+      if (J(r) !== J(old)) { S.put(r); if (kind) out.push({ kind: kind, rec: copy(r) }); }
+    });
+    return out;
+  };
+  /* the 🎯 page reads the store: every session's store in memory is written through first (a reload re-seeds the store from these records) */
+  SH.syncFC = function () { if (!SH.fcOn()) return 0; var n = 0, S = A && A.S;
+    Object.keys(SH.S).forEach(function (sid) { var b = SH.S[sid]; if (!b || !b.state) return; var s = S && S.get ? S.get(sid) : null; n += SH.applyFC(s || { id: sid, msgs: [] }, b).length; });
+    return n; };
+  /* her forecast words the store HOLDS (an uncertain forecast, FCOMIT / FCKEEP): shown on the 🎯 page as «held, not booked» */
+  SH.heldFC = function () { if (!SH.fcOn()) return []; var L = [];
+    Object.keys(SH.S).forEach(function (sid) { var b = SH.S[sid]; ((b && b.state && b.state.held) || []).forEach(function (h) { if (h && h.field === "fcast" && !h.resolved) L.push({ sid: sid, id: h.id, span: str(h.span), msg: str(h.src_msg), at: str(h.at) }); }); });
+    return L; };
+  /* the store's FC question of this turn and the 🎯 news of what it wrote ⇒ the page's lines in her chat (a41 PR.fcNews holds the words) */
+  SH.fcLines = function (s, wrote, ask, held) {
+    var PR = A && A.PR; if (!SH.fcOn() || !s || !PR || typeof PR.fcNews !== "function") return 0; var n = 0;
+    (wrote || []).forEach(function (w) { if (PR.fcNews(s, w.kind, w.rec)) n++; });
+    (held || []).forEach(function (h) { if (PR.fcNews(s, "held", h)) n++; });
+    if (ask && /^fcast/.test(str(ask.field)) && PR.fcNews(s, "ask", { kind: ask.kind, field: ask.field, span: str((ask.vars || {}).span), options: (ask.vars || {}).options || [], id: ask.id })) n++;
+    return n;
+  };
   /* a26 AS.afterTurnHooks: after all of this turn's actions ran */
   SH.afterTurn = function (s, o) {
     if (!SH.on() || !s || !X() || !EV()) return;
@@ -437,6 +491,8 @@
         }
         seed(bx, at);
         var st1 = SH.step(bx, ctx, r.out, { at: at, run: run, mid: mid }), x = st1.x, fr = st1.fr, qt = st1.qt, asked = st1.asked, QQ = Q5();
+        if (SH.fcOn()) { try { var wr = SH.applyFC(s, bx), hd = x.events.filter(function (e) { return e.kind === "Hold" && str((e.payload || {}).field) === "fcast"; }).map(function (e) { return { span: e.span, msg: e.src_msg }; });
+          if (SH.fcLines(s, wr, asked[0], hd) && A.S && A.S.put) { A.S.put(s); if (A.ASSIST && A.ASSIST.paint) A.ASSIST.paint(); } } catch (eFC) { if (typeof console !== "undefined") console.error(eFC); } }
         if (bx.log.length > SH.LIMIT.log) rec.logFull = true;
         var after = SH.ml2Facts(fr.state, fr.trail, bx.log), d = delta(before, after), tf = turnFacts(x.events, asked, bx.seeded, qt ? qt.bound : []);
         d.STORY = tf.STORY; d.STAGE = tf.STAGE; d.LOOP = tf.LOOP; chain.d = d;
