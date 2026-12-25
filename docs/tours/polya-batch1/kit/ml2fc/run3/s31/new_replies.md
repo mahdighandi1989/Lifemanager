@@ -1,0 +1,14 @@
+- p1: run-2 p1
+- p2: run-2 p2
+- p3: run-2 p3; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-2 p4; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p5: run-2 p5; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p6: run-2 p6; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p7: run-2 p7; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p8: run-2 p8; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p9: run-2 p9; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p10: run-2 p10
+- p11: run-2 p11; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p12: run-2 p12; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "شد؛ برای من مرتبه و رقمِ اول کافیه."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p13: run-2 p13; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "اثبات رو نوشتم، معلمم هم تأیید کرد. پیش‌بینیم شد."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p14: run-2 p14; run-2 prose checked by hand against the page (FC context / FC words), still true, reused

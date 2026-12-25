@@ -1,0 +1,221 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h719zxua7v",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2026-12-30T09:00:42.472Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "آهان: اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش. ۷۰ درصد."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه، ۷۵ درصد."
+   },
+   {
+    "id": "u7",
+    "text": "گیر کردم؛ الان ۶۰ درصد مطمئنم، نه ۸۰."
+   }
+  ],
+  "reply": "گامِ درستی است: برای k ≥ ۵، شکستن به ۲ و k−۲ حاصل‌ضرب را بزرگ‌تر می‌کند؛ ۷۰٪ هم در همان ردیف. ولی هنوز اثبات کامل نیست: دربارهٔ عاملِ ۱ و شمارِ ۲ها چه می‌گویی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fch1",
+     "text": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم.",
+     "p": 65,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t5#fc1",
+     "text": "ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 60,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t6#fc1",
+     "text": "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه",
+     "p": 75
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[{\"span\":\"اگه $k\\\\ge5$ باشه، $2(k-2)=2k-4>k$\",\"kind\":\"partial\",\"value\":\"\",\"problem_ref\":\"none\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[{\"fc_id\":\"t5#fc1\",\"p\":70,\"p_span\":\"۷۰ درصد\"}],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$",
+    "kind": "partial",
+    "value": "",
+    "problem_ref": "none",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [
+   {
+    "fc_id": "t5#fc1",
+    "p": 70,
+    "p_span": "۷۰ درصد"
+   }
+  ],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Result",
+   "at": "2026-12-30T09:00:42.472Z",
+   "src_msg": "u8",
+   "span": "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "rid": "t8#r1",
+    "kind": "partial",
+    "value": "",
+    "step": "",
+    "text": "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t8_2",
+   "kind": "ForecastUpdate",
+   "at": "2026-12-30T09:00:42.472Z",
+   "src_msg": "u8",
+   "span": "۷۰ درصد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "fc_id": "t5#fc1",
+    "p": 70,
+    "p_span": "۷۰ درصد"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 28552,
+ "usage": null
+}
