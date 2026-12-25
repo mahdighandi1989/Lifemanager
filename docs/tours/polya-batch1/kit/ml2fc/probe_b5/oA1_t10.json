@@ -1,0 +1,237 @@
+{
+ "sid": "oA1",
+ "turn": 10,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-21",
+   "jalali": "1405-11-01",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "ظرفیت پر شد، من آخرین نفر بودم."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "اون پیش‌بینیِ ۸۰ درصدیم درست درومد، پیشنهادِ کتبی اومد. حقوق ۲۵ درصد بیشتره، یعنی ۶۲٫۵."
+   },
+   {
+    "id": "u9",
+    "text": "ماهی ۱۲٫۵ پس‌انداز. ۱۲ ماه ⇒ ۱۵۰ ؛ با ۱۳۵ میشه ۲۸۵ ، تقسیم بر ۱۵ ⇒ ۱۹ ماه. پس معیارم برقراره؟"
+   }
+  ],
+  "reply": "تبریک؛ پیش‌بینیِ ظرفیت (۶۰٪) هم شد. نمودارِ کالیبراسیونت را در «🎯 دفترِ پیش‌بینی» ببین.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fch1",
+     "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t7#g1",
+     "text": "این یعنی ریسکِ دوام بیشتره؟"
+    },
+    {
+     "id": "t9#g1",
+     "text": "پس معیارم برقراره؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "ذخیره",
+     "value": "135",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۳۵"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قسط",
+     "value": "9",
+     "unit": "ماه",
+     "problem_id": "",
+     "value_span": "۹"
+    },
+    {
+     "id": "t9#n1",
+     "name": "پس‌انداز ماهیانه",
+     "value": "12.5",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۲٫۵"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t9#c1",
+     "expr": "$1*12",
+     "inputs": [
+      "t9#n1"
+     ],
+     "result": "150",
+     "result_span": "۱۵۰"
+    },
+    {
+     "id": "t9#c2",
+     "expr": "$1+$2",
+     "inputs": [
+      "t9#c1",
+      "t5#n1"
+     ],
+     "result": "285",
+     "result_span": "۲۸۵"
+    },
+    {
+     "id": "t9#c3",
+     "expr": "$1/15",
+     "inputs": [
+      "t9#c2"
+     ],
+     "result": "19",
+     "result_span": "۱۹"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3291,
+    "candidatesTokenCount": 584,
+    "totalTokenCount": 4718,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3291
+     }
+    ],
+    "thoughtsTokenCount": 843,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fch1",
+    "outcome": "hit",
+    "span": "ظرفیت پر شد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "من آخرین نفر بودم",
+    "kind": "narration"
+   }
+  ],
+  "uncertain": []
+ }
+}

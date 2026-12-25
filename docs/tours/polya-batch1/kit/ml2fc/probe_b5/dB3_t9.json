@@ -1,0 +1,226 @@
+{
+ "sid": "dB3",
+ "turn": 9,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-01",
+   "jalali": "1405-10-11",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "نشد؛ برای من حدود یعنی ±۳. راستی اون ۲۴ دقیقه هم یعنی شد."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "نه ببخشید، همون درسته، شد؛ نصب شده بود."
+   },
+   {
+    "id": "u8",
+    "text": "آزمونِ آزمایشی ۷۶ شد."
+   }
+  ],
+  "reply": "هر دو با تحملِ خودت ثبت می‌شوند: نمرهٔ «حدودِ ۸۰» با ±۳ نشد، و «حدودِ ۲۰ دقیقه» با ۲۴ برای تو شد. آن ۴ نمره در کدام بخشِ آزمون رفت؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این فرمول `=VLOOKUP(A2,$F$2:$G$50,2,FALSE)` جواب نمیده، #N/A میاد.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+     "p": 65
+    },
+    {
+     "id": "t2#fc2",
+     "text": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "",
+     "old": "اکسلِ جدید نصب نشد انگار",
+     "fix": "نصب شده بود",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «تمرین‌ها ۲۴ دقیقه طول کشید.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «آزمونِ آزمایشی ۷۶ شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «آزمونِ آزمایشی ۷۶ شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3239,
+    "candidatesTokenCount": 661,
+    "totalTokenCount": 7272,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3239
+     }
+    ],
+    "thoughtsTokenCount": 3372,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t2#fc1",
+    "outcome": "miss",
+    "span": "نشد",
+    "approx_span": "حدودِ"
+   },
+   {
+    "fc_id": "t2#fc2",
+    "outcome": "hit",
+    "span": "راستی اون ۲۴ دقیقه هم یعنی شد.",
+    "approx_span": "حدودِ"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [
+   {
+    "question_id": "q_which_2",
+    "value": "no",
+    "value_span": "نشد",
+    "span": "نشد"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

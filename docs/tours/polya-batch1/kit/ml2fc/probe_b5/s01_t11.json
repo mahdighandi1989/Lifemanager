@@ -1,0 +1,237 @@
+{
+ "sid": "s01",
+ "turn": 11,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-03",
+   "jalali": "1405-10-13",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u11",
+   "text": "ودیعه هنوز نیومده، ولی پیش‌تأیید رو که گرفته بودم — پس درست درومد دیگه؟"
+  },
+  "prev": [
+   {
+    "id": "u9",
+    "text": "نه، بانکِ مرکزی امروز یه چیزی گفت؛ ۵۰ درصد."
+   },
+   {
+    "id": "u10",
+    "text": "پنج تا ستونِ دیگه اضافه کردم، قیمتِ طلا و … هنوز داده کم دارم."
+   }
+  ],
+  "reply": "پیش‌تأیید گامِ خوبی بود، ولی پیش‌بینی‌ات «هر دو کار تا جمعه» بود؛ جمعه گذشته و ودیعه نیامده، پس آن پیش‌بینی نشد — نیمه‌کاره یعنی «هر دو» برقرار نشد. این «نشد» تصمیمِ خرید را باطل نمی‌کند؛ فقط می‌گوید زمان‌بندیِ ودیعه را خوش‌بینانه دیدی. صاحب‌خانه برای ودیعه چه زمانی گفته؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t4#pl1",
+     "text": "ودیعه رو از صاحب‌خونه پس بگیرم",
+     "when": "2027-01-01"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره",
+     "p": 50,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "و هر دو کار رو تا جمعه انجام میدم: ودیعه رو از صاحب‌خونه پس بگیرم، و پیش‌تأییدِ وام رو بگیرم",
+     "p": 60,
+     "due": "2027-01-01"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t6#g1",
+     "text": "قسط حدودِ ۱۷ میلیون؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "وام",
+     "value": "800000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۰۰ میلیون"
+    },
+    {
+     "id": "t5#n2",
+     "name": "سود سالانه",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳"
+    },
+    {
+     "id": "t5#n3",
+     "name": "مدت وام",
+     "value": "10",
+     "unit": "سال",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3357,
+    "candidatesTokenCount": 654,
+    "totalTokenCount": 6004,
+    "cachedContentTokenCount": 2924,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3357
+     }
+    ],
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2924
+     }
+    ],
+    "thoughtsTokenCount": 1993,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "پیش‌تأیید رو که گرفته بودم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "پس درست درومد دیگه؟",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ }
+}

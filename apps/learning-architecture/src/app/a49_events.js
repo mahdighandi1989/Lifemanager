@@ -590,7 +590,24 @@
       var noFix = r.mode === "fix" && str(r.fix_value) === "" && str(r.fix_span) === "" && str(fr.lo) === "" && str(fr.hi) === "" && !str(r.fix_expr) && !str(w.span) && !(r.rests || []).length;
       return noTarget && noFix;
     }
-    each("retract", out.retract, function (r, i) {
+    /* ml2-b5 (ML2_FCOMIT, s20 t3 of the probe): the extractor names a HELD forecast item (context.held, field fcast) as the target of her fix
+       and her fix gives the confidence («I mean 60 percent probability») — the held claim is completed: ONE Forecast with the held item's words
+       (verified when it was held, in its own message) and her new p (one percent reading of her fix, inside this message); the hold resolves.
+       The model's own statement, the page's verification — the x7 held_id the schema does not have yet, on the retract it does have */
+    var retr = out.retract;
+    if (flagOn("ML2_FCOMIT")) retr = (out.retract || []).map(function (r, i) { var tg = (r && r.target) || {}, hf = tg.kind === "fcast" && str(tg.id) ? heldOf(tg.id) : null;
+      if (!hf || str(hf.field) !== "fcast") return r;
+      var fs0 = str(r.fix_span), ps = fs0 && V.spanIn(fs0, text) ? V.readings(fs0).filter(function (v) { return v > 0 && v <= 100 && v === Math.floor(v); }) : [];
+      var pu = ps.filter(function (v, k) { return ps.indexOf(v) === k; });
+      if (pu.length !== 1) { dropped.push({ field: "retract", i: i, reason: "FCOMIT: a fix of the held forecast «" + str(hf.span) + "» needs ONE confidence of hers in its words (" + (fs0 ? "«" + fs0 + "» reads " + J(pu) : "no fix words") + ")" }); return null; }
+      /* its due: her fix's own when (checked by the calendar like every when), else the one day the page's calendar reads in the held words */
+      var dh = { span: "", hour: "", iso: "" }, rw = r.when || {};
+      if (str(rw.span) && G && !whenOk(rw)) dh = whenOf(rw);
+      else if (G) { var rh = V.calReadings(str(hf.span), base, G); if (rh.inGrammar && (rh.isos || []).length === 1) dh = { span: "", hour: "", iso: rh.isos[0], by: "page" }; }
+      push("Forecast", { span: str(hf.span), src_msg: str(hf.msg_id), payload: { rid: run + "#fch" + (i + 1), q: str(hf.span), p: pu[0], p_span: fs0, p_msg: mid, due: dh, held_id: str(hf.id) } });
+      skipped.push({ field: "retract", i: i, reason: "FCOMIT: her fix «" + fs0 + "» completes the held forecast «" + str(hf.span) + "» (" + str(hf.id) + ") — booked with p " + pu[0] });
+      return null; });
+    each("retract", retr, function (r, i) {
       var tg = r.target || {};
       if (emptyRetract(r)) {
         skipped.push({ field: "retract", i: i, reason: "held as uncertain (Q3): it names neither a target nor a fix" + (replyAsks ? "; the coach's reply already asks — no page question" : "") });
@@ -970,6 +987,7 @@
         case "Forecast":
           x = { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] };
           if (p.outcome && p.outcome.verdict) { x.outcome = outWord(p.outcome.verdict); x.outcomeAt = e.at; x.judgedBy = { kind: "chat", mid: e.src_msg, quote: str(p.outcome.span) }; }   // ml2.x5: told with its outcome ⇒ settled at once
+          if (p.held_id) { resolveHeld(p.held_id, p.rid, e, x); if (p.p_msg) x.pMsg = str(p.p_msg); }   // ml2-b5 (FCOMIT): a held forecast completed by her confidence
           put("fcasts", p.rid, x); break;
         case "ForecastUpdate":
           x = rec("fcasts", p.fc_id); if (!x || x.outcome) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open forecast " + p.fc_id, target: p.fc_id }); return; }

@@ -1,0 +1,229 @@
+{
+ "sid": "s20",
+ "turn": 7,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-22",
+   "jalali": "1405-11-02",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "اولی رو که فرستاده بودم، دومی هفتهٔ بعد میره. یکیش رسید، پس درست درومد دیگه؟"
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "میشه ۰٫۶۷۲. با برنامهٔ ششم $1-0.8^6=0.738$. ارزشش رو داره؟"
+   },
+   {
+    "id": "u6",
+    "text": "اولی رو فرستادم!"
+   }
+  ],
+  "reply": "آخرِ ماه گذشت و فقط یکی رفت، پس پیش‌بینیِ «هر دو تا آخرِ ماه» نشد — نیمه یعنی «هر دو» برقرار نشد. برنامهٔ دومی را با مهلتِ برنامه‌ها بسنج: دومی پیش از مهلتِ کدام برنامه باید برسد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t4#new:1",
+     "title": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+     "p": 75,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "دعوت به مصاحبه میشم",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t4#g1",
+     "text": "احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "احتمال پذیرش در هر برنامه",
+     "value": "0.2",
+     "unit": "",
+     "problem_id": "t4#new:1",
+     "value_span": "۰٫۲"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t5#c1",
+     "expr": "1-(1-$1)^5",
+     "inputs": [
+      "t4#n1"
+     ],
+     "result": "0.672",
+     "result_span": "۰٫۶۷۲"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3280,
+    "candidatesTokenCount": 694,
+    "totalTokenCount": 7894,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3280
+     }
+    ],
+    "thoughtsTokenCount": 3920,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [
+   {
+    "span": "دومی هفتهٔ بعد میره",
+    "what_span": "دومی هفتهٔ بعد میره",
+    "when": {
+     "span": "هفتهٔ بعد",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "none",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "miss",
+    "span": "دومی هفتهٔ بعد میره",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

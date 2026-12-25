@@ -68032,10 +68032,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   X.GUIDE_B5 = {
     ML2_FCSURE: [
       "- fcast_verdict: only an outcome she STATES. An outcome she asks about ('so it came true, didn't it?'), or hedges ('I think it failed', 'it seems not installed', 'no text yet, so probably not') => uncertain {field: fcast_verdict, options: [hit, miss]}, no verdict.",
-      "- fcast_verdict of a forecast of several parts ('both papers by the end of the month'): before its due (context.fcasts[].due) a part done settles nothing and a bare 'yes it came true' is no verdict; after its due, a part not done is a miss."
+      "- fcast_verdict of a forecast of several parts ('both papers by the end of the month'): before its due (context.fcasts[].due) a part done settles nothing and a bare 'yes it came true' is no verdict; after its due, her stated fact that a part is not done ('the second one goes next week', 'only that one chapter') is a miss — the verdict's span is that fact, and a question she adds ('so it came true, didn't it?') does not make it uncertain."
     ],
     ML2_FCOMIT: [
       "- fcast: every confidence she states in this message is an item — a new fcast, an fcast_update, or an uncertain[fcast] when it may be a share; two forecasts in one message => two items; never leave one out. Her own forecast with a percent is never others[] (not narration, not an aside).",
+      "- a HELD forecast (context.held, field fcast) that this message completes with her confidence ('I mean 60 percent probability') => retract {mode: fix, target: {kind: fcast, id: the held id, msg_id, old_span: the held span}, fix_span: her confidence words}; no new fcast item for it.",
       "- fcast_verdict: a BOUNDED forecast ('at least 20 percent more', 'above 6.5', 'by Friday') is settled by you: an outcome inside the bound is a hit, outside a miss. Only an APPROXIMATE forecast ('about 50') with another number and no tolerance of hers is uncertain."
     ]
   };
@@ -68753,7 +68754,24 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var noFix = r.mode === "fix" && str(r.fix_value) === "" && str(r.fix_span) === "" && str(fr.lo) === "" && str(fr.hi) === "" && !str(r.fix_expr) && !str(w.span) && !(r.rests || []).length;
       return noTarget && noFix;
     }
-    each("retract", out.retract, function (r, i) {
+    /* ml2-b5 (ML2_FCOMIT, s20 t3 of the probe): the extractor names a HELD forecast item (context.held, field fcast) as the target of her fix
+       and her fix gives the confidence («I mean 60 percent probability») — the held claim is completed: ONE Forecast with the held item's words
+       (verified when it was held, in its own message) and her new p (one percent reading of her fix, inside this message); the hold resolves.
+       The model's own statement, the page's verification — the x7 held_id the schema does not have yet, on the retract it does have */
+    var retr = out.retract;
+    if (flagOn("ML2_FCOMIT")) retr = (out.retract || []).map(function (r, i) { var tg = (r && r.target) || {}, hf = tg.kind === "fcast" && str(tg.id) ? heldOf(tg.id) : null;
+      if (!hf || str(hf.field) !== "fcast") return r;
+      var fs0 = str(r.fix_span), ps = fs0 && V.spanIn(fs0, text) ? V.readings(fs0).filter(function (v) { return v > 0 && v <= 100 && v === Math.floor(v); }) : [];
+      var pu = ps.filter(function (v, k) { return ps.indexOf(v) === k; });
+      if (pu.length !== 1) { dropped.push({ field: "retract", i: i, reason: "FCOMIT: a fix of the held forecast «" + str(hf.span) + "» needs ONE confidence of hers in its words (" + (fs0 ? "«" + fs0 + "» reads " + J(pu) : "no fix words") + ")" }); return null; }
+      /* its due: her fix's own when (checked by the calendar like every when), else the one day the page's calendar reads in the held words */
+      var dh = { span: "", hour: "", iso: "" }, rw = r.when || {};
+      if (str(rw.span) && G && !whenOk(rw)) dh = whenOf(rw);
+      else if (G) { var rh = V.calReadings(str(hf.span), base, G); if (rh.inGrammar && (rh.isos || []).length === 1) dh = { span: "", hour: "", iso: rh.isos[0], by: "page" }; }
+      push("Forecast", { span: str(hf.span), src_msg: str(hf.msg_id), payload: { rid: run + "#fch" + (i + 1), q: str(hf.span), p: pu[0], p_span: fs0, p_msg: mid, due: dh, held_id: str(hf.id) } });
+      skipped.push({ field: "retract", i: i, reason: "FCOMIT: her fix «" + fs0 + "» completes the held forecast «" + str(hf.span) + "» (" + str(hf.id) + ") — booked with p " + pu[0] });
+      return null; });
+    each("retract", retr, function (r, i) {
       var tg = r.target || {};
       if (emptyRetract(r)) {
         skipped.push({ field: "retract", i: i, reason: "held as uncertain (Q3): it names neither a target nor a fix" + (replyAsks ? "; the coach's reply already asks — no page question" : "") });
@@ -69133,6 +69151,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         case "Forecast":
           x = { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] };
           if (p.outcome && p.outcome.verdict) { x.outcome = outWord(p.outcome.verdict); x.outcomeAt = e.at; x.judgedBy = { kind: "chat", mid: e.src_msg, quote: str(p.outcome.span) }; }   // ml2.x5: told with its outcome ⇒ settled at once
+          if (p.held_id) { resolveHeld(p.held_id, p.rid, e, x); if (p.p_msg) x.pMsg = str(p.p_msg); }   // ml2-b5 (FCOMIT): a held forecast completed by her confidence
           put("fcasts", p.rid, x); break;
         case "ForecastUpdate":
           x = rec("fcasts", p.fc_id); if (!x || x.outcome) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open forecast " + p.fc_id, target: p.fc_id }); return; }
@@ -69311,7 +69330,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ml2-b5: the sentence / clause marks — ASCII . ! ; , and a newline, the question marks (section 3) and TOKENIZER's fourth section (the
      Arabic semicolon and comma); punctuation only */
   var SM = T.TOKENIZER.split("|"), SENT_CH = (".!;,\n" + SM[2] + (SM[3] || "")).replace(/[\]\\^-]/g, "\\$&");
-  var END_RE = new RegExp("[" + SENT_CH.replace(/[,]/g, "").replace(SM[3] ? new RegExp("[" + SM[3].slice(1) + "]", "g") : /$^/, "") + "]"), SPLIT_RE = new RegExp("[" + SENT_CH + "]+");   // END: a sentence ends (no comma); SPLIT: a clause
+  var END_RE = new RegExp("[" + SENT_CH + "\u2014]"), SPLIT_RE = new RegExp("[" + SENT_CH + "]+");   // END: her clause ends (a comma or a dash too — the question is the last clause's); SPLIT: a clause
 
   function words(s) { return String(s).split(/\s+/).filter(function (x) { return x !== ""; }); }
   function kv(s) { var o = {}; words(s).forEach(function (e) { var i = e.indexOf("="); o[e.slice(0, i)] = e.slice(i + 1); }); return o; }
@@ -69926,9 +69945,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (isW(a, CW.week) && isW(b, CW.fwd)) return isoAdd(today, 7);
     return "";
   };
-  /* ml2-b5 (APP.Q31.ML2_FCSURE): is her span ASKED, not stated? — the span holds a question mark of the table, or the first sentence mark after
-     the span in her message is one («…, so it came out right, didn't it?»). Punctuation only (TOKENIZER's question marks and the sentence marks
-     . ! ; and a newline); no word of hers is read. */
+  /* ml2-b5 (APP.Q31.ML2_FCSURE): is her span ASKED, not stated? — the span holds a question mark of the table, or the first clause mark after
+     the span in her message is one («so it came out right, didn't it?»). A fact she states in an earlier clause («the deposit has not come
+     yet, — so it came true?») is stated: the question is the last clause's. Punctuation only (the question marks, . ! ; , the dash, newline). */
   V.askedIn = function (span, text) {
     var ns = norm(span), nt = norm(text); if (!ns) return false;
     if (V.asks(ns)) return true;

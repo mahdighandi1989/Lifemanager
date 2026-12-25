@@ -1,0 +1,202 @@
+{
+ "sid": "oA1",
+ "turn": 3,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "منظورم اینه که ۶۰ درصد احتمال میدم تا آخرِ ماه ظرفیت پر شه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "یه پیشنهادِ شفاهی دارم. ۸۰ درصد مطمئنم تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن."
+   },
+   {
+    "id": "u2",
+    "text": "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه، ۷۰ درصد مطمئنم؛ و ۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه."
+   }
+  ],
+  "reply": "روشن شد: ۶۰٪ احتمال که ظرفیت تا آخرِ ماه پر شود؛ این هم سومین پیش‌بینی. حالا معیارِ خودت برای رفتن چیست؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t2#h1",
+     "field": "fcast",
+     "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "options": [
+      "۶۰ درصد ظرفیت",
+      "۶۰ درصد اطمینان"
+     ],
+     "msg_id": "u2"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3077,
+    "candidatesTokenCount": 690,
+    "totalTokenCount": 5606,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3077
+     }
+    ],
+    "thoughtsTokenCount": 1839,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "منظورم اینه که ۶۰ درصد احتمال میدم تا آخرِ ماه ظرفیت پر شه.",
+    "mode": "fix",
+    "target": {
+     "kind": "fcast",
+     "id": "t2#h1",
+     "msg_id": "u2",
+     "old_span": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه"
+    },
+    "fix_span": "۶۰ درصد احتمال میدم",
+    "fix_value": "60",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

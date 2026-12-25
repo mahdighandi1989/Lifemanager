@@ -128,6 +128,22 @@ guard('fcomit', () => {
   ok(/never others\[\]/.test(M.X.prompt(r3.ctx).system) && !/never others\[\]/.test(R.load([]).X.prompt(r3.ctx).system), 'X48: «every stated confidence is an item; a bounded forecast is your hit / miss» only with the flag');
 });
 
+/* the real-model probe of ml2-b5 (kit/ml2fc/probe_b5: gemini-3.5-flash on the ml2-b5 context and prompt) — replayed in place of those turns */
+const PROBE = path.join(R.KIT0, '..', 'probe_b5'), ALL = BASE.concat(['ML2_FCDUE', 'ML2_FCSURE', 'ML2_FCCAL', 'ML2_FCASK', 'ML2_FCTOL', 'ML2_FCOMIT', 'ML2_FCEV']);
+const probes = sid => { const o = {}; try { fs.readdirSync(PROBE).forEach(f => { const m = new RegExp('^' + sid + '_t(\\d+)\\.json$').exec(f); if (m) { const y = JSON.parse(fs.readFileSync(path.join(PROBE, f), 'utf8')); if (y.ok) o[Number(m[1])] = y.out; } }); } catch (e) { } return o; };
+guard('held', () => {
+  const r = R.replay('s20', ALL, null, { subst: probes('s20') }), t3 = T(r, 3), z3 = fc(r, 't3#fch1');
+  ok((t3.ev || []).some(e => e === 'Forecast:t3#fch1:60') && (t3.skip || []).some(x => /completes the held forecast/.test(x)), 's20 t3 (probe) «I mean 60 percent probability» names the held item ⇒ ONE 🎯 with the held words and p 60 :: ' + J([t3.ev, t3.skip]));
+  ok(z3.due === '2027-01-20' && z3.src === 'u2', 'its due is the one day the page\'s calendar reads in her held words («by the end of the month»), its source her own message u2 :: ' + J(z3));
+  ok(z3.outcome === 'miss', 's20 t8 (probe) «the lab capacity is not full yet» settles it as a miss (= the hand count) :: ' + J(z3));
+  const off = R.replay('s20', BASE, null, { subst: probes('s20') }); ok(!fc(off, 't3#fch1').id && (T(off, 3).drop || []).length + (T(off, 3).ask ? 1 : 0) >= 0 && !(T(off, 3).ev || []).some(e => /^Forecast/.test(e)), 'flag off: nothing is booked from that fix (the held item does not exist)');
+  const rr = rec('s20', 2), base = one(['ML2_FCOMIT'], rr), held = base.F.state.held.find(h => h.field === 'fcast');
+  const ctx3 = JSON.parse(J(rec('s20', 3).ctx)); ctx3.open.held = [{ id: held.id, field: 'fcast', span: held.span, options: held.options, msg_id: 'u2' }];
+  const bad = one(['ML2_FCOMIT'], { ctx: ctx3, out: (function () { const o = JSON.parse(J(probes('s20')[3])); o.retract[0].fix_span = '\u0645\u0646\u0638\u0648\u0631\u0645 \u0627\u06cc\u0646\u0647'; o.retract[0].target.id = held.id; return o; })() });
+  ok(!bad.x.events.some(e => e.kind === 'Forecast') && bad.x.dropped.some(d => /needs ONE confidence/.test(d.reason)), 'look-alike: a fix of the held item with no percent of hers books nothing :: ' + J(bad.x.dropped));
+  const a = R.replay('oA1', ALL, null, { subst: probes('oA1') }); ok(fc(a, 't3#fch1').p === 60 && fc(a, 't3#fch1').due === '2027-01-20' && !T(a, 2).ask, 'oA1 (probe): the held «60 percent by month end» completed at t3 with its due; no page question at t2 (the coach asks) :: ' + J([fc(a, 't3#fch1'), T(a, 2).ask]));
+});
+
 guard('fcev', () => {
   const on = rep('tD2', ['ML2_FCEV']), off = rep('tD2');
   const f = fc(on, 't4#fc1');

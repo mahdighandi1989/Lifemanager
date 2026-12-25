@@ -50,7 +50,7 @@
   /* ml2-b5: the sentence / clause marks — ASCII . ! ; , and a newline, the question marks (section 3) and TOKENIZER's fourth section (the
      Arabic semicolon and comma); punctuation only */
   var SM = T.TOKENIZER.split("|"), SENT_CH = (".!;,\n" + SM[2] + (SM[3] || "")).replace(/[\]\\^-]/g, "\\$&");
-  var END_RE = new RegExp("[" + SENT_CH.replace(/[,]/g, "").replace(SM[3] ? new RegExp("[" + SM[3].slice(1) + "]", "g") : /$^/, "") + "]"), SPLIT_RE = new RegExp("[" + SENT_CH + "]+");   // END: a sentence ends (no comma); SPLIT: a clause
+  var END_RE = new RegExp("[" + SENT_CH + "\u2014]"), SPLIT_RE = new RegExp("[" + SENT_CH + "]+");   // END: her clause ends (a comma or a dash too — the question is the last clause's); SPLIT: a clause
 
   function words(s) { return String(s).split(/\s+/).filter(function (x) { return x !== ""; }); }
   function kv(s) { var o = {}; words(s).forEach(function (e) { var i = e.indexOf("="); o[e.slice(0, i)] = e.slice(i + 1); }); return o; }
@@ -665,9 +665,9 @@
     if (isW(a, CW.week) && isW(b, CW.fwd)) return isoAdd(today, 7);
     return "";
   };
-  /* ml2-b5 (APP.Q31.ML2_FCSURE): is her span ASKED, not stated? — the span holds a question mark of the table, or the first sentence mark after
-     the span in her message is one («…, so it came out right, didn't it?»). Punctuation only (TOKENIZER's question marks and the sentence marks
-     . ! ; and a newline); no word of hers is read. */
+  /* ml2-b5 (APP.Q31.ML2_FCSURE): is her span ASKED, not stated? — the span holds a question mark of the table, or the first clause mark after
+     the span in her message is one («so it came out right, didn't it?»). A fact she states in an earlier clause («the deposit has not come
+     yet, — so it came true?») is stated: the question is the last clause's. Punctuation only (the question marks, . ! ; , the dash, newline). */
   V.askedIn = function (span, text) {
     var ns = norm(span), nt = norm(text); if (!ns) return false;
     if (V.asks(ns)) return true;

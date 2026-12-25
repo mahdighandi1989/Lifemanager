@@ -1,0 +1,208 @@
+{
+ "sid": "oA1",
+ "turn": 8,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-07",
+   "jalali": "1405-10-17",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "اون پیش‌بینیِ ۸۰ درصدیم درست درومد، پیشنهادِ کتبی اومد. حقوق ۲۵ درصد بیشتره، یعنی ۶۲٫۵."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "گزارش اومد، رشد داشتن — پیش‌بینیم درست درومد. البته یکیشون گفت تیمش نصف شده."
+   },
+   {
+    "id": "u7",
+    "text": "نصف شدنِ تیم نگرانم کرده. این یعنی ریسکِ دوام بیشتره؟"
+   }
+  ],
+  "reply": "دو خبرِ خوب: پیشنهادِ کتبی آمد (پیش‌بینیِ ۸۰٪ شد)، و ۲۵٪ بیشتر یعنی پیش‌بینیِ «دست‌کم ۲۰٪» هم شد. با ۶۲٫۵ و قسط و هزینه‌هایت، ماهی چقدر پس‌انداز می‌ماند؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t7#g1",
+     "text": "این یعنی ریسکِ دوام بیشتره؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "ذخیره",
+     "value": "135",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۳۵"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قسط",
+     "value": "9",
+     "unit": "ماه",
+     "problem_id": "",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3196,
+    "candidatesTokenCount": 600,
+    "totalTokenCount": 7162,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3196
+     }
+    ],
+    "thoughtsTokenCount": 3366,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "hit",
+    "span": "پیش‌بینیِ ۸۰ درصدیم درست درومد",
+    "approx_span": ""
+   },
+   {
+    "fc_id": "t2#fc1",
+    "outcome": "hit",
+    "span": "حقوق ۲۵ درصد بیشتره",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

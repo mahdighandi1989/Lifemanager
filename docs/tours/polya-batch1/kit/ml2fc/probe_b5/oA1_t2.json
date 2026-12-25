@@ -1,0 +1,190 @@
+{
+ "sid": "oA1",
+ "turn": 2,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه، ۷۰ درصد مطمئنم؛ و ۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "یه پیشنهادِ شفاهی دارم. ۸۰ درصد مطمئنم تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن."
+   }
+  ],
+  "reply": "حقوقِ دست‌کم ۲۰٪ بیشتر با ۷۰٪ ثبت می‌شود. «۶۰ درصد» ِ دوم را دو جور می‌شود خواند: یعنی ۶۰٪ ِ ظرفیتشان پر می‌شود، یا ۶۰٪ مطمئنی که ظرفیت تا آخرِ ماه پر می‌شود — منظورت کدام است؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 2980,
+    "candidatesTokenCount": 678,
+    "totalTokenCount": 5628,
+    "cachedContentTokenCount": 2581,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2980
+     }
+    ],
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 2581
+     }
+    ],
+    "thoughtsTokenCount": 1970,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+    "p": 70,
+    "p_span": "۷۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast",
+    "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+    "options": [
+     "۶۰ درصد ظرفیت",
+     "۶۰ درصد اطمینان"
+    ]
+   }
+  ]
+ }
+}

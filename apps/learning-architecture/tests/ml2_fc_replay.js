@@ -30,7 +30,8 @@ function load(flags) {
 }
 const KEEP = ['problems', 'steps', 'prereqs', 'sheets', 'goal'];   // page structure the node cannot rebuild
 
-function replay(sid, flags, kit) {
+function replay(sid, flags, kit, opts) {
+  opts = opts || {};   // {subst: {turn: out} — another output for that turn (a probe), ctxAt: turn — stop there and return {ctx, M}}
   const M = load(flags), { SH, Q, clock } = M, D = path.join(kit || KIT0, sid, 'ml2rec');
   const recs = fs.readdirSync(D).filter(f => /\.json$/.test(f)).map(f => JSON.parse(fs.readFileSync(path.join(D, f), 'utf8'))).sort((a, b) => a.turn - b.turn);
   SH.reset(); const s = { id: sid, msgs: [] }, bx = SH.box ? SH.box(sid) : (SH.S[sid] = { sid: sid, log: [], trail: [], state: null, turn: 0, failed: [], unread: [], seeded: {}, opened: false, q51: null, lastAsk: null, chain: null, q: null, before: null });
@@ -48,6 +49,8 @@ function replay(sid, flags, kit) {
     const um = { role: 'user', text: r.ctx.msg.text, seq: Number(String(r.msg_id).replace(/^u/, '')) || r.turn, at: r.at }; s.msgs.push(um);
     const ctx = SH.context(s, um, r.ctx.reply, bx); KEEP.forEach(k => { if (Object.prototype.hasOwnProperty.call(r.ctx.open || {}, k)) ctx.open[k] = copy(r.ctx.open[k]); else delete ctx.open[k]; });
     const T = { t: r.turn, msg: um.text, today: clock.today, ctxFc: copy(ctx.open.fcasts), ok: !!r.ok };
+    if (opts.ctxAt === r.turn) return { ctx: copy(ctx), M, rec: r };
+    if (opts.subst && opts.subst[r.turn]) { const o2 = copy(opts.subst[r.turn]); o2.msg_id = ctx.msg.id; T.probe = true; const st2 = step(bx, ctx, o2, { at: r.at, run: 't' + r.turn, mid: ctx.msg.id }); fill(T, st2); turns.push(T); continue; }
     if (!r.ok) { turns.push(T); continue; }
     /* the page's questions of the recording and of this replay are matched by their TEXT (a replay that asks fewer questions numbers them
        otherwise); an answer to a question this replay never asked is left out — the model answers only the questions it is shown (a replay
@@ -59,13 +62,15 @@ function replay(sid, flags, kit) {
     const rctx = copy(r.ctx); rctx.open.questions = []; delete rctx.open.last_question;
     out = SH.rebase(out, rctx, ctx); out.msg_id = ctx.msg.id;
     const st = step(bx, ctx, out, { at: r.at, run: 't' + r.turn, mid: ctx.msg.id });
+    fill(T, st); turns.push(T);
+  }
+  function fill(T, st) {
     const ask = st.asked[0] || null;
     T.ask = ask ? { kind: ask.kind, field: ask.field, span: String((ask.vars || {}).span || ''), why: String((ask.vars || {}).why || (ask.effect || {}).why || '').slice(0, 160), fc: isFC(ask.field) || /fc/.test(String(((ask.effect || {}).target) || '')) } : null;
     T.ev = st.x.events.filter(e => /Forecast|Verdict|Correction|FcReopen/.test(e.kind)).map(e => e.kind + ':' + (e.payload.fc_id || e.payload.rid || (e.payload.target || {}).id || '') + ':' + (e.payload.outcome || (e.payload.p != null ? e.payload.p : '')));
     T.skip = st.x.skipped.filter(x => isFC(x.field) || /fc|A11|FC/.test(String(x.reason))).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
     T.drop = st.x.dropped.filter(x => isFC(x.field)).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
     T.bound = (st.qt ? st.qt.bound : []).map(b => b.question_id + '=' + b.value);
-    turns.push(T);
   }
   const fc = ((bx.state || {}).fcasts || []).map(f => ({ id: f.id, q: f.q, p: f.p, due: f.due, outcome: f.outcome || '', src: (f.src || {}).mid, reopen: f.reopened || undefined }));
   const q51 = (bx.q51 || {}).qs || [];

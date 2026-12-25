@@ -1,0 +1,482 @@
+{
+ "rows": [
+  {
+   "sid": "s01",
+   "base": 1,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 1,
+    "extra": 0,
+    "hand": 2,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 2,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 2,
+    "probed": [
+     11
+    ]
+   }
+  },
+  {
+   "sid": "pwC2",
+   "base": 1,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": [
+     3
+    ]
+   }
+  },
+  {
+   "sid": "tD2",
+   "base": 4,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 4,
+    "open": 0,
+    "wrong": 1,
+    "extra": 0,
+    "hand": 5,
+    "probed": []
+   },
+   "b5": {
+    "q": 1,
+    "qAll": 1,
+    "right": 4,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 5,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 5,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 5,
+    "probed": [
+     9,
+     11
+    ]
+   }
+  },
+  {
+   "sid": "oA1",
+   "base": 2,
+   "run": {
+    "q": 1,
+    "qAll": 1,
+    "right": 3,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 4,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 3,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 4,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 4,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 4,
+    "probed": [
+     2,
+     3,
+     4,
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "sid": "dB2",
+   "base": 0,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 2,
+    "open": 0,
+    "wrong": 1,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 2,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": [
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "sid": "s20",
+   "base": 1,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 2,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5": {
+    "q": 1,
+    "qAll": 1,
+    "right": 1,
+    "open": 2,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": [
+     2,
+     3,
+     7,
+     8
+    ]
+   }
+  },
+  {
+   "sid": "s31",
+   "base": 1,
+   "run": {
+    "q": 1,
+    "qAll": 1,
+    "right": 2,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 2,
+    "probed": []
+   },
+   "b5": {
+    "q": 1,
+    "qAll": 1,
+    "right": 2,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 2,
+    "probed": []
+   },
+   "b5p": {
+    "q": 1,
+    "qAll": 1,
+    "right": 2,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 2,
+    "probed": []
+   }
+  },
+  {
+   "sid": "s28",
+   "base": 0,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   }
+  },
+  {
+   "sid": "s32",
+   "base": 1,
+   "run": {
+    "q": 1,
+    "qAll": 1,
+    "right": 4,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 4,
+    "probed": []
+   },
+   "b5": {
+    "q": 1,
+    "qAll": 1,
+    "right": 4,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 4,
+    "probed": []
+   },
+   "b5p": {
+    "q": 1,
+    "qAll": 1,
+    "right": 4,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 4,
+    "probed": [
+     1,
+     3,
+     8
+    ]
+   }
+  },
+  {
+   "sid": "oC1",
+   "base": 1,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 0,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 0,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": [
+     4
+    ]
+   }
+  },
+  {
+   "sid": "dB3",
+   "base": 1,
+   "run": {
+    "q": 4,
+    "qAll": 4,
+    "right": 2,
+    "open": 1,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5": {
+    "q": 2,
+    "qAll": 2,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": []
+   },
+   "b5p": {
+    "q": 2,
+    "qAll": 2,
+    "right": 3,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 3,
+    "probed": [
+     6,
+     9
+    ]
+   }
+  },
+  {
+   "sid": "nB1",
+   "base": 0,
+   "run": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   },
+   "b5": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   },
+   "b5p": {
+    "q": 0,
+    "qAll": 0,
+    "right": 1,
+    "open": 0,
+    "wrong": 0,
+    "extra": 0,
+    "hand": 1,
+    "probed": []
+   }
+  }
+ ],
+ "tot": {
+  "run": {
+   "q": 7,
+   "right": 24,
+   "open": 5,
+   "wrong": 3,
+   "extra": 0,
+   "hand": 32
+  },
+  "b5": {
+   "q": 6,
+   "right": 25,
+   "open": 7,
+   "wrong": 0,
+   "extra": 0,
+   "hand": 32
+  },
+  "b5p": {
+   "q": 4,
+   "right": 31,
+   "open": 1,
+   "wrong": 0,
+   "extra": 0,
+   "hand": 32
+  }
+ },
+ "BASEQ": {
+  "s01": 1,
+  "pwC2": 1,
+  "tD2": 4,
+  "oA1": 2,
+  "dB2": 0,
+  "s20": 1,
+  "s31": 1,
+  "s28": 0,
+  "s32": 1,
+  "oC1": 1,
+  "dB3": 1,
+  "nB1": 0
+ }
+}

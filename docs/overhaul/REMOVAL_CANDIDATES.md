@@ -688,3 +688,16 @@ Context: coordinator decision of brief ML2B4 — the reviewer's ruled labels are
 |---|---|---|---|
 | the old values of the 18 eval cases the rulings changed (`set` / `unset` ops) | `tests/ml2_eval/ruled35/pre35.json` | the b4 scoring tools only (`docs/tours/polya-batch1/reports/fix35/ml2b4_tools/lib.js`); no test or gate | side-by-side scores for one cycle |
 Status: quarantined, read by nothing in the gates. Delete only with the owner's approval.
+
+
+## ML2 FC switch (ml2-b5, 2026-12-25) — the old FC deciders behind `OLD_FC_*`
+Context: runners/ML2B5.md item 8; design §7.1. With `APP.Q31.ML2_FC` on (default OFF) each old decider is off; `Q31.<flag> = true` brings it back alone.
+| What | Where | Flag | Replaced by |
+|---|---|---|---|
+| the coach's `coach_state.fcast` report ⇒ `PR.fcast33` / `PR.bookPred` | `a27_tour.js` (coach_state, dates32 / fcast33 block) | `OLD_FC_BOOK` | `fcast[]` / `fcast_update[]` of the extractor, a52 `SH.applyFC` |
+| `PR.predVerdict` (her words ⇒ a 🎯 verdict) | `a41_practice.js` afterTurnHook | `OLD_FC_VERDICT` | `fcast_verdict[]` |
+| `PR.predExplicit` (the page books a 🎯 from her words) | `a41_practice.js` afterTurnHook | `OLD_FC_READ` | `fcast[]` |
+| `PR.predNews31` (the 🎯 news line of the old booking) | `a41_practice.js` afterTurnHook | `OLD_FC_NEWS` | `PR.fcNews` via a52 `SH.fcLines` |
+| ARB providers `settle` / `rejudge` (the old 🎯 closed questions) | `a47_answer.js` | `OLD_FC_ASK` | the Q51 FC question of the turn |
+| the forecast part of `STATE_X` in the coach prompt | `a27_tour.js` `STATE_X` (`STATE_X_NOFC` without it) | `OLD_FC_STATE` | — (the extractor reports forecasts) |
+Status: quarantined behind the flags; nothing deleted. Delete only with the owner's approval, after the FC live re-run passes.

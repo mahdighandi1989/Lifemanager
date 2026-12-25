@@ -80,10 +80,11 @@
   X.GUIDE_B5 = {
     ML2_FCSURE: [
       "- fcast_verdict: only an outcome she STATES. An outcome she asks about ('so it came true, didn't it?'), or hedges ('I think it failed', 'it seems not installed', 'no text yet, so probably not') => uncertain {field: fcast_verdict, options: [hit, miss]}, no verdict.",
-      "- fcast_verdict of a forecast of several parts ('both papers by the end of the month'): before its due (context.fcasts[].due) a part done settles nothing and a bare 'yes it came true' is no verdict; after its due, a part not done is a miss."
+      "- fcast_verdict of a forecast of several parts ('both papers by the end of the month'): before its due (context.fcasts[].due) a part done settles nothing and a bare 'yes it came true' is no verdict; after its due, her stated fact that a part is not done ('the second one goes next week', 'only that one chapter') is a miss — the verdict's span is that fact, and a question she adds ('so it came true, didn't it?') does not make it uncertain."
     ],
     ML2_FCOMIT: [
       "- fcast: every confidence she states in this message is an item — a new fcast, an fcast_update, or an uncertain[fcast] when it may be a share; two forecasts in one message => two items; never leave one out. Her own forecast with a percent is never others[] (not narration, not an aside).",
+      "- a HELD forecast (context.held, field fcast) that this message completes with her confidence ('I mean 60 percent probability') => retract {mode: fix, target: {kind: fcast, id: the held id, msg_id, old_span: the held span}, fix_span: her confidence words}; no new fcast item for it.",
       "- fcast_verdict: a BOUNDED forecast ('at least 20 percent more', 'above 6.5', 'by Friday') is settled by you: an outcome inside the bound is a hit, outside a miss. Only an APPROXIMATE forecast ('about 50') with another number and no tolerance of hers is uncertain."
     ]
   };

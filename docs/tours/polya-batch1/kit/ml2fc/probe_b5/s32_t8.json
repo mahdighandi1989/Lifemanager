@@ -1,0 +1,186 @@
+{
+ "sid": "s32",
+ "turn": 8,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-21",
+   "jalali": "1405-11-01",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "فروش ۱۸ درصد بیشتر شد. سهمِ تبلیغات ۲۶ درصد."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "۵۳ تا سفارش شد."
+   },
+   {
+    "id": "u7",
+    "text": "شد، برای من ±۵ یعنی حدود."
+   }
+  ],
+  "reply": "هر دو پیش‌بینی نشد: ۱۸٪ کمتر از «دست‌کم ۲۰٪» است و سهمِ ۲۶٪ به ۳۰٪ نرسید. ولی پرسشِ اصلی جداست: آیا کمپین ارزید؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+     "p": 70,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t3#fch1",
+     "text": "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد",
+     "p": 50,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «۵۳ تا سفارش شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3024,
+    "candidatesTokenCount": 597,
+    "totalTokenCount": 5118,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3024
+     }
+    ],
+    "thoughtsTokenCount": 1497,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "miss",
+    "span": "فروش ۱۸ درصد بیشتر شد.",
+    "approx_span": ""
+   },
+   {
+    "fc_id": "t3#fch1",
+    "outcome": "miss",
+    "span": "سهمِ تبلیغات ۲۶ درصد.",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

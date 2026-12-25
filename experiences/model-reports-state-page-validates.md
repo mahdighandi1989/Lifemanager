@@ -1034,3 +1034,24 @@ Three runs showed «solved — look back» after messages that were not answers:
 2. Give a check three outcomes — right, wrong, not judged — and show «not judged» whenever an input has no value.
 3. Treat a model's «unresolved» as no reading: if the deterministic grammar has exactly one, use it.
 4. Trace each closed-answer path to the store before writing a label rule that depends on it.
+
+## Update 2026-12-25 — a dead rule from a missing context field, a verdict taken from a question, and a switch built on the shadow's own step (Pólya «ml2-b5»)
+
+**What happened.** The forecast family's live mini-tour failed on 14 turns. Replaying the recorded turns through the page's own shadow step
+showed three kinds of cause. (1) A rule that was correct but never fired: the live context builder left out the forecast's due day, so «after
+the due» could never be true (only test contexts, built by hand, had the field). (2) The model settled forecasts from words that are not
+outcomes — her question «so it came true, didn't it?», a hedge «I think it failed», a bare «yes!» before the due. (3) The model filed her
+second forecast as «narration» and so it vanished. Each got the missing context fact, a flagged prompt line, and a page check that reads
+only punctuation, numerals or the calendar. A real-model probe on the same turns with the new context then got 31 of 32 verdicts right.
+
+**Pitfalls.**
+- A rule tested only on hand-built contexts can be dead on the live path. Test it on the context the live builder makes.
+- «Asked» is a property of the clause, not the sentence: a fact she states before her question is still stated.
+- A look-alike bucket (others[]) is not «accounted for». A number no booking field reads is still lost.
+- When a replay asks fewer questions than the recording, map the questions by text and drop answers to questions never shown.
+
+### How to Apply Elsewhere
+1. Build one function for «apply one model output» and call it from both the live turn and the offline replay.
+2. For every rule, assert on the real context builder that each field the rule reads is present.
+3. Put each guard where it belongs: missing facts into the context, meaning into the prompt, and only closed-class checks in the page.
+4. Before a switch, replay every recorded turn with it on, and probe the real model only on the turns the replay cannot fix.
