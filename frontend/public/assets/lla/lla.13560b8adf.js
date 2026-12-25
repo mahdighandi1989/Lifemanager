@@ -39663,7 +39663,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (sm) { try { if (sm.s === s && realDate(w) && A.PR && A.PR.sameWhen35) A.PR.sameWhen35(s, sm.p, w, pt, at); } catch (e35) { console.warn(e35); } return; }   // همان برنامه که دوباره گفت — نه برنامهٔ دوم، نه پیشنهادِ دوباره؛ دورِ ۳۵ (B34·D14): روزِ وارسی‌شدهٔ آن، پاسخِ پرسشِ خودِ صفحه
     if (AP.some(function (x) { var q = x.p; return (q.d || "") === td && (qNorm(q.text) === qNorm(pt) || (x.s === s && (quoteIn(q.text, pt) || quoteIn(pt, q.text)))); })) return;   // همان متن در همان روز (در همین سشن: هر کدام درونِ دیگری)
     var PL = s.plans = s.plans || [], og = o && typeof o === "object" && (o.on_guess === true || o.on_guess === "true");
-    PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined, every: ev36 || undefined });
+    PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined });
+    if (ev36) PL[PL.length - 1].every = ev36;   // دورِ ۳۶ (R35-REC): فقط با تکرارِ سنجیده (بی کلیدِ خالی روی برنامه‌های دیگر)
   }
   function planDoneR18(s, pd) {
     var id = typeof pd === "string" ? pd : pd && (pd.id || pd.plan), ok = !(pd && typeof pd === "object" && (pd.done === false || pd.done === "false"));
@@ -60310,7 +60311,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var M = s0.msgs || [], w = nrm26(clip(String(it.what || ""), 40)).slice(0, 24), lastAsk = -1, lastU = -1;
     M.forEach(function (x, i) { if (!x || String(x.at || "") >= at) return; if (x.role === "sys" && /گذشت/.test(String(x.text || "")) && /انجام شد؟/.test(String(x.text || "")) && w && nrm26(String(x.text || "")).indexOf(w) >= 0) lastAsk = i; if (x.role === "user" && !/^\s*\[/.test(String(x.text || ""))) lastU = i; });
     return lastAsk >= 0 && lastAsk > lastU; }
-  function gone36(s0, it, at) { return Q31.DT36_SEEN ? !!(it && it.gone31 && String(it.gone31.at || "") < at) : seenRow36(s0, it, at); }
+  function gone36(s0, it, at) { return (Q31.DT36_SEEN || Q31.BD35_R3) ? !!(it && it.gone31 && String(it.gone31.at || "") < at) : seenRow36(s0, it, at); }
   function afterPast36(s0, c, pd) { if (Q31.DT36_PAST || !pd || !c) return false; var cd = candDay36(s0, c); return !!cd && cd > pd; }
   PR.afterPast36 = afterPast36;
   /* نامزدی که فقط جمله‌های کارِ گذشته با روزِ پیش از روزِ خودش «انجام»ش را گفته‌اند، این کار نیست */

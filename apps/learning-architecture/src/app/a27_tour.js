@@ -3851,7 +3851,8 @@
     if (sm) { try { if (sm.s === s && realDate(w) && A.PR && A.PR.sameWhen35) A.PR.sameWhen35(s, sm.p, w, pt, at); } catch (e35) { console.warn(e35); } return; }   // همان برنامه که دوباره گفت — نه برنامهٔ دوم، نه پیشنهادِ دوباره؛ دورِ ۳۵ (B34·D14): روزِ وارسی‌شدهٔ آن، پاسخِ پرسشِ خودِ صفحه
     if (AP.some(function (x) { var q = x.p; return (q.d || "") === td && (qNorm(q.text) === qNorm(pt) || (x.s === s && (quoteIn(q.text, pt) || quoteIn(pt, q.text)))); })) return;   // همان متن در همان روز (در همین سشن: هر کدام درونِ دیگری)
     var PL = s.plans = s.plans || [], og = o && typeof o === "object" && (o.on_guess === true || o.on_guess === "true");
-    PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined, every: ev36 || undefined });
+    PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined });
+    if (ev36) PL[PL.length - 1].every = ev36;   // دورِ ۳۶ (R35-REC): فقط با تکرارِ سنجیده (بی کلیدِ خالی روی برنامه‌های دیگر)
   }
   function planDoneR18(s, pd) {
     var id = typeof pd === "string" ? pd : pd && (pd.id || pd.plan), ok = !(pd && typeof pd === "object" && (pd.done === false || pd.done === "false"));

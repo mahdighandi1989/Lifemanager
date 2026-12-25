@@ -4134,7 +4134,7 @@
     var M = s0.msgs || [], w = nrm26(clip(String(it.what || ""), 40)).slice(0, 24), lastAsk = -1, lastU = -1;
     M.forEach(function (x, i) { if (!x || String(x.at || "") >= at) return; if (x.role === "sys" && /گذشت/.test(String(x.text || "")) && /انجام شد؟/.test(String(x.text || "")) && w && nrm26(String(x.text || "")).indexOf(w) >= 0) lastAsk = i; if (x.role === "user" && !/^\s*\[/.test(String(x.text || ""))) lastU = i; });
     return lastAsk >= 0 && lastAsk > lastU; }
-  function gone36(s0, it, at) { return Q31.DT36_SEEN ? !!(it && it.gone31 && String(it.gone31.at || "") < at) : seenRow36(s0, it, at); }
+  function gone36(s0, it, at) { return (Q31.DT36_SEEN || Q31.BD35_R3) ? !!(it && it.gone31 && String(it.gone31.at || "") < at) : seenRow36(s0, it, at); }
   function afterPast36(s0, c, pd) { if (Q31.DT36_PAST || !pd || !c) return false; var cd = candDay36(s0, c); return !!cd && cd > pd; }
   PR.afterPast36 = afterPast36;
   /* نامزدی که فقط جمله‌های کارِ گذشته با روزِ پیش از روزِ خودش «انجام»ش را گفته‌اند، این کار نیست */
