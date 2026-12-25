@@ -2,11 +2,15 @@
 
 ## ▶ RESUME
 - Branch `merge36` (worktree S/wt_merge36, S = the session scratchpad), from work branch 3803ee67. Pushed: `merge36` only.
-- **Step 1 (bind36 df4af41d, date36 7a70f254) DONE.** take36: hand-back not yet on origin (`fix36-take36` head cc90846f; check `git ls-remote origin refs/heads/fix36-take36` + `reports/fix36/take36_handback.md`).
-- **Step 3 DONE (8bed7a85):** bank rulings (a) `M36_SHOWN`, (b) `M36_R3`, (c) `kit/round36/D/tools/run36.js`. Builds: `S/m36/h0.html` (bind36+date36, before the rulings, md5 6a0b340b…), `S/m36/h1.html` (with the rulings, bundle `lla.5dbac61d93.js`).
-  Docs of the rulings are numbered **WORKLOG 208 / PROGRESS 205 / §12 143 for now** (the docs gate refuses gaps); when take36 is merged, take36 takes 208/205/143 and these move to 209/206/144.
-- **Step 4 pass A running** (detached, 2 lanes, `S/m36/lanes.sh`, build h1, logs + `status.txt` in `S/m36/a1/`) — 56 tests, without take36. After take36 is merged: rerun the whole set (+ r36_take36) on the final build.
-- **Next:** wait for take36's hand-back ⇒ merge it (step 1–2) ⇒ renumber the ruling docs ⇒ step 4 on the final build ⇒ step 5 dumps.
+- **Step 1–2 DONE:** bind36 df4af41d, date36 7a70f254, take36 3b4d5637 (head 1fc9d49e; src merged automatically; docs renumbered take36 208/205/143, ruling docs 209/206/144).
+- **Step 3 DONE:** (a) `M36_SHOWN`, (b) `M36_R3` (8bed7a85 + 3cf96476), (c) `kit/round36/D/tools/run36.js`; take36 items (c49b580a): rulings36 §take36-2 `M36_RETRY`, §take36-3 `M36_PSTMT`.
+- **Final code = c49b580a**, build `S/m36/h5.html` (bundle `lla.66242b3870.js`).
+- **Step 4 pass B running** on h5 (3 lanes, `S/m36/b1/status.txt`). Pass A (h1, without take36, 56 tests): 55 green; the one red (`test_tour1_r36_merge36`, flaky ms tie) was fixed in 3cf96476.
+- **Next:** pass B all green ⇒ step 5 dumps (NEW from h5 into `S/m36/NEW112`, BASEtoday from `S/m36/base.html` = 682d62c7, md5 c7e2fb5f…), diff + question counts.
+
+## take36 items (rulings36 §take36)
+- (2) C35-10: the refusal reason did reach the next prompt (probe `S/m36/probe/ret.js`, out `ret_h3.out`), but told the coach to «ask her», and a re-send next turn was refused («مقدارِ درست در همین پیام نیامده بود», `ret_h3b.out`). Now: the prompt says re-send without asking; a27 `retry36` checks a re-send (previous message refused for this reason, same fix, other quote) against her correction message ⇒ lands (`ret_h4.out`). Flag `M36_RETRY`. Test `test_tour1_r36_merge36.js` (c): h3 red 2, h4 green.
+- (3) r28_prior #221/#234 (red on base 682d62c7): base + flag families ⇒ S33/S35 on = green; single flags ⇒ `S35_ORPH` alone green (logs `S/m36/p28_*.log`, probe `S/m36/probe/p28.js` = the test + `LLA_Q31` init). Root: a45 `prop28` gave `A.livePriorStale` the ledger steps only, so the statement-given «۲۰۰» of «۱۵ × ۲۰۰ = ۳۰۰۰ هزار» was an orphan. Fix: pass pid/sid (as EN26 does). Flag `M36_PSTMT` (on ⇒ red again, `p28_h5_PSTMT.log`). Bank not edited. h4 red 2 ⇒ h5 PASS.
 
 ## Bank rulings (step 3) — red-first
 | bank | h0 (before) | h1 (after) | log |
