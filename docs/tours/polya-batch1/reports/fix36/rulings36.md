@@ -18,3 +18,9 @@ Decided from the owner's recorded concerns (page verifies and asks, meaning come
    - If base is red too: the cause predates date36; record it with its cause.
    - If base is green: bisect with DT36_SEEN, DT36_PAST and DT36_REC, then fix it.
    - Also run the regression tests not yet run: r32_ask, r33_stale, r33_take, r34_disp, r26_today, r33_fcast.
+
+## date36 final hand-back (3ffe19ce): the three red date banks, caused by bind35
+The banks are red on base and head alike. Each one turns green on base when bind35's flags BD35_SHOWN / BD35_R3 are on. Ruling, from "the page verifies what the model actually said":
+1. **r28 / r29 (BD35_SHOWN):** a turn with **no `coach_state` report at all** counts as "not seen", and the old path applies. The bank stubs are such turns. Missing a report is not a model decision. "Seen and not closed" holds only when a `coach_state` that was shown the plan id is present and does not close the plan. The bank stays as it is; the page rule is narrowed. It must stay green for r35_bind35 and for C35-9 (round-35 s/aC3 replies, which do carry a report).
+2. **r31 C211 (BD35_R3):** a «روزش گذشت — انجام شد؟» row that the page **rendered to her in «امروز» after her previous message** counts as asked. The page did put that question to her, whichever surface showed it. A row she was not shown since her last message does not count.
+3. Both changes go to MERGE36, made by the merger at the root with a red-first case, an off-by-default flag that restores the old path, and the regression test set. They are not left for later: main stays blocked until all three banks are green.
