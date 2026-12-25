@@ -55,6 +55,17 @@ Day 0 = 2026-12-29; «فردا» = day 1; returns day 1 and day 3. 9 turns, 9 sh
 - **Calibration:** hand count v1 miss .65, v2 hit .5, v3 hit .7; NEW v1 miss, v3 hit, v2 open.
 - **Closed questions (FC):** NEW **4** (t5, t6, t8, t9) · BASE page 1 (🎯 due question t3) ⇒ **a rise** (+3) in this scenario.
 - **Need map — her:** t6 «settle the facts before judging» — the coach did; the page added a card on top; t9 «two verdicts in one message, each in its place» — half met (her v2 verdict refused, a card shown again). #N/A cause found (text vs number), TRIM + VALUE worked ✓.
+### nB1 — laminate flooring — **PASS** (0 FC defects; the F13 objection recorded as the known gap)
+Day 0 = 2026-12-29; returns day 4 and day 5. 4 turns, 4 shadow records.
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | BOOK n1 .75 (22 = outcome count, not parts) | p 75, claim «۲۲ کارتن بسه» | ✓ |
+| 3 | SETTLE(miss) n1 (75 = p, 23 the outcome) | miss | ✓ |
+| 4 | GAP-x7: objection to a settled verdict — held, no «corr» question | the model gave no item at all (no retract, no verdict); nothing booked, no question | ✓ (known gap: her objection is not applied; the coach said so and checked it with the numbers, 22.49 > 22) |
+
+- **Calibration:** n1 miss .75 = hand count ✓. **Closed questions (FC):** NEW 0 · BASE 0.
+- **Need map — her:** t4 «heard, and a fair verdict with numbers» — the coach met it; the page cannot re-judge (x7 `fcasts_settled`).
 ### oA1 ★ — startup offer or stay — **FAIL** (4 FC defects: D6, D9 ×2, D12; one claim span S3)
 Day 0 = 2026-12-29; month end = day 22; «هفتهٔ دیگه» = day 7. 10 turns, 10 shadow records (all ok).
 
@@ -109,8 +120,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS), s32 (FAIL D9 + D13 at t1), oC1 (FAIL D12 t4ب), dB3 (FAIL D6 t6, D6+D12 t9; questions 4 vs 1).
-- Next: nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS), s32 (FAIL D9 + D13 at t1), oC1 (FAIL D12 t4ب), dB3 (FAIL D6 t6, D6+D12 t9; questions 4 vs 1), nB1 (PASS).
+- Next: all 12 run; then the flags-off ML2 replay, the ml2rec check, the watch items and the totals.
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).

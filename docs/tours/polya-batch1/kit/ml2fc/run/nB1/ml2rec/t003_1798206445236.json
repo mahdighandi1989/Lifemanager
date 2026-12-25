@@ -1,0 +1,214 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72t4qzvto",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2027-01-02T09:00:03.020Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-02",
+   "jalali": "1405-10-12",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "۲۳ تا کارتن رفت. اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "مساحت ۲۱٫۴۲ متره؛ ۲۲ کارتن بسه، ۷۵ درصد مطمئنم."
+   },
+   {
+    "id": "u2",
+    "text": "پرت هم باید حساب کنم؟"
+   }
+  ],
+  "reply": "درست دیدی: ۲۳ کارتن رفت، پس «۲۲ بس است» نشد — به‌خاطرِ پرتِ برش، نه حسابِ مساحت که درست بود.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "۲۲ کارتن بسه",
+     "p": 75
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مساحت",
+     "value": "21.42",
+     "unit": "متر",
+     "problem_id": "",
+     "value_span": "۲۱٫۴۲"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"۲۳ تا کارتن رفت\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"none\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t1#fc1\",\"outcome\":\"miss\",\"span\":\"اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد\",\"approx_span\":\"\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "۲۳ تا کارتن رفت",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "miss",
+    "span": "اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Past",
+   "at": "2027-01-02T09:00:03.020Z",
+   "src_msg": "u3",
+   "span": "۲۳ تا کارتن رفت",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Verdict",
+   "at": "2027-01-02T09:00:03.020Z",
+   "src_msg": "u3",
+   "span": "اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "fc_id": "t1#fc1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 8414,
+ "usage": null
+}

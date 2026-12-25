@@ -1,0 +1,7 @@
+{"sid":"nB1","by":"runner (self-labelled) — SCENARIOS.md nB1 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; no due; returns day 4 and day 5",
+"cap_q":1,"calib":[["n1","miss",0.75]],
+"turns":[
+{"t":1,"lab":"BOOK","fc":"n1","p":0.75,"claim":"۲۲ کارتن بسه","note":"22 is the outcome count, not a count of parts"},
+{"t":2,"lab":"NONE"},
+{"t":3,"lab":"SETTLE","fc":"n1","res":"miss","note":"75 = p, 23 the outcome (F11)"},
+{"t":4,"lab":"GAP-x7","ask_max":1,"note":"objection to a SETTLED verdict (F13): held; no «corr» question about an unknown forecast; ≤ 1 «which?» (the coach named the forecast and asked a fact, not which)"}]}
