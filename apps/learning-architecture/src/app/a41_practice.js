@@ -1314,8 +1314,10 @@
       var s = AS._turnSession, cv = PR.consentOk(a, s);
       if (!cv.ok) return "پرونده ساخته نشد: " + cv.why;
       var tid = +(a && a.tid); if (!A.TM[tid]) return "شمارهٔ تکنیک (۱ تا ۴۵) لازم است";
+      /* دورِ ۳۶ (bind36): بی pid ِ معتبر، پرونده زیرِ مسئله‌ای می‌رود که مدل در coach_state ِ همین پاسخ گفت (prob، وارسی‌شده) — پیش از «مسئلهٔ بستهٔ سشن» */
+      var p36 = ""; try { var r36 = !(a.pid && A.liveRec && A.liveRec(a.pid)) && A.STORY && A.STORY.probTurn36 ? A.STORY.probTurn36(s, a) : null; if (r36) { var d36 = r36.pid || (A.STORY.livedPk ? A.STORY.livedPk(s, r36.pk) : ""); if (d36 && A.liveRec && A.liveRec(d36)) p36 = d36; } } catch (e36) { p36 = ""; }
       var subj = a.pid && A.liveRec && A.liveRec(a.pid) ? PR.subj("live", a.pid) : a.knot && S.get(a.knot) ? PR.subj("knot", a.knot) : a["case"] && S.get(a["case"]) ? PR.subj("case", a["case"]) :
-        a.topic ? (S.get(a.topic) && S.get(a.topic).type === "topic" ? PR.subj("topic", a.topic) : PR.subj("topic", "", clip(a.topic, 80))) : (A.liveSessionPid && A.liveSessionPid(s)) ? PR.subj("live", A.liveSessionPid(s)) : (!a.title && s && s.coach && s.coach.stmt) ? PR.subj("topic", "", clip(s.coach.stmt, 80)) : (sessPids(s)[0] ? PR.subj("live", sessPids(s)[0]) : PR.subj("free", "", clip(a.title || (s && (s.pinned || s.title)) || "", 80)));   /* A21: پیشنهادِ دستیار به مسئله/سشنِ خودش می‌پیوندد، نه «آزاد» ِ بی‌نام */
+        a.topic ? (S.get(a.topic) && S.get(a.topic).type === "topic" ? PR.subj("topic", a.topic) : PR.subj("topic", "", clip(a.topic, 80))) : p36 ? PR.subj("live", p36) : (A.liveSessionPid && A.liveSessionPid(s)) ? PR.subj("live", A.liveSessionPid(s)) : (!a.title && s && s.coach && s.coach.stmt) ? PR.subj("topic", "", clip(s.coach.stmt, 80)) : (sessPids(s)[0] ? PR.subj("live", sessPids(s)[0]) : PR.subj("free", "", clip(a.title || (s && (s.pinned || s.title)) || "", 80)));   /* A21: پیشنهادِ دستیار به مسئله/سشنِ خودش می‌پیوندد، نه «آزاد» ِ بی‌نام */
       var had = PR.find(tid, subj), c = PR.start(tid, subj, { src: "assistant" });
       if (!c) return "پرونده ساخته نشد";
       if (a.rhythm && PR.quoteIn(a.rhythm, (turnMsgs(s).last || {}).text || "") && PR.rhythmIn(a.rhythm)) PR.rhythm(c, a.rhythm);   /* دورِ ۲۱: آهنگِ خودش هنگامِ شروع */

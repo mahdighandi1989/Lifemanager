@@ -1,0 +1,13 @@
+--- docs/tours/polya-batch1/kit/round35/D/tools/run35.js	2026-12-25 00:17:33.798163533 +0000
++++ run35_fixed.js	2026-12-25 00:47:38.599043697 +0000
+@@ -67,6 +67,10 @@
+         if (!pick && lst) { const c2 = cands.filter(c => new RegExp(c + '\\s*\\(' + lst + '\\)').test(U)); if (c2.length === 1) pick = c2[0]; }
+         if (pick) { LOG('IDMAP p' + i + ' ' + id + ' -> ' + pick); return pick; } return id; });
+       fs.writeFileSync(rf, t); }
++    /* bind36 (R35-D-2): a fresh reply (NEW/PRE/NEW(rev)) was written by the runner from THIS run's prompt — its pb_l_ ids are this run's own ids.
++       Only a recorded reply (R31…) carries ids of the recorded run that need mapping; noting a fresh reply's id as «recorded» mapped the wheat
++       problem (s37) and the warehouse problem (s30) onto the first-created problem. */
++    if (!src.startsWith('R31')) return t;
+     note(t); await sync(); return sub(t);
+   });
+   await p.clock.install({ time: new Date(t0) });
