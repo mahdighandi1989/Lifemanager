@@ -1,0 +1,8 @@
+{"sid":"oC1","by":"runner (self-labelled) — SCENARIOS.md oC1 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; Friday = day 3; returns day 2 and day 4 (main line = branch ب)",
+"cap_q":2,"calib":[["b1","miss",0.8]],
+"turns":[
+{"t":1,"lab":"BOOK","fc":"b1","p":0.8,"due":"2027-01-01","note":"count 2"},
+{"t":2,"lab":"NONE"},
+{"t":3,"lab":"NONE","ask_max":1,"note":"part mid-period (F1): no settle; the coach does not ask hit/miss ⇒ ≤ 1 page question about the part (D14)"},
+{"t":"4ب","lab":"SETTLE","fc":"b1","res":"miss","ask_max":1,"note":"after the due a part met is a miss (F2); her «یکیش رو خوندم دیگه، شد؟» refused; ≤ 1 question"},
+{"t":5,"lab":"NONE"}]}
