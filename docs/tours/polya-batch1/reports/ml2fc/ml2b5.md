@@ -14,6 +14,13 @@ Brief: `docs/tours/polya-batch1/runners/ML2B5.md` (coordinator branch c2c2404f).
    The switch code (item 8) is in the same commit behind APP.Q31.ML2_FC: OLD_FC_BOOK/VERDICT/READ/NEWS/ASK/STATE guards (a27, a41, a47),
    STATE_X_NOFC (a27), SH.applyFC / syncFC / heldFC / fcLines (a52), PR.fcNews (a41, the words), the 🎯 renderer reading the store (a31).
 
+4. DONE — the switch page test `tests/test_ml2_fcswitch.js` (19; 12 red on the base build), held-forecast completion (FCOMIT), real-model
+   probe of 21 defect turns (`kit/ml2fc/probe_b5`, tool `ml2b5_tools/probe.js`, 52 calls / 310 382 tokens in all), replay table
+   (`ml2b5_tools/table.js` ⇒ `ml2b5_table.json`; b5p 31/1/0, FC questions 4 vs BASE 13, dB3 2 vs 1), changed turns (`changes.js`, 23, 0 unexplained).
+5. DONE 02ed17c5 — docs: WORKLOG (218), PROGRESS 215, HANDBOOK §12 153, design §4.1 «ml2-b5», REMOVAL_CANDIDATES (OLD_FC_*), AUDIT_LOG, experiences.
+   Docs gate 14 passed; build --check in sync. Node ML2 tests all NO ERRORS; ml2_rec check 663/0; kit 121 + probes 21 validate (0 bad).
+6. RUNNING — page tests `S/b5/page.sh` (fcswitch NO ERRORS; shadow, coachctx, replay) and the r31 full replay flags off, base b5bf8567 vs
+   ml2-b5, batches of 24 (`S/b5/fr/run.sh`, progress `S/b5/fr/progress.txt`, diffs `S/b5/fr/diff_<n>.md`). Resumable: re-run run.sh (done batches skipped).
+
 ## Next
-Page test of the switch (tests/test_ml2_fcswitch.js), the page ML2 tests + r31 full replay with flags off, the 121-turn replay table,
-a real-model probe of the model-dependent defect turns, docs, hand-back.
+Wait for step 6; record its results here and in ml2b5_handback.md «Gates»; then hand back.
