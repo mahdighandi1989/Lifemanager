@@ -891,3 +891,4 @@
   - Arm (m): FAIL, `prob` is ignored.
   - R35-REC: a monthly plan is treated as a single day.
   - **Running total: B 7 + D 12 + C 6 = 25.** Waiting for A; the stop rule needs > 26.
+- 2026-12-24T23:58Z checkpoint: round 35 — B, C and D are back (running total 25); A has 20/21 DONE. Disk 6.5G.

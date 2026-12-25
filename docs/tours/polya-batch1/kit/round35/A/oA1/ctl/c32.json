@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"route\",__ID(0));const t=document.getElementById(\"main\").innerText;return t.split(\"\\n\").filter(l=>/۱۰۰|۱۲|مهمون/.test(l)).slice(0,6).join(\" | \")})()"}

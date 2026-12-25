@@ -1,0 +1,1 @@
+{"eval":"(()=>{const x=APP.S.all(\"eprob\",r=>r&&r.p&&/فردها/.test(r.p.title||\"\"));return JSON.stringify(x.map(r=>r.p.lesson||r.p.lb||(r.p.look||{}))).slice(0,600)+\" ## \"+(()=>{APP.go(\"dossier\",x[0]&&x[0].p.id);const t=document.getElementById(\"main\").innerText;return t.split(\"\\n\").filter(l=>/درس|چرا/.test(l)).slice(0,5).join(\" | \")})()})()"}

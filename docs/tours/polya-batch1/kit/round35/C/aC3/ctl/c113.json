@@ -1,0 +1,1 @@
+{"eval": "(async()=>{APP.go('today');await new Promise(r=>setTimeout(r,900));return document.querySelector('#main').innerText.slice(0,4000)})()"}

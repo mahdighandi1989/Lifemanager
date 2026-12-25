@@ -1,0 +1,1 @@
+{"eval": "JSON.stringify(APP.ASSIST.sessions().map(s=>({g:(s.coach||{}).guesses,gr:(s.coach||{}).guessRes,plans:s.plans})))"}
