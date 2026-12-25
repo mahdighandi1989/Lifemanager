@@ -4,7 +4,7 @@ Page `ml2-b6` b6df8e7a, built in S/wt_ml2fc_run3 (in sync). Branch `ml2fc-run3`.
 (copy in kit/ml2fc/run3/blind/). Flags = run 2's 14 + ML2_FCASK2, FCREAD2, FCHELD, FCTOL2, FCONE, FCMISS, FCDUE2 (OLD_FC_COACH off).
 Replay: tools/refeed4.py (her steps from run 2; run-2 coach prose reused only after a hand check against the page — every prompt whose
 FC context differs or whose run-2 reply speaks of forecasts pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
-Phase: **1 (run + blind transcripts; NO scoring)**.
+Phase: **2 DONE (scored against the sealed labels ml2fc-label3 ea8d9aa3; report reports/ml2fc/run3.md)**.
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -21,7 +21,4 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | dB3 | done | 9 / 52110 | p9 (the coach's «ثبت می‌شوند» dropped) | - |
 | nB1 | done | 4 / 19964 | none | - |
 
-**Next step:** PHASE 1 DONE (12/12 run, blind transcripts in kit/ml2fc/run3/blind/ and S/ml2fc3/blind/). Phase 2 starts only on the coordinator's message with the seal hash of ml2fc-label3: `git fetch origin ml2fc-label3`, check the seal commit hash, read labels read-only with tools/lab.sh <sid> (reads origin/ml2fc-label3:…/kit/ml2fc/run3/labels/<sid>.json — adjust the path to the sealed layout if it differs), score per ML2FC_TOUR §4 + ruling_b5 (+ addendum) + ruling_run2, two need maps, write reports/ml2fc/run3.md + run3_card.md, report deep PASS explicitly (loop guard).
-
-**Phase-1 totals (real usageMetadata, gemini-3.5-flash via the proxy, dummy header only):** scored runs 130 calls / 794 228 tokens, 0 failed; thrown-away tries (s01_try1–3 harness/replay faults, s20_try1 session shutdown) 38 calls / 226 669 ⇒ all calls 168 / 1 020 897.
-**Notes for scoring (observed, not scored):** s31 her t10 is sent twice (run-2 script: c11 = c12), so the blind file has her t10 and t11 with the same text; tD2 p17 has no go-action (run 2 had it), so no p18; coach_state.fcast removed from oA1 on (no-op under ML2_FC); pwC2 has 3 X48 own retries, s28 3, s31 1.
+**Next step:** none for this runner — hand back done. Result: NOT READY, 7 PASS / 5 FAIL; **deep PASS 2 / 7 (s01, oA1)** (run 2: 0 / 7) ⇒ the loop guard does not stop the FC line. Defects: pwC2 t12 (required hm missing), t16 (tolerance verdict ⇒ card, no settle); tD2 t16 (A13 refuses the named late answer); dB2 t4 (which-card on a hedged joy, 0 allowed); s20 t3 (claim carries the other forecast + 70 %); s31 t11 (repeat card, LaTeX fragment), t13 (one «پیش‌بینیم شد» settles two). Questions NEW 11 / BASE 13 (required 8 / 9 asked; 3 on 0-allowed turns). ml2rec 123 / 0 bad. Calibration 30 right / 2 open / 0 wrong (+2 ruling_run2 rows). Tokens scored 130 calls / 794 228; all 168 / 1 020 897. Label disagreements tD2 t3, s31 t4 resolved by ruling_run2 (not defects). 7 root causes in run3.md for the next builder.
