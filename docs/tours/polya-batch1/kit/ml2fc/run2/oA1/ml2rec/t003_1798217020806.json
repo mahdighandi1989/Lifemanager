@@ -1,0 +1,224 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71adt87ar",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:00:51.582Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "منظورم اینه که ۶۰ درصد احتمال میدم تا آخرِ ماه ظرفیت پر شه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "یه پیشنهادِ شفاهی دارم. ۸۰ درصد مطمئنم تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن."
+   },
+   {
+    "id": "u2",
+    "text": "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه، ۷۰ درصد مطمئنم؛ و ۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه."
+   }
+  ],
+  "reply": "روشن شد: ۶۰٪ احتمال که ظرفیت تا آخرِ ماه پر شود؛ این هم سومین پیش‌بینی. حالا معیارِ خودت برای رفتن چیست؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t2#h1",
+     "field": "fcast",
+     "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "options": [
+      "capacity share of 60%",
+      "confidence of 60%"
+     ],
+     "msg_id": "u2"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u3\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"منظورم اینه که ۶۰ درصد احتمال میدم تا آخرِ ماه ظرفیت پر شه.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"fcast\",\n        \"id\": \"t2#h1\",\n        \"msg_id\": \"u2\",\n        \"old_span\": \"۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه\"\n      },\n      \"fix_span\": \"۶۰ درصد احتمال میدم\",\n      \"fix_value\": \"60\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "منظورم اینه که ۶۰ درصد احتمال میدم تا آخرِ ماه ظرفیت پر شه.",
+    "mode": "fix",
+    "target": {
+     "kind": "fcast",
+     "id": "t2#h1",
+     "msg_id": "u2",
+     "old_span": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه"
+    },
+    "fix_span": "۶۰ درصد احتمال میدم",
+    "fix_value": "60",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:51.582Z",
+   "src_msg": "u2",
+   "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#fch1",
+    "q": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+    "p": 60,
+    "p_span": "۶۰ درصد احتمال میدم",
+    "p_msg": "u3",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "2027-01-20",
+     "by": "page"
+    },
+    "held_id": "t2#h1"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "FCOMIT: her fix «۶۰ درصد احتمال میدم» completes the held forecast «۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه» (t2#h1) — booked with p 60"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 11867,
+ "usage": null
+}

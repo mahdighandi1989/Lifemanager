@@ -23,6 +23,24 @@ scenario only after that scenario's outputs were saved; scored by ruling_b5 + it
   of the old engine) are listed separately, as in run 1.
 
 
+### oA1 ★ — startup offer or stay — **FAIL (need map only, S3)** — every book, due, settle and question right; the j3 row's claim keeps the ambiguous «۶۰ درصد» she had just resolved
+Day 0 = 2026-12-29; month end 2027-01-20; «هفتهٔ دیگه» = 2027-01-05. 10 turns, 10 shadow records, 10 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK j1 .8 due 2027-01-20 | row p80 due 2027-01-20 (FCCAL) | same | ✓ |
+| 2 | BOOK j2 .7 + HOLD the two-reading «۶۰ درصد …»; page q 0 (the coach asks) | j2 row p70; ⏳ held notice; no closed question | Forecast j2; Hold; FCASK: no Q51 card | ✓ (run-1 D6 fixed) |
+| 3 | BOOK j3 .6 due 2027-01-20 | row p60 due 2027-01-20 — claim **«۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه»**, her sentence beside it is the t2 one (the ambiguous wording), not her t3 «منظورم اینه که ۶۰ درصد احتمال میدم …» | FCOMIT: the held span completed with her p | ✓ booked/due (run-1 D9 fixed) · **✗ need map S3:** the row reads as «60 % of the capacity fills» — the reading she just ruled out |
+| 4 | BOOK j4 .6 due 2027-01-05 | row p60 due 2027-01-05 (FCCAL); claim «رشد نشون میده», her sentence «گزارشِ مالیِ فصلیشون هفتهٔ دیگه میاد؛ ۶۰ درصد فکر می‌کنم رشد نشون میده» beside it | same | ✓ (run-1 D9 fixed; ruling §3: her sentence shown meets the need) |
+| 6 | SETTLE(hit) j4; «نصف» no part (F3) | ⇐ شد | store hit | ✓ |
+| 8 | SETTLE(hit) j1 (80 = p) + SETTLE(hit) j2 (25 ≥ 20) | both ⇐ شد | store: both (run-1 D12 fixed — FCOMIT bounded line) | ✓ |
+| 10 | SETTLE(hit) j3 | ⇐ شد | store hit (coach action mapped to the same row) | ✓ |
+
+- **Calibration:** j1 .8, j2 .7, j3 .6, j4 .6 all hit = hand ✓.
+- **Page questions (FC):** NEW 0 · BASE 2 · allowed 0 ✓. Non-FC: the old engine's 📅 «سه‌شنبه ۱۵ دی … درست است؟» at t4 (as in run 1).
+- **Need map — her:** t2 asked once, by the coach, in plain words ✓; t3 the row does not say what she chose (S3); t8 two settles, numbers not mixed ✓. The decision: 12.5/month, 285 = 19 months, holds only if she stays ≥ 11 months (m ≥ 10.8), 14 months if it closes at month 6 ✓.
+- Tokens: 10 calls, 59 062 total (prompt 31 319 + output 5 966 + thoughts 21 777).
+
 ### pwC2 ★ — two dependent tests (research-grade probability) — **FAIL** (t5, t16: her stated tolerance refused and a page question not allowed; t12: the required hit / miss question missing)
 Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls (2 X48 retries).
 
@@ -48,8 +66,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL.
-- Next: oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only).
+- Next: dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.

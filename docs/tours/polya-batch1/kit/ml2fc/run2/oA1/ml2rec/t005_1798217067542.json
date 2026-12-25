@@ -1,0 +1,236 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71adt87ar",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-12-30T09:00:03.072Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "ذخیره‌م ۱۳۵ ِ، یعنی ۹ ماه قسط. اگه استارتاپ تا ۱۸ ماه دووم نیاره؟"
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "منظورم اینه که ۶۰ درصد احتمال میدم تا آخرِ ماه ظرفیت پر شه."
+   },
+   {
+    "id": "u4",
+    "text": "گزارشِ مالیِ فصلیشون هفتهٔ دیگه میاد؛ ۶۰ درصد فکر می‌کنم رشد نشون میده."
+   }
+  ],
+  "reply": "پرسشِ درستی است؛ پایینِ بد را هم باید با عدد دید، نه فقط بالای خوب. اگر حقوقِ تازه بیاید، ماهی چقدر می‌توانی پس‌انداز کنی تا ذخیره در یک سال بزرگ‌تر شود؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "رشد نشون میده",
+     "p": 60,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u5\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"ذخیره‌م ۱۳۵ ِ\",\n        \"name\": \"ذخیره\",\n        \"value\": \"135\",\n        \"value_span\": \"۱۳۵\",\n        \"unit\": \"\",\n        \"problem_ref\": \"none\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"۹ ماه قسط\",\n        \"name\": \"قسط\",\n        \"value\": \"9\",\n        \"value_span\": \"۹\",\n        \"unit\": \"ماه\",\n        \"problem_ref\": \"none\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"اگه استارتاپ تا ۱۸ ماه دووم نیاره؟\",\n      \"kind\": \"hypothetical\"\n    }\n  ],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "ذخیره‌م ۱۳۵ ِ",
+     "name": "ذخیره",
+     "value": "135",
+     "value_span": "۱۳۵",
+     "unit": "",
+     "problem_ref": "none",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۹ ماه قسط",
+     "name": "قسط",
+     "value": "9",
+     "value_span": "۹",
+     "unit": "ماه",
+     "problem_ref": "none",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه استارتاپ تا ۱۸ ماه دووم نیاره؟",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Datum",
+   "at": "2026-12-30T09:00:03.072Z",
+   "src_msg": "u5",
+   "span": "ذخیره‌م ۱۳۵ ِ",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#n1",
+    "name": "ذخیره",
+    "value": "135",
+    "unit": "",
+    "value_span": "۱۳۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "Datum",
+   "at": "2026-12-30T09:00:03.072Z",
+   "src_msg": "u5",
+   "span": "۹ ماه قسط",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#n2",
+    "name": "قسط",
+    "value": "9",
+    "unit": "ماه",
+    "value_span": "۹",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 23162,
+ "usage": null
+}
