@@ -16,7 +16,7 @@ const resolveP = (u, K) => { const re = /«([^»]*)»[^«\n]{0,60}?(?:→ view=e
 const patcher = (P, log) => (payload, at, t) => { if (t == null) return null; const u = String(payload.user || ''), tail = u.split('# نوبتِ تازه').pop();
   for (const p of P) { if (tail.indexOf(p.m) < 0) continue; const o = JSON.parse(t); let v = p.prob;
     if (p.title) v = resolveP(u, [].concat(p.title)); if (log) log.push([p.m.slice(0, 24), v]);
-    (o.actions || []).forEach(x => { if (x.do === 'coach_state' && v != null && !p.noProb) x.prob = v; if (p.act && x.do === p.act) { if (p.delPid) delete x.pid; else if (p.pid) x.pid = p.pid; } });
+    (o.actions || []).forEach(x => { if (x.do === 'coach_state' && v != null && !p.noProb) x.prob = v; if (p.ph && x.do === 'coach_state') x.ph = p.ph; if (p.act && x.do === p.act) { if (p.delPid) delete x.pid; else if (p.pid) x.pid = p.pid; } });
     return JSON.stringify(o); } return null; };
 
 (async () => {
@@ -93,6 +93,16 @@ const patcher = (P, log) => (payload, at, t) => { if (t == null) return null; co
     chk(evOf(D, 'جلسه').some(x => JOBL.test(x)), 'BN36_PROB on: the round-35 word/window binding comes back (job lines in the meeting 📜) :: ' + JSON.stringify(evOf(D, 'جلسه').slice(0, 3).map(x => x.slice(0, 50)))); }, ['BN36_PROB']);
   await rp('oA1_noprob', 'A_oA1', 79, [], async (R) => { const D = await DOS(R);
     chk(evOf(D, 'جلسه').some(x => JOBL.test(x)), 'A34-28 look-alike: without prob the binding is the old one (unchanged) :: ' + JSON.stringify(evOf(D, 'جلسه').slice(0, 3).map(x => x.slice(0, 50)))); });
+
+  // ===== B34·D11 (B nB3 post): 🧭 «اکنون: بازنگری · مانده: فقط بازنگریِ خودت — حل به نتیجه رسید» برای بودجه‌ای که هنوز ۱۵۰ هزار کم دارد (مدل در همهٔ نوبت‌ها ph:"e") =====
+  const BAR = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(); APP.go('route', s.id); const t = document.getElementById('main').innerText, i = t.indexOf('اکنون'); return [APP.STORY.phaseSess(s), t.slice(i, i + 200)]; });
+  await rp('nB3', 'B_nB3', 30, [], async (R) => { const o = await BAR(R);
+    chk(o[0] !== 'b' && !/حل به نتیجه رسید/.test(o[1]), 'B34·D11 (nB3 post): with the model reporting ph "e" on every turn, the page does not move the stage to review from her words :: ' + JSON.stringify(o)); });
+  await rp('nB3_BN36_STAGE', 'B_nB3', 30, [], async (R) => { const o = await BAR(R);
+    chk(o[0] === 'b' && /حل به نتیجه رسید/.test(o[1]), 'BN36_STAGE on: the round-35 word-evidence stage comes back :: ' + JSON.stringify(o)); }, ['BN36_STAGE']);
+  /* شبیه: مدل خودش مرحله را «بازنگری» خواند (ph:"b") ⇒ نتیجهٔ کلِ همان پیام همان «بازنگری» است (صفحه وتو نمی‌کند، چون نشانهٔ میانی‌بودن نیست) */
+  await rp('nB3_phb', 'B_nB3', 30, [{ m: 'برگردیم به مهمونی: با ۲۷ نفر', noProb: true, ph: 'b' }], async (R) => { const o = await BAR(R);
+    chk(o[0] === 'b', 'B34·D11 look-alike: when the model itself reports ph "b" for her whole answer, the stage follows the model :: ' + JSON.stringify(o)); });
 
   await b.close();
   console.log('ran: ' + ran.join(', '));
