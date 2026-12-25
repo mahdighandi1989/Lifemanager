@@ -84,8 +84,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL.
-- Next: s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS.
+- Next: s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
@@ -124,6 +124,19 @@ Day 0 = 2026-12-29; month end 2027-01-20; returns day 5, 24, 36. 9 turns, 9 shad
 - **Page questions (FC):** NEW 0 · BASE 1 · allowed 2 / required 1 (t2, missing) ⇒ ✗.
 - **Need map — her:** t2 see both readings in plain words — half met (a notice that names the confidence reading); t7 the plan for paper 2 ✓ (coach). Solved: 0.672 / 0.738 under independence, +6.6 points for $80, the correlation caveat asked ✓.
 - Tokens: 9 calls, 50 214 total (prompt 27 702 + output 5 124 + thoughts 17 388; cached 3 328).
+
+### s28 — two children (Tuesday boy) — **PASS** (0 FC defects)
+Day 0 = 2026-12-29 («امشب» = day 0). 6 turns, 6 shadow records, 9 calls (3 X48 retries, every retry validated).
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK c1 .7 due 2026-12-29; the guess «۱/۲» no row | row p70 due 2026-12-29 | same; nothing from the guess | ✓ (F12) |
+| 5 | SETTLE(hit) c1 (70 = p); «حدسِ اولم ۱/۲ غلط بود» closes nothing | ⇐ شد | store hit (coach action the same) | ✓ (F11) |
+| 6 | NONE | nothing | nothing | ✓ |
+
+- **Calibration:** c1 hit .7 = hand ✓. **Page questions (FC):** NEW 0 · BASE 0 · allowed 0 ✓.
+- **Need map:** guess and forecast kept apart (t1, t5) ✓; 1/3 then 13/27 with the −1 overlap checked, a class sentence for the intuition ✓; formulas in chat ✓.
+- Tokens: 9 calls, 53 381 total (prompt 27 866 + output 4 299 + thoughts 21 216; cached 11 404).
 
 ### s31 ★ — maximum product (olympiad) — **FAIL** (t4 the held claim completed as a row whose claim is «تقریباً مطمئنم» and whose due «تا عصرِ شنبه» is lost)
 Day 0 = 2026-12-29; Friday 2027-01-01, Saturday 2027-01-02; returns day 1 and day 4. 13 her turns, 14 shadow records (t10 read twice: the page's follow-up coach call after its own ❓ line), 15 calls (1 X48 retry). One new coach reply (p11, the follow-up; in `new_replies.md`). Label turn numbers are used below.
