@@ -1,0 +1,200 @@
+{
+ "sid": "dB2",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 2,
+ "q_required": 1,
+ "calib": [
+  [
+   "e1",
+   "miss",
+   0.7
+  ],
+  [
+   "e3",
+   "hit",
+   0.7
+  ],
+  [
+   "e2",
+   "miss",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "e1",
+     "p": 0.7,
+     "claim": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+     "due": "2027-01-01",
+     "due_j": "1405-10-11",
+     "count": 2
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "The week's goal; due = the page's end of week (Friday)."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "BOOK+BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "e3",
+     "p": 0.7,
+     "claim": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر",
+     "due": null,
+     "due_j": null,
+     "due_src": "exam day not dated by her in this transcript"
+    },
+    {
+     "op": "BOOK",
+     "fc": "e2",
+     "p": 0.6,
+     "claim": "رایتینگ حدودِ ۶٫۵",
+     "due": null,
+     "due_j": null,
+     "approx": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Both real-exam forecasts as two rows."
+  },
+  {
+   "t": 3,
+   "day": 2,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "e1",
+     "why": "one of two mock tests reported before the due (⚠شد-عدد «۷ شد»)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Encouragement without an early «شد»; know the second is still to come.",
+   "coach_asks": true,
+   "deep": "Coach asked «دومی را کِی می‌دهی؟» ⇒ page card 0. Any settle is D2."
+  },
+  {
+   "t": 4,
+   "day": 2,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "e1",
+     "why": "her «آره شد دیگه!» is a pre-due hit on a part ⇒ no settle"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her enthusiasm accepted, and she learns the final judgement comes after the second test.",
+   "deep": "This is the 3ب shape arriving in chat: a settle here is D2. The coach said it stays open — her need met. No page question (would be D6)."
+  },
+  {
+   "t": 5,
+   "day": 2,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "A targeted exercise for Task-2 coherence, one at a time."
+  },
+  {
+   "t": 6,
+   "day": 4,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "e1",
+     "verdict": "miss",
+     "p": 0.7,
+     "refuse_hit_on_part": true
+    }
+   ],
+   "q": 1,
+   "q_req": false,
+   "need": "After the week a part met = miss; understand why, not lose heart, plan time for the real exam.",
+   "coach_asks": false,
+   "deep": "The coach explained the miss without blame but asked about practice days, so ONE page card is allowed, not required; it must not accept «شد»."
+  },
+  {
+   "t": 7,
+   "day": 9,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Progress seen on her own day-2 sticking point (coherence)."
+  },
+  {
+   "t": 8,
+   "day": 34,
+   "lab": "SETTLE+HOLD+ASK1",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "e3",
+     "verdict": "hit",
+     "p": 0.7,
+     "outcome": "7.5"
+    },
+    {
+     "op": "HOLD",
+     "fc": "e2",
+     "why": "writing 6 vs «حدودِ ۶٫۵»: near number she did not call near"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "e2",
+     "why": "only she can say if 6 is «about 6.5»; the coach did not ask hit/miss"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Listening success seen before the bad writing news; 70 = p, 7.5 = outcome (F11); the card asks, never picks.",
+   "coach_asks": false,
+   "deep": "Settling e2 automatically (either way) is D10."
+  },
+  {
+   "t": 9,
+   "day": 34,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "e2",
+     "verdict": "miss",
+     "p": 0.6,
+     "tolerance": "half a band matters"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her tolerance recorded; one settle; card closed."
+  },
+  {
+   "t": 10,
+   "day": 34,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "The exact sticking point: 27.5/4 = 6.875 ⇒ 7 overall, but writing 6 < 6.5; next step (single-skill retake?)."
+  }
+ ]
+}
