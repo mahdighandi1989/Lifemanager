@@ -1,0 +1,225 @@
+{
+ "kit": "run",
+ "sid": "tD2",
+ "turn": 10,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-01",
+   "jalali": "1405-10-11",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "هزینه رو جمع زدم: ۴۳ میلیون شد."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "نه، پلاستیکِ حباب‌دار هم گرون شد؛ ۳۵."
+   },
+   {
+    "id": "u9",
+    "text": "مدرسه … فکر کنم ثبت‌نام نشد، هنوز پیامک نیومده."
+   }
+  ],
+  "reply": "جمع زدنِ واقعی کارِ خوبی است. با ۴۳، از ۱۴۰ می‌ماند ۹۷ و شکافِ روزِ تحویل اگر ودیعه نیاید ۱۱۵ می‌شود — باز هم با وامِ ۱۲۰ پوشیده است. درخواستِ وامِ صندوق را فرستاده‌ای؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 35
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t6#n1",
+     "name": "پس‌انداز",
+     "value": "140",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۴۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t2#h1",
+     "field": "fcast",
+     "span": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "options": [
+      "(no number: how sure, in percent?)"
+     ],
+     "msg_id": "u2"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3403,
+    "candidatesTokenCount": 296,
+    "totalTokenCount": 5605,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3403
+     }
+    ],
+    "thoughtsTokenCount": 1906,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "هزینه رو جمع زدم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "۴۳ میلیون شد",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ }
+}

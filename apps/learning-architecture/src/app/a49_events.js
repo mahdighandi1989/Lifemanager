@@ -281,7 +281,13 @@
     var run = str(meta.run || "x"), at = str(meta.at), by = str(meta.by || "extractor"), msg = (ctx.msg || {}), mid = str(msg.id || out.msg_id), text = str(msg.text);
     var today = (ctx.today && ctx.today.iso) || "", G = meta.G || (A && A.AGE) || null;
     var events = [], dropped = [], asks = [], skipped = [], rebound = [], n = 0, bad = {}, holds = [];
-    V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e); if (k && !own(bad, k)) bad[k] = e; });
+    /* ml2-b6 (ML2_FCREAD2, run-1 s32 t3 of the probe): her answer again to the page's FC question she already answered (context.open.last_question,
+       no longer in context.open.questions) binds nothing and asks nothing — that question is closed; no «recheck» card on top of it */
+    var lq6 = (ctx.open || {}).last_question || null, closedA6 = {};
+    var fcQ6 = !!lq6 && flagOn("ML2_FCREAD2") && (str(lq6.kind) === "fcast_p" || (str(lq6.kind) === "which" && /hit/.test(str(lq6.text)) && /miss/.test(str(lq6.text)))) && !((ctx.open || {}).questions || []).some(function (q) { return q && str(q.id) === str(lq6.id); });
+    V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e);
+      if (fcQ6 && /^answers#/.test(k) && /not in context\.open\.questions/.test(str(e)) && (out.answers || [])[Number(k.split("#")[1])] && str(out.answers[Number(k.split("#")[1])].question_id) === str(lq6.id)) { closedA6[k.split("#")[1]] = true; return; }
+      if (k && !own(bad, k)) bad[k] = e; });
     /* ml2-b6 (FCASK2): the words of the forecast an uncertain item names (its target id in context.open.fcasts), "" when it names none */
     /* ml2-b6 (FCHELD): an uncertain forecast is held with the sentence of hers that holds its span (s31 t3: the model's span «almost sure»
        is her confidence words; her forecast and its due «by Saturday evening» are the rest of that sentence) */
@@ -318,8 +324,10 @@
     /* ml2-b4 (FCKEEP): an uncertain forecast holds the forecast items its span overlaps, not every forecast of the message */
     var uncSpans = {}; (out.uncertain || []).forEach(function (u) { (uncSpans[u.field] = uncSpans[u.field] || []).push(str(u.span)); });
     function uncHolds(field, x) {
-      if (!(field === "fcast" && flagOn("ML2_FCKEEP"))) return true;
-      var L = uncSpans.fcast || [], sp = str(x && x.span); if (!sp || L.some(function (u) { return !u; })) return true;
+      /* ml2-b6 (ML2_FCMISS, dB2 t8 of the probe): an uncertain verdict («writing 6» of «about 6.5») holds only the verdicts its span overlaps — her
+         clear verdict on another forecast in the same message («the listening one came true») is booked */
+      if (!((field === "fcast" && flagOn("ML2_FCKEEP")) || (field === "fcast_verdict" && flagOn("ML2_FCMISS")))) return true;
+      var L = uncSpans[field] || [], sp = str(x && x.span); if (!sp || L.some(function (u) { return !u; })) return true;
       return L.some(function (u) { return V.spanIn(u, sp) || V.spanIn(sp, u); });
     }
     function each(field, list, fn) {
@@ -797,6 +805,7 @@
       return vsTyped ? { to: "value", why: "her skip carries the value «" + vs + "»" } : { to: "held", why: "her message carries a " + type + ", the skip's own words do not" };
     }
     each("answers", out.answers, function (a, i) {
+      if (own(closedA6, String(i))) { skipped.push({ field: "answers", i: i, reason: "FCREAD2: " + str(a.question_id) + " was answered already (closed) — nothing bound, no question" }); return ""; }
       if (!own(shownQ, str(a.question_id))) { skipped.push({ field: "answers", i: i, reason: "held (Q4a, R3): " + str(a.question_id) + " is not the page question shown right before her message — nothing bound" }); return ""; }
       var va = valueAnswer(a, i);
       if (va && va.to === "held") { skipped.push({ field: "answers", i: i, reason: "held (Q1): a " + str(a.value) + " refused — " + va.why + "; nothing bound" }); return ""; }

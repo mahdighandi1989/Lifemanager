@@ -1,0 +1,286 @@
+{
+ "kit": "run2",
+ "sid": "pwC2",
+ "turn": 13,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "صبر کن، اگه صفر رخداد ببینم قاعدهٔ سه میگه ۲۱۰. کدوم رو تو مقاله بنویسم؟"
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "پس راهِ عملی زیرنمونهٔ اعتبارسنجیه. پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه، ۶۰ درصد."
+   },
+   {
+    "id": "u12",
+    "text": "آستانه‌م کرانِ پایینِ ۰٫۵ ِ: $0.98\\,a_N\\le0.014$ پس $a_N\\le0.01429$. با ۳ رخداد، کرانِ ۹۵ درصدِ پواسون ۷٫۷۵۴ ⇒ $n\\ge543$. ۵۴۳ شد."
+   }
+  ],
+  "reply": "هر دو را بنویس، هر کدام با فرضش: «اگر در زیرنمونه هیچ “هر دو مثبت” در سالم‌ها دیده نشود، با قاعدهٔ سه ۲۱۰ نفر بس است؛ اگر ۳ رخداد دیده شود، با کرانِ ۹۵٪ ِ پواسون ۵۴۳ نفر لازم است.» این جمله را برای پاسخِ داور در یک خط بنویس؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t9#pl1",
+     "text": "$\\psi$ ها رو از خودِ داده‌هام برآورد می‌کنم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "قبول می‌کنه",
+     "p": 65,
+     "due": "2026-12-31"
+    },
+    {
+     "id": "t11#fc1",
+     "text": "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+     "p": 60
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    },
+    {
+     "id": "t7#g1",
+     "text": "شاید هیچ توزیعی واقعاً به ۲۲ درصد نرسه"
+    },
+    {
+     "id": "t9#g1",
+     "text": "با دو تا جمعیت حله دیگه؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t10#n1",
+     "name": "تعداد جمعیت",
+     "value": "1",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "یکی"
+    },
+    {
+     "id": "t12#n1",
+     "name": "آستانه کران پایین",
+     "value": "0.5",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۰٫۵"
+    },
+    {
+     "id": "t12#n2",
+     "name": "تعداد رخداد",
+     "value": "3",
+     "unit": "رخداد",
+     "problem_id": "t1#new:1",
+     "value_span": "۳"
+    },
+    {
+     "id": "t12#n3",
+     "name": "کران ۹۵ درصد پواسون",
+     "value": "7.754",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۷٫۷۵۴"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "(0.02*0.72)/(0.02*0.72+0.98*0.005)",
+     "inputs": [],
+     "result": "0.746",
+     "result_span": "0.746"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "0.014/(0.014+0.049)",
+     "inputs": [],
+     "result": "0.222",
+     "result_span": "0.222"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "0.014/0.98",
+     "inputs": [],
+     "result": "0.01429",
+     "result_span": "0.01429"
+    },
+    {
+     "id": "t12#c2",
+     "expr": "7.754/$1",
+     "inputs": [
+      "t12#c1"
+     ],
+     "result": "543",
+     "result_span": "543"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «۵۴۳ شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «۵۴۳ شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 4038,
+    "candidatesTokenCount": 574,
+    "totalTokenCount": 6416,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4038
+     }
+    ],
+    "thoughtsTokenCount": 1804,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه صفر رخداد ببینم قاعدهٔ سه میگه ۲۱۰",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}

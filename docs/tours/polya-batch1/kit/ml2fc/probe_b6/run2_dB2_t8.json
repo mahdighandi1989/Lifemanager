@@ -1,0 +1,191 @@
+{
+ "kit": "run2",
+ "sid": "dB2",
+ "turn": 8,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-02-01",
+   "jalali": "1405-11-12",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "نتیجه‌ها اومد: لیسنینگ ۷٫۵، ریدینگ ۷، اسپیکینگ ۷، رایتینگ ۶. اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد — درست درومد دیگه؟"
+   },
+   {
+    "id": "u7",
+    "text": "امروز سه تا انشا نوشتم، معلم گفت بهتر شده."
+   }
+  ],
+  "reply": "اول خبرِ خوب: لیسنینگ ۷٫۵ — پیش‌بینیِ ۷۰ درصدی‌ات درست درآمد. ریدینگ و اسپیکینگ هم ۷. رایتینگ ۶ است؛ با هم ببینیم برای شرطِ مهاجرت چه معنایی دارد.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+     "p": 70
+    },
+    {
+     "id": "t2#fc2",
+     "text": "رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3220,
+    "candidatesTokenCount": 311,
+    "totalTokenCount": 6034,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3220
+     }
+    ],
+    "thoughtsTokenCount": 2503,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t2#fc1",
+    "outcome": "hit",
+    "span": "اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد.",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "رایتینگ ۶",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ }
+}
