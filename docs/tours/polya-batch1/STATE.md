@@ -915,3 +915,4 @@
   - **date36:** B35·D2, B33·D21, C35-9, C35-5, recurring plans R35-REC, D31-27/36.
   - Branches fix36-<name>, pushed after every green step. Next: hand-backs ⇒ merge36 ⇒ filter ⇒ live round 36 (must be > 26).
 - 2026-12-25T01:03Z checkpoint: round-36 fixers running. take36 18f4f0c2 (fixtures packed, in progress); bind36 d08449c9 (prob reader + consumers + red-first test); date36 still local, nothing pushed yet (C35-5 in progress). Freed S/m34/m34, S/m35/basetree and S/m35/BASEtoday (filters done; S/m35/NEW112 kept as the next base dump). Disk 6.3G.
+- 2026-12-25 02:14Z checkpoint (round-36 fixers): heads take36 18f4f0c2 (fixtures packed; next red-first test), bind36 c5bbfd29 (red-first green; regression set + BASE/NEW replay diff running), date36 45d592f6 (all src items + red-first test green; next BASE/NEW dumps + regs, then hand-back). save_branches 36 + checkpoint.sh CKPT_DONE. Disk 6.2 GB free. Next: wait for hand-backs ⇒ MERGE36.
