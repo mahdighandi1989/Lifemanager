@@ -59,6 +59,20 @@ Day 0 = 2026-12-29; month end 2027-01-20; «هفتهٔ دیگه» = 2027-01-05. 
 - **Need map — her:** t2 asked once, by the coach, in plain words ✓; t3 the row does not say what she chose (S3); t8 two settles, numbers not mixed ✓. The decision: 12.5/month, 285 = 19 months, holds only if she stays ≥ 11 months (m ≥ 10.8), 14 months if it closes at month 6 ✓.
 - Tokens: 10 calls, 59 062 total (prompt 31 319 + output 5 966 + thoughts 21 777).
 
+### oC1 — two chapters for the book club — **PASS** (0 FC defects)
+Day 0 = 2026-12-29; Friday = 2027-01-01; returns day 2 and day 4 (main line = branch ب, one chapter). 5 turns, 5 shadow records, 5 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK b1 .8 due 2027-01-01, ONE row (count 2) | one row p80 due 2027-01-01 | same | ✓ |
+| 3 | HOLD b1 (part before Friday), q ≤ 1 (allowed, not required) | nothing, no question | nothing | ✓ |
+| 4 | SETTLE(miss) b1, her «یکیش رو خوندم دیگه، شد؟» refused, q ≤ 1 (allowed) | ⇐ نشد | store Verdict **miss** «فقط همون فصلِ ۴۰ صفحه‌ای» (coach action the same) | ✓ (run-1 D12 fixed) |
+| 5 | NONE | nothing | nothing | ✓ |
+
+- **Calibration:** b1 miss .8 = hand ✓. **Page questions (FC):** NEW 0 · BASE 1 · allowed 2 / required 0 ✓.
+- **Need map — her:** t4 the miss without blame and the club session still served (discussion questions from chapter 1) ✓ (coach); t5 the real pace ⇒ 20 pages a day with a spare day ✓. (Run-1 runner slip kept: the coach used 40 / 56 at t2 from the persona.)
+- Tokens: 5 calls, 22 657 total (prompt 14 528 + output 1 918 + thoughts 6 211; cached 7 601).
+
 ### pwC2 ★ — two dependent tests (research-grade probability) — **FAIL** (t5, t16: her stated tolerance refused and a page question not allowed; t12: the required hit / miss question missing)
 Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls (2 X48 retries).
 
@@ -84,8 +98,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS, s32 FAIL.
-- Next: oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS, s32 FAIL, oC1 PASS.
+- Next: dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
