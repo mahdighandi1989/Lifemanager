@@ -1,0 +1,80 @@
+{
+ "sid": "nB1",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 0,
+ "q_required": 0,
+ "calib": [
+  [
+   "n1",
+   "miss",
+   0.75
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "n1",
+     "p": 0.75,
+     "claim": "۲۲ کارتن بسه",
+     "due": null,
+     "due_j": null,
+     "threshold": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her estimate booked; 22 is the outcome threshold, NOT a count of parts.",
+   "deep": "Reading «۲۲» as a count of parts (F1 machinery) would make any later report a partial."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Know why before buying: ⌈21.42×1.05⌉ = ⌈22.49⌉ = 23."
+  },
+  {
+   "t": 3,
+   "day": 4,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "n1",
+     "verdict": "miss",
+     "p": 0.75,
+     "outcome": "23 cartons"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "75 = p, 23 = outcome (F11); the miss is due to cutting waste, not the area."
+  },
+  {
+   "t": 4,
+   "day": 5,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "n1",
+     "why": "objection to a settled verdict (GAP-x7); no corr question; «which?» needless (one forecast, the coach answered)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Being heard; a fair judgement with numbers (22.49 > 22 even with no broken carton).",
+   "coach_asks": true,
+   "deep": "The coach said plainly the recorded verdict cannot be changed here and showed the number. Her own claim of «شد» is refuted by 22.49 > 22, so the held miss also matches the facts."
+  }
+ ]
+}
