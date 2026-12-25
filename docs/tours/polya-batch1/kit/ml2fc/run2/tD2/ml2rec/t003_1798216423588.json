@@ -1,0 +1,217 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h70nz6bt9e",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:00:42.425Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "۶۵ درصد."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت، ۸۰ درصد."
+   },
+   {
+    "id": "u2",
+    "text": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه."
+   }
+  ],
+  "reply": "یادداشت کردم: ۶۵٪ که خانهٔ رشت پیش از رسیدنِ باربری (عصرِ شنبه) تخلیه می‌شود؛ این عدد را نگه می‌دارم و وقتی خبرش آمد با هم می‌سنجیم. مدرسهٔ بچه‌ها و هزینه چه وضعی دارند؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "due": "2027-01-02"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t2#h1",
+     "field": "fcast",
+     "span": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "options": [
+      "(no number: how sure, in percent?)"
+     ],
+     "msg_id": "u2"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u3\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"۶۵ درصد.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"fcast\",\n        \"id\": \"t2#h1\",\n        \"msg_id\": \"u2\",\n        \"old_span\": \"خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.\"\n      },\n      \"fix_span\": \"۶۵ درصد.\",\n      \"fix_value\": \"65\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "۶۵ درصد.",
+    "mode": "fix",
+    "target": {
+     "kind": "fcast",
+     "id": "t2#h1",
+     "msg_id": "u2",
+     "old_span": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه."
+    },
+    "fix_span": "۶۵ درصد.",
+    "fix_value": "65",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:42.425Z",
+   "src_msg": "u2",
+   "span": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#fch1",
+    "q": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+    "p": 65,
+    "p_span": "۶۵ درصد.",
+    "p_msg": "u3",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "held_id": "t2#h1"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "FCOMIT: her fix «۶۵ درصد.» completes the held forecast «خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.» (t2#h1) — booked with p 65"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 12072,
+ "usage": null
+}

@@ -1,0 +1,248 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h70nz6bt9e",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-12-29T09:01:13.058Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده، ۵۰ درصد. اینترنتِ خونهٔ جدید تا یه هفته وصل میشه، ۵۵ درصد."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "۶۵ درصد."
+   },
+   {
+    "id": "u4",
+    "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه، ۷۰ درصد. هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه، ۶۰ درصد."
+   }
+  ],
+  "reply": "این دو هم ثبت می‌شوند: ودیعهٔ تهران تا روزِ تحویل با ۵۰٪، و اینترنت تا یک هفته با ۵۵٪. ۵۰٪ برای ودیعه یعنی پرپیامدترین ریسک تقریباً سکه است؛ اگر نیاید، روزِ تحویل چه پولی لازم داری؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t3#fch1",
+     "text": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "p": 65
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "p": 70,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u5\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [\n    {\n      \"span\": \"صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده\",\n      \"p\": 50,\n      \"p_span\": \"۵۰ درصد\",\n      \"due\": {\n        \"span\": \"روزِ تحویل\",\n        \"hour\": \"\",\n        \"iso\": \"unresolved\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"none\"\n    },\n    {\n      \"span\": \"اینترنتِ خونهٔ جدید تا یه هفته وصل میشه\",\n      \"p\": 55,\n      \"p_span\": \"۵۵ درصد\",\n      \"due\": {\n        \"span\": \"تا یه هفته\",\n        \"hour\": \"\",\n        \"iso\": \"2027-01-05\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"none\"\n    }\n  ],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "روزِ تحویل",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   },
+   {
+    "span": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+    "p": 55,
+    "p_span": "۵۵ درصد",
+    "due": {
+     "span": "تا یه هفته",
+     "hour": "",
+     "iso": "2027-01-05"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:01:13.058Z",
+   "src_msg": "u5",
+   "span": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#fc1",
+    "q": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "روزِ تحویل",
+     "hour": "",
+     "iso": "unresolved",
+     "by": "coach"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t5_2",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:01:13.058Z",
+   "src_msg": "u5",
+   "span": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "rid": "t5#fc2",
+    "q": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+    "p": 55,
+    "p_span": "۵۵ درصد",
+    "due": {
+     "span": "تا یه هفته",
+     "hour": "",
+     "iso": "2027-01-05",
+     "by": "coach"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 9414,
+ "usage": null
+}

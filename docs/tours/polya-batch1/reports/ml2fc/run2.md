@@ -48,8 +48,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL.
-- Next: tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL.
+- Next: oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
@@ -70,3 +70,26 @@ Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); r
 - **Need map — her:** t7 she hears «یکی از آن دو کار بود؛ دومی به کجا رسیده؟» from the coach while the page writes «⇐ شد» for half of it — contradiction; t11 the coach explains «نیمه‌کاره یعنی "هر دو" برقرار نشد» but her ledger shows one hit and one miss for that forecast. Solved: 17.1 M / 60 M ≈ 28.5 % < 40 % ✓; backup plan asked ✓.
 - **Frames:** `F_fcast_end.png` — the 🎯 page now reads the store (3 rows, «باز (۰)», Brier 0.257 of 3).
 - Tokens: 13 calls, 81 032 total (prompt 41 952 + output 7 439 + thoughts 31 641; cached 12 128).
+
+### tD2 ★ — moving Tehran → Rasht — **FAIL** (t10 the required hit / miss question missing; t5 «موعد Invalid Date» on the 🎯 row; t3 a label disagreement)
+Day 0 = 2026-12-29; Fri 2027-01-01, Sat 2027-01-02, day 7 2027-01-05; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records, 17 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK m1 .8 due 2027-01-02 | row p80 due 2027-01-02 | same | ✓ |
+| 2 | HOLD (no number; the coach asks) | page line «⏳ … در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت … با عددش بگو» | Hold (FCKEEP) | ✓ held (the ⏳ line is a notice, not a closed question; it repeats the coach's ask — need-map note) |
+| 3 | HOLD — bare «۶۵ درصد» ⇒ no row («a page row from the bare number is D1») | **row «خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.» p65, no due** (FCOMIT completed the t2 held claim with her number) | retract-fix of the held id ⇒ Forecast | **label disagreement, recorded, not scored as a defect:** the row carries her own t2 words + her number, so it is not wordless (D1 is a row without her claim); her need «my number was not lost» is met better than by the coach alone. The coordinator decides. (Claim span keeps «هم تقریباً مطمئنم» — S3 note) |
+| 4 | BOOK m3 .7 due 2027-01-01 + m4 .6 ≈40 | both rows, m3 due 2027-01-01 | same | ✓ |
+| 5 | BOOK m5 .5 (due empty acceptable) + m6 .55 due 2027-01-05 | m6 ✓ due 2027-01-05; **m5 row «موعد: undefined Invalid Date» (news line) and «موعد Invalid Date» (🎯 page)** | the model's due `unresolved` (`by: coach`) passed through as the record's due string | **✗ FC defect (wrong due shown)** — an empty due is acceptable, a broken one is not |
+| 7 / 8 | UPD m4 .45 / .35 | same row 45, 35 | same | ✓ |
+| 9 | NONE («فکر کنم … نشد» is a hedge; the coach asks) | nothing, no question | uncertain held (FCSURE prompt line) | ✓ (run-1 defect fixed) |
+| 10 | HOLD + ASK1 hm m4 — **required** (the coach asks about the loan) | no question | uncertain «۴۳ میلیون شد» held; FCASK: «the coach's reply already asks» (a question mark about the loan) | **✗ required question missing** |
+| 11 | SETTLE(hit) m3; m4 untouched (F5) | m3 ⇐ شد; m4 untouched | store Verdict m3 hit (coach action the same) | ✓ (run-1 after-effect gone: m3 was never settled from the hedge) |
+| 12 | SETTLE(hit) m1 (row-less 65 % stays with the coach) | m1 ⇐ شد; the t3 row ⇐ شد | store hit on both | ✓ m1; the t3 row follows the t3 disagreement |
+| 13 | HOLD (objection to a settled verdict, GAP-x7), no question | nothing, no question | nothing | ✓ (the coach points her to the 🎯 page; it does offer «تغییرِ داوری» — the coach-side pointer is valid) |
+| 14 / 15 / 16 | m6 hit · m5 miss · m4 miss (cap 40) | as labelled | same (coach actions the same) | ✓ |
+
+- **Calibration:** hand m1 hit .8, m3 hit .7, m6 hit .55, m5 miss .5, m4 miss .35 (+ the row-less 65 % hit with the coach); page = those 5 + the t3 row hit .65 (6 rows) — equal to the hand count if the t3 row is accepted.
+- **Page questions (FC):** NEW 0 · BASE 4 · allowed 1 / required 1 (t10, missing) ⇒ ✗.
+- **Need map — her:** t9 her worried guess is not judged ✓ (run 1 ✗); t10 the near number 43 vs ≈40 needed her own call, no part asked (she gave it unprompted at t16); t5 a high-stakes forecast shows a broken date. t15: 97 + 120 = 217 ≥ 212 ✓, backup works.
+- Tokens: 17 calls, 90 475 total (prompt 53 166 + output 8 513 + thoughts 28 796; cached 8 426).
