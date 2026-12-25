@@ -325,7 +325,8 @@
          گفت‌وگو. حالا فقط پیامی که مالِ همین مسئله است (A.STORY.owns: پنجرهٔ chatImp یا بستگیِ سشن در آن لحظه). هم‌شکلِ منفی: مسئلهٔ تکِ گفت‌وگو همهٔ پیام‌هایش را دارد. */
       /* پنجرهٔ واردشده از گفت‌وگو (chatImp) از «cut» آغاز می‌شود — پیامِ آغازی که همین مسئله از آن زاده شد (tB1) مالِ همین مسئله است، هرچند owns آن را بیرونِ [from, to] می‌بیند. */
       var I30 = (L.chatImp && L.chatImp.sess === seC.id) ? L.chatImp : null;
-      var own30 = function (m) { try { var a = String(m.at || ""); if (!(A.STORY && A.STORY.owns) || A.STORY.owns(seC, pid, a)) return true; return !!(I30 && I30.cut && a >= String(I30.cut) && a <= String(I30.to || "~")); } catch (e) { return true; } };
+      /* دورِ ۳۶ (bind36، A34-28 oA1: «جلسه» سطرهای تصمیمِ شغلی را «کارِ تو در گفت‌وگو» داشت): پیامی که گزارشِ وارسی‌شدهٔ prob دارد فقط زیرِ همان مسئله — پنجرهٔ «cut» برایش نیست */
+      var own30 = function (m) { try { var a = String(m.at || ""); if (!(A.STORY && A.STORY.owns) || A.STORY.owns(seC, pid, a)) return true; if (A.STORY.probAt36 && A.STORY.probAt36(seC, a)) return false; return !!(I30 && I30.cut && a >= String(I30.cut) && a <= String(I30.to || "~")); } catch (e) { return true; } };
       if (seC) (seC.msgs || []).filter(function (m) { return m && m.role === "user" && !sysTurn(m.text) && String(m.at || "") <= String(L.chat.at || L.stateAt || "~") && own30(m); }).forEach(function (m) { var mid0 = A.liveMsgId ? A.liveMsgId(m) : ""; if (usedM[mid0]) return;
         /* دورِ ۳۱ (file، B28·D16 — B s14 post 📜): سطرِ «کارِ تو در گفت‌وگو» که حساب دارد نشانِ صفحه را کنارِ خودش ندارد، هرچند مربی همان نوبت ✓/✗ را دیده بود — همان یک
            داور (ST.markOf27 / a46، C139) روی متنِ همان پیام؛ پیامِ بی‌حساب نشانی نمی‌گیرد. */

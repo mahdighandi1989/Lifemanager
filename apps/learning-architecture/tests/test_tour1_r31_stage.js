@@ -15,7 +15,9 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
      replayed twice: flags ON (set before load) ⇒ every check must pass (the kept code still does what the fixer proved); flags OFF (the shipped state)
      ⇒ the named checks must FAIL (the id is reopened and stays on the round-31 defect list) and every other check of the run must still pass.
      Remove an entry only when the id is redone through a model report. */
-  const REOPEN31 = { B_s15: [['T6'], ['B31·D4 (s15 p3)'], 'B31·D4'], B_s20: [['T5'], ['B31·D6: the 🧭 strip names'], 'B31·D6 label half'], B_s13: [['T3'], ['B31·D11 (s13 p7)'], 'B31·D6/B31·D11 model-overriding half'] };
+  const REOPEN31 = { B_s15: [['T6'], ['B31·D4 (s15 p3)'], 'B31·D4'], B_s20: [['T5'], ['B31·D6: the 🧭 strip names'], 'B31·D6 label half'] };
+  /* دورِ ۳۶ (bind36): B_s13 (B31·D11) از این فهرست بیرون آمد — همان شناسه حالا از راهِ گزارشِ مدل بسته است (ph ِ صریحِ مدل پیش از بازنگری ⇒ نتیجه جوابِ کل نیست، a45 ST.wholeRes)،
+     پس در وضعِ ارسالی (بی T3) هم باید بگذرد. دوسویگیِ همان راه: Q31.BN36_STAGE در tests/test_tour1_r36_bind36.js (nB3). */
   let OFF = null;
   const chk = (c, m) => { const n = OFF && OFF.names.filter(x => String(m).indexOf(x) === 0)[0]; if (n) { if (!c) OFF.fail[n] = 1; return; } if (!c) errors.push(m); };
   const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').indexOf(n) >= 0;
