@@ -68052,6 +68052,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       "- fcast: every confidence she states in this message is an item — a new fcast, an fcast_update, or an uncertain[fcast] when it may be a share; two forecasts in one message => two items; never leave one out. Her own forecast with a percent is never others[] (not narration, not an aside).",
       "- a HELD forecast (context.held, field fcast) that this message completes with her confidence ('I mean 60 percent probability') => retract {mode: fix, target: {kind: fcast, id: the held id, msg_id, old_span: the held span}, fix_span: her confidence words}; no new fcast item for it.",
       "- fcast_verdict: a BOUNDED forecast ('at least 20 percent more', 'above 6.5', 'by Friday') is settled by you: an outcome inside the bound is a hit, outside a miss. Only an APPROXIMATE forecast ('about 50') with another number and no tolerance of hers is uncertain."
+    ],
+    /* ml2-b6 (runners/ML2B6.md items 3, 7, 8): the same boundary-line pattern, each behind its own flag */
+    ML2_FCHELD: [
+      "- retract of a HELD forecast: fix_value is her confidence only. When she says what the held percent means without giving her confidence ('I mean the share: 30 percent of sales … how sure? I don't know'), fix_value is \"\" and nothing completes the held forecast."
+    ],
+    ML2_FCONE: [
+      "- fcast: ONE sentence with ONE confidence that names a count ('both tasks by Friday: get the deposit back, and get the loan pre-approval. 60 percent') is ONE forecast — its span is that whole sentence, the count with it; never one item per part."
+    ],
+    ML2_FCMISS: [
+      "- fcast_verdict: when she reports outcomes, every open forecast (context.open.fcasts) whose result her message gives gets an item — a verdict, or uncertain {field: fcast_verdict, options: [hit, miss]} when the number is near an approximate forecast ('writing 6' against 'about 6.5'); never leave one out."
     ]
   };
   function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};
@@ -68297,23 +68307,23 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    the held percent (FCREAD2) consult it;
        ML2_FCREAD2 a percent held by FCOMIT beside her stated forecasts (a share or her confidence?) is ONE closed two-readings question
                    when the coach does not ask the same (s20 t2, s32 t1) — not only the ⏳ notice;
-       ML2_FCHELD  a held forecast is held with her SENTENCE (the one that holds the model's span: s31 «تقریباً مطمئنم» ⇒ her whole forecast
-                   sentence, its due with it); its completion takes her p only from the model's own fix_value (a reading of her fix words) —
+       ML2_FCHELD  a held forecast is held with her SENTENCE (the one that holds the model's span: s31 t3, where the span is only her
+                   confidence words ⇒ her whole forecast sentence, its due with it); its completion takes her p only from the model's own fix_value (a reading of her fix words) —
                    a share she names with no confidence (s32 t2, fix_value "") completes nothing; and when the held percent IS the p she
                    gives, the claim is the held words without that percent (oA1 j3, s20 z3: the reading she ruled out is not the claim);
        ML2_FCTOL2  her verdict on an approximate forecast that carries her own tolerance: a number t of her verdict words with the outcome o
                    (the number of her verdict words or of her message right before nearest the forecast's number F) such that the model's
                    verdict is exactly |o − F| ≤ t (t absolute, or t percent of F when the percent follows t), t < |F| and t < |o| — her
-                   explicit tolerance is her ruling, booked (pwC2 t5 «تا ۲ واحدِ درصد فرق», t16 «تا ۱۰ درصد فرق»); a number that fits no
+                   explicit tolerance is her ruling, booked (pwC2 t5 «up to 2 percentage points of difference», t16 «up to 10 percent of difference»); a number that fits no
                    such reading is refused as before (one question);
        ML2_FCONE   several fcast items that share ONE confidence (the same p_span, written once in her message) inside ONE sentence of hers
-                   whose words name a count equal to the number of items («هر دو کار …: A، و B. ۶۰ درصد», s01 t4) are ONE forecast: her
+                   whose words name a count equal to the number of items («both tasks …: A, and B. 60 percent», s01 t4) are ONE forecast: her
                    sentence is the claim (the count with it — A11 / FCSURE then see a part);
        ML2_FCMISS  in a message where she reports outcomes (a verdict item, certain or not), an open forecast — no due, or its due today or
                    before — whose words (a word of 4 letters or more, one stem beginning the other) are in a clause of hers that holds a number,
                    which no item of the output names or reads, is never silently lost: held, ONE hit / miss question unless the coach asks the
-                   same (dB2 t8 «رایتینگ ۶» against «حدودِ ۶٫۵»);
-       ML2_FCDUE2  (a52 applyFC) only a calendar day is written as a 🎯 row's due — «unresolved» is «بی موعد» (tD2 t5 «Invalid Date»).
+                   same (dB2 t8 «writing 6» against «about 6.5»);
+       ML2_FCDUE2  (a52 applyFC) only a calendar day is written as a 🎯 row's due — «unresolved» is «no due» (tD2 t5 «Invalid Date»).
      And under the switch (APP.Q31.ML2_FC) the coach's own fcast_verdict action (a41) changes no record (one decider); OLD_FC_COACH brings it back. */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
     ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false,
@@ -68461,8 +68471,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var events = [], dropped = [], asks = [], skipped = [], rebound = [], n = 0, bad = {}, holds = [];
     V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e); if (k && !own(bad, k)) bad[k] = e; });
     /* ml2-b6 (FCASK2): the words of the forecast an uncertain item names (its target id in context.open.fcasts), "" when it names none */
-    /* ml2-b6 (FCHELD): an uncertain forecast is held with the sentence of hers that holds its span (s31 t3: the model's span «تقریباً مطمئنم»
-       is her confidence words; her forecast and its due «تا عصرِ شنبه» are the rest of that sentence) */
+    /* ml2-b6 (FCHELD): an uncertain forecast is held with the sentence of hers that holds its span (s31 t3: the model's span «almost sure»
+       is her confidence words; her forecast and its due «by Saturday evening» are the rest of that sentence) */
     var heldSentence = function (u) { var se = V.sentenceOf(text, str(u.span)), uw = V.words(str(u.span));
       if (!se || !V.spanIn(se, text) || !V.words(se).some(function (w) { return w.length >= 3 && uw.indexOf(w) < 0; })) return u;   // only when her sentence says more than the span (a word of 3 letters or more; a particle names nothing)
       skipped.push({ field: "fcast", i: "held", reason: "FCHELD: the held forecast «" + str(u.span) + "» is kept with her sentence «" + se + "»" }); return Object.assign({}, u, { span: se }); };
@@ -68830,11 +68840,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         ({ fcast: out.fcast, fcast_verdict: out.fcast_verdict, fcast_update: out.fcast_update, uncertain: (out.uncertain || []).filter(function (u) { return u && /^fcast/.test(str(u.field)); }), retract: (out.retract || []).filter(function (r) { return r && r.target && r.target.kind === "fcast"; }) }, "");   // the forecast items only: a datum that books her number reads no forecast
       var same6 = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }, asked6 = false;
       ((ctx.open || {}).fcasts || []).forEach(function (r0) {
-        if (asked6 || !r0 || own(named6, str(r0.id))) return; var d0 = str(r0.due), iso0 = /^\d{4}-\d{2}-\d{2}$/.test(d0); if (iso0 && today && d0 > today) return;
-        var W = V.words(str(r0.text || r0.q)).filter(function (w) { return w.length >= 4; }); if (!W.length || !/[0-9]/.test(V.norm(str(r0.text || r0.q)))) return;   // a forecast with a number of its own
-        V.clauses(text).forEach(function (cl) { if (asked6 || !/[0-9]/.test(V.norm(cl))) return;   // her clause holds a numeral (a digit, not a share word)
+        if (asked6 || !r0 || own(named6, str(r0.id))) return; var d0 = str(r0.due), iso0 = d0.length === 10 && d0.charAt(4) === "-" && d0.charAt(7) === "-"; if (iso0 && today && d0 > today) return;
+        var W = V.words(str(r0.text || r0.q)).filter(function (w) { return w.length >= 4 && !V.unitDim(w); });   // a unit word of the unit table («percent») names no forecast if (!W.length || !V.hasNumeral(str(r0.text || r0.q))) return;   // a forecast with a number of its own
+        V.clauses(text).forEach(function (cl) { if (asked6 || !V.hasNumeral(cl)) return;   // her clause holds a numeral (a digit, not a share word)
           if (spans6.some(function (sp) { return V.spanIn(cl, sp) || V.spanIn(sp, cl); })) return;
-          if (!V.words(cl).some(function (w) { return w.length >= 4 && W.some(function (x) { return same6(w, x); }); })) return;
+          if (!V.words(cl).some(function (w) { return w.length >= 4 && !V.unitDim(w) && W.some(function (x) { return same6(w, x); }); })) return;
           asked6 = true;
           if (V.asksSame(str(ctx.reply), cl, str(r0.text || r0.q))) { skipped.push({ field: "fcast_verdict", i: "miss", reason: "FCMISS: «" + cl + "» reports on «" + str(r0.text || r0.q) + "» and no item reads it — held; the coach's reply asks the same, no page question" }); return; }
           skipped.push({ field: "fcast_verdict", i: "miss", reason: "FCMISS: «" + cl + "» reports on «" + str(r0.text || r0.q) + "» (" + str(r0.id) + ") and no item reads it — held, nothing settled, ONE hit / miss question" });
@@ -68881,7 +68891,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* its due: her fix's own when (checked by the calendar like every when), else the one day the page's calendar reads in the held words */
       var dh = { span: "", hour: "", iso: "" }, rw = r.when || {};
       if (str(rw.span) && G && !whenOk(rw)) dh = whenOf(rw);
-      else if (G) { var rh = V.calReadings(str(hf.span), base, G), ish = (rh.isos || []).filter(function (d) { return !flagOn("ML2_FCHELD") || !base || d >= base; });   // ml2-b6 (FCHELD): a forecast's due is not a day already past (s31 «تا عصرِ شنبه»)
+      else if (G) { var rh = V.calReadings(str(hf.span), base, G), ish = (rh.isos || []).filter(function (d) { return !flagOn("ML2_FCHELD") || !base || d >= base; });   // ml2-b6 (FCHELD): a forecast's due is not a day already past (s31 «by Saturday evening»)
         if (rh.inGrammar && ish.length === 1) dh = { span: "", hour: "", iso: ish[0], by: "page" }; }
       /* ml2-b6 (ML2_FCHELD, oA1 j3 / s20 z3): the held percent IS the confidence she now gives ⇒ the claim is the held words without it (the
          reading she ruled out is not her claim); the source quote stays the held words */
@@ -70093,7 +70103,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ---------- ml2-b6 (runners/ML2B6.md) — punctuation, numerals, quote marks and the unit table's percent only; no word list ---------- */
   var QM_CH = SM[2].replace(/[\]\\^-]/g, "\\$&"), SEMI_CH = (";" + (SM[3] || "").charAt(0)).replace(/[\]\\^-]/g, "\\$&");
   /* her sentences: split after . ! (followed by a space or the end), a question mark, a semicolon (ASCII or Arabic) or a newline — a decimal
-     point inside a number («0.746», «۷٫۵») is no sentence end. ⇒ [exact substrings, trimmed] */
+     point inside a number («0.746») is no sentence end. ⇒ [exact substrings, trimmed] */
+  /* does a text hold a numeral (a digit, ASCII or of the digit table; a number word or a share word is no numeral)? */
+  V.hasNumeral = function (text) { return /[0-9]/.test(norm(text)); };
   V.sentences = function (text) {
     var t = String(text == null ? "" : text), out = [], re = new RegExp("[.!](?=\\s|$)|[" + QM_CH + SEMI_CH + "]|\\n", "g"), m, a = 0;
     while ((m = re.exec(t))) { var seg = t.slice(a, m.index + m[0].length).trim(); if (seg) out.push(seg); a = m.index + m[0].length; }
@@ -70133,9 +70145,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ML2_FCHELD: span without the percent token whose reading is v (a numeral directly followed by the percent sign or the unit table's
      percent word) — the claim once she has said that percent is her confidence. "" when no such token */
   V.dropPercent = function (span, v) {
-    var raw = String(span == null ? "" : span), pw = Object.keys(UNIT_PCT).sort(function (a, b) { return b.length - a.length; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
-    var re = new RegExp("([0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3) + "]+(?:[.,\u066B][0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3) + "]+)?)\\s*(?:[%\u066A\u0025]" + (pw.length ? "|(?:" + pw.join("|") + ")[\\u0650\\u06CC]?" : "") + ")", "g"), m;
-    while ((m = re.exec(raw))) { if (V.readings(m[1]).some(function (x) { return NUMEQ(x, Number(v)); })) return (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/^[\s\u060C,]+|[\s\u060C,]+$/g, "").trim(); }
+    /* a numeral (digits of ASCII or of the digit table, the decimal marks . , and TOKENIZER's first section), spaces, then the percent sign
+       (TOKENIZER's first section or %) or a word that begins with a percent word of the unit table */
+    var raw = String(span == null ? "" : span), DGC = "0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3), SEC0 = SM[0].replace(/[\]\\^-]/g, "\\$&");
+    var re = new RegExp("([" + DGC + "]+(?:[.," + SEC0 + "][" + DGC + "]+)?)(\\s*)([%" + SEC0 + "]|[^\\s.,!?;:" + QM_CH + SEMI_CH + "]+)", "g"), m;
+    var pctW = function (w) { var k = norm(w).replace(/ /g, ""); return Object.keys(UNIT_PCT).some(function (u) { return k.indexOf(u) === 0; }); };
+    while ((m = re.exec(raw))) {
+      var tk0 = tokens(norm(m[3]))[0], isP = !!tk0 && (tk0.k === "pct" || pctW(m[3]));
+      if (isP && V.readings(m[1]).some(function (x) { return NUMEQ(x, Number(v)); })) return (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").trim();
+    }
     return "";
   };
   V.sameWeekday = function (span, base, G) {

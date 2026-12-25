@@ -695,7 +695,9 @@
   /* ---------- ml2-b6 (runners/ML2B6.md) — punctuation, numerals, quote marks and the unit table's percent only; no word list ---------- */
   var QM_CH = SM[2].replace(/[\]\\^-]/g, "\\$&"), SEMI_CH = (";" + (SM[3] || "").charAt(0)).replace(/[\]\\^-]/g, "\\$&");
   /* her sentences: split after . ! (followed by a space or the end), a question mark, a semicolon (ASCII or Arabic) or a newline — a decimal
-     point inside a number («0.746», «۷٫۵») is no sentence end. ⇒ [exact substrings, trimmed] */
+     point inside a number («0.746») is no sentence end. ⇒ [exact substrings, trimmed] */
+  /* does a text hold a numeral (a digit, ASCII or of the digit table; a number word or a share word is no numeral)? */
+  V.hasNumeral = function (text) { return /[0-9]/.test(norm(text)); };
   V.sentences = function (text) {
     var t = String(text == null ? "" : text), out = [], re = new RegExp("[.!](?=\\s|$)|[" + QM_CH + SEMI_CH + "]|\\n", "g"), m, a = 0;
     while ((m = re.exec(t))) { var seg = t.slice(a, m.index + m[0].length).trim(); if (seg) out.push(seg); a = m.index + m[0].length; }
@@ -735,9 +737,15 @@
   /* ML2_FCHELD: span without the percent token whose reading is v (a numeral directly followed by the percent sign or the unit table's
      percent word) — the claim once she has said that percent is her confidence. "" when no such token */
   V.dropPercent = function (span, v) {
-    var raw = String(span == null ? "" : span), pw = Object.keys(UNIT_PCT).sort(function (a, b) { return b.length - a.length; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
-    var re = new RegExp("([0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3) + "]+(?:[.,\u066B][0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3) + "]+)?)\\s*(?:[%\u066A\u0025]" + (pw.length ? "|(?:" + pw.join("|") + ")[\\u0650\\u06CC]?" : "") + ")", "g"), m;
-    while ((m = re.exec(raw))) { if (V.readings(m[1]).some(function (x) { return NUMEQ(x, Number(v)); })) return (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/^[\s\u060C,]+|[\s\u060C,]+$/g, "").trim(); }
+    /* a numeral (digits of ASCII or of the digit table, the decimal marks . , and TOKENIZER's first section), spaces, then the percent sign
+       (TOKENIZER's first section or %) or a word that begins with a percent word of the unit table */
+    var raw = String(span == null ? "" : span), DGC = "0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3), SEC0 = SM[0].replace(/[\]\\^-]/g, "\\$&");
+    var re = new RegExp("([" + DGC + "]+(?:[.," + SEC0 + "][" + DGC + "]+)?)(\\s*)([%" + SEC0 + "]|[^\\s.,!?;:" + QM_CH + SEMI_CH + "]+)", "g"), m;
+    var pctW = function (w) { var k = norm(w).replace(/ /g, ""); return Object.keys(UNIT_PCT).some(function (u) { return k.indexOf(u) === 0; }); };
+    while ((m = re.exec(raw))) {
+      var tk0 = tokens(norm(m[3]))[0], isP = !!tk0 && (tk0.k === "pct" || pctW(m[3]));
+      if (isP && V.readings(m[1]).some(function (x) { return NUMEQ(x, Number(v)); })) return (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/^[\s,]+|[\s,]+$/g, "").trim();
+    }
     return "";
   };
   V.sameWeekday = function (span, base, G) {

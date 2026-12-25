@@ -86,6 +86,16 @@
       "- fcast: every confidence she states in this message is an item — a new fcast, an fcast_update, or an uncertain[fcast] when it may be a share; two forecasts in one message => two items; never leave one out. Her own forecast with a percent is never others[] (not narration, not an aside).",
       "- a HELD forecast (context.held, field fcast) that this message completes with her confidence ('I mean 60 percent probability') => retract {mode: fix, target: {kind: fcast, id: the held id, msg_id, old_span: the held span}, fix_span: her confidence words}; no new fcast item for it.",
       "- fcast_verdict: a BOUNDED forecast ('at least 20 percent more', 'above 6.5', 'by Friday') is settled by you: an outcome inside the bound is a hit, outside a miss. Only an APPROXIMATE forecast ('about 50') with another number and no tolerance of hers is uncertain."
+    ],
+    /* ml2-b6 (runners/ML2B6.md items 3, 7, 8): the same boundary-line pattern, each behind its own flag */
+    ML2_FCHELD: [
+      "- retract of a HELD forecast: fix_value is her confidence only. When she says what the held percent means without giving her confidence ('I mean the share: 30 percent of sales … how sure? I don't know'), fix_value is \"\" and nothing completes the held forecast."
+    ],
+    ML2_FCONE: [
+      "- fcast: ONE sentence with ONE confidence that names a count ('both tasks by Friday: get the deposit back, and get the loan pre-approval. 60 percent') is ONE forecast — its span is that whole sentence, the count with it; never one item per part."
+    ],
+    ML2_FCMISS: [
+      "- fcast_verdict: when she reports outcomes, every open forecast (context.open.fcasts) whose result her message gives gets an item — a verdict, or uncertain {field: fcast_verdict, options: [hit, miss]} when the number is near an approximate forecast ('writing 6' against 'about 6.5'); never leave one out."
     ]
   };
   function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};
