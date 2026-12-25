@@ -14,7 +14,7 @@
 | 5 | FCBIND: one verdict two rows ⇒ named row or ONE which card (s31 t13) | FIXED (which card; a1 stays open in replay: her recorded t14 never answers it) |
 | 6 | FCHOLD (dB2 t4) | FIXED code+test |
 | 7 | FCHELD2 cutOthers (s20 t2/t3) | FIXED code+test |
-| 8 | replay run1+2+3, probe, full replay, gates, docs | probe 13 calls / 90 317 tok; table run3 b7p 31/1/0, ✗miss 0, ✗q 1 (s31 t13); docs DONE; node gates + b6/b7 page + fcswitch green; coachctx/shadow/replay + full replay RUNNING |
+| 8 | replay run1+2+3, probe, full replay, gates, docs | probe 13 calls / 90 317 tok; table run3 b7p 31/1/0, ✗miss 0, ✗q 1 (s31 t13); docs DONE; all test_ml2_* NO ERRORS (node + page); full replay RUNNING (final build pinned S/b7/pin) |
 
 ## Next step
 Wait for page tests (S/b7/pagetests.log) and the full replay (S/b7/fr/progress.txt, script ml2b7_tools/fullreplay.sh, pid in S/b7/fr_main.pid); then hand-back reports/ml2fc/ml2b7_handback.md.

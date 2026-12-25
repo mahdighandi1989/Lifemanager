@@ -71,7 +71,7 @@ Calibration = right / open / WRONG (+ rows outside the hand count, the ruling_ru
 - **Total 90 317** = prompt 48 398 + output 6 797 + thoughts 35 122 (cached 6 186).
 
 ## Gates
-- `tests/test_ml2_*.js`: every one NO ERRORS. Node tests: b7 51, b6, b5, b4, b3, b2, b1, store 6692 (its purity section caught a digit regex in a49 — moved to `V50.numerals`), verify, ask, score, eval_schema, extract, real_arm. Page tests: b7_page 5, b6_page, fcswitch, coachctx, shadow, replay — see the status line below.
+- `tests/test_ml2_*.js`: every one NO ERRORS. Node tests: b7 51, b6, b5, b4, b3, b2, b1, store 6692 (its purity section caught a digit regex in a49 — moved to `V50.numerals`), verify, ask, score, eval_schema, extract, real_arm. Page tests: b7_page 5, b6_page, fcswitch, coachctx (flag-off prompts unchanged), shadow (purity included), replay — all NO ERRORS.
 - Red-first:
   - `test_ml2_b7.js` with `LLA_SRC` = the 436222f4 sources: 17 failed / 18 passed. Every section is red; the passes are its flag-off checks.
   - `test_ml2_b7_page.js` on the 436222f4 build: 3 failed / 2 passed. The 2 passes are the flag-off checks.
