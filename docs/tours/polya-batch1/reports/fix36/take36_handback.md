@@ -1,6 +1,6 @@
 # Round 36 fixer «take36» — hand-back
 
-**Head:** see the last commit of branch `fix36-take36` (code head 1b671b6e; this file and the report are the commits after it). Base aaf3d561 (code = 682d62c7 merge35). Worktree `S/wt_take36`. Report with the per-id proof, replay classes and question counts: `docs/tours/polya-batch1/reports/fix36/take36.md`.
+**Head:** see the last commit of branch `fix36-take36` (code head 44b58042, test case ab1a9fc0; this file and the report are the commits after it). Base aaf3d561 (code = 682d62c7 merge35). Worktree `S/wt_take36`. Report with the per-id proof, replay classes and question counts: `docs/tours/polya-batch1/reports/fix36/take36.md`.
 
 ## Root (§10.2)
 Before saying «چیزی ثبت نشده بود», asking a closed question or reopening a judgement, the page did not look at provenance it had itself recorded. Now it looks up every record built from the cited message (🎯 verdict whose evidence is her quote; «solved»/check verdict recorded right after her answer in that session; the corrections' journal row of the targeted message; the origin of proposals; the model's `rests` for a refuted guess) and either applies what the model reported or says the plain truth. No word pattern decides; no question added.
@@ -29,7 +29,9 @@ A35-4 is not a code regression: the round-35 fixture replayed on the round-34 bu
 ## Numbers
 - `test_tour1_r36_take36.js`: base build — every id check red; head — NO ERRORS (see «Gates» for the final full run).
 - Docs: WORKLOG 206, PROGRESS 203, HANDBOOK §12 row 141 (the numbers FIX36 gave); docs gate 14 passed; `build.py --check` in sync.
-- Gates on 1b671b6e: r35_take, r35_stale35 (12 replays), r35_bind35, bind_oracle 373/373, r33_take, r33_stale (16 replays), r33_fcast, r33_bigint, r34_disp (22 blocks), r32_corr (17 runs), r32_ask, r17_coach, r31_f8_pilot — all green. Banks: see below.
+- Gates on 1b671b6e: r36_take36 (25 blocks), r35_take, r35_stale35 (12 replays), r35_bind35, bind_oracle 373/373, r33_take, r33_stale (16 replays), r33_fcast, r33_bigint, r34_disp (22 blocks), r32_corr (17 runs), r32_ask, r17_coach, r31_f8_pilot — all green.
+- Banks on 44b58042: correction r22–r30 (+ banks, + acd), arith r25–r31, prior r25–r31, r31_propagate, r31_answer, bind_oracle — green, except **r28_prior #221/#234, which fail identically on the base build (pre-existing)**. r26 acd C26-37 is now two-sided on `TK36_GUESS` (the FIX36 ruling: a method-refuted guess stays refuted under a datum ✏️).
+- Re-run on 44b58042 after its guess-evidence change: r36 `C_s23`/`D_s36`, r35_take `C_s23`, r25_correction; r33_take and r33_stale (see report).
 - Replay of the 10 round-35 runs (1740 turns; base with `docs/supervisor/ownership.json`, head 668da1bf; the 1b671b6e delta is covered by r35_take/r36): intended / side effect / environment, **0 unexplained** (table in the report).
 - Closed questions to her over the 10 replays: **58 ⇒ 53**, none added.
 

@@ -21,6 +21,8 @@ Before the page said «چیزی ثبت نشده بود», asked a closed questio
 | 2706eee9 | C25-8: the kept refutation is named («… سرِ جایش ماند») instead of «nothing recorded» |
 | 668da1bf | R34-D-8: 🧭 no longer reads the take-back row of the statement history as a statement change |
 | 1b671b6e | a guess whose own written computation used the edited datum is re-judged (r35_take C25-8 look-alike, 35 ⇒ 30); the TK35_GUESS old-path check needs TK36_GUESS too |
+| 44b58042 | a coach guess's own sentence (from its source message, decimals kept whole) is part of its refutation evidence; the journal timestamp `resKey` is not (r25_correction C25-8 look-alike) |
+| ab1a9fc0 | r26 bank case C26-37 (✏️ «۳۵ ⇐ ۴۰ دقیقه» reopened the method-refuted time guess) two-sided on `TK36_GUESS` (`q33`) — the FIX36 ruling |
 
 ## Per id (test `tests/test_tour1_r36_take36.js`; every id check red on the base build, green on the head)
 | Id | Result | Proof (block) |
@@ -73,4 +75,9 @@ Before the page said «چیزی ثبت نشده بود», asked a closed questio
 | test_tour1_r32_corr (17 runs) / r32_ask / r17_coach / r31_f8_pilot | green |
 | docs gate (`test_learning_architecture_handbook.py`, `test_supervisor_ownership.py`) | 14 passed |
 | `build.py --check` | in sync |
+
+### Banks (gate2, on 44b58042 + ab1a9fc0)
+correction r22–r25, r26 (+ acd: C26-37 «REOPENED-BY-QUARANTINE TK36_GUESS», named, expected; green with the flag), r26–r29 correction banks, r27–r30 correction; arith r25–r31; prior r25, r26, r27, r29, r30, r31; r31_propagate (13), r31_answer; bind_oracle 373/373 — all green.
+**r28_prior: 2 fails (bank #221, #234) — the same 2 fail on the base build (aaf3d561) ⇒ pre-existing, not from this branch.**
+Subsets re-run on 44b58042: r36 `C_s23`, `D_s36` (+ flags), r35_take `C_s23` (+ TK35_GUESS) — green.
 
