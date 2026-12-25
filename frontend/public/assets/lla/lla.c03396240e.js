@@ -51822,9 +51822,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        با rests ِ مدل همان گزارش. قرنطینه: Q31.TK35_GUESS */
     var gKeep35 = !RS && g && !(A.Q31 || {}).TK35_GUESS && txt(g.text || g.guess || "") && (function () { try { return A.liveRestsOn(String(g.text || g.guess || ""), D, { src: "", ctx: [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return st.text; })).filter(txt).join("\n") }) === "no"; } catch (e) { return false; } })();
     /* دورِ ۳۶ (take36، C25-8 C s23 p5 «تخم‌مرغ ۹ زدم، نه ۸» کنارِ حدسِ «زمان پخت هم ۲.۸ برابر میشه» که با روش رد شده بود؛ W2): حدسی که خودش رد کرد فقط وقتی با اصلاحِ یک داده کنار می‌رود
-       که ردش بر همان عدد بود — شاهدِ ردِ نوشته (آزمون و گام‌های ردکننده) مقدارِ پیشینِ همان داده را **به عدد** دارد (۲.۸ ≠ ۸)؛ ردِ روشی (شاهد بی آن عدد) با اصلاحِ داده سر جایش می‌ماند،
+       که ردش بر همان عدد بود — حسابِ نوشتهٔ خودِ حدس یا شاهدِ ردش (آزمون و گام‌های ردکننده) مقدارِ پیشینِ همان داده را **به عدد** دارد (۲.۸ ≠ ۸)؛ ردِ روشی (شاهد بی آن عدد) با اصلاحِ داده سر جایش می‌ماند،
        حتی اگر rests ِ مدل «guess» بگوید (حکمِ مالک). قرنطینه: Q31.TK36_GUESS */
-    var gNum36 = function () { try { var ev = [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).filter(txt).join(" \n "), EO = numOccs(ev);
+    var gNum36 = function () { try { var ev = [g.text || g.guess || "", g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).filter(txt).join(" \n "), EO = numOccs(ev);
         return (D.parts || [D]).some(function (p) { return numOccs(String(p.o || "")).some(function (a) { return EO.some(function (b) { return veq(a.v, b.v) && ucompat25(ufam(a.u), ufam(b.u)); }); }); }); } catch (e) { return true; } };
     var gRS36 = !!RS && RS.some(function (y) { return y === "guess" || y.indexOf("guess:") === 0; });
     var gMeth36 = !!g && !(A.Q31 || {}).TK36_GUESS && gRefuted(g, L) && (RS ? (!gRS36 || (isNumD(D) && !gNum36())) : (isNumD(D) && !gNum36()));   // rests ِ مدل بی «guess» ⇒ ردِ او می‌ماند (شاهدِ متنی آن را برنمی‌گرداند)
