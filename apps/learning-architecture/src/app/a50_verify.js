@@ -748,6 +748,14 @@
     var last = t.slice(a).trim(); if (last) out.push(last);
     return out;
   };
+  /* ML2_FCTOL3: the numerals of her text — digits of ASCII or of the digit table with one decimal mark between digits (TOKENIZER's first
+     section too, as dropPercent) ⇒ [{raw, at}] (raw an exact substring at index at) */
+  V.numerals = function (text) {
+    var raw = String(text == null ? "" : text), DGC = "0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3), SEC0 = SM[0].replace(/[\]\\^-]/g, "\\$&");
+    var re = new RegExp("[" + DGC + "]+(?:[.," + SEC0 + "][" + DGC + "]+)?", "g"), m, out = [];
+    while ((m = re.exec(raw))) out.push({ raw: m[0], at: m.index });
+    return out;
+  };
   /* ML2_FCMISS2: the «…» quote of a page question's text ("" when it has none) */
   V.quoteIn = function (qtext) { var t = String(qtext == null ? "" : qtext), a = t.indexOf("\u00ab"), b = a < 0 ? -1 : t.lastIndexOf("\u00bb"); return a >= 0 && b > a ? t.slice(a + 1, b) : ""; };
   /* ML2_FCASK3: V.asksSame tightened to the forecast's claim and her outcome on it (pwC2 t12: the coach's «why "3 events"?» holds her 3, a

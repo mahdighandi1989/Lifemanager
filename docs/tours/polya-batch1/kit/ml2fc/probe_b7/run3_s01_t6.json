@@ -1,0 +1,221 @@
+{
+ "kit": "run3",
+ "sid": "s01",
+ "turn": 6,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2",
+  "ML2_FCTOL3",
+  "ML2_A13B",
+  "ML2_FCASK3",
+  "ML2_FCMISS2",
+  "ML2_FCBIND",
+  "ML2_FCHOLD",
+  "ML2_FCHELD2"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "r می‌شه ۰٫۲۳ تقسیم بر ۱۲، n=۱۲۰ … قسط حدودِ ۱۷ میلیون؟"
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "و هر دو کار رو تا جمعه انجام میدم: ودیعه رو از صاحب‌خونه پس بگیرم، و پیش‌تأییدِ وام رو بگیرم. ۶۰ درصد."
+   },
+   {
+    "id": "u5",
+    "text": "وام ۸۰۰ میلیون، سودِ سالانه ۲۳ درصد، ۱۰ ساله. قسطش: $M = L\\cdot\\frac{r(1+r)^n}{(1+r)^n-1}$"
+   }
+  ],
+  "reply": "r و n درست‌اند. با (1+r)^120 ≈ ۹٫۷۶ قسط حدودِ ۱۷٫۱ میلیون درمی‌آید، پس «حدودِ ۱۷» درست است. حالا با شرطِ خودت بسنج: درآمدِ ماهانهٔ خانوار چقدر است و ۴۰٪ آن چند می‌شود؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره",
+     "p": 70,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "و هر دو کار رو تا جمعه انجام میدم: ودیعه رو از صاحب‌خونه پس بگیرم، و پیش‌تأییدِ وام رو بگیرم.",
+     "p": 60,
+     "due": "2027-01-01"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "وام",
+     "value": "800000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۰۰ میلیون"
+    },
+    {
+     "id": "t5#n2",
+     "name": "سودِ سالانه",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳ درصد"
+    },
+    {
+     "id": "t5#n3",
+     "name": "مدت",
+     "value": "10",
+     "unit": "ساله",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3696,
+    "candidatesTokenCount": 536,
+    "totalTokenCount": 7622,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3696
+     }
+    ],
+    "thoughtsTokenCount": 3390,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "قسط حدودِ ۱۷ میلیون؟",
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

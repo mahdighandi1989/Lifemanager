@@ -1,0 +1,258 @@
+{
+ "kit": "run3",
+ "sid": "s31",
+ "turn": 14,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2",
+  "ML2_FCTOL3",
+  "ML2_A13B",
+  "ML2_FCASK3",
+  "ML2_FCMISS2",
+  "ML2_FCBIND",
+  "ML2_FCHOLD",
+  "ML2_FCHELD2"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-02",
+   "jalali": "1405-10-12",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "اون یکی هم که گفته بودم تا شنبه اثباتِ کامل رو می‌نویسم، جمعه نوشتم."
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "شد؛ برای من مرتبه و رقمِ اول کافیه."
+   },
+   {
+    "id": "u13",
+    "text": "اثبات رو نوشتم، معلمم هم تأیید کرد. پیش‌بینیم شد."
+   }
+  ],
+  "reply": "پس آن پیش‌بینیِ ۶۵ درصدی هم — اثباتِ کامل تا عصرِ شنبه — شد؛ حتی یک روز زودتر. کالیبراسیونت را در «🎯 دفترِ پیش‌بینی» ببین.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fch1",
+     "text": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم.",
+     "p": 65,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t5#fc1",
+     "text": "ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 70,
+     "due": "2027-01-01"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t10#c1",
+     "expr": "3*32+4",
+     "inputs": [],
+     "result": "100",
+     "result_span": "100"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "4*3^32",
+     "inputs": [],
+     "result": "7412080755407364",
+     "result_span": "7412080755407364"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "3*32+4",
+     "inputs": [],
+     "result": "100",
+     "result_span": "100"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "4*3^32",
+     "inputs": [],
+     "result": "7412080755407364",
+     "result_span": "7412080755407364"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «7.4\\times10^{15}»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «پیش‌بینیم شد»? options: تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم. | ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «پیش‌بینیم شد»? options: تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم. | ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست"
+   }
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3876,
+    "candidatesTokenCount": 627,
+    "totalTokenCount": 9954,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3876
+     }
+    ],
+    "thoughtsTokenCount": 5451,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t4#fch1",
+    "outcome": "hit",
+    "span": "اون یکی هم که گفته بودم تا شنبه اثباتِ کامل رو می‌نویسم، جمعه نوشتم.",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_which_2",
+    "value": "value",
+    "value_span": "اون یکی",
+    "span": "اون یکی هم که گفته بودم تا شنبه اثباتِ کامل رو می‌نویسم"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

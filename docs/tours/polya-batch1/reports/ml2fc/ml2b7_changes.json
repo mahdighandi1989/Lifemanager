@@ -1,0 +1,240 @@
+[
+ {
+  "run": "run2",
+  "sid": "s31",
+  "t": 11,
+  "b6": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: FCMISS2: the page card q_which_1 already quotes «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$» — it stands, no second card"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "pwC2",
+  "t": 16,
+  "b6": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ برای من یعنی شد، تا ۱۰ درصد فرق"
+   ],
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "Verdict:t11#fc1:hit"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: FCTOL3: «۵۴۳ برای من یعنی شد، تا ۱۰ درصد فرق» carries her tolerance 10 percent for «حجمِ لازم حدودِ ۵۰۰ نفر باشه» — |543 − 500| ≤ 50: her ruling, booked (the model reported it uncertain)"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "tD2",
+  "t": 16,
+  "b6": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: A13: these words are the answer to q_which_1, which is not the page question shown right before (held, Q4a) — the close is held with it"
+   ],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "Verdict:t4#fc2:miss"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: A13B: these words answer q_which_1 (not the card shown right before) and name the forecast «هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه» of that card — her direct verdict, booked; the card closes"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "dB2",
+  "t": 4,
+  "b6": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آره شد دیگه!"
+   ],
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: FCHOLD: uncertain verdict «آره شد دیگه!» on a forecast whose period is still open, and the coach's reply speaks of that forecast (it quotes its words) — a quiet hold, no page question"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s20",
+  "t": 3,
+  "b6": {
+   "ev": [
+    "Forecast:t3#fch1:60"
+   ],
+   "ask": null,
+   "skip": [
+    "retract: FCHELD: «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم» — its 60 percent is her confidence; the claim is «تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر",
+    "retract: FCOMIT: her fix «۶۰ درصد احتماله» completes the held forecast «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم» (t2#h1) — booked with p 60"
+   ],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "Forecast:t3#fch1:60"
+   ],
+   "ask": null,
+   "skip": [
+    "retract: FCHELD: «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه» — its 60 percent is her confidence; the claim is «تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه»",
+    "retract: FCOMIT: her fix «۶۰ درصد احتماله» completes the held forecast «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه» (t2#h1) — booked with p 60"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s20",
+  "t": "claims",
+  "b6": {
+   "ev": [
+    "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+    "دعوت به مصاحبه میشم",
+    "تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم"
+   ]
+  },
+  "b7": {
+   "ev": [
+    "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+    "دعوت به مصاحبه میشم",
+    "تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه"
+   ]
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s31",
+  "t": 10,
+  "b6": {
+   "ev": [],
+   "ask": [
+    "which",
+    "7.4\\times10^{15}"
+   ],
+   "skip": [
+    "fcast_verdict: FCMISS: «4\\times10^{15}$» reports on «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1) and no item reads it — held, nothing settled, ONE hit / miss question"
+   ],
+   "drop": []
+  },
+  "b7": {
+   "ev": [],
+   "ask": [
+    "which",
+    "7.4\\times10^{15}"
+   ],
+   "skip": [],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s31",
+  "t": 11,
+  "b6": {
+   "ev": [],
+   "ask": [
+    "which",
+    "4\\times10^{15}$"
+   ],
+   "skip": [
+    "fcast_verdict: FCMISS: «4\\times10^{15}$» reports on «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1) and no item reads it — held, nothing settled, ONE hit / miss question"
+   ],
+   "drop": []
+  },
+  "b7": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: FCMISS2: the page card q_which_1 already quotes «7.4\\times10^{15}» — it stands, no second card"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s31",
+  "t": 12,
+  "b6": {
+   "ev": [
+    "Verdict:t6#fc1:hit"
+   ],
+   "ask": [
+    "which",
+    "7.4\\times10^{15}"
+   ],
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "Verdict:t6#fc1:hit"
+   ],
+   "ask": null,
+   "skip": [],
+   "drop": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s31",
+  "t": 13,
+  "b6": {
+   "ev": [
+    "Verdict:t4#fch1:hit",
+    "Verdict:t5#fc1:hit"
+   ],
+   "ask": [
+    "which",
+    "4\\times10^{15}$"
+   ],
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [],
+   "ask": [
+    "which",
+    "پیش‌بینیم شد"
+   ],
+   "skip": [
+    "fcast_verdict: FCBIND: one verdict «پیش‌بینیم شد» on 2 open forecasts and her words name none of them — nothing settled, ONE which-forecast question"
+   ],
+   "drop": []
+  }
+ }
+]

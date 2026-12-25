@@ -144,7 +144,8 @@
                    the verdict |o − F| ≤ lim — booked as her ruling, a page hit / miss card on that number closed; any other shape asks as before.
        ML2_A13B    a direct verdict whose words answer a page card that is not the one shown right before (A13's hold) is booked, and closes
                    that card, when her words name the verdict's forecast (its number or a word of it) and share a number or a word with the
-                   card's quote (tD2 t16 «about the cost: 43 means miss for me, my cap was 40» on the parked «43 million» card).
+                   card's quote (tD2 t16 «about the cost: 43 means miss for me, my cap was 40» on the parked «43 million» card); any
+                   direct verdict that gives again the number a live hit / miss card quotes closes that card (pwC2 t16 of the probe).
        ML2_FCASK3  «the coach already asks the same» (FCASK2) for a verdict reads only the forecast's claim and her outcome on it: a number of
                    the coach's question counts when it is the row's number or her number nearest to it; a quote, when it is the row's words or
                    her words whose numbers are such numbers (pwC2 t12 «why "3 events"?» is another question) — V50.asksSame3.
@@ -352,8 +353,7 @@
       var r0 = R[0], ft0 = str(r0.text || r0.q), fn0 = V.readings(ft0), pp = r0.p == null ? NaN : Number(r0.p);
       /* t is the bare number of ONE numeral of her verdict words (never a unit reading of it: «74.6 percent» is no tolerance 0.746, «43
          million» no tolerance 43); o is a numeral of her OTHER verdict words (the span without that numeral; her earlier message is not read here) */
-      var NUMRE = /[0-9\u06F0-\u06F9\u0660-\u0669]+(?:[.,\u066B][0-9\u06F0-\u06F9\u0660-\u0669]+)?/g, m7, toks = [];
-      while ((m7 = NUMRE.exec(sp))) toks.push({ raw: m7[0], at: m7.index });
+      var toks = V.numerals(sp);
       var pcts = V.percents(sp).map(function (x) { return x.v; }), res = {}, nres = 0;
       toks.forEach(function (tk) { var rest = sp.slice(0, tk.at) + " " + sp.slice(tk.at + tk.raw.length), pool = V.hasNumeral(rest) ? V.readings(rest) : [];   // o: a numeral of her other verdict words (a unit word alone is no outcome)
         V.readings(tk.raw).forEach(function (t) { if (!(t > 0) || (isFinite(pp) && (V.numEq(t, pp) || V.numEq(t, pp / 100)))) return;
@@ -758,7 +758,11 @@
           push("Verdict", { span: f.span, payload: { fc_id: f.fc_id, outcome: f.outcome, answers_q: tq } }); return "";
         }
       }
-      push("Verdict", { span: f.span, payload: Object.assign({ fc_id: f.fc_id, outcome: f.outcome }, own(a13q, i) ? { answers_q: a13q[i] } : {}) }); return ""; });
+      /* ml2-b7 (ML2_A13B, pwC2 t16 of the probe «about that 500: 543 means hit for me»): her direct verdict on a forecast whose number she gives
+         again in the words of a live page hit / miss card («543 it is.») is her answer to that card too — the card closes (tolQ: by its number) */
+      var aq7 = own(a13q, i) ? a13q[i] : (flagOn("ML2_A13B") ? tolQ(V.readings(f.span).filter(function (x) { var pr = (fcOf[str(f.fc_id)] || {}).p; return !(pr != null && (V.numEq(x, Number(pr)) || V.numEq(x, Number(pr) / 100))); })) : "");
+      if (aq7 && !own(a13q, i)) skipped.push({ field: "fcast_verdict", i: i, reason: "A13B: her verdict gives the number of the page card " + aq7 + " — that card closes with it" });
+      push("Verdict", { span: f.span, payload: Object.assign({ fc_id: f.fc_id, outcome: f.outcome }, aq7 ? { answers_q: aq7 } : {}) }); return ""; });
     /* ml2-b6 (ML2_FCMISS, dB2 t8 «writing 6» against «about 6.5» — the model gave no item): she reports outcomes in this message (a verdict
        item, certain or not); an open forecast whose period is over or has no due, that no item names (by id) and whose words are in a clause of
        hers holding a number that no item's words read, is never silently lost — held, ONE hit / miss question unless the coach asks the same */
