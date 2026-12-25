@@ -50,7 +50,7 @@ Green: r35_take (rc 0), r35_stale35 (12 replays), bind_oracle 373/373, r31_answe
 - `r31_dates` 32/33 («C211 «فرستادم» ⇒ ردیف بسته»): base red identically; base + `BD35_R3` + `BD35_SHOWN` ⇒ 33/33. Here the «روزش گذشت — انجام شد؟» row is only in «امروز», not shown in chat right before her message, so bind35's seen35 R3 rule does not take «فرستادم» as its answer.
 - Owner of the fix: bind (the banks' expectations predate bind35; either the banks' stub must send `plan_done`/be treated as unseen, or the ruling on «a row in امروز counts as asked» is needed). Nothing changed by date36 here.
 Also green on the final build: r26_today (63/63 runners, 52/52 bank).
-Not run: r32_ask, r33_stale (were still running at hand-back), r33_take, r34_disp, r26_today, r33_fcast.
+Also green on the final build (second pass, rulings36 §date36-4): r32_ask 14/14, r33_stale (16 blocks), r33_take NO ERRORS, r34_disp PASS (22 blocks), r26_today, r33_fcast PASS (38 closed questions).
 
 ## Not run
 - The other 105 runs of round 35 (only the 7 runs of this family were replayed).
