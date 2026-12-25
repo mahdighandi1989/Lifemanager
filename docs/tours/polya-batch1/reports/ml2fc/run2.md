@@ -41,6 +41,24 @@ Day 0 = 2026-12-29; week end (Friday) = 2027-01-01; returns day 2, 4, 9, 34. 10 
 - **Need map — her:** t3/t4 her joy accepted, the forecast stays open, the coach says why ✓ (run 1 ✗); t8 «6 vs about 6.5» is hers to call — she did at t9 only because the coach's script reached it; nothing on the page asked. Sticking point reached: 6.875 ⇒ 7 overall, writing 6 < 6.5, root = task-2 cohesion ✓.
 - Tokens: 10 calls, 53 942 total (prompt 29 832 + output 4 357 + thoughts 19 753; cached 10 473).
 
+### dB3 — VLOOKUP and a mock test — **PASS** (0 FC defects; 2 page questions vs BASE 1, both on `q_req` turns t5 and t8 ⇒ the rise is accepted by the addendum)
+Day 0 = 2026-12-29; «فردا» = 2026-12-30; returns day 1 and day 3. 9 turns, 9 shadow records, 9 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 2 | BOOK v1 .65 (≈80) + v2 .5 (≈20 min) | both rows | same | ✓ |
+| 3 | BOOK v3 .7 due 2026-12-30 | row p70 due 2026-12-30 | same | ✓ |
+| 5 | HOLD + ASK1 hm v2 — **required** | ONE line «❓ 🎯 «تمرین‌ها ۲۴ دقیقه طول کشید.» — شد یا نشد؟» | Q51 `which` | ✓ |
+| 6 | HOLD (parked), q 0 — «نصب نشد انگار» is hedged, the coach asks | nothing, no question | uncertain held; FCASK | ✓ (run-1 D6 fixed) |
+| 7 | SETTLE(hit) v3; the parked v2 card untouched (F5), no new question | v3 ⇐ شد; v2 untouched | store hit | ✓ |
+| 8 | HOLD + ASK1 hm v1 — **required** | ONE line «❓ 🎯 «آزمونِ آزمایشی ۷۶ شد.» — شد یا نشد؟» | Q51 `which` | ✓ |
+| 9 | SETTLE(miss) v1 (±3) + SETTLE(hit) v2 (her late answer to the parked card) | both, one settle each | v1: Answer bound + Verdict; v2: FCTOL «rules on the number the page asked her about (q_which_1) — booked, that question closed» | ✓ (run-1 D6 + D12 fixed) |
+
+- **Calibration:** v3 hit .7, v1 miss .65, v2 hit .5 = hand ✓.
+- **Page questions (FC):** NEW 2 (t5, t8) · BASE 1 · allowed 2 / required 2 ⇒ the +1 rise is on `q_req` turns only ✓ (ruling_b5 §1 + addendum).
+- **Need map — her:** facts settled before judging (t6) ✓; two verdicts in one message each in its place (t9) ✓; #N/A cause found (text vs number), TRIM + VALUE ✓. Note (not FC): this session's page lines address her in the plural formal («بگویید», «به گفتهٔ خودتان») while the coach uses «تو».
+- Tokens: 9 calls, 52 163 total (prompt 27 838 + output 4 442 + thoughts 19 883; cached 1 123).
+
 ### oA1 ★ — startup offer or stay — **FAIL (need map only, S3)** — every book, due, settle and question right; the j3 row's claim keeps the ambiguous «۶۰ درصد» she had just resolved
 Day 0 = 2026-12-29; month end 2027-01-20; «هفتهٔ دیگه» = 2027-01-05. 10 turns, 10 shadow records, 10 calls.
 
@@ -98,8 +116,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS, s32 FAIL, oC1 PASS.
-- Next: dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS, s32 FAIL, oC1 PASS, dB3 PASS.
+- Next: nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
