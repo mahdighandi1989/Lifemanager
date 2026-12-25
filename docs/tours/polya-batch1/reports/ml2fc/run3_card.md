@@ -15,5 +15,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | dB2 | done | 10 / 58840 | p9 (the coach's «ثبت می‌شود» dropped) | - |
 | s20 | done | 9 / 56032 | none (all run-2 prose still true) | try1 cut at t8 by a session shutdown (harness killed) — redone from scratch, 8 calls / 43968 tokens thrown away |
 | s31 | done | 15 / 98180 | none (all run-2 prose still true; p11 = run 2's hand reply to the page's follow-up call) | - |
+| s28 | done | 9 / 56859 | none | - |
 
-**Next step:** s28 next; then s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
+**Next step:** s32 next; then oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
