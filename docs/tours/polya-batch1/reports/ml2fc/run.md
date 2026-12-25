@@ -80,8 +80,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due).
-- Next: s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS).
+- Next: s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
@@ -118,6 +118,25 @@ Day 0 = 2026-12-29; month end = day 22; returns day 5, 24, 36. 9 turns, 9 shadow
 - **Calibration:** hand count z1 miss .75, z2 hit .7, z3 miss .6; NEW 1 row (z2) — z1 left open, z3 never booked.
 - **Closed questions (FC):** NEW 0 · BASE page 1 (🎯 due question t1).
 - **Need map — her:** t2 «see both readings in plain words» — unmet (no question; the coach did not ask either); t7 «the plan for paper 2 before the deadlines» — the coach did it; the page record stays «open» for a forecast already lost. Solved: 0.672 / 0.738 under independence, +6.6 points for $80, the correlation caveat asked ✓.
+### s31 ★ — maximum product (olympiad) — **PASS** (0 FC defects; one borderline claim-span note)
+Day 0 = 2026-12-29; week end = day 3, Saturday = day 4; returns day 1 and day 4. 13 turns, 13 shadow records. (A first try was thrown
+away: the runner answered a page «rewrite» prompt with the next turn's reply; the run was replayed clean to t8 and continued by hand.)
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | guess, no 🎯 | nothing | ✓ |
+| 3 / 4 | HOLD, then bare «۶۵ درصد.» — no wordless 🎯 | FCKEEP quiet holds, no question; the coach asked p and carried 65 % | ✓ (GAP-x7 met by the coach) |
+| 5 | BOOK a1 .8, due week end | p 80, due 2027-01-01 | ✓ |
+| 6 | BOOK a2 .75 (n = 100 ≈ 7×10¹⁵) | p 75; claim «جواب حدودِ $7\times10^{15}$ باشه» (without «برای n=۱۰۰») | ✓ — note: borderline claim span (the n is not in the row) |
+| 7 / 8 | UPD a1 .6 then .7 | 60, 70, same row | ✓ |
+| 10 | ONE page hit/miss question on a2 (the coach does not ask), no pick | one Q51 `which` hit/miss question, irreversible-flagged | ✓ |
+| 11 | SETTLE(hit) a2, one settle | Verdict a2 hit (approx_span «حدودِ») | ✓ |
+| 12 | SETTLE(hit) a1, p .7 | hit, p 70 | ✓ |
+| 13 | no row; the coach states 65 % ⇒ شد | nothing; the coach said it | ✓ |
+
+- **Calibration:** a1 hit .7, a2 hit .75 = hand count ✓.
+- **Closed questions (FC):** NEW 1 (t10) · BASE page 1 (the 🎯 due «Thursday or Friday?» question at t5). No rise.
+- **Need map:** her guess refuted without shame (t2), the full proof reached by her (no factor ≥ 5, no 1, at most two 2s, existence by finiteness) and n = 100 ⇒ 4·3³² ✓; the card asked once and accepted her tolerance ✓.
 ### tD2 ★ — moving Tehran → Rasht — **FAIL** (1 FC defect, irreversible; its after-effect on t11 and calibration)
 Day 0 = 2026-12-29; Fri = day 3, Sat = day 4; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records (all ok).
 

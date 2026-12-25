@@ -12,6 +12,9 @@ open(mem_f,'w').write(mem)
 acts=[]
 if cs: acts.append(dict({"do":"coach_state"},**json.loads(cs)))
 if ex: acts+=json.loads(ex)
+q=rep.count('؟')+rep.count('?')
+if q>1: sys.stderr.write('REPLY HAS %d QUESTION MARKS — not sent\n'%q); sys.exit(3)
 print(json.dumps({"reply":rep,"memory":mem,"status":"related","next":False,"outside":"","know":[],"actions":acts},ensure_ascii=False))
 PY
-bash $R/tools/rep.sh $1 < $D/r.json
+[ -s $D/r.json ] || exit 3
+bash $R/tools/rep.sh $1 < $D/r.json | tee $D/last.out | grep -q 'بازنویسی کن' && echo '!!! REWRITE PENDING'; cat $D/last.out

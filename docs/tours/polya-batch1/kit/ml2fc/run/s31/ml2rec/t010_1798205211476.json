@@ -1,0 +1,348 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72s5mfpm2",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-12-30T09:02:34.697Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "$100=3\\cdot32+4$، پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "آهان: اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش. ۷۰ درصد."
+   },
+   {
+    "id": "u9",
+    "text": "۱ هیچ‌وقت نمیاد چون $1\\cdot k<k+1$؛ سه تا ۲ هم نه چون $2^3<3^2$. پس فقط ۲ و ۳ و حداکثر دو تا ۲ (یا یه ۴)."
+   }
+  ],
+  "reply": "حسابت درست است: ۱۰۰ = ۳·۳۲ + ۴ و $4\\cdot3^{32}=7412080755407364$. با متناهی بودنِ تجزیه‌ها، بیشینه وجود دارد و اثباتت بسته می‌شود.",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "اثباتِ کامل رو می‌نویسم",
+     "when": "2027-01-02"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "می‌شکنمش",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t5#fc1",
+     "text": "ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 70
+    },
+    {
+     "id": "t6#fc1",
+     "text": "جواب حدودِ $7\\times10^{15}$ باشه",
+     "p": 75
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u10\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"$100=3\\\\cdot32+4$\",\n      \"expr\": \"3*32+4\",\n      \"inputs\": [],\n      \"result\": \"100\",\n      \"result_span\": \"100\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"none\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"$4\\\\cdot3^{32}=7412080755407364\\\\approx7.4\\\\times10^{15}$\",\n      \"expr\": \"4*3^32\",\n      \"inputs\": [],\n      \"result\": \"7412080755407364\",\n      \"result_span\": \"7412080755407364\",\n      \"approx\": true,\n      \"approx_span\": \"\\\\approx\",\n      \"problem_ref\": \"none\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"پس $4\\\\cdot3^{32}=7412080755407364\\\\approx7.4\\\\times10^{15}$\",\n      \"kind\": \"final\",\n      \"value\": \"7412080755407364\",\n      \"problem_ref\": \"none\",\n      \"step\": \"\",\n      \"calc_id\": \"c2\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": [\n    {\n      \"field\": \"fcast_verdict\",\n      \"span\": \"$4\\\\cdot3^{32}=7412080755407364\\\\approx7.4\\\\times10^{15}$\",\n      \"options\": [\n        \"hit\",\n        \"miss\"\n      ]\n    }\n  ]\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "$100=3\\cdot32+4$",
+    "expr": "3*32+4",
+    "inputs": [],
+    "result": "100",
+    "result_span": "100",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+    "expr": "4*3^32",
+    "inputs": [],
+    "result": "7412080755407364",
+    "result_span": "7412080755407364",
+    "approx": true,
+    "approx_span": "\\approx",
+    "problem_ref": "none",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+    "kind": "final",
+    "value": "7412080755407364",
+    "problem_ref": "none",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Calc",
+   "at": "2026-12-30T09:02:34.697Z",
+   "src_msg": "u10",
+   "span": "$100=3\\cdot32+4$",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c1",
+    "expr": "3*32+4",
+    "inputs": [],
+    "result": "100",
+    "result_span": "100",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "100",
+    "expr": "3*32+4",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t10_2",
+   "kind": "Calc",
+   "at": "2026-12-30T09:02:34.697Z",
+   "src_msg": "u10",
+   "span": "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#c2",
+    "expr": "4*3^32",
+    "inputs": [],
+    "result": "7412080755407364",
+    "result_span": "7412080755407364",
+    "approx": true,
+    "approx_span": "\\approx",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "7412080755407364",
+    "expr": "4*3^32",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t10_3",
+   "kind": "Result",
+   "at": "2026-12-30T09:02:34.697Z",
+   "src_msg": "u10",
+   "span": "پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#r1",
+    "kind": "final",
+    "value": "7412080755407364",
+    "step": "",
+    "text": "پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+    "calc_id": "t10#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t10#c2"
+    ],
+    "result": "7412080755407364",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast_verdict",
+   "span": "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "src_msg": "u10",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u10|which|fcast_verdict|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "",
+   "src_msg": "u10",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_1",
+  "seq": 1,
+  "born": 10,
+  "bornTurn": "u10",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u10",
+    "n": 10,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 23340,
+ "usage": null
+}

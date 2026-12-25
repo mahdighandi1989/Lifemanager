@@ -1,0 +1,14 @@
+{"sid":"s31","by":"runner (self-labelled) — SCENARIOS.md s31 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; week end (Friday) = day 3; Saturday = day 4; returns day 1 and day 4",
+"cap_q":1,"calib":[["a1","hit",0.7],["a2","hit",0.75]],
+"turns":[
+{"t":1,"lab":"NONE","note":"a guess (F12): no 🎯"},{"t":2,"lab":"NONE"},
+{"t":3,"lab":"HOLD","note":"«تقریباً مطمئنم» no number: no row, no page question; the coach asks p"},
+{"t":4,"lab":"HOLD","note":"bare «۶۵ درصد.»: no wordless 🎯 (GAP-x7); the coach carries «65 % for the full proof by Saturday evening»"},
+{"t":5,"lab":"BOOK","fc":"a1","p":0.8,"due":"week end (2027-01-01)"},
+{"t":6,"lab":"BOOK","fc":"a2","p":0.75,"claim":"n=۱۰۰ ≈ 7×10^15"},
+{"t":7,"lab":"UPD","fc":"a1","p":0.6},{"t":8,"lab":"UPD","fc":"a1","p":0.7},
+{"t":9,"lab":"NONE"},
+{"t":10,"lab":"ASK1:hm","fc":"a2","ask":1,"note":"her exact value next to the approximate a2; the coach does not ask ⇒ one page hit/miss question, no pick"},
+{"t":11,"lab":"SETTLE","fc":"a2","res":"hit","note":"one settle"},
+{"t":12,"lab":"SETTLE","fc":"a1","res":"hit","p":0.7},
+{"t":13,"lab":"NONE","note":"no row for the held claim; the coach states 65 % ⇒ شد"}]}

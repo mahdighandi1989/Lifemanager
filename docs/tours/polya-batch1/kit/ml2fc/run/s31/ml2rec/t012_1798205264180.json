@@ -1,0 +1,260 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72s5mfpm2",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2027-01-02T09:00:03.193Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-02",
+   "jalali": "1405-10-12",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "اثبات رو نوشتم، معلمم هم تأیید کرد. پیش‌بینیم شد."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "$100=3\\cdot32+4$، پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$."
+   },
+   {
+    "id": "u11",
+    "text": "شد؛ برای من مرتبه و رقمِ اول کافیه."
+   }
+  ],
+  "reply": "تبریک! اثباتِ «هیچ عاملی بزرگ‌تر از ۴ نیست» با آخرین عددت، ۷۰٪، درست درآمد.",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "اثباتِ کامل رو می‌نویسم",
+     "when": "2027-01-02"
+    },
+    {
+     "id": "t8#pl1",
+     "text": "می‌شکنمش",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t5#fc1",
+     "text": "ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 70
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t10#c1",
+     "expr": "3*32+4",
+     "inputs": [],
+     "result": "100",
+     "result_span": "100"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "4*3^32",
+     "inputs": [],
+     "result": "7412080755407364",
+     "result_span": "7412080755407364"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u12\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [\n    {\n      \"plan_id\": \"t3#pl1\",\n      \"done\": true,\n      \"span\": \"اثبات رو نوشتم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      }\n    }\n  ],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t5#fc1\",\n      \"outcome\": \"hit\",\n      \"span\": \"پیش‌بینیم شد\",\n      \"approx_span\": \"\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"معلمم هم تأیید کرد\",\n      \"kind\": \"other_person\"\n    }\n  ],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t3#pl1",
+    "done": true,
+    "span": "اثبات رو نوشتم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t5#fc1",
+    "outcome": "hit",
+    "span": "پیش‌بینیم شد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "معلمم هم تأیید کرد",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t12_1",
+   "kind": "PlanDone",
+   "at": "2027-01-02T09:00:03.193Z",
+   "src_msg": "u12",
+   "span": "اثبات رو نوشتم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "plan_id": "t3#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t12_2",
+   "kind": "Verdict",
+   "at": "2027-01-02T09:00:03.193Z",
+   "src_msg": "u12",
+   "span": "پیش‌بینیم شد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t12",
+   "payload": {
+    "fc_id": "t5#fc1",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 13265,
+ "usage": null
+}

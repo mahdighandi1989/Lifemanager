@@ -1,0 +1,222 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72s5mfpm2",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2027-01-02T09:00:26.509Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-02",
+   "jalali": "1405-10-12",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "اون یکی هم که گفته بودم تا شنبه اثباتِ کامل رو می‌نویسم، جمعه نوشتم."
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "شد؛ برای من مرتبه و رقمِ اول کافیه."
+   },
+   {
+    "id": "u12",
+    "text": "اثبات رو نوشتم، معلمم هم تأیید کرد. پیش‌بینیم شد."
+   }
+  ],
+  "reply": "پس آن پیش‌بینیِ ۶۵ درصدی هم — اثباتِ کامل تا عصرِ شنبه — شد؛ حتی یک روز زودتر. کالیبراسیونت را در «🎯 دفترِ پیش‌بینی» ببین.",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t8#pl1",
+     "text": "می‌شکنمش",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t10#c1",
+     "expr": "3*32+4",
+     "inputs": [],
+     "result": "100",
+     "result_span": "100"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "4*3^32",
+     "inputs": [],
+     "result": "7412080755407364",
+     "result_span": "7412080755407364"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u13\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"جمعه نوشتم\",\n      \"when\": {\n        \"span\": \"جمعه\",\n        \"hour\": \"\",\n        \"iso\": \"2027-01-01\"\n      },\n      \"problem_ref\": \"none\"\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"گفته بودم تا شنبه اثباتِ کامل رو می‌نویسم\",\n      \"kind\": \"quoted\"\n    }\n  ],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "جمعه نوشتم",
+    "when": {
+     "span": "جمعه",
+     "hour": "",
+     "iso": "2027-01-01"
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "گفته بودم تا شنبه اثباتِ کامل رو می‌نویسم",
+    "kind": "quoted"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Past",
+   "at": "2027-01-02T09:00:26.509Z",
+   "src_msg": "u13",
+   "span": "جمعه نوشتم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "when": {
+     "span": "جمعه",
+     "hour": "",
+     "iso": "2027-01-01",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 14399,
+ "usage": null
+}
