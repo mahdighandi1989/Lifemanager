@@ -13,5 +13,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | tD2 | done | 17 / 96709 | p6 (broken char repaired), p12, p16, p17 | 17 prompts (run 2: 18 — no go-action follow-up) |
 | oA1 | done | 10 / 59885 | none (all run-2 prose still true) | coach_state.fcast removed (no-op under ML2_FC) |
 | dB2 | done | 10 / 58840 | p9 (the coach's «ثبت می‌شود» dropped) | - |
+| s20 | done | 9 / 56032 | none (all run-2 prose still true) | try1 cut at t8 by a session shutdown (harness killed) — redone from scratch, 8 calls / 43968 tokens thrown away |
 
-**Next step:** s20 next; then s31 s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
+**Next step:** s31 next; then s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».

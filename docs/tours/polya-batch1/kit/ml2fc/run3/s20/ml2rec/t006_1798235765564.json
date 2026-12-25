@@ -1,0 +1,228 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h70cmj06ol",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2027-01-03T09:00:14.285Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-03",
+   "jalali": "1405-10-13",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "اولی رو فرستادم!"
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟"
+   },
+   {
+    "id": "u5",
+    "text": "میشه ۰٫۶۷۲. با برنامهٔ ششم $1-0.8^6=0.738$. ارزشش رو داره؟"
+   }
+  ],
+  "reply": "آفرین، یکی رفت! پیش‌بینی‌ات «هر دو تا آخرِ ماه» بود، پس دومی هنوز در راه است. برای دومی چه کاری مانده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t4#new:1",
+     "title": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+     "p": 75,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "دعوت به مصاحبه میشم",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t4#g1",
+     "text": "احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "احتمال پذیرش تو هر برنامه",
+     "value": "0.2",
+     "unit": "",
+     "problem_id": "t4#new:1",
+     "value_span": "۰٫۲"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t5#c1",
+     "expr": "1-(1-$1)^5",
+     "inputs": [
+      "t4#n1"
+     ],
+     "result": "0.672",
+     "result_span": "۰٫۶۷۲"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "last_question": {
+    "id": "q_fcast_p_1",
+    "kind": "fcast_p",
+    "text": "page question: which number is your confidence in «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه»? options: share: 60% capacity | confidence: 60%"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u6\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"اولی رو فرستادم!\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"problem_ref\": \"none\"\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "اولی رو فرستادم!",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Past",
+   "at": "2027-01-03T09:00:14.285Z",
+   "src_msg": "u6",
+   "span": "اولی رو فرستادم!",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 9253,
+ "usage": null
+}

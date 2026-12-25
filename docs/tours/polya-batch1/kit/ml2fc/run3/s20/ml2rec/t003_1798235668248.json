@@ -1,0 +1,285 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h70cmj06ol",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:02:12.251Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "منظورم ۶۰ درصد احتماله."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن، ۷۵ درصد."
+   },
+   {
+    "id": "u2",
+    "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم."
+   }
+  ],
+  "reply": "روشن شد: ۶۰٪ احتمال که ظرفیتِ آزمایشگاهِ استادِ اولت تا آخرِ ماه پر شود. حالا پرونده: برای چند برنامه درخواست می‌دهی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+     "p": 75,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "دعوت به مصاحبه میشم",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_fcast_p_1",
+     "kind": "fcast_p",
+     "text": "page question: which number is your confidence in «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه»? options: share: 60% capacity | confidence: 60%",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [
+    {
+     "id": "t2#h1",
+     "field": "fcast",
+     "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم",
+     "options": [
+      "share: 60% capacity",
+      "confidence: 60%"
+     ],
+     "msg_id": "u2"
+    }
+   ],
+   "last_question": {
+    "id": "q_fcast_p_1",
+    "kind": "fcast_p",
+    "text": "page question: which number is your confidence in «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه»? options: share: 60% capacity | confidence: 60%"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u3\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"منظورم ۶۰ درصد احتماله.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"fcast\",\n        \"id\": \"t2#h1\",\n        \"msg_id\": \"u2\",\n        \"old_span\": \"۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم\"\n      },\n      \"fix_span\": \"۶۰ درصد احتماله\",\n      \"fix_value\": \"60\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [\n    {\n      \"question_id\": \"q_fcast_p_1\",\n      \"value\": \"value\",\n      \"value_span\": \"۶۰ درصد احتماله\",\n      \"span\": \"منظورم ۶۰ درصد احتماله.\"\n    }\n  ],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "منظورم ۶۰ درصد احتماله.",
+    "mode": "fix",
+    "target": {
+     "kind": "fcast",
+     "id": "t2#h1",
+     "msg_id": "u2",
+     "old_span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم"
+    },
+    "fix_span": "۶۰ درصد احتماله",
+    "fix_value": "60",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_fcast_p_1",
+    "value": "value",
+    "value_span": "۶۰ درصد احتماله",
+    "span": "منظورم ۶۰ درصد احتماله."
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:02:12.251Z",
+   "src_msg": "u2",
+   "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#fch1",
+    "q": "تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم",
+    "p": 60,
+    "p_span": "۶۰ درصد احتماله",
+    "p_msg": "u3",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "2027-01-20",
+     "by": "page"
+    },
+    "held_id": "t2#h1"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Answer",
+   "at": "2026-12-29T09:02:12.251Z",
+   "src_msg": "u3",
+   "span": "منظورم ۶۰ درصد احتماله.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "question_id": "q_fcast_p_1",
+    "value": "value",
+    "value_span": "۶۰ درصد احتماله"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "FCHELD: «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم» — its 60 percent is her confidence; the claim is «تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم»"
+  },
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "FCOMIT: her fix «۶۰ درصد احتماله» completes the held forecast «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم» (t2#h1) — booked with p 60"
+  }
+ ],
+ "ask": null,
+ "bound": [
+  {
+   "question_id": "q_fcast_p_1",
+   "kind": "fcast_p",
+   "field": "fcast",
+   "value": "value",
+   "value_span": "۶۰ درصد احتماله",
+   "span": "منظورم ۶۰ درصد احتماله.",
+   "effect": {
+    "field": "fcast",
+    "i": "",
+    "src_msg": "u2",
+    "why": "the extractor reports two readings"
+   }
+  }
+ ],
+ "unbound": [],
+ "ms": 13436,
+ "usage": null
+}
