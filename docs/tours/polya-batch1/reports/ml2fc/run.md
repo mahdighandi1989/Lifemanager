@@ -1,0 +1,50 @@
+# ML2FC live mini-tour — run report (brief `runners/ML2FC_RUN.md`)
+
+Runner: ml2fc-run session · page build: `ml2-b4` 496e5d7c, `build.py` in `S/wt_ml2fc_run` (in sync, no source change) · scenarios:
+`kit/ml2fc/SCENARIOS.md` @ `ml2fc-design` 4a888432 · extractor: gemini-3.5-flash, the production prompt (APP.X48 through the page's
+own `HOST.ai` path, with the responseSchema), through the proxy with the dummy header `proxy-injects-the-key`; the key was never read,
+printed or stored.
+
+## How NEW and BASE were run (and the blocker)
+- **The FC switch is not built on 496e5d7c.** `APP.Q31.ML2_FC`, the `OLD_FC*` flags, the removal of the forecast part of `STATE_X`
+  and a 🎯 renderer that reads the ML2 store do not exist in the source (`grep` over `src/app`: no `ML2_FC`, no `OLD_FC`; design §7.1
+  lists them as the switch step S13). So NEW cannot be run as a page that *shows* the ML2 store.
+- What was run instead, on the SAME live turns: the page with `ML2 + ML2_SHADOW + ML2_LIVE + ML2_A11 + ML2_A13 + ML2_FCKEEP`
+  (window.__llaQ31 before load). The live page is the old engine (= BASE: its 🎯 rows and its questions are what she sees); the shadow
+  runs the real extractor on every turn of hers, verifies, folds into the ML2 store and runs the Q51 ask queue — exactly the decisions
+  the switch would show. NEW = the shadow store and the shadow's asks; BASE = the old engine's rows and questions on the same turns.
+  The coach prompt still carries the old FC part (it could not be removed), so the coach was played as under BASE.
+- The flags-off ML2 replay (b4 method: the same recorded outputs folded with every EV49 flag off) is given as a second BASE.
+- The shadow log is carried across every reload (export / import, as `tour1_r31_fullreplay.js` does).
+- Labels: **self-labelled** by the runner (no sub-agent tool in this session), from SCENARIOS.md and the her / coach transcript only,
+  written to `kit/ml2fc/run/labels/<sid>.json` and saved BEFORE any `out` of that scenario was opened. The runner read harness plumbing
+  in `src/` (flag names, the shadow transport), not the FC decision code.
+- Harness incident (s01): `kill` (TERM) did not stop the first harness processes, so four harnesses read the same control files for a
+  while; every try of s01 was thrown away and s01 was replayed from scratch in a single clean harness (`refeed2.py`, coach replies
+  reused with ids remapped by claim text). Only the clean run is reported.
+
+# RESUME card — ML2FC live mini-tour run (branch `ml2fc-run`)
+
+- Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
+- Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
+- Done: s01 (FAIL: t11 a part after the due settled as hit).
+- Next: pwC2, then tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
+### s01 ★ — rent or buy — **FAIL** (1 FC defect)
+Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
+
+| t | label (code-blind) | NEW (shadow store, flags on) | verdict |
+|---|---|---|---|
+| 3 | BOOK f1 p .7, due month end | Forecast p 70; the model said due «unresolved», FCKEEP read «تا آخرِ ماه» as the page day 2027-01-20 | ✓ |
+| 4 | BOOK f2 p .6, due Friday, ONE row (count 2) | one Forecast, p 60, due 2027-01-01 | ✓ |
+| 7 | NONE, page question 0 (coach asks about the deposit) | no FC event, no ask | ✓ |
+| 8 / 9 | UPD f1 .6, then .5 | ForecastUpdate 60, then 50, same row | ✓ |
+| 11 | SETTLE(miss) f2, a «hit» on the part refused, ≤ 1 question | **Verdict f2 = hit**, no question. The model took her question «پس درست درومد دیگه؟» as the verdict; the A11 part rule did not fire (the part is named by words, «ودیعه هنوز نیومده، ولی پیش‌تأیید رو که گرفته بودم», with no numeral / ordinal / share word) | **✗ FC defect D2/D12** (irreversible wrong settle after the due; a hit taken from a question) |
+| 12 | SETTLE(hit) f1, p .5 | Verdict f1 = hit, p 50 | ✓ |
+
+- **Calibration:** hand count f1 hit (.5), f2 miss (.6); NEW store f1 hit (.5), **f2 hit (.6)** ⇒ D12.
+- **Closed questions (FC):** NEW 0 · BASE page (old engine) 1 (the 🎯 due «… است؟» at t3). Page total NEW (DATE 1 + FC 0) = 1 ≤ BASE 2.
+- **Need map — parts:** extractor/FC: books, updates and the after-due rule fail at t11 (part words without a share word); page clock: due read right (t3, t4); calibration: wrong because of t11. Coach: carried every number, one question a turn, explained «نیمه ≠ شد» at t11 and that the «نشد» does not void the buy (the coach met the need the store did not).
+- **Need map — her:** t11 she needs to see why a half is not a hit; the coach says so, but under NEW the page would book a hit and her calibration would say the opposite of what the coach told her — an unmet need (contradiction between the page and the coach).
+- **Solved:** yes — M ≈ 17.1 M = 28.5 % of 60 M < 40 %; backup plan asked.
+- **Frames:** [فرمِ 🎯] `out/F_fcast_end.png` shows the BASE (old engine) list, because the renderer does not read the store (switch not built). [فیلد] not exercised (chat only).

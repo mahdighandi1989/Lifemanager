@@ -1,0 +1,266 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7273u41l4",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2027-01-21T09:00:20.269Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-21",
+   "jalali": "1405-11-01",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "پس با قسطِ ۱۷ میلیون، که ۲۸ و نیم درصدِ درآمده، می‌خرم. ولی یه کمانِ دوم هم نگه دارم؟"
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "ودیعه هنوز نیومده، ولی پیش‌تأیید رو که گرفته بودم — پس درست درومد دیگه؟"
+   },
+   {
+    "id": "u12",
+    "text": "نرخ همون موند. پیش‌بینیم درست بود."
+   }
+  ],
+  "reply": "حسابت درست است: ۱۷٫۱ از ۶۰ میلیون یعنی حدودِ ۲۸٫۵٪، زیرِ سقفِ ۲۴ میلیونیِ ۴۰٪. برگردیم به مجهولِ روزِ اول، «جای امن برای بچه تا ۷ سال»: کمانِ دوم یعنی اگر درآمد کم شد یا نرخ بالا رفت چه می‌کنی. یک طرحِ پشتیبان در یک جمله بنویس — مثلاً اگر درآمدِ خانوار به ۴۵ میلیون رسید، قسط چند درصد می‌شود و آن‌وقت چه می‌کنی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t4#pl1",
+     "text": "ودیعه رو از صاحب‌خونه پس بگیرم",
+     "when": "2027-01-01"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t6#g1",
+     "text": "قسط حدودِ ۱۷ میلیون؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "وام",
+     "value": "800000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۰۰ میلیون"
+    },
+    {
+     "id": "t5#n2",
+     "name": "سود سالانه",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳"
+    },
+    {
+     "id": "t5#n3",
+     "name": "مدت وام",
+     "value": "10",
+     "unit": "سال",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u13\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [\n    {\n      \"span\": \"۲۸ و نیم درصدِ درآمده\",\n      \"kind\": \"partial\",\n      \"value\": \"28.5\",\n      \"problem_ref\": \"t1#new:1\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [\n    {\n      \"span\": \"پس با قسطِ ۱۷ میلیون، که ۲۸ و نیم درصدِ درآمده، می‌خرم\",\n      \"what_span\": \"می‌خرم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"repeat\": {\n        \"per\": null,\n        \"n\": 0\n      },\n      \"same_as\": \"\",\n      \"on_guess\": \"\",\n      \"step_id\": \"\",\n      \"problem_ref\": \"t1#new:1\",\n      \"held_id\": \"\"\n    }\n  ],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "۲۸ و نیم درصدِ درآمده",
+    "kind": "partial",
+    "value": "28.5",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [
+   {
+    "span": "پس با قسطِ ۱۷ میلیون، که ۲۸ و نیم درصدِ درآمده، می‌خرم",
+    "what_span": "می‌خرم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "t1#new:1",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Result",
+   "at": "2027-01-21T09:00:20.269Z",
+   "src_msg": "u13",
+   "span": "۲۸ و نیم درصدِ درآمده",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#r1",
+    "kind": "partial",
+    "value": "28.5",
+    "step": "",
+    "text": "۲۸ و نیم درصدِ درآمده",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t13_2",
+   "kind": "Plan",
+   "at": "2027-01-21T09:00:20.269Z",
+   "src_msg": "u13",
+   "span": "پس با قسطِ ۱۷ میلیون، که ۲۸ و نیم درصدِ درآمده، می‌خرم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "rid": "t13#pl1",
+    "text": "می‌خرم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 16418,
+ "usage": null
+}

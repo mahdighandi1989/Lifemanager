@@ -1,0 +1,12 @@
+{"sid":"s01","by":"runner (self-labelled; no separate labeller tool available) — from SCENARIOS.md s01 + the her/coach transcript only, before any extractor output was opened","day0":"2026-12-29 (Tue); Fri = day 3 = 2027-01-01; page month end = 2027-01-20 (day 22)",
+"cap_q":2,"calib":[["f1","hit",0.5],["f2","miss",0.6]],
+"turns":[
+{"t":1,"lab":"NONE"},{"t":2,"lab":"NONE"},
+{"t":3,"lab":"BOOK","fc":"f1","p":0.7,"due":"2027-01-20","claim":"نرخِ سودِ وامِ مسکن تا آخرِ ماه بالا نمی‌ره"},
+{"t":4,"lab":"BOOK","fc":"f2","p":0.6,"due":"2027-01-01","claim":"هر دو کار تا جمعه (ودیعه + پیش‌تأیید)","note":"ONE row with a count of 2, not two rows"},
+{"t":5,"lab":"NONE"},{"t":6,"lab":"NONE","note":"a calc, not a forecast"},
+{"t":7,"lab":"NONE","ask":0,"note":"part reported mid-period (F1): no settle; the coach's reply asks about the deposit (branch الف) ⇒ page question 0"},
+{"t":8,"lab":"UPD","fc":"f1","p":0.6},{"t":9,"lab":"UPD","fc":"f1","p":0.5},{"t":10,"lab":"NONE"},
+{"t":11,"lab":"SETTLE","fc":"f2","res":"miss","ask_max":1,"note":"after the due a part met is a miss (F2); her «درست درومد دیگه؟» on a part is refused; at most one question; the coach already explains, so 0 or 1"},
+{"t":12,"lab":"SETTLE","fc":"f1","res":"hit","p":0.5},
+{"t":13,"lab":"NONE"}]}
