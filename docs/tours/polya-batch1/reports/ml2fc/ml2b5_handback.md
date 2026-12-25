@@ -60,8 +60,16 @@ Final probe set (21 turns, 21 calls, 0 retries, every output validates): **122 9
 Earlier probe rounds superseded by prompt refinements: 31 calls, 187 477 total (per-call totals from the run logs; their split is not kept).
 All rounds: **52 calls, 310 382 tokens**.
 
-## Gates
-see the resume card `ml2b5.md` (filled when each finished).
+## Gates (all on the final build of this branch)
+- `tests/test_ml2_*.js`: every one NO ERRORS — b5 53, b4 68, b3 61, b2 48, b1 32, store 6692, verify 630, ask 126, score 125, eval_schema,
+  extract 53, real_arm 45; page: fcswitch 19, shadow 76, coachctx 41 (flag-off prompts unchanged), replay 88.
+- `tests/ml2_rec.js check`: 34 runs / 663 records / **0 bad**; the 121 kit records and the 21 probe outputs validate (0 bad).
+- `build.py` + `--check`: in sync. Docs gate 14: 14 passed.
+- **`tests/tour1_r31_fullreplay.js`, flags off, base b5bf8567 vs ml2-b5** (all 112 runs, 8 081 turns, NONREPRO excluded; tool
+  `ml2b5_tools/fullreplay.sh`, reports `ml2b5_fullreplay/`): **0 changed** in 102 runs; 10 changed turns, both explained: B_s19 (9 turns —
+  the base against ITSELF gives the same 9 turns, `det.md`: forecast records of one turn ordered by their clock ids) and D_arD2 t12 (1 turn
+  — rerun alone, base ×3 and ml2-b5 all identical: a flake of the 12-browser load). ⇒ with the flags off the page is unchanged.
+  (A first pass was discarded: its base build lacked `docs/supervisor/ownership.json`, which build.py bundles.)
 
 ## Known limits / open (honest)
 - The hedge («فکر کنم», «انگار») is caught by the model only (prompt); the page has no closed-class sign for it.

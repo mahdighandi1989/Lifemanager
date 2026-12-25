@@ -20,9 +20,10 @@ Brief: `docs/tours/polya-batch1/runners/ML2B5.md` (coordinator branch c2c2404f).
 5. DONE 02ed17c5 — docs: WORKLOG (218), PROGRESS 215, HANDBOOK §12 153, design §4.1 «ml2-b5», REMOVAL_CANDIDATES (OLD_FC_*), AUDIT_LOG, experiences.
    Docs gate 14 passed; build --check in sync. Node ML2 tests all NO ERRORS; ml2_rec check 663/0; kit 121 + probes 21 validate (0 bad).
 6. Page tests DONE on the final build: fcswitch 19, shadow 76, coachctx 41, replay 88 — all NO ERRORS.
-   RUNNING — the r31 full replay flags off (a first pass was thrown away: its base build lacked docs/supervisor/ownership.json, which build.py
+   DONE — the r31 full replay flags off: 0 unexplained (B_s19 9 turns = base-vs-base nondeterminism; D_arD2 t12 = load flake, identical
+   when rerun alone); reports in `ml2b5_fullreplay/`. Was: the r31 full replay flags off (a first pass was thrown away: its base build lacked docs/supervisor/ownership.json, which build.py
    bundles, so A_tA1 / B_tB1* / C_pC2 … differed for that reason; the base is rebuilt with it as `S/b5/basedist/`), base b5bf8567 vs
    ml2-b5, batches of 24 (`S/b5/fr/run.sh`, progress `S/b5/fr/progress.txt`, diffs `S/b5/fr/diff_<n>.md`). Resumable: re-run run.sh (done batches skipped).
 
 ## Next
-Wait for step 6; record its results here and in ml2b5_handback.md «Gates»; then hand back.
+## State: DONE — handed back (`ml2b5_handback.md`). Next = coordinator: the FC live re-run (separate labeller) with the switch set.
