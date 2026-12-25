@@ -19,7 +19,9 @@ Brief: `docs/tours/polya-batch1/runners/ML2B5.md` (coordinator branch c2c2404f).
    (`ml2b5_tools/table.js` ⇒ `ml2b5_table.json`; b5p 31/1/0, FC questions 4 vs BASE 13, dB3 2 vs 1), changed turns (`changes.js`, 23, 0 unexplained).
 5. DONE 02ed17c5 — docs: WORKLOG (218), PROGRESS 215, HANDBOOK §12 153, design §4.1 «ml2-b5», REMOVAL_CANDIDATES (OLD_FC_*), AUDIT_LOG, experiences.
    Docs gate 14 passed; build --check in sync. Node ML2 tests all NO ERRORS; ml2_rec check 663/0; kit 121 + probes 21 validate (0 bad).
-6. RUNNING — page tests `S/b5/page.sh` (fcswitch NO ERRORS; shadow, coachctx, replay) and the r31 full replay flags off, base b5bf8567 vs
+6. Page tests DONE on the final build: fcswitch 19, shadow 76, coachctx 41, replay 88 — all NO ERRORS.
+   RUNNING — the r31 full replay flags off (a first pass was thrown away: its base build lacked docs/supervisor/ownership.json, which build.py
+   bundles, so A_tA1 / B_tB1* / C_pC2 … differed for that reason; the base is rebuilt with it as `S/b5/basedist/`), base b5bf8567 vs
    ml2-b5, batches of 24 (`S/b5/fr/run.sh`, progress `S/b5/fr/progress.txt`, diffs `S/b5/fr/diff_<n>.md`). Resumable: re-run run.sh (done batches skipped).
 
 ## Next
