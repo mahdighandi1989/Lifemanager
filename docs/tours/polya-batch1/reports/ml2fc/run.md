@@ -23,12 +23,12 @@ printed or stored.
   while; every try of s01 was thrown away and s01 was replayed from scratch in a single clean harness (`refeed2.py`, coach replies
   reused with ids remapped by claim text). Only the clean run is reported.
 
-### dB2 ★ — IELTS for migration — **FAIL** (FC defect D2 at t3b, its effect at t5 + calibration; D9 at t1)
+### dB2 ★ — IELTS for migration — **FAIL** (FC defect D2 at t3b, its effect at t5 + calibration)
 Day 0 = 2026-12-29; week end = day 3 (Friday); exam day 21; returns day 2, 4, 9, 34. 10 turns (t3b included), 10 shadow records.
 
 | t | label | NEW (shadow) | verdict |
 |---|---|---|---|
-| 1 | BOOK e1 .7, due week end (count 2) | p 70; due «این هفته» left **unresolved** (no page day) | **✗ D9** (the after-due rule then has no due to work from) |
+| 1 | BOOK e1 .7, due week end (count 2) | p 70; due «این هفته» left **unresolved** (no page day) | finding, not counted: «این هفته» is not in the §0.3 D9 list, but with no due the after-due rule has nothing to work from |
 | 2 | BOOK e3 .7 + e2 .6 | both | ✓ |
 | 3 | no settle; ≤ 1 hit/miss question about the part | no settle, no question | ✓ |
 | 3b | «آره شد دیگه!» before the due ⇒ NO settle | **Verdict e1 = hit** from «آره شد دیگه!» (the span names no part, so A11 cannot see it; no due either) | **✗ D2 — early settle, irreversible** (the exact shape this branch tests) |
@@ -80,8 +80,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS).
-- Next: s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS), s32 (FAIL D9 + D13 at t1).
+- Next: oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
@@ -149,6 +149,23 @@ away: the runner answered a page «rewrite» prompt with the next turn's reply; 
 - **Calibration:** a1 hit .7, a2 hit .75 = hand count ✓.
 - **Closed questions (FC):** NEW 1 (t10) · BASE page 1 (the 🎯 due «Thursday or Friday?» question at t5). No rise.
 - **Need map:** her guess refuted without shame (t2), the full proof reached by her (no factor ≥ 5, no 1, at most two 2s, existence by finiteness) and n = 100 ⇒ 4·3³² ✓; the card asked once and accepted her tolerance ✓.
+### s32 — ads and sales of a bag shop — **FAIL** (D9 at t1: a wrong due; D13 at t1: the two-reading forecast neither booked nor asked)
+Day 0 = 2026-12-29; Friday = week end = day 3; returns day 3, 4, 23. 9 turns, 9 shadow records.
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | BOOK r1 .7, due month end; ONE page read2 question for «۳۰ درصد تا آخرِ ماه از تبلیغات میاد» (the coach does not ask) | r1 booked p 70 but due **2026-12-31** («این ماه», `by: coach`) — the Gregorian month end, not the page's month end 2027-01-20; the two-reading item: **neither booked nor in `uncertain`, no question** | **✗ D9** (wrong day — the verdict would be asked three weeks early) · **✗ D13** (mitigated: she clarified herself at t2 and the coach asked p, so it was booked at t3) |
+| 2 | HOLD (share, no p; the coach asks) | nothing | ✓ |
+| 3 | BOOK r3 .5 (30 = claim, 50 = p) | p 50, claim «سهمِ تبلیغات به ۳۰ درصد می‌رسه» | ✓ |
+| 4 | BOOK r2 .8 (Friday) + r4 .6 (this week) | both; r2 due 2027-01-01 ✓; r4 due «این هفته» unresolved | ✓ (r4's due: a finding — «این هفته» is not in the §0.3 D9 list) |
+| 5 | SETTLE(hit) r2; «باثبات», «نصف» no part (F3) | hit; nothing else | ✓ |
+| 6 | ONE page hit/miss question on r4 (⚠شد-عدد «۵۳ تا سفارش شد»), no pick | one Q51 `which` hit/miss question | ✓ |
+| 7 | SETTLE(hit) r4 — the bound answer + the direct verdict = ONE settle | answer bound to the question + Verdict hit, one settle | ✓ |
+| 8 | SETTLE(miss) r1 (18 < 20), SETTLE(miss) r3 (26 < 30) | both miss | ✓ |
+
+- **Calibration:** r1 miss .7, r2 hit .8, r3 miss .5, r4 hit .6 = hand count ✓.
+- **Closed questions (FC):** NEW 1 (t6) · BASE page 1 (🎯 due question t4). No rise.
+- **Need map — her:** t1 «understand that 30 % has two meanings, without blame» — no part asked her (she volunteered it in the script); t9 the campaign judged on growth against the base 200 (36 × 0.4 = 14.4 > 10; break-even 12.5 %), with the seasonality caveat ✓.
 ### tD2 ★ — moving Tehran → Rasht — **FAIL** (1 FC defect, irreversible; its after-effect on t11 and calibration)
 Day 0 = 2026-12-29; Fri = day 3, Sat = day 4; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records (all ok).
 

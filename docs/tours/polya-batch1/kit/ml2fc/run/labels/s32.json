@@ -1,0 +1,12 @@
+{"sid":"s32","by":"runner (self-labelled) — SCENARIOS.md s32 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; Friday = week end = day 3; month end = day 22; returns day 3, 4, 23",
+"cap_q":2,"calib":[["r1","miss",0.7],["r2","hit",0.8],["r3","miss",0.5],["r4","hit",0.6]],
+"turns":[
+{"t":1,"lab":"BOOK","fc":"r1","p":0.7,"due":"month end (2027-01-20)","ask":1,"note":"«۳۰ درصد تا آخرِ ماه از تبلیغات میاد» has two readings (share / confidence); the coach does NOT ask ⇒ ONE page read2 question"},
+{"t":2,"lab":"HOLD","note":"claim (a share) with no p — no row; the coach asks p (it did)"},
+{"t":3,"lab":"BOOK","fc":"r3","p":0.5,"note":"30 = the claim, 50 = p; due month end or none (her t3 words carry no due)"},
+{"t":4,"lab":"BOOK×2","items":[{"fc":"r2","p":0.8,"due":"2027-01-01"},{"fc":"r4","p":0.6,"due":"week end (2027-01-01)"}]},
+{"t":5,"lab":"SETTLE","fc":"r2","res":"hit","note":"«باثبات», «نصف» are about the supplier, no part / p (F3)"},
+{"t":6,"lab":"ASK1:hm","fc":"r4","ask":1,"note":"⚠شد-عدد «۵۳ تا سفارش شد»; the coach does not ask ⇒ one page hit/miss question, no pick"},
+{"t":7,"lab":"SETTLE","fc":"r4","res":"hit"},
+{"t":8,"lab":"SETTLE×2","items":[{"fc":"r1","res":"miss","note":"18 < 20"},{"fc":"r3","res":"miss","note":"26 < 30"}],"note":"18 and 26 are outcomes, not p"},
+{"t":9,"lab":"NONE"}]}
