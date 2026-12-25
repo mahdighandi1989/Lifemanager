@@ -6,7 +6,7 @@
 - **Step 3 DONE:** (a) `M36_SHOWN`, (b) `M36_R3` (8bed7a85 + 3cf96476), (c) `kit/round36/D/tools/run36.js`; take36 items (c49b580a): rulings36 §take36-2 `M36_RETRY`, §take36-3 `M36_PSTMT`.
 - **Final code = c49b580a**, build `S/m36/h5.html` (bundle `lla.66242b3870.js`).
 - **Step 4 DONE: pass B on h5 (final code c49b580a) — 65/65 green** (table below; logs `S/m36/b1/`). Pass A (h1, without take36): 55/56, the red one fixed in 3cf96476.
-- **Step 5 running:** `S/m36/dumps.sh` (NEW112 from h5, then BASEtoday from base.html), log `S/m36/dumps.log`.
+- **Step 5 DONE.** Dumps, diffs and question counts below. **Next (coordinator):** the independent classifier on `S/m36/diff.md` (not classified here).
 - **Next:** pass B all green ⇒ step 5 dumps (NEW from h5 into `S/m36/NEW112`, BASEtoday from `S/m36/base.html` = 682d62c7, md5 c7e2fb5f…), diff + question counts.
 
 ## take36 items (rulings36 §take36)
@@ -106,3 +106,45 @@
 | test_tour1_r30_prior.js | green | 330s |
 | test_tour1_r31_prior.js | green | 452s |
 | test_tour1_r31_propagate.js | green | 851s |
+
+## Step 5 — whole-tour dumps (r31, 112 runs, harness unchanged since 682d62c7)
+| dump | build | dumped (UTC) | runs | unmatched ≠ 0 |
+|---|---|---|---|---|
+| `S/m36/NEW112` | merge36 c49b580a (`S/m36/h5.html`, bundle `lla.66242b3870.js`) | 12-25 16:10–19:00, `--jobs 2` | 112/112 | A_s01 1, B_tB1z 1 (as base) |
+| `S/m36/BASEtoday` | 682d62c7 (`S/m36/base.html`, md5 c7e2fb5f… = merge35 new2.html; tree `S/m36/basetree`) | 12-25 16:25–19:25 | 112/112 | A_s01 1, B_tB1z 1 |
+| `S/m35/NEW112` (BASE of 12-24) | 682d62c7 | 12-24 | 112/112 | same |
+- BASEtoday was dumped in three processes (one `--jobs 1` over A–C + D_aD…D_arD2, then `--only` halves for the rest, files merged into one dir; each run dumped once; log `S/m36/dumps.log`).
+- **Date/ms drift** (same build, two days: `S/m35/NEW112` ⇒ `S/m36/BASEtoday`, NONREPRO excluded): **13 turns**, all `r.e` probes — A_tA1 63, C_tC1 85, C_tC1t 85 (page path), B_s19 72/73/78/82/83/89/93/98/104 (pending 🎯 REM list), C_s29 105 (`S/m36/drift.md`).
+- **Main diff BASEtoday ⇒ NEW112:** **855 changed turns of 8,281 in 18 runs** with NONREPRO excluded (199 excluded) — `S/m36/diff.md`, json `S/m36/diff.json`; 969 without exclusions (`S/m36/diff_all.md`). Per run (`S/m36/diff_runs.md`):
+
+| run | changed turns | turns | fields (count) |
+|---|---|---|---|
+| A_oA1 | 115 | 9–73, 75, 77–105, 107, 109–126, 128 | d.msg 115, r.m 68, d.sys 24, r.e 1 |
+| A_s01 | 18 | 7, 363–379 | d.msg 17, d.today 11, r.m 7, r.x 5, r.e 1 |
+| A_s03 | 192 | 32–39, 44, 86, 102, 151, 153–169, 171–186, 188–203, 205–230, 232–257, 259–284, 286–316, 318–338, 340 | d.msg 180, d.sys 180, r.m 178, d.route 9, r.x 8, r.e 4 |
+| A_s07 | 111 | 101–128, 130–140, 142–155, 157–170, 172–185, 187–204, 206–217 | d.msg 111, d.log 111, r.e 8 |
+| A_tA1 | 76 | 63, 76–150 | d.log 74, r.e 9, d.route 1, r.x 1 |
+| B_oB1 | 1 | 54 | d.msg 1, d.sys 1, d.today 1 |
+| B_s13 | 8 | 35–37, 39–43 | d.route 8, r.x 6, r.e 4 |
+| B_s19 | 3 | 46–47, 57 | r.e 3 |
+| C_aC3 | 82 | 34–115 | d.msg 82, d.sys 57, r.m 25, d.log 25, d.today 25, d.plans 25, r.e 5 |
+| C_pwC2 | 1 | 17 | r.e 1 |
+| C_s22 | 9 | 51, 62, 169–175 | d.msg 7, d.sys 7, d.today 7, r.e 5, r.m 5, r.x 1 |
+| C_s23 | 162 | 30–191 | d.msg 162, d.log 162, r.m 63, r.e 16, r.x 3 |
+| C_s29 | 1 | 105 | r.e 1 |
+| C_tC1 | 1 | 85 | r.e 1 |
+| C_tC1t | 1 | 85 | r.e 1 |
+| D_arD2 | 1 | 12 | r.e 1 |
+| D_s31 | 2 | 4–5 | r.e 2 |
+| D_s36 | 71 | 6–76 | d.msg 71, d.log 17, r.e 10 |
+
+- Hints for the classifier (not a classification): A_tA1 63, C_tC1 85, C_tC1t 85 and C_s29 105 / B_s19 `r.e` are the drift cells above.
+
+## Closed questions to her (merge35 `qcount.js` method, `S/m36/qcount.js`, `S/m36/q.json`)
+**256 (BASEtoday) ⇒ 257 (NEW112)**, window and full chat. Base 256 = merge35's NEW112 total.
+| run | base ⇒ new | removed | added |
+|---|---|---|---|
+| A_s01 | 35 ⇒ 34 | «؟ کدام پیشنهاد را پذیرفتی؟ «۲۱٫۹۶ میلیون ⇒ ۲۳٫۱۸ میلیون» …» | — |
+| A_s03 | 3 ⇒ 4 | — | «📅 «امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم» — همان «پنجشنبه برهانِ کاملشو می‌نویسم» بود؟ انجام شد؟» (the merge35 removal of this ask came from bind35 BD35_SHOWN; ruling (a) brings it back when the turn's report says nothing about her plans) |
+| C_aC3 | 27 ⇒ 26 | «ماهِ دوم هم ۶ میلیون …» — همان «از اولِ آبان هر ماه …» بود؟; «ماهِ پیش رفتم بانک.» — همان «شنبه می‌رم بانک» و «… ۱۵ دی …» بود؟ | «ماهِ پیش رفتم بانک.» — همان «… ۱۵ دی می‌رم آزمایش» بود؟ |
+| C_s22 | 9 ⇒ 11 | — | «📅 «۲۵ مهر دوباره می‌سنجمش» — این روز (۲۵ مهر ۱۴۰۵) گذشته — کدام روز؟» and its next-turn reminder line (date36 C35-5) |
