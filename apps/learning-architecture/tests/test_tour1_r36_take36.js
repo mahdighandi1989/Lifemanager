@@ -69,7 +69,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
 
   // ===== C25-8 / W2 — C s23 p5 «تخم‌مرغ ۹ تا زدم، نه ۸» (rests []) کنارِ حدسِ «زمان پخت هم ۲.۸ برابر میشه» که با روش رد شده بود =====
   await rp('C_s23', 30, async (R) => { const o = await LIVE(R), L = o.sys.join(' ');
-    chk(!/«رد شد»\) دیگر برقرار نیست/.test(L) && o.g.some(g => /۲.۸ برابر/.test(g.t) && g.res === 'refuted'), 'C25-8 (s23 p5): a guess she refuted on method stays refuted under a datum edit the model said nothing rests on :: ' + J({ sys: o.sys, g: o.g })); });
+    chk(!/«رد شد»\) دیگر برقرار نیست/.test(L) && /سرِ جایش ماند/.test(L) && !/چیزی در صفحه ثبت نشده بود/.test(L) && o.g.some(g => /۲.۸ برابر/.test(g.t) && g.res === 'refuted'), 'C25-8 (s23 p5): a guess she refuted on method stays refuted under a datum edit the model said nothing rests on :: ' + J({ sys: o.sys, g: o.g })); });
   await rp('C_s23', 30, async (R) => { const o = await LIVE(R);
     chk(/«رد شد»\) دیگر برقرار نیست/.test(o.sys.join(' ')), 'TK36_GUESS on: the refuted guess is reopened again (old path) :: ' + J(o.sys)); }, 'C_s23_TK36_GUESS', ['TK36_GUESS']);
 

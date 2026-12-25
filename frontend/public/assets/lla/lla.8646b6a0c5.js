@@ -40563,7 +40563,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
   function retractApply(s, R) {
     if (R.srcSess && R.srcSess !== s.id) return retractXs22(s, R);
-    var C = s.coach = s.coach || {}, stmt35 = String(C.stmt || ""), ch = [], pend = [], chS = [], askS = [], notes = [], kept32 = [], ctx = { by: R.curId, from: R.srcId, what: R.what }, cu = String(R.cur.text || ""), srcT = String(R.src.text || "");
+    var C = s.coach = s.coach || {}, stmt35 = String(C.stmt || ""), ch = [], pend = [], chS = [], askS = [], notes = [], kept32 = [], kept36 = [], ctx = { by: R.curId, from: R.srcId, what: R.what }, cu = String(R.cur.text || ""), srcT = String(R.src.text || "");
     /* دورِ ۲۳ (Q4، C23-16 oC1 p8 «صورتِ مسئلهٔ گفت‌وگو» قدیم==تازه پس از برشِ ۱۶۰ نویسه، why خالی): وقتی برشِ دو سو یکی است، پنجره‌ای دورِ بخشِ عوض‌شده؛
        و دلیل هرگز خالی نیست (حرفِ خودش در پیامِ اصلاح) */
     var why23 = "به گفتهٔ خودش: «" + clip(plainTx(ownText(cu)), 90) + "»";
@@ -40668,7 +40668,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
          که شاهدِ همان رد (پیامِ نتیجه، آزمون) مقدارِ پیشینِ آن داده را **به عدد** دارد — ردِ روشی سر جایش می‌ماند (حکمِ مالک)؛ ردی که از همان پیامِ اصلاح‌شده آمد یا متنِ خودِ حدس
          اصلاح شد مثلِ پیش. قرنطینه: Q31.TK36_GUESS */
       var gRS36 = !!RS23 && RS23.some(function (y) { return y === "guess" || y === "guess:" + g.id; });
-      if (!Q31.TK36_GUESS && g.res === "refuted" && !byText && R.what !== "guess" && RS23 && !gRS36) return;   // rests ِ مدل بی «guess» ⇒ ردِ او می‌ماند — حتی وقتی بندِ دیگری از همان پیامِ ردش اصلاح شد (C25-8: «تخم‌مرغم ۸» کنارِ ردِ روشی)
+      if (!Q31.TK36_GUESS && g.res === "refuted" && !byText && R.what !== "guess" && RS23 && !gRS36) { if ((byMsg || byData || byRes) && kept36.indexOf(g.text) < 0) kept36.push(String(g.text || "")); return; }   // rests ِ مدل بی «guess» ⇒ ردِ او می‌ماند — حتی وقتی بندِ دیگری از همان پیامِ ردش اصلاح شد (C25-8: «تخم‌مرغم ۸» کنارِ ردِ روشی)
       if (!Q31.TK36_GUESS && g.res === "refuted" && !byMsg && !byText && (byData || byRes)) { try { var NO36 = A.liveNumOccs ? A.liveNumOccs(String(oldV || "")).filter(function (q) { return !q.word; }) : [];
           if (NO36.length) { var EV36 = A.liveNumOccs([g.resFrom, g.resKey, g.test].map(function (z) { return String(z || ""); }).join(" \n ")).filter(function (q) { return !q.word; });
             if (!NO36.some(function (a) { return EV36.some(function (b) { return Math.abs(a.v - b.v) < 1e-9; }); })) return; } } catch (e36) { } }
@@ -40909,7 +40909,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۵ (P7، A25-21 s09 p17 «اصلاح شد ⇐ «یکشنبه ۱۵ آذر ۱۴۰۵»»، بانکِ R25 #227/#239): دلیلِ هر تغییر حرفِ خودِ اوست (یا ✏️ ِ خودش) — تغییرهایی که از راهِ رکوردهای
        سشن می‌آیند (موعد، اندازه، کارت — پایین، liveRetractSessApply، و یادآوریِ همین تابع) دلیلِ پیش‌فرضِ «اصلاح شد ⇐ «مقدارِ پیشین»» یا دلیلِ خالی می‌آوردند، که مقدارِ قدیم است
        نه دلیل. رکوردهای مسئلهٔ زنده (liveRes20) دست نخورده‌اند — سطرِ «اصلاح شد ⇐» ِ آن‌ها قراردادِ دورهای پیش است. */
-    return { ch: ch, pend: pend, nEv: nE, res: { changed: chS, ask: askS, note: notes.join(" · "), kept32: kept32 } };
+    return { ch: ch, pend: pend, nEv: nE, res: { changed: chS, ask: askS, note: notes.join(" · "), kept32: kept32, kept36: kept36 } };
   }
   /* یک موتور برای گفت‌وگو و ✏️ (RO5): همان سنجش، همان برگرداندن، همان «نتیجهٔ صفحه» (retNote) و همان یک شاهدِ «بازنگری» */
   function herTexts25(s) { return ((s && s.msgs) || []).filter(function (m) { return m && m.role === "user" && !/^\[(?:سامانه|اصلاحِ پیامِ قبلی)/.test(String(m.text || "")); }).map(function (m) { return String(m.text || ""); }).join("\n"); }
@@ -41126,6 +41126,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       res.ch = nw24(res.ch, o.ch, function (t) { return String(t); }); res.pend = nw24(res.pend, o.pend, function (t) { return String(t); });
       res.out.changed = nw24(res.out.changed, o.res.changed, function (c) { return c.rec + "|" + c["new"]; }); res.out.ask = nw24(res.out.ask, o.res.ask, function (q) { return q.id || (q.label + "|" + q["new"]); });
       if ((o.res.kept32 || []).length) res.out.kept32 = (res.out.kept32 || []).concat(o.res.kept32);
+      if ((o.res.kept36 || []).length && !o.ch.length) res.out.kept36 = (res.out.kept36 || []).concat(o.res.kept36);
       if (o.res.tb35) res.out.tb35 = o.res.tb35;
       if (RB35 && o.ch.length) { var l35 = "اصلاحِ پیشینِ «" + clip(RB35.E.fix, 40) + "» جایش را به «" + clip(txtOf(R.fix), 40) + "» داد (همان داده، از «" + clip(RB35.E.old, 40) + "»)"; res.ch = [l35].concat(res.ch.filter(function (t) { return t !== l35; })); }
       if (o.res.note && String(res.out.note || "").indexOf(o.res.note) < 0) res.out.note = (res.out.note ? res.out.note + " · " : "") + o.res.note;
@@ -41287,6 +41288,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!alone) return aT ? " · " + aT : "";
     if (aT) return "اصلاحت رسید. " + aT;
     if (o.tb35) return String(o.tb35);
+    /* دورِ ۳۶ (take36، C25-8): ردِ حدسی که از همان پیام بود و مدل گفت بر این مقدار بنا نیست سرِ جایش ماند — راست، نه «چیزی ثبت نشده بود» */
+    if ((o.kept36 || []).length) return "اصلاحت رسید. " + o.kept36.slice(0, 2).map(function (g) { return "سرانجامِ حدسِ «" + clip(g, 50) + "» («رد شد») سرِ جایش ماند — به گزارشِ مربی بر این مقدار بنا نبود"; }).join(" · ") + "؛ چیزِ دیگری از آن بخشِ پیامت ثبت نشده بود.";
     if ((o.kept32 || []).length) return "اصلاحت رسید. " + o.kept32.slice(0, 2).map(function (k) { return "حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"; }).join(" · ") + ".";
     return "اصلاحت رسید، ولی از آن بخشِ پیامت چیزی در صفحه ثبت نشده بود — چیزی برای عوض کردن نبود.";
   }
