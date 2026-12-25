@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"mind\");document.querySelectorAll(\"details\").forEach(d=>{d.open=true});const t=document.getElementById(\"main\").innerText;const i=t.indexOf(\"طرح‌ریزی\");return t.slice(Math.max(0,i-100),i+400)})()"}

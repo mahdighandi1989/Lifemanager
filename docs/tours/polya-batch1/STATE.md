@@ -914,3 +914,4 @@
   - **bind36:** a new model field `coach_state.prob` + A34-28/R34-D-15/dB3/R35-D-1/R35-D-2/B34·D11/C31-45.
   - **date36:** B35·D2, B33·D21, C35-9, C35-5, recurring plans R35-REC, D31-27/36.
   - Branches fix36-<name>, pushed after every green step. Next: hand-backs ⇒ merge36 ⇒ filter ⇒ live round 36 (must be > 26).
+- 2026-12-25T01:03Z checkpoint: round-36 fixers running. take36 18f4f0c2 (fixtures packed, in progress); bind36 d08449c9 (prob reader + consumers + red-first test); date36 still local, nothing pushed yet (C35-5 in progress). Freed S/m34/m34, S/m35/basetree and S/m35/BASEtoday (filters done; S/m35/NEW112 kept as the next base dump). Disk 6.3G.

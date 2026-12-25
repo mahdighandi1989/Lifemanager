@@ -1,0 +1,1 @@
+{"eval":"(()=>{const s=APP.ASSIST.cur();return JSON.stringify(Object.keys(s).filter(k=>/prop|stale|pend|ask/i.test(k)).map(k=>[k,JSON.stringify(s[k]).slice(0,400)]))})()"}
