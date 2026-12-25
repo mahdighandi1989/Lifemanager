@@ -39585,7 +39585,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   AS.R16_QUARANTINE = { dupLink: dupLinkR16, promScan: promScanR16, regOf: regOfR16, verdict: verdictR16 };
   /* سطرِ «گزارشِ وضع ِ همه‌جا»: فیلدهای تازهٔ coach_state در هر نوبت (نه فقط مربی) — در قلاب، نه SYS */
   var STATE_X = "# گزارشِ وضع (همهٔ نوبت‌ها)\n" + CTX17 + "در actions یک {\"do\":\"coach_state\",…} با این فیلدها بده — هر کدام **فقط** وقتی در آخرین پیامِ کاربر هست، و متن را عیناً از حرفِ خودش نقل کن (صفحه با پیامش می‌سنجد؛ نقلِ ساختگی رد می‌شود): " +
-    "plan {\"text\":\"…\",\"when\":\"YYYY-MM-DD\"} = کاری که خودش از این پس قصد دارد بکند با زمانش (نه گلایه از عادت، نه موعدی که زیرش است، نه گفتهٔ دیگری)؛ قولِ بی‌تاریخ به خودش («دیگه … نمی‌کنم»، «از این به بعد …») ⇒ \"when\":\"next-session\"؛ اگر همان برنامهٔ پیشین را دوباره گفت ⇒ \"same\":\"plN\"؛ اگر آن کار بر حدسی تکیه دارد که هنوز نیازموده ⇒ \"on_guess\":true؛ اگر همان گامی از مسئلهٔ زنده‌اش است ⇒ \"step\":\"شمارهٔ ۱‌پایهٔ گام\"؛ plan_done {\"id\":\"plN\",\"done\":true|false} = وقتی خودش گفت برنامه‌اش را انجام داد یا نداد؛ goal_update {\"text\":\"…\"} = فقط وقتی خودش در همین پیام خواستهٔ اصلیِ سشن را عوض کرد یا عددی از خودِ خواسته را اصلاح کرد: text = خواستهٔ تازه در یک جمله با واژه‌ها و عددهای خودش (نه وقتی داده‌ای از مسئله را اصلاح کرد که خودِ خواسته نیست؛ صفحه سنجاق را فقط با همین عوض می‌کند)؛ defer {\"what\":\"…\"} = آنچه خودش از تو خواست و تو در همین پاسخ عقب انداختی (نه پرسشِ خودت، نه آنچه همین حالا دادی)؛ " +
+    "plan {\"text\":\"…\",\"when\":\"YYYY-MM-DD\"} = کاری که خودش از این پس قصد دارد بکند با زمانش (نه گلایه از عادت، نه موعدی که زیرش است، نه گفتهٔ دیگری)؛ قولِ بی‌تاریخ به خودش («دیگه … نمی‌کنم»، «از این به بعد …») ⇒ \"when\":\"next-session\"؛ اگر کاری است که خودش تکرار می‌کند («هر ماه»، «سرِ برج»، «هر شنبه»، «هفته‌ای»، «هر ۱۴ روز»، «روزی …») ⇒ \"every\":{\"unit\":\"day|week|month\",\"n\":عددِ فاصله (بی عدد ⇒ ۱),\"quote\":\"عینِ واژهٔ تکرار از حرفش\"} و when = نخستین بارِ پیشِ رو (صفحه یک ردیف با بارِ بعدی نگه می‌دارد و روزِ گذشته را خودش به بارِ بعد می‌برد)؛ اگر همان برنامهٔ پیشین را دوباره گفت ⇒ \"same\":\"plN\"؛ اگر آن کار بر حدسی تکیه دارد که هنوز نیازموده ⇒ \"on_guess\":true؛ اگر همان گامی از مسئلهٔ زنده‌اش است ⇒ \"step\":\"شمارهٔ ۱‌پایهٔ گام\"؛ plan_done {\"id\":\"plN\",\"done\":true|false} = وقتی خودش گفت برنامه‌اش را انجام داد یا نداد؛ goal_update {\"text\":\"…\"} = فقط وقتی خودش در همین پیام خواستهٔ اصلیِ سشن را عوض کرد یا عددی از خودِ خواسته را اصلاح کرد: text = خواستهٔ تازه در یک جمله با واژه‌ها و عددهای خودش (نه وقتی داده‌ای از مسئله را اصلاح کرد که خودِ خواسته نیست؛ صفحه سنجاق را فقط با همین عوض می‌کند)؛ defer {\"what\":\"…\"} = آنچه خودش از تو خواست و تو در همین پاسخ عقب انداختی (نه پرسشِ خودت، نه آنچه همین حالا دادی)؛ " +
     "taste {\"text\":\"…\"} = سلیقه‌اش دربارهٔ نوعِ مسئله، یا \"unknown\" اگر گفت نمی‌داند؛ register \"تو\"|\"شما\" = ضمیری که خودش با تو به کار برد؛ guess {\"text\":\"…\",\"q\":\"…\"} = مقدار/فرمول/ادعایی که به‌عنوانِ شاید درست پیش گذاشت، و q = همان جمله‌ای از همین پاسخِ خودت که این حدس را می‌آزماید، عیناً (اگر چنین جمله‌ای نیست، q نده)؛ past [{\"text\":\"…\",\"when\":\"…\"}] = کاری که خودش در همین پیام گفت پیش‌تر انجام داده (نه برنامه، نه کارِ دیگری): text = عینِ جمله/بندش، when = عینِ واژهٔ زمانش درونِ همان text («ماهِ پیش»، «دیروز»، «۲۰ آبان»)؛ fcast [{\"text\":\"…\",\"p\":N}] = پیش‌بینیِ خودش دربارهٔ آینده که در همین پیام اطمینانِ عددیِ خودش را دارد: text = عینِ خودِ پیامد از حرفش (بی درصدِ اطمینان، بی «مطمئنم/فکر کنم»، بی «الان»، بی دلیل/شرط/داده‌ای که کنارش گفت)، p = همان درصد — فقط اطمینانِ خودش، نه سهم یا نسبتی که جزوِ خودِ پیامد است («۷۰ درصدِ کارتن‌ها … بسته میشن» اطمینان نیست؛ اگر روشن نیست کدام است، fcast نده و یک بار بپرس)؛ عددِ تازه برای پیش‌بینیِ بازی که پیش‌تر ثبت شده ⇒ {\"id\":\"شناسهٔ همان 🎯\",\"p\":N} (نه موردِ تازه)؛ پیش‌بینی فقط از همین فیلد ثبت می‌شود و صفحه خودش از حرفش 🎯 نمی‌سازد؛ هر پیامد یک مورد (دو درصد در یک جمله ⇒ دو مورد، «هر دو رو ۷۰ درصد» ⇒ هر پیامد با ۷۰)؛ اطمینانِ دیگری که نقل کرد، گذشته، یا پرسش نه — صفحه نقل و عدد را با پیامش می‌سنجد و 🎯 را خودش ثبت می‌کند؛ check {\"msgs\":[\"تکه‌ای عینی از هر پیامِ خودش که وارسی در آن است\"]} = هنگامِ بستن؛ step {\"step\":\"شمارهٔ ۱‌پایه یا متنِ گام\",\"done\":\"yes|part|no\",\"what\":\"…\",\"match\":\"yes|part|no\"} = وقتی گفت گامی از مسئلهٔ زنده‌اش را انجام داد، تاحدی، یا نداد (نه قصدِ آینده)؛ result \"…\" = همراهِ said:[\"result\"]، عینِ نتیجه‌ای که در همین پیامش گفت (نتیجه‌ای که در پیامش نیست رد می‌شود)؛ guess_res {\"id\":\"gN\",\"res\":\"refuted|confirmed\"} = وقتی همین پیامش نتیجهٔ آزمودنِ حدسی را می‌گوید که پیش‌تر گفته بود؛ " +
     "retract {\"msg\":\"همان جمله/عبارتِ عینی از پیامِ پیشینِ خودش که اصلاح می‌کند\",\"key\":\"کدام واقعیت (guess:gN|plan:plN|datum:نام|step:N|ans|lesson|deadline:dN|field:شناسهٔ فیلدِ صفحه)\",\"what\":\"guess|plan|step|ans|said|fact|form|lesson\",\"fix\":\"عینِ مقدارِ درست از همین پیامش\",\"old\":\"(اختیاری) همان بخشِ نادرست درونِ msg\",\"rests\":[\"(اختیاری) نتیجه‌هایی که واقعاً بر همین داده بنا شده‌اند: verdict|solved|guess|suff؛ [] یعنی هیچ‌کدام (حکمی که برای هر مقداری برقرار است کنار نمی‌رود)\"]} = فقط وقتی خودش حرفِ پیشینِ خودش را اصلاح می‌کند («اشتباه گفتم/نوشتم»، «منظورم … بود»، «نه، … درسته»، «پس جوابم غلط بود»، «اون … رو اصلاح کن») — نه کارِ بیرونی که اشتباه کرد، نه ایده یا تصمیمِ تازه، نه اشتباهِ دیگری یا تو؛ صفحه می‌سنجد و فقط همان بخش (همان کلید) را عوض می‌کند (پیشین در تاریخچه می‌ماند) و نتیجه را در نوبتِ بعد در بلوکِ «اصلاحی که صفحه انجام داد/نپذیرفت» می‌گوید — تا آن نیامده نگو «عوض شد/درست شد».";
   AS.COACH_STATE_X = STATE_X;
@@ -39654,12 +39654,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var I25 = !/^next[-_ ]?session$/i.test(w) && !realDate(w) && A.PR && A.PR.whenInfo ? A.PR.whenInfo(pt) : null, amb25 = I25 && I25.amb ? I25.wd : "";
     var when = P26 ? P26.when : /^next[-_ ]?session$/i.test(w) ? "next-session" : realDate(w) ? (w >= td ? w : "") : amb25 ? "next-session" : I25 && I25.date ? (I25.date >= td ? I25.date : "") : (PLAN_WHEN.test(String(pt || "")) || /(?:^|[\s،])(?:امروز|امشب|همین\s*الان)(?![آ-ی‌])|آخرِ?\s*(?:همین\s*)?هفته/.test(String(pt || ""))) ? planDate18(pt) : "next-session";
     if (P26) amb25 = P26.amb || "";
-    if (!when) return;   // تاریخِ گذشته هرگز پیشنهاد نمی‌شود
+    /* دورِ ۳۶ (date36، R35-REC): تکرارِ گزارش‌شدهٔ مدل (plan.every) که با حرفِ خودش سنجیده شد — a41 PR.every36 */
+    var ev36 = null; try { ev36 = A.PR && A.PR.every36 ? A.PR.every36(o && typeof o === "object" ? o.every : null, ut24, pt) : null; } catch (e36) { ev36 = null; }
     var AP = plansAll(s), sm = o && o.same ? AP.filter(function (x) { return x.p.id === String(o.same); })[0] : null;
+    /* همان کارِ تکراری که دوباره گفت («سرِ برج دوباره ۶ میلیون») ⇒ همان یک ردیف: تکرار (اگر تازه گفت) روی همان برنامه، روزِ گذشته به بارِ بعد، و پرسشِ روزِ دوم ساخته نمی‌شود (a41 same36) */
+    if (sm && !Q31.DT36_REC && (ev36 || sm.p.every)) { try { if (ev36 && !sm.p.every) sm.p.every = ev36; if (A.PR && A.PR.roll36) A.PR.roll36(sm.p, td); (s.coach = s.coach || {}).same36 = { at: String(at || ""), id: sm.p.id, pt: clip(pt, 200) }; if (sm.s !== s) S.put(sm.s); } catch (e36b) { console.warn(e36b); } return; }
+    if (!when) return;   // تاریخِ گذشته هرگز پیشنهاد نمی‌شود
     if (sm) { try { if (sm.s === s && realDate(w) && A.PR && A.PR.sameWhen35) A.PR.sameWhen35(s, sm.p, w, pt, at); } catch (e35) { console.warn(e35); } return; }   // همان برنامه که دوباره گفت — نه برنامهٔ دوم، نه پیشنهادِ دوباره؛ دورِ ۳۵ (B34·D14): روزِ وارسی‌شدهٔ آن، پاسخِ پرسشِ خودِ صفحه
     if (AP.some(function (x) { var q = x.p; return (q.d || "") === td && (qNorm(q.text) === qNorm(pt) || (x.s === s && (quoteIn(q.text, pt) || quoteIn(pt, q.text)))); })) return;   // همان متن در همان روز (در همین سشن: هر کدام درونِ دیگری)
     var PL = s.plans = s.plans || [], og = o && typeof o === "object" && (o.on_guess === true || o.on_guess === "true");
-    PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined });
+    PL.push({ id: "pl" + (AP.length + 1), text: clip(pt, 300), when: when, at: at, d: td, key: key, done: false, state: "open", sess: s.id, onGuess: og || undefined, whenAsk: amb25 || undefined, whenAskO: (amb25 && ((P26 && P26.ambO) || (!P26 && I25 && I25.opts ? { date: I25.date, opts: I25.opts } : null))) || undefined, whenPend: pend26 || undefined, every: ev36 || undefined });
   }
   function planDoneR18(s, pd) {
     var id = typeof pd === "string" ? pd : pd && (pd.id || pd.plan), ok = !(pd && typeof pd === "object" && (pd.done === false || pd.done === "false"));
@@ -39669,7 +39673,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* برنامه‌ای که موعدش گذشت (یا قولِ بی‌تاریخِ سشنِ پیش): یک بار «انجام شد؟»؛ پرسیده و بی پاسخ در نوبتِ بعد ⇒ expired (دیگر پرسیده نمی‌شود) */
   function plansDueR18(s, mt) {
     var td = A.today(), k0 = mkey(mt), out = [];
-    plansAll(s).forEach(function (x) { var q = x.p; if (!planOpen(q)) return;
+    plansAll(s).forEach(function (x) { var q = x.p; if (!planOpen(q)) return; try { if (A.PR && A.PR.roll36 && A.PR.roll36(q, td) && x.s !== s) S.put(x.s); } catch (e36) { }
       /* R6+ (دورِ ۲۱، A21-12): پیامِ پس از «انجام شد؟» همان پاسخ است — برنامه در آن نوبت باز و در فهرستِ شناسه‌ها می‌ماند تا plan_done گزارش شود؛ فقط اگر نوبتِ بعد از آن هم پاسخی نیامد ⇒ expired */
       if (q.askKey && q.askKey !== k0 && !q.askAns) { q.askAns = k0; if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }
       if (q.askKey && q.askKey !== k0 && q.askAns === k0) return;
@@ -39738,6 +39742,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۸ (dates، C94؛ D28-7 aD2 p6 — مدل در همان نوبت هم plan ِ «ادامه میدم و تا امتحان ۲۰ دی همینو چک می‌کنم» را گزارش کرد و هم plan_done با شناسهٔ همان برنامه):
        برنامه‌ای که در همین نوبت به دنیا آمد در همان نوبت «انجام شد/نشد» نمی‌گیرد — گزارشِ مدل با وضعِ صفحه نمی‌خواند */
     try { var lu28 = lastUserMsg(s); if (lu28 && x.s === s && String(x.p.at || "") === String(lu28.at || "")) return; } catch (e) { }
+    /* دورِ ۳۶ (date36، R35-REC): یک بارِ کارِ تکراری ⇒ همان بار ثبت، برنامه باز به بارِ بعد (a41 PR.occDone36) — نه بستنِ همهٔ بارها */
+    if (x.p.every && A.PR && A.PR.occDone36) { var lu36 = lastUserMsg(s); if (A.PR.occDone36(x.p, ok, String((lu36 && lu36.at) || ""))) { if (x.s !== s) try { S.put(x.s); } catch (e) { }
+      if (ok && lu36 && !(s.coach && s.coach.teach)) coachEv(s, "c", "chatok", String(lu36.text || ""), true, { how: "plan_done", act: "pl:" + x.p.id }); return; } }
     x.p.done = true; x.p.state = ok ? "done" : "notdone"; x.p.doneAt = nowIso(); if (x.s !== s) try { S.put(x.s); } catch (e) { }
     /* RN2d/RN3c: همان کار ⇒ گامِ پیوسته هم همین وضع (از راهِ a38، با پیامِ خودش)؛ انجام‌شده ⇒ یک موفقیتِ اجرا با شناسهٔ همان کار */
     var um = lastUserMsg(s), act = x.p.step ? "lstep:" + x.p.step.pid + ":" + x.p.step.id : "pl:" + x.p.id;
@@ -39747,7 +39754,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* «انجام شد؟» فقط برای برنامهٔ بازِ بی‌پیوندِ حل‌شده؛ برنامهٔ on_guess با حدسِ هنوز نیازموده ⇒ «اول حدس را بیازما» (نه «انجام شد؟») */
   function plansDue(s, mt) {
     var td = A.today(), k0 = mkey(mt), out = [];
-    plansAll(s).forEach(function (x) { var q = x.p; if (planSync(x) !== "open") return;
+    plansAll(s).forEach(function (x) { var q = x.p; if (planSync(x) !== "open") return; try { if (A.PR && A.PR.roll36 && A.PR.roll36(q, td) && x.s !== s) S.put(x.s); } catch (e36) { }
       if (q.snooze && String(q.snooze) > td) return;
       /* R6+ (دورِ ۲۱، A21-12): پیامِ پس از «انجام شد؟» همان پاسخ است — برنامه در آن نوبت باز و در فهرستِ شناسه‌ها می‌ماند تا plan_done گزارش شود؛ فقط اگر نوبتِ بعد از آن هم پاسخی نیامد ⇒ expired */
       if (q.askKey && q.askKey !== k0 && !q.askAns) { q.askAns = k0; if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }
@@ -39891,7 +39898,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         OP = due35.slice(-10); var room35 = 10 - OP.length; if (room35 > 0) OP = OP.concat(rest35.slice(-room35));
         OP.sort(function (a, b) { return OP0.indexOf(a) - OP0.indexOf(b); }); }
       try { var um35 = lastUserMsg(s); (s.coach = s.coach || {}).plShown35 = { at: String((um35 && um35.at) || ""), ids: OP.filter(function (x) { return x.s === s; }).map(function (x) { return x.p.id; }) }; } catch (e35) { }
-      if (OP.length) out.push("# برنامه‌های بازِ خودش (شناسه‌ها)\n" + CTX18 + OP.map(function (x) { var q = x.p; return q.id + ": «" + clip(plainTx(q.text), 100).replace(/[«»]/g, "") + "»" + (q.when === "next-session" ? " (قولِ بی‌تاریخ)" : q.when ? " (موعد " + q.when + ")" : "") + (q.step ? " = گامِ مسئلهٔ زنده" : "") + (q.onGuess ? " (بر حدس)" : ""); }).join(" · ") +
+      if (OP.length) out.push("# برنامه‌های بازِ خودش (شناسه‌ها)\n" + CTX18 + OP.map(function (x) { var q = x.p; return q.id + ": «" + clip(plainTx(q.text), 100).replace(/[«»]/g, "") + "»" + (q.when === "next-session" ? " (قولِ بی‌تاریخ)" : q.when ? " (موعد " + q.when + ")" : "") + (q.every && A.PR && A.PR.everyLab36 ? " (" + A.PR.everyLab36(q.every) + "، بارِ بعد " + (q.when || "") + ")" : "") + (q.step ? " = گامِ مسئلهٔ زنده" : "") + (q.onGuess ? " (بر حدس)" : ""); }).join(" · ") +
         " — اگر یکی را دوباره گفت ⇒ plan.same همان شناسه؛ اگر گفت انجامش داد یا نداد ⇒ plan_done با همان شناسه؛ اگر همان گامِ مسئلهٔ زنده است ⇒ plan.step شمارهٔ گام.");
     } catch (e) { }
     /* RM5d: نامزدِ درخواستِ عقب‌افتاده (گزارشِ وضع نیامد) */
@@ -39915,13 +39922,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     A.dueList = function () {
       var items = rawDueP.apply(this, arguments) || [], td = A.today();
       /* RN2d: وضعِ مؤثر (گامِ پیوسته، سرانجامِ حدس) پیش از نمایش؛ INF10: یک‌تپ «انجام دادم / انجام ندادم / هنوز نه» — همان وضعِ plan_done (AS.planTap) */
-      try { plansAll(null).forEach(function (x) { var q = x.p; if (planSync(x) !== "open" && !dueExp30(q)) return; if (q.when !== "next-session" && (!q.when || String(q.when) > td)) return; if (q.snooze && String(q.snooze) > td) return;
+      try { plansAll(null).forEach(function (x) { var q = x.p; if (planSync(x) !== "open" && !dueExp30(q)) return; try { if (A.PR && A.PR.roll36 && A.PR.roll36(q, td) && x.s) S.put(x.s); } catch (e36) { } if (q.when !== "next-session" && (!q.when || String(q.when) > td)) return; if (q.snooze && String(q.snooze) > td) return;
         var rer = function () { if (A.state && A.state.view === "home" && A.render) A.render(); };
         var acts = [{ t: "انجام دادم", v: "done" }, { t: "انجام ندادم", v: "notdone" }].concat(q.notYet ? [] : [{ t: "هنوز نه", v: "notyet" }]).map(function (b) {
           return { t: b.t, cls: "dopt plan-tap plan-" + b.v, fn: function () { if (planTap(q.id, b.v)) { A.toast(b.v === "notyet" ? "باشد — فردا دوباره می‌آید." : "ثبت شد: «" + clip(plainTx(q.text), 40) + "» — " + b.t + "."); rer(); } } }; });
         /* دورِ ۲۳ (Q7، C23-9): بی شناسهٔ خام «(pl1)»؛ و جملهٔ نسبی‌اش («فردا صبح …») روزِ گفتنش را کنارش دارد، نه «فردا» ِ امروز (A23-11) */
         var said23 = q.d && q.d < td && /(?:^|[\s،«])(?:فردا|پس[‌\s]?فردا|امروز|امشب|همین\s*الان|هفتهٔ?\s*(?:بعد|دیگه|آینده))(?![آ-ی‌])/.test(String(q.text || "")) ? " (" + (A.daysBetween(q.d, td) === 1 ? "دیروز" : fa(A.daysBetween(q.d, td)) + " روز پیش") + " گفتی)" : "";
-        items.push({ k: "p", pid: q.id, txt: "📌 برنامهٔ خودت" + said23 + ": «" + clip(plainTx(q.text), 90) + "»", sub: q.onGuess ? "بر حدسی تکیه دارد که هنوز آزموده نشده — اول حدس را بیازما" : q.when === "next-session" ? "قولِ بی‌تاریخ به خودت — چطور پیش رفت؟" : "موعد: " + (A.fdate ? A.fdate(q.when) : q.when) + " — انجام شد؟",
+        items.push({ k: "p", pid: q.id, txt: "📌 برنامهٔ خودت" + said23 + ": «" + clip(plainTx(q.text), 90) + "»", sub: q.onGuess ? "بر حدسی تکیه دارد که هنوز آزموده نشده — اول حدس را بیازما" : (q.every && A.PR && A.PR.everyLab36 ? A.PR.everyLab36(q.every) + " — " : "") + (q.when === "next-session" ? "قولِ بی‌تاریخ به خودت — چطور پیش رفت؟" : (q.every ? "این بار: " : "موعد: ") + (A.fdate ? A.fdate(q.when) : q.when) + " — انجام شد؟"),
           acts: acts, go: function () { try { localStorage.setItem("lla.assist.cur", x.s.id); } catch (e) { } if (AS.toggle) AS.toggle(true); } }); }); } catch (e) { }
       return items;
     };
@@ -59950,7 +59957,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var mineFor = function (it, P0) { var sa = P0 ? srcAct30(it, P0) : ""; return mine.some(function (o) { return o.date === it.date && (forAct29(o.what, it.what) || (sa && forAct29(nrm26(o.what).replace(TOD30, " "), sa))); }); };   /* دورِ ۲۹ (C147): و هیچ چیزِ تازه‌ای */   /* دورِ ۲۸: کارِ دیگری با همان روز و یک واژهٔ مشترک («خونه») بازگفتنِ این کار نیست */
     var open = L.filter(function (P) { return P.state === "open"; }).slice(-1)[0] || null;
     var newest = open || L.slice().sort(function (a, b) { return String(a.at || "").localeCompare(String(b.at || "")); }).slice(-1)[0];
-    var exYes = /(?:^|[ ،])تاریخ\S* ?(?:هم ?)?(?:درسته|درست است|همینه|اوکیه|خوبه)/.test(x0), exNo = /(?:^|[ ،])تاریخ\S* ?(?:نه|غلطه|اشتباهه|درست نیست)|ثبت(?:ش)? ?نکن/.test(x0);
+    var exYes = /(?:^|[ ،])تاریخ\S* ?(?:هم ?)?(?:درسته|درست است|همینه|اوکیه|خوبه)/.test(x0), exNoT36 = /(?:^|[ ،])تاریخ\S* ?(?:نه|غلطه|اشتباهه|درست نیست)/.test(x0), exNoR36 = /ثبت(?:ش)? ?نکن/.test(x0), exNo = exNoT36 || exNoR36;
     var re27 = [];
     var planOf = function (it) { return it.plan ? (s0.plans || []).filter(function (y) { return y && y.id === it.plan; })[0] || null : null; };
     var unpend = function (it) { var q = planOf(it); if (q) { delete q.whenPend; delete q.whenAsk; } };
@@ -59986,11 +59993,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var usedYes35 = {}; if (open && !Q31.BD35_YES) (open.items || []).forEach(function (z) { if (z && !z.amb && !z.free && z.date) usedYes35[z.date] = 1; });
     L.forEach(function (P0) { P0cur30 = P0;
       var first = P0 === open, isNew = P0 === newest, done = [], left = [], said = false, quiet = false, lap = [], noAlt = [], gone31L = [];
+      /* دورِ ۳۶ (date36، B33·D21 B oB1 p26 «اون رو فعلاً ثبت نکن» دربارهٔ پیشنهادِ کارِ شیراز ⇒ پرسشِ تاریخِ آزمونِ شام «باشد — تاریخی ثبت نشد.»): «ثبت نکن» ِ بی‌نام مفعولش را از
+         جای پرسش می‌گیرد، نه از هر پرسشِ بازی — فقط وقتی پاسخِ همین پرسش است که همین پرسش در نوبتِ پیشینِ صفحه پرسیده شد (first) و داورِ پاسخ (a47) آن را دوپهلو («کدام؟») نخواند.
+         پرسشی که پیش‌تر «بی‌جواب ماند» فقط با واژهٔ خودِ سطرِ صفحه («تاریخ نه») کنار می‌رود. قرنطینه: Q31.DT36_NOR (همان «ثبت نکن» برای هر پرسشِ تازه‌ترین). */
+      var exNo = exNoT36 || (exNoR36 && (Q31.DT36_NOR || (first && !arbV31)));
       (P0.items || []).forEach(function (it) {
         var ds = it.free ? [] : it.amb ? ambO26(it, P0.d0) : [it.date];
         /* C49/C69: پرسشی که روزش گذشته با هیچ پاسخی ثبت نمی‌شود و تاریخِ تازه‌ای هم از آن ساخته نمی‌شود */
         /* دورِ ۳۱ (C211): پرسشِ بی‌جوابی که روزش گذشت بسته و گم نمی‌شود — ردیفِ بازِ بی‌تاریخِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» (gone31) و همین پیام همان‌جا خوانده می‌شود
            (از پیامِ بعد: روزِ تازه ⇒ همان راهِ «کدام روز؟»)؛ «آره» به آن هرگز روزِ گذشته را ثبت نمی‌کند (C238 منفی). پرسشِ موعدِ 🎯 راهِ خودش را دارد (lap) */
+        if (ds.length && ds.every(function (d) { return d < td; }) && !it.pred && PR.rollItem36(s0, it)) ds = [it.date];   /* دورِ ۳۶ (R35-REC): برنامهٔ تکراری ⇒ همان پرسش با بارِ بعد */
         if (ds.length && ds.every(function (d) { return d < td; })) { if (it.pred || lapsed27(s0, it, P0.d0) === "done") { lap.push(it); return; } gone31(s0, it); gone31L.push(it); left.push(it); return; }
         /* C51: روزِ پرسیده را نفی کرد ⇒ کنار؛ روزی که به جایش گفت (اگر یکی است) برای همان کار یک بار پرسیده می‌شود؛ وگرنه «کدام روز؟» (C71) */
         /* دورِ ۲۸ (C92، A28-1 s01 p23 «برای ودیعه هم باید برم بانک؛ پنجشنبه نه، شنبه می‌رم» پرسشِ «فردا به بنگاه زنگ می‌زنم» را جابه‌جا کرد): «X نه، Y» فقط کارِ جملهٔ خودش را
@@ -60278,6 +60290,21 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* روزِ نامزد: روزِ ثبت‌شده‌اش، وگرنه روزی که ساخته شد */
   function candDay30(c) { var w = c.q ? String(c.q.when || "") : c.r ? String(c.r.date || "") : c.ask ? String(c.ask.it.date || "") : ""; if (/^\d{4}-\d\d-\d\d$/.test(w)) return w;
     var a = c.q ? c.q.at : c.r ? (c.r.src && c.r.src.at) || c.r.at : c.ask ? c.ask.P.msg : ""; try { return a ? (A.localDay ? A.localDay(a) : String(a).slice(0, 10)) : ""; } catch (e) { return ""; } }
+  /* دورِ ۳۶ (date36، C35-9 C aC3 p42 «ماهِ پیش رفتم بانک» ⇒ «📜 … چیزی پرسیده نمی‌شود» و همان دم «همان «شنبه می‌رم بانک» بود؟ انجام شد؟»): کارِ گذشته‌ای که آخرین روزِ ممکنش
+     (به گفتهٔ خودش و وارسی‌شده در coach_state.past: «ماهِ پیش» ⇒ تا پایانِ ماهِ پیش، «۲۰ آبان» ⇒ همان روز) پیش از روزی است که خودش برای آن کار گفته بود (روزِ ثبت‌شده،
+     یا روزِ پرسیده‌شدهٔ همان برنامه در پرسشِ تاریخ)، همان کار نیست — زمان از رکوردِ خودِ صفحه سنجیده می‌شود، نه از واژه. روزِ برنامهٔ بی‌تاریخ: کوچک‌ترین روزِ پرسیده‌اش.
+     قرنطینه: Q31.DT36_PAST (نامزد مثلِ پیش، فقط با روزِ ساختنِ برنامه). */
+  function candDay36(s0, c) { var w = c.q ? String(c.q.when || "") : c.r ? String(c.r.date || "") : c.ask ? String(c.ask.it.date || "") : ""; if (/^\d{4}-\d\d-\d\d$/.test(w)) return w;
+    if (!c.q) return ""; var d = ""; try { pends26(s0).forEach(function (P) { (P.items || []).forEach(function (it) { var x = String((it && it.date) || ""); if (!it || it.plan !== c.q.id || it.free) return; (it.amb ? ambO26(it, P.d0) : [x]).forEach(function (y) { y = String(y || ""); if (/^\d{4}-\d\d-\d\d$/.test(y) && (!d || y < d)) d = y; }); }); }); } catch (e) { d = ""; } return d; }
+  /* دورِ ۳۶ (date36، C35-9): «پرسیده شد» همان معنای seen35 ِ پایین — سطرِ «… گذشت — انجام شد؟» ِ همان قلم پیش از همین پیام در گفت‌وگو آمد و میانِ آن و این پیام پیامِ دیگری از او نبود.
+     ردیفِ gone31 ِ کهنه (پرسشی که چند پیام پیش بی‌جواب ماند) دیگر استثنای «مدل این برنامه را دید و نبست» نیست. */
+  function seenRow36(s0, it, at) { if (!(it && it.gone31) || !(String(it.gone31.at || "") < at)) return false;
+    var M = s0.msgs || [], w = nrm26(clip(String(it.what || ""), 40)).slice(0, 24), lastAsk = -1, lastU = -1;
+    M.forEach(function (x, i) { if (!x || String(x.at || "") >= at) return; if (x.role === "sys" && /گذشت/.test(String(x.text || "")) && /انجام شد؟/.test(String(x.text || "")) && w && nrm26(String(x.text || "")).indexOf(w) >= 0) lastAsk = i; if (x.role === "user" && !/^\s*\[/.test(String(x.text || ""))) lastU = i; });
+    return lastAsk >= 0 && lastAsk > lastU; }
+  function gone36(s0, it, at) { return Q31.DT36_SEEN ? !!(it && it.gone31 && String(it.gone31.at || "") < at) : seenRow36(s0, it, at); }
+  function afterPast36(s0, c, pd) { if (Q31.DT36_PAST || !pd || !c) return false; var cd = candDay36(s0, c); return !!cd && cd > pd; }
+  PR.afterPast36 = afterPast36;
   /* نامزدی که فقط جمله‌های کارِ گذشته با روزِ پیش از روزِ خودش «انجام»ش را گفته‌اند، این کار نیست */
   function notThis30(c, t, PA) { if (!PA.length) return false; var cd = candDay30(c); if (!cd) return false;
     var hits = sentsOf25(String(t || "")).filter(function (st) { return did28(st, c.what); }); if (!hits.length) return false;
@@ -60375,7 +60402,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        آن داوری را دوباره نمی‌کند: برنامه‌ای که مدل دید نه بسته می‌شود نه پیشنهاد (§10.2). پیشنهادِ صفحه فقط برای قلمی که مدل ندید (پرسشِ تاریخِ تأییدنشده، برنامهٔ بیرون از فهرست).
        قرنطینه: Q31.BD35_SHOWN ⇒ پیشنهاد مثلِ پیش. */
     var sh35 = (!Q31.BD35_SHOWN && s0.coach && s0.coach.plShown35 && s0.coach.plShown35.at === at) ? (s0.coach.plShown35.ids || []) : [];
-    var unseen35 = function (c) { if (!sh35.length || !c) return true; if (c.q && sh35.indexOf(c.q.id) >= 0 && !pends26(s0).some(function (P) { return (P.items || []).some(function (it) { return it && it.plan === c.q.id && it.gone31 && String(it.gone31.at || "") < at; }); })) return false; if (c.ask && c.ask.it && c.ask.it.plan && sh35.indexOf(c.ask.it.plan) >= 0 && !(c.ask.it.gone31 && String(c.ask.it.gone31.at || "") < at)) return false; return true; };
+    var unseen35 = function (c) { if (!sh35.length || !c) return true; if (c.q && sh35.indexOf(c.q.id) >= 0 && !pends26(s0).some(function (P) { return (P.items || []).some(function (it) { return it && it.plan === c.q.id && gone36(s0, it, at); }); })) return false; if (c.ask && c.ask.it && c.ask.it.plan && sh35.indexOf(c.ask.it.plan) >= 0 && !gone36(s0, c.ask.it, at)) return false; return true; };
     /* … جز وقتی چند نامزد هست («زنگ زدم» با دو تماسِ باز، B dB2): سکوتِ مدل آن‌جا داوریِ «هیچ‌کدام» نیست، ابهام است ⇒ همان یک پرسشِ «کدام؟» می‌ماند */
     if (sh35.length && C.filter(function (c) { return c.k === 2; }).length < 2 && C.length <= 1) C = C.filter(unseen35);
     /* دورِ ۳۳ (take33، B31·D45 dB1 p13 «آزمون رو امروز گرفتم» ⇒ «یکشنبه … گذشت — انجام شد؟» ماند): مدل گزارش کرد کاری گذشته انجام شد (coach_state.past، وارسی‌شده در pastAct32) ولی
@@ -60387,7 +60414,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         var made33 = function (x) { var a = String((x && (x.at || (x.src && x.src.at))) || ""); try { return a ? (A.localDay ? A.localDay(a) : a.slice(0, 10)) : ""; } catch (e) { return ""; } };
         var K33 = (s0.plans || []).filter(function (q) { var w = String((q && q.when) || ""); return q && !q.done && (!q.state || q.state === "open") && String(q.at || "") !== at && /^\d{4}-\d\d-\d\d$/.test(w) && w <= td33 && !(pd33 && made33(q) && pd33 < made33(q)) && ovD27(px33, q.text) >= 1; }).map(function (q) { return { k: 1, q: q, what: q.text, sug33: true }; });
         pends26(s0).forEach(function (P) { (P.items || []).forEach(function (it) { if (it && it.gone31 && !it.pred && !(it.plan && K33.some(function (c) { return c.q.id === it.plan; })) && !(pd33 && P.msg && pd33 < (A.localDay ? A.localDay(String(P.msg)) : String(P.msg).slice(0, 10))) && ovD27(px33, it.what) >= 1) K33.push({ k: 1, ask: { P: P, it: it }, what: it.what, sug33: true }); }); });
-        K33 = K33.filter(unseen35);
+        K33 = K33.filter(unseen35).filter(function (c) { return !afterPast36(s0, c, pd33); });
         if (K33.length === 1) C = K33; } } catch (e33) { console.warn(e33); } }
     if (!C.length) return stay29(s0, t, at) > 0 || pl30.length > 0;
     var strong = C.filter(function (c) { return c.k === 2; }), pick = strong.length ? strong : C;
@@ -60401,7 +60428,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* … و وقتی مدل همین پیام را «کارِ گذشته» با زمانِ خودش گزارش کرد (coach_state.past ِ وارسی‌شده: «ماهِ پیش رفتم بانک»)، آن گزارشِ رویدادی جداست، نه پاسخ به ردیفِ صفحه ⇒
        راهِ R3 بسته است و فقط نامزدی که با متنِ همان گزارش واژه‌ای مشترک دارد پیشنهاد می‌شود، و فقط اگر یکی باشد (C33-17: «وسطِ ماه … آزمایش» با فعلِ تنها نامزد نیست) */
     var past33 = !Q31.TK33_DONE && (function () { var P32 = (s0.coach || {}).past32; return P32 && P32.at === at && (P32.t || []).length ? P32.t.join(" ") : ""; })();
-    if (past33) { pick = pick.filter(function (c) { return ovD27(past33, c.what) >= 1; }).map(function (c) { return Object.assign({}, c, { sug33: true }); }); if (pick.length !== 1) { stay29(s0, t, at); return pl30.length > 0; } }
+    if (past33) { var pd36 = ""; try { pd36 = pastDay28(past33, today()) || ((relPast31(past33, today()) || {}).day) || ""; } catch (e36) { pd36 = ""; }
+      pick = pick.filter(function (c) { return ovD27(past33, c.what) >= 1 && !afterPast36(s0, c, pd36); }).map(function (c) { return Object.assign({}, c, { sug33: true }); }); if (pick.length !== 1) { stay29(s0, t, at); return pl30.length > 0; } }
     /* دورِ ۳۵ (bind35، C33-17 C aC3 p11 «سلام، اولِ آذره. ماهِ دوم هم ۶ میلیون کنار گذاشتم» ⇒ برنامهٔ ۱۰ماههٔ «از اولِ آبان هر ماه ۶ میلیون» «انجام شد»): ردیفِ «روزش گذشت — انجام شد؟» ِ
        برنامهٔ «next-session» در همین نوبت، با رسیدنِ همین پیام، ساخته شد (gone31.at پس از پیامِ او) و صفحه همین پیام را پاسخِ آن گرفت — پرسشی که او هرگز ندیده بود. R3 فقط پاسخ به
        پرسشی است که پیش از پیامش پرسیده شده بود: ردیفی که gone31 ِ آن پیش از همین پیام ثبت شده. ردیفِ تازهٔ همین نوبت ⇒ راهِ پیشنهاد (یک پرسشِ بستهٔ «… همان ⟨کار⟩ بود؟ انجام شد؟»).
@@ -60468,6 +60496,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       /* دورِ ۲۹ (C117): گزارشِ انجامِ قلمِ پرسش را همان یک داور (PR.doneFromHer28 ⇐ cands29) می‌سنجد — این‌جا دیگر جدا بسته نمی‌شود (پیش‌تر: didIt28 ⇒ «done» بی «کدام؟») */   /* ✏️ گزارشِ تازه نیست (C28-10: روزش را datePend می‌پرسد) */   /* دورِ ۲۸ (C94) */
       /* دورِ ۳۱ (C211؛ D31-22 s32/s35/tD2/tD4، C31-48 s22، A oA1): پرسشِ بی‌جوابی که فقط روزش گذشت (نه انجام شد، نه پس گرفت) هرگز گم نمی‌شود و «قولِ بی‌تاریخ» هم
          نمی‌شود — همان قلم ردیفِ بازِ بی‌تاریخ می‌شود: «روزش (…) گذشت — انجام شد؟ یا روزِ تازه؟» (gone31). پاسخش: روزِ تازه (همان راهِ «کدام روز؟»)، «انجام شد»، یا «کنار بگذار». */
+      if (why === "date" && !it.gone31 && PR.rollItem36(s0, it)) { n++; keep.push(it); return; }   /* دورِ ۳۶ (R35-REC): برنامهٔ تکراری ⇒ همان پرسش با بارِ بعد */
       if (why === "date" && !it.gone31) { gone31(s0, it); n++; keep.push(it); return; }
       if (why) { (P.lapsed = P.lapsed || []).push({ what: it.what, date: it.date, why: why, at: nowISO() }); n++;
         if (it.plan) { var q = (s0.plans || []).filter(function (y) { return y && y.id === it.plan; })[0]; if (q) { delete q.whenPend; delete q.whenAsk; } } }
@@ -60740,6 +60769,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۷ (C58): نوبتِ ✏️ — فقط «متنِ درستِ پیامم» حرفِ اوست؛ نقلِ متنِ کهنه تعهدی نیست */
     var ed27 = editOf27(s0, t);
     try { own = PR.herDates(ed27 ? ed27.text : t, s0); (own.neg || []).forEach(function (d) { (s0.dateNo = s0.dateNo || []).push(d); }); } catch (e) { console.warn(e); own = []; }
+    /* دورِ ۳۶ (date36، R35-REC، aC3 «سرِ برج دوباره ۶ میلیون می‌ذارم کنار» با plan.same ِ برنامهٔ ماهانه ⇒ پرسشِ روزِ دوم): جملهٔ همان کارِ تکراری که مدل با same به همان برنامه بست
+       پرسشِ روزِ تازه نمی‌سازد — بارِ بعدش را خودِ برنامه دارد (a27 same36) */
+    try { var sm36 = (s0.coach || {}).same36; if (!Q31.DT36_REC && sm36 && sm36.at === at && own.length) { var nb36 = own.neg; own = own.filter(function (o) { return !(o && (ovD27(String(o.what || ""), sm36.pt) >= 2 || nrm26(sm36.pt).indexOf(nrm26(String(o.what || ""))) >= 0)); }); own.neg = nb36; } } catch (e36) { }
     /* دورِ ۳۱ (B31·D39، dB3 c15، F6-044 — پسرفت از دورِ ۳۰: قاعدهٔ «فردا بانک.» ِ یک‌بندی (F6-037) روی متنِ ✏️شده هم اجرا می‌شد): در نوبتِ ✏️ فقط بندی که متنش با همین ✏️
        عوض شد حرفِ تازهٔ اوست (C58/C144) — بندِ دست‌نخوردهٔ همان پیام («فردا بانک») پیش‌تر خوانده و پرسیده/ثبت/انجام شده و با «امروزِ» تازه دوباره خوانده نمی‌شود. */
     /* دورِ ۳۱ (A31-6، C203): «X افتاد ⟨روزِ تازه⟩» برای کاری که ثبت شده ⇒ همان رکورد جابه‌جا پرسیده می‌شود («(به‌جای …)»)، نه کارِ دوم کنارِ ثبتِ کهنه */
@@ -60773,8 +60805,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* برنامه‌ای که روزش هنوز پرسیده است و متنش اصلاح شد («منظورم پنج‌شنبه بود»)، یا پرسشی که از پیامِ ✏️شده آمده ⇒ پرسشِ روزِ پیشین «جایگزین شد» و روزِ متنِ تازه
        یک بار پرسیده می‌شود (C58). دورِ ۲۷ (A27-19، C27-11، D27-22): فقط وقتی متن واقعاً عوض شد — و روزِ نسبی به روزِ گفتن (P.d0) لنگر است؛ پیش‌تر هر نوبت متنِ کهنه را
        با «امروزِ» تازه دوباره می‌خواند («فردا» ⇒ یک روز جلوتر، «۱ آبان» ⇒ سالِ بعد) */
-    pends26(s0).forEach(function (P) { (P.items || []).slice().forEach(function (z) { if (z.free || z.pred) return; var q = z.plan ? (s0.plans || []).filter(function (y) { return y && y.id === z.plan; })[0] : null; if (z.plan && !q) return;
+    pends26(s0).forEach(function (P) { (P.items || []).slice().forEach(function (z) { if (z.pred) return; var q = z.plan ? (s0.plans || []).filter(function (y) { return y && y.id === z.plan; })[0] : null; if (z.plan && !q) return;
       var fromEd = !!(ed27 && (String(P.msg) === String(ed27.at) || (q && String(q.at || "") === String(ed27.at))));
+      /* دورِ ۳۶ (date36، C35-5 C s22 p25 ✏️ «۵ آبان ⇒ ۲۵ مهر» روی برنامه‌ای که روزش (۵ آبان) گذشته بود و ردیفِ بازِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» (gone31، free) داشت ⇒
+         برنامه بی‌تاریخ ماند و «این روز گذشته — کدام روز؟» نیامد): ردیفِ gone31 ِ همان برنامه را ✏️ ِ همان پیامِ منبع، مثلِ هر قلمِ پرسیده، دوباره می‌خواند — ردیفِ «کدام روز؟» ِ دیگر
+         (free ِ بی gone31) مثلِ پیش دست نمی‌خورد. قرنطینه: Q31.DT36_EDG. */
+      if (z.free && !(fromEd && z.gone31 && z.plan && !Q31.DT36_EDG)) return;
       if (!fromEd && !(q && (q.whenPend || q.whenAsk))) return;
       /* دورِ ۳۲ (dates32، A32-17 A s01 p55→p56): قلمِ «X افتاد ⟨روزِ تازه⟩» (fell31؛ پس از قرنطینهٔ D12 برنامه سرِ جایش می‌ماند و فقط whenPend می‌گیرد) پرسشِ جابه‌جایی
          است، نه برنامه‌ای که متنش اصلاح شد — متنِ کهنهٔ برنامه («فردا میرم بانک و شنبه …») با «امروزِ» تازه دوباره خوانده نمی‌شود و پرسشِ بی‌جای «(به‌جای …)» نمی‌سازد */
@@ -61012,6 +61048,46 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   }
 
   /* ---------- ثبت برای دستیار و منو ---------- */
+  /* ===== دورِ ۳۶ (date36، R35-REC — برگهٔ کمبودِ سامانه #101): برنامهٔ تکرارشونده =====
+     ریشه: «سرِ برج اجاره»، «هر ماه ۶ میلیون»، «کلاسِ هر هفته»، «هر ۱۴ روز» یک روزِ تنها می‌شدند؛ روزش که می‌گذشت «روزش گذشت — انجام شد؟ یا روزِ تازه؟» می‌آمد و بارِ
+     دومِ همان کار («سرِ برج دوباره …») ردیف و پرسشِ دوم می‌ساخت (s01 اجاره، A33-26؛ aC3 پس‌انداز؛ tD4). تکرار را مدل گزارش می‌کند — coach_state.plan.every
+     {unit: day|week|month, n, quote}؛ صفحه فقط می‌سنجد: quote عیناً در پیامِ خودش است، واژهٔ تکرار دارد («هر …»، «ماهانه»، «سرِ برج»، «هفته‌ای»، «روزی»)، و unit/n همان است که
+     همان واژه می‌گوید (عددِ واژه = n؛ بی عدد ⇒ ۱). پذیرفته ⇒ همان یک برنامه با q.every؛ روزِ هر بار که گذشت، برنامه بی پرسش به بارِ بعد می‌رود (q.occ تاریخچه)، plan_done ِ یک بار
+     همان بار را ثبت می‌کند و برنامه باز به بارِ بعد می‌رود؛ همان کار که دوباره گفت (plan.same) ردیف و پرسشِ روزِ دوم نمی‌سازد. ناسازگار ⇒ همان رفتارِ پیشین (یک روز)، بی پرسش.
+     قرنطینه: Q31.DT36_REC (هیچ‌کدام از این‌ها). */
+  var REC36 = /(?:^| )هر ?(?:[0-9]{1,3}|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|پانزده|پونزده|بیست|سی|چند)? ?(?:تا )?(?:روز|شب|صبح|ظهر|عصر|هفته|ماه|برج|سال|شنبه|یکشنبه|یک شنبه|دوشنبه|دو شنبه|سه ?شنبه|چهار ?شنبه|پنج ?شنبه|جمعه)|روزانه|هفتگی|ماهانه|ماهیانه|(?:^| )(?:روزی|شبی|هفته ?ای|ماهی|برجی)(?![آ-ی])|سر ?(?:ِ ?)?(?:برج|ماه)(?![آ-ی])|اول ?(?:ِ ?)?هر ماه/;
+  var NUMW36 = { "یک": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "هفت": 7, "هشت": 8, "نه": 9, "ده": 10, "پانزده": 15, "پونزده": 15, "بیست": 20, "سی": 30 };
+  function recOf36(quote) { var x = nrm26(String(quote || "")); if (!REC36.test(x)) return null;
+    var unit = /ماه|برج/.test(x) ? "month" : /هفته|شنبه|جمعه/.test(x) ? "week" : /روز|شب|صبح|ظهر|عصر/.test(x) ? "day" : /سال/.test(x) ? "year" : "";
+    if (!unit || unit === "year") return null;
+    var m = /(?:^| )هر ?([0-9]{1,3}|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|پانزده|پونزده|بیست|سی) ?(?:تا )?(?:روز|شب|هفته|ماه|برج)/.exec(x), n = m ? (NUMW36[m[1]] || +m[1]) : 1;
+    return n >= 1 && n <= 366 ? { unit: unit, n: n } : null; }
+  PR.recOf36 = recOf36;
+  PR.every36 = function (ev, ut, pt) {
+    if (Q31.DT36_REC || !ev || typeof ev !== "object") return null; var q = String(ev.quote || ev.text || "").trim(), u = String(ev.unit || "").toLowerCase(), n = ev.n == null || ev.n === "" ? 1 : +dg(String(ev.n));
+    if (!q || ["day", "week", "month"].indexOf(u) < 0 || !(n >= 1)) return null;
+    var X = nrm26(String(ut || "")), Q = nrm26(q); if (!Q || X.indexOf(Q) < 0) return null;   /* عینِ حرفِ خودش */
+    var R = recOf36(q); if (!R || R.unit !== u || R.n !== n) return null;   /* واژهٔ تکرار همان unit/n را می‌گوید */
+    return { unit: u, n: n, quote: clip(q, 60) };
+  };
+  /* بارِ بعدیِ یک روز: روز/هفته با شمارِ روز؛ ماه با همان روزِ ماهِ شمسی (۳۱ ⇒ آخرین روزِ ماهِ کوتاه‌تر) */
+  PR.nextOcc36 = function (d, ev) { if (!d || !ev) return ""; var n = ev.n || 1;
+    if (ev.unit === "day") return add(d, n); if (ev.unit === "week") return add(d, 7 * n);
+    var J = jParts26(d); if (!J || !A.epiRevDate) return ""; var m = J.m + n, y = J.y; while (m > 12) { m -= 12; y += 1; }
+    var dd = Math.min(J.d, m <= 6 ? 31 : m <= 11 ? 30 : 29); try { return A.epiRevDate(y + "-" + m + "-" + dd) || ""; } catch (e) { return ""; } };
+  /* روزِ گذشته ⇒ نخستین بارِ نه‌گذشته (بی پرسش)؛ تاریخچه در q.occ */
+  PR.roll36 = function (q, td) { if (Q31.DT36_REC || !q || !q.every || q.done) return false; td = td || today(); var w = String(q.when || "");
+    if (!/^\d{4}-\d\d-\d\d$/.test(w) || w >= td) return false; var d = w, k = 0; while (d && d < td && k < 400) { d = PR.nextOcc36(d, q.every); k++; } if (!d) return false;
+    (q.occ = q.occ || []).push({ was: w, now: d, at: nowISO(), by: "roll" }); q.when = d; delete q.askKey; delete q.askAns; delete q.askD; delete q.askSess; return true; };
+  /* یک بارِ کارِ تکراری انجام شد/نشد (plan_done) ⇒ همان بار در تاریخچه، برنامه باز به بارِ بعد */
+  PR.occDone36 = function (q, ok, at) { if (Q31.DT36_REC || !q || !q.every) return false; var td = today(), w = String(q.when || ""); var base = /^\d{4}-\d\d-\d\d$/.test(w) ? w : td, d = base, k = 0;
+    do { d = PR.nextOcc36(d, q.every); k++; } while (d && d <= td && k < 400); if (!d) return false;
+    (q.occ = q.occ || []).push({ was: w, now: d, at: nowISO(), by: ok ? "done" : "notdone", msg: at || "" }); q.when = d; q.done = false; q.state = "open"; delete q.askKey; delete q.askAns; delete q.askD; delete q.askSess; return true; };
+  PR.everyLab36 = function (ev) { if (!ev) return ""; var u = { day: "روز", week: "هفته", month: "ماه" }[ev.unit] || ""; return "🔁 هر " + (ev.n > 1 ? fa(ev.n) + " " : "") + u; };
+  /* قلمِ پرسشِ روزِ برنامهٔ تکراری که روزش گذشت ⇒ همان پرسش با بارِ بعدی (نه «روزش گذشت — انجام شد؟»)؛ true اگر جابه‌جا شد */
+  PR.rollItem36 = function (s0, it) { if (Q31.DT36_REC || !it || !it.plan || it.pred || it.free) return false; var q = (s0.plans || []).filter(function (y) { return y && y.id === it.plan; })[0]; if (!q || !q.every || q.done) return false;
+    var td = today(), d0 = it.amb ? (ambO26(it, today()) || [it.date])[0] : it.date, d = d0, k = 0; if (!d) return false; while (d && d < td && k < 400) { d = PR.nextOcc36(d, q.every); k++; } if (!d || d === it.date) return false;
+    (q.occ = q.occ || []).push({ was: d0, now: d, at: nowISO(), by: "roll-ask" }); it.date = d; it.amb = false; delete it.opts; it.wd = ""; if (q.whenPend) q.whenPend.date = d; return true; };
   A.VIEW_META = A.VIEW_META || {};
   /* دورِ ۲۲ (P8، B·D20): نامِ نما همان سرِ صفحه است («🧪 پرونده‌های تمرینِ باز»)، نه «۴۵ تکنیک ›» ِ پدرش */
   A.VIEW_META.practice = { fa: "🧪 پرونده‌های تمرینِ باز", j: "ws", what: "پرونده‌های تمرینِ باز: برای هر تکنیک × موضوع یک پرونده با جلسه‌های تاریخ‌دار، نتیجهٔ سنجیده، موعدِ بعد از متنِ خودِ تکنیک، «تثبیت شد» با شاهد و وارسیِ ماندگاری؛ و فهرست‌های جاری (فرض‌ها، مدل‌ها، اشتباهات، ابهام‌ها، پارتو، سیگنال/نویز).", why: "تا تکنیک‌هایی که با برگشتن کار می‌کنند واقعاً برگردند و بدانی کِی مهارت یا باور تثبیت شد — نه با شمردنِ تلاش‌های یک روز." };
@@ -68177,7 +68253,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* پرسشِ «درست است؟» ِ دفتر فقط وقتی باز است که چیزی برای تصمیمِ او مانده: گامِ نه‌درست بی اصلاح، پیشنهادِ اصلاح، یا نشانِ کهنه — دفترِ همه‌درست
        پرسشی ندارد (B nB1 p11 / D dp2: «آره/باشه» ِ پرسشِ تاریخ با دفترِ همه‌درست «کدام؟» نمی‌شود). */
     if (!(pr.steps || []).some(function (x) { return x && ((x.verdict !== "ok" && !x.fixed) || x.fix || x.stale); })) return [];
-    return [{ kind: "prior", id: "prior", last: !!pv && base >= pv || (pr.turns || 0) <= 1, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
+    /* دورِ ۳۶ (date36، B35·D2 B nB1 p11 «آره.» به «نصبِ سرامیک … شنبه ۳۰ آبان — درست است؟» ⇒ «کدام؟» و هیچ ثبتی): «از نوبتِ پیشین» از سرگذشتِ خودِ دفتر خوانده می‌شود، نه از واژه —
+       دفتر در نوبتِ پیشین ساخته/به‌روز شد (base ≥ پیامِ پیشینِ او) یا هنوز هیچ نوبتِ پاسخی نگذرانده (turns < 1). دفترِ پیامِ ۹ که پیامِ ۱۰ نوبتِ پاسخش بود، در پیامِ ۱۱ پرسشِ
+       نوبتِ پیشین نیست (priorTurnQ هم پس از یک نوبت دیگر آن را نمی‌پرسد). قرنطینه: Q31.DT36_PRL (همان «turns ≤ 1» ِ پیشین). */
+    var trn36 = (A.Q31 || {}).DT36_PRL ? (pr.turns || 0) <= 1 : (pr.turns || 0) < 1;
+    return [{ kind: "prior", id: "prior", last: !!pv && base >= pv || trn36, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
   });
   /* ابزارِ رسیده (حلقهٔ قلمرو، a44): موضوع = نامِ نامزد */
   ARB.provide("fit", function (s, c) {

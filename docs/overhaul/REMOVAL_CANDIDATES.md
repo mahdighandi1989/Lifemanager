@@ -713,3 +713,15 @@ Context: on the merged tree of stale35 + take35 + bind35, stale35's `S35_ANS` (a
 |---|---|---|---|
 | `Q31.M35_TBASK` | a27 `retractRun20` (`tbA35`, `cf31`) | a take-back the corrections' journal confirms (`tbPre35`) was turned into the closed ask «❓ اصلاحِ X به Y؟» when its only F8 hint was «sign». Now it runs take35's take-back path; nothing restored or any other hint ⇒ the same ask | the closed ask on a journal-verified take-back without a correction sign |
 Status: code kept, flag false. Delete only with the owner's approval.
+
+### Round-36 date36 — opt-back flags `APP.Q31.DT36_*` (a41_practice.js, a47_answer.js, a27_tour.js of `apps/learning-architecture/src/app/`) — 2026-12-25
+Context: the round-35 regressions of the date/plan readers (B35·D2, B33·D21, C35-9, C35-5) each came from the page deciding which question or plan her words belong to; the fix takes it from a provenance the page has already recorded (when a question was put to her, which day a plan carries) and adds one model field for recurring plans (`coach_state.plan.every`, verified against her words). Test: `apps/learning-architecture/tests/test_tour1_r36_date36.js` (two-sided for every flag).
+| Flag | Old path kept | What it did | Ids |
+|---|---|---|---|
+| `Q31.DT36_PRL` | a47 `ARB.provide("prior")` `last: … \|\| turns <= 1` | counted the verdict ledger as «the previous turn's question» one message after its reply turn, so a bare «آره» to the date question the page asked right before became «کدام؟» and booked nothing | B35·D2 |
+| `Q31.DT36_NOR` | a41 `PR.dateAnswer` `exNo` («ثبت نکن» part) | a bare «ثبت نکن» about something else (a new problem the coach offered to file) closed any newest date question, also one that had already «بی‌جواب ماند» | B33·D21 |
+| `Q31.DT36_PAST` | a41 `doneFromHer28` (K33 suggestion, past33 pick) | offered a past report («ماهِ پیش رفتم بانک») a plan whose own day lies after the report's last possible day | C35-9 |
+| `Q31.DT36_SEEN` | a41 `doneFromHer28` `unseen35` | any older «روزش گذشت» row of a plan the model saw by id (and did not close) still let the page suggest that plan; now only a row asked right before her message (the seen35 sense) | C35-9 |
+| `Q31.DT36_EDG` | a41 `PR.datePend` ✏️ re-read of asked items (`z.free` skip) | a ✏️ to the day of a plan whose asked day had passed (gone31 row) left the plan undated and asked nothing | C35-5 |
+| `Q31.DT36_REC` | a41 `PR.every36` / `roll36` / `occDone36` / `rollItem36`, a27 `plan18` same-path, `planDone18`, plan lists, a41 same36 own-day filter | (all off ⇒ old behaviour) recurring plans were one-day plans: a passed day got «روزش گذشت — انجام شد؟», a second mention made a second row/ask, plan_done closed every occurrence | R35-REC, A33-26, C33-17 residual |
+Status: code kept, flags false. Delete only with the owner's approval.
