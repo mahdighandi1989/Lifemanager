@@ -62,6 +62,20 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
   await rp('C_s22', 170, async (R) => { const o = await MS(R), L = after(o, /^\[اصلاحِ پیامِ قبلی\] «۵ آبان» ⇐ «۲۵ مهر»/);
     chk(!L.some(x => /این روز \(۲۵ مهر/.test(x)), 'DT36_EDG on: the old silent edit comes back (no day question) :: ' + JSON.stringify(L)); }, 'C_s22_DT36_EDG', ['DT36_EDG']);
 
+  // ===== A35-8 — A s01 p17 «باشه، جمعه پیگیری کن» به «تا جمعه امضاش می‌کنم — جمعه ۱۳ آذر — درست است؟» ⇒ یک رکورد (برنامهٔ ثبت‌شده)، نه «↩ خواسته‌ای که گذاشتی برای بعد» =====
+  const LATER = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), M = s.msgs || []; let k = -1; M.forEach((m, i) => { if (m.role === 'user' && /جمعه پیگیری کن/.test(m.text)) k = i; }); const at = k >= 0 ? M[k].at : '';
+    const pr = (s.promises || []).filter(p => p.at === at); const due = (APP.dueList ? APP.dueList() : []).filter(x => /خواسته‌ای که گذاشتی برای بعد/.test(String(x.txt || '')) && /جمعه پیگیری/.test(String(x.txt || '')));
+    const L = M.slice(k + 1).filter(m => m.role === 'sys').map(m => m.text); return { pr: pr.map(p => [p.ask, p.done, (p.doneBy || {}).kind || '']), today: due.length, L }; });
+  await rp('A_s01', 211, async (R) => { const o = await LATER(R);
+    chk(o.L.some(x => /^✓ به گفتهٔ خودت ثبت شد/.test(x) && /تا جمعه امضاش می‌کنم/.test(x)), 'A35-8 look-alike (s01 p17): the plan is booked on Friday :: ' + JSON.stringify(o.L));
+    chk(o.today === 0 && o.pr.every(p => p[1] && p[2] === 'booked36'), 'A35-8 (s01 p17): no «↩ خواسته‌ای که گذاشتی برای بعد» beside the booked plan — the same answer is one record :: ' + JSON.stringify(o));
+    /* شبیه: خواسته‌ای برای بعد که هیچ برنامه‌ای را روی روزش ثبت نکرد، قول می‌ماند */
+    const v = await R.page.evaluate(() => { const s = APP.ASSIST.cur(); s.msgs.push({ role: 'user', text: 'پس‌فردا یادم بنداز قبضِ آب رو بدم.', at: new Date(Date.now() + 60000).toISOString() });
+      const pr = APP.PR.herLater(s, []); const wb = {}; (s.plans || []).forEach(q => { wb[q.id] = String(q.when || ''); }); APP.PR.later36(s, wb); return pr ? [pr.ask, pr.done] : null; });
+    chk(v && v[1] === false, 'A35-8 look-alike: a wish for later with no plan booked on its day stays a promise :: ' + JSON.stringify(v)); });
+  await rp('A_s01', 211, async (R) => { const o = await LATER(R);
+    chk(o.today >= 1 || o.pr.some(p => !p[1]), 'DT36_LATER on: the old duplicate promise comes back :: ' + JSON.stringify(o)); }, 'A_s01_DT36_LATER', ['DT36_LATER']);
+
   // ===== R35-REC — برنامهٔ تکرارشونده (coach_state.plan.every، وارسی‌شده با حرفِ خودش) =====
   const REC = async (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), PR = APP.PR, td = APP.today(), o = {}; let k = 1;
     const say = (t) => { s.msgs.push({ role: 'user', text: t, at: new Date(Date.now() + (k++) * 61000).toISOString() }); };

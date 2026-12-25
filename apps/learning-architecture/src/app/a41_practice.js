@@ -2328,6 +2328,14 @@
     var due = PR.parseWhen(sent); if (due && due < today()) due = "";
     var pr = { id: "pr" + (P.length + 1), ask: ask, ctx: clip(ctx, 200), at: String(m.at || ""), d: today(), due: due || "", done: false, by: "user" }; P.push(pr); return pr;
   };
+  /* دورِ ۳۶ (date36، A35-8 A s01 p17 «باشه، جمعه پیگیری کن» به «تا جمعه امضاش می‌کنم — جمعه ۱۳ آذر — درست است؟» ⇒ هم «✓ … ثبت شد» و هم «↩ خواسته‌ای که گذاشتی برای بعد»):
+     herLater پیش از خوانندهٔ تاریخ می‌دود و از همان جمله قولِ جدا می‌سازد. یک تعهد، یک رکورد (همان قاعدهٔ دورِ ۲۹): اگر همین پیام در همین نوبت برنامه‌ای را درست روی همان روزِ
+     قول ثبت کرد (روزِ برنامه پیش و پس از خوانندهٔ تاریخ — رکورد، نه واژه)، قول «همان برنامه» بسته می‌شود (پاک نمی‌شود؛ doneBy). قرنطینه: Q31.DT36_LATER. */
+  PR.later36 = function (s0, wb) { if (Q31.DT36_LATER || !s0 || !wb) return false; var U = userMsgs(s0), m = U[U.length - 1]; if (!m) return false; var at = String(m.at || ""), did = false;
+    (s0.promises || []).forEach(function (pr) { if (!pr || pr.done || pr.by !== "user" || pr.at !== at || !/^\d{4}-\d\d-\d\d$/.test(String(pr.due || ""))) return;
+      var q = (s0.plans || []).filter(function (y) { return y && y.id && wb[y.id] !== undefined && String(y.when || "") !== wb[y.id] && String(y.when || "") === pr.due; })[0]; if (!q) return;
+      pr.done = true; pr.doneAt = nowISO(); pr.doneBy = { kind: "booked36", plan: q.id, at: at }; did = true; });
+    return did; };
   PR.openUserPromises = function (exceptSess) {
     var out = []; S.all("achat").forEach(function (s0) { if (exceptSess && s0.id === exceptSess) return; (s0.promises || []).forEach(function (pr) { if (pr && !pr.done && pr.by === "user") out.push({ s: s0, pr: pr }); }); });
     return out.sort(function (a, b) { return String(a.pr.at).localeCompare(String(b.pr.at)); });
@@ -4821,7 +4829,9 @@
     try { if (PR.herLater(s0, acts || [])) d = true; } catch (e) { console.warn(e); }
     try { if (PR.predVerdict(s0)) d = true; } catch (e) { console.warn(e); }
     try { var C0 = (s0 && s0.coach) || {}, n0 = (C0.preds || []).length; PR.predExplicit(s0); if (((s0 && s0.coach && s0.coach.preds) || []).length > n0) d = true; } catch (e) { console.warn(e); }
+    var wb36 = {}; try { (s0.plans || []).forEach(function (q) { if (q && q.id) wb36[q.id] = String(q.when || ""); }); } catch (e) { }
     try { if (PR.datePend(s0)) d = true; } catch (e) { console.warn(e); }
+    try { if (PR.later36(s0, wb36)) d = true; } catch (e) { console.warn(e); }
     try { if (PR.planDlSync(s0)) d = true; } catch (e) { console.warn(e); }
     try { if (PR.predNews31(s0)) d = true; } catch (e) { console.warn(e); }
     if (d && s0) S.put(s0);
