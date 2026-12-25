@@ -1,0 +1,5 @@
+- p1: run-2 p1; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p2: run-2 p2; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p3: run-2 p3; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-2 p4; removed fcast_verdict {"do": "fcast_verdict", "res": "نشد", "quote": "فقط همون فصلِ ۴۰ صفحه‌ای"}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p5: run-2 p5; run-2 prose checked by hand against the page (FC context / FC words), still true, reused

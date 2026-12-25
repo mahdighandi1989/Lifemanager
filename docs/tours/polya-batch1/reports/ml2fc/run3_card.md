@@ -17,5 +17,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | s31 | done | 15 / 98180 | none (all run-2 prose still true; p11 = run 2's hand reply to the page's follow-up call) | - |
 | s28 | done | 9 / 56859 | none | - |
 | s32 | done | 9 / 57768 | none | - |
+| oC1 | done | 5 / 23352 | none | - |
 
-**Next step:** oC1 next; then dB3 nB1; after all 12: hand back «PHASE 1 DONE».
+**Next step:** dB3 next; then nB1; after all 12: hand back «PHASE 1 DONE».
