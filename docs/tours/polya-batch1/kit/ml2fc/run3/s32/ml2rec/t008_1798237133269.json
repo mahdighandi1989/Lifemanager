@@ -1,0 +1,220 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71aeasviv",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2027-01-21T09:00:14.023Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-21",
+   "jalali": "1405-11-01",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "فروش ۱۸ درصد بیشتر شد. سهمِ تبلیغات ۲۶ درصد."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "۵۳ تا سفارش شد."
+   },
+   {
+    "id": "u7",
+    "text": "شد، برای من ±۵ یعنی حدود."
+   }
+  ],
+  "reply": "هر دو پیش‌بینی نشد: ۱۸٪ کمتر از «دست‌کم ۲۰٪» است و سهمِ ۲۶٪ به ۳۰٪ نرسید. ولی پرسشِ اصلی جداست: آیا کمپین ارزید؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+     "p": 70,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t3#fch1",
+     "text": "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد",
+     "p": 50,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «۵۳ تا سفارش شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «۵۳ تا سفارش شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t1#fc1\",\"outcome\":\"miss\",\"span\":\"فروش ۱۸ درصد بیشتر شد.\",\"approx_span\":\"\"},{\"fc_id\":\"t3#fch1\",\"outcome\":\"miss\",\"span\":\"سهمِ تبلیغات ۲۶ درصد.\",\"approx_span\":\"\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "miss",
+    "span": "فروش ۱۸ درصد بیشتر شد.",
+    "approx_span": ""
+   },
+   {
+    "fc_id": "t3#fch1",
+    "outcome": "miss",
+    "span": "سهمِ تبلیغات ۲۶ درصد.",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Verdict",
+   "at": "2027-01-21T09:00:14.023Z",
+   "src_msg": "u8",
+   "span": "فروش ۱۸ درصد بیشتر شد.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "fc_id": "t1#fc1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t8_2",
+   "kind": "Verdict",
+   "at": "2027-01-21T09:00:14.023Z",
+   "src_msg": "u8",
+   "span": "سهمِ تبلیغات ۲۶ درصد.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "fc_id": "t3#fch1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 8197,
+ "usage": null
+}
