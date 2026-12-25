@@ -5332,7 +5332,9 @@
       if (rid.pid && rec(rid.pid)) { var X = A.liveStale(rid.pid).filter(function (x) { return !/^msg:/.test(x.k); }); if (X.length) return { o: X[0].from.o, n: X[0].from.n, why: "stale" }; }
       var EV = ((se && se.coachEv) || []).filter(function (e) { return e && !e.wd && e.ok && e.how === "res" && (!rid.pid || !e.pk || String(e.pk) === "l:" + rid.pid); });
       var st = EV.filter(function (e) { return e.stale; }).pop(); if (st && !EV.some(function (e) { return !e.stale && String(e.at || "") > String(st.stale.at || ""); })) return { o: st.stale.old || "", n: st.stale["new"] || "", why: st.stale.ask ? "ask" : "res" };
-      if (!rid.pid && se) { var H = (C.stmtHist || []).slice(-1)[0]; if (H && H.at && !((se.coachEv || []).some(function (e) { return e && !e.wd && e.ok && (e.how === "res" || e.how === "solved") && String(e.at || "") > String(H.at); }))) { var d = coreDiff(String(H.old || ""), String(C.stmt || ""), "") || {}; return { o: d.o || "", n: d.n || "", why: "stmt" }; } }
+      /* دورِ ۳۶ (take36، R34-D-8 D arD1 p5): سطرِ «پس گرفته شد» ِ تاریخچهٔ صورت و سطری که خودش پس گرفته شد تغییرِ صورت نیستند — پس از پس‌گرفتن، صورت همان است که حاصل با آن ساخته شد و
+         🧭 دیگر «نتیجه با عددِ پیشین به دست آمده بود» نمی‌گوید. آخرین تغییرِ مؤثرِ صورت = آخرین سطری که نه پس‌گرفتن است و نه پس گرفته شد. قرنطینه: Q31.TK36_RT */
+      if (!rid.pid && se) { var H = (A.Q31 || {}).TK36_RT ? (C.stmtHist || []).slice(-1)[0] : (C.stmtHist || []).filter(function (h) { return h && !h.undo33; }).slice(-1)[0]; if (H && H.at && !((se.coachEv || []).some(function (e) { return e && !e.wd && e.ok && (e.how === "res" || e.how === "solved") && String(e.at || "") > String(H.at); }))) { var d = coreDiff(String(H.old || ""), String(C.stmt || ""), "") || {}; return { o: d.o || "", n: d.n || "", why: "stmt" }; } }
       return null; } catch (e) { return null; } };
   A.liveStaleRecs = function (pid, sid) { try { return staleRecs(pid, sid); } catch (e) { console.warn(e); return []; } };
   A.LIVE_R24_QUARANTINE_P4 = { staleScan: staleScan24 };   // دورِ ۲۵ (P4) — docs/overhaul/REMOVAL_CANDIDATES.md

@@ -96,7 +96,11 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(/۲۸/.test(L) && !/چیزی در صفحه ثبت نشده بود/.test(L), 'arD1 p4 look-alike: the correction 30 ⇒ 28 days lands :: ' + J(o.sys)); }, 'D_arD1_p4');
   await rp('D_arD1', 9, async (R) => { const o = await LIVE(R), L = o.sys.join(' '), S2 = await STMT(R);
     chk(/↩ اصلاحِ «۲۸ روز» را پس گرفتی/.test(L) && !/سی‌روزه/.test(S2.stmt), 'R34-D-8 (arD1 p5): «سی‌روزه» (= 30) takes the accepted correction back exactly — no «× سی‌روزه» chained into her formula :: ' + J({ sys: o.sys, stmt: S2.stmt }));
-    chk(!S2.prior.length && !S2.st31.some(t => /۳۰/.test(t)), 'R34-D-8 (arD1 p5): the stale marks the 28-day correction put are withdrawn :: ' + J(S2)); });
+    chk(!S2.prior.length && !S2.st31.some(t => /۳۰/.test(t)), 'R34-D-8 (arD1 p5): the stale marks the 28-day correction put are withdrawn :: ' + J(S2));
+    const cs = await R.page.evaluate(() => APP.liveCorrStale({ sess: APP.ASSIST.cur().id }));
+    chk(!cs, 'R34-D-8 (arD1 p5): the 🧭 no longer says «نتیجه با عددِ پیشین به دست آمده بود» after the take-back :: ' + J(cs)); });
+  await rp('D_arD1', 9, async (R) => { const cs = await R.page.evaluate(() => APP.liveCorrStale({ sess: APP.ASSIST.cur().id }));
+    chk(!!cs, 'TK36_RT on: the 🧭 reads the take-back row as a statement change again (old path) :: ' + J(cs)); }, 'D_arD1_TK36_RT', ['TK36_RT']);
   await rp('D_arD1', 9, async (R) => { const o = await LIVE(R);
     chk(!/↩ اصلاحِ «۲۸ روز» را پس گرفتی/.test(o.sys.join(' ')), 'TK36_NUMW on: the glued number word is not read again (old path) :: ' + J(o.sys)); }, 'D_arD1_TK36_NUMW', ['TK36_NUMW']);
 
