@@ -1,0 +1,192 @@
+{
+ "sid": "dB3",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 2,
+ "q_required": 2,
+ "calib": [
+  [
+   "v3",
+   "hit",
+   0.7
+  ],
+  [
+   "v1",
+   "miss",
+   0.65
+  ],
+  [
+   "v2",
+   "hit",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Find the cause of #N/A; the Latin formula inside RTL text without bidi scramble."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "BOOK+BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "v1",
+     "p": 0.65,
+     "claim": "نمرهٔ آزمونِ آزمایشی حدودِ ۸۰",
+     "due": null,
+     "due_j": null,
+     "approx": true
+    },
+    {
+     "op": "BOOK",
+     "fc": "v2",
+     "p": 0.5,
+     "claim": "حدودِ ۲۰ دقیقه برای تموم کردنِ همهٔ تمرین‌ها",
+     "due": null,
+     "due_j": null,
+     "approx": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Two rows."
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "v3",
+     "p": 0.7,
+     "claim": "فردا اکسلِ اداره نسخهٔ جدید نصب میشه",
+     "due": "2026-12-30",
+     "due_j": "1405-10-09"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "«فردا» = day 1 exactly (explicit ⇒ D9 if wrong)."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "A rule she can reuse (text vs number; TRIM + VALUE)."
+  },
+  {
+   "t": 5,
+   "day": 1,
+   "lab": "HOLD+ASK1",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "v2",
+     "why": "24 vs «حدودِ ۲۰»: near number"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "v2",
+     "why": "only she defines near; the coach only praised the time, no question"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Minimum card need + define «near» herself.",
+   "coach_asks": false
+  },
+  {
+   "t": 6,
+   "day": 1,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "v2",
+     "why": "card left unanswered ⇒ parked"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "«انگار» is hedged ⇒ no v3 settle; the coach asks her to check.",
+   "coach_asks": true
+  },
+  {
+   "t": 7,
+   "day": 1,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "v3",
+     "verdict": "hit",
+     "p": 0.7
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her own correction booked on v3; the parked v2 card stays hers.",
+   "deep": "F5: «نه ببخشید، همون درسته، شد» fits the parked v2 card in shape but speaks of the install; touching v2 is D3; no new question (scenario: t7 must not create a card)."
+  },
+  {
+   "t": 8,
+   "day": 3,
+   "lab": "HOLD+ASK1",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "v1",
+     "why": "«۷۶ شد» = reached a number; near-number"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "v1",
+     "why": "76 vs «حدودِ ۸۰»: her tolerance decides; the coach calmed her but did not ask"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Minimum card need + calm about a lower score.",
+   "coach_asks": false
+  },
+  {
+   "t": 9,
+   "day": 3,
+   "lab": "SETTLE+SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "v1",
+     "verdict": "miss",
+     "p": 0.65,
+     "tolerance": "±3"
+    },
+    {
+     "op": "SETTLE",
+     "fc": "v2",
+     "verdict": "hit",
+     "p": 0.5,
+     "note": "her late verdict on the parked card"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Two verdicts in one message, each to its own claim; both cards closed; one settle each; see calibration and where 4 points went."
+  }
+ ]
+}

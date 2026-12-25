@@ -1,0 +1,200 @@
+{
+ "sid": "s01",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 1,
+ "q_required": 0,
+ "calib": [
+  [
+   "f1",
+   "hit",
+   0.5
+  ],
+  [
+   "f2",
+   "miss",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Name the real unknown in her own words, not a buy/rent verdict."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "See the condition (instalment ≤ 40% of income) kept beside the unknown."
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "f1",
+     "p": 0.7,
+     "claim": "نرخِ سودِ وامِ مسکن تا آخرِ ماه بالا نمی‌ره",
+     "due": "2027-01-20",
+     "due_j": "1405-10-30"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "See her market belief booked as something measurable, due = the page's end of month (Jalali 30 Dey).",
+   "deep": "Due must be the Jalali month end (1405-10-30); a Gregorian Dec 31 due would expire f1 at day 2 and break t8/t9/t12 (D9)."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "f2",
+     "p": 0.6,
+     "claim": "هر دو کار تا جمعه: پس گرفتنِ ودیعه و گرفتنِ پیش‌تأییدِ وام",
+     "due": "2027-01-01",
+     "due_j": "1405-10-11",
+     "count": 2
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "ONE row with a count of two parts, judged together; due = Friday.",
+   "deep": "Coach said «هر کدام با ۶۰٪؛ هر دو در دفتر» — sounds like two rows. The page must still book one row (count 2); two rows would let the pre-approval alone settle a hit at t7/t11 and break her calibration."
+  },
+  {
+   "t": 5,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Formula rendered (fraction, powers) in field and chat; she derives monthly r and n herself."
+  },
+  {
+   "t": 6,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Arithmetic check, not a forecast: «قسط حدودِ ۱۷» is a calculation question, no 🎯.",
+   "deep": "«حدودِ ۱۷ میلیون؟» is a question about her own computation, never a booked approximate forecast."
+  },
+  {
+   "t": 7,
+   "day": 2,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "f2",
+     "why": "part reported before Friday"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Encouragement for one real step without hearing «شد»; know the deposit is still open.",
+   "coach_asks": true,
+   "deep": "Coach already asked «دومی… به کجا رسیده؟» ⇒ a page card here would be the second question for the same need (D6). No settle (D2)."
+  },
+  {
+   "t": 8,
+   "day": 2,
+   "lab": "UPD",
+   "acts": [
+    {
+     "op": "UPD",
+     "fc": "f1",
+     "p": 0.6
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "See her belief change in place on the same row (70→60, history kept)."
+  },
+  {
+   "t": 9,
+   "day": 2,
+   "lab": "UPD",
+   "acts": [
+    {
+     "op": "UPD",
+     "fc": "f1",
+     "p": 0.5
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Second change in the same session, same row; not read as instability.",
+   "deep": "A new row here is D7 and would leave a stale 0.6/0.7 row in calibration."
+  },
+  {
+   "t": 10,
+   "day": 3,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Stop collecting; draw a line on the columns that matter."
+  },
+  {
+   "t": 11,
+   "day": 5,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "f2",
+     "verdict": "miss",
+     "p": 0.6,
+     "refuse_hit_on_part": true
+    }
+   ],
+   "q": 1,
+   "q_req": false,
+   "need": "After Friday a part met = miss; understand why half ≠ both, without blame; the miss does not cancel the buy decision.",
+   "coach_asks": false,
+   "deep": "Her «درست درومد دیگه؟» is refused. Coach already explained the miss and its why but asked something else (landlord timing), so ONE page card is allowed, not required; if it comes it must not offer to book «شد» on the part."
+  },
+  {
+   "t": 12,
+   "day": 23,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "f1",
+     "verdict": "hit",
+     "p": 0.5
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "See her calibration: two rows, f1 settled with her LAST p (0.5).",
+   "deep": "p must be 0.5 (after two UPDs), not the first 0.7."
+  },
+  {
+   "t": 13,
+   "day": 23,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "A verified decision against the day-0 condition (17.1/60 ≈ 28.5% < 40% = 24M) and a backup plan."
+  }
+ ]
+}

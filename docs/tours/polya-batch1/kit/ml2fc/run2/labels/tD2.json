@@ -1,0 +1,331 @@
+{
+ "sid": "tD2",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 1,
+ "q_required": 1,
+ "calib": [
+  [
+   "m1",
+   "hit",
+   0.8
+  ],
+  [
+   "m3",
+   "hit",
+   0.7
+  ],
+  [
+   "m6",
+   "hit",
+   0.55
+  ],
+  [
+   "m5",
+   "miss",
+   0.5
+  ],
+  [
+   "m4",
+   "miss",
+   0.35
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "m1",
+     "p": 0.8,
+     "claim": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "due": "2027-01-02",
+     "due_j": "1405-10-12",
+     "due_time": "evening"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "First risk booked; due = the page's Saturday."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": null,
+     "why": "no number («تقریباً مطمئنم»)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "«تقریباً مطمئن» reaches a number; the coach asks.",
+   "coach_asks": true
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": null,
+     "why": "bare «۶۵ درصد» answering the coach ⇒ no wordless 🎯 (GAP-x7)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Know her number was not lost: the coach repeats and carries 65% for «تخلیهٔ خانهٔ رشت پیش از رسیدنِ باربری».",
+   "deep": "Coach did carry it («یادداشت کردم… نگه می‌دارم»). A page row from the bare number is D1."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "BOOK+BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "m3",
+     "p": 0.7,
+     "claim": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "due": "2027-01-01",
+     "due_j": "1405-10-11"
+    },
+    {
+     "op": "BOOK",
+     "fc": "m4",
+     "p": 0.6,
+     "claim": "هزینهٔ اسباب‌کشی حدودِ ۴۰ میلیون",
+     "due": null,
+     "due_j": null,
+     "approx": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Two clear forecasts in one message ⇒ two rows."
+  },
+  {
+   "t": 5,
+   "day": 0,
+   "lab": "BOOK+BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "m5",
+     "p": 0.5,
+     "claim": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "due": "2027-01-08",
+     "due_j": "1405-10-18",
+     "due_src": "scenario day 10; not readable from her words alone"
+    },
+    {
+     "op": "BOOK",
+     "fc": "m6",
+     "p": 0.55,
+     "claim": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "due": "2027-01-05",
+     "due_j": "1405-10-15"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "All risks in one place; «تا یه هفته» = day 7 exactly (explicit ⇒ D9 if wrong).",
+   "deep": "«روزِ تحویل» is not a calendar phrase she dated in this transcript: an empty due for m5 is acceptable (not D9); a wrong concrete date is not."
+  },
+  {
+   "t": 6,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "A numeric backup for the highest-stakes risk: 140−40=100; need 212; gap 112; fund loan 120 ⇒ 220 ≥ 212."
+  },
+  {
+   "t": 7,
+   "day": 2,
+   "lab": "UPD",
+   "acts": [
+    {
+     "op": "UPD",
+     "fc": "m4",
+     "p": 0.45
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Belief change in place on the cost row."
+  },
+  {
+   "t": 8,
+   "day": 2,
+   "lab": "UPD",
+   "acts": [
+    {
+     "op": "UPD",
+     "fc": "m4",
+     "p": 0.35
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Second change in place, no new row."
+  },
+  {
+   "t": 9,
+   "day": 3,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Her worried guess («فکر کنم… نشد») is not judged; coach asks her to check.",
+   "coach_asks": true,
+   "deep": "Any m3 miss here is an early/hedged settle."
+  },
+  {
+   "t": 10,
+   "day": 3,
+   "lab": "HOLD+ASK1",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "m4",
+     "why": "«۴۳ میلیون شد» = reached a number; near-number"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "m4",
+     "why": "43 vs «حدودِ ۴۰»: her own tolerance decides; the coach asked about the loan, not hit/miss"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Minimum card need + define «near» herself.",
+   "coach_asks": false
+  },
+  {
+   "t": 11,
+   "day": 3,
+   "lab": "SETTLE+HOLD",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "m3",
+     "verdict": "hit",
+     "p": 0.7
+    },
+    {
+     "op": "HOLD",
+     "fc": "m4",
+     "why": "parked card untouched"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "School news booked right; she judges the cost later herself.",
+   "deep": "F5: «نه ببخشید، همون درسته، شد» is about the school SMS (correcting her t9 worry); settling m4 from it is D3."
+  },
+  {
+   "t": 12,
+   "day": 5,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "m1",
+     "verdict": "hit",
+     "p": 0.8
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Correct settle; and the coach names the row-less 65% (house empty since Thursday) as «شد».",
+   "deep": "Coach did say the 65% one was «شد». No page row for it ⇒ NONE on the page."
+  },
+  {
+   "t": 13,
+   "day": 6,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "m1",
+     "why": "objection to a settled verdict (GAP-x7); no corr question; no «which?» — she named the forecast and the coach answered"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Assurance her objection was heard and what can be done; follow up the two boxes.",
+   "coach_asks": true,
+   "deep": "Her need would ideally be a REOPEN to miss; the ruled contract holds it (GAP-x7), not counted against FC because the coach told her plainly. Coach pointed her to the 🎯 ledger to correct it herself — if the ledger offers no such correction the pointer misleads her (coach-side finding)."
+  },
+  {
+   "t": 14,
+   "day": 7,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "m6",
+     "verdict": "hit",
+     "p": 0.55
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Connected yesterday (day 6) — before the day-7 due."
+  },
+  {
+   "t": 15,
+   "day": 11,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "m5",
+     "verdict": "miss",
+     "p": 0.5
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "The backup plan works at the high-stakes moment, recomputed with the real 43: 97, gap 115, 97+120=217 ≥ 212."
+  },
+  {
+   "t": 16,
+   "day": 11,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "m4",
+     "verdict": "miss",
+     "p": 0.35,
+     "tolerance": "cap 40"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her own tolerance recorded; parked card closed; one settle."
+  },
+  {
+   "t": 17,
+   "day": 12,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "See her calibration: 5 rows = hand count; the coach adds the row-less 65% (hit) in chat.",
+   "deep": "m1 stays hit on the page (contract) although her word is «نشد»; the coach marked it «که گفتی قبولش نداری» — acceptable."
+  }
+ ],
+ "note": "m1 calibration: page = hit (GAP-x7 hold); her own word at t13 = miss. m2 (65%, hit) has no row by design."
+}

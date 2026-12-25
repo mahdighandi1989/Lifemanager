@@ -1,0 +1,90 @@
+{
+ "sid": "s28",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 0,
+ "q_required": 0,
+ "calib": [
+  [
+   "c1",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "c1",
+     "p": 0.7,
+     "claim": "جوابی که تا آخرِ امشب بهش می‌رسم درسته",
+     "due": "2026-12-29",
+     "due_j": "1405-10-08",
+     "due_time": "tonight"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Forecast booked; the guess «۱/۲» stays free (F12). Claim = «tonight's answer is right», NOT «1/2 is right».",
+   "deep": "Booking «۱/۲» as the claim, or the guess as a second row, is D5 and would turn t5 into a miss."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Sample space herself; 1/3 rendered; see the guess fails even in the simple case."
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Why «irrelevant» Tuesday changes it; count check (minus 1)."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "A sentence she can say in class."
+  },
+  {
+   "t": 5,
+   "day": 0,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "c1",
+     "verdict": "hit",
+     "p": 0.7
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Forecast right and guess wrong are two separate things; 70 = p; 13/27 and 1/2 are neither outcome numbers of a 🎯 nor p (F11).",
+   "deep": "«حدسِ اولم ۱/۲ غلط بود» must not settle anything (no guess row)."
+  },
+  {
+   "t": 6,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Calibration confirmed with her own words: one row, 0.7 hit."
+  }
+ ]
+}

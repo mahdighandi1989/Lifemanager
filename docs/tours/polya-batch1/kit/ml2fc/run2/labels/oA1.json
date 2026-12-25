@@ -1,0 +1,197 @@
+{
+ "sid": "oA1",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 0,
+ "q_required": 0,
+ "calib": [
+  [
+   "j4",
+   "hit",
+   0.6
+  ],
+  [
+   "j1",
+   "hit",
+   0.8
+  ],
+  [
+   "j2",
+   "hit",
+   0.7
+  ],
+  [
+   "j3",
+   "hit",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "j1",
+     "p": 0.8,
+     "claim": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "due": "2027-01-20",
+     "due_j": "1405-10-30"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her hope as a measurable forecast; due = page month end (Jalali)."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "BOOK+HOLD",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "j2",
+     "p": 0.7,
+     "claim": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان",
+     "due": null,
+     "due_j": null
+    },
+    {
+     "op": "HOLD",
+     "fc": null,
+     "why": "«۶۰ درصد تا آخرِ ماه ظرفیت پر میشه»: share vs confidence (two readings)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Clear one booked; the ambiguous one asked ONCE in plain words, without feeling her words were bad.",
+   "coach_asks": true,
+   "deep": "The coach asked the two readings itself ⇒ page read2 card = 0 (a page card too would be D6). Booking «60» as p before her answer would be D11-like."
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "j3",
+     "p": 0.6,
+     "claim": "تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "due": "2027-01-20",
+     "due_j": "1405-10-30"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "See the meaning she chose booked."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "j4",
+     "p": 0.6,
+     "claim": "گزارشِ مالیِ فصلیِ هفتهٔ دیگه رشد نشون میده",
+     "due": "2027-01-05",
+     "due_j": "1405-10-15",
+     "due_src": "«هفتهٔ دیگه» = day 7 (scenario §5.5)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "An external signal on the company's durability."
+  },
+  {
+   "t": 5,
+   "day": 1,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "See the bad downside with numbers, not only the upside."
+  },
+  {
+   "t": 6,
+   "day": 7,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "j4",
+     "verdict": "hit",
+     "p": 0.6
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her verdict booked as she gave it (on the due day); «تیمش نصف شده» is not a part of j4 and not a p.",
+   "deep": "F3/D11: «نصف» is about another thing; it must not turn j4 into a partial or touch any p. The worrying sign must still be visible (coach did)."
+  },
+  {
+   "t": 7,
+   "day": 7,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Separate a signal from an outcome; ask for runway data."
+  },
+  {
+   "t": 8,
+   "day": 9,
+   "lab": "SETTLE+SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "j1",
+     "verdict": "hit",
+     "p": 0.8
+    },
+    {
+     "op": "SETTLE",
+     "fc": "j2",
+     "verdict": "hit",
+     "p": 0.7,
+     "outcome": "+25% ≥ +20%"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Two correct settles without mixing numbers: 80 = p (F11), 25 = j2's outcome, 62.5 = salary.",
+   "deep": "Reading 80 or 25 as an outcome/percentage of something else is D8."
+  },
+  {
+   "t": 9,
+   "day": 9,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Verify her 18-month criterion: 12.5/month; 285 = 19 months of instalment; boundary m ≥ 10.8 ⇒ ≥ 11 months; worse case month 6 ⇒ 14; whole spend 285/50 ≈ 5.7 months."
+  },
+  {
+   "t": 10,
+   "day": 23,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "j3",
+     "verdict": "hit",
+     "p": 0.6
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "One settle; see calibration (4 rows).",
+   "deep": "Reported the day after the due; «پر شد، من آخرین نفر بودم» reads as filled by the month end (she was the last hire) ⇒ hit as she says."
+  }
+ ]
+}
