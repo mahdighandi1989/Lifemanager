@@ -1,0 +1,233 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71aecm1sn",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-12-29T09:01:58.361Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "شد. برای من تا ۲ واحدِ درصد فرق یعنی درست."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "استادم تا پنج‌شنبه می‌گه این قابِ وابستگی رو قبول داره یا نه؛ ۶۵ درصد قبول می‌کنه."
+   },
+   {
+    "id": "u4",
+    "text": "حساب کردم: $\\frac{0.02\\cdot0.72}{0.02\\cdot0.72+0.98\\cdot0.005}=\\frac{0.0144}{0.0193}\\approx0.746$. پس ۷۴٫۶ درصد شد."
+   }
+  ],
+  "reply": "ثبت شد با تحملِ خودت: ±۲ واحد، پس پیش‌بینیِ «حدودِ ۷۵» درست درآمد. حالا گامِ اصلیِ داور: وقتی استقلالِ شرطی را کنار بگذاری، $a_D=P(T_1^+,T_2^+\\mid D)$ و $a_N$ در چه بازه‌ای می‌توانند باشند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+     "p": 80
+    },
+    {
+     "id": "t3#fc1",
+     "text": "قبول می‌کنه",
+     "p": 65,
+     "due": "2026-12-31"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "(0.02*0.72)/(0.02*0.72+0.98*0.005)",
+     "inputs": [],
+     "result": "0.746",
+     "result_span": "0.746"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t2#fc1\",\"outcome\":\"hit\",\"span\":\"شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.\",\"approx_span\":\"حدودِ\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t2#fc1",
+    "outcome": "hit",
+    "span": "شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.",
+    "approx_span": "حدودِ"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [
+  {
+   "field": "fcast_verdict",
+   "i": 0,
+   "reason": "her outcome «شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.» for the approximate forecast «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» («حدودِ»): no tolerance in its words — hit or miss?"
+  }
+ ],
+ "asks": [
+  {
+   "kind": "recheck",
+   "field": "fcast_verdict",
+   "i": 0,
+   "span": "",
+   "src_msg": "u5",
+   "why": "her outcome «شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.» for the approximate forecast «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» («حدودِ»): no tolerance in its words — hit or miss?"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "recheck",
+  "field": "fcast_verdict",
+  "key": "u5|recheck|fcast_verdict|0",
+  "options": [
+   "yes",
+   "no",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "0",
+   "src_msg": "u5",
+   "why": "her outcome «شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.» for the approximate forecast «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» («حدودِ»): no tolerance in its words — hit or miss?"
+  },
+  "vars": {
+   "span": "",
+   "options": [],
+   "why": "her outcome «شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.» for the approximate forecast «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» («حدودِ»): no tolerance in its words — hit or miss?"
+  },
+  "src": "ev49",
+  "id": "q_recheck_1",
+  "seq": 1,
+  "born": 5,
+  "bornTurn": "u5",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u5",
+    "n": 5,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 15683,
+ "usage": null
+}

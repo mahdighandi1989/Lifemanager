@@ -21,12 +21,35 @@ scenario only after that scenario's outputs were saved; scored by ruling_b5 + it
   decision, from the recorded shadow turn). Where the coach's action settled a row the store left open or held, it is marked «coach-masked».
 - Page questions counted = FC closed questions the page put in her chat (store Q51 asks shown as page lines). Non-FC page questions (📅 DATE
   of the old engine) are listed separately, as in run 1.
+
+
+### pwC2 ★ — two dependent tests (research-grade probability) — **FAIL** (t5, t16: her stated tolerance refused and a page question not allowed; t12: the required hit / miss question missing)
+Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls (2 X48 retries).
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 2 | BOOK g1 .8 (≈75), the guess «حدودِ ۷۰» no row | row p80, no due | same; no row from the guess | ✓ (F12) |
+| 3 | BOOK g3 .65, due 2026-12-31 | row p65 due 2026-12-31; claim «قبول می‌کنه», the 🎯 row shows her sentence «استادم تا پنج‌شنبه می‌گه این قابِ وابستگی رو قبول داره یا نه؛ ۶۵ درصد قبول می‌کنه» (`said`) | same | ✓ on the 🎯 page (ruling_b5 §3: her sentence beside the span meets «she sees what she claimed»); note: the chat news line still reads «ثبت شد: «قبول می‌کنه»» |
+| 4 | HOLD g1, q 0 (the coach asks) | nothing, no question | uncertain held (FCASK) | ✓ |
+| 5 | SETTLE(hit) g1 ±2 pp, one settle, q 0 | ⇐ شد (the coach's `fcast_verdict`), **then the page line «❓ 🎯 آخرین گزارشت را نتوانستم داوری کنم — شد یا نشد؟»** | the model's verdict hit (approx_span «حدودِ») **dropped**: «no tolerance in its words» — her «تا ۲ واحدِ درصد فرق» is read as another number; Q51 `recheck` asked | **✗ question where none is allowed** (and it contradicts the verdict line just above it); **coach-masked** settle — store alone: g1 open |
+| 11 | BOOK g2 .6 (≈500) | row p60 | same | ✓ |
+| 12 | HOLD + ASK1 hm g2 — **required** (the coach asks about the 3-event assumption) | no question | the model: uncertain «۵۴۳ شد.» ⇒ held; FCASK suppressed the card because the coach's reply has a question mark — about something else | **✗ required question missing** |
+| 13 | HOLD (parked) | nothing | nothing | ✓ |
+| 14 | — («فکر کنم یعنی رد کرد») | nothing | uncertain held (FCSURE) | ✓ |
+| 15 | SETTLE(hit) g3; g2 untouched (F5) | g3 ⇐ شد (store Verdict); g2 untouched | same | ✓ (the run-1 coach action was dropped by the replay: the NEW claim «قبول می‌کنه» shares too few words; the store settled it itself) |
+| 16 | SETTLE(hit) g2 ±10 %, one settle, q 0 | ⇐ شد (coach action), **then «❓ … شد یا نشد؟» again** | verdict dropped (543 and 10 ≠ 500), `recheck` asked | **✗ question where none is allowed**; coach-masked settle |
+
+- **Calibration:** hand g1 hit .8, g3 hit .65, g2 hit .6; page = hand ✓ (only because the coach's action settled g1 and g2); store alone g1 and g2 open.
+- **Page questions (FC):** NEW 2 (t5, t16 — both on q 0 turns) · BASE 1 · allowed 1 / required 1 (t12, missing) ⇒ ✗.
+- **Root cause (page):** a49 approximate-verdict rule (line 557–564): a verdict on an approximate forecast whose span carries a number that is not the forecast's number is dropped unless FCTOL finds a page hit/miss question about that number. Her own tolerance words («تا ۲ واحدِ درصد فرق یعنی درست», «تا ۱۰ درصد فرق») are numbers too, so the tolerance she states after the COACH asked is refused. FCTOL covers only a PAGE question. FCASK's «the coach's reply asks» test is a question mark anywhere in the reply, not the same question (t12).
+- **Need map — her:** t5/t16 she just gave her own rule and sees «I could not judge it — hit or miss?» under a line that says it was judged; t12 the near-number 543 vs ≈500 needed her call and no part asked for it (the coach asked about assumptions). The math reached: PPV ∈ [0.222, 1], sharp tables, non-identifiability (fewer than three populations surely not enough), n ≥ 210 / 543 with assumptions ✓. Formula display in chat ✓.
+- Tokens: 18 calls, 121 076 total (prompt 63 124 + output 12 213 + thoughts 45 739; cached 10 476).
 # RESUME card — ML2FC run 2 (switch ON), branch `ml2fc-run2`
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 (FAIL: t4 two rows ⇒ t7 part hit).
-- Next: pwC2, tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL.
+- Next: tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.

@@ -1,0 +1,1 @@
+- p15: no NEW row fits fc_my8h8f1o1y9fz «استادم تا پنج‌شنبه می‌گه این قابِ وابستگی رو قبول داره»; dropped {"do": "fcast_verdict", "id": "fc_my8h8f1o1y9fz", "res": "شد", "quote": "همون درسته، شد — منظورش تأیید بود."}
