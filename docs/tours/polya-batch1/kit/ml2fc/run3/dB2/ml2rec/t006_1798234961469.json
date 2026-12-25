@@ -1,0 +1,232 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h719uuibzu",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2027-01-02T09:00:14.051Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-02",
+   "jalali": "1405-10-12",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد — درست درومد دیگه؟"
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "آره شد دیگه!"
+   },
+   {
+    "id": "u5",
+    "text": "رایتینگ تسک ۲ ام همیشه انسجامش ضعیفه."
+   }
+  ],
+  "reply": "هفته تمام شد و فقط یکی داده شد، پس پیش‌بینیِ «هر دو بالای ۶٫۵» نشد — این ربطی به توانت ندارد، فقط زمان کم آمد. ۷ ِ آن یکی نشان می‌دهد در راهی. برای آزمونِ واقعی، کدام روزهای هفته را برای تمرینِ کامل کنار می‌گذاری؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+     "p": 70,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+     "p": 70
+    },
+    {
+     "id": "t2#fc2",
+     "text": "رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «آره شد دیگه!»? options: t1#fc1 | t2#fc1",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «آره شد دیگه!»? options: t1#fc1 | t2#fc1"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"فقط همون یکی رو دادم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"none\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t1#fc1\",\"outcome\":\"miss\",\"span\":\"فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد\",\"approx_span\":\"\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "فقط همون یکی رو دادم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "miss",
+    "span": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Past",
+   "at": "2027-01-02T09:00:14.051Z",
+   "src_msg": "u6",
+   "span": "فقط همون یکی رو دادم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t6_2",
+   "kind": "Verdict",
+   "at": "2027-01-02T09:00:14.051Z",
+   "src_msg": "u6",
+   "span": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "fc_id": "t1#fc1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 14915,
+ "usage": null
+}

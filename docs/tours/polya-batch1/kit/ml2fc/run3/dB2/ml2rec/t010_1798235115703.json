@@ -1,0 +1,190 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h719uuibzu",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2027-02-01T09:01:16.518Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-02-01",
+   "jalali": "1405-11-12",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "کل میشه ۷ ولی رایتینگ ۶ ِ، زیرِ ۶٫۵. حالا چی؟"
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "نتیجه‌ها اومد: لیسنینگ ۷٫۵، ریدینگ ۷، اسپیکینگ ۷، رایتینگ ۶. اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد."
+   },
+   {
+    "id": "u9",
+    "text": "نشد؛ نیم‌نمره برای من فرق داره."
+   }
+  ],
+  "reply": "حسابت درست است: (۷٫۵ + ۷ + ۷ + ۶) ÷ ۴ = ۶٫۸۷۵ که به ۷ گرد می‌شود، ولی شرطِ «هیچ مهارتی زیرِ ۶٫۵» با رایتینگِ ۶ برقرار نیست. گرهِ دقیق همین نیم‌نمرهٔ رایتینگ است، با ریشهٔ انسجامِ تسک ۲. آیا مرکزِ آزمونِ تو بازآزمونِ یک مهارت را اجازه می‌دهد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «آره شد دیگه!»? options: t1#fc1 | t2#fc1",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «رایتینگ ۶»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u10\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [\n    {\n      \"span\": \"کل میشه ۷\",\n      \"kind\": \"final\",\n      \"value\": \"7\",\n      \"problem_ref\": \"none\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "کل میشه ۷",
+    "kind": "final",
+    "value": "7",
+    "problem_ref": "none",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Result",
+   "at": "2027-02-01T09:01:16.518Z",
+   "src_msg": "u10",
+   "span": "کل میشه ۷",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#r1",
+    "kind": "final",
+    "value": "7",
+    "step": "",
+    "text": "کل میشه ۷",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 15802,
+ "usage": null
+}

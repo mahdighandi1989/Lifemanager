@@ -12,5 +12,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | pwC2 | done | 19 / 128240 | p5, p16 (the coach's «ثبت شد» dropped: no coach action any more) | 19 calls (3 X48 retries) |
 | tD2 | done | 17 / 96709 | p6 (broken char repaired), p12, p16, p17 | 17 prompts (run 2: 18 — no go-action follow-up) |
 | oA1 | done | 10 / 59885 | none (all run-2 prose still true) | coach_state.fcast removed (no-op under ML2_FC) |
+| dB2 | done | 10 / 58840 | p9 (the coach's «ثبت می‌شود» dropped) | - |
 
-**Next step:** dB2 next; then s20 s31 s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
+**Next step:** s20 next; then s31 s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
