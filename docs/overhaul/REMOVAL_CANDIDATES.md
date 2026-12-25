@@ -730,4 +730,9 @@ Context: the round-35 regressions of the date/plan readers (B35·D2, B33·D21, C
 | `Q31.DT36_EDG` | a41 `PR.datePend` ✏️ re-read of asked items (`z.free` skip) | a ✏️ to the day of a plan whose asked day had passed (gone31 row) left the plan undated and asked nothing | C35-5 |
 | `Q31.DT36_LATER` | a41 `PR.later36` (after `PR.datePend` in the after-turn hook) | the same answer that booked a plan on a day («باشه، جمعه پیگیری کن» to «… جمعه — درست است؟») also stayed a separate «↩ خواسته‌ای که گذاشتی برای بعد» promise for that day | A35-8 |
 | `Q31.DT36_REC` | a41 `PR.every36` / `roll36` / `occDone36` / `rollItem36`, a27 `plan18` same-path, `planDone18`, plan lists, a41 same36 own-day filter | (all off ⇒ old behaviour) recurring plans were one-day plans: a passed day got «روزش گذشت — انجام شد؟», a second mention made a second row/ask, plan_done closed every occurrence | R35-REC, A33-26, C33-17 residual |
+### Round-36 merge36 — bank rulings (rulings36 §date36), opt-back flags `APP.Q31.M36_*` (a41_practice.js, a27_tour.js) — 2026-12-25
+| Flag | Old path kept | What it did | Ids |
+|---|---|---|---|
+| `Q31.M36_SHOWN` | a41 `doneFromHer28` `sh35` without the a27 `coach.csRep36.plan` gate | any turn whose prompt listed the plan ids counted as «the model saw it and did not close it», also when the turn's coach_state said nothing about her plans (plan/plan_done/past/step) — the page then neither closed nor suggested | r28 R3 #16/#18, r29 R4 #3/#23 |
+| `Q31.M36_R3` | a41 `doneFromHer28` `seen35` chat-line rule only (`PR.shown36`/`today36` off) | a «روزش گذشت — انجام شد؟» row shown to her in «امروز» after her previous message was not «asked», so her «فرستادم» did not close it | r31_dates C211 |
 Status: code kept, flags false. Delete only with the owner's approval.

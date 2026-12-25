@@ -3670,6 +3670,10 @@
   /* اعتبارسنجی و کارِ فیلدهای تازه */
   function csExtra(s, a) {
     var um = lastUserMsg(s); if (!um) return; var ut = String(um.text || ""), key = mkey(ut), C = s.coach = s.coach || {}, at = String(um.at || nowIso());
+    /* merge36 (rulings36 §date36-1، بانک‌های r28 R3 #16/#18 و r29 R4 #3/#23): «مدل این برنامه را دید و نبست» (a41 doneFromHer28، bind35 BD35_SHOWN) فقط وقتی معنا دارد که گزارشِ
+       همین نوبت دربارهٔ کار یا برنامهٔ او چیزی گفته باشد (plan، plan_done، past، step). coach_state ِ خالی از این‌ها (فقط مرحله/said، مثلِ پاسخِ ساختگیِ بانک‌ها) داوریِ مدل دربارهٔ برنامه نیست
+       ⇒ «ندید» و راهِ پیشین. نشانه در coach.csRep36 = {at: پیامِ او، plan: آیا چنین فیلدی آمد}. قرنطینه: Q31.M36_SHOWN (a41: هر نوبتی که فهرست را نشان داد «دید» است، مثلِ bind35). */
+    try { if (!C.csRep36 || C.csRep36.at !== at) C.csRep36 = { at: at, plan: false }; if (a.plan_done || a.plan || a.step || (Array.isArray(a.past) ? a.past.length : a.past)) C.csRep36.plan = true; } catch (e36m) { }
     // plan {text, when}
     var pt = txtOf(a.plan);
     if (pt && quoteIn(pt, ut)) { pt = herSpan22(pt, ut); plan19(s, a.plan, pt, key, at); }   // دورِ ۲۲ (P8): متنِ خودش با نیم‌فاصله‌اش   // تورِ پولیا (RM5 + RN2d پیوندِ گام): plan18 درونش؛ RM5): چرخهٔ عمرِ برنامه — planR17 (قرنطینه) مسیرِ پیشین است

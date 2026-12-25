@@ -1,0 +1,5 @@
+#!/bin/bash
+# g sid n "expected-fields" <<< json   — write fresh reply + expected-field list, wait for next need
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D
+EXP="$3" python3 $R/tools/ans.py $1 $2 ${4:-} || exit 1
+timeout 590 $R/tools/next33.sh 585
