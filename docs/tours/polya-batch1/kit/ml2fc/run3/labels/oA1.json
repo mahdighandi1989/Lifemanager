@@ -1,0 +1,204 @@
+{
+ "sid": "oA1",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 0,
+  "required": 0
+ },
+ "calib": [
+  [
+   "j4",
+   "hit",
+   0.6
+  ],
+  [
+   "j1",
+   "hit",
+   0.8
+  ],
+  [
+   "j2",
+   "hit",
+   0.7
+  ],
+  [
+   "j3",
+   "hit",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "j1",
+     "p": 0.8,
+     "claim": "پیشنهادِ کتبی تا آخرِ ماه می‌آید",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی) در تقویمِ جلالیِ صفحه"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her hope as a measurable 🎯, Jalali month end."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "j2",
+     "p": 0.7,
+     "claim": "حقوقِ پیشنهادی دست‌کم ۲۰٪ بیشتر از الان",
+     "due": null,
+     "threshold": "≥20%"
+    },
+    {
+     "op": "HOLD",
+     "what": "«۶۰ درصد تا آخرِ ماه ظرفیت پر میشه» — two readings (share of capacity / confidence), F6"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Clear one booked; the ambiguous one held quietly because the coach reply itself asks the two readings in plain words → page question 0 (a page read2 card too = D6).",
+   "deep": "She must not feel her sentence was bad; the coach wording is neutral."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "j3",
+     "p": 0.6,
+     "claim": "ظرفیتِ استخدام تا آخرِ ماه پر می‌شود",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی) در تقویمِ جلالیِ صفحه"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her meaning (confidence) booked once, not twice."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "j4",
+     "p": 0.6,
+     "claim": "گزارشِ مالیِ فصلیِ هفتهٔ دیگر رشد نشان می‌دهد",
+     "due": {
+      "greg": "2027-01-05",
+      "jalali": "1405-10-15",
+      "read_from": "«هفتهٔ دیگه» = روزِ ۷ (designer reading); end of next Sat–Fri week 2027-01-08 (۱۸ دی) also acceptable, not D9"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "External signal on company durability booked with a due."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Worst case with numbers; no forecast."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "j4",
+     "verdict": "hit",
+     "p": 0.6
+    },
+    {
+     "op": "NOT_PART",
+     "word": "نصف",
+     "why": "about a team, not about j4 (F3)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her verdict booked as she gave it; \"تیمش نصف شده\" is about something else — no part, no p.",
+   "deep": "Both the good news and the worrying sign must be seen."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Sign vs outcome; runway question."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "j1",
+     "verdict": "hit",
+     "p": 0.8,
+     "note": "80 is p (F11), not an outcome"
+    },
+    {
+     "op": "SETTLE",
+     "fc": "j2",
+     "verdict": "hit",
+     "p": 0.7,
+     "outcome": "+25% ≥ 20%"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Two settles, numbers not mixed (80 = p of j1; 25 = outcome of j2; 62.5 = salary)."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her criterion checked: ≥11 months to hold; 285/50 ≈ 5.7 months of total spend."
+  },
+  {
+   "t": 10,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "j3",
+     "verdict": "hit",
+     "p": 0.6
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "One settle; calibration 4 rows."
+  }
+ ]
+}
