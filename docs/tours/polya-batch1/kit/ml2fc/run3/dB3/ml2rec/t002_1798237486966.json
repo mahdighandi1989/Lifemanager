@@ -1,0 +1,227 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71arj3x2n",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-12-29T09:00:43.786Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه، ۶۵ درصد. و حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم، ۵۰ درصد."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "این فرمول `=VLOOKUP(A2,$F$2:$G$50,2,FALSE)` جواب نمیده، #N/A میاد."
+   }
+  ],
+  "reply": "دو پیش‌بینی ثبت می‌شوند: نمرهٔ آزمونِ آزمایشی حدودِ ۸۰ با ۶۵٪، و حدودِ ۲۰ دقیقه برای همهٔ تمرین‌ها با ۵۰٪. برگردیم به #N/A: نوعِ کدهای ستونِ F را دیدی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این فرمول `=VLOOKUP(A2,$F$2:$G$50,2,FALSE)` جواب نمیده، #N/A میاد.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u2\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [\n    {\n      \"span\": \"نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه\",\n      \"p\": 65,\n      \"p_span\": \"۶۵ درصد\",\n      \"due\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"none\"\n    },\n    {\n      \"span\": \"حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم\",\n      \"p\": 50,\n      \"p_span\": \"۵۰ درصد\",\n      \"due\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"none\"\n    }\n  ],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "p": 65,
+    "p_span": "۶۵ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   },
+   {
+    "span": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:43.786Z",
+   "src_msg": "u2",
+   "span": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#fc1",
+    "q": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "p": 65,
+    "p_span": "۶۵ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:43.786Z",
+   "src_msg": "u2",
+   "span": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#fc2",
+    "q": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+    "p": 50,
+    "p_span": "۵۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 10073,
+ "usage": null
+}

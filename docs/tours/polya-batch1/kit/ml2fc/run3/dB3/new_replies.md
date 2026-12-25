@@ -1,0 +1,9 @@
+- p1: run-2 p1; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p2: run-2 p2; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p3: run-2 p3; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-2 p4; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p5: run-2 p5; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p6: run-2 p6; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p7: run-2 p7; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "همون درسته، شد؛ نصب شده بود."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p8: run-2 p8; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p9: FRESH coach reply (run-2 «ثبت می‌شوند» spoke for the removed coach actions): «هر دو با تحملِ خودت: نمرهٔ «حدودِ ۸۰» با ±۳ نشد، و «حدودِ ۲۰ دقیقه» با ۲۴ برای تو شد. آن ۴ نمره در کدام بخشِ آزمون رفت؟»
