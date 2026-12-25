@@ -1,0 +1,263 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71avfj87g",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-12-31T09:00:03.089Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-31",
+   "jalali": "1405-10-10",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "پیش‌تأییدِ وام اومد! یکیش رو انجام دادم."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "وام ۸۰۰ میلیون، سودِ سالانه ۲۳ درصد، ۱۰ ساله. قسطش: $M = L\\cdot\\frac{r(1+r)^n}{(1+r)^n-1}$"
+   },
+   {
+    "id": "u6",
+    "text": "r می‌شه ۰٫۲۳ تقسیم بر ۱۲، n=۱۲۰ … قسط حدودِ ۱۷ میلیون؟"
+   }
+  ],
+  "reply": "آفرین، یک گامِ واقعی برداشتی. پیش‌تأییدِ وام یکی از آن دو کارِ تا جمعه بود؛ دومی، پس گرفتنِ ودیعه از صاحب‌خانه، به کجا رسیده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+     "p": 70,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ودیعه رو از صاحب‌خونه پس بگیرم",
+     "p": 60,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t4#fc2",
+     "text": "پیش‌تأییدِ وام رو بگیرم",
+     "p": 60,
+     "due": "2027-01-01"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t6#g1",
+     "text": "r می‌شه ۰٫۲۳ تقسیم بر ۱۲، n=۱۲۰ … قسط حدودِ ۱۷ میلیون؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ستون‌های اکسل",
+     "value": "47",
+     "unit": "ستون",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۷"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وام",
+     "value": "800000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۰۰ میلیون"
+    },
+    {
+     "id": "t5#n2",
+     "name": "سودِ سالانه",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳ درصد"
+    },
+    {
+     "id": "t5#n3",
+     "name": "مدت",
+     "value": "10",
+     "unit": "سال",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u7\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"یکیش رو انجام دادم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"problem_ref\": \"t1#new:1\"\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t4#fc2\",\n      \"outcome\": \"hit\",\n      \"span\": \"پیش‌تأییدِ وام اومد\",\n      \"approx_span\": \"\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "یکیش رو انجام دادم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t4#fc2",
+    "outcome": "hit",
+    "span": "پیش‌تأییدِ وام اومد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Past",
+   "at": "2026-12-31T09:00:03.089Z",
+   "src_msg": "u7",
+   "span": "یکیش رو انجام دادم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t7_2",
+   "kind": "Verdict",
+   "at": "2026-12-31T09:00:03.089Z",
+   "src_msg": "u7",
+   "span": "پیش‌تأییدِ وام اومد",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "fc_id": "t4#fc2",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 12780,
+ "usage": null
+}

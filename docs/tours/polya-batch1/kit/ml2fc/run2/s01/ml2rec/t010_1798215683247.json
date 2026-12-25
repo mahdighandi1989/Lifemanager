@@ -1,0 +1,233 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71avfj87g",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2027-01-01T09:00:03.157Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-01",
+   "jalali": "1405-10-11",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "پنج تا ستونِ دیگه اضافه کردم، قیمتِ طلا و … هنوز داده کم دارم."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "خبرا رو دیدم، الان ۶۰ درصد مطمئنم، نه ۷۰، که نرخ بالا نمی‌ره."
+   },
+   {
+    "id": "u9",
+    "text": "نه، بانکِ مرکزی امروز یه چیزی گفت؛ ۵۰ درصد."
+   }
+  ],
+  "reply": "داده کم نیست؛ مهم این است کدام داده تصمیم را عوض می‌کند. با مجهول و شرطِ خودت جایی خط بکش: کدام دو سه ستون واقعاً روی قسط یا «جای امن تا ۷ سال» اثرِ محسوس دارند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+     "p": 50,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ودیعه رو از صاحب‌خونه پس بگیرم",
+     "p": 60,
+     "due": "2027-01-01"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t6#g1",
+     "text": "r می‌شه ۰٫۲۳ تقسیم بر ۱۲، n=۱۲۰ … قسط حدودِ ۱۷ میلیون؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ستون‌های اکسل",
+     "value": "47",
+     "unit": "ستون",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۷"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وام",
+     "value": "800000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۰۰ میلیون"
+    },
+    {
+     "id": "t5#n2",
+     "name": "سودِ سالانه",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳ درصد"
+    },
+    {
+     "id": "t5#n3",
+     "name": "مدت",
+     "value": "10",
+     "unit": "سال",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u10\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"پنج تا ستونِ دیگه اضافه کردم\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"problem_ref\": \"t1#new:1\"\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "پنج تا ستونِ دیگه اضافه کردم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Past",
+   "at": "2027-01-01T09:00:03.157Z",
+   "src_msg": "u10",
+   "span": "پنج تا ستونِ دیگه اضافه کردم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 22055,
+ "usage": null
+}

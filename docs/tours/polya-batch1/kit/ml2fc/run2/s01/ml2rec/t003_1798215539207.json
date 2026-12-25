@@ -1,0 +1,201 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71avfj87g",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:00:49.693Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "۷۰ درصد مطمئنم تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "سه ماهه دارم اکسل پر می‌کنم، خونه بخرم یا اجاره بمونم؟ ۴۷ تا ستون داره و تصمیم نمی‌گیرم."
+   },
+   {
+    "id": "u2",
+    "text": "مجهولم اینه: جای امن برای بچه تا ۷ سال، بدونِ قسطِ بیشتر از ۴۰ درصدِ درآمد."
+   }
+  ],
+  "reply": "پیش‌بینیِ خوبی برای سنجیدن است؛ در «🎯 دفترِ پیش‌بینی» با ۷۰٪ و موعدِ آخرِ ماه می‌ماند تا بعد ببینی حسِ بازارت چقدر درست بود. حالا درآمدِ ماهانهٔ خانوار را بگو تا سقفِ ۴۰٪ را عددی کنیم.",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ستون‌های اکسل",
+     "value": "47",
+     "unit": "ستون",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۷"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.\",\"p\":70,\"p_span\":\"۷۰ درصد مطمئنم\",\"due\":{\"span\":\"تا آخرِ ماه\",\"hour\":\"\",\"iso\":\"2027-01-20\"},\"outcome\":{\"span\":\"\",\"verdict\":null},\"problem_ref\":\"t1#new:1\"}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"t1#new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+    "p": 70,
+    "p_span": "۷۰ درصد مطمئنم",
+    "due": {
+     "span": "تا آخرِ ماه",
+     "hour": "",
+     "iso": "2027-01-20"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:49.693Z",
+   "src_msg": "u3",
+   "span": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#fc1",
+    "q": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+    "p": 70,
+    "p_span": "۷۰ درصد مطمئنم",
+    "due": {
+     "span": "تا آخرِ ماه",
+     "hour": "",
+     "iso": "2027-01-20",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 10996,
+ "usage": null
+}

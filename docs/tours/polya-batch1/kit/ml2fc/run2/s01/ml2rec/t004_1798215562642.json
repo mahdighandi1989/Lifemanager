@@ -1,0 +1,248 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71avfj87g",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-12-29T09:01:04.695Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "و هر دو کار رو تا جمعه انجام میدم: ودیعه رو از صاحب‌خونه پس بگیرم، و پیش‌تأییدِ وام رو بگیرم. ۶۰ درصد."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "مجهولم اینه: جای امن برای بچه تا ۷ سال، بدونِ قسطِ بیشتر از ۴۰ درصدِ درآمد."
+   },
+   {
+    "id": "u3",
+    "text": "۷۰ درصد مطمئنم تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره."
+   }
+  ],
+  "reply": "دو کارِ مشخص تا جمعه، هر کدام با ۶۰٪؛ هر دو در دفترِ پیش‌بینی می‌روند. پیش‌تأییدِ وام عددِ واقعیِ قسط را هم روشن می‌کند. حالا داده‌های وام را بگو: مبلغ، سود و مدت؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+     "p": 70,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "ستون‌های اکسل",
+     "value": "47",
+     "unit": "ستون",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۷"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u4\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [\n    {\n      \"span\": \"ودیعه رو از صاحب‌خونه پس بگیرم\",\n      \"p\": 60,\n      \"p_span\": \"۶۰ درصد\",\n      \"due\": {\n        \"span\": \"تا جمعه\",\n        \"hour\": \"\",\n        \"iso\": \"2027-01-01\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"t1#new:1\"\n    },\n    {\n      \"span\": \"پیش‌تأییدِ وام رو بگیرم\",\n      \"p\": 60,\n      \"p_span\": \"۶۰ درصد\",\n      \"due\": {\n        \"span\": \"تا جمعه\",\n        \"hour\": \"\",\n        \"iso\": \"2027-01-01\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"t1#new:1\"\n    }\n  ],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "ودیعه رو از صاحب‌خونه پس بگیرم",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "تا جمعه",
+     "hour": "",
+     "iso": "2027-01-01"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "t1#new:1"
+   },
+   {
+    "span": "پیش‌تأییدِ وام رو بگیرم",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "تا جمعه",
+     "hour": "",
+     "iso": "2027-01-01"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:01:04.695Z",
+   "src_msg": "u4",
+   "span": "ودیعه رو از صاحب‌خونه پس بگیرم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#fc1",
+    "q": "ودیعه رو از صاحب‌خونه پس بگیرم",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "تا جمعه",
+     "hour": "",
+     "iso": "2027-01-01",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:01:04.695Z",
+   "src_msg": "u4",
+   "span": "پیش‌تأییدِ وام رو بگیرم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#fc2",
+    "q": "پیش‌تأییدِ وام رو بگیرم",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "تا جمعه",
+     "hour": "",
+     "iso": "2027-01-01",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 19454,
+ "usage": null
+}

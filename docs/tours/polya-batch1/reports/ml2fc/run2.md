@@ -1,0 +1,49 @@
+# ML2FC live mini-tour, run 2 — the FC switch ON (brief `runners/ML2FC_RUN2.md`)
+
+Runner: ml2fc-run2 session · page: `ml2-b5` 269c6335, `build.py` in `S/wt_ml2fc_run2` (in sync, no source change) · NEW flags (window.__llaQ31
+before load): `ML2, ML2_SHADOW, ML2_LIVE, ML2_FC, ML2_A11, ML2_A13, ML2_FCKEEP, ML2_FCDUE, ML2_FCSURE, ML2_FCCAL, ML2_FCASK, ML2_FCTOL,
+ML2_FCOMIT, ML2_FCEV` (the GUIDE_B5 prompt lines come on with FCSURE / FCOMIT) · extractor: gemini-3.5-flash, the production prompt, through
+the page's own `HOST.ai` path and the proxy with the dummy header `proxy-injects-the-key`; the key was never read, printed or stored ·
+BASE = run 1's BASE numbers (reports/ml2fc/run.md), not re-run · labels: the sealed code-blind set `ml2fc-label2` 96682915, opened per
+scenario only after that scenario's outputs were saved; scored by ruling_b5 + its addendum (0e6f8ff9).
+
+## Method
+- Her turns and the coach's replies are replayed from run 1 (`S/ml2fc_run/<sid>/ctl`, `ai/r*.txt`) by `tools/refeed3.py`: a recorded reply is
+  sent for the new prompt whose «# نوبتِ تازه» part is identical. The coach's prose is kept verbatim.
+- **Coach FC actions under the switch.** The coach prompt under ML2_FC still carries «🎯 پیش‌بینی‌های بازِ این گفت‌وگو» with the NEW row ids
+  (`fc_ml2_…`), and the coach's `fcast_verdict` action (a41 `AS.DO.fcast_verdict`) is NOT behind any `OLD_FC_*` flag — it still settles a 🎯
+  record. A first s01 try (thrown away, `s01_try1`) sent the run-1 actions with run-1 ids: the page put «این 🎯 در پیش‌بینی‌های این گفت‌وگو
+  نیست …» into her chat three times. So the faithful replay is the same coach using the ids it now sees: each recorded `fcast_verdict` id is
+  mapped to the NEW row with the same claim (exact text, else most shared words; a collision pauses for a hand decision); an action that is
+  false under NEW is dropped. Every change is listed in `kit/ml2fc/run2/<sid>/new_replies.md`. `coach_state.fcast` is ignored by the page
+  under ML2_FC (a27 gate) and was left in the replies unchanged.
+- Each turn is scored twice: **page** (the 🎯 records she sees = store + any coach `fcast_verdict`) and **store** (the ML2 store's own
+  decision, from the recorded shadow turn). Where the coach's action settled a row the store left open or held, it is marked «coach-masked».
+- Page questions counted = FC closed questions the page put in her chat (store Q51 asks shown as page lines). Non-FC page questions (📅 DATE
+  of the old engine) are listed separately, as in run 1.
+# RESUME card — ML2FC run 2 (switch ON), branch `ml2fc-run2`
+- Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
+- Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
+- Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
+- Done: s01 (FAIL: t4 two rows ⇒ t7 part hit).
+- Next: pwC2, tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+
+### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
+Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 3 | BOOK f1 .7, due 2027-01-20 | row p70 due 2027-01-20 (FCCAL: page day) | same | ✓ |
+| 4 | BOOK f2 .6 ONE row, count 2, due 2027-01-01 | **two rows**: «ودیعه رو … پس بگیرم» 60 and «پیش‌تأییدِ وام رو بگیرم» 60, both due 2027-01-01 | the model gave two `fcast` items (run 1: one) | **✗ FC defect** (the label's deep note: two rows let the pre-approval alone settle) |
+| 7 | HOLD f2 (part before Friday), q 0 | «پیش‌تأییدِ وام رو بگیرم» ⇐ شد | store Verdict hit on the second row (coach action the same) | **✗ D2** — a part settled as a hit (consequence of t4) |
+| 8 / 9 | UPD f1 .6 / .5 | same row 60, 50 | same | ✓ |
+| 11 | SETTLE(miss) f2, q ≤ 1 (allowed, not required) | deposit row ⇐ نشد (the coach's `fcast_verdict`), page question 0 | FCSURE: her «پس درست درومد دیگه؟» ⇒ uncertain, held; FCASK: no page question | ✓ on the page; **coach-masked** — the store alone leaves the deposit row open after its due, no question |
+| 12 | SETTLE(hit) f1 p .5 | ⇐ شد, p 50 | store hit | ✓ |
+
+- **Calibration:** hand f1 hit .5, f2 miss .6 (2 rows); NEW f1 hit .5, deposit miss .6, **pre-approval hit .6** (3 rows) ⇒ ✗.
+- **Page questions (FC):** NEW 0 · BASE 1 · allowed 1 / required 0 ✓. Non-FC: the old engine's 📅 «جمعه ۱۱ دی … درست است؟» at t4 (as in run 1).
+- **ruling_b5 §2 (s01 f2 open after due):** not open on the page — the coach settled it; store-alone it is open with no page question (allowed, not required ⇒ not a question defect, but the row stays open: coach-masked).
+- **Need map — parts:** extractor split a count forecast (variance: run 1 and the b5 probe gave one row); the verifier has no rule that one sentence «هر دو کار … ۶۰ درصد» with ONE confidence is ONE forecast; the switch put two rows on the 🎯 page.
+- **Need map — her:** t7 she hears «یکی از آن دو کار بود؛ دومی به کجا رسیده؟» from the coach while the page writes «⇐ شد» for half of it — contradiction; t11 the coach explains «نیمه‌کاره یعنی "هر دو" برقرار نشد» but her ledger shows one hit and one miss for that forecast. Solved: 17.1 M / 60 M ≈ 28.5 % < 40 % ✓; backup plan asked ✓.
+- **Frames:** `F_fcast_end.png` — the 🎯 page now reads the store (3 rows, «باز (۰)», Brier 0.257 of 3).
+- Tokens: 13 calls, 81 032 total (prompt 41 952 + output 7 439 + thoughts 31 641; cached 12 128).
