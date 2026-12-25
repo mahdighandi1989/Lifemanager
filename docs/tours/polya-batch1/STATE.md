@@ -929,3 +929,4 @@
 - 2026-12-25 11:11Z checkpoint: take36 14c8f99f (bank gate results pushed; hand-back pending), merge36 82119f82 (bank rulings done; ruling (b) made clock-independent 3cf96476; page tests pass A running). CKPT_DONE, disk 5.5 GB.
 - 2026-12-25 11:25Z: take36 handed back (1fc9d49e; 3 regressions + 7 family ids FIXED, A35-6 OPEN, r28_prior #221/#234 pre-existing on base). Copied to reports/fix36; rulings appended. merge36 told to merge take36 now.
 - 2026-12-25 11:30Z: ML2FC mini-tour phase 1 started (designer worker, code-blind, branch ml2fc-design, deliverable kit/ml2fc/SCENARIOS.md). Next for ML2FC: independent depth-rule reviewer ⇒ runs. Workers live: merge36, ml2fc-design.
+- 2026-12-25 11:55Z: ML2FC design done (ml2fc-design 044b69b0: 12 scenarios, 7 deep, F1–F13 ≥2 each; 8 spec ambiguities in its §5). Independent depth-rule reviewer started (verdict ⇒ S/ml2fc_review.md, then copied to reports). Workers live: merge36, ml2fc-review.
