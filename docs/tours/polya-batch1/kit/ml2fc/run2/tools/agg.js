@@ -7,7 +7,7 @@ const EV = require(path.join(SRC, 'a49_events.js')), CL = require(path.join(W, '
 const X = RA.loadX48();
 const SIDS = ['s01', 'pwC2', 'tD2', 'oA1', 'dB2', 's20', 's31', 's28', 's32', 'oC1', 'dB3', 'nB1'];
 function cal(today) { const A = { S: {}, h: () => '', fa: x => String(x), today: () => today }, c = { APP: A, window: {}, console }; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(SRC, 'a43_age.js'), 'utf8'), c); return A.AGE; }
-const setF = (on) => { Object.keys(EV.FLAGS).forEach(k => { EV.FLAGS[k] = false; }); if (on) Object.assign(EV.FLAGS, { ML2_A11: true, ML2_A13: true, ML2_FCKEEP: true }); };
+const setF = (on) => { Object.keys(EV.FLAGS).forEach(k => { EV.FLAGS[k] = false; }); if (on) Object.keys(EV.FLAGS).forEach(k => { if (/^ML2_/.test(k)) EV.FLAGS[k] = true; }); };
 const isFC = (f) => /^fcast/.test(String(f || ''));
 function turnFold(r) { const G = cal(r.ctx.today.iso); const base = EV.fromOpen(r.ctx.open || {}, { at: '1970-01-01T00:00:00Z', run: 'open' });
   const x = EV.fromExtract(r.out, r.ctx, { at: '1970-01-01T00:00:01Z', run: 'r1', G, log: base }); const F = EV.fold(base.concat(x.events), {});

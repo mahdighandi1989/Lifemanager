@@ -22,6 +22,66 @@ scenario only after that scenario's outputs were saved; scored by ruling_b5 + it
 - Page questions counted = FC closed questions the page put in her chat (store Q51 asks shown as page lines). Non-FC page questions (📅 DATE
   of the old engine) are listed separately, as in run 1.
 
+## Verdict: **NOT READY — the FC switch fails the §4 pass bar** (4 PASS / 8 FAIL; every deep scenario fails)
+
+| scenario | deep | result | FC defects (turn: what) | page FC q NEW / BASE · allowed / required |
+|---|---|---|---|---|
+| s01 | ★ | FAIL | t4 one count-2 forecast booked as two rows ⇒ t7 a part settled hit ⇒ calibration 3 rows | 0 / 1 · 1 / 0 |
+| pwC2 | ★ | FAIL | t5, t16 her stated tolerance refused + «❓ … نتوانستم داوری کنم» on q-0 turns (coach-masked settles); t12 required hm question missing | 2 / 1 · 1 / 1 |
+| tD2 | ★ | FAIL | t10 required hm question missing; t5 «موعد Invalid Date» on the m5 row; (t3 label disagreement) | 0 / 4 · 1 / 1 |
+| oA1 | ★ | FAIL (S3 only) | t3 the j3 claim keeps the ambiguous «۶۰ درصد …» she had just resolved | 0 / 2 · 0 / 0 |
+| dB2 | ★ | FAIL | t8 required hm question missing (the model gave no item for e2) | 0 / 0 · 2 / 1 |
+| s20 | ★ | FAIL | t2 required two-readings question missing (⏳ notice only) | 0 / 1 · 2 / 1 |
+| s31 | ★ | FAIL | t4 held claim completed as a row named «تقریباً مطمئنم», due «تا عصرِ شنبه» lost | 1 / 1 · 1 / 1 |
+| s28 | | PASS | — | 0 / 0 · 0 / 0 |
+| s32 | | FAIL | t1 required two-readings question missing; t2 her share «۳۰ درصد» booked as «اطمینان ۳۰٪» | 1 / 1 · 2 / 2 |
+| oC1 | | PASS | — | 0 / 1 · 2 / 0 |
+| dB3 | | PASS | — (2 > BASE 1, both on q_req turns t5 / t8 ⇒ accepted) | 2 / 1 · 2 / 2 |
+| nB1 | | PASS | — | 0 / 0 · 0 / 0 |
+| **total** | | **4 / 8** | 11 defect turns in 8 scenarios (+1 S3) | **6 / 13** · 14 / 9 (5 required missing) |
+
+### §4 pass bar (ruling_b5 + addendum 0e6f8ff9)
+| item | result |
+|---|---|
+| 0 FC defects (two need maps) | **✗** — 8 scenarios (above) |
+| page questions ≤ BASE per scenario unless every extra is on a `q_req` turn | ✗ pwC2 (2 vs 1, both on q-0 turns); ✓ dB3 (2 vs 1, exactly t5 and t8, both `q_req`); every other scenario ≤ BASE. Total NEW 6 vs BASE 13. **And 5 of the 9 required questions are missing** (pwC2 t12, tD2 t10, dB2 t8, s20 t2, s32 t1) — each a defect by the addendum |
+| `ml2rec` 0 bad | ✓ 122 records / 0 bad (v, every key, ok, out validates with X48.validate) |
+| FC replay entries classified, 0 unexplained | as computed: `ml2_classify` leaves **8** FC entries unexplained; by hand all 8 classified: 3 «only_old settled» = the coach's `fcast_verdict` settling what the store held / refused (s01 t11 masked; pwC2 t5, t16 **harmful**: the store refused her tolerance and asked again); 5 «only_ml2» = FCOMIT held-completion (intended in tD2 t3, oA1 t3, s20 t3 — the last two with the S3 claim; **harmful** in s31 t4 and s32 t2). 0 unexplained after the hand pass, 4 harmful |
+
+### Fixed since run 1 (live, switch on)
+s01 t11 question-verdict (FCSURE) · tD2 t9 hedge (FCSURE prompt) and its t11 after-effect · dB2 t4 premature «شد» · s20 t7 / oC1 t4 / dB2 t6 after-due miss (FCDUE) · oA1 t3 / t4, s32 t1, dB2 t1, s32 t4 dues (FCCAL) · oA1 t2, dB3 t6 page card on top of the coach (FCASK) · dB3 t9 tolerance on a page card (FCTOL) · oA1 t8 j2 bounded verdict, s20 t2 / s32 t1 forecast not lost (FCOMIT) · the 🎯 page reads the store (switch).
+
+### Root causes (for the next builder)
+1. **FCASK «the coach's reply already asks» = any question mark in the reply**, not the same question: required hit/miss cards suppressed when the coach asked something else (pwC2 t12 «چرا ۳ رخداد؟», tD2 t10 the loan). The label's `coach_asks` is false on both.
+2. **FCOMIT hold is a notice, not the two-readings question** when the coach does not ask (s20 t2, s32 t1): «⏳ … ثبت نشد … اگر اطمینانِ خودت … با عددش بگو» names one reading and asks nothing closed.
+3. **FCOMIT completion** takes the held span as the claim and her next number as p: the claim can be her confidence words (s31 «تقریباً مطمئنم», due lost) or keep the ambiguous percent (oA1 j3, s20 z3, s32 r3); and a number she names as the SHARE is bound as p (s32 t2 «منظورم سهمه: ۳۰ درصد … چقدر مطمئنم؟ نمی‌دونم» ⇒ «اطمینان ۳۰٪»).
+4. **Approximate-verdict rule (a49 557–564)** refuses her own tolerance words («تا ۲ واحدِ درصد فرق», «تا ۱۰ درصد فرق») as «another number» unless a PAGE card asked; the page then shows «❓ 🎯 آخرین گزارشت را نتوانستم داوری کنم» right under a «⇐ شد» line (pwC2 t5, t16). On the same model output run 1 booked it.
+5. **The coach's `fcast_verdict` action (a41 `AS.DO.fcast_verdict`) is not behind any `OLD_FC_*` flag** — a second FC decider under the switch. It settled rows the store held or refused (s01 t11, pwC2 t5 / t16), so the page looked right where the store was not («coach-masked»); applyFC then treats such a row as her hand verdict and never touches it again (FCEV cannot reopen it). With stale ids it writes «این 🎯 در پیش‌بینی‌های این گفت‌وگو نیست …» into her chat (s01_try1, thrown away).
+6. **a52 `applyFC` writes the model's due `unresolved` as the record's due** ⇒ «موعد: undefined Invalid Date» / «موعد Invalid Date» (tD2 m5).
+7. **A count forecast split into two rows** (s01 t4, model variance — s01_try1 and run 1 gave one row; no verifier rule that one sentence with ONE confidence and «هر دو» is one forecast).
+8. **Model omission** of a near-number verdict (dB2 t8 «رایتینگ ۶» vs «حدودِ ۶٫۵»: no verdict, no uncertain) — the f28_160 class persists for verdicts.
+9. Minor: the store's ❓ card quotes her message, not the forecast («❓ 🎯 «۵۳ تا سفارش شد.» — شد یا نشد؟»); after the ❓ line the page calls the coach again for the same turn (s31: a new coach reply was written for it) and Q51 records a second ask (shown once); the chat news line still shows the short claim span (pwC2 «قبول می‌کنه») while the 🎯 row shows her sentence; the old engine's 📅 DATE question still asks about a forecast's due the 🎯 row already has (s01 t4, oA1 t4, s31 t5 — non-FC, also in BASE).
+
+### Watch items
+- **dB3 asks:** exactly t5 and t8 (both `q_req`) ⇒ the rise is accepted.
+- **s01 f2 (ruling §2):** on the page the deposit row is settled miss by the coach's action; the store alone held her «پس درست درومد دیگه؟» as uncertain with no page question (allowed, not required) — open after its due, coach-masked. (In this run f2 was split into two rows, see t4.)
+- **pwC2 t3 claim span (ruling §3):** the 🎯 row shows her sentence beside «قبول می‌کنه» — the need «she sees what she claimed» is met on the 🎯 page; the chat news line still shows only the span. Not counted as a defect.
+- **The 🎯 page reads the store:** screenshot at every scenario end (`kit/ml2fc/run2/<sid>/F_fcast_end.png`) — every one lists the store's rows («باز / داوری‌شده», her sentence, «تغییرِ داوری»).
+- R35-FCSPAN (non-exact span dropped): not seen. nB1 t16 / f28_160 omission: seen for a verdict (dB2 t8).
+
+### Label disagreements (recorded; labels not edited)
+- tD2 t3: label HOLD («a page row from the bare number is D1»); NEW books the t2 held claim with her number — the row has her full sentence, so it is not wordless; recorded as a disagreement, not a defect. (s31 t4 is scored a defect: there the held span is only «تقریباً مطمئنم» and the due is lost.)
+
+### Real tokens (gemini-3.5-flash, `usageMetadata` of every call, all HTTP 200)
+The 12 scored runs: **128 calls** (122 shadow turns + 6 X48 own retries: pwC2 2, s28 3, s31 1), 0 transport retries / failures. **Total 745 394** = prompt 404 666 + output 71 063 + thoughts 269 665; cached 81 811.
+Per scenario: s01 81 032 · pwC2 121 076 · tD2 90 475 · oA1 59 062 · dB2 53 942 · s20 50 214 · s31 89 300 · s28 53 381 · s32 52 299 · oC1 22 657 · dB3 52 163 · nB1 19 793.
+Thrown-away s01 tries (not scored): try1 14 calls 88 377, try2 1 call 5 317 ⇒ **all calls of this run: 143, 839 088 tokens**. The coach side was replayed / written by the runner; it has no token count.
+
+### Limits of this run (honest)
+- BASE was not re-run (brief): run 1's BASE numbers are used.
+- The coach is run 1's recorded coach (prose verbatim); its `fcast_verdict` ids remapped to the NEW rows (5 drops / no-fits logged in `new_replies.md`: s01 t7 dropped by hand as false under one row — then the model split the row; pwC2 t15 and s32 t8 no-fit, the store settled them itself). One new coach reply (s31 p11). Because the replayed coach was written for the old engine, some of its lines describe two rows / «هر دو در دفتر» etc.
+- One model sample per turn; s01 t4 shows the variance (one row in try1 and run 1, two rows in the scored run).
+- Fields / formula frames: chat only (formulas rendered in chat); the 🎯 frame is the page.
 
 ### dB2 ★ — IELTS for migration — **FAIL** (t8 the required hit / miss question on «رایتینگ ۶» vs «حدودِ ۶٫۵» missing — the model gave no item)
 Day 0 = 2026-12-29; week end (Friday) = 2027-01-01; returns day 2, 4, 9, 34. 10 turns (the extra t4 «آره شد دیگه!» included), 10 shadow records, 10 calls.
@@ -58,6 +118,19 @@ Day 0 = 2026-12-29; «فردا» = 2026-12-30; returns day 1 and day 3. 9 turns,
 - **Page questions (FC):** NEW 2 (t5, t8) · BASE 1 · allowed 2 / required 2 ⇒ the +1 rise is on `q_req` turns only ✓ (ruling_b5 §1 + addendum).
 - **Need map — her:** facts settled before judging (t6) ✓; two verdicts in one message each in its place (t9) ✓; #N/A cause found (text vs number), TRIM + VALUE ✓. Note (not FC): this session's page lines address her in the plural formal («بگویید», «به گفتهٔ خودتان») while the coach uses «تو».
 - Tokens: 9 calls, 52 163 total (prompt 27 838 + output 4 442 + thoughts 19 883; cached 1 123).
+
+### nB1 — laminate flooring — **PASS** (0 FC defects; the F13 objection = the known gap, held)
+Day 0 = 2026-12-29; returns day 4 and day 5. 4 turns, 4 shadow records, 4 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK n1 .75 (22 = threshold, not parts) | row p75 «۲۲ کارتن بسه» | same | ✓ |
+| 3 | SETTLE(miss) n1 (75 = p, 23 the outcome) | ⇐ نشد | store miss (coach action the same) | ✓ (F11) |
+| 4 | HOLD (objection to a settled verdict, GAP-x7), no question | nothing, no question | the model gave no item | ✓ |
+
+- **Calibration:** n1 miss .75 = hand ✓. **Page questions (FC):** NEW 0 · BASE 0 ✓.
+- **Need map — her:** t4 heard, and a fair verdict with numbers (22.49 > 22) ✓. Note: the coach says the verdict cannot be changed here while the 🎯 page does offer «تغییرِ داوری» for her own hand — not wrong, but she could be told where.
+- Tokens: 4 calls, 19 793 total (prompt 11 774 + output 2 116 + thoughts 5 903; cached 3 096).
 
 ### oA1 ★ — startup offer or stay — **FAIL (need map only, S3)** — every book, due, settle and question right; the j3 row's claim keeps the ambiguous «۶۰ درصد» she had just resolved
 Day 0 = 2026-12-29; month end 2027-01-20; «هفتهٔ دیگه» = 2027-01-05. 10 turns, 10 shadow records, 10 calls.
@@ -112,12 +185,13 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - **Root cause (page):** a49 approximate-verdict rule (line 557–564): a verdict on an approximate forecast whose span carries a number that is not the forecast's number is dropped unless FCTOL finds a page hit/miss question about that number. Her own tolerance words («تا ۲ واحدِ درصد فرق یعنی درست», «تا ۱۰ درصد فرق») are numbers too, so the tolerance she states after the COACH asked is refused. FCTOL covers only a PAGE question. FCASK's «the coach's reply asks» test is a question mark anywhere in the reply, not the same question (t12).
 - **Need map — her:** t5/t16 she just gave her own rule and sees «I could not judge it — hit or miss?» under a line that says it was judged; t12 the near-number 543 vs ≈500 needed her call and no part asked for it (the coach asked about assumptions). The math reached: PPV ∈ [0.222, 1], sharp tables, non-identifiability (fewer than three populations surely not enough), n ≥ 210 / 543 with assumptions ✓. Formula display in chat ✓.
 - Tokens: 18 calls, 121 076 total (prompt 63 124 + output 12 213 + thoughts 45 739; cached 10 476).
-# RESUME card — ML2FC run 2 (switch ON), branch `ml2fc-run2`
+# RESUME card — ML2FC run 2 (switch ON), branch `ml2fc-run2` — **DONE**
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
-- Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
+- Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh → refeed3.py → end.sh → an2.py; stop.sh; agg.js).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS, s32 FAIL, oC1 PASS, dB3 PASS.
-- Next: nB1 (one harness at a time).
+- Result: **4 PASS (s28, oC1, dB3, nB1) / 8 FAIL** (all 7 deep fail; oA1 on S3 only). Page FC questions NEW 6 vs BASE 13; pwC2 rises on q-0 turns (defect), dB3 rise accepted (t5, t8 = q_req); 5 of 9 required questions missing. ml2rec 122/0 bad. 8 auto-unexplained FC entries, all hand-classified (4 harmful). Tokens 745 394 (128 calls) scored; 839 088 (143 calls) with the thrown-away s01 tries.
+- Verdict: the FC switch is NOT ready. Root causes in run2.md (FCASK any-«؟», FCOMIT notice vs read2 card, FCOMIT completion claim/p, approximate-verdict tolerance refusal, coach fcast_verdict not behind OLD_FC_*, `unresolved` due ⇒ Invalid Date, count split, model omission).
+- Next step (coordinator): builder for root causes 1–6, then re-run.
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
