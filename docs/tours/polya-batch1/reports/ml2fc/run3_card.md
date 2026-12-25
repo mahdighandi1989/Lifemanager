@@ -9,4 +9,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
 | s01 | done | 14 / 86 289 | p4 (one 60% for the count-2 sentence) | tries 1–3 thrown away (harness: last coach prompt left pending / a false reused reply), 30 calls / 182 701 tokens |
-**Next step:** run the next scenario in the card order (s01 pwC2 tD2 oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: blind transcripts, push, hand back «PHASE 1 DONE».
+| pwC2 | done | 19 / 128240 | p5, p16 (the coach's «ثبت شد» dropped: no coach action any more) | 19 calls (3 X48 retries) |
+
+**Next step:** tD2 next; then oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».

@@ -1,0 +1,16 @@
+- p1: run-2 p1
+- p2: run-2 p2; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p3: run-2 p3; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-2 p4; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p5: FRESH coach reply (run-2 «ثبت شد» spoke for the coach action that no longer exists; the verdict is hers, the page books it): «با تحملِ خودت، ±۲ واحد، ۷۴٫۶ یعنی پیش‌بینیِ «حدودِ ۷۵» درست درآمد. حالا گامِ اصلیِ داور: وقتی استقلالِ شرطی را کنار بگذاری، $a_D=P(T_1^+,T_2^+\mid D)$ و $a_N$ در چه بازه‌ای می‌توانند باشند؟»
+- p6: run-2 p6; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p7: run-2 p7
+- p8: run-2 p8; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p9: run-2 p9
+- p10: run-2 p10; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p11: run-2 p11; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p12: run-2 p12; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p13: run-2 p13; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p14: run-2 p14; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p15: run-2 p15; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p16: FRESH coach reply (run-2 «ثبت» spoke for the removed coach action; the rest unchanged): «با تحملِ خودت: ۵۴۳ در ±۱۰٪ ِ ۵۰۰ است، پس شد. هر سه پیش‌بینی‌ات این‌جا درست درآمدند و حدسِ «کمی پایین‌تر» غلط — که خودش یافتهٔ مقاله است: بدترین PPV ۰٫۲۲۲ با جدول‌های تیز. جملهٔ پاسخ به داور را با هر سه گام کامل کن.»

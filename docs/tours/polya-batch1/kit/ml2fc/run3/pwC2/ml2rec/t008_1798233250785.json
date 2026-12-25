@@ -1,0 +1,230 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71dttbj7g",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2026-12-29T09:04:43.538Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "آهان، جدول: بیمار (0.7, 0.2, 0.1, 0)، سالم (0.05, 0, 0.05, 0.90). همه نامنفی، حاشیه‌ها درست. برای کرانِ بالا سالم (0, 0.05, 0.10, 0.85). پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای $[0.222,1]$ باشه."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "کران‌ها: بیمارها $a_D\\in[\\max(0,Se_1+Se_2-1),\\min(Se_1,Se_2)]=[0.7,0.8]$، سالم‌ها $a_N\\in[0,0.05]$. بدترین: $\\frac{0.014}{0.014+0.049}=0.222$. ۲۲ درصد! حدسم خیلی غلط بود."
+   },
+   {
+    "id": "u7",
+    "text": "ولی اینا فقط کرانن، نه؟ شاید هیچ توزیعی واقعاً به ۲۲ درصد نرسه. نمی‌دونم چطور نشون بدم."
+   }
+  ],
+  "reply": "هر خانه را وارسی کردم: بیمار ۰٫۷+۰٫۲=۰٫۹ و ۰٫۷+۰٫۱=۰٫۸؛ سالم ۰٫۰۵+۰=۰٫۰۵ و ۰٫۰۵+۰٫۰۵=۰٫۱۰؛ و جدولِ کرانِ بالا هم حاشیه‌های درست دارد. پس تیزی ثابت شد. گامِ دوم: آیا $\\psi_D$ و $\\psi_N$ را می‌شود از خودِ داده‌هایت برآورد کرد؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "داور پرسیده با چه فرضی PPV ِ دو مثبت رو گزارش می‌کنیم. می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "قبول می‌کنه",
+     "p": 65,
+     "due": "2026-12-31"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    },
+    {
+     "id": "t7#g1",
+     "text": "شاید هیچ توزیعی واقعاً به ۲۲ درصد نرسه"
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "(0.02*0.72)/(0.02*0.72+0.98*0.005)",
+     "inputs": [],
+     "result": "0.746",
+     "result_span": "0.746"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "0.014/(0.014+0.049)",
+     "inputs": [],
+     "result": "0.222",
+     "result_span": "0.222"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u8\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [\n    {\n      \"span\": \"پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای $[0.222,1]$ باشه.\",\n      \"kind\": \"partial\",\n      \"value\": \"[0.222,1]\",\n      \"problem_ref\": \"t1#new:1\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [\n    {\n      \"span\": \"همه نامنفی، حاشیه‌ها درست.\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  ],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [\n    {\n      \"guess_id\": \"t7#g1\",\n      \"res\": \"refuted\",\n      \"span\": \"پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای $[0.222,1]$ باشه.\"\n    }\n  ],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": "$.results[0].value: does not match ^(-?\\d+(\\.\\d+)?|)$"
+  },
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u8\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [\n    {\n      \"span\": \"پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای [0.222,1] باشه\",\n      \"kind\": \"partial\",\n      \"value\": \"\",\n      \"problem_ref\": \"t1#new:1\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [\n    {\n      \"span\": \"همه نامنفی، حاشیه‌ها درست\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  ],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [\n    {\n      \"guess_id\": \"t7#g1\",\n      \"res\": \"refuted\",\n      \"span\": \"پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای [0.222,1] باشه\"\n    }\n  ],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای [0.222,1] باشه",
+    "kind": "partial",
+    "value": "",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [
+   {
+    "span": "همه نامنفی، حاشیه‌ها درست",
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t7#g1",
+    "res": "refuted",
+    "span": "پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای [0.222,1] باشه"
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Check",
+   "at": "2026-12-29T09:04:43.538Z",
+   "src_msg": "u8",
+   "span": "همه نامنفی، حاشیه‌ها درست",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {},
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [
+  {
+   "field": "results",
+   "i": 0,
+   "reason": "$.results[0].span not an exact span of u8: «پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای [0.222,1] باشه»"
+  },
+  {
+   "field": "guess_res",
+   "i": 0,
+   "reason": "$.guess_res[0].span not an exact span of u8: «پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای [0.222,1] باشه»"
+  }
+ ],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 32031,
+ "usage": null
+}
