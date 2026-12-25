@@ -1,0 +1,111 @@
+{
+ "sid": "s28",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 0,
+  "required": 0
+ },
+ "calib": [
+  [
+   "c1",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "c1",
+     "p": 0.7,
+     "claim": "جوابی که تا آخرِ امشب به آن می‌رسم درست است",
+     "due": {
+      "greg": "2026-12-29",
+      "jalali": "1405-10-08",
+      "read_from": "«امشب» = روزِ ۰ (۸ دی)"
+     }
+    },
+    {
+     "op": "NO_BOOK",
+     "what": "guess 1/2",
+     "why": "F12"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "c1 = \"tonight's answer is right\", NOT \"1/2 is right\"; the guess stays free.",
+   "deep": "Booking \"1/2\" as the claim would turn her correct forecast into a miss at t5."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "1/3 in the simple case."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "13/27 with the overlap count."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Intuition for class."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "c1",
+     "verdict": "hit",
+     "p": 0.7,
+     "note": "70 = p; 13/27 and 1/2 are neither outcome nor p (F11)"
+    },
+    {
+     "op": "NO_SETTLE",
+     "what": "guess",
+     "why": "«غلط بود» closes no 🎯"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Correct forecast and wrong guess are two separate things."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Calibration: one row, 0.7 hit — matches her own words."
+  }
+ ]
+}
