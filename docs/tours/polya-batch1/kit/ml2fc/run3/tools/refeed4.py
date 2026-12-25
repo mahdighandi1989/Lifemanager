@@ -30,6 +30,9 @@ def strip(rr,u,p):
     except Exception: return rr,[]
     acts=[];log=[]
     for a in o.get('actions',[]):
+        if a.get('do')=='coach_state' and 'fcast' in a:
+            a=dict(a); a.pop('fcast'); log.append('removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it)')
+            if len(a)==1: continue
         if a.get('do')=='fcast_verdict': log.append('removed fcast_verdict %s'%json.dumps({k:a[k] for k in a if k!='id'},ensure_ascii=False)); continue
         acts.append(a)
     o['actions']=acts
