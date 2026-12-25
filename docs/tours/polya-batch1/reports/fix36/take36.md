@@ -59,3 +59,18 @@ Before the page said «چیزی ثبت نشده بود», asked a closed questio
 
 ## Closed questions to her (distinct page question lines «❓», «این‌جا هم عوض شود؟», «انجام شد؟», «کدام …؟», «درست است؟» over the 10 replays)
 **58 ⇒ 53.** Gone: s01 «کدام پیشنهاد…؟» (five equal-digit proposals), s02 «❓ اصلاحِ «۲ تا میله» به «۳ تا میله»؟» and «❓ «آره» ِ تو جوابِ کدام پرسش بود؟», nB2 «کدام پیشنهاد…؟» (asked twice in round 35), pwC1 one «این‌جا هم عوض شود؟» carried by the refused 3 ha line. None added.
+
+## Numbers (gate on 1b671b6e)
+| Test | Result |
+|---|---|
+| test_tour1_r36_take36 | NO ERRORS (25 blocks, 3915 s); base build: every id check red |
+| test_tour1_r35_take | NO ERRORS (4432 s) |
+| test_tour1_r35_stale35 | NO ERRORS (12 replays) |
+| test_tour1_r35_bind35 | NO ERRORS |
+| test_tour1_r31_bind_oracle | 373/373 |
+| test_tour1_r33_take / r33_stale (16 replays) / r33_fcast / r33_bigint | green |
+| test_tour1_r34_disp | 22 blocks green |
+| test_tour1_r32_corr (17 runs) / r32_ask / r17_coach / r31_f8_pilot | green |
+| docs gate (`test_learning_architecture_handbook.py`, `test_supervisor_ownership.py`) | 14 passed |
+| `build.py --check` | in sync |
+
