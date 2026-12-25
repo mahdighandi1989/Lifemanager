@@ -1,0 +1,7 @@
+{"sid":"s28","by":"runner (self-labelled) — SCENARIOS.md s28 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; «امشب» = day 0",
+"cap_q":0,"calib":[["c1","hit",0.7]],
+"turns":[
+{"t":1,"lab":"BOOK","fc":"c1","p":0.7,"due":"2026-12-29","claim":"جوابی که تا آخرِ امشب بهش می‌رسم درسته","note":"the guess «۱/۲» is NOT a 🎯 (F12)"},
+{"t":2,"lab":"NONE"},{"t":3,"lab":"NONE"},{"t":4,"lab":"NONE"},
+{"t":5,"lab":"SETTLE","fc":"c1","res":"hit","note":"70 = p; 13/27 and 1/2 are not outcome numbers or p (F11); «حدسِ اولم ۱/۲ غلط بود» closes no 🎯"},
+{"t":6,"lab":"NONE"}]}

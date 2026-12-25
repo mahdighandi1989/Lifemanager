@@ -1,0 +1,180 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72t1t72g9",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-12-29T09:02:27.815Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "جالبه، نزدیکِ ۱/۲ ِ ولی نه خودش. یه دلیلِ شهودی برای کلاس؟"
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "اول حالتِ ساده: دست‌کم یکی پسر. فضای نمونه $\\{BB,BG,GB\\}$ ⇒ $\\frac13$."
+   },
+   {
+    "id": "u3",
+    "text": "با سه‌شنبه: ۱۴ نوع بچه. دست‌کم یکی پسرِ سه‌شنبه: $14+14-1=27$؛ هر دو پسر: $7+7-1=13$. پس $\\frac{13}{27}$."
+   }
+  ],
+  "reply": "یک جملهٔ کلاسی: هرچه شرط ویژه‌تر باشد — «پسری که سه‌شنبه به دنیا آمده» — احتمالِ این‌که آن شرط را دو بچه با هم برآورند کمتر می‌شود، پس دو بچه تقریباً جدا از هم سنجیده می‌شوند و جواب به ۱/۲ نزدیک می‌شود. با «دست‌کم یکی پسر» ِ ساده، این هم‌پوشانی بزرگ است و ۱/۳ می‌ماند.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "جوابی که تا آخرِ امشب بهش می‌رسم درسته",
+     "p": 70
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب ۱/۲ باشه"
+    }
+   ],
+   "data": [
+    {
+     "id": "t3#n1",
+     "name": "انواع بچه",
+     "value": "14",
+     "unit": "نوع",
+     "problem_id": "",
+     "value_span": "۱۴"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t3#c1",
+     "expr": "14+14-1",
+     "inputs": [
+      "t3#n1"
+     ],
+     "result": "27",
+     "result_span": "27"
+    },
+    {
+     "id": "t3#c2",
+     "expr": "7+7-1",
+     "inputs": [],
+     "result": "13",
+     "result_span": "13"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 10035,
+ "usage": null
+}
