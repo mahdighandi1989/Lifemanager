@@ -753,9 +753,9 @@
   /* ML2_FCASK3: V.asksSame tightened to the forecast's claim and her outcome on it (pwC2 t12: the coach's «why "3 events"?» holds her 3, a
      number of her working, not of her outcome on «about 500»). rows = the words of the open forecasts the item may be about. A number of the
      coach's question counts only when it is a number of a row (the claim) or the number of her span nearest to a row's number (her outcome
-     on it); with no row that has a number, every number of her span counts, as before. A «…» quote counts when it is words of a row, or words
-     of her span whose numbers are all such numbers */
-  V.asksSame3 = function (reply, span, rows) {
+     on it); with no row that has a number, every number of her span counts, as before. A «…» quote counts when it is words of the row the
+     item NAMES (`named`, as asksSame's row), or words of her span whose numbers are all such numbers */
+  V.asksSame3 = function (reply, span, rows, named) {
     var t = String(reply == null ? "" : reply); if (!V.asks(t)) return false;
     var sn = V.readings(span || ""), R = (rows || []).map(function (x) { return String(x == null ? "" : x); }).filter(Boolean), keep = [], rowNum = false;
     R.forEach(function (r) { V.readings(r).forEach(function (F) { rowNum = true; keep.push(F); if (sn.length) keep.push(sn.reduce(function (a, b) { return Math.abs(b - F) < Math.abs(a - F) ? b : a; })); }); });
@@ -766,7 +766,7 @@
       var stretch = m[0], ss = V.sentences(stretch), qs = ss.length ? ss[ss.length - 1] : stretch;
       if (nums.length && V.readings(qs).some(inNums)) hit = true;
       var qre = /\u00ab([^\u00bb]+)\u00bb/g, qm; while (!hit && (qm = qre.exec(stretch))) {
-        if (R.some(function (r) { return wordIn(qm[1], r); }) || (wordIn(qm[1], span) && V.readings(qm[1]).every(inNums))) hit = true; }
+        if ((named && wordIn(qm[1], named)) || (wordIn(qm[1], span) && V.readings(qm[1]).every(inNums))) hit = true; }
     }
     return hit;
   };

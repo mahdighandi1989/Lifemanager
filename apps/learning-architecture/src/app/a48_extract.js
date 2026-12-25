@@ -96,6 +96,13 @@
     ],
     ML2_FCMISS: [
       "- fcast_verdict: when she reports outcomes, every open forecast (context.open.fcasts) whose result her message gives gets an item — a verdict, or uncertain {field: fcast_verdict, options: [hit, miss]} when the number is near an approximate forecast ('writing 6' against 'about 6.5'); never leave one out."
+    ],
+    /* ml2-b7 (runners/ML2B7.md items 3 and 5): the same boundary-line pattern, each behind its own flag */
+    ML2_FCMISS2: [
+      "- fcast_verdict: a number she reaches at the end of her working and reports as the result ('so n >= 543. 543 it is.') is an outcome of an open approximate forecast of that quantity ('the sample needed is about 500') even when no word of the forecast is repeated — uncertain {field: fcast_verdict, span: her result words, options: [hit, miss]}; never leave it out."
+    ],
+    ML2_FCBIND: [
+      "- fcast_verdict: ONE verdict of hers that does not say which forecast ('my forecast came true') with several open forecasts it may be about => no fcast_verdict item; uncertain {field: fcast_verdict, span: her words, options: the fc ids it may be}. Only words that name the count ('both came true') or name the forecast settle it."
     ]
   };
   function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};

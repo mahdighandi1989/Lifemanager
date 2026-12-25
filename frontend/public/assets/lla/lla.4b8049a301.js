@@ -68069,6 +68069,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     ],
     ML2_FCMISS: [
       "- fcast_verdict: when she reports outcomes, every open forecast (context.open.fcasts) whose result her message gives gets an item — a verdict, or uncertain {field: fcast_verdict, options: [hit, miss]} when the number is near an approximate forecast ('writing 6' against 'about 6.5'); never leave one out."
+    ],
+    /* ml2-b7 (runners/ML2B7.md items 3 and 5): the same boundary-line pattern, each behind its own flag */
+    ML2_FCMISS2: [
+      "- fcast_verdict: a number she reaches at the end of her working and reports as the result ('so n >= 543. 543 it is.') is an outcome of an open approximate forecast of that quantity ('the sample needed is about 500') even when no word of the forecast is repeated — uncertain {field: fcast_verdict, span: her result words, options: [hit, miss]}; never leave it out."
+    ],
+    ML2_FCBIND: [
+      "- fcast_verdict: ONE verdict of hers that does not say which forecast ('my forecast came true') with several open forecasts it may be about => no fcast_verdict item; uncertain {field: fcast_verdict, span: her words, options: the fc ids it may be}. Only words that name the count ('both came true') or name the forecast settle it."
     ]
   };
   function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};
@@ -68565,8 +68572,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         if (t7) { tol3.push(t7); skipped.push({ field: "fcast_verdict", i: "u" + ui, reason: "FCTOL3: «" + t7.span + "» carries her tolerance " + t7.tol.t + (t7.tol.rel ? " percent" : "") + " for «" + t7.row + "» — |" + t7.tol.o + " − " + t7.tol.F + "| " + (t7.outcome === "hit" ? "≤" : ">") + " " + t7.tol.lim + ": her ruling, booked (the model reported it uncertain)" }); return; } }
       if (EV.asks(u) && /^fcast/.test(str(u.field)) && flagOn("ML2_FCMISS2") && cardOn7(u.span)) { skipped.push({ field: u.field, i: "u" + ui, reason: "FCMISS2: the page card " + cardOn7(u.span) + " already quotes «" + str(u.span) + "» — it stands, no second card" }); return; }
       if (EV.asks(u) && u.field === "fcast_verdict" && flagOn("ML2_FCHOLD") && coachHolds7(u)) { skipped.push({ field: u.field, i: "u" + ui, reason: "FCHOLD: uncertain verdict «" + str(u.span) + "» on a forecast whose period is still open, and the coach's reply speaks of that forecast (it quotes its words) — a quiet hold, no page question" }); return; }
-      if (EV.asks(u) && flagOn("ML2_FCASK") && /^fcast/.test(str(u.field)) && (flagOn("ML2_FCASK2") ? (flagOn("ML2_FCASK3") && u.field === "fcast_verdict" ? V.asksSame3(str(ctx.reply), str(u.span), uRows(u)) : V.asksSame(str(ctx.reply), str(u.span), uRow(u))) : V.asks(str(ctx.reply)))) skipped.push({ field: u.field, i: "u" + ui, reason: "FCASK: uncertain " + u.field + " held — the coach's reply already asks, no page question" });
-      else if (EV.asks(u)) asks.push({ kind: "which", field: u.field, span: str(u.span), options: (u.options || []).slice(), src_msg: mid, why: "the extractor reports two readings" });
+      if (EV.asks(u) && flagOn("ML2_FCASK") && /^fcast/.test(str(u.field)) && (flagOn("ML2_FCASK2") ? (flagOn("ML2_FCASK3") && u.field === "fcast_verdict" ? V.asksSame3(str(ctx.reply), str(u.span), uRows(u), uRow(u)) : V.asksSame(str(ctx.reply), str(u.span), uRow(u))) : V.asks(str(ctx.reply)))) skipped.push({ field: u.field, i: "u" + ui, reason: "FCASK: uncertain " + u.field + " held — the coach's reply already asks, no page question" });
+      else if (EV.asks(u)) { var op7 = (u.options || []).slice();
+        /* ml2-b7 (ML2_FCBIND): a «which forecast?» verdict names its candidates by fc id — the card shows her forecasts' own words, never an id */
+        if (flagOn("ML2_FCBIND") && u.field === "fcast_verdict" && op7.length >= 2 && op7.every(function (o) { return openFc.some(function (x) { return str(x.id) === str(o); }); })) op7 = op7.map(function (o) { return V.fcText(ctx, o); });
+        asks.push({ kind: "which", field: u.field, span: str(u.span), options: op7, src_msg: mid, why: "the extractor reports two readings" }); }
       else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: held as uncertain (a quiet hold, the coach may ask) — and ONLY this item (uncHolds)
         skipped.push({ field: "fcast", i: "u" + ui, reason: "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked for it, no page question (the coach may ask); the other forecasts of the message are booked" });
       } else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
@@ -68969,7 +68979,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           if (!V.words(cl).some(function (w) { return w.length >= 4 && !V.unitDim(w) && W.some(function (x) { return same6(w, x); }); })) return;
           asked6 = true;
           if (flagOn("ML2_FCMISS2") && cardOn7(cl)) { skipped.push({ field: "fcast_verdict", i: "miss", reason: "FCMISS2: «" + cl + "» — the page card " + cardOn7(cl) + " already quotes these words; it stands, no second card" }); return; }
-          if (flagOn("ML2_FCASK3") ? V.asksSame3(str(ctx.reply), cl, [str(r0.text || r0.q)]) : V.asksSame(str(ctx.reply), cl, str(r0.text || r0.q))) { skipped.push({ field: "fcast_verdict", i: "miss", reason: "FCMISS: «" + cl + "» reports on «" + str(r0.text || r0.q) + "» and no item reads it — held; the coach's reply asks the same, no page question" }); return; }
+          if (flagOn("ML2_FCASK3") ? V.asksSame3(str(ctx.reply), cl, [str(r0.text || r0.q)], str(r0.text || r0.q)) : V.asksSame(str(ctx.reply), cl, str(r0.text || r0.q))) { skipped.push({ field: "fcast_verdict", i: "miss", reason: "FCMISS: «" + cl + "» reports on «" + str(r0.text || r0.q) + "» and no item reads it — held; the coach's reply asks the same, no page question" }); return; }
           skipped.push({ field: "fcast_verdict", i: "miss", reason: "FCMISS: «" + cl + "» reports on «" + str(r0.text || r0.q) + "» (" + str(r0.id) + ") and no item reads it — held, nothing settled, ONE hit / miss question" });
           asks.push({ kind: "which", field: "fcast_verdict", i: "miss", span: cl, options: ["hit", "miss"], src_msg: mid, why: "FCMISS: an outcome of an open forecast no item reads (held)" }); }); });
     }
@@ -70290,9 +70300,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ML2_FCASK3: V.asksSame tightened to the forecast's claim and her outcome on it (pwC2 t12: the coach's «why "3 events"?» holds her 3, a
      number of her working, not of her outcome on «about 500»). rows = the words of the open forecasts the item may be about. A number of the
      coach's question counts only when it is a number of a row (the claim) or the number of her span nearest to a row's number (her outcome
-     on it); with no row that has a number, every number of her span counts, as before. A «…» quote counts when it is words of a row, or words
-     of her span whose numbers are all such numbers */
-  V.asksSame3 = function (reply, span, rows) {
+     on it); with no row that has a number, every number of her span counts, as before. A «…» quote counts when it is words of the row the
+     item NAMES (`named`, as asksSame's row), or words of her span whose numbers are all such numbers */
+  V.asksSame3 = function (reply, span, rows, named) {
     var t = String(reply == null ? "" : reply); if (!V.asks(t)) return false;
     var sn = V.readings(span || ""), R = (rows || []).map(function (x) { return String(x == null ? "" : x); }).filter(Boolean), keep = [], rowNum = false;
     R.forEach(function (r) { V.readings(r).forEach(function (F) { rowNum = true; keep.push(F); if (sn.length) keep.push(sn.reduce(function (a, b) { return Math.abs(b - F) < Math.abs(a - F) ? b : a; })); }); });
@@ -70303,7 +70313,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var stretch = m[0], ss = V.sentences(stretch), qs = ss.length ? ss[ss.length - 1] : stretch;
       if (nums.length && V.readings(qs).some(inNums)) hit = true;
       var qre = /\u00ab([^\u00bb]+)\u00bb/g, qm; while (!hit && (qm = qre.exec(stretch))) {
-        if (R.some(function (r) { return wordIn(qm[1], r); }) || (wordIn(qm[1], span) && V.readings(qm[1]).every(inNums))) hit = true; }
+        if ((named && wordIn(qm[1], named)) || (wordIn(qm[1], span) && V.readings(qm[1]).every(inNums))) hit = true; }
     }
     return hit;
   };
