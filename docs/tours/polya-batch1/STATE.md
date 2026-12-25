@@ -909,3 +909,8 @@
   - **Stop rule:** PASS did not rise (26 ⇒ 26). This is **cycle 1 of 2 without a rise** (the count reset when r34 rose 20 ⇒ 26). Under the owner's rule (two cycles without a rise ⇒ stop), round 36 MUST exceed 26 PASS, or I stop and tell the owner.
   - My brief error, recorded honestly: RUNNER35 arm (m) assumed a model `prob` field. bind35 had left it OPEN for a ruling, and my ruling (2) only scheduled it, so it is not in the build. Arm (m)'s FAIL is not a page regression, but `prob` is now the top cross-group root (A34-28, R34-D-15, dB3, R35-D-1/2, C arm m).
   - Next: round-36 fixer cycle (3 fixers, by family), then merge, filter and live round 36. The ML2FC mini-tour runs when a worker slot is free.
+- 2026-12-25 **ROUND-36 FIXER CYCLE** (`runners/FIX36.md`). Three fixers on the work-branch code 682d62c7:
+  - **take36:** journal lookup A35-4/A35-2, accept reader A35-7/B35·D1, guess revival R34-D-5/C25-8/W2, C35-10 verify.
+  - **bind36:** a new model field `coach_state.prob` + A34-28/R34-D-15/dB3/R35-D-1/R35-D-2/B34·D11/C31-45.
+  - **date36:** B35·D2, B33·D21, C35-9, C35-5, recurring plans R35-REC, D31-27/36.
+  - Branches fix36-<name>, pushed after every green step. Next: hand-backs ⇒ merge36 ⇒ filter ⇒ live round 36 (must be > 26).
