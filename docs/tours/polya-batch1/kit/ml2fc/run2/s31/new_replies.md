@@ -1,0 +1,1 @@
+- p11 (hand, NEW): a coach follow-up the page asked for after its own ❓ line on the same her turn t10 (no run-1 prompt); the coach adds no second question and leaves the hit/miss to her and the page card.

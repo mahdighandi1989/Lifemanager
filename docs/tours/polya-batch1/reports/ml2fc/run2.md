@@ -84,8 +84,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL.
-- Next: s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL.
+- Next: s28, s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
@@ -124,6 +124,27 @@ Day 0 = 2026-12-29; month end 2027-01-20; returns day 5, 24, 36. 9 turns, 9 shad
 - **Page questions (FC):** NEW 0 · BASE 1 · allowed 2 / required 1 (t2, missing) ⇒ ✗.
 - **Need map — her:** t2 see both readings in plain words — half met (a notice that names the confidence reading); t7 the plan for paper 2 ✓ (coach). Solved: 0.672 / 0.738 under independence, +6.6 points for $80, the correlation caveat asked ✓.
 - Tokens: 9 calls, 50 214 total (prompt 27 702 + output 5 124 + thoughts 17 388; cached 3 328).
+
+### s31 ★ — maximum product (olympiad) — **FAIL** (t4 the held claim completed as a row whose claim is «تقریباً مطمئنم» and whose due «تا عصرِ شنبه» is lost)
+Day 0 = 2026-12-29; Friday 2027-01-01, Saturday 2027-01-02; returns day 1 and day 4. 13 her turns, 14 shadow records (t10 read twice: the page's follow-up coach call after its own ❓ line), 15 calls (1 X48 retry). One new coach reply (p11, the follow-up; in `new_replies.md`). Label turn numbers are used below.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | NONE (the guess is no 🎯) | nothing | nothing | ✓ (F12) |
+| 3 | HOLD (no number; the coach asks) | ⏳ «تقریباً مطمئنم» held notice | Hold (FCKEEP) — span only «تقریباً مطمئنم» | ✓ held |
+| 4 | HOLD — bare «۶۵ درصد» ⇒ no row (D1) | **row «تقریباً مطمئنم — ۶۵٪ · بی موعد»** (her t3 sentence beside it) | FCOMIT: the held id completed with her number | **✗ FC defect:** the claim column is her confidence words, not the forecast, and her explicit due «تا عصرِ شنبه» is gone (D9). (Unlike tD2 t3, where the held span was her whole claim — there the row is recorded as a label disagreement only) |
+| 5 | BOOK a1 .8 due 2027-01-01 | row p80 due 2027-01-01 | same (`by: coach`) | ✓ — note: the old engine's 📅 «… کدام روز: پنجشنبه ۱۰ دی یا جمعه ۱۱ دی؟» asks about the same «تا آخرِ همین هفته» while the 🎯 row already says Friday (non-FC, cross-part) |
+| 6 | BOOK a2 .75 (≈7×10¹⁵) | row p75 | same | ✓ (formula display ✓) |
+| 7 / 8 | UPD a1 .6 / .7 | same row 60, 70 | same | ✓ |
+| 10 | HOLD + ASK1 hm a2 — **required** | ONE line «❓ 🎯 «$4\cdot3^{32}=…\approx7.4\times10^{15}$» — شد یا نشد؟» | Q51 `which` hit/miss; the follow-up turn made a second ask, the page showed it once | ✓ (S3 note: the card names her number, not the forecast «حدودِ 7×10¹⁵»; a1 is open too) |
+| 11 | SETTLE(hit) a2 (her tolerance), one settle | ⇐ شد | store hit (coach action the same) | ✓ |
+| 12 | SETTLE(hit) a1 p .7 | ⇐ شد, p70 | store hit | ✓ |
+| 13 | NONE (the 65 % has no row; the coach says it «شد») | the t4 row ⇐ شد | store Verdict on the held-completed row | follows t4 |
+
+- **Calibration:** hand a2 hit .75, a1 hit .7; page + «تقریباً مطمئنم» hit .65 (3 rows) ⇒ ✗ by the label (the row has no proper claim).
+- **Page questions (FC):** NEW 1 · BASE 1 · allowed 1 / required 1 (t10, asked) ✓. Non-FC: 📅 at t5.
+- **Need map — her:** guess refuted without shame ✓; full proof reached by her (no factor ≥ 5, no 1, at most two 2s, existence by finiteness) and n = 100 ⇒ 4·3³² ✓; the card asked once and took her tolerance ✓; her ledger shows a row named «تقریباً مطمئنم».
+- Tokens: 15 calls, 89 300 total (prompt 48 197 + output 8 964 + thoughts 32 139; cached 11 121).
 
 ### tD2 ★ — moving Tehran → Rasht — **FAIL** (t10 the required hit / miss question missing; t5 «موعد Invalid Date» on the 🎯 row; t3 a label disagreement)
 Day 0 = 2026-12-29; Fri 2027-01-01, Sat 2027-01-02, day 7 2027-01-05; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records, 17 calls.
