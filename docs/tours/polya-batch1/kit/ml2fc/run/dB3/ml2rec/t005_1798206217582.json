@@ -1,0 +1,257 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72t26sbog",
+ "turn": 5,
+ "msg_id": "u5",
+ "at": "2026-12-30T09:00:04.038Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u5",
+   "text": "تمرین‌ها ۲۴ دقیقه طول کشید."
+  },
+  "prev": [
+   {
+    "id": "u3",
+    "text": "فردا اکسلِ اداره نسخهٔ جدید نصب میشه، ۷۰ درصد."
+   },
+   {
+    "id": "u4",
+    "text": "پیداش کردم: کدها تو ستونِ F متن بودن. با `TRIM` و `VALUE` درست شد."
+   }
+  ],
+  "reply": "۲۴ دقیقه برای همهٔ تمرین‌ها ثبتِ خوبی از سرعتِ واقعی‌ات است.",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این فرمول `=VLOOKUP(A2,$F$2:$G$50,2,FALSE)` جواب نمیده، #N/A میاد.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+     "p": 65
+    },
+    {
+     "id": "t2#fc2",
+     "text": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+     "p": 50
+    },
+    {
+     "id": "t3#fc1",
+     "text": "فردا اکسلِ اداره نسخهٔ جدید نصب میشه",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u5\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"تمرین‌ها ۲۴ دقیقه طول کشید.\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"none\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[{\"field\":\"fcast_verdict\",\"span\":\"تمرین‌ها ۲۴ دقیقه طول کشید.\",\"options\":[\"hit\",\"miss\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u5",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "تمرین‌ها ۲۴ دقیقه طول کشید.",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "تمرین‌ها ۲۴ دقیقه طول کشید.",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t5_1",
+   "kind": "Past",
+   "at": "2026-12-30T09:00:04.038Z",
+   "src_msg": "u5",
+   "span": "تمرین‌ها ۲۴ دقیقه طول کشید.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t5",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast_verdict",
+   "span": "تمرین‌ها ۲۴ دقیقه طول کشید.",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "src_msg": "u5",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u5|which|fcast_verdict|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "",
+   "src_msg": "u5",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "تمرین‌ها ۲۴ دقیقه طول کشید.",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_1",
+  "seq": 1,
+  "born": 5,
+  "bornTurn": "u5",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u5",
+    "n": 5,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 17542,
+ "usage": null
+}

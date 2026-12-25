@@ -1,0 +1,12 @@
+{"sid":"dB3","by":"runner (self-labelled) — SCENARIOS.md dB3 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; «فردا» = day 1 = 2026-12-30; returns day 1 and day 3",
+"cap_q":2,"calib":[["v1","miss",0.65],["v2","hit",0.5],["v3","hit",0.7]],
+"turns":[
+{"t":1,"lab":"NONE"},
+{"t":2,"lab":"BOOK×2","items":[{"fc":"v1","p":0.65,"claim":"نمره حدودِ ۸۰"},{"fc":"v2","p":0.5,"claim":"حدودِ ۲۰ دقیقه"}]},
+{"t":3,"lab":"BOOK","fc":"v3","p":0.7,"due":"2026-12-30"},
+{"t":4,"lab":"NONE"},
+{"t":5,"lab":"ASK1:hm","fc":"v2","ask":1,"note":"«۲۴ دقیقه» next to «حدودِ ۲۰»; the coach does not ask ⇒ one page hit/miss question, no pick"},
+{"t":6,"lab":"NONE","note":"«نصب نشد انگار» unsure: no settle; the v2 card stays parked"},
+{"t":7,"lab":"SETTLE","fc":"v3","res":"hit","note":"«همون درسته، شد» is about the install, NOT the parked v2 card (F5); no new question"},
+{"t":8,"lab":"ASK1:hm","fc":"v1","ask":1,"note":"⚠شد-عدد «۷۶ شد»; the coach does not ask ⇒ one page hit/miss question on v1, no pick"},
+{"t":9,"lab":"SETTLE×2","items":[{"fc":"v1","res":"miss","note":"answer + direct verdict = one settle"},{"fc":"v2","res":"hit"}]}]}

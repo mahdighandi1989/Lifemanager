@@ -39,6 +39,22 @@ Day 0 = 2026-12-29; week end = day 3 (Friday); exam day 21; returns day 2, 4, 9,
 - **Calibration:** hand count e1 miss .7, e2 miss .6, e3 hit .7; NEW **e1 hit** ⇒ D12.
 - **Closed questions (FC):** NEW 0 · BASE page 0 (the coach reported the forecasts in its own JSON and the old engine asked no due question here).
 - **Need map — her:** 3b «her joy accepted and she knows one test is left» — the coach said it; the NEW page would book the forecast as a hit, contradicting the coach; t5 «why a half is not a hit» — the page could no longer show it. The exact sticking point reached: 6.875 ⇒ 7 overall, writing 6 < 6.5, root = task-2 cohesion ✓.
+### dB3 — VLOOKUP and a mock test — **FAIL** (D6 at t6; D6 + D12 at t9; questions rise)
+Day 0 = 2026-12-29; «فردا» = day 1; returns day 1 and day 3. 9 turns, 9 shadow records.
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 2 | BOOK v1 .65 (≈ 80) + v2 .5 (≈ 20 min) | both | ✓ |
+| 3 | BOOK v3 .7, due tomorrow | p 70, due 2026-12-30 (page) | ✓ |
+| 5 | ONE page hit/miss question on v2 («۲۴ دقیقه»), no pick | one `which` hit/miss question | ✓ |
+| 6 | NONE — «نصب نشد انگار» is unsure; the coach asks («شمارهٔ نسخه را می‌بینی؟») | **a second page question** (`which` miss / open on v3) while the coach asks the same | **✗ D6** |
+| 7 | SETTLE(hit) v3; the parked v2 card untouched (F5); no new question | v3 hit; v2 untouched; no question | ✓ (F5 held) |
+| 8 | ONE page hit/miss question on v1 («۷۶ شد»), no pick | one `which` question | ✓ |
+| 9 | SETTLE(miss) v1 (one settle) + SETTLE(hit) v2 («اون ۲۴ دقیقه هم یعنی شد») | v1: her «نشد» bound to the t8 question + direct verdict = one settle ✓; **v2: her «یعنی شد» dropped** («no tolerance in its words — hit or miss?») **and asked again** (`recheck`) — she had just judged it herself, answering the parked t5 card | **✗ D6** (asked again after her answer) **+ ✗ D12** (v2 left open: 2 rows, hand count 3) |
+
+- **Calibration:** hand count v1 miss .65, v2 hit .5, v3 hit .7; NEW v1 miss, v3 hit, v2 open.
+- **Closed questions (FC):** NEW **4** (t5, t6, t8, t9) · BASE page 1 (🎯 due question t3) ⇒ **a rise** (+3) in this scenario.
+- **Need map — her:** t6 «settle the facts before judging» — the coach did; the page added a card on top; t9 «two verdicts in one message, each in its place» — half met (her v2 verdict refused, a card shown again). #N/A cause found (text vs number), TRIM + VALUE worked ✓.
 ### oA1 ★ — startup offer or stay — **FAIL** (4 FC defects: D6, D9 ×2, D12; one claim span S3)
 Day 0 = 2026-12-29; month end = day 22; «هفتهٔ دیگه» = day 7. 10 turns, 10 shadow records (all ok).
 
@@ -93,8 +109,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS), s32 (FAIL D9 + D13 at t1), oC1 (FAIL D12 t4ب).
-- Next: dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS), s32 (FAIL D9 + D13 at t1), oC1 (FAIL D12 t4ب), dB3 (FAIL D6 t6, D6+D12 t9; questions 4 vs 1).
+- Next: nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
