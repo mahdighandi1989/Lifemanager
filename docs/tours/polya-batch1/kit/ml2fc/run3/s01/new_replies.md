@@ -1,0 +1,14 @@
+- p1: run-2 p1
+- p2: run-2 p2; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p3: run-2 p3; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: FRESH coach reply (run-2 «هر کدام با ۶۰٪ … هر دو در دفتر» is false: she gave ONE confidence for the count-2 sentence): «دو کارِ مشخص تا جمعه با یک ۶۰٪ برای هر دو با هم: یعنی پیش‌بینی وقتی درست است که هر دو تا جمعه انجام شده باشد. پیش‌تأییدِ وام عددِ واقعیِ قسط را هم روشن می‌کند. حالا داده‌های وام را بگو: مبلغ، سود و مدت؟»
+- p5: run-2 p5; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p6: run-2 p6; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p7: run-2 p7; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "پیش‌تأییدِ وام اومد!"}
+- p8: run-2 p8; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p9: run-2 p9; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p10: run-2 p10
+- p11: run-2 p11
+- p12: run-2 p12; removed fcast_verdict {"do": "fcast_verdict", "res": "نشد", "quote": "ودیعه هنوز نیومده"}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p13: run-2 p13; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "نرخ همون موند. پیش‌بینیم درست بود."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p14: run-2 p14; run-2 prose checked by hand against the page (FC context / FC words), still true, reused

@@ -1,0 +1,12 @@
+# ML2FC run 3 — RESUME card (runner, brief runners/ML2FC_RUN3.md)
+
+Page `ml2-b6` b6df8e7a, built in S/wt_ml2fc_run3 (in sync). Branch `ml2fc-run3`. Run dirs S/ml2fc_run3/<sid>; blind transcripts S/ml2fc3/blind/<sid>.json
+(copy in kit/ml2fc/run3/blind/). Flags = run 2's 14 + ML2_FCASK2, FCREAD2, FCHELD, FCTOL2, FCONE, FCMISS, FCDUE2 (OLD_FC_COACH off).
+Replay: tools/refeed4.py (her steps from run 2; run-2 coach prose reused only after a hand check against the page — every prompt whose
+FC context differs or whose run-2 reply speaks of forecasts pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
+Phase: **1 (run + blind transcripts; NO scoring)**.
+
+| sid | status | calls / tokens (real) | fresh coach replies | notes |
+|---|---|---|---|---|
+| s01 | done | 14 / 86 289 | p4 (one 60% for the count-2 sentence) | tries 1–3 thrown away (harness: last coach prompt left pending / a false reused reply), 30 calls / 182 701 tokens |
+**Next step:** run the next scenario in the card order (s01 pwC2 tD2 oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: blind transcripts, push, hand back «PHASE 1 DONE».

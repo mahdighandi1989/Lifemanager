@@ -1,0 +1,6 @@
+- p4: FRESH coach reply (run-2 «هر کدام با ۶۰٪ … هر دو در دفتر» is false: she gave ONE confidence for the count-2 sentence (FCONE)): «دو کارِ مشخص تا جمعه با یک ۶۰٪ برای هر دو با هم: یعنی پیش‌بینی وقتی درست است که هر دو تا جمعه انجام شده باشد. پیش‌تأییدِ وام عددِ واقعیِ قسط را هم روشن می‌کند. حالا داده‌های وام را بگو: مبلغ، سود و مدت؟»
+- p5: FC context differs from run 2 — run-2 prose checked by hand, still true, reused
+- p7: removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "پیش‌تأییدِ وام اومد!"}
+- p8: FC context differs from run 2 — run-2 prose checked by hand, still true, reused
+- p12: removed fcast_verdict {"do": "fcast_verdict", "res": "نشد", "quote": "ودیعه هنوز نیومده"}
+- p13: removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "نرخ همون موند. پیش‌بینیم درست بود."}; FC context differs from run 2 — run-2 prose checked by hand, still true, reused
