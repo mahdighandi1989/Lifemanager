@@ -39,10 +39,13 @@ Gone: 3 (nB1 «کدام؟» — wrong; aC3 p11 «… انجام شد؟» — noi
 ## Gates
 - `test_tour1_r36_date36.js`: head NO ERRORS (all 13 blocks); base red as above.
 - docs gate 14 passed; `build.py --check` in sync.
-- Page tests on the head build: see «Regression runs» below.
+- Page tests on the head build: see «Regression runs» below — three date banks are red and unresolved.
 
 ## Regression runs
-REGS_PLACEHOLDER
+Final build (b81b6d22 src): `test_tour1_r36_date36` NO ERRORS (13 blocks); `test_tour1_r35_bind35` NO ERRORS (rerun on final; the first run on the pre-b81b6d22 build had 1 red: «BD35_R3 on» old path — fixed in b81b6d22 by letting DT36_SEEN's rule honour BD35_R3).
+Green: r35_take (rc 0), r35_stale35 (12 replays), bind_oracle 373/373, r31_answer 8/8, r32_dates PASS (53 closed questions), r32_corr (17 runs), r33_bigint, r27_dates_bank 51/51.
+**RED, not yet compared with the base build (open):** `test_tour1_r31_dates` 32/33 («C211 «فرستادم» ⇒ ردیف بسته», all 7 weekdays); `test_tour1_r28_dates_bank` 46/48 (R3 #16, #18 in the TK33_DONE old-path mode); `test_tour1_r29_dates_bank` (R4 #23 k=0..6, new path: no closed question). These touch the done-suggestion path (`doneFromHer28`, where DT36_SEEN / rec36 / afterPast36 live). A code reading finds no difference on these synthetic shapes (no gone31 rows, no `every`), so they may be base-red after merge35 — the base run (`S/date36/basecmp.sh` on `S/date36/base.html`) was not done. Must be settled before merge: run the three on base; if base is green, bisect with DT36_SEEN / DT36_PAST / DT36_REC on.
+Not run: r32_ask, r33_stale (were still running at hand-back), r33_take, r34_disp, r26_today, r33_fcast.
 
 ## Not run
 - The other 105 runs of round 35 (only the 7 runs of this family were replayed).
