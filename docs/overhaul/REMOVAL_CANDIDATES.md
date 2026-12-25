@@ -713,3 +713,10 @@ Context: on the merged tree of stale35 + take35 + bind35, stale35's `S35_ANS` (a
 |---|---|---|---|
 | `Q31.M35_TBASK` | a27 `retractRun20` (`tbA35`, `cf31`) | a take-back the corrections' journal confirms (`tbPre35`) was turned into the closed ask «❓ اصلاحِ X به Y؟» when its only F8 hint was «sign». Now it runs take35's take-back path; nothing restored or any other hint ⇒ the same ask | the closed ask on a journal-verified take-back without a correction sign |
 Status: code kept, flag false. Delete only with the owner's approval.
+
+### lla Pólya round 36 — fixer «bind36» (2026-12-25)
+| flag | where | old behaviour (flag on) | replaced by (flag off, default) |
+|---|---|---|---|
+| `Q31.BN36_PROB` | a45 `ST.prob36` and its readers (onState, ownCalc28, `ST.owns`, `importChat`, splitNote ask), a40 `own30`, a41 `start_practice` | which problem a message's data, 📜 lines, chat-work lines and practice file belong to was decided only by word overlap, the page's own ordinal list, the chat window and the turn's focus; the page told the coach «only ask "which one?"» over its word guess | the model's verified `coach_state.prob` (an id the prompt showed) decides; missing/unverifiable ⇒ the old path, no new question |
+| `Q31.BN36_STAGE` | a45 `ST.wholeRes` | a result became «the whole answer» (chat stage ⇒ review, 🧭 «حل به نتیجه رسید») from the page's word evidence (`finOf`) even when the model reported an earlier stage | when the model reports ph u/p/e/c the page does not promote; it only vetoes |
+Status: code kept, flags false. Delete only with the owner's approval.

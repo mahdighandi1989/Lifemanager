@@ -64257,7 +64257,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var bl = null; try { bl = AS.boundLive ? AS.boundLive(s) : null; } catch (e) { }
     var pid = (so && so.live) || (bl && !bl.done && bl.pid) || "", key = keyFor(s, pid);
     /* دورِ ۳۶ (bind36، R34-D-15 xM p5 «راستی برای موکت … ۲۲ مترمربع» وقتی «رنگ» کانون بود ⇒ دادهٔ «رنگ»): مدل گفت این پیام مالِ کدام مسئله است ⇒ دفتر، 📜 و فرمِ همان */
-    if (p36) { var d36 = probDest36(s, p36); pid = d36.pid; key = d36.key; }
+    if (p36) { var d36 = probDest36(s, p36); pid = d36.pid; key = d36.key; try { dropNew36(s, p36, um); } catch (e45) { } }
     /* دورِ ۲۵ (P5، بانکِ R25 #168): پیامِ مرزی — «اولی حل شد، جواب ۱۲ مترمکعبه. یه مسئلهٔ دیگه: …» — نتیجه‌ای که پیش از معرفیِ مسئلهٔ تازه گفت مالِ مسئلهٔ پیشین است */
     try { var X25 = (C.split25 || []).slice().pop(), rq25 = txtOf(a.result); if (X25 && X25.pre) X25 = Object.assign({}, X25, { from: X25.pre, _raw: X25 });   // دورِ ۲۶ (بانک #87): نتیجه‌ای که پیش از معرفیِ مسئلهٔ تازه با نامِ مسئلهٔ دیگری گفت مالِ همان است
       if (X25 && X25.key === nz(ut).slice(0, 80) && !X25.carried) { var pre25 = ut.slice(0, Math.max(0, X25.off)), rx25 = !pre25 ? "" : rq25 && quoteIn(rq25, pre25) ? rq25 : (Array.isArray(a.said) && a.said.indexOf("result") >= 0 && /[0-9۰-۹]/.test(pre25) ? txt(pre25) : "");
@@ -65701,6 +65701,23 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   ST.probOwns36 = probOwns36;
   /* مقصدِ پیامِ گزارش‌دار برای دفترِ داستان (onState): { pid, key } */
   function probDest36(se, rec) { if (rec.pid) return { pid: rec.pid, key: "L:" + rec.pid }; var lp = ""; try { lp = (ST.livedPk && ST.livedPk(se, rec.pk)) || ""; } catch (e) { } return lp ? { pid: lp, key: "L:" + lp } : { pid: "", key: rec.pk }; }
+  /* دورِ ۳۶ (bind36، C31-45 C s25 p17–p21 «این الگویی که موقعِ بازنگری ساختم، الان به‌عنوانِ یه مسئلهٔ واقعی ثبته …؟ کجا می‌بینمش؟» ⇒ «۳) «این الگویی …» (مسئلهٔ همین گفت‌وگو)
+     ⟵ کانونِ همین نوبت» تا مسئلهٔ واقعیِ بعدی): صفحه هنگامِ ساختنِ پرامپت از واژه‌ها (a27 coachPhase0 ⇒ statesProblem) برای همین پیام مسئلهٔ گفت‌وگوییِ تازه‌ای ساخت. مدل در همان
+     نوبت گفت پیام مالِ مسئلهٔ موجودِ دیگری است (prob ِ سنجیده) ⇒ مسئلهٔ گفت‌وگوییِ تازه‌ای که فقط از همین پیام ساخته شد و هیچ قلمی ندارد کنار می‌رود (صورتِ پیشین در stmtHist)، و
+     کلیدِ گفت‌وگو به مسئلهٔ پیش از آن برمی‌گردد. بی prob ⇒ همان رفتارِ پیشین. */
+  function dropNew36(s, rec, um) {
+    var C = s.coach || {}, npk = String(C.pk || ""), o = (C.probs26 || {})[npk], at = String((um && um.at) || "");
+    if (!/^c:\d+$/.test(npk) || npk === rec.pk || !o || !(String(o.at || "") >= at) || !(C.prev && C.prev.pk === npk && C.prev.intro)) return false;
+    if ((storyOf(s, npk).items || []).length) return false;
+    var L = C.pkLog || [], prev = ""; for (var i = L.length - 1; i >= 0; i--) { if (L[i] && L[i].pk !== npk) { prev = L[i].pk; break; } }
+    delete C.probs26[npk]; C.stmtHist = (C.stmtHist || []).concat([{ at: nowIso(), old: String(C.stmt || ""), note: "prob36: پیامِ او مالِ مسئلهٔ موجودِ دیگری بود" }]);
+    C.pkLog = L.filter(function (e) { return !(e && e.pk === npk && String(e.at || "") >= at); });
+    var po = prev ? (C.probs26 || {})[prev] : null; C.pk = prev || (rec.pid ? "l:" + rec.pid : rec.pk || "c:0"); C.stmt = po ? String(po.stmt || "") : ""; C.stmtRaw24 = po ? String(po.raw || "") : ""; if (po) { C.ph = String(po.ph || C.ph || "u"); C.st = Object.assign({}, po.st || {}); }
+    if (C.focus26 && C.focus26.id === npk) C.focus26 = { id: rec.pid || rec.pk, at: nowIso(), why: "prob36", page: "" };
+    C.dropped36 = (C.dropped36 || []).concat([{ pk: npk, at: at }]).slice(-20); delete C.prev;
+    return true;
+  }
+  ST.dropNew36 = dropNew36;
   /* پرسشِ بازِ «کدام؟» ِ صفحه برای همین پیام (C.ask26) با گزارشِ وارسی‌شدهٔ مدل بسته می‌شود — همان کانون، بی پرسشِ دوباره از او */
   function probAsk36(s, rec, um) {
     var C = s.coach || {}, Q = C.ask26; if (!Q || !Q.open || !um || Q.key !== nz(um.text).slice(0, 80)) return false;

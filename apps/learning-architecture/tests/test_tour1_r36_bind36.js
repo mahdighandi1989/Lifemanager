@@ -16,6 +16,7 @@ const resolveP = (u, K) => { const re = /«([^»]*)»[^«\n]{0,60}?(?:→ view=e
 const patcher = (P, log) => (payload, at, t) => { if (t == null) return null; const u = String(payload.user || ''), tail = u.split('# نوبتِ تازه').pop();
   for (const p of P) { if (tail.indexOf(p.m) < 0) continue; const o = JSON.parse(t); let v = p.prob;
     if (p.title) v = resolveP(u, [].concat(p.title)); if (log) log.push([p.m.slice(0, 24), v]);
+    o.actions = o.actions || []; if (v != null && !p.noProb && !o.actions.some(x => x.do === 'coach_state')) o.actions.push({ do: 'coach_state' });   /* قرارداد: coach_state در هر نوبت */
     (o.actions || []).forEach(x => { if (x.do === 'coach_state' && v != null && !p.noProb) x.prob = v; if (p.ph && x.do === 'coach_state') x.ph = p.ph; if (p.act && x.do === p.act) { if (p.delPid) delete x.pid; else if (p.pid) x.pid = p.pid; } });
     return JSON.stringify(o); } return null; };
 
@@ -103,6 +104,16 @@ const patcher = (P, log) => (payload, at, t) => { if (t == null) return null; co
   /* شبیه: مدل خودش مرحله را «بازنگری» خواند (ph:"b") ⇒ نتیجهٔ کلِ همان پیام همان «بازنگری» است (صفحه وتو نمی‌کند، چون نشانهٔ میانی‌بودن نیست) */
   await rp('nB3_phb', 'B_nB3', 30, [{ m: 'برگردیم به مهمونی: با ۲۷ نفر', noProb: true, ph: 'b' }], async (R) => { const o = await BAR(R);
     chk(o[0] === 'b', 'B34·D11 look-alike: when the model itself reports ph "b" for her whole answer, the stage follows the model :: ' + JSON.stringify(o)); });
+
+  // ===== C31-45 (C s25 p17): پرسشِ سامانه‌ایِ «این الگویی که موقعِ بازنگری ساختم، الان به‌عنوانِ یه مسئلهٔ واقعی ثبته …؟» مسئلهٔ گفت‌وگوییِ تازه و کانون شد =====
+  const S25 = [{ m: 'این الگویی که موقعِ بازنگری ساختم', title: ['1·2·3'] }], PL = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(); return APP.STORY.probs26(s).map(x => x.kind + ':' + x.title); });
+  await rp('s25', 'C_s25', 126, S25, async (R, log) => { const L = await PL(R);
+    chk(log.length >= 1 && /^pb_l_/.test(log[0][1] || ''), 'C31-45 harness: the prompt listed the pattern problem with its id :: ' + JSON.stringify(log));
+    chk(!L.some(x => /این الگویی/.test(x)), 'C31-45 (s25 p17): the chat problem the page made from her system question is dropped when the model reports the message is about the existing pattern problem :: ' + JSON.stringify(L)); });
+  await rp('s25_BN36_PROB', 'C_s25', 126, S25, async (R) => { const L = await PL(R);
+    chk(L.some(x => /این الگویی/.test(x)), 'BN36_PROB on: the round-35 chat problem stays :: ' + JSON.stringify(L)); }, ['BN36_PROB']);
+  await rp('s25_noprob', 'C_s25', 126, [], async (R) => { const L = await PL(R);
+    chk(L.some(x => /این الگویی/.test(x)), 'C31-45 look-alike: without prob nothing changes :: ' + JSON.stringify(L)); });
 
   await b.close();
   console.log('ran: ' + ran.join(', '));
