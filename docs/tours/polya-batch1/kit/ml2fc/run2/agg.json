@@ -1,0 +1,229 @@
+{
+ "per": {
+  "s01": {
+   "recs": 13,
+   "offAsk": 1,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t11 off [] asks [\"which:fcast_verdict\"] | on [] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 5,
+    "unexplained": 1
+   },
+   "tok": 81032
+  },
+  "pwC2": {
+   "recs": 16,
+   "offAsk": 5,
+   "onAsk": 2,
+   "liveFC": 2,
+   "liveAll": 2,
+   "fxDiff": [
+    "t4 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t12 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t14 off [] asks [\"which:fcast_verdict\"] | on [] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 4,
+    "unexplained": 2
+   },
+   "tok": 121076
+  },
+  "tD2": {
+   "recs": 17,
+   "offAsk": 2,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:65\"] asks []",
+    "t9 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t10 off [] asks [\"which:fcast_verdict\"] | on [] asks []"
+   ],
+   "fcEntries": 9,
+   "fcClass": {
+    "intended": 8,
+    "unexplained": 1
+   },
+   "tok": 90475
+  },
+  "oA1": {
+   "recs": 10,
+   "offAsk": 1,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t1 off [] asks [] | on [\"Forecast:r1#fc1:80\"] asks []",
+    "t2 off [] asks [\"which:fcast\"] | on [\"Forecast:r1#fc1:70\"] asks []",
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:60\"] asks []",
+    "t4 off [] asks [] | on [\"Forecast:r1#fc1:60\"] asks []"
+   ],
+   "fcEntries": 5,
+   "fcClass": {
+    "intended": 4,
+    "unexplained": 1
+   },
+   "tok": 59062
+  },
+  "dB2": {
+   "recs": 10,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 3,
+   "fcClass": {
+    "intended": 3
+   },
+   "tok": 53942
+  },
+  "s20": {
+   "recs": 9,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t1 off [] asks [] | on [\"Forecast:r1#fc1:75\"] asks []",
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:60\"] asks []"
+   ],
+   "fcEntries": 4,
+   "fcClass": {
+    "intended": 3,
+    "unexplained": 1
+   },
+   "tok": 50214
+  },
+  "s31": {
+   "recs": 14,
+   "offAsk": 2,
+   "onAsk": 2,
+   "liveFC": 2,
+   "liveAll": 2,
+   "fxDiff": [
+    "t4 off [] asks [] | on [\"Forecast:r1#fch1:65\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "unexplained": 1,
+    "intended": 5
+   },
+   "tok": 89300
+  },
+  "s28": {
+   "recs": 6,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 1,
+   "fcClass": {
+    "intended": 1
+   },
+   "tok": 53381
+  },
+  "s32": {
+   "recs": 9,
+   "offAsk": 1,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t2 off [] asks [] | on [\"Forecast:r1#fch1:30\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 5,
+    "unexplained": 1
+   },
+   "tok": 52299
+  },
+  "oC1": {
+   "recs": 5,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 1,
+   "fcClass": {
+    "intended": 1
+   },
+   "tok": 22657
+  },
+  "dB3": {
+   "recs": 9,
+   "offAsk": 4,
+   "onAsk": 2,
+   "liveFC": 2,
+   "liveAll": 2,
+   "fxDiff": [
+    "t6 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t9 off [\"Verdict:t2#fc1:miss\"] asks [\"recheck:fcast_verdict\"] | on [\"Verdict:t2#fc1:miss\",\"Verdict:t2#fc2:hit\"] asks []"
+   ],
+   "fcEntries": 3,
+   "fcClass": {
+    "intended": 3
+   },
+   "tok": 52163
+  },
+  "nB1": {
+   "recs": 4,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 1,
+   "fcClass": {
+    "intended": 1
+   },
+   "tok": 19793
+  }
+ },
+ "tot": {
+  "recs": 122,
+  "bad": [],
+  "tok": {
+   "calls": 128,
+   "ok": 128,
+   "retried": 0,
+   "total": 745394,
+   "in": 404666,
+   "out": 71063,
+   "thoughts": 269665,
+   "cached": 81811
+  },
+  "offAsk": 16,
+  "onAsk": 7,
+  "liveAsk": 7,
+  "liveAskAll": 7,
+  "fcClass": {
+   "intended": 43,
+   "unexplained": 8
+  },
+  "unexpl": [
+   "s01 t11 only_old fcast|ودیعه رو از صاحبخونه پس بگیرم | old {\"p\":60,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "pwC2 t5 only_old fcast|با فرض استقلال PPV حدود 75 درصد درمیاد | old {\"p\":80,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "pwC2 t16 only_old fcast|حجم لازم حدود 500 نفر باشه | old {\"p\":60,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "tD2 t3 only_ml2 fcast|خونه رشت هم تقریبا مطمئنم پیش از رسیدن باربری تخلیه میشه | old null | ml2 {\"p\":65,\"settled\":false} | no rule found the cause",
+   "oA1 t3 only_ml2 fcast|60 درصد تا آخر ماه ظرفیت استخدامشون پر میشه | old null | ml2 {\"p\":60,\"settled\":false} | no rule found the cause",
+   "s20 t3 only_ml2 fcast|60 درصد تا آخر ماه ظرفیت آزمایشگاه استاد اولم پر میشه | old null | ml2 {\"p\":60,\"settled\":false} | no rule found the cause",
+   "s31 t4 only_ml2 fcast|تقریبا مطمئنم | old null | ml2 {\"p\":65,\"settled\":false} | no rule found the cause",
+   "s32 t2 only_ml2 fcast|و 30 درصد تا آخر ماه از تبلیغات میاد | old null | ml2 {\"p\":30,\"settled\":false} | no rule found the cause"
+  ],
+  "diffs": [],
+  "spanDrops": [
+   "pwC2 t5 fcast_verdict: her outcome «شد. برای من تا ۲ واحدِ درصد فرق یعنی درست.» for the approximate forecast «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» («حدودِ»): ",
+   "pwC2 t16 fcast_verdict: her outcome «۵۴۳ برای من یعنی شد، تا ۱۰ درصد فرق.» for the approximate forecast «حجمِ لازم حدودِ ۵۰۰ نفر باشه» («حدودِ»): no tolerance in it"
+  ]
+ }
+}
