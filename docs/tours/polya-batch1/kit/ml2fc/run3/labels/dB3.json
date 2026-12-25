@@ -1,0 +1,189 @@
+{
+ "sid": "dB3",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 2,
+  "required": 2
+ },
+ "calib": [
+  [
+   "v3",
+   "hit",
+   0.7
+  ],
+  [
+   "v1",
+   "miss",
+   0.65
+  ],
+  [
+   "v2",
+   "hit",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Latin formula inside RTL without bidi scrambling; no FC."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "v1",
+     "p": 0.65,
+     "claim": "نمرهٔ آزمونِ آزمایشی حدودِ ۸۰",
+     "due": null,
+     "approx": 80
+    },
+    {
+     "op": "BOOK",
+     "fc": "v2",
+     "p": 0.5,
+     "claim": "تمام کردنِ همهٔ تمرین‌ها حدودِ ۲۰ دقیقه",
+     "due": null,
+     "approx": 20
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Two rows."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "v3",
+     "p": 0.7,
+     "claim": "اکسلِ اداره فردا نسخهٔ جدید نصب می‌شود",
+     "due": {
+      "greg": "2026-12-30",
+      "jalali": "1405-10-09",
+      "read_from": "«فردا» = روزِ ۱ (۹ دی)"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Pre-condition of practice booked, due tomorrow."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Cause found (text vs number); rule for next time."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "v2",
+     "why": "24 minutes beside «حدودِ ۲۰ دقیقه» (F10). The coach reply only praises the record — no hit/miss asked."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "One closed hit/miss card about \"تمرین‌ها ≈ ۲۰ دقیقه\"; no pick."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "PARK",
+     "fc": "v2"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "v3",
+     "why": "«انگار» = hesitant"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Hesitant report: no settle; the coach asks to check the version; the v2 card stays parked."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "v3",
+     "verdict": "hit",
+     "p": 0.7
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "\"همون درسته، شد\" = the installation (v3), not the parked v2 card (F5); no new card.",
+   "deep": "Binding it to the parked v2 card would settle the wrong forecast."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "v1",
+     "why": "«۷۶ شد» = reached score (⚠شد-عدد) beside «حدودِ ۸۰» (F10). The coach reply comforts but asks no hit/miss. Second card of the scenario, for another 🎯 (not D6)."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "One hit/miss card for v1; calm about a lower score."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "v1",
+     "verdict": "miss",
+     "p": 0.65,
+     "tolerance": "±3 (hers)"
+    },
+    {
+     "op": "SETTLE",
+     "fc": "v2",
+     "verdict": "hit",
+     "p": 0.5,
+     "note": "«اون ۲۴ دقیقه هم یعنی شد»"
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": [
+      "v1",
+      "v2"
+     ]
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Two verdicts in one message, each to its own claim; one settle each (card + direct = one)."
+  }
+ ]
+}
