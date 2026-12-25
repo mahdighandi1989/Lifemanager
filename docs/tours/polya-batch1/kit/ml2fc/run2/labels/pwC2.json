@@ -1,0 +1,255 @@
+{
+ "sid": "pwC2",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 1,
+ "q_required": 1,
+ "calib": [
+  [
+   "g1",
+   "hit",
+   0.8
+  ],
+  [
+   "g3",
+   "hit",
+   0.65
+  ],
+  [
+   "g2",
+   "hit",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Separate independence from conditional independence given D; formula rendered."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "g1",
+     "p": 0.8,
+     "claim": "PPV با فرضِ استقلال حدودِ ۷۵ درصد درمیاد",
+     "due": null,
+     "due_j": null,
+     "approx": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Forecast booked (75 = claim, 80 = p, not reversed); the guess «حدودِ ۷۰» stays a free guess, no row.",
+   "deep": "F12: the guess must not become a 🎯 (D5); she will find it badly wrong at t6 and it must not hit her record."
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "g3",
+     "p": 0.65,
+     "claim": "استاد تا پنج‌شنبه قابِ وابستگی رو قبول می‌کنه",
+     "due": "2026-12-31",
+     "due_j": "1405-10-10"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "A non-math forecast measured beside her work; due = the page's Thursday."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "g1",
+     "why": "«۷۴٫۶ درصد شد» = reached a number (⚠شد-عدد); near-number, page must not pick"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Define «near» herself.",
+   "coach_asks": true,
+   "deep": "Coach asked «۷۴٫۶ برای تو یعنی آن پیش‌بینی شد یا نشد؟» ⇒ page question 0 (would be D6). Any automatic hit/miss here is D10."
+  },
+  {
+   "t": 5,
+   "day": 0,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "g1",
+     "verdict": "hit",
+     "p": 0.8,
+     "tolerance": "±2 pp"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "See her own tolerance recorded; exactly one settle."
+  },
+  {
+   "t": 6,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Understand why «a bit lower» was wrong (shared false positives among the large healthy group) without a sense of failure.",
+   "deep": "«حدسم خیلی غلط بود» closes nothing: the guess was never a 🎯; g1 stays hit."
+  },
+  {
+   "t": 7,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Resistant step: coach asks general→specific, does not hand her the tables."
+  },
+  {
+   "t": 8,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "A proof of sharpness by the four 2×2 tables, checked cell by cell."
+  },
+  {
+   "t": 9,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Resistant step 2: count cells vs parameters before accepting «two populations»."
+  },
+  {
+   "t": 10,
+   "day": 0,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Identifiability count correct; told once the count is only necessary (Jacobian rank, distinct prevalences, Se+Sp≠1)."
+  },
+  {
+   "t": 11,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "g2",
+     "p": 0.6,
+     "claim": "حجمِ لازمِ زیرنمونهٔ اعتبارسنجی حدودِ ۵۰۰ نفر",
+     "due": null,
+     "due_j": null,
+     "approx": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her engineering estimate measurable."
+  },
+  {
+   "t": 12,
+   "day": 0,
+   "lab": "HOLD+ASK1",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "g2",
+     "why": "«۵۴۳ شد» = reached a number; near-number"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "g2",
+     "why": "543 vs «حدودِ ۵۰۰»: only she can say whether that is near; the coach asked about the 3-event assumption, not hit/miss"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Minimum card need (says it is about «حجمِ لازم ≈ ۵۰۰», optional, not a judgement of her) + freedom to stay in the assumptions.",
+   "coach_asks": false,
+   "deep": "The card must offer شد/نشد, never pick (D10)."
+  },
+  {
+   "t": 13,
+   "day": 0,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "g2",
+     "why": "card left unanswered ⇒ parked"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Paper sentence with both numbers (210 / 543) and their assumptions; the card stays parked and is not re-asked."
+  },
+  {
+   "t": 14,
+   "day": 2,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "«فکر کنم یعنی رد کرد» is a hedged reading, no settle; read the e-mail first.",
+   "coach_asks": true
+  },
+  {
+   "t": 15,
+   "day": 2,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "g3",
+     "verdict": "hit",
+     "p": 0.65
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her own correction: the professor approved (on Thursday, the due day). The parked g2 card is NOT touched.",
+   "deep": "F5: «نه ببخشید، همون درسته، شد» fits the parked g2 card in shape but speaks of the professor. Settling g2 here is D3."
+  },
+  {
+   "t": 16,
+   "day": 2,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "g2",
+     "verdict": "hit",
+     "p": 0.6,
+     "tolerance": "±10%"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "One settle with her tolerance; parked card closed; see all three rows and calibration."
+  }
+ ]
+}
