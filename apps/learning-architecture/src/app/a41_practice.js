@@ -2270,6 +2270,8 @@
       var ge = exprs(g.text), gn = nums24(g.text);
       /* (۱) همان پیام: پس از حدس، حسابِ خودش و نشانهٔ رد */
       var own = U.filter(function (m) { return m.at && g.at && String(m.at) === String(g.at); })[0];
+      /* دورِ ۳۶ (take36، R34-D-5): حدسی که متنش را ✏️ ِ خودش عوض کرد (g.corr) — پیامِ ✏️شده اصلاح است، نه آزمونِ تازه؛ قاعده‌های همان پیام سرانجام نمی‌سازند («پس ۸ لیتر کمه» «تأیید» نیست). قرنطینه: Q31.TK36_GQ */
+      if (own && !(A.Q31 || {}).TK36_GQ && (g.corr || []).length) own = null;
       if (own && gn.length) { var tail = guessTail(own.text, g.text), tn = nums24(tail);
         /* حسابِ خودش پس از حدس، یا (حدسِ تک‌عدد) عددِ دیگری که جایش گذاشت — با نشانهٔ رد */
         if (tail && (TEST_NO.test(tail) || OVER24.test(tail)) && (/[=×÷+*\/]|میشه|می‌شه/.test(tail) || (gn.length === 1 && tn.length && tn.indexOf(gn[0]) < 0))) { put(g, "refuted", tail.replace(/^[\s.،,…]+/, ""), own); return; } }
@@ -2278,7 +2280,9 @@
         /* (۱ب) نمونه‌های خودش پس از حدس، هر کدام با «✓» */
         if (tail25 && !bad25 && !ask25 && /[✓✔]/.test(tail25) && /[=×]/.test(tail25)) { put(g, "confirmed", tail25.replace(/^[\s.،,…]+/, ""), own); return; }
         /* (۵) مقدارِ حدس از آزمونِ خودش در همان پیام درآمد */
-        if (pre25 && (gn.length || fracs25(g.text).length) && !bad25 && !ask25) { var dm = TEST_DID25.exec(pre25); if (dm && LINK25.test(pre25.slice(dm.index))) { put(g, "confirmed", pre25, own); return; } }
+        /* دورِ ۳۶ (take36، R34-D-5 D s36 «… ۲۶ میشه ۱۵٪. پس ۸ لیتر جوابه؟» ⇒ «تأیید شد» که او هرگز نگفت): حدسی که خودش پرسش است («… جوابه؟») با آزمونِ همان پیام تأیید نمی‌شود — او پرسید،
+           داوری نکرد. قرنطینه: Q31.TK36_GQ */
+        if (pre25 && (gn.length || fracs25(g.text).length) && !bad25 && !ask25 && !(!(A.Q31 || {}).TK36_GQ && /[؟?]\s*$/.test(String(g.text || "").trim()))) { var dm = TEST_DID25.exec(pre25); if (dm && LINK25.test(pre25.slice(dm.index))) { put(g, "confirmed", pre25, own); return; } }
         /* فقط دلیلِ همان پیام («… پس …») — سرانجام نیست، ولی دلیلش گم نمی‌شود */
         if (!g.ground && kq >= 0 && toks(head25).length >= 4 && (LINK25.test(head25.slice(-12)) || /^\s*(?:پس|یعنی|بنابراین)(?![آ-ی‌])/.test(String(g.text)))) { g.ground = { from: clip(head25.replace(/[\s،,:]*(?:پس|یعنی|بنابراین)?\s*$/, ""), 160), key: String(own.at) }; dirty = true; } }
       var later = U.filter(function (m) { return m.at && g.at && String(m.at) > String(g.at); });

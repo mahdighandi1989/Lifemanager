@@ -98,7 +98,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     const la = await R.page.evaluate((pid) => { const ch = APP.liveSetAsideDeps(pid, { o: '۳۵', n: '۳۰' }, { at: new Date().toISOString(), by: 'user' }) || []; return ch.map(c => c.kind + ':' + c.new); }, g ? g.pid : '');
     chk(la.some(c => /^guess:/.test(c)), 'C25-8 look-alike: an edit of a datum the guess\'s own computation used (35⇒30) still sets the guess outcome aside :: ' + JSON.stringify(la)); });
   await rp('C_s23', 142, async (R) => { const G = await GS(R);
-    chk(G[0] && /۱۰۰/.test(G[0].sup), 'TK35_GUESS on: the sugar/butter edit sets the guess outcome aside again (old path) :: ' + JSON.stringify(G)); }, 'C_s23_TK35_GUESS', ['TK35_GUESS']);
+    chk(G[0] && /۱۰۰/.test(G[0].sup), 'TK35_GUESS on: the sugar/butter edit sets the guess outcome aside again (old path) :: ' + JSON.stringify(G)); }, 'C_s23_TK35_GUESS', ['TK35_GUESS', 'TK36_GUESS']);   /* take36: ردِ روشیِ حدس (TK36_GUESS) هم همان حدس را نگه می‌دارد — راهِ پیشین هر دو پرچم را می‌خواهد */
 
   // ===== A34-34 — A s01 p66 «پس با ۱۸ و ۵۰۰ دوباره حساب کردم: ۱۸٫۵ × ۱٫۲۲ = …» ⇒ بازسنجیِ «به درخواستِ خودت» ِ سطرهای قدیمی (و «۲۱۶ هزار» ِ اصلاح‌شده) نه =====
   const RE = (R) => R.page.evaluate(() => { const s = APP.ASSIST.cur(), C = s.coach || {}, M = s.msgs || [], k = M.length - 1; let i = k; while (i >= 0 && M[i].role !== 'user') i--;

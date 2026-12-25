@@ -4436,7 +4436,14 @@
        بناست» (g.uses = همهٔ صورت) خودِ تصمیمِ معناست — همان وارسیِ دورِ ۲۵ (A.liveRestsOn: حسابِ نوشتهٔ خودِ حدس آن داده را ندارد ⇒ «no») حدس را از کنار رفتن نگه می‌دارد؛
        با rests ِ مدل همان گزارش. قرنطینه: Q31.TK35_GUESS */
     var gKeep35 = !RS && g && !(A.Q31 || {}).TK35_GUESS && txt(g.text || g.guess || "") && (function () { try { return A.liveRestsOn(String(g.text || g.guess || ""), D, { src: "", ctx: [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return st.text; })).filter(txt).join("\n") }) === "no"; } catch (e) { return false; } })();
-    if (g && !gKeep35 && used(g.uses, "guess", [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).join(" "))) {
+    /* دورِ ۳۶ (take36، C25-8 C s23 p5 «تخم‌مرغ ۹ زدم، نه ۸» کنارِ حدسِ «زمان پخت هم ۲.۸ برابر میشه» که با روش رد شده بود؛ W2): حدسی که خودش رد کرد فقط وقتی با اصلاحِ یک داده کنار می‌رود
+       که ردش بر همان عدد بود — حسابِ نوشتهٔ خودِ حدس یا شاهدِ ردش (آزمون و گام‌های ردکننده) مقدارِ پیشینِ همان داده را **به عدد** دارد (۲.۸ ≠ ۸)؛ ردِ روشی (شاهد بی آن عدد) با اصلاحِ داده سر جایش می‌ماند،
+       حتی اگر rests ِ مدل «guess» بگوید (حکمِ مالک). قرنطینه: Q31.TK36_GUESS */
+    var gNum36 = function () { try { var ev = [g.text || g.guess || "", g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).filter(txt).join(" \n "), EO = numOccs(ev);
+        return (D.parts || [D]).some(function (p) { return numOccs(String(p.o || "")).some(function (a) { return EO.some(function (b) { return veq(a.v, b.v) && ucompat25(ufam(a.u), ufam(b.u)); }); }); }); } catch (e) { return true; } };
+    var gRS36 = !!RS && RS.some(function (y) { return y === "guess" || y.indexOf("guess:") === 0; });
+    var gMeth36 = !!g && !(A.Q31 || {}).TK36_GUESS && gRefuted(g, L) && (RS ? (!gRS36 || (isNumD(D) && !gNum36())) : (isNumD(D) && !gNum36()));   // rests ِ مدل بی «guess» ⇒ ردِ او می‌ماند (شاهدِ متنی آن را برنمی‌گرداند)
+    if (g && !gKeep35 && !gMeth36 && used(g.uses, "guess", [g.test].concat(L.steps.filter(function (st) { return st.out && st.out.guess; }).map(function (st) { return [st.text, st.out.what].join(" "); })).join(" "))) {
       var was = g.hit || (g.refuted ? "رد شد" : g.proved ? "ثابت شد" : ""), og = L.steps.filter(function (st) { return st.out && st.out.guess; });
       if (was || og.length) { g.outSup = { at: at, why: why, hit: g.hit || "", refuted: g.refuted || "", proved: g.proved || "" }; delete g.hit; delete g.refuted; delete g.proved;
         og.forEach(function (st) { st.out.guessSup = Object.assign({}, st.out.guess, { at: at, why: why }); was = was || (st.out.guess.rel === "refute" ? "رد شد" : st.out.guess.rel === "confirm" ? "پیامدی تأیید شد" : ""); delete st.out.guess; delete OD[st.id + pid]; });
@@ -5325,7 +5332,9 @@
       if (rid.pid && rec(rid.pid)) { var X = A.liveStale(rid.pid).filter(function (x) { return !/^msg:/.test(x.k); }); if (X.length) return { o: X[0].from.o, n: X[0].from.n, why: "stale" }; }
       var EV = ((se && se.coachEv) || []).filter(function (e) { return e && !e.wd && e.ok && e.how === "res" && (!rid.pid || !e.pk || String(e.pk) === "l:" + rid.pid); });
       var st = EV.filter(function (e) { return e.stale; }).pop(); if (st && !EV.some(function (e) { return !e.stale && String(e.at || "") > String(st.stale.at || ""); })) return { o: st.stale.old || "", n: st.stale["new"] || "", why: st.stale.ask ? "ask" : "res" };
-      if (!rid.pid && se) { var H = (C.stmtHist || []).slice(-1)[0]; if (H && H.at && !((se.coachEv || []).some(function (e) { return e && !e.wd && e.ok && (e.how === "res" || e.how === "solved") && String(e.at || "") > String(H.at); }))) { var d = coreDiff(String(H.old || ""), String(C.stmt || ""), "") || {}; return { o: d.o || "", n: d.n || "", why: "stmt" }; } }
+      /* دورِ ۳۶ (take36، R34-D-8 D arD1 p5): سطرِ «پس گرفته شد» ِ تاریخچهٔ صورت و سطری که خودش پس گرفته شد تغییرِ صورت نیستند — پس از پس‌گرفتن، صورت همان است که حاصل با آن ساخته شد و
+         🧭 دیگر «نتیجه با عددِ پیشین به دست آمده بود» نمی‌گوید. آخرین تغییرِ مؤثرِ صورت = آخرین سطری که نه پس‌گرفتن است و نه پس گرفته شد. قرنطینه: Q31.TK36_RT */
+      if (!rid.pid && se) { var H = (A.Q31 || {}).TK36_RT ? (C.stmtHist || []).slice(-1)[0] : (C.stmtHist || []).filter(function (h) { return h && !h.undo33; }).slice(-1)[0]; if (H && H.at && !((se.coachEv || []).some(function (e) { return e && !e.wd && e.ok && (e.how === "res" || e.how === "solved") && String(e.at || "") > String(H.at); }))) { var d = coreDiff(String(H.old || ""), String(C.stmt || ""), "") || {}; return { o: d.o || "", n: d.n || "", why: "stmt" }; } }
       return null; } catch (e) { return null; } };
   A.liveStaleRecs = function (pid, sid) { try { return staleRecs(pid, sid); } catch (e) { console.warn(e); return []; } };
   A.LIVE_R24_QUARANTINE_P4 = { staleScan: staleScan24 };   // دورِ ۲۵ (P4) — docs/overhaul/REMOVAL_CANDIDATES.md
@@ -5762,6 +5771,18 @@
     if (D && !(D.parts || []).length && D.ctx31 == null && txt(frag) && tokz(frag).length >= 2) D = Object.assign({}, D, { ctx31: String(frag).trim() });   // دورِ ۳۱: کمیتِ کاملِ تکهٔ نقل‌شده («۱۵۰ میلیون») همان کمیت است   // دورِ ۳۱ (bind، B31·D8)
     var o2 = Object.assign({}, o, { edit31: /^\s*\[اصلاحِ?[\s‌]*پیامِ?[\s‌]*قبلی\]/.test(String(cur || "")) || !!o.edit, by: "model", corrId: o.by || "", frag: frag, fix: o.fix, corr: o.corr || (cm ? clip(cm.text, 120) : ""), curText: cur });
     var ch1 = retractOne(pid, se, m, D, o2), ch = ch1.concat(retractSess(se, m, D, o2));
+    /* دورِ ۳۶ (take36، A35-4 A s08 p15 «… نمیشه ۱۳، میشه ۱۴ دقیقه» با retract {what: ans, msg: «۹−۵=۴، بعد ۹+۴=۱۳», rests: [solved, verdict]} ⇒ «چیزی ثبت نشده بود»): جوابِ او رکوردِ متنی
+       نداشت (solution «») ولی «حل شد» و حکمِ وارسیِ همین مسئله **پس از** همان پیام و در همان سشن ثبت شدند (منشأ) و شاهدِ آن‌ها همان جواب را به عدد نام می‌برد (old ِ مدل) — آنچه مدل
+       گفت بر جواب بناست (rests) با همان موتور (setAsideDeps، با تاریخچه؛ پس‌گرفتن برش می‌گرداند) کنار می‌رود. بی rests، یا منشأ/شاهدِ دیگر ⇒ مثلِ پیش. قرنطینه: Q31.TK36_ANS */
+    if (!ch.length && String(o.what || "") === "ans" && !(A.Q31 || {}).TK36_ANS) { try { var RS36 = restsOf(o.rests), pg36 = pgOf(pid), so36 = solOf(pg36), L36 = live(so36), b36 = so36.b && so36.b[1], mAt36 = String(m.at || "");
+        var after36 = !!mAt36 && L36.state === "solved" && String(L36.stateAt || "") > mAt36 && !!L36.chat && L36.chat.sess === se.id && !txt(L36.chat.solution);
+        var ev36 = [r.p.statement, b36 ? b36.chkHow : "", b36 ? (b36.chkMsgs || []).join(" ") : ""].concat((L36.solvedUses || []).map(function (u) { return u.t; })).filter(txt).join(" \n "), ON36 = numOccs(String(o.old || "")).filter(function (q) { return !q.word; });
+        var named36 = ON36.length === 1 && numOccs(ev36).some(function (q) { return veq(q.v, ON36[0].v); });
+        if (RS36 && (RS36.indexOf("solved") >= 0 || RS36.indexOf("verdict") >= 0) && after36 && named36) {
+          var vb36 = !!(b36 && (b36.verdict === "verified" || b36.verdict === "maybe")) && RS36.indexOf("verdict") >= 0, at36 = nowISO(), why36 = "جوابی که بر آن بنا بود اصلاح شد («" + clip(o.old, 40) + "» ⇐ «" + clip(o.fix, 40) + "»)";
+          if (vb36) { (b36.verdictHist = b36.verdictHist || []).push({ verdict: b36.verdict, chkRes: b36.chkRes || "", chkBy: b36.chkBy || "", at: at36, why: why36, src: msgId(m), by: "model" }); ch.push({ kind: "verdict", label: "حکمِ وارسی", old: chkVerdFa28(b36.verdict), new: "کنار رفت (بر جوابِ اصلاح‌شده بود)" }); b36.superseded = { at: at36, was: b36.verdict, why: why36 }; b36.verdict = "unverified"; b36.chkBy = "superseded"; }
+          if (RS36.indexOf("solved") >= 0) { (L36.stateHist = L36.stateHist || []).push({ state: "solved", at: at36, was: L36.stateAt || "", why: why36 }); L36.state = "open"; L36.reopened = { at: at36, why: why36 }; ch.push({ kind: "state", label: "«حل شد»", old: "حل شد", new: "کنار رفت — اجرا دوباره باز شد", why: why36 }); }
+          if (ch.length) { (L36.retracts = L36.retracts || []).push({ at: at36, sess: se.id, mid: msgId(m), frag: clip(frag || "", 300), fix: clip(o.fix || "", 300), what: "ans", by: "model", corr: o.corr || "", changed: ch.slice(), ans36: true }); S.put(pg36); } } } catch (e36) { console.warn(e36); } }
     var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
     try { if (!ansRes35(o) && (ch1.length || asks.length || msgInWin26(se, pid, m) || HELD31.length)) { var sc24 = staleMark(pid, D, { at: nowISO(), src: msgId(m), sess: se.id, cur30: cur || "", fix31: o.fix || "", cm: cm ? msgId(cm) : "", mAt: m.at || "", cAt: (cm && cm.at) || "", clause: fragClause(m.text, D), ord27: ord27Of(se, m, D, { cur: cm && cm !== m ? cm : null }) }); if (sc24) ch.push(sc24); } } catch (e) { console.warn(e); }   // دورِ ۲۴ (R3، B24·D17)؛ دورِ ۲۶ (Q2): پیامِ اصلاح‌شده در پنجرهٔ همین مسئله
     try { fill31(pid); } catch (e31) { console.warn(e31); }
@@ -5930,6 +5951,9 @@
     var held31 = function (t) { if (base.by !== "model" || EDIT31 || typeof t !== "string" || !txt(t)) return null;   // ✏️ ِ خودش متنِ خودش را عوض کرده است
       /* فقط سطری که کمیتِ بسته‌شده (به هویت، نه رقم — fixT با نگهبان‌های C205 (1)) در آن هست: «۱۲ × ۲ = ۲۴ لیتر برای درختچه‌ها» برای «دقیقه‌ای ۲ لیتر» ِ پمپ نه (A31-42) */
       if (fixT(t) == null) return null;
+      /* دورِ ۳۶ (take36، A35-5 A s08 p16 «همون ۱۳ درست بود» پس از «… میشه ۱۴ دقیقه، چون ۹ + ۵ = ۱۴»): پس‌گرفتن (دفترِ اصلاح‌ها همان اصلاح را برگرداند) ادعای همان پیام را پس می‌گیرد،
+         نه حسابِ نوشتهٔ درستش — سطری که هر حسابِ نوشته‌اش را صفحه ✓ می‌خواند بی نشانِ «⟳ کهنه» می‌ماند (حسابِ «۹ + ۵ = ۱۴» راست است). قرنطینه: Q31.TK36_TBK */
+      if (base.tb36 && !(A.Q31 || {}).TK36_TBK) { try { var AC36 = A.STORY && A.STORY.arithChk, a36 = AC36 ? AC36(String(t), String(t)) || [] : []; if (a36.length && a36.every(function (c) { return c && c.ok === true && !c.ask; })) return KEEP32; } catch (e36) { } }
       /* … مگر آنچه اصلاح شد حاصلِ همین سطرِ اوست («۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇐ «۲۱۶ میلیون»: درست کردنِ نتیجهٔ خودش، C86/C8) — آن سطر با تاریخچه عوض و دوباره سنجیده می‌شود */
       try { var rr31 = fzRe(String(D.o)), mm31 = rr31 && rr31.exec(String(t)); if (mm31) { var k31 = mm31[0].search(/[0-9۰-۹٠-٩]/); if (k31 >= 0 && resAt31(String(t), mm31.index + k31)) return arithKeep32(t, fixT(t)) ? KEEP32 : null; } } catch (e31) { }
       if (!isNumD(D)) return claimLine31(t) ? [] : null;
@@ -5950,7 +5974,7 @@
   }
   function retractSess(se, m, D, o) {
     var mid = msgId(m), at = nowISO(), ch = [], dk = D ? nz(D.o) + "⇒" + nz(D.n) : "", oldMsg = o.full ? o.full.old : m.text;
-    var base = { at: at, src: mid, sess: se.id, by: o.by || "user", corr: o.corr || "", d: dk };
+    var base = { at: at, src: mid, sess: se.id, by: o.by || "user", corr: o.corr || "", d: dk, tb36: !!o.undo33 };
     EDIT31 = !!o.edit31 || /^\s*\[اصلاحِ?[\s‌]*پیامِ?[\s‌]*قبلی\]/.test(String(o.curText || o.cur || ""));   // ✏️ — در رکورد ذخیره نمی‌شود
     var done = function (x) { return (x.fixHist || []).some(function (y) { return y.src === mid && y.d === dk; }); };
     var rel = function (x, kind, val) { return keyHit({ kind: kind, src: x.src, obj: x }, o.key) || spanHit((x.src && x.src.span) || srcSpan(oldMsg, val), D, o); };
@@ -6591,8 +6615,13 @@
      در «🕰 کهنه پس از اصلاح» (مسئلهٔ زنده: L.stale24) یا در سطرِ اصلاحِ گفت‌وگو (سشن: s.stale26) نشان داد هم اصلاح است. نوشتهٔ خودش بازنویسی نمی‌شود (پیام‌ها نقلِ اویند)؛
      همان پیشنهاد «پذیرفته» می‌شود (با زمان و پیام — تاریخچه)، از فهرستِ کهنه بیرون می‌رود، و یک سطر می‌گوید چه پذیرفته شد و وابسته‌هایش (پیشنهادهای دقیقِ همان اصلاح) هنوز کهنه‌اند.
      پایهٔ پیشنهاد باید جاری باشد: اگر دادهٔ اصلاح‌شده پس از آن دوباره اصلاح شد، صفحه پایهٔ کهنه را نام می‌برد. دو کمیتِ متفاوت با همان عدد ⇒ «کدام؟». */
+  /* دورِ ۳۶ (take36، A35-7): پرسشِ «کدام پیشنهاد؟» ِ خودِ صفحه در نوبتِ پیش باز است (هیچ پیامِ دیگری از او پس از آن نیامده) ⇒ پاسخِ همین پیام با عددهای گزینه‌ها خوانده می‌شود */
+  function accAsk36(s, u) { var A36 = s && s.acc36; if (!A36 || !u || String(u.at || "") <= String(A36.at || "")) return null; var UU = umsgs(s), i = UU.indexOf(u); if (i < 1 || String(UU[i - 1].at || "") > String(A36.at || "")) return null; return A36; }
   function accept28(s) {
-    var UU = umsgs(s), u = UU[UU.length - 1]; if (!u || !acc28(u.text)) return false; var at = String(u.at || ""), said = numOccs(u.text).map(function (o) { return o.v; }).concat(occs24(u.text).filter(function (o) { return o.cmp30; }).map(function (o) { return o.v; }));   // دورِ ۳۰ (B30·D9): «۸ میلیون و ۶۴۰» یک مبلغ است (۸٫۶۴ میلیون)
+    var UU = umsgs(s), u = UU[UU.length - 1]; if (!u) return false; var Q36 = A.Q31 || {}, ask36 = Q36.TK36_ACC ? null : accAsk36(s, u); if (!ask36 && !acc28(u.text)) return false; var at = String(u.at || ""), said = numOccs(u.text).map(function (o) { return o.v; }).concat(occs24(u.text).filter(function (o) { return o.cmp30; }).map(function (o) { return o.v; }));   // دورِ ۳۰ (B30·D9): «۸ میلیون و ۶۴۰» یک مبلغ است (۸٫۶۴ میلیون)
+    /* دورِ ۳۶ (take36، B35·D1 B nB2 p11 «آره، همون ۶ میلیون و ۶۰۰ درسته» ⇒ «کدام؟» بر «۴۵۰ هزار ⇒ ۶۰۰ هزار»، «۵ میلیون و ۷۰۰ ⇒ ۶ میلیون»، «۶ میلیون و ۱۵۰ ⇒ ۶ میلیون و ۶۰۰»): عددهای درونِ یک مبلغِ
+       مرکب («۶» و «۶۰۰» ِ «۶ میلیون و ۶۰۰») عددِ جدای او نیستند — فقط همان مبلغ. خواندنِ عدد است، نه معنا. قرنطینه: Q31.TK36_ACC */
+    if (!Q36.TK36_ACC) { var CM36 = occs24(u.text).filter(function (o) { return o.cmp30; }); if (CM36.length) said = numOccs(u.text).filter(function (o) { return !CM36.some(function (c) { return o.s >= c.s && o.e <= c.e; }); }).map(function (o) { return o.v; }).concat(CM36.map(function (o) { return o.v; })); }
     var ents = [];
     try { (A.liveAll ? A.liveAll() : []).forEach(function (r) { if (r.sess !== s.id && s.lprob !== r.p.id) return; var pg = pgOf(r.p.id), L = live(solOf(pg)); (L.stale24 || []).forEach(function (e) { ents.push({ e: e, pg: pg }); }); }); } catch (e0) { }
     (s.stale26 || []).forEach(function (e) { ents.push({ e: e, pg: null }); });
@@ -6610,7 +6639,20 @@
         var e31 = cur29 && cur29.e.c29 && hh.c29 && root31(hh.c29) && root31(hh.c29) !== root31(cur29.e.c29) ? RR31.filter(function (z) { return z.id === cur29.e.c29; })[0] : null; if (e31 && txt(e31.o)) base31 = e31.o; } catch (e31b) { base31 = null; }   // دادهٔ دیگر فقط با ریشهٔ زنجیرهٔ ثبت (نه با متن)
       s.msgs.push({ role: "sys", at: nowISO(), text: "این پیشنهاد («" + fmtV30(hh.it) + " ⇒ " + fmtRe25(hh.it) + "») روی «" + clip(base31 || (hh.from && hh.from.n) || "", 30) + "» ِ کهنه ساخته شده بود" + (cur29 ? " — الان «" + clip(cur29.e.from.n, 30) + "» است؛ پیشنهادِ دقیقِ جاری: " + fmtV30(cur29.it) + " ⇒ " + (cur29.it.re == null ? "دوباره حساب شود" : fmtRe25(cur29.it)) : "") + "؛ صفحه چیزی را بازنویسی نکرد." }); S.put(s); return true; }
     var pk = function (it) { return fmtV30(it) + " ⇒ " + fmtRe25(it); }, keys = hits.map(function (h) { return pk(h.it); }).filter(function (k, i, X) { return X.indexOf(k) === i; });
-    if (keys.length > 1) { s.msgs.push({ role: "sys", at: nowISO(), text: "؟ کدام پیشنهاد را پذیرفتی؟ «" + keys.join("»، «") + "» — هر دو همین عدد را دارند." }); return true; }
+    /* دورِ ۳۶ (take36، A35-7 A s01 p72 «آره، همون ۲۳٫۱۸ درسته؛ سهمش هم حدودِ ۰٫۳۹» ⇒ «کدام؟» بر پنج پیشنهادِ یک اصلاح، «هر دو» برای پنج، و «همه‌شون؛ ۲۳٫۱۸ و ۰٫۳۹» بی‌پاسخ): «کدام؟» از
+       منشأ پرسیده می‌شود، نه از رقم — پیشنهادهایی که از یک اصلاح‌اند (همان سطرِ «⟳ کهنه»: همان ثبتِ اصلاح c29، یا همان پیامِ اصلاح و همان جفت) یک فهرستِ پیشنهادند و عددهایی که او
+       نام برد همان‌ها را می‌پذیرد؛ رکورد و مقدارِ یکسان («۲۱٫۹۶ میلیون ⇒ ۲۳٫۱۸ میلیون» و «۲۱٫۹۶ ⇒ ۲۳٫۱۸» ِ همان صورت) یک پیشنهاد است. منشأهای گوناگون ⇒ همان «کدام؟» با شمارِ درست، و پاسخِ او به
+       همان پرسش با عددهای گزینه‌ها خوانده می‌شود. قرنطینه: Q31.TK36_ACC */
+    if (!Q36.TK36_ACC) { var org36 = function (E) { var e = E.e || {}; return e.c29 ? "c:" + e.c29 : "m:" + String(e.src || "") + "|" + nz(e.from && e.from.o) + ">" + nz(e.from && e.from.n); };
+      var seen36 = {}; hits = hits.filter(function (h) { var k = org36(h.E) + "|" + String(h.it.k || "") + "|" + h.it.v + ">" + h.it.re; if (seen36[k]) { seen36[k].dup.push(h); return false; } seen36[k] = { h: h, dup: [] }; return true; });
+      var dups36 = []; Object.keys(seen36).forEach(function (k) { dups36 = dups36.concat(seen36[k].dup); });
+      if (ask36) { var pick36 = hits.filter(function (h) { return ask36.keys.indexOf(pk(h.it)) >= 0; }); if (pick36.length) hits = pick36; }
+      keys = hits.map(function (h) { return pk(h.it); }).filter(function (k, i, X) { return X.indexOf(k) === i; });
+      var orgs36 = hits.map(function (h) { return org36(h.E); }).filter(function (k, i, X) { return X.indexOf(k) === i; });
+      if (orgs36.length > 1 && !ask36) { s.acc36 = { at: nowISO(), mid: msgId(u), keys: keys.slice(0, 8) }; s.msgs.push({ role: "sys", at: nowISO(), text: "؟ کدام پیشنهاد را پذیرفتی؟ «" + keys.join("»، «") + "» — " + (keys.length === 2 ? "هر دو" : "هر " + fa(keys.length) + " تا") + " همین عدد را دارند و از اصلاح‌های جدا آمده‌اند." }); return true; }
+      if (s.acc36) delete s.acc36; hits = hits.concat(dups36); }
+    else if (keys.length > 1) { s.msgs.push({ role: "sys", at: nowISO(), text: "؟ کدام پیشنهاد را پذیرفتی؟ «" + keys.join("»، «") + "» — هر دو همین عدد را دارند." }); return true; }
+    if (!hits.length) return false;
     var E0 = hits.map(function (h) { return h.E; }).sort(function (a, b) { return String(b.e.at).localeCompare(String(a.e.at)); })[0], hits0 = hits.filter(function (h) { return h.E === E0; });
     var nOf = function (t) { return numOccs(String(t || "")).map(function (o) { return o.v; }); }, nB = nOf(E0.e.from && E0.e.from.n);
     /* دورِ ۲۹ (C143/C142؛ C29-10 pwC1 «آره، همون ۶۰ میلیون درسته» رد شد چون «۵» ِ قیمت با «۵ میلی‌متر» یکی گرفته شد): «بعداً اصلاح شد» فقط وقتی اصلاحِ بعدی همان داده است —
@@ -6625,7 +6667,7 @@
     var mid = msgId(u); hits.forEach(function (h) { h.it.acc = { at: at, mid: mid, base: E0.e.from ? E0.e.from.n : "" }; });
     ents.forEach(function (E) { if (E.pg && hits.some(function (h) { return h.E === E; })) S.put(E.pg); });
     var still = []; (E0.e.items || []).forEach(function (it) { if (it.acc) return; var k = it.re == null ? fmtV30(it) + " ⇒ ؟" : pk(it); if (still.indexOf(k) < 0) still.push(k); });
-    s.msgs.push({ role: "sys", at: nowISO(), text: "✓ پیشنهادِ صفحه را پذیرفتی — «" + keys[0] + "» (با «" + clip(E0.e.from.n, 30) + "» به‌جای «" + clip(E0.e.from.o, 30) + "»)؛ نوشتهٔ خودت همان می‌ماند و این مقدار پذیرفته ثبت شد" + (still.length ? "؛ وابسته به همان اصلاح، هنوز کهنه: " + still.join("، ") : "") + "." });
+    s.msgs.push({ role: "sys", at: nowISO(), text: "✓ پیشنهادِ صفحه را پذیرفتی — «" + (Q36.TK36_ACC ? keys[0] : keys.join("»، «")) + "» (با «" + clip(E0.e.from.n, 30) + "» به‌جای «" + clip(E0.e.from.o, 30) + "»)؛ نوشتهٔ خودت همان می‌ماند و این مقدار پذیرفته ثبت شد" + (still.length ? "؛ وابسته به همان اصلاح، هنوز کهنه: " + still.join("، ") : "") + "." });
     return true;
   }
   A.liveAccept28 = accept28;
