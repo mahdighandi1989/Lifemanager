@@ -7,14 +7,14 @@
 | # | step | status |
 |---|---|---|
 | 0 | worktree, labels, card | DONE |
-| 1 | FCTOL2 reads her tolerance whatever the model verdict (pwC2 t16) | code: ML2_FCTOL3 (replay: g2 hit, no card) — tests TODO |
-| 2 | A13 late answer naming the parked card's forecast settles + closes (tD2 t16) | code: ML2_A13B (replay: m4 miss, card closed) — tests TODO |
-| 3 | FCASK2 same question = the row's claim/choice (pwC2 t12) | code: ML2_FCASK3 (V50.asksSame3). Run-3 t12: the model gave NO item at all (fcast_verdict [], uncertain []) ⇒ FCMISS never ran; probe TODO |
-| 4 | FCMISS: no LaTeX numbers, no re-fire while a card for it is open, no raw LaTeX in quotes (s31 t10/t11) | code: ML2_FCMISS2 (V50.clauses2, cardOn7, a41 plain quote) — tests TODO |
-| 5 | one singular verdict, two open rows ⇒ bind the named row or one which-card (s31 t13) | code: ML2_FCBIND (one which-forecast card) — probe t13/t14 TODO |
-| 6 | hedged «شد» before due with the coach saying it stays open ⇒ no card (dB2 t4) | code: ML2_FCHOLD — tests TODO |
-| 7 | FCHELD completion claim = her clause for this forecast only (s20 t3) | code: ML2_FCHELD2 (V50.cutOthers) — tests TODO |
-| 8 | replay run1+2+3, probe, full replay, gates, docs | TODO |
+| 1 | FCTOL3: her tolerance words settle an uncertain verdict (pwC2 t16) | FIXED code+test |
+| 2 | A13B: late verdict naming the parked card's forecast settles + closes it (tD2 t16; probe pwC2 t16 closes q_which_1 too) | FIXED code+test |
+| 3 | FCASK3 asksSame3 (pwC2 t12) | FIXED for the described shape; run-3 recorded t12 = model gave NO item (FCMISS never ran) ⇒ FCMISS2 prompt line, probe asks the card |
+| 4 | FCMISS2: clauses2, number-of-its-own check, no 2nd card on resend, plain formula quote (s31 t10/t11) | FIXED code+test+page test |
+| 5 | FCBIND: one verdict two rows ⇒ named row or ONE which card (s31 t13) | FIXED (which card; a1 stays open in replay: her recorded t14 never answers it) |
+| 6 | FCHOLD (dB2 t4) | FIXED code+test |
+| 7 | FCHELD2 cutOthers (s20 t2/t3) | FIXED code+test |
+| 8 | replay run1+2+3, probe, full replay, gates, docs | probe 13 calls / 90 317 tok; table run3 b7p 31/1/0, ✗miss 0, ✗q 1 (s31 t13); docs DONE; node gates + b6/b7 page + fcswitch green; coachctx/shadow/replay + full replay RUNNING |
 
 ## Next step
-Code dc7a2096. Next: red-first tests test_ml2_b7.js (+ page test), real-model probe (ml2b7_tools/probe.js → kit/ml2fc/probe_b7), table, full replay, gates, docs.
+Wait for page tests (S/b7/pagetests.log) and the full replay (S/b7/fr/progress.txt, script ml2b7_tools/fullreplay.sh, pid in S/b7/fr_main.pid); then hand-back reports/ml2fc/ml2b7_handback.md.

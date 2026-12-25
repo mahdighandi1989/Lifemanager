@@ -25,6 +25,7 @@ updated_at: "2026-12-21T12:00:00Z"
 updated_at: "2026-12-24T09:00:00Z"
 updated_at: "2026-12-24T12:00:00Z"
 updated_at: "2026-12-25T19:00:00Z"
+updated_at: "2026-12-25T23:59:00Z"
 merged_from: []
 ---
 
@@ -1079,3 +1080,26 @@ a turn where none was allowed and no needed question missing.
 2. When a structured field and a free span disagree, the field is the model's statement. Use the span only to verify it.
 3. Under a switch, gate every old decider, including actions another agent sends. Mark what an old decider wrote so the new owner can still change it.
 4. After each fix, list the later turns whose context it changes, and re-run the model on those turns before claiming the result.
+
+## Update 2026-12-25 — check the recorded turn before trusting the diagnosis, and a number has a token behind it (Pólya «ml2-b7»)
+
+**What happened.** The third live run of the forecast switch passed 7 of 12 scenarios and left seven root causes. Five were page rules that
+read too much: a tolerance rule that only ran on a model verdict, a hold that also swallowed a late verdict naming its own card, «the coach
+already asks» satisfied by any of her numbers, a clause splitter that cut «7.4» and a TeX formula in two, and one verdict word bound to two
+forecasts. One diagnosis was wrong: the run report blamed the «coach already asks» check for a missing card, but on the recorded turn the
+model had returned no item at all, so the check never ran. Each rule got its own flag and a red test from the recorded turn; the model-side
+gap got a prompt line and a real-model probe, which then gave the needed item.
+
+**Pitfalls.**
+- A report's root cause is a hypothesis. Re-run the recorded turn and read the actual skip / ask trail before fixing the named rule.
+- A number read from text has a token behind it. «74.6 percent» also reads 0.746 and «43 million» also reads 43 000 000; a rule that picks a
+  tolerance or an outcome must take each from its own numeral, never two readings of the same one, and a unit word alone is no number.
+- A splitter on «.» and «,» cuts decimals and formulas. Treat a mark between digits, and anything inside $…$, as part of the token.
+- Broadening a candidate set for one check (all open rows) can loosen another check that uses the same set (a quote of any row). Keep the
+  set each rule needs.
+
+### How to Apply Elsewhere
+1. Before fixing a reported cause, replay the exact recorded input and confirm that the named rule actually ran and decided the outcome.
+2. When a rule needs two numbers from one text (a limit and a value), take them from two different tokens, and test with unit-bearing look-alikes.
+3. Tokenise numbers and formulas before splitting text into clauses.
+4. When a fix widens what a check looks at, list the other checks that read the same widened set and test each on the recorded look-alikes.
