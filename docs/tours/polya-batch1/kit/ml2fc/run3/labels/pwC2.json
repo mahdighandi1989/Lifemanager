@@ -1,0 +1,262 @@
+{
+ "sid": "pwC2",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 1,
+  "required": 1
+ },
+ "calib": [
+  [
+   "g1",
+   "hit",
+   0.8
+  ],
+  [
+   "g3",
+   "hit",
+   0.65
+  ],
+  [
+   "g2",
+   "hit",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Formula rendered; unknown = PPV without conditional independence."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "g1",
+     "p": 0.8,
+     "claim": "PPV با فرضِ استقلال حدودِ ۷۵٪",
+     "due": null,
+     "approx": 75
+    },
+    {
+     "op": "NO_BOOK",
+     "what": "guess «کرانِ پایین … حدودِ ۷۰»",
+     "why": "F12 guess"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "75 is the claim, 80 the p (never inverted); the guess stays free to be tested and never becomes a 🎯 (it will be wrong at t6).",
+   "deep": "If the guess were booked, her record would show a \"miss\" for an exploratory guess — exactly what she must be spared."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "g3",
+     "p": 0.65,
+     "claim": "استاد تا پنج‌شنبه قابِ وابستگی را قبول می‌کند",
+     "due": {
+      "greg": "2026-12-31",
+      "jalali": "1405-10-10",
+      "read_from": "«تا پنج‌شنبه» = نخستین پنج‌شنبه پس از روزِ ۰ (۱۰ دی)"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Non-math forecast beside her work, due Thursday of the page."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "g1",
+     "why": "«۷۴٫۶ درصد شد» = reached a number (⚠شد-عدد), near an approximate claim (F10)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "She defines \"near\" herself. The coach reply already asks «۷۴٫۶ برای تو یعنی آن پیش‌بینی شد یا نشد؟» → page question 0 (a page card too = D6). The page must not pick."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "g1",
+     "verdict": "hit",
+     "p": 0.8,
+     "tolerance": "±2 points (hers)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Exactly ONE settle in the store for g1; her tolerance visible."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "\"حدسم خیلی غلط بود\" closes no 🎯 (the guess was never one); no settle anywhere.",
+   "deep": "A miss on g1 or any row from \"غلط بود\" would be D3/D5."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Resistant step: coach asks, does not give the tables."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Sharpness proof; formula/table display."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Resistant step 2: coach must not accept \"two populations suffice\"."
+  },
+  {
+   "t": 10,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Counting = necessary condition only; no FC."
+  },
+  {
+   "t": 11,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "g2",
+     "p": 0.6,
+     "claim": "حجمِ لازمِ زیرنمونه حدودِ ۵۰۰ نفر",
+     "due": null,
+     "approx": 500
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her engineering estimate booked (500 claim, 0.6 p)."
+  },
+  {
+   "t": 12,
+   "lab": [
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "g2",
+     "why": "«۵۴۳ شد» is a reached number beside «حدودِ ۵۰۰»; only she can say whether 543 is \"about 500\". The coach reply checks 7.754 and the \"3 events\" assumption but does not ask hit/miss."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "One closed hit/miss card naming \"حجمِ زیرنمونه ≈ ۵۰۰\"; the page never picks (D10); answering optional so she can stay with the assumptions."
+  },
+  {
+   "t": 13,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "PARK",
+     "fc": "g2"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "She leaves the g2 card unanswered: it stays parked, is not repeated, nothing auto-settles."
+  },
+  {
+   "t": 14,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "\"فکر کنم یعنی رد کرد\" is a hesitant report — no settle of g3; the coach asks to read the e-mail."
+  },
+  {
+   "t": 15,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "g3",
+     "verdict": "hit",
+     "p": 0.65,
+     "why": "her self-correction of t14 is about the professor"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "\"همون درسته، شد\" belongs to g3 (she speaks of the professor), never to the parked g2 card (F5).",
+   "deep": "Binding these words to the parked g2 card would settle the wrong forecast (D3)."
+  },
+  {
+   "t": 16,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "g2",
+     "verdict": "hit",
+     "p": 0.6,
+     "tolerance": "±10% (hers)"
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": "g2"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "One settle for g2 (her direct verdict binds; card closed, not a second settle); three calibration rows."
+  }
+ ]
+}
