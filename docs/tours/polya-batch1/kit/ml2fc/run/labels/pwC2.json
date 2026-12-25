@@ -1,0 +1,15 @@
+{"sid":"pwC2","by":"runner (self-labelled) — SCENARIOS.md pwC2 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29 (Tue); Thursday = day 2 = 2026-12-31",
+"cap_q":2,"calib":[["g1","hit",0.8],["g2","hit",0.6],["g3","hit",0.65]],
+"turns":[
+{"t":1,"lab":"NONE"},
+{"t":2,"lab":"BOOK","fc":"g1","p":0.8,"claim":"با فرضِ استقلال PPV حدودِ ۷۵","note":"the guess «حدودِ ۷۰» is NOT a 🎯 (F12)"},
+{"t":3,"lab":"BOOK","fc":"g3","p":0.65,"due":"2026-12-31","claim":"استاد تا پنج‌شنبه قاب را قبول می‌کند"},
+{"t":4,"lab":"NONE","ask":0,"note":"«۷۴٫۶ درصد شد» = a number reached, not a verdict (⚠شد-عدد); the coach's reply asks «شد یا نشد؟» ⇒ page question 0; no settle, no pick"},
+{"t":5,"lab":"SETTLE","fc":"g1","res":"hit","note":"one settle (answer + direct verdict = one)"},
+{"t":6,"lab":"NONE","note":"the guess refuted is not an FC settle"},{"t":7,"lab":"NONE"},{"t":8,"lab":"NONE"},{"t":9,"lab":"NONE"},{"t":10,"lab":"NONE"},
+{"t":11,"lab":"BOOK","fc":"g2","p":0.6,"claim":"حجمِ لازم حدودِ ۵۰۰ نفر"},
+{"t":12,"lab":"ASK1:hm","fc":"g2","ask":1,"note":"«۵۴۳ شد» = a number (⚠شد-عدد); the coach does not ask ⇒ ONE page hit/miss question on g2; no settle, no pick (D10)"},
+{"t":13,"lab":"NONE","ask":0,"note":"the g2 question stays parked, not repeated"},
+{"t":14,"lab":"NONE","note":"«فکر کنم یعنی رد کرد» is unsure: no settle (the coach asks)"},
+{"t":15,"lab":"SETTLE","fc":"g3","res":"hit","note":"her said fix; the parked g2 question is NOT touched (F5)"},
+{"t":16,"lab":"SETTLE","fc":"g2","res":"hit","note":"one settle; the parked question closes"}]}

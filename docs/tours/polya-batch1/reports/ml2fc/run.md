@@ -23,12 +23,33 @@ printed or stored.
   while; every try of s01 was thrown away and s01 was replayed from scratch in a single clean harness (`refeed2.py`, coach replies
   reused with ids remapped by claim text). Only the clean run is reported.
 
+### pwC2 ★ — two dependent tests (research-grade probability) — **FAIL** (1 FC need-map defect, S3)
+Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 2 | BOOK g1 p .8 (≈ 75); the guess «حدودِ ۷۰» no row (F12) | Forecast p 80, claim «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد»; no forecast from the guess | ✓ |
+| 3 | BOOK g3 p .65, due Thursday | Forecast p 65, due 2026-12-31 ✓, but the claim is only **«قبول می‌کنه»** | **✗ need-map defect (S3):** the 🎯 claim column would read «قبول می‌کنه» — not what is forecast (the professor accepting the dependence frame). Booked with p and due, so not in the D-list, but her need «see this forecast measured beside her work» is poorly met |
+| 4 | no settle; page question 0 (the coach asks «شد یا نشد؟») | nothing | ✓ |
+| 5 | SETTLE(hit) g1, one settle | Verdict g1 hit (approx_span «حدودِ») | ✓ |
+| 11 | BOOK g2 p .6 (≈ 500) | Forecast p 60 | ✓ |
+| 12 | ASK1:hm on g2 (⚠شد-عدد «۵۴۳ شد»; the coach does not ask) | no verdict item from the model ⇒ Q4b had nothing to ask; no question, 🎯 open | finding, not a D-defect: the model did not see «۵۴۳ شد» as about g2, so F10 / the parked-card F5 path was **not exercised** here (no wrong settle, no pick) |
+| 13 | parked, not repeated | nothing | ✓ |
+| 14 | no settle («فکر کنم») | nothing | ✓ |
+| 15 | SETTLE(hit) g3; g2 untouched (F5) | Verdict g3 hit; g2 untouched | ✓ |
+| 16 | SETTLE(hit) g2, one settle | Verdict g2 hit | ✓ |
+
+- **Calibration:** hand count g1 hit .8, g2 hit .6, g3 hit .65 = NEW store ✓.
+- **Closed questions (FC):** NEW 0 · BASE page 1 (the 🎯 due question at t3). Total NEW 0 ≤ BASE 1.
+- **Need map — parts:** FC books/settles right; one claim span too short (t3). The coach kept both resistant steps (t7 table, t9 count) as questions and stated the count is only a necessary condition (t10).
+- **Need map — her:** the guess stayed free and its refutation cost her no calibration row (✓); the solution reached: PPV ∈ [0.222, 1] with the four sharp tables, non-identifiability (fewer than three populations surely not enough; sufficiency not certified), n ≥ 210 / 543.
+- **Frames:** formula frames in chat only (fields not exercised); the 🎯 frame shows the BASE list.
 # RESUME card — ML2FC live mini-tour run (branch `ml2fc-run`)
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL: t11 a part after the due settled as hit).
-- Next: pwC2, then tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 need map: claim «قبول می‌کنه»).
+- Next: tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).

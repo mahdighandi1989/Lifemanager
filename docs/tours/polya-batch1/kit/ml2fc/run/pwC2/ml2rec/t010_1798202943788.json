@@ -1,0 +1,275 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72uhm1p03",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2026-12-29T09:04:19.261Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "یه جمعیت: ۳ درجه، ۷ پارامتر. دو جمعیت: ۶ درجه؛ بی‌وابستگی ۶ پارامتر — هوی–والتر — ولی با $\\psi$ ها ۸. پس دست‌کم سه جمعیت با شیوعِ متفاوت. من فقط یکی دارم."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "آهان، جدول: بیمار (0.7, 0.2, 0.1, 0)، سالم (0.05, 0, 0.05, 0.90). همه نامنفی، حاشیه‌ها درست. برای کرانِ بالا سالم (0, 0.05, 0.10, 0.85). پس کران‌ها تیزن و PPV واقعاً می‌تونه هر جای $[0.222,1]$ باشه."
+   },
+   {
+    "id": "u9",
+    "text": "پس $\\psi$ ها رو از خودِ داده‌هام برآورد می‌کنم. با دو تا جمعیت حله دیگه؟"
+   }
+  ],
+  "reply": "شمارشت درست است: با ψ ها دو جمعیت ۶ درجه در برابرِ ۸ پارامتر کم است، پس کمتر از سه جمعیت قطعاً بس نیست. ولی این شمارش فقط شرطِ لازم است؛ این‌که سه جمعیت «بس» باشد به ژاکوبیِ تمام‌رتبه، شیوع‌های متمایز و $Se+Sp\\neq1$ بستگی دارد و اثبات‌نشده می‌ماند. با یک جمعیت، چه راهِ عملیِ دیگری برای دانستنِ $a_N$ داری؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t9#pl1",
+     "text": "$\\psi$ ها رو از خودِ داده‌هام برآورد می‌کنم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "قبول می‌کنه",
+     "p": 65
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    },
+    {
+     "id": "t7#g1",
+     "text": "شاید هیچ توزیعی واقعاً به ۲۲ درصد نرسه"
+    },
+    {
+     "id": "t9#g1",
+     "text": "با دو تا جمعیت حله دیگه؟"
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "(0.02*0.72)/(0.02*0.72+0.98*0.005)",
+     "inputs": [],
+     "result": "0.746",
+     "result_span": "0.746"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "0.014/(0.014+0.049)",
+     "inputs": [],
+     "result": "0.222",
+     "result_span": "0.222"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u10\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"من فقط یکی دارم\",\n        \"name\": \"تعداد جمعیت‌ها\",\n        \"value\": \"1\",\n        \"value_span\": \"یکی\",\n        \"unit\": \"\",\n        \"problem_ref\": \"t1#new:1\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [\n    {\n      \"span\": \"دست‌کم سه جمعیت با شیوعِ متفاوت\",\n      \"kind\": \"partial\",\n      \"value\": \"3\",\n      \"problem_ref\": \"t1#new:1\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [\n    {\n      \"guess_id\": \"t9#g1\",\n      \"res\": \"refuted\",\n      \"span\": \"دو جمعیت: ۶ درجه؛ بی‌وابستگی ۶ پارامتر — هوی–والتر — ولی با $\\\\psi$ ها ۸. پس دست‌کم سه جمعیت با شیوعِ متفاوت.\"\n    }\n  ],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "من فقط یکی دارم",
+     "name": "تعداد جمعیت‌ها",
+     "value": "1",
+     "value_span": "یکی",
+     "unit": "",
+     "problem_ref": "t1#new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "دست‌کم سه جمعیت با شیوعِ متفاوت",
+    "kind": "partial",
+    "value": "3",
+    "problem_ref": "t1#new:1",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [
+   {
+    "guess_id": "t9#g1",
+    "res": "refuted",
+    "span": "دو جمعیت: ۶ درجه؛ بی‌وابستگی ۶ پارامتر — هوی–والتر — ولی با $\\psi$ ها ۸. پس دست‌کم سه جمعیت با شیوعِ متفاوت."
+   }
+  ],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Datum",
+   "at": "2026-12-29T09:04:19.261Z",
+   "src_msg": "u10",
+   "span": "من فقط یکی دارم",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#n1",
+    "name": "تعداد جمعیت‌ها",
+    "value": "1",
+    "unit": "",
+    "value_span": "یکی",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_2",
+   "kind": "Result",
+   "at": "2026-12-29T09:04:19.261Z",
+   "src_msg": "u10",
+   "span": "دست‌کم سه جمعیت با شیوعِ متفاوت",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#r1",
+    "kind": "partial",
+    "value": "3",
+    "step": "",
+    "text": "دست‌کم سه جمعیت با شیوعِ متفاوت",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t10_3",
+   "kind": "GuessRes",
+   "at": "2026-12-29T09:04:19.261Z",
+   "src_msg": "u10",
+   "span": "دو جمعیت: ۶ درجه؛ بی‌وابستگی ۶ پارامتر — هوی–والتر — ولی با $\\psi$ ها ۸. پس دست‌کم سه جمعیت با شیوعِ متفاوت.",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "guess_id": "t9#g1",
+    "res": "refuted"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 15309,
+ "usage": null
+}
