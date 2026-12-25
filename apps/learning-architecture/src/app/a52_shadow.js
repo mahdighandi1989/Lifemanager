@@ -434,8 +434,8 @@
     (bx.state.fcasts || []).forEach(function (f) {
       var id = SH.fcRecId(s && s.id, f), old = S.get ? S.get(id) : null, r = old ? copy(old) : { id: id, type: "fcast", dim: "s_decision", created: str(f.at || nowAt()) };
       r.q = str(f.q); r.p = f.p == null ? null : Number(f.p); r.due = str(f.due);
-      /* ml2-b6 (ML2_FCDUE2, run2 tD2 t5 «موعد Invalid Date»): only a calendar day is a due — a due the model left «unresolved» (or any other
-         non-day) is no day on the row: «بی موعد» (the forecast is booked; the day stays hers to give) */
+      /* ml2-b6 (ML2_FCDUE2, run2 tD2 t5 «due: Invalid Date»): only a calendar day is a due — a due the model left «unresolved» (or any other
+         non-day) is no day on the row: «no due» (the forecast is booked; the day stays hers to give) */
       if (fl6("ML2_FCDUE2") && !/^\d{4}-\d{2}-\d{2}$/.test(r.due)) r.due = ""; r.src = { chat: str(s && s.id), mid: str(f.src && f.src.mid), quote: str(f.src && f.src.quote) };
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;

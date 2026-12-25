@@ -15,10 +15,10 @@
 | 6 | unresolved due never written | FIXED code+page test (ML2_FCDUE2 in applyFC) |
 | 7 | one sentence/one confidence/«هر دو» ⇒ one forecast | FIXED code+test (ML2_FCONE + V50.partNamed for A11) |
 | 8 | omitted near-number verdict | FIXED (ML2_FCMISS page hold + card; prompt line: probe dB2 t8 gives uncertain «رایتینگ ۶»; uncertain verdict holds only its overlap) |
-| 9 | replay run1 + run2, probe, full replay, gates, docs | replay+probe DONE (run2 b6p 32/0/0, 0 ✗q, 0 miss; run1 31/1/0); docs written (WORKLOG 219, PROGRESS 216, HANDBOOK §12 154, AUDIT_LOG, design §4.1, REMOVAL row, experiences); full replay RUNNING (S/b6/fr, tool ml2b6_tools/fullreplay.sh, base S/wt_b6base); then build.py + gates |
+| 9 | replay run1 + run2, probe, full replay, gates, docs | DONE — run2 b6p 32/0/0, 0 ✗q, 0 miss; run1 31/1/0; full replay flags off 0 changed vs base (16 = base's own order flips, det.md); all test_ml2_* NO ERRORS; ml2_rec 0 bad; build --check in sync; docs gate 14 |
 
 ## Commits
 - 18f47452 code · 10528b3d tests (test_ml2_b6.js 55 green / 23 red on base src; test_ml2_b6_page.js 13 green)
 
 ## Next step
-Wait for the full replay (resume: rerun fullreplay.sh — finished batches are skipped); then build.py (docs changed: bundle out of sync until then) + --check, page tests (fcswitch, shadow, coachctx, replay, b6_page), docs gate 14, hand-back ml2b6_handback.md.
+DONE — hand-back `reports/ml2fc/ml2b6_handback.md` delivered to the coordinator. Next (coordinator): run 3 live with fresh blind labels.

@@ -64,7 +64,19 @@ valid» — no tokens; rerun through the proxy. Note: dB2 t9 and s32 t3 / t8 wer
 skip, uncertain-verdict overlap); their contexts differ only in one open row, the outputs were re-scored with the final code.
 
 ## Gates
-FULLREPLAY_AND_PAGE_GATES
+- `tests/test_ml2_*.js`: every one NO ERRORS — node: b6 55, b5 53, b4 68, b3 61, b2 48, b1 32, store 6692, verify 630, ask 126, score 125,
+  eval_schema, extract 53, real_arm 45; page: b6_page 13, fcswitch 19, coachctx 41 (flag-off prompts unchanged), shadow 76 (its purity
+  section first caught a Persian word in a new a52 comment — replaced, comment only, purity re-run 3/3), replay NO ERRORS.
+- Red-first: `test_ml2_b6.js` with `LLA_SRC` = the 9d303629 sources: 23 failed / 21 passed (every section red; the passes are its flag-off
+  checks); `test_ml2_b6_page.js` on the 9d303629 build: 9 failed / 4 passed (the 4 are the flag-off checks).
+- `tests/ml2_rec.js check`: 34 runs / 663 records / **0 bad**; `ml2b6_tools/validate.js`: the 121 + 122 kit records and the 20 probe outputs
+  validate with X48.validate — 263 / **0 bad**.
+- `build.py` + `--check`: in sync. Docs gate 14 (`pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py`): 14 passed.
+- **`tests/tour1_r31_fullreplay.js`, flags off, base 9d303629 (built in its own worktree, docs/supervisor/ownership.json included) vs ml2-b6**
+  (all 112 runs, 8 281 turns, NONREPRO excluded; `ml2b6_tools/fullreplay.sh`, reports `ml2b6_fullreplay/`): 0 changed in 109 runs; 16
+  changed turns in B_s19 (9), C_pC2 (2), D_tD2 (5) — all order flips of same-time records. Re-dumped alone: base vs base gives the same 16,
+  base vs ml2-b6 gives **0** (`ml2b6_fullreplay/det.md`). ⇒ with the flags off the page is unchanged.
+- Not run here (repo gate, the merge's job): `python -m pytest tests/ -q` and `cd frontend && npm run build`.
 
 ## Known limits / open (honest)
 - Her closed answer to the two-readings card is recorded but applies nothing in the store (design: a bound answer applies no effect); the
