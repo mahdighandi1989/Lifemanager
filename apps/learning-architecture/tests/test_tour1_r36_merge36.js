@@ -4,12 +4,16 @@
 //      گزارشی که past را گفت و plan_done نداد همان داوریِ bind35 است ⇒ پیشنهاد نیست. پرچم روشن ⇒ هر نوبتِ نشان‌داده «دید» (bind35).
 //  (b) M36_R3: ردیفِ «روزش گذشت — انجام شد؟» که پس از پیامِ پیشینِ او در «امروز» ساخته/نشان داده شد پرسیده شده است ⇒ «گزارش رو فرستادم» همان را می‌بندد؛ ردیفی که از آن پیام به این سو
 //      نشان داده نشد بسته نمی‌شود. پرچم روشن ⇒ فقط سطرِ گفت‌وگو (bind35).
+//  (c) M36_RETRY (rulings36 §take36-2، C35-10 pwC1 p30): ردِ «نقل از پیامِ فعلی» (take36) در پرامپتِ نوبتِ بعد با دستورِ «دوباره بفرست، نپرس» می‌آید و ارسالِ دوبارهٔ مدل با نقلِ درست و
+//      همان fix با همان پیامِ اصلاح سنجیده می‌شود ⇒ اصلاح می‌نشیند، بی پرسش. هم‌شکلِ منفی: fix ِ دیگر ⇒ رد. پرچم روشن ⇒ مثلِ پیش (رد؛ «از خودش جویا شو»). بازپخش از tests/fixtures/r35_tour.
 const { chromium } = require('./lla_boot.js');
 const path = require('path');
 const fs = require('fs');
 const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'dist', 'learning-architecture.html'));
 const SRC = fs.readFileSync(path.join(__dirname, 'test_tour1_r29_dates_bank.js'), 'utf8');
 const HELPERS = eval('(' + SRC.split('const HELPERS = ')[1].split('\n};\n')[0] + '\n})');
+process.env.LLA_FX_DIR = process.env.LLA_FX_DIR || path.join(__dirname, 'fixtures', 'r35_tour');
+const { replayRun } = require('./tour1_r31_fullreplay.js');
 const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.getTime(); })();   /* ۱۰:۰۰ ِ تهرانِ امروز */
 (async () => {
   let b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); const errors = []; let ctx = null, p = null, n = 0;
@@ -56,6 +60,23 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
     X('(b) look-alike: a row not shown since her previous message was not asked ⇒ not closed, the row stays', !CLOSED(r) && r.rows.length === 1, r); }
   { const r = await caseB(['M36_R3'], 'today');
     X('(b) M36_R3 on: only the chat line counts (bind35) ⇒ not closed, the row stays', !CLOSED(r) && r.rows.length === 1, r); }
+
+  /* ---------- (c) ---------- */
+  const caseC = async (flags, fix) => { const R = await replayRun(b, 'C_pwC1', { rich: false, upto: 84, q31: flags });
+    try { return await R.page.evaluate(async (fix) => { const s = APP.ASSIST.cur(), cap = [];
+      const act = [{ do: 'coach_state', ph: 'e', said: [], ans: [], stuck: false, fail: false, role: 'self', retract: { msg: '۲٫۵ هکتاره', key: 'datum:مساحت', what: 'fact', fix: fix, old: '۲٫۵ هکتار' } }];
+      APP.callAI = async (sys, user, opts) => { cap.push(String(user)); const t = JSON.stringify({ reply: 'باشه.', status: 'related', memory: 'm', actions: act }); return opts && opts.withMeta ? { text: t, files: [] } : t; };
+      await APP.ASSIST.send('باشه.'); for (let i = 0; i < 80 && APP.ASSIST.busy(); i++) await new Promise(z => setTimeout(z, 100));
+      const M = s.msgs, lu = M.map(m => m.role).lastIndexOf('user'), blk = cap.map(u => { const i = u.indexOf('# اصلاحی که صفحه نپذیرفت'); return i >= 0 ? u.slice(i, i + 1200) : ''; }).filter(Boolean)[0] || '';
+      return { blk, sys: M.slice(lu + 1).filter(m => m.role === 'sys').map(m => String(m.text || '')) }; }, fix); } finally { await R.close().catch(() => { }); } };
+  const LANDED = (r) => r.sys.some(x => /^✓ اصلاح شد/.test(x) && /۳ هکتار/.test(x));
+  { const r = await caseC([], '۳ هکتار');
+    X('(c) M36: the refusal reason reaches the next prompt with «re-send, do not ask her»', /پیامِ فعلی|همین پیامِ تازه/.test(r.blk) && /از او نپرس/.test(r.blk) && !/از خودش جویا شو/.test(r.blk), r);
+    X('(c) M36: the model\'s re-send with the earlier message\'s clause and the same fix lands, checked against her correction message; no question to her about it', LANDED(r) && !r.sys.some(x => /کدام|مقدارِ درست را نگفتی/.test(x)), r); }
+  { const r = await caseC([], '۴ هکتار');
+    X('(c) look-alike: a re-send with another fix is not that correction ⇒ refused, nothing changed', !LANDED(r) && r.sys.some(x => /انجام نشد/.test(x)), r); }
+  { const r = await caseC(['M36_RETRY'], '۳ هکتار');
+    X('(c) M36_RETRY on: the old path (the coach is told to ask her; the re-send is refused)', /از خودش جویا شو/.test(r.blk) && !LANDED(r), r); }
 
   await b.close();
   console.log(errors.length ? 'ERRORS (' + errors.length + '/' + n + '):\n' + errors.join('\n') : 'NO ERRORS (' + n + ' checks)');

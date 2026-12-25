@@ -811,7 +811,7 @@
         if (x0 && !okNow(x0) && !x0.wait && !(x0.her === "no" && !x0.reAt)) { var w0 = x0.verdict, k0 = fixK(x0, it0.t, at, !(ns.length === 1 || strong29(x0, it0))); if (k0) ch.push({ n: x0.n, k: k0, was: w0 }); if (k0 === "fix") ch = ch.concat(pageFix(relink(old), ut, at)); } }
       if (!ch.length) { if (G.pg) S.put(G.pg); return; }
       relink(old); old.upAt = at; old.turns = 0;
-      try { var st28 = old.steps.filter(function (y) { return !!y.stale; }); prop28(old, at, ut); old.steps.forEach(function (y) { if (y.stale && st28.indexOf(y) < 0) ch.push({ n: y.n, k: "stale" }); }); relink(old); } catch (e) { }   // دورِ ۲۸: پیشنهادِ دقیقِ وابسته‌ها پس از اصلاحِ خودش
+      try { var st28 = old.steps.filter(function (y) { return !!y.stale; }); prop28(old, at, ut, { pid: pid, sid: s && s.id }); old.steps.forEach(function (y) { if (y.stale && st28.indexOf(y) < 0) ch.push({ n: y.n, k: "stale" }); }); relink(old); } catch (e) { }   // دورِ ۲۸: پیشنهادِ دقیقِ وابسته‌ها پس از اصلاحِ خودش
     }
     markWait(s, pid, old);
     if (pid && G.pg) { G.L.prior = old; S.put(G.pg); }
@@ -973,13 +973,18 @@
   /* دورِ ۲۸ (prior، بانکِ R28 #221/#234؛ B28·D9): «تانکر رو درست کردم: ۱۰۰۰۰۰ ÷ ۸۰۰۰ = ۱۲٫۵ بار» — گامِ ۴ («۱۵ × ۲۰۰ = ۳۰۰۰ هزار») فقط «وابسته به گامِ ۳ که اصلاح شد» می‌گرفت،
      بی پیشنهادِ دقیق؛ پس «آره، همون ۲۵۰۰ درسته» (C68/C87) چیزی نداشت که بپذیرد. حالا وقتی گامی به دستِ خودش اصلاح شد و عددِ نتیجه‌اش عوض شد، هر گامِ وابسته‌ای که
      عددِ کهنه را دارد پیشنهادِ بازحسابِ دقیقِ همان موتورِ اصلاح (a38 A.livePriorStale، C89) را می‌گیرد: نشانِ «کهنه» با nums (۱۵ ⇒ ۱۲٫۵، ۳۰۰۰ ⇒ ۲۵۰۰) — بی بازنویسی تا «آری» ِ او. */
-  function prop28(pr, at, cur) {
+  /* merge36 (rulings36 §take36-3، بانکِ R28 #221/#234 که پس از stale35 قرمز شد): قاعدهٔ «عملوندِ بی‌خاستگاه» ِ stale35 (a38 orph35، S35_ORPH) «صورتِ مسئله» را خاستگاهِ ثبت‌شده
+     می‌داند، ولی prop28 به موتور فقط متنِ گام‌های دفتر را می‌داد — «۲۰۰» ِ «۱۵ × ۲۰۰ = ۳۰۰۰ هزار» که در صورتِ مسئله («هر بار ۲۰۰ هزار») آمده بی‌خاستگاه خوانده می‌شد و پیشنهادِ
+     دقیقِ «۳۰۰۰ ⇒ ۲۵۰۰» نمی‌آمد. حالا مثلِ راهِ پاسخِ همین دفتر (priorTurn25، EN26) شناسهٔ مسئلهٔ زنده و سشن به موتور می‌رود، پس رکوردهای همان مسئله (صورت، داده‌ها) خاستگاه‌اند.
+     قرنطینه: Q31.M36_PSTMT ⇒ فقط گام‌های دفتر (مثلِ پیش). */
+  function prop28(pr, at, cur, cx36) {
     if (typeof A.livePriorStale !== "function") return;
+    var px36 = (!Q31.M36_PSTMT && cx36 && cx36.pid) ? { pid: cx36.pid, sid: cx36.sid } : {};
     pr.steps.forEach(function (z) { if (!z.fixed || String(z.fixed.at) !== String(at) || !okNow(Object.assign({}, z, { depStale: [] })) || z.stale) return;
       var o = resNums(String(z.fixed.was || "")).pop(), n = resNums(String(z.fixed.t || "")).pop(); if (!o || !n || Math.abs(parseFloat(o) - parseFloat(n)) < 1e-9) return;
       /* گامی که خودش در همین پیام دوباره نوشت و هنوز نمی‌خواند (retry) پیشنهاد نمی‌گیرد — عددِ درست را به او نمی‌دهیم (C29، بانکِ R26 #112) */
       var deps = pr.steps.filter(function (y) { return y.n > z.n && !y.stale && !(y.retry && String(y.retry.at) === String(at)) && !(y.fixed && String(y.fixed.at) >= String(at)) && ((y.dep || []).indexOf(z.n) >= 0 || (y.depStale || []).indexOf(z.n) >= 0); }); if (!deps.length) return;
-      var EN = null; try { EN = A.livePriorStale({ old: fa(o).replace(/\./g, "٫"), fix: fa(n).replace(/\./g, "٫"), cur: cur || "", steps: pr.steps.map(function (y) { return { n: y.n, t: curText(y), dep: y.dep || [] }; }) }); } catch (e) { EN = null; }
+      var EN = null; try { EN = A.livePriorStale(Object.assign({ old: fa(o).replace(/\./g, "٫"), fix: fa(n).replace(/\./g, "٫"), cur: cur || "", steps: pr.steps.map(function (y) { return { n: y.n, t: curText(y), dep: y.dep || [] }; }) }, px36)); } catch (e) { EN = null; }
       if (!EN) return;
       deps.forEach(function (y) { var nums = (EN[y.n] || []).filter(function (q) { return q && q.re != null; }); if (!nums.length) return;
         y.stale = { frag: fa(o).replace(/\./g, "٫"), fix: fa(n).replace(/\./g, "٫"), at: at, nums: EN[y.n], by: "fix28", from: z.n }; y.her = ""; }); });

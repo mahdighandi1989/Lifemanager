@@ -5456,6 +5456,12 @@
   /* قرنطینه (دورِ ۲۱، REMOVAL_CANDIDATES): قاعدهٔ «کلِ درس» ِ دورِ ۲۰ — تکه‌ای که نیمی از واژه‌های درس را داشت کلِ درس را با fix جایگزین می‌کرد (D·s38) */
   AS.R21_QUARANTINE = Object.assign(AS.R21_QUARANTINE || {}, { twoQ20: function (t) { return twoQ20R20(t); }, lessonWhole: function (frag, use, what, lesL) { return hasTok20(frag, use) || (hasTok20(use, frag) && tok20(frag).length * 2 >= tok20(use).length) || (what === "lesson" && !lesL); } });
   /* coach_state.retract — پیش از بقیهٔ گزارش (تا حدسِ درستِ همین پیام تکرار نشود)؛ رکوردهای تازهٔ این نوبت شناسهٔ پیامِ منبع را می‌گیرند */
+  function retry36(s, xs, um) { if (Q31.M36_RETRY || !s || !um) return null; var N = (s.coach || {}).retNote, x = Array.isArray(xs) ? xs[0] : xs;
+    if (!N || !x || !(N.refused || []).some(function (e) { return /پیامِ فعلی/.test(String(e)); }) || N.cur === msgId19b(um)) return null;
+    var U = (s.msgs || []).filter(isUser), i = U.indexOf(um); if (i < 1 || msgId19b(U[i - 1]) !== N.cur) return null;
+    var fx = qNorm(txtOf(x.fix)), fr = qNorm(txtOf(x.msg || x.span || x.frag)); if (!fx || fx !== qNorm(N.fix || "") || !fr || fr === qNorm(N.frag || "")) return null;
+    return U[i - 1]; }
+  AS.retry36 = retry36;
   function recs19b(s) { var C = s.coach || {}; return [].concat(s.plans || [], C.guesses || [], s.promises || [], s.coachEv || [], C.ansLog || [], C.ownLog || [], C.guess ? [C.guess] : []); }
   if (!AS.DO.coach_state._r19b) {
     var rawCS19b = AS.DO.coach_state;
@@ -5463,18 +5469,24 @@
       var s = AS._turnSession; if (!s || !a || typeof a !== "object") return rawCS19b.apply(this, arguments);
       var um = lastUserMsg(s), mid = msgId19b(um), before = recs19b(s), info = "", run = null;
       /* RO1/RO3/RO4 (دورِ ۲۰): همان موتورِ ✏️ (retractRun20)؛ ردشده ⇒ یک سطرِ ساده برای خودش (یادداشتِ کنش، نه «✓») و دلیل برای مدل در نوبتِ بعد */
-      if (a.retract && um) run = retractRun20(s, a.retract, um, { same: false, act: a });
+      /* merge36 (rulings36 §take36-2، C35-10 C pwC1 p30): اصلاحی که صفحه نپذیرفت چون نقلِ مدل از همان پیامِ اصلاح بود (take36 TK36_CUR) گم نمی‌شود — دلیلش در پرامپتِ نوبتِ بعد
+         می‌آید (retNote ⇒ «# اصلاحی که صفحه نپذیرفت») و مدل همان اصلاح را با نقلِ درست (عبارتِ پیامِ پیشینش) و همان fix دوباره می‌فرستد؛ صفحه آن را با **همان پیامِ اصلاحش** می‌سنجد
+         (مقدارِ درست و نشانهٔ اصلاح در آن پیام است، نه در پیامِ تازه) — هیچ پرسشی به او نمی‌رسد. فقط وقتی: ردِ پیشین همین دلیل را داشت، پیامِ ردشده درست پیش از پیامِ کنونی است،
+         و fix ِ تازه همان fix است. قرنطینه: Q31.M36_RETRY ⇒ مثلِ پیش (fix فقط از پیامِ تازه؛ دستور «از خودش جویا شو»). */
+      var umR = um; try { var r36 = retry36(s, a.retract, um); if (r36) umR = r36; } catch (eR36) { umR = um; }
+      if (a.retract && um) run = retractRun20(s, a.retract, umR, { same: false, act: a });
+      if (umR !== um && run) { try { (s.coach || {}).retry36 = { at: nowIso(), cur: msgId19b(umR), ok: !!(run && run.res) }; } catch (eR) { } }
       var a2 = a; if (a.retract) { a2 = Object.assign({}, a); delete a2.retract;
         if (run && run.res && run.res.R.what === "plan") delete a2.plan; if (run && run.res && run.res.R.what === "guess") delete a2.guess; }
       var out = rawCS19b.call(this, a2);
       try { recs19b(s).forEach(function (r) { if (r && typeof r === "object" && before.indexOf(r) < 0 && !r.src && mid) r.src = mid; });
-        if (run && run.res) { retractPost20(s, um, run); /* دورِ ۲۶ (Q2): سطرِ او هرگز «چه چیزی کهنه شد» را نمی‌بُرد — چهار تغییرِ نخست، سپس هر سطرِ کهنگی/دفتر، و شمارِ بقیه (صادقانه) */
+        if (run && run.res) { retractPost20(s, umR, run); /* دورِ ۲۶ (Q2): سطرِ او هرگز «چه چیزی کهنه شد» را نمی‌بُرد — چهار تغییرِ نخست، سپس هر سطرِ کهنگی/دفتر، و شمارِ بقیه (صادقانه) */
           if (run.res.ch.length) { var CH26 = run.res.ch, top26 = CH26.slice(0, 4), key26 = CH26.slice(4).filter(function (t) { return /^عددهای حساب‌شده|دیگر برقرار نیست|حساب شده بود؟|کهنه|^دفترِ «کارِ پیشینِ تو»|داوریِ/.test(String(t)); }), rest26 = CH26.length - top26.length - key26.length;
             info = "✓ اصلاح شد: " + top26.concat(key26).join(" · ") + (rest26 > 0 ? " · و " + fa(rest26) + " تغییرِ دیگر" : "") + askUser20(run.res.out); }
           else info = askUser20(run.res.out, true); }
         else if (run && run.errs.length) info = s.coach && s.coach.retNote && s.coach.retNote.res && (s.coach.retNote.res.ask || []).some(function (q) { return q.field === "value"; }) ? "مقدارِ درست را نگفتی — چه بود؟ (چیزی عوض نشد.)" : "این اصلاح انجام نشد: " + plainErr20(run.errs[0]) + " — چیزی عوض نشد.";
         if (run && run.ask31) info = (info ? info + " · " : "") + run.ask31.line;   // پایلوتِ F8: پرسشِ بسته
-        if (run && run.res) stampT1_35(s, mid);   // دورِ ۳۵: پایانِ بازهٔ اصلاح پس از همهٔ اثرهای همین کنش
+        if (run && run.res) stampT1_35(s, msgId19b(umR));   // دورِ ۳۵: پایانِ بازهٔ اصلاح پس از همهٔ اثرهای همین کنش
         S.put(s); } catch (e) { console.warn(e); }
       /* دورِ ۲۳ (Q4، بانکِ R23 #109): سطرِ صفحه دربارهٔ اصلاح به ضمیرِ همین گفت‌وگو — «شما» برای گفت‌وگوی «شما» (متنِ گیومه، یعنی حرفِ خودش، دست نمی‌خورد) */
       try { if (info && AS.convRegister && AS.convRegister(s, String((um && um.text) || "")) === "shoma") info = String(info).split(/(«[^»]*»)/).map(function (p0, i0) { return i0 % 2 ? p0 : toShoma(p0); }).join(""); } catch (e) { }
@@ -5596,7 +5608,9 @@
       if (N.ask31) out.push("# اصلاحی که صفحه از خودش پرسید" + (N.same ? "" : " (نوبتِ پیش)") + "\n" + CTX18 + "گزارشِ اصلاحِ تو («" + String(N.frag || "").replace(/[«»]/g, "") + "» ⇐ «" + String(N.fix || "").replace(/[«»]/g, "") + "») با پیام‌های خودش جور بود، ولی صفحه پیش از عوض کردن یک پرسشِ بسته از خودش کرد: «" + String(N.ask31).replace(/[«»]/g, "") +
         "» — هیچ رکوردی عوض نشد. همان پرسش را دوباره نپرس و «عوض شد» نگو؛ اگر جوابش «بله/نه» بود، صفحه خودش ثبت می‌کند." + resJ);
       else if (N.refused && N.refused.length) out.push("# اصلاحی که صفحه نپذیرفت" + (N.same ? "" : " (نوبتِ پیش)") + "\n" + CTX18 + "درخواستِ اصلاحِ «" + String(N.frag || "").replace(/[«»]/g, "") + "» ⇐ «" + String(N.fix || "").replace(/[«»]/g, "") + "» انجام نشد: " + N.refused.map(plainErr20).join("؛ ") +
-        ". هیچ رکوردی عوض نشد و به خودش هم یک سطر گفته شد. اگر پیش‌تر گفتی «درست شد/عوض شد»، در یک جمله بگو که نشد و چرا؛ برای دوباره فرستادن عینِ عبارتِ نادرست و درست را از خودش جویا شو." + resJ);
+        ". هیچ رکوردی عوض نشد و به خودش هم یک سطر گفته شد. اگر پیش‌تر گفتی «درست شد/عوض شد»، در یک جمله بگو که نشد و چرا؛ " + (!Q31.M36_RETRY && N.refused.some(function (e) { return /پیامِ فعلی/.test(String(e)); }) ?
+          "اصلاحش در همان پیامِ پیشینش هست — از او نپرس: در همین پاسخ همان retract را دوباره بفرست با msg = عینِ عبارتی از یکی از پیام‌های **قبل از آن** که مقدارِ نادرست («" + String(N.frag || "").replace(/[«»]/g, "") + "») را دارد، و همان fix («" + String(N.fix || "").replace(/[«»]/g, "") + "»)؛ صفحه آن را با همان پیامِ اصلاحش می‌سنجد. اگر چنین عبارتی در پیام‌هایش نیست، retract نفرست." :
+          "برای دوباره فرستادن عینِ عبارتِ نادرست و درست را از خودش جویا شو.") + resJ);
       else out.push("# اصلاحی که صفحه انجام داد" + (N.same ? " (همین نوبت، پیش از پاسخِ تو)" : " (نوبتِ پیش)") + "\n" + CTX18 + (N.ch.length ? "پیامِ پیشینش را اصلاح کرد («" + N.frag.replace(/[«»]/g, "") + "» ⇐ «" + N.fix.replace(/[«»]/g, "") + "») و صفحه همین‌ها را عوض کرد (نتیجهٔ صفحه): " + (N.res && (N.res.changed || []).length ? "فهرستِ دقیقش یک بار در «نتیجهٔ صفحه» ِ پایین (changed)" : N.ch.join("؛ ")) + "." :   /* دورِ ۲۳ (Q7، A23-24): هر تغییر یک بار — همان JSON ِ نتیجهٔ صفحه، نه دوباره به نثر */ "پیامِ پیشینش را اصلاح کرد، ولی از آن بخش رکوردی ساخته نشده بود — چیزی عوض نشد (فقط متنِ پیام در تاریخچه)؛ نگو که چیزی را عوض کردی.") +
         (N.pend.length ? " مانده (صفحه از خودش می‌پرسد؛ عوض‌شده نخوان): " + N.pend.join("؛ ") + "." : "") + " اگر هنوز نگفته‌ای، در یک جمله بگو چه عوض شد — فقط همین‌ها؛ چیزِ دیگری را عوض‌شده نخوان." + resJ);
       try { S.put(s); } catch (e) { } }
