@@ -5,7 +5,7 @@ mkdir -p $K/tools $K/labels $P; cp $R/tools/*.{sh,py,js} $K/tools/ 2>/dev/null; 
 for d in $R/*/; do s=$(basename $d); [ -f $d/transcript.json ] || continue; case $s in *_try*|tools|labels|res) continue;; esac
   mkdir -p $K/$s; cp $d/transcript.json $K/$s/; [ -f $d/sealed_end.json ] && cp $d/sealed_end.json $K/$s/; rm -rf $K/$s/ml2rec; cp -r $d/ml2rec $K/$s/; cp $d/out/F_*.png $K/$s/ 2>/dev/null; cp $d/gem_usage.jsonl $K/$s/ 2>/dev/null
   mkdir -p $K/$s/ai_replies; cp $d/ai/r*.txt $K/$s/ai_replies/ 2>/dev/null; done
-cat $R/res/_head.md $(ls $R/res/[a-z]*.md 2>/dev/null) > $P/run.md 2>/dev/null
+cat $R/res/_head.md $R/res/_summary.md $(ls $R/res/[a-z]*.md 2>/dev/null) > $P/run.md 2>/dev/null
 cp $R/res/run_card.md $P/run_card.md
 # no secrets: refuse to commit anything that looks like a key or an e-mail address
 if grep -rIlE 'AIza[0-9A-Za-z_-]{20,}|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}' $K $P | grep -v noreply; then echo "SECRET/EMAIL FOUND — not committing"; exit 1; fi

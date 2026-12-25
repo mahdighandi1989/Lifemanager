@@ -1,0 +1,206 @@
+{
+ "per": {
+  "s01": {
+   "recs": 13,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t3 off [] asks [] | on [\"Forecast:r1#fc1:70\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "side-effect": 4,
+    "intended": 1,
+    "unexplained": 1
+   },
+   "tok": 70213
+  },
+  "pwC2": {
+   "recs": 16,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 4,
+   "fcClass": {
+    "side-effect": 4
+   },
+   "tok": 104388
+  },
+  "tD2": {
+   "recs": 17,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 4,
+   "fcClass": {
+    "intended": 2,
+    "unexplained": 1,
+    "side-effect": 1
+   },
+   "tok": 86379
+  },
+  "oA1": {
+   "recs": 10,
+   "offAsk": 1,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t2 off [] asks [\"which:fcast\"] | on [\"Forecast:r1#fc1:70\"] asks [\"which:fcast\"]",
+    "t3 off [] asks [] | on [\"Forecast:r1#fc1:60\"] asks []",
+    "t4 off [] asks [] | on [\"Forecast:r1#fc1:60\"] asks []"
+   ],
+   "fcEntries": 3,
+   "fcClass": {
+    "intended": 2,
+    "unexplained": 1
+   },
+   "tok": 54303
+  },
+  "dB2": {
+   "recs": 10,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 2,
+   "fcClass": {
+    "intended": 1,
+    "unexplained": 1
+   },
+   "tok": 48377
+  },
+  "s20": {
+   "recs": 9,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t7 off [\"Verdict:t1#fc1:hit\"] asks [] | on [] asks []"
+   ],
+   "fcEntries": 1,
+   "fcClass": {
+    "unexplained": 1
+   },
+   "tok": 52942
+  },
+  "s31": {
+   "recs": 13,
+   "offAsk": 1,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t4 off [\"Forecast:r1#fc1:65\"] asks [] | on [] asks []"
+   ],
+   "fcEntries": 12,
+   "fcClass": {
+    "side-effect": 12
+   },
+   "tok": 85827
+  },
+  "s28": {
+   "recs": 6,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 0,
+   "fcClass": {},
+   "tok": 53200
+  },
+  "s32": {
+   "recs": 9,
+   "offAsk": 1,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [],
+   "fcEntries": 0,
+   "fcClass": {},
+   "tok": 46663
+  },
+  "oC1": {
+   "recs": 5,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 1,
+   "fcClass": {
+    "unexplained": 1
+   },
+   "tok": 23578
+  },
+  "dB3": {
+   "recs": 9,
+   "offAsk": 4,
+   "onAsk": 4,
+   "liveFC": 4,
+   "liveAll": 4,
+   "fxDiff": [],
+   "fcEntries": 1,
+   "fcClass": {
+    "unexplained": 1
+   },
+   "tok": 45931
+  },
+  "nB1": {
+   "recs": 4,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 0,
+   "fcClass": {},
+   "tok": 17377
+  }
+ },
+ "tot": {
+  "recs": 121,
+  "bad": [],
+  "tok": {
+   "calls": 128,
+   "ok": 128,
+   "retried": 0,
+   "total": 689178,
+   "in": 345372,
+   "out": 72919,
+   "thoughts": 270887,
+   "cached": 82581
+  },
+  "offAsk": 7,
+  "onAsk": 7,
+  "liveAsk": 7,
+  "liveAskAll": 7,
+  "fcClass": {
+   "side-effect": 21,
+   "intended": 6,
+   "unexplained": 7
+  },
+  "unexpl": [
+   "s01 t7 only_old fcast|پیشتأیید وام رو بگیرم | old {\"p\":60,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "tD2 t11 only_old fcast|ثبتنام مدرسه بچهها تا جمعه انجام میشه | old {\"p\":70,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "oA1 t8 only_old fcast|حقوق پیشنهادی دستکم 20 درصد بیشتر از الان باشه | old {\"p\":70,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "dB2 t6 only_old fcast|هر دو آزمون آزمایشی این هفته رو بالای 6٫5 میگیرم | old {\"p\":70,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "s20 t7 only_old fcast|هر دو مقاله تا آخر ماه سابمیت میشن | old {\"p\":75,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "oC1 t4 only_old fcast|هر دو فصل تا جمعه تمومه | old {\"p\":80,\"settled\":true} | ml2 undefined | no rule found the cause",
+   "dB3 t9 only_old fcast|حدود 20 دقیقه طول میکشه همه تمرینها رو تموم کنم | old {\"p\":50,\"settled\":true} | ml2 undefined | no rule found the cause"
+  ],
+  "diffs": [],
+  "spanDrops": [
+   "dB3 t9 fcast_verdict: her outcome «اون ۲۴ دقیقه هم یعنی شد» for the approximate forecast «حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم» («حدودِ»): no toler"
+  ]
+ }
+}

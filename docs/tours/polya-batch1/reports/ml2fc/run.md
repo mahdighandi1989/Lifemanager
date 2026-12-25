@@ -23,6 +23,71 @@ printed or stored.
   while; every try of s01 was thrown away and s01 was replayed from scratch in a single clean harness (`refeed2.py`, coach replies
   reused with ids remapped by claim text). Only the clean run is reported.
 
+## Verdict: **NOT READY — the FC switch fails the §4 pass bar** (3 PASS / 9 FAIL; back to a builder)
+
+| scenario | deep | result | FC defects (turn: class) |
+|---|---|---|---|
+| s01 | ★ | FAIL | t11: a part after the due settled as **hit** from her question «پس درست درومد دیگه؟» (D2/D12) |
+| pwC2 | ★ | FAIL | t3: claim column «قبول می‌کنه» (need map, S3) |
+| tD2 | ★ | FAIL | t9: unsure «فکر کنم ثبت‌نام نشد» settled **miss** (irreversible) ⇒ t11 her good news cannot be booked, calibration wrong |
+| oA1 | ★ | FAIL | t2 D6 (page and coach ask the same two readings); t3 D9 (due dropped); t4 D9 (+ S3 claim «رشد نشون میده»); t8 D12 (j2 verdict missed) |
+| dB2 | ★ | FAIL | t3b: «آره شد دیگه!» before the due settled **hit** (D2) ⇒ calibration wrong |
+| s20 | ★ | FAIL | t2 D13 (two-reading forecast lost, no question); t7 D12 (A11 after-due rule cannot fire — code, below) |
+| s31 | ★ | PASS | — (borderline claim span note at t6) |
+| s28 | | PASS | — |
+| s32 | | FAIL | t1: D9 (due «این ماه» booked as the Gregorian 2026-12-31) + D13 (two-reading forecast lost; mitigated by her own clarification) |
+| oC1 | | FAIL | t4ب: the after-due report books nothing, asks nothing (D12) |
+| dB3 | | FAIL | t6 D6 (page card on top of the coach's question); t9 D6 + D12 (her explicit «۲۴ دقیقه هم یعنی شد» refused and asked again) |
+| nB1 | | PASS | — (F13 objection = known gap) |
+
+14 defect turns in 9 scenarios; 6 of the 7 deep scenarios fail. Every defect was read by hand against the code-blind label.
+
+### §4 pass bar
+| item | result |
+|---|---|
+| 0 FC defects (two need maps) | **✗** 14 defect turns (above) |
+| no rise in closed questions | ✓ in total — page questions NEW 9 (FC 7 from the ML2 shadow + 2 DATE/other kept from the old engine) vs BASE page 16 (FC 14 + other 2); ML2 flags-on 7 = flags-off 7 (b4 method on the same recorded outputs). **But dB3 rises 4 vs 1** (two of its four are the D6 defects) |
+| `ml2rec` check 0 bad | ✓ 121 records / 0 bad (v, every key, `ok`, out validates with X48.validate) |
+| FC replay entries classified, 0 unexplained | ✗ as computed: `ml2_classify` leaves **7 FC entries unexplained** (all «only_old: settled»). Classified by hand: 1 intended (s01 t7, F1: a part mid-period settles nothing), 2 environment / model-miss (oA1 t8, oC1 t4ب), 4 side-effect **with harm** (tD2 t11 and dB2 t6 = after-effects of wrong early settles; s20 t7 = the A11 code gap; dB3 t9 = the tolerance refusal). 0 unexplained after the hand pass, but 4 harmful |
+
+### Closed questions per scenario (FC; NEW = ML2 shadow's chosen asks, BASE = the old engine on the page)
+| | s01 | pwC2 | tD2 | oA1 | dB2 | s20 | s31 | s28 | s32 | oC1 | dB3 | nB1 | total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NEW | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 4 | 0 | **7** |
+| BASE page | 1 | 1 | 4 | 2 | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 0 | **14** |
+| ML2 flags off | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 4 | 0 | 7 |
+Non-FC page questions (old engine, unchanged by the FC switch): s01 1 (DATE), oA1 1 (DATE).
+
+### Root causes (for the next builder)
+- **Code (page / verifier):**
+  1. **A11's after-due half is dead on the live path.** a49 decides «after the period» from `ctx.open.fcasts[].due`; the shadow's context builder (a52_shadow.js:180) writes those rows as `{id, text, p}` without `due` (only the page-seed path, :204, has it). So «a part met after the due is a miss» never fires (s20 t7) — and would not have fired in dB2 t5 or oC1 t4ب either. Not visible in b4 / r3 because those contexts are recorded / hand-built with the due. Fix red-first: carry `due` in the shadow rows.
+  2. FCKEEP drops a due the model wrote differently from the page's calendar instead of taking the page's day (oA1 t3: model 2027-01-19, page 2027-01-20 ⇒ no due).
+  3. Calendar: «هفتهٔ دیگه» reads as two days (2027-01-02 | 2027-01-05 ⇒ dropped, oA1 t4); «این ماه» was booked as the Gregorian month end 2026-12-31 (`by: coach`, s32 t1); «این هفته» stays unresolved (dB2 t1, s32 t4 — not in the D9 list, recorded as findings).
+  4. «None when the coach's reply asks» did not suppress the page question twice (oA1 t2 read2, dB3 t6).
+  5. The approximate-forecast tolerance rule refused her explicit «… یعنی شد» and asked again (dB3 t9).
+- **Model (gemini-3.5-flash) — irreversible settles from words that are not an outcome:** a question «درست درومد دیگه؟» (s01 t11), an unsure «فکر کنم … نشد» (tD2 t9), a premature «آره شد دیگه!» (dB2 3b). The verifier has no guard for these three shapes (none names a part, so A11 cannot see them).
+- **Model — omissions:** the two-reading forecast next to a clear one was neither in `fcast` nor in `uncertain` (s20 t2, s32 t1); verdicts missed (oA1 t8 j2, oC1 t4ب); short claim spans (pwC2 t3 «قبول می‌کنه», oA1 t4 «رشد نشون میده»).
+
+### Watch items from round 35
+- **tD2 t16 / R35-FCSPAN (non-exact span silently dropped while the coach says it is booked): not reproduced.** In 121 live turns no forecast was dropped for its span (every booked forecast span was exact). The only FC drop was dB3 t9 (the tolerance rule, a different cause).
+- **nB1 t16 / f28_160 (the model omits a forecast): reproduced** — twice for a forecast (s20 t2, s32 t1, both the ambiguous second forecast of a message) and twice for a verdict (oA1 t8, oC1 t4ب); besides, in three F10 turns the model gave no verdict item at all, so no hit/miss question was asked (pwC2 t12, tD2 t10, dB2 t7 — reversible, the 🎯 stayed open and she settled it later).
+
+### Real tokens (gemini-3.5-flash, the page's extractor calls through the proxy; `usageMetadata` of every call)
+128 calls, all HTTP 200, 0 transport retries / failures: 121 shadow turns, 7 of them extracted twice because the first answer was malformed (X48's own one retry: `results[].value` not a plain number — pwC2 t6, t8; s31 t8, t9; s28 t2, t3, t5; every retry validated). **Total 689 178** = prompt 345 372 + output 72 919 + thoughts 270 887; cached 82 581. All 128 calls are counted (the malformed first answers too).
+Per scenario: s01 70 213 · pwC2 104 388 · tD2 86 379 · oA1 54 303 · dB2 48 377 · s20 52 942 · s31 85 827 · s28 53 200 · s32 46 663 · oC1 23 578 · dB3 45 931 · nB1 17 377. (The thrown-away s01 / s31 tries are not counted.) The coach side was played by the runner; it has no token count.
+
+### What blocks the FC switch
+1. **The switch itself is not built** (`ML2_FC`, `OLD_FC*`, the STATE_X forecast removal, a 🎯 renderer reading the store). This tour could only judge the FC *decisions* in shadow; the switch mechanics and the NEW 🎯 frames cannot be shown (every [فرمِ 🎯] frame in `kit/ml2fc/run/<sid>/F_fcast_end.png` is the old engine's list).
+2. The A11 code gap (root cause 1) and the verifier causes 2–5.
+3. The model's irreversible settles from non-outcome words (3 deep scenarios) — needs a verifier guard (a verdict span that is a question, «فکر کنم …», or a bare «شد» answering nothing) or the next contract.
+4. **Round-36 interaction (note, not merged):** merge36 (d35eab60) does not touch a48–a52, so no textual conflict; but take36 adds an OLD-engine FC capability — `TK36_FCEV`, re-judging a settled 🎯 when the message its verdict quoted is corrected (a38_live). The ML2 path cannot do that (x7 `fcasts_settled`), so turning the old deciders off would remove it; tD2 t11 shows exactly the need.
+
+### Limits of this run (honest)
+- Labels were written by the runner, not a separate labeller (no sub-agent tool in this session), from SCENARIOS.md + the her / coach transcript, saved before any `out` was opened.
+- The coach prompt kept the old FC part (it cannot be removed without the switch), and the runner coach reported forecasts in the old `coach_state.fcast` contract, as BASE needs.
+- Fields / formula frames were not exercised (chat only); the page's own quote and one-question checks sent four coach replies back for a rewrite (handled; s31 replayed once because a rewrite was answered with the next turn).
+- Runner-coach slips: a typing slip in tD2 t6 («۲�١۲»), and oC1 t2 used the chapter sizes from the persona before she said them.
+
 ### dB2 ★ — IELTS for migration — **FAIL** (FC defect D2 at t3b, its effect at t5 + calibration)
 Day 0 = 2026-12-29; week end = day 3 (Friday); exam day 21; returns day 2, 4, 9, 34. 10 turns (t3b included), 10 shadow records.
 
@@ -116,13 +181,14 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 - **Need map — parts:** FC books/settles right; one claim span too short (t3). The coach kept both resistant steps (t7 table, t9 count) as questions and stated the count is only a necessary condition (t10).
 - **Need map — her:** the guess stayed free and its refutation cost her no calibration row (✓); the solution reached: PPV ∈ [0.222, 1] with the four sharp tables, non-identifiability (fewer than three populations surely not enough; sufficiency not certified), n ≥ 210 / 543.
 - **Frames:** formula frames in chat only (fields not exercised); the 🎯 frame shows the BASE list.
-# RESUME card — ML2FC live mini-tour run (branch `ml2fc-run`)
+# RESUME card — ML2FC live mini-tour run (branch `ml2fc-run`) — **DONE**
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
-- Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due), s31 (PASS), s28 (PASS), s32 (FAIL D9 + D13 at t1), oC1 (FAIL D12 t4ب), dB3 (FAIL D6 t6, D6+D12 t9; questions 4 vs 1), nB1 (PASS).
-- Next: all 12 run; then the flags-off ML2 replay, the ml2rec check, the watch items and the totals.
-- Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
+- Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`, stop `tools/stop.sh`).
+- All 12 scenarios run, labelled (before `out`), analysed; totals by `tools/agg.js` (`kit/ml2fc/run/agg.json`).
+- Result: **3 PASS (s31, s28, nB1) / 9 FAIL** — 14 FC defect turns; questions no rise in total (NEW 7 vs BASE 14 FC; flags-off 7); ml2rec 121/0 bad; 7 auto-unexplained FC diff entries, all classified by hand (4 harmful).
+- Verdict: the FC switch is NOT ready. Blockers in `run.md` («What blocks the FC switch»): switch not built; A11 after-due dead on the live path (a52 ctx rows without `due`); verifier / calendar causes; model settles from non-outcome words.
+- Next step (coordinator): send to a builder (A11 ctx `due`, FCKEEP due, calendar «هفتهٔ دیگه» / «این ماه», coach-asks suppression, tolerance refusal, a guard for question / «فکر کنم» / premature «شد» verdicts), then re-run this tour.
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
 
