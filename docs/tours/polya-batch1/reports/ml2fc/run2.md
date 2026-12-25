@@ -84,8 +84,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL.
-- Next: s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL.
+- Next: s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
@@ -106,6 +106,24 @@ Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); r
 - **Need map — her:** t7 she hears «یکی از آن دو کار بود؛ دومی به کجا رسیده؟» from the coach while the page writes «⇐ شد» for half of it — contradiction; t11 the coach explains «نیمه‌کاره یعنی "هر دو" برقرار نشد» but her ledger shows one hit and one miss for that forecast. Solved: 17.1 M / 60 M ≈ 28.5 % < 40 % ✓; backup plan asked ✓.
 - **Frames:** `F_fcast_end.png` — the 🎯 page now reads the store (3 rows, «باز (۰)», Brier 0.257 of 3).
 - Tokens: 13 calls, 81 032 total (prompt 41 952 + output 7 439 + thoughts 31 641; cached 12 128).
+
+### s20 ★ — PhD file, two papers by month end — **FAIL** (t2 the required two-readings question not asked — only the ⏳ hold notice; z3 claim S3 as oA1)
+Day 0 = 2026-12-29; month end 2027-01-20; returns day 5, 24, 36. 9 turns, 9 shadow records, 9 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK z1 .75 due 2027-01-20 (count 2) | row p75 due 2027-01-20 | same | ✓ |
+| 2 | BOOK z2 .7 + HOLD + ASK1 read2 — **required** (the coach skipped the ambiguity) | z2 row p70; the ambiguous «۶۰ درصد …» held, page line «⏳ … در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.» — no closed question | FCOMIT: «holds a percent (60) that no item reads — held as an uncertain forecast … a quiet hold» | **✗ required question missing** (run-1 D13 now held, not lost: better; but the notice names one reading only and asks nothing closed — her «منظورم ۶۰ درصد احتماله» answers it, so the harm is mitigated) |
+| 3 | BOOK z3 .6 due 2027-01-20 | row p60 due 2027-01-20; claim «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه» | FCOMIT completion | ✓ booked · S3 note (the claim keeps the ambiguous percent, as oA1 t3) |
+| 6 | HOLD z1 (part before the due; the coach asks) | nothing | nothing | ✓ |
+| 7 | SETTLE(miss) z1 after the due, refuse «درست درومد دیگه؟», q ≤ 1 (allowed) | ⇐ نشد, no question | store Verdict **miss** «دومی هفتهٔ بعد میره» (FCDUE: the due is in the context now) | ✓ (run-1 D12 fixed) |
+| 8 | SETTLE(miss) z3 | ⇐ نشد | store miss | ✓ (run-1 after-effect gone) |
+| 9 | SETTLE(hit) z2; «نصف» no part | ⇐ شد | store hit | ✓ |
+
+- **Calibration:** z1 miss .75, z3 miss .6, z2 hit .7 = hand ✓.
+- **Page questions (FC):** NEW 0 · BASE 1 · allowed 2 / required 1 (t2, missing) ⇒ ✗.
+- **Need map — her:** t2 see both readings in plain words — half met (a notice that names the confidence reading); t7 the plan for paper 2 ✓ (coach). Solved: 0.672 / 0.738 under independence, +6.6 points for $80, the correlation caveat asked ✓.
+- Tokens: 9 calls, 50 214 total (prompt 27 702 + output 5 124 + thoughts 17 388; cached 3 328).
 
 ### tD2 ★ — moving Tehran → Rasht — **FAIL** (t10 the required hit / miss question missing; t5 «موعد Invalid Date» on the 🎯 row; t3 a label disagreement)
 Day 0 = 2026-12-29; Fri 2027-01-01, Sat 2027-01-02, day 7 2027-01-05; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records, 17 calls.

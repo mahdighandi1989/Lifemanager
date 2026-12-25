@@ -1,0 +1,212 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7191okha8",
+ "turn": 4,
+ "msg_id": "u4",
+ "at": "2026-12-29T09:01:15.695Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟"
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم."
+   },
+   {
+    "id": "u3",
+    "text": "منظورم ۶۰ درصد احتماله."
+   }
+  ],
+  "reply": "فرمولِ درستی است برای «دست‌کم یکی» از پنج برنامه. خودت عددش را حساب کن.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+     "p": 75,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "دعوت به مصاحبه میشم",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u4\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟\",\"kind\":\"find\",\"nat\":\"objective\",\"own\":\"her\"}],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[{\"span\":\"احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟\",\"problem_ref\":\"new:1\"}],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+    "problem_ref": "new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t4_1",
+   "kind": "NewProblem",
+   "at": "2026-12-29T09:01:15.695Z",
+   "src_msg": "u4",
+   "span": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+   "problem_id": "t4#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#new:1",
+    "statement": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+    "kind": "find",
+    "nat": "objective",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t4_2",
+   "kind": "Guess",
+   "at": "2026-12-29T09:01:15.695Z",
+   "src_msg": "u4",
+   "span": "احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+   "problem_id": "t4#new:1",
+   "by": "extractor@shadow",
+   "run": "t4",
+   "payload": {
+    "rid": "t4#g1",
+    "text": "احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 9945,
+ "usage": null
+}
