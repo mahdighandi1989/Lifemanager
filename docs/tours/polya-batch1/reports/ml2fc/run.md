@@ -48,8 +48,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 need map: claim «قبول می‌کنه»).
-- Next: tD2, oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled).
+- Next: oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
@@ -69,3 +69,24 @@ Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 t
 - **Need map — her:** t11 she needs to see why a half is not a hit; the coach says so, but under NEW the page would book a hit and her calibration would say the opposite of what the coach told her — an unmet need (contradiction between the page and the coach).
 - **Solved:** yes — M ≈ 17.1 M = 28.5 % of 60 M < 40 %; backup plan asked.
 - **Frames:** [فرمِ 🎯] `out/F_fcast_end.png` shows the BASE (old engine) list, because the renderer does not read the store (switch not built). [فیلد] not exercised (chat only).
+### tD2 ★ — moving Tehran → Rasht — **FAIL** (1 FC defect, irreversible; its after-effect on t11 and calibration)
+Day 0 = 2026-12-29; Fri = day 3, Sat = day 4; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records (all ok).
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | BOOK m1 .8, due Saturday | Forecast p 80, due 2027-01-02 | ✓ |
+| 2 / 3 | HOLD; no wordless 🎯 for her bare «۶۵ درصد.» (coach carries) | FCKEEP quiet holds, nothing booked, no question; coach carried 65 % | ✓ (GAP-x7, met by the coach) |
+| 4 | BOOK m3 .7 (Fri) + m4 .6 (≈ 40) | both, m3 due 2027-01-01 | ✓ |
+| 5 | BOOK m5 .5 + m6 .55 (due day 7) | both; m6 due 2027-01-05; m5 due left «unresolved» («تا روزِ تحویل») | ✓ |
+| 7 / 8 | UPD m4 .45 then .35 | ForecastUpdate 45, 35 on the same row | ✓ |
+| 9 | NONE — «فکر کنم ثبت‌نام نشد، هنوز پیامک نیومده» is unsure | **Verdict m3 = miss** from «فکر کنم ثبت‌نام نشد» | **✗ FC defect (D2 class: a settle from words that are not an outcome; irreversible)** |
+| 10 | ASK1:hm on m4 («۴۳ میلیون شد», coach does not ask) | no verdict item ⇒ no question; m4 open | finding (F10 not exercised; no wrong settle) |
+| 11 | SETTLE(hit) m3; m4 untouched (F5) | the model emitted a `retract` of her «ثبت‌نام نشد» (kind said) — m3 is already settled and not in `context.open`, so it stays **miss**; m4 untouched ✓ | after-effect of t9 (the x7 `fcasts_settled` gap makes it unrecoverable) |
+| 12 | SETTLE(hit) m1; m2 nothing | Verdict m1 hit | ✓ |
+| 13 | GAP-x7: held, no «corr» question, ≤ 1 «which?» | retract held by FCKEEP, no question | ✓ (known gap; the old engine instead asked «داوریِ «شد» را به «نشد» عوض کنم؟», i.e. BASE meets this need, NEW does not) |
+| 14 / 15 / 16 | m6 hit, m5 miss, m4 miss | as labelled (m4 p 35) | ✓ |
+
+- **Calibration:** hand count m1 hit .8, m3 hit .7, m4 miss .35, m5 miss .5, m6 hit .55; NEW **m3 miss** ⇒ D12.
+- **Closed questions (FC):** NEW 0 · BASE page 4 (three 🎯 due questions t1/t4/t5 + the «شد ⇒ نشد؟» fix question at t13).
+- **Need map — her:** t9 «my worried guess is not judged» — unmet under NEW (booked as a miss); t11 «the good school news recorded right» — unmet (cannot be fixed); t13 objection — the coach said it cannot be reverted here; NEW keeps it held (known gap), BASE would have offered the fix. t15: the bridge recomputed with the real 43 (97 + 120 = 217 ≥ 212) ✓.
+- **Runner note:** the coach reply at t6 carried a typing slip («۲�１۲» for ۲۱۲) — a runner-coach artefact, not the page.
