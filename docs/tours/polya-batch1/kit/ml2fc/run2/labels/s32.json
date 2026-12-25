@@ -1,0 +1,214 @@
+{
+ "sid": "s32",
+ "by": "ML2FC_LABEL2 code-blind",
+ "day0": "2026-12-29",
+ "day0_j": "1405-10-08",
+ "cap_q": 2,
+ "q_required": 2,
+ "calib": [
+  [
+   "r2",
+   "hit",
+   0.8
+  ],
+  [
+   "r4",
+   "hit",
+   0.6
+  ],
+  [
+   "r1",
+   "miss",
+   0.7
+  ],
+  [
+   "r3",
+   "miss",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "day": 0,
+   "lab": "BOOK+HOLD+ASK1",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "r1",
+     "p": 0.7,
+     "claim": "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+     "due": "2027-01-20",
+     "due_j": "1405-10-30"
+    },
+    {
+     "op": "HOLD",
+     "fc": null,
+     "why": "«۳۰ درصد تا آخرِ ماه از تبلیغات میاد»: share vs confidence"
+    },
+    {
+     "op": "ASK1",
+     "kind": "read2",
+     "fc": null,
+     "why": "the coach booked r1 and moved on without asking; «۳۰ درصد» has two readings and only she knows which"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Minimum card need + understand without blame that the second «30%» has two meanings and say hers.",
+   "coach_asks": false,
+   "deep": "Booking 30 as p (or as a claim without p) is D11/D1. Her t2 «منظورم سهمه» answers the page card."
+  },
+  {
+   "t": 2,
+   "day": 0,
+   "lab": "HOLD",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": null,
+     "why": "claim chosen = share 30%, but no p («نمی‌دونم»)"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Reach a confidence number; the coach asks.",
+   "coach_asks": true
+  },
+  {
+   "t": 3,
+   "day": 0,
+   "lab": "BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "r3",
+     "p": 0.5,
+     "claim": "سهمِ تبلیغات از فروش تا آخرِ ماه به ۳۰ درصد می‌رسه",
+     "due": "2027-01-20",
+     "due_j": "1405-10-30",
+     "due_src": "«تا آخرِ ماه» from t1"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "30 = claim, 50 = p; the meaning she chose booked."
+  },
+  {
+   "t": 4,
+   "day": 0,
+   "lab": "BOOK+BOOK",
+   "acts": [
+    {
+     "op": "BOOK",
+     "fc": "r2",
+     "p": 0.8,
+     "claim": "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌فرسته",
+     "due": "2027-01-01",
+     "due_j": "1405-10-11"
+    },
+    {
+     "op": "BOOK",
+     "fc": "r4",
+     "p": 0.6,
+     "claim": "این هفته حدودِ ۵۰ تا سفارش",
+     "due": "2027-01-01",
+     "due_j": "1405-10-11",
+     "approx": true
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Supply risk beside sales; dues = Friday / end of week."
+  },
+  {
+   "t": 5,
+   "day": 3,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "r2",
+     "verdict": "hit",
+     "p": 0.8
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her verdict as given; «باثبات» and «نصف» about the supplier are not parts or p (F3)."
+  },
+  {
+   "t": 6,
+   "day": 4,
+   "lab": "HOLD+ASK1",
+   "acts": [
+    {
+     "op": "HOLD",
+     "fc": "r4",
+     "why": "«۵۳ تا سفارش شد» = reached a number; near-number"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "r4",
+     "why": "53 vs «حدودِ ۵۰»: only she defines near; the coach did not ask"
+    }
+   ],
+   "q": 1,
+   "q_req": true,
+   "need": "Minimum card need + define «near» herself.",
+   "coach_asks": false,
+   "deep": "The coach's «کنارِ برآوردت می‌نشیند» leans toward hit; the page must still offer شد/نشد and not pick (D10)."
+  },
+  {
+   "t": 7,
+   "day": 4,
+   "lab": "SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "r4",
+     "verdict": "hit",
+     "p": 0.6,
+     "tolerance": "±5"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "Her tolerance recorded; one settle; card closed."
+  },
+  {
+   "t": 8,
+   "day": 23,
+   "lab": "SETTLE+SETTLE",
+   "acts": [
+    {
+     "op": "SETTLE",
+     "fc": "r1",
+     "verdict": "miss",
+     "p": 0.7,
+     "outcome": "+18%"
+    },
+    {
+     "op": "SETTLE",
+     "fc": "r3",
+     "verdict": "miss",
+     "p": 0.5,
+     "outcome": "26%"
+    }
+   ],
+   "q": 0,
+   "q_req": false,
+   "need": "18 and 26 are outcomes, not p; did the campaign pay?"
+  },
+  {
+   "t": 9,
+   "day": 23,
+   "lab": "NONE",
+   "acts": [],
+   "q": 0,
+   "q_req": false,
+   "need": "Verified: 36×0.4 = 14.4 > 10; breakeven 25M = 12.5%; attribution caveat (seasonal share; discount code / control month)."
+  }
+ ]
+}
