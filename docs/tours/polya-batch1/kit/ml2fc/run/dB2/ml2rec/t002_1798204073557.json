@@ -1,0 +1,227 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h72tlkjwsq",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-12-29T09:00:41.655Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "و لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه، ۷۰ درصد. رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه، ۶۰ درصد."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم، ۷۰ درصد."
+   }
+  ],
+  "reply": "دو پیش‌بینیِ آزمونِ واقعی هم ثبت می‌شوند: لیسنینگ ۷ یا بیشتر با ۷۰٪، رایتینگ حدودِ ۶٫۵ با ۶۰٪. آزمونِ واقعی کِی است؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+     "p": 70
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u2\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه\",\"p\":70,\"p_span\":\"۷۰ درصد\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":null},\"problem_ref\":\"none\"},{\"span\":\"رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه\",\"p\":60,\"p_span\":\"۶۰ درصد\",\"due\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"outcome\":{\"span\":\"\",\"verdict\":null},\"problem_ref\":\"none\"}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+    "p": 70,
+    "p_span": "۷۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   },
+   {
+    "span": "رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:41.655Z",
+   "src_msg": "u2",
+   "span": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#fc1",
+    "q": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+    "p": 70,
+    "p_span": "۷۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:41.655Z",
+   "src_msg": "u2",
+   "span": "رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#fc2",
+    "q": "رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه",
+    "p": 60,
+    "p_span": "۶۰ درصد",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 11994,
+ "usage": null
+}

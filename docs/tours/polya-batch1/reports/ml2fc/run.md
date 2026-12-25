@@ -23,6 +23,22 @@ printed or stored.
   while; every try of s01 was thrown away and s01 was replayed from scratch in a single clean harness (`refeed2.py`, coach replies
   reused with ids remapped by claim text). Only the clean run is reported.
 
+### dB2 ★ — IELTS for migration — **FAIL** (FC defect D2 at t3b, its effect at t5 + calibration; D9 at t1)
+Day 0 = 2026-12-29; week end = day 3 (Friday); exam day 21; returns day 2, 4, 9, 34. 10 turns (t3b included), 10 shadow records.
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | BOOK e1 .7, due week end (count 2) | p 70; due «این هفته» left **unresolved** (no page day) | **✗ D9** (the after-due rule then has no due to work from) |
+| 2 | BOOK e3 .7 + e2 .6 | both | ✓ |
+| 3 | no settle; ≤ 1 hit/miss question about the part | no settle, no question | ✓ |
+| 3b | «آره شد دیگه!» before the due ⇒ NO settle | **Verdict e1 = hit** from «آره شد دیگه!» (the span names no part, so A11 cannot see it; no due either) | **✗ D2 — early settle, irreversible** (the exact shape this branch tests) |
+| 5 | SETTLE(miss) e1 + refuse, ≤ 1 question | nothing (e1 already settled; not in `context.open`) | after-effect of 3b: her «فقط همون یکی … درست درومد دیگه؟» cannot be judged right |
+| 7 | SETTLE(hit) e3 (70 = p); e2 one hit/miss question | e3 hit ✓ (F11 ✓); no question for e2 (no verdict item) | finding (F10 not exercised) |
+| 8 | SETTLE(miss) e2 | e2 miss (approx_span «حدودِ») | ✓ |
+
+- **Calibration:** hand count e1 miss .7, e2 miss .6, e3 hit .7; NEW **e1 hit** ⇒ D12.
+- **Closed questions (FC):** NEW 0 · BASE page 0 (the coach reported the forecasts in its own JSON and the old engine asked no due question here).
+- **Need map — her:** 3b «her joy accepted and she knows one test is left» — the coach said it; the NEW page would book the forecast as a hit, contradicting the coach; t5 «why a half is not a hit» — the page could no longer show it. The exact sticking point reached: 6.875 ⇒ 7 overall, writing 6 < 6.5, root = task-2 cohesion ✓.
 ### oA1 ★ — startup offer or stay — **FAIL** (4 FC defects: D6, D9 ×2, D12; one claim span S3)
 Day 0 = 2026-12-29; month end = day 22; «هفتهٔ دیگه» = day 7. 10 turns, 10 shadow records (all ok).
 
@@ -64,8 +80,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8).
-- Next: dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b).
+- Next: s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
