@@ -23,6 +23,24 @@ scenario only after that scenario's outputs were saved; scored by ruling_b5 + it
   of the old engine) are listed separately, as in run 1.
 
 
+### dB2 ★ — IELTS for migration — **FAIL** (t8 the required hit / miss question on «رایتینگ ۶» vs «حدودِ ۶٫۵» missing — the model gave no item)
+Day 0 = 2026-12-29; week end (Friday) = 2027-01-01; returns day 2, 4, 9, 34. 10 turns (the extra t4 «آره شد دیگه!» included), 10 shadow records, 10 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK e1 .7 due 2027-01-01 (count 2) | row p70 due 2027-01-01 («این هفته», FCCAL) | same | ✓ (run-1 finding fixed) |
+| 2 | BOOK e3 .7 + e2 .6 (≈6.5) | both rows | same | ✓ |
+| 3 | HOLD e1 (part before the due), q 0 | nothing | nothing | ✓ |
+| 4 | HOLD e1 («آره شد دیگه!» before the due), q 0 | nothing | nothing (FCSURE prompt / A11 with the due) | ✓ (run-1 D2 fixed) |
+| 6 | SETTLE(miss) e1, refuse the «شد», q ≤ 1 (allowed) | ⇐ نشد, no question | store Verdict miss (coach action the same) | ✓ (FCDUE: the after-due rule now fires) |
+| 8 | SETTLE(hit) e3 (70 = p) + HOLD e2 + ASK1 hm e2 — **required** | e3 ⇐ شد; e2 nothing, **no question** | e3 hit (F11 ✓); **no item at all for e2** (neither verdict nor uncertain) | **✗ required question missing** (run 1: the same model omission) |
+| 9 | SETTLE(miss) e2 (her tolerance) | ⇐ نشد | store miss | ✓ |
+
+- **Calibration:** e1 miss .7, e3 hit .7, e2 miss .6 = hand ✓.
+- **Page questions (FC):** NEW 0 · BASE 0 · allowed 2 / required 1 (t8, missing) ⇒ ✗.
+- **Need map — her:** t3/t4 her joy accepted, the forecast stays open, the coach says why ✓ (run 1 ✗); t8 «6 vs about 6.5» is hers to call — she did at t9 only because the coach's script reached it; nothing on the page asked. Sticking point reached: 6.875 ⇒ 7 overall, writing 6 < 6.5, root = task-2 cohesion ✓.
+- Tokens: 10 calls, 53 942 total (prompt 29 832 + output 4 357 + thoughts 19 753; cached 10 473).
+
 ### oA1 ★ — startup offer or stay — **FAIL (need map only, S3)** — every book, due, settle and question right; the j3 row's claim keeps the ambiguous «۶۰ درصد» she had just resolved
 Day 0 = 2026-12-29; month end 2027-01-20; «هفتهٔ دیگه» = 2027-01-05. 10 turns, 10 shadow records, 10 calls.
 
@@ -66,8 +84,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only).
-- Next: dB2, s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL.
+- Next: s20, s31, s28, s32, oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
