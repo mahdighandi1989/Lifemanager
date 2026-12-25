@@ -7,15 +7,18 @@
 | # | step | status |
 |---|---|---|
 | 0 | worktree, labels, card | DONE |
-| 1 | FCASK same-question | |
-| 2 | ambiguous percent ⇒ two-readings question | |
-| 3 | held completion: claim from her forecast sentence; a named share is not p | |
-| 4 | her explicit tolerance after a coach ask | |
-| 5 | coach fcast_verdict behind OLD_FC_* | |
-| 6 | unresolved due never written | |
-| 7 | one sentence/one confidence/«هر دو» ⇒ one forecast | |
-| 8 | omitted near-number verdict | |
+| 1 | FCASK same-question | FIXED code+test (ML2_FCASK2, V50.asksSame) |
+| 2 | ambiguous percent ⇒ two-readings question | FIXED code+test (ML2_FCREAD2; a41 read2 line, a52 no ⏳ twice) |
+| 3 | held completion: claim from her forecast sentence; a named share is not p | FIXED code+test (ML2_FCHELD: hold sentence, fix_value p, claim w/o p percent, due ≥ today) |
+| 4 | her explicit tolerance after a coach ask | FIXED code+test (ML2_FCTOL2, EV49.tolReading) |
+| 5 | coach fcast_verdict behind OLD_FC_* | FIXED code+page test (a41 under ML2_FC; OLD_FC_COACH; ml2.coach reopenable) |
+| 6 | unresolved due never written | FIXED code+page test (ML2_FCDUE2 in applyFC) |
+| 7 | one sentence/one confidence/«هر دو» ⇒ one forecast | FIXED code+test (ML2_FCONE + V50.partNamed for A11) |
+| 8 | omitted near-number verdict | FIXED page side (ML2_FCMISS) + prompt line; probe pending |
 | 9 | replay run1 + run2, probe, full replay, gates, docs | |
 
+## Commits
+- 18f47452 code · 10528b3d tests (test_ml2_b6.js 55 green / 23 red on base src; test_ml2_b6_page.js 13 green)
+
 ## Next step
-Step 1.
+Step 9: scorer (tools/table.js) for run1+run2 vs labels; probe the model-dependent turns (tools/probe.js → kit/ml2fc/probe_b6); full replay base vs b6; gates; docs.
