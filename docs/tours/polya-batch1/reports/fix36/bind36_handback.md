@@ -26,7 +26,8 @@ Branch `fix36-bind36` (worktree `S/wt_bind36`, base aaf3d561). Head: see the las
 ## Gates
 - `test_tour1_r36_bind36.js`: head NO ERRORS (see the final run in the RESUME card); base (aaf3d561 build) red with 9 named failures on the first 14 cases (xM ×2 + bad-prob record, s30 ×3 incl. contract, s37_prob, oA1 ×2); look-alikes and flag sides green on base.
 - Story/stage banks: r23_story, r25_story, r26_story, r26_story_bank, r27_classify, r31_stage — green (r31_stage needed one edit, below).
-- Regression set (r35_bind35, r35_take, r35_stale35, bind_oracle, r33_take, r33_fcast, r33_stale, r33_bigint, r34_disp, r32_corr, r17_coach, live_problem): results in the RESUME card / `S/bind36/reg_status.txt`.
+- Regression set on the head build (`S/bind36/head1.html`): r35_bind35 NO ERRORS · r35_stale35 NO ERRORS (12 replays) · bind_oracle **373/373** · r33_take NO ERRORS · r33_fcast PASS · r33_stale NO ERRORS (16) · r33_bigint NO ERRORS · r34_disp PASS (22 blocks) · r17_coach NO ERRORS · live_problem NO ERRORS.
+- **Not completed (environment timeout, machine shared with other fixers):** r35_take — 20 blocks passed (D_dp2…A_s01_TK35_CHAIN), then the 3000 s timeout killed C_s23, C_s23_TK35_GUESS, A_s01_TK35_RECHK, D_arD1_p8; r32_corr — 13 blocks passed, timeout killed C_s23_p31/p33/p34 and D_tD3. Both tails were re-launched with ONLY= and a 7000 s timeout (`S/bind36/runreg3.sh`, logs `S/bind36/reg3_*.log`) and were still running at hand-back — **rerun them before merging**.
 - `build.py --check` in sync; docs gate 14 passed.
 - Edited another owner's test (minimal): `tests/test_tour1_r31_stage.js` REOPEN31 — B_s13 (B31·D11) removed from the reopen list, as its own comment requires «when the id is redone through a model report»: it now passes in the shipped state via the model-stage report; its two-sided check lives in r36 (`BN36_STAGE`).
 
