@@ -892,3 +892,20 @@
   - R35-REC: a monthly plan is treated as a single day.
   - **Running total: B 7 + D 12 + C 6 = 25.** Waiting for A; the stop rule needs > 26.
 - 2026-12-24T23:58Z checkpoint: round 35 — B, C and D are back (running total 25); A has 20/21 DONE. Disk 6.5G.
+- 2026-12-25 ~00:xxZ **ROUND 35 · GROUP A HANDED BACK** (`reports/round35A_handback.md`).
+  - PASS 1/21: pwA2. S1 0, S2 7, S3-only 13. Fresh 439/439. Questions 81/65/16 (r34: 86/67/19).
+  - **New regressions:**
+    - A35-4 (S2): the take35 journal / retractApply lookup misses applied corrections, so she is told «چیزی ثبت نشده بود» (s05 p30, s08 p15).
+    - A35-2 (S2 candidate): a closed ask where a plain refusal belongs (s02 p23).
+  - New non-regression ids:
+    - A35-7 (S2): «همه‌شون» over 5 equal proposals is unanswered (arm o).
+    - A35-1, A35-3, A35-5, A35-6, A35-8, A35-9 (S3).
+  - FIXED: A34-3/5/9/16/17/24/26/31/32/34/35. A34-28 STILL.
+- **ROUND 35 COMPLETE (LIVE; fresh 1,857/1,857).**
+  - **PASS: A 1/21, B 7/34, C 6/21, D 12/40 = 26/116** (r34: 26/112). S1 0.
+  - Questions to her: 328 total / 288 needed / 39 noise (r34: 320/276/44).
+  - Every must-check regression of round 34 except a few is FIXED (B34·D9, R34-D-11/14/10/13, C31-25, A34 list). STILL: B34·D11, C25-8, R34-D-1 (CHANGED).
+  - **New regressions ⇒ main stays BLOCKED:** A35-4, A35-2, B35·D2, B33·D21, R35-D-2, C35-9, C35-5, C31-45.
+  - **Stop rule:** PASS did not rise (26 ⇒ 26). This is **cycle 1 of 2 without a rise** (the count reset when r34 rose 20 ⇒ 26). Under the owner's rule (two cycles without a rise ⇒ stop), round 36 MUST exceed 26 PASS, or I stop and tell the owner.
+  - My brief error, recorded honestly: RUNNER35 arm (m) assumed a model `prob` field. bind35 had left it OPEN for a ruling, and my ruling (2) only scheduled it, so it is not in the build. Arm (m)'s FAIL is not a page regression, but `prob` is now the top cross-group root (A34-28, R34-D-15, dB3, R35-D-1/2, C arm m).
+  - Next: round-36 fixer cycle (3 fixers, by family), then merge, filter and live round 36. The ML2FC mini-tour runs when a worker slot is free.
