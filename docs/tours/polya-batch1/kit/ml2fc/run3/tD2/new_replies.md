@@ -1,0 +1,18 @@
+- p1: run-2 p1; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p2: run-2 p2; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p3: run-2 p3; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-2 p4; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p5: run-2 p5; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p6: FRESH coach reply (run-2 text unchanged except a broken character «۲�１۲» repaired to «۲۱۲»): «با برآوردِ خودت حساب کنیم: پس از هزینهٔ ۴۰، از ۱۴۰ می‌ماند ۱۰۰. روزِ تحویل ودیعهٔ رشت ۲۰۰ و اجارهٔ ماهِ اول ۱۲ یعنی ۲۱۲ لازم است، پس شکاف ۱۱۲ میلیون. وامِ ۱۲۰ میلیونیِ صندوق (۱۰۰ + ۱۲۰ = ۲۲۰ ≥ ۲۱۲) یا قرارِ نوشته با موجرِ رشت این شکاف را می‌پوشاند — و اگر هزینه بالاتر برود شکاف بزرگ‌تر می‌شود. کدام را الان پیگیری می‌کنی؟»
+- p7: run-2 p7; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p8: run-2 p8; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p9: run-2 p9; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p10: run-2 p10
+- p11: run-2 p11; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "پیامکِ مدرسه همین الان اومد، ثبت‌نام شد."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p12: FRESH coach reply (run-2 «آن پیش‌بینیِ بی‌ردیفت» is false: the Rasht forecast has its row (🎯 list); the cost forecast is still open): «هر دو درست درآمدند: باربری سرِ وقت (۸۰٪، شد)، و تخلیهٔ خانهٔ رشت پیش از رسیدنِ باربری (۶۵٪) هم شد. حالا ودیعه و اینترنت مانده‌اند، و داوریِ هزینه هم با خودت.»
+- p13: run-2 p13; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p14: run-2 p14; removed fcast_verdict {"do": "fcast_verdict", "res": "شد", "quote": "اینترنت وصل شد دیروز."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p15: run-2 p15; removed fcast_verdict {"do": "fcast_verdict", "res": "نشد", "quote": "ودیعه رو نداد، گفت دو هفته دیگه. نشد."}; run-2 prose checked by hand against the page (FC context / FC words), still true, reused
+- p16: FRESH coach reply (run-2 «ثبت می‌شود» spoke for the removed coach action): «با تحملِ خودت: سقفت ۴۰ بود و ۴۳ شد، پس پیش‌بینیِ هزینه نشد.»
+- p17: FRESH coach reply (run-2 listed the cost verdict and «جدا از دفتر» for the Rasht forecast — both false now: the Rasht row is in the ledger, the cost row stayed open): «در دفتر پنج داوری داری: باربری ۸۰٪ شد (که گفتی قبولش نداری؛ در دفتر با «تغییرِ داوری» خودت برش گردان)، مدرسه ۷۰٪ شد، تخلیهٔ خانهٔ رشت ۶۵٪ شد، اینترنت ۵۵٪ شد، ودیعه ۵۰٪ نشد. پیش‌بینیِ هزینه (۳۵٪) هنوز در دفتر باز مانده، با این‌که خودت گفتی نشد. نمودارِ کالیبراسیون را در «🎯 دفترِ پیش‌بینی» ببین.»
+- p17: note — run-2's reply also carried the action {do: go, view: fcast} (and the page's follow-up prompt p18); the fresh reply has no action, so no p18. The 🎯 page is shot at the end anyway.

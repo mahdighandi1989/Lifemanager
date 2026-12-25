@@ -1,0 +1,278 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71aa0woun",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2027-01-01T09:00:38.649Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-01",
+   "jalali": "1405-10-11",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "هزینه رو جمع زدم: ۴۳ میلیون شد."
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "نه، پلاستیکِ حباب‌دار هم گرون شد؛ ۳۵."
+   },
+   {
+    "id": "u9",
+    "text": "مدرسه … فکر کنم ثبت‌نام نشد، هنوز پیامک نیومده."
+   }
+  ],
+  "reply": "جمع زدنِ واقعی کارِ خوبی است. با ۴۳، از ۱۴۰ می‌ماند ۹۷ و شکافِ روزِ تحویل اگر ودیعه نیاید ۱۱۵ می‌شود — باز هم با وامِ ۱۲۰ پوشیده است. درخواستِ وامِ صندوق را فرستاده‌ای؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t3#fch1",
+     "text": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "p": 65
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "p": 70,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 35
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t6#n1",
+     "name": "پس‌انداز",
+     "value": "140",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۴۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u10\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [\n    {\n      \"span\": \"هزینه رو جمع زدم: ۴۳ میلیون شد.\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"problem_ref\": \"none\"\n    }\n  ],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": [\n    {\n      \"field\": \"fcast_verdict\",\n      \"span\": \"هزینه رو جمع زدم: ۴۳ میلیون شد.\",\n      \"options\": [\n        \"hit\",\n        \"miss\"\n      ]\n    }\n  ]\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "هزینه رو جمع زدم: ۴۳ میلیون شد.",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "هزینه رو جمع زدم: ۴۳ میلیون شد.",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Past",
+   "at": "2027-01-01T09:00:38.649Z",
+   "src_msg": "u10",
+   "span": "هزینه رو جمع زدم: ۴۳ میلیون شد.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast_verdict",
+   "span": "هزینه رو جمع زدم: ۴۳ میلیون شد.",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "src_msg": "u10",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u10|which|fcast_verdict|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "",
+   "src_msg": "u10",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "هزینه رو جمع زدم: ۴۳ میلیون شد.",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_1",
+  "seq": 1,
+  "born": 10,
+  "bornTurn": "u10",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u10",
+    "n": 10,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 10110,
+ "usage": null
+}

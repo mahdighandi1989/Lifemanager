@@ -1,0 +1,215 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71aa0woun",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2026-12-29T09:02:53.365Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "اگه ودیعه نیاد چی؟ پس‌اندازم ۱۴۰ ِ."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه، ۷۰ درصد. هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه، ۶۰ درصد."
+   },
+   {
+    "id": "u5",
+    "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده، ۵۰ درصد. اینترنتِ خونهٔ جدید تا یه هفته وصل میشه، ۵۵ درصد."
+   }
+  ],
+  "reply": "با برآوردِ خودت حساب کنیم: پس از هزینهٔ ۴۰، از ۱۴۰ می‌ماند ۱۰۰. روزِ تحویل ودیعهٔ رشت ۲۰۰ و اجارهٔ ماهِ اول ۱۲ یعنی ۲۱۲ لازم است، پس شکاف ۱۱۲ میلیون. وامِ ۱۲۰ میلیونیِ صندوق (۱۰۰ + ۱۲۰ = ۲۲۰ ≥ ۲۱۲) یا قرارِ نوشته با موجرِ رشت این شکاف را می‌پوشاند — و اگر هزینه بالاتر برود شکاف بزرگ‌تر می‌شود. کدام را الان پیگیری می‌کنی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t3#fch1",
+     "text": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "p": 65
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "p": 70,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 60
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u6\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"پس‌اندازم ۱۴۰ ِ\",\n        \"name\": \"پس‌انداز\",\n        \"value\": \"140\",\n        \"value_span\": \"۱۴۰\",\n        \"unit\": \"\",\n        \"problem_ref\": \"none\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"اگه ودیعه نیاد چی؟\",\n      \"kind\": \"hypothetical\"\n    }\n  ],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "پس‌اندازم ۱۴۰ ِ",
+     "name": "پس‌انداز",
+     "value": "140",
+     "value_span": "۱۴۰",
+     "unit": "",
+     "problem_ref": "none",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "اگه ودیعه نیاد چی؟",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Datum",
+   "at": "2026-12-29T09:02:53.365Z",
+   "src_msg": "u6",
+   "span": "پس‌اندازم ۱۴۰ ِ",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "rid": "t6#n1",
+    "name": "پس‌انداز",
+    "value": "140",
+    "unit": "",
+    "value_span": "۱۴۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 9319,
+ "usage": null
+}

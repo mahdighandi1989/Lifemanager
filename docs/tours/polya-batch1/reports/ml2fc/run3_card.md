@@ -10,5 +10,6 @@ Phase: **1 (run + blind transcripts; NO scoring)**.
 |---|---|---|---|---|
 | s01 | done | 14 / 86 289 | p4 (one 60% for the count-2 sentence) | tries 1–3 thrown away (harness: last coach prompt left pending / a false reused reply), 30 calls / 182 701 tokens |
 | pwC2 | done | 19 / 128240 | p5, p16 (the coach's «ثبت شد» dropped: no coach action any more) | 19 calls (3 X48 retries) |
+| tD2 | done | 17 / 96709 | p6 (broken char repaired), p12, p16, p17 | 17 prompts (run 2: 18 — no go-action follow-up) |
 
-**Next step:** tD2 next; then oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
+**Next step:** oA1 next; then dB2 s20 s31 s28 s32 oC1 dB3 nB1; after all 12: hand back «PHASE 1 DONE».
