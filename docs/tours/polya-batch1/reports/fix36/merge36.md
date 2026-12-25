@@ -5,7 +5,8 @@
 - **Step 1–2 DONE:** bind36 df4af41d, date36 7a70f254, take36 3b4d5637 (head 1fc9d49e; src merged automatically; docs renumbered take36 208/205/143, ruling docs 209/206/144).
 - **Step 3 DONE:** (a) `M36_SHOWN`, (b) `M36_R3` (8bed7a85 + 3cf96476), (c) `kit/round36/D/tools/run36.js`; take36 items (c49b580a): rulings36 §take36-2 `M36_RETRY`, §take36-3 `M36_PSTMT`.
 - **Final code = c49b580a**, build `S/m36/h5.html` (bundle `lla.66242b3870.js`).
-- **Step 4 pass B running** on h5 (3 lanes, `S/m36/b1/status.txt`); so far green: r36_take36, r32_corr, r35_take, r35_bind35, r35_stale35, r34_disp. (Origin tip d35eab60 already contains 3b4d5637, 3cf96476 and c49b580a — they are its ancestors.) Pass A (h1, without take36, 56 tests): 55 green; the one red (`test_tour1_r36_merge36`, flaky ms tie) was fixed in 3cf96476.
+- **Step 4 DONE: pass B on h5 (final code c49b580a) — 65/65 green** (table below; logs `S/m36/b1/`). Pass A (h1, without take36): 55/56, the red one fixed in 3cf96476.
+- **Step 5 running:** `S/m36/dumps.sh` (NEW112 from h5, then BASEtoday from base.html), log `S/m36/dumps.log`.
 - **Next:** pass B all green ⇒ step 5 dumps (NEW from h5 into `S/m36/NEW112`, BASEtoday from `S/m36/base.html` = 682d62c7, md5 c7e2fb5f…), diff + question counts.
 
 ## take36 items (rulings36 §take36)
@@ -36,3 +37,72 @@
 - Docs (WORKLOG/PROGRESS/HANDBOOK §12/AUDIT_LOG/REMOVAL_CANDIDATES/experiences): union, ours first; date36 side renumbered 206⇒207 / 203⇒204 / §12 141⇒142 (script `S/m36_union.py`). bind36 stays 206/203/141.
 - Hashed lla assets: conflicting ones `git rm --cached`, llaBundle.js `--ours`, `build.py`. `--check` in sync; docs gate (handbook + supervisor_ownership) 14 passed.
 - Rulings docs (8bed7a85): WORKLOG/PROGRESS/§12/REMOVAL_CANDIDATES/AUDIT_LOG/experiences appended (see RESUME for the numbering).
+
+## Page tests — pass B (build h5 = c49b580a, `LLA_BROWSER_TIMEOUT=3600`, 3 lanes)
+| test | result | time |
+|---|---|---|
+| test_tour1_r36_take36.js | green | 3915s |
+| test_tour1_r32_corr.js | green | 4027s |
+| test_tour1_r35_take.js | green | 4391s |
+| test_tour1_r35_bind35.js | green | 1698s |
+| test_tour1_r35_stale35.js | green | 2588s |
+| test_tour1_r34_disp.js | green | 2878s |
+| test_tour1_r36_bind36.js | green | 1635s |
+| test_tour1_r36_date36.js | green | 1696s |
+| test_tour1_r36_merge36.js | green | 466s |
+| test_tour1_r33_stale.js | green | 2442s |
+| test_tour1_r33_bigint.js | green | 3s |
+| test_tour1_r33_fcast.js | green | 853s |
+| test_tour1_r33_take.js | green | 2337s |
+| test_tour1_r31_dates.js | green | 268s |
+| test_tour1_r32_ask.js | green | 1092s |
+| test_tour1_r31_bind_oracle.js | green | 2s |
+| test_tour1_r31_f8_pilot.js | green | 18s |
+| test_tour1_r32_dates.js | green | 1070s |
+| test_tour1_r17_coach.js | green | 81s |
+| test_tour1_r26_today.js | green | 43s |
+| test_live_problem.js | green | 37s |
+| test_tour1_r27_dates_bank.js | green | 21s |
+| test_tour1_r28_dates_bank.js | green | 80s |
+| test_tour1_r31_stage.js | green | 594s |
+| test_tour1_r23_story.js | green | 18s |
+| test_tour1_r31_answer.js | green | 757s |
+| test_tour1_r25_story.js | green | 26s |
+| test_tour1_r26_story.js | green | 21s |
+| test_tour1_r27_classify.js | green | 18s |
+| test_tour1_r26_story_bank.js | green | 29s |
+| test_tour1_r22_correction.js | green | 58s |
+| test_tour1_r23_correction.js | green | 68s |
+| test_tour1_r24_correction.js | green | 30s |
+| test_tour1_r25_correction.js | green | 41s |
+| test_tour1_r29_dates_bank.js | green | 541s |
+| test_tour1_r26_correction.js | green | 216s |
+| test_tour1_r26_correction_acd.js | green | 267s |
+| test_tour1_r28_correction.js | green | 121s |
+| test_tour1_r27_correction.js | green | 286s |
+| test_tour1_r26_correction_bank.js | green | 33s |
+| test_tour1_r30_correction.js | green | 175s |
+| test_tour1_r27_correction_bank.js | green | 35s |
+| test_tour1_r28_correction_bank.js | green | 35s |
+| test_tour1_r25_arith.js | green | 6s |
+| test_tour1_r26_arith.js | green | 9s |
+| test_tour1_r27_arith.js | green | 8s |
+| test_tour1_r28_arith.js | green | 8s |
+| test_tour1_r29_correction_bank.js | green | 45s |
+| test_tour1_r29_arith.js | green | 3s |
+| test_tour1_r30_arith.js | green | 3s |
+| test_tour1_r31_arith.js | green | 1s |
+| test_tour1_r28_arith_replay.js | green | 100s |
+| test_tour1_r29_correction.js | green | 426s |
+| test_tour1_r29_arith_replay.js | green | 233s |
+| test_tour1_r31_arith_replay.js | green | 270s |
+| test_tour1_r25_prior.js | green | 24s |
+| test_tour1_r26_prior.js | green | 53s |
+| test_tour1_r27_prior.js | green | 33s |
+| test_tour1_r30_arith_replay.js | green | 456s |
+| test_tour1_r28_prior.js | green | 44s |
+| test_tour1_r29_prior.js | green | 129s |
+| test_tour1_r31_arith_replay_b.js | green | 642s |
+| test_tour1_r30_prior.js | green | 330s |
+| test_tour1_r31_prior.js | green | 452s |
+| test_tour1_r31_propagate.js | green | 851s |
