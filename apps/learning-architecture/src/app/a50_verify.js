@@ -734,6 +734,58 @@
     }
     return hit;
   };
+  /* ---------- ml2-b7 (runners/ML2B7.md) — punctuation, numerals, «…» quote marks and the $ formula marks only; no word list ---------- */
+  /* ML2_FCMISS2: her clauses as V.clauses, except that a mark between two digits («7.4», «0,5») ends no clause and nothing inside a $…$
+     formula is split (s31 t10: «…\approx7.4\times10^{15}$» had been cut into «4\times10^{15}$») ⇒ exact substrings, trimmed */
+  var SENT1_RE = new RegExp("[" + SENT_CH + "]"), isDig = function (c) { return !!c && /[0-9]/.test(norm(c)); };
+  V.clauses2 = function (text) {
+    var t = String(text == null ? "" : text), out = [], a = 0, inM = false;
+    for (var k = 0; k < t.length; k++) { var c = t.charAt(k);
+      if (c === "$") { inM = !inM; continue; }
+      if (inM || !SENT1_RE.test(c)) continue;
+      if (c !== "\n" && isDig(t.charAt(k - 1)) && isDig(t.charAt(k + 1))) continue;
+      var seg = t.slice(a, k).trim(); if (seg) out.push(seg); a = k + 1; }
+    var last = t.slice(a).trim(); if (last) out.push(last);
+    return out;
+  };
+  /* ML2_FCMISS2: the «…» quote of a page question's text ("" when it has none) */
+  V.quoteIn = function (qtext) { var t = String(qtext == null ? "" : qtext), a = t.indexOf("\u00ab"), b = a < 0 ? -1 : t.lastIndexOf("\u00bb"); return a >= 0 && b > a ? t.slice(a + 1, b) : ""; };
+  /* ML2_FCASK3: V.asksSame tightened to the forecast's claim and her outcome on it (pwC2 t12: the coach's «why "3 events"?» holds her 3, a
+     number of her working, not of her outcome on «about 500»). rows = the words of the open forecasts the item may be about. A number of the
+     coach's question counts only when it is a number of a row (the claim) or the number of her span nearest to a row's number (her outcome
+     on it); with no row that has a number, every number of her span counts, as before. A «…» quote counts when it is words of a row, or words
+     of her span whose numbers are all such numbers */
+  V.asksSame3 = function (reply, span, rows) {
+    var t = String(reply == null ? "" : reply); if (!V.asks(t)) return false;
+    var sn = V.readings(span || ""), R = (rows || []).map(function (x) { return String(x == null ? "" : x); }).filter(Boolean), keep = [], rowNum = false;
+    R.forEach(function (r) { V.readings(r).forEach(function (F) { rowNum = true; keep.push(F); if (sn.length) keep.push(sn.reduce(function (a, b) { return Math.abs(b - F) < Math.abs(a - F) ? b : a; })); }); });
+    var nums = rowNum ? keep : sn, inNums = function (v) { return nums.some(function (y) { return NUMEQ(v, y); }); };
+    var re = new RegExp("[^" + QM_CH + "]*[" + QM_CH + "]", "g"), m, hit = false;
+    var wordIn = function (q, x) { var nq = norm(q), nx = " " + norm(x).replace(/[^\p{L}\p{N}]+/gu, " ") + " "; nq = nq.replace(/[^\p{L}\p{N}]+/gu, " ").trim(); return nq.length >= 2 && nx.indexOf(" " + nq + " ") >= 0; };
+    while (!hit && (m = re.exec(t))) {
+      var stretch = m[0], ss = V.sentences(stretch), qs = ss.length ? ss[ss.length - 1] : stretch;
+      if (nums.length && V.readings(qs).some(inNums)) hit = true;
+      var qre = /\u00ab([^\u00bb]+)\u00bb/g, qm; while (!hit && (qm = qre.exec(stretch))) {
+        if (R.some(function (r) { return wordIn(qm[1], r); }) || (wordIn(qm[1], span) && V.readings(qm[1]).every(inNums))) hit = true; }
+    }
+    return hit;
+  };
+  /* ML2_FCHELD2: her sentence without the clauses that hold another forecast item's words of the same message (s20 t2: «60 % … the lab is
+     full by the month's end, and 70 % sure I'm invited to an interview» — the second clause is another forecast with its own confidence).
+     Clauses as V.clauses2; the clauses that hold `keep` (or lie inside it) always stay, and the cut keeps one unbroken stretch around them
+     ⇒ an exact substring of sent (sent itself when nothing is cut, or when a clause of `keep` holds another item's words) */
+  V.cutOthers = function (sent, keep, others) {
+    var s = String(sent == null ? "" : sent), kp = String(keep == null ? "" : keep), O = (others || []).map(function (x) { return String(x == null ? "" : x); }).filter(function (x) { return x && !V.spanIn(x, kp); });
+    if (!O.length || !kp) return s;
+    var cl = V.clauses2(s), pos = [], from = 0; cl.forEach(function (c) { var at = s.indexOf(c, from); pos.push(at); from = at + c.length; });
+    var hasO = function (c) { return O.some(function (o) { return V.spanIn(o, c); }); }, K = [];
+    cl.forEach(function (c, j) { if (V.spanIn(c, kp) || V.spanIn(kp, c)) K.push(j); });
+    if (!K.length || K.some(function (j) { return hasO(cl[j]); })) return s;
+    var lo = K[0], hi = K[K.length - 1]; for (var j = lo; j <= hi; j++) if (hasO(cl[j])) return s;
+    while (lo > 0 && !hasO(cl[lo - 1])) lo--; while (hi < cl.length - 1 && !hasO(cl[hi + 1])) hi++;
+    if (lo === 0 && hi === cl.length - 1) return s;
+    return s.slice(pos[lo], pos[hi] + cl[hi].length).trim();
+  };
   /* ML2_FCHELD: span without the percent token whose reading is v (a numeral directly followed by the percent sign or the unit table's
      percent word) — the claim once she has said that percent is her confidence. "" when no such token */
   V.dropPercent = function (span, v) {

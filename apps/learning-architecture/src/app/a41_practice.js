@@ -4734,8 +4734,15 @@
     else if (kind === "settle") t = "🎯 داوری ثبت شد: «" + q + "» ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — به گفتهٔ خودت: «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + ".";
     else if (kind === "reopen") t = "🎯 داوریِ «" + q + "» کنار رفت — همان حرفی را که از آن داوری شده بود اصلاح کردی؛ این پیش‌بینی دوباره باز است.";
     else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
-    else if (kind === "ask") { var sp = q ? "«" + q + "»" : "آخرین گزارشت";
-      if (r.kind === "fcast_p" && (A.Q31 || {}).ML2_FCREAD2 === true) t = "❓ 🎯 " + sp + " — این درصد را دو جور می‌شود خواند: اطمینانِ خودت به این پیش‌بینی است، یا اندازه‌ای که پیش‌بینی‌اش می‌کنی (سهم)؟";   // ml2-b6 (FCREAD2): the two readings, hers to choose
+    else if (kind === "ask") {
+      /* ml2-b7 (ML2_FCMISS2، s31 t10/t11): نقلِ فرمولِ او در کارت هرگز TeX ِ خام یا نیمه‌کاره نیست — صورتِ سادهٔ a39 (A.MATH.toPlain)، بی $ و آکولاد */
+      if ((A.Q31 || {}).ML2_FCMISS2 === true && /[\\$]/.test(q)) { var q7 = String(r.span || r.q || ""); try { if (A.MATH && A.MATH.toPlain) q7 = A.MATH.toPlain(q7); } catch (e) { }
+        q = clip(q7.replace(/[$]/g, " ").replace(/\\(?:left|right|,|;|!|quad|qquad)(?![A-Za-z])/g, " ").replace(/\\([A-Za-z]+)/g, " ").replace(/[{}]/g, "").replace(/\s+/g, " ").trim(), 70); }
+      var sp = q ? "«" + q + "»" : "آخرین گزارشت";
+      /* ml2-b7 (ML2_FCBIND، s31 t13): یک داوری، چند پیش‌بینیِ باز ⇒ «کدام پیش‌بینی؟» با خودِ پیش‌بینی‌ها (نه «شد یا نشد؟») */
+      var ops7 = (r.options || []).map(String).filter(function (x) { return x && x !== "hit" && x !== "miss" && !/^[A-Za-z][\w:.-]*#[\w:.#-]*$/.test(x); });   // شناسهٔ ردیف هرگز به او نشان داده نمی‌شود
+      if ((A.Q31 || {}).ML2_FCBIND === true && r.kind === "which" && ops7.length >= 2 && ops7.length === (r.options || []).length) t = "❓ 🎯 " + sp + " — دربارهٔ کدام پیش‌بینی است؟ " + ops7.map(function (x) { return "«" + clip(x, 50) + "»"; }).join(" یا ") + "؟ (تا نگویی هیچ‌کدام داوری نمی‌شود.)";
+      else if (r.kind === "fcast_p" && (A.Q31 || {}).ML2_FCREAD2 === true) t = "❓ 🎯 " + sp + " — این درصد را دو جور می‌شود خواند: اطمینانِ خودت به این پیش‌بینی است، یا اندازه‌ای که پیش‌بینی‌اش می‌کنی (سهم)؟";   // ml2-b6 (FCREAD2): the two readings, hers to choose
       else if (r.kind === "fcast_p") t = "❓ 🎯 در " + sp + " کدام عدد اطمینانِ خودت است؟";
       else if (r.kind === "recheck") t = "❓ 🎯 " + sp + " را نتوانستم داوری کنم — شد یا نشد؟";
       else t = "❓ 🎯 " + sp + " — شد یا نشد؟"; }
