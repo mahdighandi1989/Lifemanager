@@ -1,6 +1,6 @@
 {
- "round": 64,
- "at": "2026-12-23",
+ "round": 65,
+ "at": "2026-12-24",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 488,
+    "ok": 493,
     "health_alarm": 0,
     "missed": 62,
-    "mislocated": 17
+    "mislocated": 18
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 433,
+    "ok": 438,
     "health_alarm": 0,
     "missed": 95,
-    "mislocated": 39
+    "mislocated": 40
    },
    "changed": [
     {
@@ -1491,19 +1491,19 @@
   },
   "derived": {
    "kinds": {
-    "ok": 488,
+    "ok": 493,
     "health_alarm": 0,
     "missed": 62,
-    "mislocated": 17
+    "mislocated": 18
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 433,
+    "ok": 438,
     "health_alarm": 0,
     "missed": 95,
-    "mislocated": 39
+    "mislocated": 40
    },
    "changed": [
     {
@@ -2003,8 +2003,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 273,
-   "fullAfter": 273
+   "fullBefore": 276,
+   "fullAfter": 276
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -2013,8 +2013,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 273,
-   "fullAfter": 273
+   "fullBefore": 276,
+   "fullAfter": 276
   },
   "p_found_scope": null
  },
