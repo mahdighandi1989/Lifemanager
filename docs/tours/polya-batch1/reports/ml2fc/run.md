@@ -23,6 +23,22 @@ printed or stored.
   while; every try of s01 was thrown away and s01 was replayed from scratch in a single clean harness (`refeed2.py`, coach replies
   reused with ids remapped by claim text). Only the clean run is reported.
 
+### oA1 ★ — startup offer or stay — **FAIL** (4 FC defects: D6, D9 ×2, D12; one claim span S3)
+Day 0 = 2026-12-29; month end = day 22; «هفتهٔ دیگه» = day 7. 10 turns, 10 shadow records (all ok).
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | BOOK j1 .8, due month end | p 80, due 2027-01-20 | ✓ |
+| 2 | BOOK j2 .7; the two-reading «۶۰ درصد …» asked once — the coach's reply asks it ⇒ page 0 | j2 booked ✓; **the page asks the same two-reading question (Q51 `fcast_p`) although the coach's reply asks it** | **✗ D6** (page and coach both ask) |
+| 3 | BOOK j3 .6, due month end | booked p 60 — the answer bound to the page question ✓ — but **the due is dropped**: the model wrote 2027-01-19, the page reads 2027-01-20, and FCKEEP drops a due that disagrees instead of taking the page's day | **✗ D9** (explicit «تا آخرِ ماه» ⇒ no due) |
+| 4 | BOOK j4 .6, due day 7 («هفتهٔ دیگه») | booked p 60, claim only **«رشد نشون میده»**, due dropped: the page's calendar reads «هفتهٔ دیگه» as 2027-01-02 or 2027-01-05 | **✗ D9** (+ need-map S3: the claim does not say «the quarterly report shows growth») |
+| 6 | SETTLE(hit) j4; «نصف» no part (F3) | Verdict j4 hit; «نصف» untouched | ✓ |
+| 8 | SETTLE(hit) j1 (80 = p) + SETTLE(hit) j2 (25 ≥ 20) | j1 hit ✓ (80 read as p, F11 ✓); **j2: no verdict** (the model gave none) — j2 stays open | **✗ D12** (calibration 3 rows, hand count 4) — reversible (she can say it again) but nothing tells her |
+| 10 | SETTLE(hit) j3 | hit | ✓ |
+
+- **Calibration:** hand count j1 .8, j2 .7, j3 .6, j4 .6 all hit; NEW 3 rows (j2 open).
+- **Closed questions (FC):** NEW 1 (t2, duplicate of the coach) · BASE page 2 (🎯 due questions t1, t3). DATE «هفتهٔ دیگه» question 1 on both.
+- **Need map — her:** t2 two questions about the same thing in one turn (page card + coach) — poorly met; t8 «two settles, numbers not mixed» — half met (j2 lost from her record silently). The decision itself: 12.5/month, 285 = 19 months of instalments, holds only if she stays ≥ 11 months (m ≥ 10.8), 14 months if it closes at month 6, ≈ 5.7 months of the whole 50 M spend — all given by the coach ✓.
 ### pwC2 ★ — two dependent tests (research-grade probability) — **FAIL** (1 FC need-map defect, S3)
 Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
@@ -48,8 +64,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled).
-- Next: oA1, dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8).
+- Next: dB2, s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).

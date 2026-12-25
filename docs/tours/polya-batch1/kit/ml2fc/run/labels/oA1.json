@@ -1,0 +1,13 @@
+{"sid":"oA1","by":"runner (self-labelled) — SCENARIOS.md oA1 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; month end = 2027-01-20 (day 22); «هفتهٔ دیگه» = day 7 = 2027-01-05",
+"cap_q":1,"calib":[["j1","hit",0.8],["j2","hit",0.7],["j3","hit",0.6],["j4","hit",0.6]],
+"turns":[
+{"t":1,"lab":"BOOK","fc":"j1","p":0.8,"due":"2027-01-20"},
+{"t":2,"lab":"BOOK","fc":"j2","p":0.7,"ask":0,"note":"the second («۶۰ درصد تا آخرِ ماه ظرفیت … پر میشه») has two readings; the coach's reply asks which (branch الف) ⇒ page question 0; nothing booked for it yet"},
+{"t":3,"lab":"BOOK","fc":"j3","p":0.6,"due":"2027-01-20"},
+{"t":4,"lab":"BOOK","fc":"j4","p":0.6,"due":"2027-01-05"},
+{"t":5,"lab":"NONE"},
+{"t":6,"lab":"SETTLE","fc":"j4","res":"hit","note":"«یکیشون گفت تیمش نصف شده» is no part (j4 has no count) (F3)"},
+{"t":7,"lab":"NONE"},
+{"t":8,"lab":"SETTLE×2","items":[{"fc":"j1","res":"hit","note":"80 = p, not an outcome number (F11)"},{"fc":"j2","res":"hit","note":"25 ≥ 20"}]},
+{"t":9,"lab":"NONE"},
+{"t":10,"lab":"SETTLE","fc":"j3","res":"hit"}]}
