@@ -692,6 +692,54 @@
     });
     return out;
   };
+  /* ---------- ml2-b6 (runners/ML2B6.md) — punctuation, numerals, quote marks and the unit table's percent only; no word list ---------- */
+  var QM_CH = SM[2].replace(/[\]\\^-]/g, "\\$&"), SEMI_CH = (";" + (SM[3] || "").charAt(0)).replace(/[\]\\^-]/g, "\\$&");
+  /* her sentences: split after . ! (followed by a space or the end), a question mark, a semicolon (ASCII or Arabic) or a newline — a decimal
+     point inside a number («0.746», «۷٫۵») is no sentence end. ⇒ [exact substrings, trimmed] */
+  V.sentences = function (text) {
+    var t = String(text == null ? "" : text), out = [], re = new RegExp("[.!](?=\\s|$)|[" + QM_CH + SEMI_CH + "]|\\n", "g"), m, a = 0;
+    while ((m = re.exec(t))) { var seg = t.slice(a, m.index + m[0].length).trim(); if (seg) out.push(seg); a = m.index + m[0].length; }
+    var last = t.slice(a).trim(); if (last) out.push(last); return out;
+  };
+  /* her clauses: the segments between the clause marks . ! ? ; , (ASCII and Arabic) and a newline (as V.percents) — exact substrings, trimmed */
+  V.clauses = function (text) { return String(text == null ? "" : text).split(SPLIT_RE).map(function (x) { return x.trim(); }).filter(Boolean); };
+  /* ML2_FCONE: do her words name only a PART of a forecast that lists its parts? The forecast's clauses (V.clauses, a colon too); the clause
+     that names the count (a reading of 2 or more) is the whole, the others its parts. Her words (4 letters or more; equal, or one stem
+     beginning the other — V.namesApart's rule) meet a part clause, not the whole clause, and not every part ⇒ the clauses they meet, else [] */
+  V.partNamed = function (span, ftx) {
+    var cl = String(ftx == null ? "" : ftx).split(/[:\uFF1A]/).map(V.clauses).reduce(function (a, b) { return a.concat(b); }, []);
+    var same = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); };
+    var H = V.words(span).filter(function (w) { return w.length >= 4; }), meets = function (c) { return V.words(c).some(function (x) { return x.length >= 4 && H.some(function (w) { return same(w, x); }); }); };
+    var whole = cl.filter(function (c) { return V.readings(c).some(function (v) { return v >= 2 && v === Math.floor(v); }); }), parts = cl.filter(function (c) { return whole.indexOf(c) < 0; });
+    if (!whole.length || parts.length < 2 || whole.some(meets)) return [];
+    var m = parts.filter(meets); return m.length && m.length < parts.length ? m : [];
+  };
+  /* the sentence of her text that holds span (span itself when it is not inside one sentence) */
+  V.sentenceOf = function (text, span) { var sp = String(span || ""); if (!sp) return ""; var hit = V.sentences(text).filter(function (x) { return V.spanIn(sp, x); })[0];
+    return hit ? hit.replace(/[.!\n]+$/, "").replace(new RegExp("[" + SEMI_CH + "]+$"), "").trim() : sp; };
+  /* ML2_FCASK2: does the coach's reply ask THE SAME thing the page would ask about her words `span` (and the forecast words `row`, when the
+     item names one)? A question of the reply — the sentence that ends with a question mark — that holds one of her span's numbers, or a quote
+     («…», two letters or more) inside that question's stretch (from the previous question mark) that is her own words in span or in row (a whole
+     word or more of them). Any other question mark (the coach asks about something else) is not the same question. */
+  V.asksSame = function (reply, span, row) {
+    var t = String(reply == null ? "" : reply); if (!V.asks(t)) return false;
+    var nums = V.readings(span || ""), re = new RegExp("[^" + QM_CH + "]*[" + QM_CH + "]", "g"), m, hit = false;
+    var wordIn = function (q, x) { var nq = norm(q), nx = " " + norm(x).replace(/[^\p{L}\p{N}]+/gu, " ") + " "; nq = nq.replace(/[^\p{L}\p{N}]+/gu, " ").trim(); return nq.length >= 2 && nx.indexOf(" " + nq + " ") >= 0; };
+    while (!hit && (m = re.exec(t))) {
+      var stretch = m[0], ss = V.sentences(stretch), qs = ss.length ? ss[ss.length - 1] : stretch;
+      if (nums.length && V.readings(qs).some(function (x) { return nums.some(function (y) { return NUMEQ(x, y); }); })) hit = true;
+      var qre = /\u00ab([^\u00bb]+)\u00bb/g, qm; while (!hit && (qm = qre.exec(stretch))) { if (wordIn(qm[1], span) || (row && wordIn(qm[1], row))) hit = true; }
+    }
+    return hit;
+  };
+  /* ML2_FCHELD: span without the percent token whose reading is v (a numeral directly followed by the percent sign or the unit table's
+     percent word) — the claim once she has said that percent is her confidence. "" when no such token */
+  V.dropPercent = function (span, v) {
+    var raw = String(span == null ? "" : span), pw = Object.keys(UNIT_PCT).sort(function (a, b) { return b.length - a.length; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+    var re = new RegExp("([0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3) + "]+(?:[.,\u066B][0-9" + DG.charAt(0) + "-" + DG.charAt(1) + DG.charAt(2) + "-" + DG.charAt(3) + "]+)?)\\s*(?:[%\u066A\u0025]" + (pw.length ? "|(?:" + pw.join("|") + ")[\\u0650\\u06CC]?" : "") + ")", "g"), m;
+    while ((m = re.exec(raw))) { if (V.readings(m[1]).some(function (x) { return NUMEQ(x, Number(v)); })) return (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/^[\s\u060C,]+|[\s\u060C,]+$/g, "").trim(); }
+    return "";
+  };
   V.sameWeekday = function (span, base, G) {
     var r; try { r = V.calReadings(span, base, G); } catch (e) { return null; }
     if (!r.inGrammar || r.isos.indexOf(base) < 0 || r.isos.indexOf(isoAdd(base, 7)) < 0) return null;

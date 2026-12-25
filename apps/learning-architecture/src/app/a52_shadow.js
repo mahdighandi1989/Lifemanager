@@ -419,6 +419,7 @@
      the page's line, and the 🎯 page reads the store (a31: SH.syncFC + SH.heldFC). Words she sees come from a41 (PR.fcNews), never from here.
      Record ids: a forecast seeded from a page record keeps that record's id; a new one gets «fc_ml2_<session>_<her message>_<n>» (her message
      ids are stable across a reload, the shadow's turn counter is not). A verdict she set by hand on the 🎯 page is never undone by the store. */
+  var fl6 = function (n) { var E = EV(); return !!(E && E.flagOn ? E.flagOn(n) : A && A.Q31 && A.Q31[n] === true); };
   SH.fcOn = function () { return SH.on() && !!(A && A.Q31 && A.Q31.ML2_FC === true); };
   SH.OUTW = { hit: "\u0634\u062f", miss: "\u0646\u0634\u062f" };   // the page's own 🎯 outcome words (a31), as escapes
   var safeId = function (x) { return str(x).replace(/[^A-Za-z0-9_]/g, "_"); };
@@ -432,14 +433,18 @@
     var S = A && A.S, out = []; if (!SH.fcOn() || !S || !S.put || !bx || !bx.state) return out;
     (bx.state.fcasts || []).forEach(function (f) {
       var id = SH.fcRecId(s && s.id, f), old = S.get ? S.get(id) : null, r = old ? copy(old) : { id: id, type: "fcast", dim: "s_decision", created: str(f.at || nowAt()) };
-      r.q = str(f.q); r.p = f.p == null ? null : Number(f.p); r.due = str(f.due); r.src = { chat: str(s && s.id), mid: str(f.src && f.src.mid), quote: str(f.src && f.src.quote) };
+      r.q = str(f.q); r.p = f.p == null ? null : Number(f.p); r.due = str(f.due);
+      /* ml2-b6 (ML2_FCDUE2, run2 tD2 t5 «موعد Invalid Date»): only a calendar day is a due — a due the model left «unresolved» (or any other
+         non-day) is no day on the row: «بی موعد» (the forecast is booked; the day stays hers to give) */
+      if (fl6("ML2_FCDUE2") && !/^\d{4}-\d{2}-\d{2}$/.test(r.due)) r.due = ""; r.src = { chat: str(s && s.id), mid: str(f.src && f.src.mid), quote: str(f.src && f.src.quote) };
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
       var kind = !old ? "book" : "";
-      var hers = !!(old && old.outcome && !(old.ml2 && old.ml2.outcome));   // a verdict she set by hand on the 🎯 page: the store never overwrites it
+      var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach)));   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
       if (hers) { /* her own verdict stands */ }
       else if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || "settle"; r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
       else if (r.ml2.outcome) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.outcome = false; kind = kind || "reopen"; }   // only a verdict the store wrote is reopened
+      else if (r.ml2.coach && f.reopened) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.coach = false; kind = kind || "reopen"; }   // ml2-b6: a coach-set verdict the store reopened (FCEV)
       if (f.reopened) r.reopened = copy(f.reopened); if (f.outcomeHist) r.outcomeHist = copy(f.outcomeHist);
       if (old && !kind && (old.p !== r.p || old.due !== r.due)) kind = "update";
       if (J(r) !== J(old)) { S.put(r); if (kind) out.push({ kind: kind, rec: copy(r) }); }
@@ -458,7 +463,8 @@
   SH.fcLines = function (s, wrote, ask, held) {
     var PR = A && A.PR; if (!SH.fcOn() || !s || !PR || typeof PR.fcNews !== "function") return 0; var n = 0;
     (wrote || []).forEach(function (w) { if (PR.fcNews(s, w.kind, w.rec)) n++; });
-    (held || []).forEach(function (h) { if (PR.fcNews(s, "held", h)) n++; });
+    (held || []).forEach(function (h) { if (fl6("ML2_FCREAD2") && ask && str(ask.field) === "fcast" && str((ask.vars || {}).span) === str(h.span)) return;   // ml2-b6: the question about the same words says it
+      if (PR.fcNews(s, "held", h)) n++; });
     if (ask && /^fcast/.test(str(ask.field)) && PR.fcNews(s, "ask", { kind: ask.kind, field: ask.field, span: str((ask.vars || {}).span), options: (ask.vars || {}).options || [], id: ask.id })) n++;
     return n;
   };

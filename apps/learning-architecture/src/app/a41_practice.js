@@ -3248,7 +3248,13 @@
     var r31 = predApply26(s0, x, out, sent); sysLine25(s0, "🎯 " + predLab26(x) + " ⇐ " + out + " — به گفتهٔ خودت: «" + clip(sent, 80) + "»."); return r31;
   };
   /* {"do":"fcast_verdict","id":"fc…","res":"open|شد|نشد","quote":"عینِ حرفش"} — برگرداندنِ داوریِ نشسته به حرفِ خودش (B26·D32: «هیچ کنشی در گفت‌وگو داوری را برنمی‌گرداند») */
+  /* ml2-b6 (runners/ML2B6.md item 5; run2 «coach-masked» s01 t11, pwC2 t5 / t16): under the FC switch (APP.Q31.ML2_FC) the ML2 store is the ONE
+     decider of a verdict — the coach's action changes no 🎯 record and writes nothing in her chat (a quiet note to the model only); Q31.OLD_FC_COACH
+     brings this old decider back beside the switch, and a verdict it sets is marked (ml2.coach) so the store can still settle or reopen that row */
+  var coachFC6 = function () { var Q6 = A.Q31 || {}; return !Q6.ML2_FC || Q6.OLD_FC_COACH === true; };
+  PR.coachFC6 = coachFC6;
   if (AS && AS.DO && !AS.DO.fcast_verdict) AS.DO.fcast_verdict = function (a) {
+    if (!coachFC6()) return { note: "fcast_verdict: the page records forecast verdicts from her own words (its store) — this action changes nothing", quiet: true };
     var s0 = AS._turnSession, U = userMsgs(s0), m = U[U.length - 1]; if (!s0 || !m) return "این کنش فقط در نوبتِ گفت‌وگو کار می‌کند";
     var res = String((a && a.res) || "").trim(), out = /^(?:open|باز|هنوز)$/i.test(res) ? "" : /^(?:شد|ok|true|درست)$/i.test(res) ? "شد" : /^(?:نشد|no|false|نادرست)$/i.test(res) ? "نشد" : null;
     if (out == null) return "res باید «open»، «شد» یا «نشد» باشد — داوری عوض نشد";
@@ -3265,6 +3271,7 @@
     try { var rq32 = s0.coach && s0.coach.rj32; if (rq32 && rq32.state === "open" && rq32.ref && rq32.ref.fc === fc.id) { rq32.state = "model"; rq32.ans = { at: nowISO(), t: clip(q, 160), model: true }; } } catch (e32) { }   // دورِ ۳۲ (ask32): گزارشِ مدل (با نقل) همان پرسشِ بسته را می‌بندد
     try { (s0.coach = s0.coach || {}).fv33 = String(m.at || ""); } catch (e33) { }   /* دورِ ۳۳ (fcast33): گزارشِ سنجیدهٔ مدل در این نوبت ⇒ پرسشِ «داوریِ … رو قبول ندارم» ِ صفحه دوباره پرسیده نمی‌شود */
     if (!PR.reverdict26(fc, out, q, s0)) return { info: "🎯 " + lab + " همان «" + (was || "هنوز باز") + "» بود — چیزی عوض نشد." };
+    if ((A.Q31 || {}).ML2_FC && fc.ml2) { fc.ml2 = Object.assign({}, fc.ml2, { coach: !!out }); S.put(fc); }   // ml2-b6 (OLD_FC_COACH): the row stays the store's to settle / reopen
     S.put(s0);
     /* دورِ ۳۲ (dates32، §10.2): نخستین داوریِ 🎯 ِ باز از گزارشِ سنجیدهٔ مدل (نقلِ عینی + شناسهٔ موجود) — سطرِ خودش، نه «برگشت» */
     if (!was && out) return { info: "🎯 " + lab + " ⇐ " + out + " — به گفتهٔ خودت: «" + clip(q, 80) + "»." };
@@ -3275,6 +3282,9 @@
   if (AS && AS.promptHooks) AS.promptHooks.push(function (s0, msg) {
     if (!s0 || /^\s*\[/.test(String(msg || ""))) return "";
     var L = S.all("fcast", function (f) { return f && !f.sample && !f.outcome && f.src && f.src.chat === s0.id; }); if (!L.length) return "";
+    /* ml2-b6 (item 5): under the FC switch the page's store records and settles from her words — the coach gets the list as context only */
+    if (!coachFC6()) return "# 🎯 پیش‌بینی‌های بازِ این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): صفحه خودش از حرفِ او این‌ها را ثبت، به‌روز و داوری می‌کند؛ برایشان کنش (fcast_verdict) یا coach_state.fcast نده. اگر سرانجامِ یکی از حرفش روشن نیست، در پاسخ یک بار بپرس: " +
+      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
     return "# 🎯 پیش‌بینی‌های بازِ این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر اطمینانِ خودش به یکی از این‌ها را با عددِ تازه گفت، در coach_state.fcast همان را با شناسه‌اش بده: {\"id\":\"…\",\"p\":N} (نه موردِ تازه). صفحه فقط از همین‌ها داوری یا به‌روزرسانی می‌کند و خودش از حرفش چیزی نمی‌بندد. اگر همین پیامش سرانجامِ یکی از این‌ها را می‌گوید (رخ داد یا نداد)، در actions {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"شد|نشد\",\"quote\":\"عینِ جملهٔ گزارشش در همین پیام\"} بده — فقط وقتی خودش سرانجام را گفته (نه حدس، نه پرسش، نه پیش‌بینیِ تازه)؛ اگر روشن نیست کدام است یا شد/نشد روشن نیست، کنش نده و در پاسخ یک بار بپرس. صفحه نقل و شناسه را می‌سنجد و نتیجه را خودش زیرِ پیام می‌گوید: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
   });
@@ -3284,6 +3294,9 @@
        در دو پیامِ اخیرش همیشه فهرست می‌شود؛ بقیه فقط با همان نشانه‌های پیشین */
     var U33 = userMsgs(s0), pv33 = U33.length >= 2 ? String(U33[U33.length - 2].at || "") : "", ask33 = /پیش[‌\s]?بینی|داوری/.test(t) && /اشتباه|درستش\s*کن|برگردون|برش\s*گردون|پس\s*بگیر|هنوز|زده(?![آ-ی])|نزن|غلط\s*(?:زد|نشست|ثبت)|قبول\s*ندارم/.test(t);
     var L = S.all("fcast", function (f) { return f && !f.sample && f.outcome && ((f.src && f.src.chat === s0.id) || (f.judgedBy && f.judgedBy.sess === s0.id)) && (ask33 || (pv33 && String(f.outcomeAt || "") >= pv33)); }); if (!L.length) return "";
+    /* ml2-b6 (item 5): under the FC switch a settled verdict is changed by her own hand on the 🎯 page («تغییرِ داوری»), not by a coach action */
+    if (!coachFC6()) return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این‌ها اشتباه نشسته، کنش نده؛ بگو در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودش درستش می‌کند: " +
+      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
     return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این پیش‌بینی‌ها اشتباه نشسته یا هنوز وقتش نرسیده، همان را با {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"open|شد|نشد\",\"quote\":\"عینِ حرفش در همین پیام\"} برگردان — صفحه نقل را می‌سنجد، داوریِ پیشین را در تاریخچه نگه می‌دارد و نتیجه را خودش زیرِ پیام می‌گوید؛ تا آن نتیجه نیامده نگو «درست شد»: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
   });
@@ -4722,7 +4735,8 @@
     else if (kind === "reopen") t = "🎯 داوریِ «" + q + "» کنار رفت — همان حرفی را که از آن داوری شده بود اصلاح کردی؛ این پیش‌بینی دوباره باز است.";
     else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
     else if (kind === "ask") { var sp = q ? "«" + q + "»" : "آخرین گزارشت";
-      if (r.kind === "fcast_p") t = "❓ 🎯 در " + sp + " کدام عدد اطمینانِ خودت است؟";
+      if (r.kind === "fcast_p" && (A.Q31 || {}).ML2_FCREAD2 === true) t = "❓ 🎯 " + sp + " — این درصد را دو جور می‌شود خواند: اطمینانِ خودت به این پیش‌بینی است، یا اندازه‌ای که پیش‌بینی‌اش می‌کنی (سهم)؟";   // ml2-b6 (FCREAD2): the two readings, hers to choose
+      else if (r.kind === "fcast_p") t = "❓ 🎯 در " + sp + " کدام عدد اطمینانِ خودت است؟";
       else if (r.kind === "recheck") t = "❓ 🎯 " + sp + " را نتوانستم داوری کنم — شد یا نشد؟";
       else t = "❓ 🎯 " + sp + " — شد یا نشد؟"; }
     if (!t || lastSys.indexOf(t) >= 0) return false;

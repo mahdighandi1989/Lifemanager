@@ -61,6 +61,11 @@ function replay(sid, flags, kit, opts) {
     out.answers = (out.answers || []).filter(a => qmap[a.question_id]).map(a => Object.assign({}, a, { question_id: qmap[a.question_id] }));
     const rctx = copy(r.ctx); rctx.open.questions = []; delete rctx.open.last_question;
     out = SH.rebase(out, rctx, ctx); out.msg_id = ctx.msg.id;
+    /* ml2-b6 (opts.remap): a recorded forecast id this replay's context does not have (the rows were merged by FCONE) is mapped to the ONE new
+       row whose words hold the recorded row's words — what the model would see (a replay approximation, listed in T.remap) */
+    if (opts.remap) { const nf = ctx.open.fcasts || [], rf = (r.ctx.open || {}).fcasts || [], has = id => nf.some(x => x.id === id); T.remap = [];
+      ['fcast_verdict', 'fcast_update'].forEach(k => (out[k] || []).forEach(it => { if (!it || has(it.fc_id)) return; const ro = rf.find(x => x.id === (r.out[k] || []).map(y => y.fc_id).find(y => y === it.fc_id) || x.id === it.fc_id);
+        const cand = ro ? nf.filter(x => M.APP.V50.spanIn(ro.text, x.text)) : []; if (cand.length === 1) { T.remap.push(it.fc_id + '=>' + cand[0].id); it.fc_id = cand[0].id; } })); }
     const st = step(bx, ctx, out, { at: r.at, run: 't' + r.turn, mid: ctx.msg.id });
     fill(T, st); turns.push(T);
   }
