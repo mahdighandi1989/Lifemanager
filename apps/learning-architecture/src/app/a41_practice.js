@@ -4254,7 +4254,7 @@
        قرنطینه: Q31.BD35_SHOWN ⇒ پیشنهاد مثلِ پیش. */
     /* merge36 (rulings36 §date36-1): «دید و نبست» فقط وقتی گزارشِ همین نوبت دربارهٔ کار/برنامهٔ او چیزی گفت (a27 coach.csRep36.plan: plan، plan_done، past، step)؛ نوبتی بی چنین گزارشی
        داوریِ مدل نیست ⇒ «ندید» و راهِ پیشین. قرنطینه: Q31.M36_SHOWN ⇒ هر نوبتی که فهرست را نشان داد «دید» است (bind35). */
-    var rep36 = Q31.M36_SHOWN || !!(s0.coach && s0.coach.csRep36 && s0.coach.csRep36.at === at && s0.coach.csRep36.plan);
+    var rep36 = Q31.M36_SHOWN || !!(s0.coach && s0.coach.csRep36 && s0.coach.csRep36.at === at && s0.coach.csRep36.plan && (Q31.FX36_PDONE || !s0.coach.csRep36.pdBad));   // fix36b (W1): plan_done ِ وارسی‌ناپذیر ⇒ «ندید»
     var sh35 = (!Q31.BD35_SHOWN && rep36 && s0.coach && s0.coach.plShown35 && s0.coach.plShown35.at === at) ? (s0.coach.plShown35.ids || []) : [];
     var unseen35 = function (c) { if (!sh35.length || !c) return true; if (c.q && sh35.indexOf(c.q.id) >= 0 && !pends26(s0).some(function (P) { return (P.items || []).some(function (it) { return it && it.plan === c.q.id && gone36(s0, it, at); }); })) return false; if (c.ask && c.ask.it && c.ask.it.plan && sh35.indexOf(c.ask.it.plan) >= 0 && !gone36(s0, c.ask.it, at)) return false; return true; };
     /* … جز وقتی چند نامزد هست («زنگ زدم» با دو تماسِ باز، B dB2): سکوتِ مدل آن‌جا داوریِ «هیچ‌کدام» نیست، ابهام است ⇒ همان یک پرسشِ «کدام؟» می‌ماند */

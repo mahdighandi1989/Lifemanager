@@ -683,7 +683,14 @@
     /* دورِ ۲۴ (R8 «کارِ پیشینِ من»، نقشهٔ راهِ منبع‌ها §۲۱): حکمِ گام‌به‌گامِ کارِ پیشینش (coach_state.prior) — صفحه نقل و عدد/واحد را می‌سنجد */
     /* دورِ ۲۵ (P1): یک دفتر — گزارشِ تازه ادغام می‌شود، اصلاحِ خودش در همان گام می‌نشیند، اصلاحِ داده گام را کهنه می‌کند (priorTurn25) */
     OWS29.forEach(function (ow) { if (/[0-9۰-۹]/.test(ow.text) && !(storyOf(s, key).items || []).some(function (x) { return x.k === "other" && x.mid === mid(um) && nz(x.t) === nz(clip(ow.text, 300)); })) I.push({ k: "other", t: clip(ow.text, 300), who: ow.who }); });
-    try { priorTurn25(s, allOther27 ? Object.assign({}, a, { prior: undefined }) : a, um, pkey27, ppid27, I, prCh25 || [], rs25); } catch (e) { console.warn(e); }
+    /* fix36b (FILTER36 D2 — C pwC1 p29): اصلاحی که صفحه با پیامِ خودِ همان اصلاح سنجید و نشاند (a27 retry36 ⇒ AS._r36) دفترِ «کارِ پیشینِ تو» را هم با همان پیام (متن و زمانش)
+       به‌روز می‌کند — مثلِ راهِ مستقیم: گام‌های ساخته‌شده با «۲٫۵ هکتار» کهنه می‌شوند و سطرِ «کارِ پیشینِ تو» (prLast25) به او و به مدل می‌رسد. گامِ همان قلم از گزارشِ پیامِ کنونی بیرون
+       می‌ماند (دوباره سنجیده نمی‌شود). قرنطینه: Q31.FX36_LEDGER ⇒ دفتر فقط با پیامِ کنونی (راهِ merge36). */
+    var R36 = null; try { R36 = !Q31.FX36_LEDGER && AS._r36 && !AS._r36.done && AS._r36.um === um && AS._r36.umR && (AS._r36.items || []).length ? AS._r36 : null; if (R36) R36.done = true; } catch (e) { R36 = null; }
+    var aP36 = a; if (R36) { var XR = Array.isArray(a.retract) ? a.retract : a.retract ? [a.retract] : [], XK = XR.filter(function (x) { return R36.items.indexOf(x) < 0; }); aP36 = Object.assign({}, a, { retract: XK.length ? XK : undefined }); }
+    try { priorTurn25(s, allOther27 ? Object.assign({}, aP36, { prior: undefined }) : aP36, um, pkey27, ppid27, I, prCh25 || [], rs25); } catch (e) { console.warn(e); }
+    if (R36) { try { var L0 = C.prLast25; priorTurn25(s, { retract: R36.items.length === 1 ? R36.items[0] : R36.items }, R36.umR, pkey27, ppid27, I, [], rs25, { since: String(um.at || "") });
+        if (C.prLast25 && C.prLast25 !== L0 && C.prLast25.at === String(R36.umR.at || "")) C.prLast25.r36 = mid(um); } catch (e) { console.warn(e); } }
     if (!I.length) { try { S.put(s); } catch (e) { } return; }
     var E = storyOf(s, key, true), m0 = mid(um), at = String(um.at || nowIso()), added = [];
     /* دورِ ۲۶ (Q3، D26-6 pwD2 p6 «… پس خودِ حدس برای 73 درسته … حالا یه حدس به ذهنم رسید: … می‌خوام این رو مثلِ یه مسئلهٔ واقعی … اول برای 97 و 193 امتحانش می‌کنم»):
@@ -712,7 +719,7 @@
   /* نوبتِ دفترِ کارِ پیشین پس از پاسخِ مدل: ادغامِ گزارش ⇒ اصلاحِ خوانای صفحه ⇒ retract ⇒ گام/نتیجهٔ سنجیدهٔ مدل؛ سپس یک رویداد در 📜/🧭 و اعتبار در کارنامه */
   /* دورِ ۲۸ (C56، بانکِ R28 #233): «یه گامِ تازه: …» / «گامِ بعدیم …» پس از چند روز گزارشِ تازهٔ همان مسئله است ⇒ به همان دفتر افزوده می‌شود (open)، نه دفترِ دوم */
   var NEWSTEP28 = /(?:یه|یک)\s*گام(?:ِ|‌ِ)?\s*(?:تازه|دیگه|دیگر|جدید|بعدی)|گام(?:ِ|‌ِ)?\s*بعدی(?:م|‌ام|ام)(?![آ-ی])/;
-  function priorTurn25(s, a, um, key, pid, I, ch0, rs0) {
+  function priorTurn25(s, a, um, key, pid, I, ch0, rs0, o36) {
     var ut = String(um.text || ""), at = String(um.at || nowIso()), G = ledger(s, key, pid), old = G.pr, rep = priorOf(s, a, um), ch = (ch0 || []).slice(), isNew = false;
     var open = false, open0 = false; try { open0 = (priorOpenAt(s, pid, um) || CALLS25.test(ut)) && !(OTHER26.test(ut) && !MINE26.test(ut)); open = open0 || (MINE26.test(ut) && !OTHER26.test(ut)) || NEWSTEP28.test(ut); } catch (e) { }
     if ((s.coach && s.coach.np28 && s.coach.np28 === mid(um)) || (!pid && !old && splitNow28(s, ut))) { open0 = true; open = true; }   // دورِ ۲۸ (C97): آغازِ مسئلهٔ تازه پس از مسئلهٔ بسته ⇒ دفترِ تازه   // دورِ ۲۷ (C56): «یه چیزِ دیگه هم حساب کرده بودم: …» گامِ تازهٔ همان دفتر است
@@ -734,10 +741,10 @@
       old = rep; isNew = true; rep.steps.forEach(function (x) { delete x.mn; delete x.nm31; }); if (G.L) G.L.prior = old; else storyOf(s, key, true).prior = old; }
     else {
       if (rep) ch = ch.concat(priorMerge(old, rep, { open: open }));
-      ch = ch.concat(pageFix(old, ut, at));
+      if (!o36) ch = ch.concat(pageFix(old, ut, at));   // fix36b (D2): راهِ فرستادنِ دوباره فقط اصلاح را می‌برد — متنِ پیامِ اصلاح در نوبتِ خودش سنجیده شده بود
       /* retract ِ همین نوبت (پذیرفته یا ردشدهٔ موتورِ اصلاح): تکه در گامِ نادرست ⇒ اصلاحِ خودش؛ در گامِ درست ⇒ آن گام و وابسته‌هایش «کهنه» */
       var RX = []; (Array.isArray(a.retract) ? a.retract : a.retract ? [a.retract] : []).forEach(function (x) { if (x && typeof x === "object") RX.push({ frag: txt(x.msg || x.span || x.frag || x.old || ""), fix: txt(x.fix || x["new"] || ""), old: txt(x.old || ""), ok: false }); });
-      (C.retracts || []).forEach(function (r) { if (r.cur !== mid(um) || !r.ok) return; var hitR = RX.filter(function (x) { return nz(x.fix) === nz(r.fix); })[0]; if (hitR) { hitR.ok = true; if (r.frag) hitR.frag2 = r.frag; } else RX.push({ frag: r.frag, fix: r.fix, ok: true }); });
+      (C.retracts || []).forEach(function (r) { if (r.cur !== mid(um) || !r.ok) return; if (o36 && !(r.r36 && String(r.at || "") >= o36.since)) return; var hitR = RX.filter(function (x) { return nz(x.fix) === nz(r.fix); })[0]; if (hitR) { hitR.ok = true; if (r.frag) hitR.frag2 = r.frag; } else RX.push({ frag: r.frag, fix: r.fix, ok: true }); });
       RX.forEach(function (r) { if (!r.frag || !r.fix || !quoteIn(r.fix, ut) && numsOf(r.fix).some(function (n) { return !numRe(n).test(digs(ut)); })) return;
         var fn = numsOf(r.frag), fw = toks(String(r.frag).replace(/[0-9۰-۹.٫]/g, " ")), inStep = function (x) { var T = curText(x), d = digs(T); return fn.length > 0 && fn.every(function (n) { return numRe(n).test(d); }) && (fw.length ? fw.some(function (w) { return hit(w, toks(T)); }) : true); };
         /* دورِ ۳۳ (stale33، C33-15 S1 pwC1 p36 «پمپش ۱۲ نیست، ۹ متر مکعب در ساعته» ⇒ گامِ ۳ «… ⇒ ۱۲ پنل» به «۹ پنل» بازنویسی و «به دستِ خودش» شد): گامی که این راه بازنویسی می‌کند
@@ -1941,7 +1948,7 @@
       try { onState(AS._turnSession, a); } catch (e) { console.warn(e); }
       /* دورِ ۲۵ (P1، D25-2/B25·D15): اصلاحی که در دفترِ «کارِ پیشین» نشست «چیزی برای عوض کردن نبود» نیست — سطرِ صفحه همان را می‌گوید */
       try { var s5 = AS._turnSession, C5 = (s5 && s5.coach) || {}, um5 = lastUser(s5), L5 = C5.prLast25;
-        if (a && a.retract && L5 && um5 && L5.at === String(um5.at || "") && L5.fix) { var note5 = "✓ در «کارِ پیشینِ تو» نشست: " + L5.t;
+        if (a && a.retract && L5 && um5 && (L5.at === String(um5.at || "") || (L5.r36 && L5.r36 === mid(um5))) && L5.fix) { var note5 = "✓ در «کارِ پیشینِ تو» نشست: " + L5.t;
           if (typeof r === "string" && /چیزی\s*(?:در\s*صفحه\s*ثبت\s*نشده\s*بود|برای\s*عوض\s*کردن\s*نبود)|این\s*اصلاح\s*انجام\s*نشد/.test(r)) r = note5; else if (typeof r === "string" && r && r.indexOf("کارِ پیشینِ تو") < 0) r = r + " · " + note5; else if (!r) r = note5;
           /* دورِ ۲۶ (Q2، D26-8 pwD1 p9⇒p10: به او «✓ … گامِ ۲ کهنه شد»، به مدل changed:[] + «چیزی عوض نشد»): همان سطر در «نتیجهٔ صفحه» ِ مدل هم می‌نشیند — یک صدا */
           var N5 = C5.retNote; if (N5 && N5.cur === (AS.msgId ? AS.msgId(um5) : N5.cur)) { N5.res = N5.res || { changed: [], ask: [], note: "" }; if (!(N5.res.changed || []).some(function (c) { return c.rec === "دفترِ «کارِ پیشینِ تو»"; })) { N5.res.changed = (N5.res.changed || []).concat([{ rec: "دفترِ «کارِ پیشینِ تو»", old: "", "new": L5.t, why: "اصلاحِ خودش به دفتر رسید" }]); N5.ch = (N5.ch || []).concat(["دفترِ «کارِ پیشینِ تو»: " + L5.t]); }
@@ -2691,7 +2698,7 @@
     var key = d36c ? d36c.key : keyFor(s, pid), E = storyOf(s, key, true), mine = function () { var o = []; Object.keys(C.story || {}).forEach(function (k) { (C.story[k].items || []).forEach(function (x) { if (x && x.mid === m0) o.push(x); }); }); return o; };
     var I = [], OW = []; try { OW = ST.otherWorks29(ut); } catch (e) { }   // دورِ ۲۹ (C125): همهٔ تکه‌های کارِ دیگری، نه فقط نخستین
     OW.forEach(function (ow) { if (/[0-9۰-۹]/.test(ow.text) && !mine().some(function (x) { return x.k === "other" && (nz(x.t) === nz(clip(ow.text, 300)) || OW.length === 1); })) I.push({ k: "other", t: clip(ow.text, 300), who: ow.who }); });
-    if (mine().some(function (x) { return x.k === "prior"; }) || (C.prLast25 && C.prLast25.at === String(um.at || ""))) return I.length ? (I.forEach(function (it) { it.at = String(um.at || nowIso()); it.mid = m0; it.n = E.items.length + 1; E.items.push(it); logEv(s, pid, it, um, key); }), true) : false;   // دفترِ کارِ پیشین همین پیام را دارد
+    if (mine().some(function (x) { return x.k === "prior"; }) || (C.prLast25 && (C.prLast25.at === String(um.at || "") || (C.prLast25.r36 && C.prLast25.r36 === m0)))) return I.length ? (I.forEach(function (it) { it.at = String(um.at || nowIso()); it.mid = m0; it.n = E.items.length + 1; E.items.push(it); logEv(s, pid, it, um, key); }), true) : false;   // دفترِ کارِ پیشین همین پیام را دارد
     var have = mine().concat(I);
     /* دورِ ۲۹ (C149، A29-2): بند به بند، نه جمله به جمله — جمله‌ای که بندی از آن پیش‌تر (گزارشِ مدل) نشسته بود، تمامش دوباره «حسابِ تو» می‌شد. حالا فقط بندهای
        حسابیِ پوشش‌نیافته (هر بندی که سنجشِ موتور رویش افتاد یا ادعای عددی دارد — C138) سطر می‌گیرند؛ بندهایی که یک حساب از رویشان می‌گذرد یک سطر می‌شوند. */
