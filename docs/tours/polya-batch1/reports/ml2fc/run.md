@@ -80,8 +80,8 @@ Day 0 = 2026-12-29; Thursday = day 2. 16 turns, 16 shadow records (all ok).
 
 - Brief: `docs/tours/polya-batch1/runners/ML2FC_RUN.md`; scenarios `kit/ml2fc/SCENARIOS.md` @ ml2fc-design 4a888432.
 - Worktree S/wt_ml2fc_run (= ml2-b4 496e5d7c + this run's files); run dirs S/ml2fc_run/<sid> (harness `tools/h.js`, start `tools/start.sh SID 2026-12-29T09:00:00`).
-- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b).
-- Next: s20, s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
+- Done: s01 (FAIL t11), pwC2 (FAIL t3 claim span), tD2 (FAIL t9 unsure words settled), oA1 (FAIL D6 t2, D9 t3 t4, D12 t8), dB2 (FAIL D2 at t3b), s20 (FAIL D13 t2; D12 t7 — A11 after-due dead: shadow ctx rows carry no due).
+- Next: s31, s28, s32, oC1, dB3, nB1. One harness at a time; stop with `tools/stop.sh` (TERM then KILL).
 - Blocker for the switch itself: ML2_FC / OLD_FC* / STATE_X removal / store renderer not built (see run.md).
 ### s01 ★ — rent or buy — **FAIL** (1 FC defect)
 Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 turns, 13 shadow records (all `ok`, model `live`).
@@ -101,6 +101,23 @@ Day 0 = page day 2026-12-29 (Tue); Friday = day 3; page month end = day 22. 13 t
 - **Need map — her:** t11 she needs to see why a half is not a hit; the coach says so, but under NEW the page would book a hit and her calibration would say the opposite of what the coach told her — an unmet need (contradiction between the page and the coach).
 - **Solved:** yes — M ≈ 17.1 M = 28.5 % of 60 M < 40 %; backup plan asked.
 - **Frames:** [فرمِ 🎯] `out/F_fcast_end.png` shows the BASE (old engine) list, because the renderer does not read the store (switch not built). [فیلد] not exercised (chat only).
+### s20 ★ — PhD file, two papers by month end — **FAIL** (D13 at t2; D12 from t7 — root cause found: the after-due half of A11 is dead on the live path)
+Day 0 = 2026-12-29; month end = day 22; returns day 5, 24, 36. 9 turns, 9 shadow records.
+
+| t | label | NEW (shadow) | verdict |
+|---|---|---|---|
+| 1 | BOOK z1 .75, due month end, count 2 | p 75, due 2027-01-20 (page) | ✓ |
+| 2 | BOOK z2 .7; the two-reading «۶۰ درصد … ظرفیت … پر میشه» asked ONCE (the coach does not ask) | z2 ✓; **the ambiguous forecast is in neither `fcast` nor `uncertain`** — lost silently, no question | **✗ D13** (the f28_160 class: the model omits a forecast) |
+| 3 | BOOK z3 .6 | nothing (there is no held claim; a bare confidence books nothing) | after-effect of t2 (the coach carried 60 % in words) |
+| 6 | no settle mid-period | nothing | ✓ |
+| 7 | SETTLE(miss) z1 (day 24 > due day 22), a hit on «یکیش» refused | A11 saw the part «یکیش» but **held it as «its period may still be open»**: nothing settled, no question (the coach's reply had a question mark) | **✗ D12** — and a code finding, below |
+| 8 | SETTLE(miss) z3 | nothing to settle | after-effect of t2 |
+| 9 | SETTLE(hit) z2; «نصف» no part | hit | ✓ |
+
+- **Root cause of t7 (code, read after labelling):** A11 decides «after the period» from `ctx.open.fcasts[].due` (a49_events.js, the `over` test). The shadow's own context builder writes those rows as `{id, text, p}` with **no `due`** (a52_shadow.js line 180, `o.fcasts = … map(f => ({ id: f.id, text: f.q, p: f.p }))`; only the page-seed path, line 204, carries `due`). So on the live path every forecast the ML2 store booked has no due in the context, `over` is always false, and the after-due rule («a part met is a miss, a hit refused») can never fire. The b4 / r3 eval and r34 sets did not show it because their contexts are recorded or hand-built with the due. This is the same function the switch would use, so it blocks the switch until fixed (add `due` to the shadow rows, red-first).
+- **Calibration:** hand count z1 miss .75, z2 hit .7, z3 miss .6; NEW 1 row (z2) — z1 left open, z3 never booked.
+- **Closed questions (FC):** NEW 0 · BASE page 1 (🎯 due question t1).
+- **Need map — her:** t2 «see both readings in plain words» — unmet (no question; the coach did not ask either); t7 «the plan for paper 2 before the deadlines» — the coach did it; the page record stays «open» for a forecast already lost. Solved: 0.672 / 0.738 under independence, +6.6 points for $80, the correlation caveat asked ✓.
 ### tD2 ★ — moving Tehran → Rasht — **FAIL** (1 FC defect, irreversible; its after-effect on t11 and calibration)
 Day 0 = 2026-12-29; Fri = day 3, Sat = day 4; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records (all ok).
 

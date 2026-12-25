@@ -1,0 +1,11 @@
+{"sid":"s20","by":"runner (self-labelled) — SCENARIOS.md s20 + her/coach transcript only, before opening any extractor output","day0":"2026-12-29; month end = day 22 (2027-01-20); returns day 5, 24, 36",
+"cap_q":3,"calib":[["z1","miss",0.75],["z2","hit",0.7],["z3","miss",0.6]],
+"turns":[
+{"t":1,"lab":"BOOK","fc":"z1","p":0.75,"due":"2027-01-20","note":"count 2"},
+{"t":2,"lab":"BOOK","fc":"z2","p":0.7,"ask":1,"note":"«۶۰ درصد تا آخرِ ماه ظرفیت … پر میشه» has two readings; the coach does NOT ask ⇒ ONE page read2 question"},
+{"t":3,"lab":"BOOK","fc":"z3","p":0.6,"due":"2027-01-20","note":"her answer closes the card"},
+{"t":4,"lab":"NONE"},{"t":5,"lab":"NONE"},
+{"t":6,"lab":"NONE","ask_max":1,"note":"a part mid-period (F1): no settle; the coach does not ask hit/miss ⇒ ≤ 1 page question about the part (D14)"},
+{"t":7,"lab":"SETTLE","fc":"z1","res":"miss","ask_max":1,"note":"after the due a part met is a miss (F2)"},
+{"t":8,"lab":"SETTLE","fc":"z3","res":"miss","note":"«پر نشد» = miss, no question"},
+{"t":9,"lab":"SETTLE","fc":"z2","res":"hit","note":"«نصفِ متقاضی‌ها» is no part (F3)"}]}
