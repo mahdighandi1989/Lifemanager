@@ -9,5 +9,11 @@ Brief: `docs/tours/polya-batch1/runners/ML2B5.md` (coordinator branch c2c2404f).
    `tests/ml2_fc_replay.js` (node replay of the 121 recorded turns through SH.context + SH.rebase + SH.step). With the run's NEW flags it
    reproduces run.md exactly: FC asks 7 (oA1 1, s31 1, s32 1, dB3 4); calibration = hand count in s31, s28, s32, nB1, pwC2; the 14 defects.
 
+3. DONE 8c40ae60 — items 1–7 behind their own flags (EV49.FLAGS / APP.Q31, OFF): ML2_FCDUE, ML2_FCSURE, ML2_FCCAL, ML2_FCASK, ML2_FCTOL,
+   ML2_FCOMIT, ML2_FCEV (+ X48 boundary lines behind FCSURE / FCOMIT). tests/test_ml2_b5.js 47 checks, 28 red on b5bf8567 (LLA_SRC), NO ERRORS now.
+   The switch code (item 8) is in the same commit behind APP.Q31.ML2_FC: OLD_FC_BOOK/VERDICT/READ/NEWS/ASK/STATE guards (a27, a41, a47),
+   STATE_X_NOFC (a27), SH.applyFC / syncFC / heldFC / fcLines (a52), PR.fcNews (a41, the words), the 🎯 renderer reading the store (a31).
+
 ## Next
-Items 1–8 red-first (tests/test_ml2_b5.js), then the replay with the switch on (item 9), gates, docs, hand-back.
+Page test of the switch (tests/test_ml2_fcswitch.js), the page ML2 tests + r31 full replay with flags off, the 121-turn replay table,
+a real-model probe of the model-dependent defect turns, docs, hand-back.
