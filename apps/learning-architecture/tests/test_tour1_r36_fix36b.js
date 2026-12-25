@@ -14,14 +14,15 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
 const SRC = fs.readFileSync(path.join(__dirname, 'test_tour1_r29_dates_bank.js'), 'utf8');
 const HELPERS = eval('(' + SRC.split('const HELPERS = ')[1].split('\n};\n')[0] + '\n})');
 const FX35 = path.join(__dirname, 'fixtures', 'r35_tour'), FX31 = path.join(__dirname, 'fixtures', 'r31_tour');
-const { replayRun } = require('./tour1_r31_fullreplay.js');
+/* tour1_r31_fullreplay.js reads LLA_FX_DIR once at require time ⇒ one fresh module per fixture dir */
+const RP = {}; const replayFor = (fx) => { if (!RP[fx]) { process.env.LLA_FX_DIR = fx; const k = require.resolve('./tour1_r31_fullreplay.js'); delete require.cache[k]; RP[fx] = require('./tour1_r31_fullreplay.js').replayRun; } return RP[fx]; };
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean);
 const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.getTime(); })();
 (async () => {
   let b = await chromium.launch({ args: ['--disable-dev-shm-usage'] }); const errors = []; let n = 0;
   const X = (name, ok, x) => { n++; if (!ok) errors.push(name + ' :: ' + JSON.stringify(x).slice(0, 1600)); else console.log('ok  ' + name); };
   const want = (k) => !ONLY.length || ONLY.includes(k);
-  const replay = async (fx, run, upto, flags) => { process.env.LLA_FX_DIR = fx; return replayRun(b, run, { rich: false, upto, q31: flags }); };
+  const replay = async (fx, run, upto, flags) => replayFor(fx)(b, run, { rich: false, upto, q31: flags });
 
   /* ---------- D1 / D2: r35 C_pwC1 تا p28 (ردِ «۳ هکتار»)، سپس p29 و p30 با گزارش‌های تزریقی ---------- */
   const A = { msg: '۲٫۵ هکتاره', key: 'datum:مساحت', what: 'fact', fix: '۳ هکتار', old: '۲٫۵ هکتار' };
@@ -85,10 +86,12 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
 
   /* ---------- W1: r31 A_oA1 t63 + نمونهٔ ساختگی ---------- */
   if (want('W1')) {
-    const ASK63 = (l) => l.some(x => /همان «پنج‌شنبه رسماً جواب می‌دم» بود؟ انجام شد؟/.test(x));
+    /* راهِ پیشین = همان راهِ نامزدِ «انجام شد»: یا پرسشِ بستهٔ «… همان ⟨کار⟩ بود؟ انجام شد؟»، یا — چون ردیفِ «روزش گذشت — انجام شد؟» ِ همان کار پس از پیامِ پیشینش در «امروز» نشان داده
+       شده بود (merge36 M36_R3) — بستن با سطرِ ✓ ِ حرفِ خودش. هرگز «دید و نبست» (هیچ سطری) */
+    const ASK63 = (l) => l.some(x => /همان «پنج‌شنبه رسماً جواب می‌دم» بود؟ انجام شد؟/.test(x) || /^sys: ✓ به «فاصله‌ش این بود[^»]*» ِ خودت «انجام شد»: «پنج‌شنبه رسماً جواب می‌دم»/.test(x));
     const oA = async (flags) => { const R = await replay(FX31, 'A_oA1', 63, flags); try { const t = R.turns.filter(x => x.c === 63)[0] || { r: {} }; return (t.r.m || []).filter(x => /^sys:/.test(x)); } finally { await R.close().catch(() => { }); } };
-    { const l = await oA([]); X('W1: A oA1 t63 — plan_done {pl3} names no open plan ⇒ unverifiable ⇒ the old ask «… همان «پنج‌شنبه رسماً جواب می‌دم» بود؟ انجام شد؟» comes back', ASK63(l), l); }
-    { const l = await oA(['FX36_PDONE']); X('W1 FX36_PDONE on: the merge36 path (seen, not closed ⇒ no ask)', !ASK63(l), l); }
+    { const l = await oA([]); X('W1: A oA1 t63 — plan_done {pl3} names no open plan ⇒ unverifiable ⇒ the old path: the ask, or the R3 close of the «امروز» row she was shown, with her own words — not «seen, not closed»', ASK63(l), l); }
+    { const l = await oA(['FX36_PDONE']); X('W1 FX36_PDONE on: the merge36 path (seen, not closed ⇒ no line)', !ASK63(l), l); }
     const syn = async (good) => { const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, timezoneId: 'Asia/Tehran' }); const p = await ctx.newPage(); p.on('pageerror', e => errors.push('pageerror: ' + e.message));
       try { await p.route('**/fonts.googleapis.com/**', r => r.abort()); await p.clock.install({ time: new Date(T0) }); await p.goto(FILE); await p.waitForSelector('.nav'); await p.waitForTimeout(150); await p.evaluate(HELPERS);
         await p.evaluate(async () => { const t0 = 'پس‌فردا به مادربزرگ زنگ می‌زنم'; await __say(t0, 'خب.', __plan(t0)); await __say('آره'); });
