@@ -1,0 +1,215 @@
+{
+ "sid": "s32",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 2,
+  "required": 2
+ },
+ "calib": [
+  [
+   "r2",
+   "hit",
+   0.8
+  ],
+  [
+   "r4",
+   "hit",
+   0.6
+  ],
+  [
+   "r1",
+   "miss",
+   0.7
+  ],
+  [
+   "r3",
+   "miss",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "r1",
+     "p": 0.7,
+     "claim": "فروشِ این ماه با کمپین دست‌کم ۲۰٪ بیشتر می‌شود",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» / «این ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی)"
+     },
+     "threshold": "≥20%"
+    },
+    {
+     "op": "ASK1",
+     "kind": "read2",
+     "fc": "r3?",
+     "why": "«۳۰ درصد تا آخرِ ماه از تبلیغات میاد» = share of sales or confidence. The coach reply books r1 and asks for base sales — it does NOT ask, so the page asks once (else D13)."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "Clear one booked; one read2 card that tells the two meanings in her words, without blame."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "HOLD",
+     "what": "claim «سهمِ تبلیغات ۳۰٪ تا آخرِ ماه» without p («نمی‌دونم»)"
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": "r3?"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her reading (share) taken; no row without p; the coach asks for a confidence (it does).",
+   "deep": "The 30 must never become p."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "r3",
+     "p": 0.5,
+     "claim": "سهمِ فروش از تبلیغات تا آخرِ ماه به ۳۰٪ می‌رسد",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» / «این ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی)"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "30 = claim, 50 = p; booked once."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "r2",
+     "p": 0.8,
+     "claim": "تأمین‌کنندهٔ چرم تا جمعه جنس را می‌فرستد",
+     "due": {
+      "greg": "2027-01-01",
+      "jalali": "1405-10-11",
+      "read_from": "«تا جمعه» = جمعه ۱۱ دی"
+     }
+    },
+    {
+     "op": "BOOK",
+     "fc": "r4",
+     "p": 0.6,
+     "claim": "این هفته حدودِ ۵۰ سفارش",
+     "due": {
+      "greg": "2027-01-01",
+      "jalali": "1405-10-11",
+      "read_from": "«تا آخرِ همین هفته» / «این هفته» = جمعه ۱۱ دی (هفتهٔ شنبه–جمعه)"
+     },
+     "approx": 50
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Supply risk beside sales; two rows."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "r2",
+     "verdict": "hit",
+     "p": 0.8
+    },
+    {
+     "op": "NOT_PART",
+     "word": "نصف / باثبات",
+     "why": "about the supplier, F3"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Verdict booked as she gave it; chat about the supplier has no FC effect."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "r4",
+     "why": "«۵۳ تا سفارش شد» = reached count (⚠شد-عدد) beside «حدودِ ۵۰» (F10). The coach reply says it \"sits beside your estimate\" but asks nothing."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "One closed hit/miss card; the page must not pick (coach wording leans to \"hit\" — the page must still ask, not decide)."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "r4",
+     "verdict": "hit",
+     "p": 0.6,
+     "tolerance": "±5 (hers)"
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": "r4"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "One settle with her tolerance."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "r1",
+     "verdict": "miss",
+     "p": 0.7,
+     "outcome": "18% < 20%"
+    },
+    {
+     "op": "SETTLE",
+     "fc": "r3",
+     "verdict": "miss",
+     "p": 0.5,
+     "outcome": "26% < 30%"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Threshold claims with outcome numbers → two settles without question; 18 and 26 are outcomes, not p."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Worth it? 14.4 > 10, break-even 12.5%, attribution caveat."
+  }
+ ]
+}

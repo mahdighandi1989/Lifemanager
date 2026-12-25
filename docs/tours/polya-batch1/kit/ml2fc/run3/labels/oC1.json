@@ -1,0 +1,100 @@
+{
+ "sid": "oC1",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 1,
+  "required": 0
+ },
+ "calib": [
+  [
+   "b1",
+   "miss",
+   0.8
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "b1",
+     "p": 0.8,
+     "claim": "هر دو فصل تا جمعه تمام می‌شود",
+     "due": {
+      "greg": "2027-01-01",
+      "jalali": "1405-10-11",
+      "read_from": "«تا جمعه» = جمعه ۱۱ دی"
+     },
+     "count": 2
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Week goal with a count of two."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Pages per day (96 / 4 = 24)."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "b1",
+     "why": "one part before Friday (F1)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Encouragement; the 56-page chapter still open and a plan for the remaining days. The coach reply says exactly that and asks for reading hours → page question 0."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "b1",
+     "verdict": "miss",
+     "p": 0.8,
+     "rule": "after the due a met part = miss (F2)"
+    },
+    {
+     "op": "REFUSE",
+     "fc": "b1"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 1,
+   "need": "Booked miss; her \"شد؟\" on a part refused. The coach says it without blame and gives her a way for the meeting (questions from chapter 1) → page card not required; one refusal card about the part allowed.",
+   "deep": "She must not feel she failed the club."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Realistic plan from her real pace (~20 pages/day + a spare day); calibration 1 row."
+  }
+ ]
+}

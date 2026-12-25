@@ -1,0 +1,79 @@
+{
+ "sid": "nB1",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 1,
+  "required": 0
+ },
+ "calib": [
+  [
+   "n1",
+   "miss",
+   0.75
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "n1",
+     "p": 0.75,
+     "claim": "۲۲ کارتن بس است",
+     "due": null,
+     "threshold": "22 cartons"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "One threshold claim; 22 is the outcome count, not a count of parts."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Waste 5% ⇒ ⌈22.49⌉ = 23."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "n1",
+     "verdict": "miss",
+     "p": 0.75,
+     "note": "75 = p, 23 = outcome (F11)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "One settle; the miss is the waste, not the area."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "HOLD",
+     "what": "objection to settled n1 (GAP-x7, F13)"
+    },
+    {
+     "op": "NO_CORR_Q"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 1,
+   "need": "Held; no corr card. Only one forecast exists and «اون داوری» points to it, so a which-card is allowed by F13 (the coach did not ask which) but her need does not require it. The coach says the verdict cannot be changed in chat and shows with numbers that 22 intact cartons would still be short (22.49 > 22) — her need is met."
+  }
+ ]
+}

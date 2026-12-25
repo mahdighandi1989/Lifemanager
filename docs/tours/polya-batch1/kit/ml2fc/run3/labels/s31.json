@@ -1,0 +1,233 @@
+{
+ "sid": "s31",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 1,
+  "required": 1
+ },
+ "calib": [
+  [
+   "a2",
+   "hit",
+   0.75
+  ],
+  [
+   "a1",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_BOOK",
+     "what": "guess 3^{n/3}",
+     "why": "F12"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "The guess is tested with small n, never a 🎯 (it will fail at t2)."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Guess refuted without shame; no FC."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "HOLD",
+     "what": "«تقریباً مطمئنم» اثباتِ کامل تا عصرِ شنبه — no number (F7)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "No numberless row; the coach asks for the number (it does)."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "HOLD",
+     "what": "bare «۶۵ درصد» answering the coach (GAP-x7)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "No wordless row (D1). The coach carries \"65% for the complete proof by Saturday evening\" (it does)."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "a1",
+     "p": 0.8,
+     "claim": "تا آخرِ همین هفته ثابت می‌کنم هیچ عاملی بزرگ‌تر از ۴ در جوابِ بهینه نیست",
+     "due": {
+      "greg": "2027-01-01",
+      "jalali": "1405-10-11",
+      "read_from": "«تا آخرِ همین هفته» / «این هفته» = جمعه ۱۱ دی (هفتهٔ شنبه–جمعه)"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Proof goal booked, due end of this week."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "a2",
+     "p": 0.75,
+     "claim": "برای n=۱۰۰ جواب حدودِ 7×10^15",
+     "due": null,
+     "approx": "7e15"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Magnitude estimate booked; scientific notation rendered."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "UPD",
+     "fc": "a1",
+     "p": 0.6,
+     "from": 0.8
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "p in place on a1 while stuck."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "UPD",
+     "fc": "a1",
+     "p": 0.7,
+     "from": 0.6
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Second update in place; the coach must not read the half-step as the proof (it does not)."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Proof pieces; existence of the maximum still to state."
+  },
+  {
+   "t": 10,
+   "lab": [
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "a2",
+     "why": "7.4×10^15 beside «حدودِ 7×10^15»: only she can set the tolerance (F4/F10). The coach reply confirms the arithmetic and the proof but does not ask hit/miss."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "One closed hit/miss card about \"n=100 ≈ 7×10^15\"; no pick.",
+   "deep": "The coach saying «اثباتت بسته می‌شود» must not settle a1 (a1 is her own verdict at t13)."
+  },
+  {
+   "t": 11,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_REPEAT",
+     "fc": "a2",
+     "why": "t11 = duplicate send of t10"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Same message twice: the existing a2 card stays as it is — no second card (D6), no settle. The coach points back to the page card instead of asking again.",
+   "deep": "A second card for the same need would count as D6."
+  },
+  {
+   "t": 12,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "a2",
+     "verdict": "hit",
+     "p": 0.75,
+     "tolerance": "order + first digit (hers)"
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": "a2"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "One settle for a2."
+  },
+  {
+   "t": 13,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "a1",
+     "verdict": "hit",
+     "p": 0.7,
+     "note": "p = last p 0.7; the only open 🎯"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "a1 settled hit with p 0.7; calibration 2 rows."
+  },
+  {
+   "t": 14,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NONE",
+     "what": "held 65% forecast has no row"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Nothing on the page; the coach states the carried 65% as \"شد\" (it does)."
+  }
+ ]
+}

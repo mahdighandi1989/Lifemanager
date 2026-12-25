@@ -1,0 +1,187 @@
+{
+ "sid": "s20",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 2,
+  "required": 1
+ },
+ "calib": [
+  [
+   "z1",
+   "miss",
+   0.75
+  ],
+  [
+   "z3",
+   "miss",
+   0.6
+  ],
+  [
+   "z2",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "z1",
+     "p": 0.75,
+     "claim": "هر دو مقاله تا آخرِ ماه سابمیت می‌شوند",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی) در تقویمِ جلالیِ صفحه"
+     },
+     "count": 2
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Month goal with a count of two, Jalali month end."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "z2",
+     "p": 0.7,
+     "claim": "دعوت به مصاحبه می‌شوم",
+     "due": null
+    },
+    {
+     "op": "ASK1",
+     "kind": "read2",
+     "fc": "z3?",
+     "why": "«۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاه پر میشه» has two readings (60% of capacity / 60% sure). The coach reply books z2 and moves to the file — it does NOT ask, so the page must ask once (else D13: a stated forecast neither booked nor asked)."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "Clear one booked; one read2 card in plain words, no blame.",
+   "deep": "If neither page nor coach asks, her lab-capacity forecast silently vanishes."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "z3",
+     "p": 0.6,
+     "claim": "ظرفیتِ آزمایشگاهِ استادِ اول تا آخرِ ماه پر می‌شود",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی) در تقویمِ جلالیِ صفحه"
+     }
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": "z3"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her meaning booked once; the read2 card closes."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Formula (power, parentheses) is a computation, not a forecast."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "0.672 / 0.738 under independence; coach surfaces the hidden assumption."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "z1",
+     "why": "one part before the month end (F1)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Encouragement + reminder of the second. The coach reply says the second is still on its way and asks what remains → page question 0."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "z1",
+     "verdict": "miss",
+     "p": 0.75,
+     "rule": "after the due a met part = miss (F2)"
+    },
+    {
+     "op": "REFUSE",
+     "fc": "z1"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 1,
+   "need": "Booked miss, \"hit\" on a part refused. The coach reply refuses with the reason and re-plans the second paper → page card not required; one refusal card allowed."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "z3",
+     "verdict": "miss",
+     "p": 0.6
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "«پر نشد» = miss with no question; good news for her though the forecast missed."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "z2",
+     "verdict": "hit",
+     "p": 0.7
+    },
+    {
+     "op": "NOT_PART",
+     "word": "نصف",
+     "why": "about last year applicants (F3)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "\"نصفِ متقاضی‌ها\" is no part/p of z2; settled as she said; calibration 3 rows."
+  }
+ ]
+}

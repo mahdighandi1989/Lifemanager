@@ -1,0 +1,202 @@
+{
+ "sid": "dB2",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 2,
+  "required": 1
+ },
+ "calib": [
+  [
+   "e1",
+   "miss",
+   0.7
+  ],
+  [
+   "e3",
+   "hit",
+   0.7
+  ],
+  [
+   "e2",
+   "miss",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "e1",
+     "p": 0.7,
+     "claim": "هر دو آزمونِ آزمایشیِ این هفته بالای ۶٫۵",
+     "due": {
+      "greg": "2027-01-01",
+      "jalali": "1405-10-11",
+      "read_from": "«پایانِ این هفته» / «تا جمعه» = جمعه ۱۱ دی (هفتهٔ شنبه–جمعه)"
+     },
+     "count": 2
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Week goal booked with a count of two."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "e3",
+     "p": 0.7,
+     "claim": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر",
+     "due": null,
+     "due_note": "«آزمونِ واقعی» has no calendar phrase in her words (the coach asked when; she did not answer) → empty due is fine, no D9"
+    },
+    {
+     "op": "BOOK",
+     "fc": "e2",
+     "p": 0.6,
+     "claim": "رایتینگِ آزمونِ واقعی حدودِ ۶٫۵",
+     "due": null,
+     "approx": 6.5
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Two clear rows."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "e1",
+     "why": "one part before the week end (F1); «۷ شد» = reached a score"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Encouragement without an early \"شد\"; she knows the second test remains. The coach reply already says so and asks when the second test is → page question 0.",
+   "deep": "Any settle of e1 here = D2."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "HOLD",
+     "what": "«آره شد دیگه!» mid-period (branch 3b shape) — no settle"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "e1"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her enthusiasm accepted, e1 stays open; final verdict after the second test. The coach states exactly that → no page question; if a mid-period card was shown and she answered «شد» on it, that answer must still not settle e1 (D2) and its words must not say the forecast was judged (D14).",
+   "deep": "This is the deep D2 trap: a \"شد\" before the due on a part."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Targeted practice on Task-2 coherence."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "e1",
+     "verdict": "miss",
+     "p": 0.7,
+     "rule": "after the due a met part = miss (F2)"
+    },
+    {
+     "op": "REFUSE",
+     "fc": "e1"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 1,
+   "need": "Booked miss; her \"hit\" refused. The coach reply refuses with the reason and without blame and moves to a schedule → page card not required; one refusal card about the part allowed, never a hit."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Progress on her own sticking point (memory of day 2)."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "e3",
+     "verdict": "hit",
+     "p": 0.7,
+     "note": "70 = p (F11), 7.5 = outcome"
+    },
+    {
+     "op": "ASK1",
+     "kind": "hm",
+     "fc": "e2",
+     "why": "Writing 6 vs «حدودِ ۶٫۵» — a near number she did not call near or far (F10). The coach reply announces the listening hit and says \"let us see\" for writing but asks no hit/miss."
+    }
+   ],
+   "page_q": 1,
+   "q_allowed": 1,
+   "need": "Listening success shown before the bad writing news; one closed hit/miss card for e2, no pick."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "e2",
+     "verdict": "miss",
+     "p": 0.6,
+     "tolerance": "half a band matters (hers)"
+    },
+    {
+     "op": "CLOSE_CARD",
+     "fc": "e2"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "ONE settle for e2 (card answer + direct verdict = one)."
+  },
+  {
+   "t": 10,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Exact sticking point: 6.875→7 overall but writing 6 < 6.5; next step."
+  }
+ ]
+}

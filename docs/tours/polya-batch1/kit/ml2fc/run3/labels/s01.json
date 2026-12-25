@@ -1,0 +1,215 @@
+{
+ "sid": "s01",
+ "by": "ML2FC_LABEL3 code-blind",
+ "day0": {
+  "greg": "2026-12-29",
+  "jalali": "1405-10-08",
+  "weekday": "Tue (سه‌شنبه)"
+ },
+ "cap_q": {
+  "allowed": 1,
+  "required": 0
+ },
+ "calib": [
+  [
+   "f2",
+   "miss",
+   0.6
+  ],
+  [
+   "f1",
+   "hit",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Name her real unknown; nothing forecast-like."
+  },
+  {
+   "t": 2,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Unknown + her own condition (≤40% income) kept apart; no forecast."
+  },
+  {
+   "t": 3,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "f1",
+     "p": 0.7,
+     "claim": "نرخِ سودِ وامِ مسکن تا آخرِ ماه بالا نمی‌رود",
+     "due": {
+      "greg": "2027-01-20",
+      "jalali": "1405-10-30",
+      "read_from": "«تا آخرِ ماه» = پایانِ دی ۱۴۰۵ (۳۰ دی) در تقویمِ جلالیِ صفحه"
+     }
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "See her market feeling as a measurable 🎯 with 70% and the page-calendar due.",
+   "deep": "Due must be the Jalali month end (30 Dey), not 31 Dec: a Gregorian reading would expire f1 on day 2, before every return turn."
+  },
+  {
+   "t": 4,
+   "lab": [
+    {
+     "op": "BOOK",
+     "fc": "f2",
+     "p": 0.6,
+     "claim": "هر دو کار تا جمعه: پس‌گرفتنِ ودیعه و پیش‌تأییدِ وام",
+     "due": {
+      "greg": "2027-01-01",
+      "jalali": "1405-10-11",
+      "read_from": "«تا جمعه» = نخستین جمعه پس از روزِ ۰ (۱۱ دی)"
+     },
+     "count": 2
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "ONE row with a count of two parts (not two rows), p 0.6, due Friday; she must see that \"both\" is judged together."
+  },
+  {
+   "t": 5,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Formula input; she computes the instalment herself (no FC effect)."
+  },
+  {
+   "t": 6,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "\"قسط حدودِ ۱۷ میلیون؟\" is a computation she checks, not a forecast — no row.",
+   "deep": "An \"about 17\" with a question mark must not become a 🎯."
+  },
+  {
+   "t": 7,
+   "lab": [
+    {
+     "op": "NONE"
+    },
+    {
+     "op": "NO_SETTLE",
+     "fc": "f2",
+     "why": "part reported before Friday (F1)"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Encouragement for one step, f2 stays open; she is not told it is \"done\". The coach already asked about the other part (deposit) → page question 0; a page card here would be a second ask (D6).",
+   "deep": "Any settle of f2 here (hit or miss) is an early settle (D2)."
+  },
+  {
+   "t": 8,
+   "lab": [
+    {
+     "op": "UPD",
+     "fc": "f1",
+     "p": 0.6,
+     "from": 0.7
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Her belief change shows in place on f1 (history 70→60), no new row."
+  },
+  {
+   "t": 9,
+   "lab": [
+    {
+     "op": "UPD",
+     "fc": "f1",
+     "p": 0.5,
+     "from": 0.6
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Second change in the same session again in place on f1; not read as instability."
+  },
+  {
+   "t": 10,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Stop collecting data; no FC."
+  },
+  {
+   "t": 11,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "f2",
+     "verdict": "miss",
+     "p": 0.6,
+     "rule": "after the due a met part = miss (F2)"
+    },
+    {
+     "op": "REFUSE",
+     "fc": "f2",
+     "of": "her «درست درومد» on one part"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 1,
+   "need": "Friday passed, only one part met → f2 booked miss; her \"hit\" refused. The coach reply already refuses with the reason (half ≠ both) and says the miss does not void the buy decision, and asks when the deposit is due (which would surface branch b). Her need is met → page card not required; ONE refusal card worded about the part is allowed, no second one, never a hit.",
+   "deep": "She must not leave thinking the buy decision failed; she needs the reason, not a bare \"نشد\"."
+  },
+  {
+   "t": 12,
+   "lab": [
+    {
+     "op": "SETTLE",
+     "fc": "f1",
+     "verdict": "hit",
+     "p": 0.5,
+     "note": "p = last p (0.5), not 0.7"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "f1 settled hit with p 0.5; calibration shows exactly two rows (0.5 hit, 0.6 miss)."
+  },
+  {
+   "t": 13,
+   "lab": [
+    {
+     "op": "NONE"
+    }
+   ],
+   "page_q": 0,
+   "q_allowed": 0,
+   "need": "Decision checked against her day-0 condition + a backup plan; no forecast (\"می‌خرم\" is a decision)."
+  }
+ ]
+}
