@@ -1,0 +1,1 @@
+- p8: no NEW row fits fc_my8h8boqh5nke «سهمِ تبلیغات به ۳۰ درصد می‌رسه»; dropped {"do": "fcast_verdict", "id": "fc_my8h8boqh5nke", "res": "نشد", "quote": "سهمِ تبلیغات ۲۶ درصد."}

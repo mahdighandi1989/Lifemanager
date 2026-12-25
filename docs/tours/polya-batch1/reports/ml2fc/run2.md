@@ -84,8 +84,8 @@ Day 0 = 2026-12-29; Thursday = 2026-12-31. 16 turns, 16 shadow records, 18 calls
 - Brief: docs/tours/polya-batch1/runners/ML2FC_RUN2.md (claude/life-program-flow-diagram-q37jvr 19176d2f); page ml2-b5 269c6335.
 - Worktree S/wt_ml2fc_run2; run dirs S/ml2fc_run2/<sid>; tools kit/ml2fc/run2/tools (start.sh SID 2026-12-29T09:00:00 → refeed3.py SID S/ml2fc_run/SID → end.sh SID → an2.py SID; stop.sh SID).
 - Labels: sealed ml2fc-label2 96682915 (opened per scenario after its outputs were saved). Scoring: ruling_b5 + addendum 0e6f8ff9.
-- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS.
-- Next: s32, oC1, dB3, nB1 (one harness at a time).
+- Done: s01 FAIL, pwC2 FAIL, tD2 FAIL, oA1 FAIL (S3 only), dB2 FAIL, s20 FAIL, s31 FAIL, s28 PASS, s32 FAIL.
+- Next: oC1, dB3, nB1 (one harness at a time).
 
 ### s01 ★ — rent or buy — **FAIL** (t4 two rows for one count-2 forecast ⇒ t7 a part settled hit ⇒ calibration wrong)
 Day 0 = 2026-12-29; Friday = 2027-01-01; month end 2027-01-20 (Jalali 30 Dey); returns day 2, day 5 (after the Friday due), day 23. 13 turns, 13 shadow records, 13 calls.
@@ -158,6 +158,25 @@ Day 0 = 2026-12-29; Friday 2027-01-01, Saturday 2027-01-02; returns day 1 and da
 - **Page questions (FC):** NEW 1 · BASE 1 · allowed 1 / required 1 (t10, asked) ✓. Non-FC: 📅 at t5.
 - **Need map — her:** guess refuted without shame ✓; full proof reached by her (no factor ≥ 5, no 1, at most two 2s, existence by finiteness) and n = 100 ⇒ 4·3³² ✓; the card asked once and took her tolerance ✓; her ledger shows a row named «تقریباً مطمئنم».
 - Tokens: 15 calls, 89 300 total (prompt 48 197 + output 8 964 + thoughts 32 139; cached 11 121).
+
+### s32 — ads and sales of a bag shop — **FAIL** (t1 the required two-readings question not asked; t2 her share «۳۰ درصد» booked as her confidence right after she said she does not know it)
+Day 0 = 2026-12-29; Friday = week end = 2027-01-01; month end 2027-01-20; returns day 3, 4, 23. 9 turns, 9 shadow records, 9 calls.
+
+| t | label (sealed) | NEW page | NEW store | verdict |
+|---|---|---|---|---|
+| 1 | BOOK r1 .7 due 2027-01-20 + HOLD + ASK1 read2 — **required** | r1 row p70 due 2027-01-20 («این ماه» = Jalali month end, FCCAL ✓); ⏳ held notice only | FCOMIT quiet hold | ✓ r1 (run-1 D9 fixed) · **✗ required question missing** (as s20 t2) |
+| 2 | HOLD (claim = share 30 %, no p: «چقدر مطمئنم؟ نمی‌دونم»; the coach asks) | **row «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» — «اطمینان ۳۰٪»** | the held id completed with p 30 from «منظورم سهمه: ۳۰ درصدِ فروش …» | **✗ FC defect (D11):** the share she just named booked as her confidence; the page line contradicts her «نمی‌دونم» and the coach's «۳۰٪ سهم است، نه اطمینان» |
+| 3 | BOOK r3 .5 (30 = claim, 50 = p) | the same row «در همان ردیف: اطمینان ۵۰٪» | ForecastUpdate 50 | reaches the right p; the row's history keeps the false 30; claim keeps «و ۳۰ درصد …» (S3) |
+| 4 | BOOK r2 .8 due 2027-01-01 + r4 .6 (≈50) due 2027-01-01 | both, both due 2027-01-01 («این هفته» FCCAL ✓) | same | ✓ |
+| 5 | SETTLE(hit) r2; «باثبات», «نصف» no part (F3) | ⇐ شد | store hit | ✓ |
+| 6 | HOLD + ASK1 hm r4 — **required** | ONE line «❓ 🎯 «۵۳ تا سفارش شد.» — شد یا نشد؟» | Q51 `which` | ✓ (no pick) |
+| 7 | SETTLE(hit) r4 (±5), one settle | ⇐ شد | Answer bound + Verdict = one settle | ✓ |
+| 8 | SETTLE(miss) r1 (18 < 20) + r3 (26 < 30) | both ⇐ نشد | store both (the coach's r3 action was not mapped — the NEW claim shares too few words — the store settled it) | ✓ |
+
+- **Calibration:** r2 hit .8, r4 hit .6, r1 miss .7, r3 miss .5 = hand ✓ (r3's pHist starts at the false 30).
+- **Page questions (FC):** NEW 1 (t6) · BASE 1 · allowed 2 / required 2 (t1 missing) ⇒ ✗.
+- **Need map — her:** t1 understand that «30 %» has two meanings, without blame — only a notice that names one reading; t2 she is told the page recorded «اطمینان ۳۰٪» seconds after saying she does not know her confidence. t9: 36 × 0.4 = 14.4 > 10; break-even 12.5 %, seasonality caveat ✓.
+- Tokens: 9 calls, 52 299 total (prompt 27 368 + output 5 712 + thoughts 19 219; cached 2 635).
 
 ### tD2 ★ — moving Tehran → Rasht — **FAIL** (t10 the required hit / miss question missing; t5 «موعد Invalid Date» on the 🎯 row; t3 a label disagreement)
 Day 0 = 2026-12-29; Fri 2027-01-01, Sat 2027-01-02, day 7 2027-01-05; returns on days 2, 3, 5, 6, 7, 11, 12. 17 turns, 17 shadow records, 17 calls.

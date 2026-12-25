@@ -1,0 +1,215 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h718iy12ss",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-12-29T09:00:41.430Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد. چقدر مطمئنم؟ نمی‌دونم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه، ۷۰ درصد مطمئنم؛ و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد."
+   }
+  ],
+  "reply": "روشن شد: ۳۰٪ سهمِ فروش از تبلیغات است، نه اطمینان. اگر بخواهی آن را هم پیش‌بینی کنی، چند درصد مطمئنی که سهمِ تبلیغات تا آخرِ ماه به ۳۰٪ برسد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+     "p": 70,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t1#h1",
+     "field": "fcast",
+     "span": "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد",
+     "options": [
+      "confidence",
+      "share"
+     ],
+     "msg_id": "u1"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u2\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"fcast\",\n        \"id\": \"t1#h1\",\n        \"msg_id\": \"u1\",\n        \"old_span\": \"و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد\"\n      },\n      \"fix_span\": \"منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد\",\n      \"fix_value\": \"\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد",
+    "mode": "fix",
+    "target": {
+     "kind": "fcast",
+     "id": "t1#h1",
+     "msg_id": "u1",
+     "old_span": "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    },
+    "fix_span": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:41.430Z",
+   "src_msg": "u1",
+   "span": "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#fch1",
+    "q": "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد",
+    "p": 30,
+    "p_span": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد",
+    "p_msg": "u2",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "2027-01-20",
+     "by": "page"
+    },
+    "held_id": "t1#h1"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "retract",
+   "i": 0,
+   "reason": "FCOMIT: her fix «منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد» completes the held forecast «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» (t1#h1) — booked with p 30"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 15605,
+ "usage": null
+}
