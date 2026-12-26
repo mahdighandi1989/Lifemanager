@@ -231,6 +231,8 @@
   ST.OWN31 = false;
   ST.owns = function (se, pid, at, ev) {
     if (!se || !pid) return true; var a = String(at || "");
+    /* دورِ ۳۶ (bind36، A34-28): پیامی که مدل گفت مالِ کدام مسئله است مالِ همان است — نه پنجرهٔ زمانی، نه بستگیِ سشن در آن لحظه */
+    var p36o = a ? probAt36(se, a) : null; if (p36o) { var o36 = probOwns36(se, p36o, pid); if (o36 !== null) return o36; }
     if (ev && ev.not25 && ev.not25.indexOf(pid) >= 0) return false;   // دورِ ۲۵ (P5، A25-16): تکه‌ای از پیامِ مرزی که مالِ مسئلهٔ پیشینِ همان گفت‌وگوست
     var pg = S.get("eprog_" + pid), I = (pg && pg.solve && pg.solve.live && pg.solve.live.chatImp) || null;
     if (I && I.sess === se.id && a >= String(I.from || "") && a <= String(I.to || "~")) return true;
@@ -379,6 +381,11 @@
        حتی اگر مدل مرحله را «بازنگری» (ph:"b") خوانده باشد: گزارشِ مدل بی شاهدِ صفحه مرحله را جابه‌جا نمی‌کند */
     if (Q31.T3 && ST.notAns209(ut, rx)) return false;
     var gt209 = txtOf(a.guess); if (gt209 && rt && (quoteIn(gt209, rt) || quoteIn(nz(rt).replace(/[«»"]/g, "").trim(), gt209))) return false;
+    /* دورِ ۳۶ (bind36، B34·D11 B nB3 post: 🧭 «اکنون: بازنگری · مانده: فقط بازنگریِ خودت — حل به نتیجه رسید» برای بودجه‌ای که هنوز ۱۵۰ هزار کم داشت؛ مدل در هر ۱۷ نوبت ph:"e"
+       گزارش کرد): «جوابِ کل» معنای حرفِ اوست و مدل آن را می‌گوید — وقتی مدل مرحلهٔ همین نوبت را صریحاً پیش از بازنگری (u/p/e/c) خواند، نشانه‌های واژگانیِ صفحه (finOf: «پس …»،
+       پایانِ شمارِ گام‌های طرح، «همینه/تموم شد» با عدد) نتیجه را جوابِ کل نمی‌کنند. صفحه وتو می‌کند (بالا) و جلو نمی‌برد — جز یک شاهدِ بی‌واسطه که بانکِ مالک (R26 Q6، A26-29
+       «… با ۵ متر کم می‌آوردم! ۶ متر می‌خرم») جوابِ کل شمرده: پاسخ با فعل/کمیتِ خودِ مجهولِ او (ansUnk). بی ph ِ مدل ⇒ همان راهِ پیشین. قرنطینه: Q31.BN36_STAGE. */
+    if (!Q31.BN36_STAGE && /^(?:u|p|e|c)$/.test(String(a.ph || ""))) { if (ST.subRes(s, pid, ut, true)) return false; return !!(ansUnk(s, pid, rx) || ansUnk(s, pid, unq209(ut))); }
     if (ST.finOf(s, pid, ut, rx)) return true;
     return String(a.ph || "") === "b" && !ST.subRes(s, pid, ut);
   };
@@ -602,9 +609,13 @@
     /* دورِ ۲۵ (P1، B25·D8): «یادم رفته بود …» کنارِ کارِ همین مسئله داستانِ نوبت را نمی‌اندازد — فقط پیامی که جز جملهٔ یادآوری حرفی ندارد کنار می‌رود */
     if (AS.RECALL22 && AS.RECALL22.test(ut) && !recallWork25(ut, a)) return;                     // گزارشِ تمرین/یادآوری کارِ این مسئله نیست (بانکِ R23 #85)
     /* دورِ ۲۶ (C21): صفحه برای همین پیام پرسید «کدام مسئله؟» ⇒ تا جوابِ او چیزی از این پیام در داستانِ هیچ مسئله‌ای نمی‌نشیند */
+    /* دورِ ۳۶ (bind36، R35-D-1): گزارشِ وارسی‌شدهٔ prob پرسشِ «کدام؟» ِ همین پیام را می‌بندد و دادهٔ همین پیام زیرِ همان می‌نشیند */
+    var p36 = null; try { p36 = ST.prob36(s, a, um); if (p36) probAsk36(s, p36, um); } catch (e36) { p36 = null; }
     if (C.ask26 && C.ask26.open && C.ask26.key === nz(ut).slice(0, 80)) { try { S.put(s); } catch (e) { } return; }
     var bl = null; try { bl = AS.boundLive ? AS.boundLive(s) : null; } catch (e) { }
     var pid = (so && so.live) || (bl && !bl.done && bl.pid) || "", key = keyFor(s, pid);
+    /* دورِ ۳۶ (bind36، R34-D-15 xM p5 «راستی برای موکت … ۲۲ مترمربع» وقتی «رنگ» کانون بود ⇒ دادهٔ «رنگ»): مدل گفت این پیام مالِ کدام مسئله است ⇒ دفتر، 📜 و فرمِ همان */
+    if (p36) { var d36 = probDest36(s, p36); pid = d36.pid; key = d36.key; try { dropNew36(s, p36, um); } catch (e45) { } }
     /* دورِ ۲۵ (P5، بانکِ R25 #168): پیامِ مرزی — «اولی حل شد، جواب ۱۲ مترمکعبه. یه مسئلهٔ دیگه: …» — نتیجه‌ای که پیش از معرفیِ مسئلهٔ تازه گفت مالِ مسئلهٔ پیشین است */
     try { var X25 = (C.split25 || []).slice().pop(), rq25 = txtOf(a.result); if (X25 && X25.pre) X25 = Object.assign({}, X25, { from: X25.pre, _raw: X25 });   // دورِ ۲۶ (بانک #87): نتیجه‌ای که پیش از معرفیِ مسئلهٔ تازه با نامِ مسئلهٔ دیگری گفت مالِ همان است
       if (X25 && X25.key === nz(ut).slice(0, 80) && !X25.carried) { var pre25 = ut.slice(0, Math.max(0, X25.off)), rx25 = !pre25 ? "" : rq25 && quoteIn(rq25, pre25) ? rq25 : (Array.isArray(a.said) && a.said.indexOf("result") >= 0 && /[0-9۰-۹]/.test(pre25) ? txt(pre25) : "");
@@ -672,7 +683,14 @@
     /* دورِ ۲۴ (R8 «کارِ پیشینِ من»، نقشهٔ راهِ منبع‌ها §۲۱): حکمِ گام‌به‌گامِ کارِ پیشینش (coach_state.prior) — صفحه نقل و عدد/واحد را می‌سنجد */
     /* دورِ ۲۵ (P1): یک دفتر — گزارشِ تازه ادغام می‌شود، اصلاحِ خودش در همان گام می‌نشیند، اصلاحِ داده گام را کهنه می‌کند (priorTurn25) */
     OWS29.forEach(function (ow) { if (/[0-9۰-۹]/.test(ow.text) && !(storyOf(s, key).items || []).some(function (x) { return x.k === "other" && x.mid === mid(um) && nz(x.t) === nz(clip(ow.text, 300)); })) I.push({ k: "other", t: clip(ow.text, 300), who: ow.who }); });
-    try { priorTurn25(s, allOther27 ? Object.assign({}, a, { prior: undefined }) : a, um, pkey27, ppid27, I, prCh25 || [], rs25); } catch (e) { console.warn(e); }
+    /* fix36b (FILTER36 D2 — C pwC1 p29): اصلاحی که صفحه با پیامِ خودِ همان اصلاح سنجید و نشاند (a27 retry36 ⇒ AS._r36) دفترِ «کارِ پیشینِ تو» را هم با همان پیام (متن و زمانش)
+       به‌روز می‌کند — مثلِ راهِ مستقیم: گام‌های ساخته‌شده با «۲٫۵ هکتار» کهنه می‌شوند و سطرِ «کارِ پیشینِ تو» (prLast25) به او و به مدل می‌رسد. گامِ همان قلم از گزارشِ پیامِ کنونی بیرون
+       می‌ماند (دوباره سنجیده نمی‌شود). قرنطینه: Q31.FX36_LEDGER ⇒ دفتر فقط با پیامِ کنونی (راهِ merge36). */
+    var R36 = null; try { R36 = !Q31.FX36_LEDGER && AS._r36 && !AS._r36.done && AS._r36.um === um && AS._r36.umR && (AS._r36.items || []).length ? AS._r36 : null; if (R36) R36.done = true; } catch (e) { R36 = null; }
+    var aP36 = a; if (R36) { var XR = Array.isArray(a.retract) ? a.retract : a.retract ? [a.retract] : [], XK = XR.filter(function (x) { return R36.items.indexOf(x) < 0; }); aP36 = Object.assign({}, a, { retract: XK.length ? XK : undefined }); }
+    try { priorTurn25(s, allOther27 ? Object.assign({}, aP36, { prior: undefined }) : aP36, um, pkey27, ppid27, I, prCh25 || [], rs25); } catch (e) { console.warn(e); }
+    if (R36) { try { var L0 = C.prLast25; priorTurn25(s, { retract: R36.items.length === 1 ? R36.items[0] : R36.items }, R36.umR, pkey27, ppid27, I, [], rs25, { since: String(um.at || "") });
+        if (C.prLast25 && C.prLast25 !== L0 && C.prLast25.at === String(R36.umR.at || "")) C.prLast25.r36 = mid(um); } catch (e) { console.warn(e); } }
     if (!I.length) { try { S.put(s); } catch (e) { } return; }
     var E = storyOf(s, key, true), m0 = mid(um), at = String(um.at || nowIso()), added = [];
     /* دورِ ۲۶ (Q3، D26-6 pwD2 p6 «… پس خودِ حدس برای 73 درسته … حالا یه حدس به ذهنم رسید: … می‌خوام این رو مثلِ یه مسئلهٔ واقعی … اول برای 97 و 193 امتحانش می‌کنم»):
@@ -701,7 +719,7 @@
   /* نوبتِ دفترِ کارِ پیشین پس از پاسخِ مدل: ادغامِ گزارش ⇒ اصلاحِ خوانای صفحه ⇒ retract ⇒ گام/نتیجهٔ سنجیدهٔ مدل؛ سپس یک رویداد در 📜/🧭 و اعتبار در کارنامه */
   /* دورِ ۲۸ (C56، بانکِ R28 #233): «یه گامِ تازه: …» / «گامِ بعدیم …» پس از چند روز گزارشِ تازهٔ همان مسئله است ⇒ به همان دفتر افزوده می‌شود (open)، نه دفترِ دوم */
   var NEWSTEP28 = /(?:یه|یک)\s*گام(?:ِ|‌ِ)?\s*(?:تازه|دیگه|دیگر|جدید|بعدی)|گام(?:ِ|‌ِ)?\s*بعدی(?:م|‌ام|ام)(?![آ-ی])/;
-  function priorTurn25(s, a, um, key, pid, I, ch0, rs0) {
+  function priorTurn25(s, a, um, key, pid, I, ch0, rs0, o36) {
     var ut = String(um.text || ""), at = String(um.at || nowIso()), G = ledger(s, key, pid), old = G.pr, rep = priorOf(s, a, um), ch = (ch0 || []).slice(), isNew = false;
     var open = false, open0 = false; try { open0 = (priorOpenAt(s, pid, um) || CALLS25.test(ut)) && !(OTHER26.test(ut) && !MINE26.test(ut)); open = open0 || (MINE26.test(ut) && !OTHER26.test(ut)) || NEWSTEP28.test(ut); } catch (e) { }
     if ((s.coach && s.coach.np28 && s.coach.np28 === mid(um)) || (!pid && !old && splitNow28(s, ut))) { open0 = true; open = true; }   // دورِ ۲۸ (C97): آغازِ مسئلهٔ تازه پس از مسئلهٔ بسته ⇒ دفترِ تازه   // دورِ ۲۷ (C56): «یه چیزِ دیگه هم حساب کرده بودم: …» گامِ تازهٔ همان دفتر است
@@ -723,10 +741,10 @@
       old = rep; isNew = true; rep.steps.forEach(function (x) { delete x.mn; delete x.nm31; }); if (G.L) G.L.prior = old; else storyOf(s, key, true).prior = old; }
     else {
       if (rep) ch = ch.concat(priorMerge(old, rep, { open: open }));
-      ch = ch.concat(pageFix(old, ut, at));
+      if (!o36) ch = ch.concat(pageFix(old, ut, at));   // fix36b (D2): راهِ فرستادنِ دوباره فقط اصلاح را می‌برد — متنِ پیامِ اصلاح در نوبتِ خودش سنجیده شده بود
       /* retract ِ همین نوبت (پذیرفته یا ردشدهٔ موتورِ اصلاح): تکه در گامِ نادرست ⇒ اصلاحِ خودش؛ در گامِ درست ⇒ آن گام و وابسته‌هایش «کهنه» */
       var RX = []; (Array.isArray(a.retract) ? a.retract : a.retract ? [a.retract] : []).forEach(function (x) { if (x && typeof x === "object") RX.push({ frag: txt(x.msg || x.span || x.frag || x.old || ""), fix: txt(x.fix || x["new"] || ""), old: txt(x.old || ""), ok: false }); });
-      (C.retracts || []).forEach(function (r) { if (r.cur !== mid(um) || !r.ok) return; var hitR = RX.filter(function (x) { return nz(x.fix) === nz(r.fix); })[0]; if (hitR) { hitR.ok = true; if (r.frag) hitR.frag2 = r.frag; } else RX.push({ frag: r.frag, fix: r.fix, ok: true }); });
+      (C.retracts || []).forEach(function (r) { if (r.cur !== mid(um) || !r.ok) return; if (o36 && !(r.r36 && String(r.at || "") >= o36.since)) return; var hitR = RX.filter(function (x) { return nz(x.fix) === nz(r.fix); })[0]; if (hitR) { hitR.ok = true; if (r.frag) hitR.frag2 = r.frag; } else RX.push({ frag: r.frag, fix: r.fix, ok: true }); });
       RX.forEach(function (r) { if (!r.frag || !r.fix || !quoteIn(r.fix, ut) && numsOf(r.fix).some(function (n) { return !numRe(n).test(digs(ut)); })) return;
         var fn = numsOf(r.frag), fw = toks(String(r.frag).replace(/[0-9۰-۹.٫]/g, " ")), inStep = function (x) { var T = curText(x), d = digs(T); return fn.length > 0 && fn.every(function (n) { return numRe(n).test(d); }) && (fw.length ? fw.some(function (w) { return hit(w, toks(T)); }) : true); };
         /* دورِ ۳۳ (stale33، C33-15 S1 pwC1 p36 «پمپش ۱۲ نیست، ۹ متر مکعب در ساعته» ⇒ گامِ ۳ «… ⇒ ۱۲ پنل» به «۹ پنل» بازنویسی و «به دستِ خودش» شد): گامی که این راه بازنویسی می‌کند
@@ -800,7 +818,7 @@
         if (x0 && !okNow(x0) && !x0.wait && !(x0.her === "no" && !x0.reAt)) { var w0 = x0.verdict, k0 = fixK(x0, it0.t, at, !(ns.length === 1 || strong29(x0, it0))); if (k0) ch.push({ n: x0.n, k: k0, was: w0 }); if (k0 === "fix") ch = ch.concat(pageFix(relink(old), ut, at)); } }
       if (!ch.length) { if (G.pg) S.put(G.pg); return; }
       relink(old); old.upAt = at; old.turns = 0;
-      try { var st28 = old.steps.filter(function (y) { return !!y.stale; }); prop28(old, at, ut); old.steps.forEach(function (y) { if (y.stale && st28.indexOf(y) < 0) ch.push({ n: y.n, k: "stale" }); }); relink(old); } catch (e) { }   // دورِ ۲۸: پیشنهادِ دقیقِ وابسته‌ها پس از اصلاحِ خودش
+      try { var st28 = old.steps.filter(function (y) { return !!y.stale; }); prop28(old, at, ut, { pid: pid, sid: s && s.id }); old.steps.forEach(function (y) { if (y.stale && st28.indexOf(y) < 0) ch.push({ n: y.n, k: "stale" }); }); relink(old); } catch (e) { }   // دورِ ۲۸: پیشنهادِ دقیقِ وابسته‌ها پس از اصلاحِ خودش
     }
     markWait(s, pid, old);
     if (pid && G.pg) { G.L.prior = old; S.put(G.pg); }
@@ -962,13 +980,18 @@
   /* دورِ ۲۸ (prior، بانکِ R28 #221/#234؛ B28·D9): «تانکر رو درست کردم: ۱۰۰۰۰۰ ÷ ۸۰۰۰ = ۱۲٫۵ بار» — گامِ ۴ («۱۵ × ۲۰۰ = ۳۰۰۰ هزار») فقط «وابسته به گامِ ۳ که اصلاح شد» می‌گرفت،
      بی پیشنهادِ دقیق؛ پس «آره، همون ۲۵۰۰ درسته» (C68/C87) چیزی نداشت که بپذیرد. حالا وقتی گامی به دستِ خودش اصلاح شد و عددِ نتیجه‌اش عوض شد، هر گامِ وابسته‌ای که
      عددِ کهنه را دارد پیشنهادِ بازحسابِ دقیقِ همان موتورِ اصلاح (a38 A.livePriorStale، C89) را می‌گیرد: نشانِ «کهنه» با nums (۱۵ ⇒ ۱۲٫۵، ۳۰۰۰ ⇒ ۲۵۰۰) — بی بازنویسی تا «آری» ِ او. */
-  function prop28(pr, at, cur) {
+  /* merge36 (rulings36 §take36-3، بانکِ R28 #221/#234 که پس از stale35 قرمز شد): قاعدهٔ «عملوندِ بی‌خاستگاه» ِ stale35 (a38 orph35، S35_ORPH) «صورتِ مسئله» را خاستگاهِ ثبت‌شده
+     می‌داند، ولی prop28 به موتور فقط متنِ گام‌های دفتر را می‌داد — «۲۰۰» ِ «۱۵ × ۲۰۰ = ۳۰۰۰ هزار» که در صورتِ مسئله («هر بار ۲۰۰ هزار») آمده بی‌خاستگاه خوانده می‌شد و پیشنهادِ
+     دقیقِ «۳۰۰۰ ⇒ ۲۵۰۰» نمی‌آمد. حالا مثلِ راهِ پاسخِ همین دفتر (priorTurn25، EN26) شناسهٔ مسئلهٔ زنده و سشن به موتور می‌رود، پس رکوردهای همان مسئله (صورت، داده‌ها) خاستگاه‌اند.
+     قرنطینه: Q31.M36_PSTMT ⇒ فقط گام‌های دفتر (مثلِ پیش). */
+  function prop28(pr, at, cur, cx36) {
     if (typeof A.livePriorStale !== "function") return;
+    var px36 = (!Q31.M36_PSTMT && cx36 && cx36.pid) ? { pid: cx36.pid, sid: cx36.sid } : {};
     pr.steps.forEach(function (z) { if (!z.fixed || String(z.fixed.at) !== String(at) || !okNow(Object.assign({}, z, { depStale: [] })) || z.stale) return;
       var o = resNums(String(z.fixed.was || "")).pop(), n = resNums(String(z.fixed.t || "")).pop(); if (!o || !n || Math.abs(parseFloat(o) - parseFloat(n)) < 1e-9) return;
       /* گامی که خودش در همین پیام دوباره نوشت و هنوز نمی‌خواند (retry) پیشنهاد نمی‌گیرد — عددِ درست را به او نمی‌دهیم (C29، بانکِ R26 #112) */
       var deps = pr.steps.filter(function (y) { return y.n > z.n && !y.stale && !(y.retry && String(y.retry.at) === String(at)) && !(y.fixed && String(y.fixed.at) >= String(at)) && ((y.dep || []).indexOf(z.n) >= 0 || (y.depStale || []).indexOf(z.n) >= 0); }); if (!deps.length) return;
-      var EN = null; try { EN = A.livePriorStale({ old: fa(o).replace(/\./g, "٫"), fix: fa(n).replace(/\./g, "٫"), cur: cur || "", steps: pr.steps.map(function (y) { return { n: y.n, t: curText(y), dep: y.dep || [] }; }) }); } catch (e) { EN = null; }
+      var EN = null; try { EN = A.livePriorStale(Object.assign({ old: fa(o).replace(/\./g, "٫"), fix: fa(n).replace(/\./g, "٫"), cur: cur || "", steps: pr.steps.map(function (y) { return { n: y.n, t: curText(y), dep: y.dep || [] }; }) }, px36)); } catch (e) { EN = null; }
       if (!EN) return;
       deps.forEach(function (y) { var nums = (EN[y.n] || []).filter(function (q) { return q && q.re != null; }); if (!nums.length) return;
         y.stale = { frag: fa(o).replace(/\./g, "٫"), fix: fa(n).replace(/\./g, "٫"), at: at, nums: EN[y.n], by: "fix28", from: z.n }; y.her = ""; }); });
@@ -1876,7 +1899,11 @@
           /* رویدادِ همان تکه‌های کنارگذاشته در دفترِ رویدادِ سشن نشان می‌خورد (not25) تا 📜 و 🧭 ِ این مسئله هم آن را از خودشان ندانند (ST.owns با خودِ رویداد) */
           var kx = pk.replace(/[^\w]/g, "_"), dr25 = all25.filter(function (x) { return items24.indexOf(x) < 0; }).map(function (x) { return "st23_" + kx + "_" + x.k + "_" + x.n; });
           if (dr25.length) (s.evlog || []).forEach(function (e) { if (e && dr25.indexOf(e.id) >= 0) { e.not25 = (e.not25 || []).concat([pid]); } }); if (dr25.length) { try { S.put(s); } catch (e2) { } } } } catch (e) { } }
+    /* دورِ ۳۶ (bind36، A34-28 oA1 «جلسه» با سطرهای تصمیمِ شغلی و دست‌دادن‌ها): قلمی که پیامش گزارشِ وارسی‌شدهٔ prob دارد با همان وارد می‌شود یا نمی‌شود — مالِ همین مسئله
+       (شناسهٔ همین مسئلهٔ زنده یا همین مسئلهٔ گفت‌وگو) ⇒ وارد، مالِ دیگری ⇒ نه؛ هم‌واژگی/پنجره فقط برای پیامِ بی‌گزارش می‌ماند. قرنطینه: Q31.BN36_PROB. */
+    if (!Q31.BN36_PROB) { var in36 = items24.slice(), dec36 = 0; items24 = (E.items || []).filter(function (x) { var r = x && probAt36(s, x.at); if (!r) return in36.indexOf(x) >= 0; dec36++; return r.pid ? r.pid === pid : r.pk === pk; }); }
     L.chatImp = { sess: s.id, pk: pk, from: from24, to: nowIso(), n: items24.length };
+    if (!Q31.BN36_PROB && dec36) L.chatImp.prob36 = dec36;
     /* دورِ ۲۶ (Q3، D26-6): پیامی که این مسئله از جمله‌ای وسطِ آن زاده شد و جای همان جمله (bmid/boff) — مرزِ مالکیتِ همان پیام (bornFrom26، ST.planOwner) */
     try { var lr26 = A.liveRec ? A.liveRec(pid) : null; if (um0 && lr26 && lr26.p) { var bx = stmtOff26(String(um0.text || ""), String(lr26.p.statement || lr26.p.title || "")); if (bx > 0) { L.chatImp.bmid = mid(um0); L.chatImp.boff = bx; } } } catch (e) { }
     if (cut24) L.chatImp.cut = win.from; if (other27) L.chatImp.other27 = true;
@@ -1921,7 +1948,7 @@
       try { onState(AS._turnSession, a); } catch (e) { console.warn(e); }
       /* دورِ ۲۵ (P1، D25-2/B25·D15): اصلاحی که در دفترِ «کارِ پیشین» نشست «چیزی برای عوض کردن نبود» نیست — سطرِ صفحه همان را می‌گوید */
       try { var s5 = AS._turnSession, C5 = (s5 && s5.coach) || {}, um5 = lastUser(s5), L5 = C5.prLast25;
-        if (a && a.retract && L5 && um5 && L5.at === String(um5.at || "") && L5.fix) { var note5 = "✓ در «کارِ پیشینِ تو» نشست: " + L5.t;
+        if (a && a.retract && L5 && um5 && (L5.at === String(um5.at || "") || (L5.r36 && L5.r36 === mid(um5))) && L5.fix) { var note5 = "✓ در «کارِ پیشینِ تو» نشست: " + L5.t;
           if (typeof r === "string" && /چیزی\s*(?:در\s*صفحه\s*ثبت\s*نشده\s*بود|برای\s*عوض\s*کردن\s*نبود)|این\s*اصلاح\s*انجام\s*نشد/.test(r)) r = note5; else if (typeof r === "string" && r && r.indexOf("کارِ پیشینِ تو") < 0) r = r + " · " + note5; else if (!r) r = note5;
           /* دورِ ۲۶ (Q2، D26-8 pwD1 p9⇒p10: به او «✓ … گامِ ۲ کهنه شد»، به مدل changed:[] + «چیزی عوض نشد»): همان سطر در «نتیجهٔ صفحه» ِ مدل هم می‌نشیند — یک صدا */
           var N5 = C5.retNote; if (N5 && N5.cur === (AS.msgId ? AS.msgId(um5) : N5.cur)) { N5.res = N5.res || { changed: [], ask: [], note: "" }; if (!(N5.res.changed || []).some(function (c) { return c.rec === "دفترِ «کارِ پیشینِ تو»"; })) { N5.res.changed = (N5.res.changed || []).concat([{ rec: "دفترِ «کارِ پیشینِ تو»", old: "", "new": L5.t, why: "اصلاحِ خودش به دفتر رسید" }]); N5.ch = (N5.ch || []).concat(["دفترِ «کارِ پیشینِ تو»: " + L5.t]); }
@@ -2011,6 +2038,65 @@
   ST.focus26 = focus26;
   /* کانونِ این گفت‌وگو مسئلهٔ بسته‌ای است که خودش با نام به آن برگشت (تا وقتی مسئلهٔ دیگری نیاورد یا نام نبرد) */
   ST.namedClosed = function (s) { var C = (s && s.coach) || {}, F = C.focus26, b = null; try { b = AS.boundLive ? AS.boundLive(s) : null; } catch (e) { } return !!(F && F.why === "named" && b && b.done && b.pid === F.id) ? b.pid : ""; };
+  /* ---------- دورِ ۳۶ (bind36، §10.2 — A34-28، R34-D-15/dB3، R35-D-1، R35-D-2): coach_state.prob — «این پیام مالِ کدام مسئله است» را مدل می‌گوید ----------
+     ریشهٔ خانواده: صفحه از واژه‌های او (هم‌واژگیِ عنوان، شمارهٔ ترتیبِ فهرستِ خودش، پنجرهٔ زمانیِ گفت‌وگو) تصمیم می‌گرفت دادهٔ یک پیام، سطرِ 📜 یا پروندهٔ تمرین مالِ کدام مسئله
+     است — «راستی برای موکت … ۲۲ مترمربع» زیرِ «رنگ» نشست، سطرهای سه مسئلهٔ oA1 در 📜 ِ یکدیگر آمد، «مسئلهٔ دوم برگشت (تیکت‌ها)» پرسشِ «کدام؟» با گزینه‌های نادرست گرفت.
+     حالا مدل شناسهٔ همان مسئله را از فهرستی که پرامپت نشان داد می‌دهد (pb_l_… ِ «مسئلهٔ من … arg=…»، یا c:N ِ «مسئله‌های این گفت‌وگو»)؛ صفحه فقط
+     می‌سنجد که آن شناسه هست (باز، یا بسته وقتی دربارهٔ همان گزارش می‌دهد) و دادهٔ همان پیام را آن‌جا می‌گذارد. شناسهٔ ناپیدا/نسنجیدنی ⇒ همان رفتارِ پیشین (بی پرسشِ تازه).
+     دفتر: s.coach.prob36 = [{ at: لحظهٔ پیامِ او, mid, raw, ok, pid | pk, done }]. قرنطینه: Q31.BN36_PROB ⇒ هیچ گزارشِ prob خوانده نمی‌شود (راهِ پیشین، با همان پنجرهٔ هم‌واژگی). */
+  var acts36 = null;
+  if (AS.run && !AS.run._b36) { var rawRun36 = AS.run; AS.run = function (actions) { acts36 = actions || null; return rawRun36.apply(this, arguments); }; Object.keys(rawRun36).forEach(function (k) { AS.run[k] = rawRun36[k]; }); AS.run._b36 = true; }
+  function probRes36(s, raw, um) {
+    var t = txt(raw && typeof raw === "object" ? (raw.id || raw.pid || "") : raw).replace(/^[«"']+|[»"'.]+$/g, ""); if (!t) return null;
+    if (/^pb_l_[a-z0-9]+$/i.test(t)) { var r = A.liveRec ? A.liveRec(t) : null; if (!r) return { bad: t }; var dn = false; try { dn = A.livePhase(t) === "done"; } catch (e) { } return { pid: t, done: dn }; }
+    if (/^c:\d+$/.test(t)) { var x = probs26(s).filter(function (y) { return y.id === t; })[0]; if (!x) return { bad: t }; var lp = ST.livedPk ? ST.livedPk(s, t) : ""; return lp ? probRes36(s, lp, um) : { pk: t, done: !!x.done }; }
+    /* شماره («1»، «۲») شناسه نیست: بازپخشِ oA1 p6 نشان داد شمارهٔ مدل («مسئلهٔ ۱» به شمارشِ خودش) با ترتیبِ فهرستِ صفحه یکی نیست ⇒ نسنجیدنی (راهِ پیشین) */
+    return { bad: t };
+  }
+  ST.prob36 = function (s, a, um) {
+    if (Q31.BN36_PROB || !s || !a || typeof a !== "object" || a.prob == null || a.prob === "") return null; um = um || lastUser(s); if (!um) return null;
+    var C = s.coach = s.coach || {}, at = String(um.at || ""), L = C.prob36 = C.prob36 || [], ex = L.filter(function (x) { return x && x.at === at; })[0];
+    if (ex) return ex.ok ? ex : null;
+    var R = probRes36(s, a.prob, um), rec = { at: at, mid: mid(um), raw: clip(String(typeof a.prob === "object" ? JSON.stringify(a.prob) : a.prob), 60) };
+    if (R && !R.bad) { rec.ok = true; if (R.pid) rec.pid = R.pid; if (R.pk) rec.pk = R.pk; rec.done = !!R.done; } else rec.ok = false;
+    L.push(rec); if (L.length > 80) C.prob36 = L.slice(-80); return rec.ok ? rec : null;
+  };
+  /* گزارشِ prob ِ همین نوبت برای کنشی که پیش از coach_state اجرا می‌شود (start_practice): همان فهرستِ کنش‌های همین پاسخ */
+  ST.probTurn36 = function (s, a) { if (Q31.BN36_PROB || !acts36 || (a && acts36.indexOf(a) < 0)) return null; var cs = acts36.filter(function (x) { return x && x.do === "coach_state" && x.prob != null && x.prob !== ""; })[0]; return cs ? ST.prob36(s, cs) : null; };
+  function probAt36(se, at) { if (Q31.BN36_PROB) return null; var L = ((se && se.coach) || {}).prob36 || [], a = String(at || ""); if (!a) return null; for (var i = L.length - 1; i >= 0; i--) if (L[i] && L[i].ok && L[i].at === a) return L[i]; return null; }
+  ST.probAt36 = probAt36;
+  /* مالکِ یک پیامِ گزارش‌دار: مسئلهٔ زندهٔ نام‌برده، یا مسئلهٔ زنده‌ای که همان مسئلهٔ گفت‌وگو بعدتر شد؛ null = این گزارش دربارهٔ pid چیزی نمی‌گوید */
+  function probOwns36(se, rec, pid) { if (!rec) return null; if (rec.pid) return rec.pid === pid; if (rec.pk) { var lp = ""; try { lp = (ST.livedPk && ST.livedPk(se, rec.pk)) || lived26(se, rec.pk) || ""; } catch (e) { } return lp === pid; } return null; }
+  ST.probOwns36 = probOwns36;
+  /* مقصدِ پیامِ گزارش‌دار برای دفترِ داستان (onState): { pid, key } */
+  function probDest36(se, rec) { if (rec.pid) return { pid: rec.pid, key: "L:" + rec.pid }; var lp = ""; try { lp = (ST.livedPk && ST.livedPk(se, rec.pk)) || ""; } catch (e) { } return lp ? { pid: lp, key: "L:" + lp } : { pid: "", key: rec.pk }; }
+  /* دورِ ۳۶ (bind36، C31-45 C s25 p17–p21 «این الگویی که موقعِ بازنگری ساختم، الان به‌عنوانِ یه مسئلهٔ واقعی ثبته …؟ کجا می‌بینمش؟» ⇒ «۳) «این الگویی …» (مسئلهٔ همین گفت‌وگو)
+     ⟵ کانونِ همین نوبت» تا مسئلهٔ واقعیِ بعدی): صفحه هنگامِ ساختنِ پرامپت از واژه‌ها (a27 coachPhase0 ⇒ statesProblem) برای همین پیام مسئلهٔ گفت‌وگوییِ تازه‌ای ساخت. مدل در همان
+     نوبت گفت پیام مالِ مسئلهٔ موجودِ دیگری است (prob ِ سنجیده) ⇒ مسئلهٔ گفت‌وگوییِ تازه‌ای که فقط از همین پیام ساخته شد و هیچ قلمی ندارد کنار می‌رود (صورتِ پیشین در stmtHist)، و
+     کلیدِ گفت‌وگو به مسئلهٔ پیش از آن برمی‌گردد. بی prob ⇒ همان رفتارِ پیشین. */
+  function dropNew36(s, rec, um) {
+    var C = s.coach || {}, npk = String(C.pk || ""), o = (C.probs26 || {})[npk], at = String((um && um.at) || "");
+    if (!/^c:\d+$/.test(npk) || npk === rec.pk || !o || !(String(o.at || "") >= at) || !(C.prev && C.prev.pk === npk && C.prev.intro)) return false;
+    if ((storyOf(s, npk).items || []).length) return false;
+    var L = C.pkLog || [], prev = ""; for (var i = L.length - 1; i >= 0; i--) { if (L[i] && L[i].pk !== npk) { prev = L[i].pk; break; } }
+    delete C.probs26[npk]; C.stmtHist = (C.stmtHist || []).concat([{ at: nowIso(), old: String(C.stmt || ""), note: "prob36: پیامِ او مالِ مسئلهٔ موجودِ دیگری بود" }]);
+    C.pkLog = L.filter(function (e) { return !(e && e.pk === npk && String(e.at || "") >= at); });
+    var po = prev ? (C.probs26 || {})[prev] : null; C.pk = prev || (rec.pid ? "l:" + rec.pid : rec.pk || "c:0"); C.stmt = po ? String(po.stmt || "") : ""; C.stmtRaw24 = po ? String(po.raw || "") : ""; if (po) { C.ph = String(po.ph || C.ph || "u"); C.st = Object.assign({}, po.st || {}); }
+    if (C.focus26 && C.focus26.id === npk) C.focus26 = { id: rec.pid || rec.pk, at: nowIso(), why: "prob36", page: "" };
+    C.dropped36 = (C.dropped36 || []).concat([{ pk: npk, at: at }]).slice(-20); delete C.prev;
+    return true;
+  }
+  ST.dropNew36 = dropNew36;
+  /* پرسشِ بازِ «کدام؟» ِ صفحه برای همین پیام (C.ask26) با گزارشِ وارسی‌شدهٔ مدل بسته می‌شود — همان کانون، بی پرسشِ دوباره از او */
+  function probAsk36(s, rec, um) {
+    var C = s.coach || {}, Q = C.ask26; if (!Q || !Q.open || !um || Q.key !== nz(um.text).slice(0, 80)) return false;
+    var id = rec.pid || rec.pk, P = probs26(s), c = P.filter(function (x) { return x.id === id; })[0];
+    if (!c && rec.pid) { var r = A.liveRec ? A.liveRec(rec.pid) : null; if (r) c = { id: rec.pid, kind: "live", title: String(r.p.title || ""), stmt: String(r.p.statement || ""), done: !!rec.done }; }
+    if (!c) return false;
+    Q.open = false; Q.prob36 = { id: id, at: nowIso() };
+    if (c.id !== focus26(s)) { focusTo26(s, c, "named"); C.focus26.key = Q.key; C.focus26.prob36 = true; backdate26(s, Q.key); }
+    try { S.put(s); } catch (e) { } return true;
+  }
   var ORD26 = [[/اول(?:ی)?|نخست|یکم/, 0], [/دوم(?:ی)?/, 1], [/سوم(?:ی)?/, 2], [/چهارم(?:ی)?/, 3], [/پنجم(?:ی)?/, 4]];
   var DEIC26 = /^(?:این|همین|بالا|فعلی|کنونی|من|خودم|ما|حاضر|زنده|حل[‌\s]?نشده|واقعی|ریاضی|هندسه|احتمال|فیزیک|کتاب|درسی)$/;
   /* قاب‌های نام‌بردن؛ خروجی: [{ tail: واژه‌های پس از قاب, ord: شمارهٔ ترتیبی یا "prev"/"last", strong: قابِ «برگردیم» }] */
@@ -2158,7 +2244,10 @@
     out.push((P.length === 2 ? "# دو مسئله در این گفت‌وگو" : "# چند مسئله در این گفت‌وگو (" + fa(P.length) + ")") + " (صفحه جدا نگهشان می‌دارد)");
     if (r && !s.lprob && String(C.stmt || "")) out.push("- زمینه (نه پرسشِ دوم): مسئلهٔ زندهٔ «" + clip(r.p.title, 60).replace(/[«»]/g, "") + "» سرِ جای خودش باز است — نقشهٔ مسیر، پرونده و مرحلهٔ خودش را دارد ({\"do\":\"go\",\"view\":\"route\",\"arg\":\"" + X.from + "\"}) و چیزی از مسئلهٔ تازه در آن نوشته نمی‌شود. "
       + "مسئلهٔ تازه‌ای که آورد مسئلهٔ همین گفت‌وگوست و از «فهم» آغاز می‌شود؛ نقشه و پرونده‌اش مالِ همین گفت‌وگوست ({\"do\":\"go\",\"view\":\"route\",\"arg\":\"" + s.id + "\"}) و اگر خواست در 🔭 جدا ثبت می‌شود. کارنامهٔ ذهن یکی است و هر رویدادش نشانیِ مسئلهٔ خودش را دارد. هرگز دادهٔ یکی را به دیگری نسبت نده.");
-    out.push("- زمینه (نه پرسشِ دوم): مسئله‌های این گفت‌وگو به ترتیبِ آمدن: " + P.map(function (x, i) { return fa(i + 1) + ") " + nameFa26(x) + (x.id === cur ? " ⟵ کانونِ همین نوبت" : ""); }).join("؛ ") + ". هر نتیجه، طرح، حدس، پیش‌بینی یا اصلاحِ این نوبت فقط به کانونِ همین نوبت نسبت داده می‌شود؛ او با نام‌بردنِ هر کدام («برگردیم به مسئلهٔ …») کانون را عوض می‌کند.");
+    /* دورِ ۳۶ (bind36): شناسهٔ هر مسئله کنارِ نامش (برای coach_state.prob) */
+    var b36 = !Q31.BN36_PROB;
+    out.push("- زمینه (نه پرسشِ دوم): مسئله‌های این گفت‌وگو به ترتیبِ آمدن: " + P.map(function (x, i) { return fa(i + 1) + ") " + nameFa26(x) + (b36 ? " [prob: " + x.id + "]" : "") + (x.id === cur ? " ⟵ کانونِ همین نوبت" : ""); }).join("؛ ") + ". هر نتیجه، طرح، حدس، پیش‌بینی یا اصلاحِ این نوبت فقط به کانونِ همین نوبت نسبت داده می‌شود؛ او با نام‌بردنِ هر کدام («برگردیم به مسئلهٔ …») کانون را عوض می‌کند." +
+      (b36 ? " اگر پیامش (یا تکه‌ای از داده/نتیجه‌اش) مالِ مسئلهٔ دیگری از همین فهرست یا از «مسئلهٔ من» ِ دادهٔ خودِ کاربر است، در coach_state بده \"prob\":\"<همان شناسه>\" — صفحه آن را همان‌جا می‌نشاند." : ""));
     var F = C.focus26, um = lastUser(s);
     if (F && F.why === "named" && F.id === cur) { var c = P.filter(function (x) { return x.id === cur; })[0]; if (c) out.push("- زمینه (نه پرسشِ دوم): او " + (F.key === nz((um && um.text) || "").slice(0, 80) ? "در همین پیام " : "") + "با نام به " + nameFa26(c) + " برگشت — صفحه همین نوبت را به آن بست" + (c.kind === "live" && c.done ? "؛ این مسئله بسته است: اصلاح، نتیجهٔ دیرآمده یا سرانجامِ پیش‌بینی‌اش زیرِ همان می‌نشیند و پرسشِ فهم/طرح ندارد" : "") + ". دربارهٔ مسئلهٔ دیگری پرسش نکن.");
       /* بانکِ R26 #88 (پرسش دربارهٔ مسئلهٔ بستهٔ نام‌برده): صورت، داده‌ها و جوابِ همان مسئله در پرامپتِ همین نوبت — جواب از دادهٔ مسئلهٔ زندهٔ دیگر ساخته نمی‌شود */
@@ -2166,7 +2255,11 @@
           out.push("- زمینه (نه پرسشِ دوم): رکوردِ همان مسئله — صورت: «" + clip(c.stmt, 240) + "»" + (dlc.length ? " · داده‌ها: " + dlc.slice(0, 6).map(function (x) { return "«" + clip(x, 80) + "»"; }).join("، ") : "") + (solc ? " · جوابِ ثبت‌شده: «" + clip(solc, 200) + "»" : "") + "."); } catch (e) { } } }
     var Q = C.ask26; if (Q && Q.open && Q.unknown) out.push("- **پرسشِ این نوبت همین است:** او مسئله‌ای را نام برد («" + Q.unknown + "») که در این گفت‌وگو رکوردی به این نام ندارد. فقط بپرس منظورش کدام‌یک از مسئله‌های بالاست یا مسئلهٔ تازه‌ای است — و در این نوبت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن و چیزی نساز (coach_state با said: [] و بی result/plan/guess/retract؛ بی live_new)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند.");
     else if (Q && Q.open) { var cs = P.filter(function (x) { return Q.cands.indexOf(x.id) >= 0; });
-      out.push("- **پرسشِ این نوبت همین است:** او مسئله‌ای را نام برد که به " + fa(cs.length) + " مسئلهٔ این گفت‌وگو می‌خورد (" + cs.map(nameFa26).join("، ") + ") و صفحه نمی‌تواند یکی را برگزیند. فقط بپرس «منظورت کدام است؟» با نامِ همین‌ها — و در این نوبت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن (coach_state با said: [] و بی result/plan/guess/retract)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند."); }
+      /* دورِ ۳۶ (bind36، R35-D-1 s30 p6 «مسئلهٔ دوم برگشت (تیکت‌های پشتیبانی)» ⇒ «منظورت کدام است؟» میانِ چک‌لیست و گلوگاهِ بسته — مسئلهٔ نام‌برده در گزینه‌ها نبود): گزینه‌های صفحه
+         حدسِ واژه‌اند، نه معنای حرفِ او. مدل که حرفش را می‌فهمد، اگر روشن است کدام مسئله (از همین فهرست یا از «مسئلهٔ من» ِ دادهٔ خودِ کاربر) را گفت، prob می‌دهد و نمی‌پرسد؛
+         فقط اگر روشن نیست می‌پرسد — با نامِ مسئله‌هایی که حرفش واقعاً به آن‌ها می‌خورد. */
+      if (!Q31.BN36_PROB) out.push("- **این نوبت:** او مسئله‌ای را نام برد و صفحه از واژه‌ها نمی‌داند کدام است (حدسِ صفحه: " + cs.map(nameFa26).join("، ") + " — شاید هیچ‌کدام). اگر از حرفِ خودش روشن است کدام مسئله را می‌گوید (از همین فهرست یا از «مسئلهٔ من» ِ دادهٔ خودِ کاربر — حتی اگر در حدسِ صفحه نیست)، نپرس: در coach_state بده \"prob\":\"<شناسهٔ همان>\" و مثلِ همیشه با همان مسئله پیش برو؛ صفحه نوبت را به همان می‌بندد. اگر روشن نیست، فقط بپرس «منظورت کدام است؟» با نامِ مسئله‌هایی که حرفش واقعاً به آن‌ها می‌خورد — و در آن صورت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن (coach_state با said: [] و بی result/plan/guess/retract)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند.");
+      else out.push("- **پرسشِ این نوبت همین است:** او مسئله‌ای را نام برد که به " + fa(cs.length) + " مسئلهٔ این گفت‌وگو می‌خورد (" + cs.map(nameFa26).join("، ") + ") و صفحه نمی‌تواند یکی را برگزیند. فقط بپرس «منظورت کدام است؟» با نامِ همین‌ها — و در این نوبت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن (coach_state با said: [] و بی result/plan/guess/retract)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند."); }
     return out.join("\n");
   }
   ST.splitNote26 = splitNote;
@@ -2599,11 +2692,13 @@
     var so = C.saidOk && C.saidOk.at === String(um.at || "") ? C.saidOk : null, bl = null; try { bl = AS.boundLive ? AS.boundLive(s) : null; } catch (e) { }
     var pid = (so && so.live) || (bl && !bl.done && bl.pid) || ""; if (!pid && !C.stmt && bl && bl.pid) pid = bl.pid;   // مسئلهٔ بستهٔ همین گفت‌وگو (aA1 p10: حسابِ داداش پس از حلِ مسئله)
     var mv28 = null; try { mv28 = bornFrom26(s, um) || movedTo26(s, um, pid); } catch (e) { } if (mv28 && mv28.kb) return false; if (mv28 && mv28.pid && mv28.off === 0) pid = mv28.pid;   // پیامِ سراسر تازه مالِ مسئلهٔ خودش است (A28-27)
-    if (!pid && !C.stmt) return false;
-    var key = keyFor(s, pid), E = storyOf(s, key, true), mine = function () { var o = []; Object.keys(C.story || {}).forEach(function (k) { (C.story[k].items || []).forEach(function (x) { if (x && x.mid === m0) o.push(x); }); }); return o; };
+    /* دورِ ۳۶ (bind36، R34-D-15 xM p5): حساب/دادهٔ بی‌گزارشِ همین پیام هم مالِ مسئله‌ای است که مدل برای همین پیام گفت (prob، وارسی‌شده) — نه کانونِ نوبت */
+    var p36c = probAt36(s, um.at), d36c = p36c ? probDest36(s, p36c) : null; if (d36c) pid = d36c.pid;
+    if (!pid && !C.stmt && !d36c) return false;
+    var key = d36c ? d36c.key : keyFor(s, pid), E = storyOf(s, key, true), mine = function () { var o = []; Object.keys(C.story || {}).forEach(function (k) { (C.story[k].items || []).forEach(function (x) { if (x && x.mid === m0) o.push(x); }); }); return o; };
     var I = [], OW = []; try { OW = ST.otherWorks29(ut); } catch (e) { }   // دورِ ۲۹ (C125): همهٔ تکه‌های کارِ دیگری، نه فقط نخستین
     OW.forEach(function (ow) { if (/[0-9۰-۹]/.test(ow.text) && !mine().some(function (x) { return x.k === "other" && (nz(x.t) === nz(clip(ow.text, 300)) || OW.length === 1); })) I.push({ k: "other", t: clip(ow.text, 300), who: ow.who }); });
-    if (mine().some(function (x) { return x.k === "prior"; }) || (C.prLast25 && C.prLast25.at === String(um.at || ""))) return I.length ? (I.forEach(function (it) { it.at = String(um.at || nowIso()); it.mid = m0; it.n = E.items.length + 1; E.items.push(it); logEv(s, pid, it, um, key); }), true) : false;   // دفترِ کارِ پیشین همین پیام را دارد
+    if (mine().some(function (x) { return x.k === "prior"; }) || (C.prLast25 && (C.prLast25.at === String(um.at || "") || (C.prLast25.r36 && C.prLast25.r36 === m0)))) return I.length ? (I.forEach(function (it) { it.at = String(um.at || nowIso()); it.mid = m0; it.n = E.items.length + 1; E.items.push(it); logEv(s, pid, it, um, key); }), true) : false;   // دفترِ کارِ پیشین همین پیام را دارد
     var have = mine().concat(I);
     /* دورِ ۲۹ (C149، A29-2): بند به بند، نه جمله به جمله — جمله‌ای که بندی از آن پیش‌تر (گزارشِ مدل) نشسته بود، تمامش دوباره «حسابِ تو» می‌شد. حالا فقط بندهای
        حسابیِ پوشش‌نیافته (هر بندی که سنجشِ موتور رویش افتاد یا ادعای عددی دارد — C138) سطر می‌گیرند؛ بندهایی که یک حساب از رویشان می‌گذرد یک سطر می‌شوند. */
