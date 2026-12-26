@@ -1,4 +1,4 @@
-// ml2-b9 probe.js (the b8 probe with the b9 flag ML2_FCEV3; OUTDIR = kit/ml2fc/probe_b9) — was: ml2-b8 probe.js (the b7 probe with the b8 flags and run 4; SAMPLES: OUTDIR/<kit>_<sid>_t<turn>[_s<k>].json) — was: ml2-b7 probe.js OUTDIR KIT:SID:TURN … (the b6 probe with the b7 flags and run 3) — the real model (gemini-3.5-flash, through the agent proxy; the request carries only the dummy header
+// ml2-b10 probe.js (the b9 probe with the b10 flags ML2_A13D, ML2_FCHELDV, ML2_FCSUBJ and run 5; OUTDIR = kit/ml2fc/probe_b10) — was: ml2-b9 probe.js (the b8 probe with the b9 flag ML2_FCEV3; OUTDIR = kit/ml2fc/probe_b9) — was: ml2-b8 probe.js (the b7 probe with the b8 flags and run 4; SAMPLES: OUTDIR/<kit>_<sid>_t<turn>[_s<k>].json) — was: ml2-b7 probe.js OUTDIR KIT:SID:TURN … (the b6 probe with the b7 flags and run 3) — the real model (gemini-3.5-flash, through the agent proxy; the request carries only the dummy header
 // «proxy-injects-the-key», the key is never read, printed or stored) on the turns whose b6 behaviour depends on the model (a context the
 // recording never had: a merged row, a page card shown, a hold kept with her sentence, the b6 boundary lines). KIT = run | run2.
 // The context is the replay's own store up to that turn with the b5 + b6 flags (earlier probed turns of the same kit / scenario replace
@@ -10,12 +10,13 @@ const R = require(path.join(__dirname, '../../../../../../apps/learning-architec
 const FL = ['ML2_A11', 'ML2_A13', 'ML2_FCKEEP', 'ML2_FCDUE', 'ML2_FCSURE', 'ML2_FCCAL', 'ML2_FCASK', 'ML2_FCTOL', 'ML2_FCOMIT', 'ML2_FCEV', 'ML2_FC',
   'ML2_FCASK2', 'ML2_FCREAD2', 'ML2_FCHELD', 'ML2_FCTOL2', 'ML2_FCONE', 'ML2_FCMISS', 'ML2_FCDUE2',
   'ML2_FCTOL3', 'ML2_A13B', 'ML2_FCASK3', 'ML2_FCMISS2', 'ML2_FCBIND', 'ML2_FCHOLD', 'ML2_FCHELD2',
-  'ML2_FCEV2', 'ML2_FCUPD', 'ML2_FCREAD3', 'ML2_A13C', 'ML2_FCEV3'];
-const FL6 = FL.slice(0, FL.indexOf('ML2_FCTOL3')), FL7 = FL.slice(0, FL.indexOf('ML2_FCEV2')), FL8 = FL.slice(0, FL.indexOf('ML2_FCEV3'));
-const KITS = { run: R.KIT0, run2: path.join(R.KIT0, '..', 'run2'), run3: path.join(R.KIT0, '..', 'run3'), run4: path.join(R.KIT0, '..', 'run4') };
+  'ML2_FCEV2', 'ML2_FCUPD', 'ML2_FCREAD3', 'ML2_A13C', 'ML2_FCEV3',
+  'ML2_A13D', 'ML2_FCHELDV', 'ML2_FCSUBJ'];
+const FL6 = FL.slice(0, FL.indexOf('ML2_FCTOL3')), FL7 = FL.slice(0, FL.indexOf('ML2_FCEV2')), FL8 = FL.slice(0, FL.indexOf('ML2_FCEV3')), FL9 = FL.slice(0, FL.indexOf('ML2_A13D'));
+const KITS = { run: R.KIT0, run2: path.join(R.KIT0, '..', 'run2'), run3: path.join(R.KIT0, '..', 'run3'), run4: path.join(R.KIT0, '..', 'run4'), run5: path.join(R.KIT0, '..', 'run5') };
 const HOST = 'https://generativelanguage.googleapis.com/v1beta/models/', DUMMY = 'proxy-injects-the-key', MODEL = 'gemini-3.5-flash';
 const subOf = (out, kit, sid, turn) => { const o = {}; if (!fs.existsSync(out)) return o; fs.readdirSync(out).forEach(g => { const m = new RegExp('^' + kit + '_' + sid + '_t(\\d+)\\.json$').exec(g); if (m && Number(m[1]) < turn) { const y = JSON.parse(fs.readFileSync(path.join(out, g), 'utf8')); if (y.ok) o[Number(m[1])] = y.out; } }); return o; };
-module.exports = { FL, FL6, FL7, FL8, KITS, subOf };
+module.exports = { FL, FL6, FL7, FL8, FL9, KITS, subOf };
 if (require.main === module) {
   const [out, ...items] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
   (async () => {

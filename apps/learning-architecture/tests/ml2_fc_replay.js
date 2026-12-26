@@ -76,10 +76,11 @@ function replay(sid, flags, kit, opts) {
     T.skip = st.x.skipped.filter(x => isFC(x.field) || /fc|A11|FC/.test(String(x.reason))).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
     T.drop = st.x.dropped.filter(x => isFC(x.field)).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
     T.bound = (st.qt ? st.qt.bound : []).map(b => b.question_id + '=' + b.value);
+    if (st.x.heldV) T.heldV = copy(st.x.heldV);   // ml2-b10 (FCHELDV): the verdicts she stated that the page holds
   }
-  const fc = ((bx.state || {}).fcasts || []).map(f => ({ id: f.id, q: f.q, p: f.p, due: f.due, outcome: f.outcome || '', src: (f.src || {}).mid, reopen: f.reopened || undefined, disputed: f.disputed || undefined, onums: f.outcomeNums || undefined }));   // ml2-b9: the FCEV3 mark and the outcome numbers on record
+  const fc = ((bx.state || {}).fcasts || []).map(f => ({ id: f.id, q: f.q, p: f.p, due: f.due, outcome: f.outcome || '', src: (f.src || {}).mid, reopen: f.reopened || undefined, disputed: f.disputed || undefined, onums: f.outcomeNums || undefined, subj: f.subj || undefined }));   // ml2-b9: the FCEV3 mark and the outcome numbers on record; ml2-b10: the claim as she reads it (FCSUBJ)
   const q51 = (bx.q51 || {}).qs || [];
-  return { sid, flags, turns, fc, asked: turns.filter(t => t.ask).length, askedFC: turns.filter(t => t.ask && t.ask.fc).length, waiting: q51.filter(q => q.status === 'wait').length, log: opts.log ? copy(bx.log) : undefined };   // ml2-b9: opts.log ⇒ the log (a fold-level look-alike)
+  return { sid, flags, turns, fc, asked: turns.filter(t => t.ask).length, askedFC: turns.filter(t => t.ask && t.ask.fc).length, waiting: q51.filter(q => q.status === 'wait').length, cards: q51.map(q => [q.id, q.status, (q.vars || {}).fc_id || '']), log: opts.log ? copy(bx.log) : undefined };   // ml2-b9: opts.log ⇒ the log (a fold-level look-alike)
 }
 
 const HIT = { hit: 'hit', miss: 'miss', '\u0634\u062f': 'hit', '\u0646\u0634\u062f': 'miss' };

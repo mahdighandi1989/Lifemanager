@@ -183,7 +183,7 @@
     ((x && x.asks) || []).forEach(function (a) {
       var kind = a.kind === "which" && a.field === "fcast" ? "fcast_p" : str(a.kind);
       out.push({ kind: kind, field: str(a.field), key: [str(a.src_msg), kind, str(a.field), str(a.i)].join("|"), src: "ev49",
-        vars: Object.assign({ span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, a.page8 === true ? { page8: true } : {}), effect: { field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) } });
+        vars: Object.assign({ span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, a.page8 === true ? { page8: true } : {}, a.fc_id ? { fc_id: str(a.fc_id) } : {}), effect: Object.assign({ field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) }, a.fc_id ? { fc_id: str(a.fc_id) } : {}) });   // ml2-b10 (EV49 ML2_A13D): a hit / miss card carries the forecast it is about
     });
     ((st && st.asks) || []).forEach(function (a) {
       if (!evs[a.ev]) return;   // an older refusal is already in the queue from its own turn

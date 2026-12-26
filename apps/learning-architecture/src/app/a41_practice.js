@@ -3284,7 +3284,7 @@
     var L = S.all("fcast", function (f) { return f && !f.sample && !f.outcome && f.src && f.src.chat === s0.id; }); if (!L.length) return "";
     /* ml2-b6 (item 5): under the FC switch the page's store records and settles from her words — the coach gets the list as context only */
     if (!coachFC6()) return "# 🎯 پیش‌بینی‌های بازِ این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): صفحه خودش از حرفِ او این‌ها را ثبت، به‌روز و داوری می‌کند؛ برایشان کنش (fcast_verdict) یا coach_state.fcast نده. اگر سرانجامِ یکی از حرفش روشن نیست، در پاسخ یک بار بپرس: " +
-      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
+      L.slice(-6).map(function (f) { return "«" + clip(((A.Q31 || {}).ML2_FCSUBJ === true && f.subj) || f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
     return "# 🎯 پیش‌بینی‌های بازِ این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر اطمینانِ خودش به یکی از این‌ها را با عددِ تازه گفت، در coach_state.fcast همان را با شناسه‌اش بده: {\"id\":\"…\",\"p\":N} (نه موردِ تازه). صفحه فقط از همین‌ها داوری یا به‌روزرسانی می‌کند و خودش از حرفش چیزی نمی‌بندد. اگر همین پیامش سرانجامِ یکی از این‌ها را می‌گوید (رخ داد یا نداد)، در actions {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"شد|نشد\",\"quote\":\"عینِ جملهٔ گزارشش در همین پیام\"} بده — فقط وقتی خودش سرانجام را گفته (نه حدس، نه پرسش، نه پیش‌بینیِ تازه)؛ اگر روشن نیست کدام است یا شد/نشد روشن نیست، کنش نده و در پاسخ یک بار بپرس. صفحه نقل و شناسه را می‌سنجد و نتیجه را خودش زیرِ پیام می‌گوید: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
   });
@@ -3300,7 +3300,7 @@
       return " — مورد اعتراض: خودش گفت «" + w + "»" + (d.span ? " («" + clip(String(d.span), 60).replace(/[«»]/g, "") + "»)" : "") + "؛ صفحه داوری را نگه داشت چون عددهای ثبت‌شده (نتیجه " + nums9(d.outcome) + "، پیش‌بینی " + nums9(d.claim) + ") با آن نمی‌خوانند؛ خودش در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» عوضش می‌کند اگر چیزِ دیگری در کار است — بحث را با همین عددها پیش ببر، داوری را تو عوض نکن"; };
     /* ml2-b6 (item 5): under the FC switch a settled verdict is changed by her own hand on the 🎯 page («تغییرِ داوری»), not by a coach action */
     if (!coachFC6()) return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این‌ها اشتباه نشسته، کنش نده؛ بگو در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودش درستش می‌کند: " +
-      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome + dNote9(f); }).join(" · ");
+      L.slice(-6).map(function (f) { return "«" + clip(((A.Q31 || {}).ML2_FCSUBJ === true && f.subj) || f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome + dNote9(f); }).join(" · ");
     return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این پیش‌بینی‌ها اشتباه نشسته یا هنوز وقتش نرسیده، همان را با {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"open|شد|نشد\",\"quote\":\"عینِ حرفش در همین پیام\"} برگردان — صفحه نقل را می‌سنجد، داوریِ پیشین را در تاریخچه نگه می‌دارد و نتیجه را خودش زیرِ پیام می‌گوید؛ تا آن نتیجه نیامده نگو «درست شد»: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
   });
@@ -4731,7 +4731,7 @@
      پرسشِ بسته را می‌پرسد؛ واژه‌ها این‌جاست (a52 هیچ حرفِ فارسی ندارد). همان قالبِ خبرِ predNews31 برای ثبت؛ یک سطر برای هر رخداد، تکراری نه. */
   PR.fcNews = function (s0, kind, r) {
     if (!s0 || !r) return false; var M = s0.msgs || [], lastSys = M.slice(-12).filter(function (x) { return x && x.role === "sys"; }).map(function (x) { return String(x.text || ""); });
-    var q = clip(String(r.q || r.span || ""), 70), dd = r.due || "", t = "";
+    var q = clip(String(((A.Q31 || {}).ML2_FCSUBJ === true && r.subj) || r.q || r.span || ""), 70), dd = r.due || "", t = "";   // ml2-b10 (FCSUBJ): her clause with its subject
     var OUT = function (o) { return o === "hit" ? "شد" : o === "miss" ? "نشد" : String(o || ""); };
     if (kind === "book") t = "🎯 ثبت شد در «🎯 دفترِ پیش‌بینی»: «" + q + "» — " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + " · " + (dd ? "موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "بی موعد — هر وقت نتیجه‌اش معلوم شد بگو «شد» یا «نشد»") + ".";
     else if (kind === "update") t = "🎯 «" + q + "» در همان ردیف: " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + (dd ? " · موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "") + ".";
@@ -4740,6 +4740,11 @@
     else if (kind === "rejudge") t = "🎯 داوریِ «" + q + "» به حرفِ خودت عوض شد: ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + "؛ داوریِ پیشین در تاریخچهٔ همین ردیف می‌ماند.";   // ml2-b8 (FCEV2، tD2 t13)
     else if (kind === "dispute" && r.disputed) { var d9 = r.disputed, n9 = function (a) { return (a || []).map(function (x) { return fa(x); }).join("، "); };   // ml2-b9 (FCEV3، nB1 t4)
       t = "🎯 اعتراضت به داوریِ «" + q + "» شنیده شد ولی داوری «" + OUT(r.outcome) + "» ماند: نتیجهٔ ثبت‌شده (" + n9(d9.outcome) + " در برابرِ " + n9(d9.claim) + " ِ پیش‌بینی) با «" + OUT(d9.verdict) + "» نمی‌خواند. اگر چیزی جز این عددها در کار است، در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودت عوضش کن — اعتراضت کنارِ همان ردیف می‌ماند."; }
+    else if (kind === "heldv" && (A.Q31 || {}).ML2_FCHELDV === true) {   // ml2-b10 (EV49 ML2_FCHELDV): a verdict she stated, held by the page — never silent
+      var sp10 = clip(String(r.span || ""), 40), w10 = r.outcome ? "«" + OUT(r.outcome) + "» " : "";
+      if (r.why === "a13") t = "⏳ داوری‌ات " + w10 + "دربارهٔ «" + q + "» هنوز ثبت نشد و نگه داشته شد: حرفت («" + sp10 + "») پاسخِ پرسشِ پیشینِ 🎯 هم هست و از آن معلوم نیست هر دو دربارهٔ همین پیش‌بینی‌اند. اگر دربارهٔ همین است، یک بارِ دیگر با نامش بگو «شد» یا «نشد»، یا در «🎯 دفترِ پیش‌بینی» خودت داوری کن.";
+      else if (r.why === "part") t = "⏳ «" + sp10 + "» دربارهٔ «" + q + "» هنوز داوری نشد و نگه داشته شد: این پیش‌بینی چند بخش دارد و موعدش" + (r.due ? " (" + fdate(r.due) + ")" : "") + " هنوز نرسیده؛ سرِ موعد داوری می‌شود. اگر همهٔ بخش‌هایش همین حالا شده، بگو.";
+    }
     else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
     else if (kind === "ask") {
       /* ml2-b7 (ML2_FCMISS2، s31 t10/t11): نقلِ فرمولِ او در کارت هرگز TeX ِ خام یا نیمه‌کاره نیست — صورتِ سادهٔ a39 (A.MATH.toPlain)، بی $ و آکولاد */

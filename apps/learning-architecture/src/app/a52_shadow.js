@@ -401,7 +401,7 @@
      meta = {at, run, mid}. ⇒ {x (fromExtract), fr (fold), qt (Q51.turn or null), asked: [the question asked this turn]} */
   SH.step = function (bx, ctx, out, meta) {
     meta = meta || {}; var at = str(meta.at), run = str(meta.run), mid = str(meta.mid || (ctx && ctx.msg && ctx.msg.id));
-    var x = EV().fromExtract(out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log });
+    var x = EV().fromExtract(out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log, q51: bx.q51 || null });   // ml2-b10 (A13D): the ask queue, read-only (a card's forecast and when it was shown)
     x.events.forEach(function (e) { bx.log.push(e); });
     var fr = fold(bx);
     bx.unread = bx.unread.filter(function (u) { return u !== mid; });
@@ -443,6 +443,7 @@
       if (fl6("ML2_FCDUE2") && !/^\d{4}-\d{2}-\d{2}$/.test(r.due)) r.due = ""; r.src = { chat: str(s && s.id), mid: str(f.src && f.src.mid), quote: str(f.src && f.src.quote) };
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
+      if (fl6("ML2_FCSUBJ") && f.subj) r.subj = str(f.subj);   // ml2-b10 (EV49 FCSUBJ): the claim as she reads it (her clause with its subject)
       var kind = !old ? "book" : "";
       var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach))) || !!(fl6("ML2_FCEV3") && old && old.ml2 && old.ml2.hand);   // ml2-b9 (FCEV3): a verdict she set (or reopened) by hand on the 🎯 page («change the verdict») stays hers   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
       if (hers) { /* her own verdict stands */ }
@@ -467,11 +468,13 @@
     Object.keys(SH.S).forEach(function (sid) { var b = SH.S[sid]; ((b && b.state && b.state.held) || []).forEach(function (h) { if (h && h.field === "fcast" && !h.resolved) L.push({ sid: sid, id: h.id, span: str(h.span), msg: str(h.src_msg), at: str(h.at) }); }); });
     return L; };
   /* the store's FC question of this turn and the 🎯 news of what it wrote ⇒ the page's lines in her chat (a41 PR.fcNews holds the words) */
-  SH.fcLines = function (s, wrote, ask, held) {
+  SH.fcLines = function (s, wrote, ask, held, heldV) {
     var PR = A && A.PR; if (!SH.fcOn() || !s || !PR || typeof PR.fcNews !== "function") return 0; var n = 0;
     (wrote || []).forEach(function (w) { if (PR.fcNews(s, w.kind, w.rec)) n++; });
     (held || []).forEach(function (h) { if (fl6("ML2_FCREAD2") && ask && str(ask.field) === "fcast" && str((ask.vars || {}).span) === str(h.span)) return;   // ml2-b6: the question about the same words says it
       if (PR.fcNews(s, "held", h)) n++; });
+    /* ml2-b10 (EV49 ML2_FCHELDV): a verdict she stated that the page holds with no card ⇒ ONE plain line: held, and why */
+    (heldV || []).forEach(function (h) { if (fl6("ML2_FCHELDV") && PR.fcNews(s, "heldv", h)) n++; });
     if (ask && /^fcast/.test(str(ask.field)) && PR.fcNews(s, "ask", { kind: ask.kind, field: ask.field, span: str((ask.vars || {}).span), options: (ask.vars || {}).options || [], id: ask.id })) n++;
     return n;
   };
@@ -507,7 +510,7 @@
         seed(bx, at);
         var st1 = SH.step(bx, ctx, r.out, { at: at, run: run, mid: mid }), x = st1.x, fr = st1.fr, qt = st1.qt, asked = st1.asked, QQ = Q5();
         if (SH.fcOn()) { try { var wr = SH.applyFC(s, bx), hd = x.events.filter(function (e) { return e.kind === "Hold" && str((e.payload || {}).field) === "fcast"; }).map(function (e) { return { span: e.span, msg: e.src_msg }; });
-          if (SH.fcLines(s, wr, asked[0], hd) && A.S && A.S.put) { A.S.put(s); if (A.ASSIST && A.ASSIST.paint) A.ASSIST.paint(); } } catch (eFC) { if (typeof console !== "undefined") console.error(eFC); } }
+          if (SH.fcLines(s, wr, asked[0], hd, x.heldV) && A.S && A.S.put) { A.S.put(s); if (A.ASSIST && A.ASSIST.paint) A.ASSIST.paint(); } } catch (eFC) { if (typeof console !== "undefined") console.error(eFC); } }
         if (bx.log.length > SH.LIMIT.log) rec.logFull = true;
         var after = SH.ml2Facts(fr.state, fr.trail, bx.log), d = delta(before, after), tf = turnFacts(x.events, asked, bx.seeded, qt ? qt.bound : []);
         d.STORY = tf.STORY; d.STAGE = tf.STAGE; d.LOOP = tf.LOOP; chain.d = d;
