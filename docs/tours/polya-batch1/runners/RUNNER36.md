@@ -2,10 +2,10 @@
 
 Read the earlier briefs first: RUNNER.md through RUNNER35.md, including all ADDENDA. This file overrides them.
 
-**Status: DRAFT** until FILTER36 passes (0 UNEXPLAINED, 0 defective INTERACTION); the coordinator then fills the page commit and sets FINAL.
+**Status: FINAL** (2026-12-26). FILTER36 passed (0 UNEXPLAINED, 0 defective INTERACTION); its 3 defects + W1 fixed by fix36b and merged.
 
-**Page:** work branch head **<filled at FINAL>** = merge36 (bind36 + date36 + take36, bank rulings M36_SHOWN / M36_R3, take36 items
-M36_RETRY / M36_PSTMT), merged into the work branch. Closed questions on the frozen r31 replies: 256 ⇒ 257 (filter verdict in
+**Page:** work branch head **ceb2d851** (bundle lla.3d7ac27037.js) = merge36 (bind36 + date36 + take36, bank rulings M36_SHOWN / M36_R3, take36 items
+M36_RETRY / M36_PSTMT) + fix36b (FX36_RETRY / FX36_LEDGER / FX36_REVB / FX36_PDONE, all fixes ON), merged into the work branch. Closed questions on the frozen r31 replies: 256 ⇒ 257 (filter verdict in
 `reports/fix36/merge36_filter.md`).
 
 ## Why this round
@@ -20,7 +20,8 @@ Work branch `claude/life-program-flow-diagram-q37jvr` at the commit above; NOT m
 «in sync»; rebuild dist with build.py; on failure STOP and report. Do NOT edit, commit or push. ML2 flags stay off.
 
 ## What changed since round 35 (read in full)
-`reports/fix36/{bind36,date36,take36}_handback.md`, `reports/fix36/rulings36.md`, `reports/fix36/merge36.md`, `reports/fix36/merge36_filter.md` (incl. its watch items).
+`reports/fix36/{bind36,date36,take36}_handback.md`, `reports/fix36/rulings36.md`, `reports/fix36/merge36.md`, `reports/fix36/merge36_filter.md` (incl. its watch items), `reports/fix36/fix36b.md`.
+fix36b items: **D1** a re-send turn with a second correction now lands both (C_pwC1 p29–30: ۱۰۰ ⇒ ۲۱۰, never 180); a refused item beside a landed one gets one plain «اصلاحِ «…» انجام نشد» line. **D2** a landed re-send marks the «کارِ پیشینِ تو» ledger stale as the direct path does. **D3** a review answer (ph b) is credited when the page itself recorded review content from that message (A_tA1 «بازنگری» back to ۸۰٪; 108 more such answers in B/C/D aB*, aC1, aD1, dp1 are now credited — WATCH that each is a real review answer). **W1** a plan_done with an unknown id takes the old path (A_oA1 t63: seen «امروز» row closes with ✓ in her words). Closed questions on frozen replies 257 ⇒ 257.
 New model-contract fields in «# گزارشِ وضع»: `coach_state.prob` (which problem the turn belongs to; `"new"` is NOT yet accepted) and
 `coach_state.plan.every {unit,n,quote}` (recurring plans).
 

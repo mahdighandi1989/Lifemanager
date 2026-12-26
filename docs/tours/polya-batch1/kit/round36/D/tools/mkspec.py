@@ -2,7 +2,7 @@
 # mkspec.py — build specs/<sid>.json for the round-30 D set from the repo fixtures (rebuilt kit) and round27D ctl
 import json,glob,os,re
 FX='/home/user/Lifemanager/apps/learning-architecture/tests/fixtures'
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; K='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round27D'
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; K='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round27D'
 SIDS='s30 s31 s32 s33 s34 s35 s36 s37 s38 arD1 arD2 pwD1 pwD2 dp1 dp2 dp3 aD1 aD2 aD3 aD4 oD1 oD1b oD1e oD1e2 oD1f oD1g oD1n oD1r oD1t oD1t2 oD1u oD1x tD1 tD2 tD3 tD4'.split()
 def best(sid):
     c=[]

@@ -14,7 +14,7 @@ def turns(R):
                 if cur is None: cur={'u':'(start)','o':[],'st':d['step']}; T.append(cur)
                 cur['o'].append(role+': '+t)
     return T
-A=turns('round32D'); C=turns('round35D')
+A=turns('round35D'); C=turns('round36D')
 au=[norm(x['u']) for x in A]; cu=[norm(x['u']) for x in C]
 sm=difflib.SequenceMatcher(None,au,cu,autojunk=False); nd=0
 for op,i1,i2,j1,j2 in sm.get_opcodes():
@@ -40,6 +40,6 @@ if '--fin' in sys.argv:
         for x in F.get('sess',[]):
             L.append(f"SESS {x['title']}"); L+= ['  '+e[0]+' | '+e[2][:W] for e in x['ev']]
         L.append('TODAY '+str(F.get('today'))[:W]); return [norm(x) for x in L]
-    for l in difflib.unified_diff(ev('round32D'),ev('round35D'),lineterm='',n=0):
+    for l in difflib.unified_diff(ev('round35D'),ev('round36D'),lineterm='',n=0):
         if l[:3] in('---','+++') or l.startswith('@@'): continue
         print('F '+l)

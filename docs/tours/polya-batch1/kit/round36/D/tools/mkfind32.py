@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # mkfind32.py sid — round-32 findings.md + mail.html + mail.subject.txt from the round-31 judge (round31D/<sid>/judge.json, the
-# scenario's need maps and criteria) + the round-32 judgement round35D/<sid>/j32.json (observed this round). Prints a one-line summary.
+# scenario's need maps and criteria) + the round-32 judgement round36D/<sid>/j32.json (observed this round). Prints a one-line summary.
 import sys, json, os, html, subprocess
-B = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; R = B + '/round35D'
+B = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; R = B + '/round36D'
 SB = 'https://claude.ai/artifact/89Rq3mP3Vs2CYfJqZPZ75L'
 s = sys.argv[1]; D = f'{R}/{s}'
 J = json.load(open(f'{B}/round31D/{s}/judge.json', encoding='utf-8'))

@@ -2,7 +2,7 @@
 # mkoD1.py — oD1 family specs: r30 (oD1: r28) fixture + REBUILT routine notes on the gap sheet (host side, as «نظارت و سرکشی» would)
 # before each 125-s sweep, and the scratch build with the registry areas each branch used in rounds 26–30 (v2..v6).
 import json
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; FX='/home/user/Lifemanager/apps/learning-architecture/tests/fixtures'
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; FX='/home/user/Lifemanager/apps/learning-architecture/tests/fixtures'
 def note(text,num=None,st='answered'):
     sel=('"sh%d"'%num) if num else 'Object.keys(S).filter(k=>/کمبودِ سامانه/.test(S[k].text||"")).sort((a,b)=>S[a].number-S[b].number).pop()'
     return {'eval':'(async()=>{const S=window.__sheets||{};const id=%s;if(!id||!S[id])return "NO SHEET "+JSON.stringify(Object.keys(S));const s=S[id];s.notes.push({id:"r"+s.notes.length,by:"routine",at:new Date().toISOString(),text:%s.replace("#N","#"+s.number)});s.status="%s";window.__save28&&window.__save28();return "routine note on #"+s.number+" ("+s.status+")"})()'%(sel,json.dumps(text,ensure_ascii=False),st)}

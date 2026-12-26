@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mkfind.py sid — findings.md + mail.html + mail.subject.txt from <sid>/judge.json (runner's judgement) + auto.md (machine part)
 import sys, json, os, html, subprocess
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 SB = 'https://claude.ai/artifact/89Rq3mP3Vs2CYfJqZPZ75L'
 s = sys.argv[1]; D = f'{R}/{s}'
 J = json.load(open(f'{D}/judge.json', encoding='utf-8'))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # auto.py sid — machine part of findings: replay source per AI call, routing table, 📜 per problem (with marks), 🧭, today
 import sys,json,glob,re,os
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]; D=f'{R}/{s}'
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]; D=f'{R}/{s}'
 out=[]
 rows=[l.rstrip('\n').split('\t') for l in open(f'{D}/ai/src.tsv')] if os.path.exists(f'{D}/ai/src.tsv') else []
 nOld=sum(1 for r in rows if r[1].startswith('R31')); nNew=len(rows)-nOld

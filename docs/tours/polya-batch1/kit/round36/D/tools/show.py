@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # show.py sid [--full] — transcript per step (user/assistant/sys), eval results short, final 📜/dest/today
 import sys,json,glob,re
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]; full='--full' in sys.argv
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]; full='--full' in sys.argv
 W=100000 if full else 600
 fs=sorted(glob.glob(f'{R}/{s}/out/s*.json'),key=lambda x:int(re.findall(r's(\d+)\.json',x)[0]))
 src={}

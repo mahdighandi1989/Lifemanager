@@ -1,6 +1,6 @@
 #!/bin/bash
 # tq.sh sid — print the turn-question suggestion and page sys hints of the pending call
-R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D; f=$(ls $R/$1/ai/*.need | head -1); n=$(basename $f .need | tr -d p)
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D; f=$(ls $R/$1/ai/*.need | head -1); n=$(basename $f .need | tr -d p)
 python3 - $R/$1/ai/p$n.json <<'P'
 import json,sys,re
 u=json.load(open(sys.argv[1]))['user']

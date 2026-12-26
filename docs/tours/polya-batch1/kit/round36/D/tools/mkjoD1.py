@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mkjoD1.py sid — judge.json for an oD1* loop branch from the shared frame + per-branch facts in oD1facts.json
 import json, sys
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 s = sys.argv[1]; F = json.load(open(f'{R}/tools/oD1facts.json', encoding='utf-8'))[s]
 D31 = F.get('d31', True)
 crit = [

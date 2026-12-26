@@ -2,7 +2,7 @@
 # mkext.py — round-31 NEW arm turns appended to tD3 (T35/T36/N1/N2/N3 + bank) and tD4 (T37/T38/N5/N6 + bank),
 # inserted before the fixture's final inspection steps; each new step tagged {"new31": tag}.
 import json
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; FX='/home/user/Lifemanager/apps/learning-architecture/tests/fixtures'
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; FX='/home/user/Lifemanager/apps/learning-architecture/tests/fixtures'
 DUMP=None
 tD3=[
  ('T35a','یه حسابِ تازه: برای دکمه‌های فلزی ۲ میلیون لازمه، ۱ میلیون و ۴۰۰ دارم، پس ۶۰۰ کم دارم.'),

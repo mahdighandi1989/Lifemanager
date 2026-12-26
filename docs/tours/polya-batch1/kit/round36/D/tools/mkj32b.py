@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mkj32b.py — round-32 judgements (part B): arms, prior work, prerequisites, ages, territory branches
 import json
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 def W(sid, **k):
     k.setdefault('run', 'r32: ' + k.pop('runx', 'همهٔ نوبت‌های گفت‌وگو با دورِ ۳۱ یکی بود (tools/cmp.py: changed=0)') + '.')
     json.dump(k, open(f'{R}/{sid}/j32.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)

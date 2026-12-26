@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # nd33.py sid n [-f|-c] — digest of one pending model call: task, step, the page's turn-question line, live blocks, last chat, new turn
 import sys,json,re
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]; n=sys.argv[2]
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]; n=sys.argv[2]
 p=json.load(open(f'{R}/{s}/ai/p{n}.json')); u=p['user']
 print(f'=== {s} p{n} task={p["task"]} step={p["step"]} len={len(u)} sys={p["sys"]}')
 if '-f' in sys.argv: print(u); sys.exit()

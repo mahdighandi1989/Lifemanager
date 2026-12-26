@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # nd34.py sid n — compact digest: special blocks only, last chat lines, new turn
 import sys,json,re
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]; n=sys.argv[2]
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]; n=sys.argv[2]
 p=json.load(open(f'{R}/{s}/ai/p{n}.json')); u=p['user']
 print(f'=== {s} p{n} task={p["task"]} step={p["step"]}')
 if p['task'] not in ('lla_coach','lla_assistant'):

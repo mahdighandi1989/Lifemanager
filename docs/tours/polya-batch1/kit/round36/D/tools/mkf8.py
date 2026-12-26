@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mkf8.py — round-32 NEW F8 arm turns (+ pause points where the page may ask her a closed question) into the r31 specs of s31, dp2, tD3
 import json
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 def say(t,tag): return {'step':{'say':t},'new32':tag}
 def pause(tag): return {'step':{'pause':tag},'new32':'pause'}
 def ins(sid, after_pred, items):

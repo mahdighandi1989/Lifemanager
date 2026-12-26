@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # need.py sid [n] — show pending AI call digest: new turn block, turn-question lines, coach_state ask lines, last msgs
 import sys,json,glob,os,re
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]; D=f'{R}/{s}/ai'
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]; D=f'{R}/{s}/ai'
 ns=sorted(int(re.findall(r'\d+',os.path.basename(f))[0]) for f in glob.glob(D+'/p*.need'))
 if len(sys.argv)>2: ns=[int(sys.argv[2])]
 if not ns: print('NO NEED'); sys.exit()

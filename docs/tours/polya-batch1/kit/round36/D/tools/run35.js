@@ -1,4 +1,4 @@
-// round35D runner harness: replays her steps (round-32 kit) on the work-branch dist; EVERY model call waits for a FRESH reply ai/rN.txt (no recorded replies).
+// round36D runner harness: replays her steps (round-32 kit) on the work-branch dist; EVERY model call waits for a FRESH reply ai/rN.txt (no recorded replies).
 // the round-30 recorded model replies matched by «# نوبتِ تازه» key (same rule as tests/tour1_r26_replay.js); any AI call
 // without a matching recorded reply is written to ai/pN.json + ai/pN.need and WAITS for ai/rN.txt (written fresh by the runner
 // playing the literal page model). Every step: out/sN.json (+ sN.png). End: out/final.json + view shots. No ports are opened.

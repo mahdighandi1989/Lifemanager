@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# mkj33b.py — round-33 judgements part B (dp*, aD*, oD1*) → round35D/<sid>/j33.json
+# mkj33b.py — round-33 judgements part B (dp*, aD*, oD1*) → round36D/<sid>/j33.json
 import json
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 FR = dict(x.split(':') for x in open(f'{R}/judge/fresh.txt').read().split('\n')[0].split())
 def W(sid, **k):
     k.setdefault('run', '')

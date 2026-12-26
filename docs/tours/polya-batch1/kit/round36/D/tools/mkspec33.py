@@ -2,10 +2,10 @@
 # mkspec33.py — round-33 specs = the round-32 kit's her-side steps (round32D/specs, «from r32 kit») + r32 pause insertions as DEFAULTS
 # (pre/<sid>/pause_<tag>.json, decided again at each pause), + {"exit":true} at the end, + NEW-FIELD arms (b)/(f) in tD4 («new»). No replies.
 import json,glob,os,re
-B='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; R=B+'/round35D'; P=B+'/round32D'
+B='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; R=B+'/round36D'; P=B+'/round32D'
 for f in sorted(glob.glob(P+'/specs/*.json')):
     sid=os.path.basename(f)[:-5]; sp=json.load(open(f))
-    if 'html' in sp: sp['html']=sp['html'].replace('round32D','round35D')
+    if 'html' in sp: sp['html']=sp['html'].replace('round32D','round36D')
     if 'plan' not in sp:
         fx=json.load(open(sp['fx'])); sp['plan']=[{'fx':i} for i in range(len(fx['steps']))]
     for it in sp['plan']: it.setdefault('r33','from r32 kit')

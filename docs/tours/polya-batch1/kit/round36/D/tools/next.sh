@@ -1,6 +1,6 @@
 #!/bin/bash
 # next.sh [secs] — wait for the next need/review/pause; print a digest
-R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D; T=${1:-600}
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D; T=${1:-600}
 for i in $(seq 1 $((T/3))); do
   f=""; for g in $(ls $R/*/ai/*.need 2>/dev/null); do b=$(basename $g .need); [ -f $(dirname $g)/r${b#p}.txt ] && continue; [ -f $(dirname $(dirname $g))/out/pause_${b#PAUSE_}.json ] && continue; f=$g; break; done
   if [ -n "$f" ]; then s=$(basename $(dirname $(dirname $f))); b=$(basename $f .need)

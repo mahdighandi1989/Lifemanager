@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # mkj32a.py — round-32 judgements (part A): scenarios whose round-32 run was compared turn by turn with round 31 (tools/cmp.py,
-# cmpev.py, qcount.py) — writes round35D/<sid>/j32.json
+# cmpev.py, qcount.py) — writes round36D/<sid>/j32.json
 import json
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 SAME = 'همهٔ نوبت‌های گفت‌وگو با دورِ ۳۱ یکی بود (tools/cmp.py: changed=0)'
 def W(sid, **k):
     k.setdefault('run', 'r32: ' + k.pop('runx', SAME) + '.')

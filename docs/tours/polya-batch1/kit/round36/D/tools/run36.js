@@ -1,4 +1,4 @@
-// round35D runner harness: replays her steps (round-32 kit) on the work-branch dist; EVERY model call waits for a FRESH reply ai/rN.txt (no recorded replies).
+// round36D runner harness: replays her steps (round-32 kit) on the work-branch dist; EVERY model call waits for a FRESH reply ai/rN.txt (no recorded replies).
 // round36 copy (merge36): bind36 R35-D-2 harness fix applied — a fresh reply is never id-mapped (reports/fix36/bind36_run35_pid.patch).
 // the round-30 recorded model replies matched by «# نوبتِ تازه» key (same rule as tests/tour1_r26_replay.js); any AI call
 // without a matching recorded reply is written to ai/pN.json + ai/pN.need and WAITS for ai/rN.txt (written fresh by the runner

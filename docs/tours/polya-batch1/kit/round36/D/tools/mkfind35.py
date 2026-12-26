@@ -2,7 +2,7 @@
 # mkfind34.py [sid...] — round-34 findings.md + DONE + mail.html + mail.subject.txt from round31D judge.json (criteria, need maps,
 # story) + tools/j34data.py (this round's judgement) + fields.tsv + q.txt + notes.txt. Placeholders only — no address in any file.
 import sys, json, os, html, collections
-B = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; R = B + '/round35D'
+B = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya'; R = B + '/round36D'
 sys.path.insert(0, R + '/tools'); from j35data import D as J34
 COUNT = {l.split()[0]: int(l.split()[2]) for l in open(R + '/counts.txt') if l.strip()}
 XJ = {'xM': ('بازوی m: موکت و رنگ', 'دو مسئلهٔ موکت و رنگ؛ نوبتی دربارهٔ مسئلهٔ قدیمی‌تر وقتی تازه‌تر باز است.'), 'xNO': ('بازوهای n و o: کابینت', 'کابینت با پس‌گرفتنِ بی‌پشتوانه و تکرارِ همان اصلاح.'), 'xP': ('بازوهای l و p: موکتِ اتاق', 'اصلاحِ دوبارهٔ یک داده پس از بازنویسیِ گام و سپس پس‌گرفتنِ اصلاحِ دوم.'), 'xI': ('بازوی i: مستمری و خواسته', 'معلمِ بازنشسته خواسته‌اش را عوض می‌کند و عددِ درونِ خواسته و یک داده را اصلاح می‌کند.')}

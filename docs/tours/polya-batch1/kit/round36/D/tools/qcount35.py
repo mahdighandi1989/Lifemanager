@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # qcount.py sid — the page's own closed questions to her in round 32 (sys lines), with step and her next message
 import sys,json,glob,re
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]
 Q=re.compile(r'؟|❓')
 fs=sorted(glob.glob(f'{R}/{s}/out/s*.json'),key=lambda x:int(re.findall(r's(\d+)\.json',x)[0])); L=[]
 for f in fs:

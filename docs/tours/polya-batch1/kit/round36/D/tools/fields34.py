@@ -3,7 +3,7 @@
 # effect: y = page echoed the intended effect; silent = field has no page echo by design (judged from next turns);
 #         n = expected effect missing; manual overrides from <sid>/overrides.tsv (pN<TAB>field<TAB>effect<TAB>note)
 import sys, json, glob, re, os
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 s = sys.argv[1]; D = f'{R}/{s}'
 CS = ['plan', 'plan_done', 'deadline_done', 'goal_update', 'retract', 'register', 'guess', 'guess_res', 'past', 'fcast',
       'result', 'prior', 'prereq', 'learned', 'err_stage', 'step', 'sys_fit', 'sys_done', 'taste', 'defer', 'check']

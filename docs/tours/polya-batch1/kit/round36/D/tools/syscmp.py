@@ -15,7 +15,7 @@ def turns(R):
                 if cur is None: cur={'u':'(start)','o':[],'st':d['step']}; T.append(cur)
                 cur['o'].append(t)
     return T
-A=turns('round32D'); C=turns('round35D')
+A=turns('round32D'); C=turns('round36D')
 sm=difflib.SequenceMatcher(None,[norm(x['u']) for x in A],[norm(x['u']) for x in C],autojunk=False); nd=0; ns=0
 for op,i1,i2,j1,j2 in sm.get_opcodes():
     if op=='equal':

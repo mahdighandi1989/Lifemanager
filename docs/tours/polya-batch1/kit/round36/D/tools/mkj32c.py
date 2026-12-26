@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # mkj32c.py — round-32 judgements (part C): s31, dp2, tD1–tD4 (F8 arms, new closed questions, regressions)
 import json
-R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'
+R = '/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'
 def W(sid, **k):
     json.dump(k, open(f'{R}/{sid}/j32.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     print('j32', sid, k['result'][:60])

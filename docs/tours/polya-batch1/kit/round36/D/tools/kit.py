@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # kit.py sid — her steps (say / form evals summarized)
 import sys,json
-R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round35D'; s=sys.argv[1]
+R='/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36D'; s=sys.argv[1]
 d=json.load(open(f'{R}/specs/{s}.json')); fx=json.load(open(d['fx'])) if d.get('fx') else {'steps':[]}
 for i,x in enumerate(d['plan'],1):
     st=fx['steps'][x['fx']] if 'fx' in x else x['step']

@@ -18,7 +18,7 @@ def steps(R):
         except Exception: L=[y for x in norm(txt).split('\n') for y in re.split(r'(?<=["\]}]),(?=["{\[])|\\n| ¦ ',x)]
         out.append((sig,d['step'],L,d.get('err','')))
     return out
-A=steps('round32D'); C=steps('round35D')
+A=steps('round35D'); C=steps('round36D')
 sm=difflib.SequenceMatcher(None,[x[0] for x in A],[x[0] for x in C],autojunk=False); n=0
 for op,i1,i2,j1,j2 in sm.get_opcodes():
     if op!='equal': continue
