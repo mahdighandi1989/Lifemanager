@@ -5,7 +5,7 @@ Page `ml2-b9` da9ceb1c, built in S/wt_ml2fc_run5 (in sync). Branch `ml2fc-run5`.
 Replay: tools/refeed5.py (her steps from run 4, s31 t10/t11 resend kept; run-4 coach prose reused only after a hand check against the page — every
 prompt whose FC context differs pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
 Her text is never changed; a page question her recorded next turn does not answer is recorded as a gap in new_replies.md.
-Phase: **1 in progress**.
+Phase: **1 DONE** (all 12 run; blind transcripts written; not scored). Phase 1: 127 real calls / 825 917 tokens (prompt 487 536, out 73 172, thoughts 265 209; cached 86 077); 0 non-200, no discarded tries (the first s01 start crashed on a harness path bug before any call — 0 calls).
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -22,4 +22,4 @@ Phase: **1 in progress**.
 | dB3 | done | 9 / 54987 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 except a trailing period in the t9 quote span (model) |
 | nB1 | done | 4 / 24055 | none (FC-visible context = run 4 at every prompt) | t4 NEW (FCEV3): her objection «… شد …» against the recorded ۲۳ vs ۲۲ is HELD — one line «🎯 اعتراضت … شنیده شد ولی داوری «نشد» ماند …» (run 4: no page line, the model gave no items) |
 
-**Next step:** phase 1 done — wait for the seal of ml2fc-label5
+**Next step:** WAIT for the coordinator's seal hash of ml2fc-label5, then phase 2 (score per ML2FC_TOUR §4 + rulings b5/run2/run3/run4/b8; report vs run 4 9/12, deep 5/7).
