@@ -5,9 +5,9 @@
 - **Brief:** `runners/REBUILD37.md` (engine37 family). Docs numbers used: WORKLOG 211 / PROGRESS 208 / HANDBOOK §12 146 (as the brief gave).
 - **Done:** inventory (`engine37_inventory.md`), spec (`engine37_spec.md`), fixtures `tests/fixtures/r36_tour/` (packer `tests/r36_pack.js`), module
   `src/app/a50_engine37.js` + call sites (a27, a38, build.py), suite `tests/test_tour1_r37_engine37.js`, docs (WORKLOG/PROGRESS/HANDBOOK/AUDIT_LOG/
-  REMOVAL_CANDIDATES/experience). Code frozen at commit 9a7bf19b (bundle `lla.c19219e25e.js`; frozen page copy `S/rb37e/head.html`). Runs restarted 15:48 UTC after E11.
-- **Running (started 2026-12-26 ~15:37–15:45 UTC):** suite on head then base (`S/rb37e/suites.sh` ⇒ `suite_head.log`, `suite_base.log`); whole-tour r31 dump of the
-  head (`S/rb37e/dump.sh` ⇒ `S/rb37e/NEW112`); pass-B page-test set 65 + fix36b in 2 lanes (`S/rb37e/lanes.sh` ⇒ `S/rb37e/pb/status.txt`).
+  REMOVAL_CANDIDATES/experience). Code frozen at commit cce32a30 (bundle `lla.869a5fa002.js`; frozen page copy `S/rb37e/head.html`). Runs (re)started 18:03 UTC after E4-by-order / E13 / E11 «نفرن» / E6 under S35_ORDRES (the earlier 9a7bf19b runs showed r35_stale35 A34-16 red ⇒ fixed; their logs kept as `*_9a7*`).
+- **Running (started 2026-12-26 18:03 UTC):** suite on head then base (`S/rb37e/suites.sh` ⇒ `suite_head.log`, `suite_base.log`); whole-tour r31 dump of the
+  head (`S/rb37e/dump.sh` ⇒ `S/rb37e/NEW112`); pass-B page-test set 65 + fix36b in 3 lanes (`S/rb37e/lanes.sh` ⇒ `S/rb37e/pb/status.txt`).
 - **Next:** when the dump ends: `node tests/tour1_r31_fullreplay.js diff` with BASE = `S/fix36b/NEW112` (dump of the identical work-branch build:
   md5 of `S/fix36b/final.html` = base build of 6c809fa7) and NEW = `S/rb37e/NEW112`; classify every changed turn; `S/fix36b/qcount.js BASE NEW out.json`
   for the closed-question count; fill the tables below; hand back.
