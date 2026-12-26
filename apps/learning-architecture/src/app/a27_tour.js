@@ -4851,7 +4851,9 @@
     var fLoc = locOf(R.frag), RK = String(R.key || "").toLowerCase(), RC = CLS20[R.what] || /^$/;
     var over = function (span) { if (span == null || !fLoc) return null; var l = locOf(span); if (!l) return null; return l.s < fLoc.e && fLoc.s < l.e; };
     /* rec = {key, span}; sibs = رکوردهای هم‌پیامِ همان مجموعه */
-    var aff = function (k, span, sibs) { k = String(k || "").toLowerCase(); if (RK && k === RK) return true;
+    var aff = function (k, span, sibs) { k = String(k || "").toLowerCase();
+      if (A.E37 && A.E37.on() && RK.indexOf(":") < 0 && ((RK && k === RK) || (!RK && RC.test(k)) || (RK && RC.test(k) && k.split(":")[0] !== RK))) return A.E37.keyHit(RK, over(span), span, R.frag);   // engine37 E7 (B36·D4 nB1 p4)
+      if (RK && k === RK) return true;
       var ov = over(span); if (ov === true) return true;
       if (RK && RK.indexOf(":") > 0 && k.split(":")[0] === RK.split(":")[0]) return false;   // مدل رکوردِ معینی از همین رده را نام برد
       if (!RC.test(k)) return false;
@@ -5067,6 +5069,7 @@
            عددش حسابِ خودش را دارد یا کمیتِ دیگری است؛ «unknown» ⇒ صفحه حکم نمی‌دهد، می‌پرسد («از … حساب شده بود؟»). عددِ هم‌رقم به‌تنهایی شاهد نیست. اصلاحِ غیرِ عددی همان سنجهٔ پیشین. */
         var numD26 = /[0-9۰-۹]/.test(String(oV23)) && /[0-9۰-۹]/.test(String(nV23)), rel26 = numD26 && typeof A.liveRestsOn === "function" ? A.liveRestsOn(e.src20.span, D21 && D21.o ? D21 : { o: oV23, n: nV23 }, { src: R.src.text, ctx: herTexts25(s), clause: R.frag, results: (s.coachEv || []).filter(function (x) { return x && !x.wd && x.ok && x.how === "res" && x.src20 && x.src20.span && x !== e && String(x.at || "") < String(e.at || "~") && (!e.pk || !x.pk || x.pk === e.pk); }).map(function (x) { return String(x.src20.span); }) }) : "";
         var hit26 = rel26 ? (rel26 === "yes" || rel26 === "ask" || (rel26 === "unknown" && (num24 || hasTok20(e.src20.span, oV23)))) : (hasTok20(e.src20.span, oV23) || num24);
+        if (A.E37 && A.E37.on()) { var h37 = A.E37.restHit(R.rests, rel26, hasTok20(e.src20.span, oV23)); if (h37 != null) hit26 = h37; }   // engine37 E6 (B36·D4): the model's explicit rests []
         if (!(hit26 && (!e.pk || !pk23.length || pk23.indexOf(e.pk) >= 0))) return;
         var ask26 = rel26 === "unknown" || rel26 === "ask";
         e.stale = { at: nowIso(), by: R.curId, from: R.srcId, old: clip(oV23, 60), "new": clip(nV23, 60), ask: ask26, why: ask26 ? "شاید بر «" + clip(oV23, 40) + "» بنا بود — اگر از آن حساب شده، با «" + clip(nV23, 40) + "» دوباره حساب شود" : "بر «" + clip(oV23, 40) + "» بنا بود — با «" + clip(nV23, 40) + "» دوباره حساب شود" };

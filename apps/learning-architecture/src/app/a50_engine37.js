@@ -94,6 +94,21 @@
       var C = (clauses(t) || []).filter(function (c) { return fzHas(c, q); }); return C.length ? C[0] : q;
     } catch (e) { return ""; } };
 
+  /* ---------- E6 · the model's explicit «rests» (B36·D4, B nB2 p8) ----------
+     The contract: rests = the results that really rest on this datum; [] = none. The page's own relation reader (liveRestsOn) answered «yes/unknown»
+     for «۳۰ تا کارتن لازمه … پس ۴ تا کم میاد» and «۱۲ هزار و ۵۰۰ × ۴ = ۵۰ هزار» after «کارتن ۱۸ ⇒ ۲۰ هزار» — neither holds 18 — and told her they
+     «no longer hold». With an explicit [] the page only VERIFIES: a chat result is set aside only when its own text holds the old value and the
+     page's reader found a written relation from it («yes»); otherwise nothing is marked and nothing is asked. No rests sent ⇒ the existing rule. */
+  E.restHit = function (rests, rel, hasOld) { if (!E.on() || !Array.isArray(rests) || rests.length) return null; return rel === "yes" && !!hasOld; };
+
+  /* ---------- E7 · a class key («ans», «lesson») names a KIND, not a record (B36·D4, B nB1 p4) ----------
+     retract {key: "ans", msg: «… ۲ میلیون و ۸۰۰ منهای ۵۰۰ هزار میشه ۲ میلیون و ۵۰۰»} withdrew the mind event of the OTHER, correct result of the same
+     message («۹ میلیون و ۹۰۰ + ۲ میلیون و ۸۰۰ = ۱۲ میلیون و ۷۰۰»): every event of that kind in the source message matched the key. A key with no id
+     binds to the event whose recorded span holds the quoted part; an event whose span is known NOT to hold it (over(span) === false) stays. */
+  E.keyHit = function (RK, ov, span, frag) { if (String(RK || "").indexOf(":") >= 0 || ov === true) return true; if (ov === false) return false;
+    var qn = H("qNorm"), a = qn ? qn(span) : "", b = qn ? qn(frag) : ""; if (!a || !b) return true;   // no recorded span / no quote ⇒ the existing rule
+    return a.indexOf(b) >= 0 || b.indexOf(a) >= 0; };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
