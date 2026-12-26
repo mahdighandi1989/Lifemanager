@@ -110,6 +110,11 @@ const RULES = [
       ? R_('intended', 'the old engine marks the corrected value\'s OWN line stale (' + rest(e.key).slice(0, 40) + ': a value she replaced, ' + c.oldValueLine(e) + '); under ML2 that value is superseded by the Correction, and only what is computed from it is stale') : null },
 
   /* ---------- DATE / FC ---------- */
+  /* ml2-b8 (ruling_run4 minor item; run-4 tD2 t3, oA1 t3, s20 t3, s31 t4): a forecast she HELD (context.open.held, field fcast: her sentence
+     with no confidence, or a percent of two readings) completed by her number in the next message — the turn's Forecast names that hold
+     (held_id) and books her held words; the old engine makes no row from a bare number */
+  { id: 'FC-HELD', test: (e, c) => e.family === 'FC' && e.kind === 'only_ml2' && /^fcast\|/.test(e.key) && c.heldDone(e)
+      ? R_('intended', 'her held forecast ' + c.heldDone(e) + ' is completed by her confidence in this message (held_id, contract ml2.x5 / FCOMIT + FCHELD): the store books her own held words with that p; the old engine books no row from a bare number (ruling_run2: not a defect)') : null },
   { id: 'DATE-FIX', test: (e, c) => (e.family === 'DATE' || e.family === 'FC') && e.kind === 'only_ml2' && c.touchedBy(e)
       ? R_('intended', 'her ' + c.touchedBy(e) + ' of this record by its id (the day / state checked by the page calendar); the old engine moved it at another turn (after its date question) or not at all') : null },
   { id: 'DATE-ML2', test: (e, c) => (e.family === 'DATE' || e.family === 'FC') && e.kind === 'only_ml2' && c.spanOk(e)
@@ -193,6 +198,11 @@ function ctxFor(entries, recs) {
       return ''; },
     prevAsk: (e) => { const p = prevRec(e); if (!p) return false; return (same[e.sid + '|' + p.turn] || []).some(x => x.family === 'LOOP' && x.kind === 'only_old' && /^ask#/.test(x.key) && /^\u{1F4C5}/u.test(str(P(x, 'old').span))); },
     repeatPlan: (e) => { const t = tr(e); return (t.log || []).some(v => v.kind === 'Plan' && v.payload && v.payload.repeat && +v.payload.repeat.n > 1 && overlap(str(v.payload.text), rest(e.key))); },
+    /* ml2-b8: the held item (field fcast) this turn's Forecast completes, its words the entry's key */
+    heldDone: (e) => { const r = rec(e); if (!r) return ''; const H = ((r.ctx || {}).open || {}).held || []; let hit = '';
+      C.events(e).forEach(v => { if (hit || v.kind !== 'Forecast' || !v.payload || !v.payload.held_id) return; const h = H.filter(x => x && x.id === v.payload.held_id && x.field === 'fcast')[0];
+        if (h && (overlap(str(v.payload.q), rest(e.key)) || overlap(str(h.span), rest(e.key)))) hit = h.id + ' «' + normT(h.span).slice(0, 50) + '» (' + str(h.msg_id) + ', p ' + str(v.payload.p) + ' from ' + str(v.payload.p_msg || r.msg_id) + ')'; });
+      return hit; },
     heldUncertain: (e) => { const recsS = (recs || []).filter(r => r.sid === e.sid && r.turn <= e.turn);
       return recsS.some(r => ((r.out || {}).uncertain || []).some(u => u.field === 'plans' && overlap(u.span, rest(e.key)))); },
     /* ml2-gaps: a later record of the session books a Plan / Deadline that completes the held item (held_id) whose span is this plan's words */

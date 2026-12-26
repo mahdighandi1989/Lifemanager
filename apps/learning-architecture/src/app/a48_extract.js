@@ -34,12 +34,15 @@
   X.on = function () { return !!(A && A.Q31 && A.Q31.ML2); };
 
   /* ---------- the context (design §3.1): typed, with ids; the last N of each open list ---------- */
+  function flag8(n) { var F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {}; return Q[n] === true || F[n] === true; }
   X.context = function (input) {
     input = input || {};
     var today = input.today || {}, msg = input.msg || {}, open = input.open || {}, o = {};
     X.OPEN_KEYS.forEach(function (k) { var L = Array.isArray(open[k]) ? open[k] : []; o[k] = copy(L.slice(Math.max(0, L.length - (X.LIMIT[k] || 8)))); });
     if (open.goal != null && open.goal !== "") o.goal = copy(open.goal);
     if (open.last_question) o.last_question = copy(open.last_question);
+    /* ml2-b8 (ML2_FCEV2, default off): the forecasts already settled, so a verdict she disputes can be named by its id (run-4 tD2 t13) */
+    if (flag8("ML2_FCEV2") && Array.isArray(open.fcasts_settled) && open.fcasts_settled.length) o.fcasts_settled = copy(open.fcasts_settled.slice(-6));
     var ctx = { today: { iso: str(today.iso), jalali: str(today.jalali), weekday: str(today.weekday) }, msg: { id: str(msg.id), text: str(msg.text) },
       prev: (input.prev || []).slice(-2).map(function (p) { var q = { id: str(p.id), text: str(p.text) }; if (p.at) q.at = str(p.at); return q; }), reply: str(input.reply), open: o };
     if (msg.edit_of) ctx.msg.edit_of = str(msg.edit_of);   // ml2-b3 (A10 / A4): her message is an explicit edit of that message — only when the caller sets it (APP.Q31.ML2_A10 / ML2_A4, default off)
@@ -103,6 +106,13 @@
     ],
     ML2_FCBIND: [
       "- fcast_verdict: ONE verdict of hers that does not say which forecast ('my forecast came true') with several open forecasts it may be about => no fcast_verdict item; uncertain {field: fcast_verdict, span: her words, options: the fc ids it may be}. Only words that name the count ('both came true') or name the forecast settle it."
+    ],
+    /* ml2-b8 (runners/ML2B8.md items 1 and 2): the same boundary-line pattern, each behind its own flag */
+    ML2_FCEV2: [
+      "- a verdict she DISPUTES (context.open.fcasts_settled lists the forecasts already settled, each with the message msg_id its verdict was taken from and the quote): retract {mode: fix, target: {kind: said, msg_id: that message, old_span: the words of that message the verdict was taken from}, fix_span: her words, rests: [verdict]}, and when she says how it really came out ('no, it failed — two boxes never arrived') ALSO fcast_verdict {fc_id: that settled forecast's id, outcome: her outcome, span: her outcome words}. Only the forecast she names: another forecast settled from the same message that she does not dispute gets nothing. fix_value is a number field: \"\" here."
+    ],
+    ML2_FCUPD: [
+      "- fcast_update: a bare new confidence ('70 percent.') said after a step of her working, while an open forecast she just re-rated is the one her work is on, is fcast_update of that forecast (its id), never a new fcast. A step, a derivation or a partial result of her working ('if k >= 5 then 2(k-2) > k, so I split it') is results / steps — never the claim of a fcast."
     ]
   };
   function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};
@@ -110,6 +120,7 @@
   X.idLines = function (ctx) {
     var o = (ctx && ctx.open) || {}, out = [];
     X.OPEN_KEYS.forEach(function (k) { var ids = (o[k] || []).map(function (x) { return str(x.id != null ? x.id : x.n); }).filter(Boolean); if (ids.length) out.push(k + ": " + ids.join(", ")); });
+    if (Array.isArray(o.fcasts_settled) && o.fcasts_settled.length) out.push("fcasts_settled (fcast_verdict only, a verdict she disputes): " + o.fcasts_settled.map(function (x) { return str(x.id); }).join(", "));   // ml2-b8 (FCEV2)
     return out;
   };
   X.prompt = function (ctx, opts) {

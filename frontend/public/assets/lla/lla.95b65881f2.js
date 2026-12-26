@@ -60580,6 +60580,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     else if (kind === "update") t = "🎯 «" + q + "» در همان ردیف: " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + (dd ? " · موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "") + ".";
     else if (kind === "settle") t = "🎯 داوری ثبت شد: «" + q + "» ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — به گفتهٔ خودت: «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + ".";
     else if (kind === "reopen") t = "🎯 داوریِ «" + q + "» کنار رفت — همان حرفی را که از آن داوری شده بود اصلاح کردی؛ این پیش‌بینی دوباره باز است.";
+    else if (kind === "rejudge") t = "🎯 داوریِ «" + q + "» به حرفِ خودت عوض شد: ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + "؛ داوریِ پیشین در تاریخچهٔ همین ردیف می‌ماند.";   // ml2-b8 (FCEV2، tD2 t13)
     else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
     else if (kind === "ask") {
       /* ml2-b7 (ML2_FCMISS2، s31 t10/t11): نقلِ فرمولِ او در کارت هرگز TeX ِ خام یا نیمه‌کاره نیست — صورتِ سادهٔ a39 (A.MATH.toPlain)، بی $ و آکولاد */
@@ -60588,7 +60589,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var sp = q ? "«" + q + "»" : "آخرین گزارشت";
       /* ml2-b7 (ML2_FCBIND، s31 t13): یک داوری، چند پیش‌بینیِ باز ⇒ «کدام پیش‌بینی؟» با خودِ پیش‌بینی‌ها (نه «شد یا نشد؟») */
       var ops7 = (r.options || []).map(String).filter(function (x) { return x && x !== "hit" && x !== "miss" && !/^[A-Za-z][\w:.-]*#[\w:.#-]*$/.test(x); });   // شناسهٔ ردیف هرگز به او نشان داده نمی‌شود
-      if ((A.Q31 || {}).ML2_FCBIND === true && r.kind === "which" && ops7.length >= 2 && ops7.length === (r.options || []).length) t = "❓ 🎯 " + sp + " — دربارهٔ کدام پیش‌بینی است؟ " + ops7.map(function (x) { return "«" + clip(x, 50) + "»"; }).join(" یا ") + "؟ (تا نگویی هیچ‌کدام داوری نمی‌شود.)";
+      /* ml2-b8 (ML2_FCUPD، s31 t8): درصدی بی ادعای خودش که ردیفش معلوم نیست ⇒ «این درصد برای کدام پیش‌بینی است؟» — به‌روزرسانی، نه داوری */
+      if ((A.Q31 || {}).ML2_FCUPD === true && r.kind === "which" && String(r.field || "") === "fcast_update" && ops7.length >= 2 && ops7.length === (r.options || []).length) t = "❓ 🎯 " + sp + " — این درصد برای کدام پیش‌بینی است؟ " + ops7.map(function (x) { return "«" + clip(x, 50) + "»"; }).join(" یا ") + "؟ (تا نگویی هیچ‌کدام عوض نمی‌شود.)";
+      else if ((A.Q31 || {}).ML2_FCBIND === true && r.kind === "which" && ops7.length >= 2 && ops7.length === (r.options || []).length) t = "❓ 🎯 " + sp + " — دربارهٔ کدام پیش‌بینی است؟ " + ops7.map(function (x) { return "«" + clip(x, 50) + "»"; }).join(" یا ") + "؟ (تا نگویی هیچ‌کدام داوری نمی‌شود.)";
       else if (r.kind === "fcast_p" && (A.Q31 || {}).ML2_FCREAD2 === true) t = "❓ 🎯 " + sp + " — این درصد را دو جور می‌شود خواند: اطمینانِ خودت به این پیش‌بینی است، یا اندازه‌ای که پیش‌بینی‌اش می‌کنی (سهم)؟";   // ml2-b6 (FCREAD2): the two readings, hers to choose
       else if (r.kind === "fcast_p") t = "❓ 🎯 در " + sp + " کدام عدد اطمینانِ خودت است؟";
       else if (r.kind === "recheck") t = "❓ 🎯 " + sp + " را نتوانستم داوری کنم — شد یا نشد؟";
@@ -68007,12 +68010,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   X.on = function () { return !!(A && A.Q31 && A.Q31.ML2); };
 
   /* ---------- the context (design §3.1): typed, with ids; the last N of each open list ---------- */
+  function flag8(n) { var F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {}; return Q[n] === true || F[n] === true; }
   X.context = function (input) {
     input = input || {};
     var today = input.today || {}, msg = input.msg || {}, open = input.open || {}, o = {};
     X.OPEN_KEYS.forEach(function (k) { var L = Array.isArray(open[k]) ? open[k] : []; o[k] = copy(L.slice(Math.max(0, L.length - (X.LIMIT[k] || 8)))); });
     if (open.goal != null && open.goal !== "") o.goal = copy(open.goal);
     if (open.last_question) o.last_question = copy(open.last_question);
+    /* ml2-b8 (ML2_FCEV2, default off): the forecasts already settled, so a verdict she disputes can be named by its id (run-4 tD2 t13) */
+    if (flag8("ML2_FCEV2") && Array.isArray(open.fcasts_settled) && open.fcasts_settled.length) o.fcasts_settled = copy(open.fcasts_settled.slice(-6));
     var ctx = { today: { iso: str(today.iso), jalali: str(today.jalali), weekday: str(today.weekday) }, msg: { id: str(msg.id), text: str(msg.text) },
       prev: (input.prev || []).slice(-2).map(function (p) { var q = { id: str(p.id), text: str(p.text) }; if (p.at) q.at = str(p.at); return q; }), reply: str(input.reply), open: o };
     if (msg.edit_of) ctx.msg.edit_of = str(msg.edit_of);   // ml2-b3 (A10 / A4): her message is an explicit edit of that message — only when the caller sets it (APP.Q31.ML2_A10 / ML2_A4, default off)
@@ -68076,6 +68082,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     ],
     ML2_FCBIND: [
       "- fcast_verdict: ONE verdict of hers that does not say which forecast ('my forecast came true') with several open forecasts it may be about => no fcast_verdict item; uncertain {field: fcast_verdict, span: her words, options: the fc ids it may be}. Only words that name the count ('both came true') or name the forecast settle it."
+    ],
+    /* ml2-b8 (runners/ML2B8.md items 1 and 2): the same boundary-line pattern, each behind its own flag */
+    ML2_FCEV2: [
+      "- a verdict she DISPUTES (context.open.fcasts_settled lists the forecasts already settled, each with the message msg_id its verdict was taken from and the quote): retract {mode: fix, target: {kind: said, msg_id: that message, old_span: the words of that message the verdict was taken from}, fix_span: her words, rests: [verdict]}, and when she says how it really came out ('no, it failed — two boxes never arrived') ALSO fcast_verdict {fc_id: that settled forecast's id, outcome: her outcome, span: her outcome words}. Only the forecast she names: another forecast settled from the same message that she does not dispute gets nothing. fix_value is a number field: \"\" here."
+    ],
+    ML2_FCUPD: [
+      "- fcast_update: a bare new confidence ('70 percent.') said after a step of her working, while an open forecast she just re-rated is the one her work is on, is fcast_update of that forecast (its id), never a new fcast. A step, a derivation or a partial result of her working ('if k >= 5 then 2(k-2) > k, so I split it') is results / steps — never the claim of a fcast."
     ]
   };
   function guideB5() { var out = [], F = (A && A.EV49 && A.EV49.FLAGS) || {}, Q = (A && A.Q31) || {};
@@ -68083,6 +68096,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   X.idLines = function (ctx) {
     var o = (ctx && ctx.open) || {}, out = [];
     X.OPEN_KEYS.forEach(function (k) { var ids = (o[k] || []).map(function (x) { return str(x.id != null ? x.id : x.n); }).filter(Boolean); if (ids.length) out.push(k + ": " + ids.join(", ")); });
+    if (Array.isArray(o.fcasts_settled) && o.fcasts_settled.length) out.push("fcasts_settled (fcast_verdict only, a verdict she disputes): " + o.fcasts_settled.map(function (x) { return str(x.id); }).join(", "));   // ml2-b8 (FCEV2)
     return out;
   };
   X.prompt = function (ctx, opts) {
@@ -68359,11 +68373,23 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        ML2_FCHOLD  an uncertain verdict on forecasts whose period is still open (a due today or later) asks nothing when the coach's reply quotes
                    the words of that forecast (it speaks of the same row: «the forecast was about "both"», dB2 t4) — a quiet hold.
        ML2_FCHELD2 a held forecast's sentence and its completed claim drop the clauses that hold another forecast item of the same message
-                   (s20 t2 / t3: «…, and 70 % sure I'm invited to an interview») — V50.cutOthers. */
+                   (s20 t2 / t3: «…, and 70 % sure I'm invited to an interview») — V50.cutOthers.
+     ml2-b8 (runners/ML2B8.md — the run-4 root causes, ruling_run4; every flag default OFF, each alone; the page verifies and asks):
+       ML2_FCEV2   a fix of one clause of a message reopens only the verdict it is about (the model's new verdict item on a settled forecast —
+                   context.open.fcasts_settled lists them —, else the verdict whose quote her old_span holds, else the one her fix words
+                   name); her new verdict read by the model IS the verdict: booked, no card; a verdict she did not dispute stands (tD2 t13/t14).
+                   With no new verdict of the model the reopened one asks ONE hit / miss card, as before.
+       ML2_FCUPD   a new forecast whose claim is a step of her working in the same output, or that restates an open forecast, is no new row:
+                   her confidence updates that row (the restated one, the one open, or the one her previous message re-rated); none told
+                   apart ⇒ ONE «which forecast?» card (s31 t8).
+       ML2_FCREAD3 a percent that only a guess item holds is still a percent no item reads as her confidence — held + the two-readings card
+                   (FCOMIT / FCREAD2, s32 t1); a new forecast that states again a held percent completes that hold, the held words' due
+                   kept when the claim has none (s32 t3 «by the end of the month»). */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
     ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false,
     ML2_FCASK2: false, ML2_FCREAD2: false, ML2_FCHELD: false, ML2_FCTOL2: false, ML2_FCONE: false, ML2_FCMISS: false, ML2_FCDUE2: false,
-    ML2_FCTOL3: false, ML2_A13B: false, ML2_FCASK3: false, ML2_FCMISS2: false, ML2_FCBIND: false, ML2_FCHOLD: false, ML2_FCHELD2: false };
+    ML2_FCTOL3: false, ML2_A13B: false, ML2_FCASK3: false, ML2_FCMISS2: false, ML2_FCBIND: false, ML2_FCHOLD: false, ML2_FCHELD2: false,
+    ML2_FCEV2: false, ML2_FCUPD: false, ML2_FCREAD3: false };
   function flagOn(n) { return EV.FLAGS[n] === true || !!(A && A.Q31 && A.Q31[n] === true); }
   EV.flagOn = flagOn;
   /* contract ml2.x5 (ml2-gaps, STATE ruling 2 of «ml2-s5 DONE»): a quiet hold of these fields is KEPT as a Hold event with its own src_msg and
@@ -68512,6 +68538,22 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     V.checkSpans(out, ctx).concat(V.checkIds(out, ctx)).forEach(function (e) { var k = errKey(e);
       if (fcQ6 && /^answers#/.test(k) && /not in context\.open\.questions/.test(str(e)) && (out.answers || [])[Number(k.split("#")[1])] && str(out.answers[Number(k.split("#")[1])].question_id) === str(lq6.id)) { closedA6[k.split("#")[1]] = true; return; }
       if (k && !own(bad, k)) bad[k] = e; });
+    /* ml2-b8 (ML2_FCEV2, run-4 tD2 t13): her new verdict on a forecast ALREADY settled (context.open.fcasts_settled: the page lists them so
+       the model can name the one she disputes) — the model's own fcast_verdict item by that id, her words exact. It goes with her fix of the
+       message the verdict was taken from (the retract of this output that targets that message): the fold reopens THAT verdict only and books
+       hers. With no such retract, a verdict that differs from the recorded one is her objection itself: a fix of those words is built from
+       the recorded quote (the words the verdict was taken from, verified when it was settled). The same verdict again changes nothing */
+    var set8 = {}, nv8i = {}, att8 = {}, syn8 = [];
+    if (flagOn("ML2_FCEV2")) { ((ctx.open || {}).fcasts_settled || []).forEach(function (x) { if (x && x.id != null) set8[str(x.id)] = x; });
+      var openIds8 = {}; ((ctx.open || {}).fcasts || []).forEach(function (x) { if (x && x.id != null) openIds8[str(x.id)] = true; });
+      (out.fcast_verdict || []).forEach(function (f, i) { var id = str(f && f.fc_id); if (!id || !own(set8, id) || own(openIds8, id)) return;
+        var sp = str(f.span); if (!sp || !V.spanIn(sp, text) || (f.outcome !== "hit" && f.outcome !== "miss")) return;
+        Object.keys(bad).forEach(function (k) { if (k === "fcast_verdict#" + i && /fc_id not in context\.open\.fcasts/.test(str(bad[k]))) delete bad[k]; });
+        if (own(bad, "fcast_verdict#" + i)) return;
+        var s0 = set8[id], ri = -1; (out.retract || []).forEach(function (r, j) { if (ri < 0 && r && r.mode === "fix" && str((r.target || {}).msg_id) === str(s0.msg_id)) ri = j; });
+        nv8i[i] = { ri: ri, same: str(s0.outcome) === str(f.outcome) };
+        if (ri >= 0) (att8[ri] = att8[ri] || []).push({ fc_id: id, outcome: str(f.outcome), span: sp });
+        else if (str(s0.outcome) !== str(f.outcome)) syn8.push({ i: i, fc_id: id, outcome: str(f.outcome), span: sp, s0: s0 }); }); }
     /* ml2-b6 (FCASK2): the words of the forecast an uncertain item names (its target id in context.open.fcasts), "" when it names none */
     /* ml2-b6 (FCHELD): an uncertain forecast is held with the sentence of hers that holds its span (s31 t3: the model's span «almost sure»
        is her confidence words; her forecast and its due «by Saturday evening» are the rest of that sentence) */
@@ -68854,8 +68896,42 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (w) return w;
       /* ml2.x5 (ruling 5): a forecast told together with its outcome — booked settled at once; the outcome span is checked like every span */
       var oc = f.outcome || {}; if (!!str(oc.span) !== !!str(oc.verdict)) return "an outcome needs both her words and a verdict (outcome.span / outcome.verdict)";
+      /* ml2-b8 (ML2_FCUPD, run-4 s31 t8 «aha: if $k\ge5$, $2(k-2)=2k-4>k$. so I split it. 70 percent.»): a new forecast whose claim is a step
+         of her working in this same output (its span and a results / calc / steps / check span of the output inside one another), or that
+         restates an open forecast (its words and that row's inside one another), is no new forecast: her confidence goes to that row in
+         place — the restated row, else the ONE open row, else the one open row her previous message re-rated or booked (the store's log);
+         none told apart ⇒ nothing booked, ONE «which forecast?» card. The same p again changes nothing */
+      if (flagOn("ML2_FCUPD") && str(f.span)) { var sp8 = str(f.span), io8 = function (a) { a = str(a); return !!a && (V.spanIn(a, sp8) || V.spanIn(sp8, a)); };
+        var work8 = []; ["results", "calc", "steps", "check"].forEach(function (k) { (Array.isArray(out[k]) ? out[k] : []).forEach(function (y) { if (y && io8(y.span)) work8.push(k); }); });
+        var rest8 = openFc.filter(function (x) { return io8(x.text || x.q); });
+        if (work8.length || rest8.length) { var tg8 = rest8.length === 1 ? rest8[0] : null, how8 = rest8.length === 1 ? "it restates" : "";
+          if (!tg8 && !rest8.length && openFc.length === 1) { tg8 = openFc[0]; how8 = "the one open forecast"; }
+          if (!tg8 && !rest8.length) { var pv8 = (ctx.prev || []).length ? str(ctx.prev[ctx.prev.length - 1].id) : "", ids8 = [];
+            (meta.log || []).forEach(function (e) { var pl = e && e.payload || {}; if (!pv8 || !e) return; var id = e.kind === "ForecastUpdate" && str(e.src_msg) === pv8 ? str(pl.fc_id) : e.kind === "Forecast" && (str(e.src_msg) === pv8 || str(pl.p_msg) === pv8) ? str(pl.rid) : "";
+              if (id && ids8.indexOf(id) < 0) ids8.push(id); });
+            var pr8 = openFc.filter(function (x) { return ids8.indexOf(str(x.id)) >= 0; }); if (pr8.length === 1) { tg8 = pr8[0]; how8 = "her previous message re-rated it"; } }
+          var why8 = "«" + sp8 + "» " + (work8.length ? "is a step of her working in this message (" + work8.join(", ") + ")" : "restates an open forecast");
+          if (!tg8) { var cs8 = (rest8.length ? rest8 : openFc).map(function (x) { return str(x.text || x.q); });
+            skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; which row her " + str(f.p_span) + " is for is not told apart: nothing booked, ONE card" });
+            if (cs8.length >= 2) asks.push({ kind: "which", field: "fcast_update", i: i, span: str(f.p_span) || sp8, options: cs8, src_msg: mid, why: "FCUPD: a confidence with no claim of its own — which forecast?" });
+            return ""; }
+          if (tg8.p != null && V.numEq(Number(tg8.p), Number(f.p))) { skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — her " + str(f.p_span) + " is the p «" + str(tg8.text || tg8.q) + "» already has: nothing changes" }); return ""; }
+          skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; her " + str(f.p_span) + " updates «" + str(tg8.text || tg8.q) + "» (" + str(tg8.id) + ", " + how8 + ") in place" });
+          push("ForecastUpdate", { span: str(f.p_span), payload: { fc_id: str(tg8.id), p: f.p, p_span: str(f.p_span) } }); return ""; } }
       var pf = { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) };
       if (calBy && pf.due.iso) pf.due.by = calBy;
+      /* ml2-b8 (ML2_FCREAD3, run-4 s32 t3 «50 percent sure the ads' share reaches 30 percent»): a new forecast that states again a HELD percent
+         (context.held, field fcast: its percent is a number of this claim, not her p, and a word of 4 letters or more of the held words is one
+         of its words) completes that hold — the hold resolves, and a claim with no due of its own keeps the one day the page's calendar reads in
+         the held words (her «by the end of the month») */
+      if (flagOn("ML2_FCREAD3")) { var hs8 = ((ctx.open || {}).held || []).filter(function (h) { if (!h || str(h.field) !== "fcast") return false; var hp = V.percents(str(h.span)).map(function (x) { return x.v; });
+          var on = hp.filter(function (v) { return V.hasReading(str(f.span), v) && !V.numEq(v, Number(f.p)); }); if (!on.length) return false;
+          var hw = V.words(str(h.span)).filter(function (w) { return w.length >= 4 && !V.unitDim(w); }), fw = V.words(str(f.span));
+          return hw.some(function (w) { return fw.some(function (x) { return x === w || (x.length >= 4 && (x.indexOf(w) === 0 || w.indexOf(x) === 0)); }); }); });
+        if (hs8.length === 1) { var h8 = hs8[0]; pf.held_id = str(h8.id);
+          if (!pf.due.iso && G) { var rh8 = V.calReadings(str(h8.span), base, G), ish8 = (rh8.isos || []).filter(function (d) { return !base || d >= base; });
+            if (rh8.inGrammar && ish8.length === 1) pf.due = { span: "", hour: "", iso: ish8[0], by: "page" }; }
+          skipped.push({ field: "fcast", i: i, reason: "FCREAD3: «" + str(f.span) + "» states again the held «" + str(h8.span) + "» (" + str(h8.id) + ") — it completes that hold" + (pf.due.iso ? ", due " + pf.due.iso : "") }); } }
       if (oc.verdict) pf.outcome = { span: str(oc.span), verdict: str(oc.verdict) };
       push("Forecast", { span: f.span, payload: pf }, f.problem_ref); return "";
     });
@@ -68866,7 +68942,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        question (no rise in closed questions; the coach may ask). The page reads only numerals, the percent sign / word and punctuation */
     if (flagOn("ML2_FCOMIT") && ((out.fcast || []).length || (out.uncertain || []).some(function (u) { return u && u.field === "fcast"; }))) {
       /* the strings of every booking field (others[] is no booking: a look-alike the model set aside is still a percent no item books) */
-      var strsO = []; (function walk(v) { if (typeof v === "string") { if (v && V.spanIn(v, text)) strsO.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { if (k !== "others") walk(v[k]); }); })(out);
+      /* ml2-b8 (ML2_FCREAD3, run-4 s32 t1): a guess (F12: no forecast, no confidence) reads no percent as her confidence either — a percent
+         that only a guess item holds is still a percent no booking item reads (the model filed «and 30 percent by the end of the month from
+         ads» as a guess: the two-readings check must not go silent) */
+      var noRead8 = flagOn("ML2_FCREAD3") ? { others: 1, guess: 1 } : { others: 1 };
+      var strsO = []; (function walk(v) { if (typeof v === "string") { if (v && V.spanIn(v, text)) strsO.push(v); } else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") Object.keys(v).forEach(function (k) { if (!own(noRead8, k)) walk(v[k]); }); })(out);
       var seenO = {};
       V.percents(text).forEach(function (pc) {
         if (strsO.some(function (x) { return V.hasReading(x, pc.v); }) || seenO[pc.seg]) return; seenO[pc.seg] = true;
@@ -68912,6 +68992,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     }
     each("fcast_verdict", fvList, function (f, i) {
       if (!f.span) return "a settle needs her words";
+      if (own(nv8i, i)) { skipped.push({ field: "fcast_verdict", i: i, reason: "FCEV2: her verdict «" + str(f.span) + "» on the settled «" + str(set8[str(f.fc_id)].text) + "» — " + (nv8i[i].ri >= 0 ? "it goes with her fix retract#" + nv8i[i].ri + " (that verdict alone reopens, hers is booked)" : nv8i[i].same ? "the same verdict as recorded: nothing changes" : "it differs from the recorded verdict: her fix of those words reopens it, hers is booked") }); return ""; }
       fvIt7 = f;
       if (secondClose("fcast_verdict", i, f.fc_id, f.span)) return "";
       /* ml2-b4 (ML2_A11, un13): a PART of the forecast reported (V50.shares) settles nothing while its period may still be open — no due
@@ -69088,9 +69169,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         when: r.when && r.when.span ? whenOf(r.when) : null, rests: (r.rests || []).slice() };
       if (isR) pk.fix_range = { lo: str(fr.lo), hi: str(fr.hi) };
       if (rsc) { pk.said = str(r.fix_value); pk.fix_value = fmt(rsc.v); }   // the stored value carries the datum's scale; her number is kept as said
+      if (own(att8, i)) pk.verdicts = att8[i].map(copy);   // ml2-b8 (FCEV2): her new verdict(s) on the settled forecast(s) of that message
       push("Correction", { span: r.span, payload: pk }); evPos[events[events.length - 1].id] = posOf(r.span);
       return "";
     });
+    /* ml2-b8 (ML2_FCEV2): her new verdict on a settled forecast with no fix item of hers — the fix of the recorded words is built here */
+    syn8.forEach(function (y, k) { var s0 = y.s0;
+      push("Correction", { span: y.span, payload: { corr_id: run + "#kv" + (k + 1), mode: "fix", target: { kind: "said", id: "", msg_id: str(s0.msg_id), old_span: str(s0.quote) }, fix_span: y.span, fix_value: "", fix_expr: "", when: null, rests: ["verdict"],
+        verdicts: [{ fc_id: y.fc_id, outcome: y.outcome, span: y.span }], by8: "verdict" } });
+      skipped.push({ field: "fcast_verdict", i: y.i, reason: "FCEV2: a fix of «" + str(s0.quote) + "» (" + str(s0.msg_id) + ") built from her new verdict «" + y.span + "» on «" + str(s0.text) + "»" }); });
     one("goal_update", out.goal_update, out.goal_update && out.goal_update.text, function (g) {
       var og = (ctx.open || {}).goal, ogt = og ? str(og.text || og) : "";
       var bad2 = V.readings(g.text).filter(function (x) { return !V.hasReading(g.span, x) && !(ogt && V.hasReading(ogt, x)); }); if (bad2.length) return "a number of the goal is neither in her span nor in the open goal: " + bad2.join(",");
@@ -69228,11 +69315,29 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     function fcEv(e, t, p, nw) {
       if (!flagOn("ML2_FCEV") || !t.msg_id) return;
       var old2 = str(t.old_span), rv = (p.rests || []).indexOf("verdict") >= 0;
+      /* ml2-b8 (ML2_FCEV2, run-4 tD2 t13 «I don't accept the movers verdict; it failed — two boxes never came»): a fix of ONE clause of a
+         message reopens only the verdict(s) her fix is about — the model's own new verdict item(s) for a settled forecast (p.verdicts, set by
+         fromExtract), else the verdict whose quote her old_span holds, else the one(s) her fix words name (a number or a word of 4 letters or
+         more of its claim); only when none is told apart, every verdict of that message (the b5 rule). Her new verdict, read by the model,
+         IS the verdict — booked, no card. A reopened verdict with no new verdict of the model asks ONE hit / miss card, as before (the page
+         reads no outcome from her words: run-1 tD2 t11 «no sorry, that one is right, it came true» keeps its card) */
+      var ev2 = flagOn("ML2_FCEV2"), nv8 = {}; (p.verdicts || []).forEach(function (v) { if (v && str(v.fc_id)) nv8[str(v.fc_id)] = v; });
+      var C8 = [];
       ORDER.fcasts.forEach(function (id) { var x = M.fcasts[id], jb = x && x.judgedBy; if (!x || !x.outcome || !jb || str(jb.mid) !== str(t.msg_id)) return;
-        var q = str(jb.quote), over = !!q && !!old2 && (V.spanIn(old2, q) || V.spanIn(q, old2)); if (!over && !rv) return;
-        (x.outcomeHist = x.outcomeHist || []).push({ outcome: x.outcome, at: x.outcomeAt, judgedBy: copy(jb), by: e.id, why: over ? "her words it was settled from were fixed" : "her fix's rests name the verdict" });
-        x.reopened = { by: e.id, at: e.at, old: old2, fix: str(nw), from: over ? "quote" : "rests" };
+        var q = str(jb.quote), over = !!q && !!old2 && (V.spanIn(old2, q) || V.spanIn(q, old2)); if (!over && !rv && !(ev2 && own(nv8, id))) return;
+        C8.push({ id: id, x: x, q: q, over: over }); });
+      if (ev2 && C8.length > 1) { var by8 = C8.filter(function (c) { return own(nv8, c.id); });
+        if (!by8.length) by8 = C8.filter(function (c) { return c.over; });
+        if (!by8.length) { var sp8 = str(e.span) + " " + str(p.fix_span), sr8 = V.readings(sp8), sw8 = V.words(sp8).filter(function (w) { return w.length >= 4; });
+          var st8 = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); };
+          by8 = C8.filter(function (c) { var ft = str(c.x.q); return V.readings(ft).some(function (F) { return sr8.some(function (y) { return V.numEq(y, F); }); }) || V.words(ft).some(function (w) { return w.length >= 4 && sw8.some(function (y) { return st8(w, y); }); }); }); }
+        if (by8.length) { C8.filter(function (c) { return by8.indexOf(c) < 0; }).forEach(function (c) { trail.push({ ev: e.id, kind: e.kind, status: "applied", target: c.id, reason: "FCEV2: her fix is about another verdict of that message — this one («" + str(c.x.q) + "») stands" }); }); C8 = by8; } }
+      C8.forEach(function (c) { var id = c.id, x = c.x, jb = x.judgedBy, q = c.q, over = c.over, v8 = ev2 ? nv8[id] : null;
+        (x.outcomeHist = x.outcomeHist || []).push({ outcome: x.outcome, at: x.outcomeAt, judgedBy: copy(jb), by: e.id, why: over ? "her words it was settled from were fixed" : v8 ? "her new verdict names it" : "her fix's rests name the verdict" });
+        x.reopened = { by: e.id, at: e.at, old: old2, fix: str(nw), from: over ? "quote" : v8 ? "verdict" : "rests" };
         delete x.outcome; delete x.outcomeAt; delete x.judgedBy;
+        if (v8 && (v8.outcome === "hit" || v8.outcome === "miss")) { x.outcome = outWord(v8.outcome); x.outcomeAt = e.at; x.judgedBy = { kind: "chat", mid: e.src_msg, quote: str(v8.span) }; x.reopened.verdict = str(v8.outcome);
+          trail.push({ ev: e.id, kind: e.kind, status: "applied", target: id, reason: "FCEV2: her new verdict «" + str(v8.span) + "» ⇒ " + v8.outcome + " (no card)" }); return; }
         st.asks.push({ kind: "which", field: "fcast_verdict", ev: e.id, target: id, span: str(x.q), options: ["hit", "miss"], src_msg: e.src_msg, why: "FCEV: the verdict of «" + str(x.q) + "» was taken from her words «" + q + "», which she fixed — hit or miss?" });
       });
     }
@@ -70888,6 +70993,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        (a49) reads ctx.open.fcasts[].due, and without it the after-due half could never fire on the live path (only the page seed carried it) */
     var fcDue = !!(A && A.Q31 && A.Q31.ML2_FCDUE) || !!(EV() && EV().FLAGS && EV().FLAGS.ML2_FCDUE === true);
     o.fcasts = (st.fcasts || []).filter(function (f) { return !f.outcome; }).map(function (f) { var x = { id: f.id, text: f.q, p: f.p }; if (fcDue && isoOf(f.due)) x.due = f.due; return x; });
+    /* ml2-b8 (APP.Q31.ML2_FCEV2, default off; run-4 tD2 t13): the settled forecasts — id, words, p, its verdict and the message + quote it
+       was taken from — so the model can name the verdict she disputes (a fix reopens only that one) */
+    if (fl6("ML2_FCEV2")) { var fs8 = (st.fcasts || []).filter(function (f) { return f.outcome && f.judgedBy; }).map(function (f) { return { id: f.id, text: f.q, p: f.p, outcome: str(f.outcome), msg_id: str(f.judgedBy.mid), quote: str(f.judgedBy.quote) }; });
+      if (fs8.length) o.fcasts_settled = fs8; }
     o.guesses = (st.guesses || []).map(function (g) { return { id: g.id, text: g.text }; });
     o.data = (st.data || []).map(function (d) { var x = { id: d.id, name: d.name, value: d.value, unit: d.unit, problem_id: d.problem_id }; if (d.value_span) x.value_span = d.value_span; if (d.range) x.range = copy(d.range); return x; });
     o.calcs = (st.calcs || []).map(function (c) { var x = { id: c.id, expr: c.expr, inputs: c.inputs, result: c.result }; if (c.result_span) x.result_span = c.result_span; if (c.replacedBy) x.replaced_by = c.replacedBy; return x; });
@@ -71149,7 +71258,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var kind = !old ? "book" : "";
       var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach)));   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
       if (hers) { /* her own verdict stands */ }
-      else if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || "settle"; r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
+      else if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || (fl6("ML2_FCEV2") && r.outcome && f.reopened && f.reopened.verdict ? "rejudge" : "settle");   // ml2-b8 (FCEV2): her disputed verdict changed to hers r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
       else if (r.ml2.outcome) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.outcome = false; kind = kind || "reopen"; }   // only a verdict the store wrote is reopened
       else if (r.ml2.coach && f.reopened) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.coach = false; kind = kind || "reopen"; }   // ml2-b6: a coach-set verdict the store reopened (FCEV)
       if (f.reopened) r.reopened = copy(f.reopened); if (f.outcomeHist) r.outcomeHist = copy(f.outcomeHist);
