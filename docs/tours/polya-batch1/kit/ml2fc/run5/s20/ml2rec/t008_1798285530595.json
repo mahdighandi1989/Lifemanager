@@ -1,0 +1,230 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7184kh511",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2027-01-22T09:00:48.054Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-22",
+   "jalali": "1405-11-02",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "ظرفیتِ آزمایشگاه پر نشد هنوز، خودش گفت."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "اولی رو فرستادم!"
+   },
+   {
+    "id": "u7",
+    "text": "اولی رو که فرستاده بودم، دومی هفتهٔ بعد میره. یکیش رسید، پس درست درومد دیگه؟"
+   }
+  ],
+  "reply": "پس آن پیش‌بینیِ ۶۰ درصدی دربارهٔ ظرفیتِ آزمایشگاه نشد — که برای تو خبرِ خوبی است: جا هنوز هست.",
+  "open": {
+   "problems": [
+    {
+     "id": "t4#new:1",
+     "title": "احتمالِ پذیرشم تو هر برنامه رو ۰٫۲ فرض کنیم، مستقل. احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "دعوت به مصاحبه میشم",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t4#g1",
+     "text": "احتمالِ دست‌کم یکی: $1-(1-0.2)^5$؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t4#n1",
+     "name": "احتمال پذیرش در هر برنامه",
+     "value": "0.2",
+     "unit": "",
+     "problem_id": "t4#new:1",
+     "value_span": "۰٫۲"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t5#c1",
+     "expr": "1-(1-$1)^5",
+     "inputs": [
+      "t4#n1"
+     ],
+     "result": "0.672",
+     "result_span": "۰٫۶۷۲"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "last_question": {
+    "id": "q_fcast_p_1",
+    "kind": "fcast_p",
+    "text": "page question: which number is your confidence in «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه»? options: share of capacity | confidence probability"
+   },
+   "fcasts_settled": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+     "p": 75,
+     "outcome": "miss",
+     "msg_id": "u7",
+     "quote": "دومی هفتهٔ بعد میره"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u8\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t3#fch1\",\"outcome\":\"miss\",\"span\":\"ظرفیتِ آزمایشگاه پر نشد هنوز\",\"approx_span\":\"\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"خودش گفت\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fch1",
+    "outcome": "miss",
+    "span": "ظرفیتِ آزمایشگاه پر نشد هنوز",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "خودش گفت",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Verdict",
+   "at": "2027-01-22T09:00:48.054Z",
+   "src_msg": "u8",
+   "span": "ظرفیتِ آزمایشگاه پر نشد هنوز",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "fc_id": "t3#fch1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 11299,
+ "usage": null
+}

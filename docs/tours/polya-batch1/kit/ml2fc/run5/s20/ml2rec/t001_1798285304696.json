@@ -1,0 +1,182 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7184kh511",
+ "turn": 1,
+ "msg_id": "u1",
+ "at": "2026-12-29T09:00:20.598Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u1",
+   "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن، ۷۵ درصد."
+  },
+  "prev": [],
+  "reply": "هدفِ ماه ثبت می‌شود: هر دو مقاله تا آخرِ ماه سابمیت، با ۷۵٪. پرونده برای چند برنامه است و مهلتشان کِی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u1\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"هر دو مقاله تا آخرِ ماه سابمیت میشن\",\"p\":75,\"p_span\":\"۷۵ درصد\",\"due\":{\"span\":\"تا آخرِ ماه\",\"hour\":\"\",\"iso\":\"unresolved\"},\"outcome\":{\"span\":\"\",\"verdict\":null},\"problem_ref\":\"none\"}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u1",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+    "p": 75,
+    "p_span": "۷۵ درصد",
+    "due": {
+     "span": "تا آخرِ ماه",
+     "hour": "",
+     "iso": "unresolved"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t1_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:20.598Z",
+   "src_msg": "u1",
+   "span": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t1",
+   "payload": {
+    "rid": "t1#fc1",
+    "q": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+    "p": 75,
+    "p_span": "۷۵ درصد",
+    "due": {
+     "span": "تا آخرِ ماه",
+     "hour": "",
+     "iso": "2027-01-20",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "fcast",
+   "i": 0,
+   "reason": "FCCAL: due «تا آخرِ ماه» is 2027-01-20 by the page's calendar (the model said unresolved) — the page's day is booked"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 8535,
+ "usage": null
+}
