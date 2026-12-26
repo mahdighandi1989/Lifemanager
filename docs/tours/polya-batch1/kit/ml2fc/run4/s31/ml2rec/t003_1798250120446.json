@@ -1,0 +1,237 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71baw8fji",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:01:12.500Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+   },
+   {
+    "id": "u2",
+    "text": "n=۴: ۲×۲=۴، n=۵: ۲×۳=۶ … پس فقط ۳ نیست."
+   }
+  ],
+  "reply": "هدفِ خوبی است. «تقریباً مطمئنم» را به عدد بگو: چند درصد مطمئنی تا عصرِ شنبه اثباتِ کامل را می‌نویسی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u3\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [\n    {\n      \"span\": \"تا عصرِ شنبه اثباتِ کامل رو می‌نویسم\",\n      \"what_span\": \"اثباتِ کامل رو می‌نویسم\",\n      \"when\": {\n        \"span\": \"عصرِ شنبه\",\n        \"hour\": \"\",\n        \"iso\": \"2027-01-02\"\n      },\n      \"repeat\": {\n        \"per\": null,\n        \"n\": 0\n      },\n      \"same_as\": \"\",\n      \"on_guess\": \"\",\n      \"step_id\": \"\",\n      \"problem_ref\": \"none\",\n      \"held_id\": \"\"\n    }\n  ],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": [\n    {\n      \"field\": \"fcast\",\n      \"span\": \"تقریباً مطمئنم\",\n      \"options\": [\n        \"(no number: how sure, in percent?)\"\n      ]\n    }\n  ]\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [
+   {
+    "span": "تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+    "what_span": "اثباتِ کامل رو می‌نویسم",
+    "when": {
+     "span": "عصرِ شنبه",
+     "hour": "",
+     "iso": "2027-01-02"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": "",
+    "problem_ref": "none",
+    "held_id": ""
+   }
+  ],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast",
+    "span": "تقریباً مطمئنم",
+    "options": [
+     "(no number: how sure, in percent?)"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Plan",
+   "at": "2026-12-29T09:01:12.500Z",
+   "src_msg": "u3",
+   "span": "تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#pl1",
+    "text": "اثباتِ کامل رو می‌نویسم",
+    "when": {
+     "span": "عصرِ شنبه",
+     "hour": "",
+     "iso": "2027-01-02",
+     "by": "page"
+    },
+    "repeat": {
+     "per": "",
+     "n": 0
+    },
+    "same_as": "",
+    "on_guess": "",
+    "step_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Hold",
+   "at": "2026-12-29T09:01:12.500Z",
+   "src_msg": "u3",
+   "span": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#h1",
+    "field": "fcast",
+    "options": [
+     "(no number: how sure, in percent?)"
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "fcast",
+   "i": "u0",
+   "reason": "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked for it, no page question (the coach may ask); the other forecasts of the message are booked"
+  },
+  {
+   "field": "fcast",
+   "i": "held",
+   "reason": "FCHELD: the held forecast «تقریباً مطمئنم» is kept with her sentence «تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم»"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 13457,
+ "usage": null
+}

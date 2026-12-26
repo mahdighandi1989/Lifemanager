@@ -1,0 +1,213 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71baw8fji",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-12-30T09:00:14.120Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "گیر کردم؛ الان ۶۰ درصد مطمئنم، نه ۸۰."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست، ۸۰ درصد."
+   },
+   {
+    "id": "u6",
+    "text": "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه، ۷۵ درصد."
+   }
+  ],
+  "reply": "گیر کردن بخشی از اثبات است؛ ۸۰ به ۶۰ در همان ردیف. یک تلنگر: عاملِ k را با دو عدد که جمعشان k است عوض کن — کدام جفت را امتحان می‌کنی؟",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "اثباتِ کامل رو می‌نویسم",
+     "when": "2027-01-02"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fch1",
+     "text": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+     "p": 65,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t5#fc1",
+     "text": "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 80,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t6#fc1",
+     "text": "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه",
+     "p": 75
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"none\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":true,\"span\":\"گیر کردم\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[{\"fc_id\":\"t5#fc1\",\"p\":60,\"p_span\":\"۶۰ درصد\"}],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": true,
+   "span": "گیر کردم",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [
+   {
+    "fc_id": "t5#fc1",
+    "p": 60,
+    "p_span": "۶۰ درصد"
+   }
+  ],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Stuck",
+   "at": "2026-12-30T09:00:14.120Z",
+   "src_msg": "u7",
+   "span": "گیر کردم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "value": true
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t7_2",
+   "kind": "ForecastUpdate",
+   "at": "2026-12-30T09:00:14.120Z",
+   "src_msg": "u7",
+   "span": "۶۰ درصد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "fc_id": "t5#fc1",
+    "p": 60,
+    "p_span": "۶۰ درصد"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 7573,
+ "usage": null
+}

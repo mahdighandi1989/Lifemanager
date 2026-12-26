@@ -1,0 +1,320 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71baw8fji",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2027-01-02T09:00:14.247Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-02",
+   "jalali": "1405-10-12",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "اثبات رو نوشتم، معلمم هم تأیید کرد. پیش‌بینیم شد."
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "$100=3\\cdot32+4$، پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$."
+   },
+   {
+    "id": "u12",
+    "text": "شد؛ برای من مرتبه و رقمِ اول کافیه."
+   }
+  ],
+  "reply": "تبریک! اثباتِ «هیچ عاملی بزرگ‌تر از ۴ نیست» با آخرین عددت، ۷۰٪، درست درآمد.",
+  "open": {
+   "problems": [],
+   "plans": [
+    {
+     "id": "t3#pl1",
+     "text": "اثباتِ کامل رو می‌نویسم",
+     "when": "2027-01-02"
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fch1",
+     "text": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+     "p": 65,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t5#fc1",
+     "text": "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 60,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t8#fc1",
+     "text": "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش.",
+     "p": 70
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [
+    {
+     "id": "t10#c1",
+     "expr": "3*32+4",
+     "inputs": [],
+     "result": "100",
+     "result_span": "100"
+    },
+    {
+     "id": "t10#c2",
+     "expr": "4*3^32",
+     "inputs": [],
+     "result": "7412080755407364",
+     "result_span": "7412080755407364"
+    },
+    {
+     "id": "t11#c1",
+     "expr": "3*32+4",
+     "inputs": [],
+     "result": "100",
+     "result_span": "100"
+    },
+    {
+     "id": "t11#c2",
+     "expr": "4*3^32",
+     "inputs": [],
+     "result": "7412080755407364",
+     "result_span": "7412080755407364"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[{\"plan_id\":\"t3#pl1\",\"done\":true,\"span\":\"اثبات رو نوشتم\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"}}],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"معلمم هم تأیید کرد\",\"kind\":\"other_person\"}],\"uncertain\":[{\"field\":\"fcast_verdict\",\"span\":\"پیش‌بینیم شد\",\"options\":[\"t4#fch1\",\"t5#fc1\",\"t8#fc1\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [
+   {
+    "plan_id": "t3#pl1",
+    "done": true,
+    "span": "اثبات رو نوشتم",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    }
+   }
+  ],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "معلمم هم تأیید کرد",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "پیش‌بینیم شد",
+    "options": [
+     "t4#fch1",
+     "t5#fc1",
+     "t8#fc1"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "PlanDone",
+   "at": "2027-01-02T09:00:14.247Z",
+   "src_msg": "u13",
+   "span": "اثبات رو نوشتم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "plan_id": "t3#pl1",
+    "done": true,
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast_verdict",
+   "span": "پیش‌بینیم شد",
+   "options": [
+    "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+    "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+    "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش."
+   ],
+   "src_msg": "u13",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u13|which|fcast_verdict|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "",
+   "src_msg": "u13",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "پیش‌بینیم شد",
+   "options": [
+    "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+    "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+    "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش."
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_2",
+  "seq": 2,
+  "born": 13,
+  "bornTurn": "u13",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u13",
+    "n": 13,
+    "k": 2
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 15373,
+ "usage": null
+}
