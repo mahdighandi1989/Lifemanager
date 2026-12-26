@@ -1,0 +1,517 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h718jzay6q",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2027-01-21T09:00:40.305Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-21",
+   "jalali": "1405-11-01",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون فروشِ بیشتر؛ با ۴۰ درصد حاشیه ۱۴٫۴ سود، کمپین ۱۰. می‌ارزه؟"
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "شد، برای من ±۵ یعنی حدود."
+   },
+   {
+    "id": "u8",
+    "text": "فروش ۱۸ درصد بیشتر شد. سهمِ تبلیغات ۲۶ درصد."
+   }
+  ],
+  "reply": "حسابت درست است: ۳۶ × ۰٫۴ = ۱۴٫۴ > ۱۰، و سربه‌سر ۱۰ ÷ ۰٫۴ = ۲۵ میلیون یعنی ۱۲٫۵٪ رشد. ولی این فقط اگر همهٔ آن ۱۸٪ از کمپین باشد می‌ارزد؛ چطور بفهمی چه بخشی فصلی بود — مثلاً با کدِ تخفیفِ ویژهٔ کمپین؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «۵۳ تا سفارش شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «۵۳ تا سفارش شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u9\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"new:1\",\"new_problems\":[{\"key\":\"new:1\",\"statement_span\":\"۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون فروشِ بیشتر؛ با ۴۰ درصد حاشیه ۱۴٫۴ سود، کمپین ۱۰. می‌ارزه؟\",\"kind\":\"find\",\"nat\":\"practical\",\"own\":\"her\"}],\"parts\":{\"unknown\":[{\"span\":\"می‌ارزه؟\",\"problem_ref\":\"new:1\"}],\"data\":[{\"id\":\"n1\",\"span\":\"۱۸ درصد\",\"name\":\"درصد افزایش فروش\",\"value\":\"18\",\"value_span\":\"۱۸\",\"unit\":\"درصد\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n2\",\"span\":\"۲۰۰\",\"name\":\"فروش اولیه\",\"value\":\"200\",\"value_span\":\"۲۰۰\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n3\",\"span\":\"۴۰ درصد\",\"name\":\"حاشیه سود\",\"value\":\"40\",\"value_span\":\"۴۰\",\"unit\":\"درصد\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"n4\",\"span\":\"کمپین ۱۰\",\"name\":\"هزینه کمپین\",\"value\":\"10\",\"value_span\":\"۱۰\",\"unit\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"new:1\"}},\"calc\":[{\"id\":\"c1\",\"span\":\"۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون\",\"expr\":\"$1*$2/100\",\"inputs\":[\"n1\",\"n2\"],\"result\":\"36\",\"result_span\":\"۳۶\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"},{\"id\":\"c2\",\"span\":\"با ۴۰ درصد حاشیه ۱۴٫۴ سود\",\"expr\":\"$1*$2/100\",\"inputs\":[\"c1\",\"n3\"],\"result\":\"14.4\",\"result_span\":\"۱۴٫۴\",\"approx\":false,\"approx_span\":\"\",\"problem_ref\":\"new:1\",\"replaces\":\"\"}],\"results\":[{\"span\":\"۳۶ میلیون فروشِ بیشتر\",\"kind\":\"partial\",\"value\":\"36\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c1\"},{\"span\":\"۱۴٫۴ سود\",\"kind\":\"partial\",\"value\":\"14.4\",\"problem_ref\":\"new:1\",\"step\":\"\",\"calc_id\":\"c2\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"new:1\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"new:1\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"new:1\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون فروشِ بیشتر؛ با ۴۰ درصد حاشیه ۱۴٫۴ سود، کمپین ۱۰. می‌ارزه؟",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [
+    {
+     "span": "می‌ارزه؟",
+     "problem_ref": "new:1"
+    }
+   ],
+   "data": [
+    {
+     "id": "n1",
+     "span": "۱۸ درصد",
+     "name": "درصد افزایش فروش",
+     "value": "18",
+     "value_span": "۱۸",
+     "unit": "درصد",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۲۰۰",
+     "name": "فروش اولیه",
+     "value": "200",
+     "value_span": "۲۰۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۴۰ درصد",
+     "name": "حاشیه سود",
+     "value": "40",
+     "value_span": "۴۰",
+     "unit": "درصد",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "کمپین ۱۰",
+     "name": "هزینه کمپین",
+     "value": "10",
+     "value_span": "۱۰",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "new:1"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون",
+    "expr": "$1*$2/100",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "36",
+    "result_span": "۳۶",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "با ۴۰ درصد حاشیه ۱۴٫۴ سود",
+    "expr": "$1*$2/100",
+    "inputs": [
+     "c1",
+     "n3"
+    ],
+    "result": "14.4",
+    "result_span": "۱۴٫۴",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "۳۶ میلیون فروشِ بیشتر",
+    "kind": "partial",
+    "value": "36",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c1"
+   },
+   {
+    "span": "۱۴٫۴ سود",
+    "kind": "partial",
+    "value": "14.4",
+    "problem_ref": "new:1",
+    "step": "",
+    "calc_id": "c2"
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "NewProblem",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون فروشِ بیشتر؛ با ۴۰ درصد حاشیه ۱۴٫۴ سود، کمپین ۱۰. می‌ارزه؟",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#new:1",
+    "statement": "۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون فروشِ بیشتر؛ با ۴۰ درصد حاشیه ۱۴٫۴ سود، کمپین ۱۰. می‌ارزه؟",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Datum",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۱۸ درصد",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n1",
+    "name": "درصد افزایش فروش",
+    "value": "18",
+    "unit": "درصد",
+    "value_span": "۱۸",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_3",
+   "kind": "Datum",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۲۰۰",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n2",
+    "name": "فروش اولیه",
+    "value": "200",
+    "unit": "",
+    "value_span": "۲۰۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_4",
+   "kind": "Datum",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۴۰ درصد",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n3",
+    "name": "حاشیه سود",
+    "value": "40",
+    "unit": "درصد",
+    "value_span": "۴۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_5",
+   "kind": "Datum",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "کمپین ۱۰",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n4",
+    "name": "هزینه کمپین",
+    "value": "10",
+    "unit": "",
+    "value_span": "۱۰",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_6",
+   "kind": "Calc",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۱۸ درصدِ ۲۰۰ میشه ۳۶ میلیون",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c1",
+    "expr": "$1*$2/100",
+    "inputs": [
+     "t9#n1",
+     "t9#n2"
+    ],
+    "result": "36",
+    "result_span": "۳۶",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#n1",
+     "t9#n2"
+    ],
+    "result": "36",
+    "expr": "$1*$2/100",
+    "vals": [
+     "18",
+     "200"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_7",
+   "kind": "Calc",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "با ۴۰ درصد حاشیه ۱۴٫۴ سود",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c2",
+    "expr": "$1*$2/100",
+    "inputs": [
+     "t9#c1",
+     "t9#n3"
+    ],
+    "result": "14.4",
+    "result_span": "۱۴٫۴",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#c1",
+     "t9#n3"
+    ],
+    "result": "14.4",
+    "expr": "$1*$2/100",
+    "vals": [
+     "36",
+     "40"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_8",
+   "kind": "Result",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۳۶ میلیون فروشِ بیشتر",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#r1",
+    "kind": "partial",
+    "value": "36",
+    "step": "",
+    "text": "۳۶ میلیون فروشِ بیشتر",
+    "calc_id": "t9#c1"
+   },
+   "derive": {
+    "inputs": [
+     "t9#c1"
+    ],
+    "result": "36",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_9",
+   "kind": "Result",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "۱۴٫۴ سود",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#r2",
+    "kind": "partial",
+    "value": "14.4",
+    "step": "",
+    "text": "۱۴٫۴ سود",
+    "calc_id": "t9#c2"
+   },
+   "derive": {
+    "inputs": [
+     "t9#c2"
+    ],
+    "result": "14.4",
+    "expr": ""
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_10",
+   "kind": "Part",
+   "at": "2027-01-21T09:00:40.305Z",
+   "src_msg": "u9",
+   "span": "می‌ارزه؟",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#pt1",
+    "role": "unknown",
+    "text": "می‌ارزه؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 18296,
+ "usage": null
+}

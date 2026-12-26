@@ -1,0 +1,10 @@
+- p1: run-3 p1; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- NOTE t1→t2: the page no longer asks the share/confidence card for «۳۰ درصد … از تبلیغات» at t1 (run 3 did); her recorded t2 «منظورم سهمه…» answers a question the page did not ask this time — kept unchanged. p2: run-3 prose (30 % is a share, not a confidence; asks her confidence) still true for her words ⇒ reused.
+- p2: run-3 p2; run-3 prose checked by hand against the page (FC context / FC words), still true, reused
+- p3: run-3 p3; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p4: run-3 p4; run-3 prose checked by hand against the page (FC context / FC words), still true, reused
+- p5: run-3 p5; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p6: run-3 p6
+- p7: run-3 p7; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p8: run-3 p8; run-3 prose checked by hand against the page (FC context / FC words), still true, reused
+- p9: run-3 p9; run-3 prose checked by hand against the page (FC context / FC words), still true, reused

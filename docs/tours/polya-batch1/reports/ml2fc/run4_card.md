@@ -17,5 +17,6 @@ Phase: **1 (running)**.
 | s20 | done | 9 / 57545 | none (p3, p4, p9 hand-checked, run-3 prose still true) | t2 the ⏳ hold line is gone (card kept); t3/t8 claim = her own clause only (FCHELD2) |
 | s31 | done | 16 / 107256 | p14 (the page asked the which-card at t13, booked nothing for the 70 % row) | t8 NEW row «اگه k≥5 … می‌شکنمش» 70 % (model: a new fcast, run 3: same-row update); t10 card quote plain (FCMISS2); t11 no second card; t13 FCBIND which-card (3 candidates); t14 fch1 hit; the 70 % proof row and the t8 row stay open (GAP) |
 | s28 | done | 9 / 57315 | none (all run-3 prose still true) | page lines = run 3 |
+| s32 | done | 9 / 53774 | none (p2, p4, p8, p9 hand-checked, run-3 prose still true) | t1 NO share/confidence card (model: the 30 % clause came as a guess item, so FCOMIT had nothing to hold; her t2 answers an unasked card — kept); t3 row = «سهمِ تبلیغات به ۳۰ درصد می‌رسه» no due (run 3: the t1 clause, due 30 Dey); t7 quote span |
 
-**Next step:** run the next scenario (s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
+**Next step:** run the next scenario (oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
