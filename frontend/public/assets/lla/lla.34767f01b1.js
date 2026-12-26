@@ -66054,6 +66054,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     L.push(rec); if (L.length > 80) C.prob36 = L.slice(-80); return rec.ok ? rec : null;
   };
   /* گزارشِ prob ِ همین نوبت برای کنشی که پیش از coach_state اجرا می‌شود (start_practice): همان فهرستِ کنش‌های همین پاسخ */
+  ST.turnActs37 = function () { return acts36 || []; };   /* rebuild37 dossier37: this turn's actions (a52 DS37.livePk — sibling live_new of the same turn) */
   ST.probTurn36 = function (s, a) { if (Q31.BN36_PROB || !acts36 || (a && acts36.indexOf(a) < 0)) return null; var cs = acts36.filter(function (x) { return x && x.do === "coach_state" && x.prob != null && x.prob !== ""; })[0]; return cs ? ST.prob36(s, cs) : null; };
   function probAt36(se, at) { if (Q31.BN36_PROB) return null; var L = ((se && se.coach) || {}).prob36 || [], a = String(at || ""); if (!a) return null; for (var i = L.length - 1; i >= 0; i--) if (L[i] && L[i].ok && L[i].at === a) return L[i]; return null; }
   ST.probAt36 = probAt36;
@@ -68974,6 +68975,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!DS.on()) return ""; var r = A.liveRec ? A.liveRec(pid) : null, st = r && r.p ? nq(r.p.statement || "").replace(/[.!؟?]+$/, "") : ""; if (st.length < 12) return "";
     var C = (s && s.coach) || {}, P = C.probs26 || {}, cur = String(C.pk || "c:0"), has = function (k) { var x = k === cur && !P[k] ? C.stmt : (P[k] || {}).stmt; return nq(x || "").indexOf(st) >= 0; };
     if (has(cur)) return "";
+    /* and only when the current key is visibly another problem's: a live problem registered from this same message (same turn) whose statement IS in the current
+       key's statement (nB1 «هر دو تا مسئله رو … جدا ثبت کن»). A lone registration keeps the old binding (r31 B s12: an opening with several puzzles holds every
+       statement — choosing by containment would import another puzzle's talk). */
+    var curSt = nq((P[cur] || {}).stmt || C.stmt || ""), acts = []; try { acts = A.STORY && A.STORY.turnActs37 ? A.STORY.turnActs37() : []; } catch (e) { acts = []; }
+    var sib = acts.some(function (x) { if (!x || x.do !== "live_new") return false; var t = nq(x.statement || "").replace(/[.!؟?]+$/, ""); return t.length >= 12 && t !== st && curSt.indexOf(t) >= 0; });
+    if (!sib) return "";
     var hit = Object.keys(P).filter(function (k) { return /^c:\d+$/.test(k) && k !== cur && has(k); });
     return hit.length === 1 ? hit[0] : "";
   };

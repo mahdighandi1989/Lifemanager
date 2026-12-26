@@ -190,6 +190,12 @@
     if (!DS.on()) return ""; var r = A.liveRec ? A.liveRec(pid) : null, st = r && r.p ? nq(r.p.statement || "").replace(/[.!؟?]+$/, "") : ""; if (st.length < 12) return "";
     var C = (s && s.coach) || {}, P = C.probs26 || {}, cur = String(C.pk || "c:0"), has = function (k) { var x = k === cur && !P[k] ? C.stmt : (P[k] || {}).stmt; return nq(x || "").indexOf(st) >= 0; };
     if (has(cur)) return "";
+    /* and only when the current key is visibly another problem's: a live problem registered from this same message (same turn) whose statement IS in the current
+       key's statement (nB1 «هر دو تا مسئله رو … جدا ثبت کن»). A lone registration keeps the old binding (r31 B s12: an opening with several puzzles holds every
+       statement — choosing by containment would import another puzzle's talk). */
+    var curSt = nq((P[cur] || {}).stmt || C.stmt || ""), acts = []; try { acts = A.STORY && A.STORY.turnActs37 ? A.STORY.turnActs37() : []; } catch (e) { acts = []; }
+    var sib = acts.some(function (x) { if (!x || x.do !== "live_new") return false; var t = nq(x.statement || "").replace(/[.!؟?]+$/, ""); return t.length >= 12 && t !== st && curSt.indexOf(t) >= 0; });
+    if (!sib) return "";
     var hit = Object.keys(P).filter(function (k) { return /^c:\d+$/.test(k) && k !== cur && has(k); });
     return hit.length === 1 ? hit[0] : "";
   };
