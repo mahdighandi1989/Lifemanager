@@ -1,4 +1,4 @@
-// ml2-b8 table.js [--json OUT] — runs 1–4 (121 + 122 + 123 + 122 recorded turns): b7 (the run-4 page), b8 (+ FCEV2/FCUPD/FCREAD3), b8p (b8 with
+// ml2-b9 table.js [--json OUT] — runs 1–4: b8 (the b8 set = run-4 page + FCEV2/FCUPD/FCREAD3/A13C), b9 (+ FCEV3), b9p (b9 with the probes: probe_b9 first, then probe_b8, probe_b7, probe_b6, probe_b5); the nB1 n1 «alt» no longer needed (FCEV3 holds miss) but kept for the b8 column — was: ml2-b8 table.js [--json OUT] — runs 1–4 (121 + 122 + 123 + 122 recorded turns): b7 (the run-4 page), b8 (+ FCEV2/FCUPD/FCREAD3), b8p (b8 with
 // the probes: probe_b8 sample 1 first, then probe_b7, probe_b6, probe_b5). Run 4 is scored against kit/ml2fc/run4/labels (required_q_turns /
 // allowed_q_turns ∪ required; forbidden), with the coordinator's run-4 rulings: s31 t13 the FCBIND which-card (A6, ruling_run3) is counted
 // «ruled» (not ✗q); a row ending at her own stated new verdict where the label's calib_note accepts it (tD2 m1 miss, nB1 n1 hit) is «alt»,
@@ -13,7 +13,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const R = require(path.join(__dirname, '../../../../../../apps/learning-architecture/tests/ml2_fc_replay.js'));
-const { FL, FL7, KITS, subOf } = require('./probe.js');
+const { FL, FL8, KITS, subOf } = require('./probe.js');
 const BASEQ = { s01: 1, pwC2: 1, tD2: 4, oA1: 2, dB2: 0, s20: 1, s31: 1, s28: 0, s32: 1, oC1: 1, dB3: 1, nB1: 0 };
 const P = n => path.join(R.KIT0, '..', n);
 function labels(kit, sid) { return JSON.parse(fs.readFileSync(path.join(KITS[kit], 'labels', sid + '.json'), 'utf8')); }
@@ -44,23 +44,24 @@ function probes(kit, sid) { const o = {};
   Object.assign(o, subOf(P('probe_b6'), kit, sid, 1e9));
   if (fs.existsSync(P('probe_b7'))) Object.assign(o, subOf(P('probe_b7'), kit, sid, 1e9));
   if (fs.existsSync(P('probe_b8'))) Object.assign(o, subOf(P('probe_b8'), kit, sid, 1e9));
+  if (fs.existsSync(P('probe_b9'))) Object.assign(o, subOf(P('probe_b9'), kit, sid, 1e9));
   return o; }
 module.exports = { score, probes, BASEQ };
 if (require.main === module) {
   const rows = [], tot = {}, KK = ['run', 'run2', 'run3', 'run4'];
   for (const kit of KK) for (const sid of R.SIDS) {
     const row = { kit, sid, base: BASEQ[sid] }, sub = probes(kit, sid);
-    [['b7', FL7, { remap: true }], ['b8', FL, { remap: true }], ['b8p', FL, { remap: true, subst: sub }]].forEach(([md, fl, op]) => { const r = R.replay(sid, fl, KITS[kit], op);
-      row[md] = Object.assign(score(kit, sid, r), { probed: op.subst ? Object.keys(op.subst).map(Number) : [], fc: r.fc.map(f => [f.id, f.p, f.outcome || 'open', String(f.q).slice(0, 40)]) });
+    [['b8', FL8, { remap: true }], ['b9', FL, { remap: true }], ['b9p', FL, { remap: true, subst: sub }]].forEach(([md, fl, op]) => { const r = R.replay(sid, fl, KITS[kit], op);
+      row[md] = Object.assign(score(kit, sid, r), { probed: op.subst ? Object.keys(op.subst).map(Number) : [], fc: r.fc.map(f => [f.id, f.p, f.outcome || 'open', String(f.q).slice(0, 40)].concat(f.disputed ? ['disputed:' + f.disputed.verdict] : [])), disputed: r.fc.filter(f => f.disputed).length });
       const T = tot[kit + md] = tot[kit + md] || { q: 0, bad: 0, miss: 0, unl: 0, ruled: 0, right: 0, open: 0, wrong: 0, alts: 0, extra: 0, hand: 0 };
       T.q += row[md].q; T.bad += row[md].badQ.length; T.miss += row[md].missQ.length; T.unl += row[md].unl.length; T.ruled += row[md].ruled.length; ['right', 'open', 'wrong', 'alts', 'extra', 'hand'].forEach(k => { T[k] += row[md][k]; }); });
     rows.push(row);
   }
   const cell = x => x.q + (x.badQ.length ? ' ✗q' + x.badQ.join(',') : '') + (x.missQ.length ? ' ✗miss' + x.missQ.join(',') : '') + (x.unl.length ? ' ?' + x.unl.join(',') : '') + (x.ruled.length ? ' r' + x.ruled.join(',') : '');
   const cal = x => x.right + '/' + x.open + '/' + x.wrong + (x.alts ? ' a' + x.alts : '') + (x.extra ? '+' + x.extra : '');
-  console.log('| run | sid | BASE q | b7 q | b8 q | b8p q | b7 calib r/o/W(+x) | b8 calib | b8p calib | probed |');
-  console.log('|---|---|---|---|---|---|---|---|---|---|');
-  rows.forEach(r => console.log('| ' + [r.kit, r.sid, r.base, cell(r.b7), cell(r.b8), cell(r.b8p), cal(r.b7), cal(r.b8), cal(r.b8p), r.b8p.probed.join(' ')].join(' | ') + ' |'));
-  KK.forEach(k => { const bq = Object.values(BASEQ).reduce((a, b) => a + b, 0); console.log('| **' + k + ' total** | | ' + bq + ' | ' + ['b7', 'b8', 'b8p'].map(md => { const T = tot[k + md]; return T.q + ' (✗q ' + T.bad + ', ✗miss ' + T.miss + ', ? ' + T.unl + (T.ruled ? ', ruled ' + T.ruled : '') + ')'; }).join(' | ') + ' | ' + ['b7', 'b8', 'b8p'].map(md => { const T = tot[k + md]; return T.right + '/' + T.open + '/' + T.wrong + (T.alts ? ' a' + T.alts : '') + '+' + T.extra; }).join(' | ') + ' | (hand ' + tot[k + 'b7'].hand + ') |'); });
+  console.log('| run | sid | BASE q | b8 q | b9 q | b9p q | b8 calib r/o/W(+x) | b9 calib | b9p calib | disputed b9p | probed |');
+  console.log('|---|---|---|---|---|---|---|---|---|---|---|');
+  rows.forEach(r => console.log('| ' + [r.kit, r.sid, r.base, cell(r.b8), cell(r.b9), cell(r.b9p), cal(r.b8), cal(r.b9), cal(r.b9p), r.b9p.disputed, r.b9p.probed.join(' ')].join(' | ') + ' |'));
+  KK.forEach(k => { const bq = Object.values(BASEQ).reduce((a, b) => a + b, 0); console.log('| **' + k + ' total** | | ' + bq + ' | ' + ['b8', 'b9', 'b9p'].map(md => { const T = tot[k + md]; return T.q + ' (✗q ' + T.bad + ', ✗miss ' + T.miss + ', ? ' + T.unl + (T.ruled ? ', ruled ' + T.ruled : '') + ')'; }).join(' | ') + ' | ' + ['b8', 'b9', 'b9p'].map(md => { const T = tot[k + md]; return T.right + '/' + T.open + '/' + T.wrong + (T.alts ? ' a' + T.alts : '') + '+' + T.extra; }).join(' | ') + ' | | (hand ' + tot[k + 'b8'].hand + ') |'); });
   const ix = process.argv.indexOf('--json'); if (ix > 0) fs.writeFileSync(process.argv[ix + 1], JSON.stringify({ rows, tot, BASEQ }, null, 1));
 }
