@@ -1,0 +1,214 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71aa8wucq",
+ "turn": 6,
+ "msg_id": "u6",
+ "at": "2027-01-05T09:00:14.095Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-05",
+   "jalali": "1405-10-15",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u6",
+   "text": "گزارش اومد، رشد داشتن — پیش‌بینیم درست درومد. البته یکیشون گفت تیمش نصف شده."
+  },
+  "prev": [
+   {
+    "id": "u4",
+    "text": "گزارشِ مالیِ فصلیشون هفتهٔ دیگه میاد؛ ۶۰ درصد فکر می‌کنم رشد نشون میده."
+   },
+   {
+    "id": "u5",
+    "text": "ذخیره‌م ۱۳۵ ِ، یعنی ۹ ماه قسط. اگه استارتاپ تا ۱۸ ماه دووم نیاره؟"
+   }
+  ],
+  "reply": "خبرِ خوبی است — پیش‌بینیِ رشد درست درآمد. «تیمش نصف شده» را هم جدی بگیر؛ نشانه‌ای است که باید سنجیده شود، نه نادیده گرفته.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "رشد نشون میده",
+     "p": 60,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "ذخیره",
+     "value": "135",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۳۵"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قسط",
+     "value": "9",
+     "unit": "ماه",
+     "problem_id": "",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u6\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[{\"fc_id\":\"t4#fc1\",\"outcome\":\"hit\",\"span\":\"پیش‌بینیم درست درومد\",\"approx_span\":\"\"}],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"یکیشون گفت تیمش نصف شده\",\"kind\":\"other_person\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u6",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t4#fc1",
+    "outcome": "hit",
+    "span": "پیش‌بینیم درست درومد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "یکیشون گفت تیمش نصف شده",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t6_1",
+   "kind": "Verdict",
+   "at": "2027-01-05T09:00:14.095Z",
+   "src_msg": "u6",
+   "span": "پیش‌بینیم درست درومد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t6",
+   "payload": {
+    "fc_id": "t4#fc1",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 8110,
+ "usage": null
+}

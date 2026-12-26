@@ -1,0 +1,505 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71aa8wucq",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2027-01-07T09:00:48.989Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-07",
+   "jalali": "1405-10-17",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "ماهی ۱۲٫۵ پس‌انداز. ۱۲ ماه ⇒ ۱۵۰ ؛ با ۱۳۵ میشه ۲۸۵ ، تقسیم بر ۱۵ ⇒ ۱۹ ماه. پس معیارم برقراره؟"
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "نصف شدنِ تیم نگرانم کرده. این یعنی ریسکِ دوام بیشتره؟"
+   },
+   {
+    "id": "u8",
+    "text": "اون پیش‌بینیِ ۸۰ درصدیم درست درومد، پیشنهادِ کتبی اومد. حقوق ۲۵ درصد بیشتره، یعنی ۶۲٫۵."
+   }
+  ],
+  "reply": "حسابت درست است: ۶۲٫۵ − ۱۵ − ۳۵ = ۱۲٫۵، و پس از ۱۲ ماه ۲۸۵ یعنی ۱۹ ماه قسط. ولی معیار فقط اگر دست‌کم ۱۱ ماه بمانی برقرار است ($135+12.5m\\ge270$ ⇒ $m\\ge10.8$)؛ اگر ماهِ ۶ بسته شود، ۲۱۰ یعنی ۱۴ ماه. و معیارت فقط قسط را می‌شمارد: با کلِ خرجِ ماهانهٔ ۵۰، همان ۲۸۵ حدودِ ۵٫۷ ماه است. با این، معیارت را همین‌طور نگه می‌داری؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fch1",
+     "text": "تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t7#g1",
+     "text": "این یعنی ریسکِ دوام بیشتره؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "ذخیره",
+     "value": "135",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۳۵"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قسط",
+     "value": "9",
+     "unit": "ماه",
+     "problem_id": "",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u9\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"new:1\",\n  \"new_problems\": [\n    {\n      \"key\": \"new:1\",\n      \"statement_span\": \"ماهی ۱۲٫۵ پس‌انداز. ۱۲ ماه ⇒ ۱۵۰ ؛ با ۱۳۵ میشه ۲۸۵ ، تقسیم بر ۱۵ ⇒ ۱۹ ماه. پس معیارم برقراره؟\",\n      \"kind\": \"find\",\n      \"nat\": \"practical\",\n      \"own\": \"her\"\n    }\n  ],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [\n      {\n        \"id\": \"n1\",\n        \"span\": \"ماهی ۱۲٫۵ پس‌انداز\",\n        \"name\": \"پس‌انداز\",\n        \"value\": \"12.5\",\n        \"value_span\": \"۱۲٫۵\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n2\",\n        \"span\": \"۱۲ ماه\",\n        \"name\": \"مدت پس‌انداز\",\n        \"value\": \"12\",\n        \"value_span\": \"۱۲\",\n        \"unit\": \"ماه\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n3\",\n        \"span\": \"۱۳۵\",\n        \"name\": \"ذخیره اولیه\",\n        \"value\": \"135\",\n        \"value_span\": \"۱۳۵\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      },\n      {\n        \"id\": \"n4\",\n        \"span\": \"۱۵\",\n        \"name\": \"مبلغ قسط\",\n        \"value\": \"15\",\n        \"value_span\": \"۱۵\",\n        \"unit\": \"\",\n        \"problem_ref\": \"new:1\",\n        \"replaces\": \"\"\n      }\n    ],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"۱۲ ماه ⇒ ۱۵۰\",\n      \"expr\": \"$1*$2\",\n      \"inputs\": [\n        \"n1\",\n        \"n2\"\n      ],\n      \"result\": \"150\",\n      \"result_span\": \"۱۵۰\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"با ۱۳۵ میشه ۲۸۵\",\n      \"expr\": \"$1+$2\",\n      \"inputs\": [\n        \"c1\",\n        \"n3\"\n      ],\n      \"result\": \"285\",\n      \"result_span\": \"۲۸۵\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c3\",\n      \"span\": \"تقسیم بر ۱۵ ⇒ ۱۹ ماه\",\n      \"expr\": \"$1/$2\",\n      \"inputs\": [\n        \"c2\",\n        \"n4\"\n      ],\n      \"result\": \"19\",\n      \"result_span\": \"۱۹\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"new:1\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [\n    {\n      \"span\": \"پس معیارم برقراره؟\",\n      \"problem_ref\": \"new:1\"\n    }\n  ],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "new:1",
+  "new_problems": [
+   {
+    "key": "new:1",
+    "statement_span": "ماهی ۱۲٫۵ پس‌انداز. ۱۲ ماه ⇒ ۱۵۰ ؛ با ۱۳۵ میشه ۲۸۵ ، تقسیم بر ۱۵ ⇒ ۱۹ ماه. پس معیارم برقراره؟",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   }
+  ],
+  "parts": {
+   "unknown": [],
+   "data": [
+    {
+     "id": "n1",
+     "span": "ماهی ۱۲٫۵ پس‌انداز",
+     "name": "پس‌انداز",
+     "value": "12.5",
+     "value_span": "۱۲٫۵",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n2",
+     "span": "۱۲ ماه",
+     "name": "مدت پس‌انداز",
+     "value": "12",
+     "value_span": "۱۲",
+     "unit": "ماه",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n3",
+     "span": "۱۳۵",
+     "name": "ذخیره اولیه",
+     "value": "135",
+     "value_span": "۱۳۵",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    },
+    {
+     "id": "n4",
+     "span": "۱۵",
+     "name": "مبلغ قسط",
+     "value": "15",
+     "value_span": "۱۵",
+     "unit": "",
+     "problem_ref": "new:1",
+     "replaces": ""
+    }
+   ],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "۱۲ ماه ⇒ ۱۵۰",
+    "expr": "$1*$2",
+    "inputs": [
+     "n1",
+     "n2"
+    ],
+    "result": "150",
+    "result_span": "۱۵۰",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "با ۱۳۵ میشه ۲۸۵",
+    "expr": "$1+$2",
+    "inputs": [
+     "c1",
+     "n3"
+    ],
+    "result": "285",
+    "result_span": "۲۸۵",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   },
+   {
+    "id": "c3",
+    "span": "تقسیم بر ۱۵ ⇒ ۱۹ ماه",
+    "expr": "$1/$2",
+    "inputs": [
+     "c2",
+     "n4"
+    ],
+    "result": "19",
+    "result_span": "۱۹",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "new:1",
+    "replaces": ""
+   }
+  ],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [
+   {
+    "span": "پس معیارم برقراره؟",
+    "problem_ref": "new:1"
+   }
+  ],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "NewProblem",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "ماهی ۱۲٫۵ پس‌انداز. ۱۲ ماه ⇒ ۱۵۰ ؛ با ۱۳۵ میشه ۲۸۵ ، تقسیم بر ۱۵ ⇒ ۱۹ ماه. پس معیارم برقراره؟",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#new:1",
+    "statement": "ماهی ۱۲٫۵ پس‌انداز. ۱۲ ماه ⇒ ۱۵۰ ؛ با ۱۳۵ میشه ۲۸۵ ، تقسیم بر ۱۵ ⇒ ۱۹ ماه. پس معیارم برقراره؟",
+    "kind": "find",
+    "nat": "practical",
+    "own": "her"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Datum",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "ماهی ۱۲٫۵ پس‌انداز",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n1",
+    "name": "پس‌انداز",
+    "value": "12.5",
+    "unit": "",
+    "value_span": "۱۲٫۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_3",
+   "kind": "Datum",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "۱۲ ماه",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n2",
+    "name": "مدت پس‌انداز",
+    "value": "12",
+    "unit": "ماه",
+    "value_span": "۱۲",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_4",
+   "kind": "Datum",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "۱۳۵",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n3",
+    "name": "ذخیره اولیه",
+    "value": "135",
+    "unit": "",
+    "value_span": "۱۳۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_5",
+   "kind": "Datum",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "۱۵",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#n4",
+    "name": "مبلغ قسط",
+    "value": "15",
+    "unit": "",
+    "value_span": "۱۵",
+    "replaces": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_6",
+   "kind": "Calc",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "۱۲ ماه ⇒ ۱۵۰",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c1",
+    "expr": "$1*$2",
+    "inputs": [
+     "t9#n1",
+     "t9#n2"
+    ],
+    "result": "150",
+    "result_span": "۱۵۰",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#n1",
+     "t9#n2"
+    ],
+    "result": "150",
+    "expr": "$1*$2",
+    "vals": [
+     "12.5",
+     "12"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_7",
+   "kind": "Calc",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "با ۱۳۵ میشه ۲۸۵",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c2",
+    "expr": "$1+$2",
+    "inputs": [
+     "t9#c1",
+     "t9#n3"
+    ],
+    "result": "285",
+    "result_span": "۲۸۵",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#c1",
+     "t9#n3"
+    ],
+    "result": "285",
+    "expr": "$1+$2",
+    "vals": [
+     "150",
+     "135"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_8",
+   "kind": "Calc",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "تقسیم بر ۱۵ ⇒ ۱۹ ماه",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#c3",
+    "expr": "$1/$2",
+    "inputs": [
+     "t9#c2",
+     "t9#n4"
+    ],
+    "result": "19",
+    "result_span": "۱۹",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [
+     "t9#c2",
+     "t9#n4"
+    ],
+    "result": "19",
+    "expr": "$1/$2",
+    "vals": [
+     "285",
+     "15"
+    ]
+   },
+   "supersedes": null,
+   "prob_from": "item"
+  },
+  {
+   "id": "ev_t9_9",
+   "kind": "Guess",
+   "at": "2027-01-07T09:00:48.989Z",
+   "src_msg": "u9",
+   "span": "پس معیارم برقراره؟",
+   "problem_id": "t9#new:1",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "rid": "t9#g1",
+    "text": "پس معیارم برقراره؟"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 25699,
+ "usage": null
+}
