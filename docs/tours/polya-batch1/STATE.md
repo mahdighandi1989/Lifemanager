@@ -965,3 +965,4 @@
 - 2026-12-26 04:26Z checkpoint: round 36 DONE A 5, B 20, C 10, D 0 (D coach done dp2 dp3 aD1–aD4, now oD1); round35D untouched (40 DONE). ml2-b8 f3016c51: page tests + full replay flags off next, then hand-back.
 - 2026-12-26 05:00Z ml2-b8 HANDED BACK f49baf3c: 4 root causes + A13C FIXED (flags off), 26/26 samples PASS, run-4 replay 0 not-allowed/0 missing/0 wrong, full replay flags-off unchanged, 187,107 tokens. ruling_b8: nB1 n1 contradicting objection ⇒ HOLD (FCEV3 fix after round 36, before run 5). Workers now: 4 round-36 runners only.
 - 2026-12-26 05:33Z checkpoint: round 36 DONE A 10/24, B 31/40, C 15/27, D 0/48 (D: 36 runs FINISHED, DONE at judging; now tD2). No hand-backs yet.
+- 2026-12-26 06:00Z round36B HANDED BACK: PASS 7/34 (= r35 7); B35·D2 STILL+worse (nB1 p11 noise ask) ⇒ blocks main; FIXED B33·D21, B35·D1 +4; new S2 ids B36·D3/D4/D5 (recurring roll, retract rests, M36_RETRY re-send refused); q 99/88/10 (r35 94/85/8). Report copied.
