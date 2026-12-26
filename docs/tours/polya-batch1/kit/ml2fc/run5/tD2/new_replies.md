@@ -1,0 +1,18 @@
+- p1: run-4 p1; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p2: run-4 p2; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p3: run-4 p3; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p4: run-4 p4; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p5: run-4 p5; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p6: run-4 p6
+- p7: run-4 p7; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p8: run-4 p8; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p9: run-4 p9; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p10: run-4 p10
+- p11: run-4 p11; run-4 prose checked by hand against the page (FC context / FC words), still true, reused
+- p12: run-4 p12; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p13: run-4 p13; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- note p13 (reused run-4 prose «… این‌جا در گفت‌وگو نمی‌توانم داوری …»): the coach replies before the extractor; in run 5 the page then books her «نشد» for باربری itself at t13 (FCEV2) — the coach line was true for what the coach could do, not for what the page then did.
+- p14: FRESH coach reply (run-4 reply said the page reopened باربری and تخلیه; in run 5 the page booked her «نشد» for باربری at t13 and left تخلیه as booked; fresh reply states that, no question added): «عالی، پیش‌بینیِ اینترنت (۵۵٪، تا یک هفته) شد. داوریِ باربری هم حالا در دفتر به حرفِ خودت «نشد» است، چون دو کارتن نرسید. حالا مهم‌ترین ریسکِ مانده ودیعهٔ تهران است؛ روزِ تحویل خبرش را بده.»
+- p15: run-4 p15; run-4 prose checked by hand against the page (FC context / FC words), still true, reused
+- p16: run-4 p16; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p17: FRESH coach reply (run-4 reply listed باربری/تخلیه as open; in run 5 all six are settled (باربری نشد by her own words at t13, تخلیه شد kept); fresh reply lists the six from the page's records, no question): «در دفتر شش داوری داری: باربری ۸۰٪ نشد (دو کارتن نرسید)، تخلیهٔ خانهٔ رشت ۶۵٪ شد، مدرسه ۷۰٪ شد، اینترنت ۵۵٪ شد، ودیعه ۵۰٪ نشد، هزینه ۳۵٪ نشد. با شش داوری هنوز نمی‌شود از کالیبراسیونت چیزِ محکمی گفت؛ فقط این را ببین که مطمئن‌ترین پیش‌بینی‌ات، باربری با ۸۰٪، نشد. نمودارش را در «🎯 دفترِ پیش‌بینی» ببین.»

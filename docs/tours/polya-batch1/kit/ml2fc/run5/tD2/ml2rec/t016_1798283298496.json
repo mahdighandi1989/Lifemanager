@@ -1,0 +1,283 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h70i5kvoue",
+ "turn": 16,
+ "msg_id": "u16",
+ "at": "2027-01-09T09:02:38.691Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-09",
+   "jalali": "1405-10-19",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u16",
+   "text": "دربارهٔ هزینه: ۴۳ برای من یعنی نشد، سقفم ۴۰ بود."
+  },
+  "prev": [
+   {
+    "id": "u14",
+    "text": "اینترنت وصل شد دیروز."
+   },
+   {
+    "id": "u15",
+    "text": "ودیعه رو نداد، گفت دو هفته دیگه. نشد."
+   }
+  ],
+  "reply": "با تحملِ خودت: سقفت ۴۰ بود و ۴۳ شد، پس پیش‌بینیِ هزینه نشد.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 35
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t6#n1",
+     "name": "پس‌انداز",
+     "value": "140",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۴۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t11#k1",
+     "target": "",
+     "old": "فکر کنم ثبت‌نام نشد",
+     "fix": "همون درسته، شد",
+     "msg_id": "u11"
+    },
+    {
+     "id": "t13#k1",
+     "target": "",
+     "old": "باربری اومد، عصرِ شنبه سرِ وقت",
+     "fix": "نشد — دو تا کارتن نیومده بود",
+     "msg_id": "u13"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «۴۳ میلیون شد»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «۴۳ میلیون شد»? options: hit | miss"
+   },
+   "fcasts_settled": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "outcome": "miss",
+     "msg_id": "u13",
+     "quote": "نشد — دو تا کارتن نیومده بود"
+    },
+    {
+     "id": "t3#fch1",
+     "text": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه",
+     "p": 65,
+     "outcome": "hit",
+     "msg_id": "u12",
+     "quote": "خونهٔ رشت هم از پنج‌شنبه خالی بود"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "p": 70,
+     "outcome": "hit",
+     "msg_id": "u11",
+     "quote": "ثبت‌نام شد."
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50,
+     "outcome": "miss",
+     "msg_id": "u15",
+     "quote": "ودیعه رو نداد، گفت دو هفته دیگه. نشد."
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "outcome": "hit",
+     "msg_id": "u14",
+     "quote": "اینترنت وصل شد دیروز."
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u16\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t4#fc2\",\n      \"outcome\": \"miss\",\n      \"span\": \"۴۳ برای من یعنی نشد\",\n      \"approx_span\": \"حدودِ\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [\n    {\n      \"question_id\": \"q_which_1\",\n      \"value\": \"no\",\n      \"value_span\": \"نشد\",\n      \"span\": \"۴۳ برای من یعنی نشد\"\n    }\n  ],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u16",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t4#fc2",
+    "outcome": "miss",
+    "span": "۴۳ برای من یعنی نشد",
+    "approx_span": "حدودِ"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [
+   {
+    "question_id": "q_which_1",
+    "value": "no",
+    "value_span": "نشد",
+    "span": "۴۳ برای من یعنی نشد"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t16_1",
+   "kind": "Verdict",
+   "at": "2027-01-09T09:02:38.691Z",
+   "src_msg": "u16",
+   "span": "۴۳ برای من یعنی نشد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t16",
+   "payload": {
+    "fc_id": "t4#fc2",
+    "outcome": "miss",
+    "answers_q": "q_which_1",
+    "nums9": [
+     43
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "fcast_verdict",
+   "i": 0,
+   "reason": "A13B: these words answer q_which_1 (not the card shown right before) and name the forecast «هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه» of that card — her direct verdict, booked; the card closes"
+  },
+  {
+   "field": "fcast_verdict",
+   "i": 0,
+   "reason": "FCTOL: her verdict «۴۳ برای من یعنی نشد» rules on the number the page asked her about (q_which_1) — booked, that question closed"
+  },
+  {
+   "field": "answers",
+   "i": 0,
+   "reason": "held (Q4a, R3): q_which_1 is not the page question shown right before her message — nothing bound"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 17005,
+ "usage": null
+}
