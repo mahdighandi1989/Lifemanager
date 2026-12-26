@@ -66,8 +66,8 @@
     return null;
   }
   function irrevFields() { var E = EV(); return E && E.IRREVERSIBLE ? E.IRREVERSIBLE : ["retract", "plan_done", "deadline_done", "fcast_verdict", "goal_update", "answers"]; }
-  function asksField(field, options) {
-    var E = EV(); if (E && E.asks) return E.asks({ field: field, options: options || [] });
+  function asksField(field, options, page8) {
+    var E = EV(); if (E && E.asks) return E.asks(page8 ? { field: field, options: options || [], page8: true } : { field: field, options: options || [] });   // ml2-b8: page8 = the page's own FCUPD card
     var AF = irrevFields().concat(["problem_ref", "calc"]); return has(AF, field) || (field === "fcast" && (options || []).length >= 2);
   }
 
@@ -85,7 +85,7 @@
     if (!has(Q.KINDS, kind)) return { c: null, reason: "unknown kind " + kind };
     if (!str(o.key)) return { c: null, reason: "no key (the producer's identity)" };
     if (kind === "which") {
-      if (!asksField(field, vars.options)) return { c: null, reason: "quiet hold: an uncertain " + field + " asks nothing (the coach may ask)" };
+      if (!asksField(field, vars.options, vars.page8 === true)) return { c: null, reason: "quiet hold: an uncertain " + field + " asks nothing (the coach may ask)" };
       if (field === "fcast") kind = "fcast_p";
     }
     return { c: { kind: kind, field: field, key: str(o.key), options: OPTIONS[kind].slice(), irreversible: has(irrevFields(), field), effect: copy(o.effect || null), vars: vars, src: str(o.src) }, reason: "" };
@@ -183,7 +183,7 @@
     ((x && x.asks) || []).forEach(function (a) {
       var kind = a.kind === "which" && a.field === "fcast" ? "fcast_p" : str(a.kind);
       out.push({ kind: kind, field: str(a.field), key: [str(a.src_msg), kind, str(a.field), str(a.i)].join("|"), src: "ev49",
-        vars: { span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, effect: { field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) } });
+        vars: Object.assign({ span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, a.page8 === true ? { page8: true } : {}), effect: { field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) } });
     });
     ((st && st.asks) || []).forEach(function (a) {
       if (!evs[a.ev]) return;   // an older refusal is already in the queue from its own turn

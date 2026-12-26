@@ -68268,7 +68268,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      irreversible effect — the irreversible fields, problem_ref (which problem's lines a later fix rewrites), calc (edges drive rewrites) and a
      forecast with two readings of a number she wrote (share vs confidence). Every other field is a quiet hold (the coach may ask in its reply). */
   EV.ASK_FIELDS = EV.IRREVERSIBLE.concat(["problem_ref", "calc"]);
-  EV.asks = function (u) { return !!u && (EV.ASK_FIELDS.indexOf(u.field) >= 0 || (u.field === "fcast" && (u.options || []).length >= 2)); };
+  EV.asks = function (u) { return !!u && (EV.ASK_FIELDS.indexOf(u.field) >= 0 || (u.field === "fcast" && (u.options || []).length >= 2) || (u.field === "fcast_update" && u.page8 === true && (u.options || []).length >= 2 && flagOn("ML2_FCUPD"))); };   // ml2-b8 (FCUPD): the page's own «which forecast is this confidence for?» is a closed question (never the model's uncertain update)
   /* problem-bound fields: when problem_ref is uncertain, their items without a problem of their own wait for her answer */
   EV.PROBLEM_BOUND = ["parts.data", "parts", "calc", "results", "check", "guess"];
   /* ml2-b3 (ruling Q5): the report items that carry their own problem_ref since ml2.x6 are held too while the message's problem is
@@ -68913,7 +68913,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           var why8 = "«" + sp8 + "» " + (work8.length ? "is a step of her working in this message (" + work8.join(", ") + ")" : "restates an open forecast");
           if (!tg8) { var cs8 = (rest8.length ? rest8 : openFc).map(function (x) { return str(x.text || x.q); });
             skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; which row her " + str(f.p_span) + " is for is not told apart: nothing booked, ONE card" });
-            if (cs8.length >= 2) asks.push({ kind: "which", field: "fcast_update", i: i, span: str(f.p_span) || sp8, options: cs8, src_msg: mid, why: "FCUPD: a confidence with no claim of its own — which forecast?" });
+            if (cs8.length >= 2) asks.push({ kind: "which", field: "fcast_update", i: i, span: str(f.p_span) || sp8, options: cs8, src_msg: mid, page8: true, why: "FCUPD: a confidence with no claim of its own — which forecast?" });
             return ""; }
           if (tg8.p != null && V.numEq(Number(tg8.p), Number(f.p))) { skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — her " + str(f.p_span) + " is the p «" + str(tg8.text || tg8.q) + "» already has: nothing changes" }); return ""; }
           skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; her " + str(f.p_span) + " updates «" + str(tg8.text || tg8.q) + "» (" + str(tg8.id) + ", " + how8 + ") in place" });
@@ -70663,8 +70663,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return null;
   }
   function irrevFields() { var E = EV(); return E && E.IRREVERSIBLE ? E.IRREVERSIBLE : ["retract", "plan_done", "deadline_done", "fcast_verdict", "goal_update", "answers"]; }
-  function asksField(field, options) {
-    var E = EV(); if (E && E.asks) return E.asks({ field: field, options: options || [] });
+  function asksField(field, options, page8) {
+    var E = EV(); if (E && E.asks) return E.asks(page8 ? { field: field, options: options || [], page8: true } : { field: field, options: options || [] });   // ml2-b8: page8 = the page's own FCUPD card
     var AF = irrevFields().concat(["problem_ref", "calc"]); return has(AF, field) || (field === "fcast" && (options || []).length >= 2);
   }
 
@@ -70682,7 +70682,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!has(Q.KINDS, kind)) return { c: null, reason: "unknown kind " + kind };
     if (!str(o.key)) return { c: null, reason: "no key (the producer's identity)" };
     if (kind === "which") {
-      if (!asksField(field, vars.options)) return { c: null, reason: "quiet hold: an uncertain " + field + " asks nothing (the coach may ask)" };
+      if (!asksField(field, vars.options, vars.page8 === true)) return { c: null, reason: "quiet hold: an uncertain " + field + " asks nothing (the coach may ask)" };
       if (field === "fcast") kind = "fcast_p";
     }
     return { c: { kind: kind, field: field, key: str(o.key), options: OPTIONS[kind].slice(), irreversible: has(irrevFields(), field), effect: copy(o.effect || null), vars: vars, src: str(o.src) }, reason: "" };
@@ -70780,7 +70780,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     ((x && x.asks) || []).forEach(function (a) {
       var kind = a.kind === "which" && a.field === "fcast" ? "fcast_p" : str(a.kind);
       out.push({ kind: kind, field: str(a.field), key: [str(a.src_msg), kind, str(a.field), str(a.i)].join("|"), src: "ev49",
-        vars: { span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, effect: { field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) } });
+        vars: Object.assign({ span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, a.page8 === true ? { page8: true } : {}), effect: { field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) } });
     });
     ((st && st.asks) || []).forEach(function (a) {
       if (!evs[a.ev]) return;   // an older refusal is already in the queue from its own turn

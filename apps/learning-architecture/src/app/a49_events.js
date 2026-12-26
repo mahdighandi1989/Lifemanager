@@ -52,7 +52,7 @@
      irreversible effect — the irreversible fields, problem_ref (which problem's lines a later fix rewrites), calc (edges drive rewrites) and a
      forecast with two readings of a number she wrote (share vs confidence). Every other field is a quiet hold (the coach may ask in its reply). */
   EV.ASK_FIELDS = EV.IRREVERSIBLE.concat(["problem_ref", "calc"]);
-  EV.asks = function (u) { return !!u && (EV.ASK_FIELDS.indexOf(u.field) >= 0 || (u.field === "fcast" && (u.options || []).length >= 2)); };
+  EV.asks = function (u) { return !!u && (EV.ASK_FIELDS.indexOf(u.field) >= 0 || (u.field === "fcast" && (u.options || []).length >= 2) || (u.field === "fcast_update" && u.page8 === true && (u.options || []).length >= 2 && flagOn("ML2_FCUPD"))); };   // ml2-b8 (FCUPD): the page's own «which forecast is this confidence for?» is a closed question (never the model's uncertain update)
   /* problem-bound fields: when problem_ref is uncertain, their items without a problem of their own wait for her answer */
   EV.PROBLEM_BOUND = ["parts.data", "parts", "calc", "results", "check", "guess"];
   /* ml2-b3 (ruling Q5): the report items that carry their own problem_ref since ml2.x6 are held too while the message's problem is
@@ -697,7 +697,7 @@
           var why8 = "«" + sp8 + "» " + (work8.length ? "is a step of her working in this message (" + work8.join(", ") + ")" : "restates an open forecast");
           if (!tg8) { var cs8 = (rest8.length ? rest8 : openFc).map(function (x) { return str(x.text || x.q); });
             skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; which row her " + str(f.p_span) + " is for is not told apart: nothing booked, ONE card" });
-            if (cs8.length >= 2) asks.push({ kind: "which", field: "fcast_update", i: i, span: str(f.p_span) || sp8, options: cs8, src_msg: mid, why: "FCUPD: a confidence with no claim of its own — which forecast?" });
+            if (cs8.length >= 2) asks.push({ kind: "which", field: "fcast_update", i: i, span: str(f.p_span) || sp8, options: cs8, src_msg: mid, page8: true, why: "FCUPD: a confidence with no claim of its own — which forecast?" });
             return ""; }
           if (tg8.p != null && V.numEq(Number(tg8.p), Number(f.p))) { skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — her " + str(f.p_span) + " is the p «" + str(tg8.text || tg8.q) + "» already has: nothing changes" }); return ""; }
           skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; her " + str(f.p_span) + " updates «" + str(tg8.text || tg8.q) + "» (" + str(tg8.id) + ", " + how8 + ") in place" });
