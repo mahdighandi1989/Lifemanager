@@ -3,7 +3,8 @@
 // the b9 set + the b10 flags (ML2_A13D, ML2_FCHELDV, ML2_FCSUBJ), recorded outputs only (tests/ml2_fc_replay.js). Each change is classed:
 //   note     only new skip notes of the b10 rules (A13D «the card is about …», FCSUBJ «shown as …»): nothing booked, asked or shown changes
 //   subj     an FC row gains subj (FCSUBJ: the claim as she reads it); id, claim q, p, due, verdict unchanged
-//   BEHAVIOUR anything else (an event, a card, a held-verdict line, a verdict / p of a row) — each must be one of the b10 fixes
+//   close    a parked hit / miss card withdrawn because the forecast it carries (A13D) is settled — nothing she sees changes
+//   BEHAVIOUR anything else (also any other change of a page card's end status) (an event, a card, a held-verdict line, a verdict / p of a row) — each must be one of the b10 fixes
 // — was: ml2-b9 changes.js (b8 set vs b8 + FCEV3).
 'use strict';
 const path = require('path');
@@ -22,9 +23,13 @@ for (const k of (which === 'all' ? ['run', 'run2', 'run3', 'run4', 'run5'] : [wh
   const qa = JSON.stringify(a.fc.map(row)), qb = JSON.stringify(b.fc.map(row));
   if (qa !== qb) out.push({ run: k, sid, t: 'rows', cls: 'BEHAVIOUR', b9: { fc: a.fc.map(row) }, b10: { fc: b.fc.map(row) } });
   else { const sj = b.fc.filter(f => f.subj).map(f => [f.id, f.q, f.subj]); if (sj.length) out.push({ run: k, sid, t: 'rows', cls: 'subj', subj: sj }); }
+  const cs = c => JSON.stringify((c.cards || []).map(x => [x[0], x[1]]));
+  if (cs(a) !== cs(b)) { const chg = b.cards.filter(x => { const y = (a.cards || []).find(z => z[0] === x[0]); return !y || y[1] !== x[1]; });
+    const closeOk = chg.every(x => x[1] === 'withdrawn' && x[2] && (b.fc.find(f => f.id === x[2]) || {}).outcome);
+    out.push({ run: k, sid, t: 'cards', cls: closeOk ? 'close' : 'BEHAVIOUR', b9: { cards: a.cards }, b10: { cards: b.cards } }); }
 }
 out.forEach(c => { console.log('## ' + c.cls + ' ' + c.run + ' ' + c.sid + ' t' + c.t + (c.subj ? ' ' + JSON.stringify(c.subj) : '') + (c.notes && c.notes.length ? '  notes ' + JSON.stringify(c.notes) : ''));
-  if (c.cls === 'BEHAVIOUR') ['b9', 'b10'].forEach(m => console.log('  ' + m + ' ' + JSON.stringify(c[m]))); });
+  if (c.cls === 'BEHAVIOUR' || c.cls === 'close') ['b9', 'b10'].forEach(m => console.log('  ' + m + ' ' + JSON.stringify(c[m]))); });
 const n = cl => out.filter(c => c.cls === cl).length;
-console.log('changed: ' + out.length + ' · note ' + n('note') + ' · subj ' + n('subj') + ' · BEHAVIOUR ' + n('BEHAVIOUR'));
+console.log('changed: ' + out.length + ' · note ' + n('note') + ' · subj ' + n('subj') + ' · close ' + n('close') + ' · BEHAVIOUR ' + n('BEHAVIOUR'));
 if (process.argv.includes('--json')) require('fs').writeFileSync(process.argv[process.argv.indexOf('--json') + 1], JSON.stringify(out, null, 1));

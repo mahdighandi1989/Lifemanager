@@ -412,6 +412,9 @@
     else asked = x.asks;
     /* ml2-b5 (EV49 ML2_FCTOL): a verdict booked as her ruling of a page hit / miss question closes that question (kept, withdrawn with why) */
     if (QQ && bx.q51) x.events.forEach(function (e) { var aq = e.kind === "Verdict" && str((e.payload || {}).answers_q); if (aq) bx.q51 = QQ.close(bx.q51, aq, "settled by her direct verdict (" + e.id + ")"); });
+    /* ml2-b10 (EV49 ML2_A13D): a hit / miss card that carries its forecast closes when that forecast is settled (her verdict is its answer) */
+    if (QQ && bx.q51 && fl6("ML2_A13D")) x.events.forEach(function (e) { if (e.kind !== "Verdict") return; var fid = str((e.payload || {}).fc_id);
+      ((bx.q51 || {}).qs || []).forEach(function (q) { if (q && fid && str((q.vars || {}).fc_id) === fid && /^(wait|open|parked)$/.test(str(q.status))) bx.q51 = QQ.close(bx.q51, q.id, "its forecast " + fid + " is settled by her verdict (" + e.id + ")"); }); });
     return { x: x, fr: fr, qt: qt, asked: asked };
   };
   SH.box = box;
