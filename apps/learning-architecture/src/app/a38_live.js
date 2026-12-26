@@ -4352,7 +4352,9 @@
   /* دورِ ۲۰ (RO1): پیوندِ رکورد با تکهٔ اصلاح‌شده — span (جملهٔ منبع؛ برای رکوردِ کهنهٔ بی span همان بندی از پیام که مقدارش را دارد) یا key ِ گزارشِ مدل */
   /* دورِ ۲۱ (R3f): تکهٔ پیشینِ D که در این متن هست (چند تکه ⇒ نخستین تکهٔ حاضر) */
   function dOf(D, t) { if (!D) return ""; if (!(D.parts || []).length || fzHas(t, D.o)) return D.o; var p = D.parts.filter(function (q) { return (q.win && fzHas(t, q.win)) || fzHas(t, q.o); })[0]; return p ? (p.win && fzHas(t, p.win) ? p.win : p.o) : D.parts[0].o; }
-  function fragClause(text, frag) { if (frag && typeof frag === "object") frag = dOf(frag, text); var C = clauses(text); return C.filter(function (c) { return fzHas(c, frag); })[0] || srcSpan(text, frag) || txt(text); }
+  function D37q(D, q) { return D && typeof D === "object" && q && !D.ctx31 && A.E37 && A.E37.on() ? Object.assign({}, D, { ctx31: String(q) }) : D; }   // engine37 E4: carry the model's quote
+  function fragClause(text, frag) { if (frag && typeof frag === "object" && frag.ctx31 && A.E37 && A.E37.on()) { var c37 = A.E37.quoteClause(text, frag, clauses, fzHas); if (c37) return c37; }   // engine37 E4: the clause the model quoted
+    if (frag && typeof frag === "object") frag = dOf(frag, text); var C = clauses(text); return C.filter(function (c) { return fzHas(c, frag); })[0] || srcSpan(text, frag) || txt(text); }
   function slotVal(x) { var v = x.kind === "step" ? ((x.obj.out && x.obj.out.what) || (x.obj.chatRep && x.obj.chatRep.what) || x.obj.text) : x.obj[x.key]; return typeof v === "string" ? v : ""; }
   var KEY_KIND = { datum: ["u", "draft", "stmt"], fact: ["u", "draft", "stmt"], data: ["u", "draft", "stmt"], guess: ["guess"], plan: ["plan", "stepPlan"], step: ["step", "stepPlan"], lesson: ["lesson"], verdict: ["verdict"], ans: ["ans"], stmt: ["stmt"], statement: ["stmt"], deadline: ["deadline"], card: ["card"] };
   function keyHit(x, key) { if (!key) return false; var k = String(key), kk = k.split(":")[0].toLowerCase(); if ((KEY_KIND[kk] || []).indexOf(x.kind) < 0) return false; var id = k.split(":").slice(1).join(":");
@@ -4855,6 +4857,7 @@
         if (p.at29) q.at29 = p.at29;   // دورِ ۲۹ (C89): جفتِ اصلاحِ پیشینِ هنوز جاری
         if (p.from35) q.from35 = p.from35;   // دورِ ۳۵ (C29-14): زمانِ نخستین گفتنِ همان دادهٔ دیگر
         if (p.src35) q.src35 = p.src35;   // دورِ ۳۵ (C32-7): پیامِ منبعِ نخستِ همان داده
+        if (p.cl29) q.cl37 = String(p.cl29);   // engine37 E4: the datum's own clause in its source message
         if (p.since29) q.since29 = p.since29;   // دورِ ۲۹ (C142): مقدارِ میانیِ زنجیره — فقط در نوشته‌های پس از اصلاحِ پیشین
         if (p.cid31) q.cid31 = p.cid31; if (p.oth31) q.oth31 = true; if (p.h33) q.h33 = true;   // دورِ ۳۱: کدام داده (ریشهٔ زنجیرهٔ ثبت) — جفتِ جایگزینِ alt31 فقط از دادهٔ دیگر
         pairs.push(q); return; }
@@ -4912,7 +4915,8 @@
     var magW35 = function (o) { try { return /^[\s\u200c]*(?:هزار|میلیون|میلیارد|میلیار)/.test(String(RC[o.ri].t || "").slice(o.e, o.e + 14)); } catch (e) { return false; } };
     /* دورِ ۳۵ (stale35، C32-7 C s23 «مهمونا ۱۸ ⇒ ۱۶» ⇒ «۳»: «۲۴ ÷ ۸» ِ تکه‌های کیک هم با «تخم‌مرغ ۸ ⇒ ۹» هم‌رقم بود و هم با «هر کیک ۸ ⇒ ۱۰ تیکه»): وقتی چند دادهٔ ثبت‌شده با یک عدد
        هم‌رقم‌اند، داده‌ای که پیامِ منبعِ نخستش **همین پیام** است همان داده است (منبع، نه رقم)؛ بی چنین منبعی همان ترتیبِ پیشین. قرنطینه: Q31.S35_FROM. */
-    var rootOf = function (o) { var r35 = rootOf0(o); if (!r35 || (A.Q31 && A.Q31.S35_FROM)) return r35; var mid = RC[o.ri].mid; if (!mid || r35.q.src35 === mid) return r35;
+    var rootOf = function (o) { var r37 = rootOf35(o); return A.E37 && A.E37.on() && r37 ? A.E37.rootKeep(o, r37, RC, opt) : r37; };   // engine37 E4 (a50_engine37.js)
+    var rootOf35 = function (o) { var r35 = rootOf0(o); if (!r35 || (A.Q31 && A.Q31.S35_FROM)) return r35; var mid = RC[o.ri].mid; if (!mid || r35.q.src35 === mid) return r35;
       for (var i = 0; i < pairs.length; i++) { var q = pairs[i]; if (q === r35.q || q.src35 !== mid || !ucompat25(ufam(q.u), ufam(o.u)) || o.struct) continue; var k = q.u && o.u && UFAC[q.u] && UFAC[o.u] ? ufac(o.u) / ufac(q.u) : 1; if (veq(q.a, o.v * k)) return { q: q, st: "old" }; } return r35; };
     var rootOf0 = function (o) { for (var i = 0; i < pairs.length; i++) { var q = pairs[i]; if (!ucompat25(ufam(q.u), ufam(o.u)) || o.struct || !!q.pct !== !!o.pct && q.pct != null) continue;
         if (q.u && UFAC[q.u] && !(A.Q31 && A.Q31.S35_MAG) && magW35(o)) continue; var k = q.u && o.u && UFAC[q.u] && UFAC[o.u] ? ufac(o.u) / ufac(q.u) : 1; if (veq(q.a, o.v * k)) return { q: q, st: "old" }; if (!q.nore && veq(q.b, o.v * k)) return { q: q, st: "new" }; } return null; };
@@ -5783,8 +5787,8 @@
           if (vb36) { (b36.verdictHist = b36.verdictHist || []).push({ verdict: b36.verdict, chkRes: b36.chkRes || "", chkBy: b36.chkBy || "", at: at36, why: why36, src: msgId(m), by: "model" }); ch.push({ kind: "verdict", label: "حکمِ وارسی", old: chkVerdFa28(b36.verdict), new: "کنار رفت (بر جوابِ اصلاح‌شده بود)" }); b36.superseded = { at: at36, was: b36.verdict, why: why36 }; b36.verdict = "unverified"; b36.chkBy = "superseded"; }
           if (RS36.indexOf("solved") >= 0) { (L36.stateHist = L36.stateHist || []).push({ state: "solved", at: at36, was: L36.stateAt || "", why: why36 }); L36.state = "open"; L36.reopened = { at: at36, why: why36 }; ch.push({ kind: "state", label: "«حل شد»", old: "حل شد", new: "کنار رفت — اجرا دوباره باز شد", why: why36 }); }
           if (ch.length) { (L36.retracts = L36.retracts || []).push({ at: at36, sess: se.id, mid: msgId(m), frag: clip(frag || "", 300), fix: clip(o.fix || "", 300), what: "ans", by: "model", corr: o.corr || "", changed: ch.slice(), ans36: true }); S.put(pg36); } } } catch (e36) { console.warn(e36); } }
-    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
-    try { if (!ansRes35(o) && (ch1.length || asks.length || msgInWin26(se, pid, m) || HELD31.length)) { var sc24 = staleMark(pid, D, { at: nowISO(), src: msgId(m), sess: se.id, cur30: cur || "", fix31: o.fix || "", cm: cm ? msgId(cm) : "", mAt: m.at || "", cAt: (cm && cm.at) || "", clause: fragClause(m.text, D), ord27: ord27Of(se, m, D, { cur: cm && cm !== m ? cm : null }) }); if (sc24) ch.push(sc24); } } catch (e) { console.warn(e); }   // دورِ ۲۴ (R3، B24·D17)؛ دورِ ۲۶ (Q2): پیامِ اصلاح‌شده در پنجرهٔ همین مسئله
+    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D37q(D, frag)), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
+    try { if (!ansRes35(o) && (ch1.length || asks.length || msgInWin26(se, pid, m) || HELD31.length)) { var sc24 = staleMark(pid, D, { at: nowISO(), src: msgId(m), sess: se.id, cur30: cur || "", fix31: o.fix || "", cm: cm ? msgId(cm) : "", mAt: m.at || "", cAt: (cm && cm.at) || "", clause: fragClause(m.text, D37q(D, frag)), ord27: ord27Of(se, m, D, { cur: cm && cm !== m ? cm : null }) }); if (sc24) ch.push(sc24); } } catch (e) { console.warn(e); }   // دورِ ۲۴ (R3، B24·D17)؛ دورِ ۲۶ (Q2): پیامِ اصلاح‌شده در پنجرهٔ همین مسئله
     try { fill31(pid); } catch (e31) { console.warn(e31); }
     /* دورِ ۲۱ (R3h، B·D13 s19): اصلاحِ گفت‌وگو هم حبابِ منبع را نشان می‌زند (همان m.corr ِ ✏️) — یک بار برای هر تکه */
     var PT = (D.parts || []).length > 1 ? D.parts.map(function (p) { return { frag: p.o, fix: p.n }; }) : [{ frag: D.o, fix: D.n }];
@@ -6043,6 +6047,7 @@
     ["هفته", "wk"], ["روز", "day"],
     /* دورِ ۲۶ (Q2، C25-4/C25-15 pwC1 «باغ ۲ هکتاره … پس ۲۰۰۰۰ متر مربع × ۰٫۰۰۵ متر = ۱۰۰»): هکتار یکای مساحت است (۱ هکتار = ۱۰٬۰۰۰ مترمربع، تعریفِ یکا) */
     ["هکتار", "ha"], ["فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند", "dom"]];
+  if (A.E37 && A.E37.unitsInto) A.E37.unitsInto(UNITS);   // engine37 E1 (REBUILD37): the second is a unit of time — owner: a50_engine37.js
   var UNIT_RAW = UNITS.slice();
   /* دورِ ۲۳ (Q4، بانکِ R23 #91 «۱۲ نفرن»): «ـن/ـند» ِ محاوره (= هستند) پس از واحد هم همان واحد است */
   UNITS = UNITS.map(function (u) { return [new RegExp("(^|[^a-zء-ی])(?:" + u[0] + ")(?=ی|ه|ن(?:د)?(?![a-zء-ی])|[^a-zء-ی]|$)", "g"), u[1]]; });
@@ -6057,6 +6062,7 @@
      B·D2 bp2 «پنجاه متر مربع» = «۵۰ مترمربع»، «۱۵ سانتی‌متر» = «۱۵۰ میلی‌متر»؛ A22-17 s07 «۹ سانت» = «۹ سانتی‌متر»؛ C22-5 s29 «محیط ۴۰ متر» = «۴۰ متر لبه»؛
      C22-8 «۱ پیمانه» = «۱ پیمونه»؛ D s37 «بر ۴» ≠ «رقمِ اول ۴» (عددِ تنها بی واحد و بی همسایهٔ مشترک هرگز همان واقعیت نیست). */
   var UFAC = { km: ["len", 1000], m: ["len", 1], cm: ["len", 0.01], mm: ["len", 0.001], m2: ["area", 1], ha: ["area", 10000], m3: ["vol", 1], lit: ["vol", 0.001], kg: ["mass", 1], g: ["mass", 0.001], min: ["time", 1], hr: ["time", 60], cup: ["cup", 1], lb: ["lb", 1], deg: ["deg", 1], ppl: ["ppl", 1], toman: ["money", 10], rial: ["money", 1], mg: ["mass", 0.000001], wk: ["days", 7], day: ["days", 1], dom: ["dom", 1] };   // دورِ ۲۳ (Q4، بانکِ R23 #102): «میلی‌گرم» گرم نیست
+  if (A.E37 && A.E37.ufacInto) A.E37.ufacInto(UFAC, UCAN);   // engine37 E1: its factor (1 min = 60 s)
   var UNIT_AT = UNIT_RAW.map(function (u) { return [new RegExp("^[\\s]*(?:" + u[0] + ")(?=ی|ه|ن(?:د)?(?![a-zA-Zء-ی])|[\u064B-\u0652\u0654]|[^a-zA-Zء-ی]|$)", "i"), u[1]]; });   // دورِ ۲۶ (Q2): کسرهٔ اضافه («۴ مترِ روی بام») مرزِ واحد است
   function unitAt(t, i) { var x = String(t).slice(i, i + 28).replace(/[‌‏‎]/g, " ").replace(/ي/g, "ی").replace(/ك/g, "ک"); for (var k = 0; k < UNIT_AT.length; k++) { var m = UNIT_AT[k][0].exec(x); if (m) return { u: UNIT_AT[k][1], len: m[0].length }; } return null; }
   var NUMW_V = { "یک": 1, "یه": 1, "دو": 2, "سه": 3, "چهار": 4, "پنج": 5, "شش": 6, "شیش": 6, "هفت": 7, "هشت": 8, "نه": 9, "ده": 10, "یازده": 11, "دوازده": 12, "سیزده": 13, "چهارده": 14, "پانزده": 15, "پونزده": 15,
@@ -6475,7 +6481,7 @@
       RC = RC.filter(function (x) { return x.zone !== "ctx" || !RC.some(function (y) { return y.zone !== "ctx" && nz(y.t) === nz(x.t); }); });
       /* دورِ ۳۱ (C199): مقدارِ تازه بازه است ⇒ هر وابسته با دو سر (و میانه) از همان تابع؛ ثبتِ اصلاح ساخته نمی‌شود */
       var rg31 = o.fix31 && !D.parts && !range31(D.o) ? range31(o.fix31) : null;
-      if (rg31) { var itR = rangeItems31(se, D, rg31, RC, { src: o.mid || "", cm: o.cm || "", mAt: o.mAt || "", at: o.cAt || "" }, { clause: fragClause(String(o.src || ""), D) || String(o.clause || ""), qual30: o.cur30 ? qual30Of(o.cur30) : null });
+      if (rg31) { var itR = rangeItems31(se, D, rg31, RC, { src: o.mid || "", cm: o.cm || "", mAt: o.mAt || "", at: o.cAt || "" }, { clause: fragClause(String(o.src || ""), D37q(D, o.clause)) || String(o.clause || ""), qual30: o.cur30 ? qual30Of(o.cur30) : null });
         if (itR.length) { var U31 = function (X) { return X.filter(function (t, i) { return X.indexOf(t) === i; }); }, oT31 = numParts0(D)[0].o;
           (se.stale26 = se.stale26 || []).push({ at: nowISO(), src: o.mid || "", c29: "", from: { o: oT31, n: rg31.text }, rg31: true, items: itR.map(function (x) { return { k: x.k, lab: x.lab, raw: x.raw, v: x.v, re: null, rg: x.rg, ask: !!x.ask, mag: x.mag || 0, dec30: !!x.dec30 }; }) }); if (se.stale26.length > 20) se.stale26 = se.stale26.slice(-20); S.put(se);
           return { kind: "stale", label: "عددهای حساب‌شده از «" + clip(oT31, 30) + "»", old: U31(itR.map(function (x) { return fmtV30(x); })).join("، "), "new": "کهنه پس از اصلاح — با بازهٔ «" + clip(rg31.text, 40) + "» دوباره حساب شود (" + U31(itR.map(function (x) { return fmtV30(x) + " ⇒ " + fmtRg31(x); })).join("، ") + ")", why: "این عددها در نوشتهٔ خودش حاصلِ حساب از «" + clip(oT31, 30) + "» بودند؛ مقدارِ تازه بازه است" }; } }
@@ -6486,7 +6492,7 @@
       var o27s = null; if (ORD33) { try { var m31 = o.mid ? msgFind(se, o.mid) : null, cm31 = o.cm ? msgFind(se, o.cm) : null; o27s = m31 ? ord27Of(se, m31, D, { cur: cm31 && cm31 !== m31 ? cm31 : null }) : null;
           if (o27s && ch29 && ch29.e && ch29.e.src0 && ch29.e.src0 !== ch29.e.src) { var m0s = msgFind(se, ch29.e.src0); o27s = Object.assign({}, o27s, { preAt: m0s && m0s.at ? String(m0s.at) : "", edit: null }); } } catch (e31) { o27s = null; } }
       var pv35 = []; try { var fO35 = D.parts ? D.parts.map(function (p) { return p.o; }).join("، ") : D.o; pv35 = open35(se, function (x) { return (x.from && x.from.o === fO35) || (ch29 && ch29.prevE && x.c29 === ch29.prevE.id) || (ch29 && ch29.e && x.c29 === ch29.e.id); }, false); } catch (e35) { pv35 = []; }   // دورِ ۳۵ (R34-D-13)
-      var items = props29(RC, D, ch29, null, { clause: fragClause(String(o.src || ""), D) || String(o.clause || ""), qual30: o.cur30 ? qual30Of(o.cur30) : null, ord27: o27s, prev27: pv35 });
+      var items = props29(RC, D, ch29, null, { clause: fragClause(String(o.src || ""), D37q(D, o.clause)) || String(o.clause || ""), qual30: o.cur30 ? qual30Of(o.cur30) : null, ord27: o27s, prev27: pv35 });
      
       if (ch29 && (ch29.prevE || items.length)) { se.stale26h = se.stale26h || []; se.stale26 = (se.stale26 || []).filter(function (x) { if (ch29.prevE && x.c29 === ch29.prevE.id) { se.stale26h.push(Object.assign({ supAt: nowISO() }, x)); return false; }
           x.items = (x.items || []).filter(function (it) { var hit = items.some(function (y) { return y.k === it.k && veq(y.v, it.v); }); if (hit) se.stale26h.push({ supAt: nowISO(), from: x.from, item: it, c29: x.c29 || "" }); return !hit; }); return x.items.length > 0; }); }
@@ -6495,7 +6501,7 @@
       var oT = D.parts ? D.parts.map(function (p) { return p.o; }).join("، ") : D.o, nT = D.parts ? D.parts.map(function (p) { return p.n; }).join("، ") : D.n;
       var reF = U(uq30(sure).map(function (x) { return fmtV30(x) + " ⇒ " + fmtRe25(x); })), askF = U(askI.map(function (x) { return fmtV30(x); })).filter(function (t) { return !sure.some(function (x) { return fmtV30(x) === t; }); });
       var ent26 = { at: nowISO(), src: o.mid || "", c29: ch29 && ch29.e ? ch29.e.id : "", from: { o: oT, n: nT }, items: items.map(function (x) { return { k: x.k, lab: x.lab, raw: x.raw, v: x.v, re: x.re, ask: !!x.ask, blk35: x.blk35 || false, mag: x.mag || 0, dec30: !!x.dec30 }; }),
-        cl31: clip(fragClause(String(o.src || ""), D) || String(o.clause || ""), 300), D31: D.parts ? null : { o: D.o, n: D.n, cl29: D.cl29 || "" } };
+        cl31: clip(fragClause(String(o.src || ""), D37q(D, o.clause)) || String(o.clause || ""), 300), D31: D.parts ? null : { o: D.o, n: D.n, cl29: D.cl29 || "" } };
       (se.stale26 = se.stale26 || []).push(ent26); if (se.stale26.length > 20) se.stale26 = se.stale26.slice(-20);
       try { refresh31(se.stale26, ent26, se, function () { return RC; }); } catch (e31) { console.warn(e31); } S.put(se);   // دورِ ۳۱ (C89): پیشنهادهای نشان‌های بازِ دیگر با مقدارِ جاریِ همهٔ داده‌ها
       var lb35 = lab35(ch29, oT);

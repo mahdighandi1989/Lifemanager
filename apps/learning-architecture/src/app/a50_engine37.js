@@ -1,0 +1,103 @@
+/* ===== engine37 — the correction / take-back / stale / proposal engine, rebuilt as ONE module (REBUILD37, owner decision 2026-12-26) =====
+   Why: rounds 31–36 patched this family id by id inside a27 (retractRun20 / retractCheck / take36 journal), a38 (staleCore25 / pairs25 / proposals)
+   and a45 (ledger); each round closed ≈ 20 ids and opened as many in paths not reached before. This module owns the family's DECISIONS, one place
+   each (spec: docs/tours/polya-batch1/reports/rebuild37/engine37_spec.md). The old files only call in here at their existing entry points.
+   §10.2: meaning comes from the model's report (retract {msg, fix, old, key, what, rests}) or from provenance the page recorded itself
+   (the pending closed ask, the refused-correction note, the corrections' journal, the stored derivation of a computed value). The page only
+   verifies; it never reads meaning from her words by regex or digit equality.
+   Quarantine: APP.Q31.RB37_ENGINE37_OLD (presettable via window.__llaQ31) ⇒ every decision below returns «not mine» and the old path runs
+   unchanged (docs/overhaul/REMOVAL_CANDIDATES.md, «engine37»).
+   Loaded BEFORE a27/a38 (build.py order) so that a38's load-time unit table can take E1 below; everything else is called at run time. */
+(function (A) {
+  var E = A.E37 = A.E37 || {};
+  var Q = function () { return A.Q31 || (typeof window !== "undefined" && window.__llaQ31) || {}; };
+  E.on = function () { return !Q().RB37_ENGINE37_OLD; };
+  /* helpers that live inside a27 / a38 closures; each file hands its own in (E.h27 / E.h38) — one definition, not a copy */
+  var H = function (k) { return (E.h27 && E.h27[k]) || (E.h38 && E.h38[k]) || null; };
+  var nowIso = function () { return new Date().toISOString(); };
+  var clip = function (t, n) { t = String(t == null ? "" : t); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+  var txtOf = function (v) { return v == null ? "" : typeof v === "string" ? v : typeof v === "object" ? String(v.text || v.t || v.value || "") : String(v); };
+
+  /* ---------- E1 · units of time (R35-D-10, D dp2 p9–p10) ----------
+     «۱۰ ثانیه ⇐ یه دقیقه» was read as 10 ⇒ 1 (the unit table had no second), so 200 m (= 20 m/s × 10 s) was proposed as 20. A second is a unit of
+     the same «time» family as the minute (definition of the unit: 1 min = 60 s); with it the pair is converted to ONE unit before any proposal
+     (pairs25: q.b = b·fac(b)/fac(a)) ⇒ 200 ⇒ 1200, ½ min ⇒ 600. This is unit arithmetic on the model-reported old/fix, not meaning. */
+  E.UNITS_ADD = [["ثانیه|sec", "sec", "min"]];   // [pattern, canonical unit, insert before this canonical unit]
+  E.UFAC_ADD = { sec: ["time", 1 / 60] };
+  E.unitsInto = function (UNITS) { if (!E.on()) return UNITS;
+    E.UNITS_ADD.forEach(function (u) { if (UNITS.some(function (x) { return x[1] === u[1]; })) return; var i = UNITS.map(function (x) { return x[1]; }).indexOf(u[2]); UNITS.splice(i < 0 ? UNITS.length : i, 0, [u[0], u[1]]); });
+    return UNITS; };
+  E.ufacInto = function (UFAC, UCAN) { if (!E.on()) return; Object.keys(E.UFAC_ADD).forEach(function (k) { if (UFAC && !UFAC[k]) UFAC[k] = E.UFAC_ADD[k]; if (UCAN && !UCAN[k]) UCAN[k] = 1; }); };
+
+  /* ---------- E2 · take-back of a correction that is still only PENDING (A36-4, A s06 p15) ----------
+     The page asked «❓ اصلاحِ «۷ تا» به «۸ تا»؟» (corrAsk31, recorded with the id of the message that carried the correction); she never answered.
+     Later the model reports retract {msg: a phrase of THAT message, fix: the ask's OLD value}. Provenance says: the value being taken back was never
+     written anywhere — the only record of it is the pending ask. So: the ask is withdrawn, nothing in her records changes, one plain line; never a new
+     correction of her own line, never stale proposals. Verified: the quote is in the message the ask was recorded from (or is the ask's own quote),
+     the fix equals the ask's old value, and the model's old (if sent) equals the ask's fix. */
+  function sameV(a, b) { var V = H("vals33"), I = H("inV33"), qn = H("qNorm"); var va = V ? V(a) : [], vb = V ? V(b) : [];
+    if (va.length && vb.length && I) return I(va, vb) && I(vb, va); return !!qn && !!qn(a) && qn(a) === qn(b); }
+  E.pendTB = function (s, x, um) {
+    if (!E.on() || !s || !x || !um) return null; var C = s.coach || {}, P = C.corrAsk31, qn = H("qNorm"), mid = H("msgId19b"), isU = H("isUser"); if (!P || !qn || !mid || !isU) return null;
+    if (["open", "unclear"].indexOf(P.state) < 0) return null;
+    var frag = txtOf(x.msg || x.span || x.frag).trim(), fix = txtOf(x.fix).trim(), old = txtOf(x.old).trim(), q = qn(frag); if (!q || !fix) return null;
+    var M = (s.msgs || []).filter(function (m) { return isU(m) && m !== um && mid(m) === P.cur; })[0];
+    var inAsk = (P.items || []).some(function (y) { return y && y.x && qn(txtOf(y.x.msg)).indexOf(q) >= 0; });
+    if (!(M && qn(M.text).indexOf(q) >= 0) && !inAsk) return null;
+    var it = (P.items || []).filter(function (y) { return y && y.q && sameV(fix, y.q.old) && (!old || sameV(old, y.q.fix)); })[0]; if (!it) return null;
+    return { of: P.cur, item: it, line: "↩ اصلاحِ «" + clip(it.q.fix, 40) + "» را پس گرفتی — هنوز ثبت نشده بود (صفحه فقط پرسیده بود «" + clip(P.q, 60) + "»)؛ آن پرسش کنار رفت و «" + clip(it.q.old, 40) + "» همان‌طور که بود ماند. چیزی عوض نشد." };
+  };
+  /* the effect of E2, on the ask and on its journal rows (same shape ask32's answer leaves: P.state/P.ans, row.ans32) */
+  E.pendTBApply = function (s, P37, um) { try { var C = s.coach || {}, P = C.corrAsk31, mid = H("msgId19b"); if (!P) return;
+      var A0 = { at: nowIso(), by: mid ? mid(um) : "", t: clip(txtOf(um && um.text), 160), pol: "tb37", line: P37.line, tb37: true };
+      P.state = "withdrawn"; P.ans = A0;
+      (C.tb37 = C.tb37 || []).push({ at: A0.at, cur: A0.by, of: P.cur, q: P.q, items: JSON.parse(JSON.stringify(P.items || [])) });
+      (C.retracts || []).forEach(function (r) { if (r && r.cur === P.cur && r.ask31 === "confirm" && !r.ans32) r.ans32 = A0; });
+      if (C.retNote && C.retNote.cur === P.cur) { C.retNote.refused = ["خودش اصلاحِ «" + clip(P37.item.q.fix, 40) + "» را که صفحه فقط پرسیده بود پس گرفت — چیزی عوض نشد"]; C.retNote.shown = ""; C.retNote.ch = []; C.retNote.pend = []; }
+    } catch (e) { console.warn(e); } };
+
+  /* E2b · take-back of that withdrawal (A s06 p16 «آره، ۵۰ − ۴۲ = ۸؛ پس همون ۸ درسته»): the model quotes the message that withdrew the ask and
+     reports the ask's FIX ⇒ that is her «yes» to the original ask: the ask's own report is applied against the message it was recorded from
+     (exactly the path corrAnswer31 takes for «بله»). Verified by the withdrawal row (C.tb37) the page recorded, not by her words. */
+  E.unTB = function (s, x, um) {
+    if (!E.on() || !s || !x || !um) return null; var C = s.coach || {}, L = C.tb37 || [], qn = H("qNorm"), mid = H("msgId19b"), isU = H("isUser"); if (!L.length || !qn || !mid || !isU) return null;
+    var frag = txtOf(x.msg || x.span || x.frag).trim(), fix = txtOf(x.fix).trim(), q = qn(frag); if (!q || !fix) return null;
+    var M = (s.msgs || []).filter(function (m) { return isU(m) && m !== um && qn(m.text).indexOf(q) >= 0; }).pop(); if (!M) return null;
+    var T = L.filter(function (t) { return t && !t.undone && t.cur === mid(M); }).pop(); if (!T) return null;
+    var it = (T.items || []).filter(function (y) { return y && y.q && y.x && sameV(fix, y.q.fix); })[0]; if (!it) return null;
+    var um0 = (s.msgs || []).filter(function (m) { return isU(m) && mid(m) === T.of; })[0]; if (!um0) return null;
+    return { T: T, x: JSON.parse(JSON.stringify(it.x)), um: um0 };
+  };
+  E.unTBApply = function (s, U, umCur) { try { var C = s.coach || {}, P = C.corrAsk31, mid = H("msgId19b"); U.T.undone = { at: nowIso(), by: mid ? mid(umCur) : "" };
+      if (P && P.cur === U.T.of && P.state === "withdrawn") { P.state = "yes"; P.ans = { at: nowIso(), by: U.T.undone.by, t: clip(txtOf(umCur && umCur.text), 160), pol: "yes", tb37undo: true }; }
+    } catch (e) { console.warn(e); } };
+  /* her line for a TB37 refusal-shaped result (the a27 «این اصلاح انجام نشد: …» frame is wrong for a take-back that WAS done) */
+  E.errLine = function (e) { e = String(e || ""); return /^TB37:/.test(e) ? e.slice(5) : null; };
+
+  /* ---------- E4 · which written number IS the corrected datum (A s06 p16 «۴۲ ⇒ ۴۸», p15 «۵۶ ⇒ ۴۹، ۵۰ ⇒ ۴۳»; W2/W3 family) ----------
+     The stale engine took every occurrence equal in digits to the old value as the datum, so «۶ × ۷ = ۴۲» (7 workers per server) became a dependant of
+     «۷ تا می‌مونه» (licences left) in the same message. Provenance: the datum's own clause in its source message is recorded (cl29 ⇒ q.cl37, q.src35).
+     In that source message only the occurrence inside that clause is the datum; an equal number elsewhere in the same message is another quantity.
+     (Later messages keep the existing rule: her re-statements are matched as before.) */
+  E.rootKeep = function (o, r, RC, opt) { try {
+      if (!r || r.st !== "old" || !r.q) return r; var q = r.q, rc = RC[o.ri] || {}, t = String(rc.t || ""), cl = String((q.oth31 ? q.cl37 : (opt && opt.clause) || q.cl37) || "").trim();   // the current correction: the clause located from the model's quote; another datum: its recorded clause
+      if (!cl) return r; var i = t.indexOf(cl); if (i < 0) return r;   // the clause is not in this text ⇒ not the source message: the existing rule
+      if (q.src35 && rc.mid && rc.mid !== q.src35) return r;
+      return o.s >= i && o.s < i + cl.length ? r : null;
+    } catch (e) { return r; } };
+
+  /* the clause of her message that the MODEL quoted (D.ctx31 = retract.msg): the corrected occurrence is located by the report, not by the first clause
+     that happens to hold the same digits («۷ تا سرور داریم» ≠ «… ۷ تا می‌مونه»). The quote must hold the old value; otherwise the existing rule. */
+  E.quoteClause = function (text, D, clauses, fzHas) { try { var t = String(text || ""), q = String(D.ctx31 || "").trim(), o = String(D.o || "").trim();
+      if (!t || !q || !fzHas(t, q)) return "";
+      if (o && !fzHas(q, o) && !(D.parts || []).some(function (p) { return fzHas(q, p.o); })) return "";
+      var C = (clauses(t) || []).filter(function (c) { return fzHas(c, q); }); return C.length ? C[0] : q;
+    } catch (e) { return ""; } };
+
+  /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
+     fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
+     earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
+     an exact quote. The re-send is identified by the refused note the page recorded (same fix, a new quote), and checked against the refused message. */
+  var RESEND = /پیامِ فعلی|هیچ پیامِ پیشین|پیدا نشد/;
+  E.resendOk = function (reason) { return E.on() && RESEND.test(String(reason || "")); };
+})(APP);

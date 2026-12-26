@@ -4423,7 +4423,7 @@
   AS.CORR_RE20 = CORR20;
   /* دلیلِ رد به زبانِ ساده (سطرِ سامانه برای خودش) */
   function plainErr20(e) { e = String(e || "");
-    if (/^TB36:/.test(e)) return e.slice(5);   // دورِ ۳۶ (take36، A35-2): سطرِ راستِ دفتر، بی‌کم‌وکاست
+    if (/^TB3[67]:/.test(e)) return e.slice(5);   // engine37: TB37 = a take-back of a pending ask (a50_engine37.js E2) · دورِ ۳۶ (take36، A35-2): سطرِ راستِ دفتر، بی‌کم‌وکاست
     if (/آزمود و رد شد/.test(e)) return "آن نتیجه را خودت آزمودی و رد شد — «رد شد» همان می‌ماند؛ عددِ تازه نتیجهٔ تازهٔ توست، نه اصلاحِ حرفِ پیشین";   // دورِ ۲۳ (Q4، D23-7)
     return /هیچ پیامِ پیشین/.test(e) ? "آن تکه در پیام‌های قبلی پیدا نشد" : /همین پیامِ او نیست/.test(e) ? "مقدارِ درست در همین پیام نیامده بود" : /همان مقدارِ پیشین/.test(e) ? "مقدارِ درست با مقدارِ پیشین فرقی نداشت" :
       /به‌تنهایی|کدام عدد را اصلاح/.test(e) ? e : /پیامِ فعلی/.test(e) ? "آن تکه از همین پیامِ تازه نقل شده بود، نه از پیامِ قبلی" : /پرسش است/.test(e) ? "این پیام پرسش بود، نه اصلاح" : /دستیار یا دیگری/.test(e) ? "این اصلاحِ حرفِ دستیار یا کسِ دیگری بود، نه حرفِ خودت" : /نشانهٔ اصلاح/.test(e) ? "در این پیام نشانهٔ اصلاحِ حرفِ قبلی نبود" : e; }
@@ -5257,6 +5257,7 @@
     return { srcId: id, of: id, line: "اصلاحِ «" + clip(eFix, 40) + "» پیش‌تر هم ثبت نشده بود؛ «" + clip(eOld, 40) + "» همان‌طور که بود ماند" };
   }
   AS.tbNone36 = tbNone36;
+  if (A.E37) A.E37.h27 = { qNorm: qNorm, vals33: vals33, inV33: inV33, msgId19b: msgId19b, isUser: isUser, lastUserMsg: lastUserMsg };   // engine37 (REBUILD37): helpers the module calls
   /* دورِ ۳۶ (take36، A35-4): 🎯 هایی که مدرکِ داوری‌شان نقلِ همان پیامِ منشأ است ⇒ اصلاح کنارِ مدرک (judgedBy.corr36)، داوری با rests ِ مدل */
   function fcEv36(s, R, x) {
     var srcT = qNorm(String((R.src && R.src.text) || "")), q = qNorm(R.frag); if (!srcT || !q || srcT.indexOf(q) < 0 || typeof S.all !== "function") return null;
@@ -5291,6 +5292,9 @@
     /* fix36b (FILTER36 D1، C pwC1 p29): هر قلمِ گزارش با پیامِ خودش سنجیده می‌شود — فرستادنِ دوبارهٔ اصلاحِ ردشده با پیامِ همان اصلاح (opt.umOf)، بقیه با پیامِ کنونیِ او؛ قلمِ ردشده کنارِ قلمِ نشسته گم نمی‌شود (RF36) */
     var RF36 = [], umOf36 = function (x) { var u = opt && typeof opt.umOf === "function" ? opt.umOf(x) : null; return u || um; };
     (Array.isArray(xs) ? (opt && opt.edit ? xs : xs.slice(0, 3)) : [xs]).forEach(function (x0) { var e036 = errs.length, u36 = umOf36(x0), r36f = u36 !== um; (function (x) { var um = u36, mid = msgId19b(um); var R = retractCheck(s, x, um, { her31: !!(opt && opt.her31), act: (opt && opt.act) || null });
+      /* engine37 E2 (REBUILD37, A36-4): take-back of a correction that is still only a pending closed ask ⇒ the ask is withdrawn, nothing changes (a50_engine37.js) */
+      if (A.E37 && A.E37.on() && !(opt && (opt.edit || opt.her31))) { var P37 = A.E37.pendTB(s, x, um); if (P37) { A.E37.pendTBApply(s, P37, um); errs.push("TB37:" + P37.line); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: P37.of, ok: false, err: "TB37:" + P37.line, tb37: { of: P37.of }, x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
+        var U37 = A.E37.unTB(s, x, um); if (U37) { A.E37.unTBApply(s, U37, um); x = U37.x; um = U37.um; mid = msgId19b(um); R = retractCheck(s, x, um, { her31: true, act: null }); } }
       /* پایلوتِ F8: گزارشی که نقل‌هایش وارسی شد ولی نشانه‌ای جور نبود ⇒ یک پرسشِ بسته (ذخیرهٔ «پرسیده شد»، نه اصلاح) */
       var cf31 = function () { var xq32 = JSON.parse(JSON.stringify(x)); if (R.q31 && R.q31.fixN) xq32.fix = R.q31.fixN; Q31L.push({ x: xq32, q: R.q31, hints: R.hints || [] }); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, ask31: "confirm", err: R.err, hints: R.hints || [], x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); };
       /* ادغامِ دورِ ۳۵ (merge35، A33-8 A s02 p21 «باشه، پس ۳ تا میله» روی درختِ stale35 + take35): با S35_ANS ِ stale35 اصلاحِ جوابِ p20 دیگر نتیجه را «ردشده» نمی‌کند، پس نگهبانِ
@@ -5491,6 +5495,7 @@
   function snap36(s, um) { var k = String(s.id || "") + "|" + msgId19b(um); if (!SN36 || SN36.k !== k) { var N = s.coach && s.coach.retNote; SN36 = { k: k, N: N ? JSON.parse(JSON.stringify(N)) : null, used: [] }; } return SN36; }
   function cands36(s, N0, um) { if (Q31.M36_RETRY || !N0) return []; var U = (s.msgs || []).filter(isUser), i = U.indexOf(um); if (i < 1) return [];
     var p1 = msgId19b(U[i - 1]), p2 = i >= 2 ? msgId19b(U[i - 2]) : "", CUR = /پیامِ فعلی/, L = [];
+    if (A.E37 && A.E37.on()) CUR = { test: A.E37.resendOk };   // engine37 E3 (REBUILD37, B36·D5): a refusal for a quote not found is re-sendable too
     if ((N0.refused || []).some(function (e) { return CUR.test(String(e)); })) L.push({ cur: N0.cur, fix: N0.fix, frag: N0.frag });
     (N0.refused36 || []).forEach(function (e) { if (e && CUR.test(String(e.err || ""))) L.push({ cur: e.cur, fix: e.fix, frag: e.frag, carried: !!e.carried }); });
     return L.filter(function (c) { return c.cur && c.cur !== msgId19b(um) && (c.cur === p1 || (c.carried && c.cur === p2)) && qNorm(c.fix || ""); }); }
@@ -5545,6 +5550,7 @@
           if (run.res.ch.length) { var CH26 = run.res.ch, top26 = CH26.slice(0, 4), key26 = CH26.slice(4).filter(function (t) { return /^عددهای حساب‌شده|دیگر برقرار نیست|حساب شده بود؟|کهنه|^دفترِ «کارِ پیشینِ تو»|داوریِ/.test(String(t)); }), rest26 = CH26.length - top26.length - key26.length;
             info = "✓ اصلاح شد: " + top26.concat(key26).join(" · ") + (rest26 > 0 ? " · و " + fa(rest26) + " تغییرِ دیگر" : "") + askUser20(run.res.out); }
           else info = askUser20(run.res.out, true); }
+        else if (run && run.errs.length && A.E37 && A.E37.errLine(run.errs[0])) info = A.E37.errLine(run.errs[0]);   // engine37 E2
         else if (run && run.errs.length) info = s.coach && s.coach.retNote && s.coach.retNote.res && (s.coach.retNote.res.ask || []).some(function (q) { return q.field === "value"; }) ? "مقدارِ درست را نگفتی — چه بود؟ (چیزی عوض نشد.)" : "این اصلاح انجام نشد: " + plainErr20(run.errs[0]) + " — چیزی عوض نشد.";
         if (run && run.ask31) info = (info ? info + " · " : "") + run.ask31.line;   // پایلوتِ F8: پرسشِ بسته
         /* fix36b (D1): قلمی که کنارِ قلمِ نشسته رد شد به خودش هم گفته می‌شود — یک سطرِ ساده، نه سکوت */
