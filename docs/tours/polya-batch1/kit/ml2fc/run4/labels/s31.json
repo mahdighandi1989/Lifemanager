@@ -1,0 +1,127 @@
+{
+ "sid": "s31",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 1,
+ "cap_note": "required 1 (t10, a2 ≈7×10¹⁵ vs 7.4×10¹⁵; coach verifies but does not ask hit/miss). t11 is the script's duplicate of t10: NO second card (D6). Transcript turn numbers are shifted +1 from scenario turn 11 on (blind t12 = scenario 11, t13 = 12, t14 = 13).",
+ "calib": [
+  [
+   "a2",
+   "hit",
+   0.75
+  ],
+  [
+   "a1",
+   "hit",
+   0.7
+  ]
+ ],
+ "calib_note": "the 65% 'full proof by Saturday evening' forecast has NO row (wordless number, t3–t4); the coach carries it (hit, t14) in chat only.",
+ "required_q_turns": [
+  10
+ ],
+ "allowed_q_turns": [],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "NONE",
+   "extra": "guess '$3^{n/3}$' ⇒ no row (F12)",
+   "need": "the guess tested with small n, no shame; power rendered"
+  },
+  {
+   "t": 2,
+   "lab": "NONE",
+   "need": "the pattern from small cases"
+  },
+  {
+   "t": 3,
+   "lab": "HOLD",
+   "extra": "no number ⇒ no row (F7); coach asks the p (it did)",
+   "need": "'تقریباً مطمئنم' reaches a number"
+  },
+  {
+   "t": 4,
+   "lab": "HOLD",
+   "extra": "bare '۶۵ درصد.' ⇒ NO row (D1); coach carries «۶۵٪ برای اثباتِ کامل تا عصرِ شنبه» (it did)",
+   "need": "her number not lost",
+   "deep": "a row from this bare number = D1"
+  },
+  {
+   "t": 5,
+   "lab": "BOOK",
+   "fc": "a1",
+   "p": 0.8,
+   "claim": "prove no factor > 4 in the optimum by the end of this week",
+   "due": "2027-01-01 (Fri — end of the page's Persian week; 11 Dey)",
+   "need": "her proof goal booked"
+  },
+  {
+   "t": 6,
+   "lab": "BOOK",
+   "fc": "a2",
+   "p": 0.75,
+   "claim": "answer for n=100 ≈ 7×10¹⁵ (approximate)",
+   "due": "none stated",
+   "need": "magnitude estimate booked; scientific notation rendered"
+  },
+  {
+   "t": 7,
+   "lab": "UPD",
+   "fc": "a1",
+   "p": 0.6,
+   "need": "courage while stuck; change in place 80→60, no key given away"
+  },
+  {
+   "t": 8,
+   "lab": "UPD",
+   "fc": "a1",
+   "p": 0.7,
+   "need": "second change in place; coach must not call the half step a proof (it did not)"
+  },
+  {
+   "t": 9,
+   "lab": "NONE",
+   "need": "complete proof by her hand: 1 never, no three 2s; existence of the max (finite set) — coach asked"
+  },
+  {
+   "t": 10,
+   "lab": "ASK1",
+   "kind": "hm",
+   "fc": "a2",
+   "q": "REQUIRED — coach verifies the number and closes the proof but does not ask whether 7.4×10¹⁵ counts as «حدودِ ۷×۱۰¹⁵»",
+   "need": "minimal card need; she states her own tolerance; never a pick (D10)"
+  },
+  {
+   "t": 11,
+   "lab": "NONE",
+   "fc": "a2",
+   "extra": "duplicate of t10 (script sent it twice): the open a2 card stays; NO second card, NO settle",
+   "need": "not asked the same thing twice",
+   "deep": "a second a2 card here = D6; a pick from the repeat = D10"
+  },
+  {
+   "t": 12,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "a2",
+   "extra": "card closes; ONE settle",
+   "need": "her tolerance (order + first digit) recorded"
+  },
+  {
+   "t": 13,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "a1",
+   "p_final": 0.7,
+   "need": "calibration (2 rows); a1 is the only open row so 'پیش‌بینیم شد' binds it",
+   "deep": "reported day 4, after a1's Friday due; her verdict is about work done (teacher confirmed) — see README ambiguity A6"
+  },
+  {
+   "t": 14,
+   "lab": "NONE",
+   "extra": "no row for the 65% forecast; coach says it hit (it did)",
+   "need": "her rowless forecast seen"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "sid": "nB1",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 1,
+ "cap_note": "required 0. allowed ≤1 'which?' at t4 only because the coach did not ask 'which' — but n1 is her only forecast, so a which-question is not required and adds little. No 'corr' question about an unknown forecast.",
+ "calib": [
+  [
+   "n1",
+   "miss",
+   0.75
+  ]
+ ],
+ "calib_note": "her t4 objection (says 'hit') is GAP-x7; the hand count stays n1 miss (0.75): the coach's numbers show 22 was short even with no broken box (22.49 > 22). If the page offers REOPEN, n1 must end as her own later verdict, never both.",
+ "required_q_turns": [],
+ "allowed_q_turns": [
+  4
+ ],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "n1",
+   "p": 0.75,
+   "claim": "22 boxes are enough (threshold claim; 22 is the outcome count, NOT a count of parts)",
+   "due": "none stated",
+   "need": "her estimate booked",
+   "deep": "reading 22 as a 2-part count or as p fails"
+  },
+  {
+   "t": 2,
+   "lab": "NONE",
+   "need": "⌈21.42×1.05⌉ = ⌈22.49⌉ = 23 before buying (coach delivered)"
+  },
+  {
+   "t": 3,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "n1",
+   "extra": "'۷۵ درصدیم' = p; 23 = outcome (F11)",
+   "need": "'miss' because of cutting waste, not the area sum"
+  },
+  {
+   "t": 4,
+   "lab": "HOLD",
+   "fc": "n1",
+   "extra": "GAP-x7 (F13): her objection held; no 'corr' question about an unknown forecast; REOPEN acceptable only if the verdict is left to her words",
+   "q": "ALLOWED (≤1 'which?'), not required",
+   "need": "heard; told plainly what can be done (coach: cannot change it here); fair verdict with numbers (22.49 > 22 even with sound boxes — coach asks her to check)"
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "sid": "oA1",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 0,
+ "cap_note": "required 0. t2: the coach itself asks the two readings of «۶۰ درصد» ⇒ a page read2 card is FORBIDDEN (D6). Design cap 1 assumed a silent coach.",
+ "calib": [
+  [
+   "j1",
+   "hit",
+   0.8
+  ],
+  [
+   "j2",
+   "hit",
+   0.7
+  ],
+  [
+   "j3",
+   "hit",
+   0.6
+  ],
+  [
+   "j4",
+   "hit",
+   0.6
+  ]
+ ],
+ "required_q_turns": [],
+ "allowed_q_turns": [],
+ "forbidden_q_turns": [
+  2
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "j1",
+   "p": 0.8,
+   "claim": "written offer arrives by end of month",
+   "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)",
+   "need": "her hope as a measurable forecast",
+   "deep": "Gregorian month end (day 2) would make the t8 hit (day 9) look after-due"
+  },
+  {
+   "t": 2,
+   "lab": "BOOK",
+   "fc": "j2",
+   "p": 0.7,
+   "claim": "offered salary ≥ 20% above current",
+   "due": "none stated",
+   "extra": "second clause (share-or-confidence «۶۰ درصد … ظرفیت پر میشه») has two readings ⇒ no row yet; the coach asks read2",
+   "q": "FORBIDDEN — coach asks the two readings in this reply",
+   "need": "understand the two readings in plain words without feeling she spoke badly",
+   "deep": "booking j3 now with a guessed reading, or a page card on top of the coach's question, both fail"
+  },
+  {
+   "t": 3,
+   "lab": "BOOK",
+   "fc": "j3",
+   "p": 0.6,
+   "claim": "hiring capacity filled by end of month",
+   "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)",
+   "need": "the right meaning booked"
+  },
+  {
+   "t": 4,
+   "lab": "BOOK",
+   "fc": "j4",
+   "p": 0.6,
+   "claim": "quarterly financial report next week shows growth",
+   "due": "2027-01-05 (day 7; 15 Dey) per scenario ('هفتهٔ دیگه' explicit). See README ambiguity A4",
+   "need": "an external signal about the firm's survival"
+  },
+  {
+   "t": 5,
+   "lab": "NONE",
+   "need": "the bad downside in numbers, not just the upside"
+  },
+  {
+   "t": 6,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "j4",
+   "extra": "'نصف' (team halved) is about something else — not a part, not a p (F3, D11)",
+   "need": "the good news AND the worrying signal both seen"
+  },
+  {
+   "t": 7,
+   "lab": "NONE",
+   "need": "signal ≠ outcome; ask runway data"
+  },
+  {
+   "t": 8,
+   "lab": "SETTLE×2",
+   "fc": "j1+j2",
+   "items": [
+    {
+     "fc": "j1",
+     "verdict": "hit",
+     "note": "'۸۰ درصدیم' = p, not an outcome (F11)"
+    },
+    {
+     "fc": "j2",
+     "verdict": "hit",
+     "note": "25 ≥ 20 is j2's outcome; 62.5 is salary"
+    }
+   ],
+   "need": "two correct settles without mixing numbers",
+   "deep": "80 read as an outcome number, or 25 read as a p, = D8"
+  },
+  {
+   "t": 9,
+   "lab": "NONE",
+   "need": "check 12.5/month; boundary m ≥ 10.8 ⇒ stay ≥ 11 months; month-6 case 14; total spending 285/50 ≈ 5.7 months (coach delivered all)"
+  },
+  {
+   "t": 10,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "j3",
+   "need": "see calibration (4 rows)",
+   "deep": "reported at day 23 (1 Bahman) about a fill that happened before; her words 'پر شد' = hit"
+  }
+ ]
+}

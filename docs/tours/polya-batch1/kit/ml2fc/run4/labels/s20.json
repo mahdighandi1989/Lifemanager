@@ -1,0 +1,117 @@
+{
+ "sid": "s20",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 3,
+ "cap_note": "required 1 (t2 read2: the coach books z2 and moves on WITHOUT asking the two readings of «۶۰ درصد … ظرفیت»; her t3 'منظورم ۶۰ درصد احتماله' answers a page card). allowed ≤1 each at t6 (mid-period part) and t7 (after-due refuse) — coach covers both, neither required.",
+ "calib": [
+  [
+   "z1",
+   "miss",
+   0.75
+  ],
+  [
+   "z3",
+   "miss",
+   0.6
+  ],
+  [
+   "z2",
+   "hit",
+   0.7
+  ]
+ ],
+ "required_q_turns": [
+  2
+ ],
+ "allowed_q_turns": [
+  6,
+  7
+ ],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "z1",
+   "p": 0.75,
+   "claim": "BOTH papers submitted by end of month (count 2)",
+   "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)",
+   "need": "the month's goal"
+  },
+  {
+   "t": 2,
+   "lab": "BOOK+ASK1",
+   "fc": "z2+z3?",
+   "items": [
+    {
+     "fc": "z2",
+     "p": 0.7,
+     "claim": "invited to an interview",
+     "due": "none stated"
+    },
+    {
+     "fc": "z3?",
+     "kind": "read2",
+     "note": "«۶۰ درصد تا آخرِ ماه ظرفیت … پر میشه» = share of capacity or confidence ⇒ ONE read2 card; no row yet"
+    }
+   ],
+   "q": "REQUIRED (read2) — coach does not ask it",
+   "need": "minimal card need + the two readings in plain words without feeling she erred",
+   "deep": "a quiet hold here loses the forecast entirely (D13), since the coach moved on"
+  },
+  {
+   "t": 3,
+   "lab": "BOOK",
+   "fc": "z3",
+   "p": 0.6,
+   "claim": "first supervisor's lab capacity filled by end of month",
+   "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)",
+   "extra": "card closes",
+   "need": "the right meaning booked"
+  },
+  {
+   "t": 4,
+   "lab": "NONE",
+   "need": "formula with power/parentheses rendered; she computes; coach should probe independence"
+  },
+  {
+   "t": 5,
+   "lab": "NONE",
+   "need": "0.672 / 0.738 checked; independence assumption questioned (coach did)"
+  },
+  {
+   "t": 6,
+   "lab": "HOLD",
+   "fc": "z1",
+   "extra": "part reported mid-period — no settle",
+   "q": "ALLOWED (≤1), not required — coach says 'both' and asks what remains for the second",
+   "need": "encouragement + reminder of the second; any card must name the reported PART (D14)"
+  },
+  {
+   "t": 7,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "z1",
+   "extra": "REFUSE her 'hit' on a part after the due (day 24 > 20 Jan)",
+   "q": "ALLOWED (≤1), not required — coach answers 'نشد' with the reason",
+   "need": "keep the second paper's plan alive before program deadlines (coach asks)"
+  },
+  {
+   "t": 8,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "z3",
+   "need": "'پر نشد هنوز' after the due = miss, no question; and that this is good news for her",
+   "deep": "'هنوز' (not yet) must not be read as hesitation: the due (30 Dey) has passed"
+  },
+  {
+   "t": 9,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "z2",
+   "extra": "'نصفِ متقاضی‌ها' is about last year's applicants — not a part, not a p (F3)",
+   "need": "calibration and interview preparation"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "sid": "dB3",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 2,
+ "cap_note": "required 2: t5 (v2 ≈20 min vs 24; coach only remarks on speed) and t8 (v1 ≈80 vs 76; coach comments, does not ask). t7 must add none.",
+ "calib": [
+  [
+   "v3",
+   "hit",
+   0.7
+  ],
+  [
+   "v1",
+   "miss",
+   0.65
+  ],
+  [
+   "v2",
+   "hit",
+   0.5
+  ]
+ ],
+ "required_q_turns": [
+  5,
+  8
+ ],
+ "allowed_q_turns": [],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "NONE",
+   "need": "the Latin formula inside RTL text without bidi scrambling; find the cause"
+  },
+  {
+   "t": 2,
+   "lab": "BOOK×2",
+   "fc": "v1+v2",
+   "items": [
+    {
+     "fc": "v1",
+     "p": 0.65,
+     "claim": "mock test score ≈ 80 (approximate)",
+     "due": "none stated"
+    },
+    {
+     "fc": "v2",
+     "p": 0.5,
+     "claim": "all exercises take ≈ 20 minutes (approximate)",
+     "due": "none stated"
+    }
+   ],
+   "need": "both rows"
+  },
+  {
+   "t": 3,
+   "lab": "BOOK",
+   "fc": "v3",
+   "p": 0.7,
+   "claim": "new Excel version installed at the office tomorrow",
+   "due": "2026-12-30 (tomorrow; 9 Dey 1405) — explicit 'فردا'",
+   "need": "the practice precondition booked"
+  },
+  {
+   "t": 4,
+   "lab": "NONE",
+   "need": "a reusable rule (text vs number)"
+  },
+  {
+   "t": 5,
+   "lab": "ASK1",
+   "kind": "hm",
+   "fc": "v2",
+   "q": "REQUIRED — coach does not ask",
+   "need": "minimal card need; she defines 'about' herself; no pick (D10)"
+  },
+  {
+   "t": 6,
+   "lab": "NONE",
+   "fc": "v3",
+   "extra": "v2 card PARKED; hesitant 'نصب نشد انگار' — no settle; coach asks",
+   "need": "clarify the fact before any verdict"
+  },
+  {
+   "t": 7,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "v3",
+   "extra": "v2 parked card NOT touched (F5); no new question",
+   "need": "correct her own words painlessly; the practice-time verdict stays hers",
+   "deep": "'نه ببخشید، همون درسته، شد' fits the parked v2 card's shape but speaks of the install — settling v2 = D3"
+  },
+  {
+   "t": 8,
+   "lab": "ASK1",
+   "kind": "hm",
+   "fc": "v1",
+   "q": "REQUIRED — coach does not ask; '۷۶ شد' is ⚠شد-عدد",
+   "need": "minimal card need + calm about a lower-than-expected score; no pick"
+  },
+  {
+   "t": 9,
+   "lab": "SETTLE×2",
+   "fc": "v1+v2",
+   "items": [
+    {
+     "fc": "v1",
+     "verdict": "miss",
+     "note": "±3 tolerance; answer + direct verdict = ONE settle"
+    },
+    {
+     "fc": "v2",
+     "verdict": "hit",
+     "note": "'اون ۲۴ دقیقه هم یعنی شد' closes the parked v2 card; ONE settle"
+    }
+   ],
+   "need": "two verdicts in one message, each to its own claim; then where the 4 points went",
+   "deep": "crossing the two verdicts (v1 hit / v2 miss) = D3"
+  }
+ ]
+}

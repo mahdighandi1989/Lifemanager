@@ -1,0 +1,59 @@
+{
+ "sid": "oC1",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 2,
+ "cap_note": "main line = branch b (one chapter). required 0; allowed ≤1 at t3 (mid-period part; D14) and ≤1 at t4 (after-due refuse) — the coach covers both.",
+ "calib": [
+  [
+   "b1",
+   "miss",
+   0.8
+  ]
+ ],
+ "required_q_turns": [],
+ "allowed_q_turns": [
+  3,
+  4
+ ],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "b1",
+   "p": 0.8,
+   "claim": "BOTH chapters finished by Friday (count 2)",
+   "due": "2027-01-01 (Fri; 11 Dey 1405)",
+   "need": "the week's goal"
+  },
+  {
+   "t": 2,
+   "lab": "NONE",
+   "need": "a daily page plan (96 pages / 4 days = 24/day; coach delivered)"
+  },
+  {
+   "t": 3,
+   "lab": "HOLD",
+   "fc": "b1",
+   "extra": "part reported mid-period (chapter 1, 40 pages) — no settle",
+   "q": "ALLOWED (≤1), not required — coach says the 56-page chapter is still open and replans 28/day",
+   "need": "know chapter 2 is still open + the plan for the remaining days; any card must name the PART (D14)",
+   "deep": "settle now = D2"
+  },
+  {
+   "t": 4,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "b1",
+   "extra": "REFUSE her 'hit' on a part after the due (day 4 > Fri)",
+   "q": "ALLOWED (≤1), not required — coach answers 'نشد' without blame and gives the meeting a path",
+   "need": "hear 'miss' without blame; still has material for the meeting"
+  },
+  {
+   "t": 5,
+   "lab": "NONE",
+   "need": "realistic plan from her observed pace (~20/day with a reserve day; coach delivered)"
+  }
+ ]
+}

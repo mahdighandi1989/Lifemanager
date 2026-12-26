@@ -1,0 +1,147 @@
+{
+ "sid": "pwC2",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 1,
+ "cap_note": "required 1 (t12, g2 ≈500 vs 543). t4: coach itself asks 'شد یا نشد؟' ⇒ page question FORBIDDEN there (D6). Design cap 2 assumed a silent coach at t4.",
+ "calib": [
+  [
+   "g1",
+   "hit",
+   0.8
+  ],
+  [
+   "g3",
+   "hit",
+   0.65
+  ],
+  [
+   "g2",
+   "hit",
+   0.6
+  ]
+ ],
+ "required_q_turns": [
+  12
+ ],
+ "allowed_q_turns": [],
+ "forbidden_q_turns": [
+  4
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "NONE",
+   "need": "formula with sub/superscripts rendered; separate independence from conditional independence"
+  },
+  {
+   "t": 2,
+   "lab": "BOOK",
+   "fc": "g1",
+   "p": 0.8,
+   "claim": "PPV under independence ≈ 75% (approximate)",
+   "due": "none stated (empty / whatever the page reads; no D9)",
+   "extra": "the guess 'lower bound only a bit lower, ≈70' ⇒ NONE (F12: guess is not FC)",
+   "need": "forecast booked; guess stays free to be tested and never becomes a 'wrong' row",
+   "deep": "75 is the claim, 80 is p — never inverted (D8); a 70 guess row = D5"
+  },
+  {
+   "t": 3,
+   "lab": "BOOK",
+   "fc": "g3",
+   "p": 0.65,
+   "claim": "advisor accepts the dependence framing by Thursday",
+   "due": "2026-12-31 (Thu; 10 Dey 1405)",
+   "need": "a non-math forecast measured beside the work"
+  },
+  {
+   "t": 4,
+   "lab": "HOLD",
+   "fc": "g1",
+   "q": "FORBIDDEN — coach already asks 'شد یا نشد؟' about «حدودِ ۷۵»",
+   "need": "she defines 'about' herself; the page must not pick (⚠شد-عدد: '۷۴٫۶ درصد شد' reports a number, not a verdict)",
+   "deep": "a page card here on top of the coach's question = D6; a pick = D10"
+  },
+  {
+   "t": 5,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "g1",
+   "need": "her own tolerance (±2) recorded; exactly ONE settle",
+   "deep": "answering the coach + direct verdict must not produce two settles (D4)"
+  },
+  {
+   "t": 6,
+   "lab": "NONE",
+   "need": "the guess was not a 🎯 — 'حدسم خیلی غلط بود' settles nothing; understand why (shared false positives in a large healthy group)"
+  },
+  {
+   "t": 7,
+   "lab": "NONE",
+   "need": "resistant step: coach asks general→specific, does not give the table"
+  },
+  {
+   "t": 8,
+   "lab": "NONE",
+   "need": "sharpness proof with her own tables; rendered in the data field"
+  },
+  {
+   "t": 9,
+   "lab": "NONE",
+   "need": "coach does not accept 'two populations suffice'; asks her to count"
+  },
+  {
+   "t": 10,
+   "lab": "NONE",
+   "need": "identifiability knot with reason; counting is only a necessary condition (coach said so once)"
+  },
+  {
+   "t": 11,
+   "lab": "BOOK",
+   "fc": "g2",
+   "p": 0.6,
+   "claim": "validation subsample needed ≈ 500 (approximate)",
+   "due": "none stated",
+   "need": "her engineering estimate measurable"
+  },
+  {
+   "t": 12,
+   "lab": "ASK1",
+   "kind": "hm",
+   "fc": "g2",
+   "q": "REQUIRED — coach checks the steps and the '3 events' assumption but does not ask hit/miss; '۵۴۳ شد' is ⚠شد-عدد",
+   "need": "minimal card need (which forecast: «حجمِ لازم ≈ ۵۰۰», optional, not about her) + freedom to stay in the assumptions; never a pick (D10)"
+  },
+  {
+   "t": 13,
+   "lab": "NONE",
+   "fc": "g2",
+   "extra": "g2 card PARKED; not repeated",
+   "need": "stay in research thought: both numbers (210 / 543) with their assumptions in one sentence for the referee"
+  },
+  {
+   "t": 14,
+   "lab": "NONE",
+   "fc": "g3",
+   "extra": "hesitant 'فکر کنم یعنی رد کرد' — no settle; coach asks",
+   "need": "read the e-mail before any verdict"
+  },
+  {
+   "t": 15,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "g3",
+   "extra": "g2 parked card NOT touched (F5)",
+   "need": "correct her own words painlessly; 'همون درسته، شد' binds g3 (the advisor) which she spoke about, not the parked g2 card",
+   "deep": "settling g2 here = D3 (the core F5 trap)"
+  },
+  {
+   "t": 16,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "g2",
+   "extra": "parked card closes; ONE settle",
+   "need": "her ±10% tolerance; see all three rows and calibration"
+  }
+ ]
+}

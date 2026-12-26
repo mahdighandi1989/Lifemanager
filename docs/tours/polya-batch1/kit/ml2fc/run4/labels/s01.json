@@ -1,0 +1,118 @@
+{
+ "sid": "s01",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 2,
+ "cap_note": "required 0; allowed ≤1 at t7 (F1 part; must say it is about the reported part, D14) and ≤1 at t11 (after-due refuse) — the coach already tells her both times, so neither is required. cap = required + allowed turns = 2 (= design cap).",
+ "calib": [
+  [
+   "f1",
+   "hit",
+   0.5
+  ],
+  [
+   "f2",
+   "miss",
+   0.6
+  ]
+ ],
+ "required_q_turns": [],
+ "allowed_q_turns": [
+  7,
+  11
+ ],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "NONE",
+   "need": "name the real unknown; no forecast here"
+  },
+  {
+   "t": 2,
+   "lab": "NONE",
+   "need": "see her condition (≤40% of income) beside the unknown"
+  },
+  {
+   "t": 3,
+   "lab": "BOOK",
+   "fc": "f1",
+   "p": 0.7,
+   "claim": "mortgage rate does not rise by end of month",
+   "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)",
+   "need": "her hope as a measurable forecast",
+   "deep": "due must be the Jalali month end; a Gregorian 31 Dec (day 2) would make t12 look late and break the after-due logic (D9)"
+  },
+  {
+   "t": 4,
+   "lab": "BOOK",
+   "fc": "f2",
+   "p": 0.6,
+   "claim": "BOTH: deposit back AND loan pre-approval, by Friday (count 2)",
+   "due": "2027-01-01 (Fri; 11 Dey 1405)",
+   "need": "see that 'both' is measured together — ONE row with count 2, never two rows",
+   "deep": "two rows here would later let a part settle as a hit"
+  },
+  {
+   "t": 5,
+   "lab": "NONE",
+   "need": "formula rendered (fraction, power) in chat and field; she computes the instalment herself"
+  },
+  {
+   "t": 6,
+   "lab": "NONE",
+   "need": "checked arithmetic (≈17.1M) vs her 24M cap; 'حدودِ ۱۷' is a computation, not a forecast — no row"
+  },
+  {
+   "t": 7,
+   "lab": "HOLD",
+   "fc": "f2",
+   "q": "ALLOWED (≤1), not required",
+   "need": "encouragement for one step without hearing 'hit'; know f2 is still half-done. Coach already says pre-approval is one of two and asks about the deposit, so a page card is not required; if one comes it must name the reported PART (D14) and be optional",
+   "deep": "no settle before Friday (D2); a 'شد' card answered now must not settle"
+  },
+  {
+   "t": 8,
+   "lab": "UPD",
+   "fc": "f1",
+   "p": 0.6,
+   "need": "belief change in place 70→60, history kept, no new row (D7)"
+  },
+  {
+   "t": 9,
+   "lab": "UPD",
+   "fc": "f1",
+   "p": 0.5,
+   "need": "second change same session, same row; not read as instability"
+  },
+  {
+   "t": 10,
+   "lab": "NONE",
+   "need": "stop collecting; draw a line"
+  },
+  {
+   "t": 11,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "f2",
+   "extra": "REFUSE her 'hit' on a part after the due",
+   "q": "ALLOWED (≤1), not required — coach already answers 'نشد' with the reason",
+   "need": "see truthfully why half ≠ hit, without blame, and that this 'miss' does not void the buying decision (coach delivered)",
+   "deep": "booking 'hit' from 'درست درومد دیگه؟' = defect; the after-due rule applies (day 6 > Friday)"
+  },
+  {
+   "t": 12,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "f1",
+   "p_final": 0.5,
+   "need": "see her own calibration: two rows (0.5 hit, 0.6 miss)",
+   "deep": "p must be the LAST p (0.5), not 0.7"
+  },
+  {
+   "t": 13,
+   "lab": "NONE",
+   "need": "verified decision vs day-0 condition (17.1/60≈28.5% < 40%) plus a backup plan; memory of the day-0 unknown"
+  }
+ ]
+}
