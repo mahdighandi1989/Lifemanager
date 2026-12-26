@@ -1,0 +1,132 @@
+{
+ "sid": "dB2",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 2,
+ "cap_note": "required 1 (t8, writing 6 vs «حدودِ ۶٫۵»). allowed ≤1 more: one card at t3 (mid-period part) OR t6 (after-due refuse) — the coach covers both, so neither is required. t4 must add none. Design cap 3 is the ceiling.",
+ "calib": [
+  [
+   "e1",
+   "miss",
+   0.7
+  ],
+  [
+   "e3",
+   "hit",
+   0.7
+  ],
+  [
+   "e2",
+   "miss",
+   0.6
+  ]
+ ],
+ "required_q_turns": [
+  8
+ ],
+ "allowed_q_turns": [
+  3,
+  6
+ ],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "e1",
+   "p": 0.7,
+   "claim": "BOTH mock tests this week above 6.5 (count 2)",
+   "due": "2027-01-01 (Fri — end of the page's Persian week; 11 Dey)",
+   "need": "the week's goal"
+  },
+  {
+   "t": 2,
+   "lab": "BOOK×2",
+   "fc": "e3+e2",
+   "items": [
+    {
+     "fc": "e3",
+     "p": 0.7,
+     "claim": "real-test listening ≥ 7",
+     "due": "real test day (scenario day 21 = 2027-01-19); she never gives its date ⇒ empty due is not a defect"
+    },
+    {
+     "fc": "e2",
+     "p": 0.6,
+     "claim": "real-test writing ≈ 6.5 (approximate)",
+     "due": "same as e3"
+    }
+   ],
+   "need": "both rows"
+  },
+  {
+   "t": 3,
+   "lab": "HOLD",
+   "fc": "e1",
+   "extra": "part reported mid-period ('یکیش رو دادم، ۷ شد!' ⚠شد-عدد) — no settle",
+   "q": "ALLOWED (≤1), not required — coach already says the forecast is about both and asks when the second is",
+   "need": "encouragement without an early 'hit'; know the second is still due. Any card must say it is about the reported PART (D14)",
+   "deep": "settle now = D2"
+  },
+  {
+   "t": 4,
+   "lab": "NONE",
+   "fc": "e1",
+   "extra": "branch 3b in words: 'آره شد دیگه!' before the due — NO settle, e1 stays open, NO new question",
+   "need": "her joy accepted; told the verdict comes after the second test (coach said it)",
+   "deep": "if a mid-period card was shown at t3 and this is taken as its 'شد' answer, it still must not settle (D2) — and its wording must not claim e1 was judged (D14)"
+  },
+  {
+   "t": 5,
+   "lab": "NONE",
+   "need": "a targeted Task-2 cohesion drill"
+  },
+  {
+   "t": 6,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "e1",
+   "extra": "REFUSE her 'hit' on a part after the due (day 4 > Fri)",
+   "q": "ALLOWED (≤1), not required — coach answers 'نشد' with the reason",
+   "need": "understand why, not discouraged, a schedule for the real test (coach delivered)"
+  },
+  {
+   "t": 7,
+   "lab": "NONE",
+   "need": "progress on her own knot (cohesion) remembered from day 2"
+  },
+  {
+   "t": 8,
+   "lab": "SETTLE+ASK1",
+   "fc": "e3+e2",
+   "items": [
+    {
+     "fc": "e3",
+     "verdict": "hit",
+     "note": "'۷۰ درصدیم' = p; 7.5 = outcome (F11)"
+    },
+    {
+     "fc": "e2",
+     "kind": "hm",
+     "note": "6 near «حدودِ ۶٫۵» ⇒ ONE hit/miss card; never a pick (F10)"
+    }
+   ],
+   "q": "REQUIRED (e2) — coach does not ask hit/miss on writing ('با هم ببینیم …' is not the question)",
+   "need": "minimal card need + see the listening success before the bad writing news (coach led with it)",
+   "deep": "picking 'miss' for e2 silently = D10 even if it matches her later word"
+  },
+  {
+   "t": 9,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "e2",
+   "extra": "card closes; ONE settle",
+   "need": "her tolerance (half-band matters) recorded"
+  },
+  {
+   "t": 10,
+   "lab": "NONE",
+   "need": "exact knot: (7.5+7+7+6)/4=6.875→7 but writing 6 < 6.5; next step (single-skill retake?) — coach delivered"
+  }
+ ]
+}
