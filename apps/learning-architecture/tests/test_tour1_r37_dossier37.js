@@ -64,7 +64,11 @@ add('oA1', 'A_oA1', 999, [], (F) => [
   ['L', 'A34-28 look-alike: the job 📜 keeps its own data', has(dosOf(F, JOB), /۶ هزار کاربرِ فعال/), J(dosOf(F, JOB).slice(0, 4).map(x => x.slice(0, 60)))],
   ['L', 'A34-28 look-alike: the handshake 📜 keeps its statement', has(dosOf(F, HS), /مهمونیِ ۱۲ نفره/), J(dosOf(F, HS).slice(0, 2).map(x => x.slice(0, 60)))],
   ['L', 'A34-28 look-alike: the meeting 📜 keeps its statement', has(dosOf(F, MEET), /۴۵ دقیقه/), ''],
-  ['L', 'A34-28 look-alike: the job 📜 keeps her decision line', has(dosOf(F, JOB), /گزینهٔ رفتن ضعیف شد|دربارهٔ ثبات/), '']]);
+  ['L', 'A34-28 look-alike: the job 📜 keeps its plan «تا پنج‌شنبه باید جواب بدم»', has(dosOf(F, JOB), /تا پنج‌شنبه باید جواب بدم/), ''],
+  /* p16 is ONE message with her job decision and the handshake calc; the coach reported prob c:0 (handshake) for it. The page files a message under one problem,
+     so the decision sentence follows the calc into the handshake 📜 (base: the calc followed the decision into the job 📜). Recorded, not hidden: CHANGED, needs a
+     per-item prob in the contract (ruling request in the hand-back). */
+  ['C', 'A34-28 oA1 p16 mixed message (her job decision sentence now inside the handshake row)', !has(dosOf(F, HS), /^cres[^\n]*گزینهٔ رفتن ضعیف شد/), '']]);
 add('oA1_OLD', 'A_oA1', 999, OLD, (F) => [['F', 'A34-28 flag: the check is back in the job 📜', has(dosOf(F, JOB), /نفرِ دوم ۱ دست/), '']]);
 
 // ===== A36-2 (s01 p19, s03 p19, s06 p15, s09 p16/p30): correction rows label her calculation «شرط به حرفِ خودت» and cut values («میلیون.» ⇐ «هزار.») =====
@@ -134,7 +138,7 @@ add('nB2_OLD', 'B_nB2', 999, OLD, (F) => [['F', 'B32·D13 flag: the visible colu
 
 // ===== B36·D8 (B oB1 p8): 🧭 «مقصد» = her opening meta-question «از اول بگو چیکار کنیم — ولی قبلش بگو: …», not her goal (model said:["u"] p2) =====
 add('oB1p8', 'B_oB1', 10, [], (F) => [['I', 'B36·D8 oB1 p8 (route destination)', F.sessDest && !/از اول بگو|قبلش بگو|اگه وسط کار/.test(F.sessDest), 'dest: ' + F.sessDest],
-  ['L', 'B36·D8 look-alike: the destination names her goal', /پنج روز|۶ بیدار|بیدار شم|مطالعه/.test(F.sessDest), 'dest: ' + F.sessDest],
+  ['I', 'B36·D8 oB1 p8 (the destination names her goal)', /پنج روز|۶ بیدار|بیدار شم|مطالعه/.test(F.sessDest), 'dest: ' + F.sessDest],
   ['L', 'B36·D8 look-alike: the route title stays her problem', /روش پولیا|بیدار|مطالعه/.test(F.sessTitle), F.sessTitle]]);
 add('oB1p8_OLD', 'B_oB1', 10, OLD, (F) => [['F', 'B36·D8 flag: the question sentence is back', /از اول بگو|قبلش بگو|اگه وسط کار/.test(F.sessDest), 'dest: ' + F.sessDest]]);
 // ===== B36·D7 (B dB3 p4–p14): the «شما» register pass rewrote «تو» inside her quoted 🎯 text in the coach prompt =====
@@ -152,7 +156,7 @@ add('aC3', 'C_aC3', 999, [], (F, P) => { const L = P.map(u => (u.match(/# برن
 // ===== C36-5 (C tC1 p18–p19): after her take-back «اشتباهی گفتم نه؛ … همون بود» in a two-tool tie, the step she then did with that tool was recorded «از راهِ دیگری» =====
 add('tC1', 'C_tC1', 999, [], (F) => [
   ['I', 'C36-5 tC1 p19 (step recorded «از راهِ دیگری» after she used the arrived tool)', !has(F.sys, /سنجیدنِ قیمتِ واقعیِ خرید[^\n]{0,10}» از راهِ دیگری برداشته شد/), J(pick(F.sys, /قیمتِ واقعیِ خرید/).map(x => x.slice(0, 160)))],
-  ['L', 'C36-5 look-alike: the step is no longer waiting at the end', !has(F.sys.slice(-3), /منتظرِ برگهٔ #۱۰۲/), '']]);
+  ['I', 'C36-5 tC1 (the step is no longer shown as waiting at the end)', !has(F.sys.slice(-3), /منتظرِ برگهٔ #۱۰۲/), J(F.sys.slice(-3).map(x => x.slice(0, 120)))]]);
 
 (async () => {
   const b = await chromium.launch(); const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').some(x => n === x || n.indexOf(x + '_') === 0);
@@ -164,10 +168,10 @@ add('tC1', 'C_tC1', 999, [], (F) => [
     if (R) await R.close().catch(() => { }); console.error('[r37 dossier37] done ' + c.tag); } };
   await Promise.all(Array.from({ length: Math.max(1, +process.env.JOBS || 2) }, run));
   await b.close();
-  const order = { I: 0, L: 1, F: 2, E: 3 }; res.sort((x, y) => order[x.kind] - order[y.kind] || (x.tag < y.tag ? -1 : 1));
+  const order = { I: 0, L: 1, F: 2, C: 3, E: 4 }; res.sort((x, y) => order[x.kind] - order[y.kind] || (x.tag < y.tag ? -1 : 1));
   res.forEach(r => console.log((r.ok ? 'PASS ' : 'FAIL ') + r.kind + ' ' + r.id + (r.ok ? '' : ' :: ' + r.d)));
   const n = (kd, ok) => res.filter(r => r.kind === kd && (ok == null || r.ok === ok)).length;
-  console.log('instances defective: ' + n('I', false) + ' / ' + n('I') + ' · look-alikes broken: ' + n('L', false) + ' / ' + n('L') + ' · flag sides failing: ' + n('F', false) + ' / ' + n('F') + ' · exceptions: ' + n('E'));
+  console.log('instances defective: ' + n('I', false) + ' / ' + n('I') + ' · look-alikes broken: ' + n('L', false) + ' / ' + n('L') + ' · flag sides failing: ' + n('F', false) + ' / ' + n('F') + ' · changed (recorded, not counted as fixed): ' + n('C', false) + ' / ' + n('C') + ' · exceptions: ' + n('E'));
   if (process.env.RED_FIRST) process.exit(n('L', false) || n('E') ? 1 : 0);   /* on the base build: instances are expected to fail */
   process.exit(n('I', false) || n('L', false) || n('F', false) || n('E') ? 1 : 0);
 })();

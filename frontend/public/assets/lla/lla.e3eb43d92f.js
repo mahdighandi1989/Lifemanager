@@ -68977,7 +68977,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   DS.keyOwner = function (se, at) {
     var a = String(at || ""), C = (se && se.coach) || {}, pk = ""; if (!a || !DS.on()) return "";
     (C.pkLog || []).forEach(function (x) { if (x && String(x.at || "") <= a) pk = String(x.pk || ""); });
-    return /^c:\d+$/.test(pk) ? DS.livedPk(se, pk) : "";
+    var pid = /^c:\d+$/.test(pk) ? DS.livedPk(se, pk) : ""; if (!pid) return "";
+    /* the key and that problem's own registration record must agree: the message lies inside its import window (a45 chatImp from/to; a problem registered
+       as «not this conversation's problem» starts its window at registration — bank R27 #223) */
+    var pg = A.S && A.S.get ? A.S.get("eprog_" + pid) : null, I = pg && pg.solve && pg.solve.live && pg.solve.live.chatImp;
+    return I && a >= String(I.from || "") && a <= String(I.to || "~") ? pid : "";
   };
 
   /* ---------- (18) the 🧭 strip on a view whose subject is one live problem ---------- */
