@@ -77,9 +77,9 @@ function replay(sid, flags, kit, opts) {
     T.drop = st.x.dropped.filter(x => isFC(x.field)).map(x => x.field + ': ' + String(x.reason).slice(0, 200));
     T.bound = (st.qt ? st.qt.bound : []).map(b => b.question_id + '=' + b.value);
   }
-  const fc = ((bx.state || {}).fcasts || []).map(f => ({ id: f.id, q: f.q, p: f.p, due: f.due, outcome: f.outcome || '', src: (f.src || {}).mid, reopen: f.reopened || undefined }));
+  const fc = ((bx.state || {}).fcasts || []).map(f => ({ id: f.id, q: f.q, p: f.p, due: f.due, outcome: f.outcome || '', src: (f.src || {}).mid, reopen: f.reopened || undefined, disputed: f.disputed || undefined, onums: f.outcomeNums || undefined }));   // ml2-b9: the FCEV3 mark and the outcome numbers on record
   const q51 = (bx.q51 || {}).qs || [];
-  return { sid, flags, turns, fc, asked: turns.filter(t => t.ask).length, askedFC: turns.filter(t => t.ask && t.ask.fc).length, waiting: q51.filter(q => q.status === 'wait').length };
+  return { sid, flags, turns, fc, asked: turns.filter(t => t.ask).length, askedFC: turns.filter(t => t.ask && t.ask.fc).length, waiting: q51.filter(q => q.status === 'wait').length, log: opts.log ? copy(bx.log) : undefined };   // ml2-b9: opts.log ⇒ the log (a fold-level look-alike)
 }
 
 const HIT = { hit: 'hit', miss: 'miss', '\u0634\u062f': 'hit', '\u0646\u0634\u062f': 'miss' };

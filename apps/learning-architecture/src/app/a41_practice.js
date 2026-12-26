@@ -3293,10 +3293,14 @@
     /* دورِ ۳۳ (fcast33): پس‌گرفتن/اعتراض بی واژهٔ «پیش‌بینی» («نه ببخشید، اشتباه کردم؛ همون درسته، شد»، «داوریِ باربری رو قبول ندارم») هم شناسه را لازم دارد — 🎯 ِ داوری‌شدهٔ همین گفت‌وگو
        در دو پیامِ اخیرش همیشه فهرست می‌شود؛ بقیه فقط با همان نشانه‌های پیشین */
     var U33 = userMsgs(s0), pv33 = U33.length >= 2 ? String(U33[U33.length - 2].at || "") : "", ask33 = /پیش[‌\s]?بینی|داوری/.test(t) && /اشتباه|درستش\s*کن|برگردون|برش\s*گردون|پس\s*بگیر|هنوز|زده(?![آ-ی])|نزن|غلط\s*(?:زد|نشست|ثبت)|قبول\s*ندارم/.test(t);
-    var L = S.all("fcast", function (f) { return f && !f.sample && f.outcome && ((f.src && f.src.chat === s0.id) || (f.judgedBy && f.judgedBy.sess === s0.id)) && (ask33 || (pv33 && String(f.outcomeAt || "") >= pv33)); }); if (!L.length) return "";
+    var dis9 = function (f) { return (A.Q31 || {}).ML2_FCEV3 === true && !coachFC6() && !!(f && f.disputed && f.disputed.verdict && !(f.ml2 && f.ml2.hand)); };   // ml2-b9 (FCEV3): her objection held against the outcome on record
+    var L = S.all("fcast", function (f) { return f && !f.sample && f.outcome && ((f.src && f.src.chat === s0.id) || (f.judgedBy && f.judgedBy.sess === s0.id)) && (ask33 || (pv33 && String(f.outcomeAt || "") >= pv33) || dis9(f)); }); if (!L.length) return "";
+    var nums9 = function (a) { return (a || []).map(function (x) { return fa(x); }).join("، "); };
+    var dNote9 = function (f) { if (!dis9(f)) return ""; var d = f.disputed, w = d.verdict === "hit" ? "شد" : d.verdict === "miss" ? "نشد" : String(d.verdict);
+      return " — مورد اعتراض: خودش گفت «" + w + "»" + (d.span ? " («" + clip(String(d.span), 60).replace(/[«»]/g, "") + "»)" : "") + "؛ صفحه داوری را نگه داشت چون عددهای ثبت‌شده (نتیجه " + nums9(d.outcome) + "، پیش‌بینی " + nums9(d.claim) + ") با آن نمی‌خوانند؛ خودش در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» عوضش می‌کند اگر چیزِ دیگری در کار است — بحث را با همین عددها پیش ببر، داوری را تو عوض نکن"; };
     /* ml2-b6 (item 5): under the FC switch a settled verdict is changed by her own hand on the 🎯 page («تغییرِ داوری»), not by a coach action */
     if (!coachFC6()) return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این‌ها اشتباه نشسته، کنش نده؛ بگو در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودش درستش می‌کند: " +
-      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
+      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome + dNote9(f); }).join(" · ");
     return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این پیش‌بینی‌ها اشتباه نشسته یا هنوز وقتش نرسیده، همان را با {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"open|شد|نشد\",\"quote\":\"عینِ حرفش در همین پیام\"} برگردان — صفحه نقل را می‌سنجد، داوریِ پیشین را در تاریخچه نگه می‌دارد و نتیجه را خودش زیرِ پیام می‌گوید؛ تا آن نتیجه نیامده نگو «درست شد»: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
   });
@@ -4734,6 +4738,8 @@
     else if (kind === "settle") t = "🎯 داوری ثبت شد: «" + q + "» ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — به گفتهٔ خودت: «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + ".";
     else if (kind === "reopen") t = "🎯 داوریِ «" + q + "» کنار رفت — همان حرفی را که از آن داوری شده بود اصلاح کردی؛ این پیش‌بینی دوباره باز است.";
     else if (kind === "rejudge") t = "🎯 داوریِ «" + q + "» به حرفِ خودت عوض شد: ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + "؛ داوریِ پیشین در تاریخچهٔ همین ردیف می‌ماند.";   // ml2-b8 (FCEV2، tD2 t13)
+    else if (kind === "dispute" && r.disputed) { var d9 = r.disputed, n9 = function (a) { return (a || []).map(function (x) { return fa(x); }).join("، "); };   // ml2-b9 (FCEV3، nB1 t4)
+      t = "🎯 اعتراضت به داوریِ «" + q + "» شنیده شد ولی داوری «" + OUT(r.outcome) + "» ماند: نتیجهٔ ثبت‌شده (" + n9(d9.outcome) + " در برابرِ " + n9(d9.claim) + " ِ پیش‌بینی) با «" + OUT(d9.verdict) + "» نمی‌خواند. اگر چیزی جز این عددها در کار است، در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودت عوضش کن — اعتراضت کنارِ همان ردیف می‌ماند."; }
     else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
     else if (kind === "ask") {
       /* ml2-b7 (ML2_FCMISS2، s31 t10/t11): نقلِ فرمولِ او در کارت هرگز TeX ِ خام یا نیمه‌کاره نیست — صورتِ سادهٔ a39 (A.MATH.toPlain)، بی $ و آکولاد */
