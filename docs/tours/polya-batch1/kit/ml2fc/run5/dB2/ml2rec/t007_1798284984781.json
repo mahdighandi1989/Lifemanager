@@ -1,0 +1,201 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7184403qs",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2027-01-07T09:00:14.019Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-07",
+   "jalali": "1405-10-17",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "امروز سه تا انشا نوشتم، معلم گفت بهتر شده."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "رایتینگ تسک ۲ ام همیشه انسجامش ضعیفه."
+   },
+   {
+    "id": "u6",
+    "text": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد — درست درومد دیگه؟"
+   }
+  ],
+  "reply": "پیشرفت روی همان گرهِ روزِ دوم است — انسجامِ تسک ۲. در کدام انشا پیوندِ پاراگراف‌ها برایت سخت‌تر بود؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+     "p": 70
+    },
+    {
+     "id": "t2#fc2",
+     "text": "حدودِ ۶٫۵ بشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "fcasts_settled": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+     "p": 70,
+     "outcome": "miss",
+     "msg_id": "u6",
+     "quote": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"امروز سه تا انشا نوشتم\",\"when\":{\"span\":\"امروز\",\"hour\":\"\",\"iso\":\"2027-01-07\"},\"problem_ref\":\"none\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"معلم گفت بهتر شده\",\"kind\":\"narration\"}],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "امروز سه تا انشا نوشتم",
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2027-01-07"
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "معلم گفت بهتر شده",
+    "kind": "narration"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Past",
+   "at": "2027-01-07T09:00:14.019Z",
+   "src_msg": "u7",
+   "span": "امروز سه تا انشا نوشتم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "when": {
+     "span": "امروز",
+     "hour": "",
+     "iso": "2027-01-07",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 8706,
+ "usage": null
+}

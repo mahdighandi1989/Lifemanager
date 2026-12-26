@@ -1,0 +1,11 @@
+- p1: run-4 p1; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p2: run-4 p2; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- note t2: the model's claim span is now «حدودِ ۶٫۵ بشه» (run 4: «رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه») — the 🎯 row no longer says it is the writing score.
+- p3: run-4 p3; run-4 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-4 p4; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p5: run-4 p5
+- p6: run-4 p6; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p7: run-4 p7; run-4 prose checked by hand against the page (FC context / FC words), still true, reused
+- p8: run-4 p8; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p9: run-4 p9; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p10: run-4 p10; run-4 prose checked by hand against the page (FC context / FC words), still true, reused

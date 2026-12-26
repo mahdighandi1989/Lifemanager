@@ -1,0 +1,252 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7184403qs",
+ "turn": 8,
+ "msg_id": "u8",
+ "at": "2027-02-01T09:00:14.023Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-02-01",
+   "jalali": "1405-11-12",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u8",
+   "text": "نتیجه‌ها اومد: لیسنینگ ۷٫۵، ریدینگ ۷، اسپیکینگ ۷، رایتینگ ۶. اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد."
+  },
+  "prev": [
+   {
+    "id": "u6",
+    "text": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد — درست درومد دیگه؟"
+   },
+   {
+    "id": "u7",
+    "text": "امروز سه تا انشا نوشتم، معلم گفت بهتر شده."
+   }
+  ],
+  "reply": "اول خبرِ خوب: لیسنینگ ۷٫۵ — پیش‌بینیِ ۷۰ درصدی‌ات درست درآمد. ریدینگ و اسپیکینگ هم ۷. رایتینگ ۶ است؛ با هم ببینیم برای شرطِ مهاجرت چه معنایی دارد.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر میشه",
+     "p": 70
+    },
+    {
+     "id": "t2#fc2",
+     "text": "حدودِ ۶٫۵ بشه",
+     "p": 60
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "fcasts_settled": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+     "p": 70,
+     "outcome": "miss",
+     "msg_id": "u6",
+     "quote": "فقط همون یکی رو دادم که ۷ شد، دومی وقت نشد"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u8\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t2#fc1\",\n      \"outcome\": \"hit\",\n      \"span\": \"اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد.\",\n      \"approx_span\": \"\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": [\n    {\n      \"field\": \"fcast_verdict\",\n      \"span\": \"رایتینگ ۶\",\n      \"options\": [\n        \"hit\",\n        \"miss\"\n      ]\n    }\n  ]\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u8",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t2#fc1",
+    "outcome": "hit",
+    "span": "اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد.",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "رایتینگ ۶",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t8_1",
+   "kind": "Verdict",
+   "at": "2027-02-01T09:00:14.023Z",
+   "src_msg": "u8",
+   "span": "اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t8",
+   "payload": {
+    "fc_id": "t2#fc1",
+    "outcome": "hit",
+    "nums9": [
+     7.5
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast_verdict",
+   "span": "رایتینگ ۶",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "src_msg": "u8",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u8|which|fcast_verdict|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "i": "",
+   "src_msg": "u8",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "رایتینگ ۶",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_which_1",
+  "seq": 1,
+  "born": 8,
+  "bornTurn": "u8",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u8",
+    "n": 8,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 25667,
+ "usage": null
+}

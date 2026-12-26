@@ -13,5 +13,6 @@ Phase: **1 in progress**.
 | pwC2 | done | 18 / 126472 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 except the t15 verdict quote span (trailing period, model); t12 card «۵۴۳ شد. — شد یا نشد؟» as run 4 (GAP t13 recorded again) |
 | tD2 | done | 17 / 103908 | p14, p17 (page now books باربری نشد at t13 and keeps تخلیه; all six settled); p11, p15 hand-checked reuse | t13 FCEV2: باربری ⇐ نشد by her own words (run 4: both verdicts of u12 reopened + card); t14 no second card (run 4: تخلیه card); t10 card quote span «۴۳ میلیون شد»; t16 quote span; end: all six settled (3 شد / 3 نشد), none open, no dispute |
 | oA1 | done | 10 / 65228 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 except the t8 verdict quote span (trailing period, model) |
+| dB2 | done | 10 / 63070 | none (p3, p7, p10 hand-checked, run-4 prose still true) | t2 claim span of the writing row now «حدودِ ۶٫۵ بشه» (model; run 4 named رایتینگم) — also in t9 verdict line; t6 quote span (model); otherwise = run 4 |
 
-**Next step:** dB2
+**Next step:** s20
