@@ -40,13 +40,16 @@ meaning from her words by regex or digit equality; no rule adds a closed questio
   report, against the ask's message, `her31` path).
 - **E3 re-send:** a refusal whose raw reason is «quoted from the current message» OR «not found in her earlier messages» is re-sendable; identity of the
   re-send = same fix, a different quote (fix36b `pick36`), checked against the refused message (fix36b `umOf`).
-- **E4 the datum's occurrence:** in the datum's source message only the occurrence inside the quoted clause is the datum (current correction: the clause
-  located from the model's quote; another datum: its recorded `cl29`); other messages keep the existing matching. `fragClause` prefers the clause that
+- **E4 the datum's occurrence:** in the datum's source message an equal number written BEFORE the quoted clause is another quantity (order of
+  writing: nothing is computed from a value not yet written); inside/after the clause and in later messages the existing matching holds
+  (current correction: the clause located from the model's quote; another datum: its recorded `cl29`). `fragClause` prefers the clause that
   holds the model's quote when it also holds the old value.
 - **E6 explicit `rests: []`:** chat results are set aside only on a verified written relation from the old value inside the result's own text.
+- **E13 one proposal per number per turn:** when several corrections land in one message, a number proposed again by a later list (computed with
+  every correction of the turn applied) leaves the earlier list; an earlier list left empty goes.
 - **E11 value form:** the model's `fix` loses her colloquial copula clitic (ـه، ه، ن، ند، ست، است) after a number, «تا» or a unit/amount word, once, in
   `replyFix`, so every path sees the same value («۱۵ تان» ⇒ «۱۵ تا», «۲۰ هزار تومنه» ⇒ «۲۰ هزار تومن»). The value itself is unchanged.
 - **E7 class key:** a key with no id binds by the recorded span (`over(span)`, else text containment of the quote); a known non-overlap stays.
 
 ## Open in this family (not yet rebuilt — see engine37.md «per id»)
-Two inconsistent recomputations in one turn (R36-D-28, B nB3 p13 «۱۰ میلیون و ۴۰۰ ⇒ ۱۱٫۸۵» beside «⇒ ۱۲٫۱۵»); the compound-amount rewrite «۴ میلیون و ۵۰۰ ⇒ ۵ میلیون» ⇒ «۵،» (R35-D-30, not the clitic: E11 leaves it open); the remaining ledger/proposal ids listed in the inventory.
+The compound-amount rewrite «۴ میلیون و ۵۰۰ ⇒ ۵ میلیون» ⇒ «۵،» (R35-D-30, not the clitic: E11 leaves it open); the remaining ledger/proposal ids listed in the inventory.

@@ -35889,13 +35889,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ---------- E4 · which written number IS the corrected datum (A s06 p16 «۴۲ ⇒ ۴۸», p15 «۵۶ ⇒ ۴۹، ۵۰ ⇒ ۴۳»; W2/W3 family) ----------
      The stale engine took every occurrence equal in digits to the old value as the datum, so «۶ × ۷ = ۴۲» (7 workers per server) became a dependant of
      «۷ تا می‌مونه» (licences left) in the same message. Provenance: the datum's own clause in its source message is recorded (cl29 ⇒ q.cl37, q.src35).
-     In that source message only the occurrence inside that clause is the datum; an equal number elsewhere in the same message is another quantity.
-     (Later messages keep the existing rule: her re-statements are matched as before.) */
+     In that source message an equal number written BEFORE that clause is another quantity (nothing can be computed from a value not yet written:
+     «۷ تا سرور داریم، … ۶ × ۷ = ۴۲ …، … ۷ تا می‌مونه»); inside or after the clause, and in later messages, the existing matching holds
+     («… ۴۸ تا … ۴۸ − ۴۲ = ۶» keeps «۶ ⇒ ۷», r35_stale35 A34-16). */
   E.rootKeep = function (o, r, RC, opt) { try {
       if (!r || r.st !== "old" || !r.q) return r; var q = r.q, rc = RC[o.ri] || {}, t = String(rc.t || ""), cl = String((q.oth31 ? q.cl37 : (opt && opt.clause) || q.cl37) || "").trim();   // the current correction: the clause located from the model's quote; another datum: its recorded clause
       if (!cl) return r; var i = t.indexOf(cl); if (i < 0) return r;   // the clause is not in this text ⇒ not the source message: the existing rule
       if (q.src35 && rc.mid && rc.mid !== q.src35) return r;
-      return o.s >= i && o.s < i + cl.length ? r : null;
+      return o.s >= i ? r : null;   // written BEFORE the quoted clause ⇒ cannot be built from it (order of writing); inside or after ⇒ the existing rule
     } catch (e) { return r; } };
 
   /* the clause of her message that the MODEL quoted (D.ctx31 = retract.msg): the corrected occurrence is located by the report, not by the first clause
@@ -35911,7 +35912,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      for «۳۰ تا کارتن لازمه … پس ۴ تا کم میاد» and «۱۲ هزار و ۵۰۰ × ۴ = ۵۰ هزار» after «کارتن ۱۸ ⇒ ۲۰ هزار» — neither holds 18 — and told her they
      «no longer hold». With an explicit [] the page only VERIFIES: a chat result is set aside only when its own text holds the old value and the
      page's reader found a written relation from it («yes»); otherwise nothing is marked and nothing is asked. No rests sent ⇒ the existing rule. */
-  E.restHit = function (rests, rel, hasOld) { if (!E.on() || !Array.isArray(rests) || rests.length) return null; return rel === "yes" && !!hasOld; };
+  /* an older quarantine flag of the same result loop (S35_ORDRES: the round-34 order rule) asks for that loop's old path ⇒ E6 stands aside too */
+  E.restHit = function (rests, rel, hasOld) { if (!E.on() || Q().S35_ORDRES || !Array.isArray(rests) || rests.length) return null; return rel === "yes" && !!hasOld; };
 
   /* ---------- E7 · a class key («ans», «lesson») names a KIND, not a record (B36·D4, B nB1 p4) ----------
      retract {key: "ans", msg: «… ۲ میلیون و ۸۰۰ منهای ۵۰۰ هزار میشه ۲ میلیون و ۵۰۰»} withdrew the mind event of the OTHER, correct result of the same
@@ -35953,8 +35955,22 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      written FORM is normalised — a colloquial «is/are» clitic on the last word (ـه، ه، ن، ند، ست، است) after a number, «تا» or a unit/amount word is
      dropped; the value and her own message are untouched. Anything else is left exactly as reported. */
   var STEM11 = /(?:[0-9۰-۹٠-٩]|(?:^|[\s‌])(?:تا|تومن|تومان|ریال|هزار|میلیون|میلیارد|متر|سانت|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|روز|هفته|ماه|سال|نفر|تیکه|تکه|عدد|درصد))$/;
-  E.fixNorm = function (fix) { if (!E.on() || typeof fix !== "string") return fix; var t = fix.trim(), m = /^(.*?)(?:[\s‌]*ـه|‌?(?:است|ست)|(?<=[0-9۰-۹٠-٩])ه{1,2}|(?<=(?:^|[\s‌])تا)ن(?:د)?|(?<=(?:تومن|تومان|هزار|میلیون|میلیارد|متر|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|نفر|تیکه|تکه))ه)$/.exec(t);
+  E.fixNorm = function (fix) { if (!E.on() || typeof fix !== "string") return fix; var t = fix.trim(), m = /^(.*?)(?:[\s‌]*ـه|‌?(?:است|ست)|(?<=[0-9۰-۹٠-٩])ه{1,2}|(?<=(?:(?:^|[\s‌])تا|نفر))ن(?:د)?|(?<=(?:تومن|تومان|هزار|میلیون|میلیارد|متر|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|نفر|تیکه|تکه))ه)$/.exec(t);
     if (!m || !m[1] || !STEM11.test(m[1].trim())) return fix; return m[1].trim(); };
+
+  /* ---------- E13 · one proposal per number in one turn (R36-D-28 shape; B nB3 p13: «۱۰ میلیون و ۴۰۰ ⇒ ۱۱ میلیون و ۸۵۰» beside «⇒ ۱۲ میلیون و ۱۵۰») ----------
+     Two corrections landing in one message each listed the dependants they reached; the list of the FIRST was computed before the second applied, so
+     the same number got two values. The later list is computed with every correction of the turn already applied (the current inputs). So a number
+     proposed again by a later list of the same turn leaves the earlier list; an earlier list left empty goes. Only this turn's lines are touched. */
+  var LIST13 = /^(عددهای حساب‌شده از «[^»]*»: «)([^»]*)(» — کهنه پس از اصلاح — با «[^»]*» دوباره حساب شود \()([^)]*)(\).*)$/;
+  E.dedupeCh = function (ch) { if (!E.on() || !Array.isArray(ch) || ch.length < 2) return ch;
+    var P = ch.map(function (l) { var m = LIST13.exec(String(l)); if (!m) return null; return { m: m, pairs: m[4].split("، ").map(function (q) { var k = q.split(" ⇒ "); return { raw: q, x: (k[0] || "").trim() }; }) }; });
+    var out = []; ch.forEach(function (l, i) { var p = P[i]; if (!p) { out.push(l); return; }
+      var later = {}; P.slice(i + 1).forEach(function (q) { if (q) q.pairs.forEach(function (z) { if (z.x) later[z.x] = 1; }); });
+      var keep = p.pairs.filter(function (z) { return !later[z.x]; }); if (keep.length === p.pairs.length) { out.push(l); return; } if (!keep.length) return;
+      var names = p.m[2].split("، ").filter(function (n) { return !later[n.trim()]; });
+      out.push(p.m[1] + names.join("، ") + p.m[3] + keep.map(function (z) { return z.raw; }).join("، ") + p.m[5]); });
+    return out; };
 
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
@@ -41332,6 +41348,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       C.corrAsk31 = { at: nowIso(), cur: mid, k: mkey(um.text), q: qT31, items: Q31L, state: "open" };
       ask31 = { q: qT31, line: "❓ " + qT31 + " (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" };
       if (!(opt && opt.edit) && Q31L.every(function (y) { return y.q && y.q.rej && y.q.rej.model32; })) { var r32 = rejStore32(s, C.corrAsk31, String(um.text || ""), mid, "model"); ask31 = { q: qT31, line: r32, done32: true }; } }
+    if (res && Array.isArray(res.ch) && A.E37 && A.E37.on()) res.ch = A.E37.dedupeCh(res.ch);   // engine37 E13 (R36-D-28 shape): one proposal per number per turn
     if (ask31 && ask31.done32) { }   // دورِ ۳۲ (ask32): retNote را rejStore32 گذاشت
     else if (ask31 && !res) C.retNote = { key: mkey(um.text), cur: mid, ask31: ask31.q, refused: [], frag: clip(Q31L.map(function (y) { return y.q.old; }).join("، "), 120), fix: clip(Q31L.map(function (y) { return y.q.fix; }).join("، "), 120), ch: [], pend: [], shown: "", same: !!(opt && opt.same),
       res: { changed: [], ask: [], note: "صفحه پیش از عوض کردن از خودش پرسید «" + ask31.q + "» — تا «بله» نگفته، چیزی عوض نشد" } };

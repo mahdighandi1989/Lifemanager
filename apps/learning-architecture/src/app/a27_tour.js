@@ -5367,6 +5367,7 @@
       C.corrAsk31 = { at: nowIso(), cur: mid, k: mkey(um.text), q: qT31, items: Q31L, state: "open" };
       ask31 = { q: qT31, line: "❓ " + qT31 + " (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" };
       if (!(opt && opt.edit) && Q31L.every(function (y) { return y.q && y.q.rej && y.q.rej.model32; })) { var r32 = rejStore32(s, C.corrAsk31, String(um.text || ""), mid, "model"); ask31 = { q: qT31, line: r32, done32: true }; } }
+    if (res && Array.isArray(res.ch) && A.E37 && A.E37.on()) res.ch = A.E37.dedupeCh(res.ch);   // engine37 E13 (R36-D-28 shape): one proposal per number per turn
     if (ask31 && ask31.done32) { }   // دورِ ۳۲ (ask32): retNote را rejStore32 گذاشت
     else if (ask31 && !res) C.retNote = { key: mkey(um.text), cur: mid, ask31: ask31.q, refused: [], frag: clip(Q31L.map(function (y) { return y.q.old; }).join("، "), 120), fix: clip(Q31L.map(function (y) { return y.q.fix; }).join("، "), 120), ch: [], pend: [], shown: "", same: !!(opt && opt.same),
       res: { changed: [], ask: [], note: "صفحه پیش از عوض کردن از خودش پرسید «" + ask31.q + "» — تا «بله» نگفته، چیزی عوض نشد" } };
