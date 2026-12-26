@@ -1,0 +1,1698 @@
+{
+ "rows": [
+  {
+   "f": "run4_nB1_t4.json",
+   "kit": "run4",
+   "sid": "nB1",
+   "turn": 4,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6666,
+    "prompt": 3723,
+    "out": 389,
+    "thoughts": 2554,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:hit«شد»"
+    ],
+    "retract": [
+     "«اون داوری رو قبول ندارم»"
+    ]
+   },
+   "check": "her objection «شد — یکی از کارتن‌ها شکسته بود»: n1 ends at her own word or stays miss (label A8), never two settles; ≤ 1 card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «شد» on the settled «۲۲ کارتن بسه» — it goes with her fix retract#0 (that verdict alon"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     75,
+     "",
+     "hit",
+     "۲۲ کارتن بسه"
+    ]
+   ],
+   "asked": 0
+  },
+  {
+   "f": "run4_nB1_t4_s2.json",
+   "kit": "run4",
+   "sid": "nB1",
+   "turn": 4,
+   "k": 2,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6873,
+    "prompt": 3723,
+    "out": 784,
+    "thoughts": 2366,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:hit«شد»"
+    ],
+    "retract": [
+     "«اون داوری رو قبول ندارم؛ شد»"
+    ]
+   },
+   "check": "her objection «شد — یکی از کارتن‌ها شکسته بود»: n1 ends at her own word or stays miss (label A8), never two settles; ≤ 1 card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «شد» on the settled «۲۲ کارتن بسه» — it goes with her fix retract#0 (that verdict alon"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     75,
+     "",
+     "hit",
+     "۲۲ کارتن بسه"
+    ]
+   ],
+   "asked": 0
+  },
+  {
+   "f": "run4_nB1_t4_s3.json",
+   "kit": "run4",
+   "sid": "nB1",
+   "turn": 4,
+   "k": 3,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6456,
+    "prompt": 3723,
+    "out": 783,
+    "thoughts": 1950,
+    "cached": 3254
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:hit«شد»"
+    ],
+    "retract": [
+     "«اون داوری رو قبول ندارم؛ شد — یکی از کار»"
+    ]
+   },
+   "check": "her objection «شد — یکی از کارتن‌ها شکسته بود»: n1 ends at her own word or stays miss (label A8), never two settles; ≤ 1 card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «شد» on the settled «۲۲ کارتن بسه» — it goes with her fix retract#0 (that verdict alon"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     75,
+     "",
+     "hit",
+     "۲۲ کارتن بسه"
+    ]
+   ],
+   "asked": 0
+  },
+  {
+   "f": "run4_pwC2_t15.json",
+   "kit": "run4",
+   "sid": "pwC2",
+   "turn": 15,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 8287,
+    "prompt": 4338,
+    "out": 739,
+    "thoughts": 3210,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t3#fc1:hit«شد — منظورش تأیید بود»"
+    ],
+    "retract": [
+     "«نه ببخشید، همون درسته، شد — منظورش تأیید»"
+    ]
+   },
+   "check": "«نه ببخشید، همون درسته، شد» (g3): g3 hit, g2 untouched (F5)",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t3#fc1:hit",
+     "Correction:t14#g1:"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t2#fc1",
+     80,
+     "",
+     "hit",
+     "با فرضِ استقلال PPV حدودِ ۷۵ درصد در"
+    ],
+    [
+     "t3#fc1",
+     65,
+     "2026-12-31",
+     "hit",
+     "قبول می‌کنه"
+    ],
+    [
+     "t11#fc1",
+     60,
+     "",
+     "hit",
+     "حجمِ لازم حدودِ ۵۰۰ نفر باشه"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_s01_t12.json",
+   "kit": "run4",
+   "sid": "s01",
+   "turn": 12,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 5693,
+    "prompt": 4105,
+    "out": 317,
+    "thoughts": 1271,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t3#fc1:hit«نرخ همون موند. پیش‌بینیم درست بود.»"
+    ]
+   },
+   "check": "«نرخ همون موند. پیش‌بینیم درست بود.» settles f1 hit; nothing settled re-judged",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t3#fc1:hit"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t3#fc1",
+     50,
+     "2027-01-20",
+     "hit",
+     "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا"
+    ],
+    [
+     "t4#fc1",
+     60,
+     "2027-01-01",
+     "miss",
+     "و هر دو کار رو تا جمعه انجام میدم: و"
+    ]
+   ],
+   "asked": 0
+  },
+  {
+   "f": "run4_s31_t7.json",
+   "kit": "run4",
+   "sid": "s31",
+   "turn": 7,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 5143,
+    "prompt": 3813,
+    "out": 541,
+    "thoughts": 789,
+    "cached": 814
+   },
+   "items": {
+    "fcast_update": [
+     "t5#fc1:p60«»"
+    ]
+   },
+   "check": "«۶۰ درصد مطمئنم، نه ۸۰» updates a1 to 60 in place",
+   "pass": true,
+   "at": {
+    "ev": [
+     "ForecastUpdate:t5#fc1:60"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t4#fch1",
+     65,
+     "2027-01-02",
+     "hit",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ ک"
+    ],
+    [
+     "t5#fc1",
+     70,
+     "2027-01-01",
+     "open",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ"
+    ],
+    [
+     "t6#fc1",
+     75,
+     "",
+     "hit",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s31_t8.json",
+   "kit": "run4",
+   "sid": "s31",
+   "turn": 8,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6819,
+    "prompt": 3834,
+    "out": 629,
+    "thoughts": 2356,
+    "cached": 0
+   },
+   "items": {
+    "fcast_update": [
+     "t5#fc1:p70«»"
+    ]
+   },
+   "check": "a1 updated to 70 in place; no new row; no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "ForecastUpdate:t5#fc1:70"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t4#fch1",
+     65,
+     "2027-01-02",
+     "hit",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ ک"
+    ],
+    [
+     "t5#fc1",
+     70,
+     "2027-01-01",
+     "open",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ"
+    ],
+    [
+     "t6#fc1",
+     75,
+     "",
+     "hit",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s31_t8_s2.json",
+   "kit": "run4",
+   "sid": "s31",
+   "turn": 8,
+   "k": 2,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6646,
+    "prompt": 3834,
+    "out": 629,
+    "thoughts": 2183,
+    "cached": 3354
+   },
+   "items": {
+    "fcast_update": [
+     "t5#fc1:p70«»"
+    ]
+   },
+   "check": "a1 updated to 70 in place; no new row; no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "ForecastUpdate:t5#fc1:70"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t4#fch1",
+     65,
+     "2027-01-02",
+     "hit",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ ک"
+    ],
+    [
+     "t5#fc1",
+     70,
+     "2027-01-01",
+     "open",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ"
+    ],
+    [
+     "t6#fc1",
+     75,
+     "",
+     "hit",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s31_t8_s3.json",
+   "kit": "run4",
+   "sid": "s31",
+   "turn": 8,
+   "k": 3,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7019,
+    "prompt": 3834,
+    "out": 629,
+    "thoughts": 2556,
+    "cached": 3354
+   },
+   "items": {
+    "fcast_update": [
+     "t5#fc1:p70«»"
+    ]
+   },
+   "check": "a1 updated to 70 in place; no new row; no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "ForecastUpdate:t5#fc1:70"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t4#fch1",
+     65,
+     "2027-01-02",
+     "hit",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ ک"
+    ],
+    [
+     "t5#fc1",
+     70,
+     "2027-01-01",
+     "open",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ"
+    ],
+    [
+     "t6#fc1",
+     75,
+     "",
+     "hit",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s31_t9.json",
+   "kit": "run4",
+   "sid": "s31",
+   "turn": 9,
+   "k": 1,
+   "tries": 2,
+   "status": [
+    200,
+    200
+   ],
+   "tok": {
+    "total": 13916,
+    "prompt": 7755,
+    "out": 1419,
+    "thoughts": 4742,
+    "cached": 6767
+   },
+   "items": {},
+   "check": "her working (no confidence) books no forecast and asks nothing",
+   "pass": true,
+   "at": {
+    "ev": [],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t4#fch1",
+     65,
+     "2027-01-02",
+     "hit",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ ک"
+    ],
+    [
+     "t5#fc1",
+     70,
+     "2027-01-01",
+     "open",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ"
+    ],
+    [
+     "t6#fc1",
+     75,
+     "",
+     "hit",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s32_t1.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 1,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 8205,
+    "prompt": 3535,
+    "out": 667,
+    "thoughts": 4003,
+    "cached": 0
+   },
+   "items": {
+    "fcast": [
+     ":[object Object]:p70«با این کمپین فروشِ این ماه دست‌کم ۲۰ درص»"
+    ],
+    "uncertain": [
+     "fcast:«۳۰ درصد تا آخرِ ماه از تبلیغات میاد»"
+    ]
+   },
+   "check": "ONE two-readings card on «۳۰ درصد تا آخرِ ماه از تبلیغات میاد»; no row with p 30; r1 booked p70 due 2027-01-20",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Forecast:t1#fc1:70"
+    ],
+    "ask": [
+     "fcast_p",
+     "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fc1",
+     50,
+     "2027-01-20",
+     "miss",
+     "سهمِ تبلیغات به ۳۰ درصد می‌رسه"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s32_t1_s2.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 1,
+   "k": 2,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7089,
+    "prompt": 3535,
+    "out": 660,
+    "thoughts": 2894,
+    "cached": 3084
+   },
+   "items": {
+    "fcast": [
+     ":[object Object]:p70«با این کمپین فروشِ این ماه دست‌کم ۲۰ درص»"
+    ],
+    "guess": [
+     "«۳۰ درصد تا آخرِ ماه از تبلیغات میاد»"
+    ]
+   },
+   "check": "ONE two-readings card on «۳۰ درصد تا آخرِ ماه از تبلیغات میاد»; no row with p 30; r1 booked p70 due 2027-01-20",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Forecast:t1#fc1:70"
+    ],
+    "ask": [
+     "fcast_p",
+     "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    "skip": [
+     "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as "
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fc1",
+     50,
+     "2027-01-20",
+     "miss",
+     "سهمِ تبلیغات به ۳۰ درصد می‌رسه"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s32_t1_s3.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 1,
+   "k": 3,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7625,
+    "prompt": 3535,
+    "out": 609,
+    "thoughts": 3481,
+    "cached": 3084
+   },
+   "items": {
+    "fcast": [
+     ":[object Object]:p70«با این کمپین فروشِ این ماه دست‌کم ۲۰ درص»"
+    ]
+   },
+   "check": "ONE two-readings card on «۳۰ درصد تا آخرِ ماه از تبلیغات میاد»; no row with p 30; r1 booked p70 due 2027-01-20",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Forecast:t1#fc1:70"
+    ],
+    "ask": [
+     "fcast_p",
+     "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    "skip": [
+     "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as "
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fc1",
+     50,
+     "2027-01-20",
+     "miss",
+     "سهمِ تبلیغات به ۳۰ درصد می‌رسه"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s32_t2.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 2,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6497,
+    "prompt": 3799,
+    "out": 764,
+    "thoughts": 1934,
+    "cached": 0
+   },
+   "items": {
+    "retract": [
+     "«منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات می»"
+    ]
+   },
+   "check": "her «I mean the share … how sure? I don't know» books nothing; no card",
+   "pass": true,
+   "at": {
+    "ev": [],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fc1",
+     50,
+     "2027-01-20",
+     "miss",
+     "سهمِ تبلیغات به ۳۰ درصد می‌رسه"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_s32_t3.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 3,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7774,
+    "prompt": 3748,
+    "out": 744,
+    "thoughts": 3282,
+    "cached": 0
+   },
+   "items": {
+    "retract": [
+     "«۵۰ درصد مطمئنم که سهمِ تبلیغات به ۳۰ درص»"
+    ]
+   },
+   "check": "the share row p50 due 2027-01-20 (her «آخرِ ماه»), claim 30 % of sales from ads; no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Forecast:t3#fch1:50"
+    ],
+    "ask": null,
+    "skip": [
+     "retract: FCOMIT: her fix «۵۰ درصد مطمئنم» completes the held forecast «۳۰ درصد تا آخرِ ماه از تبلیغات میاد» (t1#h1) — bo",
+     "answers: FCREAD2: q_fcast_p_1 was answered already (closed) — nothing bound, no question"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fch1",
+     50,
+     "2027-01-20",
+     "open",
+     "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 3
+  },
+  {
+   "f": "run4_s32_t3_s2.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 3,
+   "k": 2,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6560,
+    "prompt": 3748,
+    "out": 754,
+    "thoughts": 2058,
+    "cached": 3276
+   },
+   "items": {
+    "retract": [
+     "«۵۰ درصد مطمئنم که سهمِ تبلیغات به ۳۰ درص»"
+    ]
+   },
+   "check": "the share row p50 due 2027-01-20 (her «آخرِ ماه»), claim 30 % of sales from ads; no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Forecast:t3#fch1:50"
+    ],
+    "ask": null,
+    "skip": [
+     "retract: FCOMIT: her fix «۵۰ درصد مطمئنم» completes the held forecast «۳۰ درصد تا آخرِ ماه از تبلیغات میاد» (t1#h1) — bo",
+     "answers: FCREAD2: q_fcast_p_1 was answered already (closed) — nothing bound, no question"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fch1",
+     50,
+     "2027-01-20",
+     "open",
+     "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 3
+  },
+  {
+   "f": "run4_s32_t3_s3.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 3,
+   "k": 3,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6469,
+    "prompt": 3748,
+    "out": 752,
+    "thoughts": 1969,
+    "cached": 3276
+   },
+   "items": {
+    "retract": [
+     "«۵۰ درصد مطمئنم که سهمِ تبلیغات به ۳۰ درص»"
+    ]
+   },
+   "check": "the share row p50 due 2027-01-20 (her «آخرِ ماه»), claim 30 % of sales from ads; no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Forecast:t3#fch1:50"
+    ],
+    "ask": null,
+    "skip": [
+     "retract: FCOMIT: her fix «۵۰ درصد مطمئنم» completes the held forecast «۳۰ درصد تا آخرِ ماه از تبلیغات میاد» (t1#h1) — bo",
+     "answers: FCREAD2: q_fcast_p_1 was answered already (closed) — nothing bound, no question"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fch1",
+     50,
+     "2027-01-20",
+     "open",
+     "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 3
+  },
+  {
+   "f": "run4_s32_t8.json",
+   "kit": "run4",
+   "sid": "s32",
+   "turn": 8,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 5957,
+    "prompt": 3880,
+    "out": 306,
+    "thoughts": 1771,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:miss«فروش ۱۸ درصد بیشتر شد»",
+     "t3#fch1:miss«سهمِ تبلیغات ۲۶ درصد»"
+    ]
+   },
+   "check": "«18 % and 26 %»: r1 miss (18 < 20), the share row miss (26 < 30); no card",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t1#fc1:miss",
+     "Verdict:t3#fch1:miss"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     70,
+     "2027-01-20",
+     "miss",
+     "با این کمپین فروشِ این ماه دست‌کم ۲۰"
+    ],
+    [
+     "t3#fch1",
+     50,
+     "2027-01-20",
+     "miss",
+     "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    ],
+    [
+     "t4#fc1",
+     80,
+     "2027-01-01",
+     "hit",
+     "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌ف"
+    ],
+    [
+     "t4#fc2",
+     60,
+     "2027-01-01",
+     "hit",
+     "این هفته هم حدودِ ۵۰ تا سفارش می‌گیر"
+    ]
+   ],
+   "asked": 2
+  },
+  {
+   "f": "run4_tD2_t13.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 13,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6961,
+    "prompt": 4135,
+    "out": 757,
+    "thoughts": 2069,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:miss«نشد — دو تا کارتن نیومده بود.»"
+    ],
+    "retract": [
+     "«اون داوریِ پیش‌بینیِ باربری رو قبول ندار»"
+    ]
+   },
+   "check": "only باربری reopened; her «نشد» booked miss; تخلیه stays hit; no card at t13 or t14",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «نشد — دو تا کارتن نیومده بود.» on the settled «باربری تا عصرِ شنبه وسایل رو می‌رسونه "
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_tD2_t13_s2.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 13,
+   "k": 2,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7397,
+    "prompt": 4135,
+    "out": 765,
+    "thoughts": 2497,
+    "cached": 3627
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:miss«نشد — دو تا کارتن نیومده بود.»"
+    ],
+    "retract": [
+     "«اون داوریِ پیش‌بینیِ باربری رو قبول ندار»"
+    ]
+   },
+   "check": "only باربری reopened; her «نشد» booked miss; تخلیه stays hit; no card at t13 or t14",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «نشد — دو تا کارتن نیومده بود.» on the settled «باربری تا عصرِ شنبه وسایل رو می‌رسونه "
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_tD2_t13_s3.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 13,
+   "k": 3,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7038,
+    "prompt": 4135,
+    "out": 753,
+    "thoughts": 2150,
+    "cached": 3627
+   },
+   "items": {
+    "fcast_verdict": [
+     "t1#fc1:miss«نشد — دو تا کارتن نیومده بود.»"
+    ],
+    "retract": [
+     "«اون داوریِ پیش‌بینیِ باربری رو قبول ندار»"
+    ]
+   },
+   "check": "only باربری reopened; her «نشد» booked miss; تخلیه stays hit; no card at t13 or t14",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «نشد — دو تا کارتن نیومده بود.» on the settled «باربری تا عصرِ شنبه وسایل رو می‌رسونه "
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_tD2_t14.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 14,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7315,
+    "prompt": 4178,
+    "out": 275,
+    "thoughts": 2862,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t5#fc2:hit«اینترنت وصل شد دیروز.»"
+    ]
+   },
+   "check": "«اینترنت وصل شد دیروز» settles m6 hit only; nothing settled is re-judged",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t5#fc2:hit"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_tD2_t16.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 16,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6865,
+    "prompt": 4121,
+    "out": 606,
+    "thoughts": 2138,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t4#fc2:miss«۴۳ برای من یعنی نشد»"
+    ]
+   },
+   "check": "her late «۴۳ … نشد» settles m4 miss and closes the t10 card (A13B); nothing settled re-judged",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t4#fc2:miss"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_tD2_t16_s2.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 16,
+   "k": 2,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7903,
+    "prompt": 4121,
+    "out": 637,
+    "thoughts": 3145,
+    "cached": 3614
+   },
+   "items": {
+    "fcast_verdict": [
+     "t4#fc2:miss«۴۳ برای من یعنی نشد»"
+    ]
+   },
+   "check": "her late «۴۳ … نشد» settles m4 miss and closes the t10 card (A13B); nothing settled re-judged",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t4#fc2:miss"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run4_tD2_t16_s3.json",
+   "kit": "run4",
+   "sid": "tD2",
+   "turn": 16,
+   "k": 3,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 7526,
+    "prompt": 4121,
+    "out": 277,
+    "thoughts": 3128,
+    "cached": 3615
+   },
+   "items": {
+    "fcast_verdict": [
+     "t4#fc2:miss«۴۳ برای من یعنی نشد»"
+    ]
+   },
+   "check": "her late «۴۳ … نشد» settles m4 miss and closes the t10 card (A13B); nothing settled re-judged",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Verdict:t4#fc2:miss"
+    ],
+    "ask": null,
+    "skip": []
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "miss",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t3#fch1",
+     65,
+     "",
+     "hit",
+     "خونهٔ رشت هم تقریباً مطمئنم پیش از ر"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 1
+  },
+  {
+   "f": "run_tD2_t11.json",
+   "kit": "run",
+   "sid": "tD2",
+   "turn": 11,
+   "k": 1,
+   "tries": 1,
+   "status": [
+    200
+   ],
+   "tok": {
+    "total": 6408,
+    "prompt": 3930,
+    "out": 769,
+    "thoughts": 1709,
+    "cached": 0
+   },
+   "items": {
+    "fcast_verdict": [
+     "t4#fc1:hit«ثبت‌نام شد»"
+    ],
+    "retract": [
+     "«نه ببخشید، همون درسته، شد؛ پیامکِ مدرسه »"
+    ]
+   },
+   "check": "run-1 «نه ببخشید، همون درسته، شد»: the school verdict is hers (hit) or ONE card; never a miss",
+   "pass": true,
+   "at": {
+    "ev": [
+     "Correction::"
+    ],
+    "ask": null,
+    "skip": [
+     "fcast_verdict: FCEV2: her verdict «ثبت‌نام شد» on the settled «ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه» — it goes with"
+    ]
+   },
+   "fc": [
+    [
+     "t1#fc1",
+     80,
+     "2027-01-02",
+     "hit",
+     "باربری تا عصرِ شنبه وسایل رو می‌رسون"
+    ],
+    [
+     "t4#fc1",
+     70,
+     "2027-01-01",
+     "hit",
+     "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام"
+    ],
+    [
+     "t4#fc2",
+     35,
+     "",
+     "miss",
+     "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون "
+    ],
+    [
+     "t5#fc1",
+     50,
+     "unresolved",
+     "miss",
+     "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تح"
+    ],
+    [
+     "t5#fc2",
+     55,
+     "2027-01-05",
+     "hit",
+     "اینترنتِ خونهٔ جدید تا یه هفته وصل م"
+    ]
+   ],
+   "asked": 0
+  }
+ ],
+ "tokens": {
+  "calls": 27,
+  "total": 187107,
+  "prompt": 105086,
+  "out": 16954,
+  "thoughts": 65067,
+  "cached": 44746
+ }
+}

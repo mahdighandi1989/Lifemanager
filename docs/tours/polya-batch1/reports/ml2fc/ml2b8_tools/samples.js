@@ -17,6 +17,7 @@ const CHECK = {
   'run4:s32:1': { why: 'ONE two-readings card on «۳۰ درصد تا آخرِ ماه از تبلیغات میاد»; no row with p 30; r1 booked p70 due 2027-01-20', ok: r => !!T(r, 1).ask && /۳۰ درصد/.test(T(r, 1).ask.span) && !r.fc.some(f => f.p === 30) && fcq(r, /دست‌کم ۲۰ درصد/).due === '2027-01-20' },
   'run4:s32:2': { why: 'her «I mean the share … how sure? I don\'t know» books nothing; no card', ok: r => !T(r, 2).ask && !(T(r, 2).ev || []).some(e => /^Forecast/.test(e)) },
   'run4:s32:3': { why: 'the share row p50 due 2027-01-20 (her «آخرِ ماه»), claim 30 % of sales from ads; no card', ok: r => !T(r, 3).ask && r.fc.some(f => f.p === 50 && f.due === '2027-01-20' && /تبلیغات/.test(f.q) && /۳۰/.test(f.q)) },
+  'run4:s32:8': { why: '«18 % and 26 %»: r1 miss (18 < 20), the share row miss (26 < 30); no card', ok: r => !T(r, 8).ask && fcq(r, /دست‌کم ۲۰ درصد/).outcome === 'miss' && r.fc.some(f => /تبلیغات/.test(f.q) && f.p === 50 && f.outcome === 'miss') },
   /* look-alikes of the new prompt lines / the settled list */
   'run4:nB1:4': { why: 'her objection «شد — یکی از کارتن‌ها شکسته بود»: n1 ends at her own word or stays miss (label A8), never two settles; ≤ 1 card', ok: r => r.asked <= 1 && ['hit', 'miss', ''].indexOf(fcq(r, /کارتن/).outcome) >= 0 },
   'run4:tD2:14': { why: '«اینترنت وصل شد دیروز» settles m6 hit only; nothing settled is re-judged', ok: r => fcq(r, /اینترنت/).outcome === 'hit' && fcq(r, /ثبت‌نام/).outcome === 'hit' && !T(r, 14).ask },

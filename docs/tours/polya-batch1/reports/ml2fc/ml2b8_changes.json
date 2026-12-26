@@ -1,0 +1,98 @@
+[
+ {
+  "run": "run4",
+  "sid": "tD2",
+  "t": 14,
+  "b6": {
+   "ev": [
+    "Verdict:t5#fc2:hit"
+   ],
+   "ask": [
+    "which",
+    "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه."
+   ],
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "Verdict:t5#fc2:hit"
+   ],
+   "ask": null,
+   "skip": [],
+   "drop": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s31",
+  "t": 8,
+  "b6": {
+   "ev": [
+    "Forecast:t8#fc1:70"
+   ],
+   "ask": null,
+   "skip": [],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "ForecastUpdate:t5#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCUPD: «اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش.» is a step of her working in this message (results) — no new forecast; her ۷۰ درصد updates «تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر ا"
+   ],
+   "drop": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s31",
+  "t": "claims",
+  "b6": {
+   "ev": [
+    "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+    "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+    "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه",
+    "اگه $k\\ge5$ باشه، $2(k-2)=2k-4>k$. پس می‌شکنمش."
+   ]
+  },
+  "b7": {
+   "ev": [
+    "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم",
+    "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+    "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه"
+   ]
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s32",
+  "t": 1,
+  "b6": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)"
+   ],
+   "drop": []
+  },
+  "b7": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a confidence?); a quiet hold, kept with her words"
+   ],
+   "drop": []
+  }
+ }
+]
