@@ -1,5 +1,14 @@
 # REBUILD37 · dossier37 — 📜 dossier rows, labels, binding of records to problem/tool, stage bar
 
+## Suite results (tests/test_tour1_r37_dossier37.js, 23 round-36 runs)
+| build | instances defective | look-alikes broken | flag sides failing | changed (recorded) |
+|---|---|---|---|---|
+| base (work-branch build, code ceb2d851; `RED_FIRST=1`, logs `S/rb37d/suite_base3.log` + `suite_base4.log` for oA1/oB1p8/tC1/s01) | **39 / 41** | 0 / 45 | 0 / 6 | 0 / 1 |
+| final (code 84cf2ed8, `S/rb37d/suite_final.log`) | **4 / 41** | **0 / 45** | 0 / 6 | 1 / 1 |
+
+Remaining on final: A34-28 oA1 meeting calc under the handshake 📜 (that message carried no prob — ruling `prob:"new"`), A34-15 s08 side calcs (no prob — model-missed), C36-5 ×2 (the replay never reaches the two-tool tie: the round-36 kit's territory build is not in the fixture, the tools «are not in this page version» — unverified on replay, base fails the same way). Changed: oA1 p16 — one message holding her job decision and the handshake calc; the coach's prob c:0 now files the whole row under the handshake (base filed it under the job) — ruling: per-item prob.
+Instances passing on base too (not reproduced by replay): B32·D13 nB3, A35-1 s09.
+
 ## ▶ RESUME
 - **Branch / worktree:** `rb37-dossier37` (pushed after every green step), worktree `S/wt_dossier37`, cut from work-branch head 2c2f3eaa (code ceb2d851).
 - **Brief:** `runners/REBUILD37.md` (dossier37 family).
