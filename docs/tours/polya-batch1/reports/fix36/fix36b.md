@@ -9,7 +9,7 @@
 - **Step 2 RUNNING (since 12-25 23:23 UTC):** pass-B page-test set (65 + new test, 2 lanes, `S/fix36b/lanes.sh`, logs + status in S/fix36b/pb/) and the r31 whole-tour dump `--jobs 3` into S/fix36b/NEW112 (log S/fix36b/NEW112.log).
 - **Step 3 DONE:** whole-tour dump S/fix36b/NEW112 (12-25 23:23 – 12-26 ~00:55 UTC, `--jobs 3`, 112/112, unmatched ≠ 0 only A_s01 1 and B_tB1z 1, as in base); diff vs S/m36/NEW112 = **337 changed turns in 30 runs, 0 unexplained** (table below); flags-on dump S/fix36b/OFFq of the 30 runs for attribution; closed questions **257 ⇒ 257**.
 - **Step 4 DONE:** docs (WORKLOG 210 / PROGRESS 207 / HANDBOOK §12 145, AUDIT_LOG, REMOVAL_CANDIDATES `FX36_*`, experiences `model-reports-state-page-validates` update); `build.py --check` in sync; docs gate 14 passed.
-- **RUNNING:** pass-B page-test set on final.html (5 lanes from 01:19 UTC; status S/fix36b/pb/status.txt). **Next:** when the queue is empty, fill the gates table below; any red ⇒ fix, rebuild, rerun that test + the new test, re-dump the affected runs.
+- **Step 5 DONE:** pass-B page-test set on final.html — 66/66 green (table at the end). **All steps done; hand-back sent.** Next (coordinator): independent filter of this diff, then the repo merge gate.
 
 ## Flags and default
 Flag unset = the fix is ON (house style: the flag restores the old path). This branch is the round-36 build that gets merged, so the fixes must ship on; each flag is the one-switch way back to the merge36 path.
@@ -43,3 +43,77 @@ Attribution: flags-on dump of the 30 runs (`LLA_Q31=FX36_RETRY,FX36_LEDGER,FX36_
 
 ## Closed questions to her (S/m36/qcount.js method, S/fix36b/qcount.js, S/fix36b/q.json)
 **257 (merge36 NEW112) ⇒ 257**, window and full chat; no run up or down. (W1's t63 outcome is a ✓ close of a row she was shown, not a new question.)
+
+## Gates on the final build (S/fix36b/final.html, md5 8c638b97…, bundle lla.3d7ac27037.js = src 2d28c46c; docs-only commits after it do not change the page)
+- merge36 pass-B page-test set (65) + `test_tour1_r36_fix36b.js`: **66/66 green** (exit 0 and the test's own pass line: NO ERRORS / PASS / OK), LLA_BROWSER_TIMEOUT=3600, 2 lanes from 12-25 23:23, 5 lanes from 12-26 01:19, queue empty 03:3x UTC; logs S/fix36b/pb/.
+- `build.py` + `--check` in sync; docs gate 14 passed (handbook + supervisor_ownership).
+- Not run here: `python -m pytest tests/ -q` and `npm run build` for the whole repo (coordinator merge step); no live model run.
+
+| test | result | time | lane |
+|---|---|---|---|
+| test_tour1_r36_fix36b.js | green | 1819s | lane1 |
+| test_tour1_r36_take36.js | green | 3919s | lane2 |
+| test_tour1_r32_corr.js | green | 4030s | lane1 |
+| test_tour1_r35_bind35.js | green | 1692s | lane1 |
+| test_tour1_r35_take.js | green | 4392s | lane2 |
+| test_tour1_r36_bind36.js | green | 1631s | lane5 |
+| test_tour1_r36_merge36.js | green | 449s | lane2 |
+| test_tour1_r33_bigint.js | green | 2s | lane2 |
+| test_tour1_r36_date36.js | green | 1688s | lane1 |
+| test_tour1_r35_stale35.js | green | 2591s | lane3 |
+| test_tour1_r33_fcast.js | green | 827s | lane2 |
+| test_tour1_r31_dates.js | green | 233s | lane3 |
+| test_tour1_r31_bind_oracle.js | green | 2s | lane3 |
+| test_tour1_r31_f8_pilot.js | green | 16s | lane3 |
+| test_tour1_r34_disp.js | green | 2879s | lane4 |
+| test_tour1_r17_coach.js | green | 76s | lane4 |
+| test_tour1_r26_today.js | green | 38s | lane4 |
+| test_live_problem.js | green | 35s | lane4 |
+| test_tour1_r27_dates_bank.js | green | 20s | lane4 |
+| test_tour1_r28_dates_bank.js | green | 72s | lane4 |
+| test_tour1_r31_stage.js | green | 577s | lane4 |
+| test_tour1_r32_ask.js | green | 1069s | lane2 |
+| test_tour1_r23_story.js | green | 15s | lane4 |
+| test_tour1_r25_story.js | green | 22s | lane4 |
+| test_tour1_r26_story.js | green | 18s | lane4 |
+| test_tour1_r27_classify.js | green | 17s | lane4 |
+| test_tour1_r26_story_bank.js | green | 27s | lane4 |
+| test_tour1_r22_correction.js | green | 50s | lane4 |
+| test_tour1_r32_dates.js | green | 1048s | lane3 |
+| test_tour1_r23_correction.js | green | 59s | lane4 |
+| test_tour1_r24_correction.js | green | 25s | lane3 |
+| test_tour1_r25_correction.js | green | 37s | lane4 |
+| test_tour1_r33_stale.js | green | 2395s | lane5 |
+| test_tour1_r26_correction.js | green | 208s | lane4 |
+| test_tour1_r28_correction.js | green | 108s | lane4 |
+| test_tour1_r26_correction_acd.js | green | 252s | lane5 |
+| test_tour1_r26_correction_bank.js | green | 26s | lane5 |
+| test_tour1_r29_dates_bank.js | green | 451s | lane3 |
+| test_tour1_r27_correction_bank.js | green | 32s | lane3 |
+| test_tour1_r28_correction_bank.js | green | 31s | lane3 |
+| test_tour1_r25_arith.js | green | 6s | lane3 |
+| test_tour1_r26_arith.js | green | 8s | lane3 |
+| test_tour1_r27_arith.js | green | 7s | lane3 |
+| test_tour1_r31_answer.js | green | 741s | lane2 |
+| test_tour1_r28_arith.js | green | 7s | lane3 |
+| test_tour1_r29_arith.js | green | 2s | lane3 |
+| test_tour1_r30_arith.js | green | 2s | lane3 |
+| test_tour1_r31_arith.js | green | 1s | lane3 |
+| test_tour1_r30_correction.js | green | 160s | lane5 |
+| test_tour1_r29_correction_bank.js | green | 41s | lane2 |
+| test_tour1_r27_correction.js | green | 265s | lane4 |
+| test_tour1_r28_arith_replay.js | green | 96s | lane3 |
+| test_tour1_r33_take.js | green | 2281s | lane1 |
+| test_tour1_r25_prior.js | green | 23s | lane3 |
+| test_tour1_r27_prior.js | green | 32s | lane3 |
+| test_tour1_r26_prior.js | green | 50s | lane1 |
+| test_tour1_r28_prior.js | green | 42s | lane1 |
+| test_tour1_r29_arith_replay.js | green | 225s | lane2 |
+| test_tour1_r29_prior.js | green | 128s | lane1 |
+| test_tour1_r31_arith_replay.js | green | 266s | lane4 |
+| test_tour1_r29_correction.js | green | 394s | lane5 |
+| test_tour1_r30_arith_replay.js | green | 446s | lane3 |
+| test_tour1_r30_prior.js | green | 324s | lane1 |
+| test_tour1_r31_prior.js | green | 447s | lane4 |
+| test_tour1_r31_arith_replay_b.js | green | 634s | lane2 |
+| test_tour1_r31_propagate.js | green | 846s | lane5 |
