@@ -1,0 +1,190 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71argf122",
+ "turn": 10,
+ "msg_id": "u10",
+ "at": "2027-02-01T09:01:22.701Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-02-01",
+   "jalali": "1405-11-12",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u10",
+   "text": "کل میشه ۷ ولی رایتینگ ۶ ِ، زیرِ ۶٫۵. حالا چی؟"
+  },
+  "prev": [
+   {
+    "id": "u8",
+    "text": "نتیجه‌ها اومد: لیسنینگ ۷٫۵، ریدینگ ۷، اسپیکینگ ۷، رایتینگ ۶. اون پیش‌بینیِ ۷۰ درصدیم برای لیسنینگ درست درومد."
+   },
+   {
+    "id": "u9",
+    "text": "نشد؛ نیم‌نمره برای من فرق داره."
+   }
+  ],
+  "reply": "حسابت درست است: (۷٫۵ + ۷ + ۷ + ۶) ÷ ۴ = ۶٫۸۷۵ که به ۷ گرد می‌شود، ولی شرطِ «هیچ مهارتی زیرِ ۶٫۵» با رایتینگِ ۶ برقرار نیست. گرهِ دقیق همین نیم‌نمرهٔ رایتینگ است، با ریشهٔ انسجامِ تسک ۲. آیا مرکزِ آزمونِ تو بازآزمونِ یک مهارت را اجازه می‌دهد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «رایتینگ ۶»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «رایتینگ ۶»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u10\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[{\"span\":\"کل میشه ۷\",\"kind\":\"final\",\"value\":\"7\",\"problem_ref\":\"none\",\"step\":\"\",\"calc_id\":\"\"}],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u10",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [
+   {
+    "span": "کل میشه ۷",
+    "kind": "final",
+    "value": "7",
+    "problem_ref": "none",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t10_1",
+   "kind": "Result",
+   "at": "2027-02-01T09:01:22.701Z",
+   "src_msg": "u10",
+   "span": "کل میشه ۷",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t10",
+   "payload": {
+    "rid": "t10#r1",
+    "kind": "final",
+    "value": "7",
+    "step": "",
+    "text": "کل میشه ۷",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 12810,
+ "usage": null
+}

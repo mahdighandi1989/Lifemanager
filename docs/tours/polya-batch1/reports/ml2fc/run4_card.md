@@ -13,5 +13,6 @@ Phase: **1 (running)**.
 | pwC2 | done | 18 / 122193 | none (p13, p16 hand-checked, run-3 prose still true) | t12 NEW card «۵۴۳ شد. — شد یا نشد؟» (her t13 does not answer it: GAP recorded); t16 now books g2 hit (run 3: which-card); t15 quote span differs (model) |
 | tD2 | done | 18 / 106138 | p14, p17 (page reopened باربری + تخلیه); p15 hand-checked reuse | t13 NEW: the model gave a retract of msg u12 (run 3: none) ⇒ the page reopened BOTH verdicts of u12 (باربری, تخلیه) + card باربری; t14 card تخلیه; her t14/t15 do not answer (GAPs recorded); t16 hm cost miss booked (A13B/FCTOL3; run 3: none); end: باربری, تخلیه open |
 | oA1 | done | 10 / 63260 | none (all run-3 prose still true) | page lines = run 3 |
+| dB2 | done | 10 / 58094 | none (p5, p7 hand-checked, run-3 prose still true) | t4 which-card gone (FCHOLD); t6 quote span differs (model); t8 card as run 3 |
 
-**Next step:** run the next scenario (dB2 s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
+**Next step:** run the next scenario (s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
