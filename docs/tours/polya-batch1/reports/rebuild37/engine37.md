@@ -1,8 +1,34 @@
 # REBUILD37 · engine37 — stale / retract / correction / take-back / proposal engine
 
 ## ▶ RESUME
-- **Branch / worktree:** `rb37-engine37` (pushed after every green step), worktree `S/wt_engine37`, base 6c809fa7 (work-branch head, code ceb2d851).
-- **Brief:** `runners/REBUILD37.md` (engine37 family).
-- **Step now:** 1 · inventory (fixtures of the blocking runs packed: `tests/fixtures/r36_tour/` A_s01 A_s05 A_s06 B_nB1 B_nB2 B_nB3 C_s23 D_dp2, packer `tests/r36_pack.js`).
-- **Next:** inventory file → spec → red-first suite `tests/test_tour1_r37_engine37.js` → module `src/app/a50_engine37.js` behind `RB37_ENGINE37_OLD`.
-- **Scratch (not needed to resume):** `S/rb37e/` (inv.py = inventory extractor, probe.js, pstep.py).
+- **Branch / worktree:** `rb37-engine37` (pushed after every step), worktree `S/wt_engine37`, base 6c809fa7 (work-branch head, code ceb2d851).
+- **Brief:** `runners/REBUILD37.md` (engine37 family). Docs numbers used: WORKLOG 211 / PROGRESS 208 / HANDBOOK §12 146 (as the brief gave).
+- **Done:** inventory (`engine37_inventory.md`), spec (`engine37_spec.md`), fixtures `tests/fixtures/r36_tour/` (packer `tests/r36_pack.js`), module
+  `src/app/a50_engine37.js` + call sites (a27, a38, build.py), suite `tests/test_tour1_r37_engine37.js`, docs (WORKLOG/PROGRESS/HANDBOOK/AUDIT_LOG/
+  REMOVAL_CANDIDATES/experience). Code frozen at commit 0dc2dd4c (bundle `lla.5064d2d76f.js`; frozen page copy `S/rb37e/head.html`).
+- **Running (started 2026-12-26 ~15:37–15:45 UTC):** suite on head then base (`S/rb37e/suites.sh` ⇒ `suite_head.log`, `suite_base.log`); whole-tour r31 dump of the
+  head (`S/rb37e/dump.sh` ⇒ `S/rb37e/NEW112`); pass-B page-test set 65 + fix36b in 2 lanes (`S/rb37e/lanes.sh` ⇒ `S/rb37e/pb/status.txt`).
+- **Next:** when the dump ends: `node tests/tour1_r31_fullreplay.js diff` with BASE = `S/fix36b/NEW112` (dump of the identical work-branch build:
+  md5 of `S/fix36b/final.html` = base build of 6c809fa7) and NEW = `S/rb37e/NEW112`; classify every changed turn; `S/fix36b/qcount.js BASE NEW out.json`
+  for the closed-question count; fill the tables below; hand back.
+- **If scratch is lost:** base build = `git archive 6c809fa7 apps/learning-architecture docs/supervisor | tar -x` + `build.py`; head = this branch's `build.py`.
+  Dev helpers (not needed to resume): `S/rb37e/snap.js` (save/run a store snapshot of a frozen run), `inv.py`/`mkinv.py` (inventory).
+
+## Root
+The family decided where the code happened to be: from equal digits (the first clause holding the old digits), from the page's own relation
+reader over the model's explicit report, or from a lookup that demanded the quote at the start of the message. Every rebuilt decision now reads a
+record the page itself made (pending ask, refused note, the model's quoted clause, the event's recorded span, the evidence quote, the step's
+derivation record) or a unit definition. One decision = one function in `APP.E37`; the old files call it at their existing entry points.
+
+## Per id (blocking list of the brief)
+| id | result | proof |
+|---|---|---|
+| A36-4 (A s06 p15) | see suite table | E2 / E2b / E4 |
+| A35-4 (A s05 p28) | see suite table | E8 |
+| R35-D-10 (D dp2 p9–p10) | see suite table | E1 |
+| B36·D5 (B nB3 p12–p13) | see suite table | E3 |
+| B36·D4 (B nB2 p8, nB1 p4) | see suite table | E6, E7 |
+| A36-5 (A s01 p74–p75) | see suite table | E10 |
+| C s23 proposals (C36-10, C32-7) | OPEN | kind O in the suite |
+
+(tables filled at hand-back)
