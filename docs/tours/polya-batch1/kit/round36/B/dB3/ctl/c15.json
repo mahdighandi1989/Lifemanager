@@ -1,0 +1,1 @@
+{"eval": "new Promise(r=>{const t=setInterval(()=>{if(!APP.ASSIST.busy()){clearInterval(t);r(1)}},200)})"}

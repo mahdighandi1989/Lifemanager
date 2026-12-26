@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"today\");const t=document.getElementById(\"main\").innerText;return t.split(\"\\n\").filter(l=>/رسماً|جانشین|یکشنبه|پنج‌شنبه|۷ آبان|۳۰ مهر/.test(l)).join(\"\\n\").slice(0,1500)})()"}

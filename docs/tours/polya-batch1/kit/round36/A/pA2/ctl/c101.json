@@ -1,0 +1,1 @@
+{"eval":"(()=>{const id=APP.ASSIST.cur().id;APP.go(\"dossier\",id);const t=document.getElementById(\"main\").innerText;const L=t.split(\"\\n\");const o=[];L.forEach((l,i)=>{if(/تولیدی گفت/.test(l))o.push(L.slice(i-2,i+2).join(\" ⏎ \").slice(0,400))});return o.join(\"\\n\")})()"}

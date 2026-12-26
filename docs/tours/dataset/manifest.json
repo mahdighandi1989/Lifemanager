@@ -149,10 +149,10 @@
    "sha256": "6060b62692f2261da463e0e65afc7ff85405ed0526c7184a8b79c6d97e53e3b7"
   },
   {
-   "bytes": 1167791,
+   "bytes": 1245666,
    "path": "blocks/round36.jsonl.gz",
-   "records": 1724,
-   "sha256": "80197f5561ef480ab5781d1ddf3a2512126086b0a655a23f7d34b314cd4ade5f"
+   "records": 1859,
+   "sha256": "211364137b62e1169578498d66a8dfea68cb889c99269c6a790431c6e1413fe5"
   }
  ],
  "build_commits": {
@@ -545,8 +545,8 @@
    "source": null
   },
   "round36D": {
-   "commit": null,
-   "source": null
+   "commit": "ceb2d851",
+   "source": "reports/round36D_handback.md"
   },
   "round3A": {
    "commit": null,
@@ -671,8 +671,8 @@
  },
  "counts": {
   "bank_cases": 2918,
-  "blocks": 24122,
-  "exchanges_total": 11130,
+  "blocks": 24257,
+  "exchanges_total": 11184,
   "per_round": {
    "models20": {
     "by_author": {
@@ -904,7 +904,7 @@
     },
     "exchanges": 785,
     "with_full_request": 785,
-    "with_page_outcome": 785,
+    "with_page_outcome": 0,
     "with_turn_verdict": 446
    },
    "round35": {
@@ -919,13 +919,13 @@
    },
    "round36": {
     "by_author": {
-     "no-reply": 1,
-     "runner-simulated": 631
+     "no-reply": 2,
+     "runner-simulated": 684
     },
-    "exchanges": 632,
-    "with_full_request": 632,
-    "with_page_outcome": 631,
-    "with_turn_verdict": 374
+    "exchanges": 686,
+    "with_full_request": 686,
+    "with_page_outcome": 686,
+    "with_turn_verdict": 403
    },
    "round4": {
     "by_author": {
@@ -989,10 +989,10 @@
  },
  "generator": "scripts/tours/collect_dataset.py",
  "scenarios": {
-  "bytes": 1394490,
+  "bytes": 1398342,
   "path": "scenarios.jsonl.gz",
   "records": 50,
-  "sha256": "b6dc625ee4844ad62d040c55b27aaa8ab9c9a4073245dd714295366a3693226b"
+  "sha256": "5c3e5c55a20c40c0b4378bb62981d3b449dd0f1e5f6b5b77b2d7b2ad0172054e"
  },
  "schema_version": 1,
  "shards": [
@@ -1383,11 +1383,11 @@
    ]
   },
   {
-   "bytes": 539468,
+   "bytes": 499000,
    "path": "exchanges/round34.jsonl.gz",
    "preserved": false,
    "records": 785,
-   "sha256": "f6f387a06cdbbf788f92b17725f2c5e93283482cf8df3f30a6df91c65c98ca98",
+   "sha256": "8f04601f8f3e59b3849de340cfe81cf69690a033c4bd54d4ab55b0d700c30ff8",
    "sources": [
     "round34A",
     "round34B",
@@ -1409,11 +1409,11 @@
    ]
   },
   {
-   "bytes": 473750,
+   "bytes": 511643,
    "path": "exchanges/round36.jsonl.gz",
    "preserved": false,
-   "records": 632,
-   "sha256": "44ade414d1b1d9995339e89775aeca874aac96cb926e069c5e78ad4757efe932",
+   "records": 686,
+   "sha256": "1f61607ce1ff4ffb78fdddb7ba6149b9e7b0b570345d07e26d0c69039f6908d1",
    "sources": [
     "round36A",
     "round36B",
@@ -1779,7 +1779,7 @@
   "eval_fraction": 0.2,
   "exchanges": {
    "eval": 1232,
-   "train": 5103
+   "train": 5157
   },
   "per_stratum": {
    "age_band": {
@@ -1856,7 +1856,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 26396485,
+ "total_bytes": 26475637,
  "verdict_linking": {
   "by_kind": {
    "criterion": {
@@ -1865,12 +1865,12 @@
     "with_turn_ref": 2189
    },
    "defect": {
-    "items": 2011,
-    "linked": 284,
-    "with_turn_ref": 745
+    "items": 2029,
+    "linked": 286,
+    "with_turn_ref": 749
    },
    "need": {
-    "items": 2114,
+    "items": 2197,
     "linked": 77,
     "with_turn_ref": 210
    },
@@ -1880,15 +1880,15 @@
     "with_turn_ref": 1100
    },
    "turn_row": {
-    "items": 3552,
-    "linked": 2215,
-    "with_turn_ref": 3551
+    "items": 3576,
+    "linked": 2239,
+    "with_turn_ref": 3575
    }
   },
-  "items": 14400,
-  "linked": 4028,
-  "ratio_linked": 0.2797,
-  "scenario_level": 10372,
-  "with_turn_ref": 7795
+  "items": 14525,
+  "linked": 4054,
+  "ratio_linked": 0.2791,
+  "scenario_level": 10471,
+  "with_turn_ref": 7823
  }
 }
