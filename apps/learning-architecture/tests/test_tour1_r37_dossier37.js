@@ -73,7 +73,7 @@ add('s01', 'A_s01', 999, [], (F) => [
   ['I', 'A36-2 s01 p19 (label)', !has(F.sys, /شرط به حرفِ خودت: «۲۱۶ میلیون»/) && has(F.sys, /حسابِ تو: «۲۱۶ میلیون»/), J(pick(F.sys, /۲۱۶ میلیون/).map(x => x.slice(0, 200)))],
   ['L', 'A36-2 look-alike s01 p68: a data correction keeps «داده به حرفِ خودت»', has(F.sys, /داده به حرفِ خودت: «۲ میلیون و ۴۰۰» \(اصلاح شد ⇐ «۲ میلیون و ۷۰۰»\)/), ''],
   ['L', 'look-alike s01 p71: «۱۹ میلیون» data correction', has(F.sys, /داده به حرفِ خودت: «۱۹ میلیون» \(اصلاح شد ⇐ «۱۸ میلیون و ۵۰۰»\)/), ''],
-  ['L', 'look-alike s01 p65: «۲ میلیون و ۷۰۰» data correction', has(F.sys, /«۲ میلیون و ۷۰۰» \(اصلاح شد ⇐ «۲ میلیون و ۴۰۰»\)/), ''],
+  ['L', 'look-alike s01 p65: «۲ میلیون و ۷۰۰» correction of her calc line (⟳ کهنه with the whole quantity)', has(F.sys, /«۲ میلیون و ۴۰۰» اصلاح شد \(⇒ «۲ میلیون و ۷۰۰»\)/), ''],
   ['L', 'look-alike s01: landed 📜 correction heads keep «(اصلاح شد ⇐ …)»', allL(F).length >= 2, J(allL(F).length)],
   ['L', 'look-alike s01: dated 📜 plan rows keep «موعد: <day>»', Object.keys(F.dos).some(k => has(F.dos[k], /موعد: [۰-۹]+ /)), '']]);
 add('s03', 'A_s03', 999, [], (F) => [

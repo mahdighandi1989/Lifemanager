@@ -20,6 +20,7 @@ model-reported, verified field or a provenance link the page already recorded; n
 | D3 | label of a corrected own line | `DS37.ownLab` — the changed value is the said result of a calculation the page's checker parsed ⇒ «حسابِ تو»; else the model-reported part label | a27 `put(pn + " به حرفِ خودت")` | «✓ اصلاح شد: حسابِ تو: «۲۱۶ میلیون» (اصلاح شد ⇐ «۲۱۶ هزار»)», not «شرط …» |
 | D4 | the pair shown in a correction row | `DS37.qtyPair` — a whole quantity, never a bare magnitude/punctuation token | a38 `note()` / a27 `put()` minimal diff | «۲۱۶ میلیون» ⇐ «۲۱۶ هزار», not «میلیون.» ⇐ «هزار.» |
 | D5 | head of a 📜 correction row | `DS37.retHead` (+ `DS37.askPair`) — «اصلاح شد» only when something changed; asked / refused / no-op say so, with the pair the page's ask named | a40 `hd27` / `chFa24` heads | ««۰٫۰۷ متر» به‌جای «۰٫۷ متر» — پیشنهادِ اصلاح (هنوز عوض نشد)» |
+| D7 | 🧭 «مقصد» of the session's first chat problem | `DS37.destOf` — the model's pinned goal (reply.pinned, goal_update verified) before the page's question-sentence pick; owner bank R23 B·D2 (the problem's question when no pin) kept | a45 `ST.dest` question sentence first | «مقصد: هر صبح ساعت ۶ بیدار شدن …», not «از اول بگو چیکار کنیم — ولی قبلش بگو: …» |
 | D6 | the «↪» move offer of a 📜 row | `DS37.MV_SUMMARY` — one folded question per row; the destinations inside | a40 `mvApply28` buttons on every row | no column of «↪ این سطر مالِ مسئلهٔ «…» است» under her own rows |
 
 ## Look-alikes that must keep working

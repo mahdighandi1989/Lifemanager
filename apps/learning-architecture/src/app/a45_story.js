@@ -2342,11 +2342,10 @@
     }
     var se = S.get(rid.sess), C = (se && se.coach) || {}, E = storyOf(se || {}, String(C.pk || "c:0")), st = ST.stmtOfSess(se);
     if (E.unk && txt(E.unk.t)) return clip(E.unk.t, 100);
-    /* rebuild37 dossier37 (B36·D8 oB1 p8 «مقصد: از اول بگو چیکار کنیم — ولی قبلش بگو: …»): the unknown the MODEL reported (said:["u"], quote verified) comes
-       before the page's question-sentence pick of her statement; then the model's pinned goal */
-    if (A.DS37 && A.DS37.on()) { var d37 = A.DS37.destOf(se, E); if (d37) return clip(d37.u ? unkCore30(d37.t) : d37.t, 100); }
     /* دورِ ۲۶ (Q6): خواسته‌ای که خودش با نشانهٔ صریح گفت («دنبالِ اینم که …»، «حل‌شدن یعنی …») مقدم بر جملهٔ پرسشیِ صورت است */
     var iu26 = E.items.filter(function (x) { return x.k === "u" && UNKMARK24.test(x.t); }).pop(); if (iu26) return clip(unkCore30(iu26.t), 100);   // دورِ ۳۰ (D25-8): هستهٔ مجهول، نه برچسب و فعلِ خواستن (سطرهای ذخیره‌شدهٔ پیشین هم)
+    /* rebuild37 dossier37 (B36·D8 oB1 p8 «مقصد: از اول بگو چیکار کنیم — ولی قبلش بگو: …»): the model's pinned goal before the page's question-sentence pick */
+    if (A.DS37 && A.DS37.on()) { var d37 = A.DS37.destOf(se, E); if (d37) return clip(d37.t, 100); }
     var q2 = qSentence(st); if (q2) return clip(q2, 100);
     /* مجهولِ به حرفِ خودش فقط اگر به صورتِ همین مسئله می‌خورد — جملهٔ کناری («ولی خب ۵ منهای ۳ چرا نمیشه») مقصد نیست */
     var ub = C.unkBy && C.pk ? txt(C.unkBy[C.pk]) : "", bt = toks(st); if (ub && toks(ub).filter(function (w) { return hit(w, bt); }).length >= Math.max(1, Math.ceil(toks(ub).length / 2))) return clip(ub, 100);

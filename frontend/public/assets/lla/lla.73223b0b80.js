@@ -66328,11 +66328,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     }
     var se = S.get(rid.sess), C = (se && se.coach) || {}, E = storyOf(se || {}, String(C.pk || "c:0")), st = ST.stmtOfSess(se);
     if (E.unk && txt(E.unk.t)) return clip(E.unk.t, 100);
-    /* rebuild37 dossier37 (B36·D8 oB1 p8 «مقصد: از اول بگو چیکار کنیم — ولی قبلش بگو: …»): the unknown the MODEL reported (said:["u"], quote verified) comes
-       before the page's question-sentence pick of her statement; then the model's pinned goal */
-    if (A.DS37 && A.DS37.on()) { var d37 = A.DS37.destOf(se, E); if (d37) return clip(d37.u ? unkCore30(d37.t) : d37.t, 100); }
     /* دورِ ۲۶ (Q6): خواسته‌ای که خودش با نشانهٔ صریح گفت («دنبالِ اینم که …»، «حل‌شدن یعنی …») مقدم بر جملهٔ پرسشیِ صورت است */
     var iu26 = E.items.filter(function (x) { return x.k === "u" && UNKMARK24.test(x.t); }).pop(); if (iu26) return clip(unkCore30(iu26.t), 100);   // دورِ ۳۰ (D25-8): هستهٔ مجهول، نه برچسب و فعلِ خواستن (سطرهای ذخیره‌شدهٔ پیشین هم)
+    /* rebuild37 dossier37 (B36·D8 oB1 p8 «مقصد: از اول بگو چیکار کنیم — ولی قبلش بگو: …»): the model's pinned goal before the page's question-sentence pick */
+    if (A.DS37 && A.DS37.on()) { var d37 = A.DS37.destOf(se, E); if (d37) return clip(d37.t, 100); }
     var q2 = qSentence(st); if (q2) return clip(q2, 100);
     /* مجهولِ به حرفِ خودش فقط اگر به صورتِ همین مسئله می‌خورد — جملهٔ کناری («ولی خب ۵ منهای ۳ چرا نمیشه») مقصد نیست */
     var ub = C.unkBy && C.pk ? txt(C.unkBy[C.pk]) : "", bt = toks(st); if (ub && toks(ub).filter(function (w) { return hit(w, bt); }).length >= Math.max(1, Math.ceil(toks(ub).length / 2))) return clip(ub, 100);
@@ -68802,7 +68801,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      DS37.qtyPair(o0, n0, oo, nn)      — the shown pair of a correction row is a whole quantity, never a bare magnitude/punctuation token
      DS37.retHead(st, head, pair)      — head of a 📜 correction row: «اصلاح شد» only for a correction that changed something
      DS37.herQuote(s, q)               — is a quoted piece of a page line her own words? (then the «شما» register pass leaves it) (B36·D7)
-     DS37.destOf(se, E)                — 🧭 «مقصد» of a chat problem: the model-reported unknown, then its pinned goal (B36·D8)
+     DS37.destOf(se, E)                — 🧭 «مقصد» of the session's first chat problem: the model's pinned goal before the page's question-sentence pick (B36·D8)
      DS37.planList(all, win)           — the coach's open-plan id list keeps every open recurring plan (C34-16)
      DS37.NAMED_FA                     — the page's word match of a problem name is stated as a word match, never as «she named a problem» (B27·D14)
      DS37.NODAY_FA                     — a 📜 plan row without a recorded day says so, never «موعد: جلسهٔ بعد» (A34-8, C35-1)
@@ -68903,12 +68902,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return ((s.msgs || []).some(function (m) { return m && m.role === "user" && nq(m.text).indexOf(k) >= 0; }));
   };
 
-  /* ---------- (8) 🧭 destination of a chat problem: what the model reported, in this order — the unknown it reported from her words (story item k "u"),
-     then its pinned goal (reply.pinned ⇒ s.pinned). The page's own pick of a question sentence stays the fallback (a45 ST.dest). ---------- */
+  /* ---------- (8) 🧭 destination of the session's chat problem: the model's pinned goal (reply.pinned ⇒ s.pinned, goal_update verified) before the page's own
+     pick of a question sentence of her statement — but only for the session's first chat problem (the pin is the session's goal), and only after an unknown
+     the model reported with an explicit marker (a45 iu26). Owner bank R23 B·D2 keeps «the problem's question» when there is no pinned goal. ---------- */
   DS.destOf = function (se, E) {
     if (!DS.on()) return null;
-    var u = ((E && E.items) || []).filter(function (x) { return x && x.k === "u" && txt(x.t); }).pop(); if (u) return { t: txt(u.t), u: true };
-    var p = txt(se && se.pinned); return p ? { t: p, u: false } : null;
+    var C = (se && se.coach) || {}, pk = String(C.pk || "c:0"), first = !Object.keys(C.probs26 || {}).some(function (k) { return /^c:\d+$/.test(k) && k !== pk && String((C.probs26[k] || {}).at || "") < String(((C.probs26 || {})[pk] || {}).at || "~"); });
+    var p = txt(se && se.pinned); return p && first ? { t: p, u: false } : null;
   };
 
   /* ---------- (9) the coach's plan-id list: the 10-item window, plus every open recurring plan (model-verified plan.every ⇒ q.every). A recurring plan
