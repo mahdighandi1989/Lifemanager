@@ -1,0 +1,12 @@
+s01 calls 13 non200 0 total 86073 prompt 47133 out 7414 thoughts 31526 cached 10195
+pwC2 calls 18 non200 0 total 122193 prompt 68224 out 11849 thoughts 42120 cached 11174
+tD2 calls 18 non200 0 total 106138 prompt 64987 out 8947 thoughts 32204 cached 10899
+oA1 calls 10 non200 0 total 63260 prompt 35201 out 6623 thoughts 21436 cached 3526
+dB2 calls 10 non200 0 total 58094 prompt 33876 out 4688 thoughts 19530 cached 8965
+s20 calls 9 non200 0 total 57545 prompt 32089 out 5774 thoughts 19682 cached 7353
+s31 calls 16 non200 0 total 107256 prompt 57854 out 9473 thoughts 39929 cached 15884
+s28 calls 9 non200 0 total 57315 prompt 30868 out 5356 thoughts 21091 cached 17414
+s32 calls 9 non200 0 total 53774 prompt 30911 out 5520 thoughts 17343 cached 5848
+oC1 calls 5 non200 0 total 25611 prompt 16458 out 1924 thoughts 7229 cached 12009
+dB3 calls 9 non200 0 total 52918 prompt 31312 out 5408 thoughts 16198 cached 4469
+nB1 calls 4 non200 0 total 20444 prompt 13318 out 1780 thoughts 5346 cached 4600

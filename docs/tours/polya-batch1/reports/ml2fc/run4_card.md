@@ -5,7 +5,7 @@ Page `ml2-b7` 3cfcfd66, built in S/wt_ml2fc_run4 (in sync). Branch `ml2fc-run4`.
 Replay: tools/refeed4.py (her steps from run 3, s31 t10/t11 resend kept; run-3 coach prose reused only after a hand check against the page — every
 prompt whose FC context differs or whose run-3 reply speaks of forecasts pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
 Her text is never changed; a page question her recorded next turn does not answer is recorded as a gap in new_replies.md.
-Phase: **1 (running)**.
+Phase: **1 DONE** — all 12 run, blind transcripts in S/ml2fc4/blind + kit/ml2fc/run4/blind; 130 real calls / 810 621 tokens (0 non-200, no discarded tries). Waiting for the seal hash of `ml2fc-label4`.
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -22,4 +22,4 @@ Phase: **1 (running)**.
 | dB3 | done | 9 / 52918 | none (all run-3 prose still true) | page lines = run 3 (see cmp) |
 | nB1 | done | 4 / 20444 | none (all run-3 prose still true) | t3 quote span (trailing period); otherwise = run 3 |
 
-**Next step:** wait for the coordinator's seal hash of ml2fc-label4, then phase 2 (score).
+**Next step:** wait for the coordinator's seal hash of branch ml2fc-label4, then phase 2: fetch labels read-only, score per ML2FC_TOUR §4 + rulings, write reports/ml2fc/run4.md + run4_card.md.
