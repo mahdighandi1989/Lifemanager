@@ -60,7 +60,27 @@ shapes now end the same (row hit, card closed).
 - **Total 66 287** = prompt 34 350 + output 5 847 + thoughts 26 090 (cached 20 032).
 
 ## Gates
-FULLREPLAY_AND_GATES
+- `tests/test_ml2_*.js`: node — **b10 57** (with the probe_b10 samples), b9 49, b8 39, b7, b6, b5, b4, b3, b2, b1, store, verify, ask, score,
+  eval_schema, extract, real_arm: NO ERRORS; page — **b10_page 10**, b9_page, b8_page, b7_page, b6_page, fcswitch 19, coachctx 48 (with
+  `LLA_BASE_FILE` = the 186cd0ec build: every flag-off prompt byte-equal to the base), shadow 76, replay 88 — all NO ERRORS (page tests on the
+  build before the docs commit; the html is byte-equal after it, sha1 842cf157…).
+- Red-first: `test_ml2_b10.js` with `LLA_SRC` = the 186cd0ec sources: **18 failed / 25 passed** (the passes are the flag-off sides, the
+  look-alikes that must not change, and the prompt / runs checks); `test_ml2_b10_page.js` on the 186cd0ec build: **6 failed / 4 passed**.
+- Found and fixed on the way: my FCSUBJ comment in a49 held Persian quotes — `test_ml2_store` «purity» went red; the comment is English now
+  (store NO ERRORS).
+- `tests/ml2_rec.js check`: 34 runs / 663 records / **0 bad**. `ml2b10_tools/validate.js`: run 1–5 records + probe_b8 + probe_b9 + probe_b10
+  outputs: 651 / **0 bad**.
+- `build.py` + `--check`: in sync. Docs gate (`pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py`):
+  **14 passed** — run with `--noconftest` (this container has no fastapi; the repo conftest imports the app; I installed pytest-asyncio only).
+- `tests/tour1_r31_fullreplay.js`, flags off, base 186cd0ec (built in this worktree before any change, ownership.json included; pin
+  `S/b10/basepin`, sha1 9cc9dd62… = the ml2-b9 pin) vs the ml2-b10 build (pin `S/b10/pin`, sha1 842cf157…). All **112 runs, 8 281 turns**,
+  NONREPRO excluded (`ml2b10_tools/fullreplay.sh`, reports in `ml2b10_fullreplay/`): **11 changed turns in 3 runs, all order flips, 0 real**
+  (`ml2b10_tools/det.sh`, `ml2b10_fullreplay/det/`): C_s29 t105 and C_pC3 t39 (sample-card order) flip between two dumps of the SAME build
+  (B1 vs B2: C_s29; N1 vs N2: C_pC3); B_s19 (9 turns) is the order of three 🎯 records one form action writes, sorted by `updated` — in the
+  base dumps the three ids share one millisecond (a tie ⇒ insertion order), in the parallel new dumps the first record is 1 ms earlier ⇒
+  sorted last; the new build dumped ALONE gives the base order: **B1 vs N3 0 changed** (another session's full replay was running on this
+  machine meanwhile). ⇒ with the flags off the page is unchanged.
+- Not run here (repo gate, the merge's job): `python -m pytest tests/ -q` and `cd frontend && npm run build`.
 
 ## Known limits / open (honest)
 - **`EV49.cardFc` is a number / word check, not a reading.** With ONE open numeric forecast whose number her words do not repeat, a card is

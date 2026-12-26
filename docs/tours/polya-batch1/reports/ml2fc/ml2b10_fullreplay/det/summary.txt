@@ -1,0 +1,8 @@
+B1 vs B2: {"runs":3,"turns":314,"changed":1,"excluded":9}       1  C_s29  
+N1 vs N2: {"runs":3,"turns":314,"changed":1,"excluded":9}       1  C_pC3  
+B1 vs N1: {"runs":3,"turns":314,"changed":10,"excluded":9}       9  B_s19        1  C_pC3  
+B2 vs N2: {"runs":3,"turns":314,"changed":10,"excluded":9}       9  B_s19        1  C_s29  
+B2 vs N1: {"runs":3,"turns":314,"changed":11,"excluded":9}       9  B_s19        1  C_pC3        1  C_s29  
+B1 vs N2: {"runs":3,"turns":314,"changed":9,"excluded":9}       9  B_s19  
+DETDONE
+B1 vs N3 (B_s19 alone, new build dumped with no parallel load): {"runs":1,"turns":109,"changed":0,"excluded":2}
