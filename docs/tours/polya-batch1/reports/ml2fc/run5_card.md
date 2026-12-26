@@ -19,5 +19,6 @@ Phase: **1 in progress**.
 | s28 | done | 9 / 59692 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 (cmp: no difference) |
 | s32 | done | 9 / 59352 | none (p2, p4, p8, p9 hand-checked, run-4 prose still true) | t1 NEW: the two-readings card «… — اطمینانِ خودت … یا اندازه … (سهم)؟» is asked (run 4: missing — the defect); her t2 answers it; t3 row = her t1 clause «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» 50 % due 30 Dey (run 4: «سهمِ تبلیغات به ۳۰ درصد می‌رسه» no due); t7/t8 quote spans (model) |
 | oC1 | done | 5 / 29216 | none (p5 hand-checked, run-4 prose still true) | t4 verdict quote span differs (model); otherwise = run 4 |
+| dB3 | done | 9 / 54987 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 except a trailing period in the t9 quote span (model) |
 
-**Next step:** dB3
+**Next step:** nB1
