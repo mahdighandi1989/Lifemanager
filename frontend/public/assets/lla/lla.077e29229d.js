@@ -68968,9 +68968,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   };
 
   /* ---------- (16) which chat problem a newly registered live problem is: the chat problem whose stored statement contains the live statement verbatim (unique) ---------- */
+  /* only when the CURRENT key's own statement does not hold this live statement (nB1: two live_new in one turn, both landed on the shelves key) — the current
+     key keeps its claim otherwise (B s12: an opening with two puzzles holds both statements; the current key is the right one) */
   DS.livePk = function (s, pid) {
     if (!DS.on()) return ""; var r = A.liveRec ? A.liveRec(pid) : null, st = r && r.p ? nq(r.p.statement || "").replace(/[.!؟?]+$/, "") : ""; if (st.length < 12) return "";
-    var P = ((s && s.coach) || {}).probs26 || {}, hit = Object.keys(P).filter(function (k) { return /^c:\d+$/.test(k) && P[k] && nq(P[k].stmt || "").indexOf(st) >= 0; });
+    var C = (s && s.coach) || {}, P = C.probs26 || {}, cur = String(C.pk || "c:0"), has = function (k) { var x = k === cur && !P[k] ? C.stmt : (P[k] || {}).stmt; return nq(x || "").indexOf(st) >= 0; };
+    if (has(cur)) return "";
+    var hit = Object.keys(P).filter(function (k) { return /^c:\d+$/.test(k) && k !== cur && has(k); });
     return hit.length === 1 ? hit[0] : "";
   };
   /* ---------- (17) owner of a message by the chat key it was filed under (pkLog at that moment), only when that key lived into a live problem (lived26) ---------- */
@@ -68985,9 +68989,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   };
 
   /* ---------- (18) the 🧭 strip on a view whose subject is one live problem ---------- */
+  /* never another problem's bar on a live problem's own view; no bar is invented where there was none (bank R22 #59: a solved live problem has no bar) */
   DS.stripFor = function (st, id) {
-    var v = String((st && st.view) || ""), arg = st && st.arg; if (!DS.on() || !arg || (v !== "dossier" && v !== "lprob") || !(A.liveRec && A.liveRec(arg)) || arg === id) return id;
-    return v === "lprob" ? "" : arg;
+    var v = String((st && st.view) || ""), arg = st && st.arg; if (!DS.on() || !id || !arg || (v !== "dossier" && v !== "lprob") || !(A.liveRec && A.liveRec(arg)) || arg === id) return id;
+    return "";
   };
 
   /* ---------- (6) «↪» move offer: folded, an action — never «این سطر مالِ مسئلهٔ … است» under her own row ---------- */
