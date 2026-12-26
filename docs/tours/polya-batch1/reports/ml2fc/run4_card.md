@@ -14,5 +14,6 @@ Phase: **1 (running)**.
 | tD2 | done | 18 / 106138 | p14, p17 (page reopened باربری + تخلیه); p15 hand-checked reuse | t13 NEW: the model gave a retract of msg u12 (run 3: none) ⇒ the page reopened BOTH verdicts of u12 (باربری, تخلیه) + card باربری; t14 card تخلیه; her t14/t15 do not answer (GAPs recorded); t16 hm cost miss booked (A13B/FCTOL3; run 3: none); end: باربری, تخلیه open |
 | oA1 | done | 10 / 63260 | none (all run-3 prose still true) | page lines = run 3 |
 | dB2 | done | 10 / 58094 | none (p5, p7 hand-checked, run-3 prose still true) | t4 which-card gone (FCHOLD); t6 quote span differs (model); t8 card as run 3 |
+| s20 | done | 9 / 57545 | none (p3, p4, p9 hand-checked, run-3 prose still true) | t2 the ⏳ hold line is gone (card kept); t3/t8 claim = her own clause only (FCHELD2) |
 
-**Next step:** run the next scenario (s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
+**Next step:** run the next scenario (s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».

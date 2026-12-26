@@ -1,0 +1,275 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71ds67pyt",
+ "turn": 2,
+ "msg_id": "u2",
+ "at": "2026-12-29T09:00:49.774Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن، ۷۵ درصد."
+   }
+  ],
+  "reply": "دعوت به مصاحبه با ۷۰٪ ثبت می‌شود. حالا پرونده: برای چند برنامه درخواست می‌دهی و هزینهٔ هر کدام چقدر است؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+     "p": 75,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u2\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [\n    {\n      \"span\": \"دعوت به مصاحبه میشم\",\n      \"p\": 70,\n      \"p_span\": \"۷۰ درصد مطمئنم\",\n      \"due\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"outcome\": {\n        \"span\": \"\",\n        \"verdict\": null\n      },\n      \"problem_ref\": \"none\"\n    }\n  ],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": [\n    {\n      \"field\": \"fcast\",\n      \"span\": \"۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه\",\n      \"options\": [\n        \"share: 60 percent of capacity filled\",\n        \"confidence: 60 percent probability of capacity filling\"\n      ]\n    }\n  ]\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "دعوت به مصاحبه میشم",
+    "p": 70,
+    "p_span": "۷۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "none"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": [
+   {
+    "field": "fcast",
+    "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+    "options": [
+     "share: 60 percent of capacity filled",
+     "confidence: 60 percent probability of capacity filling"
+    ]
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "ev_t2_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:00:49.774Z",
+   "src_msg": "u2",
+   "span": "دعوت به مصاحبه میشم",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#fc1",
+    "q": "دعوت به مصاحبه میشم",
+    "p": 70,
+    "p_span": "۷۰ درصد مطمئنم",
+    "due": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t2_2",
+   "kind": "Hold",
+   "at": "2026-12-29T09:00:49.774Z",
+   "src_msg": "u2",
+   "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t2",
+   "payload": {
+    "rid": "t2#h1",
+    "field": "fcast",
+    "options": [
+     "share: 60 percent of capacity filled",
+     "confidence: 60 percent probability of capacity filling"
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [
+  {
+   "kind": "which",
+   "field": "fcast",
+   "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+   "options": [
+    "share: 60 percent of capacity filled",
+    "confidence: 60 percent probability of capacity filling"
+   ],
+   "src_msg": "u2",
+   "why": "the extractor reports two readings"
+  }
+ ],
+ "skipped": [
+  {
+   "field": "fcast",
+   "i": "held",
+   "reason": "FCHELD2: «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه، و ۷۰ درصد مطمئنم دعوت به مصاحبه میشم» holds another forecast of this message — its sentence for this one is «۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه»"
+  }
+ ],
+ "ask": {
+  "kind": "fcast_p",
+  "field": "fcast",
+  "key": "u2|fcast_p|fcast|",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": false,
+  "effect": {
+   "field": "fcast",
+   "i": "",
+   "src_msg": "u2",
+   "why": "the extractor reports two readings"
+  },
+  "vars": {
+   "span": "۶۰ درصد تا آخرِ ماه ظرفیتِ آزمایشگاهِ استادِ اولم پر میشه",
+   "options": [
+    "share: 60 percent of capacity filled",
+    "confidence: 60 percent probability of capacity filling"
+   ],
+   "why": "the extractor reports two readings"
+  },
+  "src": "ev49",
+  "id": "q_fcast_p_1",
+  "seq": 1,
+  "born": 2,
+  "bornTurn": "u2",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u2",
+    "n": 2,
+    "k": 1
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 12998,
+ "usage": null
+}
