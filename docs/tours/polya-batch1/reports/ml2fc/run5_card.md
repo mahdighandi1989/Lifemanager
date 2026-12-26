@@ -16,5 +16,6 @@ Phase: **1 in progress**.
 | dB2 | done | 10 / 63070 | none (p3, p7, p10 hand-checked, run-4 prose still true) | t2 claim span of the writing row now «حدودِ ۶٫۵ بشه» (model; run 4 named رایتینگم) — also in t9 verdict line; t6 quote span (model); otherwise = run 4 |
 | s20 | done | 9 / 59881 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 (cmp: no difference) |
 | s31 | done | 14 / 94236 | p14 (the n=100 row also left open); p9, p13 hand-checked reuse | t8 FCUPD: «۷۰ درصد» now a same-row update of the 70 % proof row (run 4: a NEW row with her math step); t12 NEW: the model also answered q_which_1 «شد» ⇒ A13 held verdict + answer (card not right before, her t11 resend between) ⇒ the n=100 row NOT booked, no page line (run 4: booked شد); t13 FCBIND which-card (65 %, 70 %, n=100); t14 65 % hit; end: 70 % and n=100 open (GAP) |
+| s28 | done | 9 / 59692 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 (cmp: no difference) |
 
-**Next step:** s28
+**Next step:** s32

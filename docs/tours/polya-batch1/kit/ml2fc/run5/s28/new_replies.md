@@ -1,0 +1,7 @@
+- p1: run-4 p1; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p2: run-4 p2; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p3: run-4 p3
+- p4: run-4 p4; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p5: run-4 p5
+- p6: run-4 p6; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p7: run-4 p7; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused

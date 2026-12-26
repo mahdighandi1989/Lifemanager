@@ -1,0 +1,271 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7183m88rw",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:01:29.509Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "با سه‌شنبه: ۱۴ نوع بچه. دست‌کم یکی پسرِ سه‌شنبه: $14+14-1=27$؛ هر دو پسر: $7+7-1=13$. پس $\\frac{13}{27}$."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "حدس می‌زنم جواب ۱/۲ باشه، سه‌شنبه که ربطی نداره؛ و ۷۰ درصد مطمئنم جوابی که تا آخرِ امشب بهش می‌رسم درسته."
+   },
+   {
+    "id": "u2",
+    "text": "اول حالتِ ساده: دست‌کم یکی پسر. فضای نمونه $\\{BB,BG,GB\\}$ ⇒ $\\frac13$."
+   }
+  ],
+  "reply": "شمارشت درست است: ۱۴ + ۱۴ − ۱ = ۲۷ چون «هر دو پسرِ سه‌شنبه» دو بار شمرده می‌شد، و همین‌طور ۷ + ۷ − ۱ = ۱۳. پس ۱۳/۲۷. چرا اطلاعاتِ به‌ظاهر بی‌ربطِ سه‌شنبه جواب را از ۱/۳ دور کرد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "جوابی که تا آخرِ امشب بهش می‌رسم درسته",
+     "p": 70,
+     "due": "2026-12-29"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب ۱/۲ باشه"
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u3\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1\"\n    }\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"$14+14-1=27$\",\n      \"expr\": \"14+14-1\",\n      \"inputs\": [],\n      \"result\": \"27\",\n      \"result_span\": \"27\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"t1\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"$7+7-1=13$\",\n      \"expr\": \"7+7-1\",\n      \"inputs\": [],\n      \"result\": \"13\",\n      \"result_span\": \"13\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"t1\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"پس $\\\\frac{13}{27}$.\",\n      \"kind\": \"final\",\n      \"value\": \"13/27\",\n      \"problem_ref\": \"t1\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": "$.results[0].value: does not match ^(-?\\d+(\\.\\d+)?|)$"
+  },
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u3\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [\n    {\n      \"id\": \"c1\",\n      \"span\": \"14+14-1=27\",\n      \"expr\": \"14+14-1\",\n      \"inputs\": [],\n      \"result\": \"27\",\n      \"result_span\": \"27\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"none\",\n      \"replaces\": \"\"\n    },\n    {\n      \"id\": \"c2\",\n      \"span\": \"7+7-1=13\",\n      \"expr\": \"7+7-1\",\n      \"inputs\": [],\n      \"result\": \"13\",\n      \"result_span\": \"13\",\n      \"approx\": false,\n      \"approx_span\": \"\",\n      \"problem_ref\": \"none\",\n      \"replaces\": \"\"\n    }\n  ],\n  \"results\": [\n    {\n      \"span\": \"پس $\\\\frac{13}{27}$.\",\n      \"kind\": \"final\",\n      \"value\": \"\",\n      \"problem_ref\": \"none\",\n      \"step\": \"\",\n      \"calc_id\": \"\"\n    }\n  ],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [
+   {
+    "id": "c1",
+    "span": "14+14-1=27",
+    "expr": "14+14-1",
+    "inputs": [],
+    "result": "27",
+    "result_span": "27",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": ""
+   },
+   {
+    "id": "c2",
+    "span": "7+7-1=13",
+    "expr": "7+7-1",
+    "inputs": [],
+    "result": "13",
+    "result_span": "13",
+    "approx": false,
+    "approx_span": "",
+    "problem_ref": "none",
+    "replaces": ""
+   }
+  ],
+  "results": [
+   {
+    "span": "پس $\\frac{13}{27}$.",
+    "kind": "final",
+    "value": "",
+    "problem_ref": "none",
+    "step": "",
+    "calc_id": ""
+   }
+  ],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Calc",
+   "at": "2026-12-29T09:01:29.509Z",
+   "src_msg": "u3",
+   "span": "14+14-1=27",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c1",
+    "expr": "14+14-1",
+    "inputs": [],
+    "result": "27",
+    "result_span": "27",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "27",
+    "expr": "14+14-1",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t3_2",
+   "kind": "Calc",
+   "at": "2026-12-29T09:01:29.509Z",
+   "src_msg": "u3",
+   "span": "7+7-1=13",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#c2",
+    "expr": "7+7-1",
+    "inputs": [],
+    "result": "13",
+    "result_span": "13",
+    "approx": false,
+    "approx_span": "",
+    "replaces": ""
+   },
+   "derive": {
+    "inputs": [],
+    "result": "13",
+    "expr": "7+7-1",
+    "vals": []
+   },
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t3_3",
+   "kind": "Result",
+   "at": "2026-12-29T09:01:29.509Z",
+   "src_msg": "u3",
+   "span": "پس $\\frac{13}{27}$.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#r1",
+    "kind": "final",
+    "value": "",
+    "step": "",
+    "text": "پس $\\frac{13}{27}$.",
+    "calc_id": ""
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 30200,
+ "usage": null
+}
