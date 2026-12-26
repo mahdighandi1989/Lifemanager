@@ -26,6 +26,7 @@ updated_at: "2026-12-24T09:00:00Z"
 updated_at: "2026-12-24T12:00:00Z"
 updated_at: "2026-12-25T19:00:00Z"
 updated_at: "2026-12-25T23:59:00Z"
+updated_at: "2026-12-26T06:00:00Z"
 merged_from: []
 ---
 
@@ -1103,3 +1104,29 @@ gap got a prompt line and a real-model probe, which then gave the needed item.
 2. When a rule needs two numbers from one text (a limit and a value), take them from two different tokens, and test with unit-bearing look-alikes.
 3. Tokenise numbers and formulas before splitting text into clauses.
 4. When a fix widens what a check looks at, list the other checks that read the same widened set and test each on the recorded look-alikes.
+
+## Update 2026-12-26 — a fix must hold on every sample, and the model must see what it is asked to name (Pólya «ml2-b8»)
+
+**What happened.** The fourth live run passed 9 of 12; the three failures all came from model outputs that differed from run 3 on the SAME
+text: an objection read as a fix of the whole message (both verdicts of it reopened, then her «it failed» asked again), a bare «70 percent»
+filed as a new forecast whose claim was her algebra step, and a share percent filed as a «guess», which silenced the two-readings check.
+The page fixes were small; the hard one was the objection. The page reads no outcome words, and the model could not name the disputed
+forecast because settled forecasts were not in its context — its first instinct was to put «failed» into a number field, which validation
+rejected. Listing the settled forecasts in the context (behind the flag) let the model give her new verdict by id on 3 / 3 samples; the
+page then reopens only that verdict and books hers. Probing look-alikes found one older rule (a late verdict closing its card) that
+depended on how wide the model's span was; it now reads her sentence.
+
+**Pitfalls.**
+- A model answer that fails validation and is retried can lose the meaning («failed» in a number field ⇒ ""). Read the first try when a
+  meaning goes missing.
+- The model cannot reference what the context does not list. If the page needs the model to point at a record, the record must be in view.
+- One recorded sample hides variance: the same message gave an item, a guess, an uncertain item or nothing across samples. Test the page
+  rule against every shape the model produced, not just the one that failed.
+- Making a quiet path ask can also make the model's own uncertain items ask; mark the page's own question apart from the model's.
+
+### How to Apply Elsewhere
+1. For every model-dependent fix, sample the model at least three times on the failing input and on its look-alikes; require all to pass.
+2. When the model must name an existing record, put that record (with its id and its source) in the context, behind a flag.
+3. Keep a rule that decides which records an edit touches narrow: the record the edit's own words point to, never every record of the source.
+4. Compare the retries of a structured call, not only the final accepted answer.
+
