@@ -5,7 +5,7 @@ Page `ml2-b7` 3cfcfd66, built in S/wt_ml2fc_run4 (in sync). Branch `ml2fc-run4`.
 Replay: tools/refeed4.py (her steps from run 3, s31 t10/t11 resend kept; run-3 coach prose reused only after a hand check against the page — every
 prompt whose FC context differs or whose run-3 reply speaks of forecasts pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
 Her text is never changed; a page question her recorded next turn does not answer is recorded as a gap in new_replies.md.
-Phase: **1 DONE** — all 12 run, blind transcripts in S/ml2fc4/blind + kit/ml2fc/run4/blind; 130 real calls / 810 621 tokens (0 non-200, no discarded tries). Waiting for the seal hash of `ml2fc-label4`.
+Phase: **2 DONE (scored against the sealed labels ml2fc-label4 a73b726c; report reports/ml2fc/run4.md)**. Phase 1: 130 real calls / 810 621 tokens (0 non-200, no discarded tries).
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -22,4 +22,4 @@ Phase: **1 DONE** — all 12 run, blind transcripts in S/ml2fc4/blind + kit/ml2f
 | dB3 | done | 9 / 52918 | none (all run-3 prose still true) | page lines = run 3 (see cmp) |
 | nB1 | done | 4 / 20444 | none (all run-3 prose still true) | t3 quote span (trailing period); otherwise = run 3 |
 
-**Next step:** wait for the coordinator's seal hash of branch ml2fc-label4, then phase 2: fetch labels read-only, score per ML2FC_TOUR §4 + rulings, write reports/ml2fc/run4.md + run4_card.md.
+**Next step:** none for this runner — hand back done. Result: NOT READY, 9 PASS / 3 FAIL; **deep PASS 5 / 7 (s01, pwC2, oA1, dB2, s20)** (run 3: 7/12, deep 2/7) ⇒ the loop guard is not triggered. Defects: tD2 t13 (an objection to باربری reopens BOTH verdicts of her t12 message incl. the undisputed تخلیه, and re-asks her «نشد»), t14 (second FCEV card on an unlisted turn); s31 t8 (bare «۷۰ درصد» update booked as a NEW row whose claim is her math step); s32 t1 (required two-readings card missing: the model filed the clause as a guess). Questions NEW 11 / BASE 13 (required 8 / 9 asked; forbidden 0; unlisted tD2 t14 + s31 t13 FCBIND card scored from the rows). ml2rec 122 / 0 bad; classifier 0 unexplained after hand check (4 FCHELD completions). Calibration 30 right / 2 open / 0 wrong (+3 outside the hand count). Tokens 130 calls / 810 621 (scored = all). 4 root causes in run4.md.
