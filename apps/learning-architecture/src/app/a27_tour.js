@@ -5780,6 +5780,7 @@
     if (o.coach_state && typeof o.coach_state === "object" && !acts.some(function (x) { return x && x.do === "coach_state"; })) acts.push(Object.assign({ do: "coach_state" }, o.coach_state));
     if (o.retract && typeof o.retract === "object") { var cs = acts.filter(function (x) { return x && x.do === "coach_state"; })[0]; if (cs) { if (!cs.retract) cs.retract = o.retract; } else acts.push({ do: "coach_state", retract: o.retract }); }
     acts.forEach(function (x) { if (x && x.do === "coach_state" && x.taste && typeof x.taste === "object") x.taste = txtOf(x.taste) ? { text: txtOf(x.taste) } : x.taste; });
+    if (A.E37 && A.E37.on()) acts.forEach(function (x) { if (!x || x.do !== "coach_state" || !x.retract) return; (Array.isArray(x.retract) ? x.retract : [x.retract]).forEach(function (r) { if (r && typeof r === "object" && typeof r.fix === "string") { var f37 = A.E37.fixNorm(r.fix); if (f37 !== r.fix) { r.fix37 = r.fix; r.fix = f37; } } }); });   // engine37 E11 (C36-10, R35-D-30): her copula clitic off the reported value, once, for every path
     return o;
   };
   var CLAIM20 = /(?:عوض|اصلاح|درست|تصحیح)[\s‌]*(?:شد|کردم|کردیم)(?![آ-ی])|تغییر[\s‌]*(?:دادم|داده[\s‌]*شد)|(?:باز|ساخته|ثبت)[\s‌]*(?:شد|کردم)(?![آ-ی])|بازش[\s‌]*کردم|انجام[\s‌]*دادم/;

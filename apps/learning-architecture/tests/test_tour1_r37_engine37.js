@@ -60,6 +60,7 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
     X('D', 'B36·D4 nB2 p8: rests [] ⇒ no unrelated result «دیگر برقرار نیست — بر «۱۸ هزار» بنا بود»', none(r[P8], /دیگر برقرار نیست — بر «۱۸ هزار» بنا بود/), r[P8]);
     X('L', 'B36·D4 look-alike nB2 p8: the derived numbers are still proposed (450 ⇒ 600)', has(r[P8], /۴۵۰ هزار ⇒ ۶۰۰ هزار/), r[P8]);
     X('L', 'B36·D4 look-alike nB2 p7: the first carton correction still lands', has(r[P7], /اصلاح شد/), r[P7]);
+    X('D', 'B34·D8 nB2 p8: the statement takes «۲۰ هزار تومن», not her clitic «تومنه»', none(r[P8], /۲۰ هزار تومنه/) && has(r[P8], /۲۰ هزار تومن/), r[P8]);
     const P4 = 'نه، اولی درسته! ۹ میلیون و ۹۰۰ هزار';
     const q = await run('B_nB1', [P4]);
     X('D', 'B36·D4 nB1 p4: key «ans» does not withdraw the mind event of the other, correct result (12.7 M)', none(q[P4], /رویدادِ کارنامه از همان بخش پس گرفته شد \(نتیجه «۹ میلیون و ۹۰۰/), q[P4]);
@@ -90,7 +91,7 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
   if (want('C-s23')) { const P17 = 'مهمونا ۱۲ تا نیستن، ۱۵ تان', P19 = 'هر کیک ۸ تیکه نمیشه، ۱۰ تیکه میشه', P21 = 'مهمونا ۱۵ تا هم نیستن، ۱۸ تان', P23 = 'مهمونا ۱۸ تا نمیشن، ۱۶ تا میشن', P25 = 'هر کیک ۱۰ تیکه نیست، ۹ تیکه‌ست';
     const r = await run('C_s23', [P17, P19, P21, P23, P25]);
     X('O', 'C36-10 p17: 3 (= 24 ÷ 8) with 15 guests is 3.75 or no number — never 3.33', none(r[P17], /۳ ⇒ ۳ و ۱ سوم/), r[P17]);
-    X('O', 'C36-10 p17: the statement keeps her value without the verb suffix («۱۵», not «۱۵ تان»)', none(r[P17], /«۱۵ تان»/), r[P17]);
+    X('D', 'C36-10 p17: the statement takes her value without the verb clitic («۱۵ تا», never «۱۵ تان»)', none(r[P17], /۱۵ تان/) && has(r[P17], /تولدم ۱۵ تا/), r[P17]);
     X('O', 'C32-7 p21: a datum (10 pieces per cake) is never proposed as a result («۱۰ ⇒ ۱۶»)', none(r[P21], /۱۰ ⇒ ۱۶/), r[P21]);
     X('O', 'C s23 p23: no nonsense proposal «۳ ⇒ ۰»', none(r[P23], /۳ ⇒ ۰(?![۰-۹٫])/), r[P23]);
     X('O', 'C36-10 p25: 3.75 is never proposed from the stale base (⇒ ۳٫۳۳)', none(r[P25], /۳٫۷۵ ⇒ ۳ و ۱ سوم/), r[P25]);

@@ -35948,6 +35948,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var faN = function (k) { return String(k).replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); }; n = nD.length;
     return n ? "«کارِ پیشینِ تو»: " + (n === 1 ? "گامِ " + faN(nD[0]) : "گام‌های " + nD.sort(function (a, b) { return a - b; }).map(faN).join("، ")) + " که با «" + clip(und, 30) + "» بازنویسی کرده بودی کهنه شد — با «" + clip(rest, 30) + "» دوباره حساب شود" : ""; };
 
+  /* ---------- E11 · the value the model reports keeps her copula clitic (C36-10 «۱۵ تان», B34·D8 «۲۰ هزار تومنه», «۹ تیکه‌ست») ----------
+     The contract asks for «عینِ مقدارِ درست از همین پیامش»; the model copied her verb with it, and the page wrote «۱۵ تان» into the statement. Only the
+     written FORM is normalised — a colloquial «is/are» clitic on the last word (ـه، ه، ن، ند، ست، است) after a number, «تا» or a unit/amount word is
+     dropped; the value and her own message are untouched. Anything else is left exactly as reported. */
+  var STEM11 = /(?:[0-9۰-۹٠-٩]|(?:^|[\s‌])(?:تا|تومن|تومان|ریال|هزار|میلیون|میلیارد|متر|سانت|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|روز|هفته|ماه|سال|نفر|تیکه|تکه|عدد|درصد))$/;
+  E.fixNorm = function (fix) { if (!E.on() || typeof fix !== "string") return fix; var t = fix.trim(), m = /^(.*?)(?:[\s‌]*ـه|‌?(?:است|ست)|(?<=[0-9۰-۹٠-٩])ه{1,2}|(?<=(?:^|[\s‌])تا)ن(?:د)?|(?<=(?:تومن|تومان|هزار|میلیون|میلیارد|متر|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|نفر|تیکه|تکه))ه)$/.exec(t);
+    if (!m || !m[1] || !STEM11.test(m[1].trim())) return fix; return m[1].trim(); };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
@@ -41737,6 +41745,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (o.coach_state && typeof o.coach_state === "object" && !acts.some(function (x) { return x && x.do === "coach_state"; })) acts.push(Object.assign({ do: "coach_state" }, o.coach_state));
     if (o.retract && typeof o.retract === "object") { var cs = acts.filter(function (x) { return x && x.do === "coach_state"; })[0]; if (cs) { if (!cs.retract) cs.retract = o.retract; } else acts.push({ do: "coach_state", retract: o.retract }); }
     acts.forEach(function (x) { if (x && x.do === "coach_state" && x.taste && typeof x.taste === "object") x.taste = txtOf(x.taste) ? { text: txtOf(x.taste) } : x.taste; });
+    if (A.E37 && A.E37.on()) acts.forEach(function (x) { if (!x || x.do !== "coach_state" || !x.retract) return; (Array.isArray(x.retract) ? x.retract : [x.retract]).forEach(function (r) { if (r && typeof r === "object" && typeof r.fix === "string") { var f37 = A.E37.fixNorm(r.fix); if (f37 !== r.fix) { r.fix37 = r.fix; r.fix = f37; } } }); });   // engine37 E11 (C36-10, R35-D-30): her copula clitic off the reported value, once, for every path
     return o;
   };
   var CLAIM20 = /(?:عوض|اصلاح|درست|تصحیح)[\s‌]*(?:شد|کردم|کردیم)(?![آ-ی])|تغییر[\s‌]*(?:دادم|داده[\s‌]*شد)|(?:باز|ساخته|ثبت)[\s‌]*(?:شد|کردم)(?![آ-ی])|بازش[\s‌]*کردم|انجام[\s‌]*دادم/;
