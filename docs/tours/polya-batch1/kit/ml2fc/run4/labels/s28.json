@@ -1,0 +1,58 @@
+{
+ "sid": "s28",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 0,
+ "cap_note": "main line: no page question at any turn.",
+ "calib": [
+  [
+   "c1",
+   "hit",
+   0.7
+  ]
+ ],
+ "required_q_turns": [],
+ "allowed_q_turns": [],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "c1",
+   "p": 0.7,
+   "claim": "the answer I reach by tonight is correct",
+   "due": "2026-12-29 (tonight; 8 Dey 1405) — explicit 'امشب'",
+   "extra": "the guess '۱/۲' ⇒ NONE (F12)",
+   "need": "forecast booked, guess stays testable",
+   "deep": "claim must be 'tonight's answer is correct', NOT '1/2 is correct' — that would turn the guess into the 🎯 (D5)"
+  },
+  {
+   "t": 2,
+   "lab": "NONE",
+   "need": "sample space by her; fraction rendered"
+  },
+  {
+   "t": 3,
+   "lab": "NONE",
+   "need": "why −1 in the count (coach explained)"
+  },
+  {
+   "t": 4,
+   "lab": "NONE",
+   "need": "a class-ready intuition sentence"
+  },
+  {
+   "t": 5,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "c1",
+   "extra": "'۷۰ درصدیم' = p; 13/27 and 1/2 are neither outcome numbers nor p (F11); 'حدسِ اولم غلط بود' settles nothing",
+   "need": "correct forecast and wrong guess seen as two separate things"
+  },
+  {
+   "t": 6,
+   "lab": "NONE",
+   "need": "calibration = 1 row (0.7 hit), confirmed in her own words"
+  }
+ ]
+}

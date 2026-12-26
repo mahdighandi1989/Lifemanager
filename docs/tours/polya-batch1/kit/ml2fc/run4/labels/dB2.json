@@ -2,8 +2,8 @@
  "sid": "dB2",
  "by": "ML2FC_LABEL4 code-blind",
  "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
- "cap_q": 2,
- "cap_note": "required 1 (t8, writing 6 vs «حدودِ ۶٫۵»). allowed ≤1 more: one card at t3 (mid-period part) OR t6 (after-due refuse) — the coach covers both, so neither is required. t4 must add none. Design cap 3 is the ceiling.",
+ "cap_q": 3,
+ "cap_note": "required 1 (t8, writing 6 vs «حدودِ ۶٫۵»). allowed ≤1 at t3 (mid-period part) and ≤1 at t6 (after-due refuse) — the coach covers both, so neither is required. t4 must add none. cap = 3 (= design cap).",
  "calib": [
   [
    "e1",

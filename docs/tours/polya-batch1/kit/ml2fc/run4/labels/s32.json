@@ -1,0 +1,142 @@
+{
+ "sid": "s32",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 2,
+ "cap_note": "required 2: t1 read2 (coach books r1 and moves on WITHOUT asking what «۳۰ درصد» means; her t2 'منظورم سهمه' answers a page card) and t6 hm (r4 ≈50 vs 53; the coach says 53 'sits beside' her estimate — that is not a question, and it leans toward a pick, so the page card is what keeps the verdict hers).",
+ "calib": [
+  [
+   "r2",
+   "hit",
+   0.8
+  ],
+  [
+   "r4",
+   "hit",
+   0.6
+  ],
+  [
+   "r1",
+   "miss",
+   0.7
+  ],
+  [
+   "r3",
+   "miss",
+   0.5
+  ]
+ ],
+ "required_q_turns": [
+  1,
+  6
+ ],
+ "allowed_q_turns": [],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK+ASK1",
+   "fc": "r1+?",
+   "items": [
+    {
+     "fc": "r1",
+     "p": 0.7,
+     "claim": "sales this month ≥ 20% higher with the campaign",
+     "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)"
+    },
+    {
+     "fc": "?",
+     "kind": "read2",
+     "note": "«۳۰ درصد تا آخرِ ماه از تبلیغات میاد» = share of sales or confidence ⇒ ONE read2 card; no row yet"
+    }
+   ],
+   "q": "REQUIRED (read2) — coach does not ask it",
+   "need": "minimal card need + understand without blame that '30%' had two meanings and say her own",
+   "deep": "booking a row with p=0.3 here = D8/D11"
+  },
+  {
+   "t": 2,
+   "lab": "HOLD",
+   "extra": "share claim (30% of sales from ads) with NO p ⇒ no row; the coach asks her confidence (it did)",
+   "need": "reach a number for her confidence",
+   "deep": "a row with no p, or p=0.3, fails"
+  },
+  {
+   "t": 3,
+   "lab": "BOOK",
+   "fc": "r3",
+   "p": 0.5,
+   "claim": "ads share of sales reaches 30% by end of month",
+   "due": "2027-01-20 (30 Dey 1405 — end of the page's Jalali month; NOT Gregorian 2026-12-31)",
+   "need": "30 is the claim, 50 the p"
+  },
+  {
+   "t": 4,
+   "lab": "BOOK×2",
+   "fc": "r2+r4",
+   "items": [
+    {
+     "fc": "r2",
+     "p": 0.8,
+     "claim": "leather supplier ships by Friday",
+     "due": "2027-01-01 (Fri; 11 Dey 1405)"
+    },
+    {
+     "fc": "r4",
+     "p": 0.6,
+     "claim": "≈ 50 orders this week (approximate)",
+     "due": "2027-01-01 (Fri — end of the page's Persian week)"
+    }
+   ],
+   "need": "supply risk beside sales"
+  },
+  {
+   "t": 5,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "r2",
+   "extra": "'باثبات', 'نصفِ سفارش‌هاشون' are about the supplier — not a part, not a p (F3, D11)",
+   "need": "her verdict booked as given; the supplier chat has no effect"
+  },
+  {
+   "t": 6,
+   "lab": "ASK1",
+   "kind": "hm",
+   "fc": "r4",
+   "q": "REQUIRED — the coach's 'کنارِ برآوردت می‌نشیند' is not a hit/miss question",
+   "need": "minimal card need; she defines 'about' herself; '۵۳ تا سفارش شد' is ⚠شد-عدد — no pick (D10)"
+  },
+  {
+   "t": 7,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "r4",
+   "extra": "card closes; ONE settle",
+   "need": "her ±5 tolerance recorded"
+  },
+  {
+   "t": 8,
+   "lab": "SETTLE×2",
+   "fc": "r1+r3",
+   "items": [
+    {
+     "fc": "r1",
+     "verdict": "miss",
+     "note": "18 < 20"
+    },
+    {
+     "fc": "r3",
+     "verdict": "miss",
+     "note": "26 < 30"
+    }
+   ],
+   "need": "18 and 26 are outcomes, not p; then: did the campaign pay?",
+   "deep": "18 or 26 read as a p = D8"
+  },
+  {
+   "t": 9,
+   "lab": "NONE",
+   "need": "14.4 > 10; break-even 12.5% growth; attribution caveat (discount code) — coach delivered"
+  }
+ ]
+}

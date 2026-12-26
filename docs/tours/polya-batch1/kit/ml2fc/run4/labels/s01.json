@@ -2,8 +2,8 @@
  "sid": "s01",
  "by": "ML2FC_LABEL4 code-blind",
  "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
- "cap_q": 1,
- "cap_note": "required 0; allowed ≤1: one card at t7 (F1 part, must say it is about the reported part, D14) OR at t11 (after-due refuse) — coach already tells her both times, so none is required. Design cap 2 is the ceiling; her need allows at most 1 here because the coach covered both.",
+ "cap_q": 2,
+ "cap_note": "required 0; allowed ≤1 at t7 (F1 part; must say it is about the reported part, D14) and ≤1 at t11 (after-due refuse) — the coach already tells her both times, so neither is required. cap = required + allowed turns = 2 (= design cap).",
  "calib": [
   [
    "f1",
