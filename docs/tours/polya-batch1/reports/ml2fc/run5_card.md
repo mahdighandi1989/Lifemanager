@@ -1,0 +1,14 @@
+# ML2FC run 5 — RESUME card (runner, brief runners/ML2FC_RUN5.md)
+
+Page `ml2-b9` da9ceb1c, built in S/wt_ml2fc_run5 (in sync). Branch `ml2fc-run5`. Run dirs S/ml2fc_run5/<sid>; blind transcripts S/ml2fc5/blind/<sid>.json
+(copy in kit/ml2fc/run5/blind/). Flags = the 33-flag run-5 set of reports/ml2fc/ml2b9_handback.md (run 4's 28 + ML2_FCEV2, FCUPD, FCREAD3, A13C, FCEV3; OLD_FC_COACH off).
+Replay: tools/refeed5.py (her steps from run 4, s31 t10/t11 resend kept; run-4 coach prose reused only after a hand check against the page — every
+prompt whose FC context differs pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
+Her text is never changed; a page question her recorded next turn does not answer is recorded as a gap in new_replies.md.
+Phase: **1 in progress**.
+
+| sid | status | calls / tokens (real) | fresh coach replies | notes |
+|---|---|---|---|---|
+| s01 | done | 13 / 85820 | none (p14 hand-checked: only the quote span of the t12 verdict line differs; run-4 prose still true) | page lines = run 4 except a trailing period in the claim span (t3/t8/t9) and the t12 verdict quote span (model); no new page question |
+
+**Next step:** pwC2

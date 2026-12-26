@@ -1,0 +1,233 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h6zuwvuoo7",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-12-31T09:00:14.055Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-31",
+   "jalali": "1405-10-10",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "پیش‌تأییدِ وام اومد! یکیش رو انجام دادم."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "وام ۸۰۰ میلیون، سودِ سالانه ۲۳ درصد، ۱۰ ساله. قسطش: $M = L\\cdot\\frac{r(1+r)^n}{(1+r)^n-1}$"
+   },
+   {
+    "id": "u6",
+    "text": "r می‌شه ۰٫۲۳ تقسیم بر ۱۲، n=۱۲۰ … قسط حدودِ ۱۷ میلیون؟"
+   }
+  ],
+  "reply": "آفرین، یک گامِ واقعی برداشتی. پیش‌تأییدِ وام یکی از آن دو کارِ تا جمعه بود؛ دومی، پس گرفتنِ ودیعه از صاحب‌خانه، به کجا رسیده؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "خونه بخرم یا اجاره بمونم؟",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "تا آخرِ ماه نرخِ سودِ وامِ مسکن بالا نمی‌ره.",
+     "p": 70,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "و هر دو کار رو تا جمعه انجام میدم: ودیعه رو از صاحب‌خونه پس بگیرم، و پیش‌تأییدِ وام رو بگیرم.",
+     "p": 60,
+     "due": "2027-01-01"
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t6#g1",
+     "text": "قسط حدودِ ۱۷ میلیون؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "تعداد ستون‌ها",
+     "value": "47",
+     "unit": "ستون",
+     "problem_id": "t1#new:1",
+     "value_span": "۴۷"
+    },
+    {
+     "id": "t5#n1",
+     "name": "وام",
+     "value": "800000000",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۸۰۰ میلیون"
+    },
+    {
+     "id": "t5#n2",
+     "name": "سود سالانه",
+     "value": "23",
+     "unit": "درصد",
+     "problem_id": "t1#new:1",
+     "value_span": "۲۳"
+    },
+    {
+     "id": "t5#n3",
+     "name": "مدت وام",
+     "value": "10",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "۱۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "goal": "تصمیم بین خریدِ خانه و ماندن در اجاره"
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u7\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[{\"span\":\"پیش‌تأییدِ وام اومد!\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"problem_ref\":\"t1#new:1\"}],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [
+   {
+    "span": "پیش‌تأییدِ وام اومد!",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Past",
+   "at": "2026-12-31T09:00:14.055Z",
+   "src_msg": "u7",
+   "span": "پیش‌تأییدِ وام اومد!",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": "",
+     "by": "none"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 12801,
+ "usage": null
+}
