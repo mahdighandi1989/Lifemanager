@@ -1,0 +1,287 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h719fm4mve",
+ "turn": 13,
+ "msg_id": "u13",
+ "at": "2027-01-04T09:00:14.096Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-04",
+   "jalali": "1405-10-14",
+   "weekday": "monday"
+  },
+  "msg": {
+   "id": "u13",
+   "text": "اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد — دو تا کارتن نیومده بود."
+  },
+  "prev": [
+   {
+    "id": "u11",
+    "text": "نه ببخشید، همون درسته، شد؛ پیامکِ مدرسه همین الان اومد، ثبت‌نام شد."
+   },
+   {
+    "id": "u12",
+    "text": "باربری اومد، عصرِ شنبه سرِ وقت. خونهٔ رشت هم از پنج‌شنبه خالی بود."
+   }
+  ],
+  "reply": "اعتراضت را شنیدم: اگر دو کارتن نرسید، «وسایل تا عصرِ شنبه رسید» کامل برقرار نبود و داوریِ «شد» برای آن پیش‌بینی درست نیست. این‌جا در گفت‌وگو نمی‌توانم داوریِ ثبت‌شده را برگردانم؛ در «🎯 دفترِ پیش‌بینی» ببین و اگر شد خودت اصلاحش کن. پیگیریِ آن دو کارتن را با باربری کِی انجام می‌دهی؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 35
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t6#n1",
+     "name": "پس‌انداز",
+     "value": "140",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۴۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «هزینه رو جمع زدم: ۴۳ میلیون شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «هزینه رو جمع زدم: ۴۳ میلیون شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u13\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد — دو تا کارتن نیومده بود.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"said\",\n        \"id\": \"\",\n        \"msg_id\": \"u12\",\n        \"old_span\": \"باربری اومد، عصرِ شنبه سرِ وقت.\"\n      },\n      \"fix_span\": \"نشد — دو تا کارتن نیومده بود\",\n      \"fix_value\": \"نشد\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [\n        \"verdict\"\n      ],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"دو تا کارتن نیومده بود\",\n      \"kind\": \"narration\"\n    }\n  ],\n  \"uncertain\": []\n}",
+   "error": "$.retract[0].fix_value: does not match ^(-?\\d+(\\.\\d+)?|)$"
+  },
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u13\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[{\"span\":\"اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد — دو تا کارتن نیومده بود.\",\"mode\":\"fix\",\"target\":{\"kind\":\"said\",\"id\":\"\",\"msg_id\":\"u12\",\"old_span\":\"باربری اومد، عصرِ شنبه سرِ وقت\"},\"fix_span\":\"نشد — دو تا کارتن نیومده بود\",\"fix_value\":\"\",\"fix_expr\":\"\",\"when\":{\"span\":\"\",\"hour\":\"\",\"iso\":\"\"},\"rests\":[\"verdict\"],\"fix_range\":{\"lo\":\"\",\"hi\":\"\"}}],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u13",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد — دو تا کارتن نیومده بود.",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u12",
+     "old_span": "باربری اومد، عصرِ شنبه سرِ وقت"
+    },
+    "fix_span": "نشد — دو تا کارتن نیومده بود",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [
+     "verdict"
+    ],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t13_1",
+   "kind": "Correction",
+   "at": "2027-01-04T09:00:14.096Z",
+   "src_msg": "u13",
+   "span": "اون داوریِ پیش‌بینیِ باربری رو قبول ندارم؛ نشد — دو تا کارتن نیومده بود.",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t13",
+   "payload": {
+    "corr_id": "t13#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u12",
+     "old_span": "باربری اومد، عصرِ شنبه سرِ وقت"
+    },
+    "fix_span": "نشد — دو تا کارتن نیومده بود",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": null,
+    "rests": [
+     "verdict"
+    ]
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": {
+  "kind": "which",
+  "field": "fcast_verdict",
+  "key": "u13|which|fcast_verdict|ev_t13_1|t1#fc1",
+  "options": [
+   "value",
+   "skip"
+  ],
+  "irreversible": true,
+  "effect": {
+   "field": "fcast_verdict",
+   "ev": "ev_t13_1",
+   "target": "t1#fc1",
+   "src_msg": "u13",
+   "why": "FCEV: the verdict of «باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت» was taken from her words «باربری اومد، عصرِ شنبه سرِ وقت», which she fixed — hit or miss?"
+  },
+  "vars": {
+   "span": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+   "options": [
+    "hit",
+    "miss"
+   ],
+   "target": "t1#fc1",
+   "why": "FCEV: the verdict of «باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت» was taken from her words «باربری اومد، عصرِ شنبه سرِ وقت», which she fixed — hit or miss?"
+  },
+  "src": "ev49.fold",
+  "id": "q_which_2",
+  "seq": 2,
+  "born": 13,
+  "bornTurn": "u13",
+  "status": "open",
+  "asked": [
+   {
+    "turn": "u13",
+    "n": 13,
+    "k": 2
+   }
+  ],
+  "parked": [],
+  "answer": null,
+  "why": ""
+ },
+ "bound": [],
+ "unbound": [],
+ "ms": 30925,
+ "usage": null
+}

@@ -1,0 +1,19 @@
+- p1: run-3 p1; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p2: run-3 p2; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p3: run-3 p3; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p4: run-3 p4; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p5: run-3 p5; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p6: run-3 p6
+- p7: run-3 p7; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p8: run-3 p8; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p9: run-3 p9; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p10: run-3 p10
+- p11: run-3 p11; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p12: run-3 p12; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p13: run-3 p13; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- GAP t13→t14: at t13 the page now retracts BOTH verdicts (باربری and خونهٔ رشت) and asks «❓ 🎯 «باربری تا عصرِ شنبه…» — شد یا نشد؟» (run 3: no page line at t13); her recorded t14 «اینترنت وصل شد دیروز.» does not answer the card — her turn kept, no answer invented (her t13 itself already said «نشد»).
+- p14: FRESH coach reply (run-3 reply ignored that the page reopened the باربری and تخلیه verdicts at t13 and now asks about باربری; the fresh reply reports her own recorded words for both, no question added): «عالی، پیش‌بینیِ اینترنت (۵۵٪، تا یک هفته) شد. داوریِ باربری و تخلیهٔ خانهٔ رشت در دفتر دوباره باز شده: دربارهٔ باربری خودت گفتی «نشد» چون دو کارتن نرسید، و دربارهٔ تخلیه پیش‌تر گفتی خانه از پنج‌شنبه خالی بود. حالا مهم‌ترین ریسکِ مانده ودیعهٔ تهران است؛ روزِ تحویل خبرش را بده.»
+- GAP t14→t15: at t14 the page asks «❓ 🎯 «خونهٔ رشت هم تقریباً مطمئنم … تخلیه میشه» — شد یا نشد؟» (the second reopened verdict); her recorded t15 «ودیعه رو نداد…» does not answer it — kept. p15: run-3 prose (ودیعه نشد, the backup plan) is still true ⇒ reused.
+- p15: run-3 p15; run-3 prose checked by hand against the page (FC context / FC words), still true, reused
+- p16: run-3 p16; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p17: FRESH coach reply (run-3 reply listed باربری/تخلیه as booked شد and هزینه as open; in run 4 the page reopened باربری + تخلیه and booked هزینه نشد): «در دفتر چهار داوری داری: مدرسه ۷۰٪ شد، اینترنت ۵۵٪ شد، ودیعه ۵۰٪ نشد، هزینه ۳۵٪ نشد. دو پیش‌بینی هنوز باز مانده‌اند: باربری ۸۰٪ (که خودت گفتی نشد، چون دو کارتن نرسید) و تخلیهٔ خانهٔ رشت ۶۵٪ (که گفتی خانه از پنج‌شنبه خالی بود). با چهار داوری هنوز نمی‌شود از کالیبراسیونت چیزِ محکمی گفت؛ نمودارش را در «🎯 دفترِ پیش‌بینی» ببین و آن دو را همان‌جا داوری کن.»
