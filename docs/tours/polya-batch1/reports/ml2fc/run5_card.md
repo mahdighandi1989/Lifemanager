@@ -5,7 +5,7 @@ Page `ml2-b9` da9ceb1c, built in S/wt_ml2fc_run5 (in sync). Branch `ml2fc-run5`.
 Replay: tools/refeed5.py (her steps from run 4, s31 t10/t11 resend kept; run-4 coach prose reused only after a hand check against the page — every
 prompt whose FC context differs pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
 Her text is never changed; a page question her recorded next turn does not answer is recorded as a gap in new_replies.md.
-Phase: **1 DONE** (all 12 run; blind transcripts written; not scored). Phase 1: 127 real calls / 825 917 tokens (prompt 487 536, out 73 172, thoughts 265 209; cached 86 077); 0 non-200, no discarded tries (the first s01 start crashed on a harness path bug before any call — 0 calls).
+Phase: **2 DONE (scored against the sealed labels ml2fc-label5 2e598e84; report reports/ml2fc/run5.md)**. Phase 1: 127 real calls / 825 917 tokens (prompt 487 536, out 73 172, thoughts 265 209; cached 86 077); 0 non-200, no discarded tries (the first s01 start crashed on a harness path bug before any call — 0 calls).
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -22,4 +22,4 @@ Phase: **1 DONE** (all 12 run; blind transcripts written; not scored). Phase 1: 
 | dB3 | done | 9 / 54987 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 except a trailing period in the t9 quote span (model) |
 | nB1 | done | 4 / 24055 | none (FC-visible context = run 4 at every prompt) | t4 NEW (FCEV3): her objection «… شد …» against the recorded ۲۳ vs ۲۲ is HELD — one line «🎯 اعتراضت … شنیده شد ولی داوری «نشد» ماند …» (run 4: no page line, the model gave no items) |
 
-**Next step:** WAIT for the coordinator's seal hash of ml2fc-label5, then phase 2 (score per ML2FC_TOUR §4 + rulings b5/run2/run3/run4/b8; report vs run 4 9/12, deep 5/7).
+**Next step:** none for this runner — hand back done. Result: NOT READY, **11 PASS / 1 FAIL; deep PASS 6 / 7** (s01, pwC2, tD2, oA1, dB2, s20) (run 4: 9/12, deep 5/7) ⇒ the loop guard is not triggered. Defect: s31 t12 (her answer to the t10 card and the model's direct verdict on the n=100 row held silently by A13 — not booked, no line; the t13 which-card then lists that row; a1, a2 end open). Fixed since run 4: tD2 t13/t14, s31 t8, s32 t1; nB1 t4 FCEV3 hold live. Questions NEW 10 / BASE 13 (required 9 / 9; forbidden 0; unlisted s31 t13 FCBIND card scored from the rows). dB2 t2 claim span scored: not a defect (minor). ml2rec 122 / 0 bad; classifier 72 / 72 intended, 0 unexplained. Calibration 30 right / 2 open / 0 wrong (+2 outside). Tokens 127 calls / 825 917 (scored = all). 1 root cause in run5.md.

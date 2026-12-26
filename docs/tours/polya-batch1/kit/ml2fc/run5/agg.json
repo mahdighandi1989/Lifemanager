@@ -1,0 +1,219 @@
+{
+ "per": {
+  "s01": {
+   "recs": 13,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t3 off [] asks [] | on [\"Forecast:r1#fc1:70\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 6
+   },
+   "tok": 85820
+  },
+  "pwC2": {
+   "recs": 16,
+   "offAsk": 4,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t4 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t14 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t16 off [] asks [\"recheck:fcast_verdict\"] | on [\"Verdict:t11#fc1:hit\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 6
+   },
+   "tok": 126472
+  },
+  "tD2": {
+   "recs": 17,
+   "offAsk": 4,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:65\"] asks []",
+    "t9 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t13 off [] asks [\"recheck:fcast_verdict\"] | on [] asks []",
+    "t16 off [] asks [\"recheck:fcast_verdict\"] | on [\"Verdict:t4#fc2:miss\"] asks []"
+   ],
+   "fcEntries": 14,
+   "fcClass": {
+    "intended": 14
+   },
+   "tok": 103908
+  },
+  "oA1": {
+   "recs": 10,
+   "offAsk": 1,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t1 off [] asks [] | on [\"Forecast:r1#fc1:80\"] asks []",
+    "t2 off [] asks [\"which:fcast\"] | on [\"Forecast:r1#fc1:70\"] asks []",
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:60\"] asks []",
+    "t4 off [] asks [] | on [\"Forecast:r1#fc1:60\"] asks []"
+   ],
+   "fcEntries": 8,
+   "fcClass": {
+    "intended": 8
+   },
+   "tok": 65228
+  },
+  "dB2": {
+   "recs": 10,
+   "offAsk": 2,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t4 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t8 off [] asks [\"which:fcast_verdict\"] | on [\"Verdict:t2#fc1:hit\"] asks [\"which:fcast_verdict\"]"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 6
+   },
+   "tok": 63070
+  },
+  "s20": {
+   "recs": 9,
+   "offAsk": 1,
+   "onAsk": 1,
+   "liveFC": 1,
+   "liveAll": 1,
+   "fxDiff": [
+    "t1 off [] asks [] | on [\"Forecast:r1#fc1:75\"] asks []",
+    "t2 off [] asks [\"which:fcast\"] | on [\"Forecast:r1#fc1:70\"] asks [\"which:fcast\"]",
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:60\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 6
+   },
+   "tok": 59881
+  },
+  "s31": {
+   "recs": 14,
+   "offAsk": 3,
+   "onAsk": 2,
+   "liveFC": 2,
+   "liveAll": 2,
+   "fxDiff": [
+    "t4 off [] asks [] | on [\"Forecast:r1#fch1:65\"] asks []",
+    "t11 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t12 off [\"Verdict:t6#fc1:hit\"] asks [] | on [] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 6
+   },
+   "tok": 94236
+  },
+  "s28": {
+   "recs": 6,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 2,
+   "fcClass": {
+    "intended": 2
+   },
+   "tok": 59692
+  },
+  "s32": {
+   "recs": 9,
+   "offAsk": 1,
+   "onAsk": 2,
+   "liveFC": 2,
+   "liveAll": 3,
+   "fxDiff": [
+    "t1 off [\"Forecast:r1#fc1:70\"] asks [] | on [\"Forecast:r1#fc1:70\"] asks [\"which:fcast\"]",
+    "t3 off [] asks [] | on [\"Forecast:r1#fch1:50\"] asks []"
+   ],
+   "fcEntries": 8,
+   "fcClass": {
+    "intended": 8
+   },
+   "tok": 59352
+  },
+  "oC1": {
+   "recs": 5,
+   "offAsk": 0,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [],
+   "fcEntries": 2,
+   "fcClass": {
+    "intended": 2
+   },
+   "tok": 29216
+  },
+  "dB3": {
+   "recs": 9,
+   "offAsk": 4,
+   "onAsk": 2,
+   "liveFC": 2,
+   "liveAll": 2,
+   "fxDiff": [
+    "t6 off [] asks [\"which:fcast_verdict\"] | on [] asks []",
+    "t9 off [\"Verdict:t2#fc1:miss\"] asks [\"recheck:fcast_verdict\"] | on [\"Verdict:t2#fc1:miss\",\"Verdict:t2#fc2:hit\"] asks []"
+   ],
+   "fcEntries": 6,
+   "fcClass": {
+    "intended": 6
+   },
+   "tok": 54987
+  },
+  "nB1": {
+   "recs": 4,
+   "offAsk": 1,
+   "onAsk": 0,
+   "liveFC": 0,
+   "liveAll": 0,
+   "fxDiff": [
+    "t4 off [] asks [\"recheck:fcast_verdict\"] | on [] asks []"
+   ],
+   "fcEntries": 2,
+   "fcClass": {
+    "intended": 2
+   },
+   "tok": 24055
+  }
+ },
+ "tot": {
+  "recs": 122,
+  "bad": [],
+  "tok": {
+   "calls": 127,
+   "ok": 127,
+   "retried": 0,
+   "total": 825917,
+   "in": 487536,
+   "out": 73172,
+   "thoughts": 265209,
+   "cached": 86077
+  },
+  "offAsk": 21,
+  "onAsk": 10,
+  "liveAsk": 10,
+  "liveAskAll": 11,
+  "fcClass": {
+   "intended": 72
+  },
+  "unexpl": [],
+  "diffs": [],
+  "spanDrops": []
+ }
+}
