@@ -75,7 +75,7 @@ Each sample replayed in its scenario (earlier turns: the sample-1 probes; later:
 
 ## Gates
 - `tests/test_ml2_*.js`: node — b8 39, b7, b6, b5, b4, b3, b2, b1, store, verify, ask, score, eval_schema, extract, real_arm: NO ERRORS; page —
-  b8_page 8, b7_page, b6_page, fcswitch: NO ERRORS; coachctx, shadow, replay: GATE_PENDING.
+  b8_page 8, b7_page, b6_page, fcswitch, coachctx 48 (with `LLA_BASE_FILE` = the 81225f1c build: every flag-off prompt byte-equal to the base), shadow 76 (purity included), replay 88 — all NO ERRORS.
 - Red-first: `test_ml2_b8.js` with `LLA_SRC` = the 81225f1c sources: 23 failed / 16 passed (the passes are flag-off checks and the classifier
   section, which reads the test-side classifier); `test_ml2_b8_page.js` on the 81225f1c build: 5 failed / 3 passed (the flag-off checks).
 - `tests/ml2_rec.js check`: 34 runs / 663 records / **0 bad**. `ml2b8_tools/validate.js`: the run 1–4 kit records and the 26 probe outputs:
