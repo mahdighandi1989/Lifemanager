@@ -10,9 +10,9 @@
 | 0 | worktree, base pin, card | DONE |
 | 1 | FCEV3 red-first tests (nB1 t4 held, tD2 t13 booked, no-numbers look-alike, flag off = b8) | DONE: tests/test_ml2_b9.js 34 NO ERRORS (LLA_SRC=f49baf3c src: 11 failed / 19 passed); tests/test_ml2_b9_page.js 9 NO ERRORS (base build: 5 failed / 4 passed) |
 | 2 | FCEV3 code (a49 fold + a52 applyFC + a41 news / coach context + a31 🎯 mark) | DONE (66272ef4): EV.outcomeNums, Verdict nums9 ⇒ row.outcomeNums, fold held9 ⇒ row.disputed; applyFC «dispute» + hand verdict stays hers; fcNews «dispute»; coach hook names it; 🎯 «⚖ مورد اعتراض» |
-| 3 | real-model samples ≥ 3 of nB1 t4 and tD2 t13 | |
+| 3 | real-model samples ≥ 3 of nB1 t4 and tD2 t13 | DONE: probe_b9 6 samples / 6 calls / 38 183 tok (prompt 23 574, out 4 252, thoughts 10 357, cached 13 762), 6 PASS; + the 26 probe_b8 samples with the b9 flags: 26 PASS (ml2b9_samples.json); validate 520 / 0 bad |
 | 4 | replay table runs 1–4 (b5..b9), changes, validate, full replay flags off | |
 | 5 | gates, docs, hand-back | |
 
 ## Next step
-Step 3: probe_b9 — 3 samples each of run4 nB1 t4 and tD2 t13 (ml2b9_tools/probe.js), then samples.js.
+Step 4: ml2b9_tools/table.js (b8 / b9 / b9p), changes.js (b8 vs b9), full replay flags off (fullreplay.sh, base S/b9/basepin).
