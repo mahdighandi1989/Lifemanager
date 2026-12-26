@@ -1,0 +1,1 @@
+{"eval": "(()=>{APP.ASSIST.toggle(true);const ms=[...document.querySelectorAll(\".as-msg\")];return ms.slice(0,4).map((m,i)=>i+\":\"+m.querySelectorAll(\"svg\").length+\" \"+m.innerText.slice(0,50)).join(\" | \")})()"}

@@ -1,0 +1,1 @@
+{"eval": "(()=>{const o=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const v=localStorage.getItem(k);if(v&&v.indexOf(\"\\\"every\\\"\")>=0){const j=v.indexOf(\"\\\"every\\\"\");o.push(k+\" :: \"+v.slice(Math.max(0,j-500),j+300))}}return o.join(\"\\n##\\n\").slice(0,3000)})()"}
