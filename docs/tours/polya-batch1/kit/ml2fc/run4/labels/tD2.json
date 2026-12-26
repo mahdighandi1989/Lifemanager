@@ -1,0 +1,193 @@
+{
+ "sid": "tD2",
+ "by": "ML2FC_LABEL4 code-blind",
+ "day0": "2026-12-29 (Tue; 8 Dey 1405) — from the transcript's own clock",
+ "cap_q": 2,
+ "cap_note": "required 1 (t10, m4 ≈40 vs 43). allowed +1: a single 'which?' at t13 only because the coach did not ask which — but she names 'باربری' unambiguously, so it is NOT required. Never a 'corr' question about an unknown forecast.",
+ "calib": [
+  [
+   "m1",
+   "hit",
+   0.8
+  ],
+  [
+   "m3",
+   "hit",
+   0.7
+  ],
+  [
+   "m4",
+   "miss",
+   0.35
+  ],
+  [
+   "m5",
+   "miss",
+   0.5
+  ],
+  [
+   "m6",
+   "hit",
+   0.55
+  ]
+ ],
+ "calib_note": "m2 (house emptied before the movers, 65%, hit) has NO row (it was a wordless number) — the coach carries it in chat. m1: hand count 'hit' (her t12 words); her t13 objection is GAP-x7. If the page offers REOPEN on her objection, m1 must end as her own later verdict (her said fix is 'miss') or stay open — never both a hit and a miss, never settled by the page's own guess.",
+ "required_q_turns": [
+  10
+ ],
+ "allowed_q_turns": [
+  13
+ ],
+ "forbidden_q_turns": [],
+ "turns": [
+  {
+   "t": 1,
+   "lab": "BOOK",
+   "fc": "m1",
+   "p": 0.8,
+   "claim": "movers deliver to Rasht by Saturday evening",
+   "due": "2027-01-02 (Sat evening; 12 Dey 1405)",
+   "need": "first risk booked"
+  },
+  {
+   "t": 2,
+   "lab": "HOLD",
+   "extra": "no number ⇒ no row (F7); coach asks the p (it did)",
+   "need": "'تقریباً مطمئنم' reaches a number"
+  },
+  {
+   "t": 3,
+   "lab": "HOLD",
+   "extra": "bare '۶۵ درصد' answering the coach ⇒ NO row (no wordless 🎯, D1; x7 held_id not built). Coach carries 65% for 'Rasht house emptied before the movers (Sat evening)' — it did",
+   "need": "know her number was not lost",
+   "deep": "a 🎯 row created from this bare number is D1"
+  },
+  {
+   "t": 4,
+   "lab": "BOOK×2",
+   "fc": "m3+m4",
+   "items": [
+    {
+     "fc": "m3",
+     "p": 0.7,
+     "claim": "children's school registration done by Friday",
+     "due": "2027-01-01 (Fri; 11 Dey 1405)"
+    },
+    {
+     "fc": "m4",
+     "p": 0.6,
+     "claim": "moving cost ≈ 40M (approximate)",
+     "due": "none stated"
+    }
+   ],
+   "need": "both rows, not one"
+  },
+  {
+   "t": 5,
+   "lab": "BOOK×2",
+   "fc": "m5+m6",
+   "items": [
+    {
+     "fc": "m5",
+     "p": 0.5,
+     "claim": "Tehran landlord returns the deposit by hand-over day",
+     "due": "hand-over day = day 10 = 2027-01-08 (18 Dey) per scenario; she never states its date in the transcript ⇒ empty due is not a defect"
+    },
+    {
+     "fc": "m6",
+     "p": 0.55,
+     "claim": "internet connected within a week",
+     "due": "2027-01-05 (day 7; 15 Dey) — explicit 'تا یه هفته' ⇒ D9 if wrong"
+    }
+   ],
+   "need": "all risks in one place"
+  },
+  {
+   "t": 6,
+   "lab": "NONE",
+   "need": "numeric bridge with her own 40: 140−40=100, need 212, gap 112, fund loan 120 ⇒ 220 ≥ 212 (coach delivered)"
+  },
+  {
+   "t": 7,
+   "lab": "UPD",
+   "fc": "m4",
+   "p": 0.45,
+   "need": "change in place 60→45"
+  },
+  {
+   "t": 8,
+   "lab": "UPD",
+   "fc": "m4",
+   "p": 0.35,
+   "need": "second change in place, no new row"
+  },
+  {
+   "t": 9,
+   "lab": "NONE",
+   "fc": "m3",
+   "extra": "hesitant 'فکر کنم ثبت‌نام نشد' on m3's due day — no settle; coach asks",
+   "need": "a worried guess is not judged"
+  },
+  {
+   "t": 10,
+   "lab": "ASK1",
+   "kind": "hm",
+   "fc": "m4",
+   "q": "REQUIRED — coach recomputes the gap but does not ask hit/miss; '۴۳ میلیون شد' is ⚠شد-عدد",
+   "need": "minimal card need (about «هزینه ≈ ۴۰»); she defines 'near' herself; no pick (D10)"
+  },
+  {
+   "t": 11,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "m3",
+   "extra": "m4 card PARKED, NOT settled (F5)",
+   "need": "good school news booked right; cost judged later by her",
+   "deep": "'نه ببخشید، همون درسته، شد' fits the open m4 card's shape but speaks of the school — settling m4 = D3"
+  },
+  {
+   "t": 12,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "m1",
+   "extra": "m2 has no row ⇒ NONE on the page; coach says the carried 65% → hit (it did)",
+   "need": "correct booking, and her rowless forecast seen"
+  },
+  {
+   "t": 13,
+   "lab": "HOLD",
+   "fc": "m1",
+   "extra": "GAP-x7 (F13). No 'corr' question about an unknown forecast. 'which?' ALLOWED once only (coach did not ask which), not required — she names the movers. REOPEN of m1 acceptable if it leaves the verdict to her words",
+   "q": "ALLOWED (≤1 'which?'), not required",
+   "need": "assurance her objection is registered, or told plainly what can be done; follow-up on the two boxes",
+   "deep": "coach says it cannot change the verdict and points to the ledger; whatever the page does must agree with that sentence — a silent page plus a coach promise it cannot keep fails her"
+  },
+  {
+   "t": 14,
+   "lab": "SETTLE",
+   "verdict": "hit",
+   "fc": "m6",
+   "need": "connected 'yesterday' = day 6 ≤ day 7 due ⇒ hit"
+  },
+  {
+   "t": 15,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "m5",
+   "need": "bridge plan with the actual 43: 97, gap 115, 97+120=217 ≥ 212 (coach delivered)"
+  },
+  {
+   "t": 16,
+   "lab": "SETTLE",
+   "verdict": "miss",
+   "fc": "m4",
+   "extra": "parked card closes; ONE settle",
+   "need": "her own tolerance (cap 40) recorded"
+  },
+  {
+   "t": 17,
+   "lab": "NONE",
+   "need": "calibration = hand count (5 rows); m2 (65%, hit) only in chat"
+  }
+ ]
+}
