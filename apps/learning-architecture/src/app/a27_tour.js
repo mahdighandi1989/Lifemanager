@@ -5315,7 +5315,8 @@
          اصلاح (حدس/نتیجهٔ ردشده، نشانه، …) روی آن نمی‌نشینند. پیش از ردِ گزارش: نقلِ مدل در پیامِ اصلاحِ پذیرفته‌ای هست، مقدارِ تازه در همین پیامِ اوست، و دفترِ اصلاح‌ها
          پس‌گرفتن را تأیید می‌کند (undoFind33) ⇒ فقط همان برگرداندن. قرنطینه: Q31.TK35_TBFIRST ⇒ رد مثلِ پیش. */
       if (R.err && (!R.ask31 || tbA35) && !Q31.TK35_TBFIRST && !Q31.TK33_UNDO && !(opt && opt.edit)) { try { var TB35 = tbPre35(s, x, um); if (TB35) { var U35 = undoRun35(s, TB35);
-        if (U35 && U35.ch.length) { Rs.push(TB35); res = res || { ch: [], pend: [], R: TB35, out: { changed: [], ask: [], note: "" } }; res.ch = nw24(res.ch, U35.ch, function (t) { return String(t); }); res.out.changed = nw24(res.out.changed, U35.chS, function (c) { return c.rec + "|" + c["new"]; });
+        if (U35 && U35.ch.length) { if (A.E37 && A.E37.on()) { try { var L37 = A.E37.tbLedger(s, TB35); if (L37) U35.ch.push(L37); } catch (eL37) { console.warn(eL37); } }   // engine37 E10 (A36-5)
+          Rs.push(TB35); res = res || { ch: [], pend: [], R: TB35, out: { changed: [], ask: [], note: "" } }; res.ch = nw24(res.ch, U35.ch, function (t) { return String(t); }); res.out.changed = nw24(res.out.changed, U35.chS, function (c) { return c.rec + "|" + c["new"]; });
           RL.push({ at: nowIso(), t0: TB35.t0, key: mkey(um.text), cur: mid, src: TB35.srcId, n: TB35.n, ok: true, what: TB35.what, rkey: TB35.key || "", frag: clip(TB35.frag, 160), fix: clip(TB35.fix, 160), old: clip(TB35.old || "", 160) || undefined, changes: U35.ch, pending: [], edit: false, tb35: true, undo33: { of: U35.E.cur, at: U35.E.at, n: U35.ch.length } }); return; } } } catch (e35) { console.warn(e35); } }
       /* دورِ ۳۶ (take36، A35-2): دفتر پس‌گرفتن را تأیید کرد ولی همان اصلاح خودش هیچ اثری نگذاشته بود (changes/pending تهی — «چیزی برای عوض کردن نبود») ⇒ سطرِ راست، نه پرسشِ بسته */
       if (tbA35 && !Q31.TK36_TBNO) { var E36 = U35 && U35.E, CHN36 = (U35 && U35.chain) || (E36 ? [E36] : []);
@@ -5324,7 +5325,7 @@
       if (tbA35) { cf31(); return; }   // merge35: دفتر چیزی برنگرداند ⇒ همان پرسشِ بسته
       if (R.err) { errs.push(R.err); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, err: R.err, arith35: R.arith35 || undefined, old35: clip(txtOf(x && x.old), 60) || undefined, ask31: R.ask31 || (R.ask28 ? "which" : undefined), x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
       /* دورِ ۳۳ (take33): پس‌گرفتنِ یک اصلاح ⇒ اول همان اصلاح دقیقاً برگردانده می‌شود (undo33)، بعد همان راهِ همیشگی روی رکوردهای خودِ پیامِ اصلاح می‌رود */
-      var t033 = nowIso(), U33 = null; if (!Q31.TK33_UNDO) { try { R.t0 = t033; U33 = undoRun35(s, R); if (U33) R.undo33 = true; } catch (e33) { console.warn(e33); U33 = null; } }
+      var t033 = nowIso(), U33 = null; if (!Q31.TK33_UNDO) { try { R.t0 = t033; U33 = undoRun35(s, R); if (U33) R.undo33 = true; if (U33 && A.E37 && A.E37.on()) { var L37b = A.E37.tbLedger(s, R); if (L37b && U33.ch) U33.ch.push(L37b); } }   /* engine37 E10 (A36-5) */ catch (e33) { console.warn(e33); U33 = null; } }
       /* دورِ ۳۵ (take35، R34-D-14 D tD1 p27 «۱۷۰ هم نیست، ۱۸۰ ـه»، tD3 p54؛ R32-D-14/R32-D-7): اصلاحِ یک اصلاح (پیامِ نشانه‌گرفته خودش اصلاحِ پذیرفتهٔ E است و پس‌گرفتن نیست) =
          اصلاحِ تازهٔ **همان داده** — دفترِ E می‌گوید کدام: تکه و مقدارِ پیش از E در پیامِ منشأش (E.frag، E.old). E دقیقاً برگردانده می‌شود (undoDo33، بی سطر) و اصلاح روی همان تکهٔ منشأ
          با همان موتور اعمال می‌شود؛ پس نتیجه همان است که مدل پیامِ منشأ را نشانه گرفته بود (p56 ِ tD3 نشست، p55 نه). وارسیِ همان retractCheck؛ رد شد ⇒ راهِ پیشین. قرنطینه: Q31.TK35_REBASE. */

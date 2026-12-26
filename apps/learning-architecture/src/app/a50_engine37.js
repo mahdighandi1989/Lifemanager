@@ -116,6 +116,26 @@
   E.evIn = function (srcT, jq, q) { srcT = String(srcT || ""); jq = String(jq || ""); q = String(q || ""); if (!srcT || jq.length < 8) return false;
     if (srcT.indexOf(jq.slice(0, Math.min(jq.length, 120))) < 0) return false; return !q || jq.indexOf(q) >= 0 || q.indexOf(jq) >= 0; };
 
+  /* ---------- E10 · a take-back changes the value the ledger's rewritten steps were built on (A36-5, A s01 p74–p75) ----------
+     Rent 18 ⇒ 18.5 ⇒ 19, she accepted the page's proposals «۲۳٫۱۸» and «۰٫۳۹» (built on 19), then took both corrections back (19 ⇒ 18). The undo
+     restored what the corrections had written, but the two «کارِ پیشینِ تو» steps she had rewritten from 19 kept «✓ درست · همه درست». Provenance: the
+     step's own derivation record (der33: «۱۸٫۵ ⇒ ۱۹» at the time she accepted) and her rewrite (fixed.at, the same accept). A step built on the
+     taken-back value is stale — ⟳ with the restored value, no number proposed (the page does not recompute an unwritten relation). */
+  function vEq(a, b) { var V = H("vals33"), I = H("inV33"); var va = V ? V(a) : [], vb = V ? V(b) : []; return !!(va.length && vb.length && I && I(va, vb) && I(vb, va)); }
+  E.tbLedger = function (s, TB) { if (!E.on() || !s || !TB) return ""; var C = s.coach || {}, und = txtOf(TB.old || TB.frag).trim(), rest = txtOf(TB.fix).trim(); if (!und || !rest) return "";
+    var at = nowIso(), n = 0, seen = [], P = [];
+    var take = function (pr) { if (pr && Array.isArray(pr.steps) && seen.indexOf(pr) < 0) { seen.push(pr); P.push(pr); } };
+    Object.keys(C.story || {}).forEach(function (k) { var T = C.story[k] || {}; take(T.prior); (T.items || []).forEach(function (it) { take(it && it.prior); }); });
+    P.forEach(function (pr) { var Tset = []; pr.steps.forEach(function (x) { (x.der33 || []).forEach(function (d) { if (d && d.at && vEq(d.fix, und)) Tset.push(String(d.at)); }); });
+      if (!Tset.length) return;
+      pr.steps.forEach(function (x) { if (!x || x.stale || x.test) return; var L = (x.der33 || [])[(x.der33 || []).length - 1];
+        var on = (L && vEq(L.fix, und)) || (x.fixed && Tset.indexOf(String(x.fixed.at || "")) >= 0); if (!on) return;
+        x.stale = { frag: clip(und, 60), fix: clip(rest, 60), at: at, nums: [], by: "tb37" }; x.her = ""; n++; }); });
+    if (n) { try { if (A.S && A.S.put) A.S.put(s); } catch (e) { } }
+    var nD = []; P.forEach(function (pr) { pr.steps.forEach(function (x) { if (x && x.stale && x.stale.by === "tb37" && x.stale.at === at && nD.indexOf(x.n) < 0) nD.push(x.n); }); });   // the same ledger can sit under the story and its item
+    var faN = function (k) { return String(k).replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); }; n = nD.length;
+    return n ? "«کارِ پیشینِ تو»: " + (n === 1 ? "گامِ " + faN(nD[0]) : "گام‌های " + nD.sort(function (a, b) { return a - b; }).map(faN).join("، ")) + " که با «" + clip(und, 30) + "» بازنویسی کرده بودی کهنه شد — با «" + clip(rest, 30) + "» دوباره حساب شود" : ""; };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
