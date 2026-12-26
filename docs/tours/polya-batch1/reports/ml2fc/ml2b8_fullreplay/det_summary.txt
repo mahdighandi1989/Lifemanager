@@ -1,0 +1,7 @@
+B1 vs B2: {"runs":3,"turns":364,"changed":13,"excluded":4}       9  B_s19        4  C_s23  
+N1 vs N2: {"runs":3,"turns":364,"changed":12,"excluded":4}       9  B_s19        3  D_s31  
+B1 vs N1: {"runs":3,"turns":364,"changed":0,"excluded":4} 
+B2 vs N2: {"runs":3,"turns":364,"changed":7,"excluded":4}       4  C_s23        3  D_s31  
+B2 vs N1: {"runs":3,"turns":364,"changed":13,"excluded":4}       9  B_s19        4  C_s23  
+B1 vs N2: {"runs":3,"turns":364,"changed":12,"excluded":4}       9  B_s19        3  D_s31  
+DETDONE

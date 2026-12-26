@@ -13,7 +13,7 @@
 | 3 | FCREAD3: a percent inside a guess item gets the two-readings check; «آخرِ ماه» due kept at t3 (s32 t1/t3) | code+test (t1 card, t3 due 2027-01-20) |
 | 4 | classifier rule for a held forecast completed by her number next turn (tD2 t3, oA1 t3, s20 t3, s31 t4) | FC-HELD: run 4 0 unexplained (base 4), run 3 0 (base 5), run 2 3 (base 8) |
 | 5 | real-model probes ≥3 samples per root-cause turn | DONE: 26 samples / 27 calls / 187 107 tok, 26 PASS (probe_b8, ml2b8_samples.json); look-alike tD2 t16 found A13B span-width ⇒ ML2_A13C |
-| 6 | replay table runs 1–4, changes, validate, full replay flags off, gates, docs | table run4 b8p 10 q, ✗q 0, ✗miss 0, 29/1/0 a2; changes 4 (0 unexplained); validate 514/0; ml2_rec 0 bad; docs DONE (WORKLOG 221, PROGRESS 218, HANDBOOK 156, AUDIT, design, experiences); docs gate 14; node tests + b8/b7/b6_page + fcswitch NO ERRORS; coachctx 48 (vs base) / shadow 76 / replay 88 NO ERRORS; full replay running (batches 1–2: 48 runs, 0 changed) |
+| 6 | replay table runs 1–4, changes, validate, full replay flags off, gates, docs | table run4 b8p 10 q, ✗q 0, ✗miss 0, 29/1/0 a2; changes 4 (0 unexplained); validate 514/0; ml2_rec 0 bad; docs DONE (WORKLOG 221, PROGRESS 218, HANDBOOK 156, AUDIT, design, experiences); docs gate 14; node tests + b8/b7/b6_page + fcswitch NO ERRORS; coachctx 48 (vs base) / shadow 76 / replay 88 NO ERRORS; full replay flags off: 112 runs, 0 changed in 109, 16 order flips in 3 runs, base-vs-new re-dump 0 (det.md) — DONE |
 
 ## Next step
-Run coachctx / shadow / replay page tests, then ml2b8_tools/fullreplay.sh (flags off, base S/b8/basepin vs S/b8/pin); fill GATE_PENDING / FULLREPLAY_PENDING in ml2b8_handback.md; hand back.
+DONE — hand-back `reports/ml2fc/ml2b8_handback.md` delivered to the coordinator. Next (coordinator): rule on the nB1 n1 flip (hand-back «Known limits»), then run 5 live with fresh blind labels (ruling_run4 loop guard: beat 9 total / 5 deep).

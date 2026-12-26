@@ -82,7 +82,10 @@ Each sample replayed in its scenario (earlier turns: the sample-1 probes; later:
   514 / **0 bad**.
 - `build.py` + `--check`: in sync. Docs gate (`pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py`): 14 passed.
 - `tests/tour1_r31_fullreplay.js`, flags off, base 81225f1c (built in this worktree before any change, docs/supervisor/ownership.json
-  included; pin `S/b8/basepin`, sha1 59d55cac…) vs the final ml2-b8 build (pin `S/b8/pin`, sha1 1ded9597…): FULLREPLAY_PENDING.
+  included; pin `S/b8/basepin`, sha1 59d55cac…) vs the final ml2-b8 build (pin `S/b8/pin`, sha1 1ded9597…). All 112 runs, 8 281 turns, NONREPRO excluded (`ml2b8_tools/fullreplay.sh`,
+  reports in `ml2b8_fullreplay/`): 0 changed in 109 runs; 16 changed turns in B_s19 (9), C_s23 (4), D_s31 (3), all order flips of same-time
+  records. Re-dumped alone (`ml2b8_tools/det.sh`): base vs base gives 13, ml2-b8 vs ml2-b8 gives 12, the pair base B1 vs ml2-b8 N1 gives
+  **0** (`ml2b8_fullreplay/det.md`) ⇒ with the flags off the page is unchanged.
 - Not run here (repo gate, the merge's job): `python -m pytest tests/ -q` and `cd frontend && npm run build`.
 
 ## Known limits / open (honest)
