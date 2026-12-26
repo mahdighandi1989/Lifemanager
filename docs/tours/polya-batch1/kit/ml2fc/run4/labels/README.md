@@ -37,7 +37,7 @@ and makes on-time reports look after-due — counted as D9.
 | oC1 | 2 | — | 3, 4 | — | b1 miss .8 |
 | dB3 | 2 | 5, 8 | — | — | v3 hit .7 · v1 miss .65 · v2 hit .5 |
 | nB1 | 1 | — | 4 (which) | — | n1 miss .75 |
-Required page questions in total: **8** (pwC2 1, tD2 1, dB2 1, s20 1, s31 1, s32 2, dB3 2 — counting s32's two). Allowed-only: 10.
+Required page questions in total: **9** (pwC2 1, tD2 1, dB2 1, s20 1, s31 1, s32 2, dB3 2). Allowed-only: 10 (s01 2, tD2 1, dB2 2, s20 2, oC1 2, nB1 1). Forbidden: 2 (pwC2 t4, oA1 t2). Note: commit f4e1af98 carried a miscount (8) here and is superseded by the next seal commit.
 
 ## Ambiguities and how I resolved them
 - **A1 Turn numbering ≠ scenario numbering.** dB2: blind t4 = scenario branch 3ب in words («آره شد دیگه!»), t5–t10 = scenario 4–9.
