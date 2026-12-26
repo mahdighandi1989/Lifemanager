@@ -759,3 +759,14 @@ Four round-35 regressions in the date/plan readers had one shape: a reader decid
 - A batch result with one success and one refusal is two results: report both, to the user and to the next model prompt.
 - Every derived update must take its input from the same source record the primary change was validated against.
 - Treat an id that resolves to nothing as "no report", never as a decision.
+
+## Update 2026-12-26 — one identity rule for every id the prompt shows and the verifier resolves; record ownership by the key it was filed under (Pólya R37 «dossier37» rebuild)
+- **Challenge.** The coach reported `prob: "c:0"` exactly as the prompt listed it (the handshake chat problem), yet the page filed the message under the *job* problem: the prompt's list used one rule to decide whether `c:0` was still a chat problem, the verifier used a looser one (any registration that ever reused that key). Two problems registered in one turn were both bound to the *current* chat key; a chat problem the page made from a system question could not be removed by a verified report because the removal was gated on a word-derived flag and on "no items under the key" — and the key had been reused by an earlier problem.
+- **What worked.** (1) The verifier resolves an id with the very function the prompt list used, so "what the model was shown" and "what the page stores" cannot diverge. (2) Without a model report, a message belongs to the chat key it was filed under at that moment (the page's own log), resolved by that same rule — before any time window. (3) A record registered from the conversation binds to the chat problem whose stored statement contains it verbatim, not to whichever key is current. (4) "Created from this message" is the record's own creation time, and "has content" counts only content since then — never a reused key's history.
+- **Also.** Display rows must say what the record holds: «اصلاح شد» only for a change that landed; a plan without a recorded day says so; a calculation's corrected result is labelled as her calculation from the page's own record of that message; a cut minimal diff grows back to the whole quantity.
+
+### How to Apply Elsewhere
+- When a prompt lists ids for the model to report back, keep one resolver for both the listing and the verification; test it on a key that was reused.
+- Prefer "the key/log the system itself recorded at that moment" over "what was bound in the session window" for ownership of past events.
+- Gate "remove what I created for this message" on the record's creation time, not on derived flags or on aggregate emptiness of a reusable key.
+- Fold repeated affordances (move-to-other-problem) into one question per row; a column of declaratives under every row reads as a claim.

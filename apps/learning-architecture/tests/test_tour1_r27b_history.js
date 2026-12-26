@@ -125,7 +125,7 @@ const BANK = fs.existsSync(BF) ? JSON.parse(fs.readFileSync(BF, 'utf8')) : [];
   K.C52_attached = async () => { const noGuess = await ev(async () => { __wipe(); __fresh(); const fri = __nextDow(5), same = __wd(APP.today()) === 5;
       await __turn('جمعه قرارداد رو امضا می‌کنم.', [cs({ said: ['plan'], plan: { text: 'جمعه قرارداد رو امضا می‌کنم', when: fri } })]);
       const asked = String(((__cur().msgs || []).slice(-1)[0] || {}).text || '');
-      const dated = () => (APP.dossier(__cur().id).events || []).some(e => e.k === 'cplan' && !(e.lines || []).some(l => /موعد: جلسهٔ بعد/.test(l)));
+      const dated = () => (APP.dossier(__cur().id).events || []).some(e => e.k === 'cplan' && !(e.lines || []).some(l => /موعد: (?:جلسهٔ بعد|روزی برایش ثبت نشده)/.test(l)));   /* rebuild37 dossier37: the undated label (DS37.NODAY_FA) */
       if (!same) { await __turn('آره', [cs({})]); return [true, 'not friday']; }
       const q1 = /همین امروز یا جمعهٔ بعد/.test(asked) && !dated();
       await __turn('آره', [cs({})]); const q2 = !dated();   // «آره» جوابِ پرسشِ دوگزینه‌ای نیست ⇒ هنوز بی‌تاریخ

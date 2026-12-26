@@ -5934,6 +5934,7 @@
       try { var DF = A.ASSIST && A.ASSIST.diffFrag20, d = DF ? DF(o0, n0) : null; if (d && d.runs.length === 1 && d.o.length <= 40 && d.n.length <= 40 && d.o && d.n) { oo = d.o; nn = d.n;
           /* دورِ ۳۱ (bind، C205 (1)): تکهٔ رقمیِ کمیتِ مرکب («۷۰۰» ⇐ «۴۰۰») در سطرِ تغییر همان کمیتِ کامل است («۲ میلیون و ۷۰۰» ⇐ «۲ میلیون و ۴۰۰») */
           if ((isNum(oo) || MAGH31.test(nz(oo))) && (isNum(nn) || MAGH31.test(nz(nn))) && isNumD(D) && txt(D.o) && txt(D.n) && fzHas(o0, D.o) && fzHas(n0, D.n) && /(?:هزار|میلیون|میلیارد)/.test(D.o + D.n)) { oo = D.o; nn = D.n; } } } catch (e) { }
+      try { var q37 = A.DS37 && A.DS37.qtyPair ? A.DS37.qtyPair(o0, n0, oo, nn) : null; if (q37) { oo = q37.o; nn = q37.n; } } catch (e37) { }   /* rebuild37 dossier37 (A36-2): never «میلیون.» ⇐ «هزار.» */
       ch.push({ kind: "story", label: label, old: oo, new: nn, why: "همان پیام را خودش اصلاح کرد" }); };
     /* دورِ ۳۱ (bind، C205 (2) / C88؛ S1 A31-24 s02 p19 «بنزین ۴ میلیون و ۲۰۰ نبود، ۴ میلیون و ۵۰۰ بود» ⇒ سطرِ درستِ «… = ۵ میلیون و ۷۰۰» ِ او بازنویسی و ✗ شد):
        اصلاحِ گفت‌وگو (by: model) دادهٔ او را عوض می‌کند، نه سطری را که او از آن داده حساب کرده بود. سطری که عددی حاصل از مقدارِ پیشین دارد (همان موتورِ کهنگی روی همان سطر:

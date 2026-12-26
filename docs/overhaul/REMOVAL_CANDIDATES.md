@@ -761,3 +761,25 @@ Status: code kept, flags false. Delete only with the owner's approval.
 | `Q31.FX36_REVB` | a27 stage credit from the turn's question list only | a review answer (lesson / helpful question / taste that the page itself recorded from that message via chat_solved, model ph "b") was not counted while the page stage was still execution | FILTER36 D3 (A tA1 t77) |
 | `Q31.FX36_PDONE` | a41 `doneFromHer28` `rep36` without the a27 `coach.csRep36.pdBad` gate | a plan_done whose id named no open plan still counted as «the model saw the plans and did not close this one» ⇒ no ask, no close | FILTER36 W1 (A oA1 t63) |
 Status: code kept, flags false (= fix on). Delete only with the owner's approval.
+
+### Round-37 dossier37 — rebuilt family «📜 dossier rows, labels, binding of records to problem/tool, 🧭 stage bar», opt-back flag `APP.Q31.RB37_DOSSIER37_OLD` (a52_dossier37.js + call sites in a27/a38/a40/a44/a45 of `apps/learning-architecture/src/app/`) — 2026-12-26
+
+One flag for the whole family (brief `docs/tours/polya-batch1/runners/REBUILD37.md`; spec `reports/rebuild37/dossier37_spec.md`). Set ⇒ every decision below takes its round-36 path again; the old code is kept unchanged at each call site.
+
+| decision (owner in a52 `DS37`) | old path kept behind the flag | why it was replaced | ids |
+|---|---|---|---|
+| `livedPk` — which live problem a reported `c:N` names | a45 `ST.livedPk` in `probRes36` / `probOwns36` / `probDest36` (any `chatImp` with that key) | the verifier mapped `c:0` to the job problem while the same prompt showed `c:0` as the handshake chat problem (a45 `lived26`) | A34-28, B28·D9 |
+| `bornOfMsg` + items since the message — drop the chat problem made from her message when the verified `prob` names an existing one | a45 `dropNew36` gate `C.prev.intro` and «no story items under the key» | the word-derived `intro` flag was false and the key `c:1` was reused, so the system question stayed «مسئلهٔ ۳ ⟵ کانون» | C31-45 |
+| `ownLab` — a corrected calculation result is «حسابِ تو» | a27 `put(pn + " به حرفِ خودت")` | her calculation was labelled «شرط به حرفِ خودت» | A36-2 |
+| `qtyPair` — whole quantities in a correction pair | a38 `note()` / a27 `put()` minimal diff | «میلیون.» ⇐ «هزار.» | A36-2 |
+| `retHead` / `askPair` — 📜 correction head says «اصلاح شد» only when something changed | a40 `hd27` / `chFa24` heads | «… (اصلاح شد ⇐ …)» over «پرسشِ صفحه (چیزی عوض نشد…)» / «صفحه نپذیرفت» | A35-1 |
+| `MV_SUMMARY` — «↪» move offers folded under one question per row | a40 `mvApply28` buttons on every row | tens of «↪ این سطر مالِ مسئلهٔ «…» است» under her own rows | B32·D13, C31-18, D31-26, A34-28 (s01) |
+| `chatListed` / `chatOpen` — a chat destination / the 🧭 chat bar only while the prompt list still shows that chat problem | a40 `dests28` chat groups; a44 `openRouteId` | the n²−1 dossier carried the bar of her opening sentence; move offers named a stale chat title | B29·D15, B34·D18 |
+| `destOf` — 🧭 «مقصد» of a chat problem from the model-reported unknown, then its pinned goal | a45 `ST.dest` question-sentence pick first | «مقصد: از اول بگو چیکار کنیم — ولی قبلش بگو: …» | B36·D8 |
+| `herQuote` — her own words in a page line are not re-registered | a27 register filter `quoteMap(l, toShoma)` on every first-level quote | «شما آزمونِ نمونه‌ی پنجشنبه…» in the coach prompt | B36·D7 |
+| `planList` — every open recurring plan stays in the coach's id list | a27 10-item window | the monthly pl1 fell out of the list | C34-16 |
+| `NAMED_FA` — the word match is stated as a word match | a45 «او مسئله‌ای را نام برد …» | a question about the page named no problem | B27·D14 |
+| `NODAY_FA` — a 📜 plan row without a recorded day says so | a40 `whenFa` «جلسهٔ بعد» | «موعد: جلسهٔ بعد» for «پنجشنبه …» | A34-8, C35-1 |
+| `doneByTool` / `TOOLDONE_FA` — a step done right after her take-back in a tool tie | a44 `sysDone` «از راهِ دیگری برداشته شد» | the record said «از راهِ دیگری» although she used the arrived tool | C36-5 (part) |
+
+Status: code kept, flag false (= rebuilt path on). Delete only with the owner's approval.

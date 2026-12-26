@@ -3424,7 +3424,9 @@
     if (!auto && s) {
       var pidsIn = (out.join("\n").match(/\((pb_[A-Za-z0-9_]+)\)/g) || []).map(function (x) { return x.slice(1, -1); });
       var rg = regOf(s, mt, pidsIn), ci = -1; out.forEach(function (x, j) { if (ci < 0 && /(?:^|\n)# مربیِ حل/.test(x)) ci = j; });
-      if (rg === "shoma") out = out.map(function (x) { return x.split("\n").map(function (l) { return REG_LINE.test(l) ? quoteMap(l, toShoma) : l; }).join("\n"); });
+      /* rebuild37 dossier37 (B36·D7): a first-level quote that is her own words (a verbatim piece of one of her messages) is not a page question — not re-registered */
+      var sh37 = A.DS37 && A.DS37.on() ? function (q) { return A.DS37.herQuote(s, q) ? q : toShoma(q); } : toShoma;
+      if (rg === "shoma") out = out.map(function (x) { return x.split("\n").map(function (l) { return REG_LINE.test(l) ? quoteMap(l, sh37) : l; }).join("\n"); });
       var rl = CTX + REG_RULE + (rg === "shoma" ? " — این گفت‌وگو با «شما» است؛ پرسش‌های صفحه را هم با «شما» بگو (یادتان، راهتان، می‌گویید)." : rg === "to" ? " — این گفت‌وگو با «تو» است." : " — همان که در گفت‌وگو جاری است.");
       if (ci >= 0) out[ci] = out[ci] + "\n" + rl; else if (rg) out.push("# ضمیرِ گفت‌وگو\n" + rl);
     }
@@ -4097,6 +4099,7 @@
       if (Q31.BD35_SHOWN) OP = OP0.slice(-6);
       else { var due35 = OP0.filter(function (x) { var w = String(x.p.when || ""); return w === "next-session" || (/^\d{4}-\d\d-\d\d$/.test(w) && w <= td35); }), rest35 = OP0.filter(function (x) { return due35.indexOf(x) < 0; });
         OP = due35.slice(-10); var room35 = 10 - OP.length; if (room35 > 0) OP = OP.concat(rest35.slice(-room35));
+        if (A.DS37 && A.DS37.on()) OP = A.DS37.planList(OP0, OP);   /* rebuild37 dossier37 (C34-16): an open recurring plan never falls out of the coach's id list */
         OP.sort(function (a, b) { return OP0.indexOf(a) - OP0.indexOf(b); }); }
       try { var um35 = lastUserMsg(s); (s.coach = s.coach || {}).plShown35 = { at: String((um35 && um35.at) || ""), ids: OP.filter(function (x) { return x.s === s; }).map(function (x) { return x.p.id; }) }; } catch (e35) { }
       if (OP.length) out.push("# برنامه‌های بازِ خودش (شناسه‌ها)\n" + CTX18 + OP.map(function (x) { var q = x.p; return q.id + ": «" + clip(plainTx(q.text), 100).replace(/[«»]/g, "") + "»" + (q.when === "next-session" ? " (قولِ بی‌تاریخ)" : q.when ? " (موعد " + q.when + ")" : "") + (q.every && A.PR && A.PR.everyLab36 ? " (" + A.PR.everyLab36(q.every) + "، بارِ بعد " + (q.when || "") + ")" : "") + (q.step ? " = گامِ مسئلهٔ زنده" : "") + (q.onGuess ? " (بر حدس)" : ""); }).join(" · ") +
@@ -4964,7 +4967,9 @@
     if (/^(?:ans|said|fact)$/.test(R.what)) { var nA = 0; (C.ansLog || []).forEach(function (e) { if (!fromMsg(e, R) || !aff("ans", null, [])) return; corrPush(e, R.frag, R.fix, ctx); nA++; }); var nO = 0, PN = { u: "مجهول", d: "داده", c: "شرط" }, pn = []; (C.ownLog || []).forEach(function (e) { if (!fromMsg(e, R) || !aff("said:" + (e.p || []).join(""), null, [])) return; corrPush(e, R.frag, R.fix, ctx); nO++; (e.p || []).forEach(function (k) { if (PN[k] && pn.indexOf(PN[k]) < 0) pn.push(PN[k]); }); });
       var dO = D21 && D21.o && D21.n ? D21.o : R.frag, dN = D21 && D21.o && D21.n ? D21.n : R.fix;
       if (!Q31.DS34_NOOP && noop34(dO, dN) && !noop34(R.old || R.frag, R.fix)) { dO = R.old && !noop34(R.old, R.fix) ? R.old : R.frag; dN = R.fix; }   // دورِ ۳۴ (disp34، D30-9): تکهٔ کمینهٔ بی‌تغییر ⇒ همان جفتِ گزارش‌شده
-      if (nO) put((pn.join("/") || "آنچه از مسئله گفتی") + " به حرفِ خودت", dO, dN);
+      if (nO) { var lab37 = (pn.join("/") || "آنچه از مسئله گفتی") + " به حرفِ خودت", q37 = null;   /* rebuild37 dossier37 (A36-2): label from the record, whole quantities */
+        if (A.DS37 && A.DS37.on()) { q37 = A.DS37.qtyPair(String(R.src.text || ""), String(R.fix || ""), dO, dN); lab37 = A.DS37.ownLab(lab37, R.frag, q37 ? q37.o : dO, s, R.srcId); }
+        put(lab37, q37 ? q37.o : dO, q37 ? q37.n : dN); }
       if (nA) put("پاسخ به " + fa(nA) + " پرسش", dO, dN); }
     /* درسِ بازنگری (b.use، lessons[]، کارتِ «بازسازی») و حکمِ وارسی — حکم فقط وقتی داده‌ای که به کارش برد عوض شد */
     var verdictMoved = [], lessonFix = null;

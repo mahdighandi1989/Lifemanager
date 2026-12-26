@@ -882,6 +882,9 @@
     /* مسئلهٔ زندهٔ همین سشن بسته شد و پس از آن مسئلهٔ گفت‌وگوی تازه‌ای آغاز نشد ⇒ نوارِ گفت‌وگو نیست (همان مسئلهٔ بسته‌شده بود) */
     try { var b3 = AS.boundLive ? AS.boundLive(s) : null; if (b3 && b3.done) { var pg3 = S.get("eprog_" + b3.pid), L3 = (pg3 && pg3.solve && pg3.solve.live) || {}, PL = ((s.coach || {}).pkLog || []), lastPk = PL.length ? String(PL[PL.length - 1].at) : "";
       if (!lastPk || lastPk <= String(L3.stateAt || "~")) return ""; } } catch (e) { }
+    /* rebuild37 dossier37 (B29·D15 bp1: the n²−1 dossier carried the bar of her opening sentence «امروز تو تمرین‌های کتاب x²−9 بود…»): the chat bar only for a chat
+       problem the prompt's own list still shows as a chat problem (not the same problem already registered in 🔭) */
+    try { if (A.DS37 && A.DS37.on() && !A.DS37.chatOpen(s)) return ""; } catch (e) { }
     try { if (AS.chatFocus && AS.chatFocus(s) && (s.msgs || []).filter(isUser).length >= 2) return s.id; } catch (e) { }
     return "";
   }
@@ -909,6 +912,8 @@
       try { if (A.S && A.S.loaded && PRE.sysSweep) PRE.sysSweep(); } catch (e) { }
       try {
         var st = A.state || {}, id = openRouteId(), m = document.getElementById("main");
+        /* rebuild37 dossier37 (B29·D15 bp1): a view whose subject is one live problem (its 📜 or its page) carries that problem's bar, never another problem's */
+        try { if (A.DS37 && A.DS37.on()) id = A.DS37.stripFor(st, id); } catch (e37) { }
         if (m && id && st.view !== "route" && !(st.view === "lprob" && st.arg === id) && !m.querySelector(".rt-geo")) { var g0 = A.ROUTE.strip(id); if (g0) { var pg = m.querySelector(".page"); if (pg) pg.insertBefore(g0, pg.firstChild); else m.appendChild(g0); } }
         /* صفحهٔ مسئله: دکمهٔ نقشهٔ مسیر کنارِ «📜» و کارتِ پیش‌نیازهای همین مسئله (🧩 دیگر جزیره نیست) */
         if (m && st.view === "lprob" && st.arg && A.liveRec && A.liveRec(st.arg) && !m.querySelector(".lp-route")) {
@@ -1235,7 +1240,7 @@
   /* رویدادِ «⏸ منتظر» در 📜 سرانجامِ کنونی را دارد (D24-8) و نامِ گامِ کنونی را (A24-15) — همان شناسه، همان زمان، دوباره‌نویسی */
   var WOUT = { wait: "منتظر", arrived: "رسید", resumed: "رسید — همان گام از سر گرفته شد", other: "از راهِ دیگری برداشته شد", declined: "برگه بی ساختن بسته شد — راهِ دیگر", moot: "مسئله پیش از رسیدن بسته شد" };
   function waitEv(sc, e) {
-    var out = WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
+    var out = e.otherVia37 && A.DS37 && A.DS37.on() ? A.DS37.TOOLDONE_FA : WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
     if (e.state === "wait" && (e.checks || []).some(function (c) { return c.mismatch; })) out = "منتظر — پاسخِ آمده گام را جواب نداد؛ برگه دوباره باز شد";
     if (backNow(e)) out = "منتظر — به گفتهٔ خودش «" + clip(e.backBy.fa, 50) + "» همان نبود؛ برگه دوباره باز شد";
     if (e.state === "wait" && e.ask) out = (e.ask.alt || []).length ? (e.ask.unc ? "منتظر — چند ابزار آمد و هیچ‌کدام روشن نیست؛ پرسیدم کدام همان است" : "منتظر — دو ابزارِ هم‌امتیاز آمد؛ پرسیدم کدام همان است") : "منتظر — ابزاری آمد؛ پرسیدم همان است یا نه";
@@ -1457,9 +1462,10 @@
       if (r.clear) { markRead(); setAlso(e, r); arrive(o, e, r.best.it, "sheet", r.best.s); return; }
       if ((DECLINE.test(tx) && !NOT_YET.test(tx)) || /^(?:rejected|wontfix)$/.test(st)) {
         markRead(); delete e.ask; e.state = "declined"; e.declinedAt = nowIso(); (e.checks = e.checks || []).push({ at: nowIso(), ok: false, declined: true, reason: clip(last.text || "", 300) });
-        swEv(o.sc, e, "no", "⛔ برگهٔ " + nn(e) + " بی ساختن بسته شد", ["گامِ «" + clip(e.step, 120) + "» باز می‌ماند — از راهِ دیگری ادامه بده", "جوابِ روتین: «" + clip(last.text || "", 200) + "»"], "بی ابزارِ تازه");
+        var lt37 = A.DS37 && A.DS37.on() ? A.DS37.forHer(last.text || "") : (last.text || "");   /* rebuild37 dossier37 (A34-30): no internal area id («dc_risk_uncertainty») in her view */
+        swEv(o.sc, e, "no", "⛔ برگهٔ " + nn(e) + " بی ساختن بسته شد", ["گامِ «" + clip(e.step, 120) + "» باز می‌ماند — از راهِ دیگری ادامه بده", "جوابِ روتین: «" + clip(lt37, 200) + "»"], "بی ابزارِ تازه");
         waitEv(o.sc, e);
-        sysMsg(e, "⛔ برگهٔ " + nn(e) + " بی ساختن بسته شد («" + clip(last.text || "", 120) + "») — گامِ «" + clip(e.step, 70) + "» باز می‌ماند؛ از راهِ دیگری با هم جلو می‌رویم."); o.put(); return;
+        sysMsg(e, "⛔ برگهٔ " + nn(e) + " بی ساختن بسته شد («" + clip(lt37, 120) + "») — گامِ «" + clip(e.step, 70) + "» باز می‌ماند؛ از راهِ دیگری با هم جلو می‌رویم."); o.put(); return;
       }
       /* نه روشن و نه بی‌ربط: دست‌کم یک واژه از خودِ گام یا عنوانِ برگه ⇒ از خودش؛ واژهٔ حاشیه‌ای فقط از متنِ کمبود ⇒ ناهم‌خوانی (پرسیدنِ چیزی که روشن است جواب نمی‌دهد، کار او نیست) */
       /* دورِ ۲۵ (C2): هم‌واژگی‌ای که فقط از قابِ خودِ برگه می‌آید (نامِ نمای موجود در متنِ کمبود) هم پرسیدنی است، نه ناهم‌خوانیِ خاموش */
@@ -1696,8 +1702,13 @@
        بسته و این گام دیگر چیزی از آن نمی‌خواهد — یادداشتِ مالک آن را بی‌جهت دوباره باز می‌کرد). */
     var sc = sysScope(s), R = sc && store(sc); if (!R) return; var e = (R.X.sys || []).filter(function (x) { return String(x.number) === n && (x.state === "wait" || x.state === "arrived" || x.state === "declined"); })[0]; if (!e) return;
     var wasNo = e.state === "declined";
-    e.state = "other"; e.otherAt = nowIso(); e.otherQuote = span; delete e.ask; if (wasNo && !e.ack) e.ack = nowIso();
+    /* rebuild37 dossier37 (C36-5 C tC1 p19): she had just taken back her «نه» in a two-tool tie («اشتباهی گفتم نه … همون بود») — the step was done with one of
+       the arrived tools, not «از راهِ دیگری». Provenance: the sheet's own last check is that take-back. */
+    var via37 = !!(A.DS37 && A.DS37.on() && A.DS37.doneByTool(e));
+    e.state = "other"; e.otherAt = nowIso(); e.otherQuote = span; if (via37) e.otherVia37 = "tool"; delete e.ask; if (wasNo && !e.ack) e.ack = nowIso();
     var sh = shoma(s);
+    if (via37) { swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» " + A.DS37.TOOLDONE_FA, ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست"], A.DS37.TOOLDONE_FA); waitEv(sc, e); stepsSync(e);
+      s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: "✓ گامِ «" + clip(e.step, 70) + "» " + A.DS37.TOOLDONE_FA + " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست." }); R.put(); S.put(s); return; }
     swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» از راهِ دیگری برداشته شد", ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", wasNo ? "برگهٔ " + nn(e) + " پیش‌تر بی ساختن بسته شده بود — این گام دیگر چیزی از آن نمی‌خواهد" : "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست (برگه برای دیگران سرِ جایش می‌ماند)"], "از راهِ دیگری — بی انتظار");
     waitEv(sc, e); stepsSync(e);
     s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: (sh ? "✓ گامِ «" + clip(e.step, 70) + "» را از راهِ دیگری برداشتید" : "✓ گامِ «" + clip(e.step, 70) + "» از راهِ دیگری برداشته شد") + (wasNo ? " — برگهٔ " + nn(e) + " پیش‌تر بی ساختن بسته شده بود؛ این گام دیگر چیزی منتظر ندارد." : " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست؛ زیرِ برگه برای روتینِ مسئول نوشتم (برگه برای کاربرانِ دیگر سرِ جایش می‌ماند).") });

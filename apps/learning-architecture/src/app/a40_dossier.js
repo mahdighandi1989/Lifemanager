@@ -74,7 +74,8 @@
   var RAWFA = { refuted: "رد شد", confirmed: "تأیید شد", done: "انجام شد", notdone: "انجام نشد", open: "باز", review: "برای بازنگری بسته شد", expired: "بی‌پاسخ ماند", verified: "وارسی‌شده", unverified: "وارسی‌نشده", solved: "حل شد", proved: "ثابت شد", partial: "تاحدی", yes: "بله", no: "نه" };
   function hv(x, isNew) { if (x == null) return isNew ? "باز" : ""; if (typeof x !== "string") return null; var t = x.trim(); if (RAWFA[t]) return RAWFA[t]; return t === "" ? "—" : x; }
   A.dossierRawFa = function (x) { var t = String(x == null ? "" : x).trim(); return RAWFA[t] || x; };
-  function whenFa(w) { return !w ? "" : w === "next-session" ? "جلسهٔ بعد" : /^\d{4}-\d{2}-\d{2}/.test(w) ? A.fdate(day(w)) : String(w); }
+  /* rebuild37 dossier37 (A34-8, C35-1): a plan recorded without a day is not «موعد: جلسهٔ بعد» (she named Thursday; the record has no day) — say what the record holds */
+  function whenFa(w) { return !w ? "" : w === "next-session" ? (A.DS37 && A.DS37.on() ? A.DS37.NODAY_FA : "جلسهٔ بعد") : /^\d{4}-\d{2}-\d{2}/.test(w) ? A.fdate(day(w)) : String(w); }
   function srcAt(s) { return s && s.at ? String(s.at) : ""; }
   function evAt(obj, src) { var a = srcAt(src) || srcAt(obj && obj.src && obj.src.mid ? obj.src : null); return a || (obj && (obj.at0 || obj.at)) || ""; }
   var RANK = { stmt: 0, u: 1, udraft: 1, uold: 1, restate: 1, guess: 2, gold: 2, plan: 3, planold: 3, cplan: 3, step: 4, out: 5, stepold: 5, ans: 6, verdict: 7, state: 8, back: 9 };
@@ -122,13 +123,19 @@
       /* دورِ ۲۸ (story، A28-13 s03 📜: اصلاحِ برنامهٔ مسئلهٔ اصلی زیرِ مسئلهٔ فرعیِ «اگر ۴ نقطه باشد…» هم): تغییری که مسئله‌ای ندارد (برنامه/موعدِ سشن) مالِ مسئله‌ای است که
          پیامِ اصلاح‌شده در زمانِ خودش به آن تعلق داشت (A.STORY.owns) — نه مالِ هر مسئلهٔ همان گفت‌وگو */
       if (pid && !(x.changed || []).some(function (c) { return c.pid === pid; }) && A.STORY && A.STORY.owns) { var sm28 = msgRef(se.id, x.mid); if (!own23((sm28 && sm28.at) || x.at || "")) return; }
-      add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [chFa24(x.frag, x.fix)].concat(x.refused ? ["صفحه نپذیرفت: " + (x.err || "")] : x.dup && !(x.changed || []).length ? ["پیش‌تر از همین پیام اصلاح شده بود؛ چیزِ تازه‌ای عوض نشد"] : (x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (typeof c.old === "string" && (c.old || c.new) ? ": " + chFa24(clip(c.old, 80), clip(typeof c.new === "string" ? c.new : val(c.new), 80)) : ""); })) : ["از آن تکه رکوردی ساخته نشده بود"]),
+      var hd37 = chFa24(x.frag, x.fix); if (A.DS37 && A.DS37.on() && (x.refused || !(x.changed || []).length)) hd37 = A.DS37.retHead(x.refused ? "refused" : "none", hd37, A.DS37.askPair(String(x.err || ""), String(x.frag || ""), String(x.fix || "")));   /* rebuild37 dossier37 (A35-1) */
+      add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd37].concat(x.refused ? ["صفحه نپذیرفت: " + (x.err || "")] : x.dup && !(x.changed || []).length ? ["پیش‌تر از همین پیام اصلاح شده بود؛ چیزِ تازه‌ای عوض نشد"] : (x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (typeof c.old === "string" && (c.old || c.new) ? ": " + chFa24(clip(c.old, 80), clip(typeof c.new === "string" ? c.new : val(c.new), 80)) : ""); })) : ["از آن تکه رکوردی ساخته نشده بود"]),
         src: sm && sm.text ? sm : null, out: x.by === "user" ? "با ✏️ ِ خودت" : "از گفت‌وگو", rk: x.mid + "|" + x.frag + "|" + x.fix }); });
     /* دورِ ۲۱ (R4، C21-14، bank #96): اصلاح‌های گفت‌وگو همه — هم آن‌ها که چیزی را عوض کردند، هم بی‌اثر و ردشده (با همان سطرِ ساده)؛ یک بار برای هر اصلاح */
     var segot = {}; (se.retracts || []).forEach(function (x) { segot[nzk(x.mid) + "|" + nzk(x.fix)] = 1; segot["r|" + nzk(x.frag) + "|" + nzk(x.fix)] = 1; });
     (((se.coach || {}).retracts) || []).forEach(function (x) { if (!x || !x.at || seen[x.at + "|" + (x.from || x.srcId || "")]) return;
       /* دورِ ۲۲ (P3، D s30): اصلاحِ مسئلهٔ دیگرِ همان سشن در پروندهٔ این مسئله نمی‌آید — مالکِ اصلاح مسئله‌ای است که رکوردش از همان پیام عوض شد */
-      if (pid) { var rp = x.src ? retPids22(x.src) : []; if (x.src && (rp.length ? rp.indexOf(pid) < 0 : !chatScope(se, pid))) return; if (!rp.length && A.STORY && A.STORY.fragAt && !own23(A.STORY.fragAt(se, x.frag || (x.x && x.x.msg) || x.msg || "", x.at))) return; }
+      if (pid) { var rp = x.src ? retPids22(x.src) : [], ow37 = "";
+        /* rebuild37 dossier37 (A34-28 oA1: the meeting's «۲۵ ⇒ ۱۵» ask under the handshake 📜): a correction belongs to the problem of the message it corrects — that message's
+           verified prob, else the chat key it was filed under (pkLog) as the prompt list resolves it; the time window only when neither is recorded */
+        if (!rp.length && A.DS37 && A.DS37.on() && A.STORY && A.STORY.fragAt) { try { ow37 = A.DS37.ownerAt(se, A.STORY.fragAt(se, x.frag || (x.x && x.x.msg) || x.msg || "", x.at)); } catch (e37) { ow37 = ""; } }
+        if (ow37) { if (ow37 !== pid) return; } else {
+        if (x.src && (rp.length ? rp.indexOf(pid) < 0 : !chatScope(se, pid))) return; if (!rp.length && A.STORY && A.STORY.fragAt && !own23(A.STORY.fragAt(se, x.frag || (x.x && x.x.msg) || x.msg || "", x.at))) return; } }
       var fr = x.frag || (x.x && x.x.msg) || x.msg || "", fx = x.fix || (x.x && x.x.fix) || "", ch = x.changes || x.ch || [];
       if (segot[nzk(x.src) + "|" + nzk(fx)] && !ch.length) return; if (segot["r|" + nzk(fr) + "|" + nzk(fx)] && !ch.length) return;
       /* دورِ ۲۷b (history، B27·D11 s19 p15): سرِ رویداد همان تغییری است که صفحه اعمال کرد — «تکه/درست» ِ گزارشِ مدل («عروسی ۱۵ اسفنده» ⇐ «۱۶ هفته تا …») وقتی هیچ تغییرِ
@@ -137,6 +144,8 @@
       if (fx && pr27.length && !pr27.some(function (m0) { var a = nzk(m0[1]).replace(/…/g, "").trim(), b = nzk(fx).replace(/…/g, "").trim(); return a && b && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0); })) hd27 = chFa24(pr27[0][2], pr27[0][1]);
       /* دورِ ۳۲ (ask32، R32-D-12): ردِ نتیجهٔ خودش («پس جوابم غلط بود») اصلاح نیست — سرِ رویداد «اصلاح شد ⇐» نمی‌گوید */
       if (x.ask31 === "confirm" && (x.hints || []).indexOf("rej") >= 0) hd27 = "«" + val(fr) + "» — ردِ نتیجهٔ خودش";
+      /* rebuild37 dossier37 (A35-1): «اصلاح شد» only for a correction that changed something; asked / refused / no-op rows say so */
+      else if (A.DS37 && A.DS37.on() && !(ch.length && !x.err)) hd27 = A.DS37.retHead(x.err && x.ask31 === "confirm" ? "asked" : x.err ? "refused" : "none", hd27, A.DS37.askPair(String(x.err || ""), val(fr), val(fx)));
       add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd27].concat(x.err && x.ask31 === "confirm" && x.ans32 && x.ans32.model32 ? [val(x.ans32.line)] : x.err && x.ask31 === "confirm" ? ["پرسشِ صفحه (چیزی عوض نشد تا جوابِ تو): " + val(String(x.err).replace(/^صفحه پیش از (?:عوض کردن|ثبت) از خودش پرسید:\s*/, ""))].concat(x.ans32 ? ["پاسخِ تو: " + val(x.ans32.line)] : []) : x.err ? ["صفحه نپذیرفت: " + val(x.err)] : ch.length ? ch.map(val) : ["چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود"]), out: x.edit ? "با ✏️ ِ خودت" : "از گفت‌وگو", src: x.src ? msgRef(se.id, x.src) : null }); });
     /* دورِ ۲۱ (R4، C21-13/C21-14، bank #93): حدس‌های گفت‌وگو و سرانجامشان (تأیید/رد/کنار رفت) */
     /* دورِ ۲۳ (Q3، A23-32): هر رویدادِ گفت‌وگو مالِ مسئلهٔ خودش — مسئله‌ای که سشن در آن لحظه به آن بسته بود یا مسئلهٔ گفت‌وگویی که بعدتر همین مسئلهٔ زنده شد (A.STORY.owns)؛
@@ -587,7 +596,7 @@
         (e.hist || []).length ? h("ul", { class: "small muted lp-dhist" }, e.hist.map(function (x) { if (x.lab) return h("li", { class: "lp-dmvh" }, x.lab + (x.at ? " · " + A.fdate(day(x.at)) + " " + hm(x.at) : "")); return h("li", {}, "«", mx(typeof x.new === "string" || x.new == null ? hv(x.new, true) : x.new.done ? (DONE_FA[x.new.done] || x.new.done) : A.dossierVal(x.new)), "» (اصلاح شد ⇐ «", mx(typeof x.old === "string" ? hv(x.old) : x.old && x.old.done ? (DONE_FA[x.old.done] || x.old.done) + (x.old.what ? " — " + x.old.what : "") : A.dossierVal(x.old)), "»)" + (x.at ? " · " + A.fdate(day(x.at)) + " " + hm(x.at) : "")); })) : null,
         e.src && e.src.unknown ? h("p", { class: "small muted lp-dsrc" }, "منبع: نامعلوم (پیامی که این از آن آمد پیدا نشد)") : e.src && e.src.text ? h("p", { class: "small muted lp-dsrc" }, "از پیامِ گفت‌وگو: «", mx(clip(e.src.text, 200)), "» ", h("button", { class: "linkish small", type: "button", onclick: function () { openSess(e.src.sess); } }, "💬 باز کردنِ سشن")) : null,
         (e.btns || []).length ? h("p", { class: "row gap wrap small" }, e.btns.map(function (b0) { return h("button", { class: "btn ghost sm " + (b0.cls || "lp-dnewp"), type: "button", onclick: b0.go }, b0.label); })) : null,
-        (e.btnsMore || []).length ? h("details", { class: "small lp-dmvmore" }, h("summary", {}, "↪ این سطر مالِ مسئلهٔ دیگری است…"), h("p", { class: "row gap wrap small" }, e.btnsMore.map(function (b0) { return h("button", { class: "btn ghost sm " + (b0.cls || "lp-dmv"), type: "button", onclick: b0.go }, b0.label); }))) : null,
+        (e.btnsMore || []).length ? h("details", { class: "small lp-dmvmore" }, h("summary", {}, A.DS37 && A.DS37.on() ? A.DS37.MV_SUMMARY : "↪ این سطر مالِ مسئلهٔ دیگری است…"), h("p", { class: "row gap wrap small" }, e.btnsMore.map(function (b0) { return h("button", { class: "btn ghost sm " + (b0.cls || "lp-dmv"), type: "button", onclick: b0.go }, b0.label); }))) : null,
         (e.mind || []).length ? h("p", { class: "small lp-dmind" }, "کارنامهٔ ذهن: ", e.mind.map(function (m) { return h("span", { class: "chip" + (m.withdrawn ? " lp-dwd" : ""), "data-row": m.row, "data-sign": m.sign || "" }, m.row + " " + (m.sign || "") + (m.withdrawn ? " (پس گرفته شد)" : "")); })) : null));
     });
     if (!D.events.length) list.appendChild(A.empty("هنوز رکوردی نیست."));
@@ -748,7 +757,8 @@
   function allMv28() { var o = []; S.all("eprog", function (pg) { return !!(pg && pg.solve && pg.solve.live && (pg.solve.live.mv28 || []).length); }).forEach(function (pg) { o = o.concat(pg.solve.live.mv28); });
     S.all("achat", function (se) { return !!(se && (se.mv28 || []).length); }).forEach(function (se) { o = o.concat(se.mv28); }); return o; }
   function titleOf28(key) { var m = /^(achat_[^|]+)(?:\|(.+))?$/.exec(String(key || "")); if (!m) return titleOf27(key);
-    var se = S.get(m[1]), t = ""; if (m[2]) { var g0 = MVG28; MVG28 = true; try { var D0 = A.dossierSess(m[1], m[2]); t = D0 && D0.title; } catch (e) { } MVG28 = g0; }
+    var se = S.get(m[1]), t = ""; if (m[2] && A.DS37 && A.DS37.on()) t = A.DS37.chatTitle(se, m[2]);   /* rebuild37 dossier37 (B34·D18): the name the prompt list gives that chat problem */
+    if (m[2] && !t) { var g0 = MVG28; MVG28 = true; try { var D0 = A.dossierSess(m[1], m[2]); t = D0 && D0.title; } catch (e) { } MVG28 = g0; }
     return t || (se && se.title) || "این گفت‌وگو"; }
   function key28(e) { if (e.id) return "id:" + e.id; var sr = e.src || {}; return [e.k, sr.sess || "", sr.mid || "", nzk((e.lines || [])[0] || "").slice(0, 60), String(e.at || "").slice(0, 16)].join("|"); }
   function dests28(D) {
@@ -756,7 +766,7 @@
     var sids = (D.sessions || []).map(function (x) { return x.id; }); if (D.sid) sids.push(D.sid);
     sids.forEach(function (sid) { var se = S.get(sid); if (!se) return;
       [se.lprob].concat((se.lprobLog || []).map(function (x) { return x && x.p; })).forEach(function (p0) { if (p0 && A.liveRec && A.liveRec(p0)) push(p0); });
-      try { var G = A.STORY && A.STORY.probGroups ? A.STORY.probGroups(se) : null; if (G && G.length >= 2) G.forEach(function (g) { var lid = (/^L:(.+)$/.exec(g.id || "") || [])[1]; if (lid) { if (A.liveRec && A.liveRec(lid)) push(lid); } else push(sid + "|" + g.pk); }); } catch (e) { } });
+      try { var G = A.STORY && A.STORY.probGroups ? A.STORY.probGroups(se) : null; if (G && G.length >= 2) G.forEach(function (g) { var lid = (/^L:(.+)$/.exec(g.id || "") || [])[1]; if (lid) { if (A.liveRec && A.liveRec(lid)) push(lid); } else if (!(A.DS37 && A.DS37.on()) || A.DS37.chatListed(se, g.pk)) push(sid + "|" + g.pk); }); } catch (e) { } });   /* rebuild37 dossier37 (B34·D18): a chat destination only while the prompt list still shows it */
     try { (A.liveAll ? A.liveAll() : S.all("eprob", function (r) { return r && r.live && r.p; })).forEach(function (r) { if (r && r.p && !isTest(r)) push(r.p.id, true); }); } catch (e) { }
     return out;
   }
@@ -814,6 +824,8 @@
           { label: "فقط گامِ " + fa(q.step), cls: "lp-dmvone", go: function () { delete ASK28[me]; A.dossierMove28(me, e, q.to, q.step); A.go("dossier", me); } },
           { label: "هیچ‌کدام", cls: "lp-dmvno", go: function () { delete ASK28[me]; A.go("dossier", me); } }]); return; }
       var mk = function (more) { var B = []; ds.filter(function (d) { return d.more === more; }).forEach(function (d) { if (sn.length) sn.forEach(function (n) { B.push(btn(e, d, n)); }); else B.push(btn(e, d, 0)); }); return B; };
+      /* rebuild37 dossier37 (B32·D13): the move offer is folded under one question per row — not a column of «این سطر مالِ مسئلهٔ … است» under her own rows */
+      if (A.DS37 && A.DS37.on()) { var all37 = mk(false).concat(mk(true)); e.btns = (e.btns || []).filter(function (b) { return b.cls !== "lp-dmv"; }); if (all37.length) e.btnsMore = all37; return; }
       e.btns = (e.btns || []).filter(function (b) { return b.cls !== "lp-dmv"; }).concat(mk(false)); var bm = mk(true); if (bm.length) e.btnsMore = bm; });
     inn.forEach(function (m) { var sn = m.snap || {};
       D.events.push(Object.assign({}, sn, { i: D.events.length, mv28: m.id, withdrawn: !!m.undone, wdLab: m.undone ? "برگشت" : "",

@@ -233,6 +233,9 @@
     if (!se || !pid) return true; var a = String(at || "");
     /* دورِ ۳۶ (bind36، A34-28): پیامی که مدل گفت مالِ کدام مسئله است مالِ همان است — نه پنجرهٔ زمانی، نه بستگیِ سشن در آن لحظه */
     var p36o = a ? probAt36(se, a) : null; if (p36o) { var o36 = probOwns36(se, p36o, pid); if (o36 !== null) return o36; }
+    /* rebuild37 dossier37 (B28·D9 nB1: the shelves «کارِ پیشینِ تو» and statement in the floor 📜): with no prob, the chat key the message was filed under at that
+       moment (pkLog), when it lived into a live problem, names the owner — before the registration window, which spans interleaved chat problems */
+    if (a && A.DS37 && A.DS37.on()) { var ow37 = A.DS37.keyOwner(se, a); if (ow37) return ow37 === pid; }
     if (ev && ev.not25 && ev.not25.indexOf(pid) >= 0) return false;   // دورِ ۲۵ (P5، A25-16): تکه‌ای از پیامِ مرزی که مالِ مسئلهٔ پیشینِ همان گفت‌وگوست
     var pg = S.get("eprog_" + pid), I = (pg && pg.solve && pg.solve.live && pg.solve.live.chatImp) || null;
     if (I && I.sess === se.id && a >= String(I.from || "") && a <= String(I.to || "~")) return true;
@@ -1876,6 +1879,9 @@
   function importChat(s, pid) {
     var C = (s && s.coach) || {}, pk = String(C.pk || "c:0"), pg = S.get("eprog_" + pid); if (!pg) return;
     var so = pg.solve = pg.solve || {}, L = so.live = so.live || {}; if (L.chatImp) return;
+    /* rebuild37 dossier37 (B28·D9 nB1 «هر دو تا مسئله رو … جدا ثبت کن» ⇒ two live_new in one turn, both bound to the current key c:1): the chat problem whose stored
+       statement holds this live problem's statement verbatim is the one it registers (provenance: the record's own text), not whichever key is current */
+    if (A.DS37 && A.DS37.on()) { var pk37 = A.DS37.livePk(s, pid); if (pk37) pk = pk37; }
     var um0 = lastUser(s); pkLog(s, um0 && um0.at);   // مسئلهٔ گفت‌وگویی که همین پیام آغاز کرد هم آغازش ثبت شود (پنجره از همان پیام، نه از آغازِ سشن)
     var E = storyOf(s, pk), win = ST.pkWindow(s, pk);
     /* دورِ ۲۴ (R7، A23-32): هر رویدادِ گفت‌وگو مالِ مسئلهٔ خودش — اگر pk ِ کنونی هنوز مسئلهٔ پیشینِ گفت‌وگوست (مسئلهٔ تازه وسطِ همان گفت‌وگو آمد و pk عوض نشد)،
@@ -2049,7 +2055,7 @@
   function probRes36(s, raw, um) {
     var t = txt(raw && typeof raw === "object" ? (raw.id || raw.pid || "") : raw).replace(/^[«"']+|[»"'.]+$/g, ""); if (!t) return null;
     if (/^pb_l_[a-z0-9]+$/i.test(t)) { var r = A.liveRec ? A.liveRec(t) : null; if (!r) return { bad: t }; var dn = false; try { dn = A.livePhase(t) === "done"; } catch (e) { } return { pid: t, done: dn }; }
-    if (/^c:\d+$/.test(t)) { var x = probs26(s).filter(function (y) { return y.id === t; })[0]; if (!x) return { bad: t }; var lp = ST.livedPk ? ST.livedPk(s, t) : ""; return lp ? probRes36(s, lp, um) : { pk: t, done: !!x.done }; }
+    if (/^c:\d+$/.test(t)) { var x = probs26(s).filter(function (y) { return y.id === t; })[0]; if (!x) return { bad: t }; var lp = A.DS37 && A.DS37.on() ? A.DS37.livedPk(s, t) : ST.livedPk ? ST.livedPk(s, t) : ""; return lp ? probRes36(s, lp, um) : { pk: t, done: !!x.done }; }
     /* شماره («1»، «۲») شناسه نیست: بازپخشِ oA1 p6 نشان داد شمارهٔ مدل («مسئلهٔ ۱» به شمارشِ خودش) با ترتیبِ فهرستِ صفحه یکی نیست ⇒ نسنجیدنی (راهِ پیشین) */
     return { bad: t };
   }
@@ -2066,18 +2072,18 @@
   function probAt36(se, at) { if (Q31.BN36_PROB) return null; var L = ((se && se.coach) || {}).prob36 || [], a = String(at || ""); if (!a) return null; for (var i = L.length - 1; i >= 0; i--) if (L[i] && L[i].ok && L[i].at === a) return L[i]; return null; }
   ST.probAt36 = probAt36;
   /* مالکِ یک پیامِ گزارش‌دار: مسئلهٔ زندهٔ نام‌برده، یا مسئلهٔ زنده‌ای که همان مسئلهٔ گفت‌وگو بعدتر شد؛ null = این گزارش دربارهٔ pid چیزی نمی‌گوید */
-  function probOwns36(se, rec, pid) { if (!rec) return null; if (rec.pid) return rec.pid === pid; if (rec.pk) { var lp = ""; try { lp = (ST.livedPk && ST.livedPk(se, rec.pk)) || lived26(se, rec.pk) || ""; } catch (e) { } return lp === pid; } return null; }
+  function probOwns36(se, rec, pid) { if (!rec) return null; if (rec.pid) return rec.pid === pid; if (rec.pk) { var lp = ""; try { lp = A.DS37 && A.DS37.on() ? A.DS37.livedPk(se, rec.pk) : (ST.livedPk && ST.livedPk(se, rec.pk)) || lived26(se, rec.pk) || ""; } catch (e) { } return lp === pid; } return null; }
   ST.probOwns36 = probOwns36;
   /* مقصدِ پیامِ گزارش‌دار برای دفترِ داستان (onState): { pid, key } */
-  function probDest36(se, rec) { if (rec.pid) return { pid: rec.pid, key: "L:" + rec.pid }; var lp = ""; try { lp = (ST.livedPk && ST.livedPk(se, rec.pk)) || ""; } catch (e) { } return lp ? { pid: lp, key: "L:" + lp } : { pid: "", key: rec.pk }; }
+  function probDest36(se, rec) { if (rec.pid) return { pid: rec.pid, key: "L:" + rec.pid }; var lp = ""; try { lp = A.DS37 && A.DS37.on() ? A.DS37.livedPk(se, rec.pk) : (ST.livedPk && ST.livedPk(se, rec.pk)) || ""; } catch (e) { } return lp ? { pid: lp, key: "L:" + lp } : { pid: "", key: rec.pk }; }
   /* دورِ ۳۶ (bind36، C31-45 C s25 p17–p21 «این الگویی که موقعِ بازنگری ساختم، الان به‌عنوانِ یه مسئلهٔ واقعی ثبته …؟ کجا می‌بینمش؟» ⇒ «۳) «این الگویی …» (مسئلهٔ همین گفت‌وگو)
      ⟵ کانونِ همین نوبت» تا مسئلهٔ واقعیِ بعدی): صفحه هنگامِ ساختنِ پرامپت از واژه‌ها (a27 coachPhase0 ⇒ statesProblem) برای همین پیام مسئلهٔ گفت‌وگوییِ تازه‌ای ساخت. مدل در همان
      نوبت گفت پیام مالِ مسئلهٔ موجودِ دیگری است (prob ِ سنجیده) ⇒ مسئلهٔ گفت‌وگوییِ تازه‌ای که فقط از همین پیام ساخته شد و هیچ قلمی ندارد کنار می‌رود (صورتِ پیشین در stmtHist)، و
      کلیدِ گفت‌وگو به مسئلهٔ پیش از آن برمی‌گردد. بی prob ⇒ همان رفتارِ پیشین. */
   function dropNew36(s, rec, um) {
     var C = s.coach || {}, npk = String(C.pk || ""), o = (C.probs26 || {})[npk], at = String((um && um.at) || "");
-    if (!/^c:\d+$/.test(npk) || npk === rec.pk || !o || !(String(o.at || "") >= at) || !(C.prev && C.prev.pk === npk && C.prev.intro)) return false;
-    if ((storyOf(s, npk).items || []).length) return false;
+    if (!/^c:\d+$/.test(npk) || npk === rec.pk || !o || !(String(o.at || "") >= at) || !(A.DS37 && A.DS37.on() ? A.DS37.bornOfMsg(C, npk, um) : (C.prev && C.prev.pk === npk && C.prev.intro))) return false;
+    if ((storyOf(s, npk).items || []).some(function (x) { return !(A.DS37 && A.DS37.on()) || !x || !x.at || String(x.at) >= at; })) return false;   /* rebuild37: items of an earlier problem that reused the key are not this one's */
     var L = C.pkLog || [], prev = ""; for (var i = L.length - 1; i >= 0; i--) { if (L[i] && L[i].pk !== npk) { prev = L[i].pk; break; } }
     delete C.probs26[npk]; C.stmtHist = (C.stmtHist || []).concat([{ at: nowIso(), old: String(C.stmt || ""), note: "prob36: پیامِ او مالِ مسئلهٔ موجودِ دیگری بود" }]);
     C.pkLog = L.filter(function (e) { return !(e && e.pk === npk && String(e.at || "") >= at); });
@@ -2258,7 +2264,7 @@
       /* دورِ ۳۶ (bind36، R35-D-1 s30 p6 «مسئلهٔ دوم برگشت (تیکت‌های پشتیبانی)» ⇒ «منظورت کدام است؟» میانِ چک‌لیست و گلوگاهِ بسته — مسئلهٔ نام‌برده در گزینه‌ها نبود): گزینه‌های صفحه
          حدسِ واژه‌اند، نه معنای حرفِ او. مدل که حرفش را می‌فهمد، اگر روشن است کدام مسئله (از همین فهرست یا از «مسئلهٔ من» ِ دادهٔ خودِ کاربر) را گفت، prob می‌دهد و نمی‌پرسد؛
          فقط اگر روشن نیست می‌پرسد — با نامِ مسئله‌هایی که حرفش واقعاً به آن‌ها می‌خورد. */
-      if (!Q31.BN36_PROB) out.push("- **این نوبت:** او مسئله‌ای را نام برد و صفحه از واژه‌ها نمی‌داند کدام است (حدسِ صفحه: " + cs.map(nameFa26).join("، ") + " — شاید هیچ‌کدام). اگر از حرفِ خودش روشن است کدام مسئله را می‌گوید (از همین فهرست یا از «مسئلهٔ من» ِ دادهٔ خودِ کاربر — حتی اگر در حدسِ صفحه نیست)، نپرس: در coach_state بده \"prob\":\"<شناسهٔ همان>\" و مثلِ همیشه با همان مسئله پیش برو؛ صفحه نوبت را به همان می‌بندد. اگر روشن نیست، فقط بپرس «منظورت کدام است؟» با نامِ مسئله‌هایی که حرفش واقعاً به آن‌ها می‌خورد — و در آن صورت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن (coach_state با said: [] و بی result/plan/guess/retract)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند.");
+      if (!Q31.BN36_PROB) out.push("- **این نوبت:** " + (A.DS37 && A.DS37.on() ? A.DS37.NAMED_FA : "او مسئله‌ای را نام برد و صفحه از واژه‌ها نمی‌داند کدام است") + " (حدسِ صفحه: " + cs.map(nameFa26).join("، ") + " — شاید هیچ‌کدام). اگر از حرفِ خودش روشن است کدام مسئله را می‌گوید (از همین فهرست یا از «مسئلهٔ من» ِ دادهٔ خودِ کاربر — حتی اگر در حدسِ صفحه نیست)، نپرس: در coach_state بده \"prob\":\"<شناسهٔ همان>\" و مثلِ همیشه با همان مسئله پیش برو؛ صفحه نوبت را به همان می‌بندد. اگر روشن نیست، فقط بپرس «منظورت کدام است؟» با نامِ مسئله‌هایی که حرفش واقعاً به آن‌ها می‌خورد — و در آن صورت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن (coach_state با said: [] و بی result/plan/guess/retract)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند.");
       else out.push("- **پرسشِ این نوبت همین است:** او مسئله‌ای را نام برد که به " + fa(cs.length) + " مسئلهٔ این گفت‌وگو می‌خورد (" + cs.map(nameFa26).join("، ") + ") و صفحه نمی‌تواند یکی را برگزیند. فقط بپرس «منظورت کدام است؟» با نامِ همین‌ها — و در این نوبت هیچ نتیجه، طرح، حدس، گام یا اصلاحی گزارش نکن (coach_state با said: [] و بی result/plan/guess/retract)؛ پس از جوابش همان حرف زیرِ مسئلهٔ درست می‌نشیند."); }
     return out.join("\n");
   }
@@ -2336,6 +2342,9 @@
     }
     var se = S.get(rid.sess), C = (se && se.coach) || {}, E = storyOf(se || {}, String(C.pk || "c:0")), st = ST.stmtOfSess(se);
     if (E.unk && txt(E.unk.t)) return clip(E.unk.t, 100);
+    /* rebuild37 dossier37 (B36·D8 oB1 p8 «مقصد: از اول بگو چیکار کنیم — ولی قبلش بگو: …»): the unknown the MODEL reported (said:["u"], quote verified) comes
+       before the page's question-sentence pick of her statement; then the model's pinned goal */
+    if (A.DS37 && A.DS37.on()) { var d37 = A.DS37.destOf(se, E); if (d37) return clip(d37.u ? unkCore30(d37.t) : d37.t, 100); }
     /* دورِ ۲۶ (Q6): خواسته‌ای که خودش با نشانهٔ صریح گفت («دنبالِ اینم که …»، «حل‌شدن یعنی …») مقدم بر جملهٔ پرسشیِ صورت است */
     var iu26 = E.items.filter(function (x) { return x.k === "u" && UNKMARK24.test(x.t); }).pop(); if (iu26) return clip(unkCore30(iu26.t), 100);   // دورِ ۳۰ (D25-8): هستهٔ مجهول، نه برچسب و فعلِ خواستن (سطرهای ذخیره‌شدهٔ پیشین هم)
     var q2 = qSentence(st); if (q2) return clip(q2, 100);
@@ -2402,6 +2411,7 @@
   }
   ST.phaseSess = function (se) { var C = (se && se.coach) || {}; return maxPh(String(C.ph || ""), phaseOfItems(storyOf(se || {}, String(C.pk || "c:0")).items)); };
   /* مسئلهٔ گفت‌وگوی این pk مسئلهٔ زنده شد؟ (آن‌گاه نوار/نقشه مالِ همان مسئلهٔ زنده است، نه مرحلهٔ کهنهٔ گفت‌وگو) */
+  ST.lived26 = lived26;   /* rebuild37 dossier37: the prompt list's own «c:N ⇒ live» rule, for a52 DS37.livedPk */
   ST.livedPk = function (se, pk) { var o = ""; S.all("eprog", function (pg) { var I = pg && pg.solve && pg.solve.live && pg.solve.live.chatImp; return !!(I && I.sess === (se && se.id) && I.pk === pk); }).forEach(function (pg) { o = String(pg.id).replace(/^eprog_/, ""); }); return o; };
 
   /* ---------- «از گفت‌وگو: «…» — درست است؟» روی فرم‌ها (پس از هر رسم) ---------- */
