@@ -761,3 +761,19 @@ Status: code kept, flags false. Delete only with the owner's approval.
 | `Q31.FX36_REVB` | a27 stage credit from the turn's question list only | a review answer (lesson / helpful question / taste that the page itself recorded from that message via chat_solved, model ph "b") was not counted while the page stage was still execution | FILTER36 D3 (A tA1 t77) |
 | `Q31.FX36_PDONE` | a41 `doneFromHer28` `rep36` without the a27 `coach.csRep36.pdBad` gate | a plan_done whose id named no open plan still counted as «the model saw the plans and did not close this one» ⇒ no ask, no close | FILTER36 W1 (A oA1 t63) |
 Status: code kept, flags false (= fix on). Delete only with the owner's approval.
+
+### Round-37 date37 — opt-back flag `APP.Q31.RB37_DATE37_OLD` (a50_date37.js and its call sites in a47_answer.js, a41_practice.js, a27_tour.js of `apps/learning-architecture/src/app/`) — 2026-12-26
+One flag for the whole rebuilt family (date / plan / recurring / deadline reader, `APP.D37`). Set ⇒ every decision below goes back to its old path, unchanged.
+| decision (owner now) | old path kept behind the flag | what the old path did | ids |
+|---|---|---|---|
+| previous turn's question `D37.askedLast` | a47 prior provider `last` by `pr.turns < 1` (DT36_PRL: `≤ 1`) | the prior-work ledger counted as «asked in the previous turn» whenever its reply counter had not moved (turns of another problem never move it) ⇒ a bare «آره» to a date question got «کدام؟» and booked nothing | B35·D2 |
+| «آره + day» in a multi-item ask `D37.yesRedateOk` | a41 dateAnswer C72 branch for every item | the other items were moved to the day she said for one item, with her yes sentence as their text | R36-D-22, D31-2 |
+| provenance `D37.filed/filedElse` (practice_log) | a41 doneFromHer28 suggestion from shared words | «همان ⟨plan⟩ بود؟ انجام شد؟» for a message the model filed as a practice session | A36-3 |
+| open lifetime `D37.keepOpen` | a27 plansDue / plansDueR18 `state = "expired"` | one unanswered «موعد رسید — انجام شد؟» removed the plan from the coach's open list | R36-D-1 |
+| conditional veto `D37.condVeto` | a27 plan18 veto on any «اگه/اگر» | a reported, verbatim plan with a condition inside it was dropped | R35-D-11 |
+| intake `D37.corrOfDatum` / `noAct` / `resent` | a41 datePend own-day reader | date questions for a datum correction, for «امروز ۲۰ آذره», and a second «کدام یکی؟» for a re-sent sentence | A32-7, A33-3, B33·D20, B34·D14 |
+| recurring grid `D37.rec.*` (behind `PR.every36/nextOcc36/roll36/occDone36/rollItem36/everyLab36`, originals in `PR._old36`) | a41 date36 functions | «یک روز در میان» rejected; next occurrence stepped from whatever day it had (skipped one after a roll; lost the «اولِ ماه» anchor); a passed ask of a recurring plan drawn as «روزش گذشت»; «next-session» label | R36-D-3, R36-D-4, B36·D3, B36·D2, C36-8, NS37 |
+| same recurring plan with a new day | a27 same-path return before any date question | «قولِ بی‌تاریخ», no date asked | C36-6 |
+| deadline_done of an unconfirmed deadline `D37.deadlineDone` | a33 deadline_done quiet refusal only | no effect, the «روزش گذشت — انجام شد؟» row stayed | B36·D1 |
+Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
+

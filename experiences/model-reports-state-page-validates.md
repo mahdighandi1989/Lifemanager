@@ -759,3 +759,25 @@ Four round-35 regressions in the date/plan readers had one shape: a reader decid
 - A batch result with one success and one refusal is two results: report both, to the user and to the next model prompt.
 - Every derived update must take its input from the same source record the primary change was validated against.
 - Treat an id that resolves to nothing as "no report", never as a decision.
+
+## Update 2026-12-26 — rebuild a defect-heavy reader as one owner per decision (Pólya round 37, date37)
+**Context:** six rounds of id-by-id fixes in the date/plan reader left the same decisions (which open question a short answer belongs to, when a
+plan stops being open, what the next occurrence of a recurring plan is, what closes a deadline) taken in several functions; each fix opened a
+neighbouring edge, so defects per turn stayed flat.
+**What worked:** inventory every recorded defect instance of the family first (174 over six rounds), write the contract as a table «decision → one
+owner function → inputs (records only) → what the person sees → old path it replaces», then move each decision into one new module that the old
+call sites call, with ONE flag that restores every old path. Measure on a replay suite built from the recorded turns of every current instance plus
+the recorded look-alike turns (each booking/date question the base build made), red-first on the base build.
+**Concrete rules that fell out:**
+- «Asked in the previous turn» is a timestamp comparison (asked after her previous message), never a counter that only one reader advances.
+- A named day in a multi-item yes answers the item asked for that day; it never re-dates the siblings.
+- A verified model action that filed this message as another record (practice session, datum correction, past report) is provenance: the page
+  offers no plan/date for the same words.
+- Unanswered is not done: «the conversation stops asking» and «the record closes» are two different states.
+- A recurring rule needs an anchor and a grid (anchor + k·period, months keep the Jalali day); «report of an occurrence» binds to the latest
+  unreported grid point on or before today, not to whatever the stored next-day had been rolled to.
+
+### How to Apply Elsewhere
+- Before patching a family again, count its recorded instances per round; if the rate is flat across rounds, rebuild the decisions, don't add ids.
+- Give every decision exactly one owner function and make the old call sites delegate; keep the old behaviour behind one flag for a clean A/B.
+- Derive look-alikes mechanically from what the base build already did right in the same recorded runs, so the suite guards more than the bugs.

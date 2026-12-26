@@ -58,6 +58,15 @@
     return !hit;
   };
 
+  /* R36-D-10 (D s35 p15 «راستی مهلتِ شورایاری رو اشتباه گفتم: ۲۰ آبانه، نه ۱۵ آبان.»): the question moved to ۲۰ آبان «(به‌جای ۱۵ آبان)» but kept the
+     text «مهلتش هم ۱۵ آبانه». The model reported this message as a correction (retract key = this message, old/fix): a moved question shows her text with
+     that correction applied (the earlier wording stays in z.whatWas). */
+  D.relabel = function (s0, t, z) { if (!D.on() || !z || !z.was || z.was === z.date || !s0) return false; var r = (((s0.coach || {}).retracts) || []).slice(-1)[0];
+    if (!r || nrm(r.key) !== nrm(t) || !r.fix) return false; var fx = String(r.fix), w = String(z.what || ""), hit = "";
+    [r.old, r.frag].forEach(function (o) { o = String(o || ""); if (!hit && o && o.length <= 24 && w.indexOf(o) >= 0) hit = o; }); if (!hit) return false;
+    z.whatWas = w; z.what = w.replace(hit, fx); return true; };
+  D.okOlder = function (newest, it) { if (!D.on()) return true; return !(newest && (newest.items || []).some(function (z) { return z && z !== it && !z.amb && !z.free && z.date === it.date; })); };
+
   /* ======================================================================================================
      (3) Provenance of her message — A36-3 (A s03 p17): «امروز برهانِ پنج نقطه رو بی‌نگاه نوشتم …» was filed by the model as a practice session
      (practice_log, quote verified in her message), and the page still asked «همان «پنجشنبه برهانِ کاملشو می‌نویسم» بود؟ انجام شد؟» from shared words.
@@ -78,6 +87,28 @@
      (verbatim in her message, today); the page dropped it because the text contains «اگه». A verified model report is not vetoed by a word: only a
      plan whose commitment itself is conditional (the text opens with the «اگر …» clause: «اگه با یه سنسور نشه، …») stays out. */
   D.condVeto = function (pt) { return /^\s*(?:و\s*)?(?:اگه|اگر)(?![آ-ی])/.test(nrm(pt)); };
+
+  /* ======================================================================================================
+     (4c) Date-question intake: sentences the records already explain are not new commitments.
+     A32-7 (A s05 p28 «یه چیز رو درست بگم: جلسهٔ شنبه یک ساعت و نیم نبود، ۸۰ دقیقه بود»): the model reported this message as the correction of a datum
+     about a past meeting (retract key = this message, ok, rkey datum:…); its «شنبه» is that meeting's day, not a plan ⇒ no «… شنبه ۷ آذر — درست است؟».
+     A33-3 (A s09 p24 «امروز ۲۰ آذره»): a candidate whose text, without its day words, names no act at all is today's date, not a plan. */
+  var DAYN = /(?:امروز|امشب|فردا|پس ?فردا|دیروز|یک ?شنبه|دو ?شنبه|سه ?شنبه|چهار ?شنبه|پنج ?شنبه|شنبه|جمعه|فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)(?![آ-ی])/g;
+  /* the day words of the item are the corrected record's own day (they occur in the record text the model named, r.frag) — a date she states beside
+     the correction («… ۱۸ هفته بود نه ۱۶؛ عروسی ۱۵ اسفنده», B s19) is still asked */
+  D.corrOfDatum = function (s0, t, what) { if (!D.on() || !s0) return false; var r = (((s0.coach || {}).retracts) || []).slice(-1)[0]; if (!(r && r.ok && !r.edit && nrm(r.key) === nrm(t) && /^datum:/.test(String(r.rkey || "")))) return false;
+    var W = nrm(what).match(DAYN) || [], F = nrm(r.frag || ""); return W.length > 0 && W.every(function (w) { return F.indexOf(w) >= 0; }); };
+  var DAYW = /(?:^| )(?:امروز|امشب|فردا|پس ?فردا|دیروز|پریروز|همین|یک ?شنبه|دو ?شنبه|سه ?شنبه|چهار ?شنبه|پنج ?شنبه|شنبه|جمعه|فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند|[0-9]{1,4}(?:ام|م)?|ه|ـه|است|ست|هست|ه ?ست)(?= |$)/g;
+  /* the act of a date-question text: its words without the day words («امتحان میان‌ترم ۲۰ آبانه» ⇒ «امتحان میان‌ترم») */
+  D.core = function (what) { var y = " " + nrm(what).replace(/[.!؟?،,:؛]/g, " ") + " "; for (var i = 0; i < 3; i++) y = (" " + y + " ").replace(DAYW, " "); y = y.replace(/([آ-ی]{2,})(?:ه|ـه)(?= |$)/g, function (m0, w) { return /^(?:آبان|آذر|مهر|بهمن|اسفند|خرداد|مرداد|شهریور|فروردین|اردیبهشت)$/.test(w) ? "" : m0; }); for (var j = 0; j < 2; j++) y = (" " + y + " ").replace(DAYW, " "); return y.replace(/\s+/g, " ").trim(); };
+  /* B33·D20 / B34·D14 (B dB3 p13 «ببخشید، پیامِ قبلیم نرفته بود: جلسه‌ی … افتاد سه‌شنبه‌ی هفته‌ی بعد، ۱۴ آبان»): the sentence is verbatim an earlier
+     message of hers that the page already read (and booked on ۱۲ آبان) ⇒ the same commitment, not a new one; no second «کدام یکی؟» (record: the stored
+     message text, not a reading of «ببخشید/نرفته بود»). */
+  D.resent = function (s0, at, what) { if (!D.on() || !s0) return false; var w = nrm(what).replace(/[.!؟?]+$/, ""); if (w.length < 16) return false;
+    return (s0.msgs || []).some(function (m) { if (!(m && m.role === "user" && String(m.at || "") < String(at || "") && !/^\s*\[/.test(String(m.text || "")))) return false; var x = nrm(m.text); if (x.indexOf(w) >= 0) return true;
+      return String(m.text || "").split(/[.!؟?\n]+/).some(function (z) { var e = nrm(z).replace(/^[\s،,]+|[\s،,]+$/g, ""); return e.length >= 24 && w.indexOf(e) >= 0; }); }); };
+  D.noAct = function (what) { if (!D.on()) return false; var x = " " + nrm(what).replace(/[.!؟?،,:؛]/g, " ").replace(/([آ-ی]{2,})(?:ه|ـه|ست|است)(?= |$)/g, function (m0, w) { return /^(?:آبان|آذر|مهر|دی|بهمن|اسفند|تیر|خرداد|مرداد|شهریور|فروردین|اردیبهشت)$/.test(w) ? w : m0; }) + " ";
+    var y = x; for (var i = 0; i < 3; i++) y = (" " + y + " ").replace(DAYW, " "); return y.replace(/\s+/g, "").length === 0; };
 
   /* ======================================================================================================
      (5) Recurring plans — R36-D-3, R36-D-4, B36·D3, B36·D2, C36-6, C36-8, «next-session» first occurrence (tD4 p8→p9, s34 p10), R35-REC.
@@ -175,7 +206,8 @@
     if (ev.unit === "day" && ev.n === 2) return "🔁 یک روز در میان"; if (ev.unit === "month" && ev.md === 1 && (ev.n || 1) === 1) return "🔁 اولِ هر ماه";
     var u = { day: "روز", week: "هفته", month: "ماه" }[ev.unit] || ""; return "🔁 هر " + (ev.n > 1 ? fa(ev.n) + " " : "") + u; };
   /* the line «امروز» / the coach list show for a recurring plan */
-  R.nextText = function (q) { if (!q || !q.every) return ""; if (real(q.when)) return "بارِ بعد " + fdate(q.when); var d = q.whenPend && real(q.whenPend.date) ? q.whenPend.date : ""; return d ? "بارِ بعد " + fdate(d) + " (روزش پرسیده شده)" : "روزِ بارِ بعد هنوز گفته نشده"; };
+  R.nextText = function (q, iso) { if (!q || !q.every) return ""; if (real(q.when)) return iso ? q.when + "، " + fdate(q.when) : fdate(q.when); var d = q.whenPend && real(q.whenPend.date) ? q.whenPend.date : "";
+    return d ? (iso ? d + "، " : "") + fdate(d) + " — روزش هنوز پرسیده است، تأیید نشده" : "روزش هنوز گفته نشده"; };
 
   /* close the open date question of plan q (answered by a verified record, never deleted: P.answered keeps it) */
   D.closeAsk = function (s, q, why) { if (!s || !q || !PR || !PR.datePends) return 0; var n = 0;
@@ -190,7 +222,7 @@
      either way) and closes that one with a line; two or none ⇒ nothing, and the model is told. */
   D.deadlineDone = function (a, s) {
     var w = nrm(String((a && (a.what || a.id)) || "")); if (!w || !s || !PR || !PR.datePends) return null; var hits = [];
-    (PR.datePends(s) || []).forEach(function (P) { (P.items || []).forEach(function (it) { if (!it || it.pred) return; var x = nrm(it.what); if (x && (x.indexOf(w) >= 0 || w.indexOf(x) >= 0)) hits.push({ P: P, it: it }); }); });
+    (PR.datePends(s) || []).forEach(function (P) { (P.items || []).forEach(function (it) { if (!it || it.pred) return; var x = nrm(it.what), c = D.core(it.what); if (x && (x.indexOf(w) >= 0 || w.indexOf(x) >= 0 || (c.length >= 4 && w.indexOf(c) >= 0))) hits.push({ P: P, it: it }); }); });
     if (hits.length !== 1) return hits.length ? { note: "«" + clip(a.what, 40) + "» به بیش از یک پرسشِ روزِ باز می‌خورد — شناسه یا متنِ دقیقِ همان را بده", quiet: true } : null;
     var h = hits[0]; h.P.items = (h.P.items || []).filter(function (z) { return z !== h.it; }); if (!h.P.items.length) h.P.state = "answered";
     (h.P.answered37 = h.P.answered37 || []).push({ what: h.it.what, date: h.it.date, at: nowISO(), by: "deadline_done" });
@@ -211,7 +243,7 @@
     PR.occDone36 = function (q, ok, at) { if (!D.on()) return O.occDone36.apply(this, arguments); if (Q36()) return false; return R.done(q, ok, at); };
     PR.everyLab36 = function (ev) { if (!D.on()) return O.everyLab36.apply(this, arguments); return R.label(ev); };
     PR.rollItem36 = function (s0, it) { if (!D.on()) return O.rollItem36.apply(this, arguments); if (Q36()) return false; return R.rollItem(s0, it); };
-    PR.dueOf37 = function (q) { return R.nextText(q); };
+    PR.dueOf37 = function (q, iso) { return R.nextText(q, iso); };
     /* deadline_done: the old action first; when it found no open deadline record, the open date question it names */
     if (AS && AS.DO && AS.DO.deadline_done && !AS.DO.deadline_done._d37) { var dd0 = AS.DO.deadline_done;
       AS.DO.deadline_done = function (a) { var r = dd0.apply(this, arguments); if (!D.on() || !(r && typeof r === "object" && r.quiet)) return r; var s = AS._turnSession || (AS.cur ? AS.cur() : null), r2 = null; try { r2 = D.deadlineDone(a, s); } catch (e) { r2 = null; } return r2 == null ? r : r2; };

@@ -3850,7 +3850,9 @@
           else { noAlt.push(it); re27.push(Object.assign({}, it, { date: add(td, 1), amb: true, free: true, opts: undefined, wd: "", was: it.date, why: "neg" })); }
           return; }
         /* دورِ ۲۸ (C92): «عید درسته» ⇒ همان پرسشی که روزش عید است، هر کجا که مانده باشد */
-        if (!it.amb && !it.free && R.ok.indexOf(it.date) >= 0) { var l9 = bookItem26(s0, P0, it); if (l9) done.push(l9); said = true; return; }
+        /* rebuild37 (date37, R35-D-27 D tD4 p42 «آره، جمعه درسته» to the newest ask also booked an older «بی‌جواب ماند» 🎯 with the same Friday): the day answers the
+           newest question that asked it; an older question with the same day is answered only when nothing newer asked that day (A.D37.okOlder) */
+        if (!it.amb && !it.free && R.ok.indexOf(it.date) >= 0 && (isNew || !A.D37 || A.D37.okOlder(newest, it))) { var l9 = bookItem26(s0, P0, it); if (l9) done.push(l9); said = true; return; }
         /* دورِ ۲۸ (C92؛ B28·D6 dB1 p10، D28-22 tD2 p7): ردیفِ «کدام روز؟» فقط با روزی جواب می‌گیرد که برای همان کار نوشت — پیامی که جز روز چیزی نمی‌گوید، یا جمله‌ای
            که همان کار را می‌گوید؛ روزِ کارِ دیگری در همان پیام («عید هم یه برنامهٔ تمرین …»، «عید که شد میریم خونهٔ مادرم») پاسخِ آن نیست */
         /* دورِ ۳۱ (C31-26 aC3 p38، F6R31-231): «فردا بانک.» کارِ تازه‌ای را نام می‌برد — پاسخِ ردیفِ «کدام روز؟» ِ کارِ دیگری («ماهِ دیگه … چکاپ») نیست (newObj29) */
@@ -4645,6 +4647,8 @@
        فعلش گذشتهٔ اول‌شخص با ضمیرِ چسبیده است («گرفتمش»، «دیدمش»، «خوندمش») گزارشِ کارِ انجام‌شده است، نه کارِ پیشِ رو — وقتی مدل هم برای همین پیام برنامه‌ای گزارش نکرد،
        صفحه روزش را نمی‌پرسد (فقط پرسشِ خودِ صفحه کنار می‌رود؛ چیزی ثبت یا بسته نمی‌شود — PAST26 که راه‌های «انجام شد» را می‌سازد دست نخورد) */
     if (!mp32 && !ed27) own = own.filter(function (o) { return o.amb || !PASTE32.test(nrm26(String(o.what || ""))); });
+    /* rebuild37 (date37, A32-7 / A33-3): no date question for a message the model reported as a datum correction, nor for a bare «today is …» */
+    if (A.D37 && !mp32 && !ed27) { var nb37 = own.neg; own = own.filter(function (o) { var w37 = String(o.what || ""); return !A.D37.corrOfDatum(s0, t, w37) && !A.D37.noAct(w37) && !A.D37.resent(s0, at, w37); }); own.neg = nb37; }
     if (!ed27) { try { own.forEach(function (o) { if (!o.fell31 || o.amb || mp32) return; var hit = null;
         (s0.plans || []).forEach(function (q) { if (!hit && q && /^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) && q.when !== o.date && !q.done && (!q.state || q.state === "open") && String(q.at || "") !== at && ovD27(q.text, o.what) >= 1 && sameAct28(o.what, q.text)) hit = q; });
         if (hit) { var was = hit.when; if (Q31.D12) { (hit.whenHist = hit.whenHist || []).push({ was: hit.when, at: nowISO(), why: "افتاد به روزِ دیگر (C203)", msg: at }); hit.when = "next-session"; delete hit.dateBy; } hit.dateAsk = true;   /* Q31.D12 (قرنطینه): جابه‌جاییِ پیش از تأیید خاموش؛ پرسش می‌ماند */ hit.whenPend = { date: o.date, src: "her" }; items.push({ what: o.what, date: o.date, plan: hit.id, src: "her", was: was, fell32: true }); o.ev30 = true; dirty = true; return; }
@@ -4755,7 +4759,7 @@
       items = items.filter(function (z) { var o = self29.filter(function (y) { return y.date === z.date; })[0]; if (!o || z.amb || z.pred || z.past) return true; var l = bookItem26(s0, P29, z); if (l) sd29.push(l + " (از حرفِ خودت: «" + clip(o.self29, 40) + "»)"); return false; });
       if (sd29.length) { sysLine25(s0, "✓ به گفتهٔ خودت ثبت شد و در «امروز» می‌آید: " + sd29.join(" · ")); dirty = true; } }
     if (items.length) {
-      items.forEach(function (z) { free28(z); });   /* دورِ ۲۸ (C92): «امروز خودش X است» فقط وقتی امروز X است */
+      items.forEach(function (z) { free28(z); try { if (A.D37) A.D37.relabel(s0, t, z); } catch (e37) { } });   /* دورِ ۲۸ (C92): «امروز خودش X است» فقط وقتی امروز X است · rebuild37 (R36-D-10): a moved question shows her corrected words */
       var old = s0.datePend; if (old && (old.state === "open" || old.state === "waiting") && (old.items || []).length) { old.state = "waiting"; (s0.dateWait = s0.dateWait || []).push(old); }
       s0.datePend = { at: nowISO(), msg: at, d0: today(), state: "open", items: items }; dirty = true;
       var amb = items.filter(function (z) { return z.amb; }), sure = items.filter(function (z) { return !z.amb && z.src !== "model" && !z.pred; }), mod = items.filter(function (z) { return !z.amb && z.src === "model" && !z.pred; }), L = [];
