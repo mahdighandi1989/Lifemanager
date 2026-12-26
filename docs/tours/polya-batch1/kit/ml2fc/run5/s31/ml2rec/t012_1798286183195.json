@@ -1,0 +1,212 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71asj9ud9",
+ "turn": 12,
+ "msg_id": "u12",
+ "at": "2026-12-30T09:05:31.437Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u12",
+   "text": "شد؛ برای من مرتبه و رقمِ اول کافیه."
+  },
+  "prev": [
+   {
+    "id": "u10",
+    "text": "$100=3\\cdot32+4$، پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$."
+   },
+   {
+    "id": "u11",
+    "text": "$100=3\\cdot32+4$، پس $4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$."
+   }
+  ],
+  "reply": "با تحملِ خودت — مرتبه و رقمِ اول — ۷٫۴×۱۰¹⁵ برای «حدودِ ۷×۱۰¹⁵» شد.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fch1",
+     "text": "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم.",
+     "p": 65,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t5#fc1",
+     "text": "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     "p": 70,
+     "due": "2027-01-01"
+    },
+    {
+     "id": "t6#fc1",
+     "text": "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه",
+     "p": 75
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t1#g1",
+     "text": "حدس می‌زنم جواب $3^{n/3}$ باشه."
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u12\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t6#fc1\",\n      \"outcome\": \"hit\",\n      \"span\": \"شد\",\n      \"approx_span\": \"حدودِ\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [\n    {\n      \"question_id\": \"q_which_1\",\n      \"value\": \"yes\",\n      \"value_span\": \"شد\",\n      \"span\": \"شد\"\n    }\n  ],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [\n    {\n      \"span\": \"برای من مرتبه و رقمِ اول کافیه\",\n      \"kind\": \"aside\"\n    }\n  ],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u12",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t6#fc1",
+    "outcome": "hit",
+    "span": "شد",
+    "approx_span": "حدودِ"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_which_1",
+    "value": "yes",
+    "value_span": "شد",
+    "span": "شد"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "برای من مرتبه و رقمِ اول کافیه",
+    "kind": "aside"
+   }
+  ],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "fcast_verdict",
+   "i": 0,
+   "reason": "A13: these words are the answer to q_which_1, which is not the page question shown right before (held, Q4a) — the close is held with it"
+  },
+  {
+   "field": "answers",
+   "i": 0,
+   "reason": "held (Q4a, R3): q_which_1 is not the page question shown right before her message — nothing bound"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 21335,
+ "usage": null
+}

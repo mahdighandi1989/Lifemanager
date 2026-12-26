@@ -1,0 +1,16 @@
+- p1: run-4 p1
+- p2: run-4 p2
+- p3: run-4 p3; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p4: run-4 p4; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p5: run-4 p5; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p6: run-4 p6; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p7: run-4 p7; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p8: run-4 p8; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p9: run-4 p9; run-4 prose checked by hand against the page (FC context / FC words), still true, reused
+- p10: run-4 p10
+- p11: run-4 p11; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p12: run-4 p12; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- note t12 (NEW vs run 4): the model now also gave answers[q_which_1 yes «شد»] next to fcast_verdict t6#fc1 hit; the page held both (A13: q_which_1 is not the page question shown right before — her t11 resend sits between the t10 card and t12) ⇒ the n=100 row is NOT booked at t12 and no page line says so (run 4: «🎯 داوری ثبت شد … ⇐ شد»). Her turns kept; p12 coach prose («… شد») reused as recorded (the coach replies before the extractor).
+- p13: run-4 p13; run-4 prose checked by hand against the page (FC context / FC words), still true, reused
+- GAP t13→t14 (as run 4, other candidates): at t13 the page asks the FCBIND which-card (65 % proof-writing, 70 % «no factor > 4», and now the n=100 row left open at t12); her recorded t14 names only the 65 % one — kept; the others are never answered by her recorded turns (t14 is her last).
+- p14: FRESH coach reply (run-4 reply named only the 70 % row as open; in run 5 the n=100 row was also left open at t12 (held) — fresh reply names both, no question): «پس پیش‌بینیِ ۶۵ درصدی — اثباتِ کامل تا عصرِ شنبه — شد؛ حتی یک روز زودتر. دو پیش‌بینی هنوز در دفتر داوری نشده‌اند: «هیچ عاملی بزرگ‌تر از ۴ نیست» (۷۰٪) و برآوردِ n=۱۰۰ «حدودِ ۷×۱۰¹⁵» (۷۵٪) که گفتی برایت شد؛ اگر «پیش‌بینیم شد» دربارهٔ اولی بود، هر دو را در «🎯 دفترِ پیش‌بینی» خودت داوری کن و کالیبراسیونت را همان‌جا ببین.»
