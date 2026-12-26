@@ -28,6 +28,7 @@ updated_at: "2026-12-25T19:00:00Z"
 updated_at: "2026-12-25T23:59:00Z"
 updated_at: "2026-12-26T06:00:00Z"
 updated_at: "2026-12-26T10:00:00Z"
+updated_at: "2026-12-26T14:00:00Z"
 merged_from: []
 ---
 
@@ -1152,3 +1153,25 @@ marked disputed, the person sees why and keeps the final say on her own ledger p
    contradiction: keep the old value, mark it disputed, show why, leave the final change to the user's own hand.
 2. Record the evidence when the judgement is made (e.g. the numbers it rested on), not when it is disputed.
 3. Decide «is there new evidence?» from the model's structured reading of the edit, not from surface tokens of the message.
+
+## Update 2026-12-26 — a question the page asks must remember what it is about, and a hold is never silent (Pólya «ml2-b10»)
+
+**What happened.** The page asked «hit or miss?» about her result against an approximate forecast; the script then resent the same message,
+which parked the card; her next message («it came true; order and first digit are enough for me») was both her answer to that card and a
+direct verdict on the same forecast. The page held both, silently, because the card was «not the question shown right before» — a rule
+written to stop words that fit a parked card from settling ANOTHER forecast. The card did not record which forecast it was about, so the
+page could not tell «the same forecast» from «another one».
+
+**Pitfalls.**
+- A clarifying question built from an ambiguous reading must carry the target it was built for (here: the forecast), or every later rule
+  that has to decide «is this the same thing?» falls back to the strictest hold.
+- «Shown right before» is a proxy for «nothing changed since»: a resend of the same message (or a message that booked nothing) changes
+  nothing; make the proxy explicit instead of letting a duplicate message park the question.
+- A hold that tells the user nothing is indistinguishable from a lost input: whenever a stated judgement is held, say so in one line.
+- Showing more of the user's own clause beats rewriting the recorded claim: widening the stored claim would also pull in hedge words.
+
+### How to Apply Elsewhere
+1. Attach the target id to every clarifying question when it is created (from a check the app can verify), never only its text.
+2. Accept a late answer when the question is the only open one, nothing changed since it was asked, and the answer and the direct statement
+   agree on the question's own target; keep holding when the target differs.
+3. Every held user statement gets one plain line: held, and why.
