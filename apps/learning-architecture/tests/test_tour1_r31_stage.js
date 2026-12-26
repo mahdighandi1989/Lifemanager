@@ -15,7 +15,10 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
      replayed twice: flags ON (set before load) ⇒ every check must pass (the kept code still does what the fixer proved); flags OFF (the shipped state)
      ⇒ the named checks must FAIL (the id is reopened and stays on the round-31 defect list) and every other check of the run must still pass.
      Remove an entry only when the id is redone through a model report. */
-  const REOPEN31 = { B_s15: [['T6'], ['B31·D4 (s15 p3)'], 'B31·D4'], B_s20: [['T5'], ['B31·D6: the 🧭 strip names'], 'B31·D6 label half'] };
+  const REOPEN31 = { B_s20: [['T5'], ['B31·D6: the 🧭 strip names'], 'B31·D6 label half'] };
+  /* rebuild37 (dossier37): B_s15 (B31·D4 s15 p3) left this list — the destination now comes from the model's report (the pinned goal, a52 DS37.destOf) before the
+     page's question-sentence pick, so the role-play problem is not her destination in the shipped state (without T6) as well. Two-sided check of the same path:
+     Q31.RB37_DOSSIER37_OLD in tests/test_tour1_r37_dossier37.js (B36·D8 oB1p8_OLD). */
   /* دورِ ۳۶ (bind36): B_s13 (B31·D11) از این فهرست بیرون آمد — همان شناسه حالا از راهِ گزارشِ مدل بسته است (ph ِ صریحِ مدل پیش از بازنگری ⇒ نتیجه جوابِ کل نیست، a45 ST.wholeRes)،
      پس در وضعِ ارسالی (بی T3) هم باید بگذرد. دوسویگیِ همان راه: Q31.BN36_STAGE در tests/test_tour1_r36_bind36.js (nB3). */
   let OFF = null;
