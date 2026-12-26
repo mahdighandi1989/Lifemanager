@@ -12,8 +12,8 @@
 | 2 | FCUPD: a new forecast that restates an open row / is a math step of that turn ⇒ update or ONE which-card (s31 t8) | code+test (recorded t8 ⇒ a1 p70 in place) |
 | 3 | FCREAD3: a percent inside a guess item gets the two-readings check; «آخرِ ماه» due kept at t3 (s32 t1/t3) | code+test (t1 card, t3 due 2027-01-20) |
 | 4 | classifier rule for a held forecast completed by her number next turn (tD2 t3, oA1 t3, s20 t3, s31 t4) | FC-HELD: run 4 0 unexplained (base 4), run 3 0 (base 5), run 2 3 (base 8) |
-| 5 | real-model probes ≥3 samples per root-cause turn | todo |
-| 6 | replay table runs 1–4, changes, validate, full replay flags off, gates, docs | todo |
+| 5 | real-model probes ≥3 samples per root-cause turn | DONE: 26 samples / 27 calls / 187 107 tok, 26 PASS (probe_b8, ml2b8_samples.json); look-alike tD2 t16 found A13B span-width ⇒ ML2_A13C |
+| 6 | replay table runs 1–4, changes, validate, full replay flags off, gates, docs | table run4 b8p 10 q, ✗q 0, ✗miss 0, 29/1/0 a2; changes 4 (0 unexplained); validate 514/0; ml2_rec 0 bad; docs DONE (WORKLOG 221, PROGRESS 218, HANDBOOK 156, AUDIT, design, experiences); docs gate 14; node tests + b8/b7/b6_page + fcswitch NO ERRORS; coachctx/shadow/replay + full replay pending |
 
 ## Next step
-Step 5: real-model probes (ml2b8_tools/probe.js, 3 samples each of run4 tD2 t13, s31 t8, s32 t1 + look-alikes). test_ml2_b8 36 NO ERRORS; red-first on 81225f1c src: 22 failed / 14 passed.
+Run coachctx / shadow / replay page tests, then ml2b8_tools/fullreplay.sh (flags off, base S/b8/basepin vs S/b8/pin); fill GATE_PENDING / FULLREPLAY_PENDING in ml2b8_handback.md; hand back.
