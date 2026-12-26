@@ -1,0 +1,236 @@
+{
+ "kit": "run4",
+ "sid": "s32",
+ "turn": 2,
+ "sample": 1,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2",
+  "ML2_FCTOL3",
+  "ML2_A13B",
+  "ML2_FCASK3",
+  "ML2_FCMISS2",
+  "ML2_FCBIND",
+  "ML2_FCHOLD",
+  "ML2_FCHELD2",
+  "ML2_FCEV2",
+  "ML2_FCUPD",
+  "ML2_FCREAD3"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u2",
+   "text": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد. چقدر مطمئنم؟ نمی‌دونم."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه، ۷۰ درصد مطمئنم؛ و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد."
+   }
+  ],
+  "reply": "روشن شد: ۳۰٪ سهمِ فروش از تبلیغات است، نه اطمینان. اگر بخواهی آن را هم پیش‌بینی کنی، چند درصد مطمئنی که سهمِ تبلیغات تا آخرِ ماه به ۳۰٪ برسد؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+     "p": 70,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_fcast_p_1",
+     "kind": "fcast_p",
+     "text": "page question: which number is your confidence in «۳۰ درصد تا آخرِ ماه از تبلیغات میاد»? options: share | confidence",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [
+    {
+     "id": "t1#h1",
+     "field": "fcast",
+     "span": "۳۰ درصد تا آخرِ ماه از تبلیغات میاد",
+     "options": [
+      "share",
+      "confidence"
+     ],
+     "msg_id": "u1"
+    }
+   ],
+   "last_question": {
+    "id": "q_fcast_p_1",
+    "kind": "fcast_p",
+    "text": "page question: which number is your confidence in «۳۰ درصد تا آخرِ ماه از تبلیغات میاد»? options: share | confidence"
+   }
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3799,
+    "candidatesTokenCount": 764,
+    "totalTokenCount": 6497,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3799
+     }
+    ],
+    "thoughtsTokenCount": 1934,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u2",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد. چقدر مطمئنم؟ نمی‌دونم.",
+    "mode": "fix",
+    "target": {
+     "kind": "fcast",
+     "id": "t1#h1",
+     "msg_id": "u1",
+     "old_span": "۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+    },
+    "fix_span": "منظورم سهمه",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_fcast_p_1",
+    "value": "value",
+    "value_span": "منظورم سهمه",
+    "span": "منظورم سهمه: ۳۰ درصدِ فروش از تبلیغات میاد."
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}
