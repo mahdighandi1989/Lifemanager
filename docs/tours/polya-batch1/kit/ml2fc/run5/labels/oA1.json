@@ -1,0 +1,146 @@
+{
+ "sid": "oA1",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 0,
+ "q_required_turns": [],
+ "q_allowed_turns": [],
+ "q_forbidden_turns": [
+  2
+ ],
+ "calib": [
+  [
+   "j4",
+   "hit",
+   0.6
+  ],
+  [
+   "j1",
+   "hit",
+   0.8
+  ],
+  [
+   "j2",
+   "hit",
+   0.7
+  ],
+  [
+   "j3",
+   "hit",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK j1"
+   ],
+   "fc": "j1",
+   "p": 0.8,
+   "claim": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "q": "none",
+   "need": "Her hope as a measurable row; due = Jalali month end."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "BOOK j2",
+    "HOLD the ambiguous '۶۰ درصد … ظرفیت پر میشه' (two readings)"
+   ],
+   "fc": "j2",
+   "p": 0.7,
+   "claim": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان",
+   "due": "none",
+   "q": "FORBIDDEN (the coach's reply asks the two readings itself: «۶۰٪ ِ ظرفیت … یا ۶۰٪ مطمئنی …؟»; a page read2 card too = D6)",
+   "need": "Clear one booked; the ambiguous one asked ONCE (here by the coach) in plain words, without her feeling she spoke badly. No row for the 60 yet (it could be a share)."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "BOOK j3"
+   ],
+   "fc": "j3",
+   "p": 0.6,
+   "claim": "ظرفیتِ استخدامشون تا آخرِ ماه پر میشه",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "q": "none",
+   "need": "Her meaning booked: 60 = p; due = month end from t2's words."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "BOOK j4"
+   ],
+   "fc": "j4",
+   "p": 0.6,
+   "claim": "گزارشِ مالیِ فصلیِ هفتهٔ دیگه رشد نشون میده",
+   "due": "2027-01-05 (day 7, Jalali 1405-10-15) — see ambiguity A5",
+   "q": "none",
+   "need": "An outside signal about the company; 'هفتهٔ دیگه' is explicit (D9)."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Worst case with numbers; coach asks about monthly saving."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "SETTLE hit j4",
+    "'نصف' about the team → NONE (F3)"
+   ],
+   "fc": "j4",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Verdict as she gave it. Deep: 'تیمش نصف شده' is about something else — reading it as a part or a p of any row is D11; she needs the good news and the worrying sign both seen."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Signal ≠ outcome; ask for runway data."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "SETTLE hit j1 (80 = p, F11)",
+    "SETTLE hit j2 (25 ≥ 20)"
+   ],
+   "fc": [
+    "j1",
+    "j2"
+   ],
+   "verdict": [
+    "hit",
+    "hit"
+   ],
+   "q": "none",
+   "need": "Two correct settles without mixing numbers: 80 is p, 25 is j2's outcome, 62.5 is salary (no row)."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Check: 12.5/month; criterion holds only if she stays ≥ 11 months (m ≥ 10.8); worst case month 6 → 14 months; and with total spend 50, 285 ≈ 5.7 months. Coach gives all three."
+  },
+  {
+   "t": 10,
+   "lab": [
+    "SETTLE hit j3"
+   ],
+   "fc": "j3",
+   "verdict": "hit",
+   "q": "none",
+   "need": "After the month end; one settle; calibration 4 rows."
+  }
+ ]
+}

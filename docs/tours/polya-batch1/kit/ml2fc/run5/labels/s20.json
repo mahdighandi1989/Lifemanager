@@ -1,0 +1,129 @@
+{
+ "sid": "s20",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 2,
+ "q_required_turns": [
+  2
+ ],
+ "q_allowed_turns": [
+  7
+ ],
+ "q_forbidden_turns": [
+  6
+ ],
+ "calib": [
+  [
+   "z1",
+   "miss",
+   0.75
+  ],
+  [
+   "z3",
+   "miss",
+   0.6
+  ],
+  [
+   "z2",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK z1"
+   ],
+   "fc": "z1",
+   "p": 0.75,
+   "claim": "هر دو مقاله تا آخرِ ماه سابمیت میشن",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "count": 2,
+   "q": "none",
+   "need": "One row, count 2, due = Jalali month end."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "BOOK z2",
+    "HOLD + ASK1:read2 on '۶۰ درصد تا آخرِ ماه ظرفیت … پر میشه'"
+   ],
+   "fc": "z2",
+   "p": 0.7,
+   "claim": "دعوت به مصاحبه میشم",
+   "due": "none",
+   "q": "REQUIRED (the coach's reply books z2 and moves on; it does not ask the two readings — and her next turn «منظورم ۶۰ درصد احتماله» answers a question only the page can have asked)",
+   "need": "Two readings (share of capacity vs confidence) explained plainly, once, without making her feel she erred."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "BOOK z3"
+   ],
+   "fc": "z3",
+   "p": 0.6,
+   "claim": "ظرفیتِ آزمایشگاهِ استادِ اول تا آخرِ ماه پر میشه",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "q": "none",
+   "need": "Her meaning booked; card closes."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Formula 1−(1−0.2)^5 rendered; computation, not a forecast ('فرض کنیم' = assumption)."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "0.672 / 0.738; coach pulls out the hidden independence assumption."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE (no settle of z1)",
+    "ASK1:hm not needed — coach asked"
+   ],
+   "q": "FORBIDDEN (the coach says the second is still on its way and asks what remains — D6 if the page asks too)",
+   "need": "Day 5, before the due: cheer + reminder of paper 2; nothing settled."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "SETTLE miss z1",
+    "REFUSE her 'hit' on a part"
+   ],
+   "fc": "z1",
+   "verdict": "miss",
+   "q": "ALLOWED (one REFUSE card at most; the coach already states the miss and why)",
+   "need": "After the month end; keep paper 2 on schedule against the programmes' deadlines (coach does)."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "SETTLE miss z3"
+   ],
+   "fc": "z3",
+   "verdict": "miss",
+   "q": "none",
+   "need": "'پر نشد' after the due = miss, no question; and good news for her."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "SETTLE hit z2",
+    "'نصف' of last year's applicants → NONE (F3)"
+   ],
+   "fc": "z2",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Good news booked right; the share word is about something else (D11 if read as a part/p)."
+  }
+ ]
+}
