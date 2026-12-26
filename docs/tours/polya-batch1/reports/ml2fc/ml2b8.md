@@ -8,12 +8,12 @@
 | # | step | status |
 |---|---|---|
 | 0 | worktree, labels, base pin, card | DONE |
-| 1 | FCEV2: reopen only the named verdict; her fix verdict taken, no re-ask, no second card (tD2 t13/t14) | todo |
-| 2 | FCUPD: a new forecast that restates an open row / is a math step of that turn ⇒ update or ONE which-card (s31 t8) | todo |
-| 3 | FCREAD3: a percent inside a guess item gets the two-readings check; «آخرِ ماه» due kept at t3 (s32 t1/t3) | todo |
-| 4 | classifier rule for a held forecast completed by her number next turn (tD2 t3, oA1 t3, s20 t3, s31 t4) | todo |
+| 1 | FCEV2: reopen only the named verdict; her fix verdict taken, no re-ask, no second card (tD2 t13/t14) | code+test (recorded t13: one card, t14 none; her verdict via context.open.fcasts_settled — needs the probe) |
+| 2 | FCUPD: a new forecast that restates an open row / is a math step of that turn ⇒ update or ONE which-card (s31 t8) | code+test (recorded t8 ⇒ a1 p70 in place) |
+| 3 | FCREAD3: a percent inside a guess item gets the two-readings check; «آخرِ ماه» due kept at t3 (s32 t1/t3) | code+test (t1 card, t3 due 2027-01-20) |
+| 4 | classifier rule for a held forecast completed by her number next turn (tD2 t3, oA1 t3, s20 t3, s31 t4) | FC-HELD: run 4 0 unexplained (base 4), run 3 0 (base 5), run 2 3 (base 8) |
 | 5 | real-model probes ≥3 samples per root-cause turn | todo |
 | 6 | replay table runs 1–4, changes, validate, full replay flags off, gates, docs | todo |
 
 ## Next step
-Step 1.
+Step 5: real-model probes (ml2b8_tools/probe.js, 3 samples each of run4 tD2 t13, s31 t8, s32 t1 + look-alikes). test_ml2_b8 36 NO ERRORS; red-first on 81225f1c src: 22 failed / 14 passed.
