@@ -27,6 +27,7 @@ updated_at: "2026-12-24T12:00:00Z"
 updated_at: "2026-12-25T19:00:00Z"
 updated_at: "2026-12-25T23:59:00Z"
 updated_at: "2026-12-26T06:00:00Z"
+updated_at: "2026-12-26T10:00:00Z"
 merged_from: []
 ---
 
@@ -1130,3 +1131,24 @@ depended on how wide the model's span was; it now reads her sentence.
 3. Keep a rule that decides which records an edit touches narrow: the record the edit's own words point to, never every record of the source.
 4. Compare the retries of a structured call, not only the final accepted answer.
 
+
+## Update 2026-12-26 — «her word is her verdict» needs a floor: the record she already gave (Pólya «ml2-b9»)
+
+**What happened.** After the page learned to book a person's new verdict when she objects to an old one, a look-alike showed the cost:
+«I don't accept that verdict; it came true — one box was broken, otherwise 22 would have been enough», while she had said «23 boxes went»
+for the forecast «22 boxes suffice». Booking it would inflate her calibration. The fix keeps the meaning with the model (it reads her new
+verdict) and gives the page only a numeric check it can do without a word list: the row remembers the outcome numbers of the clauses that
+settled it; a flip that brings no new outcome number (the model's own reading of her fix) is held — the old verdict stays, the row is
+marked disputed, the person sees why and keeps the final say on her own ledger page.
+
+**Pitfalls.**
+- Number readers also read number words («one of the boxes» ⇒ 1): «does her objection give a new number?» must come from the model's
+  structured reading of her fix (fix value, the words it replaces), not from every number in her message.
+- Rows written before a new rule have no recorded numbers; treat them as before, never guess.
+- A manual override on a page the store writes through must be marked as manual, or the next sync overwrites it.
+
+### How to Apply Elsewhere
+1. When a user may overturn a recorded judgement, check the overturn against the evidence already on record, and hold (not reject) a
+   contradiction: keep the old value, mark it disputed, show why, leave the final change to the user's own hand.
+2. Record the evidence when the judgement is made (e.g. the numbers it rested on), not when it is disputed.
+3. Decide «is there new evidence?» from the model's structured reading of the edit, not from surface tokens of the message.
