@@ -1,0 +1,289 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7184thacz",
+ "turn": 9,
+ "msg_id": "u9",
+ "at": "2027-01-01T09:00:45.473Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-01",
+   "jalali": "1405-10-11",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u9",
+   "text": "نشد؛ برای من حدود یعنی ±۳. راستی اون ۲۴ دقیقه هم یعنی شد."
+  },
+  "prev": [
+   {
+    "id": "u7",
+    "text": "نه ببخشید، همون درسته، شد؛ نصب شده بود."
+   },
+   {
+    "id": "u8",
+    "text": "آزمونِ آزمایشی ۷۶ شد."
+   }
+  ],
+  "reply": "هر دو با تحملِ خودت: نمرهٔ «حدودِ ۸۰» با ±۳ نشد، و «حدودِ ۲۰ دقیقه» با ۲۴ برای تو شد. آن ۴ نمره در کدام بخشِ آزمون رفت؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این فرمول `=VLOOKUP(A2,$F$2:$G$50,2,FALSE)` جواب نمیده، #N/A میاد.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+     "p": 65
+    },
+    {
+     "id": "t2#fc2",
+     "text": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+     "p": 50
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t7#k1",
+     "target": "",
+     "old": "اکسلِ جدید نصب نشد انگار",
+     "fix": "شد؛ نصب شده بود",
+     "msg_id": "u7"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «تمرین‌ها ۲۴ دقیقه طول کشید.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    },
+    {
+     "id": "q_which_2",
+     "kind": "which",
+     "text": "page question: which reading of «آزمونِ آزمایشی ۷۶ شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "open"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_2",
+    "kind": "which",
+    "text": "page question: which reading of «آزمونِ آزمایشی ۷۶ شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u9\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t2#fc1\",\n      \"outcome\": \"miss\",\n      \"span\": \"نشد\",\n      \"approx_span\": \"حدودِ\"\n    },\n    {\n      \"fc_id\": \"t2#fc2\",\n      \"outcome\": \"hit\",\n      \"span\": \"راستی اون ۲۴ دقیقه هم یعنی شد\",\n      \"approx_span\": \"حدودِ\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [\n    {\n      \"question_id\": \"q_which_2\",\n      \"value\": \"value\",\n      \"value_span\": \"نشد\",\n      \"span\": \"نشد\"\n    }\n  ],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u9",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t2#fc1",
+    "outcome": "miss",
+    "span": "نشد",
+    "approx_span": "حدودِ"
+   },
+   {
+    "fc_id": "t2#fc2",
+    "outcome": "hit",
+    "span": "راستی اون ۲۴ دقیقه هم یعنی شد",
+    "approx_span": "حدودِ"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [
+   {
+    "question_id": "q_which_2",
+    "value": "value",
+    "value_span": "نشد",
+    "span": "نشد"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t9_1",
+   "kind": "Verdict",
+   "at": "2027-01-01T09:00:45.473Z",
+   "src_msg": "u9",
+   "span": "نشد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "fc_id": "t2#fc1",
+    "outcome": "miss"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t9_2",
+   "kind": "Verdict",
+   "at": "2027-01-01T09:00:45.473Z",
+   "src_msg": "u9",
+   "span": "راستی اون ۲۴ دقیقه هم یعنی شد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "fc_id": "t2#fc2",
+    "outcome": "hit",
+    "answers_q": "q_which_1"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t9_3",
+   "kind": "Answer",
+   "at": "2027-01-01T09:00:45.473Z",
+   "src_msg": "u9",
+   "span": "نشد",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t9",
+   "payload": {
+    "question_id": "q_which_2",
+    "value": "value",
+    "value_span": "نشد"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "fcast_verdict",
+   "i": 1,
+   "reason": "FCTOL: her verdict «راستی اون ۲۴ دقیقه هم یعنی شد» rules on the number the page asked her about (q_which_1) — booked, that question closed"
+  }
+ ],
+ "ask": null,
+ "bound": [
+  {
+   "question_id": "q_which_2",
+   "kind": "which",
+   "field": "fcast_verdict",
+   "value": "value",
+   "value_span": "نشد",
+   "span": "نشد",
+   "effect": {
+    "field": "fcast_verdict",
+    "i": "",
+    "src_msg": "u8",
+    "why": "the extractor reports two readings"
+   }
+  }
+ ],
+ "unbound": [],
+ "ms": 17567,
+ "usage": null
+}

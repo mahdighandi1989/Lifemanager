@@ -1,0 +1,259 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h7184thacz",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2026-12-30T09:01:09.254Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-30",
+   "jalali": "1405-10-09",
+   "weekday": "wednesday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "نه ببخشید، همون درسته، شد؛ نصب شده بود."
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "تمرین‌ها ۲۴ دقیقه طول کشید."
+   },
+   {
+    "id": "u6",
+    "text": "اکسلِ جدید نصب نشد انگار."
+   }
+  ],
+  "reply": "خوب شد که وارسی کردی: نسخهٔ جدید نصب بوده، پس پیش‌بینیِ ۷۰ درصدیِ نصب شد.",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "این فرمول `=VLOOKUP(A2,$F$2:$G$50,2,FALSE)` جواب نمیده، #N/A میاد.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+     "p": 65
+    },
+    {
+     "id": "t2#fc2",
+     "text": "حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم",
+     "p": 50
+    },
+    {
+     "id": "t3#fc1",
+     "text": "فردا اکسلِ اداره نسخهٔ جدید نصب میشه",
+     "p": 70,
+     "due": "2026-12-30"
+    }
+   ],
+   "guesses": [],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «تمرین‌ها ۲۴ دقیقه طول کشید.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «تمرین‌ها ۲۴ دقیقه طول کشید.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u7\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t3#fc1\",\n      \"outcome\": \"hit\",\n      \"span\": \"شد؛ نصب شده بود\",\n      \"approx_span\": \"\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"نه ببخشید، همون درسته، شد؛ نصب شده بود\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"said\",\n        \"id\": \"\",\n        \"msg_id\": \"u6\",\n        \"old_span\": \"اکسلِ جدید نصب نشد انگار\"\n      },\n      \"fix_span\": \"شد؛ نصب شده بود\",\n      \"fix_value\": \"\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fc1",
+    "outcome": "hit",
+    "span": "شد؛ نصب شده بود",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "نه ببخشید، همون درسته، شد؛ نصب شده بود",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u6",
+     "old_span": "اکسلِ جدید نصب نشد انگار"
+    },
+    "fix_span": "شد؛ نصب شده بود",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t7_1",
+   "kind": "Verdict",
+   "at": "2026-12-30T09:01:09.254Z",
+   "src_msg": "u7",
+   "span": "شد؛ نصب شده بود",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "fc_id": "t3#fc1",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  },
+  {
+   "id": "ev_t7_2",
+   "kind": "Correction",
+   "at": "2026-12-30T09:01:09.254Z",
+   "src_msg": "u7",
+   "span": "نه ببخشید، همون درسته، شد؛ نصب شده بود",
+   "problem_id": "",
+   "by": "extractor@shadow",
+   "run": "t7",
+   "payload": {
+    "corr_id": "t7#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u6",
+     "old_span": "اکسلِ جدید نصب نشد انگار"
+    },
+    "fix_span": "شد؛ نصب شده بود",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "none"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 11966,
+ "usage": null
+}
