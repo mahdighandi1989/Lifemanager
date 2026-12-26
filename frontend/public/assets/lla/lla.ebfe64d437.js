@@ -68384,12 +68384,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    apart ⇒ ONE «which forecast?» card (s31 t8).
        ML2_FCREAD3 a percent that only a guess item holds is still a percent no item reads as her confidence — held + the two-readings card
                    (FCOMIT / FCREAD2, s32 t1); a new forecast that states again a held percent completes that hold, the held words' due
-                   kept when the claim has none (s32 t3 «by the end of the month»). */
+                   kept when the claim has none (s32 t3 «by the end of the month»).
+       ML2_A13C    (found by the probe of a look-alike) A13B reads her SENTENCE that holds the verdict span when the span alone names nothing
+                   of the forecast (tD2 t16 sample «۴۳ برای من یعنی نشد» of «دربارهٔ هزینه: … سقفم ۴۰ بود»). */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
     ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false,
     ML2_FCASK2: false, ML2_FCREAD2: false, ML2_FCHELD: false, ML2_FCTOL2: false, ML2_FCONE: false, ML2_FCMISS: false, ML2_FCDUE2: false,
     ML2_FCTOL3: false, ML2_A13B: false, ML2_FCASK3: false, ML2_FCMISS2: false, ML2_FCBIND: false, ML2_FCHOLD: false, ML2_FCHELD2: false,
-    ML2_FCEV2: false, ML2_FCUPD: false, ML2_FCREAD3: false };
+    ML2_FCEV2: false, ML2_FCUPD: false, ML2_FCREAD3: false, ML2_A13C: false };
   function flagOn(n) { return EV.FLAGS[n] === true || !!(A && A.Q31 && A.Q31[n] === true); }
   EV.flagOn = flagOn;
   /* contract ml2.x5 (ml2-gaps, STATE ruling 2 of «ml2-s5 DONE»): a quiet hold of these fields is KEPT as a Hold event with its own src_msg and
@@ -68821,7 +68823,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var same7 = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); };
     var names7 = function (sp, ft) { var sr = V.readings(sp), sw = V.words(sp).filter(function (w) { return w.length >= 4; });
       return V.readings(ft).some(function (F) { return sr.some(function (x) { return V.numEq(x, F); }); }) || V.words(ft).some(function (w) { return w.length >= 4 && sw.some(function (x) { return same7(w, x); }); }); };
-    function a13bOk(f, a) { var sp = str(f.span), ft = V.fcText(ctx, f.fc_id); if (!sp || !ft || !names7(sp, ft)) return false;
+    function a13bOk(f, a) { var sp = str(f.span), ft = V.fcText(ctx, f.fc_id); if (!sp || !ft) return false;
+      /* ml2-b8 (ML2_A13C, the real-model probe of run-4 tD2 t16): the model may give her verdict as a narrow span («43 means miss for me») of
+         a sentence that names the forecast («about the cost: 43 means miss for me, my cap was 40») — her SENTENCE that holds the span names it */
+      if (!names7(sp, ft)) { var se8 = flagOn("ML2_A13C") ? V.sentenceOf(text, sp) : ""; if (!se8 || !V.spanIn(sp, se8) || !names7(se8, ft)) return false; }
       var q = ((ctx.open || {}).questions || []).filter(function (x) { return x && str(x.id) === str(a.question_id); })[0], qq = q ? V.quoteIn(str(q.text)) : "";
       if (!qq) return false; var qr = V.readings(qq), qw = V.words(qq).filter(function (w) { return w.length >= 4; });
       return V.readings(sp).some(function (x) { return qr.some(function (y) { return V.numEq(x, y); }); }) || V.words(sp).some(function (w) { return w.length >= 4 && qw.some(function (x) { return same7(w, x); }); }); }

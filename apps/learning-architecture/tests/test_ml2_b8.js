@@ -9,6 +9,7 @@
 //           no previous re-rating ⇒ ONE which-card; the same p ⇒ nothing; a forecast with a claim of its own is booked as before
 //   fcread3 a percent only a guess item holds gets the two-readings card (s32 t1); its restatement completes the hold with the held due
 //           (s32 t3); a guess percent in a message with no forecast, or one an fcast reads, asks nothing
+//   a13c    A13B reads her sentence when the model's verdict span is narrow (the real-model sample of tD2 t16 «۴۳ برای من یعنی نشد»)
 //   prompt  the b8 boundary lines and the settled list only with their flags
 //   classify ml2_classify FC-HELD: the four run-4 FCHELD completions are intended, 0 unexplained FC entries in run 4
 //   runs    over the 487 recorded turns of runs 1–4: no b8 flag changes a turn that is not one of the run-4 root causes (listed)
@@ -24,7 +25,7 @@ const J = x => JSON.stringify(x);
 const B7 = ['ML2_A11', 'ML2_A13', 'ML2_FCKEEP', 'ML2_FCDUE', 'ML2_FCSURE', 'ML2_FCCAL', 'ML2_FCASK', 'ML2_FCTOL', 'ML2_FCOMIT', 'ML2_FCEV', 'ML2_FC',
   'ML2_FCASK2', 'ML2_FCREAD2', 'ML2_FCHELD', 'ML2_FCTOL2', 'ML2_FCONE', 'ML2_FCMISS', 'ML2_FCDUE2',
   'ML2_FCTOL3', 'ML2_A13B', 'ML2_FCASK3', 'ML2_FCMISS2', 'ML2_FCBIND', 'ML2_FCHOLD', 'ML2_FCHELD2'];
-const B8 = ['ML2_FCEV2', 'ML2_FCUPD', 'ML2_FCREAD3'];
+const B8 = ['ML2_FCEV2', 'ML2_FCUPD', 'ML2_FCREAD3', 'ML2_A13C'];
 const K = n => n === 1 ? R.KIT0 : path.join(R.KIT0, '..', 'run' + n), K4 = K(4);
 const rep = (sid, extra, kit, opts) => R.replay(sid, B7.concat(extra || []), kit || K4, Object.assign({ remap: true }, opts || {}));
 const T = (res, t) => res.turns.find(x => x.t === t) || {};
@@ -64,7 +65,7 @@ guard('fcev2', () => {
   /* the store is a pure replay: the fold without her fix restores the hit */
   const M = R.load(B7.concat(['ML2_FCEV2'])), D = withV;   // the replay's own events are not exported; check through EV.without on a fresh fold
   ok(D.fc.length === 6, 'six rows :: ' + D.fc.length);
-  ok(EV0.FLAGS.ML2_FCEV2 === false && EV0.FLAGS.ML2_FCUPD === false && EV0.FLAGS.ML2_FCREAD3 === false, 'default off');
+  ok(EV0.FLAGS.ML2_FCEV2 === false && EV0.FLAGS.ML2_FCUPD === false && EV0.FLAGS.ML2_FCREAD3 === false && EV0.FLAGS.ML2_A13C === false, 'default off');
   void M;
 });
 
@@ -110,6 +111,21 @@ guard('fcread3', () => {
   /* a held completion needs a word of the held words: «۵۰ درصد مطمئنم که ۳۰ درصد میشه» (no word of it) books no completion */
   const nw = rep('s32', ['ML2_FCREAD3'], K4, { subst: { 3: outAt('s32', 3, o => { o.fcast[0].span = '۳۰ درصد می‌رسه'; }) } });
   ok(!has(T(nw, 3).skip, /FCREAD3/), 'no word of the held words: not its completion :: ' + J(T(nw, 3).skip));
+});
+
+guard('a13c', () => {
+  /* the probe's t16 shape: a narrow verdict span and her answer to the parked card q_which_1 (not the card shown right before) */
+  const ed = o => { o.fcast_verdict = [{ fc_id: 't4#fc2', outcome: 'miss', span: '۴۳ برای من یعنی نشد', approx_span: 'حدودِ' }]; o.answers = [{ question_id: 'q_which_1', value: 'value', value_span: 'نشد', span: '۴۳ برای من یعنی نشد' }]; };
+  const on = rep('tD2', ['ML2_A13C'], K4, { subst: { 16: outAt('tD2', 16, ed) } }), off = rep('tD2', [], K4, { subst: { 16: outAt('tD2', 16, ed) } });
+  const m4 = r => fcq(r, /هزینه/);
+  ok(m4(on).outcome === 'miss' && has(T(on, 16).skip, /A13B: /), 'tD2 t16 narrow span: her sentence «دربارهٔ هزینه: … سقفم ۴۰ بود» names m4 ⇒ booked miss, the card closes :: ' + J([T(on, 16).ev, T(on, 16).skip]));
+  ok(m4(off).outcome === '' && has(T(off, 16).skip, /A13: these words are the answer/), 'flag off: held by A13 (m4 open) — the probe\'s failure :: ' + J(T(off, 16).skip));
+  /* look-alike on the recorded t16 context: her message names nothing of the forecast («نشد دیگه.») ⇒ held as before (A13), m4 not settled */
+  const rr = recOf('tD2', 16), M = R.load(B7.concat(['ML2_A13C'])); M.clock.today = rr.ctx.today.iso;
+  const cx = JSON.parse(J(rr.ctx)); cx.msg.text = 'نشد دیگه.'; if (!(cx.open.questions || []).some(q => q.id === 'q_which_1')) cx.open.questions = [{ id: 'q_which_1', kind: 'which', text: 'page question: which reading of «هزینه رو جمع زدم: ۴۳ میلیون شد.»? options: hit | miss', options: ['value', 'skip'], status: 'parked' }];
+  const o3 = JSON.parse(J(rr.out)); o3.fcast_verdict = [{ fc_id: 't4#fc2', outcome: 'miss', span: 'نشد دیگه', approx_span: '' }]; o3.answers = [{ question_id: 'q_which_1', value: 'value', value_span: 'نشد', span: 'نشد دیگه' }];
+  const x3 = M.EV.fromExtract(o3, cx, { at: rr.at, run: 't16', G: M.APP.AGE, log: [] });
+  ok(!x3.events.some(e => e.kind === 'Verdict') && x3.skipped.some(y => /A13: these words are the answer/.test(y.reason)), '«نشد دیگه.» names nothing of the cost forecast: held by A13 as before :: ' + J(x3.skipped.map(y => y.reason)));
 });
 
 guard('prompt', () => {

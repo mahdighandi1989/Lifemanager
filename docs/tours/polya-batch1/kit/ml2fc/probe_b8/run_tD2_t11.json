@@ -1,0 +1,260 @@
+{
+ "kit": "run",
+ "sid": "tD2",
+ "turn": 11,
+ "sample": 1,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2",
+  "ML2_FCTOL3",
+  "ML2_A13B",
+  "ML2_FCASK3",
+  "ML2_FCMISS2",
+  "ML2_FCBIND",
+  "ML2_FCHOLD",
+  "ML2_FCHELD2",
+  "ML2_FCEV2",
+  "ML2_FCUPD",
+  "ML2_FCREAD3"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-01",
+   "jalali": "1405-10-11",
+   "weekday": "friday"
+  },
+  "msg": {
+   "id": "u11",
+   "text": "نه ببخشید، همون درسته، شد؛ پیامکِ مدرسه همین الان اومد، ثبت‌نام شد."
+  },
+  "prev": [
+   {
+    "id": "u9",
+    "text": "مدرسه … فکر کنم ثبت‌نام نشد، هنوز پیامک نیومده."
+   },
+   {
+    "id": "u10",
+    "text": "هزینه رو جمع زدم: ۴۳ میلیون شد."
+   }
+  ],
+  "reply": "چه خبرِ خوبی! پیش‌بینیِ مدرسه با ۷۰٪ درست درآمد. هزینه را هر وقت خواستی خودت داوری کن که «حدودِ ۴۰» برایت شد یا نه.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "due": "2027-01-02"
+    },
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 35
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "due": "2027-01-05"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t6#n1",
+     "name": "پس‌انداز",
+     "value": "140",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۴۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [
+    {
+     "id": "t2#h1",
+     "field": "fcast",
+     "span": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "options": [
+      "(no number: how sure, in percent?)"
+     ],
+     "msg_id": "u2"
+    }
+   ],
+   "fcasts_settled": [
+    {
+     "id": "t4#fc1",
+     "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "p": 70,
+     "outcome": "miss",
+     "msg_id": "u9",
+     "quote": "فکر کنم ثبت‌نام نشد"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3930,
+    "candidatesTokenCount": 769,
+    "totalTokenCount": 6408,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3930
+     }
+    ],
+    "thoughtsTokenCount": 1709,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u11",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t4#fc1",
+    "outcome": "hit",
+    "span": "ثبت‌نام شد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "نه ببخشید، همون درسته، شد؛ پیامکِ مدرسه همین الان اومد، ثبت‌نام شد.",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u9",
+     "old_span": "فکر کنم ثبت‌نام نشد"
+    },
+    "fix_span": "نه ببخشید، همون درسته، شد؛ پیامکِ مدرسه همین الان اومد، ثبت‌نام شد.",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [
+     "verdict"
+    ],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ }
+}

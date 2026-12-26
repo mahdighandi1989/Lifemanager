@@ -1,0 +1,282 @@
+{
+ "kit": "run4",
+ "sid": "tD2",
+ "turn": 16,
+ "sample": 2,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2",
+  "ML2_FCTOL3",
+  "ML2_A13B",
+  "ML2_FCASK3",
+  "ML2_FCMISS2",
+  "ML2_FCBIND",
+  "ML2_FCHOLD",
+  "ML2_FCHELD2",
+  "ML2_FCEV2",
+  "ML2_FCUPD",
+  "ML2_FCREAD3"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-09",
+   "jalali": "1405-10-19",
+   "weekday": "saturday"
+  },
+  "msg": {
+   "id": "u16",
+   "text": "دربارهٔ هزینه: ۴۳ برای من یعنی نشد، سقفم ۴۰ بود."
+  },
+  "prev": [
+   {
+    "id": "u14",
+    "text": "اینترنت وصل شد دیروز."
+   },
+   {
+    "id": "u15",
+    "text": "ودیعه رو نداد، گفت دو هفته دیگه. نشد."
+   }
+  ],
+  "reply": "با تحملِ خودت: سقفت ۴۰ بود و ۴۳ شد، پس پیش‌بینیِ هزینه نشد.",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t4#fc2",
+     "text": "هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه",
+     "p": 35
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t6#n1",
+     "name": "پس‌انداز",
+     "value": "140",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۴۰"
+    }
+   ],
+   "calcs": [],
+   "corrections": [
+    {
+     "id": "t13#k1",
+     "target": "",
+     "old": "باربری اومد، عصرِ شنبه سرِ وقت",
+     "fix": "نشد — دو تا کارتن نیومده بود.",
+     "msg_id": "u13"
+    }
+   ],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «هزینه رو جمع زدم: ۴۳ میلیون شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «هزینه رو جمع زدم: ۴۳ میلیون شد.»? options: hit | miss"
+   },
+   "fcasts_settled": [
+    {
+     "id": "t1#fc1",
+     "text": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+     "p": 80,
+     "outcome": "miss",
+     "msg_id": "u13",
+     "quote": "نشد — دو تا کارتن نیومده بود."
+    },
+    {
+     "id": "t3#fch1",
+     "text": "خونهٔ رشت هم تقریباً مطمئنم پیش از رسیدنِ باربری تخلیه میشه.",
+     "p": 65,
+     "outcome": "hit",
+     "msg_id": "u12",
+     "quote": "خونهٔ رشت هم از پنج‌شنبه خالی بود"
+    },
+    {
+     "id": "t4#fc1",
+     "text": "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه انجام میشه",
+     "p": 70,
+     "outcome": "hit",
+     "msg_id": "u11",
+     "quote": "ثبت‌نام شد"
+    },
+    {
+     "id": "t5#fc1",
+     "text": "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+     "p": 50,
+     "outcome": "miss",
+     "msg_id": "u15",
+     "quote": "ودیعه رو نداد، گفت دو هفته دیگه. نشد."
+    },
+    {
+     "id": "t5#fc2",
+     "text": "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه",
+     "p": 55,
+     "outcome": "hit",
+     "msg_id": "u14",
+     "quote": "اینترنت وصل شد دیروز."
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 4121,
+    "candidatesTokenCount": 637,
+    "totalTokenCount": 7903,
+    "cachedContentTokenCount": 3614,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 4121
+     }
+    ],
+    "cacheTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3614
+     }
+    ],
+    "thoughtsTokenCount": 3145,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u16",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t4#fc2",
+    "outcome": "miss",
+    "span": "۴۳ برای من یعنی نشد",
+    "approx_span": "حدودِ"
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [
+   {
+    "question_id": "q_which_1",
+    "value": "no",
+    "value_span": "نشد",
+    "span": "۴۳ برای من یعنی نشد"
+   }
+  ],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "سقفم ۴۰ بود",
+    "kind": "narration"
+   }
+  ],
+  "uncertain": []
+ }
+}

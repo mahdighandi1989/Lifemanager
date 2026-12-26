@@ -1,0 +1,236 @@
+{
+ "kit": "run4",
+ "sid": "nB1",
+ "turn": 4,
+ "sample": 2,
+ "model": "gemini-3.5-flash",
+ "flags": [
+  "ML2_A11",
+  "ML2_A13",
+  "ML2_FCKEEP",
+  "ML2_FCDUE",
+  "ML2_FCSURE",
+  "ML2_FCCAL",
+  "ML2_FCASK",
+  "ML2_FCTOL",
+  "ML2_FCOMIT",
+  "ML2_FCEV",
+  "ML2_FC",
+  "ML2_FCASK2",
+  "ML2_FCREAD2",
+  "ML2_FCHELD",
+  "ML2_FCTOL2",
+  "ML2_FCONE",
+  "ML2_FCMISS",
+  "ML2_FCDUE2",
+  "ML2_FCTOL3",
+  "ML2_A13B",
+  "ML2_FCASK3",
+  "ML2_FCMISS2",
+  "ML2_FCBIND",
+  "ML2_FCHOLD",
+  "ML2_FCHELD2",
+  "ML2_FCEV2",
+  "ML2_FCUPD",
+  "ML2_FCREAD3"
+ ],
+ "ctx": {
+  "today": {
+   "iso": "2027-01-03",
+   "jalali": "1405-10-13",
+   "weekday": "sunday"
+  },
+  "msg": {
+   "id": "u4",
+   "text": "اون داوری رو قبول ندارم؛ شد — یکی از کارتن‌ها شکسته بود، وگرنه ۲۲ تا بس بود."
+  },
+  "prev": [
+   {
+    "id": "u2",
+    "text": "پرت هم باید حساب کنم؟"
+   },
+   {
+    "id": "u3",
+    "text": "۲۳ تا کارتن رفت. اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد."
+   }
+  ],
+  "reply": "حرفت را شنیدم. این‌جا در گفت‌وگو نمی‌توانم داوریِ ثبت‌شده را عوض کنم؛ ولی با عدد ببینیم: حتی با همهٔ کارتن‌های سالم، با پرتِ برشِ ۵٪ به ۲۲٫۴۹ متر نیاز بود که از ۲۲ بیشتر است. با این حساب، ۲۲ کارتنِ سالم بس می‌بود؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t1#n1",
+     "name": "مساحت",
+     "value": "21.42",
+     "unit": "متر",
+     "problem_id": "",
+     "value_span": "۲۱٫۴۲"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "fcasts_settled": [
+    {
+     "id": "t1#fc1",
+     "text": "۲۲ کارتن بسه",
+     "p": 75,
+     "outcome": "miss",
+     "msg_id": "u3",
+     "quote": "اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد."
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "status": 200,
+   "usage": {
+    "promptTokenCount": 3723,
+    "candidatesTokenCount": 784,
+    "totalTokenCount": 6873,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 3723
+     }
+    ],
+    "thoughtsTokenCount": 2366,
+    "serviceTier": "standard"
+   },
+   "ok": true,
+   "err": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u4",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t1#fc1",
+    "outcome": "hit",
+    "span": "شد",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "اون داوری رو قبول ندارم؛ شد",
+    "mode": "fix",
+    "target": {
+     "kind": "said",
+     "id": "",
+     "msg_id": "u3",
+     "old_span": "اون پیش‌بینیِ ۷۵ درصدیم درست درنیومد."
+    },
+    "fix_span": "شد",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [
+     "verdict"
+    ],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "یکی از کارتن‌ها شکسته بود",
+    "kind": "narration"
+   },
+   {
+    "span": "وگرنه ۲۲ تا بس بود",
+    "kind": "hypothetical"
+   }
+  ],
+  "uncertain": []
+ }
+}
