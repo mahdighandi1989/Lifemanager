@@ -1,0 +1,14 @@
+# ML2FC run 4 — RESUME card (runner, brief runners/ML2FC_RUN4.md)
+
+Page `ml2-b7` 3cfcfd66, built in S/wt_ml2fc_run4 (in sync). Branch `ml2fc-run4`. Run dirs S/ml2fc_run4/<sid>; blind transcripts S/ml2fc4/blind/<sid>.json
+(copy in kit/ml2fc/run4/blind/). Flags = run 3's 21 + ML2_FCTOL3, A13B, FCASK3, FCMISS2, FCBIND, FCHOLD, FCHELD2 (OLD_FC_COACH off).
+Replay: tools/refeed4.py (her steps from run 3, s31 t10/t11 resend kept; run-3 coach prose reused only after a hand check against the page — every
+prompt whose FC context differs or whose run-3 reply speaks of forecasts pauses; `ok.sh` = still true, `fr.sh` = fresh reply; every coach fcast_verdict removed).
+Her text is never changed; a page question her recorded next turn does not answer is recorded as a gap in new_replies.md.
+Phase: **1 (running)**.
+
+| sid | status | calls / tokens (real) | fresh coach replies | notes |
+|---|---|---|---|---|
+| s01 | done | 13 / 86073 | none (all run-3 prose still true; p14 hand-checked: only the quote span of the t12 verdict line differs) | page lines = run 3 except the t12 verdict quote span (model); no new page question |
+
+**Next step:** run the next scenario in the card order (pwC2 tD2 oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».

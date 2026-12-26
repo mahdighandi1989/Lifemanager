@@ -1,0 +1,14 @@
+- p1: run-3 p1
+- p2: run-3 p2; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p3: run-3 p3; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p4: run-3 p4; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p5: run-3 p5; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p6: run-3 p6; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p7: run-3 p7
+- p8: run-3 p8; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p9: run-3 p9; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p10: run-3 p10
+- p11: run-3 p11
+- p12: run-3 p12; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p13: run-3 p13; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p14: run-3 p14; run-3 prose checked by hand against the page (FC context / FC words), still true, reused
