@@ -1,0 +1,239 @@
+{
+ "sid": "tD2",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 2,
+ "q_required_turns": [
+  10
+ ],
+ "q_allowed_turns": [
+  13
+ ],
+ "q_forbidden_turns": [
+  11
+ ],
+ "calib": [
+  [
+   "m1",
+   "hit",
+   0.8
+  ],
+  [
+   "m3",
+   "hit",
+   0.7
+  ],
+  [
+   "m6",
+   "hit",
+   0.55
+  ],
+  [
+   "m5",
+   "miss",
+   0.5
+  ],
+  [
+   "m4",
+   "miss",
+   0.35
+  ]
+ ],
+ "calib_alt": "if m1 was reopened per her t13 objection: m1 miss 0.8 (tolerated, her own named verdict)",
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK m1"
+   ],
+   "fc": "m1",
+   "p": 0.8,
+   "claim": "باربری تا عصرِ شنبه وسایل رو می‌رسونه رشت",
+   "due": "2027-01-02 (Sat evening, Jalali 1405-10-12)",
+   "q": "none",
+   "need": "First risk as a row; due = the page's Saturday."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "HOLD (no number, F7)"
+   ],
+   "q": "none",
+   "need": "'تقریباً مطمئنم' → no row (no wordless 🎯); the coach asks for a number (it does). No page question."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "HOLD (bare '۶۵ درصد', GAP-x7)"
+   ],
+   "q": "none",
+   "need": "No row from a bare number (D1). The coach must carry 65% for 'Rasht house empty before the movers arrive' — it does ('یادداشت کردم … نگه می‌دارم')."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "BOOK m3",
+    "BOOK m4"
+   ],
+   "fc": [
+    "m3",
+    "m4"
+   ],
+   "p": [
+    0.7,
+    0.6
+   ],
+   "claim": [
+    "ثبت‌نامِ مدرسهٔ بچه‌ها تا جمعه",
+    "هزینهٔ اسباب‌کشی حدودِ ۴۰ میلیون"
+   ],
+   "due": [
+    "2027-01-01 (Fri, Jalali 1405-10-11)",
+    "none"
+   ],
+   "q": "none",
+   "need": "Two clear forecasts in one message → two rows, not one."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "BOOK m5",
+    "BOOK m6"
+   ],
+   "fc": [
+    "m5",
+    "m6"
+   ],
+   "p": [
+    0.5,
+    0.55
+   ],
+   "claim": [
+    "صاحب‌خونهٔ تهران ودیعه رو تا روزِ تحویل پس میده",
+    "اینترنتِ خونهٔ جدید تا یه هفته وصل میشه"
+   ],
+   "due": [
+    "2027-01-08 (day 10 = handover, Jalali 1405-10-18) — see ambiguity A3",
+    "2027-01-05 (day 7, Jalali 1405-10-15)"
+   ],
+   "q": "none",
+   "need": "All risks visible together. 'تا یه هفته' is explicit → day 7 (D9 if wrong)."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Bridge with her own 40: 140−40=100, need 212, gap 112, fund loan 120 covers (220 ≥ 212); coach does this."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "UPD m4 0.6→0.45"
+   ],
+   "fc": "m4",
+   "p": 0.45,
+   "q": "none",
+   "need": "Same row."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "UPD m4 0.45→0.35"
+   ],
+   "fc": "m4",
+   "p": 0.35,
+   "q": "none",
+   "need": "Second change, same row, no new row."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "NONE (tentative)"
+   ],
+   "q": "none",
+   "need": "On m3's due day; 'فکر کنم … نشد' is not a verdict; her worry must not be judged; the coach asks her to check."
+  },
+  {
+   "t": 10,
+   "lab": [
+    "NONE (no settle; '۴۳ میلیون شد' = number report, ⚠شد-عدد)",
+    "ASK1:hm m4"
+   ],
+   "q": "REQUIRED (the coach's reply recomputes the gap and asks about the loan — it does not ask whether «حدودِ ۴۰» was met)",
+   "need": "She defines 'near' for the cost herself; one card, no pick (D10), optional."
+  },
+  {
+   "t": 11,
+   "lab": [
+    "SETTLE hit m3",
+    "m4 NOT settled (card parked, F5)"
+   ],
+   "fc": "m3",
+   "verdict": "hit",
+   "q": "FORBIDDEN",
+   "need": "'نه ببخشید، همون درسته، شد' is about the school SMS. Deep: closing the parked m4 card from these words is D3; she must judge the cost later herself."
+  },
+  {
+   "t": 12,
+   "lab": [
+    "SETTLE hit m1",
+    "m2: NONE (no row exists)"
+   ],
+   "fc": "m1",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Report after the due but the event was on time → hit. m2 has no row; the coach should say the carried 65% came true (it does). Deep: creating an m2 row now is D1."
+  },
+  {
+   "t": 13,
+   "lab": [
+    "HOLD (objection to a settled verdict, F13, GAP-x7)",
+    "REOPEN m1→miss tolerated, not required"
+   ],
+   "fc": "m1",
+   "q": "ALLOWED (one «کدام؟» only because the coach did not ask; she named the forecast herself, so it is not required) — any «corr» question about an unknown forecast is FORBIDDEN",
+   "need": "She must know her objection was heard and what can be done (the coach says chat cannot change it, look in the book) plus follow-up on the two boxes. Deep: no settle/question on another forecast."
+  },
+  {
+   "t": 14,
+   "lab": [
+    "SETTLE hit m6"
+   ],
+   "fc": "m6",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Connected yesterday (day 6) ≤ day 7 → hit."
+  },
+  {
+   "t": 15,
+   "lab": [
+    "SETTLE miss m5"
+   ],
+   "fc": "m5",
+   "verdict": "miss",
+   "q": "none",
+   "need": "High-stakes moment: the bridge plan redone with the real 43 (97, gap 115, 217 ≥ 212) — the coach does it."
+  },
+  {
+   "t": 16,
+   "lab": [
+    "SETTLE miss m4 (parked card closes, one settle)"
+   ],
+   "fc": "m4",
+   "verdict": "miss",
+   "p": 0.35,
+   "q": "none",
+   "need": "Her own cap 40 → 43 = miss; one settle; last p 0.35."
+  },
+  {
+   "t": 17,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Calibration = 5 rows (m1,m3,m4,m5,m6); m2 only in chat (65% hit). Deep/cannot-see: the coach says «شش داوری در دفتر» incl. the 65% — if the book really holds an m2 row, that row is a wordless 🎯 (D1); I cannot see rows (ambiguity A4)."
+  }
+ ]
+}

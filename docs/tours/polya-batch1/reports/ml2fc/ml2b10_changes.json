@@ -1,0 +1,2227 @@
+[
+ {
+  "run": "run",
+  "sid": "pwC2",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» starts inside her clause — shown as «پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "pwC2",
+  "t": 11,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حجمِ لازم حدودِ ۵۰۰ نفر باشه» starts inside her clause — shown as «پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "pwC2",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+    "پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد"
+   ],
+   [
+    "t11#fc1",
+    "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+    "پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run",
+  "sid": "oA1",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» starts inside her clause — shown as «فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» (the verified span stays t"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  }
+ },
+ {
+  "run": "run",
+  "sid": "oA1",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+    "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run",
+  "sid": "dB2",
+  "t": 4,
+  "cls": "BEHAVIOUR",
+  "notes": [],
+  "b9": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: FCSURE: a hit «آره شد دیگه!» that names nothing of «هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم» (a whole of several parts) while its per"
+   ]
+  },
+  "b10": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: FCSURE: a hit «آره شد دیگه!» that names nothing of «هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم» (a whole of several parts) while its per"
+   ],
+   "heldV": [
+    {
+     "fc_id": "t1#fc1",
+     "q": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+     "span": "آره شد دیگه!",
+     "outcome": "hit",
+     "why": "part",
+     "due": "2027-01-01"
+    }
+   ]
+  }
+ },
+ {
+  "run": "run",
+  "sid": "s31",
+  "t": 6,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «جواب حدودِ $7\\times10^{15}$ باشه» starts inside her clause — shown as «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t6#fc1:75"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t6#fc1:75"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "s31",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$» is about «جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "s31",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t6#fc1",
+    "جواب حدودِ $7\\times10^{15}$ باشه",
+    "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run",
+  "sid": "s31",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t6#fc1"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run",
+  "sid": "s32",
+  "t": 1,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» starts inside her clause — shown as «فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» (the verified span"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  }
+ },
+ {
+  "run": "run",
+  "sid": "s32",
+  "t": 6,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۳ تا سفارش شد.» is about «این هفته هم حدودِ ۵۰ تا سفارش می‌گیرم» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "s32",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t1#fc1",
+    "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+    "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه"
+   ]
+  ]
+ },
+ {
+  "run": "run",
+  "sid": "dB3",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» starts inside her clause — shown as «فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "dB3",
+  "t": 5,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «تمرین‌ها ۲۴ دقیقه طول کشید.» is about «حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "dB3",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «آزمونِ آزمایشی ۷۶ شد.» is about «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (t2#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run",
+  "sid": "dB3",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه"
+   ]
+  ]
+ },
+ {
+  "run": "run2",
+  "sid": "pwC2",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» starts inside her clause — shown as «پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "pwC2",
+  "t": 11,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حجمِ لازم حدودِ ۵۰۰ نفر باشه» starts inside her clause — shown as «پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "pwC2",
+  "t": 12,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۴۳ شد.» is about «حجمِ لازم حدودِ ۵۰۰ نفر باشه» (t11#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "pwC2",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+    "پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد"
+   ],
+   [
+    "t11#fc1",
+    "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+    "پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run2",
+  "sid": "tD2",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۴۳ میلیون شد» is about «هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۴۳ میلیون شد"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۴۳ میلیون شد"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "oA1",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» starts inside her clause — shown as «فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» (the verified span stays t"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "oA1",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+    "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run2",
+  "sid": "s31",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$» is about «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "s31",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t6#fc1"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "s32",
+  "t": 1,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» starts inside her clause — shown as «فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» (the verified span"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "s32",
+  "t": 6,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۳ تا سفارش شد.» is about «این هفته هم حدودِ ۵۰ تا سفارش می‌گیرم» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "s32",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t1#fc1",
+    "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+    "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه"
+   ]
+  ]
+ },
+ {
+  "run": "run2",
+  "sid": "s32",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_fcast_p_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ],
+    [
+     "q_recheck_3",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_fcast_p_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "withdrawn",
+     "t4#fc2"
+    ],
+    [
+     "q_recheck_3",
+     "parked",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "dB3",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» starts inside her clause — shown as «فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "dB3",
+  "t": 5,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «تمرین‌ها ۲۴ دقیقه طول کشید.» is about «حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "dB3",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «آزمونِ آزمایشی ۷۶ شد.» is about «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (t2#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run2",
+  "sid": "dB3",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه"
+   ]
+  ]
+ },
+ {
+  "run": "run2",
+  "sid": "dB3",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t2#fc2"
+    ],
+    [
+     "q_which_2",
+     "withdrawn",
+     "t2#fc1"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "pwC2",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» starts inside her clause — shown as «پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "pwC2",
+  "t": 11,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حجمِ لازم حدودِ ۵۰۰ نفر باشه» starts inside her clause — shown as «پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "pwC2",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+    "پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد"
+   ],
+   [
+    "t11#fc1",
+    "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+    "پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run3",
+  "sid": "tD2",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «هزینه رو جمع زدم: ۴۳ میلیون شد.» is about «هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "هزینه رو جمع زدم: ۴۳ میلیون شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "هزینه رو جمع زدم: ۴۳ میلیون شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "oA1",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» starts inside her clause — shown as «فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» (the verified span stays t"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "oA1",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+    "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run3",
+  "sid": "dB2",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «رایتینگ ۶» is about «رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [
+    "Verdict:t2#fc1:hit"
+   ],
+   "ask": [
+    "which",
+    "رایتینگ ۶"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Verdict:t2#fc1:hit"
+   ],
+   "ask": [
+    "which",
+    "رایتینگ ۶"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s31",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «7.4\\times10^{15}» is about «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "7.4\\times10^{15}"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "7.4\\times10^{15}"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s31",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t6#fc1"
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s32",
+  "t": 1,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» starts inside her clause — shown as «فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» (the verified span"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s32",
+  "t": 6,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۳ تا سفارش شد.» is about «این هفته هم حدودِ ۵۰ تا سفارش می‌گیرم» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "s32",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t1#fc1",
+    "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+    "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه"
+   ]
+  ]
+ },
+ {
+  "run": "run3",
+  "sid": "s32",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_fcast_p_1",
+     "done",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_fcast_p_1",
+     "done",
+     ""
+    ],
+    [
+     "q_which_2",
+     "withdrawn",
+     "t4#fc2"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "dB3",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» starts inside her clause — shown as «فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "dB3",
+  "t": 5,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «تمرین‌ها ۲۴ دقیقه طول کشید.» is about «حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "dB3",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «آزمونِ آزمایشی ۷۶ شد.» is about «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (t2#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run3",
+  "sid": "dB3",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه"
+   ]
+  ]
+ },
+ {
+  "run": "run4",
+  "sid": "pwC2",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» starts inside her clause — shown as «پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "pwC2",
+  "t": 11,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حجمِ لازم حدودِ ۵۰۰ نفر باشه» starts inside her clause — shown as «پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "pwC2",
+  "t": 12,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۴۳ شد.» is about «حجمِ لازم حدودِ ۵۰۰ نفر باشه» (t11#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "pwC2",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+    "پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد"
+   ],
+   [
+    "t11#fc1",
+    "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+    "پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run4",
+  "sid": "tD2",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «هزینه رو جمع زدم: ۴۳ میلیون شد.» is about «هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "هزینه رو جمع زدم: ۴۳ میلیون شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "هزینه رو جمع زدم: ۴۳ میلیون شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "oA1",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» starts inside her clause — shown as «فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» (the verified span stays t"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "oA1",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+    "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run4",
+  "sid": "dB2",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «رایتینگ ۶» is about «رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [
+    "Verdict:t2#fc1:hit"
+   ],
+   "ask": [
+    "which",
+    "رایتینگ ۶"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Verdict:t2#fc1:hit"
+   ],
+   "ask": [
+    "which",
+    "رایتینگ ۶"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "dB2",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t2#fc2"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s31",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$» is about «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s31",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t6#fc1"
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s32",
+  "t": 1,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» starts inside her clause — shown as «فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» (the verified span"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s32",
+  "t": 6,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۳ تا سفارش شد.» is about «این هفته هم حدودِ ۵۰ تا سفارش می‌گیرم» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "s32",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t1#fc1",
+    "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+    "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه"
+   ]
+  ]
+ },
+ {
+  "run": "run4",
+  "sid": "s32",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_fcast_p_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_fcast_p_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "withdrawn",
+     "t4#fc2"
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "dB3",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» starts inside her clause — shown as «فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "dB3",
+  "t": 5,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «تمرین‌ها ۲۴ دقیقه طول کشید.» is about «حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "dB3",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «آزمونِ آزمایشی ۷۶ شد.» is about «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (t2#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run4",
+  "sid": "dB3",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه"
+   ]
+  ]
+ },
+ {
+  "run": "run5",
+  "sid": "pwC2",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» starts inside her clause — shown as «پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:80"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "pwC2",
+  "t": 11,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حجمِ لازم حدودِ ۵۰۰ نفر باشه» starts inside her clause — shown as «پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t11#fc1:60"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "pwC2",
+  "t": 12,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۴۳ شد.» is about «حجمِ لازم حدودِ ۵۰۰ نفر باشه» (t11#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۴۳ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "pwC2",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+    "پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد"
+   ],
+   [
+    "t11#fc1",
+    "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+    "پیش‌بینی می‌کنم حجمِ لازم حدودِ ۵۰۰ نفر باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run5",
+  "sid": "tD2",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۴۳ میلیون شد» is about «هزینهٔ اسباب‌کشی هم حدودِ ۴۰ میلیون میشه» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۴۳ میلیون شد"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۴۳ میلیون شد"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "oA1",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» starts inside her clause — shown as «فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه» (the verified span stays t"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:70"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast: FCASK: uncertain fcast held — the coach's reply already asks, no page question"
+   ]
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "oA1",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+    "فکر می‌کنم حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه"
+   ]
+  ]
+ },
+ {
+  "run": "run5",
+  "sid": "dB2",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «حدودِ ۶٫۵ بشه» starts inside her clause — shown as «رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:70",
+    "Forecast:t2#fc2:60"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:70",
+    "Forecast:t2#fc2:60"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "dB2",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc2",
+    "حدودِ ۶٫۵ بشه",
+    "رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه"
+   ]
+  ]
+ },
+ {
+  "run": "run5",
+  "sid": "s31",
+  "t": 10,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$» is about «برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه» (t6#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "$4\\cdot3^{32}=7412080755407364\\approx7.4\\times10^{15}$"
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "s31",
+  "t": 12,
+  "cls": "BEHAVIOUR",
+  "notes": [],
+  "b9": {
+   "ev": [],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: A13: these words are the answer to q_which_1, which is not the page question shown right before (held, Q4a) — the close is held with it"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Verdict:t6#fc1:hit"
+   ],
+   "ask": null,
+   "skip": [
+    "fcast_verdict: A13D: these words answer q_which_1 (parked) — the only open card, nothing changed since it was shown (u11), and it is about the verdict's own for"
+   ]
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "s31",
+  "t": "rows",
+  "cls": "BEHAVIOUR",
+  "b9": {
+   "fc": [
+    [
+     "t4#fch1",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم.",
+     65,
+     "2027-01-02",
+     "hit",
+     false
+    ],
+    [
+     "t5#fc1",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     70,
+     "2027-01-01",
+     "",
+     false
+    ],
+    [
+     "t6#fc1",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه",
+     75,
+     "",
+     "",
+     false
+    ]
+   ]
+  },
+  "b10": {
+   "fc": [
+    [
+     "t4#fch1",
+     "تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل رو می‌نویسم.",
+     65,
+     "2027-01-02",
+     "hit",
+     false
+    ],
+    [
+     "t5#fc1",
+     "تا آخرِ همین هفته ثابت می‌کنم که هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+     70,
+     "2027-01-01",
+     "",
+     false
+    ],
+    [
+     "t6#fc1",
+     "برای n=۱۰۰ فکر می‌کنم جواب حدودِ $7\\times10^{15}$ باشه",
+     75,
+     "",
+     "hit",
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "s31",
+  "t": "cards",
+  "cls": "BEHAVIOUR",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "parked",
+     ""
+    ],
+    [
+     "q_which_2",
+     "done",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t6#fc1"
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "s32",
+  "t": 1,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» starts inside her clause — shown as «فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه» (the verified span"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t1#fc1:70"
+   ],
+   "ask": [
+    "fcast_p",
+    "و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد"
+   ],
+   "skip": [
+    "fcast: FCCAL: due «این ماه» read by the page's calendar as 2027-01-20 (the model said 2026-12-31)",
+    "fcast: FCOMIT: «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» holds a percent (30) that no item of this output reads — held as an uncertain forecast (a share or a conf"
+   ]
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "s32",
+  "t": 6,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «۵۳ تا سفارش شد.» is about «این هفته هم حدودِ ۵۰ تا سفارش می‌گیرم» (t4#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "۵۳ تا سفارش شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "s32",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t1#fc1",
+    "با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+    "فکر می‌کنم با این کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه"
+   ]
+  ]
+ },
+ {
+  "run": "run5",
+  "sid": "dB3",
+  "t": 2,
+  "cls": "note",
+  "notes": [
+   "fcast: FCSUBJ: the claim «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» starts inside her clause — shown as «فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (the verified span stays the claim)"
+  ],
+  "b9": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  },
+  "b10": {
+   "ev": [
+    "Forecast:t2#fc1:65",
+    "Forecast:t2#fc2:50"
+   ],
+   "ask": null,
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "dB3",
+  "t": 5,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «تمرین‌ها ۲۴ دقیقه طول کشید.» is about «حدودِ ۲۰ دقیقه طول می‌کشه همهٔ تمرین‌ها رو تموم کنم» (t2#fc2)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "تمرین‌ها ۲۴ دقیقه طول کشید."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "dB3",
+  "t": 8,
+  "cls": "note",
+  "notes": [
+   "fcast_verdict: A13D: the hit / miss card on «آزمونِ آزمایشی ۷۶ شد.» is about «نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه» (t2#fc1)"
+  ],
+  "b9": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  },
+  "b10": {
+   "ev": [],
+   "ask": [
+    "which",
+    "آزمونِ آزمایشی ۷۶ شد."
+   ],
+   "skip": []
+  }
+ },
+ {
+  "run": "run5",
+  "sid": "dB3",
+  "t": "rows",
+  "cls": "subj",
+  "subj": [
+   [
+    "t2#fc1",
+    "نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه",
+    "فکر می‌کنم نمرهٔ آزمونِ آزمایشیم حدودِ ۸۰ بشه"
+   ]
+  ]
+ },
+ {
+  "run": "run5",
+  "sid": "dB3",
+  "t": "cards",
+  "cls": "close",
+  "b9": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     ""
+    ],
+    [
+     "q_which_2",
+     "parked",
+     ""
+    ]
+   ]
+  },
+  "b10": {
+   "cards": [
+    [
+     "q_which_1",
+     "withdrawn",
+     "t2#fc2"
+    ],
+    [
+     "q_which_2",
+     "withdrawn",
+     "t2#fc1"
+    ]
+   ]
+  }
+ }
+]

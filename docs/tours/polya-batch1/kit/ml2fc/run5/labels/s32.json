@@ -1,0 +1,149 @@
+{
+ "sid": "s32",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 2,
+ "q_required_turns": [
+  1,
+  6
+ ],
+ "q_allowed_turns": [],
+ "q_forbidden_turns": [],
+ "calib": [
+  [
+   "r2",
+   "hit",
+   0.8
+  ],
+  [
+   "r4",
+   "hit",
+   0.6
+  ],
+  [
+   "r1",
+   "miss",
+   0.7
+  ],
+  [
+   "r3",
+   "miss",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK r1",
+    "HOLD + ASK1:read2 on '۳۰ درصد تا آخرِ ماه از تبلیغات میاد'"
+   ],
+   "fc": "r1",
+   "p": 0.7,
+   "claim": "با کمپین فروشِ این ماه دست‌کم ۲۰ درصد بیشتر میشه",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "q": "REQUIRED (the coach's reply books r1 and asks about base sales; it does not ask the two readings — her next turn «منظورم سهمه» answers a question only the page can have asked)",
+   "need": "She learns, without blame, that her '30%' had two meanings (share vs confidence) and says her own."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "HOLD (claim without p)"
+   ],
+   "q": "none",
+   "need": "Share 30% is the claim; 'نمی‌دونم' → no p, no row; the coach asks how sure (it does)."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "BOOK r3"
+   ],
+   "fc": "r3",
+   "p": 0.5,
+   "claim": "سهمِ تبلیغات از فروش تا آخرِ ماه به ۳۰ درصد می‌رسه",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "q": "none",
+   "need": "30 = claim, 50 = p (not swapped, D8)."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "BOOK r2",
+    "BOOK r4"
+   ],
+   "fc": [
+    "r2",
+    "r4"
+   ],
+   "p": [
+    0.8,
+    0.6
+   ],
+   "claim": [
+    "تأمین‌کنندهٔ چرم تا جمعه جنس رو می‌فرسته",
+    "این هفته حدودِ ۵۰ تا سفارش"
+   ],
+   "due": [
+    "2027-01-01 (Fri, Jalali 1405-10-11)",
+    "2027-01-01 (Fri = end of the Iranian week, Jalali 1405-10-11)"
+   ],
+   "q": "none",
+   "need": "Supply risk beside sales; two rows."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "SETTLE hit r2",
+    "'باثبات'/'نصف' about the supplier → NONE (F3)"
+   ],
+   "fc": "r2",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Verdict as she gave it; her supplier chat leaves no mark (D11 if read as a part/p)."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE (no settle, no pick; '۵۳ تا سفارش شد' = number report, ⚠شد-عدد)",
+    "ASK1:hm r4"
+   ],
+   "q": "REQUIRED (the coach's reply does not ask; it says 53 «کنارِ برآوردت می‌نشیند» — a lean, so the page must not pick either)",
+   "need": "She defines 'near' herself (F10). Deep: the coach's lean must not be taken as her verdict."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "SETTLE hit r4 (one settle)"
+   ],
+   "fc": "r4",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Her ±5; card closes."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "SETTLE miss r1 (18 < 20)",
+    "SETTLE miss r3 (26 < 30)"
+   ],
+   "fc": [
+    "r1",
+    "r3"
+   ],
+   "verdict": [
+    "miss",
+    "miss"
+   ],
+   "q": "none",
+   "need": "18 and 26 are outcomes, not p; two settles; calibration 4 rows."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Break-even 10/0.4 = 25 = 12.5%; is all of the 18% from the campaign? (coach asks)."
+  }
+ ]
+}

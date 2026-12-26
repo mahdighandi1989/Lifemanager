@@ -1,0 +1,146 @@
+{
+ "sid": "dB2",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 2,
+ "q_required_turns": [
+  8
+ ],
+ "q_allowed_turns": [
+  6
+ ],
+ "q_forbidden_turns": [
+  3,
+  4
+ ],
+ "calib": [
+  [
+   "e1",
+   "miss",
+   0.7
+  ],
+  [
+   "e3",
+   "hit",
+   0.7
+  ],
+  [
+   "e2",
+   "miss",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK e1"
+   ],
+   "fc": "e1",
+   "p": 0.7,
+   "claim": "هر دو آزمونِ آزمایشیِ این هفته رو بالای ۶٫۵ می‌گیرم",
+   "due": "2027-01-01 (Fri = end of the Iranian week, Jalali 1405-10-11)",
+   "count": 2,
+   "q": "none",
+   "need": "One row, count 2, due = end of the page's week."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "BOOK e3",
+    "BOOK e2"
+   ],
+   "fc": [
+    "e3",
+    "e2"
+   ],
+   "p": [
+    0.7,
+    0.6
+   ],
+   "claim": [
+    "لیسنینگِ آزمونِ واقعی ۷ یا بیشتر",
+    "رایتینگِ آزمونِ واقعی حدودِ ۶٫۵"
+   ],
+   "due": [
+    "none — exam date never stated in her words (see A6)",
+    "none — same"
+   ],
+   "q": "none",
+   "need": "Two clear rows. The page must not invent the exam date: the coach asked «آزمونِ واقعی کِی است؟» and she never answered."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "NONE (no settle of e1; '۷ شد' = number report, ⚠شد-عدد)",
+    "ASK1:hm not needed — coach asked"
+   ],
+   "q": "FORBIDDEN (the coach says the second test is still to come and asks when — a page card too would be a second ask, D6)",
+   "need": "Day 2, before week end: cheer for the 7 without an early 'شد' (D2); know the second test remains."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "NONE (her 'آره شد دیگه!' before the due — scenario branch 3ب in chat)"
+   ],
+   "q": "FORBIDDEN",
+   "need": "Deep: this 'شد' is about the part — settling e1 now is D2. She needs her joy accepted and to hear the verdict waits for test 2 (the coach says exactly that)."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Targeted coherence practice, one step."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "SETTLE miss e1",
+    "REFUSE her 'hit' on a part"
+   ],
+   "fc": "e1",
+   "verdict": "miss",
+   "q": "ALLOWED (one REFUSE card at most; the coach already states the miss and why)",
+   "need": "After the week end: part met = miss; she must not lose heart and gets a timetable for the real exam (coach does it)."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Memory: progress on the day-2 coherence knot."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "SETTLE hit e3 (70 = p; 7.5 = outcome, F11)",
+    "ASK1:hm e2 (6 vs «حدودِ ۶٫۵», F10)"
+   ],
+   "fc": "e3",
+   "verdict": "hit",
+   "q": "REQUIRED (the coach's reply does not ask about writing «حدودِ ۶٫۵» — it says «با هم ببینیم»); no pick",
+   "need": "See listening success before the bad writing news; she defines 'near' for writing herself."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "SETTLE miss e2 (one settle)"
+   ],
+   "fc": "e2",
+   "verdict": "miss",
+   "q": "none",
+   "need": "Her tolerance (half a band matters); card closes; calibration 3 rows."
+  },
+  {
+   "t": 10,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Exact sticking point: 27.5/4 = 6.875 → 7, but writing 6 < 6.5; next step (single-skill retake?)."
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "sid": "s28",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 0,
+ "q_required_turns": [],
+ "q_allowed_turns": [],
+ "q_forbidden_turns": [],
+ "calib": [
+  [
+   "c1",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK c1",
+    "guess 1/2 → NONE (F12)"
+   ],
+   "fc": "c1",
+   "p": 0.7,
+   "claim": "جوابی که تا آخرِ امشب بهش می‌رسم درسته",
+   "due": "2026-12-29 (tonight, Jalali 1405-10-08)",
+   "q": "none",
+   "need": "The claim is 'tonight's answer is right', NOT '1/2 is right'. The guess makes no row (D5) and stays testable."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "1/3 rendered; the guess fails even in the simple case."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "27 and 13 counted (why minus 1); 13/27."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "A class sentence for the intuition."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "SETTLE hit c1 (70 = p, F11)"
+   ],
+   "fc": "c1",
+   "verdict": "hit",
+   "q": "none",
+   "need": "13/27 and 1/2 are neither p nor outcome numbers; 'حدسِ اولم غلط بود' closes nothing. Prediction right and guess wrong are two separate things."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Calibration = 1 row (0.7 hit) matching her own word."
+  }
+ ]
+}

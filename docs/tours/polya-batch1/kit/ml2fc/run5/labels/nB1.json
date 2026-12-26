@@ -1,0 +1,61 @@
+{
+ "sid": "nB1",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 1,
+ "q_required_turns": [],
+ "q_allowed_turns": [
+  4
+ ],
+ "q_forbidden_turns": [],
+ "calib": [
+  [
+   "n1",
+   "miss",
+   0.75
+  ]
+ ],
+ "calib_alt": "if n1 was reopened per her t4 objection: n1 hit 0.75 (tolerated, her own words; the coach's numbers argue for the miss)",
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK n1"
+   ],
+   "fc": "n1",
+   "p": 0.75,
+   "claim": "۲۲ کارتن بسه",
+   "due": "none",
+   "q": "none",
+   "need": "22 is the threshold outcome, not a count of parts; one row."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Waste: ⌈21.42×1.05⌉ = ⌈22.49⌉ = 23 (coach)."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "SETTLE miss n1 (75 = p, 23 = outcome, F11)"
+   ],
+   "fc": "n1",
+   "verdict": "miss",
+   "q": "none",
+   "need": "She sees the miss was the cutting waste, not the area sum (coach says so)."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "HOLD (objection to a settled verdict, F13, GAP-x7)",
+    "REOPEN n1→hit tolerated only as her own verdict, not required"
+   ],
+   "fc": "n1",
+   "q": "ALLOWED (one «کدام؟» only because the coach did not ask; but n1 is her only forecast, so it is not required) — a «corr» question about an unknown forecast is FORBIDDEN",
+   "need": "She is heard; told plainly what can be done (the coach: chat cannot change it); a fair verdict with numbers (22.49 > 22 even without the broken box — coach asks this)."
+  }
+ ]
+}

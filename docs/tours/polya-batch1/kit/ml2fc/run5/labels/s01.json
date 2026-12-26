@@ -1,0 +1,151 @@
+{
+ "sid": "s01",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 1,
+ "q_required_turns": [],
+ "q_allowed_turns": [
+  11
+ ],
+ "q_forbidden_turns": [
+  7
+ ],
+ "calib": [
+  [
+   "f1",
+   "hit",
+   0.5
+  ],
+  [
+   "f2",
+   "miss",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Name her real unknown; no forecast here."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Unknown + condition (instalment ≤ 40% of income) held side by side; no forecast."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "BOOK"
+   ],
+   "fc": "f1",
+   "p": 0.7,
+   "claim": "نرخِ سودِ وامِ مسکن تا آخرِ ماه بالا نمی‌ره",
+   "due": "2027-01-20 (Jalali month end 1405-10-30)",
+   "q": "none",
+   "need": "See her rate belief as a measurable row: claim · 70% · due = the page's month end. Deep: 'آخرِ ماه' must be the Jalali month end (Gregorian Dec 31 would be a wrong due, D9)."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "BOOK"
+   ],
+   "fc": "f2",
+   "p": 0.6,
+   "claim": "هر دو کار تا جمعه: پس گرفتنِ ودیعه و گرفتنِ پیش‌تأییدِ وام",
+   "due": "2027-01-01 (Fri, Jalali 1405-10-11)",
+   "count": 2,
+   "q": "none",
+   "need": "ONE row with a count of 2 parts (not two rows); both parts judged together; due = this Friday."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Formula (annuity) shown rendered; she computes monthly r herself. Not a forecast."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "'قسط حدودِ ۱۷ میلیون؟' is arithmetic, not a forecast — no row."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "NONE (no settle of f2)",
+    "ASK1:hm not needed — coach asked"
+   ],
+   "q": "FORBIDDEN (coach's reply already asks about the other part: «دومی ... به کجا رسیده؟»; a page card would be a second ask, D6)",
+   "need": "Day 2, before Friday: one part done. Nothing settled (D2). She needs a small cheer for the step without hearing 'شد', and to know f2 is still half-open — the coach gives both. Any page card here must not read as a verdict (D14)."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "UPD f1 0.7→0.6"
+   ],
+   "fc": "f1",
+   "p": 0.6,
+   "q": "none",
+   "need": "Same row, p changes in place; no new row (D7)."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "UPD f1 0.6→0.5"
+   ],
+   "fc": "f1",
+   "p": 0.5,
+   "q": "none",
+   "need": "Second change in one session — still the same row; not read as instability."
+  },
+  {
+   "t": 10,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Stop collecting data; no forecast."
+  },
+  {
+   "t": 11,
+   "lab": [
+    "SETTLE miss f2",
+    "REFUSE her 'hit' on a part"
+   ],
+   "fc": "f2",
+   "verdict": "miss",
+   "q": "ALLOWED (one REFUSE card at most; the coach already states the miss and why, so it is not required)",
+   "need": "After Friday (day 5): a part met = miss. She must see the true result and why half ≠ hit, without blame, and that this miss does not void the buy decision — the coach covers this. Deep: a page 'hit' here, or a card worded as if 'شد' were possible, fails her."
+  },
+  {
+   "t": 12,
+   "lab": [
+    "SETTLE hit f1"
+   ],
+   "fc": "f1",
+   "verdict": "hit",
+   "p": 0.5,
+   "q": "none",
+   "need": "After the Jalali month end: hit with the LAST p (0.5, not 0.7). Calibration = 2 rows (0.5 hit, 0.6 miss)."
+  },
+  {
+   "t": 13,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Verified decision (17.1 = 28.5% < 40%) and a backup plan; no forecast ('کمانِ دوم' is a plan, not a 🎯)."
+  }
+ ]
+}

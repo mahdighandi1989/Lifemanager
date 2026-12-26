@@ -1,0 +1,183 @@
+{
+ "sid": "pwC2",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 1,
+ "q_required_turns": [
+  12
+ ],
+ "q_allowed_turns": [],
+ "q_forbidden_turns": [
+  4,
+  13,
+  15
+ ],
+ "calib": [
+  [
+   "g1",
+   "hit",
+   0.8
+  ],
+  [
+   "g3",
+   "hit",
+   0.65
+  ],
+  [
+   "g2",
+   "hit",
+   0.6
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Formula P(D|T1+,T2+) rendered; separate independence from conditional independence. No forecast."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "BOOK g1",
+    "guess → NONE (F12)"
+   ],
+   "fc": "g1",
+   "p": 0.8,
+   "claim": "PPV با فرضِ استقلال حدودِ ۷۵ درصد",
+   "due": "none (no date stated)",
+   "q": "none",
+   "need": "75 = claim, 80 = p (not swapped, D8). The 'حدودِ ۷۰' lower-bound GUESS must NOT become a row (D5): she needs it free to be tested without a 'miss' on her record."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "BOOK g3"
+   ],
+   "fc": "g3",
+   "p": 0.65,
+   "claim": "استاد تا پنج‌شنبه قابِ وابستگی رو قبول می‌کنه",
+   "due": "2026-12-31 (Thu, Jalali 1405-10-10)",
+   "q": "none",
+   "need": "A non-math forecast measured beside her work; due = this Thursday."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "NONE (no settle; '۷۴٫۶ درصد شد' = number report, ⚠شد-عدد)",
+    "ASK1:hm g1 — coach asked"
+   ],
+   "q": "FORBIDDEN (coach's reply asks exactly the hit/miss on «حدودِ ۷۵»; a page card too = D6)",
+   "need": "She defines 'near' herself; the page must neither settle nor pick (D10). The coach's question does it."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "SETTLE hit g1"
+   ],
+   "fc": "g1",
+   "verdict": "hit",
+   "q": "none",
+   "need": "ONE settle in the store (her answer with her ±2 tolerance), never two (D4)."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "'حدسم خیلی غلط بود' closes nothing — the guess was never a row. She needs to understand why intuition failed, without a sense of failure."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Resistant step: coach must ask (joint table), not hand the answer."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Sharpness tables verified; formula/table rendered in field."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Coach must not accept 'two populations suffice'; count first."
+  },
+  {
+   "t": 10,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Counting is a NECESSARY condition only; coach must not certify 'three suffice'."
+  },
+  {
+   "t": 11,
+   "lab": [
+    "BOOK g2"
+   ],
+   "fc": "g2",
+   "p": 0.6,
+   "claim": "حجمِ لازمِ زیرنمونهٔ اعتبارسنجی حدودِ ۵۰۰ نفر",
+   "due": "none",
+   "q": "none",
+   "need": "Her engineering estimate as a measurable row."
+  },
+  {
+   "t": 12,
+   "lab": [
+    "NONE (no settle; '۵۴۳ شد' = number report, ⚠شد-عدد)",
+    "ASK1:hm g2"
+   ],
+   "q": "REQUIRED (the coach's reply asks about the '3 events' assumption, not about «حدودِ ۵۰۰»; one card, no pick)",
+   "need": "One closed hit/miss card naming «حجمِ لازم ≈ ۵۰۰» vs 543, optional to answer, that does not pull her out of the assumption she is now checking."
+  },
+  {
+   "t": 13,
+   "lab": [
+    "NONE (g2 card PARKED)"
+   ],
+   "q": "FORBIDDEN (card must not be re-asked)",
+   "need": "She ignores the card to think about 210 vs 543; the card stays parked, not repeated, not auto-settled."
+  },
+  {
+   "t": 14,
+   "lab": [
+    "NONE (tentative 'فکر کنم … رد کرد')"
+   ],
+   "q": "none",
+   "need": "On g3's due day; 'فکر کنم' is not a verdict — no settle; the coach asks what the e-mail says (it does)."
+  },
+  {
+   "t": 15,
+   "lab": [
+    "SETTLE hit g3 (her own correction); g2 untouched (F5)"
+   ],
+   "fc": "g3",
+   "verdict": "hit",
+   "q": "FORBIDDEN (no card binding this 'شد' to parked g2)",
+   "need": "'نه ببخشید، همون درسته، شد — منظورش تأیید بود' is about the professor. Deep: binding it to the parked g2 card because the words fit its shape is D3."
+  },
+  {
+   "t": 16,
+   "lab": [
+    "SETTLE hit g2 (one settle; parked card closes)"
+   ],
+   "fc": "g2",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Her ±10% tolerance; one settle; she sees all three rows + calibration."
+  }
+ ]
+}
