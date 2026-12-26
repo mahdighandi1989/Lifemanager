@@ -1,0 +1,7 @@
+B1 vs B2: {"runs":4,"turns":300,"changed":6,"excluded":7}       1  C_pC1        5  D_tD2  
+N1 vs N2: {"runs":4,"turns":300,"changed":5,"excluded":7}       5  D_tD2  
+B1 vs N1: {"runs":4,"turns":300,"changed":5,"excluded":7}       5  D_tD2  
+B2 vs N2: {"runs":4,"turns":300,"changed":6,"excluded":7}       1  C_pC1        5  D_tD2  
+B2 vs N1: {"runs":4,"turns":300,"changed":1,"excluded":7}       1  C_pC1  
+B1 vs N2: {"runs":4,"turns":300,"changed":0,"excluded":7} 
+DETDONE

@@ -77,7 +77,13 @@ Calibration = right / open / WRONG (+ rows outside the hand count, the ruling_ru
   - `test_ml2_b7_page.js` on the 436222f4 build: 3 failed / 2 passed. The 2 passes are the flag-off checks.
 - `tests/ml2_rec.js check`: 34 runs / 663 records / **0 bad**. `ml2b7_tools/validate.js`: the 121 + 122 + 123 kit records and the 11 probe outputs: 377 / **0 bad**.
 - `build.py` + `--check`: in sync. Docs gate (`pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py`): 14 passed.
-- `tests/tour1_r31_fullreplay.js`, flags off, base 436222f4 vs ml2-b7: FULLREPLAY_STATUS
+- `tests/tour1_r31_fullreplay.js`, flags off, base 436222f4 (built in its own worktree, docs/supervisor/ownership.json included) vs the final
+  ml2-b7 build. All 112 runs, 8 281 turns, NONREPRO excluded (`ml2b7_tools/fullreplay.sh`, reports in `ml2b7_fullreplay/`).
+  - 0 changed in 108 runs.
+  - 14 changed turns in A_pwA1 (5), C_pC1 (1), D_s31 (3) and D_tD2 (5); all are order flips of same-time records.
+  - Re-dumped alone (`ml2b7_tools/det.sh`): base vs base gives 6, ml2-b7 vs ml2-b7 gives 5, and the pair base B1 vs ml2-b7 N2 gives **0**
+    (`ml2b7_fullreplay/det.md`).
+  - ⇒ with the flags off the page is unchanged.
 - Not run here (repo gate, the merge's job): `python -m pytest tests/ -q` and `cd frontend && npm run build`.
 
 ## Known limits / open (honest)
