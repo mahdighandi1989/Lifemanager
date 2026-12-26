@@ -19,6 +19,7 @@ updated_at: "2026-12-18T12:00:00Z"
 updated_at: "2026-12-19T06:00:00Z"
 updated_at: "2026-12-20T12:00:00Z"
 updated_at: "2026-12-21T12:00:00Z"
+updated_at: "2026-12-26T02:00:00Z"
 merged_from: []
 ---
 
@@ -746,3 +747,15 @@ Four round-35 regressions in the date/plan readers had one shape: a reader decid
 - **Rule:** silence is a verdict only when the model reported on that topic in that turn. A turn whose state report carries none of the fields about the topic (here: plan, plan_done, past, step) is "not seen" — take the pre-report path, not "the model decided no".
 - **Rule:** a question counts as put to the person when the page displayed it after their previous message, on whichever surface (chat line or a dashboard row). Record the display time when the row is built for display, outside the record, so listing never writes the record.
 - **How to apply elsewhere:** gate every "the model saw X and did not act" inference on a per-turn marker that the report actually addressed X; stamp displays of open questions per item with a time and compare against the user's previous and current message times.
+
+## Update 2026-12-26 — a retried report is checked item by item, against a snapshot, and every side effect follows the message it came from (Pólya R36 «fix36b»)
+- **Challenge.** merge36 let the model re-send a correction the page had refused (the quote came from the correction message itself) and checked the re-send against that earlier message. But it swapped the message for the WHOLE report: a second, new correction in the same report was then checked against the old message and silently refused, and the person's next «yes, 180» was recorded as an accepted value that was already wrong (210). It also read the live refusal note, which an earlier action of the same turn had just overwritten, so the order of two actions decided whether a correction survived. The ledger and the «your earlier work» line kept reading the current message, so the re-send changed the data but not the steps built on it.
+- **What worked.** (1) Take a snapshot of "what is pending re-send" when the turn starts, not per action. (2) Decide per item: the item that matches a pending re-send (same fix, other quote) is checked against its own source message; every other item against the current one. (3) An item refused beside a landed one is said to the person in one line and goes into the next prompt's note — never dropped because the note was "a success". (4) Merge the notes of several actions in one turn. (5) Run every downstream effect (ledger staleness, the person-facing ledger line) with the same message the item was checked against. (6) A model report whose id names nothing open (plan_done for no open plan) is unverifiable: it must not count as "the model saw it and decided" — take the old path. (7) When the page's own stage lagged, the model's verified stage plus a record the page itself made from that very message (a quoted lesson) is enough to credit the answer; the page verifies, it does not reinterpret.
+- **What bit us.** Probing only one array order hid the defect (only "[re-send], [new]" worked); identity checks on the action object failed because an outer wrapper copies the action — mark per-turn hand-offs with a consumed flag instead of object identity.
+
+### How to Apply Elsewhere
+- Any "retry with the original context" path must scope the context swap to the retried item, not to the whole batch the retry arrived in.
+- Snapshot cross-action state at turn start; later actions in the same turn must not see each other's half-written notes as if they were the previous turn's.
+- A batch result with one success and one refusal is two results: report both, to the user and to the next model prompt.
+- Every derived update must take its input from the same source record the primary change was validated against.
+- Treat an id that resolves to nothing as "no report", never as a decision.
