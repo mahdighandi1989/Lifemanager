@@ -761,3 +761,17 @@ Status: code kept, flags false. Delete only with the owner's approval.
 | `Q31.FX36_REVB` | a27 stage credit from the turn's question list only | a review answer (lesson / helpful question / taste that the page itself recorded from that message via chat_solved, model ph "b") was not counted while the page stage was still execution | FILTER36 D3 (A tA1 t77) |
 | `Q31.FX36_PDONE` | a41 `doneFromHer28` `rep36` without the a27 `coach.csRep36.pdBad` gate | a plan_done whose id named no open plan still counted as «the model saw the plans and did not close this one» ⇒ no ask, no close | FILTER36 W1 (A oA1 t63) |
 Status: code kept, flags false (= fix on). Delete only with the owner's approval.
+
+### REBUILD37 engine37 — the correction / take-back / stale / proposal engine rebuilt as one module, opt-back flag `APP.Q31.RB37_ENGINE37_OLD` (a50_engine37.js; call sites in a27_tour.js, a38_live.js) — 2026-12-26
+One flag for the whole family (REBUILD37 brief: «the old paths stay behind one flag»). Set ⇒ every decision of `APP.E37` answers «not mine» and the round-36 path runs unchanged.
+| old path kept | what it did | why it is quarantined | case |
+|---|---|---|---|
+| a27 `retractRun20` accepting a report whose value is still only a pending ❓ (`coach.corrAsk31`) | the take-back of a pending correction became a new correction of her own line, with stale proposals by equal digits | the page's own record (the pending ask) says nothing was written; E2 withdraws the ask instead | A36-4 (A s06 p15) |
+| a38 unit table without the second | «۱۰ ثانیه ⇐ یه دقیقه» was read as 10 ⇒ 1 | 1 min = 60 s is the unit's definition; E1 adds the unit | R35-D-10 (D dp2 p9–p10) |
+| a27 `cands36` re-send only for «quoted from the current message» refusals | a refusal for a quote not found could never be re-sent; the exact-quote re-send was refused again | E3: both refusals are re-sendable (same fix, new quote, checked against the refused message) | B36·D5 (B nB3 p13) |
+| a38 `fragClause` / `rootOf` first clause with the same digits | «۷ تا سرور داریم» was taken for the datum «۷ تا می‌مونه» ⇒ «۴۲ ⇒ ۴۸», «۵۶ ⇒ ۴۹» | E4: the clause the model quoted locates the datum in its source message | A36-4 p16, W2/W3 |
+| a27 `retractApply` chat results under the page's relation reader with an explicit `rests: []` | unrelated results «دیگر برقرار نیست» | E6: with `rests: []` only a verified written relation from the old value marks a result | B36·D4 (B nB2 p8) |
+| a27 `aff` class key (`ans`) = every event of that kind in the source message | the mind event of the other, correct result was withdrawn | E7: a class key binds by the event's recorded span | B36·D4 (B nB1 p4) |
+| a27 `fcEv36` evidence quote only at the start of the source message | «سلام. جلسهٔ شنبه …» ⇒ «چیزی ثبت نشده بود» | E8: containment of the recorded evidence quote | A35-4 (A s05 p28) |
+| a27 take-back (undo33/tb35) without the ledger | the steps she rewrote from the taken-back value kept «✓ همه درست» | E10: steps whose own derivation record names the taken-back value are ⟳ | A36-5 (A s01 p74–p75) |
+Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
