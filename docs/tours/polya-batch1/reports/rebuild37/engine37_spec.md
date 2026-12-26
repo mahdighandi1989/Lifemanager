@@ -44,8 +44,9 @@ meaning from her words by regex or digit equality; no rule adds a closed questio
   located from the model's quote; another datum: its recorded `cl29`); other messages keep the existing matching. `fragClause` prefers the clause that
   holds the model's quote when it also holds the old value.
 - **E6 explicit `rests: []`:** chat results are set aside only on a verified written relation from the old value inside the result's own text.
+- **E11 value form:** the model's `fix` loses her colloquial copula clitic (ـه، ه، ن، ند، ست، است) after a number, «تا» or a unit/amount word, once, in
+  `replyFix`, so every path sees the same value («۱۵ تان» ⇒ «۱۵ تا», «۲۰ هزار تومنه» ⇒ «۲۰ هزار تومن»). The value itself is unchanged.
 - **E7 class key:** a key with no id binds by the recorded span (`over(span)`, else text containment of the quote); a known non-overlap stays.
 
 ## Open in this family (not yet rebuilt — see engine37.md «per id»)
-Two inconsistent recomputations in one turn (R36-D-28, B nB3 p13 «۱۰ میلیون و ۴۰۰ ⇒ ۱۱٫۸۵» beside «⇒ ۱۲٫۱۵»); fix normalisation with her suffix
-(C36-10 «۳۰هه», B34·D8 «تومنه»); the remaining ledger/proposal ids listed in the inventory.
+Two inconsistent recomputations in one turn (R36-D-28, B nB3 p13 «۱۰ میلیون و ۴۰۰ ⇒ ۱۱٫۸۵» beside «⇒ ۱۲٫۱۵»); the compound-amount rewrite «۴ میلیون و ۵۰۰ ⇒ ۵ میلیون» ⇒ «۵،» (R35-D-30, not the clitic: E11 leaves it open); the remaining ledger/proposal ids listed in the inventory.

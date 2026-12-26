@@ -773,5 +773,6 @@ One flag for the whole family (REBUILD37 brief: «the old paths stay behind one 
 | a27 `retractApply` chat results under the page's relation reader with an explicit `rests: []` | unrelated results «دیگر برقرار نیست» | E6: with `rests: []` only a verified written relation from the old value marks a result | B36·D4 (B nB2 p8) |
 | a27 `aff` class key (`ans`) = every event of that kind in the source message | the mind event of the other, correct result was withdrawn | E7: a class key binds by the event's recorded span | B36·D4 (B nB1 p4) |
 | a27 `fcEv36` evidence quote only at the start of the source message | «سلام. جلسهٔ شنبه …» ⇒ «چیزی ثبت نشده بود» | E8: containment of the recorded evidence quote | A35-4 (A s05 p28) |
+| a27 `replyFix` passing the reported `fix` as written | her copula clitic went into her records («۱۵ تان», «۲۰ هزار تومنه») | E11: the clitic after a number / «تا» / a unit or amount word is dropped from the reported value (form only) | C36-10 (C s23 p17), B34·D8 (B nB2 p8) |
 | a27 take-back (undo33/tb35) without the ledger | the steps she rewrote from the taken-back value kept «✓ همه درست» | E10: steps whose own derivation record names the taken-back value are ⟳ | A36-5 (A s01 p74–p75) |
 Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
