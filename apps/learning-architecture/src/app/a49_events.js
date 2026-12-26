@@ -791,7 +791,7 @@
           skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; her " + str(f.p_span) + " updates «" + str(tg8.text || tg8.q) + "» (" + str(tg8.id) + ", " + how8 + ") in place" });
           push("ForecastUpdate", { span: str(f.p_span), payload: { fc_id: str(tg8.id), p: f.p, p_span: str(f.p_span) } }); return ""; } }
       var pf = { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) };
-      /* ml2-b10 (ML2_FCSUBJ, run-5 dB2 t2 «حدودِ ۶٫۵ بشه» of «رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه»): a claim span that starts inside her clause is
+      /* ml2-b10 (ML2_FCSUBJ, run-5 dB2 t2 «about 6.5» of «my writing, I think, about 6.5»): a claim span that starts inside her clause is
          widened to the clause start for what she reads (row.subj: the 🎯 lines, the coach's 🎯 context) — never over another item's words
          (another forecast's span or confidence, this one's confidence or due); the verified span stays the claim (row.q) */
       if (flagOn("ML2_FCSUBJ")) { var oth10 = [str(f.p_span), str((f.due || {}).span)]; (out.fcast || []).forEach(function (x) { if (x && x !== f) { oth10.push(str(x.span)); oth10.push(str(x.p_span)); } });

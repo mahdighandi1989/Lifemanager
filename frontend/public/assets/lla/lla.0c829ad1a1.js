@@ -59135,7 +59135,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var L = S.all("fcast", function (f) { return f && !f.sample && !f.outcome && f.src && f.src.chat === s0.id; }); if (!L.length) return "";
     /* ml2-b6 (item 5): under the FC switch the page's store records and settles from her words — the coach gets the list as context only */
     if (!coachFC6()) return "# 🎯 پیش‌بینی‌های بازِ این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): صفحه خودش از حرفِ او این‌ها را ثبت، به‌روز و داوری می‌کند؛ برایشان کنش (fcast_verdict) یا coach_state.fcast نده. اگر سرانجامِ یکی از حرفش روشن نیست، در پاسخ یک بار بپرس: " +
-      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
+      L.slice(-6).map(function (f) { return "«" + clip(((A.Q31 || {}).ML2_FCSUBJ === true && f.subj) || f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
     return "# 🎯 پیش‌بینی‌های بازِ این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر اطمینانِ خودش به یکی از این‌ها را با عددِ تازه گفت، در coach_state.fcast همان را با شناسه‌اش بده: {\"id\":\"…\",\"p\":N} (نه موردِ تازه). صفحه فقط از همین‌ها داوری یا به‌روزرسانی می‌کند و خودش از حرفش چیزی نمی‌بندد. اگر همین پیامش سرانجامِ یکی از این‌ها را می‌گوید (رخ داد یا نداد)، در actions {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"شد|نشد\",\"quote\":\"عینِ جملهٔ گزارشش در همین پیام\"} بده — فقط وقتی خودش سرانجام را گفته (نه حدس، نه پرسش، نه پیش‌بینیِ تازه)؛ اگر روشن نیست کدام است یا شد/نشد روشن نیست، کنش نده و در پاسخ یک بار بپرس. صفحه نقل و شناسه را می‌سنجد و نتیجه را خودش زیرِ پیام می‌گوید: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : ""); }).join(" · ");
   });
@@ -59151,7 +59151,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       return " — مورد اعتراض: خودش گفت «" + w + "»" + (d.span ? " («" + clip(String(d.span), 60).replace(/[«»]/g, "") + "»)" : "") + "؛ صفحه داوری را نگه داشت چون عددهای ثبت‌شده (نتیجه " + nums9(d.outcome) + "، پیش‌بینی " + nums9(d.claim) + ") با آن نمی‌خوانند؛ خودش در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» عوضش می‌کند اگر چیزِ دیگری در کار است — بحث را با همین عددها پیش ببر، داوری را تو عوض نکن"; };
     /* ml2-b6 (item 5): under the FC switch a settled verdict is changed by her own hand on the 🎯 page («تغییرِ داوری»), not by a coach action */
     if (!coachFC6()) return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این‌ها اشتباه نشسته، کنش نده؛ بگو در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودش درستش می‌کند: " +
-      L.slice(-6).map(function (f) { return "«" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome + dNote9(f); }).join(" · ");
+      L.slice(-6).map(function (f) { return "«" + clip(((A.Q31 || {}).ML2_FCSUBJ === true && f.subj) || f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome + dNote9(f); }).join(" · ");
     return "# 🎯 داوری‌های این گفت‌وگو (زمینه، نه پرسشِ دوم)\n- زمینه (نه پرسشِ دوم): اگر خودش گفت داوریِ یکی از این پیش‌بینی‌ها اشتباه نشسته یا هنوز وقتش نرسیده، همان را با {\"do\":\"fcast_verdict\",\"id\":\"…\",\"res\":\"open|شد|نشد\",\"quote\":\"عینِ حرفش در همین پیام\"} برگردان — صفحه نقل را می‌سنجد، داوریِ پیشین را در تاریخچه نگه می‌دارد و نتیجه را خودش زیرِ پیام می‌گوید؛ تا آن نتیجه نیامده نگو «درست شد»: " +
       L.slice(-6).map(function (f) { return f.id + " «" + clip(f.q, 60).replace(/[«»]/g, "") + "»" + (f.p != null ? " (" + fa(f.p) + "٪)" : "") + " ⇐ " + f.outcome; }).join(" · ");
   });
@@ -60582,7 +60582,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      پرسشِ بسته را می‌پرسد؛ واژه‌ها این‌جاست (a52 هیچ حرفِ فارسی ندارد). همان قالبِ خبرِ predNews31 برای ثبت؛ یک سطر برای هر رخداد، تکراری نه. */
   PR.fcNews = function (s0, kind, r) {
     if (!s0 || !r) return false; var M = s0.msgs || [], lastSys = M.slice(-12).filter(function (x) { return x && x.role === "sys"; }).map(function (x) { return String(x.text || ""); });
-    var q = clip(String(r.q || r.span || ""), 70), dd = r.due || "", t = "";
+    var q = clip(String(((A.Q31 || {}).ML2_FCSUBJ === true && r.subj) || r.q || r.span || ""), 70), dd = r.due || "", t = "";   // ml2-b10 (FCSUBJ): her clause with its subject
     var OUT = function (o) { return o === "hit" ? "شد" : o === "miss" ? "نشد" : String(o || ""); };
     if (kind === "book") t = "🎯 ثبت شد در «🎯 دفترِ پیش‌بینی»: «" + q + "» — " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + " · " + (dd ? "موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "بی موعد — هر وقت نتیجه‌اش معلوم شد بگو «شد» یا «نشد»") + ".";
     else if (kind === "update") t = "🎯 «" + q + "» در همان ردیف: " + (r.p != null ? "اطمینان " + fa(r.p) + "٪" : "بی عدد") + (dd ? " · موعد: " + WDFA25[dowOf(dd)] + " " + fdate(dd) : "") + ".";
@@ -60591,6 +60591,11 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     else if (kind === "rejudge") t = "🎯 داوریِ «" + q + "» به حرفِ خودت عوض شد: ⇐ " + OUT(r.outcome) + (r.judgedBy && r.judgedBy.quote ? " — «" + clip(String(r.judgedBy.quote), 80) + "»" : "") + "؛ داوریِ پیشین در تاریخچهٔ همین ردیف می‌ماند.";   // ml2-b8 (FCEV2، tD2 t13)
     else if (kind === "dispute" && r.disputed) { var d9 = r.disputed, n9 = function (a) { return (a || []).map(function (x) { return fa(x); }).join("، "); };   // ml2-b9 (FCEV3، nB1 t4)
       t = "🎯 اعتراضت به داوریِ «" + q + "» شنیده شد ولی داوری «" + OUT(r.outcome) + "» ماند: نتیجهٔ ثبت‌شده (" + n9(d9.outcome) + " در برابرِ " + n9(d9.claim) + " ِ پیش‌بینی) با «" + OUT(d9.verdict) + "» نمی‌خواند. اگر چیزی جز این عددها در کار است، در «🎯 دفترِ پیش‌بینی» با «تغییرِ داوری» خودت عوضش کن — اعتراضت کنارِ همان ردیف می‌ماند."; }
+    else if (kind === "heldv" && (A.Q31 || {}).ML2_FCHELDV === true) {   // ml2-b10 (EV49 ML2_FCHELDV): a verdict she stated, held by the page — never silent
+      var sp10 = clip(String(r.span || ""), 40), w10 = r.outcome ? "«" + OUT(r.outcome) + "» " : "";
+      if (r.why === "a13") t = "⏳ داوری‌ات " + w10 + "دربارهٔ «" + q + "» هنوز ثبت نشد و نگه داشته شد: حرفت («" + sp10 + "») پاسخِ پرسشِ پیشینِ 🎯 هم هست و از آن معلوم نیست هر دو دربارهٔ همین پیش‌بینی‌اند. اگر دربارهٔ همین است، یک بارِ دیگر با نامش بگو «شد» یا «نشد»، یا در «🎯 دفترِ پیش‌بینی» خودت داوری کن.";
+      else if (r.why === "part") t = "⏳ «" + sp10 + "» دربارهٔ «" + q + "» هنوز داوری نشد و نگه داشته شد: این پیش‌بینی چند بخش دارد و موعدش" + (r.due ? " (" + fdate(r.due) + ")" : "") + " هنوز نرسیده؛ سرِ موعد داوری می‌شود. اگر همهٔ بخش‌هایش همین حالا شده، بگو.";
+    }
     else if (kind === "held") t = "⏳ «" + q + "» در 🎯 ثبت نشد و نگه داشته شد — اگر اطمینانِ خودت به یک پیش‌بینی است، با عددش بگو.";
     else if (kind === "ask") {
       /* ml2-b7 (ML2_FCMISS2، s31 t10/t11): نقلِ فرمولِ او در کارت هرگز TeX ِ خام یا نیمه‌کاره نیست — صورتِ سادهٔ a39 (A.MATH.toPlain)، بی $ و آکولاد */
@@ -68274,6 +68279,30 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     L.forEach(function (q) { if (!q || q.status === "parked") return; if (lq && lq.id != null && String(q.id) !== String(lq.id)) return; o[String(q.id)] = true; });
     return o;
   };
+  /* ml2-b10 (ML2_A13D): the open forecast a hit / miss card on her words is about — the ONE open forecast with a number of its own (not its p)
+     that her words give another number for (some number of it has no equal among her numbers), else the ONE of those her words name (a
+     number of it, or a word of 4 letters or more of it, one beginning the other); "" when none is told apart */
+  EV.cardFc = function (V, span, open) {
+    var sr = V.readings(span), sw = V.words(span).filter(function (w) { return w.length >= 4; });
+    var same = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); };
+    var nums = function (r) { var p = r.p == null ? NaN : Number(r.p); return V.readings(String(r.text || r.q || "")).filter(function (x) { return !(isFinite(p) && (V.numEq(x, p) || V.numEq(x, p / 100))); }); };
+    if (!sr.length) return "";
+    var C = (open || []).filter(function (r) { var fn = r && r.id != null ? nums(r) : []; return fn.length && fn.some(function (F) { return !sr.some(function (x) { return V.numEq(x, F); }); }); });
+    if (C.length === 1) return String(C[0].id);
+    var N = C.filter(function (r) { var ft = String(r.text || r.q || ""); return nums(r).some(function (F) { return sr.some(function (x) { return V.numEq(x, F); }); }) || V.words(ft).some(function (w) { return w.length >= 4 && sw.some(function (x) { return same(w, x); }); }); });
+    return N.length === 1 ? String(N[0].id) : "";
+  };
+  /* ml2-b10 (ML2_FCSUBJ): span widened to the start of her clause (V50.clauses2) that holds it exactly, when the words before it in that clause
+     hold a word of 3 letters or more (a particle names nothing) and none of the `others` words (another item's span / confidence) ⇒ an exact
+     substring of text; span itself otherwise */
+  EV.subjWiden = function (V, text, span, others) {
+    var t = String(text || ""), sp = String(span || ""); if (!sp) return sp;
+    var cl = V.clauses2(t).filter(function (c) { return c.indexOf(sp) > 0; }); if (cl.length !== 1) return sp;
+    var c = cl[0], k = c.indexOf(sp), pre = c.slice(0, k);
+    if (!V.words(pre).some(function (w) { return w.length >= 3 && /\p{L}/u.test(w); })) return sp;
+    if ((others || []).some(function (o) { o = String(o || ""); return o && (V.spanIn(o, pre) || (pre.trim() && V.spanIn(pre.trim(), o))); })) return sp;
+    var wide = c.slice(0, k + sp.length).trim(); return t.indexOf(wide) >= 0 ? wide : sp;
+  };
   /* uncertain[] (contract ml2.x2): nothing is booked for an uncertain field; the page asks ONE closed question only when the reading feeds an
      irreversible effect — the irreversible fields, problem_ref (which problem's lines a later fix rewrites), calc (edges drive rewrites) and a
      forecast with two readings of a number she wrote (share vs confidence). Every other field is a quiet hold (the coach may ask in its reply). */
@@ -68407,12 +68436,28 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    words in place of recorded words that hold an outcome number) gives the outcome no other number — the old verdict stays,
                    the row is marked disputed (her verdict, her words, the numbers), no card; the 🎯 page shows it and her own «change the verdict»
                    there decides (reversible); the coach's context names it. A row with no recorded numbers (no number in its claim, none in
-                   the clauses it was settled from, or settled before this flag) ⇒ FCEV2 as is (tD2 t13 «it failed»). */
+                   the clauses it was settled from, or settled before this flag) ⇒ FCEV2 as is (tD2 t13 «it failed»).
+     ml2-b10 (runners/ML2B10.md, ruling_run5 — every flag default OFF, each alone; the page verifies and asks, the meaning is the model's):
+       ML2_A13D    a hit / miss card made from an uncertain verdict carries the forecast it is about (the card's fc_id): the ONE open forecast
+                   with a number of its own that her words give another number for (not every number of it given equal), else the ONE of
+                   those her words name (a number or a word of 4 letters or more of it); none told apart ⇒ no fc_id (as before). A13 then
+                   SETTLES a direct verdict whose words are this output's answer to that card although the card is parked, when (a) the card
+                   is the only open page question and the last one shown, and every message of hers since it was shown is the same text
+                   again or booked nothing (nothing changed between: s31 t11, the script's resend); (b) the verdict is about the card's own
+                   forecast; (c) the answer agrees (not «no» / «skip»). Booked, the card closes. Her words that fit the card but name
+                   ANOTHER forecast (F5) and a resend that changed something stay held as before.
+       ML2_FCHELDV a verdict she stated in plain words that the page holds (A13: the answer to a card not shown right before) is never
+                   silent: the shadow reports it (x.heldV {fc_id, span, why}) and the page shows ONE plain line that it is held and why.
+       ML2_FCSUBJ  a forecast claim span that starts inside her clause (her clause, V50.clauses2, has words before the span) is shown
+                   widened to the clause start (row.subj) wherever she or the coach reads the row — the subject she named («writing» of «my
+                   writing, I think, about 6.5») is not lost; the words of another item of this output (another forecast's span or
+                   confidence, this forecast's own confidence or due) are never taken; the verified span stays the claim (row.q). */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
     ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false,
     ML2_FCASK2: false, ML2_FCREAD2: false, ML2_FCHELD: false, ML2_FCTOL2: false, ML2_FCONE: false, ML2_FCMISS: false, ML2_FCDUE2: false,
     ML2_FCTOL3: false, ML2_A13B: false, ML2_FCASK3: false, ML2_FCMISS2: false, ML2_FCBIND: false, ML2_FCHOLD: false, ML2_FCHELD2: false,
-    ML2_FCEV2: false, ML2_FCUPD: false, ML2_FCREAD3: false, ML2_A13C: false, ML2_FCEV3: false };
+    ML2_FCEV2: false, ML2_FCUPD: false, ML2_FCREAD3: false, ML2_A13C: false, ML2_FCEV3: false,
+    ML2_A13D: false, ML2_FCHELDV: false, ML2_FCSUBJ: false };
   function flagOn(n) { return EV.FLAGS[n] === true || !!(A && A.Q31 && A.Q31[n] === true); }
   EV.flagOn = flagOn;
   /* contract ml2.x5 (ml2-gaps, STATE ruling 2 of «ml2-s5 DONE»): a quiet hold of these fields is KEPT as a Hold event with its own src_msg and
@@ -68564,7 +68609,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var V = V5(); out = out || {}; ctx = ctx || {}; meta = meta || {};
     var run = str(meta.run || "x"), at = str(meta.at), by = str(meta.by || "extractor"), msg = (ctx.msg || {}), mid = str(msg.id || out.msg_id), text = str(msg.text);
     var today = (ctx.today && ctx.today.iso) || "", G = meta.G || (A && A.AGE) || null;
-    var events = [], dropped = [], asks = [], skipped = [], rebound = [], n = 0, bad = {}, holds = [];
+    var events = [], dropped = [], asks = [], skipped = [], rebound = [], n = 0, bad = {}, holds = [], heldV = [];   // ml2-b10 (ML2_FCHELDV): the verdicts she stated that the page holds with no card
     /* ml2-b6 (ML2_FCREAD2, run-1 s32 t3 of the probe): her answer again to the page's FC question she already answered (context.open.last_question,
        no longer in context.open.questions) binds nothing and asks nothing — that question is closed; no «recheck» card on top of it */
     var lq6 = (ctx.open || {}).last_question || null, closedA6 = {};
@@ -68652,7 +68697,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       else if (EV.asks(u)) { var op7 = (u.options || []).slice();
         /* ml2-b7 (ML2_FCBIND): a «which forecast?» verdict names its candidates by fc id — the card shows her forecasts' own words, never an id */
         if (flagOn("ML2_FCBIND") && u.field === "fcast_verdict" && op7.length >= 2 && op7.every(function (o) { return openFc.some(function (x) { return str(x.id) === str(o); }); })) op7 = op7.map(function (o) { return V.fcText(ctx, o); });
-        asks.push({ kind: "which", field: u.field, span: str(u.span), options: op7, src_msg: mid, why: "the extractor reports two readings" }); }
+        var fc10 = flagOn("ML2_A13D") && u.field === "fcast_verdict" && op7.join("|") === "hit|miss" ? EV.cardFc(V, str(u.span), openFc) : "";
+        if (fc10) skipped.push({ field: u.field, i: "u" + ui, reason: "A13D: the hit / miss card on «" + str(u.span) + "» is about «" + V.fcText(ctx, fc10) + "» (" + fc10 + ")" });
+        asks.push(Object.assign({ kind: "which", field: u.field, span: str(u.span), options: op7, src_msg: mid, why: "the extractor reports two readings" }, fc10 ? { fc_id: fc10 } : {})); }
       else if (u.field === "fcast" && flagOn("ML2_FCKEEP")) {   // ml2-b4: held as uncertain (a quiet hold, the coach may ask) — and ONLY this item (uncHolds)
         skipped.push({ field: "fcast", i: "u" + ui, reason: "uncertain forecast held (FCKEEP; i = its uncertain[] index): nothing booked for it, no page question (the coach may ask); the other forecasts of the message are booked" });
       } else { skipped.push({ field: u.field, reason: "uncertain: a quiet hold — nothing booked, no page question (the coach may ask)" + (EV.HOLDABLE.indexOf(u.field) >= 0 && u.span ? "; kept as a held item" : "") });
@@ -68845,11 +68892,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         var sa = str(a.span), sv = str(a.value_span), sp = str(span);
         if (sp && ((sa && (V.spanIn(sa, sp) || V.spanIn(sp, sa))) || (sv && V.spanIn(sp, sv)))) hit = a; });
       if (!hit) return false;
+      /* ml2-b10 (ML2_A13D, run-5 s31 t12): her verdict + her answer to the parked card about the SAME forecast, nothing changed since the card */
+      var d10 = field === "fcast_verdict" && flagOn("ML2_A13D") && fvIt7 ? a13dOk(fvIt7, hit) : "";
+      if (d10) { a13q[i] = str(hit.question_id); skipped.push({ field: field, i: i, reason: "A13D: these words answer " + str(hit.question_id) + " (parked) — " + d10 + " — her verdict, booked; the card closes" }); return false; }
       /* ml2-b7 (ML2_A13B, tD2 t16): a VERDICT whose words name its forecast (a number of it, or a word of 4 letters or more of it) and share a
          number or such a word with the quote of the card it answers is her direct verdict on that card's forecast — booked, the card closed */
       if (field === "fcast_verdict" && flagOn("ML2_A13B") && fvIt7 && a13bOk(fvIt7, hit)) { a13q[i] = str(hit.question_id);
         skipped.push({ field: field, i: i, reason: "A13B: these words answer " + str(hit.question_id) + " (not the card shown right before) and name the forecast «" + V.fcText(ctx, fvIt7.fc_id) + "» of that card — her direct verdict, booked; the card closes" }); return false; }
-      skipped.push({ field: field, i: i, reason: "A13: these words are the answer to " + str(hit.question_id) + ", which is not the page question shown right before (held, Q4a) — the close is held with it" }); return true;
+      skipped.push({ field: field, i: i, reason: "A13: these words are the answer to " + str(hit.question_id) + ", which is not the page question shown right before (held, Q4a) — the close is held with it" });
+      if (field === "fcast_verdict" && fvIt7 && flagOn("ML2_FCHELDV")) heldV.push({ fc_id: str(fvIt7.fc_id), q: V.fcText(ctx, fvIt7.fc_id), span: str(span), outcome: str(fvIt7.outcome), why: "a13" });   // ml2-b10: never silent
+      return true;
     }
     var a13q = {}, fvIt7 = null;
     var same7 = function (a, b) { return a === b || (a.length >= 4 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); };
@@ -68862,6 +68914,20 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var q = ((ctx.open || {}).questions || []).filter(function (x) { return x && str(x.id) === str(a.question_id); })[0], qq = q ? V.quoteIn(str(q.text)) : "";
       if (!qq) return false; var qr = V.readings(qq), qw = V.words(qq).filter(function (w) { return w.length >= 4; });
       return V.readings(sp).some(function (x) { return qr.some(function (y) { return V.numEq(x, y); }); }) || V.words(sp).some(function (w) { return w.length >= 4 && qw.some(function (x) { return same7(w, x); }); }); }
+    /* ml2-b10 (ML2_A13D): ⇒ why (non-empty) when the held answer's card (a) is the only open page question and the last one shown, and every
+       message of hers since it was shown is the same text again or booked nothing; (b) carries the verdict's own forecast; (c) is not refused */
+    function a13dOk(f, a) {
+      var Q10 = meta.q51 || null, qid = str(a.question_id), q = Q10 && Q10.qs ? Q10.qs.filter(function (x) { return x && str(x.id) === qid; })[0] : null; if (!q) return "";
+      var cf = str((q.vars || {}).fc_id); if (!cf || cf !== str(f.fc_id)) return "";
+      var vv = str(a.value); if (vv === "no" || vv === "skip") return "";
+      var OQ = ((ctx.open || {}).questions || []).filter(function (x) { return x && (str(x.status) === "open" || str(x.status) === "parked"); }), lq = (ctx.open || {}).last_question;
+      if (OQ.length !== 1 || str(OQ[0].id) !== qid || !lq || str(lq.id) !== qid) return "";
+      var ak = q.asked || [], at = ak.length ? str(ak[ak.length - 1].turn) : "", P = ctx.prev || [], k = -1; P.forEach(function (m, j) { if (m && str(m.id) === at) k = j; });
+      if (k < 0 || k === P.length - 1) return "";
+      var src = V.norm(str(P[k].text)), mids = P.slice(k + 1);
+      var still = mids.every(function (m) { return V.norm(str(m.text)) === src || !(meta.log || []).some(function (e) { return e && str(e.src_msg) === str(m.id); }); });
+      if (!still) return "";
+      return "the only open card, nothing changed since it was shown (" + mids.map(function (m) { return str(m.id); }).join(", ") + "), and it is about the verdict's own forecast «" + V.fcText(ctx, cf) + "»"; }
     function secondClose(field, i, id, span) {
       if (!flagOn("ML2_A13")) return false;
       if (answerHeld(field, i, span)) return true;
@@ -68956,6 +69022,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           skipped.push({ field: "fcast", i: i, reason: "FCUPD: " + why8 + " — no new forecast; her " + str(f.p_span) + " updates «" + str(tg8.text || tg8.q) + "» (" + str(tg8.id) + ", " + how8 + ") in place" });
           push("ForecastUpdate", { span: str(f.p_span), payload: { fc_id: str(tg8.id), p: f.p, p_span: str(f.p_span) } }); return ""; } }
       var pf = { rid: run + "#fc" + (i + 1), q: str(f.span), p: f.p, p_span: str(f.p_span), due: whenOf(f.due) };
+      /* ml2-b10 (ML2_FCSUBJ, run-5 dB2 t2 «about 6.5» of «my writing, I think, about 6.5»): a claim span that starts inside her clause is
+         widened to the clause start for what she reads (row.subj: the 🎯 lines, the coach's 🎯 context) — never over another item's words
+         (another forecast's span or confidence, this one's confidence or due); the verified span stays the claim (row.q) */
+      if (flagOn("ML2_FCSUBJ")) { var oth10 = [str(f.p_span), str((f.due || {}).span)]; (out.fcast || []).forEach(function (x) { if (x && x !== f) { oth10.push(str(x.span)); oth10.push(str(x.p_span)); } });
+        var w10 = EV.subjWiden(V, text, str(f.span), oth10);
+        if (w10 !== pf.q) { skipped.push({ field: "fcast", i: i, reason: "FCSUBJ: the claim «" + pf.q + "» starts inside her clause — shown as «" + w10 + "» (the verified span stays the claim)" }); pf.subj = w10; } }
       if (calBy && pf.due.iso) pf.due.by = calBy;
       /* ml2-b8 (ML2_FCREAD3, run-4 s32 t3 «50 percent sure the ads' share reaches 30 percent»): a new forecast that states again a HELD percent
          (context.held, field fcast: its percent is a number of this claim, not her p, and a word of 4 letters or more of the held words is one
@@ -69060,7 +69132,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           var frS = fcOf[str(f.fc_id)] || {}, dueS = str(frS.due), isoS = dueS.length === 10 && dueS.charAt(4) === "-" && dueS.charAt(7) === "-", openS = isoS && !!today && dueS >= today;
           var pS = frS.p == null ? NaN : Number(frS.p), rdS = V.readings(f.span);
           var namesS = rdS.some(function (v) { return V.readings(ftS).some(function (y) { return V.numEq(v, y); }) || (isFinite(pS) && (V.numEq(v, pS) || V.numEq(v, pS / 100))); }) || V.words(f.span).some(function (w) { return w.length >= 3 && V.words(ftS).some(function (x) { return x === w || (w.length >= 4 && x.length >= 4 && (x.indexOf(w) === 0 || w.indexOf(x) === 0)); }); });
-          if (cntS.length && openS && !namesS) { skipped.push({ field: "fcast_verdict", i: i, reason: "FCSURE: a hit «" + str(f.span) + "» that names nothing of «" + ftS + "» (a whole of several parts) while its period may still be open — a quiet hold, nothing settled" }); return ""; } }
+          if (cntS.length && openS && !namesS) { skipped.push({ field: "fcast_verdict", i: i, reason: "FCSURE: a hit «" + str(f.span) + "» that names nothing of «" + ftS + "» (a whole of several parts) while its period may still be open — a quiet hold, nothing settled" });
+            if (flagOn("ML2_FCHELDV")) heldV.push({ fc_id: str(f.fc_id), q: ftS, span: str(f.span), outcome: "hit", why: "part", due: dueS });   // ml2-b10: never silent
+            return ""; } }
       }
       if (str(f.approx_span)) {
         var fc = fcOf[str(f.fc_id)] || {}, ft = V.fcText(ctx, f.fc_id), pp = fc.p == null ? NaN : Number(fc.p), fn = V.readings(ft);
@@ -69282,7 +69356,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (flagOn("ML2_FCEV3")) events.forEach(function (e) { if (e.kind !== "Verdict" || !e.payload) return; var fid = str(e.payload.fc_id), row = null;
       ((ctx.open || {}).fcasts || []).forEach(function (x) { if (x && str(x.id) === fid) row = x; });
       var nn = EV.outcomeNums(V, row ? str(row.text) : V.fcText(ctx, fid), row ? row.p : null, text, e.span); if (nn.length) e.payload.nums9 = nn; });
-    var res = { events: events, dropped: dropped, asks: asks, skipped: skipped }; if (rebound.length) res.rebound = rebound;   // ml2-b3 (Q1): the answers the page bound as a value instead of her yes / skip
+    var res = { events: events, dropped: dropped, asks: asks, skipped: skipped }; if (rebound.length) res.rebound = rebound; if (heldV.length) res.heldV = heldV;   // ml2-b3 (Q1): the answers the page bound as a value instead of her yes / skip
     return res;
   };
 
@@ -69587,6 +69661,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           x = { id: p.rid, type: "fcast", q: str(p.q), p: p.p == null ? null : Number(p.p), due: str((p.due || {}).iso), src: { mid: e.src_msg, quote: e.span }, by: "chat", pHist: [], corr: [] };
           if (p.outcome && p.outcome.verdict) { x.outcome = outWord(p.outcome.verdict); x.outcomeAt = e.at; x.judgedBy = { kind: "chat", mid: e.src_msg, quote: str(p.outcome.span) }; }   // ml2.x5: told with its outcome ⇒ settled at once
           if (p.held_id) { resolveHeld(p.held_id, p.rid, e, x); if (p.p_msg) x.pMsg = str(p.p_msg); }   // ml2-b5 (FCOMIT): a held forecast completed by her confidence
+          if (p.subj) x.subj = str(p.subj);   // ml2-b10 (FCSUBJ): her clause as she reads the row
           put("fcasts", p.rid, x); break;
         case "ForecastUpdate":
           x = rec("fcasts", p.fc_id); if (!x || x.outcome) { trail.push({ ev: e.id, kind: e.kind, status: "refused", reason: "no open forecast " + p.fc_id, target: p.fc_id }); return; }
@@ -70841,7 +70916,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     ((x && x.asks) || []).forEach(function (a) {
       var kind = a.kind === "which" && a.field === "fcast" ? "fcast_p" : str(a.kind);
       out.push({ kind: kind, field: str(a.field), key: [str(a.src_msg), kind, str(a.field), str(a.i)].join("|"), src: "ev49",
-        vars: Object.assign({ span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, a.page8 === true ? { page8: true } : {}), effect: { field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) } });
+        vars: Object.assign({ span: str(a.span), options: (a.options || []).slice(), why: str(a.why) }, a.page8 === true ? { page8: true } : {}, a.fc_id ? { fc_id: str(a.fc_id) } : {}), effect: Object.assign({ field: str(a.field), i: str(a.i), src_msg: str(a.src_msg), why: str(a.why) }, a.fc_id ? { fc_id: str(a.fc_id) } : {}) });   // ml2-b10 (EV49 ML2_A13D): a hit / miss card carries the forecast it is about
     });
     ((st && st.asks) || []).forEach(function (a) {
       if (!evs[a.ev]) return;   // an older refusal is already in the queue from its own turn
@@ -71274,7 +71349,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      meta = {at, run, mid}. ⇒ {x (fromExtract), fr (fold), qt (Q51.turn or null), asked: [the question asked this turn]} */
   SH.step = function (bx, ctx, out, meta) {
     meta = meta || {}; var at = str(meta.at), run = str(meta.run), mid = str(meta.mid || (ctx && ctx.msg && ctx.msg.id));
-    var x = EV().fromExtract(out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log });
+    var x = EV().fromExtract(out, ctx, { at: at, by: "extractor@shadow", run: run, G: A.AGE, log: bx.log, q51: bx.q51 || null });   // ml2-b10 (A13D): the ask queue, read-only (a card's forecast and when it was shown)
     x.events.forEach(function (e) { bx.log.push(e); });
     var fr = fold(bx);
     bx.unread = bx.unread.filter(function (u) { return u !== mid; });
@@ -71285,6 +71360,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     else asked = x.asks;
     /* ml2-b5 (EV49 ML2_FCTOL): a verdict booked as her ruling of a page hit / miss question closes that question (kept, withdrawn with why) */
     if (QQ && bx.q51) x.events.forEach(function (e) { var aq = e.kind === "Verdict" && str((e.payload || {}).answers_q); if (aq) bx.q51 = QQ.close(bx.q51, aq, "settled by her direct verdict (" + e.id + ")"); });
+    /* ml2-b10 (EV49 ML2_A13D): a hit / miss card that carries its forecast closes when that forecast is settled (her verdict is its answer) */
+    if (QQ && bx.q51 && fl6("ML2_A13D")) x.events.forEach(function (e) { if (e.kind !== "Verdict") return; var fid = str((e.payload || {}).fc_id);
+      ((bx.q51 || {}).qs || []).forEach(function (q) { if (q && fid && str((q.vars || {}).fc_id) === fid && /^(wait|open|parked)$/.test(str(q.status))) bx.q51 = QQ.close(bx.q51, q.id, "its forecast " + fid + " is settled by her verdict (" + e.id + ")"); }); });
     return { x: x, fr: fr, qt: qt, asked: asked };
   };
   SH.box = box;
@@ -71316,6 +71394,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (fl6("ML2_FCDUE2") && !/^\d{4}-\d{2}-\d{2}$/.test(r.due)) r.due = ""; r.src = { chat: str(s && s.id), mid: str(f.src && f.src.mid), quote: str(f.src && f.src.quote) };
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
+      if (fl6("ML2_FCSUBJ") && f.subj) r.subj = str(f.subj);   // ml2-b10 (EV49 FCSUBJ): the claim as she reads it (her clause with its subject)
       var kind = !old ? "book" : "";
       var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach))) || !!(fl6("ML2_FCEV3") && old && old.ml2 && old.ml2.hand);   // ml2-b9 (FCEV3): a verdict she set (or reopened) by hand on the 🎯 page («change the verdict») stays hers   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
       if (hers) { /* her own verdict stands */ }
@@ -71340,11 +71419,13 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     Object.keys(SH.S).forEach(function (sid) { var b = SH.S[sid]; ((b && b.state && b.state.held) || []).forEach(function (h) { if (h && h.field === "fcast" && !h.resolved) L.push({ sid: sid, id: h.id, span: str(h.span), msg: str(h.src_msg), at: str(h.at) }); }); });
     return L; };
   /* the store's FC question of this turn and the 🎯 news of what it wrote ⇒ the page's lines in her chat (a41 PR.fcNews holds the words) */
-  SH.fcLines = function (s, wrote, ask, held) {
+  SH.fcLines = function (s, wrote, ask, held, heldV) {
     var PR = A && A.PR; if (!SH.fcOn() || !s || !PR || typeof PR.fcNews !== "function") return 0; var n = 0;
     (wrote || []).forEach(function (w) { if (PR.fcNews(s, w.kind, w.rec)) n++; });
     (held || []).forEach(function (h) { if (fl6("ML2_FCREAD2") && ask && str(ask.field) === "fcast" && str((ask.vars || {}).span) === str(h.span)) return;   // ml2-b6: the question about the same words says it
       if (PR.fcNews(s, "held", h)) n++; });
+    /* ml2-b10 (EV49 ML2_FCHELDV): a verdict she stated that the page holds with no card ⇒ ONE plain line: held, and why */
+    (heldV || []).forEach(function (h) { if (fl6("ML2_FCHELDV") && PR.fcNews(s, "heldv", h)) n++; });
     if (ask && /^fcast/.test(str(ask.field)) && PR.fcNews(s, "ask", { kind: ask.kind, field: ask.field, span: str((ask.vars || {}).span), options: (ask.vars || {}).options || [], id: ask.id })) n++;
     return n;
   };
@@ -71380,7 +71461,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
         seed(bx, at);
         var st1 = SH.step(bx, ctx, r.out, { at: at, run: run, mid: mid }), x = st1.x, fr = st1.fr, qt = st1.qt, asked = st1.asked, QQ = Q5();
         if (SH.fcOn()) { try { var wr = SH.applyFC(s, bx), hd = x.events.filter(function (e) { return e.kind === "Hold" && str((e.payload || {}).field) === "fcast"; }).map(function (e) { return { span: e.span, msg: e.src_msg }; });
-          if (SH.fcLines(s, wr, asked[0], hd) && A.S && A.S.put) { A.S.put(s); if (A.ASSIST && A.ASSIST.paint) A.ASSIST.paint(); } } catch (eFC) { if (typeof console !== "undefined") console.error(eFC); } }
+          if (SH.fcLines(s, wr, asked[0], hd, x.heldV) && A.S && A.S.put) { A.S.put(s); if (A.ASSIST && A.ASSIST.paint) A.ASSIST.paint(); } } catch (eFC) { if (typeof console !== "undefined") console.error(eFC); } }
         if (bx.log.length > SH.LIMIT.log) rec.logFull = true;
         var after = SH.ml2Facts(fr.state, fr.trail, bx.log), d = delta(before, after), tf = turnFacts(x.events, asked, bx.seeded, qt ? qt.bound : []);
         d.STORY = tf.STORY; d.STAGE = tf.STAGE; d.LOOP = tf.LOOP; chain.d = d;
