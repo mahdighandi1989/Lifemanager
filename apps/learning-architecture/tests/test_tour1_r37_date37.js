@@ -85,7 +85,7 @@ inst('R36-D-32', 'D_tD2', 29, `(() => { const L = __H37.after(/^\\[اصلاحِ 
 inst('C31-49', 'C_s22', 103, `(() => { const L = __H37.after(/منظورم شنبه بود/) || []; return { bad: L.some(x => /اصلاح شد/.test(x) && /شنبه/.test(x)) && !L.some(x => /کدام شنبه|کدام روز/.test(x)), why: L }; })()`);
 inst('C31-47', 'C_s22', 166, `(() => { const L = __H37.after(/تا شنبه‌ست/) || []; return { bad: L.some(x => /چیزی برای عوض کردن نبود/.test(x)), why: L }; })()`);
 inst('C33-9', 'C_s22', 175, `(() => { const T = __H37.today(); return { bad: T.some(x => /۵ آبان/.test(x) && /(گذشت|دوباره می‌سنجمش)/.test(x)), why: T.filter(x => /آبان/.test(x)) }; })()`);
-inst('C22-5', 'C_s22', 175, `(() => { const T = __H37.today().concat(__H37.items().map(i => i.what)); return { bad: T.some(x => /^📅 «مهلتش تا پنجشنبه‌ست/.test(x) || /^مهلتش تا پنجشنبه‌ست$/.test(x)), why: T.filter(x => /مهلت/.test(x)) }; })()`);
+inst('C22-5', 'C_s22', 175, `(() => { const T = __H37.today().concat(__H37.items().map(i => i.what)); return { bad: T.some(x => /^📅 «مهلتش تا [^»]*شنبه‌ست»/.test(x) || /^مهلتش تا [^ ]*شنبه‌ست$/.test(x)), why: T.filter(x => /مهلت/.test(x)) }; })()`);
 
 // — superseded rows / labels —
 inst('A33-7', 'A_s02', 251, `(() => { const T = __H37.today(); return { bad: T.some(x => /۱۲ آذر/.test(x) && /(درست است؟|گذشت|تأیید نشده)/.test(x)), why: T.filter(x => /آذر/.test(x)) }; })()`);
