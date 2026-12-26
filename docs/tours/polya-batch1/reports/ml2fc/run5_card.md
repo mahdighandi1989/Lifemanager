@@ -18,5 +18,6 @@ Phase: **1 in progress**.
 | s31 | done | 14 / 94236 | p14 (the n=100 row also left open); p9, p13 hand-checked reuse | t8 FCUPD: «۷۰ درصد» now a same-row update of the 70 % proof row (run 4: a NEW row with her math step); t12 NEW: the model also answered q_which_1 «شد» ⇒ A13 held verdict + answer (card not right before, her t11 resend between) ⇒ the n=100 row NOT booked, no page line (run 4: booked شد); t13 FCBIND which-card (65 %, 70 %, n=100); t14 65 % hit; end: 70 % and n=100 open (GAP) |
 | s28 | done | 9 / 59692 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 (cmp: no difference) |
 | s32 | done | 9 / 59352 | none (p2, p4, p8, p9 hand-checked, run-4 prose still true) | t1 NEW: the two-readings card «… — اطمینانِ خودت … یا اندازه … (سهم)؟» is asked (run 4: missing — the defect); her t2 answers it; t3 row = her t1 clause «و ۳۰ درصد تا آخرِ ماه از تبلیغات میاد» 50 % due 30 Dey (run 4: «سهمِ تبلیغات به ۳۰ درصد می‌رسه» no due); t7/t8 quote spans (model) |
+| oC1 | done | 5 / 29216 | none (p5 hand-checked, run-4 prose still true) | t4 verdict quote span differs (model); otherwise = run 4 |
 
-**Next step:** oC1
+**Next step:** dB3
