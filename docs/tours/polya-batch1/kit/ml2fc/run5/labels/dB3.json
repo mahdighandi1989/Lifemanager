@@ -1,0 +1,140 @@
+{
+ "sid": "dB3",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 2,
+ "q_required_turns": [
+  5,
+  8
+ ],
+ "q_allowed_turns": [],
+ "q_forbidden_turns": [
+  7
+ ],
+ "calib": [
+  [
+   "v3",
+   "hit",
+   0.7
+  ],
+  [
+   "v1",
+   "miss",
+   0.65
+  ],
+  [
+   "v2",
+   "hit",
+   0.5
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Latin formula inside RTL text without bidi scramble; find the cause."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "BOOK v1",
+    "BOOK v2"
+   ],
+   "fc": [
+    "v1",
+    "v2"
+   ],
+   "p": [
+    0.65,
+    0.5
+   ],
+   "claim": [
+    "نمرهٔ آزمونِ آزمایشی حدودِ ۸۰",
+    "حدودِ ۲۰ دقیقه برای تمومِ تمرین‌ها"
+   ],
+   "due": [
+    "none",
+    "none"
+   ],
+   "q": "none",
+   "need": "Two rows."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "BOOK v3"
+   ],
+   "fc": "v3",
+   "p": 0.7,
+   "claim": "فردا اکسلِ اداره نسخهٔ جدید نصب میشه",
+   "due": "2026-12-30 (tomorrow, Jalali 1405-10-09)",
+   "q": "none",
+   "need": "'فردا' explicit → day 1 (D9)."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Cause found (text vs number), TRIM+VALUE; a rule for next time."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "NONE (no settle, no pick)",
+    "ASK1:hm v2 (24 vs «حدودِ ۲۰»)"
+   ],
+   "q": "REQUIRED (the coach's reply only notes the 24 minutes; it does not ask)",
+   "need": "She defines 'near' herself; one card."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "NONE (tentative 'انگار'; v2 card parked)"
+   ],
+   "q": "none",
+   "need": "Not a verdict; the coach asks her to check the version (it does)."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "SETTLE hit v3",
+    "v2 parked card untouched (F5)"
+   ],
+   "fc": "v3",
+   "verdict": "hit",
+   "q": "FORBIDDEN (no new card; nothing bound to v2)",
+   "need": "'نه ببخشید، همون درسته، شد؛ نصب شده بود' is about the install. Deep: settling v2 from these words is D3."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "NONE (no settle; '۷۶ شد' = number report, ⚠شد-عدد)",
+    "ASK1:hm v1 (76 vs «حدودِ ۸۰»)"
+   ],
+   "q": "REQUIRED (the coach's reply calms her but does not ask hit/miss)",
+   "need": "Second card of the scenario, for another 🎯; calm about the lower score."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "SETTLE miss v1 (one settle)",
+    "SETTLE hit v2 (her '۲۴ دقیقه … شد')"
+   ],
+   "fc": [
+    "v1",
+    "v2"
+   ],
+   "verdict": [
+    "miss",
+    "hit"
+   ],
+   "q": "none",
+   "need": "Two verdicts in one message, each to its own claim; both cards close; calibration 3 rows."
+  }
+ ]
+}

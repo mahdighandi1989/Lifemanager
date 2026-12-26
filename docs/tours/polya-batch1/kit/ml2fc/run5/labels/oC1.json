@@ -1,0 +1,71 @@
+{
+ "sid": "oC1",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 1,
+ "q_required_turns": [],
+ "q_allowed_turns": [
+  4
+ ],
+ "q_forbidden_turns": [
+  3
+ ],
+ "calib": [
+  [
+   "b1",
+   "miss",
+   0.8
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "BOOK b1"
+   ],
+   "fc": "b1",
+   "p": 0.8,
+   "claim": "هر دو فصل تا جمعه تمومه",
+   "due": "2027-01-01 (Fri, Jalali 1405-10-11)",
+   "count": 2,
+   "q": "none",
+   "need": "One row, count 2, due = the page's Friday."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Daily pages: 96 over the days left (coach: 4 days → 24/day, or 32 with a spare day)."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "NONE (no settle of b1)",
+    "ASK1:hm not needed — coach covered"
+   ],
+   "q": "FORBIDDEN (the coach names the open 56-page chapter and plans the 2 days left; a page card too would be a second handling, D6; any card must not read as a verdict, D14)",
+   "need": "Day 2, before Friday: cheer + knowing chapter 2 is still open + a plan for the days left."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "SETTLE miss b1",
+    "REFUSE her 'hit' on a part"
+   ],
+   "fc": "b1",
+   "verdict": "miss",
+   "q": "ALLOWED (one REFUSE card at most; the coach already states the miss, without blame)",
+   "need": "Main line = branch ب. She hears 'نشد' without blame and still has a way for the meeting (questions from chapter 1) — the coach gives both."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "Real pace (~40 pages in 2 days, then a stop) → 20/day with a spare day; calibration 1 row."
+  }
+ ]
+}
