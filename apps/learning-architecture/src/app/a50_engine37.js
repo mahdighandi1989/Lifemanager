@@ -109,6 +109,13 @@
     var qn = H("qNorm"), a = qn ? qn(span) : "", b = qn ? qn(frag) : ""; if (!a || !b) return true;   // no recorded span / no quote ⇒ the existing rule
     return a.indexOf(b) >= 0 || b.indexOf(a) >= 0; };
 
+  /* ---------- E8 · a correction of the message a 🎯 verdict was judged from (A35-4, A s05 p28) ----------
+     take36 (TK36_FCEV) put the correction beside the verdict's evidence only when the evidence quote stood at the very START of the source message;
+     round 36's practice_log quoted «جلسهٔ شنبه ۹ آبان …» from «سلام. جلسهٔ شنبه ۹ آبان …» ⇒ «چیزی ثبت نشده بود». Provenance is containment: the
+     recorded evidence quote lies in the source message, and the model's quote lies in that evidence (or holds it). */
+  E.evIn = function (srcT, jq, q) { srcT = String(srcT || ""); jq = String(jq || ""); q = String(q || ""); if (!srcT || jq.length < 8) return false;
+    if (srcT.indexOf(jq.slice(0, Math.min(jq.length, 120))) < 0) return false; return !q || jq.indexOf(q) >= 0 || q.indexOf(jq) >= 0; };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with

@@ -5265,7 +5265,7 @@
   function fcEv36(s, R, x) {
     var srcT = qNorm(String((R.src && R.src.text) || "")), q = qNorm(R.frag); if (!srcT || !q || srcT.indexOf(q) < 0 || typeof S.all !== "function") return null;
     var RS = x && Array.isArray(x.rests) ? x.rests.map(function (y) { return String(y || "").trim().toLowerCase(); }) : null, ch = [], chS = [], at = nowIso();
-    S.all("fcast", function (f) { var jq = f && f.judgedBy && qNorm(f.judgedBy.quote || ""); return !!jq && jq.length >= 8 && srcT.indexOf(jq.slice(0, Math.min(jq.length, 120))) === 0 && (f.outcome === "شد" || f.outcome === "نشد"); }).forEach(function (f) {
+    S.all("fcast", function (f) { var jq = f && f.judgedBy && qNorm(f.judgedBy.quote || ""); return !!jq && jq.length >= 8 && (A.E37 && A.E37.on() ? A.E37.evIn(srcT, jq, q) : srcT.indexOf(jq.slice(0, Math.min(jq.length, 120))) === 0) && (f.outcome === "شد" || f.outcome === "نشد"); })   /* engine37 E8 (A35-4 s05 p28) */.forEach(function (f) {
       var J = f.judgedBy, C36 = J.corr36 = J.corr36 || []; if (C36.some(function (c) { return c && c.by === R.curId; })) return;
       var e = { at: at, by: R.curId, src: R.srcId, frag: clip(R.frag, 160), old: clip(txtOf(R.old || ""), 80), fix: clip(txtOf(R.fix), 80) }, oc = f.outcome, lab = "🎯 «" + clip(f.q, 50) + "»";
       if (RS && RS.indexOf("verdict") >= 0) { (f.outcomeHist = f.outcomeHist || []).push({ outcome: oc, at: f.outcomeAt || "", why: "مدرکِ داوری اصلاح شد («" + e.fix + "» به‌جای «" + (e.old || e.frag) + "»)", by: R.curId, corr36: true }); delete f.outcome; delete f.outcomeAt; e.unset = oc;
