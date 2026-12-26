@@ -3891,7 +3891,8 @@
         if ((first && R.yes && (R.yesDates.indexOf(it.date) >= 0 || (R.generic && !other.length))) || (!first && R.yes && R.yesDates.length > 1 && R.yesDates.indexOf(it.date) >= 0 && !usedYes35[it.date] && (s0.dateNo || []).indexOf(it.date) < 0)) { var l2 = bookItem26(s0, P0, it); if (l2) done.push(l2); said = true; }
         /* C72: «بله، پس‌فردا» به پرسشِ «فردا» ⇒ روزِ خودش؛ یک بار با تاریخش تأیید می‌شود */
         /* دورِ ۳۰ (forecast؛ B30·D16): روزِ «آره، پنجشنبه درسته» روزِ پرسیدهٔ 🎯 ِ دیگرِ همین پرسش است ⇒ پاسخِ همان، نه روزِ تازهٔ این 🎯 */
-        else if (first && R.yes && other.length === 1 && !(it.pred && (P0.items || []).some(function (z) { return z !== it && !z.amb && z.date === other[0]; }))) { said = true; quiet = true; re27.push(Object.assign({}, it, { date: other[0], what: whatFor(it, other[0]), was: it.date })); }
+        else if (first && R.yes && other.length === 1 && !(it.pred && (P0.items || []).some(function (z) { return z !== it && !z.amb && z.date === other[0]; })) && (!A.D37 || A.D37.yesRedateOk(P0, it, other[0]))) {   /* rebuild37 (R36-D-22): not a sibling item's asked day */
+           said = true; quiet = true; re27.push(Object.assign({}, it, { date: other[0], what: whatFor(it, other[0]), was: it.date })); }
         /* دورِ ۲۹ (C145): چند روز در یک «آره» برای چند قلمِ همین پرسش ⇒ به ترتیب (قلمی که روزش در پاسخ نیست، روزِ هم‌جایش را یک بار تأیید می‌گیرد — C72) */
         else if (first && R.yes && R.yesDates.length > 1 && R.yesDates.indexOf(it.date) < 0 && (P0.items || []).filter(function (z) { return !z.amb && !z.free; }).length === R.yesDates.length) { var k29 = (P0.items || []).filter(function (z) { return !z.amb && !z.free; }).indexOf(it); said = true; quiet = true; re27.push(Object.assign({}, it, { date: R.yesDates[k29], what: whatFor(it, R.yesDates[k29]), was: it.date })); }
         else if (isNew && exYes) { var l3 = bookItem26(s0, P0, it); if (l3) done.push(l3); said = true; }
@@ -4247,6 +4248,8 @@
     if (W && W.at !== at && W.list && W.list.length) { if (which29(s0, W, t, at)) { stay29(s0, t, at); return true; } }
     /* دورِ ۳۳ (take33): پاسخِ او به پرسشِ بستهٔ «… انجام شد؟» ِ پیامِ پیشین */
     if (!Q31.TK33_DONE) { try { if (done33Ans(s0, t, at)) { stay29(s0, t, at); return true; } } catch (e33) { console.warn(e33); } }
+    /* rebuild37 (date37, A36-3): a verified model action filed this very message as another record (practice session …) ⇒ no plan is offered for its words */
+    if (A.D37 && A.D37.filedElse(s0, at)) return stay29(s0, t, at) > 0 || pl30.length > 0;
     var C = cands29(s0, t, at);
     /* دورِ ۳۵ (bind35، B34·D12 B dB1 p14 «آزمون رو امروز گرفتم» ⇒ «همان «تا جمعه برگه‌های آزمونِ قبلی رو تصحیح می‌کنم» بود؟ انجام شد؟»): مدل همین برنامه را با شناسه‌اش در همین
        نوبت دید (coach.plShown35، a27) و با قرارداد «اگر گفت انجامش داد ⇒ plan_done» آن را نبست — یعنی معنای پیامش را «این برنامه نیست» خواند. صفحه با هم‌واژگی («آزمون»)
@@ -4883,6 +4886,8 @@
           if (it.plan) askPl[se.id + ":" + it.plan] = 1;
           var tap = function (v, msg) { return function () { if (PR.dateResolve(se.id, pi, ii, v)) { if (A.toast) A.toast(msg); rer26(); } }; };
           /* دورِ ۲۷ (C49/C69): پرسشِ سرآمده (روزش گذشت، کارش انجام شد) بسته است — در «امروز» نه پرسش می‌ماند نه سطرِ «گذشت» (سطرِ «گذشت» ِ دورِ ۲۶ همین زیر مانده و فقط برای قلمی می‌آید که این قاعده سرآمده نداند) */
+          /* rebuild37 (date37, B36·D2): a recurring plan's passed ask rolls to the next occurrence before the row is drawn */
+          try { if (A.D37 && A.D37.on() && PR.rollItem36(se, it)) S.put(se); } catch (e37) { }
           var lw31 = lapsed27(se, it, P.d0);
           /* دورِ ۳۱ (C211): روزش گذشت و بی‌جواب ماند ⇒ نه پنهان، نه «قولِ بی‌تاریخ»: یک ردیفِ «روزش گذشت — انجام شد؟ یا روزِ تازه؟» (🎯 راهِ خودش را دارد) */
           if (lw31 === "date" && !it.pred) { shown36(se, it); items.push({ k: "dq", dq: se.id, txt: "📅 " + goneLine31(it, P.d0), sub: "پرسشِ روزِ بی‌جواب — روزِ تازه را خودت بنویس، یا بگو انجام شد · سشنِ «" + clip(se.title || se.pinned || "گفت‌وگو", 40) + "»", acts: [{ t: "انجام شد", cls: "dopt dq-yes", fn: tap("done31", "ثبت شد: انجام شد.") }, { t: "کنار بگذار", cls: "dopt dq-no", fn: tap("no", "کنار رفت.") }], go: function () { try { localStorage.setItem("lla.assist.cur", se.id); } catch (e) { } if (AS.toggle) AS.toggle(true); } }); return; }

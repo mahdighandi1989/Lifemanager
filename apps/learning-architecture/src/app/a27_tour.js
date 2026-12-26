@@ -3836,7 +3836,7 @@
     if (askOnly24(ut24, pt)) return;
     /* دورِ ۲۷ (DECISIONS_R26 C35 دوباره؛ A27-20 aA3 p4، C27-27 tC1 p3): آیندهٔ شرطی («اگر اولی را زودتر شروع کنم…»، «اگه با یه سنسور نشه…») تا خودش تعهد نکند
        نه برنامه می‌شود نه «📌 قولِ بی‌تاریخ» */
-    if (/(?:^|[\s،,!؟?.:])(?:اگه|اگر)(?![آ-ی‌])/.test(String(pt || ""))) return;
+    if (/(?:^|[\s،,!؟?.:])(?:اگه|اگر)(?![آ-ی‌])/.test(String(pt || "")) && !(A.D37 && A.D37.on() && !A.D37.condVeto(pt))) return;   /* rebuild37 (R35-D-11): only a plan whose commitment itself is conditional */
     /* دورِ ۳۰ (A26-30 aA4، C19): عادت/روایتِ گذشته («اول طولِ هر تکه را درمی‌آوردم …») برنامه نیست (a41 PR.pastHabit30) */
     try { if (A.PR && A.PR.pastHabit30 && A.PR.pastHabit30(pt)) return; } catch (e) { }
     /* حرفِ زمان‌دارِ او در همین پیام یا دو پیامِ پیشِ خودش («از کی؟» ⇐ «از فردا»)؛ تاریخِ گذشته همچنان رد می‌شود (پایین) */
@@ -3858,7 +3858,7 @@
     var ev36 = null; try { ev36 = A.PR && A.PR.every36 ? A.PR.every36(o && typeof o === "object" ? o.every : null, ut24, pt) : null; } catch (e36) { ev36 = null; }
     var AP = plansAll(s), sm = o && o.same ? AP.filter(function (x) { return x.p.id === String(o.same); })[0] : null;
     /* همان کارِ تکراری که دوباره گفت («سرِ برج دوباره ۶ میلیون») ⇒ همان یک ردیف: تکرار (اگر تازه گفت) روی همان برنامه، روزِ گذشته به بارِ بعد، و پرسشِ روزِ دوم ساخته نمی‌شود (a41 same36) */
-    if (sm && !Q31.DT36_REC && (ev36 || sm.p.every)) { try { if (ev36 && !sm.p.every) sm.p.every = ev36; if (A.PR && A.PR.roll36) A.PR.roll36(sm.p, td); (s.coach = s.coach || {}).same36 = { at: String(at || ""), id: sm.p.id, pt: clip(pt, 200) }; if (sm.s !== s) S.put(sm.s); } catch (e36b) { console.warn(e36b); } return; }
+    if (sm && !Q31.DT36_REC && (ev36 || sm.p.every)) { try { if (ev36 && !sm.p.every) sm.p.every = ev36; /* rebuild37 (C36-6): the same recurring plan sent with a day it had none for ⇒ that day is asked once (sameWhen35) */ if (A.D37 && A.D37.on() && sm.s === s && realDate(w) && !realDate(sm.p.when) && !sm.p.whenPend && A.PR && A.PR.sameWhen35) A.PR.sameWhen35(s, sm.p, w, pt, at); if (A.PR && A.PR.roll36) A.PR.roll36(sm.p, td); (s.coach = s.coach || {}).same36 = { at: String(at || ""), id: sm.p.id, pt: clip(pt, 200) }; if (sm.s !== s) S.put(sm.s); } catch (e36b) { console.warn(e36b); } return; }
     if (!when) return;   // تاریخِ گذشته هرگز پیشنهاد نمی‌شود
     if (sm) { try { if (sm.s === s && realDate(w) && A.PR && A.PR.sameWhen35) A.PR.sameWhen35(s, sm.p, w, pt, at); } catch (e35) { console.warn(e35); } return; }   // همان برنامه که دوباره گفت — نه برنامهٔ دوم، نه پیشنهادِ دوباره؛ دورِ ۳۵ (B34·D14): روزِ وارسی‌شدهٔ آن، پاسخِ پرسشِ خودِ صفحه
     if (AP.some(function (x) { var q = x.p; return (q.d || "") === td && (qNorm(q.text) === qNorm(pt) || (x.s === s && (quoteIn(q.text, pt) || quoteIn(pt, q.text)))); })) return;   // همان متن در همان روز (در همین سشن: هر کدام درونِ دیگری)
@@ -3878,7 +3878,7 @@
       /* R6+ (دورِ ۲۱، A21-12): پیامِ پس از «انجام شد؟» همان پاسخ است — برنامه در آن نوبت باز و در فهرستِ شناسه‌ها می‌ماند تا plan_done گزارش شود؛ فقط اگر نوبتِ بعد از آن هم پاسخی نیامد ⇒ expired */
       if (q.askKey && q.askKey !== k0 && !q.askAns) { q.askAns = k0; if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }
       if (q.askKey && q.askKey !== k0 && q.askAns === k0) return;
-      if (q.askKey && q.askKey !== k0) { q.state = "expired"; q.expiredAt = nowIso(); if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }
+      if (q.askKey && q.askKey !== k0) { if (A.D37 && A.D37.keepOpen(q)) { if (x.s !== s) try { S.put(x.s); } catch (e) { } return; } q.state = "expired"; q.expiredAt = nowIso(); if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }   /* rebuild37 (R36-D-1): unanswered ≠ done — stays open, not asked again */
       var due = q.when === "next-session" ? q.sess && q.sess !== s.id : String(q.when) < td;
       if (!due) return;
       if (!q.askKey) { q.askKey = k0; q.askD = td; q.askSess = s.id; if (x.s !== s) try { S.put(x.s); } catch (e) { } }
@@ -3960,7 +3960,7 @@
       /* R6+ (دورِ ۲۱، A21-12): پیامِ پس از «انجام شد؟» همان پاسخ است — برنامه در آن نوبت باز و در فهرستِ شناسه‌ها می‌ماند تا plan_done گزارش شود؛ فقط اگر نوبتِ بعد از آن هم پاسخی نیامد ⇒ expired */
       if (q.askKey && q.askKey !== k0 && !q.askAns) { q.askAns = k0; if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }
       if (q.askKey && q.askKey !== k0 && q.askAns === k0) return;
-      if (q.askKey && q.askKey !== k0) { q.state = "expired"; q.expiredAt = nowIso(); if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }
+      if (q.askKey && q.askKey !== k0) { if (A.D37 && A.D37.keepOpen(q)) { if (x.s !== s) try { S.put(x.s); } catch (e) { } return; } q.state = "expired"; q.expiredAt = nowIso(); if (x.s !== s) try { S.put(x.s); } catch (e) { } return; }   /* rebuild37 (R36-D-1): unanswered ≠ done — stays open, not asked again */
       var due = q.when === "next-session" ? q.sess && q.sess !== s.id : !!q.when && String(q.when) < td;
       if (!due) return;
       if (q.onGuess) { if (q.gAskKey && q.gAskKey !== k0) return; if (!q.gAskKey) { q.gAskKey = k0; if (x.s !== s) try { S.put(x.s); } catch (e) { } } var g = guessOfPlan(x); out.push(Object.assign({}, q, { guessWait: g ? g.id + ": «" + clip(g.text, 80).replace(/[«»]/g, "") + "»" : "—" })); return; }

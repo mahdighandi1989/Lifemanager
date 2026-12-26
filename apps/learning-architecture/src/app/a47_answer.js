@@ -96,7 +96,9 @@
        دفتر در نوبتِ پیشین ساخته/به‌روز شد (base ≥ پیامِ پیشینِ او) یا هنوز هیچ نوبتِ پاسخی نگذرانده (turns < 1). دفترِ پیامِ ۹ که پیامِ ۱۰ نوبتِ پاسخش بود، در پیامِ ۱۱ پرسشِ
        نوبتِ پیشین نیست (priorTurnQ هم پس از یک نوبت دیگر آن را نمی‌پرسد). قرنطینه: Q31.DT36_PRL (همان «turns ≤ 1» ِ پیشین). */
     var trn36 = (A.Q31 || {}).DT36_PRL ? (pr.turns || 0) <= 1 : (pr.turns || 0) < 1;
-    return [{ kind: "prior", id: "prior", last: !!pv && base >= pv || trn36, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
+    /* rebuild37 (date37): one rule for «the previous turn's question» — put after her previous message (A.D37.askedLast); Q31.RB37_DATE37_OLD ⇒ the counter above */
+    var last37 = A.D37 && A.D37.on() ? A.D37.askedLast(base, pv) : (!!pv && base >= pv || trn36);
+    return [{ kind: "prior", id: "prior", last: last37, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
   });
   /* ابزارِ رسیده (حلقهٔ قلمرو، a44): موضوع = نامِ نامزد */
   ARB.provide("fit", function (s, c) {
