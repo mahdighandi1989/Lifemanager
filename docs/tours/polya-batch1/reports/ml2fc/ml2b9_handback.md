@@ -58,7 +58,24 @@ tD2 t13 contexts and prompts are byte-equal with and without the flag (test «pr
 - **Total 38 183** = prompt 23 574 + output 4 252 + thoughts 10 357 (cached 13 762).
 
 ## Gates
-GATES_PLACEHOLDER
+- `tests/test_ml2_*.js`: node — **b9 49** (with the probe_b8 + probe_b9 samples), b8 39, b7, b6, b5, b4, b3, b2, b1, store, verify, ask, score,
+  eval_schema, extract, real_arm: NO ERRORS; page — **b9_page 9**, b8_page 8, b7_page, b6_page, fcswitch, coachctx 48 (with `LLA_BASE_FILE` =
+  the f49baf3c build: every flag-off prompt byte-equal to the base), shadow 76, replay 88 — all NO ERRORS (shadow, replay, b9_page, b8_page
+  re-run on the final pin; the others on the pre-docs build of the same code, the only later change being two comment lines).
+- Red-first: `test_ml2_b9.js` with `LLA_SRC` = the f49baf3c sources: **17 failed / 28 passed** (the passes are the flag-off sides, the
+  look-alikes that must not change, and the prompt / runs checks); `test_ml2_b9_page.js` on the f49baf3c build: **5 failed / 4 passed**.
+- **Found and fixed:** `test_ml2_store` «purity» (no Arabic-script character in a49) FAILS on f49baf3c itself — the b8 A13C comment line
+  held Persian quotes (ml2b8_handback listed store as NO ERRORS). The comment is now English (and my own new comment lines in a49 / a52);
+  store 6 692 / 0.
+- `tests/ml2_rec.js check`: 34 runs / 663 records / **0 bad**. `ml2b9_tools/validate.js`: run 1–4 records + probe_b8 + probe_b9 outputs:
+  520 / **0 bad**.
+- `build.py` + `--check`: in sync. Docs gate (`pytest -q tests/test_learning_architecture_handbook.py tests/test_supervisor_ownership.py`):
+  **14 passed**.
+- `tests/tour1_r31_fullreplay.js`, flags off, base f49baf3c (built in this worktree before any change, ownership.json included; pin
+  `S/b9/basepin`, sha1 1ded9597… = the ml2-b8 pin) vs the final ml2-b9 build (pin `S/b9/pin`, sha1 9cc9dd62…). All **112 runs, 8 281 turns**,
+  NONREPRO excluded (`ml2b9_tools/fullreplay.sh`, reports in `ml2b9_fullreplay/`): **0 changed turns in all 112 runs** (no order flips this
+  time, so no re-dump was needed) ⇒ with the flag off the page is unchanged.
+- Not run here (repo gate, the merge's job): `python -m pytest tests/ -q` and `cd frontend && npm run build`.
 
 ## Known limits / open (honest)
 - **An objection that gives a new outcome number only inside its verdict words** (no fix of the recorded outcome words, no fix_value) is held:
