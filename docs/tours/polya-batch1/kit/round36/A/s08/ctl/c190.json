@@ -1,0 +1,1 @@
+{"eval":"APP.S.all(\"eprob\",r=>r&&r.live&&r.p).map(r=>r.p.title+\" | \"+(r.p.statement||r.p.st||\"\").slice(0,80)+\" | solved=\"+JSON.stringify(r.p.solved||r.p.status||r.live.status||\"\")).join(\" || \")"}

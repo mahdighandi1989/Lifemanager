@@ -1,0 +1,1 @@
+{"eval":"(()=>{const s=APP.ASSIST.cur();const m=s.msgs.filter(x=>x.role===\"sys\").slice(-1)[0];return JSON.stringify(m).slice(0,5000)})()"}

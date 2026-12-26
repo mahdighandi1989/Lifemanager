@@ -1,0 +1,1 @@
+{"eval":"(()=>{const j=JSON.stringify(APP.S.recs);const by={};for(const k in APP.S.recs){const r=APP.S.recs[k];by[k]=JSON.stringify(r).length}let e=\"\";try{localStorage.setItem(\"mla.records.v1\",j)}catch(x){e=String(x).slice(0,200)}return j.length+\" \"+JSON.stringify(Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5))+\" ERR=\"+e})()"}

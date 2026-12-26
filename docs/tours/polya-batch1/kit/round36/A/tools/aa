@@ -1,0 +1,10 @@
+#!/bin/bash
+# aa SID N 'reply' [cs] [extra] [top] : answer, then continue until next AI prompt / kit end; print compact view
+R=/tmp/claude-0/s/967059300564/scratchpad/tour1_polya/round36A; S=$1; N=$2
+$R/tools/a "$@" > $R/$S/_aa.out 2>&1
+for i in 1 2 3 4 5 6; do
+  P=$(ls $R/$S/ai | grep -c '^p'); [ -f $R/$S/ai/r$P.txt ] || break
+  timeout 110 python3 $R/tools/drv.py $S >> $R/$S/_aa.out 2>&1; grep -q "KIT EXIT\|SRC END\|UNTIL reached" $R/$S/_aa.out && break
+done
+grep -E "  > |KIT|SRC END|UNTIL|ERROR|TIMEOUT" $R/$S/_aa.out | cut -c1-${W:-700}
+P=$(ls $R/$S/ai | grep -c '^p'); if [ ! -f $R/$S/ai/r$P.txt ]; then W=${W:-420} python3 $R/tools/vv.py $S | grep -E "^===|^TQ|^TURN|^#|^   ·|^  changed|^  ask|^  note|PRIOR" | cut -c1-${W:-420}; python3 $R/tools/pk.py $S $P 600 2>/dev/null | grep -E "^· (✓|✗|—|؟)" | cut -c1-300; $R/tools/o $S $P; fi

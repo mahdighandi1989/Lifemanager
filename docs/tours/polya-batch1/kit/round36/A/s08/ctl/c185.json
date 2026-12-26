@@ -1,0 +1,1 @@
+{"eval":"(()=>{const o=[];APP.S.all(\"eprob\",r=>r&&r.live&&r.p).forEach(r=>{APP.go(\"dossier\",r.p.id);const t=document.getElementById(\"main\").innerText;o.push(r.p.id+\" \"+(r.p.title||\"\")+\" :: \"+t.split(\"\\n\").filter(l=>/۹ ?\\+ ?۴|۹\\+۴|۱۳|۱۴|حل شد/.test(l)).slice(0,10).join(\" / \"))});return o.join(\"\\n\").slice(0,3500)})()"}

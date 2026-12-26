@@ -11,24 +11,24 @@ skip=('# نقشهٔ سامانه','# پیش‌نیاز','# 🔭 مسئلهٔ ح�
 for x in parts:
     h=x.split('\n')[0]
     if h.startswith('# امروز'): print(x.split('\n')[1][:30]); continue
-    if h.startswith('# سشن'): print(x.replace('\n',' / ')[:300]); continue
+    if h.startswith('# سشن'): print(x.replace('\n',' / ')[:160]); continue
     if h.startswith('# وضعِ کنونی'): print(x.split('\n')[1][:300]); continue
     if any(h.startswith(k) for k in skip): continue
     if h.startswith('# گفت‌وگو تا این لحظه'):
-        L=[l for l in x.split('\n')[1:] if l.strip()]; print('-- CHAT (last 5 of %d)'%len(L)); [print('  '+l[:500]) for l in L[-5:]]; continue
+        L=[l for l in x.split('\n')[1:] if l.strip()]; print('-- CHAT (last 3 of %d)'%len(L)); [print('  '+l[:420]) for l in L[-3:]]; continue
     if h.startswith('# فهرست‌های جاری'):
         for l in x.split('\n'):
             if 'موردهای بازِ' in l: print('-- LISTS:', l[:600])
         continue
     if h.startswith('# مربیِ حل'):
         for l in x.split('\n'):
-            if 'پرسشِ این نوبت همین است' in l: print('  >>', l[:600])
+            if 'پرسشِ این نوبت همین است' in l: print('  >>', l[:450])
             elif 'پیشنهادِ این نوبت:' in l: i=l.find('پیشنهادِ این نوبت:'); print('  >> SUG', l[i:i+250])
         continue
     if h.startswith('# دانسته‌های قلمرو'):
         print('-- DOMAIN:', ' | '.join(re.findall(r'\] (\w+ «[^»]+»)',x))[:400]); continue
     if h.startswith('# مسئلهٔ زندهٔ'):
         L=[l for l in x.split('\n') if ('یک** پرسش' in l or l.startswith('# ') or 'باز مانده' in l or 'پرسشِ دیگری' in l)]
-        print('-- '+'\n   '.join(l[:500] for l in L)); continue
-    print('-- '+x[:1200].replace('\n','\n   '))
+        print('-- '+'\n   '.join(l[:420] for l in L)); continue
+    print('-- '+x[:800].replace('\n','\n   '))
 print('===== NEW TURN:'); print(u.split('# نوبتِ تازه')[-1].strip()[:2000])

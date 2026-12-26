@@ -1,0 +1,1 @@
+{"eval": "(()=>{const o=[];for(const id of [\"pb_l_mwlw71tb6e1\",\"pb_l_mvaqmbem8t5\",\"pb_l_mwlw4vzfcvu\"]){const p=APP.S.get(\"eprog_\"+id);if(!p)continue;const s=JSON.stringify(p.solve||{});const i=s.indexOf(\"۲۵ میلیون\");o.push(id+\": \"+(i>=0?s.slice(Math.max(0,i-400),i+100):\"none\"))}return o.join(\"\\n||\\n\")})()"}
