@@ -10,5 +10,6 @@ Phase: **1 (running)**.
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
 | s01 | done | 13 / 86073 | none (all run-3 prose still true; p14 hand-checked: only the quote span of the t12 verdict line differs) | page lines = run 3 except the t12 verdict quote span (model); no new page question |
+| pwC2 | done | 18 / 122193 | none (p13, p16 hand-checked, run-3 prose still true) | t12 NEW card «۵۴۳ شد. — شد یا نشد؟» (her t13 does not answer it: GAP recorded); t16 now books g2 hit (run 3: which-card); t15 quote span differs (model) |
 
-**Next step:** run the next scenario in the card order (pwC2 tD2 oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
+**Next step:** run the next scenario (tD2 oA1 dB2 s20 s31 s28 s32 oC1 dB3 nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».

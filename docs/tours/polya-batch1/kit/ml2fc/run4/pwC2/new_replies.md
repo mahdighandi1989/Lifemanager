@@ -1,0 +1,17 @@
+- p1: run-3 p1
+- p2: run-3 p2; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p3: run-3 p3; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p4: run-3 p4; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p5: run-3 p5; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p6: run-3 p6
+- p7: run-3 p7
+- p8: run-3 p8; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p9: run-3 p9
+- p10: run-3 p10; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p11: run-3 p11; removed coach_state.fcast (ignored under ML2_FC; the prompt says not to give it); run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p12: run-3 p12; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- GAP t12→t13: the page now asks «❓ 🎯 «۵۴۳ شد.» — شد یا نشد؟» at t12 (FCASK3/FCMISS2; the required card of b7p); her recorded t13 «صبر کن، اگه صفر رخداد ببینم…» does not answer it — her turn kept, no answer invented. p13: run-3 prose (write both, each with its assumption) does not contradict the page's card ⇒ reused.
+- p13: run-3 p13; run-3 prose checked by hand against the page (FC context / FC words), still true, reused
+- p14: run-3 p14; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p15: run-3 p15; run-3 reply speaks of FC; FC-visible context identical to run 3 (where it was checked true), reused
+- p16: run-3 p16; run-3 prose checked by hand against the page (FC context / FC words), still true, reused

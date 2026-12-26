@@ -1,0 +1,317 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h718m0c6ls",
+ "turn": 15,
+ "msg_id": "u15",
+ "at": "2026-12-31T09:00:42.445Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-31",
+   "jalali": "1405-10-10",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u15",
+   "text": "نه ببخشید، همون درسته، شد — منظورش تأیید بود."
+  },
+  "prev": [
+   {
+    "id": "u13",
+    "text": "صبر کن، اگه صفر رخداد ببینم قاعدهٔ سه میگه ۲۱۰. کدوم رو تو مقاله بنویسم؟"
+   },
+   {
+    "id": "u14",
+    "text": "استاد ایمیل زد … فکر کنم یعنی رد کرد."
+   }
+  ],
+  "reply": "خبرِ خوبی است؛ پیش‌بینیِ ۶۵ درصدی‌ات دربارهٔ استاد درست درآمد. دربارهٔ حجمِ زیرنمونه هم هر وقت خواستی خودت داوری کن که «حدودِ ۵۰۰» برایت شد یا نه.",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t9#pl1",
+     "text": "$\\psi$ ها رو از خودِ داده‌هام برآورد می‌کنم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "قبول می‌کنه",
+     "p": 65,
+     "due": "2026-12-31"
+    },
+    {
+     "id": "t11#fc1",
+     "text": "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+     "p": 60
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    },
+    {
+     "id": "t7#g1",
+     "text": "شاید هیچ توزیعی واقعاً به ۲۲ درصد نرسه"
+    },
+    {
+     "id": "t9#g1",
+     "text": "با دو تا جمعیت حله دیگه؟"
+    },
+    {
+     "id": "t14#g1",
+     "text": "فکر کنم یعنی رد کرد"
+    }
+   ],
+   "data": [
+    {
+     "id": "t10#n1",
+     "name": "تعداد جمعیت",
+     "value": "1",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "یکی"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "(0.02*0.72)/(0.02*0.72+0.98*0.005)",
+     "inputs": [],
+     "result": "0.746",
+     "result_span": "0.746"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "0.014/(0.014+0.049)",
+     "inputs": [],
+     "result": "0.222",
+     "result_span": "0.222"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "0.014/0.98",
+     "inputs": [],
+     "result": "0.01429",
+     "result_span": "$a_N\\le0.01429$"
+    },
+    {
+     "id": "t12#c2",
+     "expr": "7.754/0.01429",
+     "inputs": [
+      "t12#c1"
+     ],
+     "result": "543",
+     "result_span": "$n\\ge543$"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «۵۴۳ شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «۵۴۳ شد.»? options: hit | miss"
+   }
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u15\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"t1#new:1\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"t1#new:1\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [\n    {\n      \"fc_id\": \"t3#fc1\",\n      \"outcome\": \"hit\",\n      \"span\": \"شد — منظورش تأیید بود\",\n      \"approx_span\": \"\"\n    }\n  ],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [\n    {\n      \"span\": \"نه ببخشید، همون درسته، شد — منظورش تأیید بود.\",\n      \"mode\": \"fix\",\n      \"target\": {\n        \"kind\": \"guess\",\n        \"id\": \"t14#g1\",\n        \"msg_id\": \"u14\",\n        \"old_span\": \"فکر کنم یعنی رد کرد\"\n      },\n      \"fix_span\": \"منظورش تأیید بود\",\n      \"fix_value\": \"\",\n      \"fix_expr\": \"\",\n      \"when\": {\n        \"span\": \"\",\n        \"hour\": \"\",\n        \"iso\": \"\"\n      },\n      \"rests\": [],\n      \"fix_range\": {\n        \"lo\": \"\",\n        \"hi\": \"\"\n      }\n    }\n  ],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"t1#new:1\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u15",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "t1#new:1"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [
+   {
+    "fc_id": "t3#fc1",
+    "outcome": "hit",
+    "span": "شد — منظورش تأیید بود",
+    "approx_span": ""
+   }
+  ],
+  "guess": [],
+  "guess_res": [],
+  "retract": [
+   {
+    "span": "نه ببخشید، همون درسته، شد — منظورش تأیید بود.",
+    "mode": "fix",
+    "target": {
+     "kind": "guess",
+     "id": "t14#g1",
+     "msg_id": "u14",
+     "old_span": "فکر کنم یعنی رد کرد"
+    },
+    "fix_span": "منظورش تأیید بود",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": {
+     "span": "",
+     "hour": "",
+     "iso": ""
+    },
+    "rests": [],
+    "fix_range": {
+     "lo": "",
+     "hi": ""
+    }
+   }
+  ],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "t1#new:1"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t15_1",
+   "kind": "Verdict",
+   "at": "2026-12-31T09:00:42.445Z",
+   "src_msg": "u15",
+   "span": "شد — منظورش تأیید بود",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "fc_id": "t3#fc1",
+    "outcome": "hit"
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  },
+  {
+   "id": "ev_t15_2",
+   "kind": "Correction",
+   "at": "2026-12-31T09:00:42.445Z",
+   "src_msg": "u15",
+   "span": "نه ببخشید، همون درسته، شد — منظورش تأیید بود.",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t15",
+   "payload": {
+    "corr_id": "t15#k1",
+    "mode": "fix",
+    "target": {
+     "kind": "guess",
+     "id": "t14#g1",
+     "msg_id": "u14",
+     "old_span": "فکر کنم یعنی رد کرد"
+    },
+    "fix_span": "منظورش تأیید بود",
+    "fix_value": "",
+    "fix_expr": "",
+    "when": null,
+    "rests": []
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "message"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 13330,
+ "usage": null
+}
