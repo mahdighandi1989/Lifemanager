@@ -1,0 +1,1 @@
+{"eval":"JSON.stringify(APP.ASSIST.cur().plans.find(p=>p.id==\"pl14\"))"}

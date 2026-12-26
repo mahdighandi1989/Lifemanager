@@ -1,0 +1,1 @@
+{"eval":"(()=>{APP.go(\"lprob\",__ID(0));const t=document.getElementById(\"main\").innerText;const i=t.indexOf(\"🕰\");return i<0?\"NO STALE CARD\":t.slice(i,i+500)})()"}
