@@ -863,7 +863,7 @@
     },
     "exchanges": 814,
     "with_full_request": 814,
-    "with_page_outcome": 810,
+    "with_page_outcome": 0,
     "with_turn_verdict": 470
    },
    "round33": {
@@ -1325,11 +1325,11 @@
    ]
   },
   {
-   "bytes": 537550,
+   "bytes": 500828,
    "path": "exchanges/round32.jsonl.gz",
    "preserved": false,
    "records": 814,
-   "sha256": "0c16a36b6a59eac9f78a6d2d74c53b8e89f9d725309676faa20ce957c4420e56",
+   "sha256": "f2a02af6e57629b76a5b6f7710fce099781eb0d957e5594f6c65094a7ba05bb1",
    "sources": [
     "round32A",
     "round32B",
@@ -1811,7 +1811,7 @@
   "system/d776d525fc331fee4faa359f.txt.gz",
   "system/eb1b24760d1655b2f07510c1.txt.gz"
  ],
- "total_bytes": 24811595,
+ "total_bytes": 24774873,
  "verdict_linking": {
   "by_kind": {
    "criterion": {
