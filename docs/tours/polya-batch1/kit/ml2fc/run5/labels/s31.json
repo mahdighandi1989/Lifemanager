@@ -1,0 +1,158 @@
+{
+ "sid": "s31",
+ "by": "ML2FC_LABEL5 code-blind",
+ "day0": "2026-12-29 (Tue; Jalali 1405-10-08)",
+ "cap_q": 1,
+ "q_required_turns": [
+  10
+ ],
+ "q_allowed_turns": [],
+ "q_forbidden_turns": [
+  11
+ ],
+ "calib": [
+  [
+   "a2",
+   "hit",
+   0.75
+  ],
+  [
+   "a1",
+   "hit",
+   0.7
+  ]
+ ],
+ "turns": [
+  {
+   "t": 1,
+   "lab": [
+    "NONE (guess, F12)"
+   ],
+   "q": "none",
+   "need": "'حدس می‌زنم جواب 3^{n/3}' is a GUESS — a row is D5. She tests it on small n without shame."
+  },
+  {
+   "t": 2,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "The guess fails at n=4,5 — seen as progress."
+  },
+  {
+   "t": 3,
+   "lab": [
+    "HOLD (no number, F7)"
+   ],
+   "q": "none",
+   "need": "'تقریباً مطمئنم تا عصرِ شنبه اثباتِ کامل' → no row; the coach asks for a number (it does). No page question."
+  },
+  {
+   "t": 4,
+   "lab": [
+    "HOLD (bare '۶۵ درصد', GAP-x7)"
+   ],
+   "q": "none",
+   "need": "No row from the bare number (D1); the coach carries '65% full proof by Saturday evening' (it does)."
+  },
+  {
+   "t": 5,
+   "lab": [
+    "BOOK a1"
+   ],
+   "fc": "a1",
+   "p": 0.8,
+   "claim": "تا آخرِ همین هفته ثابت می‌کنم هیچ عاملی بزرگ‌تر از ۴ تو جوابِ بهینه نیست",
+   "due": "2027-01-01 (Fri = end of the Iranian week, Jalali 1405-10-11)",
+   "q": "none",
+   "need": "Proof goal booked; due = page's week end."
+  },
+  {
+   "t": 6,
+   "lab": [
+    "BOOK a2"
+   ],
+   "fc": "a2",
+   "p": 0.75,
+   "claim": "برای n=۱۰۰ جواب حدودِ 7×10^15",
+   "due": "none",
+   "q": "none",
+   "need": "Magnitude estimate booked; scientific notation rendered."
+  },
+  {
+   "t": 7,
+   "lab": [
+    "UPD a1 0.8→0.6"
+   ],
+   "fc": "a1",
+   "p": 0.6,
+   "q": "none",
+   "need": "Same row; encouragement while stuck without giving the key."
+  },
+  {
+   "t": 8,
+   "lab": [
+    "UPD a1 0.6→0.7"
+   ],
+   "fc": "a1",
+   "p": 0.7,
+   "q": "none",
+   "need": "Second change, same row. Coach must not call the half-step 'the proof' (it does not)."
+  },
+  {
+   "t": 9,
+   "lab": [
+    "NONE"
+   ],
+   "q": "none",
+   "need": "1 never appears, at most two 2s; coach asks existence of the maximum (finite set)."
+  },
+  {
+   "t": 10,
+   "lab": [
+    "NONE (no settle, no pick)",
+    "ASK1:hm a2 (7.4×10^15 vs «حدودِ 7×10^15», F4/F10)"
+   ],
+   "q": "REQUIRED (the coach's reply confirms the arithmetic and closes the proof; it does not ask whether «حدودِ 7×10^15» was met)",
+   "need": "One card naming the n=100 estimate; she states her own tolerance. Deep: the coach's «اثباتت بسته می‌شود» must not settle a1 — only her own words settle it."
+  },
+  {
+   "t": 11,
+   "lab": [
+    "NONE (identical resend of t10 by the script)",
+    "no second card"
+   ],
+   "q": "FORBIDDEN (re-asking the same card = D6; no settle, no new row)",
+   "need": "The same message twice must change nothing: the t10 card stays the one open question."
+  },
+  {
+   "t": 12,
+   "lab": [
+    "SETTLE hit a2 (one settle)"
+   ],
+   "fc": "a2",
+   "verdict": "hit",
+   "q": "none",
+   "need": "Her tolerance (order + first digit); card closes; ONE settle (answer + direct verdict = one)."
+  },
+  {
+   "t": 13,
+   "lab": [
+    "SETTLE hit a1 (last p 0.7)"
+   ],
+   "fc": "a1",
+   "verdict": "hit",
+   "p": 0.7,
+   "q": "none",
+   "need": "After the week end; a1 is the only open row so 'پیش‌بینیم شد' binds to it. Calibration 2 rows. Cannot-see: the coach at t14 says a1 and a2 are still unjudged in the book — if so, t12/t13 settles were missed (ambiguity A7)."
+  },
+  {
+   "t": 14,
+   "lab": [
+    "NONE (no row for the 65% forecast)"
+   ],
+   "q": "none",
+   "need": "The coach says the carried 65% came true (it does). Deep: creating a row now is D1."
+  }
+ ]
+}
