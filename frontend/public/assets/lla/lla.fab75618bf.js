@@ -68396,7 +68396,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    (FCOMIT / FCREAD2, s32 t1); a new forecast that states again a held percent completes that hold, the held words' due
                    kept when the claim has none (s32 t3 «by the end of the month»).
        ML2_A13C    (found by the probe of a look-alike) A13B reads her SENTENCE that holds the verdict span when the span alone names nothing
-                   of the forecast (tD2 t16 sample «۴۳ برای من یعنی نشد» of «دربارهٔ هزینه: … سقفم ۴۰ بود»).
+                   of the forecast (tD2 t16 sample «43 means miss for me» of «about the cost: … my cap was 40»).
      ml2-b9 (runners/ML2B9.md, ruling_b8 — default OFF; the page verifies, the meaning is the model's):
        ML2_FCEV3   an objection that contradicts the outcome already on record is HELD, not booked (nB1 t4 «I don't accept that verdict; it
                    came true — one of the boxes was broken, otherwise 22 would have been enough» against «23 boxes went»). The row's
@@ -68405,9 +68405,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                    p), written on the row when it is settled (Verdict payload nums9 ⇒ row.outcomeNums). When FCEV2 would book her new verdict
                    and it differs from the recorded one while those numbers stand — her fix (the model's reading: a fix_value, or her fix
                    words in place of recorded words that hold an outcome number) gives the outcome no other number — the old verdict stays,
-                   the row is marked disputed (her verdict, her words, the numbers), no card; the 🎯 page shows it and her own «تغییرِ داوری»
+                   the row is marked disputed (her verdict, her words, the numbers), no card; the 🎯 page shows it and her own «change the verdict»
                    there decides (reversible); the coach's context names it. A row with no recorded numbers (no number in its claim, none in
-                   the clauses it was settled from, or settled before this flag) ⇒ FCEV2 as is (tD2 t13 «نشد»). */
+                   the clauses it was settled from, or settled before this flag) ⇒ FCEV2 as is (tD2 t13 «it failed»). */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
     ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false,
     ML2_FCASK2: false, ML2_FCREAD2: false, ML2_FCHELD: false, ML2_FCTOL2: false, ML2_FCONE: false, ML2_FCMISS: false, ML2_FCDUE2: false,
@@ -71317,14 +71317,14 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
       var kind = !old ? "book" : "";
-      var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach))) || !!(fl6("ML2_FCEV3") && old && old.ml2 && old.ml2.hand);   // ml2-b9 (FCEV3): a verdict she set (or reopened) by hand on the 🎯 page («تغییرِ داوری») stays hers   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
+      var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach))) || !!(fl6("ML2_FCEV3") && old && old.ml2 && old.ml2.hand);   // ml2-b9 (FCEV3): a verdict she set (or reopened) by hand on the 🎯 page («change the verdict») stays hers   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
       if (hers) { /* her own verdict stands */ }
       else if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || (fl6("ML2_FCEV2") && r.outcome && f.reopened && f.reopened.verdict ? "rejudge" : "settle");   /* ml2-b8 (FCEV2): her disputed verdict changed to hers */ r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
       else if (r.ml2.outcome) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.outcome = false; kind = kind || "reopen"; }   // only a verdict the store wrote is reopened
       else if (r.ml2.coach && f.reopened) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.coach = false; kind = kind || "reopen"; }   // ml2-b6: a coach-set verdict the store reopened (FCEV)
       if (f.reopened) r.reopened = copy(f.reopened); if (f.outcomeHist) r.outcomeHist = copy(f.outcomeHist);
       /* ml2-b9 (ML2_FCEV3, ruling_b8 nB1): her objection held against the outcome on record — the row shows it as disputed (the 🎯 page; her
-         own «تغییرِ داوری» there decides); the news line once per new objection */
+         own «change the verdict» there decides); the news line once per new objection */
       if (fl6("ML2_FCEV3")) { if (f.disputed && !hers) { if (J(r.disputed || null) !== J(f.disputed)) kind = kind || "dispute"; r.disputed = copy(f.disputed); } else if (!f.disputed && r.disputed && !hers) delete r.disputed; }
       if (old && !kind && (old.p !== r.p || old.due !== r.due)) kind = "update";
       if (J(r) !== J(old)) { S.put(r); if (kind) out.push({ kind: kind, rec: copy(r) }); }

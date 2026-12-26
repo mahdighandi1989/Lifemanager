@@ -444,14 +444,14 @@
       r.by = r.by && r.by !== "ml2" && old ? r.by : "ml2"; r.ml2 = Object.assign({}, r.ml2 || {}, { sid: str(s && s.id), rid: str(f.id) }); r.pHist = copy(f.pHist || []);
       var said = sentenceOf(s, r.src.mid, r.src.quote); if (said) r.said = said;
       var kind = !old ? "book" : "";
-      var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach))) || !!(fl6("ML2_FCEV3") && old && old.ml2 && old.ml2.hand);   // ml2-b9 (FCEV3): a verdict she set (or reopened) by hand on the 🎯 page («تغییرِ داوری») stays hers   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
+      var hers = !!(old && old.outcome && !(old.ml2 && (old.ml2.outcome || old.ml2.coach))) || !!(fl6("ML2_FCEV3") && old && old.ml2 && old.ml2.hand);   // ml2-b9 (FCEV3): a verdict she set (or reopened) by hand on the 🎯 page («change the verdict») stays hers   // a verdict she set by hand on the 🎯 page: the store never overwrites it (ml2-b6: one the old coach action set, OLD_FC_COACH, is not hers)
       if (hers) { /* her own verdict stands */ }
       else if (f.outcome) { var w = SH.OUTW[f.outcome] || str(f.outcome); if (r.outcome !== w) kind = kind || (fl6("ML2_FCEV2") && r.outcome && f.reopened && f.reopened.verdict ? "rejudge" : "settle");   /* ml2-b8 (FCEV2): her disputed verdict changed to hers */ r.outcome = w; r.outcomeAt = str(f.outcomeAt); r.judgedBy = { kind: "chat", sess: str(s && s.id), mid: str((f.judgedBy || {}).mid), quote: str((f.judgedBy || {}).quote) }; r.ml2.outcome = true; }
       else if (r.ml2.outcome) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.outcome = false; kind = kind || "reopen"; }   // only a verdict the store wrote is reopened
       else if (r.ml2.coach && f.reopened) { delete r.outcome; delete r.outcomeAt; delete r.judgedBy; r.ml2.coach = false; kind = kind || "reopen"; }   // ml2-b6: a coach-set verdict the store reopened (FCEV)
       if (f.reopened) r.reopened = copy(f.reopened); if (f.outcomeHist) r.outcomeHist = copy(f.outcomeHist);
       /* ml2-b9 (ML2_FCEV3, ruling_b8 nB1): her objection held against the outcome on record — the row shows it as disputed (the 🎯 page; her
-         own «تغییرِ داوری» there decides); the news line once per new objection */
+         own «change the verdict» there decides); the news line once per new objection */
       if (fl6("ML2_FCEV3")) { if (f.disputed && !hers) { if (J(r.disputed || null) !== J(f.disputed)) kind = kind || "dispute"; r.disputed = copy(f.disputed); } else if (!f.disputed && r.disputed && !hers) delete r.disputed; }
       if (old && !kind && (old.p !== r.p || old.due !== r.due)) kind = "update";
       if (J(r) !== J(old)) { S.put(r); if (kind) out.push({ kind: kind, rec: copy(r) }); }

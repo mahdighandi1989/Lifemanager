@@ -170,7 +170,7 @@
                    (FCOMIT / FCREAD2, s32 t1); a new forecast that states again a held percent completes that hold, the held words' due
                    kept when the claim has none (s32 t3 «by the end of the month»).
        ML2_A13C    (found by the probe of a look-alike) A13B reads her SENTENCE that holds the verdict span when the span alone names nothing
-                   of the forecast (tD2 t16 sample «۴۳ برای من یعنی نشد» of «دربارهٔ هزینه: … سقفم ۴۰ بود»).
+                   of the forecast (tD2 t16 sample «43 means miss for me» of «about the cost: … my cap was 40»).
      ml2-b9 (runners/ML2B9.md, ruling_b8 — default OFF; the page verifies, the meaning is the model's):
        ML2_FCEV3   an objection that contradicts the outcome already on record is HELD, not booked (nB1 t4 «I don't accept that verdict; it
                    came true — one of the boxes was broken, otherwise 22 would have been enough» against «23 boxes went»). The row's
@@ -179,9 +179,9 @@
                    p), written on the row when it is settled (Verdict payload nums9 ⇒ row.outcomeNums). When FCEV2 would book her new verdict
                    and it differs from the recorded one while those numbers stand — her fix (the model's reading: a fix_value, or her fix
                    words in place of recorded words that hold an outcome number) gives the outcome no other number — the old verdict stays,
-                   the row is marked disputed (her verdict, her words, the numbers), no card; the 🎯 page shows it and her own «تغییرِ داوری»
+                   the row is marked disputed (her verdict, her words, the numbers), no card; the 🎯 page shows it and her own «change the verdict»
                    there decides (reversible); the coach's context names it. A row with no recorded numbers (no number in its claim, none in
-                   the clauses it was settled from, or settled before this flag) ⇒ FCEV2 as is (tD2 t13 «نشد»). */
+                   the clauses it was settled from, or settled before this flag) ⇒ FCEV2 as is (tD2 t13 «it failed»). */
   EV.FLAGS = { ML2_A10: false, ML2_A2: false, ML2_A4: false, ML2_A11: false, ML2_A13: false, ML2_FCKEEP: false, ML2_STU: false,
     ML2_FCDUE: false, ML2_FCSURE: false, ML2_FCCAL: false, ML2_FCASK: false, ML2_FCTOL: false, ML2_FCOMIT: false, ML2_FCEV: false, ML2_FC: false,
     ML2_FCASK2: false, ML2_FCREAD2: false, ML2_FCHELD: false, ML2_FCTOL2: false, ML2_FCONE: false, ML2_FCMISS: false, ML2_FCDUE2: false,
