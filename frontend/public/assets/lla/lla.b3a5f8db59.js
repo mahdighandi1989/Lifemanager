@@ -68956,7 +68956,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (r) return r.pid || (r.pk ? DS.livedPk(se, r.pk) : "") || "";
     var pk = ""; (C.pkLog || []).forEach(function (x) { if (x && String(x.at || "") <= a) pk = String(x.pk || ""); });
     var m = /^l:(.+)$/.exec(pk); if (m) return m[1];
-    return /^c:\d+$/.test(pk) ? DS.livedPk(se, pk) : "";
+    return /^c:\d+$/.test(pk) ? DS.keyPid(se, pk) : "";
   };
 
   /* ---------- (15) a routine's text quoted in her view: an internal territory id becomes the area's own Persian name (SYS_TERR), never the id ---------- */
@@ -68985,10 +68985,17 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return hit.length === 1 ? hit[0] : "";
   };
   /* ---------- (17) owner of a message by the chat key it was filed under (pkLog at that moment), only when that key lived into a live problem (lived26) ---------- */
+  /* the live problem a chat key names for ownership: the prompt's rule (lived26), and only when that key is claimed by ONE registration (r31 B aB2: odd and even
+     sums both imported c:0 — the key names neither; the old path decides) */
+  DS.keyPid = function (se, pk) {
+    var pid = DS.livedPk(se, pk); if (!pid) return "";
+    var claim = 0; try { A.S.all("eprog", function (g) { var J = g && g.solve && g.solve.live && g.solve.live.chatImp; return !!(J && J.sess === (se && se.id) && J.pk === pk); }).forEach(function () { claim++; }); } catch (e) { claim = 0; }
+    return claim > 1 ? "" : pid;
+  };
   DS.keyOwner = function (se, at) {
     var a = String(at || ""), C = (se && se.coach) || {}, pk = ""; if (!a || !DS.on()) return "";
     (C.pkLog || []).forEach(function (x) { if (x && String(x.at || "") <= a) pk = String(x.pk || ""); });
-    var pid = /^c:\d+$/.test(pk) ? DS.livedPk(se, pk) : ""; if (!pid) return "";
+    var pid = /^c:\d+$/.test(pk) ? DS.keyPid(se, pk) : ""; if (!pid) return "";
     /* the key and that problem's own registration record must agree: the message lies inside its import window (a45 chatImp from/to; a problem registered
        as «not this conversation's problem» starts its window at registration — bank R27 #223) */
     var pg = A.S && A.S.get ? A.S.get("eprog_" + pid) : null, I = pg && pg.solve && pg.solve.live && pg.solve.live.chatImp;
