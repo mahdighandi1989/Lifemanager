@@ -972,3 +972,4 @@
 - 2026-12-26 08:52Z checkpoint (ML2 only; tour line stopped, awaiting owner on round36_stop.md item 2): ml2-b9 28aace44 — full replay flags off running, then shadow/replay page tests, then hand-back.
 - 2026-12-26 10:00Z checkpoint (ML2 only; tour stopped, awaiting owner): ml2-b9 993b72a3 — full replay flags off ALLDONE (last batch 0 changed), shadow/replay page tests next, then hand-back.
 - 2026-12-26 10:40Z ml2-b9 HANDED BACK da9ceb1c: FCEV3 FIXED (nB1 t4 held as disputed, 3/3; tD2 t13 look-alike booked 3/3; 32/32 samples), run-4 replay b9p 10 q 0 not-allowed 0 missing calib 30/1/0, 0 wrong anywhere; full replay flags off 0 changed; 38,183 tokens. Run 5 launched (runners/ML2FC_RUN5.md, 33 flags, branch ml2fc-run5); labeller ML2FC_LABEL5 after phase 1. Tour line still stopped awaiting owner.
+- 2026-12-26 11:52Z checkpoint (ML2 only; tour stopped, awaiting owner): ml2fc-run5 985c59f8 phase 1 running; label5 not yet.
