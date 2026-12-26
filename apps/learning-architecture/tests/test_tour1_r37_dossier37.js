@@ -45,7 +45,9 @@ const add = (tag, fx, upto, q31, fn) => CASES.push({ tag, fx, upto, q31, fn });
 add('s25', 'C_s25', 130, [], (F, P) => { const next = PIVOT(P, 'سه تا حسابِ دیگه برای نوه'); return [
   ['I', 'C31-45 s25 p18', !has(F.probs, /این الگویی/), 'probs: ' + J(F.probs)],
   ['I', 'C31-45 s25 p19 prompt', next.length > 0 && !/«این الگویی که موقعِ بازنگری[^\n]{0,120}⟵ کانون/.test(next[0]), 'next prompt has the system question as focus: ' + J((next[0] || '').match(/مسئله‌های این گفت‌وگو[^\n]{0,400}/))],
-  ['L', 'C31-45 look-alike: both registered problems stay', F.probs.filter(x => /^live:/.test(x)).length === 2, J(F.probs)]]; });
+  ['L', 'C31-45 look-alike: both registered problems stay', F.probs.filter(x => /^live:/.test(x)).length === 2, J(F.probs)],
+  ['L', 'C31-45 look-alike: the prompt still lists the registered problems with their prob ids', next.length > 0 && /\[prob: pb_l_/.test(next[0]) || P.some(u => /\[prob: pb_l_/.test(u)), ''],
+  ['L', 'C31-45 look-alike: the pattern problem keeps its statement row', has(dosOf(F, '1·2·3'), /^stmt/), '']]; });
 add('s25_OLD', 'C_s25', 130, OLD, (F) => [['F', 'C31-45 flag: the chat problem stays', has(F.probs, /این الگویی/), J(F.probs)]]);
 
 // ===== A34-28 (A oA1 p16–p17, S2): prob c:0 (the handshake chat problem the prompt listed) was resolved to the job problem; the handshake check
@@ -60,7 +62,9 @@ add('oA1', 'A_oA1', 999, [], (F) => [
   ['I', 'A34-28 oA1 (meeting correction in handshake 📜)', !has(dosOf(F, HS), /۴۵ − ۳۰ = ۲۵/), J(pick(dosOf(F, HS), /۴۵ − ۳۰/).map(x => x.slice(0, 80)))],
   ['I', 'A34-8 oA1 (📜 plan row «موعد: جلسهٔ بعد»)', !Object.keys(F.dos).some(k => has(F.dos[k], /موعد: جلسهٔ بعد/)), J(Object.keys(F.dos).map(k => pick(F.dos[k], /جلسهٔ بعد/).length))],
   ['L', 'A34-28 look-alike: the job 📜 keeps its own data', has(dosOf(F, JOB), /۶ هزار کاربرِ فعال/), J(dosOf(F, JOB).slice(0, 4).map(x => x.slice(0, 60)))],
-  ['L', 'A34-28 look-alike: the handshake 📜 keeps its statement', has(dosOf(F, HS), /مهمونیِ ۱۲ نفره/), J(dosOf(F, HS).slice(0, 2).map(x => x.slice(0, 60)))]]);
+  ['L', 'A34-28 look-alike: the handshake 📜 keeps its statement', has(dosOf(F, HS), /مهمونیِ ۱۲ نفره/), J(dosOf(F, HS).slice(0, 2).map(x => x.slice(0, 60)))],
+  ['L', 'A34-28 look-alike: the meeting 📜 keeps its statement', has(dosOf(F, MEET), /۴۵ دقیقه/), ''],
+  ['L', 'A34-28 look-alike: the job 📜 keeps her decision line', has(dosOf(F, JOB), /گزینهٔ رفتن ضعیف شد|دربارهٔ ثبات/), '']]);
 add('oA1_OLD', 'A_oA1', 999, OLD, (F) => [['F', 'A34-28 flag: the check is back in the job 📜', has(dosOf(F, JOB), /نفرِ دوم ۱ دست/), '']]);
 
 // ===== A36-2 (s01 p19, s03 p19, s06 p15, s09 p16/p30): correction rows label her calculation «شرط به حرفِ خودت» and cut values («میلیون.» ⇐ «هزار.») =====
@@ -68,19 +72,26 @@ add('s01', 'A_s01', 999, [], (F) => [
   ['I', 'A36-2 s01 p19 (cut value)', !has(F.sys, /«میلیون\.?» \(اصلاح شد ⇐ «هزار\.?»\)/), J(pick(F.sys, /۲۱۶/).map(x => x.slice(0, 300)))],
   ['I', 'A36-2 s01 p19 (label)', !has(F.sys, /شرط به حرفِ خودت: «۲۱۶ میلیون»/) && has(F.sys, /حسابِ تو: «۲۱۶ میلیون»/), J(pick(F.sys, /۲۱۶ میلیون/).map(x => x.slice(0, 200)))],
   ['L', 'A36-2 look-alike s01 p68: a data correction keeps «داده به حرفِ خودت»', has(F.sys, /داده به حرفِ خودت: «۲ میلیون و ۴۰۰» \(اصلاح شد ⇐ «۲ میلیون و ۷۰۰»\)/), ''],
-  ['L', 'look-alike s01 p71: «۱۹ میلیون» data correction', has(F.sys, /داده به حرفِ خودت: «۱۹ میلیون» \(اصلاح شد ⇐ «۱۸ میلیون و ۵۰۰»\)/), '']]);
+  ['L', 'look-alike s01 p71: «۱۹ میلیون» data correction', has(F.sys, /داده به حرفِ خودت: «۱۹ میلیون» \(اصلاح شد ⇐ «۱۸ میلیون و ۵۰۰»\)/), ''],
+  ['L', 'look-alike s01 p65: «۲ میلیون و ۷۰۰» data correction', has(F.sys, /«۲ میلیون و ۷۰۰» \(اصلاح شد ⇐ «۲ میلیون و ۴۰۰»\)/), ''],
+  ['L', 'look-alike s01: landed 📜 correction heads keep «(اصلاح شد ⇐ …)»', allL(F).length >= 2, J(allL(F).length)],
+  ['L', 'look-alike s01: dated 📜 plan rows keep «موعد: <day>»', Object.keys(F.dos).some(k => has(F.dos[k], /موعد: [۰-۹]+ /)), '']]);
 add('s03', 'A_s03', 999, [], (F) => [
   ['I', 'A36-2 s03 p19 (label)', !has(F.sys, /شرط به حرفِ خودت: «۵۵»/) && has(F.sys, /حسابِ تو: «۵۵» \(اصلاح شد ⇐ «۵۰»\)/), J(pick(F.sys, /«۵۵»/).map(x => x.slice(0, 200)))],
   ['I', 'A34-8 s03 (📜 plan row «موعد: جلسهٔ بعد»)', !Object.keys(F.dos).some(k => has(F.dos[k], /موعد: جلسهٔ بعد/)), ''],
-  ['L', 'A36-2 look-alike s03 p23: «داده به حرفِ خودت: «۴۹»»', has(F.sys, /داده به حرفِ خودت: «۴۹» \(اصلاح شد ⇐ «۴۸»\)/), '']]);
+  ['L', 'A36-2 look-alike s03 p23: «داده به حرفِ خودت: «۴۹»»', has(F.sys, /داده به حرفِ خودت: «۴۹» \(اصلاح شد ⇐ «۴۸»\)/), ''],
+  ['L', 'look-alike s03: dated 📜 plan row «موعد: ۱ اردیبهشت ۱۴۰۶»', Object.keys(F.dos).some(k => has(F.dos[k], /موعد: ۱ اردیبهشت ۱۴۰۶/)), '']]);
 add('s03_OLD', 'A_s03', 999, OLD, (F) => [['F', 'A36-2 flag: «شرط به حرفِ خودت: «۵۵»» back', has(F.sys, /شرط به حرفِ خودت: «۵۵»/), '']]);
 add('s06', 'A_s06', 999, [], (F) => [
-  ['I', 'A36-2 s06 p15 (label of her count)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))]]);
+  ['I', 'A36-2 s06 p15 (label of her count)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))],
+  ['L', 'look-alike s06: the corrected pair stays whole («۷» ⇐ «۸»)', has(F.sys, /«۷» \(اصلاح شد ⇐ «۸»\)/), '']]);
 add('s09', 'A_s09', 999, [], (F) => [
   ['I', 'A36-2 s09 p16/p30 (label of her result)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))],
   ['I', 'A36-2 s09 p30 (cut «۸ میلیون ⇐ ۷ میلیون» for ۸٬۶۸ ⇐ ۷٬۶۸)', !has(F.sys, /«۷ میلیون» \(اصلاح شد ⇐ «۸ میلیون»\)/), J(pick(F.sys, /۷ میلیون/).map(x => x.slice(0, 220)))],
   ['I', 'A35-1 s09 (📜 head «اصلاح شد» for a pending correction)', !Object.keys(F.dos).some(k => F.dos[k].some(l => /^retract/.test(l) && /\(اصلاح شد ⇐[^¦]*¦ پرسشِ صفحه \(چیزی عوض نشد/.test(l))), ''],
-  ['I', 'A34-8 s09 (📜 plan row «موعد: جلسهٔ بعد»)', !Object.keys(F.dos).some(k => has(F.dos[k], /موعد: جلسهٔ بعد/)), '']]);
+  ['I', 'A34-8 s09 (📜 plan row «موعد: جلسهٔ بعد»)', !Object.keys(F.dos).some(k => has(F.dos[k], /موعد: جلسهٔ بعد/)), ''],
+  ['L', 'look-alike s09: data correction «۴۰۰ هزار» ⇐ «۳۸۰ هزار» keeps «داده به حرفِ خودت»', has(F.sys, /داده به حرفِ خودت: «۴۰۰ هزار» \(اصلاح شد ⇐ «۳۸۰ هزار»\)/), ''],
+  ['L', 'look-alike s09: data correction «۳۳» ⇐ «۳۲»', has(F.sys, /داده به حرفِ خودت: «۳۳» \(اصلاح شد ⇐ «۳۲»\)/), '']]);
 
 // ===== A35-1 (s02, s05, s08, s09, s03, pA2): 📜 correction rows head «… (اصلاح شد ⇐ …)» for a correction that was asked, refused or changed nothing =====
 const notLanded = (L) => (L || []).filter(l => /^retract/.test(l) && /\(اصلاح شد ⇐/.test(l.split(' ¦ ')[0]) && /¦ (?:پرسشِ صفحه \(چیزی عوض نشد|صفحه نپذیرفت|چیزی عوض نشد)/.test(l));
@@ -93,8 +104,11 @@ add('s02', 'A_s02', 999, [], (F) => [
   ['L', 'A35-1 look-alike s02: landed corrections keep «(اصلاح شد ⇐ …)»', allL(F).length >= 3, J(allL(F).length)]]);
 add('s02_OLD', 'A_s02', 999, OLD, (F) => [['F', 'A35-1 flag: the «اصلاح شد» heads are back', allNL(F).length > 0, '']]);
 add('pA2', 'A_pA2', 999, [], (F) => [['I', 'A35-1 pA2 («۱۸۷٫۵» asked)', allNL(F).length === 0, J(allNL(F).map(x => x.slice(0, 160)))], ['L', 'look-alike pA2: landed «۱۸۰ جفت»', allL(F).some(x => /۱۸۰ جفت/.test(x)), '']]);
-add('s05', 'A_s05', 999, [], (F) => [['I', 'A35-1 s05', allNL(F).length === 0, J(allNL(F).map(x => x.slice(0, 160)))]]);
-add('s08', 'A_s08', 999, [], (F) => [['I', 'A35-1 s08', allNL(F).length === 0, J(allNL(F).map(x => x.slice(0, 160)))]]);
+add('s05', 'A_s05', 999, [], (F) => [['I', 'A35-1 s05', allNL(F).length === 0, J(allNL(F).map(x => x.slice(0, 160)))], ['L', 'look-alike s05: a landed correction head', allL(F).length >= 1, '']]);
+add('s08', 'A_s08', 999, [], (F) => [['I', 'A35-1 s08', allNL(F).length === 0, J(allNL(F).map(x => x.slice(0, 160)))],
+  /* A34-15 (s08 p11–p15): her side calcs (۷ + ۱۱, pitchers) filed under the «۵ و ۹» problem — no prob was reported for those messages (model-missed); kept as an instance */
+  ['I', 'A34-15 s08 (side calcs under «۵ و ۹»)', !has(dosOf(F, '۵ و ۹'), /^ccalc[^\n]*(?:۷ \+ ۱۱|پارچِ ۱۱|۷ × ۲ = ۱۴)/), J(pick(dosOf(F, '۵ و ۹'), /^ccalc/).length)],
+  ['L', 'look-alike s08: the «۵ و ۹» 📜 keeps its own solution and check', has(dosOf(F, '۵ و ۹'), /^verdict/) && has(dosOf(F, '۵ و ۹'), /^stmt/), '']]);
 
 // ===== B32·D13 (B s11, s14, aB2, bp1, nB1, nB2, nB3, oB1): «↪ این سطر مالِ مسئلهٔ «…» است» under her own rows, tens of times =====
 const VIS = /↪ (?:این سطر|گامِ \S+) مالِ مسئلهٔ «/g;
@@ -107,6 +121,8 @@ const dmvN = (F) => Object.keys(F.dmv).reduce((n, k) => n + (F.dmv[k] || 0), 0);
     out.push(['I', 'B28·D9 nB1 (the shelves statement as «کارِ تو» in the floor 📜)', !has(fl, /^chatwork[^\n]*قفسه‌های آشپزخونه‌ی کافه/), '']);
     out.push(['I', 'B32·D21 nB1 (🎯 «۲۲ کارتن بسه» has its own row in the floor 📜)', has(fl, /^fcast[^\n]*۲۲ کارتن/), J(pick(fl, /^fcast/).map(x => x.slice(0, 80)))]);
     out.push(['L', 'B28·D9 look-alike nB1: the shelves 📜 keeps its own ledger', has(sh, /^cprior[^\n]*۵ تا ۶۰ تا/), J(sh.slice(0, 3).map(x => x.slice(0, 60)))]); }
+  if (tag === 'aB2') { const D0 = dosBy(F, /^stmt/); out.push(['L', 'look-alike aB2: each 📜 keeps its statement row', Object.keys(F.dos).filter(k => k !== '__sess').every(k => has(F.dos[k], /^stmt/)), '']); }
+  out.push(['L', 'look-alike ' + tag + ': every live 📜 still has rows', Object.keys(F.dos).filter(k => k !== '__sess').every(k => F.dos[k].length > 0), '']);
   if (tag === 'bp1') out.push(['I', 'B29·D15 bp1 (the n²−1 dossier carries the bar of her opening sentence)', !Object.keys(F.vis).some(k => /🧭 «امروز تو تمرین‌های کتاب/.test(F.vis[k])), J(Object.keys(F.vis).map(k => (String(F.vis[k]).match(/🧭 «[^»]{0,40}/) || [''])[0]))]);
   if (tag === 'oB1') { out.push(['I', 'B34·D18 oB1 (move offers name the chat problem «اگه یه شب خوابم نبرد…»)', !/اگه یه شب خوابم نبرد/.test(F.dmvL || ''), J(((F.dmvL || '').match(/[^¦]*اگه یه شب خوابم نبرد[^¦]*/) || [''])[0])])
     /* B27·D14 (B oB1 p37): «او مسئله‌ای را نام برد …» for «این آخری توی کدوم مسئله نشست؟» (a question about the page, naming no problem) */
@@ -118,17 +134,25 @@ add('nB2_OLD', 'B_nB2', 999, OLD, (F) => [['F', 'B32·D13 flag: the visible colu
 
 // ===== B36·D8 (B oB1 p8): 🧭 «مقصد» = her opening meta-question «از اول بگو چیکار کنیم — ولی قبلش بگو: …», not her goal (model said:["u"] p2) =====
 add('oB1p8', 'B_oB1', 10, [], (F) => [['I', 'B36·D8 oB1 p8 (route destination)', F.sessDest && !/از اول بگو|قبلش بگو|اگه وسط کار/.test(F.sessDest), 'dest: ' + F.sessDest],
-  ['L', 'B36·D8 look-alike: the destination names her goal', /پنج روز|۶ بیدار|بیدار شم|مطالعه/.test(F.sessDest), 'dest: ' + F.sessDest]]);
+  ['L', 'B36·D8 look-alike: the destination names her goal', /پنج روز|۶ بیدار|بیدار شم|مطالعه/.test(F.sessDest), 'dest: ' + F.sessDest],
+  ['L', 'B36·D8 look-alike: the route title stays her problem', /روش پولیا|بیدار|مطالعه/.test(F.sessTitle), F.sessTitle]]);
 add('oB1p8_OLD', 'B_oB1', 10, OLD, (F) => [['F', 'B36·D8 flag: the question sentence is back', /از اول بگو|قبلش بگو|اگه وسط کار/.test(F.sessDest), 'dest: ' + F.sessDest]]);
 // ===== B36·D7 (B dB3 p4–p14): the «شما» register pass rewrote «تو» inside her quoted 🎯 text in the coach prompt =====
 add('dB3', 'B_dB3', 999, [], (F, P) => { const fc = P.filter(u => /آزمونِ نمونه‌ی پنجشنبه ۱۲ تا/.test(u)); return [
   ['I', 'B36·D7 dB3 (her quoted 🎯 text re-registered)', fc.length > 0 && !fc.some(u => /«شما آزمونِ نمونه‌ی پنجشنبه/.test(u)), 'prompts with «شما آزمون…»: ' + fc.filter(u => /«شما آزمونِ نمونه‌ی پنجشنبه/.test(u)).length + ' / ' + fc.length],
-  ['L', 'B36·D7 look-alike: page questions in the turn line are still re-registered for «شما»', P.some(u => /پرسشِ این نوبت همین است[^\n]*«[^»\n]*(?:تان|ید)[ »]/.test(u)), '']]; });
+  ['L', 'B36·D7 look-alike: page questions in the turn line are still re-registered for «شما»', P.some(u => /پرسشِ این نوبت همین است[^\n]*«[^»\n]*(?:تان|ید)[ »]/.test(u)), ''],
+  ['L', 'B36·D7 look-alike: the open-🎯 list still carries her other forecast verbatim', fc.some(u => /«فرمولِ VLOOKUP تا هفته‌ی بعد یادم بمونه»/.test(u)), '']]; });
 
 // ===== C34-16 (C aC3 p39–p45): the 10-item plan-id window dropped the open monthly plan pl1 =====
 add('aC3', 'C_aC3', 999, [], (F, P) => { const L = P.map(u => (u.match(/# برنامه‌های بازِ خودش \(شناسه‌ها\)[^\n]*\n[^\n]*/) || [''])[0]).filter(Boolean), late = L.slice(-6), bad = late.filter(x => !/pl1:/.test(x)); return [
   ['I', 'C34-16 aC3 (open recurring pl1 out of the coach\'s id list)', late.length > 0 && bad.length === 0, 'late prompts without pl1: ' + bad.length + ' / ' + late.length],
-  ['L', 'C34-16 look-alike: the id list still carries the newest plans', late.length > 0 && late.every(x => (x.match(/\bpl\d+:/g) || []).length >= 2), '']]; });
+  ['L', 'C34-16 look-alike: the id list still carries the newest plans', late.length > 0 && late.every(x => (x.match(/\bpl\d+:/g) || []).length >= 2), ''],
+  ['L', 'C34-16 look-alike: the list stays bounded (≤ 10 + open recurring plans)', late.every(x => (x.match(/\bpl\d+:/g) || []).length <= 14), J(late.map(x => (x.match(/\bpl\d+:/g) || []).length))]]; });
+
+// ===== C36-5 (C tC1 p18–p19): after her take-back «اشتباهی گفتم نه؛ … همون بود» in a two-tool tie, the step she then did with that tool was recorded «از راهِ دیگری» =====
+add('tC1', 'C_tC1', 999, [], (F) => [
+  ['I', 'C36-5 tC1 p19 (step recorded «از راهِ دیگری» after she used the arrived tool)', !has(F.sys, /سنجیدنِ قیمتِ واقعیِ خرید[^\n]{0,10}» از راهِ دیگری برداشته شد/), J(pick(F.sys, /قیمتِ واقعیِ خرید/).map(x => x.slice(0, 160)))],
+  ['L', 'C36-5 look-alike: the step is no longer waiting at the end', !has(F.sys.slice(-3), /منتظرِ برگهٔ #۱۰۲/), '']]);
 
 (async () => {
   const b = await chromium.launch(); const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').some(x => n === x || n.indexOf(x + '_') === 0);
