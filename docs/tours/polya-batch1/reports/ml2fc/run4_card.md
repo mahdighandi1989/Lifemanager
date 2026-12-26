@@ -20,5 +20,6 @@ Phase: **1 (running)**.
 | s32 | done | 9 / 53774 | none (p2, p4, p8, p9 hand-checked, run-3 prose still true) | t1 NO share/confidence card (model: the 30 % clause came as a guess item, so FCOMIT had nothing to hold; her t2 answers an unasked card — kept); t3 row = «سهمِ تبلیغات به ۳۰ درصد می‌رسه» no due (run 3: the t1 clause, due 30 Dey); t7 quote span |
 | oC1 | done | 5 / 25611 | none (p5 hand-checked, run-3 prose still true) | t4 quote span differs (model); otherwise = run 3 |
 | dB3 | done | 9 / 52918 | none (all run-3 prose still true) | page lines = run 3 (see cmp) |
+| nB1 | done | 4 / 20444 | none (all run-3 prose still true) | t3 quote span (trailing period); otherwise = run 3 |
 
-**Next step:** run the next scenario (nB1) with tools/run1.sh; after all 12: push, hand back «PHASE 1 DONE».
+**Next step:** wait for the coordinator's seal hash of ml2fc-label4, then phase 2 (score).
