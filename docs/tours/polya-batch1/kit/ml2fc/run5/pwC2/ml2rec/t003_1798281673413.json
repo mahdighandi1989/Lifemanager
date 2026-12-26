@@ -1,0 +1,202 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h717pi01jh",
+ "turn": 3,
+ "msg_id": "u3",
+ "at": "2026-12-29T09:01:14.608Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-29",
+   "jalali": "1405-10-08",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u3",
+   "text": "استادم تا پنج‌شنبه می‌گه این قابِ وابستگی رو قبول داره یا نه؛ ۶۵ درصد قبول می‌کنه."
+  },
+  "prev": [
+   {
+    "id": "u1",
+    "text": "داور پرسیده با چه فرضی PPV ِ دو مثبت رو گزارش می‌کنیم. می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن."
+   },
+   {
+    "id": "u2",
+    "text": "پیش‌بینی می‌کنم با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد، ۸۰ درصد مطمئنم. و حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰."
+   }
+  ],
+  "reply": "پیش‌بینیِ استاد تا پنج‌شنبه هم با ۶۵٪ ثبت می‌شود؛ کنارِ کارِ ریاضی سنجیده می‌شود. برگردیم به PPV: با شیوع ۰٫۰۲ و دو آزمون زیرِ استقلالِ شرطی، صورت و مخرج چه می‌شوند؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t2#fc1",
+     "text": "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+     "p": 80
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    }
+   ],
+   "data": [],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": []
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u3\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"t1#new:1\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[{\"span\":\"قبول می‌کنه\",\"p\":65,\"p_span\":\"۶۵ درصد\",\"due\":{\"span\":\"تا پنج‌شنبه\",\"hour\":\"\",\"iso\":\"2026-12-31\"},\"outcome\":{\"span\":\"\",\"verdict\":null},\"problem_ref\":\"t1#new:1\"}],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[],\"uncertain\":[]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u3",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "t1#new:1",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": ""
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [
+   {
+    "span": "قبول می‌کنه",
+    "p": 65,
+    "p_span": "۶۵ درصد",
+    "due": {
+     "span": "تا پنج‌شنبه",
+     "hour": "",
+     "iso": "2026-12-31"
+    },
+    "outcome": {
+     "span": "",
+     "verdict": ""
+    },
+    "problem_ref": "t1#new:1"
+   }
+  ],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": ""
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": ""
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [
+  {
+   "id": "ev_t3_1",
+   "kind": "Forecast",
+   "at": "2026-12-29T09:01:14.608Z",
+   "src_msg": "u3",
+   "span": "قبول می‌کنه",
+   "problem_id": "t1#new:1",
+   "by": "extractor@shadow",
+   "run": "t3",
+   "payload": {
+    "rid": "t3#fc1",
+    "q": "قبول می‌کنه",
+    "p": 65,
+    "p_span": "۶۵ درصد",
+    "due": {
+     "span": "تا پنج‌شنبه",
+     "hour": "",
+     "iso": "2026-12-31",
+     "by": "page"
+    }
+   },
+   "derive": null,
+   "supersedes": null,
+   "prob_from": "item"
+  }
+ ],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 14187,
+ "usage": null
+}

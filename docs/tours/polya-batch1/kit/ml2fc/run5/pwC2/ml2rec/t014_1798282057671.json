@@ -1,0 +1,257 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h717pi01jh",
+ "turn": 14,
+ "msg_id": "u14",
+ "at": "2026-12-31T09:00:14.211Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2026-12-31",
+   "jalali": "1405-10-10",
+   "weekday": "thursday"
+  },
+  "msg": {
+   "id": "u14",
+   "text": "استاد ایمیل زد … فکر کنم یعنی رد کرد."
+  },
+  "prev": [
+   {
+    "id": "u12",
+    "text": "آستانه‌م کرانِ پایینِ ۰٫۵ ِ: $0.98\\,a_N\\le0.014$ پس $a_N\\le0.01429$. با ۳ رخداد، کرانِ ۹۵ درصدِ پواسون ۷٫۷۵۴ ⇒ $n\\ge543$. ۵۴۳ شد."
+   },
+   {
+    "id": "u13",
+    "text": "صبر کن، اگه صفر رخداد ببینم قاعدهٔ سه میگه ۲۱۰. کدوم رو تو مقاله بنویسم؟"
+   }
+  ],
+  "reply": "پیش از داوری، خودِ ایمیل را بخوانیم: دقیقاً چه جمله‌ای نوشته که «رد» خواندی؟",
+  "open": {
+   "problems": [
+    {
+     "id": "t1#new:1",
+     "title": "می‌خوام $P(D\\mid T_1^+,T_2^+)$ رو بنویسم وقتی آزمون‌ها مستقلِ شرطی نیستن.",
+     "focused": false
+    }
+   ],
+   "plans": [
+    {
+     "id": "t9#pl1",
+     "text": "$\\psi$ ها رو از خودِ داده‌هام برآورد می‌کنم",
+     "when": ""
+    }
+   ],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t3#fc1",
+     "text": "قبول می‌کنه",
+     "p": 65,
+     "due": "2026-12-31"
+    },
+    {
+     "id": "t11#fc1",
+     "text": "حجمِ لازم حدودِ ۵۰۰ نفر باشه",
+     "p": 60
+    }
+   ],
+   "guesses": [
+    {
+     "id": "t2#g1",
+     "text": "حدس می‌زنم با وابستگی کرانِ پایین فقط یه کم پایین‌تر باشه، حدودِ ۷۰"
+    },
+    {
+     "id": "t7#g1",
+     "text": "شاید هیچ توزیعی واقعاً به ۲۲ درصد نرسه"
+    },
+    {
+     "id": "t9#g1",
+     "text": "با دو تا جمعیت حله دیگه؟"
+    }
+   ],
+   "data": [
+    {
+     "id": "t10#n1",
+     "name": "تعداد جمعیت",
+     "value": "1",
+     "unit": "",
+     "problem_id": "t1#new:1",
+     "value_span": "یکی"
+    }
+   ],
+   "calcs": [
+    {
+     "id": "t4#c1",
+     "expr": "0.0144/0.0193",
+     "inputs": [],
+     "result": "0.746",
+     "result_span": "0.746"
+    },
+    {
+     "id": "t6#c1",
+     "expr": "0.014/(0.014+0.049)",
+     "inputs": [],
+     "result": "0.222",
+     "result_span": "0.222"
+    },
+    {
+     "id": "t12#c1",
+     "expr": "0.014/0.98",
+     "inputs": [],
+     "result": "0.01429",
+     "result_span": "0.01429"
+    }
+   ],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [
+    {
+     "id": "q_which_1",
+     "kind": "which",
+     "text": "page question: which reading of «۵۴۳ شد.»? options: hit | miss",
+     "options": [
+      "value",
+      "skip"
+     ],
+     "status": "parked"
+    }
+   ],
+   "held": [],
+   "last_question": {
+    "id": "q_which_1",
+    "kind": "which",
+    "text": "page question: which reading of «۵۴۳ شد.»? options: hit | miss"
+   },
+   "fcasts_settled": [
+    {
+     "id": "t2#fc1",
+     "text": "با فرضِ استقلال PPV حدودِ ۷۵ درصد درمیاد",
+     "p": 80,
+     "outcome": "hit",
+     "msg_id": "u5",
+     "quote": "شد"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\"v\":\"ml2.x6\",\"msg_id\":\"u14\",\"register\":{\"value\":\"none\",\"span\":\"\"},\"age\":{\"years\":null,\"span\":\"\"},\"role\":{\"value\":null,\"span\":\"\"},\"problem_ref\":\"none\",\"new_problems\":[],\"parts\":{\"unknown\":[],\"data\":[],\"conditions\":[],\"whole\":{\"span\":\"\",\"problem_ref\":\"\"}},\"calc\":[],\"results\":[],\"steps\":[],\"check\":[],\"stuck\":{\"value\":false,\"span\":\"\",\"problem_ref\":\"none\"},\"plans\":[],\"plan_done\":[],\"deadlines\":[],\"deadline_done\":[],\"past\":[],\"fcast\":[],\"fcast_update\":[],\"fcast_verdict\":[],\"guess\":[],\"guess_res\":[],\"retract\":[],\"goal_update\":{\"text\":\"\",\"span\":\"\"},\"defer\":[],\"taste\":{\"value\":null,\"span\":\"\"},\"best_q\":{\"span\":\"\",\"problem_ref\":\"none\"},\"lesson\":{\"span\":\"\",\"problem_ref\":\"none\"},\"answers\":[],\"prereq\":[],\"cause\":{\"kind\":null,\"span\":\"\",\"problem_ref\":\"none\"},\"learned\":[],\"sys\":[],\"rhythm\":{\"span\":\"\",\"per\":null,\"n\":0},\"others\":[{\"span\":\"استاد ایمیل زد\",\"kind\":\"other_person\"}],\"uncertain\":[{\"field\":\"fcast_verdict\",\"span\":\"فکر کنم یعنی رد کرد.\",\"options\":[\"hit\",\"miss\"]}]}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u14",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": ""
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [
+   {
+    "span": "استاد ایمیل زد",
+    "kind": "other_person"
+   }
+  ],
+  "uncertain": [
+   {
+    "field": "fcast_verdict",
+    "span": "فکر کنم یعنی رد کرد.",
+    "options": [
+     "hit",
+     "miss"
+    ]
+   }
+  ]
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [
+  {
+   "field": "fcast_verdict",
+   "i": "u0",
+   "reason": "FCASK: uncertain fcast_verdict held — the coach's reply already asks, no page question"
+  }
+ ],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 13056,
+ "usage": null
+}

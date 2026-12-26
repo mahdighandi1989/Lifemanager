@@ -10,5 +10,6 @@ Phase: **1 in progress**.
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
 | s01 | done | 13 / 85820 | none (p14 hand-checked: only the quote span of the t12 verdict line differs; run-4 prose still true) | page lines = run 4 except a trailing period in the claim span (t3/t8/t9) and the t12 verdict quote span (model); no new page question |
+| pwC2 | done | 18 / 126472 | none (FC-visible context = run 4 at every prompt) | page lines = run 4 except the t15 verdict quote span (trailing period, model); t12 card «۵۴۳ شد. — شد یا نشد؟» as run 4 (GAP t13 recorded again) |
 
-**Next step:** pwC2
+**Next step:** tD2

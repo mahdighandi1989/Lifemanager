@@ -1,0 +1,17 @@
+- p1: run-4 p1
+- p2: run-4 p2; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p3: run-4 p3; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p4: run-4 p4; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p5: run-4 p5; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p6: run-4 p6
+- p7: run-4 p7
+- p8: run-4 p8; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p9: run-4 p9
+- p10: run-4 p10; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p11: run-4 p11; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p12: run-4 p12; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p13: run-4 p13; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p14: run-4 p14; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p15: run-4 p15; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- p16: run-4 p16; run-4 reply speaks of FC; FC-visible context identical to run 4 (where it was checked true), reused
+- GAP t12→t13 (as run 4): the page asks «❓ 🎯 «۵۴۳ شد.» — شد یا نشد؟» at t12; her recorded t13 does not answer it — her turn kept, no answer invented.
