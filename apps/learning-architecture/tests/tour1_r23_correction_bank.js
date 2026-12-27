@@ -43,9 +43,10 @@ async function run(ctx) {
   C[93] = async () => { const pid = await scen({ prior: ['قیمت ۸۰۰ تومنه، می‌خوام بدونم ارزونه یا نه.'], live: { u: { dl: [{ id: 'd1', t: 'قیمت هشتصد تومان' }] } } });
     await turn('۸۰۰ رو اشتباه گفتم، ۷۵۰ه', 'فرستادم.', RT({ msg: 'قیمت ۸۰۰ تومنه', key: 'datum:قیمت', what: 'fact', fix: '۷۵۰', old: '۸۰۰' }));
     const x = await snap(pid), q = ask(x, 'dl:d1'); return { ok: !!q && /^قیمت ۷۵۰ تومان$/.test(q.new), got: x.asks }; };
+  /* REBUILD37 engine37 E11: the reported value loses her copula clitic («۱۸۰ متره» ⇒ «۱۸۰ متر»), so the statement may read «۱۸۰ متر» too */
   C[94] = async () => { const pid = await scen({ prior: ['بام انبار 200 m^2 هست و بارش ۱۲۰ میلی‌متر.'], live: { u: { dl: [{ id: 'd1', t: '۲۰۰ مترمربع' }] } } });
     await turn('۱۸۰ متره نه ۲۰۰', 'فرستادم.', RT({ msg: 'بام انبار 200 m^2 هست', key: 'datum:سطحِ بام', what: 'fact', fix: '۱۸۰ متره', old: '200 m^2' }));
-    const x = await snap(pid), q = ask(x, 'dl:d1'); return { ok: !!q && q.new === '۱۸۰ مترمربع' && /180 m\^2|۱۸۰ (?:متره|m\^2)/.test(x.st), got: { a: x.asks, st: x.st } }; };
+    const x = await snap(pid), q = ask(x, 'dl:d1'); return { ok: !!q && q.new === '۱۸۰ مترمربع' && /180 m\^2|۱۸۰ (?:متره?|m\^2)/.test(x.st), got: { a: x.asks, st: x.st } }; };
   C[95] = async () => { const pid = await scen({ prior: ['۲۰ لیتر آب دارم و می‌خوام بین ۴ نفر تقسیم کنم.'], live: { typed: true, stmt: '۲۰ لیتر آب بین ۴ نفر؛ هر نفر چقدر؟', plan: '۲۰ لیتر رو تقسیم بر ۴' } });
     await ev(async () => __edit(__U(1), '۳۰ لیتر آب دارم و می‌خوام بین ۴ نفر تقسیم کنم.'));
     const x = await snap(pid), s1 = ask(x, 'stmt'), p1 = ask(x, 'plan'); return { ok: !!s1 && /۳۰ لیتر آب بین ۴ نفر/.test(s1.new) && !!p1 && p1.new === '۳۰ لیتر رو تقسیم بر ۴', got: x.asks }; };
