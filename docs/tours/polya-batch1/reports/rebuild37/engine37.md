@@ -9,6 +9,7 @@
 - **Running (started 2026-12-26 18:03 UTC):** suite on head then base (`S/rb37e/suites.sh` ⇒ `suite_head.log`, `suite_base.log`); whole-tour r31 dump of the
   head (`S/rb37e/dump.sh` ⇒ `S/rb37e/NEW112`); pass-B page-test set 65 + fix36b in 3 lanes (`S/rb37e/lanes.sh` ⇒ `S/rb37e/pb/status.txt`).
 - **2026-12-27 05:15 UTC resume (after the weekly-limit stop):** suites DONE (head NO ERRORS 28 checks, 4 kind-O open; base 11/12 defect checks red, look-alikes green); pass-B 4/66 green before the stop (take36, r32_corr, r35_take, r35_bind35), the other 62 re-queued (`S/rb37e/pb`, first four in `S/rb37e/pb_status_first4.txt`); dump 86/112 done, the 26 missing re-run (`S/rb37e/dump2.sh`).
+- **2026-12-27 ~06:10 UTC:** the cce32a30 whole-tour diff (350 changed turns, 20 runs) showed E6 dropping results the stale run itself reached (B bp2 «۷.۵ متر مکعب …», r31 nB1/nB2/nB3) and E4 dropping an amount restated before her range (r31 nB3 «۱ میلیون و ۱۰۰»); fixed in 9220a81c (E6 `restAfter`, E4 bare small counts only). All runs restarted on 9220a81c (head.html), old outputs in `S/rb37e/old/`. Base suite result kept (`suite_base_final.log`, the base build and the test are unchanged).
 - **Next:** when the dump ends: `node tests/tour1_r31_fullreplay.js diff` with BASE = `S/fix36b/NEW112` (dump of the identical work-branch build:
   md5 of `S/fix36b/final.html` = base build of 6c809fa7) and NEW = `S/rb37e/NEW112`; classify every changed turn; `S/fix36b/qcount.js BASE NEW out.json`
   for the closed-question count; fill the tables below; hand back.
