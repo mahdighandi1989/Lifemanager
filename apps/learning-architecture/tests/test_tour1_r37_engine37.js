@@ -79,10 +79,10 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
 
   /* ---- A36-5 (S3, A s01 p74–p75): a take-back changes the value the ledger's rewritten steps were built on ---- */
   if (want('A36-5')) { const P72 = 'آره، همون ۲۳٫۱۸ درسته؛ سهمش', P74 = 'همون ۱۸ میلیون درست بود، اجاره ۱۸ میلیونه', P75 = 'آره، با ۱۸ همون ۳۷ درصده';
-    const LED = "(()=>{const C=APP.ASSIST.cur().coach||{};const o=[];Object.keys(C.story||{}).forEach(k=>{const T=C.story[k];if(T&&T.prior&&T.prior.steps)o.push(T.prior.steps.map(x=>({n:x.n,stale:!!x.stale,ok:x.verdict})));});return o;})()";
+    const LED = "(()=>{const C=APP.ASSIST.cur().coach||{};const o=[];Object.keys(C.story||{}).forEach(k=>{const T=C.story[k];if(T&&T.prior&&T.prior.steps)o.push(T.prior.steps.map(x=>({n:x.n,stale:!!x.stale,ok:x.verdict,t:x.fixed?String(x.fixed.t):''})));});return o;})()";
     const r = await run('A_s01', [P72, P74, P75], [], LED);
     X('D', 'A36-5 p74: the take-back marks the ledger steps she rewrote from 19 as stale (⟳ with 18)', has(r[P74], /«کارِ پیشینِ تو»: گام‌های ۱، ۲ که با «۱۹ میلیون» بازنویسی کرده بودی کهنه شد — با «۱۸ میلیون» دوباره حساب شود/), r[P74]);
-    X('D', 'A36-5 p75: step 2 «سهمش هم حدودِ ۰٫۳۹» (from 19) is not «✓ همه درست» after the take-back', (r.ex || []).some(L => L.some(x => x.n === 2 && x.stale)), r.ex);
+    X('D', 'A36-5 p75: step 2 «سهمش هم حدودِ ۰٫۳۹» (from 19) is not «✓ همه درست» after the take-back — it is ⟳, or it carries her recomputation with 18 («با ۱۸ همون ۳۷ درصده», engine37b E15b)', (r.ex || []).some(L => L.some(x => x.n === 2 && (x.stale || /با ۱۸ همون ۳۷/.test(x.t)))), r.ex);
     X('L', 'A36-5 look-alike p72: accepting the proposals built on 19 still lands as one list', has(r[P72], /✓ پیشنهادِ صفحه را پذیرفتی/), r[P72]);
     X('D', 'A36-5 residual p75: «با ۱۸ همون ۳۷ درصده» (the model names «سهم از درآمد») binds step 2, step 1 stays ⟳ (engine37b E15b)', (r.ex || []).some(L => L.some(x => x.n === 1 && x.stale)), r.ex);
     const o = await run('A_s01', [P74], OLD);
