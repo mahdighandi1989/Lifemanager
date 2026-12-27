@@ -12,5 +12,6 @@ Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
 | s01 | done | 13 / 85563 | none (p14 hand-checked: only the t12 verdict quote span differs; run-5 prose still true) | page lines = run 5 except the claim span has no trailing period (t3/t8/t9) and the t12 verdict quote span is shorter «پیش‌بینیم درست بود» (model); no new page question |
+| pwC2 | done | 19 / 138428 | none (p3, p6, p12, p16 hand-checked: only the claim / quote span differs; run-5 prose still true) | page lines = run 5 except the claim span now starts «پیش‌بینی می‌کنم …» on the PPV and ۵۰۰ rows (t2/t5/t11/t16) and the t15/t16 quote spans are longer (model); t12 card «۵۴۳ شد. — شد یا نشد؟» as run 5 (GAP t13 kept as recorded); no new page question |
 
-**Next step:** run pwC2 (bash tools/run1.sh pwC2)
+**Next step:** run tD2 (bash tools/run1.sh tD2)

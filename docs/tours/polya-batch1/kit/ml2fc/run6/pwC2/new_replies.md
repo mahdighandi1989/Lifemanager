@@ -1,0 +1,16 @@
+- p1: run-5 p1
+- p2: run-5 p2; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p3: run-5 p3; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
+- p4: run-5 p4; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p5: run-5 p5; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p6: run-5 p6; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
+- p7: run-5 p7
+- p8: run-5 p8; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p9: run-5 p9
+- p10: run-5 p10; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p11: run-5 p11; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p12: run-5 p12; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
+- p13: run-5 p13; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p14: run-5 p14; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p15: run-5 p15; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p16: run-5 p16; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
