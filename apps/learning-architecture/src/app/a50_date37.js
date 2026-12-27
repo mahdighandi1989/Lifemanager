@@ -62,9 +62,11 @@
      text «مهلتش هم ۱۵ آبانه». The model reported this message as a correction (retract key = this message, old/fix): a moved question shows her text with
      that correction applied (the earlier wording stays in z.whatWas). */
   D.relabel = function (s0, t, z) { if (!D.on() || !z || !z.was || z.was === z.date || !s0) return false; var r = (((s0.coach || {}).retracts) || []).slice(-1)[0];
-    if (!r || nrm(r.key) !== nrm(t) || !r.fix) return false; var fx = String(r.fix), w = String(z.what || ""), hit = "";
-    [r.old, r.frag].forEach(function (o) { o = String(o || ""); if (!hit && o && o.length <= 24 && w.indexOf(o) >= 0) hit = o; }); if (!hit) return false;
-    z.whatWas = w; z.what = w.replace(hit, fx); return true; };
+    if (!r || nrm(r.key) !== nrm(t) || !r.fix) return false; var fx = String(r.fix), w = String(z.what || ""), hit = null;
+    var esc = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }, word = function (o) { return new RegExp("(^|[^آ-ی\u200c])" + esc(o) + "(?=(?:ـ?ه|\u200c(?:ست|است|ه|ـه))?(?![آ-ی\u200c]))"); };
+    if (word(fx).test(w)) return false;   /* already her corrected words */
+    [r.old, r.frag].forEach(function (o) { o = String(o || ""); if (hit || !o || o.length > 24) return; var re = word(o); if (re.test(w)) hit = re; }); if (!hit) return false;
+    z.whatWas = w; z.what = w.replace(hit, function (m0, pre) { return pre + fx; }); return true; };
   D.okOlder = function (newest, it) { if (!D.on()) return true; return !(newest && (newest.items || []).some(function (z) { return z && z !== it && !z.amb && !z.free && z.date === it.date; })); };
 
   /* ======================================================================================================
