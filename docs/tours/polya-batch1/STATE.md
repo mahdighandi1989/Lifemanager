@@ -999,3 +999,4 @@
 - 2026-12-27 12:20Z engine37: pass-B on 2ad35fc8 59/60, A26-34 (r26_correction_acd) red ⇒ E4 quoted-clause fix 5a20d5ed; final dump + suite + pass-B restarted 12:15Z; hand-back ≈15:30Z.
 - 2026-12-27 12:32Z checkpoint: engine37 5a20d5ed (final runs, hand-back ≈15:30Z), date37b c90bfdee, dossier37c eee16771 (both in progress), date37 9d39e1cc + dossier37b 0eb5653c accepted. Disk 11 GB free.
 - 2026-12-27 13:33Z checkpoint: heads unchanged since 12:32 (engine37 5a20d5ed final runs; date37b c90bfdee; dossier37c eee16771). Disk 11 GB free.
+- 2026-12-27 14:05Z dossier37c HANDED BACK 124db448 (code 27bbb4b0, includes date37 merge): A34-8/C35-1/R36-D-43 FIXED, suite 2/57, date37 suite 8/34, 0 broken, full replay 0 unexplained, q 257⇒255. ACCEPTED (ruling_dossier37c). merge37 base = rb37-dossier37c + engine37 + date37b. Waiting: engine37 (≈15:30Z), date37b.
