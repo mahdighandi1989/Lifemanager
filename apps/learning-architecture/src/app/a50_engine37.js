@@ -181,6 +181,73 @@
       out.push(p.m[1] + names.join("، ") + p.m[3] + keep.map(function (z) { return z.raw; }).join("، ") + p.m[5]); });
     return out; };
 
+  /* ---------- E12 · the current inputs of a recompute come from the SAME problem (engine37b; C36-10, C s23 p17 «۳ ⇒ ۳٫۳۳») ----------
+     «۱۲ ⇒ ۱۵ مهمان» recomputed her «۲۴ ÷ ۸ = ۳» with «all current data» (props29 Dall), and the other problem's correction «تخم‌مرغ ۸ ⇒ ۹» replaced
+     the cake's «÷ ۸» (30 ÷ 9 = 3.33; right 30 ÷ 8 = 3.75). Provenance: the chat story records which message belongs to which problem
+     (story[K].items[].mid). A registered correction whose source message belongs to ANOTHER problem than the current correction's source is not an
+     input of this recompute. Unknown problem of either side ⇒ kept (the existing rule). */
+  function probKey(se) { var T = (se && se.coach && se.coach.story) || {}, key = {}; Object.keys(T).forEach(function (K) { ((T[K] && T[K].items) || []).forEach(function (it) { if (it && it.mid && !(it.mid in key)) key[it.mid] = K; }); }); return key; }
+  E.sameProbList = function (others, e) { try { if (!E.on() || !Array.isArray(others) || !others.length || !e) return others;
+      var AS = A.ASSIST || {}, se = AS._turnSession || (AS.cur && AS.cur()), key = probKey(se), m0 = e.src035 || e.src0 || e.src, k0 = m0 ? key[m0] : null; if (!k0) return others;
+      return others.filter(function (x) { var m = x && (x.src035 || x.src0 || x.src), k = m ? key[m] : null; return !k || k === k0; });
+    } catch (er) { return others; } };
+
+  /* ---------- E14 · the corrected pair follows the model's `old` when it is verified in the quote (engine37b; C s23 p25) ----------
+     retract {msg: «هر کیک ۸ تیکه نمیشه، ۱۰ تیکه میشه», old: «۱۰», fix: «۹»}: the page's own diff took the quote's FIRST number (8) as the old value, so
+     «۳۰ ÷ ۸ = ۳٫۷۵» was recomputed as 30 ÷ 9 = 3.33. The model's `old` is a reported field and it is present in the quote ⇒ the pair is old ⇒ fix. */
+  E.pairOf = function (D21, R) { var dflt = D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }; try { if (!E.on() || !R) return dflt;
+      var old = txtOf(R.old).trim(), V = H("vals33"), qn = H("qNorm"); if (!old || !V || !qn) return dflt; var vo = V(old); if (vo.length !== 1) return dflt;
+      if (qn(R.frag).indexOf(qn(old)) < 0) return dflt; var vd = V(String(dflt.o || "")); if (vd.some(function (v) { return Math.abs(v - vo[0]) < 1e-9; })) return dflt;
+      return { o: old, n: txtOf(R.fix).trim() || dflt.n }; } catch (e) { return dflt; } };
+
+  /* ---------- E9 · a recomputed number only from her written derivation with verified operands (engine37b; C s23, C36-10, C32-7) ----------
+     Two shapes of wrong numbers came out of staleCore25:
+     (a) a DATUM offered as a result: «۱۰ ⇒ ۱۶» (10 pieces per cake), «۳ ⇒ ۰ / ۴ / ۶» (3 pieces each) — a number of the statement or of her data message
+         with no written relation of its own (rel "") got a value from the guessed one-step relation (class ج). It is not a dependant ⇒ it leaves the list,
+         unless the same number is also a verified dependant elsewhere in the list (her restatement of it).
+     (b) a written relation with a STALE operand: «۳۰ ÷ ۸ = ۳٫۷۵» recomputed with the new divisor (⇒ ۳٫۳۳) while «۳۰» is the value of her ledger step 1,
+         itself stale since «۱۵ ⇒ ۱۸ مهمان». Provenance: the «کارِ پیشینِ تو» step marks (st37) and the step's own rewrite by accepting a page proposal (acc37).
+         In such a page-rewritten step an operand equal to the result of another ledger step that is stale ⇒ the recompute cannot be verified ⇒ no number; the plain «بی پیشنهاد … خودت دوباره حساب کن» line stays. */
+  /* (c) her written one-step relation «a op b» recomputed by the page itself: an operand that is the corrected value takes the new value, an operand that is
+     a verified dependant in this list takes its proposal, any other operand stays as she wrote it — only when no operand is stale (b). The value is
+     offered when the engine had none; when the engine has a different value its value stays (the factor may stand for one of several, r31 nB3). */
+  var OP9 = { "×": function (a, b) { return a * b; }, "*": function (a, b) { return a * b; }, "x": function (a, b) { return a * b; }, "÷": function (a, b) { return b ? a / b : NaN; }, "/": function (a, b) { return b ? a / b : NaN; }, "+": function (a, b) { return a + b; }, "−": function (a, b) { return a - b; }, "-": function (a, b) { return a - b; } };
+  function rel9(rel) { var m = /^\s*(.+?)\s*([×*x÷\/+−-])\s*(.+?)\s*$/.exec(String(rel || "")); if (!m) return null; var V = H("vals33"), a = V ? V(m[1]) : [], b = V ? V(m[3]) : []; return a.length === 1 && b.length === 1 && OP9[m[2]] ? { a: a[0], b: b[0], f: OP9[m[2]] } : null; }
+  /* her written one-step relation ending at the number: «۲۰ متر بر ثانیه، ضربدر ۱۰ میشه ۲۰۰» ⇒ «۲۰ × ۱۰»; res = the number follows a result marker */
+  var OPW9 = /([0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)[^0-9۰-۹٠-٩.!؟?\n]{0,28}?(ضرب[\s‌]*در|×|\*|تقسیم[\s‌]*بر|÷|\/|به[\s‌]*علاوه(?:ٔ|‌ی)?|\+|منهای|−)[\s‌]*([0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)[^0-9۰-۹٠-٩.!؟?\n]{0,24}?(?:میشه|می[\s‌]*شه|می[\s‌]*شود|=)[\s‌]*$/;
+  var OPN9 = function (w) { return /ضرب|×|\*/.test(w) ? "×" : /تقسیم|÷|\//.test(w) ? "÷" : /علاوه|\+/.test(w) ? "+" : "−"; };
+  function sent9(T, raw, pos) { var i = pos != null && pos >= 0 && T.substr(pos, String(raw || "").length) === String(raw || "") ? pos : -1;
+    if (i < 0) { var re9 = new RegExp("(?<![0-9۰-۹٠-٩.٫])" + String(raw || "").replace(/[.٫]/g, "[.٫]") + "(?![0-9۰-۹٠-٩])"), mm = re9.exec(T); i = mm ? mm.index : -1; } if (i < 0) return null; var pre = T.slice(Math.max(0, i - 90), i), cut = Math.max(pre.lastIndexOf("."), pre.lastIndexOf("؛"), pre.lastIndexOf("\n")); if (cut >= 0) pre = pre.slice(cut + 1);
+    var m = OPW9.exec(pre); if (m) return { rel: m[1] + " " + OPN9(m[2]) + " " + m[3], res: true };
+    return { rel: "", res: /(?:میشه|می[\s‌]*شه|=|یعنی)[\s‌]*$/.test(pre) }; }
+  E.verifyItems = function (items, RC, all, pairs) { try { if (!E.on() || !Array.isArray(items) || !items.length) return items; var V = H("vals33"); if (!V) return items;
+      var eq = function (a, b) { return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); };
+      var staleRes = []; (RC || []).forEach(function (rc) { if (rc && rc.st37 && /^prior:/.test(String(rc.k || ""))) { var L = V(String(rc.t || "")); if (L.length) staleRes.push({ k: rc.k, v: L[L.length - 1] }); } });
+      var verified = items.filter(function (x) { return x && x.re != null && x.rel; });
+      var out = items.filter(function (x) { if (!x) return false;
+        return true; });
+      out.forEach(function (x) { if (x.re == null || !/^prior:/.test(String(x.k || ""))) return; var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (!row || !row.acc37) return;   // only a step the page rewrote from an accepted proposal: its operands are the page's own earlier values
+        var ops = V(String(row.t || "")).filter(function (v) { return !eq(v, x.v); });
+        if (ops.some(function (v) { return staleRes.some(function (r) { return r.k !== x.k && eq(r.v, v); }); })) { x.re = null; x.ask = false; x.blk35 = true; x.e37 = "stale-operand"; } });   // (b)
+      /* (a) no written relation known to the engine (rel ""): her own sentence must show one, «a ⟨op⟩ b میشه/= X» ending at X; otherwise no number, and a
+         number of the statement / her data that is not a result she wrote is not a dependant at all («هر کیک ۱۰ تیکه میشه», «۳ تیکه می‌خورن») */
+      var restated = function (x) { return verified.some(function (y) { return y !== x && y.rel && eq(y.v, x.v); }); };
+      var REC9 = /^(?:prior:|stmt$|u\.|dl:|msg:)/;   // the session's records; single-text probes (x, res:, src, span …) carry no context and are left alone
+      out = out.filter(function (x) { if (x.rel || x.e37 || !REC9.test(String(x.k || ""))) return true; if (restated(x)) return true;
+        var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], T = String((row && row.t) || ""), w = sent9(T, x.raw, x.pos != null ? x.pos % 1e6 : null);
+        if (w && w.rel) { x.rel9 = w.rel; return true; }
+        if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || "")) && !(w && w.res)) return false;
+        x.re = null; x.ask = false; x.blk35 = true; x.e37 = "no-relation"; return true; });
+      out.forEach(function (x) { if (x.e37 || !(x.rel || x.rel9)) return; var r9 = rel9(x.rel9 || x.rel); if (!r9) return;
+        var cur = function (v) { var p = (pairs || []).filter(function (q) { return q && q.a != null && q.b != null && eq(q.a, v); })[0]; if (p) return { v: p.b, ch: true };
+          var d = out.filter(function (y) { return y !== x && y.re != null && y.rel && eq(y.v, v); })[0]; if (d) return { v: d.re, ch: true }; return { v: v, ch: false }; };
+        var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && (eq(r.v, r9.a) || eq(r.v, r9.b)); })) return;
+        var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
+        if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
+      out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum never sits in the list
+      if (all && all.same35) out.same35 = all.same35;
+      return out; } catch (e) { return items; } };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
