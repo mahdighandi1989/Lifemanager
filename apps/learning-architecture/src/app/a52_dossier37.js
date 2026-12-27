@@ -27,6 +27,8 @@
      DS37.forHer(t)                    — a routine's quoted text in her view names areas by their Persian name, never by internal id (A34-30)
      DS37.livePk(s, pid) / keyOwner    — a registered live problem binds to the chat problem whose statement it is; a message's owner is the chat key it was filed under (B28·D9)
      DS37.stripFor(st, id)             — the 🧭 strip of a live problem's own view is that problem's (B29·D15)
+     DS37.toolPick / toolOfAsk         — ruling 3: the model's `tool` in sys_fit / sys_done binds one of the tools the page showed; missing ⇒ the old ask
+     DS37.newProb / itemProb / PROB_FA — rulings 1–2: prob "new" (model's title + her quote) and per-item prob; contract text for «# گزارشِ وضع»
      DS37.MV_SUMMARY                   — the «↪» move offer of a 📜 row: one folded question per row, never a claim under her own rows
 */
 (function (A) {
@@ -162,6 +164,19 @@
     var K = (e.checks || []).filter(function (c) { return c && !c.ask; }), C0 = K[K.length - 1]; return !!(C0 && C0.undo);
   };
   DS.TOOLDONE_FA = "با یکی از ابزارهایی که آمد برداشته شد (کدام‌یک را نگفتی)";
+  DS.TOOL_FA = "؛ اگر میانِ چند ابزارِ آمده یکی را گفت («همون بود» پس از «نه»، یا کار را با یکی از آن‌ها کرد)، در sys_fit یا sys_done بده \"tool\":\"نامِ همان ابزار، عیناً از فهرستی که همین پرامپت نشان داد\" — نبودِ آن ⇒ صفحه می‌پرسد کدام";
+  DS.toolDoneFa = function (fa) { return fa ? "با ابزارِ «" + clip(fa, 70) + "» برداشته شد" : DS.TOOLDONE_FA; };
+  /* ruling 3 (dossier37b): the model's optional `tool` in sys_fit / sys_done — verified as one of the tools the page itself put to her (exact name, normalised) */
+  var nmT = function (t) { return nq(t).replace(/[:：،,.()«»\-–—]/g, " ").replace(/\s+/g, " ").trim(); };
+  DS.toolPick = function (cands, name) {
+    if (!DS.on() || !name) return null; var k = nmT(name); if (k.length < 3) return null;
+    var hit = (cands || []).filter(function (c) { return c && c.fa && nmT(c.fa) === k; }); return hit.length === 1 ? hit[0] : null;
+  };
+  DS.toolOfAsk = function (e, name) {
+    if (!DS.on() || !name || !e || !e.ask) return ""; var k = nmT(name);
+    var L = [e.ask.fa].concat(e.ask.alt || []).concat((e.ask.alts || []).map(function (x) { return x && x.fa; })).filter(Boolean);
+    var hit = L.filter(function (x) { return nmT(x) === k; }); return hit.length ? hit[0] : "";
+  };
 
   /* ---------- (14) the live problem a message at time `at` belongs to, from records only: its verified prob, else the chat key of that moment (pkLog) as the
      prompt list resolves it (l:pid ⇒ pid; c:N lived ⇒ that pid). "" = not recorded (the caller keeps its old path). ---------- */
@@ -223,6 +238,23 @@
     var v = String((st && st.view) || ""), arg = st && st.arg; if (!DS.on() || !id || !arg || (v !== "dossier" && v !== "lprob") || !(A.liveRec && A.liveRec(arg)) || arg === id) return id;
     return "";
   };
+
+  /* ---------- (19) dossier37b rulings 1–2 (coordinator 2026-12-27, reports/rebuild37/ruling_dossier37.md) ---------- */
+  /* ruling 1: prob "new" — verified only with the model's own title for it and a quote of her words in THIS message */
+  DS.newProb = function (a, um) {
+    if (!DS.on() || !a || !um) return null; var N = a.new_prob || a.newProb || null; if (!N || typeof N !== "object") return null;
+    var t = txt(N.title), q = txt(N.quote || N.text); if (t.length < 3 || q.length < 8) return null;
+    return nq(um.text).indexOf(nq(q).replace(/…$/, "")) >= 0 ? { title: t, quote: q } : null;
+  };
+  /* ruling 2: the item's own prob — coach_state.probs {kind: id} by the said kind, or the item object's own prob (plan/step/result {…, prob}) */
+  var KIND = { res: ["result"], plan: ["plan"], d: ["d", "data"], calc: ["calc", "d"], u: ["u"], c: ["c"], step: ["step"], whole: ["whole"], lb: ["lesson", "check"], tried: ["tried", "d"], other: ["other"] };
+  DS.itemProb = function (a, k) {
+    if (!DS.on() || !a) return ""; var P = a.probs && typeof a.probs === "object" ? a.probs : {}, ks = KIND[k] || [k];
+    for (var i = 0; i < ks.length; i++) { var v = P[ks[i]]; if (v != null && txt(v)) return txt(v); }
+    var o = k === "plan" ? a.plan : k === "step" ? a.step : k === "res" ? a.result : null;
+    return o && typeof o === "object" && txt(o.prob) ? txt(o.prob) : "";
+  };
+  DS.PROB_FA = "؛ probs {\"result|plan|calc|check|d|step\":\"شناسه\"} = وقتی یک پیامش تکه‌های دو مسئله را دارد، شناسهٔ همان مسئله برای هر تکه جدا (همان فهرستِ شناسه‌ها؛ prob ِ نوبت برای بقیهٔ تکه‌ها) — و اگر نتیجه یا حساب فقط تکه‌ای از پیامش است، result را عینِ همان تکه بده؛ prob \"new\" با new_prob {\"title\":\"نامِ کوتاهِ مسئله\",\"quote\":\"عینِ جملهٔ صورتش از همین پیام\"} = وقتی همین پیامش مسئلهٔ تازه‌ای می‌آورد که در فهرست نیست (صفحه آن را فقط با همین نام و همین نقل باز می‌کند)";
 
   /* ---------- (6) «↪» move offer: folded, an action — never «این سطر مالِ مسئلهٔ … است» under her own row ---------- */
   DS.MV_SUMMARY = "↪ این سطر مالِ مسئلهٔ دیگری است؟";

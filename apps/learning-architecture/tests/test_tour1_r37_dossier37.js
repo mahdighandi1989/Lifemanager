@@ -38,7 +38,14 @@ const PIVOT = (prompts, frag) => prompts.filter(u => u.split('# نوبتِ تا�
 
 /* CASES: [tag, fixture, upto, q31, checks(F, prompts) ⇒ [[kind, id, ok, detail], …]] */
 const CASES = [];
-const add = (tag, fx, upto, q31, fn) => CASES.push({ tag, fx, upto, q31, fn });
+const add = (tag, fx, upto, q31, fn, patch) => CASES.push({ tag, fx, upto, q31, fn, patch });
+/* dossier37b: the recorded reply of one turn, with the fields the coordinator's rulings add (as the coach would send them under the new contract text).
+   P = [{ m: piece of her message, cs: (o, U) ⇒ fields merged into coach_state (U = the prompt of that turn, to read the ids it showed) , fix: (o, U) ⇒ other edits }] */
+const idOf = (U, word) => { const re = /«([^»]*)»[^«\n]{0,80}?(?:→ view=e_prob arg=(pb_l_[a-z0-9]+)|\[prob: ([^\]]+)\])/g; let m; while ((m = re.exec(U))) if (m[1].indexOf(word) >= 0) return m[2] || m[3]; return null; };
+const patcher = (P, log) => (payload, at, t) => { if (t == null) return null; const U = String(payload.user || ''), tail = U.split('# نوبتِ تازه').pop();
+  for (const p of P) { if (tail.indexOf(p.m) < 0) continue; const o = JSON.parse(t); o.actions = o.actions || []; if (!o.actions.some(x => x.do === 'coach_state')) o.actions.push({ do: 'coach_state' });
+    o.actions.forEach(x => { if (x.do === 'coach_state' && p.cs) Object.assign(x, p.cs(o, U)); }); if (p.fix) p.fix(o, U); if (log) log.push([p.m.slice(0, 24), JSON.stringify(o.actions.filter(x => x.do === 'coach_state')).slice(0, 300)]); return JSON.stringify(o); }
+  return null; };
 
 // ===== C31-45 (C s25 p18–p22, blocking): her system question «این الگویی که موقعِ بازنگری ساختم … ثبته؟ کجا می‌بینمش؟» became chat problem «۳)» and the focus
 //       although the coach's verified prob named the existing pattern problem =====
@@ -156,13 +163,54 @@ add('aC3', 'C_aC3', 999, [], (F, P) => { const L = P.map(u => (u.match(/# برن
 // ===== C36-5 (C tC1 p18–p19): after her take-back «اشتباهی گفتم نه؛ … همون بود» in a two-tool tie, the step she then did with that tool was recorded «از راهِ دیگری» =====
 add('tC1', 'C_tC1', 999, [], (F) => [
   ['I', 'C36-5 tC1 p19 (step recorded «از راهِ دیگری» after she used the arrived tool)', !has(F.sys, /سنجیدنِ قیمتِ واقعیِ خرید[^\n]{0,10}» از راهِ دیگری برداشته شد/), J(pick(F.sys, /قیمتِ واقعیِ خرید/).map(x => x.slice(0, 160)))],
-  ['I', 'C36-5 tC1 (the step is no longer shown as waiting at the end)', !has(F.sys.slice(-3), /منتظرِ برگهٔ #۱۰۲/), J(F.sys.slice(-3).map(x => x.slice(0, 120)))]]);
+  ['I', 'C36-5 tC1 (the step is no longer shown as waiting at the end)', (() => { const l = pick(F.sys, /سنجیدنِ قیمتِ واقعیِ خرید/).pop() || ''; return !!l && !/^⏸|منتظر می‌ماند|منتظرِ برگهٔ #۱۰۲ ماند/.test(l); })(), J(pick(F.sys, /سنجیدنِ قیمتِ واقعیِ خرید/).slice(-2).map(x => x.slice(0, 120)))]]);
+
+// ===== dossier37b ruling 2 — per-item prob (A oA1 p16: her job decision AND the handshake calc in one message) =====
+const P16 = [{ m: 'گزینهٔ رفتن ضعیف شد', cs: (o, U) => ({ prob: idOf(U, 'پیشنهادِ کار'), probs: { result: idOf(U, 'یه مسئله‌ست که از دیشب') }, result: 'برای ۱۲ نفر با فرمولم می‌شه ۱۲ × ۱۱ ÷ ۲ = ۶۶' }) }];
+const p16 = (F) => [
+  ['I', 'A34-28 oA1 p16 per-item prob (her job decision sentence not inside the handshake row)', !has(dosOf(F, HS), /^cres[^\n]*گزینهٔ رفتن ضعیف شد/), J(pick(dosOf(F, HS), /^cres/).map(x => x.slice(0, 90)))],
+  ['I', 'A34-28 oA1 p16 per-item prob (the handshake calc «۶۶» is a result row of the handshake 📜)', has(dosOf(F, HS), /^cres[^\n]*۱۲ × ۱۱ ÷ ۲ = ۶۶/), J(F.__log)],
+  ['I', 'A34-28 oA1 p16 per-item prob (the job 📜 has no handshake calc)', !has(dosOf(F, JOB), /^cres[^\n]*۶۶/), ''],
+  ['L', 'look-alike oA1 p16: the job 📜 keeps its plan «تا پنج‌شنبه باید جواب بدم»', has(dosOf(F, JOB), /تا پنج‌شنبه باید جواب بدم/), '']];
+add('oA1p16', 'A_oA1', 999, [], p16, P16);
+add('oA1p16_OLD', 'A_oA1', 999, OLD, (F) => [['F', 'ruling 2 flag: per-item prob ignored (the whole row follows the turn prob)', !has(dosOf(F, HS), /^cres[^\n]*۱۲ × ۱۱ ÷ ۲ = ۶۶/) || has(dosOf(F, JOB), /^cres[^\n]*۶۶/), '']], P16);
+/* look-alike: an item prob that names no listed id is unverifiable ⇒ the turn prob files it, no question */
+add('oA1p16_bad', 'A_oA1', 999, [], (F) => [['L', 'look-alike oA1 p16: an unverifiable item prob changes nothing (row stays with the turn)', has(dosOf(F, JOB), /^cres[^\n]*۶۶/) && !has(F.sys, /کدام مسئله/), '']],
+  [{ m: 'گزینهٔ رفتن ضعیف شد', cs: (o, U) => ({ prob: idOf(U, 'پیشنهادِ کار'), probs: { result: 'pb_l_zzzzzzzzzzzz' } }) }]);
+
+// ===== dossier37b ruling 1 — prob "new" (A oA1 u16 «یه مسئلهٔ سومِ کوتاه هم دارم: … جلسهٔ هفتگیِ ۴۵ دقیقه‌ای …») =====
+const NEWQ = 'برای تیم یه جلسهٔ هفتگیِ ۴۵ دقیقه‌ای می‌خوام که ۶ نفر هر کدوم ۵ دقیقه گزارش بدن و بقیه‌ش بحث باشه';
+const PNEW = [{ m: 'یه مسئلهٔ سومِ کوتاه هم دارم', cs: () => ({ prob: 'new', new_prob: { title: 'جلسهٔ هفتگیِ ۴۵ دقیقه‌ای', quote: NEWQ } }) }];
+add('oA1new', 'A_oA1', 999, [], (F, P) => { const nx = PIVOT(P, 'آخ، ۴۵ − ۳۰ = ۱۵'); return [
+  ['I', 'A34-28 oA1 meeting (prob "new": her meeting calc not in the handshake 📜)', !has(dosOf(F, HS), /حساب کردم: ۶ × ۵ = ۳۰/), J(pick(dosOf(F, HS), /۶ × ۵/).map(x => x.slice(0, 80)))],
+  ['I', 'A34-28 oA1 meeting (prob "new": the meeting 📜 has her calc)', has(dosOf(F, MEET), /۶ × ۵ = ۳۰/), J(dosOf(F, MEET).slice(0, 6).map(x => x.slice(0, 70)))],
+  ['I', 'ruling 1: the next prompt lists the new problem by the model\'s title', nx.length > 0 && /«جلسهٔ هفتگیِ ۴۵ دقیقه‌ای[^»]*»[^\n]{0,40}\[prob: c:/.test(nx[0]), J((nx[0] || '').match(/مسئله‌های این گفت‌وگو[^\n]{0,300}/))],
+  ['L', 'look-alike oA1 (prob "new"): the handshake 📜 keeps its own check', has(dosOf(F, HS), /نفرِ دوم ۱ دست/), '']]; }, PNEW);
+add('oA1new_bad', 'A_oA1', 999, [], (F) => [['L', 'look-alike: prob "new" with a quote that is not in her message opens nothing (old binding)', has(dosOf(F, HS), /حساب کردم: ۶ × ۵ = ۳۰/), '']],
+  [{ m: 'یه مسئلهٔ سومِ کوتاه هم دارم', cs: () => ({ prob: 'new', new_prob: { title: 'جلسه', quote: 'یه جلسهٔ ماهانهٔ دو ساعته می‌خوام' } }) }]);
+add('oA1new_OLD', 'A_oA1', 999, OLD, (F) => [['F', 'ruling 1 flag: prob "new" not read', has(dosOf(F, HS), /حساب کردم: ۶ × ۵ = ۳۰/), '']], PNEW);
+
+// ===== dossier37b ruling 3 — tool in sys_fit / sys_done (C tC1 p18–p19, the two-tool tie) =====
+const CV = 'اعتبارسنجیِ ایده با مشتری: رفتارِ گذشته، نه نظر';
+const fitTool = (n) => ({ fix: (o) => o.actions.forEach(x => { if (x.do === 'coach_state' && x.sys_fit) x.sys_fit.tool = n; }) });
+const doneTool = (n) => ({ fix: (o) => o.actions.forEach(x => { if (x.do === 'coach_state' && x.sys_done) x.sys_done.tool = n; }) });
+const STEP = /سنجیدنِ قیمتِ واقعیِ خرید/;
+add('tC1fit', 'C_tC1', 999, [], (F) => [
+  ['I', 'C36-5 tC1 p18 (sys_fit.tool binds her take-back to the named tool)', F.sys.some(x => /ابزارِ لازم آمد|«نه» پس گرفته شد|رسید|از سر گرفت/.test(x) && x.indexOf(CV.slice(0, 20)) >= 0) && !F.sys.slice(-6).some(x => /هم‌امتیاز با/.test(x) && /اشتباهی|پس گرفت/.test(x)), J(F.sys.slice(-6).map(x => x.slice(0, 110)))],
+  ['I', 'C36-5 tC1 p19 (the step is not recorded «از راهِ دیگری»)', !has(F.sys, /سنجیدنِ قیمتِ واقعیِ خرید» از راهِ دیگری برداشته شد/), J(pick(F.sys, STEP).slice(-3).map(x => x.slice(0, 110)))]],
+  [Object.assign({ m: 'اشتباهی گفتم نه' }, fitTool(CV))]);
+add('tC1done', 'C_tC1', 999, [], (F) => [
+  ['I', 'C36-5 tC1 p19 (sys_done.tool names the tool she used)', has(F.sys, new RegExp('با ابزارِ «' + CV.slice(0, 18))), J(pick(F.sys, STEP).slice(-3).map(x => x.slice(0, 120)))]],
+  [Object.assign({ m: 'از سه تا باغدار پرسیدم' }, doneTool(CV))]);
+add('tC1bad', 'C_tC1', 999, [], (F) => [['L', 'look-alike tC1: a tool name the page never showed binds nothing (the «کدام؟» ask stays)', F.sys.some(x => /هم‌امتیاز با/.test(x)) && !has(F.sys, /با ابزارِ «/), '']],
+  [Object.assign({ m: 'اشتباهی گفتم نه' }, fitTool('ابزارِ ناموجود'))]);
+add('tC1_OLD', 'C_tC1', 999, OLD, (F) => [['F', 'ruling 3 flag: the tool field is not read', !has(F.sys, /با ابزارِ «/), '']], [Object.assign({ m: 'از سه تا باغدار پرسیدم' }, doneTool(CV))]);
 
 (async () => {
   const b = await chromium.launch(); const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').some(x => n === x || n.indexOf(x + '_') === 0);
   const todo = CASES.filter(c => want(c.tag)), res = []; let k = 0;
   const run = async () => { while (k < todo.length) { const c = todo[k++]; const P = []; let R = null, F = null;
-    try { R = await replayRun(b, c.fx, { rich: false, upto: c.upto, q31: c.q31, onAsk: (p) => P.push(String(p.user || '')) }); F = await R.page.evaluate(FACTS);
+    const LOG = []; try { R = await replayRun(b, c.fx, { rich: false, upto: c.upto, q31: c.q31, onAsk: (p) => P.push(String(p.user || '')), reply: c.patch ? patcher(c.patch, LOG) : undefined }); F = await R.page.evaluate(FACTS); F.__log = LOG;
       c.fn(F, P).forEach(x => { res.push({ tag: c.tag, kind: x[0], id: x[1], ok: !!x[2], d: x[3] }); console.error('[r37 dossier37] ' + (x[2] ? 'pass ' : 'fail ') + x[0] + ' ' + x[1] + (x[2] ? '' : ' :: ' + String(x[3]).slice(0, 300))); }); }
     catch (e) { res.push({ tag: c.tag, kind: 'E', id: c.tag + ' exception', ok: false, d: String(e && e.stack || e).split('\n').slice(0, 3).join(' | ') }); }
     if (R) await R.close().catch(() => { }); console.error('[r37 dossier37] done ' + c.tag); } };

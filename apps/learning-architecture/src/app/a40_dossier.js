@@ -54,6 +54,7 @@
     if (!ev || !ev.title || !ev.at) return null; var o = evOwner(ev); if (!o) return null; var L = o.arr(), id = ev.id || ("ev" + L.length + "_" + String(ev.at).replace(/\D/g, "").slice(-9));
     var e = { id: id, k: String(ev.k || "act"), at: String(ev.at), title: String(ev.title), lines: (ev.lines || []).map(function (x) { x = String(x); return A.noLabels29 ? A.noLabels29(x) : x; }),   /* دورِ ۲۹ (F14، C151): بی برچسبِ قاعده و شناسهٔ خام */
       out: ev.out ? String(ev.out) : "", src: ev.src || null, mind: ev.sign || ev.mind || [], by: ev.by || "", pid: ev.pid || "", sess: ev.sess || "" };
+    if (ev.prob37) e.prob37 = ev.prob37;   /* rebuild37 dossier37b (ruling 2): the item's own verified prob */
     var i = L.map(function (x) { return x.id; }).indexOf(id); if (i >= 0) { if (JSON.stringify(L[i]) === JSON.stringify(e)) return L[i]; L[i] = e; } else L.push(e);
     if (L.length > 500) L.splice(0, L.length - 500); o.put(); return e;
   };

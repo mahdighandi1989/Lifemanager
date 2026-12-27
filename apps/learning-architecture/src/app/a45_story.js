@@ -232,6 +232,7 @@
   ST.owns = function (se, pid, at, ev) {
     if (!se || !pid) return true; var a = String(at || "");
     /* دورِ ۳۶ (bind36، A34-28): پیامی که مدل گفت مالِ کدام مسئله است مالِ همان است — نه پنجرهٔ زمانی، نه بستگیِ سشن در آن لحظه */
+    if (ev && ev.prob37 && A.DS37 && A.DS37.on()) { var o37 = probOwns36(se, ev.prob37, pid); if (o37 !== null) return o37; }   /* dossier37b ruling 2: the item's own prob */
     var p36o = a ? probAt36(se, a) : null; if (p36o) { var o36 = probOwns36(se, p36o, pid); if (o36 !== null) return o36; }
     /* rebuild37 dossier37 (B28·D9 nB1: the shelves «کارِ پیشینِ تو» and statement in the floor 📜): with no prob, the chat key the message was filed under at that
        moment (pkLog), when it lived into a live problem, names the owner — before the registration window, which spans interleaved chat problems */
@@ -493,7 +494,7 @@
     /* دورِ ۲۸ (C96/C125): دادهٔ او با منبعش — «فروشنده گفت ۱۲٪» دادهٔ مسئلهٔ اوست، نه «کارِ دیگری» */
     if (it.k === "d" && um) { var ds28 = ""; try { ds28 = it.src30 || ST.dataSrc28(um.text, it.t); } catch (e) { } if (ds28) lines = lines.concat(["منبع: به گفتهٔ «" + ds28 + "»"]); }
     var src = um ? { sess: s.id, mid: mid(um), text: um.text, at: um.at || "", title: s.title || "" } : null;
-    try { A.EVLOG.add(Object.assign(pid ? { pid: pid } : { sess: s.id }, { id: "st23_" + key.replace(/[^\w]/g, "_") + "_" + it.k + "_" + it.n, k: EV_K[it.k], at: it.at, title: title27(it), lines: lines, out: "", src: src, by: "coach" })); } catch (e) { }
+    try { A.EVLOG.add(Object.assign(pid ? { pid: pid } : { sess: s.id }, { id: "st23_" + key.replace(/[^\w]/g, "_") + "_" + it.k + "_" + it.n, k: EV_K[it.k], at: it.at, title: title27(it), lines: lines, out: "", src: src, by: "coach", prob37: it.prob37 })); } catch (e) { }
   }
   /* پرسشِ بازنگری ⇐ خانهٔ فرمِ بازنگری */
   function lbField(q) { var x = nz(q); return /راه\S*\s*دیگر/.test(x) ? "other" : /یک\s*نگاه/.test(x) ? "glance" : /وارسی|چک/.test(x) ? "chkHow" : /(?:کجای\s*دیگر|جای\s*دیگر|به\s*کار\s*(?:می|ببر))/.test(x) ? "use" : ""; }
@@ -705,6 +706,16 @@
       I = I.filter(function (it) { if (it.k === "prior") return true; var ix = ut.indexOf(String(it.t || "").replace(/…$/, "").slice(0, 16)); if (B26.off > 0 && ix < B26.off) return true;
         if (!EB.items.some(function (x) { return x.k === it.k && x.mid === m0 && nz(x.t) === nz(it.t); })) { it.at = at; it.mid = m0; it.n = EB.items.length + 1; EB.items.push(it); movedB.push(it); logEv(s, B26.pid, it, um, kB); } return false; });
       if (movedB.length) feed(B26.pid, s, movedB, um); }
+    /* rebuild37 dossier37b (ruling 2, A oA1 p16: one message with her job decision AND the handshake calc): an item the model filed with its own prob
+       (coach_state.probs {kind: id}, or plan/step/result {…, prob}) goes to that problem, verified like the turn's prob; the turn's prob is the default */
+    var moved37 = {};
+    if (A.DS37 && A.DS37.on() && !Q31.BN36_PROB) I = I.filter(function (it) { var raw = A.DS37.itemProb(a, it.k); if (!raw) return true;
+      var R7 = String(raw).trim() === "new" ? null : probRes36(s, raw, um); if (!R7 || R7.bad) return true; var r7 = { ok: true, pid: R7.pid || "", pk: R7.pk || "", done: !!R7.done };
+      var d7 = probDest36(s, r7); if (d7.key === key) return true; var E7 = storyOf(s, d7.key, true);
+      if (E7.items.some(function (x) { return x.k === it.k && x.mid === m0 && nz(x.t) === nz(it.t); })) return false;
+      it.at = at; it.mid = m0; it.n = E7.items.length + 1; it.prob37 = { pid: r7.pid, pk: r7.pk }; E7.items.push(it); logEv(s, d7.pid, it, um, d7.key);
+      (moved37[d7.pid || d7.key] = moved37[d7.pid || d7.key] || { pid: d7.pid, L: [] }).L.push(it); return false; });
+    Object.keys(moved37).forEach(function (k7) { var M7 = moved37[k7]; if (M7.pid) feed(M7.pid, s, M7.L, um); });
     I.forEach(function (it) {
       if (E.items.some(function (x) { return x.k === it.k && x.mid === m0 && nz(x.t) === nz(it.t); })) return;
       it.at = at; it.mid = m0; it.n = E.items.length + 1; E.items.push(it); added.push(it); logEv(s, pid, it, um, key);
@@ -2027,7 +2038,7 @@
     (s.lprobLog || []).forEach(function (e) { if (e && e.p) addL(e.p, e.at); }); addL(s.lprob, s.lprobAt); (C.split25 || []).forEach(function (X) { addL(X.from, X.at); });
     Object.keys(C.probs26 || {}).forEach(function (pk) { var o = C.probs26[pk]; if (!o || !txt(o.stmt) || lived26(s, pk)) return;
       if (out.some(function (x) { return x.kind === "live" && sameProb26(x.stmt, o.stmt); })) return;   // همان مسئله که بعدتر در 🔭 ثبت شد
-      out.push({ id: pk, kind: "chat", title: CH_FA(o.stmt), stmt: String(o.stmt), done: o.ph === "done", at: String(o.at || "") }); });
+      out.push({ id: pk, kind: "chat", title: o.title37 && A.DS37 && A.DS37.on() ? String(o.title37) : CH_FA(o.stmt), stmt: String(o.stmt), done: o.ph === "done", at: String(o.at || "") }); });
     out = out.filter(function (x, i) { return x.kind !== "chat" || !out.some(function (y, j) { return j !== i && y.kind === "chat" && nz(y.stmt) === nz(x.stmt) && (+String(y.id).replace(/^c:/, "") > +String(x.id).replace(/^c:/, "")); }); });   // همان صورت با دو شماره (a27 هم شماره داد) ⇒ یک مسئله
     out.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     return out;
@@ -2063,10 +2074,20 @@
     if (Q31.BN36_PROB || !s || !a || typeof a !== "object" || a.prob == null || a.prob === "") return null; um = um || lastUser(s); if (!um) return null;
     var C = s.coach = s.coach || {}, at = String(um.at || ""), L = C.prob36 = C.prob36 || [], ex = L.filter(function (x) { return x && x.at === at; })[0];
     if (ex) return ex.ok ? ex : null;
-    var R = probRes36(s, a.prob, um), rec = { at: at, mid: mid(um), raw: clip(String(typeof a.prob === "object" ? JSON.stringify(a.prob) : a.prob), 60) };
+    /* rebuild37 dossier37b (ruling 1): prob "new" + new_prob {title, quote} ⇒ a chat problem opened ONLY with the model's title and her own words (verified quote) */
+    var N37 = A.DS37 && A.DS37.on() && String(a.prob).trim() === "new" ? A.DS37.newProb(a, um) : null;
+    var R = N37 ? { pk: newProb37(s, N37, um), done: false } : probRes36(s, a.prob, um), rec = { at: at, mid: mid(um), raw: clip(String(typeof a.prob === "object" ? JSON.stringify(a.prob) : a.prob), 60) };
+    if (N37) rec.new37 = N37.title;
     if (R && !R.bad) { rec.ok = true; if (R.pid) rec.pid = R.pid; if (R.pk) rec.pk = R.pk; rec.done = !!R.done; } else rec.ok = false;
     L.push(rec); if (L.length > 80) C.prob36 = L.slice(-80); return rec.ok ? rec : null;
   };
+  /* ruling 1: open (or name, when the page already made it from this very message) the chat problem the model reported as new */
+  function newProb37(s, N, um) {
+    var C = s.coach = s.coach || {}, P = C.probs26 = C.probs26 || {}, pk = String(C.pk || "");
+    if (!(/^c:\d+$/.test(pk) && A.DS37.bornOfMsg(C, pk, um) && P[pk])) { C.gen = pkMax26(C) + 1; pk = C.pk = "c:" + C.gen; pkLog(s, um.at); }
+    C.stmt = clip(N.quote, 400); C.stmtRaw24 = String(N.quote); C.ph = "u"; C.st = {}; snap26(s); if (P[pk]) { P[pk].title37 = clip(N.title, 80); P[pk].at = P[pk].at || nowIso(); }
+    return pk;
+  }
   /* گزارشِ prob ِ همین نوبت برای کنشی که پیش از coach_state اجرا می‌شود (start_practice): همان فهرستِ کنش‌های همین پاسخ */
   ST.turnActs37 = function () { return acts36 || []; };   /* rebuild37 dossier37: this turn's actions (a52 DS37.livePk — sibling live_new of the same turn) */
   ST.probTurn36 = function (s, a) { if (Q31.BN36_PROB || !acts36 || (a && acts36.indexOf(a) < 0)) return null; var cs = acts36.filter(function (x) { return x && x.do === "coach_state" && x.prob != null && x.prob !== ""; })[0]; return cs ? ST.prob36(s, cs) : null; };

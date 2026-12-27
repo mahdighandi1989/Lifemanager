@@ -431,7 +431,7 @@
     "{\"do\":\"coach_state\",\"prereq\":{\"concept\":\"نامِ دقیقِ مفهوم (نه «جبر»/«ریاضی»)\",\"step\":\"گامی از همین حل که آن را لازم دارد\",\"quote\":\"عینِ حرفش\",\"q\":\"یک پرسشِ تشخیصیِ کوتاه\",\"topic\":\"موضوعِ بزرگ‌ترش (اختیاری)\"}} بده؛ تنها پرسشِ همین پاسخ همان پرسشِ تشخیصی است. " +
     "چند پیش‌نیاز ⇒ آرایه به ترتیبِ اولویتِ همین حل (آن‌که راه را زودتر بسته اول)؛ پیش‌نیازی که هنگامِ یاد گرفتنِ پیش‌نیازِ دیگر پیدا شد ⇒ \"parent\":\"شناسهٔ آن\". گیرِ بی پیش‌نیاز ⇒ \"cause\":{\"kind\":\"knot|skill\",\"quote\":\"عینِ حرفش\"} (knot = مفهوم را دارد و راه را نمی‌بیند؛ skill = روش را می‌داند و در اجرا لغزید). " +
     "گفت مفهومی را آموخت (حتی وقتی به دیگری یاد می‌داد) ⇒ \"learned\":{\"concept\":\"…\",\"quote\":\"عینِ حرفش\"}. صفحه نقل را با پیامش می‌سنجد. " +
-    "برگهٔ کمبودِ سامانه (status=gap) برای گامی از همین مسئله ⇒ gap.step = همان گام (زیرمسئله‌ای که منتظرِ برگه می‌ماند)؛ برگه‌ای دربارهٔ خودِ سامانه (اصلاح، خودشناسیِ سامانه، کتابِ همراه، سنجشِ مدل‌ها) gap.step ندارد و هیچ گامی را منتظر نمی‌کند. گامِ منتظرِ برگه را خودش از راهِ دیگری برداشت (گزارشِ انجام، نه پرسش) ⇒ \"sys_done\":{\"sheet\":شماره,\"quote\":\"عینِ حرفش\"}؛ به پرسشِ صفحه «این ابزارِ تازه همان است…؟» جواب داد، یا پس از «ابزارِ لازم آمد» گفت آن ابزار همان نیست / به کارِ گامش نمی‌آید ⇒ \"sys_fit\":{\"sheet\":شماره,\"fit\":true|false,\"quote\":\"عینِ حرفش\"} (fit=false ⇒ گام دوباره منتظر می‌شود). " +
+    "برگهٔ کمبودِ سامانه (status=gap) برای گامی از همین مسئله ⇒ gap.step = همان گام (زیرمسئله‌ای که منتظرِ برگه می‌ماند)؛ برگه‌ای دربارهٔ خودِ سامانه (اصلاح، خودشناسیِ سامانه، کتابِ همراه، سنجشِ مدل‌ها) gap.step ندارد و هیچ گامی را منتظر نمی‌کند. گامِ منتظرِ برگه را خودش از راهِ دیگری برداشت (گزارشِ انجام، نه پرسش) ⇒ \"sys_done\":{\"sheet\":شماره,\"quote\":\"عینِ حرفش\"}؛ به پرسشِ صفحه «این ابزارِ تازه همان است…؟» جواب داد، یا پس از «ابزارِ لازم آمد» گفت آن ابزار همان نیست / به کارِ گامش نمی‌آید ⇒ \"sys_fit\":{\"sheet\":شماره,\"fit\":true|false,\"quote\":\"عینِ حرفش\"} (fit=false ⇒ گام دوباره منتظر می‌شود)" + (A.DS37 && A.DS37.on() ? A.DS37.TOOL_FA : "") + ". " +
     "قاعدهٔ «نامِ قضیه را لو نده» فقط برای پیش‌نیازِ تشخیص‌داده‌شده برقرار نیست: آن‌جا نامِ دقیقِ مفهوم و گام را بگو (هرگز «جبر بلد نیستی»)؛ جاهای دیگر همان قاعده می‌ماند.";
   /* دورِ ۲۳ (A23-23): «پرسیده شد» فقط وقتی واقعاً پرسیده شد (پاسخِ همان نوبت پرسید، یا رهنمودِ پرسشِ این نوبت برای همان بود) */
   function stLabel(e) { return e.state === "diag" ? "پرسشِ تشخیصی" + (e.asked ? " پرسیده شد" : " هنوز پرسیده نشده") : e.state === "wait" ? "در نوبت" : "در حالِ یاد گرفتن" + (e.tries ? "، تلاشِ " + fa(e.tries + 1) : "") + (e.mastPending ? "، تسلطش گزارش شد — پس از پیش‌نیازِ درونی بسته می‌شود" : ""); }
@@ -1240,7 +1240,7 @@
   /* رویدادِ «⏸ منتظر» در 📜 سرانجامِ کنونی را دارد (D24-8) و نامِ گامِ کنونی را (A24-15) — همان شناسه، همان زمان، دوباره‌نویسی */
   var WOUT = { wait: "منتظر", arrived: "رسید", resumed: "رسید — همان گام از سر گرفته شد", other: "از راهِ دیگری برداشته شد", declined: "برگه بی ساختن بسته شد — راهِ دیگر", moot: "مسئله پیش از رسیدن بسته شد" };
   function waitEv(sc, e) {
-    var out = e.otherVia37 && A.DS37 && A.DS37.on() ? A.DS37.TOOLDONE_FA : WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
+    var out = e.otherVia37 && A.DS37 && A.DS37.on() ? A.DS37.toolDoneFa(e.otherTool37) : WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
     if (e.state === "wait" && (e.checks || []).some(function (c) { return c.mismatch; })) out = "منتظر — پاسخِ آمده گام را جواب نداد؛ برگه دوباره باز شد";
     if (backNow(e)) out = "منتظر — به گفتهٔ خودش «" + clip(e.backBy.fa, 50) + "» همان نبود؛ برگه دوباره باز شد";
     if (e.state === "wait" && e.ask) out = (e.ask.alt || []).length ? (e.ask.unc ? "منتظر — چند ابزار آمد و هیچ‌کدام روشن نیست؛ پرسیدم کدام همان است" : "منتظر — دو ابزارِ هم‌امتیاز آمد؛ پرسیدم کدام همان است") : "منتظر — ابزاری آمد؛ پرسیدم همان است یا نه";
@@ -1704,11 +1704,12 @@
     var wasNo = e.state === "declined";
     /* rebuild37 dossier37 (C36-5 C tC1 p19): she had just taken back her «نه» in a two-tool tie («اشتباهی گفتم نه … همون بود») — the step was done with one of
        the arrived tools, not «از راهِ دیگری». Provenance: the sheet's own last check is that take-back. */
-    var via37 = !!(A.DS37 && A.DS37.on() && A.DS37.doneByTool(e));
+    /* dossier37b (ruling 3): sys_done.tool names it; a tool that arrived and that she confirmed is the tool she used, not «از راهِ دیگری» */
+    var arr37 = !!(A.DS37 && A.DS37.on() && e.state === "arrived" && e.tool && e.tool.fa), via37 = arr37 || !!(A.DS37 && A.DS37.on() && A.DS37.doneByTool(e)), tool37 = arr37 ? String(e.tool.fa) : via37 ? A.DS37.toolOfAsk(e, d.tool) : "";
     e.state = "other"; e.otherAt = nowIso(); e.otherQuote = span; if (via37) e.otherVia37 = "tool"; delete e.ask; if (wasNo && !e.ack) e.ack = nowIso();
     var sh = shoma(s);
-    if (via37) { swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» " + A.DS37.TOOLDONE_FA, ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست"], A.DS37.TOOLDONE_FA); waitEv(sc, e); stepsSync(e);
-      s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: "✓ گامِ «" + clip(e.step, 70) + "» " + A.DS37.TOOLDONE_FA + " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست." }); R.put(); S.put(s); return; }
+    if (via37) { if (tool37) e.otherTool37 = tool37; swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» " + A.DS37.toolDoneFa(tool37), ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست"], A.DS37.toolDoneFa(tool37)); waitEv(sc, e); stepsSync(e);
+      s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: "✓ گامِ «" + clip(e.step, 70) + "» " + A.DS37.toolDoneFa(tool37) + " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست." }); R.put(); S.put(s); return; }
     swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» از راهِ دیگری برداشته شد", ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", wasNo ? "برگهٔ " + nn(e) + " پیش‌تر بی ساختن بسته شده بود — این گام دیگر چیزی از آن نمی‌خواهد" : "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست (برگه برای دیگران سرِ جایش می‌ماند)"], "از راهِ دیگری — بی انتظار");
     waitEv(sc, e); stepsSync(e);
     s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: (sh ? "✓ گامِ «" + clip(e.step, 70) + "» را از راهِ دیگری برداشتید" : "✓ گامِ «" + clip(e.step, 70) + "» از راهِ دیگری برداشته شد") + (wasNo ? " — برگهٔ " + nn(e) + " پیش‌تر بی ساختن بسته شده بود؛ این گام دیگر چیزی منتظر ندارد." : " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست؛ زیرِ برگه برای روتینِ مسئول نوشتم (برگه برای کاربرانِ دیگر سرِ جایش می‌ماند).") });
@@ -1944,7 +1945,7 @@
       if (!mine31 && (d31.to.length > 0 || other31)) return; } } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
-      if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }
+      if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick || (A.DS37 && A.DS37.on() ? d.tool : ""))); return; }   /* rebuild37 dossier37b (ruling 3): sys_fit.tool names the tool, like pick */
       if (d.fit === true) { var pq = null; try { pq = tiePick(e, span || q, { said: true, ext: true }); } catch (eP) { } if (pq && pq.one && pq.one.ext31 && !pq.many) { tieChoose(oOf(sc, R), e, pq.one, span); return; } }
       fitAnswer(oOf(sc, R), e, d.fit, true, span); return;
     }
@@ -1960,6 +1961,9 @@
     }
     /* «نه» ِ اشتباهی را پس می‌گیرد («اشتباه کردم، همون بود») ⇒ همان چیز با تأییدِ خودش می‌رسد */
     e = by(function (x) { return backNow(x) && x.lastRej && x.lastRej.it; })[0];
+    /* rebuild37 dossier37b (ruling 3, C36-5 C tC1 p18 «اشتباهی گفتم نه؛ … همون بود» in a two-tool tie): the model's sys_fit.tool names one of the tools the prompt
+       showed ⇒ the take-back binds that tool; missing / not one of them ⇒ today's «کدام؟» ask */
+    if (e && A.DS37 && A.DS37.on() && (e.lastRej.alts || []).length) { var c37 = A.DS37.toolPick([e.lastRej.it].concat(e.lastRej.alts), d.tool || d.pick); if (c37) e.lastRej = Object.assign({}, e.lastRej, { it: c37, alts: [] }); }
     if (e) takeBack(oOf(sc, R), e, span);
   };
   if (AS.DO && AS.DO.coach_state && !AS.DO.coach_state._r23sys) {

@@ -39599,7 +39599,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   AS.R16_QUARANTINE = { dupLink: dupLinkR16, promScan: promScanR16, regOf: regOfR16, verdict: verdictR16 };
   /* سطرِ «گزارشِ وضع ِ همه‌جا»: فیلدهای تازهٔ coach_state در هر نوبت (نه فقط مربی) — در قلاب، نه SYS */
   var STATE_X = "# گزارشِ وضع (همهٔ نوبت‌ها)\n" + CTX17 + "در actions یک {\"do\":\"coach_state\",…} با این فیلدها بده — هر کدام **فقط** وقتی در آخرین پیامِ کاربر هست، و متن را عیناً از حرفِ خودش نقل کن (صفحه با پیامش می‌سنجد؛ نقلِ ساختگی رد می‌شود): " +
-    "plan {\"text\":\"…\",\"when\":\"YYYY-MM-DD\"} = کاری که خودش از این پس قصد دارد بکند با زمانش (نه گلایه از عادت، نه موعدی که زیرش است، نه گفتهٔ دیگری)؛ قولِ بی‌تاریخ به خودش («دیگه … نمی‌کنم»، «از این به بعد …») ⇒ \"when\":\"next-session\"؛ اگر کاری است که خودش تکرار می‌کند («هر ماه»، «سرِ برج»، «هر شنبه»، «هفته‌ای»، «هر ۱۴ روز»، «روزی …») ⇒ \"every\":{\"unit\":\"day|week|month\",\"n\":عددِ فاصله (بی عدد ⇒ ۱),\"quote\":\"عینِ واژهٔ تکرار از حرفش\"} و when = نخستین بارِ پیشِ رو (صفحه یک ردیف با بارِ بعدی نگه می‌دارد و روزِ گذشته را خودش به بارِ بعد می‌برد)؛ اگر همان برنامهٔ پیشین را دوباره گفت ⇒ \"same\":\"plN\"؛ اگر آن کار بر حدسی تکیه دارد که هنوز نیازموده ⇒ \"on_guess\":true؛ اگر همان گامی از مسئلهٔ زنده‌اش است ⇒ \"step\":\"شمارهٔ ۱‌پایهٔ گام\"؛ plan_done {\"id\":\"plN\",\"done\":true|false} = وقتی خودش گفت برنامه‌اش را انجام داد یا نداد؛ goal_update {\"text\":\"…\"} = فقط وقتی خودش در همین پیام خواستهٔ اصلیِ سشن را عوض کرد یا عددی از خودِ خواسته را اصلاح کرد: text = خواستهٔ تازه در یک جمله با واژه‌ها و عددهای خودش (نه وقتی داده‌ای از مسئله را اصلاح کرد که خودِ خواسته نیست؛ صفحه سنجاق را فقط با همین عوض می‌کند)؛ prob \"شناسه\" = مسئله‌ای که دادهٔ این پیامِ او (داده، نتیجه، طرح، اصلاح، تمرین) مالِ آن است، وقتی بیش از یک مسئله در میان است — فقط شناسه‌ای که همین پرامپت نشان داد (pb_l_… ِ «مسئلهٔ من … arg=…»، یا [prob: …] ِ «مسئله‌های این گفت‌وگو»)، هرگز عنوان یا شناسهٔ ساختگی؛ اگر روشن نیست ندهش (صفحه آن را فقط وقتی همان مسئله هست به کار می‌برد)؛ defer {\"what\":\"…\"} = آنچه خودش از تو خواست و تو در همین پاسخ عقب انداختی (نه پرسشِ خودت، نه آنچه همین حالا دادی)؛ " +
+    "plan {\"text\":\"…\",\"when\":\"YYYY-MM-DD\"} = کاری که خودش از این پس قصد دارد بکند با زمانش (نه گلایه از عادت، نه موعدی که زیرش است، نه گفتهٔ دیگری)؛ قولِ بی‌تاریخ به خودش («دیگه … نمی‌کنم»، «از این به بعد …») ⇒ \"when\":\"next-session\"؛ اگر کاری است که خودش تکرار می‌کند («هر ماه»، «سرِ برج»، «هر شنبه»، «هفته‌ای»، «هر ۱۴ روز»، «روزی …») ⇒ \"every\":{\"unit\":\"day|week|month\",\"n\":عددِ فاصله (بی عدد ⇒ ۱),\"quote\":\"عینِ واژهٔ تکرار از حرفش\"} و when = نخستین بارِ پیشِ رو (صفحه یک ردیف با بارِ بعدی نگه می‌دارد و روزِ گذشته را خودش به بارِ بعد می‌برد)؛ اگر همان برنامهٔ پیشین را دوباره گفت ⇒ \"same\":\"plN\"؛ اگر آن کار بر حدسی تکیه دارد که هنوز نیازموده ⇒ \"on_guess\":true؛ اگر همان گامی از مسئلهٔ زنده‌اش است ⇒ \"step\":\"شمارهٔ ۱‌پایهٔ گام\"؛ plan_done {\"id\":\"plN\",\"done\":true|false} = وقتی خودش گفت برنامه‌اش را انجام داد یا نداد؛ goal_update {\"text\":\"…\"} = فقط وقتی خودش در همین پیام خواستهٔ اصلیِ سشن را عوض کرد یا عددی از خودِ خواسته را اصلاح کرد: text = خواستهٔ تازه در یک جمله با واژه‌ها و عددهای خودش (نه وقتی داده‌ای از مسئله را اصلاح کرد که خودِ خواسته نیست؛ صفحه سنجاق را فقط با همین عوض می‌کند)؛ prob \"شناسه\" = مسئله‌ای که دادهٔ این پیامِ او (داده، نتیجه، طرح، اصلاح، تمرین) مالِ آن است، وقتی بیش از یک مسئله در میان است — فقط شناسه‌ای که همین پرامپت نشان داد (pb_l_… ِ «مسئلهٔ من … arg=…»، یا [prob: …] ِ «مسئله‌های این گفت‌وگو»)، هرگز عنوان یا شناسهٔ ساختگی؛ اگر روشن نیست ندهش (صفحه آن را فقط وقتی همان مسئله هست به کار می‌برد)" + (A.DS37 && A.DS37.on() ? A.DS37.PROB_FA : "") + "؛ defer {\"what\":\"…\"} = آنچه خودش از تو خواست و تو در همین پاسخ عقب انداختی (نه پرسشِ خودت، نه آنچه همین حالا دادی)؛ " +
     "taste {\"text\":\"…\"} = سلیقه‌اش دربارهٔ نوعِ مسئله، یا \"unknown\" اگر گفت نمی‌داند؛ register \"تو\"|\"شما\" = ضمیری که خودش با تو به کار برد؛ guess {\"text\":\"…\",\"q\":\"…\"} = مقدار/فرمول/ادعایی که به‌عنوانِ شاید درست پیش گذاشت، و q = همان جمله‌ای از همین پاسخِ خودت که این حدس را می‌آزماید، عیناً (اگر چنین جمله‌ای نیست، q نده)؛ past [{\"text\":\"…\",\"when\":\"…\"}] = کاری که خودش در همین پیام گفت پیش‌تر انجام داده (نه برنامه، نه کارِ دیگری): text = عینِ جمله/بندش، when = عینِ واژهٔ زمانش درونِ همان text («ماهِ پیش»، «دیروز»، «۲۰ آبان»)؛ fcast [{\"text\":\"…\",\"p\":N}] = پیش‌بینیِ خودش دربارهٔ آینده که در همین پیام اطمینانِ عددیِ خودش را دارد: text = عینِ خودِ پیامد از حرفش (بی درصدِ اطمینان، بی «مطمئنم/فکر کنم»، بی «الان»، بی دلیل/شرط/داده‌ای که کنارش گفت)، p = همان درصد — فقط اطمینانِ خودش، نه سهم یا نسبتی که جزوِ خودِ پیامد است («۷۰ درصدِ کارتن‌ها … بسته میشن» اطمینان نیست؛ اگر روشن نیست کدام است، fcast نده و یک بار بپرس)؛ عددِ تازه برای پیش‌بینیِ بازی که پیش‌تر ثبت شده ⇒ {\"id\":\"شناسهٔ همان 🎯\",\"p\":N} (نه موردِ تازه)؛ پیش‌بینی فقط از همین فیلد ثبت می‌شود و صفحه خودش از حرفش 🎯 نمی‌سازد؛ هر پیامد یک مورد (دو درصد در یک جمله ⇒ دو مورد، «هر دو رو ۷۰ درصد» ⇒ هر پیامد با ۷۰)؛ اطمینانِ دیگری که نقل کرد، گذشته، یا پرسش نه — صفحه نقل و عدد را با پیامش می‌سنجد و 🎯 را خودش ثبت می‌کند؛ check {\"msgs\":[\"تکه‌ای عینی از هر پیامِ خودش که وارسی در آن است\"]} = هنگامِ بستن؛ step {\"step\":\"شمارهٔ ۱‌پایه یا متنِ گام\",\"done\":\"yes|part|no\",\"what\":\"…\",\"match\":\"yes|part|no\"} = وقتی گفت گامی از مسئلهٔ زنده‌اش را انجام داد، تاحدی، یا نداد (نه قصدِ آینده)؛ result \"…\" = همراهِ said:[\"result\"]، عینِ نتیجه‌ای که در همین پیامش گفت (نتیجه‌ای که در پیامش نیست رد می‌شود)؛ guess_res {\"id\":\"gN\",\"res\":\"refuted|confirmed\"} = وقتی همین پیامش نتیجهٔ آزمودنِ حدسی را می‌گوید که پیش‌تر گفته بود؛ " +
     "retract {\"msg\":\"همان جمله/عبارتِ عینی از پیامِ پیشینِ خودش که اصلاح می‌کند\",\"key\":\"کدام واقعیت (guess:gN|plan:plN|datum:نام|step:N|ans|lesson|deadline:dN|field:شناسهٔ فیلدِ صفحه)\",\"what\":\"guess|plan|step|ans|said|fact|form|lesson\",\"fix\":\"عینِ مقدارِ درست از همین پیامش\",\"old\":\"(اختیاری) همان بخشِ نادرست درونِ msg\",\"rests\":[\"(اختیاری) نتیجه‌هایی که واقعاً بر همین داده بنا شده‌اند: verdict|solved|guess|suff؛ [] یعنی هیچ‌کدام (حکمی که برای هر مقداری برقرار است کنار نمی‌رود)\"]} = فقط وقتی خودش حرفِ پیشینِ خودش را اصلاح می‌کند («اشتباه گفتم/نوشتم»، «منظورم … بود»، «نه، … درسته»، «پس جوابم غلط بود»، «اون … رو اصلاح کن») — نه کارِ بیرونی که اشتباه کرد، نه ایده یا تصمیمِ تازه، نه اشتباهِ دیگری یا تو؛ صفحه می‌سنجد و فقط همان بخش (همان کلید) را عوض می‌کند (پیشین در تاریخچه می‌ماند) و نتیجه را در نوبتِ بعد در بلوکِ «اصلاحی که صفحه انجام داد/نپذیرفت» می‌گوید — تا آن نیامده نگو «عوض شد/درست شد».";
   AS.COACH_STATE_X = STATE_X;
@@ -55613,6 +55613,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (!ev || !ev.title || !ev.at) return null; var o = evOwner(ev); if (!o) return null; var L = o.arr(), id = ev.id || ("ev" + L.length + "_" + String(ev.at).replace(/\D/g, "").slice(-9));
     var e = { id: id, k: String(ev.k || "act"), at: String(ev.at), title: String(ev.title), lines: (ev.lines || []).map(function (x) { x = String(x); return A.noLabels29 ? A.noLabels29(x) : x; }),   /* دورِ ۲۹ (F14، C151): بی برچسبِ قاعده و شناسهٔ خام */
       out: ev.out ? String(ev.out) : "", src: ev.src || null, mind: ev.sign || ev.mind || [], by: ev.by || "", pid: ev.pid || "", sess: ev.sess || "" };
+    if (ev.prob37) e.prob37 = ev.prob37;   /* rebuild37 dossier37b (ruling 2): the item's own verified prob */
     var i = L.map(function (x) { return x.id; }).indexOf(id); if (i >= 0) { if (JSON.stringify(L[i]) === JSON.stringify(e)) return L[i]; L[i] = e; } else L.push(e);
     if (L.length > 500) L.splice(0, L.length - 500); o.put(); return e;
   };
@@ -62264,7 +62265,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     "{\"do\":\"coach_state\",\"prereq\":{\"concept\":\"نامِ دقیقِ مفهوم (نه «جبر»/«ریاضی»)\",\"step\":\"گامی از همین حل که آن را لازم دارد\",\"quote\":\"عینِ حرفش\",\"q\":\"یک پرسشِ تشخیصیِ کوتاه\",\"topic\":\"موضوعِ بزرگ‌ترش (اختیاری)\"}} بده؛ تنها پرسشِ همین پاسخ همان پرسشِ تشخیصی است. " +
     "چند پیش‌نیاز ⇒ آرایه به ترتیبِ اولویتِ همین حل (آن‌که راه را زودتر بسته اول)؛ پیش‌نیازی که هنگامِ یاد گرفتنِ پیش‌نیازِ دیگر پیدا شد ⇒ \"parent\":\"شناسهٔ آن\". گیرِ بی پیش‌نیاز ⇒ \"cause\":{\"kind\":\"knot|skill\",\"quote\":\"عینِ حرفش\"} (knot = مفهوم را دارد و راه را نمی‌بیند؛ skill = روش را می‌داند و در اجرا لغزید). " +
     "گفت مفهومی را آموخت (حتی وقتی به دیگری یاد می‌داد) ⇒ \"learned\":{\"concept\":\"…\",\"quote\":\"عینِ حرفش\"}. صفحه نقل را با پیامش می‌سنجد. " +
-    "برگهٔ کمبودِ سامانه (status=gap) برای گامی از همین مسئله ⇒ gap.step = همان گام (زیرمسئله‌ای که منتظرِ برگه می‌ماند)؛ برگه‌ای دربارهٔ خودِ سامانه (اصلاح، خودشناسیِ سامانه، کتابِ همراه، سنجشِ مدل‌ها) gap.step ندارد و هیچ گامی را منتظر نمی‌کند. گامِ منتظرِ برگه را خودش از راهِ دیگری برداشت (گزارشِ انجام، نه پرسش) ⇒ \"sys_done\":{\"sheet\":شماره,\"quote\":\"عینِ حرفش\"}؛ به پرسشِ صفحه «این ابزارِ تازه همان است…؟» جواب داد، یا پس از «ابزارِ لازم آمد» گفت آن ابزار همان نیست / به کارِ گامش نمی‌آید ⇒ \"sys_fit\":{\"sheet\":شماره,\"fit\":true|false,\"quote\":\"عینِ حرفش\"} (fit=false ⇒ گام دوباره منتظر می‌شود). " +
+    "برگهٔ کمبودِ سامانه (status=gap) برای گامی از همین مسئله ⇒ gap.step = همان گام (زیرمسئله‌ای که منتظرِ برگه می‌ماند)؛ برگه‌ای دربارهٔ خودِ سامانه (اصلاح، خودشناسیِ سامانه، کتابِ همراه، سنجشِ مدل‌ها) gap.step ندارد و هیچ گامی را منتظر نمی‌کند. گامِ منتظرِ برگه را خودش از راهِ دیگری برداشت (گزارشِ انجام، نه پرسش) ⇒ \"sys_done\":{\"sheet\":شماره,\"quote\":\"عینِ حرفش\"}؛ به پرسشِ صفحه «این ابزارِ تازه همان است…؟» جواب داد، یا پس از «ابزارِ لازم آمد» گفت آن ابزار همان نیست / به کارِ گامش نمی‌آید ⇒ \"sys_fit\":{\"sheet\":شماره,\"fit\":true|false,\"quote\":\"عینِ حرفش\"} (fit=false ⇒ گام دوباره منتظر می‌شود)" + (A.DS37 && A.DS37.on() ? A.DS37.TOOL_FA : "") + ". " +
     "قاعدهٔ «نامِ قضیه را لو نده» فقط برای پیش‌نیازِ تشخیص‌داده‌شده برقرار نیست: آن‌جا نامِ دقیقِ مفهوم و گام را بگو (هرگز «جبر بلد نیستی»)؛ جاهای دیگر همان قاعده می‌ماند.";
   /* دورِ ۲۳ (A23-23): «پرسیده شد» فقط وقتی واقعاً پرسیده شد (پاسخِ همان نوبت پرسید، یا رهنمودِ پرسشِ این نوبت برای همان بود) */
   function stLabel(e) { return e.state === "diag" ? "پرسشِ تشخیصی" + (e.asked ? " پرسیده شد" : " هنوز پرسیده نشده") : e.state === "wait" ? "در نوبت" : "در حالِ یاد گرفتن" + (e.tries ? "، تلاشِ " + fa(e.tries + 1) : "") + (e.mastPending ? "، تسلطش گزارش شد — پس از پیش‌نیازِ درونی بسته می‌شود" : ""); }
@@ -63073,7 +63074,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* رویدادِ «⏸ منتظر» در 📜 سرانجامِ کنونی را دارد (D24-8) و نامِ گامِ کنونی را (A24-15) — همان شناسه، همان زمان، دوباره‌نویسی */
   var WOUT = { wait: "منتظر", arrived: "رسید", resumed: "رسید — همان گام از سر گرفته شد", other: "از راهِ دیگری برداشته شد", declined: "برگه بی ساختن بسته شد — راهِ دیگر", moot: "مسئله پیش از رسیدن بسته شد" };
   function waitEv(sc, e) {
-    var out = e.otherVia37 && A.DS37 && A.DS37.on() ? A.DS37.TOOLDONE_FA : WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
+    var out = e.otherVia37 && A.DS37 && A.DS37.on() ? A.DS37.toolDoneFa(e.otherTool37) : WOUT[e.state] || "منتظر"; if ((e.state === "arrived" || e.state === "resumed") && e.how === "ask") out = out.replace(/^رسید/, "رسید (تأییدِ تو)");
     if (e.state === "wait" && (e.checks || []).some(function (c) { return c.mismatch; })) out = "منتظر — پاسخِ آمده گام را جواب نداد؛ برگه دوباره باز شد";
     if (backNow(e)) out = "منتظر — به گفتهٔ خودش «" + clip(e.backBy.fa, 50) + "» همان نبود؛ برگه دوباره باز شد";
     if (e.state === "wait" && e.ask) out = (e.ask.alt || []).length ? (e.ask.unc ? "منتظر — چند ابزار آمد و هیچ‌کدام روشن نیست؛ پرسیدم کدام همان است" : "منتظر — دو ابزارِ هم‌امتیاز آمد؛ پرسیدم کدام همان است") : "منتظر — ابزاری آمد؛ پرسیدم همان است یا نه";
@@ -63537,11 +63538,12 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var wasNo = e.state === "declined";
     /* rebuild37 dossier37 (C36-5 C tC1 p19): she had just taken back her «نه» in a two-tool tie («اشتباهی گفتم نه … همون بود») — the step was done with one of
        the arrived tools, not «از راهِ دیگری». Provenance: the sheet's own last check is that take-back. */
-    var via37 = !!(A.DS37 && A.DS37.on() && A.DS37.doneByTool(e));
+    /* dossier37b (ruling 3): sys_done.tool names it; a tool that arrived and that she confirmed is the tool she used, not «از راهِ دیگری» */
+    var arr37 = !!(A.DS37 && A.DS37.on() && e.state === "arrived" && e.tool && e.tool.fa), via37 = arr37 || !!(A.DS37 && A.DS37.on() && A.DS37.doneByTool(e)), tool37 = arr37 ? String(e.tool.fa) : via37 ? A.DS37.toolOfAsk(e, d.tool) : "";
     e.state = "other"; e.otherAt = nowIso(); e.otherQuote = span; if (via37) e.otherVia37 = "tool"; delete e.ask; if (wasNo && !e.ack) e.ack = nowIso();
     var sh = shoma(s);
-    if (via37) { swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» " + A.DS37.TOOLDONE_FA, ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست"], A.DS37.TOOLDONE_FA); waitEv(sc, e); stepsSync(e);
-      s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: "✓ گامِ «" + clip(e.step, 70) + "» " + A.DS37.TOOLDONE_FA + " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست." }); R.put(); S.put(s); return; }
+    if (via37) { if (tool37) e.otherTool37 = tool37; swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» " + A.DS37.toolDoneFa(tool37), ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست"], A.DS37.toolDoneFa(tool37)); waitEv(sc, e); stepsSync(e);
+      s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: "✓ گامِ «" + clip(e.step, 70) + "» " + A.DS37.toolDoneFa(tool37) + " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست." }); R.put(); S.put(s); return; }
     swEv(sc, e, "other", "✓ گامِ «" + clip(e.step, 60) + "» از راهِ دیگری برداشته شد", ["از حرفِ " + (sh ? "خودتان" : "خودت") + ": «" + clip(e.otherQuote, 200) + "»", wasNo ? "برگهٔ " + nn(e) + " پیش‌تر بی ساختن بسته شده بود — این گام دیگر چیزی از آن نمی‌خواهد" : "برگهٔ " + nn(e) + " دیگر منتظرِ این گام نیست (برگه برای دیگران سرِ جایش می‌ماند)"], "از راهِ دیگری — بی انتظار");
     waitEv(sc, e); stepsSync(e);
     s.msgs = s.msgs || []; s.msgs.push({ role: "sys", at: nowIso(), k23: e.id, text: (sh ? "✓ گامِ «" + clip(e.step, 70) + "» را از راهِ دیگری برداشتید" : "✓ گامِ «" + clip(e.step, 70) + "» از راهِ دیگری برداشته شد") + (wasNo ? " — برگهٔ " + nn(e) + " پیش‌تر بی ساختن بسته شده بود؛ این گام دیگر چیزی منتظر ندارد." : " — دیگر منتظرِ برگهٔ " + nn(e) + " نیست؛ زیرِ برگه برای روتینِ مسئول نوشتم (برگه برای کاربرانِ دیگر سرِ جایش می‌ماند).") });
@@ -63777,7 +63779,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (!mine31 && (d31.to.length > 0 || other31)) return; } } catch (eA) { }
     if (e) {
       /* دورِ ۲۶ (گره): کدام را برگزید از حرفِ خودِ او خوانده می‌شود (یا `pick` ِ مدل که صفحه نامزد بودنش را می‌سنجد) — نه «fit=false برای این، پرسشِ دوباره برای آن» */
-      if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick)); return; }
+      if ((e.ask.alts || []).length) { if (!/[؟?]\s*$/.test(span)) tieAnswer(oOf(sc, R), e, um.text, d.fit === true, d.fit === false, true, span, txt(d.pick || (A.DS37 && A.DS37.on() ? d.tool : ""))); return; }   /* rebuild37 dossier37b (ruling 3): sys_fit.tool names the tool, like pick */
       if (d.fit === true) { var pq = null; try { pq = tiePick(e, span || q, { said: true, ext: true }); } catch (eP) { } if (pq && pq.one && pq.one.ext31 && !pq.many) { tieChoose(oOf(sc, R), e, pq.one, span); return; } }
       fitAnswer(oOf(sc, R), e, d.fit, true, span); return;
     }
@@ -63793,6 +63795,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     }
     /* «نه» ِ اشتباهی را پس می‌گیرد («اشتباه کردم، همون بود») ⇒ همان چیز با تأییدِ خودش می‌رسد */
     e = by(function (x) { return backNow(x) && x.lastRej && x.lastRej.it; })[0];
+    /* rebuild37 dossier37b (ruling 3, C36-5 C tC1 p18 «اشتباهی گفتم نه؛ … همون بود» in a two-tool tie): the model's sys_fit.tool names one of the tools the prompt
+       showed ⇒ the take-back binds that tool; missing / not one of them ⇒ today's «کدام؟» ask */
+    if (e && A.DS37 && A.DS37.on() && (e.lastRej.alts || []).length) { var c37 = A.DS37.toolPick([e.lastRej.it].concat(e.lastRej.alts), d.tool || d.pick); if (c37) e.lastRej = Object.assign({}, e.lastRej, { it: c37, alts: [] }); }
     if (e) takeBack(oOf(sc, R), e, span);
   };
   if (AS.DO && AS.DO.coach_state && !AS.DO.coach_state._r23sys) {
@@ -64218,6 +64223,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   ST.owns = function (se, pid, at, ev) {
     if (!se || !pid) return true; var a = String(at || "");
     /* دورِ ۳۶ (bind36، A34-28): پیامی که مدل گفت مالِ کدام مسئله است مالِ همان است — نه پنجرهٔ زمانی، نه بستگیِ سشن در آن لحظه */
+    if (ev && ev.prob37 && A.DS37 && A.DS37.on()) { var o37 = probOwns36(se, ev.prob37, pid); if (o37 !== null) return o37; }   /* dossier37b ruling 2: the item's own prob */
     var p36o = a ? probAt36(se, a) : null; if (p36o) { var o36 = probOwns36(se, p36o, pid); if (o36 !== null) return o36; }
     /* rebuild37 dossier37 (B28·D9 nB1: the shelves «کارِ پیشینِ تو» and statement in the floor 📜): with no prob, the chat key the message was filed under at that
        moment (pkLog), when it lived into a live problem, names the owner — before the registration window, which spans interleaved chat problems */
@@ -64479,7 +64485,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۲۸ (C96/C125): دادهٔ او با منبعش — «فروشنده گفت ۱۲٪» دادهٔ مسئلهٔ اوست، نه «کارِ دیگری» */
     if (it.k === "d" && um) { var ds28 = ""; try { ds28 = it.src30 || ST.dataSrc28(um.text, it.t); } catch (e) { } if (ds28) lines = lines.concat(["منبع: به گفتهٔ «" + ds28 + "»"]); }
     var src = um ? { sess: s.id, mid: mid(um), text: um.text, at: um.at || "", title: s.title || "" } : null;
-    try { A.EVLOG.add(Object.assign(pid ? { pid: pid } : { sess: s.id }, { id: "st23_" + key.replace(/[^\w]/g, "_") + "_" + it.k + "_" + it.n, k: EV_K[it.k], at: it.at, title: title27(it), lines: lines, out: "", src: src, by: "coach" })); } catch (e) { }
+    try { A.EVLOG.add(Object.assign(pid ? { pid: pid } : { sess: s.id }, { id: "st23_" + key.replace(/[^\w]/g, "_") + "_" + it.k + "_" + it.n, k: EV_K[it.k], at: it.at, title: title27(it), lines: lines, out: "", src: src, by: "coach", prob37: it.prob37 })); } catch (e) { }
   }
   /* پرسشِ بازنگری ⇐ خانهٔ فرمِ بازنگری */
   function lbField(q) { var x = nz(q); return /راه\S*\s*دیگر/.test(x) ? "other" : /یک\s*نگاه/.test(x) ? "glance" : /وارسی|چک/.test(x) ? "chkHow" : /(?:کجای\s*دیگر|جای\s*دیگر|به\s*کار\s*(?:می|ببر))/.test(x) ? "use" : ""; }
@@ -64691,6 +64697,16 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       I = I.filter(function (it) { if (it.k === "prior") return true; var ix = ut.indexOf(String(it.t || "").replace(/…$/, "").slice(0, 16)); if (B26.off > 0 && ix < B26.off) return true;
         if (!EB.items.some(function (x) { return x.k === it.k && x.mid === m0 && nz(x.t) === nz(it.t); })) { it.at = at; it.mid = m0; it.n = EB.items.length + 1; EB.items.push(it); movedB.push(it); logEv(s, B26.pid, it, um, kB); } return false; });
       if (movedB.length) feed(B26.pid, s, movedB, um); }
+    /* rebuild37 dossier37b (ruling 2, A oA1 p16: one message with her job decision AND the handshake calc): an item the model filed with its own prob
+       (coach_state.probs {kind: id}, or plan/step/result {…, prob}) goes to that problem, verified like the turn's prob; the turn's prob is the default */
+    var moved37 = {};
+    if (A.DS37 && A.DS37.on() && !Q31.BN36_PROB) I = I.filter(function (it) { var raw = A.DS37.itemProb(a, it.k); if (!raw) return true;
+      var R7 = String(raw).trim() === "new" ? null : probRes36(s, raw, um); if (!R7 || R7.bad) return true; var r7 = { ok: true, pid: R7.pid || "", pk: R7.pk || "", done: !!R7.done };
+      var d7 = probDest36(s, r7); if (d7.key === key) return true; var E7 = storyOf(s, d7.key, true);
+      if (E7.items.some(function (x) { return x.k === it.k && x.mid === m0 && nz(x.t) === nz(it.t); })) return false;
+      it.at = at; it.mid = m0; it.n = E7.items.length + 1; it.prob37 = { pid: r7.pid, pk: r7.pk }; E7.items.push(it); logEv(s, d7.pid, it, um, d7.key);
+      (moved37[d7.pid || d7.key] = moved37[d7.pid || d7.key] || { pid: d7.pid, L: [] }).L.push(it); return false; });
+    Object.keys(moved37).forEach(function (k7) { var M7 = moved37[k7]; if (M7.pid) feed(M7.pid, s, M7.L, um); });
     I.forEach(function (it) {
       if (E.items.some(function (x) { return x.k === it.k && x.mid === m0 && nz(x.t) === nz(it.t); })) return;
       it.at = at; it.mid = m0; it.n = E.items.length + 1; E.items.push(it); added.push(it); logEv(s, pid, it, um, key);
@@ -66013,7 +66029,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     (s.lprobLog || []).forEach(function (e) { if (e && e.p) addL(e.p, e.at); }); addL(s.lprob, s.lprobAt); (C.split25 || []).forEach(function (X) { addL(X.from, X.at); });
     Object.keys(C.probs26 || {}).forEach(function (pk) { var o = C.probs26[pk]; if (!o || !txt(o.stmt) || lived26(s, pk)) return;
       if (out.some(function (x) { return x.kind === "live" && sameProb26(x.stmt, o.stmt); })) return;   // همان مسئله که بعدتر در 🔭 ثبت شد
-      out.push({ id: pk, kind: "chat", title: CH_FA(o.stmt), stmt: String(o.stmt), done: o.ph === "done", at: String(o.at || "") }); });
+      out.push({ id: pk, kind: "chat", title: o.title37 && A.DS37 && A.DS37.on() ? String(o.title37) : CH_FA(o.stmt), stmt: String(o.stmt), done: o.ph === "done", at: String(o.at || "") }); });
     out = out.filter(function (x, i) { return x.kind !== "chat" || !out.some(function (y, j) { return j !== i && y.kind === "chat" && nz(y.stmt) === nz(x.stmt) && (+String(y.id).replace(/^c:/, "") > +String(x.id).replace(/^c:/, "")); }); });   // همان صورت با دو شماره (a27 هم شماره داد) ⇒ یک مسئله
     out.sort(function (a, b) { return a.at < b.at ? -1 : a.at > b.at ? 1 : 0; });
     return out;
@@ -66049,10 +66065,20 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (Q31.BN36_PROB || !s || !a || typeof a !== "object" || a.prob == null || a.prob === "") return null; um = um || lastUser(s); if (!um) return null;
     var C = s.coach = s.coach || {}, at = String(um.at || ""), L = C.prob36 = C.prob36 || [], ex = L.filter(function (x) { return x && x.at === at; })[0];
     if (ex) return ex.ok ? ex : null;
-    var R = probRes36(s, a.prob, um), rec = { at: at, mid: mid(um), raw: clip(String(typeof a.prob === "object" ? JSON.stringify(a.prob) : a.prob), 60) };
+    /* rebuild37 dossier37b (ruling 1): prob "new" + new_prob {title, quote} ⇒ a chat problem opened ONLY with the model's title and her own words (verified quote) */
+    var N37 = A.DS37 && A.DS37.on() && String(a.prob).trim() === "new" ? A.DS37.newProb(a, um) : null;
+    var R = N37 ? { pk: newProb37(s, N37, um), done: false } : probRes36(s, a.prob, um), rec = { at: at, mid: mid(um), raw: clip(String(typeof a.prob === "object" ? JSON.stringify(a.prob) : a.prob), 60) };
+    if (N37) rec.new37 = N37.title;
     if (R && !R.bad) { rec.ok = true; if (R.pid) rec.pid = R.pid; if (R.pk) rec.pk = R.pk; rec.done = !!R.done; } else rec.ok = false;
     L.push(rec); if (L.length > 80) C.prob36 = L.slice(-80); return rec.ok ? rec : null;
   };
+  /* ruling 1: open (or name, when the page already made it from this very message) the chat problem the model reported as new */
+  function newProb37(s, N, um) {
+    var C = s.coach = s.coach || {}, P = C.probs26 = C.probs26 || {}, pk = String(C.pk || "");
+    if (!(/^c:\d+$/.test(pk) && A.DS37.bornOfMsg(C, pk, um) && P[pk])) { C.gen = pkMax26(C) + 1; pk = C.pk = "c:" + C.gen; pkLog(s, um.at); }
+    C.stmt = clip(N.quote, 400); C.stmtRaw24 = String(N.quote); C.ph = "u"; C.st = {}; snap26(s); if (P[pk]) { P[pk].title37 = clip(N.title, 80); P[pk].at = P[pk].at || nowIso(); }
+    return pk;
+  }
   /* گزارشِ prob ِ همین نوبت برای کنشی که پیش از coach_state اجرا می‌شود (start_practice): همان فهرستِ کنش‌های همین پاسخ */
   ST.turnActs37 = function () { return acts36 || []; };   /* rebuild37 dossier37: this turn's actions (a52 DS37.livePk — sibling live_new of the same turn) */
   ST.probTurn36 = function (s, a) { if (Q31.BN36_PROB || !acts36 || (a && acts36.indexOf(a) < 0)) return null; var cs = acts36.filter(function (x) { return x && x.do === "coach_state" && x.prob != null && x.prob !== ""; })[0]; return cs ? ST.prob36(s, cs) : null; };
@@ -68812,6 +68838,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      DS37.forHer(t)                    — a routine's quoted text in her view names areas by their Persian name, never by internal id (A34-30)
      DS37.livePk(s, pid) / keyOwner    — a registered live problem binds to the chat problem whose statement it is; a message's owner is the chat key it was filed under (B28·D9)
      DS37.stripFor(st, id)             — the 🧭 strip of a live problem's own view is that problem's (B29·D15)
+     DS37.toolPick / toolOfAsk         — ruling 3: the model's `tool` in sys_fit / sys_done binds one of the tools the page showed; missing ⇒ the old ask
+     DS37.newProb / itemProb / PROB_FA — rulings 1–2: prob "new" (model's title + her quote) and per-item prob; contract text for «# گزارشِ وضع»
      DS37.MV_SUMMARY                   — the «↪» move offer of a 📜 row: one folded question per row, never a claim under her own rows
 */
 (function (A) {
@@ -68947,6 +68975,19 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var K = (e.checks || []).filter(function (c) { return c && !c.ask; }), C0 = K[K.length - 1]; return !!(C0 && C0.undo);
   };
   DS.TOOLDONE_FA = "با یکی از ابزارهایی که آمد برداشته شد (کدام‌یک را نگفتی)";
+  DS.TOOL_FA = "؛ اگر میانِ چند ابزارِ آمده یکی را گفت («همون بود» پس از «نه»، یا کار را با یکی از آن‌ها کرد)، در sys_fit یا sys_done بده \"tool\":\"نامِ همان ابزار، عیناً از فهرستی که همین پرامپت نشان داد\" — نبودِ آن ⇒ صفحه می‌پرسد کدام";
+  DS.toolDoneFa = function (fa) { return fa ? "با ابزارِ «" + clip(fa, 70) + "» برداشته شد" : DS.TOOLDONE_FA; };
+  /* ruling 3 (dossier37b): the model's optional `tool` in sys_fit / sys_done — verified as one of the tools the page itself put to her (exact name, normalised) */
+  var nmT = function (t) { return nq(t).replace(/[:：،,.()«»\-–—]/g, " ").replace(/\s+/g, " ").trim(); };
+  DS.toolPick = function (cands, name) {
+    if (!DS.on() || !name) return null; var k = nmT(name); if (k.length < 3) return null;
+    var hit = (cands || []).filter(function (c) { return c && c.fa && nmT(c.fa) === k; }); return hit.length === 1 ? hit[0] : null;
+  };
+  DS.toolOfAsk = function (e, name) {
+    if (!DS.on() || !name || !e || !e.ask) return ""; var k = nmT(name);
+    var L = [e.ask.fa].concat(e.ask.alt || []).concat((e.ask.alts || []).map(function (x) { return x && x.fa; })).filter(Boolean);
+    var hit = L.filter(function (x) { return nmT(x) === k; }); return hit.length ? hit[0] : "";
+  };
 
   /* ---------- (14) the live problem a message at time `at` belongs to, from records only: its verified prob, else the chat key of that moment (pkLog) as the
      prompt list resolves it (l:pid ⇒ pid; c:N lived ⇒ that pid). "" = not recorded (the caller keeps its old path). ---------- */
@@ -69008,6 +69049,23 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var v = String((st && st.view) || ""), arg = st && st.arg; if (!DS.on() || !id || !arg || (v !== "dossier" && v !== "lprob") || !(A.liveRec && A.liveRec(arg)) || arg === id) return id;
     return "";
   };
+
+  /* ---------- (19) dossier37b rulings 1–2 (coordinator 2026-12-27, reports/rebuild37/ruling_dossier37.md) ---------- */
+  /* ruling 1: prob "new" — verified only with the model's own title for it and a quote of her words in THIS message */
+  DS.newProb = function (a, um) {
+    if (!DS.on() || !a || !um) return null; var N = a.new_prob || a.newProb || null; if (!N || typeof N !== "object") return null;
+    var t = txt(N.title), q = txt(N.quote || N.text); if (t.length < 3 || q.length < 8) return null;
+    return nq(um.text).indexOf(nq(q).replace(/…$/, "")) >= 0 ? { title: t, quote: q } : null;
+  };
+  /* ruling 2: the item's own prob — coach_state.probs {kind: id} by the said kind, or the item object's own prob (plan/step/result {…, prob}) */
+  var KIND = { res: ["result"], plan: ["plan"], d: ["d", "data"], calc: ["calc", "d"], u: ["u"], c: ["c"], step: ["step"], whole: ["whole"], lb: ["lesson", "check"], tried: ["tried", "d"], other: ["other"] };
+  DS.itemProb = function (a, k) {
+    if (!DS.on() || !a) return ""; var P = a.probs && typeof a.probs === "object" ? a.probs : {}, ks = KIND[k] || [k];
+    for (var i = 0; i < ks.length; i++) { var v = P[ks[i]]; if (v != null && txt(v)) return txt(v); }
+    var o = k === "plan" ? a.plan : k === "step" ? a.step : k === "res" ? a.result : null;
+    return o && typeof o === "object" && txt(o.prob) ? txt(o.prob) : "";
+  };
+  DS.PROB_FA = "؛ probs {\"result|plan|calc|check|d|step\":\"شناسه\"} = وقتی یک پیامش تکه‌های دو مسئله را دارد، شناسهٔ همان مسئله برای هر تکه جدا (همان فهرستِ شناسه‌ها؛ prob ِ نوبت برای بقیهٔ تکه‌ها) — و اگر نتیجه یا حساب فقط تکه‌ای از پیامش است، result را عینِ همان تکه بده؛ prob \"new\" با new_prob {\"title\":\"نامِ کوتاهِ مسئله\",\"quote\":\"عینِ جملهٔ صورتش از همین پیام\"} = وقتی همین پیامش مسئلهٔ تازه‌ای می‌آورد که در فهرست نیست (صفحه آن را فقط با همین نام و همین نقل باز می‌کند)";
 
   /* ---------- (6) «↪» move offer: folded, an action — never «این سطر مالِ مسئلهٔ … است» under her own row ---------- */
   DS.MV_SUMMARY = "↪ این سطر مالِ مسئلهٔ دیگری است؟";
