@@ -2559,7 +2559,7 @@
       if (C.length === 1) { var z1 = C[0], p1 = z1.y ? z1.y.p : z1.f.p; if (p1 === p) return;   /* همان 🎯 با همان عدد — رکوردِ دوم نه */
         if (short || (p1 != null && new RegExp("(?:^| )" + p1 + "(?= |٪|%|$)").test(NU))) { R.upd.push({ z: z1, p: p }); return; } }
       if (short) { if (i < 0) { R.drop++; return; } var best = null, bd = 1e9; PO.forEach(function (o) { var d = o.e <= i ? i - o.e : o.s >= i + NT.length ? o.s - (i + NT.length) : 0; if (d < bd) { bd = d; best = o; } }); if (!best || best.v !== p) { R.drop++; return; } }
-      R.book.push({ text: tx, p: p }); });
+      /* rebuild37b (date37b, D31-27): fcast[].when = her own day words for this outcome, kept only when they are in her message (A.D37.whenOk) */ var w37 = A.D37 ? A.D37.whenOk(f.when, u) : ""; R.book.push(w37 ? { text: tx, p: p, when37: w37 } : { text: tx, p: p }); });
     R.upd.forEach(function (x) { PR.fcUpd33(s0, x.z, x.p, u); });
     return R; };
   PR.bookPred = function (s0, text, at, key, by, o28) {
@@ -2596,7 +2596,9 @@
           sysLine25(s0, "🎯 «" + clip(sm27.text, 60) + "» — اطمینان: " + fa(np27) + "٪ (اصلاح شد ⇐ " + (was27 != null ? fa(was27) + "٪" : "بی عدد") + "؛ همان پیش‌بینی، رکوردِ دوم ساخته نشد)."); }
         return sm27; } }
     if (ex && (ex.due || ex.fc || ex.out)) return ex;
-    var tx = ex ? ex.text : text, D = predDue(s0, tx, at, multi && !!o28), due = D.due, pl = D.pl; if (ex && D.amb && !ex.dueAmb) ex.dueAmb = D.amb; if (ex && (!due || (D.own && ex.duePend))) return ex;
+    /* rebuild37b (D31-27): a verified fcast[].when gives the outcome its day (asked once, as her own day words); nothing readable ⇒ the old reading of the text */
+    var tx = ex ? ex.text : text, D = null; if (o28 && o28.when37 && A.D37 && A.D37.on()) { try { var Dw37 = predDue(s0, o28.when37, at, true); if (Dw37 && (Dw37.due || Dw37.amb)) D = Dw37; } catch (e37) { } }
+    if (!D) D = predDue(s0, tx, at, multi && !!o28); var due = D.due, pl = D.pl; if (ex && D.amb && !ex.dueAmb) ex.dueAmb = D.amb; if (ex && (!due || (D.own && ex.duePend))) return ex;
     var pc = o28 && "p" in o28 ? o28.p : confPct26(tx);   /* دورِ ۲۶ (D26-14): اطمینان = درصدِ کنارِ «مطمئنم/احتمال/اطمینان»، نه نخستین درصدِ خودِ ادعا («حدودِ ۸ درصد درمیاد، ۶۰ درصد مطمئنم») */
     /* دورِ ۲۴ (R7، D24-14): اطمینانِ خودش در همان پیام («… ۸۰ درصد مطمئنم») هم مالِ همین پیش‌بینی است — نه فقط در متنِ حدس */
     if (pc == null && at && !o28) { var hm = userMsgs(s0).filter(function (m) { return String(m.at || "") === String(at); })[0], pm2 = hm && !multi ? /(\d{1,3})\s*(?:٪|%|درصد)\s*(?:مطمئن|اطمینان|احتمال)/.exec(wpct(hm.text)) : null; if (pm2 && +pm2[1] <= 100) pc = +pm2[1]; }
@@ -4648,13 +4650,17 @@
        صفحه روزش را نمی‌پرسد (فقط پرسشِ خودِ صفحه کنار می‌رود؛ چیزی ثبت یا بسته نمی‌شود — PAST26 که راه‌های «انجام شد» را می‌سازد دست نخورد) */
     if (!mp32 && !ed27) own = own.filter(function (o) { return o.amb || !PASTE32.test(nrm26(String(o.what || ""))); });
     /* rebuild37 (date37, A32-7 / A33-3): no date question for a message the model reported as a datum correction, nor for a bare «today is …» */
-    if (A.D37 && !mp32 && !ed27) { var nb37 = own.neg; own = own.filter(function (o) { var w37 = String(o.what || ""); return !A.D37.corrOfDatum(s0, t, w37) && !A.D37.noAct(w37) && !A.D37.resent(s0, at, w37); }); own.neg = nb37; }
+    if (A.D37 && !mp32 && !ed27) { var nb37 = own.neg; own = own.filter(function (o) { var w37 = String(o.what || ""); return !A.D37.corrOfDatum(s0, t, w37) && !A.D37.corrOld(s0, t, w37) && !A.D37.noAct(w37) && !A.D37.resent(s0, at, w37); }); own.neg = nb37; }
     if (!ed27) { try { own.forEach(function (o) { if (!o.fell31 || o.amb || mp32) return; var hit = null;
         (s0.plans || []).forEach(function (q) { if (!hit && q && /^\d{4}-\d\d-\d\d$/.test(String(q.when || "")) && q.when !== o.date && !q.done && (!q.state || q.state === "open") && String(q.at || "") !== at && ovD27(q.text, o.what) >= 1 && sameAct28(o.what, q.text)) hit = q; });
         if (hit) { var was = hit.when; if (Q31.D12) { (hit.whenHist = hit.whenHist || []).push({ was: hit.when, at: nowISO(), why: "افتاد به روزِ دیگر (C203)", msg: at }); hit.when = "next-session"; delete hit.dateBy; } hit.dateAsk = true;   /* Q31.D12 (قرنطینه): جابه‌جاییِ پیش از تأیید خاموش؛ پرسش می‌ماند */ hit.whenPend = { date: o.date, src: "her" }; items.push({ what: o.what, date: o.date, plan: hit.id, src: "her", was: was, fell32: true }); o.ev30 = true; dirty = true; return; }
         S.all("deadline", function (r) { return r && !r.done && r.date && r.date !== o.date && r.date >= today() && (r.sess === s0.id || (r.src && r.src.sess === s0.id)) && /^her/.test(String(r.by || "")) && ovD27(r.quote || r.what, o.what) >= 1 && sameAct28(o.what, r.quote || r.what); }).slice(0, 1).forEach(function (r) {
           var was = r.date; if (Q31.D12) { (r.fixHist = r.fixHist || []).push({ at: nowISO(), field: "deadline", old: r.date, new: o.date, why: "افتاد به روزِ دیگر (C203)", msg: at }); r.done = true; r.doneAt = nowISO(); r.doneBy = { kind: "replaced", why: "fell31" }; S.put(r); }
-          items.push({ what: o.what, date: o.date, src: "her", was: was, fell32: true }); o.ev30 = true; dirty = true; }); }); } catch (e) { console.warn(e); } }
+          items.push({ what: o.what, date: o.date, src: "her", was: was, fell32: true }); o.ev30 = true; dirty = true; });
+        /* rebuild37b (date37b, A33-7 A s02 «بارگیری افتاد شنبه ۱۴ آذر» beside the unanswered «بارگیری هم ۱۴۰۵/۹/۱۲ ـه — درست است؟»): «افتاد» moves the older,
+           still unanswered question of the same act (same rule as for a booked plan, C203) — it is replaced (kept in P.replaced), and the new day is asked «(به‌جای …)» */
+        if (!o.ev30 && A.D37 && A.D37.on()) pends26(s0).forEach(function (P) { if (o.was || String(P.msg) === at) return; (P.items || []).slice().forEach(function (z) { if (o.was || !z || z.pred || z.free || z.date === o.date || !(ovD27(z.what, o.what) >= 1 && sameAct28(o.what, z.what))) return;
+          P.items.splice(P.items.indexOf(z), 1); if (!P.items.length) P.state = "replaced"; (P.replaced = P.replaced || []).push({ what: z.what, date: z.date, at: at, by: "fell37" }); o.was = z.date; if (z.plan) o.plan = z.plan; dirty = true; }); }); }); } catch (e) { console.warn(e); } }
     /* دورِ ۳۱ (C213): نیتِ بی‌روزِ خودش (فقط نوبتِ عادی، نه ✏️) — ردیفِ بازِ «کدام روز؟» */
     if (Q31.D9 && !ed27) { try { var dl31 = dayless31(t, s0).filter(function (z) { return !own.some(function (o) { return norm(o.what) === norm(z.what) || ovS(String(o.what), z.what) >= 2; }); }); if (dl31.length) own = own.concat(dl31); } catch (e) { console.warn(e); } }
     if (ed27 && own.length) { var nb31 = own.neg; own = own.filter(function (o) { var w = String(o.what || ""); return nrm26(ed27.unapply(w)) !== nrm26(w) || nrm26(ed27.apply(w)) !== nrm26(w); }); own.neg = nb31; }

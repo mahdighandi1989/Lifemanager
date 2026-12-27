@@ -67,6 +67,8 @@
     if (word(fx).test(w)) return false;   /* already her corrected words */
     [r.old, r.frag].forEach(function (o) { o = String(o || ""); if (hit || !o || o.length > 24) return; var re = word(o); if (re.test(w)) hit = re; }); if (!hit) return false;
     z.whatWas = w; z.what = w.replace(hit, function (m0, pre) { return pre + fx; }); return true; };
+  /* (2b) D31-27 (ruling_date37 §2): coach_state.fcast[].when = her own day words for the outcome; kept only when they are a substring of her message */
+  D.whenOk = function (w, ut) { if (!D.on() || w == null) return ""; var x = String(w).trim().replace(/^[«"]+|[»".!،,]+$/g, ""); if (!x || x.length > 60) return ""; return nrm(ut).indexOf(nrm(x)) >= 0 ? x : ""; };
   D.okOlder = function (newest, it) { if (!D.on()) return true; return !(newest && (newest.items || []).some(function (z) { return z && z !== it && !z.amb && !z.free && z.date === it.date; })); };
 
   /* ======================================================================================================
@@ -110,6 +112,15 @@
   D.resent = function (s0, at, what) { if (!D.on() || !s0) return false; var w = nrm(what).replace(/[.!؟?]+$/, ""); if (w.length < 16) return false;
     return (s0.msgs || []).some(function (m) { if (!(m && m.role === "user" && String(m.at || "") < String(at || "") && !/^\s*\[/.test(String(m.text || "")))) return false; var x = nrm(m.text); if (x.indexOf(w) >= 0) return true;
       return String(m.text || "").split(/[.!؟?\n]+/).some(function (z) { var e = nrm(z).replace(/^[\s،,]+|[\s،,]+$/g, ""); return e.length >= 24 && e.length >= 0.65 * w.length && w.indexOf(e) >= 0; }); }); };   /* the earlier sentence is (most of) this one — not just the same date phrase (r32 dB2 «سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر.») */
+  /* R35-D-3 (D s34 p4 «فقط یه اسکیس …، پس‌فردا صبح ۲۰ دقیقه. نه ببخشید، اشتباه گفتم: فردا صبح کلاس دارم»): the model reported this message as the correction
+     «فردا ⇐ پس‌فردا» (retract key = this message, ok); a sentence whose only day words are the day she corrects away from is her reason, not a new plan. */
+  D.corrOld = function (s0, t, what) { if (!D.on() || !s0) return false; var r = (((s0.coach || {}).retracts) || []).slice(-1)[0]; if (!(r && r.ok && nrm(r.key) === nrm(t) && r.fix)) return false;
+    var O = nrm(r.old || r.frag || ""), W = nrm(what).match(DAYN) || [], X = (O.match(DAYN) || []), Fx = nrm(r.fix).match(DAYN) || []; if (!W.length || !X.length || O.length > 24) return false;
+    return W.every(function (w) { return X.indexOf(w) >= 0 && Fx.indexOf(w) < 0; }); };
+  /* C31-47 (C s22 p22/p24): the correction moved an open date question (asked again «(به‌جای …)» from this very message) — the retract line must not say
+     «چیزی برای عوض کردن نبود» (a27 askUser20 asks this) */
+  D.movedAsk = function (s) { if (!D.on() || !s) return false; var P = s.datePend, U = (s.msgs || []).filter(function (m) { return m && m.role === "user"; }), u = U[U.length - 1];
+    return !!(P && u && String(P.msg || "") === String(u.at || "") && (P.items || []).some(function (z) { return z && z.was && z.was !== z.date; })); };
   D.noAct = function (what) { if (!D.on()) return false; var x = " " + nrm(what).replace(/[.!؟?،,:؛]/g, " ").replace(/([آ-ی]{2,})(?:ه|ـه|ست|است)(?= |$)/g, function (m0, w) { return /^(?:آبان|آذر|مهر|دی|بهمن|اسفند|تیر|خرداد|مرداد|شهریور|فروردین|اردیبهشت)$/.test(w) ? w : m0; }) + " ";
     var y = x; for (var i = 0; i < 3; i++) y = (" " + y + " ").replace(DAYW, " "); return y.replace(/\s+/g, "").length === 0; };
 
