@@ -41,16 +41,16 @@ derivation record) or a unit definition. One decision = one function in `APP.E37
 - head 9220a81c: **28/28 green** (12 defect, 10 look-alike, 6 flag two-sided) + kind-O open **4** (A36-5 residual, C s23 ×3).
 - Remaining defect instances: base 15 (11 + 4) ⇒ head **4** (≤ ⅓: 4/15 = 0.27); 0 look-alikes broken.
 
-## Whole-tour r31 replay (BASE `S/fix36b/NEW112` = dump of the identical work-branch build; NEW `S/rb37e/NEW112`; NONREPRO excluded)
-`{"runs":112,"turns":8281,"changed":257,"excluded":199}` — 16 runs. Attribution with a flag-on dump of the 16 runs (`S/rb37e/OFF`, `RB37_ENGINE37_OLD`) and hunk check (`S/rb37e/cls.js`, `mix.js`):
+## Whole-tour r31 replay — FINAL 2ad35fc8 (BASE `S/fix36b/NEW112` = dump of the identical work-branch build; NEW `S/rb37e/NEW112`; NONREPRO excluded)
+`{"runs":112,"turns":8281,"changed":165,"excluded":199}` — 13 runs. Attribution: flag-on dump of the 13 runs (`S/rb37e/OFF`, `RB37_ENGINE37_OLD`), `S/rb37e/cls.js` + `mix.js` (NEW vs OFF hunks: 312 clitic-only, 0 other), re-dump of C_pC2 + D_s31 (`S/rb37e/RE`: the same build gives 6 changed turns against itself ⇒ nondeterministic order).
 | class | turns | runs |
 |---|---|---|
-| intended — E11 (her clitic off the reported value: «۱۵ متره ⇒ ۱۵ متر», «۱۴۰ ساعته ⇒ ۱۴۰ ساعت», «۲۸ دقیقه‌ست ⇒ ۲۸ دقیقه», «ثانیه‌ست» garbage gone, «۳۰ه ⇒ ۳۰», «۱۵ تان ⇒ ۱۵ تا», «۱۹ میلیونه ⇒ ۱۹ میلیون», «بین ۷۰۰ تا ۹۰۰ هزاره ⇒ … هزار»); NEW ≠ OFF only in those tokens (471 field hunks), OFF = BASE elsewhere | 231 | B_aB3 12, B_pwB1 10, B_s18 32, C_aC3 17, C_oC1 34, C_s23 86, D_pwD1 40 |
-| environment — row order with equal timestamps | 20 | A_pwA2 3, A_s01 2, D_arD2 1, D_tD2 5, B_s19 9 (FC order; known drift) |
-| environment — page path in the dump | 2 | C_tC1, C_tC1t |
-| environment — known drift (A_s05 71/77 PID numbering, fix36b KNOWN; A_tA1 page url) | 4 | A_s05 3, A_tA1 1 |
+| intended — E11 (her clitic off the reported value: «۱۰ متره ⇒ ۱۰ متر», «۱۴۰ ساعته ⇒ ۱۴۰ ساعت», «۲۸ دقیقه‌ست ⇒ ۲۸ دقیقه», «ثانیه‌ست» garbage gone, «۱۵ تان ⇒ ۱۵ تا»); no number changed | 150 | B_s18 32, C_aC3 17, C_oC1 34, C_s23 27, D_pwD1 40 |
+| environment — row order with equal timestamps | 6 | A_pwA2 3, A_s01 2, D_arD2 1 |
+| environment — nondeterministic order (re-dump of the same build differs) | 6 | C_pC2 2, D_s31 4 |
+| environment — page path / url in the dump | 3 | C_tC1, C_tC1t, A_tA1 |
 | **unexplained** | **0** | |
-No changed turn carries a defect (every E11 change replaces her clitic form with the value; no number changed). The blocking shapes are round-36 shapes, not in the r31 runs — they are proven by the suite.
+No changed turn carries a defect. (The 9220a81c round had 257 changed turns; 2ad35fc8 leaves a parallel clitic pair as written, so B_aB3/B_pwB1 and part of C_s23 are back to base.) The blocking shapes are round-36 shapes, absent from the r31 runs — proven by the suite.
 
 ## Closed questions to her
 Whole-tour r31 (`S/fix36b/qcount.js`): **257 ⇒ 257** (two asks reworded by E11). Suite turns: A36-4 withdraws the pending ask (no new one); B36·D5 removes the later «❓ اصلاحِ «۲۸ نفر» به «۲۷»؟»; none added.
