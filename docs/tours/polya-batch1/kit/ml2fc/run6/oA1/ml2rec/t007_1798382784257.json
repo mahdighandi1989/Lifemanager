@@ -1,0 +1,188 @@
+{
+ "v": "ml2rec.v1",
+ "sid": "achat_my8h71clt9evf",
+ "turn": 7,
+ "msg_id": "u7",
+ "at": "2027-01-05T09:00:39.703Z",
+ "model": "live",
+ "by": "",
+ "xv": "ml2.x6",
+ "ctx": {
+  "today": {
+   "iso": "2027-01-05",
+   "jalali": "1405-10-15",
+   "weekday": "tuesday"
+  },
+  "msg": {
+   "id": "u7",
+   "text": "نصف شدنِ تیم نگرانم کرده. این یعنی ریسکِ دوام بیشتره؟"
+  },
+  "prev": [
+   {
+    "id": "u5",
+    "text": "ذخیره‌م ۱۳۵ ِ، یعنی ۹ ماه قسط. اگه استارتاپ تا ۱۸ ماه دووم نیاره؟"
+   },
+   {
+    "id": "u6",
+    "text": "گزارش اومد، رشد داشتن — پیش‌بینیم درست درومد. البته یکیشون گفت تیمش نصف شده."
+   }
+  ],
+  "reply": "ممکن است، ولی قطعی نیست: نصف شدنِ یک تیم می‌تواند بازسازی باشد یا کم آمدنِ پول. دادهٔ تعیین‌کننده رانوِی است — می‌توانی از خودشان بپرسی با پولِ فعلی چند ماه دوام می‌آورند؟",
+  "open": {
+   "problems": [],
+   "plans": [],
+   "deadlines": [],
+   "fcasts": [
+    {
+     "id": "t1#fc1",
+     "text": "تا آخرِ ماه پیشنهادِ کتبی رو می‌فرستن",
+     "p": 80,
+     "due": "2027-01-20"
+    },
+    {
+     "id": "t2#fc1",
+     "text": "حقوقِ پیشنهادی دست‌کم ۲۰ درصد بیشتر از الان باشه",
+     "p": 70
+    },
+    {
+     "id": "t3#fch1",
+     "text": "تا آخرِ ماه ظرفیتِ استخدامشون پر میشه",
+     "p": 60,
+     "due": "2027-01-20"
+    }
+   ],
+   "guesses": [],
+   "data": [
+    {
+     "id": "t5#n1",
+     "name": "ذخیره",
+     "value": "135",
+     "unit": "",
+     "problem_id": "",
+     "value_span": "۱۳۵"
+    },
+    {
+     "id": "t5#n2",
+     "name": "قسط",
+     "value": "9",
+     "unit": "ماه",
+     "problem_id": "",
+     "value_span": "۹"
+    }
+   ],
+   "calcs": [],
+   "corrections": [],
+   "steps": [],
+   "prereqs": [],
+   "sheets": [],
+   "questions": [],
+   "held": [],
+   "fcasts_settled": [
+    {
+     "id": "t4#fc1",
+     "text": "رشد نشون میده",
+     "p": 60,
+     "outcome": "hit",
+     "msg_id": "u6",
+     "quote": "پیش‌بینیم درست درومد"
+    }
+   ]
+  }
+ },
+ "tries": [
+  {
+   "raw": "{\n  \"v\": \"ml2.x6\",\n  \"msg_id\": \"u7\",\n  \"register\": {\n    \"value\": \"none\",\n    \"span\": \"\"\n  },\n  \"age\": {\n    \"years\": null,\n    \"span\": \"\"\n  },\n  \"role\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"problem_ref\": \"none\",\n  \"new_problems\": [],\n  \"parts\": {\n    \"unknown\": [],\n    \"data\": [],\n    \"conditions\": [],\n    \"whole\": {\n      \"span\": \"\",\n      \"problem_ref\": \"none\"\n    }\n  },\n  \"calc\": [],\n  \"results\": [],\n  \"steps\": [],\n  \"check\": [],\n  \"stuck\": {\n    \"value\": false,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"plans\": [],\n  \"plan_done\": [],\n  \"deadlines\": [],\n  \"deadline_done\": [],\n  \"past\": [],\n  \"fcast\": [],\n  \"fcast_update\": [],\n  \"fcast_verdict\": [],\n  \"guess\": [],\n  \"guess_res\": [],\n  \"retract\": [],\n  \"goal_update\": {\n    \"text\": \"\",\n    \"span\": \"\"\n  },\n  \"defer\": [],\n  \"taste\": {\n    \"value\": null,\n    \"span\": \"\"\n  },\n  \"best_q\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"lesson\": {\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"answers\": [],\n  \"prereq\": [],\n  \"cause\": {\n    \"kind\": null,\n    \"span\": \"\",\n    \"problem_ref\": \"none\"\n  },\n  \"learned\": [],\n  \"sys\": [],\n  \"rhythm\": {\n    \"span\": \"\",\n    \"per\": null,\n    \"n\": 0\n  },\n  \"others\": [],\n  \"uncertain\": []\n}",
+   "error": ""
+  }
+ ],
+ "ok": true,
+ "out": {
+  "v": "ml2.x6",
+  "msg_id": "u7",
+  "register": {
+   "value": "none",
+   "span": ""
+  },
+  "age": {
+   "years": null,
+   "span": ""
+  },
+  "role": {
+   "value": "",
+   "span": ""
+  },
+  "problem_ref": "none",
+  "new_problems": [],
+  "parts": {
+   "unknown": [],
+   "data": [],
+   "conditions": [],
+   "whole": {
+    "span": "",
+    "problem_ref": "none"
+   }
+  },
+  "calc": [],
+  "results": [],
+  "steps": [],
+  "check": [],
+  "stuck": {
+   "value": false,
+   "span": "",
+   "problem_ref": "none"
+  },
+  "plans": [],
+  "plan_done": [],
+  "deadlines": [],
+  "deadline_done": [],
+  "past": [],
+  "fcast": [],
+  "fcast_update": [],
+  "fcast_verdict": [],
+  "guess": [],
+  "guess_res": [],
+  "retract": [],
+  "goal_update": {
+   "text": "",
+   "span": ""
+  },
+  "defer": [],
+  "taste": {
+   "value": "",
+   "span": ""
+  },
+  "best_q": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "lesson": {
+   "span": "",
+   "problem_ref": "none"
+  },
+  "answers": [],
+  "prereq": [],
+  "cause": {
+   "kind": "",
+   "span": "",
+   "problem_ref": "none"
+  },
+  "learned": [],
+  "sys": [],
+  "rhythm": {
+   "span": "",
+   "per": "",
+   "n": 0
+  },
+  "others": [],
+  "uncertain": []
+ },
+ "events": [],
+ "dropped": [],
+ "asks": [],
+ "skipped": [],
+ "ask": null,
+ "bound": [],
+ "unbound": [],
+ "ms": 7282,
+ "usage": null
+}
