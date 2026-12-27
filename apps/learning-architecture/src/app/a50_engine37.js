@@ -248,6 +248,17 @@
       if (all && all.same35) out.same35 = all.same35;
       return out; } catch (e) { return items; } };
 
+  /* ---------- E15 · which «کارِ پیشینِ تو» step a report or a result belongs to (engine37b; A36-5 residual, R36-D-17, R36-D-18) ----------
+     (a) a chat RESULT the model reports («کل: ۲۲ به‌علاوهٔ ۳۳ میشه ۵۵ دقیقه …», «پس 3/7 … گامِ ۴ همون‌طور که نوشتم غلطه») was written into the resume step as
+         her own new text with «✓» through a weak word link (soft). Only a strong link (the step's own calculation / its stale value, or the step named in her
+         message) rewrites a step; a weakly linked result stays a chat result (a45, x0 = null).
+     (b) the model's prior report renumbers its own one-step list (n: 1) but NAMES the step («سهم از درآمد با اجارهٔ ۱۸»): when that name contains the name of
+         exactly one other ledger step («سهم از درآمد») and not the name of the step its n points to, the name decides. */
+  E.nameStep = function (old, y, x, nz) { try { if (!E.on() || !old || !y || !x || !y.step) return null; var n = function (t) { return (nz ? nz(t) : String(t || "")).replace(/[\s‌]+/g, " ").trim(); };
+      var sn = n(y.step), xn = n(x.step || ""); if (!sn || (xn && (sn.indexOf(xn) >= 0 || xn.indexOf(sn) >= 0))) return null;
+      var C = (old.steps || []).filter(function (z) { var zn = n((z && z.step) || ""); return z && z !== x && !z.test && zn.length >= 4 && (sn.indexOf(zn) >= 0 || zn.indexOf(sn) >= 0); });
+      return C.length === 1 ? C[0] : null; } catch (e) { return null; } };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
