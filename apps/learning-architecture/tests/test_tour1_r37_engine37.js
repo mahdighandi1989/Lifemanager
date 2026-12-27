@@ -111,7 +111,7 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
       X('L', 'r31 nB3: the cake range still proposes 1.7 M ⇒ 1.9 M; one table of six to 8 slices still 42 ⇒ 43', has(r[P13], /۱ میلیون و ۷۰۰ ⇒ ۱ میلیون و ۹۰۰/) && has(r[P14], /۴۲ ⇒ ۴۳/), [r[P13], r[P14]]); }
     { const P = '۳۵ ثانیه نیست، ۴۵ ثانیه‌ست'; const r = await run('D_pwD1', [P]);
       X('L', 'pwD1: «۳۵ ⇒ ۴۵ ثانیه» still proposes 1330 ⇒ 1710 and 1190 ⇒ 1530', has(r[P], /۱۳۳۰ ⇒ ۱۷۱۰/) && has(r[P], /۱۱۹۰ ⇒ ۱۵۳۰/), r[P]);
-      X('D', 'R33-D-5 pwD1: the metro datum 40 gets no number («۴۰ ⇒ ۵۲» gone)', none(r[P], /۴۰ ⇒ ۵۲/), r[P]); }
+      X('O', 'R33-D-5 pwD1 (optional «also» id): the metro datum 40 after «پس» still gets «۴۰ ⇒ ۵۲» — «پس» also introduces her own written results (r26 A26-34 «پس روزی حدودِ ۱۳ دقیقه»)', none(r[P], /۴۰ ⇒ ۵۲/), r[P]); }
     { const P = 'طولِ اتاق ۵ نیست، ۶ متره'; const r = await run('D_xP', [P]);
       X('L', 'xP: «۵ ⇒ ۶ متر» still proposes 20 ⇒ 24, 4000 ⇒ 4800 هزار', has(r[P], /۲۰ ⇒ ۲۴، ۴۰۰۰ هزار ⇒ ۴۸۰۰ هزار/), r[P]); }
   }

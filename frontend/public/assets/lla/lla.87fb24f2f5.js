@@ -36031,7 +36031,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   function sent9(T, raw, pos) { var i = pos != null && pos >= 0 && T.substr(pos, String(raw || "").length) === String(raw || "") ? pos : -1;
     if (i < 0) { var re9 = new RegExp("(?<![0-9۰-۹٠-٩.٫])" + String(raw || "").replace(/[.٫]/g, "[.٫]") + "(?![0-9۰-۹٠-٩])"), mm = re9.exec(T); i = mm ? mm.index : -1; } if (i < 0) return null; var pre = T.slice(Math.max(0, i - 90), i), cut = Math.max(pre.lastIndexOf("."), pre.lastIndexOf("؛"), pre.lastIndexOf("\n")); if (cut >= 0) pre = pre.slice(cut + 1);
     var m = OPW9.exec(pre); if (m) return { rel: m[1] + " " + OPN9(m[2]) + " " + m[3], res: true };
-    return { rel: "", res: /(?:میشه|می[\s‌]*شه|=|یعنی)[\s‌]*$/.test(pre) }; }
+    return { rel: "", res: /(?:میشه|می[\s‌]*شه|می[\s‌]*شود|=|≈|یعنی|(?:^|[\s‌،,])پس)(?:[\s‌]+[^0-9۰-۹٠-٩\s‌]{1,12}){0,3}[\s‌]*$/.test(pre) }; }
   E.verifyItems = function (items, RC, all, pairs) { try { if (!E.on() || !Array.isArray(items) || !items.length) return items; var V = H("vals33"); if (!V) return items;
       var eq = function (a, b) { return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); };
       var staleRes = []; (RC || []).forEach(function (rc) { if (rc && rc.st37 && /^prior:/.test(String(rc.k || ""))) { var L = V(String(rc.t || "")); if (L.length) staleRes.push({ k: rc.k, v: L[L.length - 1] }); } });
@@ -36048,13 +36048,15 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       out = out.filter(function (x) { if (x.rel || x.e37 || !REC9.test(String(x.k || ""))) return true; if (restated(x)) return true;
         var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], T = String((row && row.t) || ""), w = sent9(T, x.raw, x.pos != null ? x.pos % 1e6 : null);
         if (w && w.rel) { x.rel9 = w.rel; return true; }
-        if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || "")) && !(w && w.res)) return false;
+        if (w && w.res) return true;   // a result she wrote in words («… = ۵ میلیون و ۷۰۰», «پس روزی حدودِ ۱۳ دقیقه»): the engine's own reading of her chain stays
+        if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || ""))) return false;   // a datum of hers, not a result
         x.re = null; x.ask = false; x.blk35 = true; x.e37 = "no-relation"; return true; });
       out.forEach(function (x) { if (x.e37 || !(x.rel || x.rel9)) return; var r9 = rel9(x.rel9 || x.rel); if (!r9) return;
         var cur = function (v) { var p = (pairs || []).filter(function (q) { return q && q.a != null && q.b != null && eq(q.a, v); })[0]; if (p) return { v: p.b, ch: true };
           var d = out.filter(function (y) { return y !== x && y.re != null && y.rel && eq(y.v, v); })[0]; if (d) return { v: d.re, ch: true }; return { v: v, ch: false }; };
         var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && (eq(r.v, r9.a) || eq(r.v, r9.b)); })) return;
         var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
+        if (x.re == null && x.blk35) return;   // the engine already found an operand with no recorded origin (r35_stale35 A34-5 «۱۲۱۶۰») ⇒ stays without a number
         if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
       out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum never sits in the list
       if (all && all.same35) out.same35 = all.same35;
