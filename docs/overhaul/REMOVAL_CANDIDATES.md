@@ -835,3 +835,9 @@ One flag for the whole family (REBUILD37 brief: «the old paths stay behind one 
 | a27 `retractRun20` result lines as each correction produced them | two corrections in one message gave the same number two values (the first list computed before the second applied) | E13: a number proposed again by a later list of the same turn leaves the earlier list | R36-D-28 shape (B nB3 p13) |
 | a27 take-back (undo33/tb35) without the ledger | the steps she rewrote from the taken-back value kept «✓ همه درست» | E10: steps whose own derivation record names the taken-back value are ⟳ | A36-5 (A s01 p74–p75) |
 Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
+
+#### Round-37 dossier37d — same flag `APP.Q31.RB37_DOSSIER37_OLD` — 2026-12-27
+| decision | old path kept behind the flag | why | ids |
+|---|---|---|---|
+| `DS37.qtyPair(…, pos)` grows both sides at the changed place (`DS37.diffPos`, `growAt`); not one quantity ⇒ no pair | the first-match `grow()` (still used when no position is known) and, with the flag, a38's diff fragment | the first «میلیون» was grown: «۱۸ میلیون» ⇐ «۲۱۶ هزار» | F37-1 |
+| a40 no-op 📜 row body without the repeated «چیزی عوض نشد — » | the body «چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود» | the head (DS37.retHead) already says it | FILTER37 W1 |
