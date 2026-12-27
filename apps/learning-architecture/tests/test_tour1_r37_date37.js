@@ -5,6 +5,7 @@
 //  Output: per case OK / DEFECT / BROKEN, and the totals «instances defective n/N · look-alikes broken m/M». Exit 1 when a look-alike is broken or,
 //  with LLA_R37_TARGET=1, when defective instances > ⅓ of LLA_R37_BASE (the base build's count).
 //  LLA_FILE = another build (red-first: the base build); LLA_Q31=RB37_DATE37_OLD (flag two-sided: the old behaviour comes back); ONLY=id,…; LLA_R37_JSON=out.json.
+//  date37b: the two A_s02 «بارگیری افتاد شنبه ۱۴ آذر» lines left LOOKALIKES.json — they are the A33-7 instance's own turn (now «(به‌جای ۱۲ آذر)» and one 📌).
 //  No calendar date is hard-coded: days come from the fixture clock and APP.today().
 const path = require('path'), fs = require('fs');
 const DIRS = { r37: path.join(__dirname, 'fixtures', 'r37_date37'), r35: path.join(__dirname, 'fixtures', 'r35_tour') };
