@@ -57,3 +57,10 @@ meaning from her words by regex or digit equality; no rule adds a closed questio
 
 ## Open in this family (not yet rebuilt — see engine37.md «per id»)
 The compound-amount rewrite «۴ میلیون و ۵۰۰ ⇒ ۵ میلیون» ⇒ «۵،» (R35-D-30, not the clitic: E11 leaves it open); the remaining ledger/proposal ids listed in the inventory.
+
+## engine37b additions (2026-12-27)
+- **E9 recompute verification (end of staleCore25):** a proposed number stands only on her written relation: an operand equal to the corrected value takes the new value, an operand that is a dependant of the same correction takes its proposal, any other operand stays as written. A number of her statement / data message that is not a result she wrote is not a dependant (dropped). In a step the page rewrote from an accepted proposal (`acc37`), an operand equal to the result of another stale ledger step (`st37`) ⇒ no number. A result she wrote in words (after «=، میشه، یعنی، پس») keeps the engine's reading. Where the engine had no value and no blocked origin, the page computes her one-step relation; when the engine has a different value, its value stays.
+- **E12 same-problem inputs (props29):** registered corrections whose source message belongs to another problem (story items' `mid`) are not current inputs.
+- **E14 pair (a27 → liveSessStale):** the model's numeric `old`, present in the quote, is the pair's old value.
+- **E15 ledger binding (a45):** a model prior item binds by its step NAME when the name contains exactly one other step's name; a reported RESULT rewrites a non-stale step only through the step's own calculation / stale value (strong29) or the same «⟨label⟩ =».
+
