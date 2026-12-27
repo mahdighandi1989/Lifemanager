@@ -22,5 +22,6 @@ Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2
 | s32 | done | 9 / 61574 | none (p2, p8, p9 hand-checked: only claim / quote spans differ; run-5 prose still true) | page lines = run 5 except the sales claim span now starts «فکر می‌کنم …» (t1/t8) and the t5/t7 quote spans (model); t1 two-readings card as run 5; no new page question; end store = run 5 |
 | oC1 | done | 5 / 27732 | none (p5 hand-checked: only the t4 quote span differs; run-5 prose still true) | t4 verdict quote span shorter «فقط همون فصلِ ۴۰ صفحه‌ای» (model); otherwise page lines = run 5; no new page question |
 | dB3 | done | 9 / 54846 | none (p3 hand-checked: only the mock-test claim span differs; run-5 prose still true) | page lines = run 5 except the mock-test claim span now starts «فکر می‌کنم …» (t2/t9) and no trailing period in the t9 quote span (model); no new page question; end store = run 5 |
+| nB1 | done | 4 / 23754 | none (FC-visible context = run 5 at every prompt) | page lines = run 5 (cmp: no difference; t4 FCEV3 held-objection line as run 5) |
 
-**Next step:** run nB1 (bash tools/run1.sh nB1)
+**Next step:** phase 1 done
