@@ -1,6 +1,13 @@
 # date37 — round-37 rebuilder: date / plan / recurring / deadline reader (brief: runners/REBUILD37.md)
 
 ## ▶ RESUME
+- **DONE — handed back 2026-12-27.** Branch `rb37-date37`, final code = commit 52f201a6 (bundle lla.2ebc93e111.js, build S/date37/head5.html); later commits docs only. Nothing in flight.
+- Suite `tests/test_tour1_r37_date37.js`: base 30/34 defective → final 8/34 (≤ ⅓ = 10), look-alikes broken 0/68; flag `LLA_Q31=RB37_DATE37_OLD` ⇒ 30/34 (two-sided).
+- Full r31 replay (112 runs) vs S/fix36b/NEW112 (same base build): 387 changed turns in 19 runs = 371 intended + 16 environment, 0 unexplained, 0 defective (S/date37/diff_final.md); closed questions 257 ⇒ 255 (qcount).
+- Pass-B set (66 = fix36b's 65 + test_tour1_r36_fix36b) on the final build: 66/66 rc 0 with pass lines (logs S/date37/pb/); docs gate 14 passed; build --check in sync.
+- Open (not fixed, in suite): A33-7, A33-26, R35-D-3, R35-D-6, C31-19, C31-49, C31-47, C22-5. Handed over: A34-8, C35-1, C34-16, R36-D-43 → dossier37. Ruling request: D31-27 (fcast[].when).
+
+## History
 - Branch `rb37-date37` (worktree `S/wt_date37`), base 6c809fa7 (work branch head; code = ceb2d851). Pushed after every green step.
 - Scratch: `S/date37/` (diag.js = replay one fixture run to step N + an eval; base.html = build of the base).
 - Fixtures: `apps/learning-architecture/tests/fixtures/r37_date37/` packed with `tests/r36_pack.js` (LLA_PACK_OUT): A_s03, B_nB1, B_aB3, B_s14, B_s19, C_aC3, C_oC1, D_aD2, D_s34, D_tD2, D_tD4, D_xR.
