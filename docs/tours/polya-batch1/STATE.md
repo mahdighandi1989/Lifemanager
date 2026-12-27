@@ -1001,3 +1001,4 @@
 - 2026-12-27 13:33Z checkpoint: heads unchanged since 12:32 (engine37 5a20d5ed final runs; date37b c90bfdee; dossier37c eee16771). Disk 11 GB free.
 - 2026-12-27 14:05Z dossier37c HANDED BACK 124db448 (code 27bbb4b0, includes date37 merge): A34-8/C35-1/R36-D-43 FIXED, suite 2/57, date37 suite 8/34, 0 broken, full replay 0 unexplained, q 257⇒255. ACCEPTED (ruling_dossier37c). merge37 base = rb37-dossier37c + engine37 + date37b. Waiting: engine37 (≈15:30Z), date37b.
 - 2026-12-27 14:10Z slot free (engine37 + date37b running) ⇒ ML2 run 6 phase 1 started (runners/ML2FC_RUN6.md; labeller brief ML2FC_LABEL6.md ready for after phase 1).
+- 2026-12-27 14:34Z checkpoint: engine37 5a20d5ed (final runs), date37b 33624ccd, dossier37c 124db448 (accepted, merge37 base), ml2fc-run6 c123d18d (phase 1 running). Disk 11 GB free. Trigger prompt updated to the current plan.
