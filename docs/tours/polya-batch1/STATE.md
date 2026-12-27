@@ -1011,3 +1011,4 @@
 - 2026-12-27 16:50Z DECISION (coordinator): ML2 FC line resumes AFTER round 37 is merged to main — next step then: ML2B11 from ml2-b10 for the two run-6 roots (FCMISS punctuation-blind span compare + no duplicate ask per fc id; «اون یکی هم» resolves to the remaining option or stays open), ≥3 real samples each, then run 7. Owner told.
 - 2026-12-27 17:37Z checkpoint: merge37 5f7ab0c9 (running), engine37b bdad2a41 (running). Disk 11 GB free.
 - 2026-12-27 18:00Z merge37 HANDED BACK 73ae11d3 (code 0cdc1cc7): suites hold, pass-B 66/66, full replay 3,494 changed / 0 unexplained / 118 INTERACTION (no defect), q 257⇒255. ACCEPTED for FILTER37 stage 1 (ruling_merge37). FILTER37 stage 1 launched (runners/FILTER37.md FINAL stage 1). engine37b still running.
+- 2026-12-27 18:38Z checkpoint: merge37 73ae11d3 (accepted stage 1), engine37b fbb1ba03 (running), FILTER37 stage 1 running (dumps D_eng/D_dos/D_dat in S/f37). Disk 9.0 GB free.
