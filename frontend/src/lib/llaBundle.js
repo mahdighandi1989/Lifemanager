@@ -6,7 +6,7 @@
 export const LLA_BUNDLE = {
   "css": "lla.80c8dd141a.css",
   "docs": {
-    "HANDBOOK": "docs/HANDBOOK.95b19df42f.md",
+    "HANDBOOK": "docs/HANDBOOK.0d56babaaa.md",
     "PROGRESS": "docs/PROGRESS.d94387c408.md",
     "TERRITORY": "docs/TERRITORY.e2969bcfdc.md",
     "VERIFIED_BOOKLET": "docs/VERIFIED_BOOKLET.4770f3083f.md",
