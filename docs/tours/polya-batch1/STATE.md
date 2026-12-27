@@ -1012,3 +1012,4 @@
 - 2026-12-27 17:37Z checkpoint: merge37 5f7ab0c9 (running), engine37b bdad2a41 (running). Disk 11 GB free.
 - 2026-12-27 18:00Z merge37 HANDED BACK 73ae11d3 (code 0cdc1cc7): suites hold, pass-B 66/66, full replay 3,494 changed / 0 unexplained / 118 INTERACTION (no defect), q 257⇒255. ACCEPTED for FILTER37 stage 1 (ruling_merge37). FILTER37 stage 1 launched (runners/FILTER37.md FINAL stage 1). engine37b still running.
 - 2026-12-27 18:38Z checkpoint: merge37 73ae11d3 (accepted stage 1), engine37b fbb1ba03 (running), FILTER37 stage 1 running (dumps D_eng/D_dos/D_dat in S/f37). Disk 9.0 GB free.
+- 2026-12-27 19:39Z checkpoint: merge37 73ae11d3, engine37b fbb1ba03 (no new push since 18:38; running), FILTER37 stage 1: probes done (A36-4 both-flags ⇒ old label returns; s02 stale ask gone in merged = date37 tip), classifier running. Disk 8.6 GB free.
