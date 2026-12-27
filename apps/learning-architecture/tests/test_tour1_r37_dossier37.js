@@ -96,7 +96,8 @@ add('s03', 'A_s03', 999, [], (F) => [
 add('s03_OLD', 'A_s03', 999, OLD, (F) => [['F', 'A36-2 flag: «شرط به حرفِ خودت: «۵۵»» back', has(F.sys, /شرط به حرفِ خودت: «۵۵»/), '']]);
 add('s06', 'A_s06', 999, [], (F) => [
   ['I', 'A36-2 s06 p15 (label of her count)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))],
-  ['L', 'look-alike s06: the corrected pair stays whole («۷» ⇐ «۸»)', has(F.sys, /«۷» \(اصلاح شد ⇐ «۸»\)/), '']]);
+  /* merge37 (INTERACTION with engine37 A36-4): p15's take-back of the pending ❓ no longer lands «۷ ⇐ ۸»; the pair that lands is p16's «۸» — the look-alike is the pair, whole, either way */
+  ['L', 'look-alike s06: the corrected pair stays whole («۷» ⇐ «۸» or «۸» ⇐ «۷»)', has(F.sys, /«[۷۸]» \(اصلاح شد ⇐ «[۸۷]»\)/), '']]);
 add('s09', 'A_s09', 999, [], (F) => [
   ['I', 'A36-2 s09 p16/p30 (label of her result)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))],
   ['I', 'A36-2 s09 p30 (cut «۸ میلیون ⇐ ۷ میلیون» for ۸٬۶۸ ⇐ ۷٬۶۸)', !has(F.sys, /«۷ میلیون» \(اصلاح شد ⇐ «۸ میلیون»\)/), J(pick(F.sys, /۷ میلیون/).map(x => x.slice(0, 220)))],
