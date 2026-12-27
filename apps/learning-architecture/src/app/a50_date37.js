@@ -67,6 +67,8 @@
     if (word(fx).test(w)) return false;   /* already her corrected words */
     [r.old, r.frag].forEach(function (o) { o = String(o || ""); if (hit || !o || o.length > 24) return; var re = word(o); if (re.test(w)) hit = re; }); if (!hit) return false;
     z.whatWas = w; z.what = w.replace(hit, function (m0, pre) { return pre + fx; }); return true; };
+  /* (2b) D31-27 (ruling_date37 §2): coach_state.fcast[].when = her own day words for the outcome; kept only when they are a substring of her message */
+  D.whenOk = function (w, ut) { if (!D.on() || w == null) return ""; var x = String(w).trim().replace(/^[«"]+|[»".!،,]+$/g, ""); if (!x || x.length > 60) return ""; return nrm(ut).indexOf(nrm(x)) >= 0 ? x : ""; };
   D.okOlder = function (newest, it) { if (!D.on()) return true; return !(newest && (newest.items || []).some(function (z) { return z && z !== it && !z.amb && !z.free && z.date === it.date; })); };
 
   /* ======================================================================================================

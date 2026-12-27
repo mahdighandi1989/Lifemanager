@@ -5,6 +5,7 @@
 //  Output: per case OK / DEFECT / BROKEN, and the totals «instances defective n/N · look-alikes broken m/M». Exit 1 when a look-alike is broken or,
 //  with LLA_R37_TARGET=1, when defective instances > ⅓ of LLA_R37_BASE (the base build's count).
 //  LLA_FILE = another build (red-first: the base build); LLA_Q31=RB37_DATE37_OLD (flag two-sided: the old behaviour comes back); ONLY=id,…; LLA_R37_JSON=out.json.
+//  date37b: the two A_s02 «بارگیری افتاد شنبه ۱۴ آذر» lines left LOOKALIKES.json — they are the A33-7 instance's own turn (now «(به‌جای ۱۲ آذر)» and one 📌).
 //  No calendar date is hard-coded: days come from the fixture clock and APP.today().
 const path = require('path'), fs = require('fs');
 const DIRS = { r37: path.join(__dirname, 'fixtures', 'r37_date37'), r35: path.join(__dirname, 'fixtures', 'r35_tour') };
@@ -92,6 +93,23 @@ inst('A33-7', 'A_s02', 251, `(() => { const T = __H37.today(); return { bad: T.s
 inst('A33-26', 'A_s01', 400, `(() => { const T = __H37.today().filter(x => /امضا|دفترخونه|اجاره/.test(x)); const sign = T.filter(x => /امضا|دفترخونه/.test(x)); return { bad: sign.length > 1 || T.some(x => /اجاره/.test(x) && /تأیید نشده/.test(x)), why: T }; })()`, { fx: 'r35' });
 inst('R35-D-6', 'D_s34', 17, `(() => { const P = __H37.plans().filter(q => /اسکیس/.test(q.text) && /فردا صبح/.test(q.text) && __H37.real(q.when) && q.when !== APP.addDays(APP.localDay(q.at), 1)); return { bad: P.length > 0, why: P.map(q => [q.text, q.when]) }; })()`);
 inst('R36-D-10', 'D_s35', 52, `(() => { const M = (__H37.s().msgs || []).filter(m => m.role === 'sys').map(m => String(m.text || '')); return { bad: M.some(x => /مهلتش هم ۱۵ آبانه/.test(x) && /به‌جای ۱۵ آبان/.test(x)), why: M.filter(x => /مهلتش هم/.test(x)) }; })()`);
+
+// — date37b (ruling_date37 §2): coach_state.fcast[].when — her own day words for the outcome, kept only when they are in her message (D31-27) —
+const FCW = (k, t, f, chk) => `(() => { const s = __H37.s(); s.msgs.push({ role: 'user', text: ${JSON.stringify(t)}, at: new Date(Date.now() + ${k} * 61000).toISOString() }); APP.ASSIST._turnSession = s;
+  try { APP.ASSIST.DO.coach_state({ fcast: [${JSON.stringify(f)}] }); } catch (e) { return { bad: true, why: 'coach_state: ' + e }; }
+  const y = (((s.coach || {}).preds) || []).filter(z => z && z.text === ${JSON.stringify(f.text)}).slice(-1)[0] || null, td = APP.today(); return (${chk})(y, td); })()`;
+inst('D31-27', 'D_xR', 3, FCW(3, '۷۰ درصد مطمئنم مشتری قرارداد رو امضا می‌کنه؛ تا پس‌فردا خبرش میاد.', { text: 'مشتری قرارداد رو امضا می‌کنه', p: 70, when: 'تا پس‌فردا' },
+  '(y, td) => ({ bad: !(y && (y.due === APP.addDays(td, 2) || y.duePend === APP.addDays(td, 2))), why: y })'));
+like('D31-27~when-not-hers', 'D_xR', 3, FCW(5, '۶۰ درصد مطمئنم همسایه باغچه رو آب میده؛ تا پس‌فردا برمی‌گرده.', { text: 'همسایه باغچه رو آب میده', p: 60, when: 'تا جمعه' },
+  '(y) => ({ bad: !y || !!(y.due || y.duePend || y.dueAmb), why: y })'));
+like('D31-27~no-when', 'D_xR', 3, FCW(7, '۵۵ درصد مطمئنم داداشم ماشین رو می‌فروشه؛ تا پس‌فردا خبر میده.', { text: 'داداشم ماشین رو می‌فروشه', p: 55 },
+  '(y) => ({ bad: !y || !!(y.due || y.duePend || y.dueAmb), why: y })'));
+like('D31-27~day-in-text', 'D_xR', 3, FCW(9, '۴۰ درصد مطمئنم فردا بارون میاد.', { text: 'فردا بارون میاد', p: 40 },
+  '(y, td) => ({ bad: !(y && (y.due === APP.addDays(td, 1) || y.duePend === APP.addDays(td, 1))), why: y })'));
+// — date37b look-alikes for the cheap fixes —
+like('C31-47~nothing-moved-line', 'A_s05', 256, `(() => { const L = __H37.after(/جلسهٔ شنبه یک ساعت و نیم نبود/) || []; return { bad: !L.some(x => /چیزی برای عوض کردن نبود/.test(x)), why: L }; })()`);
+like('A33-7~new-day-booked', 'A_s02', 251, `(() => { const M = (__H37.s().msgs || []).map(m => String(m.text || '')); return { bad: !M.some(x => /^✓ به گفتهٔ خودت ثبت شد/.test(x) && /بارگیری افتاد شنبه ۱۴ آذر/.test(x)), why: M.filter(x => /بارگیری/.test(x)) }; })()`);
+like('R35-D-3~sketch-still-asked', 'D_s34', 42, `(() => { const M = (__H37.s().msgs || []).filter(m => m.role === 'sys').map(m => String(m.text || '')); return { bad: !M.some(x => /اسکیس/.test(x) && /درست است؟/.test(x)), why: M.filter(x => /اسکیس/.test(x)) }; })()`);
 
 module.exports = { CASES: C };
 

@@ -813,3 +813,10 @@ Status: code kept, flag false (= rebuilt path on). Delete only with the owner's 
 |---|---|---|---|
 | `DS37.planDue` — 📜 plan row day from `APP.PR.dueOf37`, else `q.whenPend`, else the old label | a40 `whenFa(q.when)` | the row said «جلسهٔ بعد» / no day while her open ask held the day | A34-8, C35-1 |
 | `DS37.planList` — every open plan stays in the coach's id list | a27 10-item window (due first, then newest) | confirmed plans not yet due fell out of the list | R36-D-43, C34-16 |
+### Round-37 date37b — same flag `APP.Q31.RB37_DATE37_OLD` (a41_practice.js, a27_tour.js, a50_date37.js) — 2026-12-27
+| decision (owner now) | old path kept behind the flag | what the old path did | ids |
+|---|---|---|---|
+| 🎯 due from her own day words `D37.whenOk` + a41 `PR.bookPred` | due read from the outcome text only | a forecast whose day she gave in another clause («تا پس‌فردا انجامش میدم») was «بی موعد» | D31-27 |
+| «X افتاد ⟨روز⟩» replaces the older unanswered question of the same act (a41 fell31 branch) | only booked plans/deadlines were moved | the old question stayed beside the new day; two records for one act | A33-7 |
+Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
+
