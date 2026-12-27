@@ -804,6 +804,118 @@
     return root;
   };
 
+  /* ---------- 📓 دفترِ تصمیم (کمبودِ dc_decision_review و dc_regret، ناظرِ عمومی ۲۰۲۶-۱۲-۲۷) ----------
+     Baron و Hershey (۱۹۸۸): مردم کیفیتِ تصمیم را با نتیجه‌اش داوری می‌کنند. پس گزینه‌ها، دلیل‌ها، دانسته‌ها و ندانسته‌ها و احتمالِ موفقیت پیش از نتیجه «قفل»
+     می‌شوند و در بازبینی روش با سه پرسش دربارهٔ همان روز داوری می‌شود، جدا از «شد/نشد». پشیمانی (Gilovich و Medvec ۱۹۹۵؛ Zeelenberg و Pieters ۲۰۰۷): پیش از
+     تصمیم هر دو سو (انجام/انجام‌ندادن) و تعویقِ از سرِ ترس پرسیده می‌شود؛ پس از نتیجه صفحه می‌گوید روشِ آن روز ایراد داشت یا نه. جمع‌بندی: نرخِ نشدن، میانگینِ احتمالِ گفته‌شده
+     در برابرِ واقعیت، Brier، (k+1)/(n+2) (A4)، و شانسِ دیدنِ چنین شماری اگر احتمال‌ها درست و تصمیم‌ها مستقل باشند (A3، حاصل‌ضرب و جمع) — بی آستانهٔ قراردادی. */
+  var DJ_Q = [["q1", "پیش از تصمیم، چیزی بود که می‌شد بررسی کنی و نکردی؟", "بررسی‌نکردنِ چیزی که در دسترس بود"], ["q2", "یکی از دلیل‌هایی که نوشتی همان روز هم نادرست یا بی‌پشتوانه بود؟", "دلیلِ نادرست یا بی‌پشتوانه"], ["q3", "گزینهٔ بهتری همان روز شدنی بود که اصلاً ننوشتی؟", "ندیدنِ گزینهٔ بهتر"]];
+  function djTxt(a) { return (a || []).map(function (x) { return String(x || "").trim(); }).filter(Boolean); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  A.djP = function (v) { if (v === "" || v == null) return null; var n = Number(v); return isFinite(n) && n >= 0 && n <= 100 ? n : null; };
+  A.djCalc = function (c) {
+    var out = { miss: [], warn: [], opts: djTxt(c.opts), p: A.djP(c.p) }, whys = djTxt(c.whys);
+    if (!out.opts.length || out.opts.indexOf(String(c.chosen || "").trim()) < 0) out.miss.push("گزینهٔ انتخاب‌شده");
+    if (!whys.length) out.miss.push("دستِ‌کم یک دلیل");
+    if (!String(c.success || "").trim()) out.miss.push("نشانهٔ موفقیت");
+    if (out.p === null) out.miss.push("احتمالِ موفقیت");
+    if (!c.check) out.miss.push("تاریخِ بازبینی");
+    out.ready = !out.miss.length;
+    if (out.opts.length === 1) out.warn.push("فقط یک گزینه نوشته‌ای؛ «همین یا هیچ» هم دو گزینه است — «انجامش ندهم» را هم بنویس.");
+    if (out.p === 0 || out.p === 100) out.warn.push("احتمالِ " + fa(out.p) + "٪ یعنی هیچ راهی برای خلافش نمی‌بینی؛ دربارهٔ آینده چنین یقینی پشتوانه ندارد.");
+    if (!String(c.unknown || "").trim()) out.warn.push("ننوشته‌ای چه چیزی را نمی‌دانی؛ بعداً همین نشان می‌دهد کدام خبر پیش از تصمیم پیدا بود و کدام نه.");
+    if (c.fear === "بله") out.warn.push("عقب‌انداختن هم یک انتخاب است: «فعلاً تصمیم نگیرم» را مثلِ بقیه در گزینه‌ها بنویس تا با همان معیار سنجیده شود.");
+    out.flaws = DJ_Q.filter(function (q) { return c[q[0]] === "بله"; }).map(function (q) { return q[2]; });
+    out.judged = DJ_Q.every(function (q) { return c[q[0]] === "بله" || c[q[0]] === "نه"; });
+    out.closed = !!c.locked && (c.outcome === "شد" || c.outcome === "نشد") && out.judged && out.p !== null;
+    if (out.closed) { out.ok = c.outcome === "شد"; out.sound = !out.flaws.length; }
+    return out;
+  };
+  A.djSum = function (list) {
+    var r = (list || []).map(function (c) { return { c: c, k: A.djCalc(c) }; }).filter(function (x) { return x.k.closed && !x.c.sample; }), n = r.length, out = { n: n, k: 0, cells: { ss: 0, sf: 0, fs: 0, ff: 0 }, flaws: {}, groups: [] };
+    var by = {}, sq = 0, sp = 0, dist = [1];
+    r.forEach(function (x) {
+      var p = x.k.p / 100, ok = x.k.ok ? 1 : 0; out.k += ok; sp += p; sq += (p - ok) * (p - ok);
+      out.cells[(x.k.sound ? "s" : "f") + (ok ? "s" : "f")]++;
+      x.k.flaws.forEach(function (f) { out.flaws[f] = (out.flaws[f] || 0) + 1; });
+      var g = by[x.k.p] = by[x.k.p] || { p: x.k.p, n: 0, k: 0 }; g.n++; g.k += ok;
+      var nx = dist.map(function (v) { return v * (1 - p); }).concat([0]); dist.forEach(function (v, i) { nx[i + 1] += v * p; }); dist = nx;
+    });
+    out.next = r1(100 * (out.k + 1) / (n + 2));
+    if (!n) return out;
+    out.mean = r1(100 * sp / n); out.rate = r1(100 * out.k / n); out.fail = r1(100 * (n - out.k) / n); out.brier = Math.round(1000 * sq / n) / 1000;
+    out.low = out.k < sp; out.tail = r1(100 * Math.min(1, dist.reduce(function (t, v, i) { return t + ((out.low ? i <= out.k : i >= out.k) ? v : 0); }, 0)));
+    out.groups = Object.keys(by).map(function (q) { return by[q]; }).sort(function (a, b) { return a.p - b.p; });
+    return out;
+  };
+  A.djDue = function (c, t) { return !!(c.locked && c.check && c.check <= t && !A.djCalc(c).closed); };
+  A.djVerdict = function (c) {
+    var k = A.djCalc(c); if (!k.closed) return "";
+    if (k.sound && !k.ok) return "روشِ آن روز ایرادی نداشت، ولی نتیجه نشد. احتمالِ نشدن را خودت " + fa(r1(100 - k.p)) + "٪ نوشته بودی؛ یک نتیجه برای عوض‌کردنِ روش کافی نیست." + (c.regNow === "بله" ? " پشیمانی از نتیجه است، نه از تصمیم." : "");
+    if (!k.sound && k.ok) return "نتیجه خوب شد، ولی روش ایراد داشت: " + k.flaws.join("، ") + ". نتیجهٔ خوب این ایراد را درست نمی‌کند.";
+    if (!k.sound) return "روش ایراد داشت: " + k.flaws.join("، ") + ". همین را برای تصمیمِ بعدی عوض کن." + (c.regNow === "بله" ? " این‌جا پشیمانی به کار می‌آید: جای درست‌کردن را نشان می‌دهد." : "");
+    return "هم روش ایرادی نداشت و هم نتیجه شد. یک نتیجهٔ خوب هم به‌تنهایی درستیِ روش را ثابت نمی‌کند؛ جمع‌بندیِ چند تصمیم گویاتر است.";
+  };
+  A.V.djour = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و بازبینی", "📓 دفترِ تصمیم: چرا این را انتخاب کردم، و بعد چه شد؟", "پیش از نتیجه بنویس چه می‌دانی، چرا این را انتخاب می‌کنی و چقدر احتمالِ موفقیت می‌دهی، و قفل کن. در تاریخِ بازبینی، روشِ تصمیم جدا از نتیجه‌اش داوری می‌شود."));
+    var all = S.all("djour"), c = arg && S.get(arg);
+    if (!c) {
+      var list = all.slice().sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "djT", placeholder: "مثلاً «پیشنهادِ کارِ تازه را بپذیرم؟»، «خانه را عوض کنم؟»" });
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "تصمیمِ تازه"), h("label", { for: "djT" }, "دربارهٔ چه تصمیم می‌گیری؟"), t,
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس تصمیم دربارهٔ چیست.", "bad"); return; }
+          var x = S.put({ id: A.uid("dj"), type: "djour", title: t.value.trim(), opts: ["", ""], chosen: "", whys: ["", ""], known: "", unknown: "", success: "", p: "", check: "" });
+          A.go("djour", x.id);
+        } }, "بازکردنِ صفحهٔ تصمیم")));
+      var sm = A.djSum(all), fl = Object.keys(sm.flaws).sort(function (a, b) { return sm.flaws[b] - sm.flaws[a]; });
+      root.appendChild(h("section", { class: "card dj-sum", "aria-live": "polite" }, h("h2", {}, "جمع‌بندیِ تصمیم‌های بازبینی‌شده"),
+        sm.n ? h("div", {},
+          h("p", { class: "dj-rate" }, fa(sm.n) + " تصمیم: " + fa(sm.k) + " بار شد و " + fa(sm.n - sm.k) + " بار نشد (نرخِ نشدن " + fa(sm.fail) + "٪). به‌طورِ میانگین " + fa(sm.mean) + "٪ احتمال داده بودی و " + fa(sm.rate) + "٪ شد."),
+          h("p", { class: "dj-tail" }, "اگر احتمال‌هایت درست بودند و تصمیم‌ها از هم مستقل، شانسِ این‌که " + fa(sm.k) + " بار یا " + (sm.low ? "کمتر" : "بیشتر") + " بشود " + fa(sm.tail) + "٪ بود — هر چه کوچک‌تر، شاهدِ قوی‌تری که احتمال‌ها را " + (sm.low ? "زیاد" : "کم") + " می‌گویی."),
+          h("p", {}, "Brier = " + fa(String(sm.brier).replace(".", "٫")) + " (کمتر بهتر؛ همیشه ۵۰٪ گفتن = ۰٫۲۵). برآوردِ شدنِ تصمیمِ بعدی فقط از همین شمارش: " + fa(sm.next) + "٪."),
+          h("table", { class: "tbl dj-cells" }, h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "نتیجه شد"), h("th", {}, "نتیجه نشد"))),
+            h("tbody", {}, h("tr", {}, h("th", {}, "روش بی‌ایراد"), h("td", {}, fa(sm.cells.ss)), h("td", {}, fa(sm.cells.sf))), h("tr", {}, h("th", {}, "روش با ایراد"), h("td", {}, fa(sm.cells.fs)), h("td", {}, fa(sm.cells.ff))))),
+          fl.length ? h("p", { class: "dj-flaws" }, "ایرادهای روش: " + fl.map(function (f) { return f + " (" + fa(sm.flaws[f]) + " بار)"; }).join("، ") + ".") : h("p", { class: "small muted" }, "در هیچ بازبینی ایرادی در روش ننوشته‌ای."),
+          h("ul", { class: "dj-groups" }, sm.groups.map(function (g) { return h("li", {}, "وقتی گفتی " + fa(g.p) + "٪: " + fa(g.k) + " از " + fa(g.n) + " بار شد"); })))
+          : h("p", { class: "small muted" }, "هنوز تصمیمِ بازبینی‌شده‌ای نیست. از یک نتیجه نمی‌شود روش را داوری کرد؛ با چند تصمیم، این‌جا می‌بینی احتمال‌هایت با واقعیت می‌خوانند یا نه و کدام ایراد تکرار می‌شود.")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "همهٔ تصمیم‌ها (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.djCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("djour", x.id); } }, x.title), h("span", { class: "small muted" }, k.closed ? " — " + x.outcome + "؛ روش " + (k.sound ? "بی‌ایراد" : "با ایراد") : x.locked ? " — قفل شد؛ بازبینی " + A.fdate(x.check) : " — هنوز قفل نشده")); })) : h("p", { class: "small muted" }, "هنوز تصمیمی ننوشته‌ای.")));
+      return root;
+    }
+    c.opts = c.opts || []; c.whys = c.whys || [];
+    function save() { S.put(c); A.render(); }
+    var k = A.djCalc(c), lk = !!c.locked, dis = lk ? true : null;
+    function txt(id, label, key, ph, off) { return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "text", id: id, placeholder: ph || "", value: c[key] || "", disabled: off, onchange: function (e) { c[key] = e.target.value.trim(); save(); } })); }
+    function sel(id, label, key, vals, off) { return h("div", { class: "col" }, h("label", { for: id }, label), h("select", { id: id, disabled: off, onchange: function (e) { c[key] = e.target.value; if (key === "outcome") c.outcomeAt = e.target.value ? A.nowISO() : ""; save(); } }, [h("option", { value: "" }, "— هنوز —")].concat(vals.map(function (v) { return h("option", { value: v, selected: c[key] === v ? true : null }, v); })))); }
+    function lines(arr, lbl, ph, more) { return [arr.map(function (v, j) { return h("input", { type: "text", "aria-label": lbl + " " + fa(j + 1), placeholder: ph + " " + fa(j + 1), value: v || "", disabled: dis, onchange: function (e) { arr[j] = e.target.value.trim(); save(); } }); }), lk ? null : h("button", { class: "btn sm", type: "button", onclick: function () { arr.push(""); save(); } }, more)]; }
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) گزینه‌ها و انتخاب"), lines(c.opts, "گزینهٔ", "گزینهٔ", "+ گزینه"), sel("dj_chosen", "کدام را انتخاب می‌کنی؟", "chosen", k.opts, dis)));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۲) امروز چرا، و با چه دانسته‌ای؟"), lines(c.whys, "دلیلِ", "دلیلِ", "+ دلیل"),
+      txt("dj_known", "چه چیزی را مطمئن می‌دانی؟", "known", "مثلاً «حقوقش را کتبی گرفته‌ام»", dis), txt("dj_unknown", "چه چیزِ مهمی را نمی‌دانی؟", "unknown", "مثلاً «مدیرِ مستقیم چطور آدمی است»", dis)));
+    var others = S.all("dtree").concat(S.all("fresh"), S.all("pmort"), S.all("negot")), IC = { dtree: "🌳 ", fresh: "✂️ ", pmort: "🧯 ", negot: "🤝 " };
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۳) موفقیت یعنی چه، و چقدر احتمالش را می‌دهی؟"), txt("dj_success", "از کجا می‌فهمی خوب شد؟ (چیزی که دیگری هم بتواند ببیند)", "success", "مثلاً «شش ماهِ بعد هنوز آن‌جا کار می‌کنم و پس‌اندازم بیشتر شده»", dis),
+      h("div", { class: "row gap wrap" },
+        h("div", { class: "col" }, h("label", { for: "dj_p" }, "احتمالِ موفقیت (٪)"), h("input", { type: "number", id: "dj_p", min: "0", max: "100", step: "any", value: c.p === "" || c.p == null ? "" : String(c.p), disabled: dis, onchange: function (e) { var n = A.djP(e.target.value); c.p = n === null ? "" : n; save(); } })),
+        h("div", { class: "col" }, h("label", { for: "dj_check" }, "تاریخِ بازبینی"), h("input", { type: "date", id: "dj_check", value: c.check || "", disabled: dis, onchange: function (e) { c.check = e.target.value; save(); } })),
+        h("div", { class: "col" }, h("label", { for: "dj_link" }, "به کدام کاربرگ مربوط است؟ (اختیاری)"), h("select", { id: "dj_link", onchange: function (e) { c.link = e.target.value; save(); } }, [h("option", { value: "" }, "— هیچ —")].concat(others.map(function (d) { return h("option", { value: d.id, selected: c.link === d.id ? true : null }, IC[d.type] + d.title); })))))));
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "۴) پشیمانیِ هر دو سو (اختیاری)"),
+      h("p", { class: "small muted" }, "در پژوهشِ Gilovich و Medvec (۱۹۹۵) مردم در کوتاه‌مدت بیشتر از کارهای کرده و در بلندمدت بیشتر از کارهای نکرده پشیمان بودند. این دربارهٔ تو حکم نمی‌دهد؛ فقط یادآوری می‌کند هر دو سو را ببینی."),
+      txt("dj_ract", "اگر انجامش دهم و بد شود، از چه پشیمان می‌شوم؟", "ract", "", dis), txt("dj_rnot", "اگر انجامش ندهم، چند سالِ بعد از چه پشیمان می‌شوم؟", "rnot", "", dis), sel("dj_fear", "ترس از پشیمانی باعث شده این تصمیم را عقب بیندازی؟", "fear", ["نه", "بله"], dis)));
+    root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۵) قفل"),
+      lk ? h("p", { class: "dj-locked" }, "در " + A.fdate(c.locked) + " قفل شد. آنچه بالا نوشته‌ای همان است که آن روز می‌دانستی؛ دیگر عوض نمی‌شود.")
+        : h("div", {}, k.warn.map(function (w) { return h("p", { class: "warnline dj-warn" }, w); }), k.ready ? null : h("p", { class: "warnline dj-miss" }, "هنوز کامل نیست — مانده: " + k.miss.join("، ") + "."),
+          h("p", { class: "small muted" }, "پیش از معلوم‌شدنِ نتیجه قفل کن؛ وگرنه حافظه دلیل‌ها را با نتیجه جور می‌کند."),
+          h("button", { class: "btn", type: "button", id: "dj_lock", disabled: k.ready ? null : true, onclick: function () { c.locked = A.today(); save(); } }, "قفل کن"))));
+    if (lk) root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۶) بازبینی: اول روش، بعد نتیجه"),
+      h("p", { class: "small muted" }, "به هر پرسش با همان چیزی جواب بده که در " + A.fdate(c.locked) + " پیدا بود، نه با آنچه امروز می‌دانی."),
+      DJ_Q.map(function (q) { return sel("dj_" + q[0], q[1], q[0], ["نه", "بله"], null); }),
+      h("div", { class: "row gap wrap" }, sel("dj_out", "نشانهٔ موفقیت دیده شد؟ («" + c.success + "»)", "outcome", ["شد", "نشد"], null), sel("dj_reg", "امروز از این تصمیم پشیمانی؟", "regNow", ["نه", "بله"], null)),
+      k.closed ? h("p", { class: "dj-res" }, A.djVerdict(c)) : null,
+      txt("dj_rule", "کدام قاعدهٔ تصمیم‌گیری را از این به بعد عوض می‌کنی؟ (اگر هیچ، خالی بگذار)", "rule", "مثلاً «پیش از هر قرارداد با یک نفر که آن‌جا بوده حرف می‌زنم»", null)));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("djour"); } }, "← همهٔ تصمیم‌ها"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -819,6 +931,7 @@
       S.all("ifthen", function (x) { return A.itDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "🔁 بازبینیِ اگر–آنگاهِ «" + x.title + "» — لحظه‌اش رسید؟ انجام دادی؟", sub: "از تاریخِ بازبینی هنوز ثبتی نیست", go: function () { A.go("ifthen", x.id); } }); });
       S.all("aforec", function (x) { return A.afDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "💭 سنجشِ پیش‌بینیِ احساسِ «" + x.title + "» — واقعاً چه حالی داری؟", sub: "تاریخِ سنجش رسیده و حالِ واقعی هنوز ثبت نشده", go: function () { A.go("affect", x.id); } }); });
       S.all("ptime", function (x) { return A.ptDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "⏱ «" + x.title + "» تمام شد؟ زمانِ واقعی را ثبت کن", sub: "برآوردت " + fa(x.est) + " " + (x.unit || "") + " بود", go: function () { A.go("ptime", x.id); } }); });
+      S.all("djour", function (x) { return A.djDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "📓 بازبینیِ تصمیمِ «" + x.title + "» — روش چطور بود و چه شد؟", sub: "احتمالِ موفقیت را " + fa(x.p) + "٪ نوشته بودی", go: function () { A.go("djour", x.id); } }); });
       S.all("pmort", function (x) { return x.rev && x.rev <= t && !x.happened; }).forEach(function (x) { items.push({ k: "p", txt: "🧯 بازبینیِ پیش‌مرگِ «" + x.title + "» — چه شد؟", sub: "کدام دلیلِ نوشته‌شده رخ داد، یا موفق شد؟", go: function () { A.go("pmort", x.id); } }); });
       return items;
     };
@@ -834,6 +947,7 @@
   A.VIEW_META.ifthen = { j: "judge", what: "اگر–آنگاه (نیتِ اجرایی): هدف، نشانهٔ «کی + کجا» و کارِ دقیق در یک جمله؛ مانع‌های محتمل با پاسخِ آماده؛ مرورِ برنامه؛ ثبتِ هر بار که لحظه رسید (انجام دادم/ندادم) با برآوردِ نرخِ اجرای (k+1)/(n+2) برای هر برنامه؛ تاریخِ بازبینی در «امروز».", why: "تا هدف به جای «باید» به یک لحظهٔ دیدنی بسته شود، مانع‌ها از پیش جواب داشته باشند، و از ثبتِ خودت ببینی برنامه واقعاً اجرا می‌شود یا نشانه‌اش باید عوض شود." };
   A.VIEW_META.affect = { j: "judge", what: "پیش‌بینیِ احساس: حالِ امروز و حالِ پیش‌بینی‌شده در تاریخِ سنجش (−۵ تا +۵) و هفته‌های تا بازگشت به حالِ معمول؛ چیزهای دیگری که هم‌زمان ادامه دارند (هشدارِ تمرکزگرایی اگر خالی)؛ گزارشِ تجربه‌کنندگان؛ قفلِ پیش‌بینی پیش از رخداد؛ حالِ واقعی در تاریخِ سنجش با خطای اثر (|تغییرِ پیش‌بینی| − |تغییرِ واقعی|) و دوام؛ جمع‌بندیِ نرخِ بیش‌برآوردیِ تو با (k+1)/(n+2)؛ سنجشِ رسیده در «امروز».", why: "تا تصمیم‌هایی که روی «حالم بهتر/بدتر می‌شود» بنا شده‌اند با پیش‌بینیِ ثبت‌شده و سنجشِ بعدی‌اش روبه‌رو شوند و از دادهٔ خودت ببینی پیش‌بینی‌های احساسی‌ات چقدر درست‌اند." };
   A.VIEW_META.ptime = { j: "judge", what: "پیش‌بینیِ زمان: برآوردِ زمانِ یک کار با نوع و تاریخِ پایان؛ زمانِ واقعیِ کارهای مشابهِ قبلی (هشدار اگر خالی یا اگر برآورد از همه کوتاه‌تر است)؛ گام‌های مستقل و حاصل‌ضربشان؛ قفلِ برآورد پیش از شروع؛ ثبتِ زمانِ واقعی؛ کلاسِ مرجعِ شخصی برای هر نوع کار: ضریبِ تصحیح (میانهٔ واقعی ÷ برآورد)، کرانِ n/(n+1) و نرخِ به‌موقع (k+1)/(n+2)؛ کارِ به‌تاریخ‌رسیده در «امروز».", why: "تا زمانِ کارها را از سابقهٔ واقعیِ خودت برآورد کنی، نه از تصورِ خوش‌بینانهٔ همین‌بار، و برنامه‌هایت سرِ وقت برسند." };
+  A.VIEW_META.djour = { j: "judge", what: "دفترِ تصمیم: گزینه‌ها و انتخاب، دلیل‌ها، دانسته‌ها و ندانسته‌ها، نشانهٔ موفقیت با احتمال و تاریخِ بازبینی، پشیمانیِ هر دو سو و تعویق از ترس؛ قفل پیش از نتیجه؛ بازبینی با سه پرسش دربارهٔ روشِ همان روز جدا از «شد/نشد»؛ جمع‌بندی: نرخِ نشدن، احتمالِ گفته‌شده در برابرِ واقعیت، Brier، جدولِ روش × نتیجه و ایرادهای تکراری؛ بازبینیِ رسیده در «امروز».", why: "تا تصمیم را با دانسته‌های همان روز داوری کنی نه با شانسِ نتیجه، پشیمانی را از ایرادِ واقعیِ روش جدا کنی، و از چند تصمیم ببینی کدام عادتِ تصمیم‌گیری باید عوض شود." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -848,6 +962,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"], ["ptime", "⏱ پیش‌بینیِ زمان", "برآوردِ زمانِ کار، زمانِ واقعی و ضریبِ تصحیحِ شخصی"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"], ["ptime", "⏱ پیش‌بینیِ زمان", "برآوردِ زمانِ کار، زمانِ واقعی و ضریبِ تصحیحِ شخصی"], ["djour", "📓 دفترِ تصمیم", "دلیل و احتمال را پیش از نتیجه قفل کن؛ بعد روش و نتیجه را جدا بسنج"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);

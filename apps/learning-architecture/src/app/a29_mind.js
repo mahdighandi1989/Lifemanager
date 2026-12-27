@@ -98,6 +98,8 @@
          درست به پرسشی نیست؛ همین برای همهٔ دفترِ پیش‌بینی برقرار است، پس دیگر به X.ans نمی‌رود */
       var X = D[x.dim] || D.s_decision, p = x.p / 100, ok = x.outcome === "شد"; X.cal.push({ p: p, ok: ok, at: x.outcomeAt || x.due, fc: true, src: { id: "fcast:" + x.id, fa: "پیش‌بینیِ «" + String(x.q || x.title || x.what || "").slice(0, 40) + "»" } });
     });
+    /* 📓 دفترِ تصمیم: احتمالِ موفقیتِ قفل‌شده ↔ شد/نشد ⇒ کالیبراسیونِ «تصمیم» (رویداد، نه پاسخ ⇒ به ans نمی‌رود) */
+    S.all("djour", function (x) { return A.djCalc && A.djCalc(x).closed; }).forEach(function (x) { D.s_decision.cal.push({ p: x.p / 100, ok: x.outcome === "شد", at: x.outcomeAt || x.check, fc: true, src: { id: "djour:" + x.id, fa: "تصمیمِ «" + String(x.title || "").slice(0, 40) + "»" } }); });
     // نقشه‌های پیش‌نیاز ⇒ بُعدِ «یادگیری و حافظه» (کارزارِ آزمون c08: کارنامه از ۸ پیش‌نیازِ سنجیده هیچ نشان نمی‌داد)
     S.all("prereq").forEach(function (p) { var it = p.items || []; if (it.length) D.s_learn.items.push({ t: "prereq", id: p.id, fa: "🧩 " + (p.title || "پیش‌نیاز") + " — " + (function () { var no = it.filter(function (x) { return x.self === "بلد نیستم"; }).length, half = it.filter(function (x) { return x.self === "نیمه"; }).length; return "از " + it.length + ": " + no + " نبود" + (half ? "، " + half + " نیمه" : ""); })(), st: p.back === "حل شد" ? "practised" : "open", at: p.created }); });
     S.all("eprob", function (p) { return !p.sample; }).forEach(function (p) { D.s_problem.items.push({ t: "prob", id: p.id, fa: (p.p && p.p.title) || "مسئله", st: p.status, at: p.created }); });

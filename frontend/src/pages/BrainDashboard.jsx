@@ -94,6 +94,18 @@ function BrainDashboard() {
     }
   };
 
+  // Saved when the field is left (or on Enter), not per keystroke: clearing it to type a
+  // new number used to save 0 at once — hour 0, or a 400 that put the old value back.
+  const numberField = (key, min, max) => ({
+    defaultValue: reminder[key],
+    onKeyDown: (e) => { if (e.key === 'Enter') e.currentTarget.blur(); },
+    onBlur: (e) => {
+      const n = Number(e.target.value);
+      if (e.target.value === '' || n < min || n > max) { e.target.value = reminder[key]; return; }
+      if (n !== Number(reminder[key])) saveReminder({ [key]: n });
+    },
+  });
+
   const sections = data?.sections || [];
   const brilliant = sections.find((s) => s.key === 'brilliant');
 
@@ -157,14 +169,12 @@ function BrainDashboard() {
               </label>
               <label className="flex items-center gap-2">
                 ساعت (UTC):
-                <input type="number" min="0" max="23" value={reminder.hour}
-                       onChange={(e) => saveReminder({ hour: Number(e.target.value) })}
+                <input key={`hour-${reminder.hour}`} type="number" min="0" max="23" {...numberField('hour', 0, 23)}
                        className="w-16 border border-gray-200 rounded-lg px-2 py-1" />
               </label>
               <label className="flex items-center gap-2">
                 یادآوری مجدد (ساعت):
-                <input type="number" min="1" max="72" value={reminder.refollow_hours}
-                       onChange={(e) => saveReminder({ refollow_hours: Number(e.target.value) })}
+                <input key={`refollow_hours-${reminder.refollow_hours}`} type="number" min="1" max="72" {...numberField('refollow_hours', 1, 72)}
                        className="w-16 border border-gray-200 rounded-lg px-2 py-1" />
               </label>
             </div>

@@ -216,3 +216,13 @@ one shared place: a document-level `beforeinput` listener that normalises digits
 `input[type=number]` (cancel, then `execCommand('insertText')`). Test it with real key events
 (`keyboard.type`), not `fill()`. Composition events are not cancelable, so touch IMEs need a
 separate check.
+
+## Update 2026-12-27 — touch keyboards, and two listeners on one page
+
+- The `beforeinput` fix misses composition input, which is not cancelable; Chromium discards the foreign digits. A
+  `compositionend` listener that inserts the normalised `event.data` covers it. Reproduce without a phone through CDP:
+  `Input.imeSetComposition`, then `Input.insertText`.
+- When a standalone page with its own global listener is also mounted inside a host app, both fire. The one that handles
+  the event must call `stopImmediatePropagation()`, or the text is inserted twice.
+- A number field that saves in `onChange` sends every intermediate value (an emptied field becomes `Number('') === 0`).
+  Save on blur or Enter, and test «clear, then type».

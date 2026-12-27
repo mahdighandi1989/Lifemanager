@@ -223,10 +223,16 @@
      یک جا: پیش از ورود (تایپ یا چسباندن) رقم و ممیز به معادلِ لاتین برمی‌گردد و همان وارد می‌شود. ورودی‌های text دست نمی‌خورند (خودشان A.parseNum دارند). */
   A.latinNum = function (t) { return String(t).replace(/[۰-۹]/g, function (c) { return String(c.charCodeAt(0) - 0x6F0); }).replace(/[٠-٩]/g, function (c) { return String(c.charCodeAt(0) - 0x660); }).replace(/٫/g, ".").replace(/٬/g, "").replace(/−/g, "-"); };
   if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("beforeinput", function (e) {
-    var el = e.target; if (!el || el.tagName !== "INPUT" || el.type !== "number" || !e.cancelable) return;
+    var el = e.target; if (!el || el.tagName !== "INPUT" || el.type !== "number" || !e.cancelable || e.defaultPrevented) return;
     var d = e.data != null ? e.data : e.dataTransfer ? e.dataTransfer.getData("text/plain") : "", l = d ? A.latinNum(d) : "";
     if (!d || l === d) return;
     e.preventDefault(); document.execCommand("insertText", false, l.trim());
+  }, true);
+  /* صفحه‌کلیدِ لمسی متن را با «ترکیب» (composition) می‌فرستد که beforeinput ِ آن لغوشدنی نیست: مرورگر رقمِ فارسی را دور می‌ریزد، پس در پایانِ ترکیب همان رقم به لاتین وارد می‌شود
+     (ناظرِ عمومی ۲۰۲۶-۱۲-۲۷). درونِ برنامهٔ اصلی شنوندهٔ خودِ آن (frontend/src/lib/latinDigits.js) زودتر کار را می‌گیرد و به این‌جا نمی‌رسد. */
+  if (typeof document !== "undefined" && document.addEventListener) document.addEventListener("compositionend", function (e) {
+    var el = e.target; if (!el || el.tagName !== "INPUT" || el.type !== "number" || !e.data) return;
+    var l = A.latinNum(e.data); if (l !== e.data) document.execCommand("insertText", false, l.trim());
   }, true);
   A.parseNum = function (x) {
     if (x == null) return null;
