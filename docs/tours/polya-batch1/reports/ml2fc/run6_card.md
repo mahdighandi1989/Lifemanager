@@ -19,5 +19,6 @@ Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2
 | s20 | done | 9 / 61982 | none (FC-visible context = run 5 at every prompt) | page lines = run 5 (cmp: no difference) |
 | s31 | done | 15 / 101732 | p14 (run 4's p14 prose: only the 70 % row named open — the n=100 row is now booked); p13 hand-checked reuse | t12 NEW (A13D): the n=100 row is booked «⇐ شد — به گفتهٔ خودت: «شد»» from her tolerance answer (run 5: held silently, no line — the run-5 defect); t13 FCBIND which-card now lists two rows (65 %, 70 %), not three; t14 65 % hit; end: 70 % row open (GAP t13→t14 recorded); otherwise page lines = run 5 |
 | s28 | done | 9 / 56732 | none (FC-visible context = run 5 at every prompt) | page lines = run 5 (cmp: no difference) |
+| s32 | done | 9 / 61574 | none (p2, p8, p9 hand-checked: only claim / quote spans differ; run-5 prose still true) | page lines = run 5 except the sales claim span now starts «فکر می‌کنم …» (t1/t8) and the t5/t7 quote spans (model); t1 two-readings card as run 5; no new page question; end store = run 5 |
 
-**Next step:** run s32 (bash tools/run1.sh s32)
+**Next step:** run oC1 (bash tools/run1.sh oC1)
