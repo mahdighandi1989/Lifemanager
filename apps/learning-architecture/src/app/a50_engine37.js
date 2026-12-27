@@ -203,8 +203,9 @@
   /* ---------- E9 · a recomputed number only from her written derivation with verified operands (engine37b; C s23, C36-10, C32-7) ----------
      Two shapes of wrong numbers came out of staleCore25:
      (a) a DATUM offered as a result: «۱۰ ⇒ ۱۶» (10 pieces per cake), «۳ ⇒ ۰ / ۴ / ۶» (3 pieces each) — a number of the statement or of her data message
-         with no written relation of its own (rel "") got a value from the guessed one-step relation (class ج). It is not a dependant ⇒ it leaves the list,
-         unless the same number is also a verified dependant elsewhere in the list (her restatement of it).
+         with no written relation of its own (rel "") that is the current value of a datum on record (a registered correction's new value among this
+         recompute's parts) got a value from the guessed one-step relation (class ج). It is that datum, not a dependant ⇒ it leaves the list, unless the
+         same number is also a verified dependant elsewhere in the list (her restatement of it).
      (b) a written relation with a STALE operand: «۳۰ ÷ ۸ = ۳٫۷۵» recomputed with the new divisor (⇒ ۳٫۳۳) while «۳۰» is the value of her ledger step 1,
          itself stale since «۱۵ ⇒ ۱۸ مهمان». Provenance: the «کارِ پیشینِ تو» step marks (st37) and the step's own rewrite by accepting a page proposal (acc37).
          In such a page-rewritten step an operand equal to the result of another ledger step that is stale ⇒ the recompute cannot be verified ⇒ no number; the plain «بی پیشنهاد … خودت دوباره حساب کن» line stays. */
@@ -232,32 +233,40 @@
         if (ops.some(function (v) { return !dep9(v) && staleRes.some(function (r) { return r.k !== x.k && eq(r.v, v); }); })) { x.re = null; x.ask = false; x.blk35 = true; x.e37 = "stale-operand"; } });   // (b)
       /* (a) no written relation known to the engine (rel ""): her own sentence must show one, «a ⟨op⟩ b میشه/= X» ending at X; otherwise no number, and a
          number of the statement / her data that is not a result she wrote is not a dependant at all («هر کیک ۱۰ تیکه میشه», «۳ تیکه می‌خورن») */
-      var W9 = function (x) { return x.v * (x.mag || 1); };   // «۲٫۷۵ میلیارد» and «۲۷۵۰ میلیون» are one value
+      var W9 = function (x) { return x.v * (x.mag || 1); };
+      /* a datum ON RECORD: the current value of a registered correction of this recompute (props29 Dall parts: «۸ ⇒ ۱۰ تیکه», «۲ ⇒ ۳ تیکه») — provenance,
+         not the absence of a marker word (bank #68 «به هر کی ۴ تا رسید», #59 «سالی ۳۲٫۴ میلیون سود» are her results) */
+      var AS9 = A.ASSIST || {}, se9 = AS9._turnSession || (AS9.cur && AS9.cur()), reg9 = [], key9 = probKey(se9);
+      try { reg9 = se9 && typeof A.liveCorrReg29 === "function" ? A.liveCorrReg29(se9.id).filter(function (e) { return e && !e.sup && !e.back && e.b != null; }) : []; } catch (eR) { reg9 = []; }
+      var isDatum = function (x) { if ((pairs || []).some(function (q) { return q && q.b != null && !q.mult && eq(q.b, x.v); })) return true;
+        var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], k0 = row && row.mid ? key9[row.mid] : null;
+        return reg9.some(function (e) { var m = e.src035 || e.src0 || e.src, k = m ? key9[m] : null; return eq(+e.b, x.v) && (!k0 || !k || k === k0); }); };   // «۲٫۷۵ میلیارد» and «۲۷۵۰ میلیون» are one value
       var restated = function (x) { return verified.some(function (y) { return y !== x && y.rel && (eq(y.v, x.v) || eq(W9(y), W9(x))); }) || items.some(function (y) { return y !== x && y.re != null && eq(W9(y), W9(x)) && y.k !== x.k; }); };
       var REC9 = /^(?:prior:|stmt$|u\.|dl:|msg:)/;   // the session's records; single-text probes (x, res:, src, span …) carry no context and are left alone
       out = out.filter(function (x) { if (x.rel || x.e37 || !REC9.test(String(x.k || ""))) return true; if (restated(x)) return true;
         var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], T = String((row && row.t) || ""), w = sent9(T, x.raw, x.pos != null ? x.pos % 1e6 : null);
         if (w && w.rel) { x.rel9 = w.rel; return true; }
         if (w && w.res) return true;   // a result she wrote in words («… = ۵ میلیون و ۷۰۰», «پس روزی حدودِ ۱۳ دقیقه»): the engine's own reading of her chain stays
-        if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || ""))) return false;   // a datum of hers, not a result
+        if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || "")) && isDatum(x)) return false;   // the current value of a datum on record («هر کیک ۱۰ تیکه» after «۸ ⇒ ۱۰»), not a result
         return true; });   // a ledger step: the engine's own chain through her other records stays (tD1 «۲۲٫۴ ⇒ ۲۴٫۶۴», pwD1 «۱۷۰۰ ⇒ ۱۳۶۰»)
       out.forEach(function (x) { if (x.e37 || !(x.rel || x.rel9)) return; var r9 = rel9(x.rel9 || x.rel); if (!r9) return;
         var cur = function (v) { var p = (pairs || []).filter(function (q) { return q && q.a != null && q.b != null && eq(q.a, v); })[0]; if (p) return { v: p.b, ch: true };
           var d = out.filter(function (y) { return y !== x && y.re != null && y.rel && eq(y.v, v); })[0]; if (d) return { v: d.re, ch: true }; return { v: v, ch: false }; };
         var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], depA = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };
         if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && ((eq(r.v, r9.a) && !depA(r9.a)) || (eq(r.v, r9.b) && !depA(r9.b))); })) return;
-        var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
+        var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; if (eq(r9.a, r9.b)) return;   /* «۲ + ۲»: which «۲» is the dependant is not on record ⇒ no number (r25 D25-19) */ var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
         if (x.re == null && x.blk35) return;   // the engine already found an operand with no recorded origin (r35_stale35 A34-5 «۱۲۱۶۰») ⇒ stays without a number
         if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
-      out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum never sits in the list
+      out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && isDatum(x) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum on record never sits in the list
       if (all && all.same35) out.same35 = all.same35;
-      return out; } catch (e) { return items; } };
+      return out; } catch (e) { E.lastErr = String(e && e.stack || e); return items; } };   // a failure here leaves the engine's items as they were; the error is kept for tests
 
   /* ---------- E15 · which «کارِ پیشینِ تو» step a report or a result belongs to (engine37b; A36-5 residual, R36-D-17, R36-D-18) ----------
-     (a) a chat RESULT the model reports («کل: ۲۲ به‌علاوهٔ ۳۳ میشه ۵۵ دقیقه …», «پس 3/7 … گامِ ۴ همون‌طور که نوشتم غلطه») was written into the resume step as
+     (a) [tried and withdrawn: blocking a weakly linked RESULT from rewriting a step broke the designed C8 resume binding (r25_prior A25-3, r28_prior
+         B28·D9) — R36-D-17/18 stay OPEN; E.sameLabel kept unused for the next attempt] a chat RESULT the model reports («کل: ۲۲ به‌علاوهٔ ۳۳ میشه ۵۵ دقیقه …», «پس 3/7 … گامِ ۴ همون‌طور که نوشتم غلطه») was written into the resume step as
          her own new text with «✓» through a weak word link (soft). Only a strong link (the step's own calculation / its stale value, or the step named in her
          message) rewrites a step; a weakly linked result stays a chat result (a45, x0 = null).
-     (b) the model's prior report renumbers its own one-step list (n: 1) but NAMES the step («سهم از درآمد با اجارهٔ ۱۸»): when that name contains the name of
+     (b) the model's prior report renumbers its own ONE-step list (n: 1; a full list keeps its numbering, r25_prior A25-3) but NAMES the step («سهم از درآمد با اجارهٔ ۱۸»): when that name contains the name of
          exactly one other ledger step («سهم از درآمد») and not the name of the step its n points to, the name decides. */
   /* her result «⟨label⟩ = value» redoes the step whose own text computes the same «⟨label⟩ = …» (r31 B pwB2 «شیراز = ۷٫۷؛ تهران همون ۶٫۳» for «جمعِ وزنی: شیراز = …») */
   E.sameLabel = function (res, step) { try { var m = /^[\s‌]*([^=،؛:0-9۰-۹٠-٩]{2,24}?)[\s‌]*=/.exec(String(res || "")); if (!m) return false; var lab = m[1].trim(); if (lab.length < 2) return false;

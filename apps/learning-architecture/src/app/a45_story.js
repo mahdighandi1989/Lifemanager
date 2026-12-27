@@ -815,7 +815,6 @@
           if (!ic.length && !E1.length && B0.some(function (b0) { var u0 = unitAfter(x.quote, b0.said); return u0 && numsOf(itm.t).some(function (n) { var u1 = unitAfter(itm.t, n); return u1 && hit(u1, [u0]); }); })) return true;
           return E1.some(function (c) { return B0.some(function (b0) { return b0.key === kNorm(c.expr); }); }) || ic.some(function (k) { return B0.some(function (b0) { return b0.key === k.key; }); }) || numsOf(itm.t).some(function (n) { return B0.some(function (b0) { return Math.abs(parseFloat(n) - b0.val) <= tolOf(n, false) + 1e-9; }); }); };
         var it0 = its[0]; if (x0 && ns.length !== 1) { it0 = its.filter(function (i0) { return x0.stale ? stale29(x0, i0) : rel26(x0, i0); })[0] || null; if (a.guess || (/[؟?]\s*$/.test(ut.trim()) && !TAG163.test(ut.trim())) || !it0) x0 = null; }
-        if (x0 && it0 && it0.k === "res" && A.E37 && A.E37.on() && !strong29(x0, it0) && !x0.stale && !A.E37.sameLabel(it0.t, curText(x0))) x0 = null;   // a ⟳ step keeps the old link; so does her «شیراز = ۷٫۷» for the step «… شیراز = …» (r31 B pwB2)   // engine37b E15a (R36-D-17/18): a RESULT rewrites a step only through the step's own calculation / stale value — naming «گامِ ۳» is not enough
         if (x0 && !okNow(x0) && !x0.wait && !(x0.her === "no" && !x0.reAt)) { var w0 = x0.verdict, k0 = fixK(x0, it0.t, at, !(ns.length === 1 || strong29(x0, it0))); if (k0) ch.push({ n: x0.n, k: k0, was: w0 }); if (k0 === "fix") ch = ch.concat(pageFix(relink(old), ut, at)); } }
       if (!ch.length) { if (G.pg) S.put(G.pg); return; }
       relink(old); old.upAt = at; old.turns = 0;
@@ -1239,7 +1238,7 @@
     var at = rep.at, ch = [], hold = function (a, b) { var x = nz(a), y = nz(b); return !!x && !!y && (x === y || (x.length >= 8 && y.indexOf(x) >= 0) || (y.length >= 8 && x.indexOf(y) >= 0)); }, used27 = {};
     rep.steps.forEach(function (y) {
       var x = y.mn && old.steps[y.mn - 1] ? old.steps[y.mn - 1] : null;
-      if (x && A.E37 && A.E37.on()) x = A.E37.nameStep(old, y, x, nz) || x;   // engine37b E15b (A36-5 residual): the model's step NAME over its renumbered n
+      if (x && A.E37 && A.E37.on() && rep.steps.length === 1 && y.mn === 1) x = A.E37.nameStep(old, y, x, nz) || x;   /* only a one-step report the model numbered from 1 */   // engine37b E15b (A36-5 residual): the model's step NAME over its renumbered n
       var hx31 = false; if (!x) { x = old.steps.filter(function (z) { return nz(z.quote) === nz(y.quote) || (z.fixed && nz(z.fixed.t) === nz(y.quote)); })[0] || null;
         /* دورِ ۳۱ (B31·D25 pwB2 p3): هم‌پوشانیِ نقل (نه برابری) فقط با گامی که همین گزارش هنوز به آن نخورده — «حقوق ۳۰، … مراقبت از مادر ۲۰؛ جمع ۱۰۰» (وزن‌ها) گامِ ۱ ِ تازه‌اصلاح‌شده با
            «مراقبت از مادر» نیست؛ و نامِ گامِ مدل اگر یگانه به گامِ دیگری می‌خورد، همان مقدم است */

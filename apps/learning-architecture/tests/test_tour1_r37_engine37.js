@@ -116,15 +116,13 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
       X('L', 'xP: «۵ ⇒ ۶ متر» still proposes 20 ⇒ 24, 4000 ⇒ 4800 هزار', has(r[P], /۲۰ ⇒ ۲۴، ۴۰۰۰ هزار ⇒ ۴۸۰۰ هزار/), r[P]); }
   }
 
-  /* ---- R36-D-17 / R36-D-18 (engine37b E15a): a chat result never becomes a ledger step's text by naming the step ---- */
+  /* ---- R36-D-17 / R36-D-18: a chat result should not become a ledger step's text by naming the step — OPEN (kind O): E15a was withdrawn ---- */
   if (want('R36-D-17')) { const LED = "(()=>{const out=[];(APP.liveAll?APP.liveAll():[]).forEach(r=>{const pg=APP.S.get('eprog_'+r.p.id);const P=pg&&pg.solve&&pg.solve.live&&pg.solve.live.prior;if(P)out.push(P.steps.map(x=>({n:x.n,v:x.verdict,t:x.fixed?String(x.fixed.t):''})))});return out})()";
     { const P = 'سلام، برگشتم. سه روز آمار گرفتم'; const r = await run('D_pwD1', [P], [], LED);
-      X('D', 'R36-D-17 pwD1: step 3 is not rewritten with her total «با ۲۰ دقیقهٔ کارت‌های تازه میشه ۴۹٫۵ …»', !(r.ex || []).some(L => L.some(x => x.n === 3 && /۴۹٫۵/.test(x.t))), r.ex);
+      X('O', 'R36-D-17 pwD1 (E15a withdrawn — it broke the C8 resume binding): step 3 is not rewritten with her total «با ۲۰ دقیقهٔ کارت‌های تازه میشه ۴۹٫۵ …»', !(r.ex || []).some(L => L.some(x => x.n === 3 && /۴۹٫۵/.test(x.t))), r.ex);
       X('L', 'R36-D-17 look-alike pwD1: step 4 keeps her own correction «۱۷۰ ضربدر ۱۰ میشه ۱۷۰۰ ثانیه یعنی ۲۸ دقیقه»', (r.ex || []).some(L => L.some(x => x.n === 4 && /۱۷۰۰ ثانیه یعنی ۲۸/.test(x.t))), r.ex); }
     { const P = 'امتحان کردم با m = 7'; const r = await run('D_pwD2', [P], [], LED);
-      X('D', 'R36-D-18 pwD2: step 4 is not rewritten with her refutation «پس 3/7 به دو کسرِ واحد نمی‌شکنه …» and stays wrong', (r.ex || []).some(L => L.some(x => x.n === 4 && x.v === 'wrong' && !/3\/7/.test(x.t))), r.ex); }
-    { const P = 'سلام، برگشتم. سه روز آمار گرفتم'; const o = await run('D_pwD1', [P], OLD, LED);
-      X('F', 'R36-D-17 RB37_ENGINE37_OLD: the old path (step 3 rewritten)', (o.ex || []).some(L => L.some(x => x.n === 3 && /۴۹٫۵/.test(x.t))), o.ex); }
+      X('O', 'R36-D-18 pwD2 (E15a withdrawn): step 4 is not rewritten with her refutation «پس 3/7 به دو کسرِ واحد نمی‌شکنه …» and stays wrong', (r.ex || []).some(L => L.some(x => x.n === 4 && x.v === 'wrong' && !/3\/7/.test(x.t))), r.ex); }
   }
 
   await b.close();
