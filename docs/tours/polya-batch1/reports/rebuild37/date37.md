@@ -10,3 +10,6 @@
 - DONE step 4: module `src/app/a50_date37.js` + call sites; final build S/date37/head2.html (bundle lla.b88556a0ad.js): defective 8/34 (A33-7, A33-26, R35-D-3, R35-D-6, C31-19, C31-49, C31-47, C22-5), look-alikes broken 0/68.
 - DONE docs: WORKLOG 211 / PROGRESS 208 / §12 146 (next free here; brief said 212/209/147), REMOVAL_CANDIDATES «Round-37 date37», AUDIT_LOG, experiences update; docs gate 14 passed; build --check in sync.
 - RUNNING (step 5 targets/gates): flag-on suite `LLA_Q31=RB37_DATE37_OLD` (S/date37/suite_old.*); full r31 replay NEW dump on head2 (S/date37/NEW112, base = S/fix36b/NEW112 = same base build md5 8c638b97); then pass-B set (S/date37/pb_list.txt, 66) on head2; then qcount (S/m36/qcount.js) and hand-back.
+- DONE flag two-sided: suite with `LLA_Q31=RB37_DATE37_OLD` on head2 = 30/34 defective (= base), look-alikes 0/68 broken. C22-5 check tightened (row text still the deadline phrase on head) ⇒ head 8/34 confirmed.
+- RESUMED 2026-12-27 after the weekly-limit stop: NEW112 had 86/112 dumps (all complete JSON) — the 26 missing re-run (`--only` S/date37/miss.txt); pass-B had 6/66 green — the other 60 re-queued (3 lost in flight re-added) in 3 lanes, logs S/date37/pb/.
+
