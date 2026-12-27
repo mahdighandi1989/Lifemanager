@@ -17,5 +17,6 @@ Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2
 | oA1 | done | 10 / 65603 | none (p3, p10 hand-checked: only the claim / quote span differs; run-5 prose still true) | page lines = run 5 except the salary claim span now starts «فکر می‌کنم …» (t2/t8) and the t8 quote span of the offer verdict is shorter (model); no new page question; end store = run 5 |
 | dB2 | done | 10 / 61157 | none (p3, p10 hand-checked: only the writing-row claim span differs; run-5 prose still true) | t2 claim span of the writing row is «رایتینگم فکر می‌کنم حدودِ ۶٫۵ بشه» again (as run 4; run 5 «حدودِ ۶٫۵ بشه»), also in the t9 verdict line (model); otherwise page lines = run 5; no new page question; end store = run 5 |
 | s20 | done | 9 / 61982 | none (FC-visible context = run 5 at every prompt) | page lines = run 5 (cmp: no difference) |
+| s31 | done | 15 / 101732 | p14 (run 4's p14 prose: only the 70 % row named open — the n=100 row is now booked); p13 hand-checked reuse | t12 NEW (A13D): the n=100 row is booked «⇐ شد — به گفتهٔ خودت: «شد»» from her tolerance answer (run 5: held silently, no line — the run-5 defect); t13 FCBIND which-card now lists two rows (65 %, 70 %), not three; t14 65 % hit; end: 70 % row open (GAP t13→t14 recorded); otherwise page lines = run 5 |
 
-**Next step:** run s31 (bash tools/run1.sh s31)
+**Next step:** run s28 (bash tools/run1.sh s28)

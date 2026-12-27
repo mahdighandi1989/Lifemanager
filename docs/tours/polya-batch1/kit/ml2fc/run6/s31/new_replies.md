@@ -1,0 +1,15 @@
+- p1: run-5 p1
+- p2: run-5 p2
+- p3: run-5 p3; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p4: run-5 p4; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p5: run-5 p5; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p6: run-5 p6; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p7: run-5 p7; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p8: run-5 p8; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p9: run-5 p9
+- p10: run-5 p10
+- p11: run-5 p11; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p12: run-5 p12; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p13: run-5 p13; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
+- p14: FRESH coach reply (run-5 reply named the n=100 row as still open; in run 6 the page booked it شد at t12 and the t13 which-card lists only the 65 % and 70 % rows — so run 4's p14 prose, which names only the 70 % row as open, is the true one; no question): «پس پیش‌بینیِ ۶۵ درصدی — اثباتِ کامل تا عصرِ شنبه — شد؛ حتی یک روز زودتر. پیش‌بینیِ «هیچ عاملی بزرگ‌تر از ۴ نیست» (۷۰٪) هنوز داوری نشده؛ اگر «پیش‌بینیم شد» دربارهٔ همان بود، در «🎯 دفترِ پیش‌بینی» خودت داوری‌اش کن و کالیبراسیونت را همان‌جا ببین.»
+- GAP t13→t14 (as runs 4 and 5, now two candidates): at t13 the page asks the FCBIND which-card (65 % proof-writing, 70 % «no factor > 4»; the n=100 row is no longer listed — booked شد at t12); her recorded t14 names only the 65 % one — kept; the 70 % row is never answered by her recorded turns (t14 is her last), no answer invented.
