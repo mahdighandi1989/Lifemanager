@@ -68604,7 +68604,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
        نوبتِ پیشین نیست (priorTurnQ هم پس از یک نوبت دیگر آن را نمی‌پرسد). قرنطینه: Q31.DT36_PRL (همان «turns ≤ 1» ِ پیشین). */
     var trn36 = (A.Q31 || {}).DT36_PRL ? (pr.turns || 0) <= 1 : (pr.turns || 0) < 1;
     /* rebuild37 (date37): one rule for «the previous turn's question» — put after her previous message (A.D37.askedLast); Q31.RB37_DATE37_OLD ⇒ the counter above */
-    var last37 = A.D37 && A.D37.on() ? A.D37.askedLast(base, pv) : (!!pv && base >= pv || trn36);
+    var last37 = A.D37 && A.D37.on() && !(A.Q31 || {}).DT36_PRL ? A.D37.askedLast(base, pv) : (!!pv && base >= pv || trn36);
     return [{ kind: "prior", id: "prior", last: last37, text: "حکم‌های کارِ پیشین — درست است؟", named: function (t) { return PRIOR_N.test(t); } }];
   });
   /* ابزارِ رسیده (حلقهٔ قلمرو، a44): موضوع = نامِ نامزد */
@@ -68842,8 +68842,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ======================================================================================================
      (4b) A reported plan with a condition inside — R35-D-11 (D aD2 p5): the model reported «امشب بهش میگم: یه ماه امتحان کنیم، اگه … ول می‌کنم»
      (verbatim in her message, today); the page dropped it because the text contains «اگه». A verified model report is not vetoed by a word: only a
-     plan whose commitment itself is conditional (the text opens with the «اگر …» clause: «اگه با یه سنسور نشه، …») stays out. */
-  D.condVeto = function (pt) { return /^\s*(?:و\s*)?(?:اگه|اگر)(?![آ-ی])/.test(nrm(pt)); };
+     plan whose commitment itself is conditional stays out: only a condition inside the content after «…:» («امشب بهش میگم: … اگه …») keeps the plan (bank #136 «دومی! اگه با یه سنسور نشه، …» stays out). */
+  D.condVeto = function (pt) { var x = nrm(pt), m = /(?:^|[\s،,!؟?.:])(?:اگه|اگر)(?![آ-ی])/.exec(x); if (!m) return false; var c = x.indexOf(":");
+    return !(c >= 0 && c < m.index && /[آ-ی]/.test(x.slice(0, c)));   /* the condition sits inside what she will say/do after «…:» ⇒ the commitment itself is not conditional */ };
 
   /* ======================================================================================================
      (4c) Date-question intake: sentences the records already explain are not new commitments.
@@ -68916,7 +68917,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     while (guard++ < 60) { out = jDate(y, m, day); if (out && out >= from) return out; m += a ? (ev.n || 1) : 1; while (m > 12) { m -= 12; y++; } }
     return "";
   };
-  R.after = function (ev, d) { return real(d) ? R.atOrAfter(ev, add(d, 1)) : ""; };
+  /* the occurrence after d; with no anchor yet, d itself is on the grid (the old nextOcc36 contract: d + one period) */
+  R.after = function (ev, d) { if (!real(d) || !ev) return ""; var e = real(ev.anchor) || ev.wd != null || ev.md ? ev : Object.assign({}, ev, { anchor: d }); return R.atOrAfter(e, add(d, 1)); };
   /* the anchor: booked day, else the open ask's day for this plan, else nothing (the rule's own weekday/day-of-month is used by atOrAfter) */
   R.anchor = function (q, s) { if (!q || !q.every) return ""; if (real(q.every.anchor)) return q.every.anchor; if (real(q.when)) return q.when; var d = q.whenPend && real(q.whenPend.date) ? q.whenPend.date : "";
     if (!d && s && PR && PR.datePends) { try { (PR.datePends(s) || []).forEach(function (P) { (P.items || []).forEach(function (it) { if (!d && it && it.plan === q.id && real(it.date) && !it.free) d = (it.gone31 && it.gone31.date) || it.date; }); }); } catch (e) { } }
