@@ -77,14 +77,18 @@
   /* ---------- E4 · which written number IS the corrected datum (A s06 p16 «۴۲ ⇒ ۴۸», p15 «۵۶ ⇒ ۴۹، ۵۰ ⇒ ۴۳»; W2/W3 family) ----------
      The stale engine took every occurrence equal in digits to the old value as the datum, so «۶ × ۷ = ۴۲» (7 workers per server) became a dependant of
      «۷ تا می‌مونه» (licences left) in the same message. Provenance: the datum's own clause in its source message is recorded (cl29 ⇒ q.cl37, q.src35).
-     In that source message an equal number written BEFORE that clause is another quantity (nothing can be computed from a value not yet written:
-     «۷ تا سرور داریم، … ۶ × ۷ = ۴۲ …، … ۷ تا می‌مونه»); inside or after the clause, and in later messages, the existing matching holds
+     In that source message an equal bare small count written BEFORE that clause is another quantity («۷ تا سرور داریم، … ۶ × ۷ = ۴۲ …، … ۷ تا
+     می‌مونه»); an amount restated before the clause stays the datum; inside or after the clause, and in later messages, the existing matching holds
      («… ۴۸ تا … ۴۸ − ۴۲ = ۶» keeps «۶ ⇒ ۷», r35_stale35 A34-16). */
   E.rootKeep = function (o, r, RC, opt) { try {
       if (!r || r.st !== "old" || !r.q) return r; var q = r.q, rc = RC[o.ri] || {}, t = String(rc.t || ""), cl = String((q.oth31 ? q.cl37 : (opt && opt.clause) || q.cl37) || "").trim();   // the current correction: the clause located from the model's quote; another datum: its recorded clause
       if (!cl) return r; var i = t.indexOf(cl); if (i < 0) return r;   // the clause is not in this text ⇒ not the source message: the existing rule
       if (q.src35 && rc.mid && rc.mid !== q.src35) return r;
-      return o.s >= i ? r : null;   // written BEFORE the quoted clause ⇒ cannot be built from it (order of writing); inside or after ⇒ the existing rule
+      if (o.s >= i) return r;   // inside or after the quoted clause ⇒ the existing rule
+      /* written BEFORE the clause: only a bare small count is set apart (equal small integers collide: «۷ تا سرور» ≠ «۷ تا لایسنس»); an amount with a
+         magnitude word or a decimal («۱ میلیون و ۱۰۰», restated before her range «از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰», r31 B nB3) keeps the existing rule */
+      var after = t.slice(o.e, o.e + 14), mag = /^[\s‌]*(?:و[\s‌]+[0-9۰-۹]|هزار|میلیون|میلیارد)/.test(after);
+      return (!mag && Number.isInteger(o.v) && Math.abs(o.v) < 100 && !o.mag30) ? null : r;
     } catch (e) { return r; } };
 
   /* the clause of her message that the MODEL quoted (D.ctx31 = retract.msg): the corrected occurrence is located by the report, not by the first clause
@@ -99,8 +103,18 @@
      The contract: rests = the results that really rest on this datum; [] = none. The page's own relation reader (liveRestsOn) answered «yes/unknown»
      for «۳۰ تا کارتن لازمه … پس ۴ تا کم میاد» and «۱۲ هزار و ۵۰۰ × ۴ = ۵۰ هزار» after «کارتن ۱۸ ⇒ ۲۰ هزار» — neither holds 18 — and told her they
      «no longer hold». With an explicit [] the page only VERIFIES: a chat result is set aside only when its own text holds the old value and the
-     page's reader found a written relation from it («yes»); otherwise nothing is marked and nothing is asked. No rests sent ⇒ the existing rule. */
+     page's reader found a written relation from it («yes»), OR when the stale engine run of the same correction reached a number of that result (its
+     own derived list holds a number of the result: «۷.۵ متر مکعب میشه ۷۵۰۰ لیتر» after «۵۰ ⇒ ۶۰ متر مربع», «… ۹ میلیون و ۹۰۰ + … = ۱۲ میلیون و ۷۰۰»
+     after «۱٫۵ ⇒ ۱٫۴۴»); otherwise the mark is taken back (E37.restAfter) and nothing is asked. No rests sent ⇒ the existing rule. */
   /* an older quarantine flag of the same result loop (S35_ORDRES: the round-34 order rule) asks for that loop's old path ⇒ E6 stands aside too */
+  E.restAfter = function (R, ss, ch, chS) { var V = H("vals33"); var MAG = [1e3, 1e6, 1e9], real = function (L) { return L.filter(function (v) { return MAG.indexOf(v) < 0; }); };   // a bare «هزار/میلیون» read alone is not a number of hers
+    var reached = ss && ss.old ? real(V ? V(String(ss.old)) : []) : [];
+    (R.e37r || []).forEach(function (e) { var nums = real(V ? V(String((e.src20 && e.src20.span) || "")) : []); var hit = nums.some(function (v) { return reached.some(function (w) { return Math.abs(v - w) < 1e-9 * Math.max(1, Math.abs(v)); }); });
+      if (hit || !e.stale || e.stale.by !== R.curId) return; delete e.stale;
+      var lab = "نتیجهٔ «", k = String(e.src20.span).replace(/[«»]/g, "").slice(0, 12);
+      for (var i = ch.length - 1; i >= 0; i--) { var l = String(ch[i]); if (l.indexOf(lab) === 0 && (l.indexOf("دیگر برقرار نیست") > 0 || l.indexOf("حساب شده بود؟") > 0) && l.indexOf(k) >= 0) ch.splice(i, 1); }
+      for (var j = chS.length - 1; j >= 0; j--) { var r = String((chS[j] && chS[j].rec) || ""); if (r.indexOf(lab) === 0 && r.indexOf(k) >= 0) chS.splice(j, 1); } });
+    R.e37r = null; };
   E.restHit = function (rests, rel, hasOld) { if (!E.on() || Q().S35_ORDRES || !Array.isArray(rests) || rests.length) return null; return rel === "yes" && !!hasOld; };
 
   /* ---------- E7 · a class key («ans», «lesson») names a KIND, not a record (B36·D4, B nB1 p4) ----------

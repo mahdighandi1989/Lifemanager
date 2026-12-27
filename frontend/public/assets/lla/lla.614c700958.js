@@ -35889,14 +35889,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ---------- E4 · which written number IS the corrected datum (A s06 p16 «۴۲ ⇒ ۴۸», p15 «۵۶ ⇒ ۴۹، ۵۰ ⇒ ۴۳»; W2/W3 family) ----------
      The stale engine took every occurrence equal in digits to the old value as the datum, so «۶ × ۷ = ۴۲» (7 workers per server) became a dependant of
      «۷ تا می‌مونه» (licences left) in the same message. Provenance: the datum's own clause in its source message is recorded (cl29 ⇒ q.cl37, q.src35).
-     In that source message an equal number written BEFORE that clause is another quantity (nothing can be computed from a value not yet written:
-     «۷ تا سرور داریم، … ۶ × ۷ = ۴۲ …، … ۷ تا می‌مونه»); inside or after the clause, and in later messages, the existing matching holds
+     In that source message an equal bare small count written BEFORE that clause is another quantity («۷ تا سرور داریم، … ۶ × ۷ = ۴۲ …، … ۷ تا
+     می‌مونه»); an amount restated before the clause stays the datum; inside or after the clause, and in later messages, the existing matching holds
      («… ۴۸ تا … ۴۸ − ۴۲ = ۶» keeps «۶ ⇒ ۷», r35_stale35 A34-16). */
   E.rootKeep = function (o, r, RC, opt) { try {
       if (!r || r.st !== "old" || !r.q) return r; var q = r.q, rc = RC[o.ri] || {}, t = String(rc.t || ""), cl = String((q.oth31 ? q.cl37 : (opt && opt.clause) || q.cl37) || "").trim();   // the current correction: the clause located from the model's quote; another datum: its recorded clause
       if (!cl) return r; var i = t.indexOf(cl); if (i < 0) return r;   // the clause is not in this text ⇒ not the source message: the existing rule
       if (q.src35 && rc.mid && rc.mid !== q.src35) return r;
-      return o.s >= i ? r : null;   // written BEFORE the quoted clause ⇒ cannot be built from it (order of writing); inside or after ⇒ the existing rule
+      if (o.s >= i) return r;   // inside or after the quoted clause ⇒ the existing rule
+      /* written BEFORE the clause: only a bare small count is set apart (equal small integers collide: «۷ تا سرور» ≠ «۷ تا لایسنس»); an amount with a
+         magnitude word or a decimal («۱ میلیون و ۱۰۰», restated before her range «از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰», r31 B nB3) keeps the existing rule */
+      var after = t.slice(o.e, o.e + 14), mag = /^[\s‌]*(?:و[\s‌]+[0-9۰-۹]|هزار|میلیون|میلیارد)/.test(after);
+      return (!mag && Number.isInteger(o.v) && Math.abs(o.v) < 100 && !o.mag30) ? null : r;
     } catch (e) { return r; } };
 
   /* the clause of her message that the MODEL quoted (D.ctx31 = retract.msg): the corrected occurrence is located by the report, not by the first clause
@@ -35911,8 +35915,18 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      The contract: rests = the results that really rest on this datum; [] = none. The page's own relation reader (liveRestsOn) answered «yes/unknown»
      for «۳۰ تا کارتن لازمه … پس ۴ تا کم میاد» and «۱۲ هزار و ۵۰۰ × ۴ = ۵۰ هزار» after «کارتن ۱۸ ⇒ ۲۰ هزار» — neither holds 18 — and told her they
      «no longer hold». With an explicit [] the page only VERIFIES: a chat result is set aside only when its own text holds the old value and the
-     page's reader found a written relation from it («yes»); otherwise nothing is marked and nothing is asked. No rests sent ⇒ the existing rule. */
+     page's reader found a written relation from it («yes»), OR when the stale engine run of the same correction reached a number of that result (its
+     own derived list holds a number of the result: «۷.۵ متر مکعب میشه ۷۵۰۰ لیتر» after «۵۰ ⇒ ۶۰ متر مربع», «… ۹ میلیون و ۹۰۰ + … = ۱۲ میلیون و ۷۰۰»
+     after «۱٫۵ ⇒ ۱٫۴۴»); otherwise the mark is taken back (E37.restAfter) and nothing is asked. No rests sent ⇒ the existing rule. */
   /* an older quarantine flag of the same result loop (S35_ORDRES: the round-34 order rule) asks for that loop's old path ⇒ E6 stands aside too */
+  E.restAfter = function (R, ss, ch, chS) { var V = H("vals33"); var MAG = [1e3, 1e6, 1e9], real = function (L) { return L.filter(function (v) { return MAG.indexOf(v) < 0; }); };   // a bare «هزار/میلیون» read alone is not a number of hers
+    var reached = ss && ss.old ? real(V ? V(String(ss.old)) : []) : [];
+    (R.e37r || []).forEach(function (e) { var nums = real(V ? V(String((e.src20 && e.src20.span) || "")) : []); var hit = nums.some(function (v) { return reached.some(function (w) { return Math.abs(v - w) < 1e-9 * Math.max(1, Math.abs(v)); }); });
+      if (hit || !e.stale || e.stale.by !== R.curId) return; delete e.stale;
+      var lab = "نتیجهٔ «", k = String(e.src20.span).replace(/[«»]/g, "").slice(0, 12);
+      for (var i = ch.length - 1; i >= 0; i--) { var l = String(ch[i]); if (l.indexOf(lab) === 0 && (l.indexOf("دیگر برقرار نیست") > 0 || l.indexOf("حساب شده بود؟") > 0) && l.indexOf(k) >= 0) ch.splice(i, 1); }
+      for (var j = chS.length - 1; j >= 0; j--) { var r = String((chS[j] && chS[j].rec) || ""); if (r.indexOf(lab) === 0 && r.indexOf(k) >= 0) chS.splice(j, 1); } });
+    R.e37r = null; };
   E.restHit = function (rests, rel, hasOld) { if (!E.on() || Q().S35_ORDRES || !Array.isArray(rests) || rests.length) return null; return rel === "yes" && !!hasOld; };
 
   /* ---------- E7 · a class key («ans», «lesson») names a KIND, not a record (B36·D4, B nB1 p4) ----------
@@ -41050,7 +41064,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
            عددش حسابِ خودش را دارد یا کمیتِ دیگری است؛ «unknown» ⇒ صفحه حکم نمی‌دهد، می‌پرسد («از … حساب شده بود؟»). عددِ هم‌رقم به‌تنهایی شاهد نیست. اصلاحِ غیرِ عددی همان سنجهٔ پیشین. */
         var numD26 = /[0-9۰-۹]/.test(String(oV23)) && /[0-9۰-۹]/.test(String(nV23)), rel26 = numD26 && typeof A.liveRestsOn === "function" ? A.liveRestsOn(e.src20.span, D21 && D21.o ? D21 : { o: oV23, n: nV23 }, { src: R.src.text, ctx: herTexts25(s), clause: R.frag, results: (s.coachEv || []).filter(function (x) { return x && !x.wd && x.ok && x.how === "res" && x.src20 && x.src20.span && x !== e && String(x.at || "") < String(e.at || "~") && (!e.pk || !x.pk || x.pk === e.pk); }).map(function (x) { return String(x.src20.span); }) }) : "";
         var hit26 = rel26 ? (rel26 === "yes" || rel26 === "ask" || (rel26 === "unknown" && (num24 || hasTok20(e.src20.span, oV23)))) : (hasTok20(e.src20.span, oV23) || num24);
-        if (A.E37 && A.E37.on()) { var h37 = A.E37.restHit(R.rests, rel26, hasTok20(e.src20.span, oV23)); if (h37 != null) hit26 = h37; }   // engine37 E6 (B36·D4): the model's explicit rests []
+        if (A.E37 && A.E37.on()) { var h37 = A.E37.restHit(R.rests, rel26, hasTok20(e.src20.span, oV23)); if (h37 === false && hit26) (R.e37r = R.e37r || []).push(e); else if (h37 != null) hit26 = h37; }   // engine37 E6 (B36·D4): the model's explicit rests [] ⇒ kept only if the stale engine reaches it (E37.restAfter)
         if (!(hit26 && (!e.pk || !pk23.length || pk23.indexOf(e.pk) >= 0))) return;
         var ask26 = rel26 === "unknown" || rel26 === "ask";
         e.stale = { at: nowIso(), by: R.curId, from: R.srcId, old: clip(oV23, 60), "new": clip(nV23, 60), ask: ask26, why: ask26 ? "شاید بر «" + clip(oV23, 40) + "» بنا بود — اگر از آن حساب شده، با «" + clip(nV23, 40) + "» دوباره حساب شود" : "بر «" + clip(oV23, 40) + "» بنا بود — با «" + clip(nV23, 40) + "» دوباره حساب شود" };
@@ -41101,7 +41115,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* فقط اصلاحِ یک داده (fact/said) — اصلاحِ نتیجهٔ حسابِ خودش (step/ans، C8: «۱۷۰۰ ثانیه حدودِ ۲۸ دقیقه‌ست، نه ۱۷») داده نیست و در ثبتِ اصلاح‌ها نمی‌نشیند (D26-8 pwD1) */
     if ((!ord31 || (/^(?:fact|said)$/.test(String(R.what || "")) && !liveSt31 && !R.edit)) && !(typeof A.liveAnsRes35 === "function" && A.liveAnsRes35(R)) && typeof A.liveSessStale === "function") {   // دورِ ۳۵ (stale35، A34-13): اصلاحِ جوابِ خودش (what = ans) داده نیست — a38 ansRes35
       try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", old31: R.old || R.frag || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
-      if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); } }
+      if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); }
+      if (R.e37r && A.E37 && A.E37.on()) { try { A.E37.restAfter(R, typeof ss26 !== "undefined" ? ss26 : null, ch, chS); } catch (e37) { console.warn(e37); } } }
     /* دفترِ کارها: خودِ اصلاح یک کارِ تاریخ‌دار است (برای پرونده و کارنامه) */
     C.acts20 = (C.acts20 || []).concat([{ at: nowIso(), kind: "correction", sess: s.id, msg: R.curId, from: R.srcId, key: R.key || R.what, old: clip(R.frag, 160), "new": clip(R.fix, 160), changed: ch.length, edit: !!R.edit }]).slice(-80);
     if (!chS.length && !askS.length && !notes.length) notes.push("از آن بخشِ پیامت رکوردی ساخته نشده بود — چیزی برای عوض کردن نبود (فقط متنِ پیام اصلاح‌شده خوانده می‌شود)");
