@@ -7,7 +7,9 @@ Replay: tools/refeed6.py (her steps from run 5 = S/ml2fc_run5/<sid>/ctl, s31 t10
 prompt context equals run 5's, else PAUSE ⇒ `ok.sh SID` (still true, reuse) or `fr.sh SID 'reply' 'why'` (fresh coach reply, logged in new_replies.md);
 every coach fcast_verdict removed). Per scenario: `bash tools/run1.sh SID` then `bash tools/fin.sh SID 'fresh' 'notes' 'next'` (pushes).
 A half-done scenario is re-run from scratch (move its dir to SID_tryN, keep its gem_usage for the token count), never patched.
-Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2fc-label6`.
+Phase: **1 DONE** — all 12 run, outputs saved, 12 code-blind transcripts in S/ml2fc6/blind/ (copy kit/ml2fc/run6/blind/). Not scored. Phase 2 waits for the coordinator's seal hash of `ml2fc-label6`.
+Phase 1 real tokens (usageMetadata, gem_usage.jsonl): **129 calls / 844 009 tokens** (prompt 496 857, out 76 597, thoughts 270 555; cached 111 447); 0 non-200; no discarded tries (scored = all). All 12 harnesses stopped (own PIDs in S/ml2fc_run6/pids.txt).
+Fresh coach replies: 1 (s31 p14). Gaps recorded in new_replies.md: pwC2 t12→t13 (as run 5), tD2 t11→t12 (NEW: the cost card re-asked after t11), s31 t13→t14 (as run 5, two candidates now).
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -24,4 +26,4 @@ Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2
 | dB3 | done | 9 / 54846 | none (p3 hand-checked: only the mock-test claim span differs; run-5 prose still true) | page lines = run 5 except the mock-test claim span now starts «فکر می‌کنم …» (t2/t9) and no trailing period in the t9 quote span (model); no new page question; end store = run 5 |
 | nB1 | done | 4 / 23754 | none (FC-visible context = run 5 at every prompt) | page lines = run 5 (cmp: no difference; t4 FCEV3 held-objection line as run 5) |
 
-**Next step:** phase 1 done
+**Next step:** phase 2 — on the coordinator's seal hash of ml2fc-label6: fetch the sealed labels read-only, score per ML2FC_TOUR §4 + ruling_b5 (+addendum), run2, run3, run4, b8, run5; two need maps; write reports/ml2fc/run6.md + run6_card.md; report PASS / deep PASS vs run 5 (11/12, 6/7); loop guard: 12/12 and 7/7 with 0 defects or the FC line stops.
