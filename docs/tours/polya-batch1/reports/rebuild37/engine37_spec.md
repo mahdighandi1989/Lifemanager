@@ -50,7 +50,8 @@ meaning from her words by regex or digit equality; no rule adds a closed questio
 - **E13 one proposal per number per turn:** when several corrections land in one message, a number proposed again by a later list (computed with
   every correction of the turn applied) leaves the earlier list; an earlier list left empty goes.
 - **E11 value form:** the model's `fix` loses her colloquial copula clitic (ـه، ه، ن، ند، ست، است) after a number, «تا» or a unit/amount word, once, in
-  `replyFix`, so every path sees the same value («۱۵ تان» ⇒ «۱۵ تا», «۲۰ هزار تومنه» ⇒ «۲۰ هزار تومن»). The value itself is unchanged.
+  `replyFix`, so every path sees the same value («۱۵ تان» ⇒ «۱۵ تا», «۲۰ هزار تومنه» ⇒ «۲۰ هزار تومن»). The value itself is unchanged. When her
+  quoted old value carries the same clitic («دقیقه‌ای ۲ لیتره» ⇒ «۱٫۶ لیتره») the pair is parallel and nothing is normalised (r26 A26-34).
 - **E7 class key:** a key with no id binds by the recorded span (`over(span)`, else text containment of the quote); a known non-overlap stays.
 
 ## Open in this family (not yet rebuilt — see engine37.md «per id»)

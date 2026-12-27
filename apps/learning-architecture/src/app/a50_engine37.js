@@ -157,8 +157,13 @@
      written FORM is normalised — a colloquial «is/are» clitic on the last word (ـه، ه، ن، ند، ست، است) after a number, «تا» or a unit/amount word is
      dropped; the value and her own message are untouched. Anything else is left exactly as reported. */
   var STEM11 = /(?:[0-9۰-۹٠-٩]|(?:^|[\s‌])(?:تا|تومن|تومان|ریال|هزار|میلیون|میلیارد|متر|سانت|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|روز|هفته|ماه|سال|نفر|تیکه|تکه|عدد|درصد))$/;
-  E.fixNorm = function (fix) { if (!E.on() || typeof fix !== "string") return fix; var t = fix.trim(), m = /^(.*?)(?:[\s‌]*ـه|‌?(?:است|ست)|(?<=[0-9۰-۹٠-٩])ه{1,2}|(?<=(?:(?:^|[\s‌])تا|نفر))ن(?:د)?|(?<=(?:تومن|تومان|هزار|میلیون|میلیارد|متر|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|نفر|تیکه|تکه))ه)$/.exec(t);
-    if (!m || !m[1] || !STEM11.test(m[1].trim())) return fix; return m[1].trim(); };
+  E.fixNorm = function (fix, msg) { if (!E.on() || typeof fix !== "string") return fix; var t = fix.trim(), m = /^(.*?)(?:[\s‌]*ـه|‌?(?:است|ست)|(?<=[0-9۰-۹٠-٩])ه{1,2}|(?<=(?:(?:^|[\s‌])تا|نفر))ن(?:د)?|(?<=(?:تومن|تومان|هزار|میلیون|میلیارد|متر|کیلو|گرم|لیتر|دقیقه|ثانیه|ساعت|نفر|تیکه|تکه))ه)$/.exec(t);
+    if (!m || !m[1] || !STEM11.test(m[1].trim())) return fix;
+    /* her old value was written with the same clitic («دقیقه‌ای ۲ لیتره» ⇒ «۱٫۶ لیتره», «۱۰ متره» ⇒ «۱۴ متره»): the pair is parallel, nothing to normalise
+       (stripping one side only would make «۲ لیتره ⇒ ۱٫۶ لیتر» a different pair and reach her other «۲ لیتر», r26 A26-34) */
+    var stem = m[1].trim(), suf = t.slice(m[1].length).replace(/^[\s‌ـ]+/, ""), last = (stem.split(/[\s‌]+/).pop() || "");
+    if (msg && suf) { var M = String(msg); if (/^[0-9۰-۹٠-٩.٫]+$/.test(last) ? new RegExp("[0-9۰-۹٠-٩][\\s‌ـ]*" + suf + "(?![آ-ی])").test(M) : M.indexOf(last + suf) >= 0 || M.indexOf(last + "‌" + suf) >= 0) return fix; }
+    return stem; };
 
   /* ---------- E13 · one proposal per number in one turn (R36-D-28 shape; B nB3 p13: «۱۰ میلیون و ۴۰۰ ⇒ ۱۱ میلیون و ۸۵۰» beside «⇒ ۱۲ میلیون و ۱۵۰») ----------
      Two corrections landing in one message each listed the dependants they reached; the list of the FIRST was computed before the second applied, so
