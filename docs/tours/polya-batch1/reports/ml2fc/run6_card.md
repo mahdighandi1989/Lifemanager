@@ -1,0 +1,16 @@
+# ML2FC run 6 — RESUME card (runner, brief runners/ML2FC_RUN6.md)
+
+Page `ml2-b10` 1f3b015d, built in S/wt_ml2fc_run6 (build.py; tree in sync). Branch `ml2fc-run6`. S = /tmp/claude-0/s/967059300564/scratchpad.
+Run dirs S/ml2fc_run6/<sid>; tools S/ml2fc_run6/tools (copy in kit/ml2fc/run6/tools); blind transcripts S/ml2fc6/blind/<sid>.json (copy in kit/ml2fc/run6/blind/).
+Flags = the 36-flag run-6 set of reports/ml2fc/ml2b10_handback.md (run 5's 33 + ML2_A13D, ML2_FCHELDV, ML2_FCSUBJ; OLD_FC_COACH off). NODE_USE_ENV_PROXY=1.
+Replay: tools/refeed6.py (her steps from run 5 = S/ml2fc_run5/<sid>/ctl, s31 t10/t11 resend kept; run-5 coach prose reused only when the FC-visible
+prompt context equals run 5's, else PAUSE ⇒ `ok.sh SID` (still true, reuse) or `fr.sh SID 'reply' 'why'` (fresh coach reply, logged in new_replies.md);
+every coach fcast_verdict removed). Per scenario: `bash tools/run1.sh SID` then `bash tools/fin.sh SID 'fresh' 'notes' 'next'` (pushes).
+A half-done scenario is re-run from scratch (move its dir to SID_tryN, keep its gem_usage for the token count), never patched.
+Phase: **1 (running)** — do not score; phase 2 waits for the seal hash of `ml2fc-label6`.
+
+| sid | status | calls / tokens (real) | fresh coach replies | notes |
+|---|---|---|---|---|
+| s01 | done | 13 / 85563 | none (p14 hand-checked: only the t12 verdict quote span differs; run-5 prose still true) | page lines = run 5 except the claim span has no trailing period (t3/t8/t9) and the t12 verdict quote span is shorter «پیش‌بینیم درست بود» (model); no new page question |
+
+**Next step:** run pwC2 (bash tools/run1.sh pwC2)
