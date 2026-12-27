@@ -228,21 +228,24 @@
         return true; });
       out.forEach(function (x) { if (x.re == null || !/^prior:/.test(String(x.k || ""))) return; var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (!row || !row.acc37) return;   // only a step the page rewrote from an accepted proposal: its operands are the page's own earlier values
         var ops = V(String(row.t || "")).filter(function (v) { return !eq(v, x.v); });
-        if (ops.some(function (v) { return staleRes.some(function (r) { return r.k !== x.k && eq(r.v, v); }); })) { x.re = null; x.ask = false; x.blk35 = true; x.e37 = "stale-operand"; } });   // (b)
+        var dep9 = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };   // an operand that is itself a dependant of THIS correction is recomputed with it (tD1 «۲۰ ⇒ ۲۲» inside «۲۲٫۴»)
+        if (ops.some(function (v) { return !dep9(v) && staleRes.some(function (r) { return r.k !== x.k && eq(r.v, v); }); })) { x.re = null; x.ask = false; x.blk35 = true; x.e37 = "stale-operand"; } });   // (b)
       /* (a) no written relation known to the engine (rel ""): her own sentence must show one, «a ⟨op⟩ b میشه/= X» ending at X; otherwise no number, and a
          number of the statement / her data that is not a result she wrote is not a dependant at all («هر کیک ۱۰ تیکه میشه», «۳ تیکه می‌خورن») */
-      var restated = function (x) { return verified.some(function (y) { return y !== x && y.rel && eq(y.v, x.v); }); };
+      var W9 = function (x) { return x.v * (x.mag || 1); };   // «۲٫۷۵ میلیارد» and «۲۷۵۰ میلیون» are one value
+      var restated = function (x) { return verified.some(function (y) { return y !== x && y.rel && (eq(y.v, x.v) || eq(W9(y), W9(x))); }) || items.some(function (y) { return y !== x && y.re != null && eq(W9(y), W9(x)) && y.k !== x.k; }); };
       var REC9 = /^(?:prior:|stmt$|u\.|dl:|msg:)/;   // the session's records; single-text probes (x, res:, src, span …) carry no context and are left alone
       out = out.filter(function (x) { if (x.rel || x.e37 || !REC9.test(String(x.k || ""))) return true; if (restated(x)) return true;
         var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], T = String((row && row.t) || ""), w = sent9(T, x.raw, x.pos != null ? x.pos % 1e6 : null);
         if (w && w.rel) { x.rel9 = w.rel; return true; }
         if (w && w.res) return true;   // a result she wrote in words («… = ۵ میلیون و ۷۰۰», «پس روزی حدودِ ۱۳ دقیقه»): the engine's own reading of her chain stays
         if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || ""))) return false;   // a datum of hers, not a result
-        x.re = null; x.ask = false; x.blk35 = true; x.e37 = "no-relation"; return true; });
+        return true; });   // a ledger step: the engine's own chain through her other records stays (tD1 «۲۲٫۴ ⇒ ۲۴٫۶۴», pwD1 «۱۷۰۰ ⇒ ۱۳۶۰»)
       out.forEach(function (x) { if (x.e37 || !(x.rel || x.rel9)) return; var r9 = rel9(x.rel9 || x.rel); if (!r9) return;
         var cur = function (v) { var p = (pairs || []).filter(function (q) { return q && q.a != null && q.b != null && eq(q.a, v); })[0]; if (p) return { v: p.b, ch: true };
           var d = out.filter(function (y) { return y !== x && y.re != null && y.rel && eq(y.v, v); })[0]; if (d) return { v: d.re, ch: true }; return { v: v, ch: false }; };
-        var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && (eq(r.v, r9.a) || eq(r.v, r9.b)); })) return;
+        var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], depA = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };
+        if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && ((eq(r.v, r9.a) && !depA(r9.a)) || (eq(r.v, r9.b) && !depA(r9.b))); })) return;
         var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
         if (x.re == null && x.blk35) return;   // the engine already found an operand with no recorded origin (r35_stale35 A34-5 «۱۲۱۶۰») ⇒ stays without a number
         if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
@@ -256,6 +259,9 @@
          message) rewrites a step; a weakly linked result stays a chat result (a45, x0 = null).
      (b) the model's prior report renumbers its own one-step list (n: 1) but NAMES the step («سهم از درآمد با اجارهٔ ۱۸»): when that name contains the name of
          exactly one other ledger step («سهم از درآمد») and not the name of the step its n points to, the name decides. */
+  /* her result «⟨label⟩ = value» redoes the step whose own text computes the same «⟨label⟩ = …» (r31 B pwB2 «شیراز = ۷٫۷؛ تهران همون ۶٫۳» for «جمعِ وزنی: شیراز = …») */
+  E.sameLabel = function (res, step) { try { var m = /^[\s‌]*([^=،؛:0-9۰-۹٠-٩]{2,24}?)[\s‌]*=/.exec(String(res || "")); if (!m) return false; var lab = m[1].trim(); if (lab.length < 2) return false;
+      return new RegExp("(?:^|[\\s‌:،؛])" + lab.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s‌]*=").test(String(step || "")); } catch (e) { return false; } };
   E.nameStep = function (old, y, x, nz) { try { if (!E.on() || !old || !y || !x || !y.step) return null; var n = function (t) { return (nz ? nz(t) : String(t || "")).replace(/[\s‌]+/g, " ").trim(); };
       var sn = n(y.step), xn = n(x.step || ""); if (!sn || (xn && (sn.indexOf(xn) >= 0 || xn.indexOf(sn) >= 0))) return null;
       var C = (old.steps || []).filter(function (z) { var zn = n((z && z.step) || ""); return z && z !== x && !z.test && zn.length >= 4 && (sn.indexOf(zn) >= 0 || zn.indexOf(sn) >= 0); });

@@ -14,5 +14,5 @@ export const LLA_BUNDLE = {
     "progress": "docs/progress.52e657f9b1.json"
   },
   "github": "https://github.com/mahdighandi1989/Lifemanager/blob/main/apps/learning-architecture/docs/",
-  "js": "lla.87fb24f2f5.js"
+  "js": "lla.6b1dd215e5.js"
 };
