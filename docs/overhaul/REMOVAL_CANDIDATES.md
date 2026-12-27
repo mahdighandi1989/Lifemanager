@@ -783,3 +783,12 @@ One flag for the whole family (brief `docs/tours/polya-batch1/runners/REBUILD37.
 | `doneByTool` / `TOOLDONE_FA` — a step done right after her take-back in a tool tie | a44 `sysDone` «از راهِ دیگری برداشته شد» | the record said «از راهِ دیگری» although she used the arrived tool | C36-5 (part) |
 
 Status: code kept, flag false (= rebuilt path on). Delete only with the owner's approval.
+
+#### Round-37 dossier37b — rulings 1–3 under the same flag `APP.Q31.RB37_DOSSIER37_OLD` — 2026-12-27
+| decision | old path kept behind the flag | why | ids |
+|---|---|---|---|
+| `DS37.itemProb` — an item of coach_state with its own prob (`probs {kind: id}`, or plan/step/result `.prob`) is filed under that problem; the turn prob is the default | a45 onState files every item of a message under the turn's one prob | one message with two problems' pieces went to one side | A34-28 oA1 p16 |
+| `DS37.newProb` + a45 `newProb37` — prob "new" opens a chat problem only with the model's title and a verified quote of her words | prob "new" unverifiable ⇒ the old binding | a new problem had no id the model could name | A34-28 oA1 meeting |
+| `DS37.toolPick` / `toolOfAsk` — `sys_fit.tool` / `sys_done.tool` binds a take-back or a done step to a tool the page showed; a confirmed arrived tool is the tool she used | a44 `takeBack` re-asks «کدام؟»; `sysDone` writes «از راهِ دیگری» | her «همون بود» bound nothing; the record said «از راهِ دیگری» | C36-5 |
+
+Status: code kept, flag false (= rebuilt path on). Delete only with the owner's approval.
