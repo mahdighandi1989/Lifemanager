@@ -1,6 +1,7 @@
 # REBUILD37 · dossier37 — 📜 dossier rows, labels, binding of records to problem/tool, stage bar
 
 ## ▶ RESUME
+- **dossier37b (2026-12-27, rulings 1–3 of `ruling_dossier37.md`):** branch `rb37-dossier37b` from 8e10e48e; code ef8f56b2. Suite on the final code (`S/rb37d/suite_fb.log`): **2/50 instances defective** (the 41 earlier: 2 left — oA1 meeting and A34-15 s08 with the recorded replies, which carry none of the new fields), **0/50 look-alikes broken**, 0/9 flag sides failing; new red-first cases oA1p16 / oA1new / tC1fit / tC1done: base 10/11 red ⇒ all green. Whole-tour r31 replay re-dumped on the final code (`S/rb37d/NB`): 4,346 changed turns, **0 unexplained** (`reports/rebuild37/dossier37b_fullreplay.md`); closed questions 257 ⇒ 257. Page tests: `S/rb37d/pbB/status.txt`.
 - **Branch / worktree:** `rb37-dossier37` (pushed after every green step), worktree `S/wt_dossier37`, cut from work-branch head 2c2f3eaa (code ceb2d851).
 - **Brief:** `runners/REBUILD37.md` (dossier37 family).
 - DONE step 1: inventory `reports/rebuild37/dossier37_inventory.md` (92 ids, 394 instances = unique round×scenario rows; r36 = 79; handed-over list at its end).
