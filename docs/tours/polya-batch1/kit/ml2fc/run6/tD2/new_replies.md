@@ -1,0 +1,18 @@
+- p1: run-5 p1; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p2: run-5 p2; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p3: run-5 p3; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p4: run-5 p4; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p5: run-5 p5; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p6: run-5 p6
+- p7: run-5 p7; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p8: run-5 p8; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p9: run-5 p9; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p10: run-5 p10
+- p11: run-5 p11; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- GAP t11→t12 (NEW in run 6): after her t11 the page asks again «❓ 🎯 «هزینه رو جمع زدم: ۴۳ میلیون شد» — شد یا نشد؟» (run 5: no page question at t11); her recorded t12 does not answer it — her turn kept, no answer invented. p12 run-5 prose («… و داوریِ هزینه هم با خودت») still true beside the re-ask ⇒ reused.
+- p12: run-5 p12; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
+- p13: run-5 p13; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p14: run-5 p14; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p15: run-5 p15; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p16: run-5 p16; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p17: run-5 p17; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused

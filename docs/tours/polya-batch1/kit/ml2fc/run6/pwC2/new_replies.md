@@ -14,3 +14,4 @@
 - p14: run-5 p14; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
 - p15: run-5 p15; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
 - p16: run-5 p16; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
+- GAP t12→t13 (as runs 4 and 5): the page asks «❓ 🎯 «۵۴۳ شد.» — شد یا نشد؟» at t12; her recorded t13 does not answer it — her turn kept, no answer invented.
