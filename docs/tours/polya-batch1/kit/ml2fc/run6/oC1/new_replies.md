@@ -1,0 +1,5 @@
+- p1: run-5 p1; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p2: run-5 p2
+- p3: run-5 p3; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p4: run-5 p4; run-5 reply speaks of FC; FC-visible context identical to run 5 (where it was checked true), reused
+- p5: run-5 p5; run-5 prose checked by hand against the page (FC context / FC words), still true, reused
