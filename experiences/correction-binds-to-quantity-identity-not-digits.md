@@ -7,7 +7,7 @@ source:
   origin: "claude-code"
   imported_at: "2026-12-19T12:00:00Z"
 created_at: "2026-12-19T12:00:00Z"
-updated_at: "2026-12-19T12:00:00Z"
+updated_at: "2026-12-26T16:00:00Z"
 merged_from: []
 ---
 
@@ -70,3 +70,15 @@ if (isClaimLine(line) && containsBoundQuantity(line, pair)) event.lines.push(`�
 
 ## 🔗 References
 - مرتبط: `model-reports-state-page-validates`، `exact-arithmetic-check-of-a-persons-written-work`، `frozen-session-fixtures-turn-by-turn-reproduction`
+
+## Update 2026-12-26 — rebuild the family as ONE module after id-by-id patching stalls (Pólya REBUILD37 «engine37»)
+- **Challenge.** Six rounds of per-id fixes in the correction/take-back/stale engine (a27/a38/a45) each closed ≈ 20 ids and opened as many in paths not reached before; the PASS count stayed flat (25–26 of ~115). The defects shared one root: a decision made where the code happened to be, from equal digits or the first matching clause, instead of from a record the page itself had made.
+- **What worked.** (1) An inventory of every recorded instance of the family (555 rows over rounds 31–36) and a spec that names each decision and its single owner function. (2) A new module that owns the decisions and is called from the old entry points; one flag restores every old path. (3) Each decision reads provenance the page already holds: the pending closed ask (a take-back of a value that was only asked about changes nothing), the refused-note (a refusal for «quote not found» is re-sendable like «quote from the current message»), the clause the MODEL quoted (locates the corrected occurrence; equal digits elsewhere in the same message are other quantities), the model's explicit `rests: []`, a mind event's recorded span (a class key like `ans` names a kind, not every record of it), the step's derivation record (a take-back changes the value its rewritten steps were built on), and the unit's definition (1 min = 60 s). (4) A dev loop that snapshots the store after replaying a frozen run once and re-sends only the target turn (seconds instead of minutes per try).
+- **What bit us.** A snapshot taken on one build and replayed on another hides earlier-turn changes — the final proof must replay the whole run. Two copies of the same ledger (story and story item) count twice in a user-facing line; dedupe by step number. A test that "passes" by `|| true` is not a look-alike.
+
+### How to Apply Elsewhere
+- When per-defect fixes in one subsystem stop moving the outcome metric, stop patching: inventory every recorded instance, write one contract, and rebuild the deciding paths behind a single opt-back flag.
+- Locate the changed item by the reporter's quote, never by the first equal token; an equal token elsewhere is a different quantity until a record links it.
+- A pending question is a record: undoing an answer that was never given must withdraw the question and change nothing else.
+- A reverted value is a change too: everything that was built on the value being reverted is stale.
+- Normalise units by definition before any proportional recompute.

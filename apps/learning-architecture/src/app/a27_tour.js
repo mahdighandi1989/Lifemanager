@@ -4426,7 +4426,7 @@
   AS.CORR_RE20 = CORR20;
   /* دلیلِ رد به زبانِ ساده (سطرِ سامانه برای خودش) */
   function plainErr20(e) { e = String(e || "");
-    if (/^TB36:/.test(e)) return e.slice(5);   // دورِ ۳۶ (take36، A35-2): سطرِ راستِ دفتر، بی‌کم‌وکاست
+    if (/^TB3[67]:/.test(e)) return e.slice(5);   // engine37: TB37 = a take-back of a pending ask (a50_engine37.js E2) · دورِ ۳۶ (take36، A35-2): سطرِ راستِ دفتر، بی‌کم‌وکاست
     if (/آزمود و رد شد/.test(e)) return "آن نتیجه را خودت آزمودی و رد شد — «رد شد» همان می‌ماند؛ عددِ تازه نتیجهٔ تازهٔ توست، نه اصلاحِ حرفِ پیشین";   // دورِ ۲۳ (Q4، D23-7)
     return /هیچ پیامِ پیشین/.test(e) ? "آن تکه در پیام‌های قبلی پیدا نشد" : /همین پیامِ او نیست/.test(e) ? "مقدارِ درست در همین پیام نیامده بود" : /همان مقدارِ پیشین/.test(e) ? "مقدارِ درست با مقدارِ پیشین فرقی نداشت" :
       /به‌تنهایی|کدام عدد را اصلاح/.test(e) ? e : /پیامِ فعلی/.test(e) ? "آن تکه از همین پیامِ تازه نقل شده بود، نه از پیامِ قبلی" : /پرسش است/.test(e) ? "این پیام پرسش بود، نه اصلاح" : /دستیار یا دیگری/.test(e) ? "این اصلاحِ حرفِ دستیار یا کسِ دیگری بود، نه حرفِ خودت" : /نشانهٔ اصلاح/.test(e) ? "در این پیام نشانهٔ اصلاحِ حرفِ قبلی نبود" : e; }
@@ -4854,7 +4854,9 @@
     var fLoc = locOf(R.frag), RK = String(R.key || "").toLowerCase(), RC = CLS20[R.what] || /^$/;
     var over = function (span) { if (span == null || !fLoc) return null; var l = locOf(span); if (!l) return null; return l.s < fLoc.e && fLoc.s < l.e; };
     /* rec = {key, span}; sibs = رکوردهای هم‌پیامِ همان مجموعه */
-    var aff = function (k, span, sibs) { k = String(k || "").toLowerCase(); if (RK && k === RK) return true;
+    var aff = function (k, span, sibs) { k = String(k || "").toLowerCase();
+      if (A.E37 && A.E37.on() && RK.indexOf(":") < 0 && ((RK && k === RK) || (!RK && RC.test(k)) || (RK && RC.test(k) && k.split(":")[0] !== RK))) return A.E37.keyHit(RK, over(span), span, R.frag);   // engine37 E7 (B36·D4 nB1 p4)
+      if (RK && k === RK) return true;
       var ov = over(span); if (ov === true) return true;
       if (RK && RK.indexOf(":") > 0 && k.split(":")[0] === RK.split(":")[0]) return false;   // مدل رکوردِ معینی از همین رده را نام برد
       if (!RC.test(k)) return false;
@@ -5072,6 +5074,7 @@
            عددش حسابِ خودش را دارد یا کمیتِ دیگری است؛ «unknown» ⇒ صفحه حکم نمی‌دهد، می‌پرسد («از … حساب شده بود؟»). عددِ هم‌رقم به‌تنهایی شاهد نیست. اصلاحِ غیرِ عددی همان سنجهٔ پیشین. */
         var numD26 = /[0-9۰-۹]/.test(String(oV23)) && /[0-9۰-۹]/.test(String(nV23)), rel26 = numD26 && typeof A.liveRestsOn === "function" ? A.liveRestsOn(e.src20.span, D21 && D21.o ? D21 : { o: oV23, n: nV23 }, { src: R.src.text, ctx: herTexts25(s), clause: R.frag, results: (s.coachEv || []).filter(function (x) { return x && !x.wd && x.ok && x.how === "res" && x.src20 && x.src20.span && x !== e && String(x.at || "") < String(e.at || "~") && (!e.pk || !x.pk || x.pk === e.pk); }).map(function (x) { return String(x.src20.span); }) }) : "";
         var hit26 = rel26 ? (rel26 === "yes" || rel26 === "ask" || (rel26 === "unknown" && (num24 || hasTok20(e.src20.span, oV23)))) : (hasTok20(e.src20.span, oV23) || num24);
+        if (A.E37 && A.E37.on()) { var h37 = A.E37.restHit(R.rests, rel26, hasTok20(e.src20.span, oV23)); if (h37 === false && hit26) (R.e37r = R.e37r || []).push(e); else if (h37 != null) hit26 = h37; }   // engine37 E6 (B36·D4): the model's explicit rests [] ⇒ kept only if the stale engine reaches it (E37.restAfter)
         if (!(hit26 && (!e.pk || !pk23.length || pk23.indexOf(e.pk) >= 0))) return;
         var ask26 = rel26 === "unknown" || rel26 === "ask";
         e.stale = { at: nowIso(), by: R.curId, from: R.srcId, old: clip(oV23, 60), "new": clip(nV23, 60), ask: ask26, why: ask26 ? "شاید بر «" + clip(oV23, 40) + "» بنا بود — اگر از آن حساب شده، با «" + clip(nV23, 40) + "» دوباره حساب شود" : "بر «" + clip(oV23, 40) + "» بنا بود — با «" + clip(nV23, 40) + "» دوباره حساب شود" };
@@ -5122,7 +5125,8 @@
     /* فقط اصلاحِ یک داده (fact/said) — اصلاحِ نتیجهٔ حسابِ خودش (step/ans، C8: «۱۷۰۰ ثانیه حدودِ ۲۸ دقیقه‌ست، نه ۱۷») داده نیست و در ثبتِ اصلاح‌ها نمی‌نشیند (D26-8 pwD1) */
     if ((!ord31 || (/^(?:fact|said)$/.test(String(R.what || "")) && !liveSt31 && !R.edit)) && !(typeof A.liveAnsRes35 === "function" && A.liveAnsRes35(R)) && typeof A.liveSessStale === "function") {   // دورِ ۳۵ (stale35، A34-13): اصلاحِ جوابِ خودش (what = ans) داده نیست — a38 ansRes35
       try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", old31: R.old || R.frag || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
-      if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); } }
+      if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); }
+      if (R.e37r && A.E37 && A.E37.on()) { try { A.E37.restAfter(R, typeof ss26 !== "undefined" ? ss26 : null, ch, chS); } catch (e37) { console.warn(e37); } } }
     /* دفترِ کارها: خودِ اصلاح یک کارِ تاریخ‌دار است (برای پرونده و کارنامه) */
     C.acts20 = (C.acts20 || []).concat([{ at: nowIso(), kind: "correction", sess: s.id, msg: R.curId, from: R.srcId, key: R.key || R.what, old: clip(R.frag, 160), "new": clip(R.fix, 160), changed: ch.length, edit: !!R.edit }]).slice(-80);
     if (!chS.length && !askS.length && !notes.length) notes.push("از آن بخشِ پیامت رکوردی ساخته نشده بود — چیزی برای عوض کردن نبود (فقط متنِ پیام اصلاح‌شده خوانده می‌شود)");
@@ -5262,11 +5266,12 @@
     return { srcId: id, of: id, line: "اصلاحِ «" + clip(eFix, 40) + "» پیش‌تر هم ثبت نشده بود؛ «" + clip(eOld, 40) + "» همان‌طور که بود ماند" };
   }
   AS.tbNone36 = tbNone36;
+  if (A.E37) A.E37.h27 = { qNorm: qNorm, vals33: vals33, inV33: inV33, msgId19b: msgId19b, isUser: isUser, lastUserMsg: lastUserMsg };   // engine37 (REBUILD37): helpers the module calls
   /* دورِ ۳۶ (take36، A35-4): 🎯 هایی که مدرکِ داوری‌شان نقلِ همان پیامِ منشأ است ⇒ اصلاح کنارِ مدرک (judgedBy.corr36)، داوری با rests ِ مدل */
   function fcEv36(s, R, x) {
     var srcT = qNorm(String((R.src && R.src.text) || "")), q = qNorm(R.frag); if (!srcT || !q || srcT.indexOf(q) < 0 || typeof S.all !== "function") return null;
     var RS = x && Array.isArray(x.rests) ? x.rests.map(function (y) { return String(y || "").trim().toLowerCase(); }) : null, ch = [], chS = [], at = nowIso();
-    S.all("fcast", function (f) { var jq = f && f.judgedBy && qNorm(f.judgedBy.quote || ""); return !!jq && jq.length >= 8 && srcT.indexOf(jq.slice(0, Math.min(jq.length, 120))) === 0 && (f.outcome === "شد" || f.outcome === "نشد"); }).forEach(function (f) {
+    S.all("fcast", function (f) { var jq = f && f.judgedBy && qNorm(f.judgedBy.quote || ""); return !!jq && jq.length >= 8 && (A.E37 && A.E37.on() ? A.E37.evIn(srcT, jq, q) : srcT.indexOf(jq.slice(0, Math.min(jq.length, 120))) === 0) && (f.outcome === "شد" || f.outcome === "نشد"); })   /* engine37 E8 (A35-4 s05 p28) */.forEach(function (f) {
       var J = f.judgedBy, C36 = J.corr36 = J.corr36 || []; if (C36.some(function (c) { return c && c.by === R.curId; })) return;
       var e = { at: at, by: R.curId, src: R.srcId, frag: clip(R.frag, 160), old: clip(txtOf(R.old || ""), 80), fix: clip(txtOf(R.fix), 80) }, oc = f.outcome, lab = "🎯 «" + clip(f.q, 50) + "»";
       if (RS && RS.indexOf("verdict") >= 0) { (f.outcomeHist = f.outcomeHist || []).push({ outcome: oc, at: f.outcomeAt || "", why: "مدرکِ داوری اصلاح شد («" + e.fix + "» به‌جای «" + (e.old || e.frag) + "»)", by: R.curId, corr36: true }); delete f.outcome; delete f.outcomeAt; e.unset = oc;
@@ -5296,6 +5301,9 @@
     /* fix36b (FILTER36 D1، C pwC1 p29): هر قلمِ گزارش با پیامِ خودش سنجیده می‌شود — فرستادنِ دوبارهٔ اصلاحِ ردشده با پیامِ همان اصلاح (opt.umOf)، بقیه با پیامِ کنونیِ او؛ قلمِ ردشده کنارِ قلمِ نشسته گم نمی‌شود (RF36) */
     var RF36 = [], umOf36 = function (x) { var u = opt && typeof opt.umOf === "function" ? opt.umOf(x) : null; return u || um; };
     (Array.isArray(xs) ? (opt && opt.edit ? xs : xs.slice(0, 3)) : [xs]).forEach(function (x0) { var e036 = errs.length, u36 = umOf36(x0), r36f = u36 !== um; (function (x) { var um = u36, mid = msgId19b(um); var R = retractCheck(s, x, um, { her31: !!(opt && opt.her31), act: (opt && opt.act) || null });
+      /* engine37 E2 (REBUILD37, A36-4): take-back of a correction that is still only a pending closed ask ⇒ the ask is withdrawn, nothing changes (a50_engine37.js) */
+      if (A.E37 && A.E37.on() && !(opt && (opt.edit || opt.her31))) { var P37 = A.E37.pendTB(s, x, um); if (P37) { A.E37.pendTBApply(s, P37, um); errs.push("TB37:" + P37.line); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, src: P37.of, ok: false, err: "TB37:" + P37.line, tb37: { of: P37.of }, x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
+        var U37 = A.E37.unTB(s, x, um); if (U37) { A.E37.unTBApply(s, U37, um); x = U37.x; um = U37.um; mid = msgId19b(um); R = retractCheck(s, x, um, { her31: true, act: null }); } }
       /* پایلوتِ F8: گزارشی که نقل‌هایش وارسی شد ولی نشانه‌ای جور نبود ⇒ یک پرسشِ بسته (ذخیرهٔ «پرسیده شد»، نه اصلاح) */
       var cf31 = function () { var xq32 = JSON.parse(JSON.stringify(x)); if (R.q31 && R.q31.fixN) xq32.fix = R.q31.fixN; Q31L.push({ x: xq32, q: R.q31, hints: R.hints || [] }); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, ask31: "confirm", err: R.err, hints: R.hints || [], x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); };
       /* ادغامِ دورِ ۳۵ (merge35، A33-8 A s02 p21 «باشه، پس ۳ تا میله» روی درختِ stale35 + take35): با S35_ANS ِ stale35 اصلاحِ جوابِ p20 دیگر نتیجه را «ردشده» نمی‌کند، پس نگهبانِ
@@ -5313,7 +5321,8 @@
          اصلاح (حدس/نتیجهٔ ردشده، نشانه، …) روی آن نمی‌نشینند. پیش از ردِ گزارش: نقلِ مدل در پیامِ اصلاحِ پذیرفته‌ای هست، مقدارِ تازه در همین پیامِ اوست، و دفترِ اصلاح‌ها
          پس‌گرفتن را تأیید می‌کند (undoFind33) ⇒ فقط همان برگرداندن. قرنطینه: Q31.TK35_TBFIRST ⇒ رد مثلِ پیش. */
       if (R.err && (!R.ask31 || tbA35) && !Q31.TK35_TBFIRST && !Q31.TK33_UNDO && !(opt && opt.edit)) { try { var TB35 = tbPre35(s, x, um); if (TB35) { var U35 = undoRun35(s, TB35);
-        if (U35 && U35.ch.length) { Rs.push(TB35); res = res || { ch: [], pend: [], R: TB35, out: { changed: [], ask: [], note: "" } }; res.ch = nw24(res.ch, U35.ch, function (t) { return String(t); }); res.out.changed = nw24(res.out.changed, U35.chS, function (c) { return c.rec + "|" + c["new"]; });
+        if (U35 && U35.ch.length) { if (A.E37 && A.E37.on()) { try { var L37 = A.E37.tbLedger(s, TB35); if (L37) U35.ch.push(L37); } catch (eL37) { console.warn(eL37); } }   // engine37 E10 (A36-5)
+          Rs.push(TB35); res = res || { ch: [], pend: [], R: TB35, out: { changed: [], ask: [], note: "" } }; res.ch = nw24(res.ch, U35.ch, function (t) { return String(t); }); res.out.changed = nw24(res.out.changed, U35.chS, function (c) { return c.rec + "|" + c["new"]; });
           RL.push({ at: nowIso(), t0: TB35.t0, key: mkey(um.text), cur: mid, src: TB35.srcId, n: TB35.n, ok: true, what: TB35.what, rkey: TB35.key || "", frag: clip(TB35.frag, 160), fix: clip(TB35.fix, 160), old: clip(TB35.old || "", 160) || undefined, changes: U35.ch, pending: [], edit: false, tb35: true, undo33: { of: U35.E.cur, at: U35.E.at, n: U35.ch.length } }); return; } } } catch (e35) { console.warn(e35); } }
       /* دورِ ۳۶ (take36، A35-2): دفتر پس‌گرفتن را تأیید کرد ولی همان اصلاح خودش هیچ اثری نگذاشته بود (changes/pending تهی — «چیزی برای عوض کردن نبود») ⇒ سطرِ راست، نه پرسشِ بسته */
       if (tbA35 && !Q31.TK36_TBNO) { var E36 = U35 && U35.E, CHN36 = (U35 && U35.chain) || (E36 ? [E36] : []);
@@ -5322,7 +5331,7 @@
       if (tbA35) { cf31(); return; }   // merge35: دفتر چیزی برنگرداند ⇒ همان پرسشِ بسته
       if (R.err) { errs.push(R.err); RL.push({ at: nowIso(), key: mkey(um.text), cur: mid, ok: false, err: R.err, arith35: R.arith35 || undefined, old35: clip(txtOf(x && x.old), 60) || undefined, ask31: R.ask31 || (R.ask28 ? "which" : undefined), x: { msg: clip(txtOf(x && (x.msg || x.span)), 120), what: String((x && x.what) || ""), key: String((x && x.key) || ""), fix: clip(txtOf(x && x.fix), 120) } }); return; }
       /* دورِ ۳۳ (take33): پس‌گرفتنِ یک اصلاح ⇒ اول همان اصلاح دقیقاً برگردانده می‌شود (undo33)، بعد همان راهِ همیشگی روی رکوردهای خودِ پیامِ اصلاح می‌رود */
-      var t033 = nowIso(), U33 = null; if (!Q31.TK33_UNDO) { try { R.t0 = t033; U33 = undoRun35(s, R); if (U33) R.undo33 = true; } catch (e33) { console.warn(e33); U33 = null; } }
+      var t033 = nowIso(), U33 = null; if (!Q31.TK33_UNDO) { try { R.t0 = t033; U33 = undoRun35(s, R); if (U33) R.undo33 = true; if (U33 && A.E37 && A.E37.on()) { var L37b = A.E37.tbLedger(s, R); if (L37b && U33.ch) U33.ch.push(L37b); } }   /* engine37 E10 (A36-5) */ catch (e33) { console.warn(e33); U33 = null; } }
       /* دورِ ۳۵ (take35، R34-D-14 D tD1 p27 «۱۷۰ هم نیست، ۱۸۰ ـه»، tD3 p54؛ R32-D-14/R32-D-7): اصلاحِ یک اصلاح (پیامِ نشانه‌گرفته خودش اصلاحِ پذیرفتهٔ E است و پس‌گرفتن نیست) =
          اصلاحِ تازهٔ **همان داده** — دفترِ E می‌گوید کدام: تکه و مقدارِ پیش از E در پیامِ منشأش (E.frag، E.old). E دقیقاً برگردانده می‌شود (undoDo33، بی سطر) و اصلاح روی همان تکهٔ منشأ
          با همان موتور اعمال می‌شود؛ پس نتیجه همان است که مدل پیامِ منشأ را نشانه گرفته بود (p56 ِ tD3 نشست، p55 نه). وارسیِ همان retractCheck؛ رد شد ⇒ راهِ پیشین. قرنطینه: Q31.TK35_REBASE. */
@@ -5364,6 +5373,7 @@
       C.corrAsk31 = { at: nowIso(), cur: mid, k: mkey(um.text), q: qT31, items: Q31L, state: "open" };
       ask31 = { q: qT31, line: "❓ " + qT31 + " (بله / نه — تا نگویی، چیزی عوض نمی‌شود.)" };
       if (!(opt && opt.edit) && Q31L.every(function (y) { return y.q && y.q.rej && y.q.rej.model32; })) { var r32 = rejStore32(s, C.corrAsk31, String(um.text || ""), mid, "model"); ask31 = { q: qT31, line: r32, done32: true }; } }
+    if (res && Array.isArray(res.ch) && A.E37 && A.E37.on()) res.ch = A.E37.dedupeCh(res.ch);   // engine37 E13 (R36-D-28 shape): one proposal per number per turn
     if (ask31 && ask31.done32) { }   // دورِ ۳۲ (ask32): retNote را rejStore32 گذاشت
     else if (ask31 && !res) C.retNote = { key: mkey(um.text), cur: mid, ask31: ask31.q, refused: [], frag: clip(Q31L.map(function (y) { return y.q.old; }).join("، "), 120), fix: clip(Q31L.map(function (y) { return y.q.fix; }).join("، "), 120), ch: [], pend: [], shown: "", same: !!(opt && opt.same),
       res: { changed: [], ask: [], note: "صفحه پیش از عوض کردن از خودش پرسید «" + ask31.q + "» — تا «بله» نگفته، چیزی عوض نشد" } };
@@ -5496,6 +5506,7 @@
   function snap36(s, um) { var k = String(s.id || "") + "|" + msgId19b(um); if (!SN36 || SN36.k !== k) { var N = s.coach && s.coach.retNote; SN36 = { k: k, N: N ? JSON.parse(JSON.stringify(N)) : null, used: [] }; } return SN36; }
   function cands36(s, N0, um) { if (Q31.M36_RETRY || !N0) return []; var U = (s.msgs || []).filter(isUser), i = U.indexOf(um); if (i < 1) return [];
     var p1 = msgId19b(U[i - 1]), p2 = i >= 2 ? msgId19b(U[i - 2]) : "", CUR = /پیامِ فعلی/, L = [];
+    if (A.E37 && A.E37.on()) CUR = { test: A.E37.resendOk };   // engine37 E3 (REBUILD37, B36·D5): a refusal for a quote not found is re-sendable too
     if ((N0.refused || []).some(function (e) { return CUR.test(String(e)); })) L.push({ cur: N0.cur, fix: N0.fix, frag: N0.frag });
     (N0.refused36 || []).forEach(function (e) { if (e && CUR.test(String(e.err || ""))) L.push({ cur: e.cur, fix: e.fix, frag: e.frag, carried: !!e.carried }); });
     return L.filter(function (c) { return c.cur && c.cur !== msgId19b(um) && (c.cur === p1 || (c.carried && c.cur === p2)) && qNorm(c.fix || ""); }); }
@@ -5550,6 +5561,7 @@
           if (run.res.ch.length) { var CH26 = run.res.ch, top26 = CH26.slice(0, 4), key26 = CH26.slice(4).filter(function (t) { return /^عددهای حساب‌شده|دیگر برقرار نیست|حساب شده بود؟|کهنه|^دفترِ «کارِ پیشینِ تو»|داوریِ/.test(String(t)); }), rest26 = CH26.length - top26.length - key26.length;
             info = "✓ اصلاح شد: " + top26.concat(key26).join(" · ") + (rest26 > 0 ? " · و " + fa(rest26) + " تغییرِ دیگر" : "") + askUser20(run.res.out); }
           else info = askUser20(run.res.out, true); }
+        else if (run && run.errs.length && A.E37 && A.E37.errLine(run.errs[0])) info = A.E37.errLine(run.errs[0]);   // engine37 E2
         else if (run && run.errs.length) info = s.coach && s.coach.retNote && s.coach.retNote.res && (s.coach.retNote.res.ask || []).some(function (q) { return q.field === "value"; }) ? "مقدارِ درست را نگفتی — چه بود؟ (چیزی عوض نشد.)" : "این اصلاح انجام نشد: " + plainErr20(run.errs[0]) + " — چیزی عوض نشد.";
         if (run && run.ask31) info = (info ? info + " · " : "") + run.ask31.line;   // پایلوتِ F8: پرسشِ بسته
         /* fix36b (D1): قلمی که کنارِ قلمِ نشسته رد شد به خودش هم گفته می‌شود — یک سطرِ ساده، نه سکوت */
@@ -5775,6 +5787,7 @@
     if (o.coach_state && typeof o.coach_state === "object" && !acts.some(function (x) { return x && x.do === "coach_state"; })) acts.push(Object.assign({ do: "coach_state" }, o.coach_state));
     if (o.retract && typeof o.retract === "object") { var cs = acts.filter(function (x) { return x && x.do === "coach_state"; })[0]; if (cs) { if (!cs.retract) cs.retract = o.retract; } else acts.push({ do: "coach_state", retract: o.retract }); }
     acts.forEach(function (x) { if (x && x.do === "coach_state" && x.taste && typeof x.taste === "object") x.taste = txtOf(x.taste) ? { text: txtOf(x.taste) } : x.taste; });
+    if (A.E37 && A.E37.on()) acts.forEach(function (x) { if (!x || x.do !== "coach_state" || !x.retract) return; (Array.isArray(x.retract) ? x.retract : [x.retract]).forEach(function (r) { if (r && typeof r === "object" && typeof r.fix === "string") { var f37 = A.E37.fixNorm(r.fix, txtOf(r.msg || r.span || "")); if (f37 !== r.fix) { r.fix37 = r.fix; r.fix = f37; } } }); });   // engine37 E11 (C36-10, R35-D-30): her copula clitic off the reported value, once, for every path
     return o;
   };
   var CLAIM20 = /(?:عوض|اصلاح|درست|تصحیح)[\s‌]*(?:شد|کردم|کردیم)(?![آ-ی])|تغییر[\s‌]*(?:دادم|داده[\s‌]*شد)|(?:باز|ساخته|ثبت)[\s‌]*(?:شد|کردم)(?![آ-ی])|بازش[\s‌]*کردم|انجام[\s‌]*دادم/;
