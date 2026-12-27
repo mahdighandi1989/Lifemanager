@@ -22,15 +22,35 @@ reader over the model's explicit report, or from a lookup that demanded the quot
 record the page itself made (pending ask, refused note, the model's quoted clause, the event's recorded span, the evidence quote, the step's
 derivation record) or a unit definition. One decision = one function in `APP.E37`; the old files call it at their existing entry points.
 
-## Per id (blocking list of the brief)
-| id | result | proof |
-|---|---|---|
-| A36-4 (A s06 p15) | see suite table | E2 / E2b / E4 |
-| A35-4 (A s05 p28) | see suite table | E8 |
-| R35-D-10 (D dp2 p9–p10) | see suite table | E1 |
-| B36·D5 (B nB3 p12–p13) | see suite table | E3 |
-| B36·D4 (B nB2 p8, nB1 p4) | see suite table | E6, E7 |
-| A36-5 (A s01 p74–p75) | see suite table | E10 |
-| C s23 proposals (C36-10, C32-7) | OPEN | kind O in the suite |
+## Per id (blocking list of the brief) — suite `tests/test_tour1_r37_engine37.js`, head 9220a81c vs base 6c809fa7
+| id | result | proof (suite check; base ⇒ head) | rule |
+|---|---|---|---|
+| A36-4 (A s06 p15–p16) | FIXED | p15 «↩ اصلاحِ «۸ تا» را پس گرفتی — هنوز ثبت نشده بود …؛ آن پرسش کنار رفت … چیزی عوض نشد.» (no new correction, no «۵۶ ⇒ ۴۹/۵۰ ⇒ ۴۳») red ⇒ green; p16 «همون ۸ درسته» lands 8, no «۴۲ ⇒ ۴۸» | E2, E2b, E4 |
+| A35-4 (A s05 p28) | FIXED | «🎯 «جلسهٔ هفتگیِ شنبه ۹ آبان …» (⇐ شد): مدرکِ داوری‌اش همین جمله بود — اصلاحت («۸۰ دقیقه» به‌جای «یک ساعت و نیم») کنارِ مدرک ثبت شد …», never «چیزی ثبت نشده بود» red ⇒ green | E8 |
+| R35-D-10 (D dp2 p9–p10) | FIXED | «۲۰۰ ⇒ ۱۲۰۰» (1 min), «۲۰۰ ⇒ ۶۰۰» (½ min), never 20/10 red ⇒ green | E1 |
+| B36·D5 (B nB3 p12–p13) | FIXED | p13 «↩ اصلاحِ «۲۸ نفر» را پس گرفتی … («۲۷»)», no «اصلاحِ «۲۷» انجام نشد» red ⇒ green; p12 inexact quote still refused | E3 |
+| B36·D4 (B nB2 p8, nB1 p4) | FIXED | nB2: no «دیگر برقرار نیست — بر «۱۸ هزار» بنا بود» red ⇒ green (450 ⇒ 600 kept); nB1: the 12.7 M mind event stays red ⇒ green | E6, E7 |
+| A36-5 (A s01 p74–p75) | FIXED (residual OPEN) | ««کارِ پیشینِ تو»: گام‌های ۱، ۲ که با «۱۹ میلیون» بازنویسی کرده بودی کهنه شد — با «۱۸ میلیون» دوباره حساب شود», step 2 ⟳ red ⇒ green. Residual (kind O): her «با ۱۸ همون ۳۷ درصده» rebinds step 1 (prior rebind, a45 — same root as R36-D-17/18) | E10 |
+| C s23 proposals (C36-10, C32-7) | PARTLY: the clitic FIXED (C36-10 «۱۵ تان» red ⇒ green, also B34·D8 «تومنه»); the recomputes OPEN | open (kind O): p17 «۳ ⇒ ۳٫۳۳» (right 3.75), p21 «۱۰ ⇒ ۱۶» (a datum proposed), p25 «۳٫۷۵ ⇒ ۳٫۳۳» — root: the class-(ج) implicit one-op relation of staleCore25 chooses operands from the message, not from her written derivation; not rebuilt | E11 |
+| R36-D-28 shape (B nB3 p13, newly reached once B36·D5 lands) | FIXED | one value per number per turn («۱۰ میلیون و ۴۰۰ ⇒ ۱۲ میلیون و ۱۵۰» only) | E13 |
 
-(tables filled at hand-back)
+## Suite numbers (red-first)
+- base 6c809fa7: **11/12 defect checks red** (the 12th, «no ۴۲ ⇒ ۴۸ at p16», cannot be red on base: base never reaches that shape), 10/10 look-alikes green, flag checks green (they assert the old path), kind-O open 4.
+- head 9220a81c: **28/28 green** (12 defect, 10 look-alike, 6 flag two-sided) + kind-O open **4** (A36-5 residual, C s23 ×3).
+- Remaining defect instances: base 15 (11 + 4) ⇒ head **4** (≤ ⅓: 4/15 = 0.27); 0 look-alikes broken.
+
+## Whole-tour r31 replay (BASE `S/fix36b/NEW112` = dump of the identical work-branch build; NEW `S/rb37e/NEW112`; NONREPRO excluded)
+`{"runs":112,"turns":8281,"changed":257,"excluded":199}` — 16 runs. Attribution with a flag-on dump of the 16 runs (`S/rb37e/OFF`, `RB37_ENGINE37_OLD`) and hunk check (`S/rb37e/cls.js`, `mix.js`):
+| class | turns | runs |
+|---|---|---|
+| intended — E11 (her clitic off the reported value: «۱۵ متره ⇒ ۱۵ متر», «۱۴۰ ساعته ⇒ ۱۴۰ ساعت», «۲۸ دقیقه‌ست ⇒ ۲۸ دقیقه», «ثانیه‌ست» garbage gone, «۳۰ه ⇒ ۳۰», «۱۵ تان ⇒ ۱۵ تا», «۱۹ میلیونه ⇒ ۱۹ میلیون», «بین ۷۰۰ تا ۹۰۰ هزاره ⇒ … هزار»); NEW ≠ OFF only in those tokens (471 field hunks), OFF = BASE elsewhere | 231 | B_aB3 12, B_pwB1 10, B_s18 32, C_aC3 17, C_oC1 34, C_s23 86, D_pwD1 40 |
+| environment — row order with equal timestamps | 20 | A_pwA2 3, A_s01 2, D_arD2 1, D_tD2 5, B_s19 9 (FC order; known drift) |
+| environment — page path in the dump | 2 | C_tC1, C_tC1t |
+| environment — known drift (A_s05 71/77 PID numbering, fix36b KNOWN; A_tA1 page url) | 4 | A_s05 3, A_tA1 1 |
+| **unexplained** | **0** | |
+No changed turn carries a defect (every E11 change replaces her clitic form with the value; no number changed). The blocking shapes are round-36 shapes, not in the r31 runs — they are proven by the suite.
+
+## Closed questions to her
+Whole-tour r31 (`S/fix36b/qcount.js`): **257 ⇒ 257** (two asks reworded by E11). Suite turns: A36-4 withdraws the pending ask (no new one); B36·D5 removes the later «❓ اصلاحِ «۲۸ نفر» به «۲۷»؟»; none added.
+
+
