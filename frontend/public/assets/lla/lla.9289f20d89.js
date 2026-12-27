@@ -41381,8 +41381,6 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     /* دورِ ۳۶ (take36، C25-8): ردِ حدسی که از همان پیام بود و مدل گفت بر این مقدار بنا نیست سرِ جایش ماند — راست، نه «چیزی ثبت نشده بود» */
     if ((o.kept36 || []).length) return "اصلاحت رسید. " + o.kept36.slice(0, 2).map(function (g) { return "سرانجامِ حدسِ «" + clip(g, 50) + "» («رد شد») سرِ جایش ماند — به گزارشِ مربی بر این مقدار بنا نبود"; }).join(" · ") + "؛ چیزِ دیگری از آن بخشِ پیامت ثبت نشده بود.";
     if ((o.kept32 || []).length) return "اصلاحت رسید. " + o.kept32.slice(0, 2).map(function (k) { return "حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"; }).join(" · ") + ".";
-    /* rebuild37b (date37b, C31-47): the same message moved an open date question — that is its effect (the question above), not «nothing to change» */
-    try { if (A.D37 && A.D37.movedAsk(AS._turnSession || (AS.cur ? AS.cur() : null))) return A.D37.MOVED; } catch (e37) { }
     return "اصلاحت رسید، ولی از آن بخشِ پیامت چیزی در صفحه ثبت نشده بود — چیزی برای عوض کردن نبود.";
   }
   AS.askUser20 = askUser20;
@@ -61152,7 +61150,6 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       items.forEach(function (z) { free28(z); try { if (A.D37) A.D37.relabel(s0, t, z); } catch (e37) { } });   /* دورِ ۲۸ (C92): «امروز خودش X است» فقط وقتی امروز X است · rebuild37 (R36-D-10): a moved question shows her corrected words */
       var old = s0.datePend; if (old && (old.state === "open" || old.state === "waiting") && (old.items || []).length) { old.state = "waiting"; (s0.dateWait = s0.dateWait || []).push(old); }
       s0.datePend = { at: nowISO(), msg: at, d0: today(), state: "open", items: items }; dirty = true;
-      try { if (A.D37) A.D37.fixNothing(s0); } catch (e37) { }   /* rebuild37b (C31-47) */
       var amb = items.filter(function (z) { return z.amb; }), sure = items.filter(function (z) { return !z.amb && z.src !== "model" && !z.pred; }), mod = items.filter(function (z) { return !z.amb && z.src === "model" && !z.pred; }), L = [];
       var fcS29 = items.filter(function (z) { return !z.amb && z.pred; });
       var was27 = function (z) { return z.was && z.was !== z.date ? " (به‌جای " + fdate(z.was) + ")" : ""; };
@@ -68878,14 +68875,6 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   D.resent = function (s0, at, what) { if (!D.on() || !s0) return false; var w = nrm(what).replace(/[.!؟?]+$/, ""); if (w.length < 16) return false;
     return (s0.msgs || []).some(function (m) { if (!(m && m.role === "user" && String(m.at || "") < String(at || "") && !/^\s*\[/.test(String(m.text || "")))) return false; var x = nrm(m.text); if (x.indexOf(w) >= 0) return true;
       return String(m.text || "").split(/[.!؟?\n]+/).some(function (z) { var e = nrm(z).replace(/^[\s،,]+|[\s،,]+$/g, ""); return e.length >= 24 && e.length >= 0.65 * w.length && w.indexOf(e) >= 0; }); }); };   /* the earlier sentence is (most of) this one — not just the same date phrase (r32 dB2 «سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر.») */
-  /* C31-47 (C s22 p22/p24): the correction moved an open date question (asked again «(به‌جای …)» from this very message) — the retract line must not say
-     «چیزی برای عوض کردن نبود» (a27 askUser20 asks this) */
-  D.movedAsk = function (s) { if (!D.on() || !s) return false; var P = s.datePend, U = (s.msgs || []).filter(function (m) { return m && m.role === "user"; }), u = U[U.length - 1];
-    return !!(P && u && String(P.msg || "") === String(u.at || "") && (P.items || []).some(function (z) { return z && z.was && z.was !== z.date; })); };
-  D.MOVED = "اصلاحت رسید: پرسشِ روزِ همان کار با روزِ تازه دوباره پرسیده شد — تا «آره» نگویی ثبت نمی‌شود.";
-  /* the retract line may already be in the chat when the date reader moves the question (order of the turn): rewrite that one line of this turn */
-  D.fixNothing = function (s) { if (!D.movedAsk(s)) return false; var M = s.msgs || [], k = -1, n = 0; M.forEach(function (m, i) { if (m && m.role === "user") k = i; });
-    for (var i = k + 1; i < M.length; i++) if (M[i] && M[i].role === "sys" && /چیزی برای عوض کردن نبود/.test(String(M[i].text || ""))) { M[i].text0 = M[i].text; M[i].text = D.MOVED; n++; } return n > 0; };
   D.noAct = function (what) { if (!D.on()) return false; var x = " " + nrm(what).replace(/[.!؟?،,:؛]/g, " ").replace(/([آ-ی]{2,})(?:ه|ـه|ست|است)(?= |$)/g, function (m0, w) { return /^(?:آبان|آذر|مهر|دی|بهمن|اسفند|تیر|خرداد|مرداد|شهریور|فروردین|اردیبهشت)$/.test(w) ? w : m0; }) + " ";
     var y = x; for (var i = 0; i < 3; i++) y = (" " + y + " ").replace(DAYW, " "); return y.replace(/\s+/g, "").length === 0; };
 

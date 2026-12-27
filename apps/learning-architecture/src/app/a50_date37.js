@@ -112,14 +112,6 @@
   D.resent = function (s0, at, what) { if (!D.on() || !s0) return false; var w = nrm(what).replace(/[.!؟?]+$/, ""); if (w.length < 16) return false;
     return (s0.msgs || []).some(function (m) { if (!(m && m.role === "user" && String(m.at || "") < String(at || "") && !/^\s*\[/.test(String(m.text || "")))) return false; var x = nrm(m.text); if (x.indexOf(w) >= 0) return true;
       return String(m.text || "").split(/[.!؟?\n]+/).some(function (z) { var e = nrm(z).replace(/^[\s،,]+|[\s،,]+$/g, ""); return e.length >= 24 && e.length >= 0.65 * w.length && w.indexOf(e) >= 0; }); }); };   /* the earlier sentence is (most of) this one — not just the same date phrase (r32 dB2 «سه‌شنبه‌ی هفته‌ی بعد، ۱۰ آذر.») */
-  /* C31-47 (C s22 p22/p24): the correction moved an open date question (asked again «(به‌جای …)» from this very message) — the retract line must not say
-     «چیزی برای عوض کردن نبود» (a27 askUser20 asks this) */
-  D.movedAsk = function (s) { if (!D.on() || !s) return false; var P = s.datePend, U = (s.msgs || []).filter(function (m) { return m && m.role === "user"; }), u = U[U.length - 1];
-    return !!(P && u && String(P.msg || "") === String(u.at || "") && (P.items || []).some(function (z) { return z && z.was && z.was !== z.date; })); };
-  D.MOVED = "اصلاحت رسید: پرسشِ روزِ همان کار با روزِ تازه دوباره پرسیده شد — تا «آره» نگویی ثبت نمی‌شود.";
-  /* the retract line may already be in the chat when the date reader moves the question (order of the turn): rewrite that one line of this turn */
-  D.fixNothing = function (s) { if (!D.movedAsk(s)) return false; var M = s.msgs || [], k = -1, n = 0; M.forEach(function (m, i) { if (m && m.role === "user") k = i; });
-    for (var i = k + 1; i < M.length; i++) if (M[i] && M[i].role === "sys" && /چیزی برای عوض کردن نبود/.test(String(M[i].text || ""))) { M[i].text0 = M[i].text; M[i].text = D.MOVED; n++; } return n > 0; };
   D.noAct = function (what) { if (!D.on()) return false; var x = " " + nrm(what).replace(/[.!؟?،,:؛]/g, " ").replace(/([آ-ی]{2,})(?:ه|ـه|ست|است)(?= |$)/g, function (m0, w) { return /^(?:آبان|آذر|مهر|دی|بهمن|اسفند|تیر|خرداد|مرداد|شهریور|فروردین|اردیبهشت)$/.test(w) ? w : m0; }) + " ";
     var y = x; for (var i = 0; i < 3; i++) y = (" " + y + " ").replace(DAYW, " "); return y.replace(/\s+/g, "").length === 0; };
 

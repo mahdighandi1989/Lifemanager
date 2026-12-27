@@ -5569,8 +5569,6 @@
     /* دورِ ۳۶ (take36، C25-8): ردِ حدسی که از همان پیام بود و مدل گفت بر این مقدار بنا نیست سرِ جایش ماند — راست، نه «چیزی ثبت نشده بود» */
     if ((o.kept36 || []).length) return "اصلاحت رسید. " + o.kept36.slice(0, 2).map(function (g) { return "سرانجامِ حدسِ «" + clip(g, 50) + "» («رد شد») سرِ جایش ماند — به گزارشِ مربی بر این مقدار بنا نبود"; }).join(" · ") + "؛ چیزِ دیگری از آن بخشِ پیامت ثبت نشده بود.";
     if ((o.kept32 || []).length) return "اصلاحت رسید. " + o.kept32.slice(0, 2).map(function (k) { return "حسابِ «" + clip(k.t, 60) + "» ِ خودت همان ماند — حسابش درست است و با «" + clip(k.n, 30) + "» به‌جای «" + clip(k.o, 30) + "» غلط می‌شد؛ صفحه آن را بازنویسی نکرد"; }).join(" · ") + ".";
-    /* rebuild37b (date37b, C31-47): the same message moved an open date question — that is its effect (the question above), not «nothing to change» */
-    try { if (A.D37 && A.D37.movedAsk(AS._turnSession || (AS.cur ? AS.cur() : null))) return A.D37.MOVED; } catch (e37) { }
     return "اصلاحت رسید، ولی از آن بخشِ پیامت چیزی در صفحه ثبت نشده بود — چیزی برای عوض کردن نبود.";
   }
   AS.askUser20 = askUser20;

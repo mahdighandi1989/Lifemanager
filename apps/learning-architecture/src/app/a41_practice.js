@@ -4768,7 +4768,6 @@
       items.forEach(function (z) { free28(z); try { if (A.D37) A.D37.relabel(s0, t, z); } catch (e37) { } });   /* دورِ ۲۸ (C92): «امروز خودش X است» فقط وقتی امروز X است · rebuild37 (R36-D-10): a moved question shows her corrected words */
       var old = s0.datePend; if (old && (old.state === "open" || old.state === "waiting") && (old.items || []).length) { old.state = "waiting"; (s0.dateWait = s0.dateWait || []).push(old); }
       s0.datePend = { at: nowISO(), msg: at, d0: today(), state: "open", items: items }; dirty = true;
-      try { if (A.D37) A.D37.fixNothing(s0); } catch (e37) { }   /* rebuild37b (C31-47) */
       var amb = items.filter(function (z) { return z.amb; }), sure = items.filter(function (z) { return !z.amb && z.src !== "model" && !z.pred; }), mod = items.filter(function (z) { return !z.amb && z.src === "model" && !z.pred; }), L = [];
       var fcS29 = items.filter(function (z) { return !z.amb && z.pred; });
       var was27 = function (z) { return z.was && z.was !== z.date ? " (به‌جای " + fdate(z.was) + ")" : ""; };
