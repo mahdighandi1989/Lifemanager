@@ -69423,7 +69423,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (pos) { var GA = growAt(o0, a, pos.o || null), GB = growAt(n0, b, pos.n || null);
       if (GA && GB && (GA.t !== a || GB.t !== b)) { if (pos.kind === "diff" && !sameQty(pos, GA, GB)) return { o: "", n: "", none: true }; return { o: GA.t, n: GB.t }; }
       var ga0 = grow(o0, a), gb0 = grow(n0, b);
-      if (ga0 && gb0 && (ga0 !== a || gb0 !== b)) return { o: "", n: "", none: true };   /* only a first-match growth existed: not at the change ⇒ no pair */
+      if (ga0 && gb0 && (ga0 !== a || gb0 !== b)) return pos.kind === "diff" ? { o: "", n: "", none: true } : { o: ga0, n: gb0 };   /* diff: only a first-match growth existed, not at the change ⇒ no pair; her fragment's place unknown to grow ⇒ the earlier pair */
       if (hasD(a) && hasD(b)) return a !== oo || b !== nn ? { o: a, n: b } : null;
       return null; }
     var ga = grow(o0, a), gb = grow(n0, b);
