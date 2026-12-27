@@ -107,7 +107,8 @@ like('D31-27~no-when', 'D_xR', 3, FCW(7, '۵۵ درصد مطمئنم داداش�
 like('D31-27~day-in-text', 'D_xR', 3, FCW(9, '۴۰ درصد مطمئنم فردا بارون میاد.', { text: 'فردا بارون میاد', p: 40 },
   '(y, td) => ({ bad: !(y && (y.due === APP.addDays(td, 1) || y.duePend === APP.addDays(td, 1))), why: y })'));
 // — date37b look-alikes for the cheap fixes —
-like('C31-47~nothing-moved-line', 'A_s05', 256, `(() => { const L = __H37.after(/جلسهٔ شنبه یک ساعت و نیم نبود/) || []; return { bad: !L.some(x => /چیزی برای عوض کردن نبود/.test(x)), why: L }; })()`);
+/* merge37 (INTERACTION with engine37 A35-4): this turn is engine37's A35-4 instance — the correction now lands beside the 🎯 evidence; the look-alike is «the correction's own line is there, and no date question is asked for it» */
+like('C31-47~nothing-moved-line', 'A_s05', 256, `(() => { const L = __H37.after(/جلسهٔ شنبه یک ساعت و نیم نبود/) || []; return { bad: !L.some(x => /چیزی برای عوض کردن نبود|^✓ اصلاح شد/.test(x)) || L.some(x => /درست است؟/.test(x) && /جلسهٔ شنبه/.test(x)), why: L }; })()`);
 like('A33-7~new-day-booked', 'A_s02', 251, `(() => { const M = (__H37.s().msgs || []).map(m => String(m.text || '')); return { bad: !M.some(x => /^✓ به گفتهٔ خودت ثبت شد/.test(x) && /بارگیری افتاد شنبه ۱۴ آذر/.test(x)), why: M.filter(x => /بارگیری/.test(x)) }; })()`);
 like('R35-D-3~sketch-still-asked', 'D_s34', 42, `(() => { const M = (__H37.s().msgs || []).filter(m => m.role === 'sys').map(m => String(m.text || '')); return { bad: !M.some(x => /اسکیس/.test(x) && /درست است؟/.test(x)), why: M.filter(x => /اسکیس/.test(x)) }; })()`);
 
