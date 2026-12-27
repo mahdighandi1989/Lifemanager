@@ -8,4 +8,6 @@
 - h1 suite: 7/35 defective (D31-27, A33-7 FIXED), but A33-7's own turn changed two recorded look-alike lines and the booked row kept the old text; C31-47 and R35-D-3 not fixed (C31-47: the retract line is written before the date reader moves the question; R35-D-3: no retract record — the model sent plan.same, and the same-path is not reached for that message).
 - commit ab1987a7: A33-7 — the linked plan carries her newest words (one record, `textHist` keeps the old); the two A_s02 lines left LOOKALIKES.json (instance turn); C31-47 — `D37.fixNothing` rewrites that line of the turn after the move; the R35-D-3 attempt reverted (no verifiable record ⇒ OPEN).
 - FINAL candidate build S/date37b/h3.html. RUNNING: suite s3a/s3b, full replay S/date37b/N3 (bases S/fix36b/NEW112 and S/date37/FINAL = 52f201a6), pass-B 66 in 3 lanes (S/date37b/pb, tests of wt_date37b).
+- C31-47 attempts (deferred rewrite in datePend, then in an afterTurnHook) did not change the recorded turn: the «چیزی برای عوض کردن نبود» note is composed by the a27 retract path (askUser20) independently of the date reader ⇒ reverted (7cba836b), OPEN with that root.
+- FINAL build = S/date37b/h5.html (commit 7cba836b): code diff vs 52f201a6 = D31-27 (`fcast[].when`) + A33-7 only. RUNNING on it: suite s5a/s5b, flag-on suite next, full replay S/date37b/N5, pass-B 66 (S/date37b/pb).
 
