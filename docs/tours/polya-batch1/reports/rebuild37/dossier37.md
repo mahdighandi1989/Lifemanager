@@ -21,3 +21,9 @@
 
 Remaining on final: A34-28 oA1 meeting calc under the handshake 📜 (that message carried no prob — ruling `prob:"new"`), A34-15 s08 side calcs (no prob — model-missed), C36-5 ×2 (the replay never reaches the two-tool tie: the round-36 kit's territory build is not in the fixture, the tools «are not in this page version» — unverified on replay, base fails the same way). Changed: oA1 p16 — one message holding her job decision and the handshake calc; the coach's prob c:0 now files the whole row under the handshake (base filed it under the job) — ruling: per-item prob.
 Instances passing on base too (not reproduced by replay): B32·D13 nB3, A35-1 s09.
+
+## Whole-tour r31 replay (BASE = work-branch build ceb2d851 `S/rb37d/B112`; NEW = final code, `S/rb37d/N112g`)
+- 8,281 turns, 4,350 changed, **0 unexplained** — every changed line classified: `reports/rebuild37/dossier37_fullreplay.md` (tool `S/rb37d/tools/attr.js`; NONREPRO turns of the C206 list = environment; D_s31 #39/45–47 differ between two base replays (B112 vs B2) = environment).
+- Most changed lines are labels repeated in every later turn's snapshot (A34-8 «روزی برایش ثبت نشده», A35-1 heads, A36-2), the folded «↪» column and the clipped view window they shift. Ownership moves (1,627 lines in 8 runs) checked by hand: B nB1 (two live_new in one turn — the B28·D9 shape), D tD3/tD1, A s03, C s25, B oB1, A s10 (her not-landed corrections now in the 📜 of the problem whose message they correct — DS37.ownerAt), C s24 (the runner's own eval clicks the first folded offer and moves a row — caused by the fold).
+- NEW was dumped on final5 (d1db57b2) and the 10 runs that the later narrowing commits (b7eb9e33, 9ac51927) can reach (every run with an ownership change, + B_s12, B_aB2) re-dumped on the final code; the narrowing guards cannot fire in runs without an ownership change.
+- Closed questions to her (S/m36/qcount.js): **257 ⇒ 257** (window and full).
