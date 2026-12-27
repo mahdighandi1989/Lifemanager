@@ -777,3 +777,10 @@ One flag for the whole rebuilt family (date / plan / recurring / deadline reader
 | deadline_done of an unconfirmed deadline `D37.deadlineDone` | a33 deadline_done quiet refusal only | no effect, the «روزش گذشت — انجام شد؟» row stayed | B36·D1 |
 Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
 
+### Round-37 date37b — same flag `APP.Q31.RB37_DATE37_OLD` (a41_practice.js, a27_tour.js, a50_date37.js) — 2026-12-27
+| decision (owner now) | old path kept behind the flag | what the old path did | ids |
+|---|---|---|---|
+| 🎯 due from her own day words `D37.whenOk` + a41 `PR.bookPred` | due read from the outcome text only | a forecast whose day she gave in another clause («تا پس‌فردا انجامش میدم») was «بی موعد» | D31-27 |
+| «X افتاد ⟨روز⟩» replaces the older unanswered question of the same act (a41 fell31 branch) | only booked plans/deadlines were moved | the old question stayed beside the new day; two records for one act | A33-7 |
+Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
+
