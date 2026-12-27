@@ -7,9 +7,13 @@ Replay: tools/refeed6.py (her steps from run 5 = S/ml2fc_run5/<sid>/ctl, s31 t10
 prompt context equals run 5's, else PAUSE ⇒ `ok.sh SID` (still true, reuse) or `fr.sh SID 'reply' 'why'` (fresh coach reply, logged in new_replies.md);
 every coach fcast_verdict removed). Per scenario: `bash tools/run1.sh SID` then `bash tools/fin.sh SID 'fresh' 'notes' 'next'` (pushes).
 A half-done scenario is re-run from scratch (move its dir to SID_tryN, keep its gem_usage for the token count), never patched.
-Phase: **1 DONE** — all 12 run, outputs saved, 12 code-blind transcripts in S/ml2fc6/blind/ (copy kit/ml2fc/run6/blind/). Not scored. Phase 2 waits for the coordinator's seal hash of `ml2fc-label6`.
-Phase 1 real tokens (usageMetadata, gem_usage.jsonl): **129 calls / 844 009 tokens** (prompt 496 857, out 76 597, thoughts 270 555; cached 111 447); 0 non-200; no discarded tries (scored = all). All 12 harnesses stopped (own PIDs in S/ml2fc_run6/pids.txt).
-Fresh coach replies: 1 (s31 p14). Gaps recorded in new_replies.md: pwC2 t12→t13 (as run 5), tD2 t11→t12 (NEW: the cost card re-asked after t11), s31 t13→t14 (as run 5, two candidates now).
+Phase: **2 DONE** — scored against the sealed labels `ml2fc-label6` 771c3dfe (seal unchanged); report reports/ml2fc/run6.md.
+Phase 1: 129 real calls / 844 009 tokens (prompt 496 857, out 76 597, thoughts 270 555; cached 111 447); 0 non-200; no discarded tries (scored = all); phase 2 made no model calls.
+**Result: NOT READY — 10 PASS / 2 FAIL, deep PASS 5 / 7** (s01, pwC2, oA1, dB2, s20) vs run 5 11/12, 6/7 ⇒ **loop guard (ruling_run5: 12/12, 7/7, 0 defects) NOT met ⇒ the FC line stops; the owner is told.**
+Defects: **tD2 t11** a second hit/miss card on the parked cost forecast (FCMISS misses the `uncertain` item whose span ends with a period ⇒ two asks born at t10, FCONE shows the second at t11; not caused by the 3 new flags — re-fold check);
+**s31 t14** «اون یکی هم …» bound as the which-card's answer (the 65 % option) ⇒ a1 (70 %, due Fri) ends open with no question though her words say both came true (same binding in runs 4–5, then booked as a GAP).
+Fixed since run 5: s31 t12 (A13D books the n=100 row). Questions NEW 11 / BASE 13, cap 13, required 9 / 9, forbidden 1 (tD2 t11). ml2rec 122 / 0 bad; classifier 73 / 73 intended, 0 unexplained. Calibration 31 right / 1 open / 0 wrong (+2 outside).
+Fresh coach replies: 1 (s31 p14). Gaps: pwC2 t12→t13, tD2 t11→t12 (new), s31 t13→t14.
 
 | sid | status | calls / tokens (real) | fresh coach replies | notes |
 |---|---|---|---|---|
@@ -26,4 +30,4 @@ Fresh coach replies: 1 (s31 p14). Gaps recorded in new_replies.md: pwC2 t12→t1
 | dB3 | done | 9 / 54846 | none (p3 hand-checked: only the mock-test claim span differs; run-5 prose still true) | page lines = run 5 except the mock-test claim span now starts «فکر می‌کنم …» (t2/t9) and no trailing period in the t9 quote span (model); no new page question; end store = run 5 |
 | nB1 | done | 4 / 23754 | none (FC-visible context = run 5 at every prompt) | page lines = run 5 (cmp: no difference; t4 FCEV3 held-objection line as run 5) |
 
-**Next step:** phase 2 — on the coordinator's seal hash of ml2fc-label6: fetch the sealed labels read-only, score per ML2FC_TOUR §4 + ruling_b5 (+addendum), run2, run3, run4, b8, run5; two need maps; write reports/ml2fc/run6.md + run6_card.md; report PASS / deep PASS vs run 5 (11/12, 6/7); loop guard: 12/12 and 7/7 with 0 defects or the FC line stops.
+**Next step:** none for this runner — phase 2 done and handed back. The coordinator decides; per ruling_run5 the FC line stops and the owner is told.
