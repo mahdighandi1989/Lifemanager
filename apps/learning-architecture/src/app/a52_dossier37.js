@@ -14,7 +14,8 @@
                                         looser one (oA1: the prompt showed c:0 as the handshake chat problem, the verifier mapped it to the job problem)
      DS37.bornOfMsg(C, npk, um)       — was chat problem npk created from this very message (its record is at/after the message)? (C31-45)
      DS37.ownLab(lab, oldText)         — label of a corrected own-line row: her calculation (the page's checker finds one) ⇒ «حسابِ تو»
-     DS37.qtyPair(o0, n0, oo, nn)      — the shown pair of a correction row is a whole quantity, never a bare magnitude/punctuation token
+     DS37.qtyPair(o0, n0, oo, nn, pos) — the shown pair of a correction row is a whole quantity, never a bare magnitude/punctuation token;
+                                         dossier37d: grown at the changed place (pos, DS37.diffPos), not the first match; not one quantity ⇒ no pair
      DS37.retHead(st, head, pair)      — head of a 📜 correction row: «اصلاح شد» only for a correction that changed something
      DS37.herQuote(s, q)               — is a quoted piece of a page line her own words? (then the «شما» register pass leaves it) (B36·D7)
      DS37.destOf(se, E)                — 🧭 «مقصد» of the session's first chat problem: the model's pinned goal before the page's question-sentence pick (B36·D8)
@@ -77,23 +78,53 @@
   /* ---------- (4) whole quantity for a correction pair ---------- */
   var NUMW = /^(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,٫٬]*|و|هزار|میلیون|میلیارد|ممیز|نیم|ربع)$/;
   var stripP = function (t) { return String(t || "").replace(/^[\s.،,؛!؟?«»]+|[\s.،,؛!؟?«»]+$/g, ""); };
-  function grow(T, tok) {
-    var s = String(T || ""), k = stripP(tok); if (!k) return "";
-    var i = s.indexOf(k); if (i < 0) return "";
-    var L = s.slice(0, i).split(/\s+/), R = s.slice(i + k.length).split(/\s+/), pre = [], post = [];
-    if (L.length && L[L.length - 1] === "") L.pop();
-    for (var a = L.length - 1; a >= 0 && pre.length < 5; a--) { var w = stripP(L[a]); if (!w || !NUMW.test(w) || w !== L[a].replace(/[«»]/g, "")) { if (w && NUMW.test(w)) pre.unshift(w); break; } pre.unshift(w); }
-    if (R.length && R[0] === "") R.shift();
-    for (var b = 0; b < R.length && post.length < 4; b++) { var v = stripP(R[b]); if (!v || !NUMW.test(v)) break; post.push(v); if (v !== R[b]) break; }
-    while (pre.length && pre[0] === "و") pre.shift(); while (post.length && post[post.length - 1] === "و") post.pop();
-    var out = pre.concat([k]).concat(post).join(" ");
-    return hasD(out) ? out : "";
+  /* grow(T, tok, rng): the quantity around tok in T, with its span. dossier37d (F37-1, A_s01 r31 t243 «… ۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇒ «… = ۲۱۶ میلیون»):
+     with rng = [start, end] (the changed region of T, the page's own diff) the occurrence of tok at that region is grown — never simply the first one
+     (the first «میلیون» was «۱۸ میلیون»); no occurrence there ⇒ nothing. Without rng: the first occurrence (the earlier behaviour). */
+  function growAt(T, tok, rng) {
+    var s = String(T || ""), k = stripP(tok); if (!k) return null;
+    var i = -1;
+    if (rng) { for (var j = s.indexOf(k); j >= 0; j = s.indexOf(k, j + 1)) { if (j <= rng[1] && j + k.length >= rng[0]) { i = j; break; } } }
+    else i = s.indexOf(k);
+    if (i < 0) return null;
+    var tks = function (str, off) { var out = [], re = /\S+/g, m; while ((m = re.exec(str))) out.push({ w: m[0], at: off + m.index }); return out; };
+    var L = tks(s.slice(0, i), 0), R = tks(s.slice(i + k.length), i + k.length), pre = [], post = [], st = i, en = i + k.length;
+    for (var a = L.length - 1; a >= 0 && pre.length < 5; a--) { var w = stripP(L[a].w); if (!w || !NUMW.test(w) || w !== L[a].w.replace(/[«»]/g, "")) { if (w && NUMW.test(w)) { pre.unshift({ w: w, at: L[a].at }); } break; } pre.unshift({ w: w, at: L[a].at }); }
+    for (var b = 0; b < R.length && post.length < 4; b++) { var v = stripP(R[b].w); if (!v || !NUMW.test(v)) break; post.push({ w: v, e: R[b].at + R[b].w.length }); if (v !== R[b].w) break; }
+    while (pre.length && pre[0].w === "و") pre.shift(); while (post.length && post[post.length - 1].w === "و") post.pop();
+    if (pre.length) st = pre[0].at; if (post.length) en = post[post.length - 1].e;
+    var out = pre.map(function (x) { return x.w; }).concat([k]).concat(post.map(function (x) { return x.w; })).join(" ");
+    return hasD(out) ? { t: out, s: st, e: en } : null;
   }
+  function grow(T, tok) { var g = growAt(T, tok, null); return g ? g.t : ""; }
+  /* the changed region of an old/new pair of the same line: common prefix P and suffix S (chars) */
+  DS.diffPos = function (o0, n0) {
+    var o = String(o0 || ""), n = String(n0 || ""), P = 0, S = 0, m = Math.min(o.length, n.length);
+    while (P < m && o.charAt(P) === n.charAt(P)) P++;
+    while (S < m - P && o.charAt(o.length - 1 - S) === n.charAt(n.length - 1 - S)) S++;
+    return { kind: "diff", P: P, S: S, lo: o.length, ln: n.length, o: [P, o.length - S], n: [P, n.length - S] };
+  };
+  /* the two grown sides are one quantity: each span edge is either the same place of the common text on both sides, or inside the changed region on both */
+  var sameQty = function (pos, ga, gb) {
+    var inO = function (x) { return x > pos.P && x < pos.lo - pos.S; }, inN = function (x) { return x > pos.P && x < pos.ln - pos.S; };
+    var map = function (x) { return x <= pos.P ? x : x + (pos.ln - pos.lo); };
+    var edge = function (x, y) { return inO(x) ? inN(y) : !inN(y) && map(x) === y; };
+    return edge(ga.s, gb.s) && edge(ga.e, gb.e);
+  };
   /* a bare magnitude/punctuation token grows to its quantity («میلیون.» ⇒ «۲۱۶ میلیون»); a quantity cut inside a composite grows to the whole composite
-     («۸ میلیون» in «… = ۸ میلیون و ۶۸۰ مونده» ⇒ «۸ میلیون و ۶۸۰») — on both sides, or not at all */
-  DS.qtyPair = function (o0, n0, oo, nn) {
+     («۸ میلیون» in «… = ۸ میلیون و ۶۸۰ مونده» ⇒ «۸ میلیون و ۶۸۰») — on both sides, or not at all.
+     dossier37d (F37-1): pos = where the change is (DS37.diffPos for an old/new pair of one line — a38 note(); the fragment's place in her message — a27).
+     With pos both sides grow there; a diff pair whose grown sides are not one quantity ⇒ { o: "", n: "", none: true } — the row shows no pair. */
+  DS.qtyPair = function (o0, n0, oo, nn, pos) {
     if (!DS.on()) return null;
-    var a = stripP(oo), b = stripP(nn), ga = grow(o0, a), gb = grow(n0, b);
+    var a = stripP(oo), b = stripP(nn);
+    if (pos) { var GA = growAt(o0, a, pos.o || null), GB = growAt(n0, b, pos.n || null);
+      if (GA && GB && (GA.t !== a || GB.t !== b)) { if (pos.kind === "diff" && !sameQty(pos, GA, GB)) return { o: "", n: "", none: true }; return { o: GA.t, n: GB.t }; }
+      var ga0 = grow(o0, a), gb0 = grow(n0, b);
+      if (ga0 && gb0 && (ga0 !== a || gb0 !== b)) return { o: "", n: "", none: true };   /* only a first-match growth existed: not at the change ⇒ no pair */
+      if (hasD(a) && hasD(b)) return a !== oo || b !== nn ? { o: a, n: b } : null;
+      return null; }
+    var ga = grow(o0, a), gb = grow(n0, b);
     if (ga && gb && (ga !== a || gb !== b)) return { o: ga, n: gb };
     if (hasD(a) && hasD(b)) return a !== oo || b !== nn ? { o: a, n: b } : null;
     return null;

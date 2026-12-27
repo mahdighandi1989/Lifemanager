@@ -34,8 +34,11 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
     X('D', 'A36-4 p16: «همون ۸ درسته» = her yes to the original ask ⇒ 8 lands; 42 (= 6 × 7 servers) is not its dependant', has(r[P16], /✓ اصلاح شد: [^\n]*«۸»/) && none(r[P16], /۴۲ ⇒ ۴۸/), r[P16]);
     X('L', 'A36-4 look-alike p10: the said-correction still gets its one closed ask', has(r[P10], /اصلاحِ «۷ تا» به «۸ تا»؟/), r[P10]);
     const o = await run('A_s06', [P15], OLD);
-    /* merge37 (INTERACTION with dossier37 A36-2): on the merged tree the old engine path's row label is dossier37's («حسابِ تو»); «شرط به حرفِ خودت» with RB37_DOSSIER37_OLD too */
-    X('F', 'A36-4 RB37_ENGINE37_OLD: the old path (new correction of her line)', has(o[P15], /اصلاح شد: (?:شرط به حرفِ خودت|حسابِ تو): «۷»/), o[P15]); }
+    /* merge37 (INTERACTION with dossier37 A36-2): on the merged tree the old engine path's row label is dossier37's («حسابِ تو»); «شرط به حرفِ خودت» with RB37_DOSSIER37_OLD too.
+       dossier37d (FILTER37 ruling 3): exact per flag set — engine flag alone ⇒ «حسابِ تو: «۷»» (and not the old label); both flags ⇒ «شرط به حرفِ خودت: «۷»» */
+    X('F', 'A36-4 RB37_ENGINE37_OLD: the old path (new correction of her line, dossier37 label «حسابِ تو»)', has(o[P15], /اصلاح شد: حسابِ تو: «۷»/) && none(o[P15], /اصلاح شد: شرط به حرفِ خودت: «۷»/), o[P15]);
+    const o2 = await run('A_s06', [P15], OLD.concat(['RB37_DOSSIER37_OLD']));
+    X('F', 'A36-4 RB37_ENGINE37_OLD + RB37_DOSSIER37_OLD: the old path with the old label «شرط به حرفِ خودت»', has(o2[P15], /اصلاح شد: شرط به حرفِ خودت: «۷»/), o2[P15]); }
 
   /* ---- R35-D-10 (S2, D dp2 p9–p10): a time correction across units ---- */
   if (want('R35-D-10')) { const P9 = 'تو سؤال ۱۰ ثانیه نبود، یه دقیقه بود', P10 = 'یه دقیقه هم نه، نیم دقیقه', P11 = 'سرعتش هم ۷۲ کیلومتر بر ساعت نبود';

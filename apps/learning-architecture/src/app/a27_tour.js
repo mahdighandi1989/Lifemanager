@@ -4970,7 +4970,7 @@
       var dO = D21 && D21.o && D21.n ? D21.o : R.frag, dN = D21 && D21.o && D21.n ? D21.n : R.fix;
       if (!Q31.DS34_NOOP && noop34(dO, dN) && !noop34(R.old || R.frag, R.fix)) { dO = R.old && !noop34(R.old, R.fix) ? R.old : R.frag; dN = R.fix; }   // دورِ ۳۴ (disp34، D30-9): تکهٔ کمینهٔ بی‌تغییر ⇒ همان جفتِ گزارش‌شده
       if (nO) { var lab37 = (pn.join("/") || "آنچه از مسئله گفتی") + " به حرفِ خودت", q37 = null;   /* rebuild37 dossier37 (A36-2): label from the record, whole quantities */
-        if (A.DS37 && A.DS37.on()) { q37 = A.DS37.qtyPair(String(R.src.text || ""), String(R.fix || ""), dO, dN); lab37 = A.DS37.ownLab(lab37, R.frag, q37 ? q37.o : dO, s, R.srcId); }
+        if (A.DS37 && A.DS37.on()) { var src37 = String(R.src.text || ""), fi37 = R.frag ? src37.indexOf(String(R.frag)) : -1; q37 = A.DS37.qtyPair(src37, String(R.fix || ""), dO, dN, fi37 >= 0 ? { kind: "frag", o: [fi37, fi37 + String(R.frag).length], n: null } : null);   /* dossier37d (F37-1): grown inside her fragment, not at the first match */ lab37 = A.DS37.ownLab(lab37, R.frag, q37 ? q37.o : dO, s, R.srcId); }
         put(lab37, q37 ? q37.o : dO, q37 ? q37.n : dN); }
       if (nA) put("پاسخ به " + fa(nA) + " پرسش", dO, dN); }
     /* درسِ بازنگری (b.use، lessons[]، کارتِ «بازسازی») و حکمِ وارسی — حکم فقط وقتی داده‌ای که به کارش برد عوض شد */

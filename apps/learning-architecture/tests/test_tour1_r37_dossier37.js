@@ -82,6 +82,8 @@ add('oA1_OLD', 'A_oA1', 999, OLD, (F) => [['F', 'A34-28 flag: the check is back 
 // ===== A36-2 (s01 p19, s03 p19, s06 p15, s09 p16/p30): correction rows label her calculation «شرط به حرفِ خودت» and cut values («میلیون.» ⇐ «هزار.») =====
 add('s01', 'A_s01', 999, [], (F) => [
   ['I', 'A36-2 s01 p19 (cut value)', !has(F.sys, /«میلیون\.?» \(اصلاح شد ⇐ «هزار\.?»\)/), J(pick(F.sys, /۲۱۶/).map(x => x.slice(0, 300)))],
+  /* dossier37d F37-1 (FILTER37, A_s01 r31 t243 «آهان، ۲۱۶ میلیون، هزار رو اشتباه نوشتم»): the pair of her record is grown at the change — «۲۱۶ میلیون» ⇐ «۲۱۶ هزار», never «۱۸ میلیون» (the first «میلیون») */
+  ['I', 'F37-1 s01 t243 (record pair grown at the change)', has(F.sys, /ثبتِ «از گفت‌وگو»: «۲۱۶ میلیون» \(اصلاح شد ⇐ «۲۱۶ هزار»\)/) && !has(F.sys, /«۱۸ میلیون» \(اصلاح شد ⇐ «۲۱۶ هزار»\)/), J(pick(F.sys, /اصلاح شد ⇐ «۲۱۶ هزار»/).map(x => x.slice(0, 300)))],
   ['I', 'A36-2 s01 p19 (label)', !has(F.sys, /شرط به حرفِ خودت: «۲۱۶ میلیون»/) && has(F.sys, /حسابِ تو: «۲۱۶ میلیون»/), J(pick(F.sys, /۲۱۶ میلیون/).map(x => x.slice(0, 200)))],
   ['L', 'A36-2 look-alike s01 p68: a data correction keeps «داده به حرفِ خودت»', has(F.sys, /داده به حرفِ خودت: «۲ میلیون و ۴۰۰» \(اصلاح شد ⇐ «۲ میلیون و ۷۰۰»\)/), ''],
   ['L', 'look-alike s01 p71: «۱۹ میلیون» data correction', has(F.sys, /داده به حرفِ خودت: «۱۹ میلیون» \(اصلاح شد ⇐ «۱۸ میلیون و ۵۰۰»\)/), ''],
@@ -97,7 +99,8 @@ add('s03_OLD', 'A_s03', 999, OLD, (F) => [['F', 'A36-2 flag: «شرط به حر�
 add('s06', 'A_s06', 999, [], (F) => [
   ['I', 'A36-2 s06 p15 (label of her count)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))],
   /* merge37 (INTERACTION with engine37 A36-4): p15's take-back of the pending ❓ no longer lands «۷ ⇐ ۸»; the pair that lands is p16's «۸» — the look-alike is the pair, whole, either way */
-  ['L', 'look-alike s06: the corrected pair stays whole («۷» ⇐ «۸» or «۸» ⇐ «۷»)', has(F.sys, /«[۷۸]» \(اصلاح شد ⇐ «[۸۷]»\)/), '']]);
+  /* dossier37d (FILTER37 ruling 3): the exact pair, not any mix of the two digits */
+  ['L', 'look-alike s06: the corrected pair stays whole («۷» ⇐ «۸» or «۸» ⇐ «۷»)', has(F.sys, /«۷» \(اصلاح شد ⇐ «۸»\)|«۸» \(اصلاح شد ⇐ «۷»\)/), '']]);
 add('s09', 'A_s09', 999, [], (F) => [
   ['I', 'A36-2 s09 p16/p30 (label of her result)', !has(F.sys, /شرط به حرفِ خودت/), J(pick(F.sys, /به حرفِ خودت/).map(x => x.slice(0, 220)))],
   ['I', 'A36-2 s09 p30 (cut «۸ میلیون ⇐ ۷ میلیون» for ۸٬۶۸ ⇐ ۷٬۶۸)', !has(F.sys, /«۷ میلیون» \(اصلاح شد ⇐ «۸ میلیون»\)/), J(pick(F.sys, /۷ میلیون/).map(x => x.slice(0, 220)))],
@@ -208,6 +211,13 @@ add('tC1bad', 'C_tC1', 999, [], (F) => [['L', 'look-alike tC1: a tool name the p
   [Object.assign({ m: 'اشتباهی گفتم نه' }, fitTool('ابزارِ ناموجود'))]);
 add('tC1_OLD', 'C_tC1', 999, OLD, (F) => [['F', 'ruling 3 flag: the tool field is not read', !has(F.sys, /با ابزارِ «/), '']], [Object.assign({ m: 'از سه تا باغدار پرسیدم' }, doneTool(CV))]);
 
+// ===== dossier37d W1 (FILTER37, D_pwD1 r31 t6): a 📜 correction row that changed nothing says «چیزی عوض نشد» once =====
+const twice = (F) => Object.keys(F.dos).reduce((o, k) => o.concat(F.dos[k].filter(l => /^retract/.test(l) && (l.match(/چیزی عوض نشد/g) || []).length > 1)), []);
+add('pwD1', '../r31_tour/D_pwD1', 8, [], (F) => [
+  ['I', 'W1 pwD1 t6 (no-op said once in the 📜 row)', !twice(F).length, J(twice(F).map(x => x.slice(0, 300)))],
+  ['L', 'look-alike pwD1 t6: the row still says why («از آن تکه رکوردی ساخته نشده بود») and that nothing changed', Object.keys(F.dos).some(k => F.dos[k].some(l => /^retract/.test(l) && /چیزی عوض نشد/.test(l) && /از آن تکه رکوردی ساخته نشده بود/.test(l))), '']]);
+/* the doubled line came with dossier37's head (retHead); with the flag the old row comes back whole: pair head, body «چیزی عوض نشد — از آن تکه …» */
+add('pwD1_OLD', '../r31_tour/D_pwD1', 8, OLD, (F) => [['F', 'W1 flag: the old row (pair head, body «چیزی عوض نشد — از آن تکه …»)', Object.keys(F.dos).some(k => F.dos[k].some(l => /^retract/.test(l) && / ¦ چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود/.test(l))) && !twice(F).length, '']]);
 // ===== dossier37c — R36-D-43 (D tD4 p15–p18): pl2 «… بیمهٔ ماشین» and pl3 «فردا بانک», confirmed and not yet due, left the coach's id list (10-item window) =====
 const PBLK = (u) => (u.match(/# برنامه‌های بازِ خودش \(شناسه‌ها\)[^\n]*\n[^\n]*/) || [''])[0];
 add('tD4', '../r37_date37/D_tD4', 999, [], (F, P) => { const L = ['سه‌شنبه‌ی هفته‌ی بعد، ۱۲ آذر', 'فکر کنم ۷۰ درصد تعمیرکار'].map(m => PBLK(PIVOT(P, m)[0] || '')); return [
