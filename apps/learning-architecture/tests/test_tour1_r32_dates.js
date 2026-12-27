@@ -33,10 +33,11 @@ const T0 = (() => { const d = new Date(); d.setUTCHours(6, 30, 0, 0); return d.g
 
   // C32-13 — C s22 p25: همان جملهٔ اصلاحِ مهلت پس از گذشتنِ روزِ پرسیده ⇒ پرسشِ «… — شنبه … — درست است؟»، نه ثبتِ بی‌تأیید با شاهدِ «اشتباه گفتم»
   await rp('C_s22', async (S) => { const T = at(S, /^یه اصلاح: اول گفتم مهلت گزارش تا پنجشنبه/), t = T[T.length - 1];
-    chk(T.length === 2 && !t.sys.some(x => /ثبت شد/.test(x)) && t.sys.some(x => /«مهلتش تا پنجشنبه‌ست» — شنبه [^·]*درست است؟/.test(x)), 'C32-13 s22 p25: ask, no booking :: ' + J(t));
+    /* rebuild37 (date37, R36-D-10): the moved question may show her corrected words («مهلتش تا شنبه‌ست»); the old text with Q31.RB37_DATE37_OLD */
+    chk(T.length === 2 && !t.sys.some(x => /ثبت شد/.test(x)) && t.sys.some(x => /«مهلتش تا (?:پنج)?شنبه‌ست» — شنبه [^·]*درست است؟/.test(x)), 'C32-13 s22 p25: ask, no booking :: ' + J(t));
     chk(!S.dl.some(d => /مهلتش/.test(d.what) && !d.done), 'C32-13 s22: no deadline booked without her yes :: ' + J(S.dl));
     /* هم‌شکلِ باید-کار-کند در همان اجرا: نخستین اصلاح (پرسشِ بازِ تازه‌ترین) همان پرسشِ «(به‌جای …)» را دارد (C31-47) */
-    chk(T[0] && T[0].sys.some(x => /«مهلتش تا پنجشنبه‌ست» — شنبه [^·]*\(به‌جای [^)]*\)[^·]*درست است؟/.test(x)), 'C31-47 s22 p23 look-alike :: ' + J(T[0])); });
+    chk(T[0] && T[0].sys.some(x => /«مهلتش تا (?:پنج)?شنبه‌ست» — شنبه [^·]*\(به‌جای [^)]*\)[^·]*درست است؟/.test(x)), 'C31-47 s22 p23 look-alike :: ' + J(T[0])); });
 
   // C32-18 / C32-19 — C aC3 p38, p42–p43
   await rp('C_aC3', async (S) => { const t = at(S, /^فردا بانک\.$/)[0];

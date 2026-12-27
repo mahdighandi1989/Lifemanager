@@ -93,7 +93,7 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     o.same = { n: (s.plans || []).length - n1, same36: !!((s.coach || {}).same36) };
     /* یک بار انجام شد (plan_done) ⇒ برنامه باز می‌ماند و به بارِ بعد می‌رود */
     say('امروز کلاسِ شنا رو رفتم.'); const w0 = q && q.when; APP.ASSIST.DO.coach_state({ plan_done: { id: q && q.id, done: true } });
-    o.done = { done: q && q.done, state: q && q.state, moved: q && q.when > w0, occ: q && (q.occ || []).map(x => x.by) };
+    o.done = { done: q && q.done, state: q && q.state, moved: q && q.when > w0, occ: q && (q.occ || []).map(x => x.by), rb37: !!(APP.D37 && APP.D37.on()), last: q && (q.occ || []).slice(-1)[0] };
     /* گزارشِ یک بار بی plan_done ⇒ صفحه «… همان ⟨برنامه⟩ بود؟ انجام شد؟» نمی‌پرسد (بستن اثری ندارد) */
     if (q) { q.when = td; say('کلاسِ شنا رو امروز هم رفتم.'); PR.doneFromHer28(s); const Q = s._done33; o.sugg = { asked: !!(Q && Q.state === 'open' && (Q.list || []).some(z => z.id === q.id)), open: !q.done }; }
     return o; });
@@ -105,7 +105,8 @@ const { replayRun } = require('./tour1_r31_fullreplay.js');
     chk(o.made.n === 1 && o.made.every && o.made.every.unit === 'week', 'R35-REC: one plan with its verified recurrence :: ' + JSON.stringify(o.made));
     chk(o.roll && o.roll.when >= o.next.td && o.roll.occ === 1 && !o.roll.due, 'R35-REC: a passed day moves to the next occurrence with no «انجام شد؟» :: ' + JSON.stringify(o.roll));
     chk(o.same.n === 0 && o.same.same36, 'R35-REC: saying the same recurring plan again makes no second row :: ' + JSON.stringify(o.same));
-    chk(o.done.done === false && o.done.state === 'open' && o.done.moved && (o.done.occ || []).indexOf('done') >= 0, 'R35-REC: plan_done of one occurrence records it and keeps the plan open at the next occurrence :: ' + JSON.stringify(o.done));
+    /* rebuild37 (date37, B36·D3): the occurrence that passed and was rolled unreported is the one this plan_done reports ⇒ the plan stays on the occurrence after it (no skip); with Q31.RB37_DATE37_OLD the old «one period more» */
+    chk(o.done.done === false && o.done.state === 'open' && (o.done.rb37 ? (o.done.occ || []).indexOf('roll') >= 0 && o.done.last && o.done.last.by === 'done' && o.done.last.was < o.done.last.now : o.done.moved) && (o.done.occ || []).indexOf('done') >= 0, 'R35-REC: plan_done of one occurrence records it and keeps the plan open at the next occurrence :: ' + JSON.stringify(o.done));
     chk(o.sugg && !o.sugg.asked && o.sugg.open, 'R35-REC / C33-17 residual: an occurrence report without plan_done gets no «… همان ⟨برنامه⟩ بود؟ انجام شد؟» and closes nothing :: ' + JSON.stringify(o.sugg)); }, 'C_aC3_REC');
   await rp('C_aC3', 14, async (R) => { const o = await REC(R);
     chk(o.v.ok === null && !(o.made.every), 'DT36_REC on: no recurrence (the old one-day plan) :: ' + JSON.stringify({ v: o.v.ok, made: o.made })); }, 'C_aC3_DT36_REC', ['DT36_REC']);
