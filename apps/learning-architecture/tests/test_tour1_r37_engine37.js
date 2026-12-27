@@ -97,7 +97,7 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
     X('D', 'C s23 p23: no datum proposal «۳ ⇒ ۰»', none(r[P23], /۳ ⇒ ۰(?![۰-۹٫])/), r[P23]);
     X('D', 'C36-10 p25: 3.75 (= 30 ÷ 8, 30 itself stale) is never recomputed as 30 ÷ 9 = 3.33 — no number, one plain line', none(r[P25], /۳٫۷۵ ⇒ ۳ و ۱ سوم/) && has(r[P25], /«۳٫۷۵»: بی پیشنهاد/), r[P25]);
     X('L', 'C s23 look-alike p19 «۸ ⇒ ۱۰ تیکه»: 3.75 ⇒ 3 (30 ÷ 10) is right and stays', has(r[P19], /۳٫۷۵ ⇒ ۳(?![۰-۹٫])/), r[P19]);
-    X('L', 'C s23 look-alike p21/p23: the guest recomputes with the current inputs stay (24 ⇒ 36, 3 ⇒ 3.6; 24 ⇒ 48)', has(r[P21], /۲۴ ⇒ ۳۶/) && has(r[P21], /۳ ⇒ ۳٫۶/) && has(r[P23], /۲۴ ⇒ ۴۸/), [r[P21], r[P23]]);
+    X('D', 'C s23 p21/p23: the guest recomputes use the current inputs (24 ⇒ 36, 3 ⇒ 3.6; 24 ⇒ 48) — red on base, so a defect check, not a look-alike', has(r[P21], /۲۴ ⇒ ۳۶/) && has(r[P21], /۳ ⇒ ۳٫۶/) && has(r[P23], /۲۴ ⇒ ۴۸/), [r[P21], r[P23]]);
     const o = await run('C_s23', [P17], OLD);
     X('F', 'C36-10 RB37_ENGINE37_OLD: the old path (3 ⇒ 3.33)', has(o[P17], /۳ ⇒ ۳ و ۱ سوم/), o[P17]);
     const q = await run('B_nB3', ['سالن ۲ میلیون و ۴۰۰ نیست']);
