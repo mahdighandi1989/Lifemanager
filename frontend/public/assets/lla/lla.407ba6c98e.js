@@ -39911,7 +39911,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (Q31.BD35_SHOWN) OP = OP0.slice(-6);
       else { var due35 = OP0.filter(function (x) { var w = String(x.p.when || ""); return w === "next-session" || (/^\d{4}-\d\d-\d\d$/.test(w) && w <= td35); }), rest35 = OP0.filter(function (x) { return due35.indexOf(x) < 0; });
         OP = due35.slice(-10); var room35 = 10 - OP.length; if (room35 > 0) OP = OP.concat(rest35.slice(-room35));
-        if (A.DS37 && A.DS37.on()) OP = A.DS37.planList(OP0, OP);   /* rebuild37 dossier37 (C34-16): an open recurring plan never falls out of the coach's id list */
+        if (A.DS37 && A.DS37.on()) OP = A.DS37.planList(OP0, OP);   /* rebuild37 dossier37 (C34-16, dossier37c R36-D-43): no open plan — recurring or confirmed — falls out of the coach's id list */
         OP.sort(function (a, b) { return OP0.indexOf(a) - OP0.indexOf(b); }); }
       try { var um35 = lastUserMsg(s); (s.coach = s.coach || {}).plShown35 = { at: String((um35 && um35.at) || ""), ids: OP.filter(function (x) { return x.s === s; }).map(function (x) { return x.p.id; }) }; } catch (e35) { }
       if (OP.length) out.push("# برنامه‌های بازِ خودش (شناسه‌ها)\n" + CTX18 + OP.map(function (x) { var q = x.p; return q.id + ": «" + clip(plainTx(q.text), 100).replace(/[«»]/g, "") + "»" + (q.when === "next-session" ? " (قولِ بی‌تاریخ)" : q.when ? " (موعد " + q.when + ")" : "") + (q.every && A.PR && A.PR.everyLab36 ? " (" + A.PR.everyLab36(q.every) + "، بارِ بعد " + (A.D37 && A.D37.on() && A.PR.dueOf37 ? A.PR.dueOf37(q, true) : (q.when || "")) + ")" : "") + (q.step ? " = گامِ مسئلهٔ زنده" : "") + (q.onGuess ? " (بر حدس)" : ""); }).join(" · ") +
@@ -55672,7 +55672,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var sm = q.src ? msgRef(se.id, q.src) : null;
       /* دورِ ۲۷b (history، C52/C73؛ گزارشِ dates «📜 still lists it separately»): ⏰ ِ پیوسته به همین 📌 (r.plan) یک تعهد است — سطرِ همین برنامه، نه رویدادِ جدا */
       var al27 = attached27(se, q).map(function (r) { return "⏰ یادآور (همین برنامه): " + val(r.date) + (r.time ? "، ساعت " + fa(r.time) : "") + (r.done ? " — " + (r.doneBy && r.doneBy.kind === "replaced" ? "جایش را تاریخِ تازه گرفت" : "بسته شد") : ""); });
-      add({ k: "cplan", at: (sm && sm.at) || q.at || "", title: "برنامهٔ خودت (از گفت‌وگو)", lines: [q.text].concat(q.when ? ["موعد: " + whenFa(q.when)] : []).concat(al27), from: "از گفت‌وگو", src: sm && sm.text ? sm : null,
+      add({ k: "cplan", at: (sm && sm.at) || q.at || "", title: "برنامهٔ خودت (از گفت‌وگو)", lines: [q.text].concat(q.when ? ["موعد: " + (A.DS37 && A.DS37.on() ? A.DS37.planDue(q, whenFa) : whenFa(q.when))] : []).concat(al27), from: "از گفت‌وگو", src: sm && sm.text ? sm : null,
         hist: (q.corr || []).map(function (c) { return { at: c.at, old: val(c.old) + (c.oldWhen && c.oldWhen !== q.when ? " (" + whenFa(c.oldWhen) + ")" : ""), new: val(c["new"]) + (c.oldWhen && c.oldWhen !== q.when ? " (" + whenFa(q.when) + ")" : ""), why: c.note || "" }; }) });
       if (q.done || q.state === "done" || q.state === "notdone") add({ k: "cplandone", at: q.doneAt || "", title: "برنامهٔ خودت — سرانجام", lines: [q.text], out: q.state === "notdone" || q.done === false ? "انجام نشد" : "انجام شد" });
     });
@@ -69102,7 +69102,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      DS37.retHead(st, head, pair)      — head of a 📜 correction row: «اصلاح شد» only for a correction that changed something
      DS37.herQuote(s, q)               — is a quoted piece of a page line her own words? (then the «شما» register pass leaves it) (B36·D7)
      DS37.destOf(se, E)                — 🧭 «مقصد» of the session's first chat problem: the model's pinned goal before the page's question-sentence pick (B36·D8)
-     DS37.planList(all, win)           — the coach's open-plan id list keeps every open recurring plan (C34-16)
+     DS37.planList(all, win)           — the coach's open-plan id list keeps every open plan (C34-16; dossier37c R36-D-43)
+     DS37.planDue(q, whenFa)           — dossier37c: a 📜 plan row's day from date37's dueOf37, else her open ask's day (not confirmed), else the record (A34-8, C35-1)
      DS37.NAMED_FA                     — the page's word match of a problem name is stated as a word match, never as «she named a problem» (B27·D14)
      DS37.NODAY_FA                     — a 📜 plan row without a recorded day says so, never «موعد: جلسهٔ بعد» (A34-8, C35-1)
      DS37.chatOpen(s) / chatListed / chatTitle — the 🧭 chat bar and a «↪» chat destination exist only while the prompt list still shows that chat problem (B29·D15, B34·D18)
@@ -69215,9 +69216,19 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
 
   /* ---------- (9) the coach's plan-id list: the 10-item window, plus every open recurring plan (model-verified plan.every ⇒ q.every). A recurring plan
      stays open by design; outside the window the model could never name it in plan_done / plan.same (C aC3: monthly pl1 dropped from p39 on). ---------- */
+  /* dossier37c (R36-D-43 D tD4 p15/p18: pl2 / pl3, confirmed and not yet due, left the list once newer plans filled the window): every open plan stays —
+     the window only orders the old path; the caller sorts by the plans' own order */
   DS.planList = function (all, win) {
-    var out = (win || []).slice(); (all || []).forEach(function (x) { if (x && x.p && x.p.every && out.indexOf(x) < 0) out.push(x); });
+    var out = (win || []).slice(); (all || []).forEach(function (x) { if (x && x.p && out.indexOf(x) < 0) out.push(x); });
     return out;
+  };
+  /* dossier37c (A34-8, C35-1): a 📜 plan row's «موعد»: date37's own text for the plan (APP.PR.dueOf37 — recurring plans), else the day her open date
+     question holds (q.whenPend, the page's own record) marked as not confirmed, else the record's own day / the undated label */
+  DS.planDue = function (q, whenFa) {
+    var t = ""; try { t = A.PR && A.PR.dueOf37 ? A.PR.dueOf37(q) || "" : ""; } catch (e) { t = ""; } if (t) return t;
+    var d = q && q.when === "next-session" && q.whenPend && /^\d{4}-\d\d-\d\d$/.test(String(q.whenPend.date || "")) ? q.whenPend.date : "";
+    if (d) return (A.fdate ? A.fdate(d) : d) + " — روزش پرسیده شد، هنوز تأیید نشده";
+    return whenFa(q && q.when);
   };
 
   /* ---------- (10) what the page may say about its word match of a problem name: only what it knows — some words of her message match more than one

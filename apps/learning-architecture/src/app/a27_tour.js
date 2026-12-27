@@ -4099,7 +4099,7 @@
       if (Q31.BD35_SHOWN) OP = OP0.slice(-6);
       else { var due35 = OP0.filter(function (x) { var w = String(x.p.when || ""); return w === "next-session" || (/^\d{4}-\d\d-\d\d$/.test(w) && w <= td35); }), rest35 = OP0.filter(function (x) { return due35.indexOf(x) < 0; });
         OP = due35.slice(-10); var room35 = 10 - OP.length; if (room35 > 0) OP = OP.concat(rest35.slice(-room35));
-        if (A.DS37 && A.DS37.on()) OP = A.DS37.planList(OP0, OP);   /* rebuild37 dossier37 (C34-16): an open recurring plan never falls out of the coach's id list */
+        if (A.DS37 && A.DS37.on()) OP = A.DS37.planList(OP0, OP);   /* rebuild37 dossier37 (C34-16, dossier37c R36-D-43): no open plan — recurring or confirmed — falls out of the coach's id list */
         OP.sort(function (a, b) { return OP0.indexOf(a) - OP0.indexOf(b); }); }
       try { var um35 = lastUserMsg(s); (s.coach = s.coach || {}).plShown35 = { at: String((um35 && um35.at) || ""), ids: OP.filter(function (x) { return x.s === s; }).map(function (x) { return x.p.id; }) }; } catch (e35) { }
       if (OP.length) out.push("# برنامه‌های بازِ خودش (شناسه‌ها)\n" + CTX18 + OP.map(function (x) { var q = x.p; return q.id + ": «" + clip(plainTx(q.text), 100).replace(/[«»]/g, "") + "»" + (q.when === "next-session" ? " (قولِ بی‌تاریخ)" : q.when ? " (موعد " + q.when + ")" : "") + (q.every && A.PR && A.PR.everyLab36 ? " (" + A.PR.everyLab36(q.every) + "، بارِ بعد " + (A.D37 && A.D37.on() && A.PR.dueOf37 ? A.PR.dueOf37(q, true) : (q.when || "")) + ")" : "") + (q.step ? " = گامِ مسئلهٔ زنده" : "") + (q.onGuess ? " (بر حدس)" : ""); }).join(" · ") +

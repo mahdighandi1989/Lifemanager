@@ -24,6 +24,7 @@ const FACTS = () => {
     try { APP.go('dossier', r.id); const m = document.getElementById('main'); o.vis[r.t] = m ? m.innerText : ''; o.dmv[r.t] = m ? m.querySelectorAll('.lp-dmv').length : 0; o.dmvL = (o.dmvL || '') + (m ? [...m.querySelectorAll('.lp-dmv')].map(x => x.textContent).join(' ¦ ') : ''); } catch (e) { o.vis[r.t] = 'ERR ' + e; } });
   try { o.dos.__sess = (APP.dossier(s.id).events || []).map(e => [e.k, e.title || '', (e.lines || []).join(' ¦ ')].join(' | ')); } catch (e) { o.dos.__sess = []; }
   o.sys = (s.msgs || []).filter(m => m.role === 'sys').map(m => String(m.text || ''));
+  try { o.pend = (s.plans || []).filter(q => q && q.when === 'next-session' && q.whenPend && /^\d{4}-\d\d-\d\d$/.test(String(q.whenPend.date || '')) && !q.done).map(q => [String(q.text || ''), APP.fdate(q.whenPend.date)]); } catch (e) { o.pend = []; }
   try { o.probs = APP.STORY.probs26(s).map(x => x.kind + ':' + x.id + ':' + x.title); } catch (e) { o.probs = ['ERR ' + e]; }
   try { o.focus = APP.STORY.focus26(s); } catch (e) { }
   try { const id = APP.ROUTE.openId(s); o.open = id === s.id ? 'sess' : id ? 'live:' + ((live.filter(r => r.id === id)[0] || {}).t || id) : ''; } catch (e) { o.open = 'ERR ' + e; }
@@ -206,11 +207,22 @@ add('tC1bad', 'C_tC1', 999, [], (F) => [['L', 'look-alike tC1: a tool name the p
   [Object.assign({ m: 'اشتباهی گفتم نه' }, fitTool('ابزارِ ناموجود'))]);
 add('tC1_OLD', 'C_tC1', 999, OLD, (F) => [['F', 'ruling 3 flag: the tool field is not read', !has(F.sys, /با ابزارِ «/), '']], [Object.assign({ m: 'از سه تا باغدار پرسیدم' }, doneTool(CV))]);
 
+// ===== dossier37c — R36-D-43 (D tD4 p15–p18): pl2 «… بیمهٔ ماشین» and pl3 «فردا بانک», confirmed and not yet due, left the coach's id list (10-item window) =====
+const PBLK = (u) => (u.match(/# برنامه‌های بازِ خودش \(شناسه‌ها\)[^\n]*\n[^\n]*/) || [''])[0];
+add('tD4', '../r37_date37/D_tD4', 999, [], (F, P) => { const L = ['سه‌شنبه‌ی هفته‌ی بعد، ۱۲ آذر', 'فکر کنم ۷۰ درصد تعمیرکار'].map(m => PBLK(PIVOT(P, m)[0] || '')); return [
+  ['I', 'R36-D-43 tD4 p16/p18 (confirmed pl2 / pl3 stay in the coach\'s id list)', L.every(x => x && /بیمه/.test(x) && /بانک/.test(x)), J(L.map(x => (x.match(/\bpl\d+:/g) || []).join(' ')))],
+  ['L', 'look-alike tD4: the newest plans are still listed (pl11 at p16, pl12 at p18)', /\bpl11:/.test(L[0]) && /\bpl12:/.test(L[1]), J(L.map(x => (x.match(/\bpl\d+:/g) || []).join(' ')))],
+  ['L', 'look-alike tD4: a done plan is not listed as open', !L.some(x => /اداره‌ی پست/.test(x)), '']]; });
+add('tD4_OLD', '../r37_date37/D_tD4', 999, OLD, (F, P) => { const x = PBLK(PIVOT(P, 'فکر کنم ۷۰ درصد تعمیرکار')[0] || ''); return [['F', 'R36-D-43 flag: the 10-item window drops them again', !(/بیمه/.test(x) && /بانک/.test(x)), '']]; });
+// ===== dossier37c — A34-8 / C35-1: a 📜 plan row whose open date question holds a day shows that day (not «جلسهٔ بعد» / «روزی برایش ثبت نشده») =====
+const PENDOK = (F) => (F.pend || []).filter(x => !Object.keys(F.dos).some(k => F.dos[k].some(l => /^cplan/.test(l) && l.indexOf(x[0].slice(0, 20)) >= 0 && l.indexOf(x[1]) >= 0)));
+
 (async () => {
   const b = await chromium.launch(); const want = (n) => !process.env.ONLY || process.env.ONLY.split(',').some(x => n === x || n.indexOf(x + '_') === 0);
   const todo = CASES.filter(c => want(c.tag)), res = []; let k = 0;
   const run = async () => { while (k < todo.length) { const c = todo[k++]; const P = []; let R = null, F = null;
     const LOG = []; try { R = await replayRun(b, c.fx, { rich: false, upto: c.upto, q31: c.q31, onAsk: (p) => P.push(String(p.user || '')), reply: c.patch ? patcher(c.patch, LOG) : undefined }); F = await R.page.evaluate(FACTS); F.__log = LOG;
+      if (!/_OLD$|_bad$/.test(c.tag) && (F.pend || []).length) { const bad = PENDOK(F); res.push({ tag: c.tag, kind: 'I', id: 'A34-8/C35-1 ' + c.tag + ' (📜 plan rows show the day her open ask holds)', ok: !bad.length, d: J(bad) }); console.error('[r37 dossier37] ' + (bad.length ? 'fail' : 'pass') + ' I A34-8/C35-1 ' + c.tag + ' :: ' + J(bad)); }
       c.fn(F, P).forEach(x => { res.push({ tag: c.tag, kind: x[0], id: x[1], ok: !!x[2], d: x[3] }); console.error('[r37 dossier37] ' + (x[2] ? 'pass ' : 'fail ') + x[0] + ' ' + x[1] + (x[2] ? '' : ' :: ' + String(x[3]).slice(0, 300))); }); }
     catch (e) { res.push({ tag: c.tag, kind: 'E', id: c.tag + ' exception', ok: false, d: String(e && e.stack || e).split('\n').slice(0, 3).join(' | ') }); }
     if (R) await R.close().catch(() => { }); console.error('[r37 dossier37] done ' + c.tag); } };

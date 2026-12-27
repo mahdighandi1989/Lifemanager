@@ -18,7 +18,8 @@
      DS37.retHead(st, head, pair)      — head of a 📜 correction row: «اصلاح شد» only for a correction that changed something
      DS37.herQuote(s, q)               — is a quoted piece of a page line her own words? (then the «شما» register pass leaves it) (B36·D7)
      DS37.destOf(se, E)                — 🧭 «مقصد» of the session's first chat problem: the model's pinned goal before the page's question-sentence pick (B36·D8)
-     DS37.planList(all, win)           — the coach's open-plan id list keeps every open recurring plan (C34-16)
+     DS37.planList(all, win)           — the coach's open-plan id list keeps every open plan (C34-16; dossier37c R36-D-43)
+     DS37.planDue(q, whenFa)           — dossier37c: a 📜 plan row's day from date37's dueOf37, else her open ask's day (not confirmed), else the record (A34-8, C35-1)
      DS37.NAMED_FA                     — the page's word match of a problem name is stated as a word match, never as «she named a problem» (B27·D14)
      DS37.NODAY_FA                     — a 📜 plan row without a recorded day says so, never «موعد: جلسهٔ بعد» (A34-8, C35-1)
      DS37.chatOpen(s) / chatListed / chatTitle — the 🧭 chat bar and a «↪» chat destination exist only while the prompt list still shows that chat problem (B29·D15, B34·D18)
@@ -131,9 +132,19 @@
 
   /* ---------- (9) the coach's plan-id list: the 10-item window, plus every open recurring plan (model-verified plan.every ⇒ q.every). A recurring plan
      stays open by design; outside the window the model could never name it in plan_done / plan.same (C aC3: monthly pl1 dropped from p39 on). ---------- */
+  /* dossier37c (R36-D-43 D tD4 p15/p18: pl2 / pl3, confirmed and not yet due, left the list once newer plans filled the window): every open plan stays —
+     the window only orders the old path; the caller sorts by the plans' own order */
   DS.planList = function (all, win) {
-    var out = (win || []).slice(); (all || []).forEach(function (x) { if (x && x.p && x.p.every && out.indexOf(x) < 0) out.push(x); });
+    var out = (win || []).slice(); (all || []).forEach(function (x) { if (x && x.p && out.indexOf(x) < 0) out.push(x); });
     return out;
+  };
+  /* dossier37c (A34-8, C35-1): a 📜 plan row's «موعد»: date37's own text for the plan (APP.PR.dueOf37 — recurring plans), else the day her open date
+     question holds (q.whenPend, the page's own record) marked as not confirmed, else the record's own day / the undated label */
+  DS.planDue = function (q, whenFa) {
+    var t = ""; try { t = A.PR && A.PR.dueOf37 ? A.PR.dueOf37(q) || "" : ""; } catch (e) { t = ""; } if (t) return t;
+    var d = q && q.when === "next-session" && q.whenPend && /^\d{4}-\d\d-\d\d$/.test(String(q.whenPend.date || "")) ? q.whenPend.date : "";
+    if (d) return (A.fdate ? A.fdate(d) : d) + " — روزش پرسیده شد، هنوز تأیید نشده";
+    return whenFa(q && q.when);
   };
 
   /* ---------- (10) what the page may say about its word match of a problem name: only what it knows — some words of her message match more than one
