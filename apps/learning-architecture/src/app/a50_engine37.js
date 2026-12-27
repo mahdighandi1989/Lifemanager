@@ -96,7 +96,9 @@
   E.quoteClause = function (text, D, clauses, fzHas) { try { var t = String(text || ""), q = String(D.ctx31 || "").trim(), o = String(D.o || "").trim();
       if (!t || !q || !fzHas(t, q)) return "";
       if (o && !fzHas(q, o) && !(D.parts || []).some(function (p) { return fzHas(q, p.o); })) return "";
-      var C = (clauses(t) || []).filter(function (c) { return fzHas(c, q); }); return C.length ? C[0] : q;
+      var CL = clauses(t) || [], first = CL.filter(function (c) { return o && fzHas(c, o); })[0];
+      if (first && (fzHas(first, q) || fzHas(q, first))) return "";   // the old rule already picks the quoted clause ⇒ nothing to decide here
+      var C = CL.filter(function (c) { return fzHas(c, q); }); return C.length ? C[0] : q;
     } catch (e) { return ""; } };
 
   /* ---------- E6 · the model's explicit «rests» (B36·D4, B nB2 p8) ----------

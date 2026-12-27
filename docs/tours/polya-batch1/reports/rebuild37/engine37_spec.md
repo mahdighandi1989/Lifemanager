@@ -44,7 +44,8 @@ meaning from her words by regex or digit equality; no rule adds a closed questio
   («۷ تا سرور» ≠ «۷ تا لایسنس»); an amount with a magnitude word or a decimal restated before the clause stays the datum («۱ میلیون و ۱۰۰» before
   «از ۹۰۰ هزار تا ۱ میلیون و ۱۰۰»); inside/after the clause and in later messages the existing matching holds
   (current correction: the clause located from the model's quote; another datum: its recorded `cl29`). `fragClause` prefers the clause that
-  holds the model's quote when it also holds the old value.
+  holds the model's quote when it also holds the old value AND the old rule's first clause does not already hold the quote (r26 A26-34: otherwise a
+  copy ask reached her other «۲ لیتر»); copy asks keep the old clause.
 - **E6 explicit `rests: []`:** a chat result is set aside only on a verified written relation from the old value inside its own text, or when the
   stale engine run of the same correction reached one of its numbers (`E37.restAfter`, after `liveSessStale`); otherwise the mark is taken back.
 - **E13 one proposal per number per turn:** when several corrections land in one message, a number proposed again by a later list (computed with

@@ -35908,7 +35908,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   E.quoteClause = function (text, D, clauses, fzHas) { try { var t = String(text || ""), q = String(D.ctx31 || "").trim(), o = String(D.o || "").trim();
       if (!t || !q || !fzHas(t, q)) return "";
       if (o && !fzHas(q, o) && !(D.parts || []).some(function (p) { return fzHas(q, p.o); })) return "";
-      var C = (clauses(t) || []).filter(function (c) { return fzHas(c, q); }); return C.length ? C[0] : q;
+      var CL = clauses(t) || [], first = CL.filter(function (c) { return o && fzHas(c, o); })[0];
+      if (first && (fzHas(first, q) || fzHas(q, first))) return "";   // the old rule already picks the quoted clause ⇒ nothing to decide here
+      var C = CL.filter(function (c) { return fzHas(c, q); }); return C.length ? C[0] : q;
     } catch (e) { return ""; } };
 
   /* ---------- E6 · the model's explicit «rests» (B36·D4, B nB2 p8) ----------
@@ -53465,7 +53467,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           if (vb36) { (b36.verdictHist = b36.verdictHist || []).push({ verdict: b36.verdict, chkRes: b36.chkRes || "", chkBy: b36.chkBy || "", at: at36, why: why36, src: msgId(m), by: "model" }); ch.push({ kind: "verdict", label: "حکمِ وارسی", old: chkVerdFa28(b36.verdict), new: "کنار رفت (بر جوابِ اصلاح‌شده بود)" }); b36.superseded = { at: at36, was: b36.verdict, why: why36 }; b36.verdict = "unverified"; b36.chkBy = "superseded"; }
           if (RS36.indexOf("solved") >= 0) { (L36.stateHist = L36.stateHist || []).push({ state: "solved", at: at36, was: L36.stateAt || "", why: why36 }); L36.state = "open"; L36.reopened = { at: at36, why: why36 }; ch.push({ kind: "state", label: "«حل شد»", old: "حل شد", new: "کنار رفت — اجرا دوباره باز شد", why: why36 }); }
           if (ch.length) { (L36.retracts = L36.retracts || []).push({ at: at36, sess: se.id, mid: msgId(m), frag: clip(frag || "", 300), fix: clip(o.fix || "", 300), what: "ans", by: "model", corr: o.corr || "", changed: ch.slice(), ans36: true }); S.put(pg36); } } } catch (e36) { console.warn(e36); } }
-    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D37q(D, frag)), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
+    var asks = askCopies(se, (ch1.asks || []).concat(copyCands(pid, D, fragClause(m.text, D), o.key, { sent: fragSent(m.text, D), rests: o.rests, mid: msgId(m), sid: se.id, what: o.what || "" })), { mid: msgId(m), frag: frag, fix: o.fix, key: o.key, rests: o.rests });
     try { if (!ansRes35(o) && (ch1.length || asks.length || msgInWin26(se, pid, m) || HELD31.length)) { var sc24 = staleMark(pid, D, { at: nowISO(), src: msgId(m), sess: se.id, cur30: cur || "", fix31: o.fix || "", cm: cm ? msgId(cm) : "", mAt: m.at || "", cAt: (cm && cm.at) || "", clause: fragClause(m.text, D37q(D, frag)), ord27: ord27Of(se, m, D, { cur: cm && cm !== m ? cm : null }) }); if (sc24) ch.push(sc24); } } catch (e) { console.warn(e); }   // دورِ ۲۴ (R3، B24·D17)؛ دورِ ۲۶ (Q2): پیامِ اصلاح‌شده در پنجرهٔ همین مسئله
     try { fill31(pid); } catch (e31) { console.warn(e31); }
     /* دورِ ۲۱ (R3h، B·D13 s19): اصلاحِ گفت‌وگو هم حبابِ منبع را نشان می‌زند (همان m.corr ِ ✏️) — یک بار برای هر تکه */
