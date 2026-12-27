@@ -1009,3 +1009,4 @@
 - 2026-12-27 16:20Z ML2 run 6 PHASE 2: 10/12, deep 5/7 (run 5: 11/12, 6/7); 2 defects (tD2 t11 duplicate parked card; s31 t14 which-card closes on excluded option). Loop guard TRIGGERED ⇒ FC line STOPPED, owner told (ruling_run6). Branches kept: ml2-b10, ml2fc-run6 8b85b046, ml2fc-label6 771c3dfe.
 - 2026-12-27 16:36Z checkpoint: merge37 9fe3b8f9 (running), engine37b 912510fa (running). FC line stopped. Disk 9.9 GB free.
 - 2026-12-27 16:50Z DECISION (coordinator): ML2 FC line resumes AFTER round 37 is merged to main — next step then: ML2B11 from ml2-b10 for the two run-6 roots (FCMISS punctuation-blind span compare + no duplicate ask per fc id; «اون یکی هم» resolves to the remaining option or stays open), ≥3 real samples each, then run 7. Owner told.
+- 2026-12-27 17:37Z checkpoint: merge37 5f7ab0c9 (running), engine37b bdad2a41 (running). Disk 11 GB free.
