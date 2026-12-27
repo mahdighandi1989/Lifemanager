@@ -998,3 +998,4 @@
 - 2026-12-27 11:50Z engine37 status: suite 28/28 checks green, defect instances 15 ⇒ 4, 0 look-alikes broken, full replay 165 changed turns 0 unexplained, q 257⇒257; pass-B 66 running (hand-back ≈14:20Z). Prepared DRAFT runners/RUNNER37.md + FILTER37.md and kit/round37/D/tools (round36D⇒round37D, run37.js). (A mis-cwd sed briefly touched kit/round3x tools; reverted from git at once, no commit affected.)
 - 2026-12-27 12:20Z engine37: pass-B on 2ad35fc8 59/60, A26-34 (r26_correction_acd) red ⇒ E4 quoted-clause fix 5a20d5ed; final dump + suite + pass-B restarted 12:15Z; hand-back ≈15:30Z.
 - 2026-12-27 12:32Z checkpoint: engine37 5a20d5ed (final runs, hand-back ≈15:30Z), date37b c90bfdee, dossier37c eee16771 (both in progress), date37 9d39e1cc + dossier37b 0eb5653c accepted. Disk 11 GB free.
+- 2026-12-27 13:33Z checkpoint: heads unchanged since 12:32 (engine37 5a20d5ed final runs; date37b c90bfdee; dossier37c eee16771). Disk 11 GB free.
