@@ -30,7 +30,7 @@ INTERACTION turns (118): C_aC3 17 (#99–115), C_oC1 34 (#31–64), C_s23 27 (#1
 - DONE: merged origin/rb37-engine37b 680c96a2 (code 90ecbbfc) onto 73ae11d3 ⇒ 3f288fa7 (normal merge; src a27/a38/a45/a50_engine37 auto-merged; docs: engine37b ⇒ WORKLOG 217 / PROGRESS 214 / §12 152; bundles rebuilt lla.065eb8a7d6.js; docs gate 14, --check in sync).
 - RUNNING: whole-tour dump of this intermediate tree (S/m37/merged_e37b.html ⇒ S/m37/N_e37b) to separate engine37b's turns from dossier37d's later.
 - DONE stage 2a (engine37b): see «Stage 2a» below — suites at the briefed numbers, pass-B 66/66, replay 0 unexplained / 0 INTERACTION.
-- WAITING: rb37-dossier37d — the coordinator asked its agent for one more fix (📜 head pair through chFa24); do NOT merge until the coordinator sends its final head. Then: then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
+- DONE: merged origin/rb37-dossier37d 755dc828 (code e00abd1d) ⇒ 12aca9ec (docs: dossier37d 218/215/153, dossier37e 219/216/154; bundle lla.8246c45fc7.js; docs gate 14 passed on the merged tree, --check in sync). RUNNING on S/m37/final.html: suites + pass-B (S/m37/pb3, 6 lanes), whole-tour dump S/m37/N_final. Then: then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
 
 ### Stage 2a — engine37b on merge37 (tree 3f288fa7, build S/m37/merged_e37b.html, bundle lla.065eb8a7d6.js)
 - Suites: engine37 **NO ERRORS (40 checks)**, kind-O open **3**; date37 **7/35 · 0/72**; dossier37 **2/56 · 0/52** · flag sides 0/10 · changed 1/1 (= stage 1; dossier37d not merged yet).
@@ -44,4 +44,3 @@ INTERACTION turns (118): C_aC3 17 (#99–115), C_oC1 34 (#31–64), C_s23 27 (#1
   | unexplained | 0 |
 - Closed questions N_e37b vs NEW112: 255 ⇒ 255.
 - Pass-B 66 on this tree: **66/66 rc 0** (S/m37/pb2/status.txt).
-
