@@ -176,3 +176,97 @@ Notes on the table:
 - I did not toggle flags on the 55 single-source runs. There the merged field equals that tip's field exactly (the fix-preservation and whole-field equality above).
 - I did not toggle each date37b fix alone. date37b's own r31 delta over date37 is environment only (its hand-back), and my s02 probe covers A33-7.
 - The 2,969 dossier37 turns were checked by changed-line pattern, not one by one: every changed chat line (`cls/sys_main.txt`), every new correction pair (§7), and the ownership moves (`cls/own_dos.txt`). The moves are her corrections and plans filed under the problem they belong to.
+
+---
+
+# Stage 2a: engine37b on merge37 (5f45f6b5, merge commit 3f288fa7, code 90ecbbfc, bundle lla.065eb8a7d6.js)
+
+**Verdict: the r31 diff is clean by the bar: 0 UNEXPLAINED and 0 defective INTERACTION. The engine flag restores the stage-1 engine-off tree exactly. C s23 shows no wrong recompute. But the engine37b change has 2 need-map defects on its own lines, so the merged tree is NOT clean:**
+- **F37-2 (D_tD1, engine37b E9).** The withdrawn «۲۲٫۴ ⇒ ۲۴٫۶۴» was correct and needed. It was withdrawn on a false provenance match, and the reason shown to her is untrue. **Reopen it.**
+- **F37-3 (A_s07, engine37 family, present since base, in engine37b's scope).** «۱ ⇒ ۳» is still offered, although her written relation «۱۶ − ۱۵» shows that 1 does not depend on the corrected 8.
+
+## S2-0. Builds and dumps
+| build | commit | md5 | equals |
+|---|---|---|---|
+| merged, stage 2 | 3f288fa7 | d0bfea7d… | `m37/merged_e37b.html` |
+| engine37b tip | 90ecbbfc | 5b0f36d1… | `rb37e/g/head.html` |
+
+- Three whole-tour dumps (112/112 valid, `--jobs 3`, detached, 04:30–05:49Z): `D_mrg2`, `D_e37b`, and `D_mrg2EO` (merged with RB37_ENGINE37_OLD).
+- My `D_mrg2` reproduces the merge worker's `N_e37b`: 18 turns differ, all environment (A_tA1/C_tC1/C_tC1t page path, B_s19 ×9 REM pick, C_pC2 ×2, C_s23 ×4 order).
+- engine37b's own delta (my `D_eng` ⇒ `D_e37b`): A_s07 3, C_pwC1 28, D_tD1 74; plus environment cells in A_s01 2, C_s29 1 and D_s31 4. D_s31 also differs on my same-base re-dump (`D_base2`), and C_s29 105 is the stage-1 order cell. This matches the hand-back.
+- Dists were deleted after the dumps.
+
+## S2-1. Classes (NEW112 ⇒ N_e37b, NONREPRO excluded: 123 turns; `cls/out_s2.json`)
+| class | turns |
+|---|---|
+| EXPLAINED-BY-engine37b (E9): A_s07 215–217, C_pwC1 85–112, D_tD1 7–23 | 48 |
+| INTERACTION engine37b × dossier37: D_tD1 24–80 | 57 |
+| ENVIRONMENT: A_tA1 63, C_tC1 85, C_tC1t 85 (page path); C_s23 133/138/150/159, C_s29 105, D_arD2 12, D_tD2 11/20/23/25/27 (order, differs on `D_base2`); D_s31 39/45–47 (same) | 18 |
+| UNEXPLAINED | 0 |
+
+- **The 57 interaction turns.** Here dossier37's aggregated 📜 correction row carries engine37b's E9 change. The only text edits are that one change: «۲۲٫۴ ⇒ ۲۴٫۶۴ / ۲۴٫۶۴ ⇐ ۲۲٫۴» removed and «— «۲۲٫۴»: بی پیشنهاد — …» added. Everything else is timestamps and the clipped window.
+  - As a merge, this is benign: both modules do what they say.
+  - Its content is F37-2.
+- **Fix preservation** (`solo_s2.json`): 143 of 176 cells match the tip exactly. The 33 others are whole-field mismatches (C_pwC1 d.log ×28, D_tD1 d.log ×3, two r.e). Each happens because the merged field also holds dossier37's rows. At item level, the engine37b rows equal the tip's rows. No fix was lost.
+- **Closed questions to her:** 255 ⇒ 255 (`cls/q_s2.json`). There are two rewordings of the stale-numbers line (C_pwC1, D_tD1), and nothing is added or dropped.
+
+## S2-2. Engine flag on the merged tree (old paths return)
+- **On the 27 flag runs:** `D_mrg2EO` (stage-2 merged, RB37_ENGINE37_OLD) is identical to stage 1's `D_mEO` (0 changed turns).
+- **On the other 85 runs:** `D_mrg2EO` equals NEW112 except 6 environment cells (C_s29 105, D_arD2 12, D_s31 ×4).
+- So the flag restores exactly the engine-off stage-1 tree. The old «۵۴ میلیون ⇒ ۶۰ میلیون», «۱۶ ⇒ ۱۸» and «۲۲٫۴ ⇒ ۲۴٫۶۴» come back with it.
+
+## S2-3. The three changes, judged by the two need maps
+I checked these with my own replays, using an instrumented copy of the engine37b page (`probe/e9/`, which wraps `APP.E37.verifyItems` and logs the items in and out).
+
+### D_tD1 t7 and t14: «۲۲٫۴ ⇒ ۲۴٫۶۴» is now «بی پیشنهاد». A needed, correct number is lost, so F37-2 is a defect.
+- **The moment.** She accepted the page's step 2 «با ۱۲ درصد پرت، ۲۰ × ۱٫۱۲ = ۲۲٫۴» (t5), then corrected the length 5 ⇒ 5.5 m (t7).
+  - Her need is to see what her accepted step 2 becomes: 22 × 1.12 = **24.64**, which is correct.
+  - The page part (the stale recompute) must give every verifiable number, and say why when it can't.
+- **What the line says now:**
+  - «۲۰ ⇒ ۲۲، ۲۲ ⇒ ۲۴٫۶۴، … — «۲۲٫۴»: بی پیشنهاد — یکی از عددهای حسابش در هیچ نوشته‌ای خاستگاه ندارد؛ خودت … دوباره حساب کن».
+  - 24.64 now appears only against «۲۲», the superseded 10 %-waste value that she has already replaced. Her current value is left without a number, with a reason that is not true.
+- **Root, from the probe** (`probe/e9/out7.json`):
+  - E9 (b) takes as the operands of the acc37 step «با ۱۲ درصد پرت، ۲۰ × ۱٫۱۲ = ۲۲٫۴» every number in the text: 12, 20 and 1.12.
+  - 20 is a verified dependant (20 ⇒ 22, so it is correctly exempt).
+  - **12 (the waste percent) matches `staleRes` of step 6**, whose "result" is taken as the last number of «اگه ۵ میلیون وام بگیرم با سودِ ۲۳ درصد و ۱۲ قسط، قسطش رو هنوز حساب نکردم». Step 6 has no result at all.
+  - So it is a coincidental value match, not a stale operand. The comment in the code itself names «tD1 «۲۲٫۴ ⇒ ۲۴٫۶۴»» as a case that should stay.
+- **Fix needed:**
+  - Take the operands from the step's written relation only (rel «۲۰ × ۱٫۱۲», as `rel9` does), not from every number in the text.
+  - Take a stale step's value only from its written result (after =/میشه); a step with no result contributes none.
+  - When (b) truly fires, word it truthfully («عملوندِ «X» نتیجهٔ گامِ کهنهٔ N است»), not with the A34-5 «خاستگاه ندارد» text.
+- **Red-first:** D_tD1 r31 up to 7 (and 14) must show «۲۲٫۴ ⇒ ۲۴٫۶۴».
+- The look-alike «۲۲ ⇒ ۲۴٫۶۴» belongs to the superseded value. It should give way to 22.4's line, or at least not stand in for it.
+- (Later turns are frozen. She goes on using 22.4 at t24 in both versions.)
+
+### C_pwC1 t85: «۵۴ میلیون ⇒ ۶۰ میلیون» now shows no number. The old value was WRONG, so the change is correct.
+- 54 M = 12 panels × 4.5 M. The panel count came from the 2.5 ha × 6 mm energy, and 60 M was the cost she had already accepted («آره، همون ۶۰ میلیون درسته»).
+- At t85 (daily need 6 ⇒ 7 mm, area already 3 ha) the old «۵۴ ⇒ ۶۰» proposed the stale earlier value. It reflected neither 7 mm nor 3 ha: a wrong dependency, as in stage-1 W3 and FILTER36 §6.
+- Now: «۱۰۰ ⇒ ۲۱۰» (3 ha × 7 mm = 210 m³ ✓) and «۵۴ میلیون، ۱۲، ۵۲: از «۶» حساب شده بود؟ (… عددی پیشنهاد نمی‌کند)». This is honest and meets her need: she sees that the cost line is stale and recomputes it.
+
+### A_s07 t215: «۱۶ ⇒ ۱۸» is gone, which is correct. But «۱ ⇒ ۳» stays, and that is F37-3, a defect.
+- Her heights are 4, 9, 13, 15, 16; she corrected pot 2 from 8 to 9.
+- «۱۶» is the measured height of the 10-hour pot, a datum (dl:d4). Offering 18 was a wrong number, so its removal is right.
+- **«۱ ⇒ ۳» is still offered.** The probe shows the item «۱» with her written relation **«۱۶ − ۱۵»** (msg u11 «۱۶ − ۱۵ = ۱»).
+  - Neither operand is 8 or a dependant, so 1 does not depend on the correction at all. No difference involving pot 2 equals 3 either (9 − 4 = 5, 13 − 9 = 4).
+  - E9 (c) returns early when no operand changes (`if (!A1.ch && !B1.ch) return`) and keeps the engine's guessed 3.
+- It is present since base (BASEtoday, D_eng and NEW112 all show «۱۶ ⇒ ۱۸، ۱ ⇒ ۳»). It is not caused by the merge, but it is a wrong recompute in engine37b's own scope (ruling_engine37 §2: "if they can't be verified, offer no recomputation").
+- **Fix needed:** when her written relation is known and none of its operands is the corrected value or a dependant, the number is not a dependant. Drop it from the list.
+- **Red-first:** A_s07 r31 up to 215 must show no «۱ ⇒ ۳».
+
+## S2-4. C s23 in the r31 tour: no wrong recompute
+Every proposal on the merged stage-2 tree is right:
+- 15 guests: 24 ⇒ 30 and 3 ⇒ 3.75 (30 ÷ 8).
+- 8 ⇒ 10 pieces: 3 ⇒ 3 (30 ÷ 10).
+- 18 guests: 24 ⇒ 36 and 3 ⇒ 3.6 (36 ÷ 10).
+- 2 ⇒ 3 pieces each: 24 ⇒ 54, with the guard «پیشنهادِ دقیقِ جاری: ۲۴ ⇒ ۵۴».
+- 16 guests: 24 ⇒ 48, and «۳» بی پیشنهاد (honest).
+- Cake: 1.75 ⇒ 1.5 (30/20) and 1.75 ⇒ 1.36 (30/22).
+- No datum is proposed as a result.
+
+## S2-5. Defects, stage 2a
+| id | run · turn | source | fix |
+|---|---|---|---|
+| F37-2 | r31 D_tD1 t7 and t14 (carried in the 📜 row t24–80) | engine37b E9 (b) `verifyItems`, a50_engine37.js | operands from the step's written relation only; stale value only from a stale step's written result; truthful reason text; red-first «۲۲٫۴ ⇒ ۲۴٫۶۴» at upto 7 |
+| F37-3 | r31 A_s07 t215 | engine37 family (since base), engine37b scope, E9 (c) early return | a number whose written relation has no changed operand leaves the list; red-first: no «۱ ⇒ ۳» at upto 215 |
+
+Stage-1 F37-1 (dossier37 qtyPair, A_s01 t243) is still open and is unchanged by engine37b.
