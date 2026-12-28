@@ -29,5 +29,6 @@ INTERACTION turns (118): C_aC3 17 (#99–115), C_oC1 34 (#31–64), C_s23 27 (#1
 ### ▶ RESUME (stage 2)
 - DONE: merged origin/rb37-engine37b 680c96a2 (code 90ecbbfc) onto 73ae11d3 ⇒ 3f288fa7 (normal merge; src a27/a38/a45/a50_engine37 auto-merged; docs: engine37b ⇒ WORKLOG 217 / PROGRESS 214 / §12 152; bundles rebuilt lla.065eb8a7d6.js; docs gate 14, --check in sync).
 - RUNNING: whole-tour dump of this intermediate tree (S/m37/merged_e37b.html ⇒ S/m37/N_e37b) to separate engine37b's turns from dossier37d's later.
-- NEXT: merge origin/rb37-dossier37d (code ab660aaa) when the coordinator says it is handed back; then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
+- RUNNING: on the engine37b-merged tree (S/m37/merged_e37b.html) the three suites + pass-B 66 (S/m37/pb2, 5 lanes).
+- WAITING: rb37-dossier37d — the coordinator asked its agent for one more fix (📜 head pair through chFa24); do NOT merge until the coordinator sends its final head. Then: then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
 
