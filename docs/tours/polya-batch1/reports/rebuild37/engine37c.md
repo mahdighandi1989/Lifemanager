@@ -7,5 +7,6 @@ Branch `rb37-engine37c` from 680c96a2 (engine37b). Flag `Q31.RB37_ENGINE37_OLD`.
 - **F37-3 (E9 d):** a proposed number whose written relation is known, of plain numbers, and none of whose operands is the corrected value or a dependant of this correction leaves the list. Operands with a unit or magnitude are left to the engine (C_pwC1 «۲۰۰۰۰ متر مربع × ۰٫۰۰۵ متر»: corrected in ha / mm). A number only asked about stays asked.
 
 ## ▶ RESUME
-- Code c8f7c5bf. Running (06:50 UTC): `S/rb37e/i/run.sh` (suite head + whole-tour dump), pass-B 3 lanes (`S/rb37e/i/pb`), suite on base (= engine37b 90ecbbfc page `S/rb37e/g/head.html`, `S/rb37e/i/suite_base.log`).
-- Next: diff `S/rb37e/i/NEW112` vs `S/rb37e/g/NEW112` (90ecbbfc dump), attribute, qcount, docs, hand-back.
+- c8f7c5bf had a slip: a `//` comment in E9(d) swallowed the rest of the recompute line ⇒ verifyItems threw (C s23 p17 «۳» asked). Fixed in c9f10dae; the suite now checks `E37.lastErr` is empty.
+- Running (FINAL on c9f10dae, from about 09:40 UTC): `S/rb37e/j/run.sh` (suite head + whole-tour dump), pass-B 3 lanes (`S/rb37e/j/pb`). Base suite = engine37b page (`S/rb37e/i/suite_base.log`: F37-2 ×2, F37-3, C36-10 p25 red).
+- Next: diff `S/rb37e/j/NEW112` vs `S/rb37e/g/NEW112` (90ecbbfc dump), attribute, qcount, docs, hand-back.
