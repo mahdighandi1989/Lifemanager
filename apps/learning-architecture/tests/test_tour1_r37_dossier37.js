@@ -89,6 +89,8 @@ add('s01', 'A_s01', 999, [], (F) => [
   ['L', 'look-alike s01 p71: «۱۹ میلیون» data correction', has(F.sys, /داده به حرفِ خودت: «۱۹ میلیون» \(اصلاح شد ⇐ «۱۸ میلیون و ۵۰۰»\)/), ''],
   ['L', 'look-alike s01 p65: «۲ میلیون و ۷۰۰» correction of her calc line (⟳ کهنه with the whole quantity)', has(F.sys, /«۲ میلیون و ۴۰۰» اصلاح شد \(⇒ «۲ میلیون و ۷۰۰»\)/), ''],
   ['L', 'look-alike s01: landed 📜 correction heads keep «(اصلاح شد ⇐ …)»', allL(F).length >= 2, J(allL(F).length)],
+  /* dossier37e look-alike: a head that is already a whole quantity on both sides stays exactly as it was */
+  ['L', 'look-alike s01 (dossier37e): whole 📜 heads stay whole', Object.keys(F.dos).some(k => F.dos[k].some(l => /^retract \| [^|]* \| «[^«»]*[۰-۹][^«»]*» \(اصلاح شد ⇐ «[^«»]*[۰-۹][^«»]*»\)( ¦|$)/.test(l))), ''],
   ['L', 'look-alike s01: dated 📜 plan rows keep «موعد: <day>»', Object.keys(F.dos).some(k => has(F.dos[k], /موعد: [۰-۹]+ /)), '']]);
 add('s03', 'A_s03', 999, [], (F) => [
   ['I', 'A36-2 s03 p19 (label)', !has(F.sys, /شرط به حرفِ خودت: «۵۵»/) && has(F.sys, /حسابِ تو: «۵۵» \(اصلاح شد ⇐ «۵۰»\)/), J(pick(F.sys, /«۵۵»/).map(x => x.slice(0, 200)))],
@@ -233,6 +235,10 @@ const PENDOK = (F) => (F.pend || []).filter(x => !Object.keys(F.dos).some(k => F
   const todo = CASES.filter(c => want(c.tag)), res = []; let k = 0;
   const run = async () => { while (k < todo.length) { const c = todo[k++]; const P = []; let R = null, F = null;
     const LOG = []; try { R = await replayRun(b, c.fx, { rich: false, upto: c.upto, q31: c.q31, onAsk: (p) => P.push(String(p.user || '')), reply: c.patch ? patcher(c.patch, LOG) : undefined }); F = await R.page.evaluate(FACTS); F.__log = LOG;
+      /* dossier37e: no 📜 correction-row head pair has a bare-unit side («میلیون» ⇐ «هزار») — in every case */
+      if (!/_OLD$|_bad$/.test(c.tag)) { const BU = /^(?:هزار|میلیون|میلیارد|تومن|تومان|ریال|درصد|٪|%)$/, sp = (t) => String(t || '').replace(/^[\s.،,؛!؟?«»]+|[\s.،,؛!؟?«»]+$/g, ''), bare = (t) => { const x = sp(t); return !!x && !/[0-9۰-۹٠-٩]/.test(x) && x.split(/\s+/).every(w => BU.test(sp(w))); };
+        const bad = Object.keys(F.dos).reduce((o, k) => o.concat(F.dos[k].filter(l => /^retract/.test(l)).map(l => (l.split(' | ')[2] || '').split(' ¦ ')[0]).filter(h => { const m = /«([^«»]*)» (?:\(اصلاح شد ⇐ «([^«»]*)»\)|به‌جای «([^«»]*)»)/.exec(h); return m && (bare(m[1]) || bare(m[2] != null ? m[2] : m[3])); })), []);
+        res.push({ tag: c.tag, kind: 'I', id: 'dossier37e ' + c.tag + ' (no bare-unit 📜 head pair)', ok: !bad.length, d: J(bad) }); if (bad.length) console.error('[r37 dossier37] fail I dossier37e ' + c.tag + ' :: ' + J(bad)); }
       if (!/_OLD$|_bad$/.test(c.tag) && (F.pend || []).length) { const bad = PENDOK(F); res.push({ tag: c.tag, kind: 'I', id: 'A34-8/C35-1 ' + c.tag + ' (📜 plan rows show the day her open ask holds)', ok: !bad.length, d: J(bad) }); console.error('[r37 dossier37] ' + (bad.length ? 'fail' : 'pass') + ' I A34-8/C35-1 ' + c.tag + ' :: ' + J(bad)); }
       c.fn(F, P).forEach(x => { res.push({ tag: c.tag, kind: x[0], id: x[1], ok: !!x[2], d: x[3] }); console.error('[r37 dossier37] ' + (x[2] ? 'pass ' : 'fail ') + x[0] + ' ' + x[1] + (x[2] ? '' : ' :: ' + String(x[3]).slice(0, 300))); }); }
     catch (e) { res.push({ tag: c.tag, kind: 'E', id: c.tag + ' exception', ok: false, d: String(e && e.stack || e).split('\n').slice(0, 3).join(' | ') }); }

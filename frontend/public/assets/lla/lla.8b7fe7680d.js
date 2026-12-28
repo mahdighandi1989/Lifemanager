@@ -53402,7 +53402,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (ev.newText != null && !o.keepText) editCommit(m, ev.newText, ev.by, prior && !ev.changed.length);
     var PT = (D.parts || []).length > 1 ? D.parts.map(function (p) { return { frag: p.o, fix: p.n }; }) : [{ frag: o.frag || "", fix: o.fix || "" }];
     if (!(prior && !ev.changed.length)) PT.forEach(function (pt) { (m.corr = m.corr || []).push({ at: at, by: ev.by, frag: clip(pt.frag, 300), fix: clip(pt.fix, 300), what: o.what || "", n: ev.changed.length, pids: ev.pids.slice() }); });
-    (se.retracts = se.retracts || []).push({ at: at, mid: mid, by: ev.by, frag: clip(o.frag || "", 300), fix: clip(o.fix || "", 300), changed: ev.changed.map(function (c) { return { kind: c.kind, label: c.label, old: c.old, new: c.new, pid: c.pid || "" }; }), dup: prior && !ev.changed.length && !asks.length, ask: asks.map(function (q) { return q.id; }) });
+    var full37 = null; try { full37 = A.DS37 && A.DS37.fullOf ? A.DS37.fullOf(o.full ? o.full.old : m.text, o.frag, o.fix, o.full) : null; } catch (e37) { full37 = null; }   /* rebuild37 dossier37e: the two whole texts, for the 📜 head pair */
+    (se.retracts = se.retracts || []).push({ at: at, mid: mid, by: ev.by, frag: clip(o.frag || "", 300), fix: clip(o.fix || "", 300), full37: full37 || undefined, changed: ev.changed.map(function (c) { return { kind: c.kind, label: c.label, old: c.old, new: c.new, pid: c.pid || "" }; }), dup: prior && !ev.changed.length && !asks.length, ask: asks.map(function (q) { return q.id; }) });
     S.put(se);
     /* دورِ ۲۴ (R3، C24-12 s23): «what» ِ ✏️ از آنچه واقعاً عوض شد یا پرسیده شد — نه از هر رکوردی که از همان پیام ساخته شده بود (حدسِ همان پیام what=guess می‌کرد و
        مربی حدسِ «۱.۷۵ برابر» را با «۱۲۰» جایگزین می‌کرد)؛ فقط وقتی هیچ نبود، همهٔ رکوردهای همان پیام */
@@ -55893,6 +55894,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
          پیامِ اصلاح‌شده در زمانِ خودش به آن تعلق داشت (A.STORY.owns) — نه مالِ هر مسئلهٔ همان گفت‌وگو */
       if (pid && !(x.changed || []).some(function (c) { return c.pid === pid; }) && A.STORY && A.STORY.owns) { var sm28 = msgRef(se.id, x.mid); if (!own23((sm28 && sm28.at) || x.at || "")) return; }
       var hd37 = chFa24(x.frag, x.fix); if (A.DS37 && A.DS37.on() && (x.refused || !(x.changed || []).length)) hd37 = A.DS37.retHead(x.refused ? "refused" : "none", hd37, A.DS37.askPair(String(x.err || ""), String(x.frag || ""), String(x.fix || "")));   /* rebuild37 dossier37 (A35-1) */
+      if (A.DS37 && A.DS37.on() && A.DS37.fixHead) hd37 = A.DS37.fixHead(hd37, x.full37 || null);   /* rebuild37 dossier37e: no bare-unit head pair */
       add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd37].concat(x.refused ? ["صفحه نپذیرفت: " + (x.err || "")] : x.dup && !(x.changed || []).length ? ["پیش‌تر از همین پیام اصلاح شده بود؛ چیزِ تازه‌ای عوض نشد"] : (x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (typeof c.old === "string" && (c.old || c.new) ? ": " + chFa24(clip(c.old, 80), clip(typeof c.new === "string" ? c.new : val(c.new), 80)) : ""); })) : ["از آن تکه رکوردی ساخته نشده بود"]),
         src: sm && sm.text ? sm : null, out: x.by === "user" ? "با ✏️ ِ خودت" : "از گفت‌وگو", rk: x.mid + "|" + x.frag + "|" + x.fix }); });
     /* دورِ ۲۱ (R4، C21-14، bank #96): اصلاح‌های گفت‌وگو همه — هم آن‌ها که چیزی را عوض کردند، هم بی‌اثر و ردشده (با همان سطرِ ساده)؛ یک بار برای هر اصلاح */
@@ -55915,6 +55917,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (x.ask31 === "confirm" && (x.hints || []).indexOf("rej") >= 0) hd27 = "«" + val(fr) + "» — ردِ نتیجهٔ خودش";
       /* rebuild37 dossier37 (A35-1): «اصلاح شد» only for a correction that changed something; asked / refused / no-op rows say so */
       else if (A.DS37 && A.DS37.on() && !(ch.length && !x.err)) hd27 = A.DS37.retHead(x.err && x.ask31 === "confirm" ? "asked" : x.err ? "refused" : "none", hd27, A.DS37.askPair(String(x.err || ""), val(fr), val(fx)));
+      /* rebuild37 dossier37e: no bare-unit head pair — the whole texts come from the session's own retract of the same message and pair (full37) */
+      if (A.DS37 && A.DS37.on() && A.DS37.fixHead) { var fu37 = null; (se.retracts || []).forEach(function (y) { if (!fu37 && y && y.full37 && (y.mid === x.src || y.mid === x.mid) && nzk(y.frag) === nzk(x.frag) && nzk(y.fix) === nzk(x.fix)) fu37 = y.full37; }); hd27 = A.DS37.fixHead(hd27, fu37); }
       /* dossier37d (FILTER37 W1, D_pwD1 t6): the head already says «— چیزی عوض نشد» ⇒ the body says it no second time */
       add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd27].concat(x.err && x.ask31 === "confirm" && x.ans32 && x.ans32.model32 ? [val(x.ans32.line)] : x.err && x.ask31 === "confirm" ? ["پرسشِ صفحه (چیزی عوض نشد تا جوابِ تو): " + val(String(x.err).replace(/^صفحه پیش از (?:عوض کردن|ثبت) از خودش پرسید:\s*/, ""))].concat(x.ans32 ? ["پاسخِ تو: " + val(x.ans32.line)] : []) : x.err ? ["صفحه نپذیرفت: " + val(x.err)] : ch.length ? ch.map(val) : [(A.DS37 && A.DS37.on() && / — چیزی عوض نشد$/.test(String(hd27)) ? "" : "چیزی عوض نشد — ") + "از آن تکه رکوردی ساخته نشده بود"]), out: x.edit ? "با ✏️ ِ خودت" : "از گفت‌وگو", src: x.src ? msgRef(se.id, x.src) : null }); });
     /* دورِ ۲۱ (R4، C21-13/C21-14، bank #93): حدس‌های گفت‌وگو و سرانجامشان (تأیید/رد/کنار رفت) */
@@ -69318,6 +69322,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
      DS37.ownLab(lab, oldText)         — label of a corrected own-line row: her calculation (the page's checker finds one) ⇒ «حسابِ تو»
      DS37.qtyPair(o0, n0, oo, nn, pos) — the shown pair of a correction row is a whole quantity, never a bare magnitude/punctuation token;
                                          dossier37d: grown at the changed place (pos, DS37.diffPos), not the first match; not one quantity ⇒ no pair
+     DS37.fullOf / DS37.fixHead        — dossier37e: a 📜 row head with a bare-unit side («میلیون» ⇐ «هزار») is grown at the change, or shows no pair
      DS37.retHead(st, head, pair)      — head of a 📜 correction row: «اصلاح شد» only for a correction that changed something
      DS37.herQuote(s, q)               — is a quoted piece of a page line her own words? (then the «شما» register pass leaves it) (B36·D7)
      DS37.destOf(se, E)                — 🧭 «مقصد» of the session's first chat problem: the model's pinned goal before the page's question-sentence pick (B36·D8)
@@ -69430,6 +69435,29 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (ga && gb && (ga !== a || gb !== b)) return { o: ga, n: gb };
     if (hasD(a) && hasD(b)) return a !== oo || b !== nn ? { o: a, n: b } : null;
     return null;
+  };
+
+  /* ---------- (4b) dossier37e: the head pair of a 📜 correction row is a whole quantity too ----------
+     r28 bank B181: her ✏️ «… = ۴۸ هزار» ⇒ «… = ۴۸ میلیون»; the row head was «میلیون» (اصلاح شد ⇐ «هزار») — a bare unit, no number (the A36-2 shape).
+     DS37.fullOf(m, o): the two whole texts of the corrected message, recorded on the retract when it is made (✏️: old/new text; a chat correction: her message
+     and the same message with her fragment replaced at its place). DS37.fixHead(hd, full): a head pair with a bare-unit side is grown at the change
+     (qtyPair with diffPos — the F37-1 rule): one whole quantity on both sides, or no pair at all (the label «اصلاح» only). Whole heads are untouched. */
+  var MAGW = /^(?:هزار|میلیون|میلیارد|تومن|تومان|ریال|درصد|٪|%)$/;
+  var bareU = function (t) { var x = stripP(t); return !!x && !hasD(x) && x.split(/\s+/).every(function (w) { return MAGW.test(stripP(w)); }); };
+  DS.bareU = bareU;
+  DS.fullOf = function (mText, frag, fix, full) {
+    if (!DS.on()) return null;
+    if (full && full.old != null && full.new != null) return { o: String(full.old), n: String(full.new) };
+    var t = String(mText || ""), f = String(frag || ""); if (!t || !f) return null; var i = t.indexOf(f); if (i < 0 || t.indexOf(f, i + 1) >= 0) return null;   /* her fragment at one place only */
+    return { o: t, n: t.slice(0, i) + String(fix || "") + t.slice(i + f.length) };
+  };
+  DS.fixHead = function (hd, full) {
+    if (!DS.on() || typeof hd !== "string") return hd;
+    var m = /«([^«»]*)» \(اصلاح شد ⇐ «([^«»]*)»\)/.exec(hd), bj = false; if (!m) { m = /«([^«»]*)» به‌جای «([^«»]*)»/.exec(hd); bj = !!m; } if (!m) return hd;
+    var nn = m[1], oo = m[2]; if (!bareU(nn) && !bareU(oo)) return hd;
+    var q = null; try { q = full && full.o != null ? DS.qtyPair(full.o, full.n, oo, nn, DS.diffPos(full.o, full.n)) : null; } catch (e) { q = null; }
+    if (q && q.o && q.n && hasD(q.o) && hasD(q.n) && !bareU(q.o) && !bareU(q.n)) return hd.replace(m[0], bj ? "«" + q.n + "» به‌جای «" + q.o + "»" : "«" + q.n + "» (اصلاح شد ⇐ «" + q.o + "»)");
+    return hd.replace(m[0], "اصلاح");
   };
 
   /* ---------- (5) head of a 📜 correction row ---------- */
