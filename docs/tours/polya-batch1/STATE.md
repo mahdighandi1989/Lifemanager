@@ -1037,3 +1037,4 @@
 - 2026-12-28 08:05Z FILTER37 stage 2b CLEAN: 0 unexplained, 0 defective INTERACTION, F37-1 (+t362) and W1 closed, 0 wrong pairs/heads in the tour, B181 check real (add RT.length>=1 at stage 2c), dossier flag exact. Open: F37-2, F37-3 (engine37c).
 - 2026-12-28 08:52Z checkpoint: merge37 8d43eb2a (stage 2b clean; repo gate pre-run going), engine37c 3938872d (silent since ≈06:50; progress check sent). Disk 9.1 GB.
 - 2026-12-28 09:00Z engine37c status: code c8f7c5bf; F37-2 + F37-3 red-first and FIXED (true reason line when a stale-step operand blocks); C_pwC1 «۱۰۰ ⇒ ۲۱۰» holds; regression C s23 p17 («۳: از «۱۲» حساب شده بود؟» instead of «۳ ⇒ ۳٫۷۵») being debugged; hand-back ≈13:00Z.
+- 2026-12-28 09:53Z checkpoint: merge37 8d43eb2a, engine37c 7556036a (p17 regression work). Repo gate pre-run still running. Disk 8.9 GB.
