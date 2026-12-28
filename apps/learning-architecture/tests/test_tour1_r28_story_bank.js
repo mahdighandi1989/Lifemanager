@@ -68,7 +68,12 @@ const FILE = 'file://' + (process.env.LLA_FILE || path.join(__dirname, '..', 'di
     return [L.length >= 1 && L.every(e => /۴۸/.test(e.l[0]) && mark(e) === '✗' && e.l.some(l => /^نشانِ پیشین.*✓/.test(l))), J(L)]; };
   E[181] = async () => { const [, Q] = await PQ(); await turnA('هزینه‌ی سالانه: ۴ میلیون × ۱۲ = ۴۸ هزار', [csx({ ph: 'e', said: ['result'], result: '۴ میلیون × ۱۲ = ۴۸ هزار' })]);
     await edit('۴۸ هزار', 'هزینه‌ی سالانه: ۴ میلیون × ۱۲ = ۴۸ میلیون'); const D = await EV(Q), s = await p.evaluate(() => APP.dossier(__cur().id).events.filter(e => /در کارنامه شمرده نشد/.test((e.lines || []).join(' ')) && /✗/.test(e.out || '')).length);
-    const L = lineOf(D, /۴۸ میلیون/); return [L.length >= 1 && L.every(e => mark(e) === '✓') && s === 0, J({ L, s })]; };
+    /* dossier37d (F37-1): the 📜 correction row's pair is now the whole quantity «۴۸ میلیون» (اصلاح شد ⇐ «۴۸ هزار») (it was the first «میلیون» grown, «۴ میلیون»);
+       that row is not a record with a page mark — the ✓ is asked of her record rows only, and the row's pair must be the whole quantity */
+    const L = lineOf(D, /۴۸ میلیون/).filter(e => e.k !== 'retract'), RT = (D || []).filter(e => e.k === 'retract' && (e.l || []).some(x => /۴۸ میلیون/.test(x)));
+    /* dossier37e: the row HEAD is a whole quantity too — «۴۸ میلیون» (اصلاح شد ⇐ «۴۸ هزار»), never the bare units «میلیون» (اصلاح شد ⇐ «هزار») */
+    const HD = RT.map(e => String((e.l || [])[0] || ''));
+    return [L.length >= 1 && L.every(e => mark(e) === '✓') && s === 0 && RT.length >= 1 && RT.every(e => (e.l || []).some(x => /«۴۸ میلیون» \(اصلاح شد ⇐ «۴۸ هزار»\)/.test(x))) && HD.every(h => /^«۴۸ میلیون» \(اصلاح شد ⇐ «۴۸ هزار»\)$/.test(h)), J({ L, RT, HD, s })]; };
   E[182] = async () => { const [, Q] = await PQ(); await turnA('کفِ انباری ۶ متر در ۴ متر = ۲۴ مترمربع', [csx({ ph: 'e', said: ['d'] })]);
     await edit('۶ متر در ۴ متر', 'کفِ انباری ۶ متر در ۵ متر = ۳۰ مترمربع'); const L = lineOf(await EV(Q), /۶ متر در ۵ متر/).filter(e => /^c(?:data|res|calc)$/.test(e.k));
     return [L.length >= 1 && L.every(e => mark(e) === '✓' && e.l.some(l => /^اصلاح شد ⇐/.test(l))), J(L)]; };

@@ -839,3 +839,14 @@ One flag for the whole family (REBUILD37 brief: «the old paths stay behind one 
 | a27 page pair from the quote's first number (E14) | «هر کیک ۸ … ۱۰ …» with old «۱۰» was paired 8 ⇒ 9 | E14: the model's old when it is in the quote | C s23 p25 |
 | a45 `priorMerge` by the model's n (E15) | «با ۱۸ همون ۳۷ درصده» went to step 1 | E15: a one-step report numbered from 1 binds by the model's step name | A36-5 |
 Status: code kept, flag false (= rebuild on). Delete only with the owner's approval.
+
+#### Round-37 dossier37d — same flag `APP.Q31.RB37_DOSSIER37_OLD` — 2026-12-27
+| decision | old path kept behind the flag | why | ids |
+|---|---|---|---|
+| `DS37.qtyPair(…, pos)` grows both sides at the changed place (`DS37.diffPos`, `growAt`); not one quantity ⇒ no pair | the first-match `grow()` (still used when no position is known) and, with the flag, a38's diff fragment | the first «میلیون» was grown: «۱۸ میلیون» ⇐ «۲۱۶ هزار» | F37-1 |
+| a40 no-op 📜 row body without the repeated «چیزی عوض نشد — » | the body «چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود» | the head (DS37.retHead) already says it | FILTER37 W1 |
+
+#### Round-37 dossier37e — same flag `APP.Q31.RB37_DOSSIER37_OLD` — 2026-12-28
+| decision | old path kept behind the flag | why | ids |
+|---|---|---|---|
+| `DS37.fixHead` — a 📜 head pair with a bare-unit side grows at the change (`full37` + `qtyPair`/`diffPos`) or shows «اصلاح» with no pair | a40 `chFa24(frag, fix)` head as-is | «میلیون» (اصلاح شد ⇐ «هزار») is a unit with no number | r28 bank B181 (watch item of dossier37d) |

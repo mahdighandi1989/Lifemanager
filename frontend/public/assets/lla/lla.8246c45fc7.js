@@ -41067,7 +41067,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       var dO = D21 && D21.o && D21.n ? D21.o : R.frag, dN = D21 && D21.o && D21.n ? D21.n : R.fix;
       if (!Q31.DS34_NOOP && noop34(dO, dN) && !noop34(R.old || R.frag, R.fix)) { dO = R.old && !noop34(R.old, R.fix) ? R.old : R.frag; dN = R.fix; }   // دورِ ۳۴ (disp34، D30-9): تکهٔ کمینهٔ بی‌تغییر ⇒ همان جفتِ گزارش‌شده
       if (nO) { var lab37 = (pn.join("/") || "آنچه از مسئله گفتی") + " به حرفِ خودت", q37 = null;   /* rebuild37 dossier37 (A36-2): label from the record, whole quantities */
-        if (A.DS37 && A.DS37.on()) { q37 = A.DS37.qtyPair(String(R.src.text || ""), String(R.fix || ""), dO, dN); lab37 = A.DS37.ownLab(lab37, R.frag, q37 ? q37.o : dO, s, R.srcId); }
+        if (A.DS37 && A.DS37.on()) { var src37 = String(R.src.text || ""), fi37 = R.frag ? src37.indexOf(String(R.frag)) : -1; q37 = A.DS37.qtyPair(src37, String(R.fix || ""), dO, dN, fi37 >= 0 ? { kind: "frag", o: [fi37, fi37 + String(R.frag).length], n: null } : null);   /* dossier37d (F37-1): grown inside her fragment, not at the first match */ lab37 = A.DS37.ownLab(lab37, R.frag, q37 ? q37.o : dO, s, R.srcId); }
         put(lab37, q37 ? q37.o : dO, q37 ? q37.n : dN); }
       if (nA) put("پاسخ به " + fa(nA) + " پرسش", dO, dN); }
     /* درسِ بازنگری (b.use، lessons[]، کارتِ «بازسازی») و حکمِ وارسی — حکم فقط وقتی داده‌ای که به کارش برد عوض شد */
@@ -53500,7 +53500,8 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (ev.newText != null && !o.keepText) editCommit(m, ev.newText, ev.by, prior && !ev.changed.length);
     var PT = (D.parts || []).length > 1 ? D.parts.map(function (p) { return { frag: p.o, fix: p.n }; }) : [{ frag: o.frag || "", fix: o.fix || "" }];
     if (!(prior && !ev.changed.length)) PT.forEach(function (pt) { (m.corr = m.corr || []).push({ at: at, by: ev.by, frag: clip(pt.frag, 300), fix: clip(pt.fix, 300), what: o.what || "", n: ev.changed.length, pids: ev.pids.slice() }); });
-    (se.retracts = se.retracts || []).push({ at: at, mid: mid, by: ev.by, frag: clip(o.frag || "", 300), fix: clip(o.fix || "", 300), changed: ev.changed.map(function (c) { return { kind: c.kind, label: c.label, old: c.old, new: c.new, pid: c.pid || "" }; }), dup: prior && !ev.changed.length && !asks.length, ask: asks.map(function (q) { return q.id; }) });
+    var full37 = null; try { full37 = A.DS37 && A.DS37.fullOf ? A.DS37.fullOf(o.full ? o.full.old : m.text, o.frag, o.fix, o.full) : null; } catch (e37) { full37 = null; }   /* rebuild37 dossier37e: the two whole texts, for the 📜 head pair */
+    (se.retracts = se.retracts || []).push({ at: at, mid: mid, by: ev.by, frag: clip(o.frag || "", 300), fix: clip(o.fix || "", 300), full37: full37 || undefined, changed: ev.changed.map(function (c) { return { kind: c.kind, label: c.label, old: c.old, new: c.new, pid: c.pid || "" }; }), dup: prior && !ev.changed.length && !asks.length, ask: asks.map(function (q) { return q.id; }) });
     S.put(se);
     /* دورِ ۲۴ (R3، C24-12 s23): «what» ِ ✏️ از آنچه واقعاً عوض شد یا پرسیده شد — نه از هر رکوردی که از همان پیام ساخته شده بود (حدسِ همان پیام what=guess می‌کرد و
        مربی حدسِ «۱.۷۵ برابر» را با «۱۲۰» جایگزین می‌کرد)؛ فقط وقتی هیچ نبود، همهٔ رکوردهای همان پیام */
@@ -53721,7 +53722,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       try { var DF = A.ASSIST && A.ASSIST.diffFrag20, d = DF ? DF(o0, n0) : null; if (d && d.runs.length === 1 && d.o.length <= 40 && d.n.length <= 40 && d.o && d.n) { oo = d.o; nn = d.n;
           /* دورِ ۳۱ (bind، C205 (1)): تکهٔ رقمیِ کمیتِ مرکب («۷۰۰» ⇐ «۴۰۰») در سطرِ تغییر همان کمیتِ کامل است («۲ میلیون و ۷۰۰» ⇐ «۲ میلیون و ۴۰۰») */
           if ((isNum(oo) || MAGH31.test(nz(oo))) && (isNum(nn) || MAGH31.test(nz(nn))) && isNumD(D) && txt(D.o) && txt(D.n) && fzHas(o0, D.o) && fzHas(n0, D.n) && /(?:هزار|میلیون|میلیارد)/.test(D.o + D.n)) { oo = D.o; nn = D.n; } } } catch (e) { }
-      try { var q37 = A.DS37 && A.DS37.qtyPair ? A.DS37.qtyPair(o0, n0, oo, nn) : null; if (q37) { oo = q37.o; nn = q37.n; } } catch (e37) { }   /* rebuild37 dossier37 (A36-2): never «میلیون.» ⇐ «هزار.» */
+      try { var q37 = A.DS37 && A.DS37.qtyPair ? A.DS37.qtyPair(o0, n0, oo, nn, A.DS37.diffPos ? A.DS37.diffPos(o0, n0) : null) : null; if (q37) { oo = q37.o; nn = q37.n; } } catch (e37) { }   /* rebuild37 dossier37 (A36-2): never «میلیون.» ⇐ «هزار.»; dossier37d (F37-1): grown at the changed place */
       ch.push({ kind: "story", label: label, old: oo, new: nn, why: "همان پیام را خودش اصلاح کرد" }); };
     /* دورِ ۳۱ (bind، C205 (2) / C88؛ S1 A31-24 s02 p19 «بنزین ۴ میلیون و ۲۰۰ نبود، ۴ میلیون و ۵۰۰ بود» ⇒ سطرِ درستِ «… = ۵ میلیون و ۷۰۰» ِ او بازنویسی و ✗ شد):
        اصلاحِ گفت‌وگو (by: model) دادهٔ او را عوض می‌کند، نه سطری را که او از آن داده حساب کرده بود. سطری که عددی حاصل از مقدارِ پیشین دارد (همان موتورِ کهنگی روی همان سطر:
@@ -55991,6 +55992,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
          پیامِ اصلاح‌شده در زمانِ خودش به آن تعلق داشت (A.STORY.owns) — نه مالِ هر مسئلهٔ همان گفت‌وگو */
       if (pid && !(x.changed || []).some(function (c) { return c.pid === pid; }) && A.STORY && A.STORY.owns) { var sm28 = msgRef(se.id, x.mid); if (!own23((sm28 && sm28.at) || x.at || "")) return; }
       var hd37 = chFa24(x.frag, x.fix); if (A.DS37 && A.DS37.on() && (x.refused || !(x.changed || []).length)) hd37 = A.DS37.retHead(x.refused ? "refused" : "none", hd37, A.DS37.askPair(String(x.err || ""), String(x.frag || ""), String(x.fix || "")));   /* rebuild37 dossier37 (A35-1) */
+      if (A.DS37 && A.DS37.on() && A.DS37.fixHead) hd37 = A.DS37.fixHead(hd37, x.full37 || null);   /* rebuild37 dossier37e: no bare-unit head pair */
       add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd37].concat(x.refused ? ["صفحه نپذیرفت: " + (x.err || "")] : x.dup && !(x.changed || []).length ? ["پیش‌تر از همین پیام اصلاح شده بود؛ چیزِ تازه‌ای عوض نشد"] : (x.changed || []).length ? uniq24(x.changed.map(function (c) { return c.label + (typeof c.old === "string" && (c.old || c.new) ? ": " + chFa24(clip(c.old, 80), clip(typeof c.new === "string" ? c.new : val(c.new), 80)) : ""); })) : ["از آن تکه رکوردی ساخته نشده بود"]),
         src: sm && sm.text ? sm : null, out: x.by === "user" ? "با ✏️ ِ خودت" : "از گفت‌وگو", rk: x.mid + "|" + x.frag + "|" + x.fix }); });
     /* دورِ ۲۱ (R4، C21-14، bank #96): اصلاح‌های گفت‌وگو همه — هم آن‌ها که چیزی را عوض کردند، هم بی‌اثر و ردشده (با همان سطرِ ساده)؛ یک بار برای هر اصلاح */
@@ -56013,7 +56015,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       if (x.ask31 === "confirm" && (x.hints || []).indexOf("rej") >= 0) hd27 = "«" + val(fr) + "» — ردِ نتیجهٔ خودش";
       /* rebuild37 dossier37 (A35-1): «اصلاح شد» only for a correction that changed something; asked / refused / no-op rows say so */
       else if (A.DS37 && A.DS37.on() && !(ch.length && !x.err)) hd27 = A.DS37.retHead(x.err && x.ask31 === "confirm" ? "asked" : x.err ? "refused" : "none", hd27, A.DS37.askPair(String(x.err || ""), val(fr), val(fx)));
-      add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd27].concat(x.err && x.ask31 === "confirm" && x.ans32 && x.ans32.model32 ? [val(x.ans32.line)] : x.err && x.ask31 === "confirm" ? ["پرسشِ صفحه (چیزی عوض نشد تا جوابِ تو): " + val(String(x.err).replace(/^صفحه پیش از (?:عوض کردن|ثبت) از خودش پرسید:\s*/, ""))].concat(x.ans32 ? ["پاسخِ تو: " + val(x.ans32.line)] : []) : x.err ? ["صفحه نپذیرفت: " + val(x.err)] : ch.length ? ch.map(val) : ["چیزی عوض نشد — از آن تکه رکوردی ساخته نشده بود"]), out: x.edit ? "با ✏️ ِ خودت" : "از گفت‌وگو", src: x.src ? msgRef(se.id, x.src) : null }); });
+      /* rebuild37 dossier37e: no bare-unit head pair — the whole texts come from the session's own retract of the same message and pair (full37) */
+      if (A.DS37 && A.DS37.on() && A.DS37.fixHead) { var fu37 = null; (se.retracts || []).forEach(function (y) { if (!fu37 && y && y.full37 && (y.mid === x.src || y.mid === x.mid) && nzk(y.frag) === nzk(x.frag) && nzk(y.fix) === nzk(x.fix)) fu37 = y.full37; }); hd27 = A.DS37.fixHead(hd27, fu37); }
+      /* dossier37d (FILTER37 W1, D_pwD1 t6): the head already says «— چیزی عوض نشد» ⇒ the body says it no second time */
+      add({ k: "retract", at: x.at, title: "اصلاحِ پیامِ پیشین", lines: [hd27].concat(x.err && x.ask31 === "confirm" && x.ans32 && x.ans32.model32 ? [val(x.ans32.line)] : x.err && x.ask31 === "confirm" ? ["پرسشِ صفحه (چیزی عوض نشد تا جوابِ تو): " + val(String(x.err).replace(/^صفحه پیش از (?:عوض کردن|ثبت) از خودش پرسید:\s*/, ""))].concat(x.ans32 ? ["پاسخِ تو: " + val(x.ans32.line)] : []) : x.err ? ["صفحه نپذیرفت: " + val(x.err)] : ch.length ? ch.map(val) : [(A.DS37 && A.DS37.on() && / — چیزی عوض نشد$/.test(String(hd27)) ? "" : "چیزی عوض نشد — ") + "از آن تکه رکوردی ساخته نشده بود"]), out: x.edit ? "با ✏️ ِ خودت" : "از گفت‌وگو", src: x.src ? msgRef(se.id, x.src) : null }); });
     /* دورِ ۲۱ (R4، C21-13/C21-14، bank #93): حدس‌های گفت‌وگو و سرانجامشان (تأیید/رد/کنار رفت) */
     /* دورِ ۲۳ (Q3، A23-32): هر رویدادِ گفت‌وگو مالِ مسئلهٔ خودش — مسئله‌ای که سشن در آن لحظه به آن بسته بود یا مسئلهٔ گفت‌وگویی که بعدتر همین مسئلهٔ زنده شد (A.STORY.owns)؛
        «تنها مسئلهٔ زندهٔ سشن» (chatScope) دیگر کافی نیست: حدسِ ۱۰۰ ِ مهمانی مالِ «پیشنهادِ کار» نبود */
@@ -69414,7 +69419,9 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
                                         looser one (oA1: the prompt showed c:0 as the handshake chat problem, the verifier mapped it to the job problem)
      DS37.bornOfMsg(C, npk, um)       — was chat problem npk created from this very message (its record is at/after the message)? (C31-45)
      DS37.ownLab(lab, oldText)         — label of a corrected own-line row: her calculation (the page's checker finds one) ⇒ «حسابِ تو»
-     DS37.qtyPair(o0, n0, oo, nn)      — the shown pair of a correction row is a whole quantity, never a bare magnitude/punctuation token
+     DS37.qtyPair(o0, n0, oo, nn, pos) — the shown pair of a correction row is a whole quantity, never a bare magnitude/punctuation token;
+                                         dossier37d: grown at the changed place (pos, DS37.diffPos), not the first match; not one quantity ⇒ no pair
+     DS37.fullOf / DS37.fixHead        — dossier37e: a 📜 row head with a bare-unit side («میلیون» ⇐ «هزار») is grown at the change, or shows no pair
      DS37.retHead(st, head, pair)      — head of a 📜 correction row: «اصلاح شد» only for a correction that changed something
      DS37.herQuote(s, q)               — is a quoted piece of a page line her own words? (then the «شما» register pass leaves it) (B36·D7)
      DS37.destOf(se, E)                — 🧭 «مقصد» of the session's first chat problem: the model's pinned goal before the page's question-sentence pick (B36·D8)
@@ -69477,26 +69484,79 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   /* ---------- (4) whole quantity for a correction pair ---------- */
   var NUMW = /^(?:[0-9۰-۹٠-٩][0-9۰-۹٠-٩.,٫٬]*|و|هزار|میلیون|میلیارد|ممیز|نیم|ربع)$/;
   var stripP = function (t) { return String(t || "").replace(/^[\s.،,؛!؟?«»]+|[\s.،,؛!؟?«»]+$/g, ""); };
-  function grow(T, tok) {
-    var s = String(T || ""), k = stripP(tok); if (!k) return "";
-    var i = s.indexOf(k); if (i < 0) return "";
-    var L = s.slice(0, i).split(/\s+/), R = s.slice(i + k.length).split(/\s+/), pre = [], post = [];
-    if (L.length && L[L.length - 1] === "") L.pop();
-    for (var a = L.length - 1; a >= 0 && pre.length < 5; a--) { var w = stripP(L[a]); if (!w || !NUMW.test(w) || w !== L[a].replace(/[«»]/g, "")) { if (w && NUMW.test(w)) pre.unshift(w); break; } pre.unshift(w); }
-    if (R.length && R[0] === "") R.shift();
-    for (var b = 0; b < R.length && post.length < 4; b++) { var v = stripP(R[b]); if (!v || !NUMW.test(v)) break; post.push(v); if (v !== R[b]) break; }
-    while (pre.length && pre[0] === "و") pre.shift(); while (post.length && post[post.length - 1] === "و") post.pop();
-    var out = pre.concat([k]).concat(post).join(" ");
-    return hasD(out) ? out : "";
+  /* grow(T, tok, rng): the quantity around tok in T, with its span. dossier37d (F37-1, A_s01 r31 t243 «… ۱۸ میلیون × ۱۲ = ۲۱۶ هزار» ⇒ «… = ۲۱۶ میلیون»):
+     with rng = [start, end] (the changed region of T, the page's own diff) the occurrence of tok at that region is grown — never simply the first one
+     (the first «میلیون» was «۱۸ میلیون»); no occurrence there ⇒ nothing. Without rng: the first occurrence (the earlier behaviour). */
+  function growAt(T, tok, rng) {
+    var s = String(T || ""), k = stripP(tok); if (!k) return null;
+    var i = -1;
+    if (rng) { for (var j = s.indexOf(k); j >= 0; j = s.indexOf(k, j + 1)) { if (j <= rng[1] && j + k.length >= rng[0]) { i = j; break; } } }
+    else i = s.indexOf(k);
+    if (i < 0) return null;
+    var tks = function (str, off) { var out = [], re = /\S+/g, m; while ((m = re.exec(str))) out.push({ w: m[0], at: off + m.index }); return out; };
+    var L = tks(s.slice(0, i), 0), R = tks(s.slice(i + k.length), i + k.length), pre = [], post = [], st = i, en = i + k.length;
+    for (var a = L.length - 1; a >= 0 && pre.length < 5; a--) { var w = stripP(L[a].w); if (!w || !NUMW.test(w) || w !== L[a].w.replace(/[«»]/g, "")) { if (w && NUMW.test(w)) { pre.unshift({ w: w, at: L[a].at }); } break; } pre.unshift({ w: w, at: L[a].at }); }
+    for (var b = 0; b < R.length && post.length < 4; b++) { var v = stripP(R[b].w); if (!v || !NUMW.test(v)) break; post.push({ w: v, e: R[b].at + R[b].w.length }); if (v !== R[b].w) break; }
+    while (pre.length && pre[0].w === "و") pre.shift(); while (post.length && post[post.length - 1].w === "و") post.pop();
+    if (pre.length) st = pre[0].at; if (post.length) en = post[post.length - 1].e;
+    var out = pre.map(function (x) { return x.w; }).concat([k]).concat(post.map(function (x) { return x.w; })).join(" ");
+    return hasD(out) ? { t: out, s: st, e: en } : null;
   }
+  function grow(T, tok) { var g = growAt(T, tok, null); return g ? g.t : ""; }
+  /* the changed region of an old/new pair of the same line: common prefix P and suffix S (chars) */
+  DS.diffPos = function (o0, n0) {
+    var o = String(o0 || ""), n = String(n0 || ""), P = 0, S = 0, m = Math.min(o.length, n.length);
+    while (P < m && o.charAt(P) === n.charAt(P)) P++;
+    while (S < m - P && o.charAt(o.length - 1 - S) === n.charAt(n.length - 1 - S)) S++;
+    return { kind: "diff", P: P, S: S, lo: o.length, ln: n.length, o: [P, o.length - S], n: [P, n.length - S] };
+  };
+  /* the two grown sides are one quantity: each span edge is either the same place of the common text on both sides, or inside the changed region on both */
+  var sameQty = function (pos, ga, gb) {
+    var inO = function (x) { return x > pos.P && x < pos.lo - pos.S; }, inN = function (x) { return x > pos.P && x < pos.ln - pos.S; };
+    var map = function (x) { return x <= pos.P ? x : x + (pos.ln - pos.lo); };
+    var edge = function (x, y) { return inO(x) ? inN(y) : !inN(y) && map(x) === y; };
+    return edge(ga.s, gb.s) && edge(ga.e, gb.e);
+  };
   /* a bare magnitude/punctuation token grows to its quantity («میلیون.» ⇒ «۲۱۶ میلیون»); a quantity cut inside a composite grows to the whole composite
-     («۸ میلیون» in «… = ۸ میلیون و ۶۸۰ مونده» ⇒ «۸ میلیون و ۶۸۰») — on both sides, or not at all */
-  DS.qtyPair = function (o0, n0, oo, nn) {
+     («۸ میلیون» in «… = ۸ میلیون و ۶۸۰ مونده» ⇒ «۸ میلیون و ۶۸۰») — on both sides, or not at all.
+     dossier37d (F37-1): pos = where the change is (DS37.diffPos for an old/new pair of one line — a38 note(); the fragment's place in her message — a27).
+     With pos both sides grow there; a diff pair whose grown sides are not one quantity ⇒ { o: "", n: "", none: true } — the row shows no pair. */
+  DS.qtyPair = function (o0, n0, oo, nn, pos) {
     if (!DS.on()) return null;
-    var a = stripP(oo), b = stripP(nn), ga = grow(o0, a), gb = grow(n0, b);
+    var a = stripP(oo), b = stripP(nn);
+    if (pos) { var GA = growAt(o0, a, pos.o || null), GB = growAt(n0, b, pos.n || null);
+      if (GA && GB && (GA.t !== a || GB.t !== b)) { if (pos.kind === "diff" && !sameQty(pos, GA, GB)) return { o: "", n: "", none: true }; return { o: GA.t, n: GB.t }; }
+      var ga0 = grow(o0, a), gb0 = grow(n0, b);
+      if (ga0 && gb0 && (ga0 !== a || gb0 !== b)) return pos.kind === "diff" ? { o: "", n: "", none: true } : { o: ga0, n: gb0 };   /* diff: only a first-match growth existed, not at the change ⇒ no pair; her fragment's place unknown to grow ⇒ the earlier pair */
+      if (hasD(a) && hasD(b)) return a !== oo || b !== nn ? { o: a, n: b } : null;
+      return null; }
+    var ga = grow(o0, a), gb = grow(n0, b);
     if (ga && gb && (ga !== a || gb !== b)) return { o: ga, n: gb };
     if (hasD(a) && hasD(b)) return a !== oo || b !== nn ? { o: a, n: b } : null;
     return null;
+  };
+
+  /* ---------- (4b) dossier37e: the head pair of a 📜 correction row is a whole quantity too ----------
+     r28 bank B181: her ✏️ «… = ۴۸ هزار» ⇒ «… = ۴۸ میلیون»; the row head was «میلیون» (اصلاح شد ⇐ «هزار») — a bare unit, no number (the A36-2 shape).
+     DS37.fullOf(m, o): the two whole texts of the corrected message, recorded on the retract when it is made (✏️: old/new text; a chat correction: her message
+     and the same message with her fragment replaced at its place). DS37.fixHead(hd, full): a head pair with a bare-unit side is grown at the change
+     (qtyPair with diffPos — the F37-1 rule): one whole quantity on both sides, or no pair at all (the label «اصلاح» only). Whole heads are untouched. */
+  var MAGW = /^(?:هزار|میلیون|میلیارد|تومن|تومان|ریال|درصد|٪|%)$/;
+  var bareU = function (t) { var x = stripP(t); return !!x && !hasD(x) && x.split(/\s+/).every(function (w) { return MAGW.test(stripP(w)); }); };
+  DS.bareU = bareU;
+  DS.fullOf = function (mText, frag, fix, full) {
+    if (!DS.on()) return null;
+    if (full && full.old != null && full.new != null) return { o: String(full.old), n: String(full.new) };
+    var t = String(mText || ""), f = String(frag || ""); if (!t || !f) return null; var i = t.indexOf(f); if (i < 0 || t.indexOf(f, i + 1) >= 0) return null;   /* her fragment at one place only */
+    return { o: t, n: t.slice(0, i) + String(fix || "") + t.slice(i + f.length) };
+  };
+  DS.fixHead = function (hd, full) {
+    if (!DS.on() || typeof hd !== "string") return hd;
+    var m = /«([^«»]*)» \(اصلاح شد ⇐ «([^«»]*)»\)/.exec(hd), bj = false; if (!m) { m = /«([^«»]*)» به‌جای «([^«»]*)»/.exec(hd); bj = !!m; } if (!m) return hd;
+    var nn = m[1], oo = m[2]; if (!bareU(nn) && !bareU(oo)) return hd;
+    var q = null; try { q = full && full.o != null ? DS.qtyPair(full.o, full.n, oo, nn, DS.diffPos(full.o, full.n)) : null; } catch (e) { q = null; }
+    if (q && q.o && q.n && hasD(q.o) && hasD(q.n) && !bareU(q.o) && !bareU(q.n)) return hd.replace(m[0], bj ? "«" + q.n + "» به‌جای «" + q.o + "»" : "«" + q.n + "» (اصلاح شد ⇐ «" + q.o + "»)");
+    return hd.replace(m[0], "اصلاح");
   };
 
   /* ---------- (5) head of a 📜 correction row ---------- */

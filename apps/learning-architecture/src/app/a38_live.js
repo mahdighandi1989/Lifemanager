@@ -5720,7 +5720,8 @@
     if (ev.newText != null && !o.keepText) editCommit(m, ev.newText, ev.by, prior && !ev.changed.length);
     var PT = (D.parts || []).length > 1 ? D.parts.map(function (p) { return { frag: p.o, fix: p.n }; }) : [{ frag: o.frag || "", fix: o.fix || "" }];
     if (!(prior && !ev.changed.length)) PT.forEach(function (pt) { (m.corr = m.corr || []).push({ at: at, by: ev.by, frag: clip(pt.frag, 300), fix: clip(pt.fix, 300), what: o.what || "", n: ev.changed.length, pids: ev.pids.slice() }); });
-    (se.retracts = se.retracts || []).push({ at: at, mid: mid, by: ev.by, frag: clip(o.frag || "", 300), fix: clip(o.fix || "", 300), changed: ev.changed.map(function (c) { return { kind: c.kind, label: c.label, old: c.old, new: c.new, pid: c.pid || "" }; }), dup: prior && !ev.changed.length && !asks.length, ask: asks.map(function (q) { return q.id; }) });
+    var full37 = null; try { full37 = A.DS37 && A.DS37.fullOf ? A.DS37.fullOf(o.full ? o.full.old : m.text, o.frag, o.fix, o.full) : null; } catch (e37) { full37 = null; }   /* rebuild37 dossier37e: the two whole texts, for the 📜 head pair */
+    (se.retracts = se.retracts || []).push({ at: at, mid: mid, by: ev.by, frag: clip(o.frag || "", 300), fix: clip(o.fix || "", 300), full37: full37 || undefined, changed: ev.changed.map(function (c) { return { kind: c.kind, label: c.label, old: c.old, new: c.new, pid: c.pid || "" }; }), dup: prior && !ev.changed.length && !asks.length, ask: asks.map(function (q) { return q.id; }) });
     S.put(se);
     /* دورِ ۲۴ (R3، C24-12 s23): «what» ِ ✏️ از آنچه واقعاً عوض شد یا پرسیده شد — نه از هر رکوردی که از همان پیام ساخته شده بود (حدسِ همان پیام what=guess می‌کرد و
        مربی حدسِ «۱.۷۵ برابر» را با «۱۲۰» جایگزین می‌کرد)؛ فقط وقتی هیچ نبود، همهٔ رکوردهای همان پیام */
@@ -5941,7 +5942,7 @@
       try { var DF = A.ASSIST && A.ASSIST.diffFrag20, d = DF ? DF(o0, n0) : null; if (d && d.runs.length === 1 && d.o.length <= 40 && d.n.length <= 40 && d.o && d.n) { oo = d.o; nn = d.n;
           /* دورِ ۳۱ (bind، C205 (1)): تکهٔ رقمیِ کمیتِ مرکب («۷۰۰» ⇐ «۴۰۰») در سطرِ تغییر همان کمیتِ کامل است («۲ میلیون و ۷۰۰» ⇐ «۲ میلیون و ۴۰۰») */
           if ((isNum(oo) || MAGH31.test(nz(oo))) && (isNum(nn) || MAGH31.test(nz(nn))) && isNumD(D) && txt(D.o) && txt(D.n) && fzHas(o0, D.o) && fzHas(n0, D.n) && /(?:هزار|میلیون|میلیارد)/.test(D.o + D.n)) { oo = D.o; nn = D.n; } } } catch (e) { }
-      try { var q37 = A.DS37 && A.DS37.qtyPair ? A.DS37.qtyPair(o0, n0, oo, nn) : null; if (q37) { oo = q37.o; nn = q37.n; } } catch (e37) { }   /* rebuild37 dossier37 (A36-2): never «میلیون.» ⇐ «هزار.» */
+      try { var q37 = A.DS37 && A.DS37.qtyPair ? A.DS37.qtyPair(o0, n0, oo, nn, A.DS37.diffPos ? A.DS37.diffPos(o0, n0) : null) : null; if (q37) { oo = q37.o; nn = q37.n; } } catch (e37) { }   /* rebuild37 dossier37 (A36-2): never «میلیون.» ⇐ «هزار.»; dossier37d (F37-1): grown at the changed place */
       ch.push({ kind: "story", label: label, old: oo, new: nn, why: "همان پیام را خودش اصلاح کرد" }); };
     /* دورِ ۳۱ (bind، C205 (2) / C88؛ S1 A31-24 s02 p19 «بنزین ۴ میلیون و ۲۰۰ نبود، ۴ میلیون و ۵۰۰ بود» ⇒ سطرِ درستِ «… = ۵ میلیون و ۷۰۰» ِ او بازنویسی و ✗ شد):
        اصلاحِ گفت‌وگو (by: model) دادهٔ او را عوض می‌کند، نه سطری را که او از آن داده حساب کرده بود. سطری که عددی حاصل از مقدارِ پیشین دارد (همان موتورِ کهنگی روی همان سطر:
