@@ -30,7 +30,7 @@ INTERACTION turns (118): C_aC3 17 (#99–115), C_oC1 34 (#31–64), C_s23 27 (#1
 - DONE: merged origin/rb37-engine37b 680c96a2 (code 90ecbbfc) onto 73ae11d3 ⇒ 3f288fa7 (normal merge; src a27/a38/a45/a50_engine37 auto-merged; docs: engine37b ⇒ WORKLOG 217 / PROGRESS 214 / §12 152; bundles rebuilt lla.065eb8a7d6.js; docs gate 14, --check in sync).
 - RUNNING: whole-tour dump of this intermediate tree (S/m37/merged_e37b.html ⇒ S/m37/N_e37b) to separate engine37b's turns from dossier37d's later.
 - DONE stage 2a (engine37b): see «Stage 2a» below — suites at the briefed numbers, pass-B 66/66, replay 0 unexplained / 0 INTERACTION.
-- DONE: merged origin/rb37-dossier37d 755dc828 (code e00abd1d) ⇒ 12aca9ec (docs: dossier37d 218/215/153, dossier37e 219/216/154; bundle lla.8246c45fc7.js; docs gate 14 passed on the merged tree, --check in sync). RUNNING on S/m37/final.html: suites + pass-B (S/m37/pb3, 6 lanes), whole-tour dump S/m37/N_final. Then: then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
+- DONE: merged origin/rb37-dossier37d 755dc828 (code e00abd1d) ⇒ 12aca9ec (docs: dossier37d 218/215/153, dossier37e 219/216/154; bundle lla.8246c45fc7.js; docs gate 14 passed on the merged tree, --check in sync). DONE stage 2b — see below. then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
 
 ### Stage 2a — engine37b on merge37 (tree 3f288fa7, build S/m37/merged_e37b.html, bundle lla.065eb8a7d6.js)
 - Suites: engine37 **NO ERRORS (40 checks)**, kind-O open **3**; date37 **7/35 · 0/72**; dossier37 **2/56 · 0/52** · flag sides 0/10 · changed 1/1 (= stage 1; dossier37d not merged yet).
@@ -44,3 +44,18 @@ INTERACTION turns (118): C_aC3 17 (#99–115), C_oC1 34 (#31–64), C_s23 27 (#1
   | unexplained | 0 |
 - Closed questions N_e37b vs NEW112: 255 ⇒ 255.
 - Pass-B 66 on this tree: **66/66 rc 0** (S/m37/pb2/status.txt).
+
+### Stage 2b — dossier37d/e on merge37 (merge 12aca9ec of origin/rb37-dossier37d 755dc828, code e00abd1d; final build S/m37/final.html, bundle lla.8246c45fc7.js)
+- Docs: dossier37d ⇒ WORKLOG 218 / PROGRESS 215 / §12 153, dossier37e ⇒ 219 / 216 / 154 (after engine37b 217/214/152). **Docs gate on the merged tree: 14 passed**; `build.py --check` in sync.
+- Suites on the final tree: engine37 **NO ERRORS (41 checks)** — the 40 plus dossier37d's second exact A36-4 flag check (engine flag alone ⇒ «حسابِ تو: «۷»», both flags ⇒ «شرط به حرفِ خودت: «۷»»), kind-O open 3; date37 **7/35 · 0/72**; dossier37 **2/87 · 0/54 · 0/11** (changed 1/1).
+- Pass-B **66/66**: test_tour1_r24_correction red once in a lane under load (26 s run) and NO ERRORS on re-run on the same build; all others exit 0 (S/m37/pb3/status.txt).
+- Whole-tour r31 dump S/m37/N_final vs S/m37/N_e37b (NONREPRO excluded): `{"changed":780}` (S/m37/s2d_diff.md/.json). Attribution against the dossier deltas S/rb37f/ND vs NEW112 (dossier37d, 735) and NE vs ND (dossier37e, 91) (`S/m37/attr2b.py`):
+  | class | turns |
+  |---|---|
+  | dossier37d (merged = dossier tip on every field) | 665 |
+  | dossier37e (merged = dossier tip on every field) | 79 |
+  | **INTERACTION dossier37d × engine37b** — C_pwC1 #85–112 (28): dossier37d's 📜 rows/route with engine37b's E9 result (no number on an unverified relation); every merged line is a line of one of the two tips | **28** |
+  | dossier37d/e + environment (page URL: A_tA1 #63, C_tC1 #85, C_tC1t #85; same-second order: C_s29 #105, D_s31 ×4) | 8 |
+  | unexplained | **0** |
+- Closed questions N_e37b ⇒ N_final: **255 ⇒ 255**. Correction pairs (S/m37/pairs.js = dossier37d's pairs.js): **366 ⇒ 364** (A_s01 t243 «۱۸ میلیون» ⇐ «۲۱۶ هزار», t362 «۱۹ میلیون» ⇐ «۱۸ میلیون»: both new values were already pairs in the same run — the same 2 dossier37d reported). 📜 heads with a pair: 149, bare-unit heads **0** (bareheads.js).
+
