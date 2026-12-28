@@ -1021,3 +1021,4 @@
 - 2026-12-27 22:42Z checkpoint: merge37 73ae11d3, engine37b 3dff7c7b (final runs), dossier37d 11739d8b (running). Disk 14 GB free.
 - 2026-12-27 23:43Z checkpoint: merge37 73ae11d3, engine37b 4eabede4 (final runs), dossier37d 11739d8b (running). Disk 14 GB free.
 - 2026-12-28 00:44Z checkpoint: merge37 73ae11d3, engine37b 4eabede4 (final runs, ≈02:00Z), dossier37d 11739d8b (silent since ≈22:40; progress check sent). Disk 14 GB free.
+- 2026-12-28 01:00Z engine37b HANDED BACK 680c96a2 (code 90ecbbfc): C s23 FIXED, A36-5 residual FIXED, suite 40 NO ERRORS, 0 broken, full replay 0 unexplained, q 257⇒257, pass-B 66/66. ACCEPTED (ruling_engine37b). Merge worker merges it onto merge37 now; dossier37d (code ab660aaa, F37-1 FIXED, last 2 page tests running, ≈01:45Z) merged after.
