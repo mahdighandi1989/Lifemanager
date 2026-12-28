@@ -1026,3 +1026,4 @@
 - 2026-12-28 01:45Z checkpoint (clock note: the 01:00/01:50 lines above were estimated ahead): merge37 46941ed8 (engine37b merge in progress), dossier37d 5b2b14e5 (head-pair add-on), engine37b 680c96a2 accepted. Disk 14 GB free.
 - 2026-12-28 02:46Z checkpoint: merge37 46941ed8 (engine37b merged; checks running), dossier37d 7d62e59e (head-pair add-on in progress). Disk 13 GB free.
 - 2026-12-28 03:47Z checkpoint: merge37 21e93280 (engine37b merge checks), dossier37d 7d62e59e (add-on running). Disk 13 GB free.
+- 2026-12-28 04:05Z merge37 stage 2a HANDED BACK 5f45f6b5 (engine37b merged 3f288fa7, bundle lla.065eb8a7d6.js): engine 40 NO ERRORS, date 7/35, dossier 2/56, pass-B 66/66, q 255, replay vs NEW112 123 changed (105 E9 intended, 18 env, 0 INTERACTION, 0 unexplained). FILTER37 stage 2a (engine37b delta) started on it; dossier37d merge waits for its add-on.
