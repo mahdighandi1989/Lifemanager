@@ -95,7 +95,7 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
     X('D', 'C36-10 p17: the statement takes her value without the verb clitic («۱۵ تا», never «۱۵ تان»)', none(r[P17], /۱۵ تان/) && has(r[P17], /تولدم ۱۵ تا/), r[P17]);
     X('D', 'C32-7 p21: a datum (10 pieces per cake) is never proposed as a result («۱۰ ⇒ ۱۶»)', none(r[P21], /۱۰ ⇒ ۱۶/), r[P21]);
     X('D', 'C s23 p23: no datum proposal «۳ ⇒ ۰»', none(r[P23], /۳ ⇒ ۰(?![۰-۹٫])/), r[P23]);
-    X('D', 'C36-10 p25: 3.75 (= 30 ÷ 8, 30 itself stale) is never recomputed as 30 ÷ 9 = 3.33 — no number, one plain line', none(r[P25], /۳٫۷۵ ⇒ ۳ و ۱ سوم/) && has(r[P25], /«۳٫۷۵»: بی پیشنهاد/), r[P25]);
+    X('D', 'C36-10 p25: 3.75 (= 30 ÷ 8, 30 itself stale) is never recomputed as 30 ÷ 9 = 3.33 — no number, one plain line', none(r[P25], /۳٫۷۵ ⇒ ۳ و ۱ سوم/) && has(r[P25], /«۳٫۷۵»: بی پیشنهاد — عددِ «۳۰» در حسابش نتیجهٔ گامِ ۱ است که خودش کهنه شد/) && none(r[P25], /«۳٫۷۵»: بی پیشنهاد — یکی از عددهای حسابش در هیچ نوشته‌ای خاستگاه ندارد/), r[P25]);   // engine37c: the true reason
     X('L', 'C s23 look-alike p19 «۸ ⇒ ۱۰ تیکه»: 3.75 ⇒ 3 (30 ÷ 10) is right and stays', has(r[P19], /۳٫۷۵ ⇒ ۳(?![۰-۹٫])/), r[P19]);
     X('D', 'C s23 p21/p23: the guest recomputes use the current inputs (24 ⇒ 36, 3 ⇒ 3.6; 24 ⇒ 48) — red on base, so a defect check, not a look-alike', has(r[P21], /۲۴ ⇒ ۳۶/) && has(r[P21], /۳ ⇒ ۳٫۶/) && has(r[P23], /۲۴ ⇒ ۴۸/), [r[P21], r[P23]]);
     const o = await run('C_s23', [P17], OLD);
@@ -114,6 +114,18 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
       X('O', 'R33-D-5 pwD1 (optional «also» id): the metro datum 40 after «پس» still gets «۴۰ ⇒ ۵۲» — «پس» also introduces her own written results (r26 A26-34 «پس روزی حدودِ ۱۳ دقیقه»)', none(r[P], /۴۰ ⇒ ۵۲/), r[P]); }
     { const P = 'طولِ اتاق ۵ نیست، ۶ متره'; const r = await run('D_xP', [P]);
       X('L', 'xP: «۵ ⇒ ۶ متر» still proposes 20 ⇒ 24, 4000 ⇒ 4800 هزار', has(r[P], /۲۰ ⇒ ۲۴، ۴۰۰۰ هزار ⇒ ۴۸۰۰ هزار/), r[P]); }
+  }
+
+  /* ---- engine37c (FILTER37 stage 2a): F37-2 D_tD1 t7/t14, F37-3 A_s07 t215 ---- */
+  if (want('F37')) {
+    { const P7 = 'طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره', P14 = 'منظورم طول بود: ۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع'; const r = await run('r31:D_tD1', [P7, P14]);
+      const FALSE = /«۲۲٫۴»: بی پیشنهاد — یکی از عددهای حسابش در هیچ نوشته‌ای خاستگاه ندارد/;
+      X('D', 'F37-2 D_tD1 t7: her accepted step 2 «۲۰ × ۱٫۱۲ = ۲۲٫۴» gets «۲۲٫۴ ⇒ ۲۴٫۶۴» (the prose «۱۲ درصد» is no operand; step 6 has no result); no untrue «خاستگاه ندارد»', has(r[P7], /۲۲٫۴ ⇒ ۲۴٫۶۴/) && none(r[P7], FALSE), r[P7]);
+      X('D', 'F37-2 D_tD1 t14: the same at «۵٫۵ متر در ۴ متر»', has(r[P14], /۲۲٫۴ ⇒ ۲۴٫۶۴/) && none(r[P14], FALSE), r[P14]); }
+    { const P = 'گلدانِ دوم ۸ سانت نیست، ۹ سانته'; const r = await run('r31:A_s07', [P]);
+      X('D', 'F37-3 A_s07 t215: «۱» (her «۱۶ − ۱۵ = ۱», no operand changed) is not offered «۱ ⇒ ۳»', none(r[P], /۱ ⇒ ۳/) && has(r[P], /«۹» \(اصلاح شد ⇐ «۸»\)/), r[P]); }
+    { const P = 'نیازِ روزانه هم ۶ نبود، ۷ میلی‌متره'; const r = await run('r31:C_pwC1', [P]);
+      X('L', 'C_pwC1 t85: «۱۰۰ ⇒ ۲۱۰» (3 ha × 7 mm) still offered', has(r[P], /۱۰۰ ⇒ ۲۱۰/), r[P]); }
   }
 
   /* ---- R36-D-17 / R36-D-18: a chat result should not become a ledger step's text by naming the step — OPEN (kind O): E15a was withdrawn ---- */

@@ -5569,9 +5569,10 @@
       add(k, it);
       if (live && Array.isArray(recs)) { var T = nz(srcT(it.k)).replace(/[\s\u200c]+/g, " "); if (T.length >= 8) recs.forEach(function (rc) { var t = nz(String(rc.t || "")).replace(/[\s\u200c]+/g, " ").trim(); if (t.length >= 6 && T.indexOf(t) >= 0 && numOccs(String(rc.t || "")).some(function (o) { return veq(o.v, it.v); })) add(rc.k, it); }); } }); }); return out; }
   /* دورِ ۳۵ (stale35، A34-5): عددِ وابسته‌ای که عملوندِ بی‌خاستگاه دارد (blk35) کهنه است و پرسیده نمی‌شود — «از … حساب شده بود؟» برای آن نادرست است (وابستگی‌اش روشن است، یک عملوندش نه) */
-  function blkF35(items, sure) { var B = function (cur) { return items.filter(function (x) { return x.re == null && x.blk35 && (x.blk35 === "cur") === cur; }).map(function (x) { return fmtV30(x); }).filter(function (t, i, X) { return X.indexOf(t) === i && !sure.some(function (y) { return fmtV30(y) === t; }); }); }, O = B(false), Cu = B(true);
+  function blkF35(items, sure) { var B = function (cur) { return items.filter(function (x) { return x.re == null && x.blk35 && x.blk35 !== "op37" && (x.blk35 === "cur") === cur; }).map(function (x) { return fmtV30(x); }).filter(function (t, i, X) { return X.indexOf(t) === i && !sure.some(function (y) { return fmtV30(y) === t; }); }); }, O = B(false), Cu = B(true);
     return (O.length ? " — «" + O.join("، ") + "»: بی پیشنهاد — یکی از عددهای حسابش در هیچ نوشته‌ای خاستگاه ندارد؛ خودت با مقدارِ تازه دوباره حساب کن" : "") +
-      (Cu.length ? " — «" + Cu.join("، ") + "»: بی پیشنهاد — صفحه نتوانست آن را با مقدارِ جاریِ همهٔ داده‌های اصلاح‌شده دوباره حساب کند؛ خودت دوباره حساب کن" : ""); }
+      (Cu.length ? " — «" + Cu.join("، ") + "»: بی پیشنهاد — صفحه نتوانست آن را با مقدارِ جاریِ همهٔ داده‌های اصلاح‌شده دوباره حساب کند؛ خودت دوباره حساب کن" : "") +
+      (A.E37 && A.E37.on() ? A.E37.opLine(items, sure, fmtV30) : ""); }   // engine37c (F37-2): an operand that is a stale step's result — said as it is
   /* دورِ ۳۵ (stale35، A34-5 برچسبِ «عددهای حساب‌شده از «۳۵ تا»» وقتی داده «۳۲ تا» بود): برچسب همان مقداری است که **این** اصلاح جایش را گرفت (حلقهٔ آخرِ ثبت)، نه مقدارِ نخستِ زنجیره —
      شناسهٔ دفتر (from) همان می‌ماند. قرنطینه: Q31.S35_LAB. */
   function lab35(ch, oT) { try { if ((A.Q31 && A.Q31.S35_LAB) || !ch || !ch.e || !ch.e.prev || ch.e.back || !txt(ch.e.o)) return oT; var t = String(ch.e.o).trim();

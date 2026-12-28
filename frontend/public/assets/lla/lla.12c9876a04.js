@@ -36035,14 +36035,21 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return { rel: "", res: /(?:میشه|می[\s‌]*شه|می[\s‌]*شود|=|≈|یعنی|(?:^|[\s‌،,])پس)(?:[\s‌]+[^0-9۰-۹٠-٩\s‌]{1,12}){0,3}[\s‌]*$/.test(pre) }; }
   E.verifyItems = function (items, RC, all, pairs) { try { if (!E.on() || !Array.isArray(items) || !items.length) return items; var V = H("vals33"); if (!V) return items;
       var eq = function (a, b) { return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); };
-      var staleRes = []; (RC || []).forEach(function (rc) { if (rc && rc.st37 && /^prior:/.test(String(rc.k || ""))) { var L = V(String(rc.t || "")); if (L.length) staleRes.push({ k: rc.k, v: L[L.length - 1] }); } });
+      /* a stale step's value is its WRITTEN result only (after «=، میشه، ≈», or the one number of a text that states a value): a step with no result («… ۱۲ قسط، قسطش رو هنوز حساب نکردم») gives none (engine37c, F37-2) */
+      var staleRes = []; (RC || []).forEach(function (rc) { if (!rc || !rc.st37 || !/^prior:/.test(String(rc.k || ""))) return; var t = String(rc.t || ""), R = /(?:=|≈|میشه|می[\s‌]*شه|می[\s‌]*شود)[\s‌]*(?=[0-9۰-۹٠-٩])/g, m, at = -1;
+        while ((m = R.exec(t))) at = m.index + m[0].length; var L = at >= 0 ? V(t.slice(at)) : V(t); if (at < 0 && L.length !== 1) return;   // a text with ONE number states that value («آره، همون ۳۰ درسته», C s23 step 1)
+        if (L.length) staleRes.push({ k: rc.k, v: L[0] }); });
+      var faN9 = function (v) { return String(+(+v).toPrecision(10)).replace(/\./g, "٫").replace(/[0-9]/g, function (d) { return "۰۱۲۳۴۵۶۷۸۹"[+d]; }); };
       var verified = items.filter(function (x) { return x && x.re != null && x.rel; });
       var out = items.filter(function (x) { if (!x) return false;
         return true; });
       out.forEach(function (x) { if (x.re == null || !/^prior:/.test(String(x.k || ""))) return; var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (!row || !row.acc37) return;   // only a step the page rewrote from an accepted proposal: its operands are the page's own earlier values
-        var ops = V(String(row.t || "")).filter(function (v) { return !eq(v, x.v); });
+        /* operands = the step's WRITTEN relation only (the engine's rel, or her «a op b = X» ending at X), never every number of the text — «با ۱۲ درصد پرت،
+           ۲۰ × ۱٫۱۲ = ۲۲٫۴»: the «۱۲» of the prose is no operand (engine37c, F37-2) */
+        var w9 = (x.rel || x.rel9) ? null : sent9(String(row.t || ""), x.raw, x.pos != null ? x.pos % 1e6 : null), r9 = rel9(x.rel || x.rel9 || (w9 && w9.rel) || ""); if (!r9) return;
         var dep9 = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };   // an operand that is itself a dependant of THIS correction is recomputed with it (tD1 «۲۰ ⇒ ۲۲» inside «۲۲٫۴»)
-        if (ops.some(function (v) { return !dep9(v) && staleRes.some(function (r) { return r.k !== x.k && eq(r.v, v); }); })) { x.re = null; x.ask = false; x.blk35 = true; x.e37 = "stale-operand"; } });   // (b)
+        var hit = null; [r9.a, r9.b].some(function (v) { if (dep9(v)) return false; var r = staleRes.filter(function (q) { return q.k !== x.k && eq(q.v, v); })[0]; if (r) hit = { v: v, n: String(r.k).split(":")[1] }; return !!r; });
+        if (hit) { x.re = null; x.ask = false; x.blk35 = "op37"; x.op37 = { v: faN9(hit.v), n: faN9(hit.n) }; x.e37 = "stale-operand"; } });   // (b): the reason she sees names that operand and that step (blkF35)
       /* (a) no written relation known to the engine (rel ""): her own sentence must show one, «a ⟨op⟩ b میشه/= X» ending at X; otherwise no number, and a
          number of the statement / her data that is not a result she wrote is not a dependant at all («هر کیک ۱۰ تیکه میشه», «۳ تیکه می‌خورن») */
       var W9 = function (x) { return x.v * (x.mag || 1); };
@@ -36066,12 +36073,24 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
           var d = out.filter(function (y) { return y !== x && y.re != null && y.rel && eq(y.v, v); })[0]; if (d) return { v: d.re, ch: true }; return { v: v, ch: false }; };
         var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], depA = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };
         if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && ((eq(r.v, r9.a) && !depA(r9.a)) || (eq(r.v, r9.b) && !depA(r9.b))); })) return;
-        var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; if (eq(r9.a, r9.b)) return;   /* «۲ + ۲»: which «۲» is the dependant is not on record ⇒ no number (r25 D25-19) */ var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
+        var A1 = cur(r9.a), B1 = cur(r9.b);
+        /* (d) a PROPOSED number whose written relation is known and NONE of whose operands is the corrected value or a dependant of this correction ⇒ the
+           number does not depend on it: it leaves the list (a number only asked about stays asked) (r31 A_s07 «۱ = ۱۶ − ۱۵» after «۸ ⇒ ۹»; engine37c, F37-3) */
+        if (!A1.ch && !B1.ch) { var chg = function (v) { return (pairs || []).some(function (q) { return q && q.a != null && eq(q.a, v); }) || out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };
+          var sd = /^\s*(.+?)\s*[×*x÷\/+−-]\s*(.+?)\s*$/.exec(String(x.rel9 || x.rel || "")), bare = sd && !/[A-Za-z\u0600-\u06FF]/.test((sd[1] + sd[2]).replace(/[۰-۹٠-٩٫٬،]/g, ""));
+          if (bare && x.re != null && !chg(r9.a) && !chg(r9.b)) x.e37 = "indep"; return; }   // only plain numbers: an operand with a unit or magnitude («۲۰۰۰۰ متر مربع × ۰٫۰۰۵ متر») may be a corrected value in other units (C_pwC1 «۱۰۰ ⇒ ۲۱۰») if (eq(r9.a, r9.b)) return;   /* «۲ + ۲»: which «۲» is the dependant is not on record ⇒ no number (r25 D25-19) */ var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
         if (x.re == null && x.blk35) return;   // the engine already found an operand with no recorded origin (r35_stale35 A34-5 «۱۲۱۶۰») ⇒ stays without a number
         if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
       out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && isDatum(x) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum on record never sits in the list
+      out = out.filter(function (x) { return x.e37 !== "indep"; });   // (d)
       if (all && all.same35) out.same35 = all.same35;
       return out; } catch (e) { E.lastErr = String(e && e.stack || e); return items; } };   // a failure here leaves the engine's items as they were; the error is kept for tests
+
+  /* engine37c (F37-2): the line for a number held back because an operand of its written relation is the written result of another stale step */
+  E.opLine = function (items, sure, fmt) { try { var seen = {}, L = [];
+      (items || []).forEach(function (x) { if (!x || x.re != null || x.blk35 !== "op37" || !x.op37) return; var t = fmt(x); if (seen[t] || (sure || []).some(function (y) { return fmt(y) === t; })) return; seen[t] = 1;
+        L.push(" — «" + t + "»: بی پیشنهاد — عددِ «" + x.op37.v + "» در حسابش نتیجهٔ گامِ " + x.op37.n + " است که خودش کهنه شد؛ اول آن گام را دوباره حساب کن، بعد این را"); });
+      return L.join(""); } catch (e) { return ""; } };
 
   /* ---------- E15 · which «کارِ پیشینِ تو» step a report or a result belongs to (engine37b; A36-5 residual, R36-D-17, R36-D-18) ----------
      (a) [tried and withdrawn: blocking a weakly linked RESULT from rewriting a step broke the designed C8 resume binding (r25_prior A25-3, r28_prior
@@ -53344,9 +53363,10 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       add(k, it);
       if (live && Array.isArray(recs)) { var T = nz(srcT(it.k)).replace(/[\s\u200c]+/g, " "); if (T.length >= 8) recs.forEach(function (rc) { var t = nz(String(rc.t || "")).replace(/[\s\u200c]+/g, " ").trim(); if (t.length >= 6 && T.indexOf(t) >= 0 && numOccs(String(rc.t || "")).some(function (o) { return veq(o.v, it.v); })) add(rc.k, it); }); } }); }); return out; }
   /* دورِ ۳۵ (stale35، A34-5): عددِ وابسته‌ای که عملوندِ بی‌خاستگاه دارد (blk35) کهنه است و پرسیده نمی‌شود — «از … حساب شده بود؟» برای آن نادرست است (وابستگی‌اش روشن است، یک عملوندش نه) */
-  function blkF35(items, sure) { var B = function (cur) { return items.filter(function (x) { return x.re == null && x.blk35 && (x.blk35 === "cur") === cur; }).map(function (x) { return fmtV30(x); }).filter(function (t, i, X) { return X.indexOf(t) === i && !sure.some(function (y) { return fmtV30(y) === t; }); }); }, O = B(false), Cu = B(true);
+  function blkF35(items, sure) { var B = function (cur) { return items.filter(function (x) { return x.re == null && x.blk35 && x.blk35 !== "op37" && (x.blk35 === "cur") === cur; }).map(function (x) { return fmtV30(x); }).filter(function (t, i, X) { return X.indexOf(t) === i && !sure.some(function (y) { return fmtV30(y) === t; }); }); }, O = B(false), Cu = B(true);
     return (O.length ? " — «" + O.join("، ") + "»: بی پیشنهاد — یکی از عددهای حسابش در هیچ نوشته‌ای خاستگاه ندارد؛ خودت با مقدارِ تازه دوباره حساب کن" : "") +
-      (Cu.length ? " — «" + Cu.join("، ") + "»: بی پیشنهاد — صفحه نتوانست آن را با مقدارِ جاریِ همهٔ داده‌های اصلاح‌شده دوباره حساب کند؛ خودت دوباره حساب کن" : ""); }
+      (Cu.length ? " — «" + Cu.join("، ") + "»: بی پیشنهاد — صفحه نتوانست آن را با مقدارِ جاریِ همهٔ داده‌های اصلاح‌شده دوباره حساب کند؛ خودت دوباره حساب کن" : "") +
+      (A.E37 && A.E37.on() ? A.E37.opLine(items, sure, fmtV30) : ""); }   // engine37c (F37-2): an operand that is a stale step's result — said as it is
   /* دورِ ۳۵ (stale35، A34-5 برچسبِ «عددهای حساب‌شده از «۳۵ تا»» وقتی داده «۳۲ تا» بود): برچسب همان مقداری است که **این** اصلاح جایش را گرفت (حلقهٔ آخرِ ثبت)، نه مقدارِ نخستِ زنجیره —
      شناسهٔ دفتر (from) همان می‌ماند. قرنطینه: Q31.S35_LAB. */
   function lab35(ch, oT) { try { if ((A.Q31 && A.Q31.S35_LAB) || !ch || !ch.e || !ch.e.prev || ch.e.back || !txt(ch.e.o)) return oT; var t = String(ch.e.o).trim();
