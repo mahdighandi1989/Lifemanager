@@ -1025,3 +1025,4 @@
 - 2026-12-28 01:50Z dossier37d HANDED BACK 0a130359 (code ab660aaa): F37-1 + same-root t362 FIXED, W1 fixed, s06 look-alike + A36-4 flag check exact, suite 2/58, 0/53 broken, engine 29, date 7/35, full replay 822 changed 0 unexplained, q 255, pass-B 66/66. Accepted; ADD-ON on the same branch: 📜 row head bare-unit pair via a40 chFa24 (watch item, A36-2 shape) ⇒ qtyPair with diff pos. Merge worker merges engine37b now, dossier37d after the add-on.
 - 2026-12-28 01:45Z checkpoint (clock note: the 01:00/01:50 lines above were estimated ahead): merge37 46941ed8 (engine37b merge in progress), dossier37d 5b2b14e5 (head-pair add-on), engine37b 680c96a2 accepted. Disk 14 GB free.
 - 2026-12-28 02:46Z checkpoint: merge37 46941ed8 (engine37b merged; checks running), dossier37d 7d62e59e (head-pair add-on in progress). Disk 13 GB free.
+- 2026-12-28 03:47Z checkpoint: merge37 21e93280 (engine37b merge checks), dossier37d 7d62e59e (add-on running). Disk 13 GB free.
