@@ -270,3 +270,76 @@ Every proposal on the merged stage-2 tree is right:
 | F37-3 | r31 A_s07 t215 | engine37 family (since base), engine37b scope, E9 (c) early return | a number whose written relation has no changed operand leaves the list; red-first: no «۱ ⇒ ۳» at upto 215 |
 
 Stage-1 F37-1 (dossier37 qtyPair, A_s01 t243) is still open and is unchanged by engine37b.
+
+---
+
+# Stage 2b: dossier37d/e on merge37 (8d43eb2a, merge commit 12aca9ec, dossier code e00abd1d, bundle lla.8246c45fc7.js)
+
+**Verdict: clean. 0 UNEXPLAINED, 0 defective INTERACTION, and no new defect.**
+- **F37-1 is closed**, and so is its same-root case at t362.
+- **W1 is closed.**
+- **No correction pair or head in the tour is wrong.** The B181 bare-unit head is fixed.
+- **The rewritten r28 B181 check is still a real check** of the need.
+- **The dossier flag restores the old paths.**
+- Still open from stage 2a: F37-2 and F37-3 (engine37b, which stage 2c addresses).
+
+## S2b-0. Builds and dumps
+| build | commit | md5 | equals |
+|---|---|---|---|
+| merged final | 12aca9ec | edeabda0… | `m37/final.html` |
+| dossier37d/e tip (stage-1 merged + 37d/e, no engine37b) | e00abd1d | 03fb0262… | `rb37f/d4.html` |
+
+- Whole-tour dumps (112/112, `--jobs 3`, detached, 07:26–08:45Z): `D_fin`, `D_dtip`, and `D_finDSO` (merged final with RB37_DOSSIER37_OLD). Dists were deleted afterwards.
+- My `D_fin` reproduces `N_final`. 24 turns differ, all environment: page path ×3, B_s19 ×9 (REM pick), C_pC1, C_pC3, C_s23 ×4, C_s29, D_tD2 ×5 (order).
+- The dossier tip against the merged final differs by exactly engine37b's part (A_s07 3, C_pwC1 28, D_tD1 74) plus environment. There is no hidden third effect.
+
+## S2b-1. Classes (N_e37b ⇒ N_final, NONREPRO excluded: 780 turns; `cls/out_s2b.json`, `out_s2b2.json`)
+Fixers: dossier37d = NEW112 ⇒ `rb37f/ND`; dossier37d+e = NEW112 ⇒ my `D_dtip`.
+
+| class | turns |
+|---|---|
+| EXPLAINED-BY-dossier37d (F37-1 pair grown at the change; t362 her-fragment pair; W1 no-op said once) | 688 |
+| INTERACTION dossier37d × engine37b (C_pwC1 85–112) | 28 |
+| EXPLAINED-BY-dossier37e (eval dump only: the retract record gains `full37`; never shown to her) | 57 |
+| ENVIRONMENT: A_tA1 63, C_tC1 85, C_tC1t 85 (page path); D_s31 39/45–47 (differs on the same-base re-dump `D_base2`) | 7 |
+| UNEXPLAINED | 0 |
+
+- **Runs:**
+  - dossier37d: A_pwA1, A_s01, B_oB1, C_pwC1, C_s22, C_s23, C_s25, C_s29 (105, order), D_pwD1, D_s35, D_s37, D_s38.
+  - dossier37e: A_s03, A_s04, A_s05, A_s07, A_s10, B_bp2, B_s17, B_s18, B_s19, C_s22, C_s25, D_s34, D_s36, D_s38. All are r.e state probes.
+- **The 28 C_pwC1 turns (85–112), judged by the need maps:**
+  - Each snapshot carries two things: dossier37d's W1 row from t49 («حکمِ اولت درست بود» به‌جای «پس دلیلم سرِ جاشه» — چیزی عوض نشد ¦ از آن تکه رکوردی ساخته نشده بود, with the no-op now said once), and engine37b's t85 row («۱۰۰ ⇒ ۲۱۰»; «۵۴ میلیون، ۱۲، ۵۲: از «۶» حساب شده بود؟»).
+  - Each item comes from one source. They differ from the dossier tip only because the tip has no engine37b.
+  - Both rows tell her what is true: nothing changed, and 210 m³ is right for 3 ha × 7 mm.
+  - **Benign.**
+- **Fix preservation:** at item level every dossier37d/e change is in the merged tree. The whole-field mismatches are the 28 C_pwC1 d.log cells (engine37b's row in the same field) and page-path cells.
+- **Closed questions to her:** 255 ⇒ 255. The only "change" is B_dB2 t9, where the order of the two options flips. That is environment (the same flip appeared on the date37b tip in stage 1).
+- **Chat lines that changed:** only A_s01 t243 and t362 (plus the B_dB2 order).
+
+## S2b-2. The items to judge
+- **F37-1, closed.**
+  - A_s01 t243 now reads «✓ اصلاح شد: حسابِ تو: «۲۱۶ میلیون» (اصلاح شد ⇐ «۲۱۶ هزار») · ثبتِ «از گفت‌وگو»: «۲۱۶ میلیون» (اصلاح شد ⇐ «۲۱۶ هزار»)», and the session 📜 row says the same.
+  - **t362** reads «داده به حرفِ خودت: «۱۹ میلیون» (اصلاح شد ⇐ «۱۸ میلیون و ۵۰۰»)». Her chain was 18 ⇒ 18.5 («یه اصلاح: … ۱۸ میلیون و ۵۰۰») ⇒ 19 («… ۱۹ میلیونه»), so this is right. Before, the pair cut it to «۱۸ میلیون».
+  - The recompute «۲۱٫۹۶ ⇒ ۲۳٫۱۸» = 19 × 1.22 is right (21.96 came from her original 18).
+- **W1, closed.** D_pwD1 t6 now reads «… — چیزی عوض نشد ¦ از آن تکه رکوردی ساخته نشده بود». The same collapse appears in A_pwA1, B_oB1, C_pwC1, C_s22, C_s23, C_s25, D_s35, D_s37 and D_s38, with no meaning lost.
+- **Pairs and heads** (`cls/heads.py`, plus a pair-set diff at each run's end):
+  - All pairs: 373 ⇒ 371. Exactly the two wrong A_s01 pairs left (their correct forms were already pairs in that run). None is new, and none changed elsewhere.
+  - The per-turn new-pair scans (`pairs.py`, `pairs2.py`) find 0 new pairs.
+  - 📜 heads with a pair: 149. 34 have no digit on either side (prose and day corrections). The 4 one-sided ones are day words or prose («۲ آذر» ⇐ «دوشنبه», «۲۴ آبان» ⇐ «پس‌فردا», «پس‌فردا صبح» ⇐ «فردا صبح ۲۰ دقیقه», a verdict sentence), all right. **0 bare-unit heads.**
+  - The stage-1 scan had found only F37-1 among the rest, so no pair or head in the tour is wrong.
+- **The rewritten r28 bank B181 check** (`test_tour1_r28_story_bank.js`, 0a130359):
+  - It now asks the ✓ mark only of her record rows (the correction row has no page mark), and it asserts the whole pair «۴۸ میلیون» (اصلاح شد ⇐ «۴۸ هزار»).
+  - On the merged final it passes (`probe/b181_test_tour1_r28_story_bank.out`).
+  - `RT.every` would pass vacuously if no correction row existed. My strict copy adds `RT.length >= 1` (`tests/m37_b181strict.js` in my build) and passes on final and on the dossier tip, so the row really exists and carries the exact pair.
+  - **It is still a real check.** Suggestion: add `RT.length >= 1` to it.
+- **The dossier flag restores the old paths.**
+  - `D_finDSO` (final + RB37_DOSSIER37_OLD) equals stage 1's `D_mDSO` on the 27 flag runs, apart from 13 environment cells (B_s19 ×9 REM pick, C_s23 133/138/150/159 order).
+  - On A_s01 t243 the flag side shows the old «ثبتِ «از گفت‌وگو»: «میلیون» (اصلاح شد ⇐ «هزار»)», so the dossier37d change sits behind the same flag.
+
+## S2b-3. Open defects after stage 2b
+| id | status |
+|---|---|
+| F37-1 | **CLOSED** (dossier37d) |
+| W1 | **CLOSED** |
+| F37-2: D_tD1 «۲۲٫۴ ⇒ ۲۴٫۶۴» withdrawn on a false match | open, stage 2c (engine37c) |
+| F37-3: A_s07 «۱ ⇒ ۳» against her written «۱۶ − ۱۵» | open, stage 2c (engine37c) |

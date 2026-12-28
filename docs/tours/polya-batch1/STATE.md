@@ -1034,3 +1034,4 @@
 - 2026-12-28 06:50Z checkpoint: merge37 d054ae52 (stage 2b running), engine37c 3938872d (running). Disk 12 GB.
 - 2026-12-28 07:10Z merge37 stage 2b HANDED BACK 8d43eb2a (dossier37d merged 12aca9ec, bundle lla.8246c45fc7.js): engine 41 NO ERRORS, date 7/35, dossier 2/87, pass-B 66/66 (r24_correction flaky once, green on re-run), q 255, pairs 364, 0 bare-unit heads; replay vs N_e37b 780 changed (744 dossier37d/e, 28 INTERACTION C_pwC1, 8 env, 0 unexplained). FILTER37 stage 2b started.
 - 2026-12-28 07:51Z checkpoint: merge37 8d43eb2a (stage 2b; repo gate pre-run going), engine37c 3938872d (no push since ≈06:50), FILTER37 2b running. Disk 9.8 GB.
+- 2026-12-28 08:05Z FILTER37 stage 2b CLEAN: 0 unexplained, 0 defective INTERACTION, F37-1 (+t362) and W1 closed, 0 wrong pairs/heads in the tour, B181 check real (add RT.length>=1 at stage 2c), dossier flag exact. Open: F37-2, F37-3 (engine37c).
