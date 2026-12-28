@@ -1020,3 +1020,4 @@
 - 2026-12-27 21:41Z checkpoint: merge37 73ae11d3, engine37b 3dff7c7b (final runs), dossier37d 5a37531e (running). Disk 5.6 ⇒ 15 GB: removed clean pushed worktrees wt_date37b, wt_ml2fc_label6, wt_ml2fc_run6, wt_ml2b10, wt_d0 (dossier37d told, in case it was its base tree) and old scratch dirs f36, m36, merge31, take33, corr32, stage31, disp34 (findings in git).
 - 2026-12-27 22:42Z checkpoint: merge37 73ae11d3, engine37b 3dff7c7b (final runs), dossier37d 11739d8b (running). Disk 14 GB free.
 - 2026-12-27 23:43Z checkpoint: merge37 73ae11d3, engine37b 4eabede4 (final runs), dossier37d 11739d8b (running). Disk 14 GB free.
+- 2026-12-28 00:44Z checkpoint: merge37 73ae11d3, engine37b 4eabede4 (final runs, ≈02:00Z), dossier37d 11739d8b (silent since ≈22:40; progress check sent). Disk 14 GB free.
