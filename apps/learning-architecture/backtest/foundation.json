@@ -1,6 +1,6 @@
 {
- "round": 65,
- "at": "2026-12-24",
+ "round": 66,
+ "at": "2026-12-27",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,19 +1136,19 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 493,
+    "ok": 502,
     "health_alarm": 0,
-    "missed": 62,
+    "missed": 63,
     "mislocated": 18
    },
    "changed": []
   },
   "deg": {
    "kinds": {
-    "ok": 438,
+    "ok": 442,
     "health_alarm": 0,
-    "missed": 95,
-    "mislocated": 40
+    "missed": 99,
+    "mislocated": 42
    },
    "changed": [
     {
@@ -1484,6 +1484,36 @@
     {
      "id": "r64_johnson_jcpenney_no_test_2012",
      "t": "ران جانسون و جی‌سی‌پنی: «در اپل هم آزمایش نمی‌کردیم» (۲۰۱۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r66_descartes_heart_heat_motion_1637",
+     "t": "دکارت و حرکتِ قلب: «به همان ضرورتِ حرکتِ ساعت» (۱۶۳۷)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r66_rutherford_millions_1925_return_1920",
+     "t": "رادرفورد و کتابچهٔ «میلیون‌ها»: بازگشتِ ابراهیم و اسحاق و یعقوب در ۱۹۲۵ (۱۹۲۰)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r66_ktvu_asiana_pilot_names_2013",
+     "t": "شبکهٔ کی‌تی‌وی‌یو و نام‌های خلبانانِ پروازِ ۲۱۴ ِ آسیانا (۲۰۱۳)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r66_abs_community_ruling_phone_confirmation",
+     "t": "تأییدِ تلفنیِ یک نظرِ فقهی",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r66_abs_undated_recantation_page",
+     "t": "یادداشتِ بی‌تاریخِ «از نظریه‌ام دست کشیدم»",
      "from": "ok",
      "to": "mislocated"
     }
@@ -1491,19 +1521,19 @@
   },
   "derived": {
    "kinds": {
-    "ok": 493,
+    "ok": 502,
     "health_alarm": 0,
-    "missed": 62,
+    "missed": 63,
     "mislocated": 18
    },
    "changed": []
   },
   "both": {
    "kinds": {
-    "ok": 438,
+    "ok": 442,
     "health_alarm": 0,
-    "missed": 95,
-    "mislocated": 40
+    "missed": 99,
+    "mislocated": 42
    },
    "changed": [
     {
@@ -1839,6 +1869,36 @@
     {
      "id": "r64_johnson_jcpenney_no_test_2012",
      "t": "ران جانسون و جی‌سی‌پنی: «در اپل هم آزمایش نمی‌کردیم» (۲۰۱۲)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r66_descartes_heart_heat_motion_1637",
+     "t": "دکارت و حرکتِ قلب: «به همان ضرورتِ حرکتِ ساعت» (۱۶۳۷)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r66_rutherford_millions_1925_return_1920",
+     "t": "رادرفورد و کتابچهٔ «میلیون‌ها»: بازگشتِ ابراهیم و اسحاق و یعقوب در ۱۹۲۵ (۱۹۲۰)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r66_ktvu_asiana_pilot_names_2013",
+     "t": "شبکهٔ کی‌تی‌وی‌یو و نام‌های خلبانانِ پروازِ ۲۱۴ ِ آسیانا (۲۰۱۳)",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r66_abs_community_ruling_phone_confirmation",
+     "t": "تأییدِ تلفنیِ یک نظرِ فقهی",
+     "from": "ok",
+     "to": "missed"
+    },
+    {
+     "id": "r66_abs_undated_recantation_page",
+     "t": "یادداشتِ بی‌تاریخِ «از نظریه‌ام دست کشیدم»",
      "from": "ok",
      "to": "mislocated"
     }
@@ -2003,8 +2063,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 276,
-   "fullAfter": 276
+   "fullBefore": 281,
+   "fullAfter": 281
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -2013,8 +2073,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 276,
-   "fullAfter": 276
+   "fullBefore": 281,
+   "fullAfter": 281
   },
   "p_found_scope": null
  },

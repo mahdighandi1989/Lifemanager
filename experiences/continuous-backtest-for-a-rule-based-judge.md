@@ -169,3 +169,8 @@ if (fresh.length >= 3 && fresh.every(ok)) finding.status = "verified";
 - **Never take an actor's claim from someone else's summary of it.** A court judgment condensed a book as "this led to six 'indisputable historical facts'". The book itself says the *documents* present them so, and that the authors "were extremely sceptical". The quote was real, the source was reputable, and the case was still false. *Apply elsewhere:* the sentence that carries the label (who asserted what, how firmly) must be read in the actor's own text; if that text cannot be opened, drop the case.
 - **Read the sentence after the quote.** Two colleagues' remark that a feature "has never been seen" in the group looked like an ignored warning; their next sentences supported the actor. A quote used as contrary evidence needs its surrounding paragraph.
 - **Provenance words leak outcomes.** "He later said in court…" tells a blind encoder how the deal ended. State the fact in the story and keep where it was recorded in the truth note.
+
+## Update 2026-12-28
+
+- **A verdict can flip on the story, not the rules.** Two cases swapped verdicts between two blind encodings: one was missed because the story omitted the actor's firmest sentence, the other was caught only because the story said his numbers "were correct until" a point, which told the encoder the rest were wrong. *Apply elsewhere:* before diagnosing a miss as a gap in the rules, check whether the story dropped the actor's strongest wording; before celebrating a hit, check whether the story gives the ending away.
+- **Blind to the label is not blind to history.** Encoders recognise famous episodes even with labels and ids removed, and said so. Ask them to report it, and record it as a limit of the measurement.
