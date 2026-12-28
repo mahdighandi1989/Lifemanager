@@ -8,7 +8,7 @@
 - **Suite:** C-s23 checks moved O ⇒ D; look-alikes bp2 / r31 nB3 / pwD1 / xP; A36-5 residual ⇒ D; R36-D-17/18 D + flag.
 - **Iterations (all on scratch, base for diffs = engine37 dump `S/rb37e/NEW112` of 5a20d5ed):** 60eec87a run found r35_stale35 A34-5 (filled «۱۶۶۴۰») and r31 regressions (A_s02/C_aC3/B_nB2 «۵٫۷ ⇒ ۶ میلیون», A_tA1 «۱۳ ⇒ ۱۷», tD1, pwB2) ⇒ fixed in later commits: no fill where the engine found no origin; her results written in words keep the engine reading; operands that are this correction's dependants stay verified; a ⟳ step / same-label redo keeps the result link.
 - **b817dd26 pass-B (stopped at 59/66):** red r24_correction (B24·D16), r25_correction (D25-19), r26_correction_bank (#59/#68), r25_prior (A25-3), r28_prior (B28·D9) ⇒ fixed in 90ecbbfc: «datum» = the current value of a datum ON RECORD (props29 parts / correction register), not the absence of a marker word; no fill for «a + a»; a syntax slip that had silenced (c) fixed; E15b only for a one-step report; E15a (result-into-step block) WITHDRAWN — R36-D-17/18 back to OPEN.
-- **Running (FINAL on 90ecbbfc, started 21:35 UTC):** `S/rb37e/g/run.sh` (suite head + dump NEW112) and pass-B 4 lanes (`S/rb37e/g/pb`). Base suite reused (`S/rb37e/b/suite_base.log`). Next: diff vs `S/rb37e/NEW112`, attribute, qcount, hand-back.
+- **Done (FINAL on 90ecbbfc, started 21:35 UTC):** `S/rb37e/g/run.sh` (suite head + dump NEW112) and pass-B 4 lanes (`S/rb37e/g/pb`). Base suite reused (`S/rb37e/b/suite_base.log`). Next: diff vs `S/rb37e/NEW112`, attribute, qcount, hand-back.
 
 ## Results (FINAL code 90ecbbfc, page `S/rb37e/g/head.html`)
 ### Suite `tests/test_tour1_r37_engine37.js`
@@ -36,3 +36,9 @@
 | environment — page path | 3 | A_tA1, C_tC1, C_tC1t |
 ### Closed questions
 257 ⇒ 257 (`S/rb37e/qcount.js`).
+### Gates
+- pass-B **66/66 rc=0** on `S/rb37e/g/head.html` (65 of `S/fix36b/tests.txt` + `test_tour1_r36_fix36b.js`; `S/rb37e/g/pb/status.txt`).
+- docs gate 14 passed; `build.py --check` in sync.
+- Not run: live tour (as briefed), python/frontend merge gate (merger's job).
+## ▶ RESUME
+engine37b DONE and handed back. Next = coordinator ruling / merge onto merge37.
