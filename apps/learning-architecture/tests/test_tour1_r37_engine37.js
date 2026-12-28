@@ -90,7 +90,8 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
 
   /* ---- C s23 proposals (C36-10, C32-7; engine37b E9/E12/E14): a recomputed number only from her written derivation with verified operands ---- */
   if (want('C-s23')) { const P17 = 'مهمونا ۱۲ تا نیستن، ۱۵ تان', P19 = 'هر کیک ۸ تیکه نمیشه، ۱۰ تیکه میشه', P21 = 'مهمونا ۱۵ تا هم نیستن، ۱۸ تان', P23 = 'مهمونا ۱۸ تا نمیشن، ۱۶ تا میشن', P25 = 'هر کیک ۱۰ تیکه نیست، ۹ تیکه‌ست';
-    const r = await run('C_s23', [P17, P19, P21, P23, P25]);
+    const r = await run('C_s23', [P17, P19, P21, P23, P25], null, 'String((APP.E37 && APP.E37.lastErr) || "")');
+    X('D', 'engine37c: E9 verifyItems never fails silently on C s23 (a thrown error leaves the engine items unverified)', r.ex === '', r.ex);
     X('D', 'C36-10 p17: 3 (= 24 ÷ 8) with 15 guests is 3.75 (30 ÷ 8), never 3.33', has(r[P17], /۳ ⇒ ۳٫۷۵/) && none(r[P17], /۳ و ۱ سوم/), r[P17]);
     X('D', 'C36-10 p17: the statement takes her value without the verb clitic («۱۵ تا», never «۱۵ تان»)', none(r[P17], /۱۵ تان/) && has(r[P17], /تولدم ۱۵ تا/), r[P17]);
     X('D', 'C32-7 p21: a datum (10 pieces per cake) is never proposed as a result («۱۰ ⇒ ۱۶»)', none(r[P21], /۱۰ ⇒ ۱۶/), r[P21]);
@@ -118,7 +119,8 @@ const stepOf = (n, pat) => { const S = fx(n).steps; for (let i = 0; i < S.length
 
   /* ---- engine37c (FILTER37 stage 2a): F37-2 D_tD1 t7/t14, F37-3 A_s07 t215 ---- */
   if (want('F37')) {
-    { const P7 = 'طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره', P14 = 'منظورم طول بود: ۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع'; const r = await run('r31:D_tD1', [P7, P14]);
+    { const P7 = 'طولِ پذیرایی رو اشتباه گفتم: ۵ متر نیست، ۵٫۵ متره', P14 = 'منظورم طول بود: ۵٫۵ متر در ۴ متر میشه ۲۲ مترمربع'; const r = await run('r31:D_tD1', [P7, P14], null, 'String((APP.E37 && APP.E37.lastErr) || "")');
+      X('D', 'engine37c: E9 verifyItems never fails silently on D_tD1', r.ex === '', r.ex);
       const FALSE = /«۲۲٫۴»: بی پیشنهاد — یکی از عددهای حسابش در هیچ نوشته‌ای خاستگاه ندارد/;
       X('D', 'F37-2 D_tD1 t7: her accepted step 2 «۲۰ × ۱٫۱۲ = ۲۲٫۴» gets «۲۲٫۴ ⇒ ۲۴٫۶۴» (the prose «۱۲ درصد» is no operand; step 6 has no result); no untrue «خاستگاه ندارد»', has(r[P7], /۲۲٫۴ ⇒ ۲۴٫۶۴/) && none(r[P7], FALSE), r[P7]);
       X('D', 'F37-2 D_tD1 t14: the same at «۵٫۵ متر در ۴ متر»', has(r[P14], /۲۲٫۴ ⇒ ۲۴٫۶۴/) && none(r[P14], FALSE), r[P14]); }

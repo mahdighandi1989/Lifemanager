@@ -265,8 +265,10 @@
         /* (d) a PROPOSED number whose written relation is known and NONE of whose operands is the corrected value or a dependant of this correction ⇒ the
            number does not depend on it: it leaves the list (a number only asked about stays asked) (r31 A_s07 «۱ = ۱۶ − ۱۵» after «۸ ⇒ ۹»; engine37c, F37-3) */
         if (!A1.ch && !B1.ch) { var chg = function (v) { return (pairs || []).some(function (q) { return q && q.a != null && eq(q.a, v); }) || out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };
+          /* only plain numbers: an operand with a unit or magnitude («۲۰۰۰۰ متر مربع × ۰٫۰۰۵ متر») may be a corrected value in other units (C_pwC1 «۱۰۰ ⇒ ۲۱۰») */
           var sd = /^\s*(.+?)\s*[×*x÷\/+−-]\s*(.+?)\s*$/.exec(String(x.rel9 || x.rel || "")), bare = sd && !/[A-Za-z\u0600-\u06FF]/.test((sd[1] + sd[2]).replace(/[۰-۹٠-٩٫٬،]/g, ""));
-          if (bare && x.re != null && !chg(r9.a) && !chg(r9.b)) x.e37 = "indep"; return; }   // only plain numbers: an operand with a unit or magnitude («۲۰۰۰۰ متر مربع × ۰٫۰۰۵ متر») may be a corrected value in other units (C_pwC1 «۱۰۰ ⇒ ۲۱۰») if (eq(r9.a, r9.b)) return;   /* «۲ + ۲»: which «۲» is the dependant is not on record ⇒ no number (r25 D25-19) */ var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
+          if (bare && x.re != null && !chg(r9.a) && !chg(r9.b)) x.e37 = "indep"; return; }   
+        if (eq(r9.a, r9.b)) return;   /* «۲ + ۲»: which «۲» is the dependant is not on record ⇒ no number (r25 D25-19) */ var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
         if (x.re == null && x.blk35) return;   // the engine already found an operand with no recorded origin (r35_stale35 A34-5 «۱۲۱۶۰») ⇒ stays without a number
         if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
       out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && isDatum(x) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum on record never sits in the list
