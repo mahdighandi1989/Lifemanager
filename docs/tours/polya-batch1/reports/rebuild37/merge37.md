@@ -25,3 +25,9 @@
 INTERACTION turns (118): C_aC3 17 (#99–115), C_oC1 34 (#31–64), C_s23 27 (#165–191), D_pwD1 40 (#6–45) — full list in `S/m37/diff_runs.md`. None is a defect: both modules do what their hand-backs say on the same turn (dossier's row, engine's value).
 - Closed questions (qcount, `S/m37/q.json`): **257 ⇒ 255** (A_s03 4 ⇒ 3, D_aD2 4 ⇒ 3 — both date37's; none added).
 
+## Stage 2 (2026-12-28; rulings ruling_engine37b.md, ruling_filter37s1.md)
+### ▶ RESUME (stage 2)
+- DONE: merged origin/rb37-engine37b 680c96a2 (code 90ecbbfc) onto 73ae11d3 ⇒ 3f288fa7 (normal merge; src a27/a38/a45/a50_engine37 auto-merged; docs: engine37b ⇒ WORKLOG 217 / PROGRESS 214 / §12 152; bundles rebuilt lla.065eb8a7d6.js; docs gate 14, --check in sync).
+- RUNNING: whole-tour dump of this intermediate tree (S/m37/merged_e37b.html ⇒ S/m37/N_e37b) to separate engine37b's turns from dossier37d's later.
+- NEXT: merge origin/rb37-dossier37d (code ab660aaa) when the coordinator says it is handed back; then on the final tree: three suites, pass-B 66, docs gate, full r31 replay vs S/m37/NEW112, qcount.
+
