@@ -64,3 +64,7 @@ The compound-amount rewrite «۴ میلیون و ۵۰۰ ⇒ ۵ میلیون» �
 - **E14 pair (a27 → liveSessStale):** the model's numeric `old`, present in the quote, is the pair's old value.
 - **E15 ledger binding (a45):** in a ONE-step model prior report numbered from 1, the item binds by its step NAME when the name contains exactly one other step's name. (Blocking a weakly linked RESULT from rewriting a step was tried and withdrawn: it broke the C8 resume binding; R36-D-17/18 stay open.)
 
+## engine37c additions (2026-12-28, ruling_filter37s2a F37-2 / F37-3)
+- **E9 (b):** operands of a page-rewritten step = its written relation only (engine rel, or her «a op b = X»); a stale step's value = its written result only (after «=، میشه، ≈», or the single number of a text stating a value); a step with no result gives none. When (b) holds a number back, the line names the operand and the step (`E37.opLine`, from a38 `blkF35`).
+- **E9 (d):** a PROPOSED number whose written relation is known, of plain numbers (no unit / magnitude word), none of whose operands is the corrected value or a dependant of this correction, leaves the list.
+
