@@ -35993,6 +35993,101 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
       out.push(p.m[1] + names.join("، ") + p.m[3] + keep.map(function (z) { return z.raw; }).join("، ") + p.m[5]); });
     return out; };
 
+  /* ---------- E12 · the current inputs of a recompute come from the SAME problem (engine37b; C36-10, C s23 p17 «۳ ⇒ ۳٫۳۳») ----------
+     «۱۲ ⇒ ۱۵ مهمان» recomputed her «۲۴ ÷ ۸ = ۳» with «all current data» (props29 Dall), and the other problem's correction «تخم‌مرغ ۸ ⇒ ۹» replaced
+     the cake's «÷ ۸» (30 ÷ 9 = 3.33; right 30 ÷ 8 = 3.75). Provenance: the chat story records which message belongs to which problem
+     (story[K].items[].mid). A registered correction whose source message belongs to ANOTHER problem than the current correction's source is not an
+     input of this recompute. Unknown problem of either side ⇒ kept (the existing rule). */
+  function probKey(se) { var T = (se && se.coach && se.coach.story) || {}, key = {}; Object.keys(T).forEach(function (K) { ((T[K] && T[K].items) || []).forEach(function (it) { if (it && it.mid && !(it.mid in key)) key[it.mid] = K; }); }); return key; }
+  E.sameProbList = function (others, e) { try { if (!E.on() || !Array.isArray(others) || !others.length || !e) return others;
+      var AS = A.ASSIST || {}, se = AS._turnSession || (AS.cur && AS.cur()), key = probKey(se), m0 = e.src035 || e.src0 || e.src, k0 = m0 ? key[m0] : null; if (!k0) return others;
+      return others.filter(function (x) { var m = x && (x.src035 || x.src0 || x.src), k = m ? key[m] : null; return !k || k === k0; });
+    } catch (er) { return others; } };
+
+  /* ---------- E14 · the corrected pair follows the model's `old` when it is verified in the quote (engine37b; C s23 p25) ----------
+     retract {msg: «هر کیک ۸ تیکه نمیشه، ۱۰ تیکه میشه», old: «۱۰», fix: «۹»}: the page's own diff took the quote's FIRST number (8) as the old value, so
+     «۳۰ ÷ ۸ = ۳٫۷۵» was recomputed as 30 ÷ 9 = 3.33. The model's `old` is a reported field and it is present in the quote ⇒ the pair is old ⇒ fix. */
+  E.pairOf = function (D21, R) { var dflt = D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }; try { if (!E.on() || !R) return dflt;
+      var old = txtOf(R.old).trim(), V = H("vals33"), qn = H("qNorm"); if (!old || !V || !qn) return dflt; var vo = V(old); if (vo.length !== 1) return dflt;
+      if (qn(R.frag).indexOf(qn(old)) < 0) return dflt; var vd = V(String(dflt.o || "")); if (vd.some(function (v) { return Math.abs(v - vo[0]) < 1e-9; })) return dflt;
+      return { o: old, n: txtOf(R.fix).trim() || dflt.n }; } catch (e) { return dflt; } };
+
+  /* ---------- E9 · a recomputed number only from her written derivation with verified operands (engine37b; C s23, C36-10, C32-7) ----------
+     Two shapes of wrong numbers came out of staleCore25:
+     (a) a DATUM offered as a result: «۱۰ ⇒ ۱۶» (10 pieces per cake), «۳ ⇒ ۰ / ۴ / ۶» (3 pieces each) — a number of the statement or of her data message
+         with no written relation of its own (rel "") that is the current value of a datum on record (a registered correction's new value among this
+         recompute's parts) got a value from the guessed one-step relation (class ج). It is that datum, not a dependant ⇒ it leaves the list, unless the
+         same number is also a verified dependant elsewhere in the list (her restatement of it).
+     (b) a written relation with a STALE operand: «۳۰ ÷ ۸ = ۳٫۷۵» recomputed with the new divisor (⇒ ۳٫۳۳) while «۳۰» is the value of her ledger step 1,
+         itself stale since «۱۵ ⇒ ۱۸ مهمان». Provenance: the «کارِ پیشینِ تو» step marks (st37) and the step's own rewrite by accepting a page proposal (acc37).
+         In such a page-rewritten step an operand equal to the result of another ledger step that is stale ⇒ the recompute cannot be verified ⇒ no number; the plain «بی پیشنهاد … خودت دوباره حساب کن» line stays. */
+  /* (c) her written one-step relation «a op b» recomputed by the page itself: an operand that is the corrected value takes the new value, an operand that is
+     a verified dependant in this list takes its proposal, any other operand stays as she wrote it — only when no operand is stale (b). The value is
+     offered when the engine had none; when the engine has a different value its value stays (the factor may stand for one of several, r31 nB3). */
+  var OP9 = { "×": function (a, b) { return a * b; }, "*": function (a, b) { return a * b; }, "x": function (a, b) { return a * b; }, "÷": function (a, b) { return b ? a / b : NaN; }, "/": function (a, b) { return b ? a / b : NaN; }, "+": function (a, b) { return a + b; }, "−": function (a, b) { return a - b; }, "-": function (a, b) { return a - b; } };
+  function rel9(rel) { var m = /^\s*(.+?)\s*([×*x÷\/+−-])\s*(.+?)\s*$/.exec(String(rel || "")); if (!m) return null; var V = H("vals33"), a = V ? V(m[1]) : [], b = V ? V(m[3]) : []; return a.length === 1 && b.length === 1 && OP9[m[2]] ? { a: a[0], b: b[0], f: OP9[m[2]] } : null; }
+  /* her written one-step relation ending at the number: «۲۰ متر بر ثانیه، ضربدر ۱۰ میشه ۲۰۰» ⇒ «۲۰ × ۱۰»; res = the number follows a result marker */
+  var OPW9 = /([0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)[^0-9۰-۹٠-٩.!؟?\n]{0,28}?(ضرب[\s‌]*در|×|\*|تقسیم[\s‌]*بر|÷|\/|به[\s‌]*علاوه(?:ٔ|‌ی)?|\+|منهای|−)[\s‌]*([0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?)[^0-9۰-۹٠-٩.!؟?\n]{0,24}?(?:میشه|می[\s‌]*شه|می[\s‌]*شود|=)[\s‌]*$/;
+  var OPN9 = function (w) { return /ضرب|×|\*/.test(w) ? "×" : /تقسیم|÷|\//.test(w) ? "÷" : /علاوه|\+/.test(w) ? "+" : "−"; };
+  function sent9(T, raw, pos) { var i = pos != null && pos >= 0 && T.substr(pos, String(raw || "").length) === String(raw || "") ? pos : -1;
+    if (i < 0) { var re9 = new RegExp("(?<![0-9۰-۹٠-٩.٫])" + String(raw || "").replace(/[.٫]/g, "[.٫]") + "(?![0-9۰-۹٠-٩])"), mm = re9.exec(T); i = mm ? mm.index : -1; } if (i < 0) return null; var pre = T.slice(Math.max(0, i - 90), i), cut = Math.max(pre.lastIndexOf("."), pre.lastIndexOf("؛"), pre.lastIndexOf("\n")); if (cut >= 0) pre = pre.slice(cut + 1);
+    var m = OPW9.exec(pre); if (m) return { rel: m[1] + " " + OPN9(m[2]) + " " + m[3], res: true };
+    return { rel: "", res: /(?:میشه|می[\s‌]*شه|می[\s‌]*شود|=|≈|یعنی|(?:^|[\s‌،,])پس)(?:[\s‌]+[^0-9۰-۹٠-٩\s‌]{1,12}){0,3}[\s‌]*$/.test(pre) }; }
+  E.verifyItems = function (items, RC, all, pairs) { try { if (!E.on() || !Array.isArray(items) || !items.length) return items; var V = H("vals33"); if (!V) return items;
+      var eq = function (a, b) { return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a)); };
+      var staleRes = []; (RC || []).forEach(function (rc) { if (rc && rc.st37 && /^prior:/.test(String(rc.k || ""))) { var L = V(String(rc.t || "")); if (L.length) staleRes.push({ k: rc.k, v: L[L.length - 1] }); } });
+      var verified = items.filter(function (x) { return x && x.re != null && x.rel; });
+      var out = items.filter(function (x) { if (!x) return false;
+        return true; });
+      out.forEach(function (x) { if (x.re == null || !/^prior:/.test(String(x.k || ""))) return; var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0]; if (!row || !row.acc37) return;   // only a step the page rewrote from an accepted proposal: its operands are the page's own earlier values
+        var ops = V(String(row.t || "")).filter(function (v) { return !eq(v, x.v); });
+        var dep9 = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };   // an operand that is itself a dependant of THIS correction is recomputed with it (tD1 «۲۰ ⇒ ۲۲» inside «۲۲٫۴»)
+        if (ops.some(function (v) { return !dep9(v) && staleRes.some(function (r) { return r.k !== x.k && eq(r.v, v); }); })) { x.re = null; x.ask = false; x.blk35 = true; x.e37 = "stale-operand"; } });   // (b)
+      /* (a) no written relation known to the engine (rel ""): her own sentence must show one, «a ⟨op⟩ b میشه/= X» ending at X; otherwise no number, and a
+         number of the statement / her data that is not a result she wrote is not a dependant at all («هر کیک ۱۰ تیکه میشه», «۳ تیکه می‌خورن») */
+      var W9 = function (x) { return x.v * (x.mag || 1); };
+      /* a datum ON RECORD: the current value of a registered correction of this recompute (props29 Dall parts: «۸ ⇒ ۱۰ تیکه», «۲ ⇒ ۳ تیکه») — provenance,
+         not the absence of a marker word (bank #68 «به هر کی ۴ تا رسید», #59 «سالی ۳۲٫۴ میلیون سود» are her results) */
+      var AS9 = A.ASSIST || {}, se9 = AS9._turnSession || (AS9.cur && AS9.cur()), reg9 = [], key9 = probKey(se9);
+      try { reg9 = se9 && typeof A.liveCorrReg29 === "function" ? A.liveCorrReg29(se9.id).filter(function (e) { return e && !e.sup && !e.back && e.b != null; }) : []; } catch (eR) { reg9 = []; }
+      var isDatum = function (x) { if ((pairs || []).some(function (q) { return q && q.b != null && !q.mult && eq(q.b, x.v); })) return true;
+        var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], k0 = row && row.mid ? key9[row.mid] : null;
+        return reg9.some(function (e) { var m = e.src035 || e.src0 || e.src, k = m ? key9[m] : null; return eq(+e.b, x.v) && (!k0 || !k || k === k0); }); };   // «۲٫۷۵ میلیارد» and «۲۷۵۰ میلیون» are one value
+      var restated = function (x) { return verified.some(function (y) { return y !== x && y.rel && (eq(y.v, x.v) || eq(W9(y), W9(x))); }) || items.some(function (y) { return y !== x && y.re != null && eq(W9(y), W9(x)) && y.k !== x.k; }); };
+      var REC9 = /^(?:prior:|stmt$|u\.|dl:|msg:)/;   // the session's records; single-text probes (x, res:, src, span …) carry no context and are left alone
+      out = out.filter(function (x) { if (x.rel || x.e37 || !REC9.test(String(x.k || ""))) return true; if (restated(x)) return true;
+        var row = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], T = String((row && row.t) || ""), w = sent9(T, x.raw, x.pos != null ? x.pos % 1e6 : null);
+        if (w && w.rel) { x.rel9 = w.rel; return true; }
+        if (w && w.res) return true;   // a result she wrote in words («… = ۵ میلیون و ۷۰۰», «پس روزی حدودِ ۱۳ دقیقه»): the engine's own reading of her chain stays
+        if (/^(?:stmt$|u\.|dl:|msg:)/.test(String(x.k || "")) && isDatum(x)) return false;   // the current value of a datum on record («هر کیک ۱۰ تیکه» after «۸ ⇒ ۱۰»), not a result
+        return true; });   // a ledger step: the engine's own chain through her other records stays (tD1 «۲۲٫۴ ⇒ ۲۴٫۶۴», pwD1 «۱۷۰۰ ⇒ ۱۳۶۰»)
+      out.forEach(function (x) { if (x.e37 || !(x.rel || x.rel9)) return; var r9 = rel9(x.rel9 || x.rel); if (!r9) return;
+        var cur = function (v) { var p = (pairs || []).filter(function (q) { return q && q.a != null && q.b != null && eq(q.a, v); })[0]; if (p) return { v: p.b, ch: true };
+          var d = out.filter(function (y) { return y !== x && y.re != null && y.rel && eq(y.v, v); })[0]; if (d) return { v: d.re, ch: true }; return { v: v, ch: false }; };
+        var row9 = (RC || []).filter(function (rc) { return rc && rc.k === x.k; })[0], depA = function (v) { return out.some(function (y) { return y !== x && y.re != null && eq(y.v, v); }); };
+        if (row9 && row9.acc37 && staleRes.some(function (r) { return r.k !== x.k && ((eq(r.v, r9.a) && !depA(r9.a)) || (eq(r.v, r9.b) && !depA(r9.b))); })) return;
+        var A1 = cur(r9.a), B1 = cur(r9.b); if (!A1.ch && !B1.ch) return; if (eq(r9.a, r9.b)) return;   /* «۲ + ۲»: which «۲» is the dependant is not on record ⇒ no number (r25 D25-19) */ var v9 = r9.f(A1.v, B1.v); if (!isFinite(v9)) return; v9 = +v9.toPrecision(10);
+        if (x.re == null && x.blk35) return;   // the engine already found an operand with no recorded origin (r35_stale35 A34-5 «۱۲۱۶۰») ⇒ stays without a number
+        if (x.re == null) { x.re = v9; x.ask = false; x.blk35 = false; x.e37 = "derived"; } else if (!eq(x.re, v9)) x.e37 = "disagree"; });   // the engine's own value stays (r31 nB3 «۴۲ ⇒ ۴۳»: one table of six changed, not the factor)
+      out = out.filter(function (x) { return !(x.re == null && !x.rel && /^(?:stmt$|u\.|dl:)/.test(String(x.k || "")) && isDatum(x) && !verified.some(function (y) { return eq(y.v, x.v); })); });   // a datum on record never sits in the list
+      if (all && all.same35) out.same35 = all.same35;
+      return out; } catch (e) { E.lastErr = String(e && e.stack || e); return items; } };   // a failure here leaves the engine's items as they were; the error is kept for tests
+
+  /* ---------- E15 · which «کارِ پیشینِ تو» step a report or a result belongs to (engine37b; A36-5 residual, R36-D-17, R36-D-18) ----------
+     (a) [tried and withdrawn: blocking a weakly linked RESULT from rewriting a step broke the designed C8 resume binding (r25_prior A25-3, r28_prior
+         B28·D9) — R36-D-17/18 stay OPEN; E.sameLabel kept unused for the next attempt] a chat RESULT the model reports («کل: ۲۲ به‌علاوهٔ ۳۳ میشه ۵۵ دقیقه …», «پس 3/7 … گامِ ۴ همون‌طور که نوشتم غلطه») was written into the resume step as
+         her own new text with «✓» through a weak word link (soft). Only a strong link (the step's own calculation / its stale value, or the step named in her
+         message) rewrites a step; a weakly linked result stays a chat result (a45, x0 = null).
+     (b) the model's prior report renumbers its own ONE-step list (n: 1; a full list keeps its numbering, r25_prior A25-3) but NAMES the step («سهم از درآمد با اجارهٔ ۱۸»): when that name contains the name of
+         exactly one other ledger step («سهم از درآمد») and not the name of the step its n points to, the name decides. */
+  /* her result «⟨label⟩ = value» redoes the step whose own text computes the same «⟨label⟩ = …» (r31 B pwB2 «شیراز = ۷٫۷؛ تهران همون ۶٫۳» for «جمعِ وزنی: شیراز = …») */
+  E.sameLabel = function (res, step) { try { var m = /^[\s‌]*([^=،؛:0-9۰-۹٠-٩]{2,24}?)[\s‌]*=/.exec(String(res || "")); if (!m) return false; var lab = m[1].trim(); if (lab.length < 2) return false;
+      return new RegExp("(?:^|[\\s‌:،؛])" + lab.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[\\s‌]*=").test(String(step || "")); } catch (e) { return false; } };
+  E.nameStep = function (old, y, x, nz) { try { if (!E.on() || !old || !y || !x || !y.step) return null; var n = function (t) { return (nz ? nz(t) : String(t || "")).replace(/[\s‌]+/g, " ").trim(); };
+      var sn = n(y.step), xn = n(x.step || ""); if (!sn || (xn && (sn.indexOf(xn) >= 0 || xn.indexOf(sn) >= 0))) return null;
+      var C = (old.steps || []).filter(function (z) { var zn = n((z && z.step) || ""); return z && z !== x && !z.test && zn.length >= 4 && (sn.indexOf(zn) >= 0 || zn.indexOf(sn) >= 0); });
+      return C.length === 1 ? C[0] : null; } catch (e) { return null; } };
+
   /* ---------- E3 · re-send of a refused correction (B36·D5, B nB3 p12–p13) ----------
      fix36b's re-send rule took only refusals whose reason was «quoted from the current message». A refusal because the quote was NOT FOUND in her
      earlier messages is the same situation: the correction itself (fix in her refused message) never landed and the model is told to re-send it with
@@ -41126,7 +41221,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var ord31 = Object.keys(pids).length > 0;   // ✏️ کنارِ مسئلهٔ زنده: صفحه همان دم از متنِ کاملِ پیام برگرداند (A.retractMsg + ord27 ِ ویرایش) — همان راه
     /* فقط اصلاحِ یک داده (fact/said) — اصلاحِ نتیجهٔ حسابِ خودش (step/ans، C8: «۱۷۰۰ ثانیه حدودِ ۲۸ دقیقه‌ست، نه ۱۷») داده نیست و در ثبتِ اصلاح‌ها نمی‌نشیند (D26-8 pwD1) */
     if ((!ord31 || (/^(?:fact|said)$/.test(String(R.what || "")) && !liveSt31 && !R.edit)) && !(typeof A.liveAnsRes35 === "function" && A.liveAnsRes35(R)) && typeof A.liveSessStale === "function") {   // دورِ ۳۵ (stale35، A34-13): اصلاحِ جوابِ خودش (what = ans) داده نیست — a38 ansRes35
-      try { var ss26 = A.liveSessStale(s.id, D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", old31: R.old || R.frag || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
+      try { var ss26 = A.liveSessStale(s.id, A.E37 && A.E37.on() ? A.E37.pairOf(D21, R) : D21 && D21.o ? D21 : { o: R.old || R.frag, n: R.fix }, { clause: R.frag, src: srcT, mid: R.srcId, cm: R.curId || "", cur30: (R.cur && R.cur.text) || "", fix31: R.fix || "", old31: R.old || R.frag || "", ord31: ord31, mAt: (R.src && R.src.at) || "", cAt: (R.cur && R.cur.at) || "" });   // دورِ ۲۹ (C89/C142): پیامِ اصلاح‌کننده و زمان‌ها برای ثبتِ اصلاح
       if (ss26 && !chS.some(function (c) { return c.rec === ss26.label; })) { chS.push({ rec: ss26.label, old: ss26.old, "new": ss26["new"], why: ss26.why }); ch.push(ss26.label + ": «" + ss26.old + "» — " + ss26["new"]); } } catch (e) { console.warn(e); }
       if (R.e37r && A.E37 && A.E37.on()) { try { A.E37.restAfter(R, typeof ss26 !== "undefined" ? ss26 : null, ch, chS); } catch (e37) { console.warn(e37); } } }
     /* دفترِ کارها: خودِ اصلاح یک کارِ تاریخ‌دار است (برای پرونده و کارنامه) */
@@ -52294,6 +52389,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     if (g) { add("g.guess", "حدس", g.guess, "t1"); add("g.test", "آزمونِ حدس", g.test); }
     if (L.prior && Array.isArray(L.prior.steps)) L.prior.steps.forEach(function (x, i) { var n = x.n || i + 1; if (x.fixed && txt(x.fixed.t) && txt(x.quote) && nz(x.quote) !== nz(x.fixed.t)) add("priorq:" + n, "گامِ " + fa(n) + " ِ کارِ پیشین (متنِ نخست)", x.quote, "ctx");
       add("prior:" + n, "گامِ " + fa(n) + " ِ کارِ پیشین", x.fixed && txt(x.fixed.t) ? x.fixed.t : x.quote);
+      if (out.length && out[out.length - 1].k === "prior:" + n) { out[out.length - 1].st37 = !!x.stale; out[out.length - 1].acc37 = !!(x.fixed && x.fixed.kind === "accept"); }   // engine37b E9: the step's own stale mark; written by accepting a page proposal
       /* دورِ ۲۹ (R2، C143/C47؛ بانکِ R29 #93 «عرضِ اتاقِ دوم ۴ نیست، ۳» گامِ ۱ ِ اتاقِ اول را کهنه می‌کرد): گامِ دفتر نقلِ پیامی از اوست — زمانِ همان پیام زمانِ نوشتنِ گام است (ترتیبِ نوشتن، C47) */
       var l29 = out[out.length - 1], q29 = nz(x.quote || ""); if (l29 && l29.k === "prior:" + n && q29.length >= 6) { var m29 = out.filter(function (y) { return y.zone === "ctx" && /^msg:/.test(y.k) && y.at && nz(y.t).indexOf(q29) >= 0; }).sort(function (a, b) { return String(a.at).localeCompare(String(b.at)); })[0]; if (m29) l29.at = m29.at; } });
     if (L.plan) { add("plan", "طرح", L.plan.t); add("plan2", "طرحِ دوم", L.plan.t2); }
@@ -52574,7 +52670,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   A.liveQual30 = function (t, st) { var q = qual30Of(t); return st == null ? q : !!q && qualHit30(st, q); };
   function staleCore25(RC0, D, dbg, opt) {
     opt = opt || {};
-    if (!D) return []; var RC = RC0.filter(function (rc) { return typeof rc.t === "string" && txt(rc.t); }).map(function (rc, i) { var O = ann25(rc.t); var R = runs25(rc.t, O); O.forEach(function (o) { o.ri = i; o.pos = i * 1e6 + o.s; o.zone = rc.zone || "work"; }); var x = { k: rc.k, lab: rc.lab, t: rc.t, zone: rc.zone || "work", O: O, R: R, at: rc.at || "", mid: rc.mid || "", hmid: rc.hmid || "" }; convs25(x); return x; });
+    if (!D) return []; var RC = RC0.filter(function (rc) { return typeof rc.t === "string" && txt(rc.t); }).map(function (rc, i) { var O = ann25(rc.t); var R = runs25(rc.t, O); O.forEach(function (o) { o.ri = i; o.pos = i * 1e6 + o.s; o.zone = rc.zone || "work"; }); var x = { k: rc.k, lab: rc.lab, t: rc.t, zone: rc.zone || "work", O: O, R: R, at: rc.at || "", mid: rc.mid || "", hmid: rc.hmid || "", st37: !!rc.st37, acc37: !!rc.acc37 }; convs25(x); return x; });
     var pairs = pairs25(D, RC, opt.clause || ""); if (!pairs.length) return [];
     var occ = []; RC.forEach(function (rc) { rc.O.forEach(function (o) { occ.push(o); }); });
     /* ---- دورِ ۲۶ (Q2، DECISIONS_R26 «Marking follows dependency, not equal digits»؛ U5 pwB1: کابلِ «۱۵ متر» کنارِ ارتفاعِ «۱۵ متره») ----
@@ -52953,6 +53049,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var real = items.filter(function (it) { return !/^(?:msg|priorq):/.test(it.k); });
     var out35 = items.filter(function (it) { if (/^priorq:/.test(it.k)) return false; if (!/^msg:/.test(it.k)) return true; return !opt.noCtx && !real.some(function (y) { return veq(y.v, it.v); }); })
       .filter(function (it, i, X) { return !/^msg:/.test(it.k) || X.findIndex(function (y) { return /^msg:/.test(y.k) && veq(y.v, it.v) && y.re === it.re; }) === i; }).sort(function (a, b) { return a.pos - b.pos; });
+    if (A.E37 && A.E37.on() && A.E37.verifyItems) out35 = A.E37.verifyItems(out35, RC, items, pairs);   // engine37b E9: a number only from her written derivation with verified operands
     out35.same35 = items.same35 || []; return out35;   // دورِ ۳۵ (C32-5): «با ورودی‌های جاری همان می‌ماند» برای props29
   }
   /* ---- دورِ ۲۵ (P4؛ D25-18 «تحویل ۸ ⇐ ۱۰ صبح» کنارِ برهانِ حجم، B25·D10 «۱۶ ⇐ ۱۸ هفته» کنارِ وزن‌کشی، C25-8 ✏️ شکر/کره کنارِ حدسِ «۱٫۷۵ برابر»): «این حکم/حدس/نتیجه بر مقدارِ
@@ -52994,7 +53091,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
   A.livePriorStale = function (o) { try { o = o || {}; var D = txt(o.old) && txt(o.fix) ? (rolePair(o.old, o.fix, o.cur || "") || { o: txt(o.old), n: txt(o.fix) }) : coreDiff(o.frag, o.fix, o.cur || ""); if (!D || !isNumD(D)) return null;
       var RC = [], ST0 = o.steps || [], add = function (k, lab, t, zone) { if (typeof t === "string" && txt(t)) RC.push({ k: k, lab: lab, t: t, zone: zone }); };
       if (o.pid && rec(o.pid)) RC = staleRecs(o.pid, o.sid).filter(function (x) { return !/^prior/.test(x.k); }); else { add("stmt", "صورتِ مسئله", o.stmt, "given"); (o.msgs || []).forEach(function (t, i) { add("msg:m" + i, "پیامِ خودت", t, "ctx"); }); }
-      ST0.forEach(function (x) { if (txt(x.q) && nz(x.q) !== nz(x.t)) add("priorq:" + x.n, "", x.q, "ctx"); add("prior:" + x.n, "گامِ " + fa(x.n), x.t, "work"); });
+      ST0.forEach(function (x) { if (txt(x.q) && nz(x.q) !== nz(x.t)) add("priorq:" + x.n, "", x.q, "ctx"); add("prior:" + x.n, "گامِ " + fa(x.n), x.t, "work"); if (RC.length && RC[RC.length - 1].k === "prior:" + x.n) RC[RC.length - 1].st37 = !!x.stale; });
       RC = RC.filter(function (x) { return x.zone !== "ctx" || !RC.some(function (y) { return y.zone !== "ctx" && nz(y.t) === nz(x.t); }); });
       /* دورِ ۲۸ (R2، C89): عددِ گامی که اصلاحِ بازِ پیشین کهنه‌اش کرده با مقدارِ پیشنهادیِ همان اصلاح وارد می‌شود (همان prev27 ِ مسئلهٔ زنده) */
       var prev28 = []; ST0.forEach(function (x) { (x.stale || []).forEach(function (q) { if (q && q.re != null) prev28.push({ k: "prior:" + x.n, v: q.v, re: q.re }); });
@@ -53142,6 +53239,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     return { D: Dx, e: e, chained: !!e.prev, prevE: e.prev ? R.filter(function (x) { return x.id === e.prev; })[0] || null : null, others: R.filter(function (x) { return !x.sup && x !== e && !x.back && x.id !== e.prev; }), reg: R }; }
   /* staleCore25 با همهٔ داده‌های جاری؛ فقط عددهای وابسته به این اصلاح */
   function props29(RC, D, ch, dbg, opt) { var others = (ch && ch.others) || [], pe = ch && ch.prevE;
+    if (others.length && A.E37 && A.E37.on()) others = A.E37.sameProbList(others, ch && ch.e);   // engine37b E12: another problem's data are not current inputs here
     /* دورِ ۳۵ (stale35، C32-5 C s23 p16 «هر کیک ۸ تیکه نمیشه، ۱۰ تیکه» در حالی که «تخم‌مرغ ۸ ⇒ ۹» ِ مسئلهٔ دیگر در ثبتِ اصلاح‌ها بود): اصلاحِ دیگری که مقدارِ پیشینش همان رقمِ این داده است
        در بازحسابِ «همهٔ داده‌های جاری» همین داده را دوپاره می‌کرد (کدام «۸»؟) — دادهٔ دیگری است، و این جا جایی ندارد. قرنطینه: Q31.S35_PREV. */
     if (!(A.Q31 && A.Q31.S35_PREV) && others.length) { var pp35 = ch && ch.e ? { a: ch.e.a, a0: ch.e.a0 } : (function () { var q = pair29(D); return q ? { a: q.a, a0: q.a } : null; })();
@@ -65467,6 +65565,7 @@ APP.qLab30 = function (l) { l = String(l == null ? "" : l).trim(); return /^«[^
     var at = rep.at, ch = [], hold = function (a, b) { var x = nz(a), y = nz(b); return !!x && !!y && (x === y || (x.length >= 8 && y.indexOf(x) >= 0) || (y.length >= 8 && x.indexOf(y) >= 0)); }, used27 = {};
     rep.steps.forEach(function (y) {
       var x = y.mn && old.steps[y.mn - 1] ? old.steps[y.mn - 1] : null;
+      if (x && A.E37 && A.E37.on() && rep.steps.length === 1 && y.mn === 1) x = A.E37.nameStep(old, y, x, nz) || x;   /* only a one-step report the model numbered from 1 */   // engine37b E15b (A36-5 residual): the model's step NAME over its renumbered n
       var hx31 = false; if (!x) { x = old.steps.filter(function (z) { return nz(z.quote) === nz(y.quote) || (z.fixed && nz(z.fixed.t) === nz(y.quote)); })[0] || null;
         /* دورِ ۳۱ (B31·D25 pwB2 p3): هم‌پوشانیِ نقل (نه برابری) فقط با گامی که همین گزارش هنوز به آن نخورده — «حقوق ۳۰، … مراقبت از مادر ۲۰؛ جمع ۱۰۰» (وزن‌ها) گامِ ۱ ِ تازه‌اصلاح‌شده با
            «مراقبت از مادر» نیست؛ و نامِ گامِ مدل اگر یگانه به گامِ دیگری می‌خورد، همان مقدم است */

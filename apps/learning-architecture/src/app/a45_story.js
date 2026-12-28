@@ -1252,6 +1252,7 @@
     var at = rep.at, ch = [], hold = function (a, b) { var x = nz(a), y = nz(b); return !!x && !!y && (x === y || (x.length >= 8 && y.indexOf(x) >= 0) || (y.length >= 8 && x.indexOf(y) >= 0)); }, used27 = {};
     rep.steps.forEach(function (y) {
       var x = y.mn && old.steps[y.mn - 1] ? old.steps[y.mn - 1] : null;
+      if (x && A.E37 && A.E37.on() && rep.steps.length === 1 && y.mn === 1) x = A.E37.nameStep(old, y, x, nz) || x;   /* only a one-step report the model numbered from 1 */   // engine37b E15b (A36-5 residual): the model's step NAME over its renumbered n
       var hx31 = false; if (!x) { x = old.steps.filter(function (z) { return nz(z.quote) === nz(y.quote) || (z.fixed && nz(z.fixed.t) === nz(y.quote)); })[0] || null;
         /* دورِ ۳۱ (B31·D25 pwB2 p3): هم‌پوشانیِ نقل (نه برابری) فقط با گامی که همین گزارش هنوز به آن نخورده — «حقوق ۳۰، … مراقبت از مادر ۲۰؛ جمع ۱۰۰» (وزن‌ها) گامِ ۱ ِ تازه‌اصلاح‌شده با
            «مراقبت از مادر» نیست؛ و نامِ گامِ مدل اگر یگانه به گامِ دیگری می‌خورد، همان مقدم است */
