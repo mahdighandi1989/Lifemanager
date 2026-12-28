@@ -1039,3 +1039,23 @@
 - 2026-12-28 09:00Z engine37c status: code c8f7c5bf; F37-2 + F37-3 red-first and FIXED (true reason line when a stale-step operand blocks); C_pwC1 «۱۰۰ ⇒ ۲۱۰» holds; regression C s23 p17 («۳: از «۱۲» حساب شده بود؟» instead of «۳ ⇒ ۳٫۷۵») being debugged; hand-back ≈13:00Z.
 - 2026-12-28 09:53Z checkpoint: merge37 8d43eb2a, engine37c 7556036a (p17 regression work). Repo gate pre-run still running. Disk 8.9 GB.
 - 2026-12-28 10:15Z PAUSE (owner's order) — merge worker stopped at a safe point: merge37 bbee442f (stage 2b code 12aca9ec, bundle lla.8246c45fc7.js). Repo gate pre-run on 8d43eb2a: npm build green (merge37 + main); pytest 61 failed / 2214 passed, all in test_learning_architecture_graph_browser.py (17–19 timeouts at 900 s on long r31–r37 suites; 44 exit 1 incl. known base reds and r11–r21 module-load in sandbox). main comparison NOT finished ⇒ re-run on resume. Logs S/m37/pytest.log, failed_cls.txt. Waiting for engine37c's pause reply.
+- 2026-12-28 10:30Z ■ PAUSED (owner's order). Every worker stopped at a safe point. No tour, page or test process is running. Everything is pushed and checkpointed (save_branches + checkpoint.sh, CKPT_DONE). The hourly trigger is disabled.
+  - **Heads:**
+    - merge37 bbee442f: stage 2b, code 12aca9ec, bundle lla.8246c45fc7.js. FILTER37 stages 1, 2a and 2b are done.
+    - rb37-engine37c 98171da2: code c9f10dae. F37-2 and F37-3 are FIXED and the p17 regression is closed; the suite is 46 checks, NO ERRORS. Its card is reports/rebuild37/engine37c.md «▶ RESUME».
+  - **▶ RESUME, in this order (zero steps back):**
+    1. **engine37c:** re-run from scratch the commands in the «next step» of reports/rebuild37/engine37c.md: the whole-tour dump, then pass-B 66, the diff against S/rb37e/g/NEW112 (90ecbbfc), the q count and the docs gate. If the scratchpad has been cleared, first re-dump 90ecbbfc. Then hand back and write ruling_engine37c.
+    2. **Repo gate comparison:** re-run the 42 failing graph_browser files (S/m37/failed_cls.txt) on origin/main with the same settings, and mark each merge37 failure as either also-on-main or new.
+       - Long suites need LLA_BROWSER_TIMEOUT=3600.
+       - The timeout list is 17 or 19 files; reconcile it.
+       - Any failure that is new must be fixed before main.
+    3. **Stage 2c:** merge rb37-engine37c onto merge37, then run the suites, pass-B and the full replay against S/m37/N_final. Then run FILTER37 stage 2c on the engine37c delta. Also add `RT.length >= 1` to the r28 bank B181 check (stage-2b suggestion).
+    4. **Live round 37:** fill in runners/RUNNER37.md (DRAFT) and run it with 4 runners on Opus, using kit/round37/D/tools.
+    5. Full gate, then merge to main, then report to the owner.
+    6. **After main:** resume ML2. Run ML2B11 from ml2-b10, then run 7.
+  - **Agents** (same session, resumable by SendMessage):
+    - engine a10f186d0c9b7f9e0;
+    - merge/date aedf5c2880364e485;
+    - dossier af5f4868bb7e3d5eb;
+    - filter a5f3d2b541b783049.
+  - **Untouchable scratch dirs:** S/m37, S/f37, S/rb37e, S/rb37f, S/rb37d, S/date37b, S/fix36b.
