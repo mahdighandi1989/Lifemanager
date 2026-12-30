@@ -7,7 +7,7 @@ source:
   origin: "claude-code"
   imported_at: "2026-10-13T18:30:00Z"
 created_at: "2026-10-13T18:30:00Z"
-updated_at: "2026-10-15T18:40:00Z"
+updated_at: "2026-12-30T00:00:00Z"
 merged_from: []
 ---
 
@@ -174,3 +174,8 @@ if (fresh.length >= 3 && fresh.every(ok)) finding.status = "verified";
 
 - **A verdict can flip on the story, not the rules.** Two cases swapped verdicts between two blind encodings: one was missed because the story omitted the actor's firmest sentence, the other was caught only because the story said his numbers "were correct until" a point, which told the encoder the rest were wrong. *Apply elsewhere:* before diagnosing a miss as a gap in the rules, check whether the story dropped the actor's strongest wording; before celebrating a hit, check whether the story gives the ending away.
 - **Blind to the label is not blind to history.** Encoders recognise famous episodes even with labels and ids removed, and said so. Ask them to report it, and record it as a limit of the measurement.
+
+## Update 2026-12-30
+
+- **Ask what the actor wrote, not how it ended, before labelling a failure.** A famous financial collapse looked like an obvious overconfidence case, but the actor's own letter said "we strongly believe", gave reasons and disclosed the risk. The rules only forbid certainty, so the judge was right to stay silent. *Apply elsewhere:* write the label with the outcome sentence covered; if the actor's words no longer break a named criterion, the case is about bad luck or risk-taking, not about the rules being tested.
+- **An abstract twin must inherit the evidence in the actor's favour too.** Copying only the adverse half of the parent case makes the twin easier than the original and inflates the hit rate.

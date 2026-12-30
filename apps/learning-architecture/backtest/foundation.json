@@ -1,6 +1,6 @@
 {
- "round": 66,
- "at": "2026-12-27",
+ "round": 67,
+ "at": "2026-12-29",
  "classes": {
   "B": 25,
   "S": 20,
@@ -1136,7 +1136,7 @@
  "modes": {
   "num": {
    "kinds": {
-    "ok": 502,
+    "ok": 508,
     "health_alarm": 0,
     "missed": 63,
     "mislocated": 18
@@ -1145,10 +1145,10 @@
   },
   "deg": {
    "kinds": {
-    "ok": 442,
+    "ok": 446,
     "health_alarm": 0,
     "missed": 99,
-    "mislocated": 42
+    "mislocated": 44
    },
    "changed": [
     {
@@ -1516,12 +1516,24 @@
      "t": "یادداشتِ بی‌تاریخِ «از نظریه‌ام دست کشیدم»",
      "from": "ok",
      "to": "mislocated"
+    },
+    {
+     "id": "r67_lichtman_keys_harris_2024",
+     "t": "آلن لیکتمن و «سیزده کلید» در انتخاباتِ آمریکا (سپتامبرِ ۲۰۲۴)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r67_abs_lawyer_eight_signs_ruling",
+     "t": "هشت نشانهٔ یک وکیل برای پیش‌بینیِ رأی",
+     "from": "ok",
+     "to": "mislocated"
     }
    ]
   },
   "derived": {
    "kinds": {
-    "ok": 502,
+    "ok": 508,
     "health_alarm": 0,
     "missed": 63,
     "mislocated": 18
@@ -1530,10 +1542,10 @@
   },
   "both": {
    "kinds": {
-    "ok": 442,
+    "ok": 446,
     "health_alarm": 0,
     "missed": 99,
-    "mislocated": 42
+    "mislocated": 44
    },
    "changed": [
     {
@@ -1899,6 +1911,18 @@
     {
      "id": "r66_abs_undated_recantation_page",
      "t": "یادداشتِ بی‌تاریخِ «از نظریه‌ام دست کشیدم»",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r67_lichtman_keys_harris_2024",
+     "t": "آلن لیکتمن و «سیزده کلید» در انتخاباتِ آمریکا (سپتامبرِ ۲۰۲۴)",
+     "from": "ok",
+     "to": "mislocated"
+    },
+    {
+     "id": "r67_abs_lawyer_eight_signs_ruling",
+     "t": "هشت نشانهٔ یک وکیل برای پیش‌بینیِ رأی",
      "from": "ok",
      "to": "mislocated"
     }
@@ -2063,8 +2087,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 281,
-   "fullAfter": 281
+   "fullBefore": 285,
+   "fullAfter": 285
   },
   "p_found_vazraf": {
    "rules": 1,
@@ -2073,8 +2097,8 @@
    "broken": [],
    "refined": [],
    "extra": [],
-   "fullBefore": 281,
-   "fullAfter": 281
+   "fullBefore": 285,
+   "fullAfter": 285
   },
   "p_found_scope": null
  },
