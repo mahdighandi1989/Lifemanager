@@ -116,6 +116,18 @@ function NotificationSettings() {
     );
   }
 
+  // Preferences that could not be read are UNKNOWN, not «off»: drawing the
+  // switches here would show everything disabled, and one click would write
+  // that guess over the owner's real choice. Say so and offer a retry.
+  if (!prefs) {
+    return (
+      <div data-testid="notification-settings" dir="rtl" className="bg-red-50 border border-red-100 rounded-xl mb-6 p-5 text-sm text-red-600">
+        <p>{msg?.text || 'خطا در دریافت تنظیمات اعلان'} — وضعیتِ فعلیِ کلیدها معلوم نیست، برای همین نشان داده نمی‌شوند.</p>
+        <button type="button" onClick={() => { setMsg(null); load(); }} className="mt-2 text-blue-600 hover:underline">تلاش دوباره</button>
+      </div>
+    );
+  }
+
   return (
     <div data-testid="notification-settings" dir="rtl" className="mb-6 space-y-6">
       {msg && (
@@ -299,7 +311,7 @@ function Notifications({ embedded = false }) {
           <div>
             {!embedded && <h1 className="text-3xl font-bold text-gray-900">اعلان‌ها</h1>}
             <p className="text-gray-500 mt-1">
-              {unreadCount > 0 ? `${unreadCount} اعلان خوانده‌نشده` : 'همه اعلان‌ها خوانده شده‌اند'}
+              {unreadCount > 0 ? `${unreadCount} اعلان خوانده‌نشده` : loading || error ? '' : notifications.length ? 'همه اعلان‌ها خوانده شده‌اند' : 'اعلانی نیست'}
             </p>
           </div>
         </div>

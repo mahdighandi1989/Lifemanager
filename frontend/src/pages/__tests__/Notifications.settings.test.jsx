@@ -1,50 +1,68 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, expect, test, vi, beforeEach } from 'vitest';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 
-// The notification list needs an auth token; the settings panel does not.
-// Mock useAuth so the component renders without a real AuthProvider — with
-// token=null fetchNotifications short-circuits, so no network is touched.
-vi.mock('../../context/AuthContext', () => ({
-  useAuth: () => ({ token: null }),
-}));
+// Realigned 2026-12-30: preferences moved from localStorage (which never
+// reached the sender) to GET/PUT /api/notifications/preferences. The old test
+// asserted the removed localStorage toggle.
+vi.mock('../../context/AuthContext', () => ({ useAuth: () => ({ token: null }) }));
+const { get, put, post } = vi.hoisted(() => ({ get: vi.fn(), put: vi.fn(), post: vi.fn() }));
+vi.mock('../../lib/api', () => ({ default: { get, put, post } }));
+vi.mock('../TelegramSettings', () => ({ default: () => null }));
 
 import Notifications from '../Notifications';
 
-describe('Notification settings — verify_failed toggle (task task_92fa5ea15e2b, AC8)', () => {
+const LABEL = 'ارسال ورود / تأیید ناموفق';
+const SOUND = 'صدای ورود / تأیید ناموفق';
+const status = (on) => ({
+  ok: true,
+  events: [{ key: 'verify_failed', label: 'ورود / تأیید ناموفق' }],
+  priorities: ['low', 'normal', 'high', 'critical'],
+  prefs: {
+    min_priority: 'low',
+    channels: { telegram: { enabled: true }, email: { enabled: false } },
+    events: { verify_failed: on },
+    sound: { verify_failed: true },
+  },
+});
+const isOn = (name) => screen.getByRole('switch', { name }).getAttribute('aria-checked');
+
+describe('Notification settings — server-backed verify_failed toggle', () => {
   beforeEach(() => {
-    localStorage.clear();
+    [get, put, post].forEach((f) => f.mockReset());
+    get.mockResolvedValue({ data: status(true) });
   });
 
-  test('renders a notification-settings panel with a verify_failed toggle', () => {
+  test('shows the state the server returned, not a local default', async () => {
+    get.mockResolvedValue({ data: status(false) });
     render(<Notifications />);
-    expect(screen.getByTestId('notification-settings')).toBeInTheDocument();
-    expect(screen.getByTestId('notif-toggle-verify_failed')).toBeInTheDocument();
+    await screen.findByRole('switch', { name: LABEL });
+    expect(isOn(LABEL)).toBe('false');
+    expect(screen.getByRole('switch', { name: SOUND })).toBeDisabled();
   });
 
-  test('verify_failed defaults to enabled', () => {
+  test('toggling sends only that event to the server and keeps its answer', async () => {
+    put.mockResolvedValue({ data: { ok: true, prefs: status(false).prefs } });
     render(<Notifications />);
-    const toggle = screen.getByTestId('notif-toggle-verify_failed');
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(await screen.findByRole('switch', { name: LABEL }));
+    expect(put).toHaveBeenCalledWith('/notifications/preferences', { events: { verify_failed: false } });
+    await waitFor(() => expect(isOn(LABEL)).toBe('false'));
   });
 
-  test('toggling verify_failed flips state and persists to localStorage', () => {
+  test('a failed save puts the switch back and says so', async () => {
+    put.mockRejectedValue(new Error('down'));
     render(<Notifications />);
-    const toggle = screen.getByTestId('notif-toggle-verify_failed');
-
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute('aria-checked')).toBe('false');
-    expect(localStorage.getItem('notif_pref_verify_failed')).toBe('false');
-
-    fireEvent.click(toggle);
-    expect(toggle.getAttribute('aria-checked')).toBe('true');
-    expect(localStorage.getItem('notif_pref_verify_failed')).toBe('true');
+    fireEvent.click(await screen.findByRole('switch', { name: LABEL }));
+    expect(await screen.findByText('ذخیرهٔ تنظیمات ناموفق بود')).toBeInTheDocument();
+    expect(isOn(LABEL)).toBe('true');
   });
 
-  test('a previously-disabled preference is restored from localStorage', () => {
-    localStorage.setItem('notif_pref_verify_failed', 'false');
+  test('unreadable preferences are not drawn as «off»; retry loads them', async () => {
+    get.mockRejectedValueOnce(new Error('down'));
     render(<Notifications />);
-    expect(
-      screen.getByTestId('notif-toggle-verify_failed').getAttribute('aria-checked'),
-    ).toBe('false');
+    const retry = await screen.findByText('تلاش دوباره');
+    expect(screen.queryAllByRole('switch')).toHaveLength(0);
+    fireEvent.click(retry);
+    await screen.findByRole('switch', { name: LABEL });
+    expect(isOn(LABEL)).toBe('true');
   });
 });

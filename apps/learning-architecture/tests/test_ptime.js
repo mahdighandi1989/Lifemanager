@@ -76,13 +76,14 @@ const FILE = 'file://' + path.join(__dirname, '..', 'dist', 'learning-architectu
     const S = APP.S, U = APP.SYST.VIEW_USES, one = { chain: ['wchain', { outcome: 'رخ نداد' }], fcast: ['fcast', { outcome: 'شد' }], vals: ['meaning', { presence: 4, search: 3 }], negot: ['negot', { outcome: 'توافق شد' }],
       fresh: ['fresh', { chose: 'ادامه', lesson: 'همان شد' }], dtree: ['dtree', { happened: 'باران' }], pmort: ['pmort', { happened: 'موفق شد' }], ifthen: ['ifthen', { log: [{ i: 0, d: '2026-01-01', done: false }] }],
       affect: ['aforec', { locked: '2026-01-01', base: 0, pred: 2, actual: 1 }], ptime: ['ptime', { locked: '2026-01-01', est: 1, actual: 2 }],
-      djour: ['djour', { locked: '2026-01-01', p: 60, outcome: 'شد', q1: 'نه', q2: 'نه', q3: 'نه' }] };
+      djour: ['djour', { locked: '2026-01-01', p: 60, outcome: 'شد', q1: 'نه', q2: 'نه', q3: 'نه' }],
+      frames: ['frame', { started: '2026-01-01', kind: 'sg', lo: 0, hi: 10, sure: 5, p: 50, r_a: 'قطعی', r_b: 'احتمالی', changed: 'نه' }] };
     const bad = []; Object.keys(U).forEach(id => { if (!one[id]) { bad.push('no case for ' + id); return; } if (!APP.V[id]) bad.push('no view ' + id);
       const b0 = U[id](); S.put({ id: 'vu_open', type: one[id][0], title: 'باز' }); const b1 = U[id](); S.put(Object.assign({ id: 'vu_done', type: one[id][0], title: 'بسته' }, one[id][1])); const b2 = U[id]();
       S.put(Object.assign({ id: 'vu_smp', type: one[id][0], title: 'نمونه', sample: true }, one[id][1])); const b3 = U[id]();
       if (b1 !== b0 || b2 !== b0 + 1 || b3 !== b2) bad.push(id + ':' + [b0, b1, b2, b3]); ['vu_open', 'vu_done', 'vu_smp'].forEach(x => S.del(x)); });
     // هر کاربرگِ «🧰 ابزارهای ذهن» باید شمارنده داشته باشد (کاربرگِ تازه جا نماند)
-    const i = APP.NAV.findIndex(n => n && n.g === '🧰 ابزارهای ذهن'); for (let j = i + 1; j < APP.NAV.length && Array.isArray(APP.NAV[j]); j++) if (/^(chain|fcast|vals|negot|fresh|dtree|pmort|ifthen|affect|ptime|djour)$/.test(APP.NAV[j][0]) && !U[APP.NAV[j][0]]) bad.push('uncounted ' + APP.NAV[j][0]);
+    const i = APP.NAV.findIndex(n => n && n.g === '🧰 ابزارهای ذهن'); for (let j = i + 1; j < APP.NAV.length && Array.isArray(APP.NAV[j]); j++) if (/^(chain|fcast|vals|negot|fresh|dtree|pmort|ifthen|affect|ptime|djour|frames)$/.test(APP.NAV[j][0]) && !U[APP.NAV[j][0]]) bad.push('uncounted ' + APP.NAV[j][0]);
     return { bad, group: APP.NAV.slice(i + 1).findIndex(n => !Array.isArray(n)), names: APP.NAV.slice(i + 1).filter(Array.isArray).map(n => n[0]).slice(0, 14) }; });
   chk(!vu.bad.length, 'every worksheet counts only records with a recorded outcome, never samples: ' + JSON.stringify(vu));
 

@@ -50,6 +50,14 @@ vi.mock('axios', () => {
 // Import after the mock so api.js sees the stubbed axios.
 await import('../api');
 
+// jsdom's `location.assign` is read-only, so it can be neither assigned nor
+// spied on; api.js reads the global `window`, which can be stubbed.
+function stubLocation(pathname) {
+  const assign = vi.fn();
+  vi.stubGlobal('window', { location: { pathname, assign } });
+  return assign;
+}
+
 describe('lib/api.js', () => {
   beforeEach(() => {
     localStorage.clear();
@@ -99,12 +107,7 @@ describe('lib/api.js', () => {
 
   test('401 response clears the stored token and triggers a /login redirect', async () => {
     localStorage.setItem('token', 'stale');
-    // Replace assign with a no-op spy. Using a plain assignment avoids
-    // jsdom versions where location properties are non-configurable for
-    // vi.spyOn.
-    const originalAssign = window.location.assign;
-    const assignSpy = vi.fn();
-    window.location.assign = assignSpy;
+    const assignSpy = stubLocation('/');
     try {
       await expect(
         captured.responseError({ response: { status: 401 } }),
@@ -112,23 +115,21 @@ describe('lib/api.js', () => {
       expect(localStorage.getItem('token')).toBeNull();
       expect(assignSpy).toHaveBeenCalledWith('/login');
     } finally {
-      window.location.assign = originalAssign;
+      vi.unstubAllGlobals();
     }
   });
 
   test('401 while already on /login does not redirect (no loop)', async () => {
     window.history.replaceState({}, '', '/login');
     localStorage.setItem('token', 'stale');
-    const originalAssign = window.location.assign;
-    const assignSpy = vi.fn();
-    window.location.assign = assignSpy;
+    const assignSpy = stubLocation('/login');
     try {
       await expect(
         captured.responseError({ response: { status: 401 } }),
       ).rejects.toBeTruthy();
       expect(assignSpy).not.toHaveBeenCalled();
     } finally {
-      window.location.assign = originalAssign;
+      vi.unstubAllGlobals();
     }
   });
 

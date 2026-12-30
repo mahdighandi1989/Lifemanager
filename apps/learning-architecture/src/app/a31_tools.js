@@ -916,6 +916,127 @@
     return root;
   };
 
+  /* ---------- 🪞 دو قاب (کمبودِ dc_framing، dc_prospect_loss و dc_financial_biases، ناظرِ عمومی ۲۰۲۶-۱۲-۳۰) ----------
+     یک انتخاب، دو توصیفِ هم‌ارز، دو روزِ جدا. قضیهٔ حوزه (ناوردایی توصیف، A0): دو توصیف که به یک توزیعِ پیامدِ نهایی اشاره دارند نمی‌توانند دو ترجیحِ متضاد بگیرند.
+     kind = "sg": نقطهٔ مرجع یک بار بدترین پیامد (همه چیز سود) و یک بار بهترین پیامد (همه چیز زیان) است؛ A.frFinals نشان می‌دهد پیامدِ نهاییِ هر دو یکی است (آزمون می‌سنجد).
+     kind = "acct": همان خرج یک بار با برچسبِ پول و یک بار از مجموعِ پول (جانشین‌پذیریِ پول). استثنای خودِ قضیه — پولی که واقعاً فقط همین‌جا خرج‌شدنی است — پرسیده و شمرده نمی‌شود.
+     جوابِ متفاوت فقط وقتی به قاب نسبت داده می‌شود که کاربر بگوید در خودِ وضع چیزی عوض نشده. گریز از خطر به‌تنهایی خطا خوانده نمی‌شود (فقط ناسازگاری). کدام قاب اول بیاید
+     یک‌درمیان عوض می‌شود تا ترتیب با قاب یکی نشود. جهتِ برگشت‌ها با آزمونِ دقیقِ علامت سنجیده می‌شود، بی آستانهٔ قراردادی. */
+  function fr6(x) { return Math.round(x * 1e6) / 1e6; }
+  function frN(v) { if (v === "" || v == null) return null; v = Number(v); return isFinite(v) ? v : null; }
+  function frM(v) { var s = String(fr6(Math.abs(v))).split("."); return fa((v < 0 ? "−" : "") + s[0].replace(/\B(?=(\d{3})+$)/g, "٬") + (s[1] ? "٫" + s[1] : "")); }
+  A.frCalc = function (c) {
+    var out = { miss: [], kind: c.kind === "acct" ? "acct" : "sg" }, need = function (ok, name) { if (!ok) out.miss.push(name); };
+    if (out.kind === "sg") {
+      var lo = out.lo = frN(c.lo), hi = out.hi = frN(c.hi), s = out.sure = frN(c.sure), p = out.p = A.djP(c.p);
+      need(lo !== null, "بدترین پیامد"); need(hi !== null, "بهترین پیامد");
+      if (lo !== null && hi !== null) need(hi > lo, "بهترین پیامدی که از بدترین بیشتر باشد");
+      need(s !== null, "پیامدِ گزینهٔ قطعی");
+      if (s !== null && lo !== null && hi !== null && hi > lo) need(s > lo && s < hi, "پیامدِ قطعی میانِ بدترین و بهترین (وگرنه یکی از دو گزینه در هر حالت بهتر است و قاب نقشی ندارد)");
+      need(p !== null && p > 0 && p < 100, "احتمالی میانِ ۰ و ۱۰۰");
+      if (!out.miss.length) out.ev = fr6(lo + p / 100 * (hi - lo));
+    } else {
+      var m = out.amt = frN(c.amt), t = out.total = frN(c.total);
+      need(String(c.what || "").trim(), "چیزی که می‌خواهی برایش خرج کنی"); need(m !== null && m > 0, "مبلغ"); need(String(c.label || "").trim(), "برچسبِ پول");
+      need(t !== null && (m === null || t >= m), "مجموعِ پولی که کمتر از مبلغ نباشد");
+    }
+    out.ready = !out.miss.length;
+    var vals = out.kind === "sg" ? ["قطعی", "احتمالی"] : ["بله", "نه"];
+    out.vals = vals; out.first = c.first === "b" ? "b" : "a"; out.last = out.first === "a" ? "b" : "a";
+    out.a1 = vals.indexOf(c["r_" + out.first]) >= 0; out.a2 = vals.indexOf(c["r_" + out.last]) >= 0;
+    out.closed = !!(c.started && out.ready && out.a1 && out.a2 && (c.changed === "بله" || c.changed === "نه") && (out.kind === "sg" || c.tied === "بله" || c.tied === "نه"));
+    if (out.closed) { out.counts = c.changed === "نه" && !(out.kind === "acct" && c.tied === "بله"); out.flip = c.r_a !== c.r_b; out.typical = out.flip && c.r_a === vals[0]; }
+    return out;
+  };
+  /* پیامدِ نهاییِ هر گزینه در هر قاب = نقطهٔ شروعِ قاب + تغییر: [احتمال، نهایی] — هم‌ارزی از همین‌جا وارسی می‌شود */
+  A.frFinals = function (c, f) {
+    var k = A.frCalc(c); if (!k.ready || k.kind !== "sg") return null; var ref = f === "a" ? k.lo : k.hi;
+    return { ref: ref, sure: [[100, fr6(ref + (k.sure - ref))]], risky: [[k.p, fr6(ref + (k.hi - ref))], [fr6(100 - k.p), fr6(ref + (k.lo - ref))]] };
+  };
+  A.frText = function (c, f) {
+    var k = A.frCalc(c), u = String(c.unit || "").trim(), q = function (v) { return frM(v) + (u ? " " + u : ""); }; if (!k.ready) return null;
+    if (k.kind === "acct") return f === "a"
+      ? { ask: q(k.amt) + " از «" + c.label.trim() + "» داری. با همین پول «" + c.what.trim() + "» را می‌خری؟", opts: [["بله", "بله، می‌خرم"], ["نه", "نه، نمی‌خرم"]] }
+      : { ask: "همهٔ پولی که داری روی‌هم " + q(k.total) + " است. اگر «" + c.what.trim() + "» را بخری " + q(k.total - k.amt) + " می‌ماند. می‌خری؟", opts: [["بله", "بله، می‌خرم"], ["نه", "نه، نمی‌خرم"]] };
+    var d = q(k.hi - k.lo), np = frM(100 - k.p), pp = frM(k.p);
+    return f === "a"
+      ? { ask: "فرض کن اکنون " + q(k.lo) + " داری و یکی از این دو را باید برگزینی:", opts: [["قطعی", q(k.sure - k.lo) + " قطعی به دست می‌آوری."], ["احتمالی", "با احتمالِ " + pp + "٪، " + d + " به دست می‌آوری؛ با احتمالِ " + np + "٪ هیچ به دست نمی‌آوری."]] }
+      : { ask: "فرض کن اکنون " + q(k.hi) + " داری و یکی از این دو را باید برگزینی:", opts: [["قطعی", q(k.hi - k.sure) + " قطعی از دست می‌دهی."], ["احتمالی", "با احتمالِ " + pp + "٪ هیچ از دست نمی‌دهی؛ با احتمالِ " + np + "٪، " + d + " از دست می‌دهی."]] };
+  };
+  A.frVerdict = function (c) {
+    var k = A.frCalc(c); if (!k.closed) return "";
+    if (c.changed === "بله") return "میانِ دو جواب چیزی در خودِ وضع عوض شده بود؛ پس این بار دربارهٔ اثرِ قاب چیزی نمی‌گوید و در جمع‌بندی شمرده نمی‌شود.";
+    if (k.kind === "acct" && c.tied === "بله") return "این پول واقعاً فقط همین‌جا خرج‌شدنی است؛ پس با بقیهٔ پول جانشین‌پذیر نیست و جوابِ متفاوت ناسازگاری نیست. در جمع‌بندی شمرده نمی‌شود.";
+    if (!k.flip) return "هر دو بار یک جواب دادی: این‌جا توصیف انتخاب را عوض نکرد. چون می‌دانستی آزمون است، این ثابت نمی‌کند که قاب هیچ‌وقت رویت اثر ندارد.";
+    if (k.kind === "acct") return k.typical ? "با برچسبِ «" + c.label.trim() + "» خریدی و از مجموعِ پول نخریدی، در حالی که در هر دو همان مبلغ می‌رود و همان مقدار می‌ماند. برچسب تصمیم گرفته بود، نه خودِ خرید."
+      : "با برچسبِ «" + c.label.trim() + "» نخریدی و از مجموعِ پول خریدی، در حالی که در هر دو همان مبلغ می‌رود و همان مقدار می‌ماند. برچسب تصمیم گرفته بود، نه خودِ خرید.";
+    return (k.typical ? "وقتی به زبانِ سود گفته شد قطعی را برداشتی و وقتی به زبانِ زیان گفته شد خطر کردی" : "وقتی به زبانِ سود گفته شد خطر کردی و وقتی به زبانِ زیان گفته شد قطعی را برداشتی") + "، در حالی که پیامدهای نهاییِ هر دو یکی است. این دو جواب با هم نمی‌خوانند: کلمه‌ها تصمیم گرفته بودند.";
+  };
+  A.frSum = function (list) {
+    var o = { n: 0, k: 0, sg: [0, 0], acct: [0, 0] };
+    (list || []).forEach(function (c) { var k = A.frCalc(c); if (c.sample || !k.closed || !k.counts) return; o.n++; if (k.flip) { o.k++; o[k.kind][k.typical ? 0 : 1]++; } });
+    o.next = r1(100 * (o.k + 1) / (o.n + 2));
+    var sign = function (x) { var n = x[0] + x[1], m = Math.max(x[0], x[1]), t = 0, b = 1; if (!n) return null; for (var i = 0; i <= n; i++) { if (i >= m) t += b; b = b * (n - i) / (i + 1); } return r1(100 * Math.min(1, 2 * t / Math.pow(2, n))); };
+    o.signSg = sign(o.sg); o.signAcct = sign(o.acct); return o;
+  };
+  A.frDue = function (c, t) { var k = A.frCalc(c); return !!(c.started && k.a1 && !k.closed && c.second && c.second <= t); };
+  A.V.frames = function (arg) {
+    var root = h("div", { class: "page", dir: "rtl" });
+    root.appendChild(A.head("تصمیم و برنامه‌ریزی", "🪞 دو قاب: اگر همین را طورِ دیگری بگویند، باز همین را برمی‌گزینم؟", "عددهای انتخاب را یک بار بنویس. صفحه آن را به دو زبانِ هم‌ارز می‌نویسد و در دو روزِ جدا می‌پرسد. اگر جوابت عوض شد و وضع عوض نشده بود، کلمه‌ها تصمیم گرفته‌اند."));
+    var all = S.all("frame"), c = arg && S.get(arg);
+    if (!c) {
+      var list = all.slice().sort(function (a, b) { return String(b.created || "").localeCompare(String(a.created || "")); });
+      var t = h("input", { type: "text", id: "fmT", placeholder: "مثلاً «فروشِ زمین یا صبر»، «خریدِ گوشی با عیدی»" });
+      var kd = h("select", { id: "fmK" }, h("option", { value: "sg" }, "سود یا زیان: یک گزینهٔ قطعی و یک گزینهٔ احتمالی"), h("option", { value: "acct" }, "برچسبِ پول: خرج از یک پولِ مشخص یا از مجموعِ پول"));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "آزمونِ تازه"), h("label", { for: "fmT" }, "کدام انتخاب؟"), t, h("div", { class: "col" }, h("label", { for: "fmK" }, "چه چیزی را عوض کنیم؟"), kd),
+        h("button", { class: "btn", type: "button", onclick: function () {
+          if (!t.value.trim()) { A.toast("اول بنویس کدام انتخاب را می‌آزمایی.", "bad"); return; }
+          var x = S.put({ id: A.uid("fm"), type: "frame", title: t.value.trim(), kind: kd.value, unit: "", lo: "", hi: "", sure: "", p: "", what: "", amt: "", label: "", total: "", second: "" });
+          A.go("frames", x.id);
+        } }, "نوشتنِ عددها")));
+      var sm = A.frSum(all), dir = function (x, s, one, two) { return s === null ? null : h("p", { class: "fm-dir" }, one + ": " + fa(x[0]) + " بار؛ " + two + ": " + fa(x[1]) + " بار. اگر جهت شانسی بود، احتمالِ دستِ‌کم همین اندازه یک‌سویی " + fa(s) + "٪ بود."); };
+      root.appendChild(h("section", { class: "card fm-sum", "aria-live": "polite" }, h("h2", {}, "جمع‌بندیِ آزمون‌ها"),
+        sm.n ? h("div", {}, h("p", { class: "fm-rate" }, "در " + fa(sm.k) + " از " + fa(sm.n) + " آزمون، جوابت با عوض‌شدنِ توصیف عوض شد. برآورد برای آزمونِ بعدی فقط از همین شمارش: " + fa(sm.next) + "٪."),
+          dir(sm.sg, sm.signSg, "در زبانِ سود قطعی و در زبانِ زیان احتمالی", "برعکس"), dir(sm.acct, sm.signAcct, "با برچسب خرید و از مجموعِ پول نخریدن", "برعکس"))
+          : h("p", { class: "small muted" }, "هنوز آزمونِ تمام‌شده‌ای نیست. یک بار عوض‌شدنِ جواب می‌تواند اتفاقی باشد؛ با چند آزمون معلوم می‌شود الگو هست یا نه.")));
+      root.appendChild(h("section", { class: "card" }, h("h2", {}, "همهٔ آزمون‌ها (" + fa(list.length) + ")"), list.length ? h("ul", {}, list.map(function (x) { var k = A.frCalc(x); return h("li", {}, h("button", { class: "linkish", type: "button", onclick: function () { A.go("frames", x.id); } }, x.title), h("span", { class: "small muted" }, k.closed ? (!k.counts ? " — تمام شد؛ شمرده نمی‌شود" : k.flip ? " — جواب عوض شد" : " — جواب یکی ماند") : k.a1 && x.started ? " — نوبتِ دوم " + A.fdate(x.second) : " — هنوز شروع نشده")); })) : h("p", { class: "small muted" }, "هنوز آزمونی ننوشته‌ای.")));
+      return root;
+    }
+    function save() { S.put(c); A.render(); }
+    var k = A.frCalc(c), st = !!c.started, dis = st ? true : null, today = A.today(), secondOk = !!c.second && c.second > today;
+    function txt(id, label, key, ph) { return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "text", id: id, placeholder: ph || "", value: c[key] || "", disabled: dis, onchange: function (e) { c[key] = e.target.value.trim(); save(); } })); }
+    function nm(id, label, key) { return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "number", id: id, step: "any", value: c[key] === "" || c[key] == null ? "" : String(c[key]), disabled: dis, onchange: function (e) { var n = frN(e.target.value); c[key] = n === null ? "" : n; save(); } })); }
+    function sel(id, label, key, vals) { return h("div", { class: "col" }, h("label", { for: id }, label), h("select", { id: id, onchange: function (e) { c[key] = e.target.value; save(); } }, [h("option", { value: "" }, "— هنوز —")].concat(vals.map(function (v) { return h("option", { value: v, selected: c[key] === v ? true : null }, v); })))); }
+    root.appendChild(h("section", { class: "card" }, h("h2", {}, "«" + c.title + "» — ۱) عددها"),
+      k.kind === "sg" ? h("div", {}, h("p", { class: "small muted" }, "عددی بنویس که هر چه بیشتر باشد بهتر است (پولی که می‌ماند، ساعتی که آزاد می‌شود). یک گزینه نتیجهٔ قطعی دارد و دیگری یا بهترین پیامد را می‌دهد یا بدترین را."),
+        h("div", { class: "row gap wrap" }, txt("fm_unit", "واحد", "unit", "مثلاً میلیون تومان"), nm("fm_sure", "گزینهٔ قطعی: در پایان چقدر داری؟", "sure"), nm("fm_hi", "گزینهٔ احتمالی: بهترین پیامد", "hi"), nm("fm_lo", "گزینهٔ احتمالی: بدترین پیامد", "lo"), nm("fm_p", "احتمالِ بهترین پیامد (٪)", "p")))
+        : h("div", {}, h("p", { class: "small muted" }, "این‌جا توصیهٔ مالی نیست؛ فقط می‌سنجد که برچسبِ پول جواب را عوض می‌کند یا نه."),
+          h("div", { class: "row gap wrap" }, txt("fm_what", "می‌خواهی چه بخری؟", "what", "مثلاً گوشیِ تازه"), nm("fm_amt", "مبلغ", "amt"), txt("fm_unit", "واحد", "unit", "مثلاً میلیون تومان"), txt("fm_label", "این پول از کجا آمده؟", "label", "مثلاً عیدی، پاداش، پس‌اندازِ سفر"), nm("fm_total", "همهٔ پولی که داری، روی‌هم", "total")))));
+    var ask = function (f) { var x = A.frText(c, f); return h("div", { class: "fm-ask", "data-f": f }, h("p", {}, h("b", {}, x.ask)), h("div", { class: "row gap wrap" }, x.opts.map(function (o) { return h("button", { class: "btn", type: "button", "data-v": o[0], onclick: function () { c["r_" + f] = o[0]; if (f === k.first) { c.started = today; } else c.secondAt = today; save(); } }, o[1]); }))); };
+    if (!st) root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۲) جوابِ اول"),
+      k.ready ? null : h("p", { class: "warnline fm-miss" }, "هنوز کامل نیست — مانده: " + k.miss.join("، ") + "."),
+      h("div", { class: "col" }, h("label", { for: "fm_second" }, "نوبتِ دوم چه روزی باشد؟"), h("input", { type: "date", id: "fm_second", value: c.second || "", onchange: function (e) { c.second = e.target.value; save(); } })),
+      h("p", { class: "small muted" }, "روزی را بگذار که عددها و جوابِ امروز از یادت رفته باشد؛ همین روز در «امروز» یادت می‌آورم."),
+      k.ready && !secondOk ? h("p", { class: "warnline fm-second" }, "نوبتِ دوم باید روزی پس از امروز باشد.") : null,
+      k.ready && secondOk && !c.first ? h("button", { class: "btn", type: "button", id: "fm_start", onclick: function () { c.first = all.filter(function (x) { return x.first && x.kind === c.kind; }).length % 2 ? "b" : "a"; save(); } }, "پرسشِ اول را نشان بده") : null,
+      k.ready && secondOk && c.first ? ask(k.first) : null));
+    else if (!k.a2) root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۲) نوبتِ دوم"),
+      c.second <= today ? ask(k.last) : h("p", { class: "fm-wait" }, "جوابِ اول ثبت شد و تا نوبتِ دوم پنهان است. پرسشِ دوم در " + A.fdate(c.second) + " می‌آید.")));
+    else {
+      var lab = function (f) { var x = A.frText(c, f); return [h("p", {}, x.ask), h("p", {}, "جوابت: ", h("b", {}, (x.opts.filter(function (o) { return o[0] === c["r_" + f]; })[0] || [])[1] || "—"))]; }, F = A.frFinals(c, "a");
+      root.appendChild(h("section", { class: "card", "aria-live": "polite" }, h("h2", {}, "۳) دو جواب کنارِ هم"), h("div", { class: "fm-both" }, lab("a"), h("hr", {}), lab("b")),
+        F ? h("p", { class: "fm-same" }, "پیامدِ نهایی در هر دو زبان: قطعی ⇒ " + frM(F.sure[0][1]) + "؛ احتمالی ⇒ با " + frM(F.risky[0][0]) + "٪ " + frM(F.risky[0][1]) + " و با " + frM(F.risky[1][0]) + "٪ " + frM(F.risky[1][1]) + ". میانگینِ گزینهٔ احتمالی " + frM(k.ev) + " است. برداشتنِ گزینهٔ قطعی حتی با میانگینِ کمتر به‌خودیِ‌خود خطا نیست؛ خطا فقط عوض‌کردنِ جواب با عوض‌شدنِ کلمه‌هاست.") : null,
+        h("div", { class: "row gap wrap" }, sel("fm_changed", "میانِ دو جواب، چیزی در خودِ وضع عوض شد؟ (خبرِ تازه، پولِ بیشتر، نیازِ تازه)", "changed", ["نه", "بله"]), k.kind === "acct" ? sel("fm_tied", "این پول واقعاً فقط همین‌جا خرج‌شدنی است؟ (کارتِ هدیه، شرطِ قانونی)", "tied", ["نه", "بله"]) : null),
+        k.closed ? h("p", { class: "fm-res" }, A.frVerdict(c)) : null,
+        txt2("fm_final", "حالا که هر دو را کنارِ هم می‌بینی، کدام را برمی‌گزینی و چرا؟ (اختیاری)", "final")));
+    }
+    function txt2(id, label, key) { return h("div", { class: "col" }, h("label", { for: id }, label), h("input", { type: "text", id: id, value: c[key] || "", onchange: function (e) { c[key] = e.target.value.trim(); save(); } })); }
+    var IC = { djour: "📓 ", dtree: "🌳 ", fresh: "✂️ " }, others = S.all("djour").concat(S.all("dtree"), S.all("fresh"));
+    if (others.length) root.appendChild(h("section", { class: "card" }, h("label", { for: "fm_link" }, "به کدام کاربرگ مربوط است؟ (اختیاری)"), h("select", { id: "fm_link", onchange: function (e) { c.link = e.target.value; save(); } }, [h("option", { value: "" }, "— هیچ —")].concat(others.map(function (d) { return h("option", { value: d.id, selected: c.link === d.id ? true : null }, IC[d.type] + d.title); })))));
+    root.appendChild(h("button", { class: "linkish", type: "button", onclick: function () { A.go("frames"); } }, "← همهٔ آزمون‌ها"));
+    return root;
+  };
+
   /* ---------- «امروز»: موعدِ زنجیره و پیش‌بینی ---------- */
   if (typeof A.dueList === "function" && !A.dueList._tools) {
     var raw = A.dueList;
@@ -932,6 +1053,7 @@
       S.all("aforec", function (x) { return A.afDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "💭 سنجشِ پیش‌بینیِ احساسِ «" + x.title + "» — واقعاً چه حالی داری؟", sub: "تاریخِ سنجش رسیده و حالِ واقعی هنوز ثبت نشده", go: function () { A.go("affect", x.id); } }); });
       S.all("ptime", function (x) { return A.ptDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "⏱ «" + x.title + "» تمام شد؟ زمانِ واقعی را ثبت کن", sub: "برآوردت " + fa(x.est) + " " + (x.unit || "") + " بود", go: function () { A.go("ptime", x.id); } }); });
       S.all("djour", function (x) { return A.djDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "📓 بازبینیِ تصمیمِ «" + x.title + "» — روش چطور بود و چه شد؟", sub: "احتمالِ موفقیت را " + fa(x.p) + "٪ نوشته بودی", go: function () { A.go("djour", x.id); } }); });
+      S.all("frame", function (x) { return A.frDue(x, t); }).forEach(function (x) { items.push({ k: "p", txt: "🪞 نوبتِ دومِ «" + x.title + "» — همان انتخاب، با زبانی دیگر", sub: "جوابِ اولت تا جواب‌دادن پنهان است", go: function () { A.go("frames", x.id); } }); });
       S.all("pmort", function (x) { return x.rev && x.rev <= t && !x.happened; }).forEach(function (x) { items.push({ k: "p", txt: "🧯 بازبینیِ پیش‌مرگِ «" + x.title + "» — چه شد؟", sub: "کدام دلیلِ نوشته‌شده رخ داد، یا موفق شد؟", go: function () { A.go("pmort", x.id); } }); });
       return items;
     };
@@ -948,6 +1070,7 @@
   A.VIEW_META.affect = { j: "judge", what: "پیش‌بینیِ احساس: حالِ امروز و حالِ پیش‌بینی‌شده در تاریخِ سنجش (−۵ تا +۵) و هفته‌های تا بازگشت به حالِ معمول؛ چیزهای دیگری که هم‌زمان ادامه دارند (هشدارِ تمرکزگرایی اگر خالی)؛ گزارشِ تجربه‌کنندگان؛ قفلِ پیش‌بینی پیش از رخداد؛ حالِ واقعی در تاریخِ سنجش با خطای اثر (|تغییرِ پیش‌بینی| − |تغییرِ واقعی|) و دوام؛ جمع‌بندیِ نرخِ بیش‌برآوردیِ تو با (k+1)/(n+2)؛ سنجشِ رسیده در «امروز».", why: "تا تصمیم‌هایی که روی «حالم بهتر/بدتر می‌شود» بنا شده‌اند با پیش‌بینیِ ثبت‌شده و سنجشِ بعدی‌اش روبه‌رو شوند و از دادهٔ خودت ببینی پیش‌بینی‌های احساسی‌ات چقدر درست‌اند." };
   A.VIEW_META.ptime = { j: "judge", what: "پیش‌بینیِ زمان: برآوردِ زمانِ یک کار با نوع و تاریخِ پایان؛ زمانِ واقعیِ کارهای مشابهِ قبلی (هشدار اگر خالی یا اگر برآورد از همه کوتاه‌تر است)؛ گام‌های مستقل و حاصل‌ضربشان؛ قفلِ برآورد پیش از شروع؛ ثبتِ زمانِ واقعی؛ کلاسِ مرجعِ شخصی برای هر نوع کار: ضریبِ تصحیح (میانهٔ واقعی ÷ برآورد)، کرانِ n/(n+1) و نرخِ به‌موقع (k+1)/(n+2)؛ کارِ به‌تاریخ‌رسیده در «امروز».", why: "تا زمانِ کارها را از سابقهٔ واقعیِ خودت برآورد کنی، نه از تصورِ خوش‌بینانهٔ همین‌بار، و برنامه‌هایت سرِ وقت برسند." };
   A.VIEW_META.djour = { j: "judge", what: "دفترِ تصمیم: گزینه‌ها و انتخاب، دلیل‌ها، دانسته‌ها و ندانسته‌ها، نشانهٔ موفقیت با احتمال و تاریخِ بازبینی، پشیمانیِ هر دو سو و تعویق از ترس؛ قفل پیش از نتیجه؛ بازبینی با سه پرسش دربارهٔ روشِ همان روز جدا از «شد/نشد»؛ جمع‌بندی: نرخِ نشدن، احتمالِ گفته‌شده در برابرِ واقعیت، Brier، جدولِ روش × نتیجه و ایرادهای تکراری؛ بازبینیِ رسیده در «امروز».", why: "تا تصمیم را با دانسته‌های همان روز داوری کنی نه با شانسِ نتیجه، پشیمانی را از ایرادِ واقعیِ روش جدا کنی، و از چند تصمیم ببینی کدام عادتِ تصمیم‌گیری باید عوض شود." };
+  A.VIEW_META.frames = { j: "judge", what: "دو قاب: یک انتخاب با عددهایش یک بار نوشته می‌شود و صفحه آن را به دو توصیفِ هم‌ارز برمی‌گرداند — زبانِ سود و زبانِ زیان (گزینهٔ قطعی در برابرِ احتمالی)، یا خرج از پولِ برچسب‌دار در برابرِ مجموعِ پول؛ دو جواب در دو روزِ جدا، جوابِ اول تا نوبتِ دوم پنهان؛ نشان‌دادنِ یکی‌بودنِ پیامدهای نهایی؛ پرسشِ «وضع عوض شد؟»؛ جمع‌بندی: چند بار جواب با کلمه‌ها عوض شد، (k+1)/(n+2) و جهتِ برگشت‌ها؛ نوبتِ دوم در «امروز».", why: "تا ببینی انتخابت از خودِ پیامدها می‌آید یا از شیوهٔ گفتنشان، و کسی با عوض‌کردنِ کلمه‌ها تصمیمت را عوض نکند." };
   A.VIEW_META.fcast = { j: "judge", what: "دفترِ پیش‌بینی: پیش‌بینیِ زندگی با احتمال و موعد؛ نتیجه، Brier و کالیبراسیون.", why: "تا ببینی اطمینانت با واقعیت می‌خواند یا نه." };
 })(APP);
 /* منو: «🧠 کارنامهٔ ذهن» و «🗺 قلمروِ سامانه‌ها» ذیلِ «🗺 نقشه‌ها»؛ دو ابزار ذیلِ «🧰 ابزارهای ذهن» — در هر دو سامانه (افزودن، نه جابه‌جایی) */
@@ -962,6 +1085,6 @@
     Array.prototype.splice.apply(arr, [end, 0].concat(fresh));
   }
   var maps = [["mind", "🧠 کارنامهٔ ذهن", "هفت بُعدِ ذهنت، نقطه‌های سیاه، روند، نقشهٔ کاملِ ذهن و شبکه"], ["sterr", "🗺 قلمروِ سامانه‌ها", "حوزه‌های هر سامانه، گام‌ها، ابزارها و کمبودها"]];
-  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"], ["ptime", "⏱ پیش‌بینیِ زمان", "برآوردِ زمانِ کار، زمانِ واقعی و ضریبِ تصحیحِ شخصی"], ["djour", "📓 دفترِ تصمیم", "دلیل و احتمال را پیش از نتیجه قفل کن؛ بعد روش و نتیجه را جدا بسنج"]];
+  var tools = [["chain", "⛓ زنجیرهٔ نگرانی", "ترس را به حلقه‌ها بشکن و با منطقِ احتمال بسنج"], ["fcast", "🎯 دفترِ پیش‌بینی", "پیش‌بینی با احتمال و موعد؛ Brier و کالیبراسیون"], ["vals", "🧭 ارزش‌ها و معنا", "اهمیت در برابرِ وقت، کشمکش‌ها و قاعدهٔ ترجیح، وارسیِ معنا"], ["negot", "🤝 کاربرگِ مذاکره", "جایگزین، حدها، محدودهٔ توافق، لنگر و معاملهٔ موضوع‌ها"], ["fresh", "✂️ از صفر", "هزینه‌ای که برنمی‌گردد را از تصمیم جدا کن؛ فقط آینده را بسنج"], ["dtree", "🌳 درختِ تصمیم", "گزینه × حالت: مطلوبیتِ مورد انتظار، چیرگی و ارزشِ اطلاعات"], ["pmort", "🧯 پیش‌مرگ", "اگر شکست خورده باشد چرا؟ دلیل‌ها، اقدام‌ها و جمعِ خطرها"], ["ifthen", "🔁 اگر–آنگاه", "هدف را به لحظه‌ای مشخص ببند؛ مانع‌ها، مرور و ثبتِ اجرا"], ["affect", "💭 پیش‌بینیِ احساس", "پیش از تصمیم بنویس چه حالی خواهی داشت؛ بعد بسنج"], ["ptime", "⏱ پیش‌بینیِ زمان", "برآوردِ زمانِ کار، زمانِ واقعی و ضریبِ تصحیحِ شخصی"], ["djour", "📓 دفترِ تصمیم", "دلیل و احتمال را پیش از نتیجه قفل کن؛ بعد روش و نتیجه را جدا بسنج"], ["frames", "🪞 دو قاب", "همان انتخاب به زبانِ سود و زیان؛ ببین کلمه‌ها جوابت را عوض می‌کنند یا نه"]];
   [A.NAV, A.EPI_NAV].forEach(function (arr) { add(arr, maps, "🗺 نقشه‌ها"); add(arr, tools, "🧰 ابزارهای ذهن"); });
 })(APP);

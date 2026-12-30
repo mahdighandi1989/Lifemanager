@@ -28,7 +28,7 @@
     { t: "view", fa: "نمای صفحه", sys: "learn" },
     /* ثبت‌گاه‌های دیگرِ دادهٔ تو (مالک ۲۰۲۶-۱۰-۱۴ «هر چیزی… باید در آن بیاید»؛ ممیزیِ اجرا ۲۰۲۶-۱۰-۱۵) */
     { t: "prereq", fa: "نقشهٔ پیش‌نیازها", sys: "mine" }, { t: "tour", fa: "تورِ دستیار", sys: "mine" }, { t: "tfacet", fa: "وجهِ تور", sys: "mine" },
-    { t: "wchain", fa: "زنجیرهٔ نگرانی", sys: "mine" }, { t: "fcast", fa: "پیش‌بینیِ تو", sys: "mine" }, { t: "value", fa: "ارزشِ تو", sys: "mine" }, { t: "negot", fa: "کاربرگِ مذاکرهٔ تو", sys: "mine" }, { t: "fresh", fa: "کاربرگِ «از صفر» ِ تو", sys: "mine" }, { t: "dtree", fa: "جدولِ تصمیمِ تو", sys: "mine" }, { t: "pmort", fa: "پیش‌مرگِ تو", sys: "mine" }, { t: "ifthen", fa: "برنامهٔ اگر–آنگاهِ تو", sys: "mine" }, { t: "aforec", fa: "پیش‌بینیِ احساسِ تو", sys: "mine" }, { t: "ptime", fa: "پیش‌بینیِ زمانِ تو", sys: "mine" }, { t: "djour", fa: "تصمیمِ ثبت‌شدهٔ تو", sys: "mine" },
+    { t: "wchain", fa: "زنجیرهٔ نگرانی", sys: "mine" }, { t: "fcast", fa: "پیش‌بینیِ تو", sys: "mine" }, { t: "value", fa: "ارزشِ تو", sys: "mine" }, { t: "negot", fa: "کاربرگِ مذاکرهٔ تو", sys: "mine" }, { t: "fresh", fa: "کاربرگِ «از صفر» ِ تو", sys: "mine" }, { t: "dtree", fa: "جدولِ تصمیمِ تو", sys: "mine" }, { t: "pmort", fa: "پیش‌مرگِ تو", sys: "mine" }, { t: "ifthen", fa: "برنامهٔ اگر–آنگاهِ تو", sys: "mine" }, { t: "aforec", fa: "پیش‌بینیِ احساسِ تو", sys: "mine" }, { t: "ptime", fa: "پیش‌بینیِ زمانِ تو", sys: "mine" }, { t: "djour", fa: "تصمیمِ ثبت‌شدهٔ تو", sys: "mine" }, { t: "frame", fa: "آزمونِ دو قابِ تو", sys: "mine" },
     { t: "meaning", fa: "وارسیِ معنا", sys: "mine" }, { t: "kexp", fa: "آزمایشِ گره", sys: "mine" }, { t: "deadline", fa: "موعدِ تو", sys: "mine" }, { t: "ex", fa: "تمرینِ تکنیک", sys: "mine" },
     { t: "prun", fa: "اجرای پروتکل", sys: "mine" }, { t: "card", fa: "کارتِ مرور", sys: "mine" }, { t: "pbitem", fa: "تمرینِ مسئلهٔ هم‌ساختار", sys: "mine" },
     /* «📐 سنجشِ استاندارد» (a34_psy): سازه‌های جهانی (ثبت‌گاه) و پاسخ‌های تو به معماهای لنگردار */
@@ -180,6 +180,8 @@
     all("ptime").forEach(function (x) { node("ptime", x.id, "⏱ " + String(x.title || "پیش‌بینیِ زمان").slice(0, 60), { go: ["ptime", x.id] }); edge(ref("ptime", x.id), vw("ptime"), "in"); });
     all("djour").forEach(function (x) { node("djour", x.id, "📓 " + String(x.title || "تصمیم").slice(0, 60), { go: ["djour", x.id] }); edge(ref("djour", x.id), vw("djour"), "in");
       ["dtree", "fresh", "pmort", "negot"].forEach(function (t) { if (x.link && N[ref(t, x.link)]) edge(ref("djour", x.id), ref(t, x.link), "about", "کاربرگِ همین تصمیم"); }); });
+    all("frame").forEach(function (x) { node("frame", x.id, "🪞 " + String(x.title || "دو قاب").slice(0, 60), { go: ["frames", x.id] }); edge(ref("frame", x.id), vw("frames"), "in");
+      ["djour", "dtree", "fresh"].forEach(function (t) { if (x.link && N[ref(t, x.link)]) edge(ref("frame", x.id), ref(t, x.link), "about", "کاربرگِ همین انتخاب"); }); });
     var vByT = {}; all("value").forEach(function (v) { node("value", v.id, "🧭 " + (v.title || "ارزش"), { go: ["vals"] }); edge(ref("value", v.id), vw("vals"), "in"); if (v.title) vByT[v.title] = v.id; });
     all("value").forEach(function (v) { (v.vs || []).forEach(function (c) { if (c && c.with) edge(ref("value", v.id), ref("value", vByT[c.with] || c.with), "vs", c.rule || ""); }); });
     all("meaning").forEach(function (m) { node("meaning", m.id, "وارسیِ معنا · " + (m.date || ""), { go: ["vals"] }); edge(ref("meaning", m.id), vw("vals"), "in"); });

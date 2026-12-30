@@ -13,7 +13,7 @@ source:
   origin: claude-code
   imported_at: "2026-08-01T00:00:00Z"
 created_at: "2026-08-01"
-updated_at: "2026-12-23"
+updated_at: "2026-12-30"
 merged_from: []
 ---
 
@@ -226,3 +226,13 @@ separate check.
   the event must call `stopImmediatePropagation()`, or the text is inserted twice.
 - A number field that saves in `onChange` sends every intermediate value (an emptied field becomes `Number('') === 0`).
   Save on blur or Enter, and test «clear, then type».
+
+## Update 2026-12-30 — a tolerated baseline is a decision someone has to revisit
+
+Fifteen red frontend tests were recorded as «the baseline» and compared against for twelve weeks. Triage took minutes:
+none was a product bug, but the only tests of the 401 ⇒ login redirect were among them, so that path was unguarded.
+- Give a baseline an owner and an end date, or fix it at once; «no new failures» never shrinks it.
+- jsdom's `location.assign` is read-only. When the code reads the global `window`, stub that:
+  `vi.stubGlobal('window', { location: { pathname, assign: vi.fn() } })`, then `vi.unstubAllGlobals()`.
+- While rewriting, assert the failure state too. Writing «the request fails» for a settings page exposed switches drawn
+  «off» when the truth was «unknown».

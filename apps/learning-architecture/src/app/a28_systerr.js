@@ -43,7 +43,7 @@
     chain: recs("wchain", function (x) { return said(x.outcome); }), fcast: recs("fcast", function (x) { return said(x.outcome); }),
     vals: recs("meaning", function (x) { return x.presence != null && x.search != null; }), negot: recs("negot", function (x) { return said(x.outcome); }),
     fresh: recs("fresh", function (x) { return said(x.chose) && said(x.lesson); }), dtree: recs("dtree", function (x) { return said(x.happened); }),
-    pmort: recs("pmort", function (x) { return said(x.happened); }), affect: recs("aforec", function (x) { return A.afCalc(x).closed; }), ptime: recs("ptime", function (x) { return A.ptClosed(x); }), djour: recs("djour", function (x) { return A.djCalc(x).closed; }),
+    pmort: recs("pmort", function (x) { return said(x.happened); }), affect: recs("aforec", function (x) { return A.afCalc(x).closed; }), ptime: recs("ptime", function (x) { return A.ptClosed(x); }), djour: recs("djour", function (x) { return A.djCalc(x).closed; }), frames: recs("frame", function (x) { return A.frCalc(x).closed; }),
     ifthen: function () { return S.all("ifthen", function (x) { return !x.sample; }).reduce(function (n, x) { return n + (x.log || []).length; }, 0); }   // هر «لحظه رسید: انجام دادم/ندادم» یک کاربستِ با نتیجه است
   };
   /* کاربست‌های کاربر با نتیجهٔ ثبت‌شده، برای هر ابزار */
