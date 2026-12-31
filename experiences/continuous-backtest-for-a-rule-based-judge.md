@@ -179,3 +179,9 @@ if (fresh.length >= 3 && fresh.every(ok)) finding.status = "verified";
 
 - **Ask what the actor wrote, not how it ended, before labelling a failure.** A famous financial collapse looked like an obvious overconfidence case, but the actor's own letter said "we strongly believe", gave reasons and disclosed the risk. The rules only forbid certainty, so the judge was right to stay silent. *Apply elsewhere:* write the label with the outcome sentence covered; if the actor's words no longer break a named criterion, the case is about bad luck or risk-taking, not about the rules being tested.
 - **An abstract twin must inherit the evidence in the actor's favour too.** Copying only the adverse half of the parent case makes the twin easier than the original and inflates the hit rate.
+
+## Update 2027-01-01
+
+- **Re-run the judge before and after every «clean-up» of an input.** Dropping a feature the tool does not accept looked like housekeeping, but it flipped two false alarms into passes, and the ledger then recorded them as «resolved by some other change». *Apply elsewhere:* diff the verdicts around any normalisation step; if one changes, the case is no longer evidence for the judge, so exclude it and write both verdicts down.
+- **When two sources disagree on the order of events, no label may depend on that order.** «Ignored the contrary evidence» is only true if the evidence came first. Drop that part of the label, even when it costs a hit.
+- **Do not end a case with what is missing.** «Nobody compared it with earlier months» hands the encoder the verdict. It belongs in the explanation, not in the story.
